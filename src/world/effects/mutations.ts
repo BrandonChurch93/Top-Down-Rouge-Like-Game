@@ -23,6 +23,7 @@
 // "never draw above this opacity anywhere, so a ground danger mark under them reads"), and two stamps that
 // lie on each other must hold that cap together, as one.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { flareLaid } from './flare';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
 import { shareOf } from './steel';
 import { listed } from './weapons';
@@ -225,7 +226,8 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
       const at = st.from + (over ? 1 - f.ax : f.ax) * len;
       const x = item.x + line.dx * at, y = item.y + line.dy * at;
       sink.picture(`${TRAIL_PART}/trail`, x, y, over ? -len : len, high, rot, WHITE, st.alpha * TRAIL.body, f.ax, f.ay, false);
-      sink.picture(`${TRAIL_PART}/trail`, x, y, over ? -len : len, high, rot, WHITE, st.alpha * TRAIL.glow, f.ax, f.ay, true);
+      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+      if (flareLaid(sink)) sink.picture(`${TRAIL_PART}/trail`, x, y, over ? -len : len, high, rot, WHITE, st.alpha * TRAIL.glow, f.ax, f.ay, true);
       if (pass) {
         const along = (st.from + st.to) / 2, across = (line.lo + line.hi) / 2;
         pass.laid.push({ cx: item.x + line.dx * along - line.dy * across, cy: item.y + line.dy * along + line.dx * across, dx: line.dx, dy: line.dy, halfLong: len / 2, halfHigh: high / 2, alpha: st.alpha });
@@ -253,6 +255,14 @@ export const SPARKS = {
   fadeFrom: 0.3,
   body: 0.35,
   glow: 0.8,
+  /**
+   * The crackles' paint where their light is not laid (the player's Flashing `reduced` or `off`: flare.ts).
+   * PICK (the lead's ruling of Dec 6, 2026, 9:28 PM MT, on the sheet of the sparks under the two words: "sparks
+   * 0.7 under Reduced/Off YES"; game-plan/GAME-PLAN-settings.md l.36, "`reduced` caps luminance pulses and
+   * drops bright strike flares": the light is dropped, and the paint, which is no flare, must still be seen):
+   * a share of whole, laid over and never added. To undo: set it to `body`.
+   */
+  bodyAlone: 0.7,
 } as const;
 
 /**
@@ -277,13 +287,16 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
     const first = shareOf(id, 0) * TURN;
     const u = 1 - t;
     const grow = k * (SPARKS.from + (1 - SPARKS.from) * (1 - u * u * u));
+    const lit = flareLaid(sink);
     for (let i = 0; i < n; i++) {
       const a = first + (i / n) * TURN;
       const x = item.x + Math.cos(a) * ring, y = item.y + Math.sin(a) * ring;
       const rot = shareOf(id, i + 1) * TURN;
       const sx = f.wL * grow * (i % 2 === 0 ? 1 : -1), sy = f.hL * grow;
-      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.body, f.ax, f.ay, false);
-      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
+      // the paint: at `body` under its light, at `bodyAlone` where the light is not laid (SPARKS)
+      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * (lit ? SPARKS.body : SPARKS.bodyAlone), f.ax, f.ay, false);
+      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+      if (lit) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
     }
   };
 }

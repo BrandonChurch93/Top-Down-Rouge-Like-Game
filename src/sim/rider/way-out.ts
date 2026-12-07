@@ -38,19 +38,34 @@
 //    a length (diskAt, diskCounts, paceAt: geometry.ts, shapeGap and shapeAway); the least ride out of a
 //    shape is the lesser of the ride out of the whole and the ride into the hole (rideClear). Only what a
 //    shape IS is read with the hole filled (wholeOf): a circle about it, its thickest, its centre.
-import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds, wholeOf } from '../contract/index';
+import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, seenSpent, solidCircle, solidGap, solidsOf, stepSeconds, wholeOf } from '../contract/index';
 import { WAY_OUT_OUTCOMES } from '../contract/index';
-import type { Bounds, Ctx, Hazard, HazardShape, LaidShape as Laid, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
+import type { Bounds, Ctx, Hazard, HazardShape, LaidShape, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
 import { settingNumber } from '../../data/index';
 import { cos, hypot, sin } from '../../core/math';
 import { holeRide, shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from './geometry';
 import { bodiesShare, passed, standOf } from './stand';
 import { hurts } from './words';
 
-// The four words of the way out are the contract's (Contract 3A5, src/sim/contract/modules.ts: LaidShape,
-// WayOut, WayOutOutcome, WAY_OUT_OUTCOMES); a damage shape as a hand lays it is `Laid` here.
+// The words of the way out are the contract's (Contract 3A5, src/sim/contract/modules.ts: LaidShape, WayOut,
+// WayOutOutcome, WAY_OUT_OUTCOMES).
 export { WAY_OUT_OUTCOMES };
-export type { Laid, WayOut, WayOutOutcome };
+export type { WayOut, WayOutOutcome };
+
+/**
+ * A damage shape as a hand lays it, and the one type of every list the probe keeps (the shapes that hurt,
+ * the slow patches, the solids to be): the contract's LaidShape with its shape as wide as a hazard's may come
+ * to be, the contract's HazardShape (the lead's row of Dec 6, 2026, 5:29 PM MT, the named limit of O1300:
+ * "your way out types its list by HazardShape ... BEFORE the first holed hazard rides"). So a holed shape is
+ * handed here with no cast and its hole is TESTED (this file's head), and the day `Hazard.shape` is a
+ * HazardShape the gathering compiles as it stands. Every LaidShape is one, so the rider's module as the
+ * contract types it takes what it took. The ticks are the contract's own, word for word.
+ * (The contract's LaidShape itself still names an AnyShape: a hand that asks through `ctx.modules.rider`
+ * hands a holed shape only when its owner widens that word; tests/sim/rider/holed-list.test.ts.)
+ */
+export interface Laid extends Omit<LaidShape, 'shape'> {
+  shape: HazardShape;
+}
 
 let stepS: number | null = null;
 let bearings: readonly Vec[] | null = null;
@@ -98,6 +113,21 @@ const SPAN = 1 << 15;
 const HALF_SPAN = SPAN >> 1;
 
 /**
+ * THE CLOSER LOOK (OWED O447, "a door narrower than about a step may be missed (errs to no way out)"; the
+ * lead's ruling of Dec 6, 2026, 11:54 AM MT: "a second, closer look at a third of the step ONLY where the
+ * squares answer none"; "That route_probe_step_s 0.10 s names the first look's step is the lead's reading;
+ * the third is a PICK"). Where the first look, by the plan's step, answers none, the same probe is ridden
+ * once more with its step, and so its squares, this many times smaller.
+ * PICK (game-plan/ENEMIES-behaviours.md l.39, "Use `route_probe_step_s` 0.10 s", names one step and no
+ * second look): the parts are three. A count of the code and no number of the game: by the made doors
+ * (tests/sim/rider/way-out-door.test.ts) a third is the least that finds a door as wide as the plan's
+ * least open route between two solids (`way_out_clear_L`) at every place, at the mount's two speeds; a
+ * half misses it at some. Only an asking the first look answers none pays for it (the report of Dec 6,
+ * 2026, has the measures of the rides and of the made doors). To undo: one part, and the second look is gone.
+ */
+const CLOSER_PARTS = 3;
+
+/**
  * The most squares the probe keeps in one table laid out for its whole reach (a count of the code: where
  * the latest hit is so far off that its reach has more squares, they are kept by their numbers instead).
  */
@@ -105,6 +135,8 @@ const TABLE = 1 << 14;
 
 interface Patch extends Laid {
   share: number;
+  /** The hazard, where it carries the walls' clip: the patch slows nothing and bears on no disk where a wall cuts it from the place. */
+  cut?: Hazard;
 }
 
 /** A solid to be, with a circle about its whole shape: what lies farther from it than that circle is not asked of the shape. */
@@ -148,7 +180,7 @@ interface Hurt extends Laid {
 /** The ground of one asking: every thing the probe reads, gathered once. */
 interface Ground {
   damage: Hurt[];
-  /** The walls a clip is cut by (the contract's clipWalls); none where no hazard that hurts carries the key. */
+  /** The walls a clip is cut by (the contract's clipWalls); none where no hazard that hurts or slows carries the key. */
   walls: readonly Solid[];
   patches: Patch[];
   /** The solids to be: each shape with the tick it stands from and the tick it stands until. */
@@ -297,7 +329,8 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   const ridges: Ridge[] = [];
   for (const l of laid) if (l.to > now && l.to > l.from) damage.push(l);
   for (const h of state.hazards) {
-    if (h.phase === 'spent' || !(h.endAt > now)) continue;
+    // (Spent by its phase, or seen and hurting no more: Hazard.seen, read by the contract's one reading.)
+    if (h.phase === 'spent' || seenSpent(h) || !(h.endAt > now)) continue;
     const from = h.phase === 'live' ? now : h.liveAt;
     if (hurts(h)) {
       if (h.clip === undefined) damage.push({ shape: h.shape, from, to: h.endAt });
@@ -306,7 +339,19 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
         clipped = true;
       }
     }
-    else if (h.effect === 'slow') patches.push({ shape: h.shape, from, to: h.endAt, share: h.share !== undefined && h.share > 0 && h.share < 1 ? h.share : 1 });
+    else if (h.effect === 'slow') {
+      const p: Patch = { shape: h.shape, from, to: h.endAt, share: h.share !== undefined && h.share > 0 && h.share < 1 ? h.share : 1 };
+      // The walls' cut of a slow patch (words.ts, slowShare: his own step reads it at his pivot).
+      // PICK (the lead's row of Dec 6, 2026, 2:41 PM MT names slowShare alone; game-plan/ENEMIES-behaviours.md
+      // l.39, the way out is probed "at the rider's actual speed after any crowd yield or Briar Snags slow"):
+      // the probe reads the cut as his step does, at each place it rides from, and a patch cut from a pivot
+      // bears on no disk about it, as a damage shape cut from it bears on none. To undo: no `cut` on a patch.
+      if (h.clip !== undefined) {
+        p.cut = h;
+        clipped = true;
+      }
+      patches.push(p);
+    }
     // A solid to be (the Sand Ridges, ENEMIES-behaviours.md l.561, l.562: "No solid collision in the tell",
     // then "its exact footprint is solid"): in its tell it is read from the tick it will stand to the tick
     // it stands until. Once it stands, the field's barrier is read and the hazard is not (solidsAbout).
@@ -391,7 +436,7 @@ function paceAt(ctx: Ctx, g: Ground, x: number, y: number, tick: Tick, flanks: n
   let slow = 1;
   for (const p of g.patches) {
     if (p.share >= slow || p.from > tick || p.to <= tick) continue;
-    if (!(shapeGap(p.shape, x, y) > HAIR)) slow = p.share;
+    if (!(shapeGap(p.shape, x, y) > HAIR) && !(p.cut !== undefined && clipCuts(g.walls, p.cut, x, y))) slow = p.share;
   }
   let free = small > 0 ? bodiesShare(ctx, small, false) : 1;
   free *= slow;
@@ -575,7 +620,10 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
     if (!(gap > g.fromDamage - g.fromSolid - HAIR)) return null;
     if (gap < g.fromDamage + span) nearDamage[damageNear++] = s;
   }
-  for (const s of g.patches) if (s.to > tick && shapeGap(s.shape, px, py) < g.fromSolid + span) nearPatches[patchesNear++] = s;
+  // (A patch cut off from his pivot by a wall bears on no disk about it, as a damage shape so cut.)
+  for (const s of g.patches) {
+    if (s.to > tick && shapeGap(s.shape, px, py) < g.fromSolid + span && !(s.cut !== undefined && clipCuts(g.walls, s.cut, px, py))) nearPatches[patchesNear++] = s;
+  }
   // A solid to be counts for the widths as a patch does: from the asking until it ends.
   for (const s of g.ridges) {
     if (!(s.to > tick)) continue;
@@ -653,6 +701,10 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
  * hurt. The reading errs to one side only: every point followed is a ride he can make, so it finds no way
  * out that is none; it may find one a step late, or miss one a full tree would thread. It is what holds the
  * tick (the report has the measures). To undo: a smaller square, in the one line that makes `cell`.
+ * The closer look. Where that look answers none it is made once more with a step, and so a square, of a
+ * third (CLOSER_PARTS, with its PICK): a door between two solids that the squares of one step ride past is
+ * found by the smaller ones. Every point of either look is a ride he can make, so the second look too finds
+ * no way out that is none; an asking the first look finds a way for is answered by it and costs no more.
  *
  * The end. The probe runs "through the latest scheduled hit": to the latest end among the laid shapes and
  * the hazards that hurt (the lead's mail of Dec 3, 2026, 7:12 AM MT, point 1), and stops at the first disk
@@ -697,6 +749,25 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
  * hit as it did, whatever the solids to be.
  */
 export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | null {
+  return ask(state, ctx, laid, true);
+}
+
+/**
+ * The same asking with the first look alone, as the way out stood before the closer look: the measure of
+ * what the closer look is worth and of what it costs (tests/sim/rider/way-out-door.test.ts and
+ * way-out-door-rides.test.ts). No hand of the game asks it. Where it finds a way, wayOut's answer is that
+ * answer; where it finds none, wayOut looks once more.
+ */
+export function wayOutFirstLook(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | null {
+  return ask(state, ctx, laid, false);
+}
+
+/** How many times smaller the closer look's step is than the first look's (CLOSER_PARTS, with its PICK). */
+export function closerParts(): number {
+  return CLOSER_PARTS;
+}
+
+function ask(state: State, ctx: Ctx, laid: readonly Laid[], closer: boolean): WayOut | null {
   // While a carry stands (the contract's Rider.carry, OWED O885; game-plan/boss-cards/LA7-gloaming-glade.md
   // l.82) he can ride nowhere, and where he will stand is not where he stands: no way out is answered until
   // he is out. The lead's ruling of Dec 3, 2026, 10:48 PM MT (a pick of the lead: the plan's line of the way
@@ -706,7 +777,6 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
   if (state.rider.carry !== undefined) return null;
   const g = gather(state, ctx, laid);
   const now = state.clock.tick;
-  const spot: Vec = { x: 0, y: 0 };
   // Nothing is laid, nothing hurts and no solid is to be: there is nothing to get out of, and he is where
   // he is. A solid to be alone is asked of below ("A barrier alone", l.564).
   if (g.damage.length === 0 && g.ridges.length === 0) return { place: { x: state.rider.pos.x, y: state.rider.pos.y }, at: now, still: true };
@@ -736,6 +806,13 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
     const centre = clipCentre(wholeOf(s.cut.shape));
     if (centre === null || firstHit(g.walls, centre.x, centre.y, g.at.x, g.at.y, width) === null) delete s.cut;
   }
+  // A clipped patch no wall can cut at any place he can come to slows as the same patch with no key, by the
+  // same reckoning.
+  for (const p of g.patches) {
+    if (p.cut === undefined) continue;
+    const centre = clipCentre(wholeOf(p.cut.shape));
+    if (centre === null || firstHit(g.walls, centre.x, centre.y, g.at.x, g.at.y, width) === null) delete p.cut;
+  }
   // The soonest a disk can count: for each shape, when it ends or when his pivot can first be as far from it
   // as a disk's pivot lies, whichever is sooner; and of those the latest. At or past the latest end, none.
   if (!(g.pace > 0)) return null;
@@ -747,11 +824,25 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
     soon = Math.max(soon, Math.min(s.to, clear));
   }
   if (!(soon < last)) return null;
-  const stepTicks = Math.max(1, ctx.ticks(probeStepS()));
+  const leaning = !inWalls(g, g.at.x, g.at.y) || !placeFree(g.solids, g.at.x, g.at.y, g.body, g.pad - HAIR);
+  // The first look, by the plan's step; and where it answers none, the closer look (CLOSER_PARTS).
+  const firstTicks = Math.max(1, ctx.ticks(probeStepS()));
+  const found = look(state, ctx, g, now, last, firstTicks, leaning);
+  if (found !== null || !closer) return found;
+  const closerTicks = Math.max(1, Math.round(firstTicks / CLOSER_PARTS));
+  return closerTicks < firstTicks ? look(state, ctx, g, now, last, closerTicks, leaning) : null;
+}
+
+/**
+ * One look of the probe: the free points followed from his place in steps of `stepTicks`, through `last`
+ * (wayOut, "The free points" and "The end"). It reads the ground gathered and writes nothing of it but the
+ * solids it has asked the field for (they only grow), so a second look rides the same ground.
+ */
+function look(state: State, ctx: Ctx, g: Ground, now: Tick, last: Tick, stepTicks: number, leaning: boolean): WayOut | null {
+  const spot: Vec = { x: 0, y: 0 };
   const compass = probeBearings();
   const cell = g.pace * stepTicks;
   if (!(cell > 0)) return null;
-  const leaning = !inWalls(g, g.at.x, g.at.y) || !placeFree(g.solids, g.at.x, g.at.y, g.body, g.pad - HAIR);
 
   // The free points: their places, whether each still stands, and the square each holds.
   const xs: number[] = [g.at.x];

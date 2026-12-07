@@ -2,6 +2,543 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 52: ELITES 50 and 51 as ONE sha over the T55 trial head; the stored rides that move on that tree; a judged ride that moves on the trial head itself (Dec 6, 2026, 11:05 PM MT, clock read)
+
+THE CODE SHA 848e1b8bd72df07f7e8d5509b12a552a8f9b2e04 on agent/elites: the merge of trial/t55
+9909ab68e4cf39ee658bd6d89d853088275ffc59 (lead's mail of 10:31 PM; fetched by its full sha at 4.1 GB free)
+into ea13063c (ELITES 51 over ELITES 50). This block is a report-only commit over it. src/data/MANIFEST.json
+not moved by me. No stored file changed, no stored ride made anew.
+
+THE MERGE, MEASURED by git: automatic, no conflict. The paths my piece moves against main 6315bbcc (8) and
+the paths the trial head moves against main (861) have no path in common: the merge touched NO file of my
+piece. The trial head moves nothing under src/sim/enemies/elites/, tests/sim/enemies/elites/ or this file.
+It does move files my hand calls and does not own (src/sim/enemies/index.ts, skirmisher.ts, files of
+src/sim/contract/). Against 9909ab68 the sha moves 8 paths: src/sim/enemies/elites/cards.ts, play.ts,
+reads.ts, words.ts (new); tests/sim/enemies/elites/children-class.test.ts (new), children-gait.test.ts
+(new), children-loop.test.ts; this file.
+
+MEASURED on 848e1b8b, alone on my machine, niced, one at a time, the chain 10:32:41-10:49:11 PM
+- tsc --noEmit: exit 0 (10:32:58 PM).
+- my list at field_zoom_start 0.75 (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0,
+  engine-math, no-clock): 275 files, 6,257 passed, 0 failed, 1 skipped, 1 todo (10:37:11 PM).
+- tests/sim/enemies/elites at 1.00 (overlay on src/data/settings.json, committed nowhere, put back, the tree
+  read clean after): 56 files, 2,741 passed, 0 failed, 1 skipped (10:37:59 PM).
+- npm run build: exit 0 (10:38:36 PM).
+- tests/capture/players-ride.test.ts: 2 failed, 26 passed (10:49:11 PM, 632 s).
+
+THE STORED RIDES THAT MOVE ON THIS TREE (the same two as over main 6315bbcc, the same hashes)
+1. replays/la1-5-all-seed-0.json: 85 of 140 checkpoints equal; checkpoint 86: recorded beforeHand at step
+   25903 (world tick 25256) hash 773b859fd07a931e, played beforeHand at step 25867 (world tick 25220) hash
+   ab926983d65c17b3.
+2. judged/la1-10-all-seed-20261203-ipad.json: 149 of 191 equal; checkpoint 150: recorded livePlay at step
+   46465 (world tick 45413) hash c9e9130b7451ef47, played 58b55d4836f90810.
+The other four replays and ten judged rides play equal.
+
+A JUDGED RIDE MOVES ON THE TRIAL HEAD ITSELF, nothing of mine in the tree (mailed to the lead at 11:05 PM)
+- MEASURED on 9909ab68 detached, alone, niced, players-ride whole, 10:49:13-11:00:39 PM: 1 failed, 27
+  passed. judged/la1-10-all-seed-20261203-ipad.json: 187 of 191 checkpoints equal; checkpoint 188: recorded
+  livePlay at step 59822 (world tick 58547) hash 68bdb23c8bbf1de1, played 406cd118862ef5a1.
+- MEASURED again, that ride alone by -t, on 9909ab68, 11:01:11-11:03:08 PM: the same red, the same played
+  hash. On main 6315bbcc alone, 11:03:11-11:05:09 PM: passed.
+- So this ride moves twice on my sha: by my piece at checkpoint 150 and by a piece of the T55 join at 188;
+  on my sha the later turn is hidden behind mine. UNKNOWN which piece of the join turns it: I did not bisect.
+
+NOT RUN: the whole npm test (ruled Dec 6); the rides of integration, loop and boss and the rest of
+tests/capture on this tree; the list on 9909ab68 alone; a browser. Free disk 3.6 GB after the runs.
+
+A SNAG OF THE SANDBOX, said once: the clone's git identity was gone at 10:32 PM (no ~/.gitconfig; git merge
+died with "unable to auto-detect email address"). I pass the identity every earlier commit of mine carries
+on the command line (-c user.name, -c user.email) and write no config.
+
+## ELITES 51: the gait and the pursuit of a summoned child held to its card's words, no rule of play moved; the trace of the 36 steps (Dec 6, 2026, 9:40 PM MT, clock read)
+
+THE CODE SHA 0b817bd5bb101b859b352c421768df3c4f416399 on agent/elites, over ELITES 50 (46224afd; main
+6315bbcc in it, no main merged since). Red first: c5e2cc3df52c23e3af50ab42fbe51628ed2fdb17. This block is a
+report-only commit over the code sha. src/data/MANIFEST.json not moved.
+
+THE ORDER (lead, 6:44 PM and 9:12 PM): the gait of a child (Walk; Run for the hounds) and the Pack Flanker
+pursuit of the hounds with Cut-in, red first; the row that turns no stored ride first.
+
+WHAT I FOUND, MEASURED by the new test: nothing of play was missing. The roster gives each of the six
+children the gait its card's Strike line names (Briar Thrall, Bog Drowned, Frost Draugr, Ash Thrall, Redcap
+Cutthroat: Walk; Gargoyle Hound: Run), Host.spawnChild leaves a child the roster's gait, behaviour and card,
+and so the hound is born a Pack Flanker that plays the Cut-in. What was missing was the card's word and a
+test that holds the born child to it; cards.ts listed the gait and the pursuit as waiting, wrongly.
+
+WHAT IT HOLDS
+- src/sim/enemies/elites/words.ts: eliteChildGait(heading). PICK (ENEMIES-elites.md l.21, l.77; no view
+  of the data names the word, and the Houndmaster's line says two gaits, "Fodder/Walk bodies" of the default
+  it leaves and "at Run speed" of its own): a gait word is a capitalised word the settings hold a speed
+  for; the child's is the one the line says with "speed" after it, else the line's one; none is null, two
+  left throw.
+- cards.ts: Summon.childGait on the six summoning cards; the waits of a child's gait and of the hounds'
+  Run and pursuit are gone (CHILD_WAITS is gone). The hand hands the word to nobody: the roster gives the
+  gait, and the test holds the roster to the word. play.ts NOT touched.
+- reads.ts, children-class.test.ts, children-loop.test.ts: header words only.
+- tests/sim/enemies/elites/children-gait.test.ts, new, 11 cases, on the module's bed at a view of 1 by
+  name: each Strike line names one gait of its child and the card carries it; no summoning card lists a
+  gait or pursuit as waiting; the roster's word is the line's; the born child, up to its first card, never
+  strides farther in a tick than that gait and strides exactly so far (to a hair of the arithmetic), and
+  the stride is no other gait's; the Houndmaster's child is of the behaviour its line names as a pursuit,
+  that behaviour's card is named in the line and is the first card the born hound sends; with more hounds
+  than the cap on the field never more than cut_in_active_cap of them are in a card at one tick, and so
+  many are at least once.
+- NOT HELD by it: which rule makes that bound (the land's WarningBudget is of the same count in LA1); the
+  real loop; a veteran's trim.
+
+THE BITE, MEASURED: on c5e2cc3d children-gait.test.ts 2 failed, 9 passed ("Kennel Call, Houndmaster:
+expected undefined to be 'Run'"; the waits of two cards); on 0b817bd5 11 passed. The 9 that were green at
+the red are the facts of play that already stood; they are held from now on.
+A fault of the test's first draft, mended before the red commit and not counted: its watch of the cap was
+too short (the cap not reached: 1 of 2); the watch now runs until the cap is reached and as long again.
+
+MEASURED on 0b817bd5, each run alone, niced, one at a time (9:19:19-9:36:29 PM):
+- tsc --noEmit: exit 0.
+- the list at 0.75: 271 files, 6,210 passed, 0 failed, 1 skipped; 258 s.
+- tests/sim/enemies/elites at 1.00 (overlay, put back, committed nowhere): 56 files, 2,741 passed,
+  0 failed, 1 skipped. At 0.75 the folder: 56 files, 2,743 passed, 1 skipped.
+- npm run build: exit 0.
+- tests/capture/players-ride.test.ts: 2 failed, 26 passed: THE SAME TWO rides as ELITES 50, and the same
+  played hashes (replays/la1-5-all-seed-0.json ab926983d65c17b3 at checkpoint 86;
+  judged/la1-10-all-seed-20261203-ipad.json 58b55d4836f90810 at checkpoint 150). This row turns no ride
+  of its own.
+NOT RUN on 0b817bd5: whole npm test; tests/sim/director whole and tests/sim/enemies whole at 1.00;
+tests/capture but for players-ride; sim/integration, loop, boss (run on 6e79e2d4, block below; this row
+moves no rule of play); world/marks, bots, app; tools; pictures. Free disk 4.1G.
+
+THE TRACE OF THE 36 STEPS (the lead's order, under half an hour: about fifteen minutes). STATED, a probe of
+mine committed nowhere: replays/la1-5-all-seed-0.json played twice through the real loop on 0b817bd5's tree,
+once as it is and once with the class word kept from Host.spawnChild in the working tree (put back), every
+body's leaving written down from step 25,600 on.
+- The two plays are one up to step 25,643 (world tick 24,997): the Houndmaster's first Kennel Call of the
+  ride bears three Gargoyle Hounds, ids 2578, 2579, 2580. Before the row: Light, health 39.1 each. With it:
+  Fodder, health 15.64 each.
+- THE FIRST DIFFERENCE IS THE DEATH OF THE SUMMONED HOUND 2579: step 25,682 with the row, step 25,700
+  without, 18 steps sooner. It pays nothing itself (a summoned child: zero experience).
+- From there the knight's weapons fall on other bodies: the Ogre-Knight 2374 leaves at the same step
+  25,782 in both with another last health (8.84 against 16.61); the Ogre-Knight 2238 leaves at 25,820
+  with the row and 25,797 without; the Battering Rammer 2449 leaves at 25,810 without the row and lives
+  past the hand with it.
+- The hand (checkpoint 86, beforeHand) comes at step 25,867 (tick 25,220) with the row and 25,903 (tick
+  25,256) without: 36 steps.
+- UNKNOWN: which pick-up of experience fills the bar at 25,867. By the hand's step FEWER paying bodies
+  have fallen with the row than without, so it is not one death that brings the hand sooner but where and
+  when the drops lie on the knight's fixed path; I did not read the rider's experience step by step.
+
+A FAULT OF MINE, said here: my one-line mail to the lead stamped "9:14 PM MT (clock read)" was stamped
+without a read of the clock. It left between the lead's mail of 9:12 PM and my next read; no figure hangs
+on it.
+
+PICKS: 86 PICK lines in src/sim/enemies/elites (+1: words.ts eliteChildGait).
+
+## ELITES 50 for T55: ONE sha, ELITES 49 with main 6315bbcc (T54 as landed) merged in, measured again; it turns TWO stored rides on this tree (Dec 6, 2026, 9:11 PM MT, clock read)
+
+THE CODE SHA 6e79e2d40ed61607b98cb02de7b478662484220f on agent/elites = ELITES 49 (906ab271, code 9e976ead)
++ a merge of main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (clean, no conflict; merge, no rebase, no force;
+the merge commit ends with the trailer; the trailer check of the lead's mail over origin main..HEAD: four
+commits, no empty middle field). This block is a report-only commit over it. src/data/MANIFEST.json equal
+to main's. Against main the sha moves 7 paths: src/sim/enemies/elites/cards.ts, play.ts, reads.ts,
+words.ts (new); tests/sim/enemies/elites/children-class.test.ts (new), children-loop.test.ts; this report.
+
+MEASURED on 6e79e2d4, each run alone, niced, one at a time (8:19:32-8:36:46 PM and 8:49:18-9:10:34 PM;
+between them main alone, below):
+- tsc --noEmit: exit 0.
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock)
+  at 0.75: 270 files, 6,199 passed, 0 failed, 1 skipped; 268 s.
+- tests/sim/enemies/elites at 1.00 (overlay of the setting, put back, committed nowhere): 55 files,
+  2,730 passed, 0 failed, 1 skipped.
+- npm run build: exit 0.
+- tests/capture without players-ride: 27 files, 509 passed, 0 failed; 380 s.
+- tests/sim/integration, tests/sim/loop, tests/sim/boss: 326 files passed, 4 skipped; 5,180 passed,
+  0 failed, 74 skipped, 15 todo; 892 s. No hash of these turned.
+- tests/capture/players-ride.test.ts: 2 FAILED, 26 passed; 660 s. The two reds are the turned rides.
+
+THE STORED RIDES IT TURNS ON THIS TREE: TWO (one more than on ELITES 49's tree: the second file came to
+main with T54).
+- replays/la1-5-all-seed-0.json: 85 of 140 checkpoints equal; checkpoint 86 of 140: recorded beforeHand
+  at step 25903 (world tick 25256) hash 773b859fd07a931e, played beforeHand at step 25867 (world tick
+  25220) hash ab926983d65c17b3; the end differs.
+- judged/la1-10-all-seed-20261203-ipad.json, A JUDGED RIDE: 149 of 191 checkpoints equal; checkpoint 150
+  of 191: recorded livePlay at step 46465 (world tick 45413) hash c9e9130b7451ef47, played livePlay at
+  the same step and tick hash 58b55d4836f90810; the end differs.
+- Shown both ways, the file alone: on main 6315bbcc (8:37:06-8:49:02 PM) 28 passed, 0 failed; on 6e79e2d4
+  2 failed, 26 passed. The other four replays and the other ten judged rides play equal (sixteen stored files in all).
+- I changed no stored file and kept no value out of a hash. By the lead's rule the capture builder stores
+  them anew on the joined head; whether a judged ride stored anew is still the ride that was judged is
+  the lead's and Brandon's to say, not mine.
+
+NOT RUN on 6e79e2d4: the whole npm test (the lead's rule); tests/sim/director whole and tests/sim/enemies
+whole at 1.00; tests/world/marks, tests/bots, tests/app (run on 9e976ead before the merge, block below);
+the tools' tests; the pictures. Free disk 4.1G.
+
+NOT STARTED since ELITES 49 (the lead's next, 6:44 PM): the child's gait (Walk; Run for the hounds), the
+hounds' Pack Flanker pursuit with Cut-in, and the trace of which death moves the hand 36 steps sooner.
+
+PICKS: 85 PICK lines in src/sim/enemies/elites, as at ELITES 49 (none new).
+
+## ELITES 49, for the round after T54: every summon card's child is born of the health class its Strike line names (Dec 6, 2026, 6:43 PM MT, clock read)
+
+THE CODE SHA 9e976ead2d4b2d0fed15532632f522e1454fff9d on agent/elites, over ELITES 48 (68cb2d8b, taken for
+T54; no main merged into it since). Red first: d258fe1828979b19e4e86453e32bbbfb60f51cdd. This block is a
+report-only commit over the code sha. src/data/MANIFEST.json not moved.
+
+THE RULING (lead, 5:20 PM): game-plan/ENEMIES-elites.md l.21 (summoned adds called by an elite follow the
+Raise rules: Fodder, Walk, 0.60 s ChildGrace; the Houndmaster's Kennel Call the sole exception) and l.77
+(Kennel Call raises Fodder Gargoyle Hounds at Run speed): every summon card, the word read from its Strike
+line in the data.
+
+WHAT IT HOLDS
+- src/sim/enemies/elites/words.ts, NEW: eliteChildClass(heading). The one read of the folder by a card's
+  words (reads.ts reads no card's words, as tests/sim/enemies/elites/reads.test.ts holds; my first try put
+  the reader there and that guard refused it: 1 failed, 2,731 passed; taken back before any commit).
+  PICK: no view of the data names the word, so the reader takes the line's capitalised words for which
+  hp_<word> is a setting; exactly one is the class, none is null, more than one throws. Plan lines l.21, l.77.
+- cards.ts: Summon.childClass on each of the six summoning cards (the Countess's too); CHILD_WAITS now
+  names the gait alone.
+- play.ts, the births: the word handed to Host.spawnChild as hpClass (D's seam, frame.ts; no cast).
+- reads.ts: header words only. tests: children-class.test.ts (8 cases), children-loop.test.ts header words.
+- THE CHANGE IN PLAY: of the six children five are Fodder in the roster already (Briar Thrall, Bog Drowned,
+  Frost Draugr, Ash Thrall, Redcap Cutthroat). The Houndmaster's Gargoyle Hound is Light in the roster and
+  Fodder on the card: its summoned hounds are now born with the Fodder health by the caster's share.
+  Size, gait and touch stay the roster's (the host's rule).
+
+THE BITE, MEASURED: on d258fe18 tests/sim/enemies/elites/children-class.test.ts: 2 failed, 6 passed
+("Kennel Call, Houndmaster: expected undefined to be 'Fodder'"; "the class word: expected 'Light' to be
+'Fodder'"); on 9e976ead: 8 passed.
+
+MEASURED on 9e976ead, each run alone, niced, one at a time (5:26:22-5:48:26 PM, then 6:02:58-6:18:20 PM and
+6:23:18-6:42:08 PM; between them the lead's order on the head of T54, below):
+- tsc --noEmit: exit 0.
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock)
+  at 0.75: 261 files, 6,127 passed, 0 failed, 1 skipped; 236 s.
+- tests/sim/enemies/elites at 1.00 (overlay of the setting, put back, committed nowhere): 55 files,
+  2,730 passed, 0 failed, 1 skipped. At 0.75 the folder: 55 files, 2,732 passed, 1 skipped.
+- npm run build: exit 0.
+- tests/world/marks, sim/integration/stored-rides, sim/director/walls-ride, bots/replays: 73 files,
+  2,046 passed, 3 expected fail, 0 failed.
+- tests/sim/integration, tests/sim/loop, tests/sim/boss: 318 files passed, 3 skipped; 5,041 passed,
+  0 failed, 68 skipped, 15 todo; 813 s. No hash of these turned.
+- tests/bots, tests/app: 124 files, 2,004 passed, 0 failed, 1 todo; 368 s.
+- tests/capture: 25 files, 24 passed, 1 FAILED; 472 passed, 1 failed; 548 s. The one red is the turned ride.
+
+THE STORED RIDE IT TURNS: ONE, replays/la1-5-all-seed-0.json.
+- tests/capture/players-ride.test.ts > "replays/la1-5-all-seed-0.json passes the guard, played whole".
+  Shown both ways, the file alone: on d258fe18 (the code of ELITES 48) 27 passed, 0 failed; on 9e976ead
+  1 failed, 26 passed, the same words as in the folder run.
+- Its words: 85 of 140 checkpoints equal; checkpoint 86 of 140: recorded beforeHand at step 25903 (world
+  tick 25256) hash f827dbf6edc55f79, played beforeHand at step 25867 (world tick 25220) hash
+  4be439f03f952ace; the end differs. (And, as a consequence, step 29857: the file holds 1 view input and
+  the bar's rule gives none on this step.) READ, not measured: the hand comes 36 steps sooner, as hounds
+  of less health would make it; I did not trace which body's death moved it. UNKNOWN.
+- NOT turned, MEASURED in the same file: replays/la1-1-all-seed-0, la1-1-death-revive, la1-1-death,
+  la1-1-none-seed-0, and all ten judged rides (six of la1-1, four of la1-5-none).
+- By the lead's rule the ride is stored anew by the capture builder on the joined head of that round; I
+  changed no stored file and kept no value out of a hash.
+
+THE HEAD OF T54, by the lead's order of 5:49 PM: trial/t54 e962ba75c77e4f9792a787d091bdc48c9725fc5b,
+MEASURED alone, niced, 5:57:47-6:02:16 PM: tsc 0; my list 269 files, 6,190 passed, 1 failed, 1 skipped.
+The red: tests/sim/contract/world-bolt-path.test.ts ("no painter or scene reads the bolt's word off the
+type": received ['src/world/effects/shots.ts'], its l.89 the cast the test forbids); again alone the same.
+Mailed 6:03 PM; ruled 6:04 PM: the test stands, the line turns, the effects painter's.
+
+THROWN AWAY: a run of tests/capture begun 5:48:26 PM, stopped by me at 5:57 PM for the lead's order (no
+figure of it used). A run of players-ride with a 280 s limit of my shell, 6:18:29-6:23:09 PM, ended by
+the limit with nothing read; run again with 900 s (the figures above).
+
+NOT RUN on 9e976ead: the whole npm test (by the lead's rule); tests/sim/director whole and tests/sim/enemies
+whole at 1.00 (the folder alone at 1.00); the tools' tests; the pictures. Free disk 4.2 GB.
+
+NOT HELD / WAITS: the child's gait (Walk by l.21, Run for the hounds by l.77) and the hounds' Pack Flanker
+pursuit with Cut-in: births take the roster's gait (CHILD_WAITS, CONTRACT 3). The real loop does not hold
+the class in a test of its own (children-class rides the bed); the turned ride is the loop's only witness.
+
+PICKS: 85 PICK lines in src/sim/enemies/elites (+1: words.ts eliteChildClass).
+
+## ELITES 48 for T54: ONE sha, ELITES 47 and BRIAR 1 with main d76bc4f5 (T53 as landed) merged in, measured again (Dec 6, 2026, 5:19 PM MT, clock read)
+
+THE CODE SHA 45c48b942c11eefb6794393768da8754a4b3b8f4 on agent/elites = the head 0609c961 (ELITES 47
+1ca741a0 + reports) + a merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1 (ba4fdbf8, clean) + a merge
+of agent/elites-briar 8520c454 (BRIAR 1; one conflict, this report's top, joined by the blocks' times, no
+line of either lost). Merges, no rebase, no force; each merge commit ends with the trailer. This block is
+a report-only commit over it. src/data/MANIFEST.json not moved.
+Against main the sha moves 8 paths: src/sim/enemies/landrule.ts (BRIAR 1, D's folder, by the lead's order
+of 1:47 PM), tests/sim/enemies/briar-snags.test.ts, tests/sim/enemies/snag-walls.test.ts (new),
+tests/sim/enemies/elites/children-loop.test.ts, real-loop-rider.test.ts (new), real-loop.ts, and the two
+reports. No file of src/sim/enemies/elites moves (ELITES 46's cure is in main).
+
+MEASURED on 45c48b94, alone on this machine, niced, one after another, 4:48:15 to 5:14:56 PM:
+- npx tsc --noEmit: exit 0.
+- tests/sim/enemies + tests/sim/director at field_zoom_start 0.75: 214 files passed, 6,025 passed, 0
+  failed, 1 skipped (631.72 s).
+- the same at 1.00 (the overlay on src/data/settings.json, committed nowhere, put back, tree clean after):
+  1 file failed, 213 passed; 1 failed, 6,022 passed, 1 skipped (674.94 s). THE ONE RED:
+  tests/sim/director/walls-ride.test.ts > "WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays
+  equal at every checkpoint and at its end": at index 0 (rideStart, tick 0) played 3eeabd2982b4b4f5,
+  recorded 76385dd0dce02aa6.
+  IT IS MAIN'S OWN UNDER THE OVERLAY, MEASURED: on main d76bc4f5 itself (detached, nothing of mine in it),
+  the same overlay, that one file alone, 5:15:18 to 5:19:09 PM: 1 failed, 4 passed, the same test, the
+  same two hashes. (The ride was recorded anew for the second head of T53 at the start value 0.75; on the
+  first head 1d699623 the file was green at 1.00, and I did not run the director at 1.00 on bb603347.)
+- the list (tests/sim/enemies tests/sim/contract tests/sim/rider/walls-clip.test.ts
+  tests/sim/boss/elites-t0.test.ts tests/engine-math.test.ts tests/no-clock.test.ts) at 0.75: 260 files
+  passed, 6,119 passed, 0 failed, 1 skipped (243.66 s).
+- npm run build: exit 0.
+- Disk 4.7 GB free before the fetch of main, 4.4 GB at the run's start, 4.4G now.
+NOT RUN on 45c48b94: the whole npm test; tests/sim/integration, tests/sim/loop, tests/sim/boss beyond
+elites-t0 (on BRIAR 1's own sha b8b07608 over 94feaed4 none of them turned: 313 files, 4,974 passed; that
+figure is of that sha, not of this one); tests/world; tests/scene; tests/ui; the rider's folder beyond
+walls-clip.
+
+PICKS on this sha beyond main's: 1 new, src/sim/enemies/landrule.ts at leaveSnag (the anchor in a wall or a
+gate locks at the carrier's last clear place; ENEMIES-behaviours.md l.539, l.266, l.519), a NAMED PICK
+until a ride of the real loop on a walled level of Land 2 holds it (the lead, 2:41 and 3:09 PM). The
+test's rider with its way round (tests/sim/enemies/elites/real-loop.ts) is a test's, as listed with
+ELITES 47.
+
+NEXT, red first over this sha, for the round after T54: THE CHILDREN'S CLASS WORD (the lead's listed
+difference: the hounds are born Light where ENEMIES-elites.md l.77 says Fodder), now that
+Host.spawnChild(body, pos, parent, small?, hpClass?) is on main. READ, not built: every summon card's
+Strike line names the class of its child ("Kennel Call raises Fodder Gargoyle Hounds", l.77; "(Fodder,
+Walk, 0.60 s `ChildGrace`, zero drops)" on Briar Ring Call, Drift Summon, Cinder Muster, Fairy Ring Snare
+and Drowned Toll; l.21 says it of all). My pick: the hand reads the health-class word of each summon
+card's Strike line from the data (src/data, enemyCards) and hands it to spawnChild for every summoner, not
+the hounds alone; a line that names two different class words is a fault at the cards' making.
+
+## T53, THE SECOND HEAD trial/t53 bb603347: my list; and the two snags, a KNOWN DIFFERENCE as ruled (Dec 6, 2026, 3:40 PM MT, clock read)
+
+The lead's order of 3:35 PM. The head: bb6033471442e706363891b0ad43d649b8ea8364, fetched by its full sha,
+checked out detached, nothing written on it, tree clean before and after, my branch checked out again.
+MEASURED, alone on this machine, niced, one after the other, 3:35:40 to 3:39:52 PM:
+- npx tsc --noEmit: exit 0.
+- MY LIST (tests/sim/enemies tests/sim/contract tests/sim/rider/walls-clip.test.ts
+  tests/sim/boss/elites-t0.test.ts tests/engine-math.test.ts tests/no-clock.test.ts): 258 files passed,
+  6,059 passed, 0 failed, 1 skipped (234.30 s). The same counts as on the first head 1d699623.
+NOT RUN on this head by me: everything else (the director's folder, the start value 1.00, the build, the
+whole npm test, the stored and judged rides' own tests outside my list). Disk 4.7 GB free before the
+fetch, 4.4 GB after the fetch and the checkout, 4.7G after the run with my branch checked out again.
+
+KNOWN DIFFERENCE, RULED by the lead at 3:09 PM ("the plan rules where it speaks"; no code moves):
+- the ELITE's snag stays as game-plan/ENEMIES-elites.md l.111 says: "no overlap with walls or other snags
+  ... if unavailable, the lunge brakes cleanly with no snag" (src/sim/enemies/elites/play.ts, seedPatch):
+  LEFT OUT at a wall;
+- the REGULAR's snag is LAID AND CLIPPED (the lead's ruling of 12:05 PM, where the plan is silent:
+  game-plan/ENEMIES-behaviours.md l.539 and l.540; BRIAR 1 8520c454 on agent/elites-briar, for the round
+  after T53). Its anchor in a wall is moved before the lock and never a locked mark (l.519): yes, as read;
+  a NAMED PICK until a ride of the real loop on a walled level of Land 2 holds it.
+
+## T53, THE FIRST HEAD trial/t53 1d699623: my list and, in D's place, the enemies and the director at both start values (Dec 6, 2026, 3:08 PM MT, clock read)
+
+The lead's order of 2:41 PM. The head: 1d69962390fcda9e4e4d4a4ccc46800800ee3726, fetched by its full sha,
+its tree read back as 6a9e82bf1178665a216b400b76bf7c0f443b0833 (the lead's), checked out detached in my
+clone, nothing written on it, my branch checked out again after. Disk 5.0 GB free before the fetch, 4.5 GB
+after the fetch and the checkout, 4.7 GB after the run with my branch checked out again (three reads).
+
+MEASURED, alone on this machine, niced (nice -n 15), one after another, 2:41:44 PM to 3:07:52 PM by the
+machine's clock (26 minutes 8 seconds in all):
+- npx tsc --noEmit: exit 0 (2:41:44 to 2:42:09 PM).
+- MY LIST (tests/sim/enemies tests/sim/contract tests/sim/rider/walls-clip.test.ts
+  tests/sim/boss/elites-t0.test.ts tests/engine-math.test.ts tests/no-clock.test.ts): 258 files passed,
+  6,059 passed, 0 failed, 1 skipped (240.63 s; 2:42:09 to 2:46:14 PM).
+- IN D'S PLACE, tests/sim/enemies + tests/sim/director at field_zoom_start 0.75: 212 files passed, 5,965
+  passed, 0 failed, 1 skipped (612.80 s; 2:46:14 to 2:56:30 PM).
+- the same at 1.00 (the overlay on src/data/settings.json, the "field_zoom_start" block's raw and value,
+  laid by my run's script, committed nowhere, put back, tree clean after): 212 files passed, 5,963 passed,
+  0 failed, 1 skipped (677.65 s; 2:56:30 to 3:07:51 PM).
+NO RED at either value. The red I named on 94feaed4 and on b8b07608 at 1.00 (tests/sim/director/
+walls-ride.test.ts, replays/la1-1-death.json) is GREEN on this head at 1.00.
+NOT RUN on this head by me: npm run build, the whole npm test, tests/sim/integration, tests/sim/loop,
+tests/sim/boss beyond elites-t0, tests/world, tests/scene, tests/ui (the trial's).
+
+BRIAR 1 8520c454 is TAKEN for the round after T53 (the lead, 2:41 PM); its block is on agent/elites-briar.
+The anchor in a wall drawn back to the carrier's last clear place: YES as a working pick, a NAMED PICK
+until a ride of the real loop on a walled level of Land 2 holds it.
+
+WHAT THE PLAN SAYS OF A SNAG AT A WALL (read on this head, each line by its number):
+- game-plan/ENEMIES-behaviours.md l.540 (the regular's snag, Tell): "0.60 s broken amber root circle, 0.90 L
+  diameter, clipped to dry playable floor at lock". The one line that names the clip.
+- game-plan/ENEMIES-behaviours.md l.539 (When): "Anchor at Hook fan tip, bolt terminal ground point or Clamp
+  box far-face midpoint". NOTHING of an anchor that falls inside a wall.
+- game-plan/ENEMIES-behaviours.md l.519 (Shared placement): "Post-strike effects read the legal endpoint at
+  the end of the parent move, using actual clipped travel, not the nearest rider. For a stationary front
+  hit this is the centre of the far face or cone tip; for a disk it is the centre. Never slide a locked
+  mark. ... If a follow-up cannot meet the tests, use the plain parent result; never queue a stale
+  endpoint." "Legal endpoint" and "actual clipped travel" lean toward a legal place (my pick); "Never slide
+  a locked mark" could be read against it (my pick moves the anchor before the lock, never a locked mark);
+  "use the plain parent result" is the other reading (left out). No line settles an anchor in a wall.
+- game-plan/ENEMIES-elites.md l.111 (the ELITE's snag, the linked rush's last stop): "no overlap with walls
+  or other snags ... if unavailable, the lunge brakes cleanly with no snag". The elite's card says LEFT
+  OUT at a wall, where the lead's ruling of 12:05 PM lays the regular's and clips it; l.26 of the same file
+  says an elite uses the land's rule "with the exact mark, sizes, times, placement offsets". My hand
+  (src/sim/enemies/elites/play.ts, seedPatch) does as l.111 says and is untouched by BRIAR 1 (it does not
+  call leaveSnag). A DIFFERENCE BETWEEN THE TWO SNAGS stands in the plan's own lines; my pick: the elite's
+  stays as l.111 until the lead rules.
+
+## BRIAR 1: the Briar Snag at a solid is laid and clipped, on agent/elites-briar over D's 94feaed4 (Dec 6, 2026, 2:37 PM MT, clock read)
+
+THE ROW is the enemies builder's (D), taken by the lead's orders of 1:29 and 1:47 PM while D's machine was
+away; for T54 (the lead, 2:11 PM). This branch is NOT agent/elites: it stands over agent/enemies-t54
+94feaed4b30308eae21a96834d7a2389113e72db and holds main's copy of this report, not the blocks of ELITES 44
+to 47 (they are on agent/elites, head 48dfc313).
+
+THE RULING (the lead, 12:05 PM and 1:47 PM): "a snag that meets a solid is LAID AND CLIPPED, not left out
+(ENEMIES-behaviours.md l.540: 0.60 s broken amber root circle, 0.90 L diameter, clipped to dry playable
+floor at lock)". Before: leaveSnag asked onFloor (the field's free place of the disk) and laid nothing when
+the disk met ANY solid of the field.
+
+RED FIRST 98efdf4c2d1b35bc29d45076ca0ed4bc85fb3135 (MEASURED, the two files alone: 5 failed, 21 passed):
+- tests/sim/enemies/snag-walls.test.ts, new, 4 cases, 4 red: (1) a snag whose disk meets a map's wall is
+  laid whole at its anchor with the key 'walls', clipStrays false, mark.shape the whole disk, cut past the
+  wall and not before it nor beside its middle; (2) a snag whose disk meets a prop (class 'medium') is laid
+  whole and cut nowhere; (3) a snag whose anchor stands inside a wall is laid the carrier's own radius
+  before the wall's face on the way from its feet, its middle clear, the floor before the wall not cut;
+  (4) no solid near: the snag as before, the key beside it. Beds at the view of 1 by name; the limit is
+  RIDE_LIMIT_MS (240,000) by name; the bed's freePlace is doubled by the contract's own words of it.
+- tests/sim/enemies/briar-snags.test.ts: the one case that held the refusal ("nor where the field gives no
+  free floor") now asks for the snag at its anchor with the key: red.
+THE MEND b8b076083be4f1107b8e7d91c88c796248ecd204, src/sim/enemies/landrule.ts:
+- leaveSnag: the onFloor test is gone; the hazard carries `clip: 'walls'`; shape and mark.shape are the
+  whole disk at the lock (as cinderFall and leaveBile of the same file). Imports clipWalls, firstHit,
+  solidGap of the contract's index. No other function of the file is changed in code.
+- onFloor: ONE LINE OF WORDS added to its comment ("The Briar Snag reads this no more"); glamour.ts and
+  ridges.ts read it as before. This is outside "leaveSnag alone" by one comment line: said here.
+- briar-snags.test.ts, in the mend's commit: the last line of the turned case (`expect(lay(bed, e))
+  .not.toBeNull()`, the old control that the bed lays a snag where the floor is free) is gone. It went red
+  with the mend because the first snag now stands and the second is refused by the cap, not by the floor;
+  the laid snag is the control now. Not a looser expect of the rule: the cap's own cases hold the cap.
+
+PICK, new, 1 (src/sim/enemies/landrule.ts, at leaveSnag; ENEMIES-behaviours.md l.539, l.266, l.519): an
+anchor that stands in or on a wall or a gate (l.539 names "Hook fan tip, bolt terminal ground point or
+Clamp box far-face midpoint", none kept out of a wall; the contract's key cuts a shape whose centre stands
+inside a wall from EVERY place, so a snag laid there would be laid and cut whole) is locked at the last
+place on the straight way from its carrier's feet to it where the carrier's own body stands clear of every
+wall (firstHit with the carrier's radius; the Toad's pool, l.266, "at its last legal ground point"); if
+that place stands in a wall too, no snag (l.519). To undo: leave such a snag out, or lay it at the anchor.
+No number is typed: the clearance is the carrier's own radius.
+
+MEASURED on b8b07608, alone on this machine, niced, one after another, 1:55 to 2:36 PM:
+- npx tsc --noEmit: exit 0.
+- tests/sim/enemies + tests/sim/director at field_zoom_start 0.75: 210 files passed, 5,851 passed, 0
+  failed, 1 skipped (611.50 s). (94feaed4: 209 files, 5,847; +1 file, +4 cases.)
+- the same at 1.00 (the overlay on src/data/settings.json, committed nowhere, put back, tree clean after):
+  1 file failed, 209 passed; 1 failed, 5,848 passed, 1 skipped (655.10 s). The one red is main's own under
+  the overlay, as on 94feaed4: tests/sim/director/walls-ride.test.ts, replays/la1-1-death.json, played
+  4c0af57e54375877, recorded b719109c14486b50 (the same two hashes as on 94feaed4).
+- the list (tests/sim/enemies tests/sim/contract tests/sim/rider/walls-clip.test.ts
+  tests/sim/boss/elites-t0.test.ts tests/engine-math.test.ts tests/no-clock.test.ts): 252 files passed,
+  5,910 passed, 0 failed, 1 skipped (221.37 s).
+- npm run build: exit 0 (dist/ 3,785 files).
+- tests/world/marks + tests/sim/integration/stored-rides.test.ts: 65 files, 1,799 passed, 0 failed.
+- tests/sim/integration + tests/sim/loop + tests/sim/boss: 313 files passed, 1 skipped; 4,974 passed, 0
+  failed, 59 skipped, 15 todo (802.26 s). NO STORED RIDE AND NO HASH OF THESE FOLDERS TURNED.
+- THE BITE: the red commit itself (98efdf4c: 5 failed of 26 in the two files; b8b07608: 0 failed).
+- Disk 5.0 GB free before and after. src/data/MANIFEST.json not moved.
+NOT RUN: the whole npm test (the lead's rule of Dec 6); tests/scene, tests/world beyond marks, tests/ui,
+the rider's own folder beyond walls-clip.test.ts. Nothing at a third view.
+
+NOT HELD / NOT BUILT, said plainly:
+- No ride of a walled level of LA2 on the real loop holds a carrier's own anchor at a wall (the Hook's fan
+  tip, the Clamp's far face, a bolt's end): the cases lay snags by hand on the module's bed. The callers
+  (index.ts snagAtTip, splitter.ts, snagsWhereShotsEnd) are untouched and unread by a test of this row.
+- THE RIDER'S SLOW DOES NOT READ THE KEY: src/sim/rider/words.ts, slowShare, takes the whole disk
+  (shapeTouchesRider) and no clippedAt. A rider cannot stand in a map's wall, so at a bound it costs
+  nothing; behind a GATE (the key cuts at gates too) he would be slowed by a snag the picture cuts there.
+  The rider builder's row; my pick: slowShare skips a hazard that clippedAt says is cut at his pivot.
+- The scene's cut of the snag's picture: not looked at (the scene's).
+- "dry": the field holds no water (as before).
+- A snag whose disk leaves the field's BOUNDS where no wall solid stands (an open field): laid whole and
+  uncut, since the key cuts at walls and gates alone. STATED by the code read, not held by a case.
+## After the measure for D, Dec 6, 2026, 1:30 PM MT: what "the overlay" is; his sha and mine merged in scratch
+
+THE OVERLAY (the lead's word of 1:29 PM, so that no reader takes it for a red of the tree): it is an edit of
+src/data/settings.json in the WORKING TREE only, the block "field_zoom_start": "raw": "0.75" turned to "1.00" and
+"value": 0.75 turned to 1. It is laid by whoever runs the measure (here by me, by a small python edit, for the lead's
+closer-view rule that every test holds at 0.75 and at 1.00), it is committed nowhere, and it is put back after the run
+by `git checkout -- src/data/settings.json`. No commit of any branch holds a view of 1.00. So a red "at 1.00" is a red
+under that edit and not of the tree as committed. KNOWN DIFFERENCE, ruled by the lead at 1:29 PM: under it
+tests/sim/director/walls-ride.test.ts is red on main 7e5612b0 (the stored ride replays/la1-1-death.json, recorded at
+0.75, differs from its first checkpoint: played 4c0af57e54375877, recorded b719109c14486b50); no cure in T53.
+The lead's ruling: 94feaed4 rides T53 in place of c4c42624.
+
+HIS SHA AND MINE TOGETHER, in scratch (git merge --no-commit of 94feaed4 into my head 6d0d332b, code 1ae26082, which
+holds 0a0ed6c9; aborted after, committed nowhere): the merge is clean (no conflict). MEASURED on that tree: npx tsc
+--noEmit 0; tests/sim/enemies/elites + tests/sim/enemies/host-child-class.test.ts at 0.75: 55 files, 2,732 passed,
+0 failed, 1 skipped (44 s). NOT RUN on it: anything else. It is 0a0ed6c9 plus ELITES 47's tests, not 0a0ed6c9 alone.
+
+
+## A measure for the enemies builder, Dec 6, 2026, 1:28 PM MT: his agent/enemies-t54 at 94feaed4, as it stands (the lead's order of 12:50 PM; mailed 1:28 PM)
+
+His machine was paused; I changed nothing and committed nothing on his branch. Fetched by its full sha with the
+filter (free disk 5.0 GB before and after), checked out detached in my own clone, my branch put back after.
+ANCESTRY (git merge-base --is-ancestor): main 7e5612b0 under it, yes; his c4c42624 under it, yes. Over c4c42624: two
+commits (7386a2a0 red, 94feaed4), three files: src/sim/enemies/frame.ts, src/sim/enemies/index.ts,
+tests/sim/enemies/host-child-class.test.ts.
+
+MEASURED on 94feaed4, every run alone:
+- npx tsc --noEmit: exit 0.
+- tests/sim/enemies + tests/sim/director at the view's start 0.75: exit 0; 209 files passed; 5,847 passed, 0 failed,
+  1 skipped (620 s). host-child-class.test.ts 8 of 8; veteran-word.test.ts 9 of 9.
+- the same at 1.00 (overlay on src/data/settings.json, put back, committed nowhere): exit 1; 208 files passed, 1 failed;
+  5,844 passed, 1 failed, 1 skipped (673 s).
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock) at 0.75:
+  exit 0; 251 files, 5,906 passed, 0 failed, 1 skipped (231 s).
+- npm run build: exit 0.
+
+THE ONE RED, at 1.00 only: tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-death.json of
+LA1.1 plays equal at every checkpoint and at its end": the first checkpoint differs (index 0, rideStart, tick 0):
+played 4c0af57e54375877, recorded b719109c14486b50. Not a time limit.
+MEASURED beside it, the file alone: on 94feaed4 at 1.00 again: 1 failed, 4 passed, the same hashes (228 s); on main
+7e5612b0 at 1.00: 1 failed, 4 passed, the same two hashes (226 s); on main at 0.75: 5 of 5 (139 s). So the red is
+main's under the overlay (a ride stored at the data's 0.75 does not play equal at 1.00 from its first tick), not of
+his two commits.
+NOT RUN: the whole npm test, stored rides outside those folders, bots, app, scenes, page check; his sha merged with
+my 0a0ed6c9 (not measured together).
+QUESTION to the lead, with my pick: walls-ride at 1.00 on main listed as known, no cure in T53.
+
+
+## ELITES 47, Dec 6, 2026, 12:40 PM MT: the real loop's rider goes round a log; the caster's death in a further call held on every ride (code 1ae26082, tests only, for the round after T53)
+
+The lead's yes of 12:29 PM ("Your next for the round after T53, tests only: YES. 0a0ed6c9 stands for T53"). No file of src/.
+
+WHAT THE SHA HOLDS OVER 0a0ed6c9 (ELITES 46, taken for T53)
+- 17f49e0e (red first): tests/sim/enemies/elites/children-loop.test.ts, a third case per summoner, trim and seed (24 cases):
+  killed a tick after his card told a FURTHER call with children of an earlier one alive: no child born for
+  tell + strike + a second, the risen stay unless the knight killed them. Red: 1 failed, 73 passed
+  (Coven Mire-Witch, LA3.2, seed 20261203: "he is on the field until he calls again (tick 3378)").
+- 1ae26082 (green): tests/sim/enemies/elites/real-loop.ts, `round`: where one tick of the rider's steering at his mount's
+  speed would end his body (rider_body_radius_L, by name) inside a solid of the level, he steers along that solid's
+  side, the way that goes with his circle; Ride.mid (the circle's middle) for the new test.
+  tests/sim/enemies/elites/real-loop-rider.test.ts, new, 32 cases: on every ride of the sixteen, plain, both seeds, the
+  knight comes once round his circle within the slot's own time.
+
+MEASURED, alone, on 1ae26082 (nothing beside any run; free disk 5.0 GB):
+- npx tsc --noEmit: 0.
+- the folder at the view's start 0.75: 54 files, 2,724 passed, 0 failed, 1 skipped (44 s).
+- the same at 1.00 (overlay on src/data/settings.json, put back, committed nowhere): 54 files, 2,722 passed, 0 failed, 1 skipped (43 s).
+- the list (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0, engine-math, no-clock): 249 files,
+  5,984 passed, 0 failed, 1 skipped (244 s). npm run build: 0.
+- THE BITE, the way round taken out of real-loop.ts in the working tree (put back, committed nowhere): real-loop-rider +
+  children-loop: 2 failed, 104 passed: the joined death above, and "the knight came once round the middle of his
+  circle in 5400 ticks (the slot's time: 5400 ticks): expected 3.19 to be at least 6.28" on the same ride.
+  So the probe's figure of ELITES 46 (he stands from about tick 300) is now held by a test: MEASURED.
+- With the way round: sixteen-loop 65 of 65, children-loop 74 of 74, real-loop-rider 32 of 32.
+NOT RUN: the whole npm test; stored rides (no file of src/ moved since 3dc0187a, on which sim/integration, sim/loop,
+sim/boss, world/marks were measured); bots, app, scenes, page check.
+
+SAID PLAINLY: the rider is the test's (my PICK). Every ride of sixteen-loop and children-loop is ridden by him, so each
+of those rides may have moved by the way round; all are green as they were written, no expect of them was touched.
+The veteran's rides are not in real-loop-rider.test.ts (the two other files ride them).
+PICKS: none new in src/. The test's rider (tests/sim/enemies/elites/real-loop.ts) gains the way round, under the same PICK.
+MANIFEST not moved. For T54 this goes in as one sha with main merged after the T53 landing, measured again there.
+
+
+## After ELITES 46, Dec 6, 2026, 12:21 PM MT: the rides of sim/integration, sim/loop and sim/boss do not turn by the cure
+
+MEASURED alone, niced, on 0a0ed6c9 (code 3dc0187a; the lead's yes of 12:09 PM, "one line only if a ride turns"):
+tests/sim/integration + tests/sim/loop + tests/sim/boss: 314 files, 313 passed, 0 failed, 1 skipped; 5,048 tests,
+4,974 passed, 0 failed, 59 skipped, 15 todo (835 s). No ride of the three folders turned, so no mail was sent.
+NOT RUN, still: the whole npm test, tests/bots, tests/app, tests/scenes, the page check, the film.
+
+
 ## ELITES 46, Dec 6, 2026, 12:06 PM MT: an elite's children keep their card's grace and pay nothing (code 3dc0187a, over the T53 hand-in e192410b)
 
 THE FAULT (found by my own probe on e192410b's code, mailed to the lead 11:48 AM; the lead's YES 11:54 AM; D's yes for his key 11:49 AM).

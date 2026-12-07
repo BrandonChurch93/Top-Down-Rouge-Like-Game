@@ -30,6 +30,7 @@ import { runnerGates } from '../../../src/sim/boss/runner';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { RING_GATE, RING_WALL } from '../../../src/world/floors/look';
 import { RING_WALL_KIND, paintRingWall, registerRingWall, unregisterRingWall } from '../../../src/world/floors/ring-wall';
+import { SOLIDS } from '../../../src/world/floors/solids';
 import { WALLS_PART } from '../../../src/world/floors/walls';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { READ_MS, SUMS_MS } from './limits';
@@ -439,7 +440,7 @@ describe('the wall of a boss\'s ring, land 1: the rise and the break', () => {
 
 describe('the wall of a boss\'s ring, land 1: who paints it', () => {
   it('is named for the wall\'s own kind, locked, fighting or dead, and taken back whole', { timeout: SUMS_MS }, () => {
-    const kind = RING_WALL_KIND as WorldKind;
+    const kind: WorldKind = RING_WALL_KIND;
     expect(lookFor(kind, '', 'fight')).toBeNull();
     registerRingWall();
     try {
@@ -448,5 +449,157 @@ describe('the wall of a boss\'s ring, land 1: who paints it', () => {
       expect(lookFor('arena', '', 'fight')).not.toBe(paintRingWall);
     } finally { unregisterRingWall(); }
     expect(lookFor(kind, '', 'fight')).toBeNull();
+  });
+});
+
+// ROW (c) OF THE BAND'S RULE (the lead's ruling of Dec 6, 2026, 12:49 AM MT, on the floors' forty-seventh sheet,
+// where the stakes of a ring ran through things of the map): "nothing of the map stands in the band of the wall
+// while a ring stands ... (c) a solid that cannot break (a pillar, a stone, a wall of the map) keeps its place,
+// and there, alone, the pieces of the ring are not laid over its foot: that last is yours, by the list of the
+// scene". The band's own word is the field's (src/sim/field/index.ts, THE BAND OF A RING IS CLEAR: "the band
+// lies from ring.r to ring.r and boss_arena_band_L from the ring's centre"; a thing is in it "where any part of
+// its circle lies between the two reaches").
+// THE WORD IS THE CONTRACT'S (src/contracts/world.ts, WorldItem.solids on the kind arenaWall; the lead's loan of
+// Dec 6, 2026, 4:16 PM MT): each a solid's own item's five numbers (its middle `x`, `y`, its radius `size`, its
+// half spine `x2`, `y2`; 0, 0: round). The scene fills it after the landing; the item here is the test's own,
+// typed by the contract with no cast.
+// No size of the game is typed here: the feet are the painted solids' own bodies (solids.json).
+describe('the wall of a boss\'s ring, land 1: it keeps off the foot of a solid of the map that stands in the band (row (c))', () => {
+  type Stood = NonNullable<WorldItem['solids']>[number];
+  const CX = 3, CY = -2, TURN = Math.PI * 2;
+  const ROUND = SOLIDS.find((s) => s.class === 'small')!.bodyL / 2;
+  const LONG = SOLIDS.find((s) => s.class === 'long')!.bodyL / 2;
+  const withSolids = (r: number, form: string, t: number, solids: readonly Stood[], gates?: readonly { dir: number; open: boolean }[]): WorldItem =>
+    Object.freeze<WorldItem>({ ...wallItem(r, form, t, true, gates, CX, CY), solids });
+  /** A round solid whose middle stands mid band at the place `a` of the ring. */
+  const roundAt = (r: number, a: number, off = BAND / 2): Stood => ({ x: CX + Math.cos(a) * (r + off), y: CY + Math.sin(a) * (r + off), size: ROUND, x2: 0, y2: 0 });
+  /** A wall of the map across the band at the place `a`: its spine along the ring's own spoke. */
+  const wallAt = (r: number, a: number): Stood => ({ ...roundAt(r, a), size: ROUND / 2, x2: Math.cos(a) * LONG, y2: Math.sin(a) * LONG });
+  /** How near a box comes to a solid's spine, by many places along the spine (the test's own way, not the painter's). */
+  const toSpine = (b: readonly [number, number, number, number], s: Stood): number => {
+    let best = Infinity;
+    for (let i = 0; i <= 400; i++) {
+      const u = i / 200 - 1, px = s.x + s.x2 * u, py = s.y + s.y2 * u;
+      best = Math.min(best, Math.hypot(Math.max(b[0] - px, 0, px - b[2]), Math.max(b[1] - py, 0, py - b[3])));
+    }
+    return best;
+  };
+  const meets = (l: Laid, s: Stood): boolean => toSpine(boxOf(l), s) < s.size;
+  const isGate = (l: Laid): boolean => l.kind === 'picture' && [F.barred, F.openLeft, F.openRight].some((g) => l.what === name(g));
+  const same = (p: Laid, q: Laid): boolean => JSON.stringify(p) === JSON.stringify(q);
+  /** The things of `whole` that `fewer` leaves out; throws where `fewer` is not `whole` with things left out, in its order. */
+  const leftOut = (whole: Laid[], fewer: Laid[]): Laid[] => {
+    const out: Laid[] = [];
+    let j = 0;
+    for (const l of whole) { if (j < fewer.length && same(l, fewer[j]!)) j++; else out.push(l); }
+    expect(j, 'what is laid about a solid is the wall without it, less what is left out').toBe(fewer.length);
+    return out;
+  };
+  const PLACES = [-TURN / 4, -TURN / 8, 0, TURN / 6, TURN / 4, TURN * 3 / 8, TURN / 2];
+
+  it('standing: no stake, no shade and no banner lies over the foot; there alone: the rest of the wall is laid as without the solid', { timeout: SUMS_MS }, () => {
+    for (const r of [R_BOSS, R_RUNNER]) {
+      const whole = laidFor(wallItem(r, 'fight', 1, true, undefined, CX, CY));
+      let stakesOut = 0;
+      for (const a of PLACES) {
+        for (const solid of [roundAt(r, a), wallAt(r, a)]) {
+          const laid = laidFor(withSolids(r, 'fight', 1, [solid]));
+          for (const l of laid) expect(meets(l, solid), `${l.what} at ${a}`).toBe(false);
+          const out = leftOut(whole, laid);
+          const stakes = out.filter((l) => l.kind === 'picture' && l.what.startsWith(name(F.stake)));
+          const shades = out.filter((l) => l.kind === 'shape');
+          // each stake goes with its own shade, and each was over the foot by its picture or by its shade
+          expect(shades.length, `${a}`).toBe(stakes.length);
+          for (const s of stakes) expect(meets(s, solid) || shades.some((d) => d.x === s.x && meets(d, solid)), `${s.what} at ${a}`).toBe(true);
+          for (const d of shades) expect(stakes.some((s) => s.x === d.x), `a shade at ${a}`).toBe(true);
+          for (const b of out.filter((l) => l.kind === 'picture' && l.what.startsWith(name(F.blue)))) expect(meets(b, solid), `${b.what} at ${a}`).toBe(true);
+          expect(out.every((l) => l.kind === 'shape' || l.what.startsWith(name(F.stake)) || l.what.startsWith(name(F.blue)))).toBe(true);
+          // a foot mid band always has stakes over it
+          expect(stakes.length, `${a}`).toBeGreaterThan(0);
+          stakesOut += stakes.length;
+        }
+      }
+      expect(stakesOut).toBeGreaterThan(PLACES.length * 2);
+    }
+  });
+
+  it('the same stakes are left out all through the rise, and none comes back in the break: no piece, whole, cut or broken, lies over the foot', { timeout: SUMS_MS }, () => {
+    for (const a of PLACES) {
+      const solid = roundAt(R_BOSS, a);
+      const outAt = (form: string, t: number): { laid: Laid[]; out: Laid[] } => {
+        const laid = laidFor(withSolids(R_BOSS, form, t, [solid]));
+        return { laid, out: leftOut(laidFor(wallItem(R_BOSS, form, t, true, undefined, CX, CY)), laid) };
+      };
+      const full = new Set(outAt('fight', 1).out.filter((l) => l.kind === 'picture' && l.what.startsWith(name(F.stake))).map((l) => l.x));
+      expect(full.size).toBeGreaterThan(0);
+      let seen = 0;
+      for (let k = 1; k <= 20; k++) {
+        const { laid, out } = outAt('fight', k / 20);
+        for (const l of laid) expect(meets(l, solid), `${l.what} at ${a}, the rise at ${k / 20}`).toBe(false);
+        for (const l of laid) if (l.kind === 'picture' && l.what.startsWith(name(F.stake))) expect(full.has(l.x), `${l.what} at ${a}, the rise at ${k / 20}`).toBe(false);
+        seen += out.length;
+      }
+      expect(seen).toBeGreaterThan(0);
+      let broken = 0;
+      for (let k = 0; k < 20; k++) {
+        const { laid, out } = outAt('dead', k / 20);
+        for (const l of laid) expect(meets(l, solid), `${l.what} at ${a}, the break at ${k / 20}`).toBe(false);
+        for (const l of laid) if (l.kind === 'picture' && (l.what.startsWith(name(F.stake)) || F.broken.some((b) => l.what === name(b)))) expect(full.has(l.x), `${l.what} at ${a}, the break at ${k / 20}`).toBe(false);
+        broken += out.filter((l) => l.kind === 'picture' && F.broken.some((b) => l.what === name(b))).length;
+      }
+      expect(broken, `${a}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('a solid whose foot lies clear of the band, inside the ring or past the band, changes nothing; nor does a list with none', { timeout: SUMS_MS }, () => {
+    for (const r of [R_BOSS, R_RUNNER]) {
+      const whole = laidFor(wallItem(r, 'fight', 1, true, undefined, CX, CY));
+      expect(laidFor(withSolids(r, 'fight', 1, []))).toEqual(whole);
+      for (const a of PLACES) {
+        // its edge a hair inside the solid edge; its edge a hair past the band's outer reach
+        const inside = roundAt(r, a, -ROUND - 1e-6), outside = roundAt(r, a, BAND + ROUND + 1e-6);
+        expect(laidFor(withSolids(r, 'fight', 1, [inside])), `inside at ${a}`).toEqual(whole);
+        expect(laidFor(withSolids(r, 'fight', 1, [outside])), `outside at ${a}`).toEqual(whole);
+        // and one whose edge just reaches the band from either side is kept off where a piece lies over it
+        const reaching = roundAt(r, a, BAND + ROUND - 1e-6);
+        for (const l of laidFor(withSolids(r, 'fight', 1, [reaching]))) expect(meets(l, reaching), `${l.what} at ${a}`).toBe(false);
+      }
+    }
+  });
+
+  it('several solids: the wall keeps off each; a gate of a Runner\'s ring is laid whatever stands at it', { timeout: SUMS_MS }, () => {
+    const solids = PLACES.map((a) => roundAt(R_RUNNER, a));
+    for (const gates of [runnerGates('bottom'), runnerGates('top')]) {
+      const whole = laidFor(wallItem(R_RUNNER, 'fight', 1, true, gates, CX, CY));
+      const laid = laidFor(withSolids(R_RUNNER, 'fight', 1, solids, gates));
+      for (const l of laid) if (!isGate(l)) for (const s of solids) expect(meets(l, s), l.what).toBe(false);
+      const out = leftOut(whole, laid);
+      expect(out.length).toBeGreaterThan(0);
+      expect(out.some(isGate)).toBe(false);
+      expect(laid.filter(isGate)).toEqual(whole.filter(isGate));
+      expect(laid.filter(isGate).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('READS THE WORD BY ITS TYPE: the contract holds `solids` and `gates` on the wall\'s item and the wall\'s kind, so the painter\'s file casts neither the item nor the kind and keeps no form of its own for a listed solid or a gate', { timeout: READ_MS }, () => {
+    const code = readFileSync(join(ROOT, 'src', 'world', 'floors', 'ring-wall.ts'), 'utf8').split('\n')
+      .filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line)).join('\n');
+    expect(code, 'no cast of the item').not.toMatch(/\bitem as\b/);
+    expect(code, 'no cast of the kind').not.toMatch(/\bas WorldKind\b/);
+    expect(code, 'no form of its own').not.toMatch(/\binterface (Stood|Gate)\b/);
+    expect(code, 'the list read off the item').toMatch(/\bitem\.solids\b/);
+    expect(code, 'the gates read off the item').toMatch(/\bitem\.gates\b/);
+    // By tsc: the kind is one of the contract's own, and a listed solid of the test is the contract's.
+    const kind: WorldKind = RING_WALL_KIND;
+    const item: WorldItem = withSolids(R_BOSS, 'fight', 1, [roundAt(R_BOSS, 0)]);
+    expect(item.kind).toBe(kind);
+    expect(item.solids!.length).toBeGreaterThan(0);
+  });
+
+  it('asks no clock and keeps nothing: the same item gives the same wall twice, and the wall without solids after it is as before it', { timeout: SUMS_MS }, () => {
+    const before = laidFor(wallItem(R_BOSS, 'fight', 1, true, undefined, CX, CY));
+    const item = withSolids(R_BOSS, 'fight', 1, [roundAt(R_BOSS, -TURN / 4), wallAt(R_BOSS, TURN / 6)]);
+    expect(laidFor(item)).toEqual(laidFor(item));
+    expect(laidFor(wallItem(R_BOSS, 'fight', 1, true, undefined, CX, CY))).toEqual(before);
   });
 });

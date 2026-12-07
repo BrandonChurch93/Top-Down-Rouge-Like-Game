@@ -54,6 +54,19 @@ export interface WorldDoor {
    */
   sheets?(level: string): readonly Texture[];
   /**
+   * THE SHEET IS ON THE CARD (src/world/index.ts `carded`; the lead's ruling of Dec 6, 2026, 9:00 PM MT: "each
+   * sheet closed once it is on the card and at part"): told for a sheet `sheets(level)` named, after it was
+   * sent, by the played game alone. The door lets the sheet's unpacked picture go. Absent on a door that keeps
+   * every picture: nothing is told then.
+   */
+  carded?(sheet: Texture): void;
+  /**
+   * THE CARD WAS LOST AND IS BACK (src/world/index.ts `again`): every sheet that was told `carded` is loaded
+   * again from its file; the answer comes when each holds its picture again (false where a file did not come).
+   * Never rejects. Absent on a door that keeps every picture: nothing is waited for then.
+   */
+  again?(): Promise<boolean>;
+  /**
    * The level that follows the one BEING PLAYED is fetched ahead (the sheets builder's word of Dec 5, 2026,
    * 3:57 AM MT: "the door itself names what follows it (the same land's next level; nothing after a land's
    * last) and asks the net for the sheet files of that level's groups that do not stand: a plain fetch into
@@ -230,6 +243,13 @@ export class WorldBoot {
    */
   constructor(install: Install = installOfWorld(), private readonly looks: LooksOf = sceneLooks) { this.door = install(); }
 
+  /** The page tells the door of each sheet it sent (`card`): the played game alone. */
+  private tells = false;
+  /** The losses and the returns of the card, counted: the newest return alone ends the wait (`back`). */
+  private returns = 0;
+  /** The card is back and the door's `again` has not answered (`returning`). */
+  private awaited = false;
+
   /**
    * The door is told to ask for the shared pack (`WorldDoor.common`): by the page, at boot where it is driven
    * and when its first screen stands where it goes by the clock (src/app/game.ts). Nothing is waited for and
@@ -275,8 +295,14 @@ export class WorldBoot {
    * list, when the kit has answered that telling (`holds`): the menus' pictures are let go then. The page
    * waits for both before the scene shows and before the rules step (`entering`), so the wait still holds the
    * sending. A ride begun by no press is sent as before: at the door's answer, or at the kit's where it is later.
+   * THE DOOR IS TOLD OF EACH SHEET SENT (`tells`; the lead's rulings of Dec 6, 2026, 9:00 PM and 9:51 PM MT, and
+   * his order of Dec 7, 2:29 AM MT: "the one who holds the renderer tells carded for each sheet of sheets(level)
+   * after it is sent, in the played game alone (the driven drive is never told)"): where the page says so, each
+   * sheet that went to the card is told to the door (`WorldDoor.carded`), which lets its unpacked picture go.
+   * A sheet that could not be sent is not told: it keeps its picture for the frame that first draws it.
    */
-  card(send: ToCard): void {
+  card(send: ToCard, tells = false): void {
+    this.tells = tells;
     this.toCard = send;
     // A land that was due on the card before the page had its renderer is sent now.
     if (this.laid && this.level !== null) this.send(this.level);
@@ -291,9 +317,50 @@ export class WorldBoot {
   private send(level: string): void {
     if (this.toCard === null) return;
     for (const sheet of this.door.sheets?.(level) ?? []) {
-      try { this.toCard(sheet); } catch { /* the library lays it in the frame that first draws it */ }
+      try { this.toCard(sheet); } catch { continue; /* the library lays it in the frame that first draws it: not told, it keeps its picture */ }
+      if (this.tells) { try { this.door.carded?.(sheet); } catch { /* the door's word says it never throws; a door that does all the same stops nothing */ } }
     }
   }
+
+  /**
+   * THE CARD WAS LOST (the page's renderer says so): a return that was being answered is no more the newest,
+   * so its answer sends nothing to a card that is gone again.
+   */
+  lost(): void { this.returns += 1; }
+  /**
+   * THE CARD IS BACK (the lead's order of Dec 7, 2026, 2:29 AM MT: "at the return of the card it calls
+   * again(), waits for it before the world is drawn for a player, sends the sheets and tells carded anew;
+   * Resume is held until again() has answered"): the door loads again from their files the sheets it was told
+   * of (`WorldDoor.again`); when it has answered, the land that stands is sent to the card anew and told anew
+   * (`send`). Until then the world is not drawn (`returning`: a told sheet would be drawn empty), and the page
+   * holds the player's press (src/app/game.ts: the core's hold of a lost context ends at this answer).
+   * Answers true where this return is still the newest when the door has answered (no loss and no return
+   * since); false else: the newer one answers for itself. On a door without the word nothing is waited for and
+   * nothing is sent anew (the library lays its pictures again, as before). Never rejects.
+   * PICK (game-plan/GAME-PLAN-exact-rules.md l.195, "the pictures load again and the run goes on from the
+   * pause", and the order name no case where a file does not come again; the door's word: "those sheets are
+   * empty on the card, and the call may be made again"): the door's false ends the wait as its true does, and
+   * what stands is sent; `again` is not called a second time, so the player is not held at a pause for a file
+   * the net does not give (the door's `faults()` holds the line). Easiest to undo: the one `.then` below.
+   */
+  back(): Promise<boolean> {
+    this.returns += 1;
+    const mine = this.returns;
+    const again = this.door.again;
+    if (again === undefined) { this.awaited = false; return Promise.resolve(true); }
+    this.awaited = true;
+    return Promise.resolve()
+      .then(() => this.door.again?.())
+      .catch(() => false)
+      .then(() => {
+        if (mine !== this.returns) return false;
+        if (this.laid && this.level !== null) this.send(this.level);
+        this.awaited = false;
+        return true;
+      });
+  }
+  /** The card is back and the door has not answered yet (`back`): the world is not drawn for a player. */
+  returning(): boolean { return this.awaited; }
 
   /**
    * THE LEVEL AFTER THE ONE PLAYED IS FETCHED AHEAD (the lead's order of Dec 5, 2026, 3:51 AM MT, for the

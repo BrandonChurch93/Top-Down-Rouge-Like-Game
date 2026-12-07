@@ -120,7 +120,7 @@ export const LOT_BOUNDS = { least: 3, twins: 0.25 } as const;
 const WEAR_ALPHA = 0.7;
 
 /** The paving of the field (its picks: the comment over DECALS). */
-const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], lots: true, cellL: 2.3, share: 0.65, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2, offFeet: true };
+const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], lots: true, cellL: 2.3, share: 0.73, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2, offFeet: true };
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
@@ -146,8 +146,13 @@ const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'pa
  * a lot wider than a cell is kept apart from the cells two away as well (layout.ts). The same figure stands in
  * assets-src/floor-la1/pieces.py, where the row's order is searched for it (frames.json, lots.cellL): a test holds
  * the two equal. `share` is, as before, what then lies and no hand on the lay (`tries` is): of the smaller cells the
- * lots, kept apart box to box, fill 0.513 (MEASURED by tests/world/floors/floor.test.ts on the lay), which is 0.65
+ * lots, kept apart box to box, fill 0.580 (MEASURED by tests/world/floors/floor.test.ts on the lay), which is 0.73
  * times the stretches' 0.65 + 0.35 x 0.4, from 0.77 with the groups.
+ * THE MEND OF THE STRETCH (Dec 6, 2026): until it a lot was drawn 3 to 7 of 100 larger than painted (the sides of
+ * its group's FILE, where the pack keeps the box of its paint) and 0.560 of the cells held one (MEASURED on the
+ * same field of 40 tiles a side); drawn as painted the lots are smaller, fewer lie too near another, and 0.580
+ * hold one. No hand was laid on the lay for it (`tries` and `apartL` stand): `share` alone says what lies, 0.73,
+ * from 0.65, whose 0.65 x 0.79 = 0.513 already stood 0.047 under what lay.
  */
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },

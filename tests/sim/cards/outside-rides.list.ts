@@ -45,8 +45,16 @@ export const ROWS: readonly Row[] = [
     reason: 'A ride of the rules alone, the stick never touched, in which a Crossbowman and a Herald come to stand beside a Boar Raider, kept as a replay for the game\'s own page: a stored ride\'s start with its level changed, firstRun false, the app\'s own view of the window (src/world/rider/dev/ride-view.mjs) and, with --kept, keptAlive. A replay it writes is not a player\'s ride.',
   },
   {
+    file: 'assets-src/body-la1-brigand-crossbowman/landed-ride.mjs', owner: 'the knight\'s painter (Q4)', sets: ['start'],
+    reason: 'A ride of the rules alone in which a baked Crossbowman or Herald is met in the states the bake\'s sheets did not show (quiet, hit, frozen, died, over a danger mark), kept as a replay and its moments (<out>.landed.json) for the game\'s own page (its head: the lead\'s yes of Dec 6, 2026, 4:55 PM MT): beside-ride.mjs\'s ride, a stored ride\'s start with its level changed, firstRun false, the app\'s own view of the window (src/world/rider/dev/ride-view.mjs) and, with --kept, keptAlive; with --chase the tool holds the stick towards the nearest such body. A replay it writes is not a player\'s ride.',
+  },
+  {
     file: 'assets-src/body-la1-brigand-crossbowman/lift-ride.mjs', owner: 'the knight\'s painter (Q4)', sets: ['start'],
     reason: 'A ride of the rules alone, the stick never touched, in which one Brigand Crossbowman walks, winds up, strikes and recovers whole in the window, kept as a replay and its facts for the sheet of his lifted keys (the game\'s own stills, tick by tick): beside-ride.mjs\'s ride, rule for rule, a stored ride\'s start with its level changed, firstRun false, the app\'s own view of the window (src/world/rider/dev/ride-view.mjs) and, with --kept, keptAlive. A replay it writes is not a player\'s ride. The row is carried by its file\'s owner by the lead\'s ruling of Dec 5, 2026, 3:31 PM MT.',
+  },
+  {
+    file: 'assets-src/rider/death-white.mjs', owner: 'the knight\'s painter (Q4)', sets: ['start'],
+    reason: 'A ride of the rules alone in which the knight is ridden to a named place of the first level and stands there until he is felled, kept as a replay and its facts (<name>.ride.json) for the game\'s own page, for the sheet of the white of the lethal hit and the first pictures of the death moment (its head: the lead\'s row O1801 of Dec 6, 2026, 5:56 PM MT): the start of replays/la1-1-death.json with the app\'s own view of the window handed (src/world/rider/dev/ride-view.mjs), as landed-ride.mjs hands it; the tool holds the stick towards the place and lets it go there. A replay it writes is not a player\'s ride.',
   },
   {
     file: 'pipeline/drawn-over-cut.mjs', owner: 'the screens\' helper (G2)', sets: ['bare'],
@@ -57,8 +65,8 @@ export const ROWS: readonly Row[] = [
     reason: 'The demo states of the scene\'s dev page, stills and tests: a fixture with bodies, marks and things laid by the adders, the wave\'s clock, the boss\'s record and three healths written; "No module of the rules runs here" (its head).',
   },
   {
-    file: 'src/scenes/level/dev/dev.ts', owner: 'the scene\'s builder (F)', sets: ['start', 'health', 'place'],
-    reason: 'The scene\'s dev page: a first ride\'s start with the page\'s own view (viewOf of the canvas\'s shape and one top share: no strip of a bar, no tray); elites of the demo state placed by hand. The health the reader sees is the page\'s own memory of one (hurtOf), not the state\'s: the reader cannot tell them apart.',
+    file: 'src/scenes/level/dev/dev.ts', owner: 'the scene\'s builder (F)', sets: ['start', 'fights', 'wave', 'health', 'place'],
+    reason: 'The scene\'s dev page: a first ride\'s start with the page\'s own view (viewOf of the canvas\'s shape and one top share: no strip of a bar, no tray); elites of the demo state placed by hand. The health the reader sees is the page\'s own memory of one (hurtOf), not the state\'s: the reader cannot tell them apart. Two rides of the page for a still and a film, kept alive, write the state by hand: foxRide (the Fox\'s trail\'s still) marks the fights before the Fox\'s done and puts the wave\'s clock one tick before his; ashRide (the ash\'s film) puts the wave\'s clock before the first fight by the director\'s quiet before a boss. "A page\'s ride for a still: nothing of it is the game\'s" (its own words): a still or a film that hangs on either is HAND-SET.',
   },
   {
     file: 'src/scenes/level/dev/lands.ts', owner: 'the scene\'s builder (F)', sets: ['boss'],
@@ -91,6 +99,10 @@ export const ROWS: readonly Row[] = [
   {
     file: 'src/world/marks/dev/gust-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss', 'place'],
     reason: 'The lay of the sheet of the Rallying Roar\'s gust (card W2): it lays the Warlord\'s fight with the Roar in the role\'s bag by hand and places the rider in the ring.',
+  },
+  {
+    file: 'src/world/marks/dev/lord-beam-still.mjs', owner: 'the marks\' painter (Q6)', sets: ['fights'],
+    reason: 'The stills of the beam of a lord in the built game (the lead\'s row R-MARKS-RIDE of Dec 6, 2026, 3:04 PM MT): the level entered at its start by the app\'s own door with the rules\' test switch (the hero cannot die), the fights before the last written as done and the warning of the lord set due; from the warning on every tick is the rules\' own. No player rides it.',
   },
   {
     file: 'src/world/marks/dev/pack-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare'],

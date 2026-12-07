@@ -3,9 +3,9 @@
 // which of his cards is which kind and writes what is his alone. No number of the game is typed here: every
 // time, reach, width and angle is the card's own measure in the data (numbers.ts).
 import { attackCard } from '../../../data/index';
-import { sweepWordOf } from '../../contract/index';
+import { sweepWordOf, wholeOf } from '../../contract/index';
 import type { DamageClass, Shape, Vec } from '../../contract/index';
-import { callHelpers, endNeutral, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, liveNeutral, neutralMark, runs, spend } from './frame';
+import { callHelpers, endNeutral, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, liveNeutral, neutralMark, runs, seenToItsEnd, spend } from './frame';
 import type { CardCtx, LordCard } from './frame';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall, unitOf } from './geometry';
 import { PLACE, hasField, measure, measureCount, named, words } from './numbers';
@@ -69,7 +69,8 @@ export interface FanMeasures {
   /**
    * True when the tell shows an edge crossing the fan the way the blade will (V1 l.64 "A bright edge sweeps
    * through the fill in the blade's direction"; V5 l.108 "A pale stripe sweeps in the opposite direction to
-   * V1"): the fan then prints the swept cone's mark. Absent on W2 until the lead rules its card.
+   * V1"; W2 l.153 "A wedge moves left to right through the edge", the lead's ruling of Dec 6, 2026, 12:56 PM
+   * MT): the fan then prints the swept cone's mark.
    */
   edge?: boolean;
 }
@@ -95,7 +96,14 @@ export function fanCard(code: string, heading: string, turn: 1 | -1, m: FanMeasu
       // The swept cone's mark (the contract's T52, DANGER_MARK_KINDS): the word of the blade's turn, the
       // WHOLE fan as laid at this lock, from this tick. The strike rewrites `shape`, the part that hurts,
       // and never this.
-      if (m.edge) h.mark = { kind: sweepWordOf(turn), shape: { ...h.shape }, from: c.state.clock.tick };
+      if (m.edge) {
+        h.mark = { kind: sweepWordOf(turn), shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
+        // The blade crosses the whole fan before the player's eyes, hit or not (frame.ts, seenToItsEnd; the
+        // lead's order of Dec 6, 2026, 3:30 PM MT).
+        // PICK (the lead names V1; l.34 and l.31 are of every card): every fan that prints the swept cone's
+        // mark says it, so V5 and W2, this maker's too. To undo for one: this line under its own flag.
+        seenToItsEnd(h);
+      }
       return of;
     },
     strike(c, t, of) {

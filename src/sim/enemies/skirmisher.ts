@@ -1,8 +1,9 @@
 // The Skirmisher (game-plan/ENEMIES-behaviours.md l.236 to l.261): a body that keeps the FireBand, strafes in
 // it and shoots. Its cards here: Single Bolt (the regular), Fan Shot (the elite) and the Venom Toad's Acid
 // Glob and Puddle (l.263 to l.272: the Bolt's band, aim, cooldown and cap, and a pool where the glob stops).
-// The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's end (l.537, l.570, l.592)
-// are not built: a body whose card they are plays the plain card of its form.
+// The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's start or end (l.537,
+// l.570, l.592) are no rule of this file: the hand asks them of the module (Host.aim, Host.ruleStart,
+// Host.ended) and plays the plain card of its form where the land has none.
 // A shot ends at the first wall and at a standing Sand Ridge (shotStops, openLen: l.246, l.257, l.268, l.564).
 // Of the pool: its ring is "clipped against solid terrain" (l.266) by the contract's key of the walls, and
 // "Recheck the safe route at that lock" (l.266) is the way out asked for the ring where the glob stopped
@@ -102,7 +103,13 @@ function headingOf(e: Enemy): string {
  * the early lands and the later count from the land the card names.
  * PICK (ENEMIES-behaviours.md l.242, "in early lessons": the card names no time): the first lesson beat of
  * a role, the director's lessonUntil, as the Cut-in's lesson cap reads it today.
- * NOT BUILT: "when the safe gap remains" (l.242). "A visible free line" (l.242) is lineFree's, below.
+ * PICK (ENEMIES-behaviours.md l.242, "three from LA6 when the safe gap remains", names no measure of the
+ * gap): the safe gap is Keep a way out (l.39, "This rule applies even when a difficulty cap would allow
+ * another attack"), asked of the rider's way out with the bolt's own shapes when the start takes its place
+ * (takePlace with shotLaid, below), as every start's is: with none the start is held under the cap, and no
+ * second measure of a gap is made here (tests/sim/enemies/skirmisher-safe-gap.test.ts). To undo: a measure
+ * of its own, read here for the later cap.
+ * "A visible free line" (l.242) is lineFree's, below.
  */
 export function skirmisherCap(state: State): number {
   if (inLesson(state)) return num(REGULAR, 'capInLessons');
@@ -397,6 +404,10 @@ export function shotsOver(state: State, ctx: Ctx): void {
 }
 
 export const skirmisher: Hand = {
+  // O297 (Hand.walks): the retreat and the strafe (l.238) are the body's walk between two shots; its boss's
+  // pause and sending take them.
+  walks: true,
+
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36).
   planted: (e: Enemy): boolean => keysOf(e).st === 'tell',
 

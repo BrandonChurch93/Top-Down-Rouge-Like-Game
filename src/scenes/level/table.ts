@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { BARRIER, FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { BARRIER, FLAG, FLASHING, ITEM_KINDS, ashColour, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -12,7 +12,8 @@ import { lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
-import { SHAPE_REACH, gateWidthL, shotLiftL, shotShadow } from './kinds';
+import { figurePale } from './row-figures';
+import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
 import { isBarrierFoot, isWallFoot } from './wall-foot';
@@ -335,6 +336,8 @@ function enemy(it: DrawItem, s: PartSink): void {
   const gentle = hit && s.flashing === FLASHING.reduced;
   const flash = hit && !gentle && s.flashing !== FLASHING.off;
   const a = (it.flags & FLAG.untargetable ? ALPHA.untargetable : 1) * (gentle ? ALPHA.hitTint : 1);
+  // The pulse's colour is the data's (kit/addenda/047, rule 2: read, not typed).
+  const pulse = hitFlashColour();
   const r = it.size;
   if (it.windPart) {
     // The second item of a winding body (model.ts): its striking part alone, over the rider. On a dark rim,
@@ -350,7 +353,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     const long = r * RATIO.windPartLong * share, wide = r * RATIO.windPartWide * share;
     const turn = Math.atan2(it.windY, it.windX);
     s.add('tri', px, py, long + 2 * r * RATIO.rim, wide + 2 * r * RATIO.rim, turn, COLOUR.rim, a);
-    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : COLOUR.tell.Hit, a);
+    s.add('tri', px, py, long, wide, turn, flash ? pulse : COLOUR.tell.Hit, a);
     return;
   }
   shadow(it, s, r);
@@ -372,7 +375,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     it.y = y + it.windY * by;
     it.size = r * (1 + RATIO.windSwell * Math.abs(w));
   }
-  SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
+  SILHOUETTE[look.silhouette](it, s, look, flash ? pulse : look.colour, flash ? pulse : look.accent, a);
   if (w !== 0) {
     it.x = x;
     it.y = y;
@@ -447,9 +450,9 @@ function rider(it: DrawItem, s: PartSink): void {
   const f = it.facing;
   const a = it.flags & FLAG.down ? ALPHA.down : 1;
   const flash = (it.flags & FLAG.flash) !== 0;
-  const horse = flash ? COLOUR.flash : COLOUR.horse;
-  const dark = flash ? COLOUR.flash : COLOUR.horseDark;
-  const steel = flash ? COLOUR.flash : COLOUR.knight;
+  const horse = flash ? COLOUR.riderFlash : COLOUR.horse;
+  const dark = flash ? COLOUR.riderFlash : COLOUR.horseDark;
+  const steel = flash ? COLOUR.riderFlash : COLOUR.knight;
   shadow(it, s, half);
   // The ground ring under him: where the player's eye goes first in a crowd.
   // Separated dashes, as every harmless thing's ring (LEAD-RULINGS.md l.377, LR290 (1), (2); the lead's ruling
@@ -505,7 +508,7 @@ function rider(it: DrawItem, s: PartSink): void {
   const seatX = it.x - f * half * 0.3;
   rim(s, seatX, it.y - r * 1.15, r * 0.6, r * 0.8, r * 0.6, a);
   rim(s, seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, r * 0.6, a);
-  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.flash : COLOUR.cape, a);
+  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.riderFlash : COLOUR.cape, a);
   s.add('disc', seatX, it.y - r * 1.15, r * 0.6, r * 0.8, 0, steel, a);
   s.add('disc', seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, 0, steel, a);
   s.add('box', it.x + f * half * 0.75, it.y - r * 0.85, half * 2.4, r * 0.14, -f * 0.1, COLOUR.lance, a);
@@ -608,11 +611,23 @@ function hazardLine(it: DrawItem, s: PartSink): void {
   if (!row) throw new Error(`The scene has no row for the hazard look "${it.look}" (hazard ${it.id})`);
   if (!lineStands(it, s)) return;
   if (it.cut) return;
+  // THE EDGES over the weapons' shapes (kinds.ts, DrawItem.edges): the two edge lines and nothing else, the
+  // dark outer one on the mark's own edge and the pale inner one right inside it, each as wide as the
+  // stand-in's line. PICK (the stand-in has no dark line of a mark: the painted marks have, src/world/marks):
+  // the stand-in's rim colour, at the pale line's strength. The shapes are the line's (hazardLine, above):
+  // a sector and a lane with round ends lay none. The knight's box is not asked: a stand-in's sink has no
+  // word for it (the NEED of DrawItem.edges).
+  const edges = it.edges === true;
   if (row.shape === 'circle' || row.shape === 'ring') {
-    markLine(s, 'edgeThin', it.x, it.y, it.size, COLOUR.warning, ALPHA.warningEdge);
+    if (edges) markLine(s, 'edgeThin', it.x, it.y, it.size, COLOUR.rim, ALPHA.warningEdge);
+    markLine(s, 'edgeThin', it.x, it.y, edges ? it.size * (1 - LINE_SHARE.edgeThin) : it.size, COLOUR.warning, ALPHA.warningEdge);
   } else if (row.shape === 'capsule' && it.size2 > 0) {
     const line = Math.max(it.size * RATIO.warningEdge, lineFloorL(s));
-    rectEdge(s, (it.x + it.x2) / 2, (it.y + it.y2) / 2, it.size2, it.size, it.angle, line, COLOUR.warning, ALPHA.warningEdge, false);
+    const x = (it.x + it.x2) / 2;
+    const y = (it.y + it.y2) / 2;
+    if (edges) rectEdge(s, x, y, it.size2, it.size, it.angle, line, COLOUR.rim, ALPHA.warningEdge, false);
+    const inset = edges ? line : 0;
+    rectEdge(s, x, y, it.size2 - inset, it.size - inset, it.angle, line, COLOUR.warning, ALPHA.warningEdge, false);
   }
 }
 
@@ -1483,6 +1498,115 @@ function thinBy(s: PictureSink, left: number): PictureSink {
   return t.sink;
 }
 
+/** A sink that crumples, thins and greys every part, and the sink it lays into. */
+interface Asher { sink: PictureSink; into: PictureSink; share: number; foot: number; grey: number }
+const ashers = new WeakMap<PictureSink, Asher>();
+
+/** A colour `share` of the way to another, channel by channel. */
+function toward(colour: number, to: number, share: number): number {
+  const ch = (shift: number): number => {
+    const from = (colour >> shift) & BYTE;
+    return Math.round(from + (((to >> shift) & BYTE) - from) * share) << shift;
+  };
+  return ch(RED_SHIFT) | ch(GREEN_SHIFT) | ch(0);
+}
+/** A colour's channels as a number holds them: eight bits each, red highest. The scene's own, no measure of the game. */
+const BYTE = 0xff;
+const GREEN_SHIFT = 8;
+const RED_SHIFT = 16;
+
+/**
+ * The sink `s` for a body turning to ash (kinds.ts, DrawItem.ash; game-plan/ENEMIES-bosses.md l.67: "each
+ * crumples and fades to grey ash in 0.4 s"), `share` of the ash's time run, `foot` the body's place on the
+ * ground (its y). With `left` = 1 - share:
+ *  - CRUMPLES: every part is drawn down to the foot: its place `left` of its way over the foot, its height
+ *    `left` of its own;
+ *  - FADES: every part is laid at `left` of its strength;
+ *  - TO GREY: a shape's colour goes `share` of the way to the ash's grey (kinds.ts, ashColour); a picture is
+ *    laid again as its own shape in that grey (shapeOf), the two so strong that what is seen of both is
+ *    `left` and the grey's part of it is `share`: the grey at left * share, the picture under it at
+ *    left * left / (1 - left * share). A sink that cannot lay a frame's shape lays the picture at `left`.
+ * A picture that adds its light (a glow) is thinned and crumpled and gets no grey over it. A piece of a
+ * picture (a solid's; no body lays one) is thinned alone.
+ * PICKS (l.67 says "crumples" and "fades to grey ash" and no curve, no height and no order of the two):
+ * the three run together and evenly over the whole time, each by the one share, so that no number is the
+ * scene's own; the body is drawn down to nothing at its foot. To undo: the three lines of `left` below.
+ * The crumple is along the ground's y: a part laid turned keeps its turn and is drawn down as it lies.
+ * One is kept for each sink and used again.
+ */
+function ashBy(s: PictureSink, share: number, foot: number): PictureSink {
+  let t = ashers.get(s);
+  if (!t) {
+    const made: Asher = { sink: s, into: s, share, foot, grey: ashColour() };
+    const sink = Object.create(s) as { add: PictureSink['add']; wash: PictureSink['wash']; picture: PictureSink['picture']; part: PictureSink['part']; shapeOf: PictureSink['shapeOf'] };
+    const left = (): number => 1 - made.share;
+    const down = (y: number): number => made.foot + (y - made.foot) * left();
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.add(shape, x, down(y), sx, sy * left(), rot, toward(colour, made.grey, made.share), alpha * left(), p0, p1);
+    if (s.wash) sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.wash!(shape, x, down(y), sx, sy * left(), rot, toward(colour, made.grey, made.share), alpha * left(), p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      const l = left();
+      const over = l * made.share;
+      if (add === true || !made.into.shapeOf || over >= 1) {
+        made.into.picture(frame, x, down(y), sx, sy * l, rot, tint, alpha * l, ax, ay, add, cutFoot);
+        return;
+      }
+      made.into.picture(frame, x, down(y), sx, sy * l, rot, tint, alpha * l * l / (1 - over), ax, ay, add, cutFoot);
+      made.into.shapeOf(frame, x, down(y), sx, sy * l, rot, made.grey, alpha * over, ax, ay, false);
+    };
+    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * left(), ax, ay, add, x0, y0, x1, y1, cutFoot);
+    if (s.shapeOf) sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => made.into.shapeOf!(frame, x, down(y), sx, sy * left(), rot, toward(rgb, made.grey, made.share), alpha * left(), ax, ay, add);
+    made.sink = sink as PictureSink;
+    ashers.set(s, made);
+    t = made;
+  }
+  t.share = share;
+  t.foot = foot;
+  return t.sink;
+}
+
+interface Paler { sink: PictureSink; into: PictureSink; strength: number; pale: number }
+const palers = new WeakMap<PictureSink, Paler>();
+
+/**
+ * The sink `s` for a figure of a row (kinds.ts, DrawItem.pale; row-figures.ts; game-plan/ENEMIES-bosses.md
+ * l.524, "pale and see-through, no rim"; l.526, "with a pale wash"), laid at `strength`:
+ *  - SEE-THROUGH: every part is laid at `strength` of its own;
+ *  - PALE: a shape's colour goes the rest of the way (1 - strength) to the pale; a picture is laid again as
+ *    its own shape in the pale (shapeOf), the two so strong that what is seen of both is `strength` and the
+ *    pale's part of it is the rest: the pale at strength * (1 - strength), the picture under it at
+ *    strength * strength / (1 - strength * (1 - strength)). A sink that cannot lay a frame's shape lays the
+ *    picture at `strength`.
+ * A picture that adds its light is thinned and gets no pale over it; a piece of a picture is thinned alone.
+ * One is kept for each sink and used again.
+ */
+function paleBy(s: PictureSink, strength: number): PictureSink {
+  let t = palers.get(s);
+  if (!t) {
+    const made: Paler = { sink: s, into: s, strength, pale: figurePale() };
+    const sink = Object.create(s) as { add: PictureSink['add']; wash: PictureSink['wash']; picture: PictureSink['picture']; part: PictureSink['part']; shapeOf: PictureSink['shapeOf'] };
+    const rest = (): number => 1 - made.strength;
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.add(shape, x, y, sx, sy, rot, toward(colour, made.pale, rest()), alpha * made.strength, p0, p1);
+    if (s.wash) sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.wash!(shape, x, y, sx, sy, rot, toward(colour, made.pale, rest()), alpha * made.strength, p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      const k = made.strength;
+      const over = k * rest();
+      if (add === true || !made.into.shapeOf || over >= 1) {
+        made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, add, cutFoot);
+        return;
+      }
+      made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * k * k / (1 - over), ax, ay, add, cutFoot);
+      made.into.shapeOf(frame, x, y, sx, sy, rot, made.pale, alpha * over, ax, ay, false);
+    };
+    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * made.strength, ax, ay, add, x0, y0, x1, y1, cutFoot);
+    if (s.shapeOf) sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => made.into.shapeOf!(frame, x, y, sx, sy, rot, toward(rgb, made.pale, rest()), alpha * made.strength, ax, ay, add);
+    made.sink = sink as PictureSink;
+    palers.set(s, made);
+    t = made;
+  }
+  t.strength = strength;
+  return t.sink;
+}
+
 /**
  * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form; else by
  * its stand-in, exactly as before the seam. The scene lays nothing over a painted thing: what it once kept
@@ -1496,6 +1620,10 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   const painter = lookFor(it.kind, it.look, it.form);
   // A body that left through a gate (kinds.ts, DrawItem.thins; O1082): all that is laid for it thins.
   if (it.thins !== undefined) s = thinBy(s, 1 - it.thins);
+  // A body the field's clearing took (kinds.ts, DrawItem.ash): all that is laid for it crumples, thins and greys.
+  if (it.ash !== undefined) s = ashBy(s, it.ash, it.y);
+  // A figure of a row (kinds.ts, DrawItem.pale): all that is laid for it is thinned and washed pale.
+  if (it.pale !== undefined) s = paleBy(s, it.pale);
   // The foot of a map's wall (wall-foot.ts, R116) is laid by the painter named for the foot and by nothing
   // else: a stand-in is laid once, by the wall's own item, and the wall's painter of every form (a pack whose
   // code names no foot) is not handed the wall a second time, under the marks.

@@ -835,6 +835,17 @@
       "original": "original/cap.small.cap.webp",
       "sha256": "e3d30b5a69eaf1b63c1d572afd16a9deeb1ac44cb74ecfb549bcaf8cd8224582"
     },
+    "cap.stick": {
+      "kind": "piece",
+      "size": [
+        313,
+        323
+      ],
+      "status": "passed",
+      "source": "references/kit/parts/cap.stick.cap.webp",
+      "original": "original/cap.stick.cap.webp",
+      "sha256": "92023fe79dbf0891d1785747f0f56d2de8e3abb8566c111ca76ec2af041ad17e"
+    },
     "cap.trigger.wide": {
       "kind": "plate",
       "size": [
@@ -3135,10 +3146,15 @@
       ],
       "sha256": "ebe700fdeee2ac01a51c0f199d8a1e1a4f80d9d47bcdec720cb8ced985a63abf"
     },
+    "icon.close.light": {
+      "copy_of": "icon.close",
+      "ink": "#f4ecd8",
+      "by_code": true
+    },
     "art.defeat.knight.sword": {
       "kind": "piece",
       "status": "not approved",
-      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 612, the fallen knight whole with his sword (cut B of the working sheet for the iPad and the sideways phone; the wide window's box is tall too and takes the same). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat art`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 612, the fallen knight whole with his sword (cut B of the working sheet for the iPad and the sideways phone; the wide window's box is tall too and takes the same). Nothing is generated, scaled or repainted. KIT 78 (the lead's rulings of Dec 6, 2026, 12:56 PM, 1:00 PM and 1:15 PM MT, after the sheets of KIT 75 and KIT 77): THE KNIGHT WITH HIS SWORD IS CUT FREE OF HIS OWN GROUND in this piece, which the computer, the iPad and the sideways phone draw; the upright phone's piece keeps its ground and its matte. The same box of the picture, so the layout's box holds it as before. The alpha alone is new: whole inside an outline set by hand on the picture (free/outline.json: points typed in the picture's px, and hand-set thresholds of colour that clear the grass in the outline's innermost 2 px; no net, no model: a net was tried first and dropped for its licence, RECIPE.md KIT 77), over a shadow of the outline's own shape (one ink, 0.80 of whole at its darkest) and a pool of the same ink as broad as the box (0.45 of whole, to nothing at the four sides), made by free/cut.py. Every colour of the knight and of his sword is the picked picture's px; the ground's px are gone. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat art`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
       "original": "pieces/art.defeat.knight.sword.png",
       "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "take_from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
@@ -3147,21 +3163,21 @@
         410,
         194
       ],
-      "sha256": "ecde6e2210956a69740b8a3b78fa0e39a1a94bb0dfc7a73fe226b4dec73cd80a"
+      "sha256": "223a1eedadb013aaf3648c806f8681259de0d26b8135f166f52d0c340f487838"
     },
     "art.defeat.knight": {
       "kind": "piece",
       "status": "not approved",
-      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 559, the fallen knight whole without the sword below him (cut B of the working sheet for the upright phone, whose box lies). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat background: the knight here`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 421 to 574, the fallen knight whole without the sword below him (cut B of the working sheet for the upright phone, whose box lies; until KIT 88 its y 418 to 559 under a soft matte). Nothing is generated, scaled or repainted. KIT 88 (the lead's rulings of Dec 6, 2026, 2:58 PM and 3:25 PM MT, after the sheets of KIT 79 and KIT 84: \"with the field at 0.60 the upright phone takes the knight cut free at 91.0 as the working look too, so the four windows wear one look\"; \"THE PIECE cut free on the upright phone: yours, red first, as KIT 78 made the other\"): THE KNIGHT ALONE IS CUT FREE OF HIS OWN GROUND in this piece too, as the other piece is since KIT 78: whole inside the knight's outline set by hand on the picture (free/outline.json; no net, no model), over a shadow of the outline's own shape (one ink, 0.80 of whole at its darkest) and a pool of the same ink as broad as the box (0.45 of whole, to nothing at the four sides), made by free/cut.py. His sword lies under the box's foot and is no part of the piece. The box is the one the sheets drew by hand: its foot 15 px lower than the matte's, which cut his lower hand, and its top 3 px lower; 410 x 153 where the matte was 410 x 141. Every colour of the knight is the picked picture's px; the ground's px are gone. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat background: the knight here`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking; the binder lays it lower, its foot on the panel's frame (src/ui/binders/results.ts, by the lead's leave by name).",
       "original": "pieces/art.defeat.knight.png",
       "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "take_from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
       "take_sha256": "9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976",
       "size": [
         410,
-        141
+        153
       ],
-      "sha256": "ceff4c52973b2fb25d182815e8b2b7b3bbf90a1939c28d7d00c3074857e50a92"
+      "sha256": "303c931336e3f97be492bb1bf7336c88dbbfb2eaa4a7e6735068dccaaf715205"
     },
     "chest.front.closed": {
       "kind": "piece",
@@ -3188,6 +3204,58 @@
         906
       ],
       "sha256": "c3ec68cc6718c31ce5652df15ae3ef0bd5fb4e8ac2beaf9751834651fa90fe09"
+    },
+    "coin.face.not_approved": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 101 (the pictures: KIT 99). THE TREASURE SHOW'S SINGLE COIN, FACE ON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:49 PM MT: \"working pictures for the treasure show (the second screens helper wires it; his meshes stand in until yours come, nothing waits on you) ... In the kits own gold, cut as the kits other pieces, not_approved in the name\"; his ruling of 11:15 PM MT on KIT 99: \"(a) YES: the rows carry not_approved in their names. (b) YES: the four rows enter the register and the pack in your next hand-in over the main after T55, red first, cut once to the widest draw\"; \"(1) a single gold coin, face on and edge on (today only the stack icon.coin exists, and one face cut from it reads as a token)\"). The left figure of the take, its alpha lifted and cut to its drawn box by pieces/make.py, no pixel repainted; it is the canvas of both views. Shipped reduced once by the trim's plan to an eighth of the open chest's width as that chest ships (pipeline/art/ui_kit.trim.mjs, CUT_TO; the second screens helper's word of 10:57 PM MT, STATED: \"a coin across at most about an eighth of the chest's drawn width\"). Take 1 of one (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, KIT 99, written before the call; what a fresh eye faults is written there after it). No carried layout names it: the chest's show lays it by code (pipeline/art/ui_kit.mjs, LAID_BY_CODE). tests/world/kit/ui_kit.treasure.test.ts holds the row.",
+      "original": "pieces/coin.face.not_approved.png",
+      "take": "original/takes/coin_single_t1.png",
+      "take_sha256": "403704f9fcfe53abb1cda299172eb76de715c4cef0bdbec7c22fe4d1a0a407cb",
+      "size": [
+        802,
+        806
+      ],
+      "sha256": "c176f759faa2b1be3957b58b9444166771292162ef9dc6b602e7301bc3eba852"
+    },
+    "coin.edge.not_approved": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 101 (the pictures: KIT 99). THE TREASURE SHOW'S SINGLE COIN, EDGE ON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:49 PM MT: \"working pictures for the treasure show (the second screens helper wires it; his meshes stand in until yours come, nothing waits on you) ... In the kits own gold, cut as the kits other pieces, not_approved in the name\"; his ruling of 11:15 PM MT on KIT 99: \"(a) YES: the rows carry not_approved in their names. (b) YES: the four rows enter the register and the pack in your next hand-in over the main after T55, red first, cut once to the widest draw\"). The right figure of the take, its alpha lifted and cut to its drawn box by pieces/make.py, no pixel repainted, in the middle of a clear canvas as wide and as high as the face's (the second screens helper's ask of 10:57 PM MT: \"the coin's two pictures the same size across and centred, so that a spin is the face squeezed across and swapped for the edge at the thinnest\"). SEEN: the edge is 9 px short of the face at its top and at its foot, of 806. Shipped reduced once by the trim's plan as the face is. Take 1 of one (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, KIT 99, written before the call; what a fresh eye faults is written there after it). No carried layout names it: the chest's show lays it by code (pipeline/art/ui_kit.mjs, LAID_BY_CODE). tests/world/kit/ui_kit.treasure.test.ts holds the row.",
+      "original": "pieces/coin.edge.not_approved.png",
+      "take": "original/takes/coin_single_t1.png",
+      "take_sha256": "403704f9fcfe53abb1cda299172eb76de715c4cef0bdbec7c22fe4d1a0a407cb",
+      "size": [
+        802,
+        806
+      ],
+      "sha256": "24f32ce0fe85b20c46ed36a51d8b0bd57604b3ef2cd58f8e8ba9d34272a3715e"
+    },
+    "light.ray.not_approved": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 101 (the pictures: KIT 99). THE TREASURE SHOW'S ONE RAY OF LIGHT: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:49 PM MT: \"working pictures for the treasure show (the second screens helper wires it; his meshes stand in until yours come, nothing waits on you) ... In the kits own gold, cut as the kits other pieces, not_approved in the name\"; his ruling of 11:15 PM MT on KIT 99: \"(a) YES: the rows carry not_approved in their names. (b) YES: the four rows enter the register and the pack in your next hand-in over the main after T55, red first, cut once to the widest draw\"; \"(2) one painted ray of light, soft at its edges, to be laid many times round the open chest\"). Painted on black and cut from it by its own light by pieces/make.py (a pixel's alpha is its brightest channel less the ground's, its colour the take's divided by that), cut to its lit box, its root at the middle of its foot, upright: straight colour with its own alpha, to be laid added and turned about its root. SEEN: a spindle, widest two fifths of its way up, not a wedge. Shipped reduced once by the trim's plan to the length the second screens helper picked (pipeline/art/ui_kit.trim.mjs, CUT_TO; his word of 10:57 PM MT, STATED: \"my pick 1024 long as made and stretched\"). Take 1 of one (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, KIT 99, written before the call; what a fresh eye faults is written there after it). No carried layout names it: the chest's show lays it by code (pipeline/art/ui_kit.mjs, LAID_BY_CODE). tests/world/kit/ui_kit.treasure.test.ts holds the row.",
+      "original": "pieces/light.ray.not_approved.png",
+      "take": "original/takes/light_ray_t1.png",
+      "take_sha256": "fc4ab791f16ec1e64bfa24004bc5e2d0c7b248eeba46115ab68a5fb9959101df",
+      "size": [
+        208,
+        1451
+      ],
+      "sha256": "6e0f99ae16ca6af90665b6c8fd3916d3feedff86919f5d70389e705d61c0d2a4"
+    },
+    "chest.front.half.not_approved": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 101 (the pictures: KIT 99). THE CHEST SEEN FROM THE FRONT, HALF OPEN: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:49 PM MT: \"working pictures for the treasure show (the second screens helper wires it; his meshes stand in until yours come, nothing waits on you) ... In the kits own gold, cut as the kits other pieces, not_approved in the name\"; his ruling of 11:15 PM MT on KIT 99: \"(a) YES: the rows carry not_approved in their names. (b) YES: the four rows enter the register and the pack in your next hand-in over the main after T55, red first, cut once to the widest draw\"; \"(3) a half-open lid of the chest if the painting gives one, so that the opening is not a pop from shut to open\"; his word of 11:15 PM MT: \"NO second take of the chest now: ajar reads for the few steps it stands\", and \"one foot and one body width through shut, half open and open\"). The WHOLE chest with its lid raised, not a lid alone. Made from the take by pieces/make.py: its alpha lifted, reduced once so that its body's waist is as wide as the open chest's of KIT 24, on that piece's own canvas, the body in its middle and its foot on the canvas's foot, no pixel repainted. SEEN: the lid has risen by less than half the body's height and stands level. Shipped reduced once by the trim's plan at the open chest's own scale, so that the two ship on one canvas (pipeline/art/ui_kit.trim.mjs, CUT_TO). Take 1 of one (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, KIT 99, written before the call; what a fresh eye faults is written there after it). No carried layout names it: the chest's show lays it by code (pipeline/art/ui_kit.mjs, LAID_BY_CODE). tests/world/kit/ui_kit.treasure.test.ts holds the row.",
+      "original": "pieces/chest.front.half.not_approved.png",
+      "take": "original/takes/chest_half_t1.png",
+      "take_sha256": "70ffdc7fc0c4500b0214de720b4a69660e8a0d8065572e4ff88e14a35a667ce4",
+      "size": [
+        1098,
+        906
+      ],
+      "sha256": "63a0ef361e5b11e891177600889eb239f7e4326442c2775a2cc317ff5592b0d0"
     },
     "divider.arm": {
       "kind": "plate",

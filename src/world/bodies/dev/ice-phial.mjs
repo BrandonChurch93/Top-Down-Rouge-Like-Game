@@ -16,7 +16,8 @@
 // lay on the field). NO RIDE GIVES 139 HELD AT ONCE. So a third case, `cap`, is A STAND-IN OF THE PAGE and is said so
 // wherever its figures stand: the judged ride of the computer at the step of its fullest view (142 bodies in view,
 // step 41166), every living body shown frozen in a copy of the state (dev.ts, standInAll); it is timed, not shown.
-// Of each case's tick (`--into` steps after the touch, so that the ice stands whole):
+// Of each case's tick (`--into` steps after the touch, so that the ice stands whole; fewer where the Freeze is cut
+// short by the level's end, and the case's record says how many):
 //  - THE STILLS (PNG; not of `cap`): the veil's ways (dev.ts, veilWay): `built` (the game: the body in the ice's
 //    colour, and the same picture added over a danger mark alone), `tint` (the colour alone), `all` (the fifth way on
 //    every held baked body: the same picture added), `shape` (the trial: the frame's shape in the ice's colour added
@@ -55,6 +56,9 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/phial';
 const CASES = {
   wide: { window: 'wide', rides: ['replays/la1-1-none-seed-0.json'], standIn: false },
   phoneUpright: { window: 'phoneUpright', rides: ['judged/la1-1-none-seed-20261202-phone-upright.json', 'judged/la1-1-none-seed-20261203-phone-upright.json'], standIn: false },
+  // the heaviest Freeze by a Phial any stored ride gives (the scan of every ride, alone, Dec 6, 2026, 1:13 PM MT): the
+  // lead's row of 1:10 PM MT, what the game's way of today costs at its worst
+  phoneSideways: { window: 'phoneSideways', rides: ['judged/la1-1-none-seed-20261202-phone-sideways.json', 'judged/la1-5-none-seed-20261202-phone-sideways.json'], standIn: false },
   cap: { window: 'wide', rides: ['judged/la1-1-none-seed-20261202-wide.json'], standIn: true },
 };
 const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CASES);
@@ -83,13 +87,24 @@ for (const name of NAMES) if (!CASES[name]) throw new Error(`there is no case "$
         console.log(`bodies ice phial: ${name}: ${ride}: ${f === null ? 'touches no Stillwater Phial' : `its fullest Freeze by a Phial at step ${f.step}, ${f.heldInView} held in view of ${f.inView}`}`);
         if (f !== null && (best === null || f.heldInView > best.f.heldInView)) best = { ride, f };
       }
-      if (best === null) throw new Error(`no ride of the case "${name}" touches a Stillwater Phial (${c.rides.join(', ')}): it needs another ride (node src/world/bodies/dev/phial-scan.mjs)`);
+      // A CASE NOT HAD (Dec 7, 2026, 4:53 AM MT; MEASURED on the joined head 86ef8dca, whose two rides of the sideways
+      // phone bear no Phial at all): the builder records no ride, so the case is left out of the stills and the times
+      // and SAID in the facts (`notHad`), which the record and its test carry by name.
+      if (best === null) {
+        c.notHad = `no stored ride of this window touches a Stillwater Phial (played with the rules alone: ${c.rides.join(', ')})`;
+        console.log(`bodies ice phial: ${name}: NOT HAD: ${c.notHad}`);
+        continue;
+      }
       c.ride = best.ride;
       c.step = best.f.step;
-      console.log(`bodies ice phial: ${name}: FOUND by the rules alone in ${c.ride}: step ${c.step}, the fullest Freeze by a Phial of the case's rides, ${best.f.heldInView} held in view of ${best.f.inView}`);
+      // a Freeze cut short (the level ends on it) is drawn at its last step with a body held in view
+      c.into = Math.min(INTO, best.f.lasts);
+      console.log(`bodies ice phial: ${name}: FOUND by the rules alone in ${c.ride}: step ${c.step}, the fullest Freeze by a Phial of the case's rides, ${best.f.heldInView} held in view of ${best.f.inView}; a body is held in view for ${best.f.lasts} steps after it, drawn ${c.into} steps into it${c.into < INTO ? ` (NOT the ${INTO} at which the ice stands whole: the Freeze is cut short)` : ''}`);
     }
   } finally { await rules.close(); }
 }
+const HAD = NAMES.filter((name) => CASES[name].notHad === undefined);
+if (!HAD.some((name) => !CASES[name].standIn)) throw new Error(`no case of ${NAMES.join(', ')} touches a Stillwater Phial: there is nothing to measure (node src/world/bodies/dev/phial-scan.mjs)`);
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
@@ -106,13 +121,13 @@ const mid = (list) => sorted(list)[Math.floor(list.length / 2)];
 const round = (n) => Math.round(n * 1000) / 1000;
 const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
 const dirty = spawnSync('git', ['status', '--porcelain', '--', 'src', 'assets-src', 'pipeline/art/pack.mjs'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-const facts = { tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, into: INTO, browser: version, drawing, page: 'Vite\'s dev server, not the built site', picturesTimed: PICTURES, cases: {} };
+const facts = { tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, into: INTO, browser: version, drawing, page: 'Vite\'s dev server, not the built site', picturesTimed: PICTURES, cases: {}, notHad: Object.fromEntries(NAMES.filter((name) => CASES[name].notHad !== undefined).map((name) => [name, CASES[name].notHad])) };
 let failed = false;
 try {
   mkdirSync(at(OUT), { recursive: true });
   await server.listen();
   const base = `http://127.0.0.1:${server.httpServer.address().port}`;
-  for (const name of NAMES) {
+  for (const name of HAD) {
     const c = CASES[name];
     if (!c) throw new Error(`there is no case "${name}" (${Object.keys(CASES).join(', ')})`);
     const { width, height } = cfg.windows[c.window];
@@ -137,9 +152,9 @@ try {
     await page.evaluate((f) => window.bodiesDev.startReplay(f), file);
     const before = await page.evaluate((n) => { window.bodiesDev.replayTo(n); return window.bodiesDev.heldNow(); }, c.step - 1);
     const touch = await page.evaluate((n) => { window.bodiesDev.replayTo(n); return window.bodiesDev.heldNow(); }, c.step);
-    const found = await page.evaluate(([n, all]) => { window.bodiesDev.replayTo(n); window.bodiesDev.standInAll(all); return window.bodiesDev.heldNow(); }, [c.step + (c.standIn ? 0 : INTO), c.standIn]);
+    const found = await page.evaluate(([n, all]) => { window.bodiesDev.replayTo(n); window.bodiesDev.standInAll(all); return window.bodiesDev.heldNow(); }, [c.step + (c.standIn ? 0 : c.into), c.standIn]);
     const heldInView = found.held.filter((h) => h.inView);
-    const w = { window: c.window, width, height, ride: c.ride, seed: file.seed, capRow: file.capRow, step: c.step + (c.standIn ? 0 : INTO), freeze: c.standIn ? 'A STAND-IN OF THE PAGE: every living body shown frozen in a copy of the state' : `the rules' own: the Stillwater Phial touched at step ${c.step} (held ${before.held.length} before the step, ${touch.held.length} after; Phials on the field ${before.phials} and ${touch.phials})`,
+    const w = { window: c.window, width, height, ride: c.ride, seed: file.seed, capRow: file.capRow, step: c.step + (c.standIn ? 0 : c.into), into: c.standIn ? 0 : c.into, freeze: c.standIn ? 'A STAND-IN OF THE PAGE: every living body shown frozen in a copy of the state' : `the rules' own: the Stillwater Phial touched at step ${c.step} (held ${before.held.length} before the step, ${touch.held.length} after; Phials on the field ${before.phials} and ${touch.phials})`,
       marks, game, rideMs: round(ms(t0)), tick: found.tick, clockS: found.clockS, pxPerL: found.pxPerL, enemies: found.enemies, inView: found.inView,
       held: { all: found.held.length, inView: heldInView.length, bakedInView: heldInView.filter((h) => h.baked).length, bodies: found.held } };
     facts.cases[name] = w;

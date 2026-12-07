@@ -7,6 +7,7 @@
 //  - `group`: the hazards of one cast share one hit.
 // The memories are his own (rider.own.words) and plain data. They are there only while they hold something,
 // so a run in which no hazard carries a word has the state, and the hash, it had before.
+import { seenSpent } from '../contract/index';
 import type { Hazard, Tick, Vec } from '../contract/index';
 import { shapeTouchesRider } from './geometry';
 
@@ -38,6 +39,25 @@ export function hurts(h: Hazard): boolean {
 }
 
 /**
+ * SEEN AND HURTING NO MORE (Hazard.seen, src/sim/contract/types.ts; the lead's ruling of Dec 6, 2026, 3:30 PM
+ * MT: "a hazard seen and hurting no more stays in the lists to the end of its strike"; his order of 4:06 PM
+ * MT; game-plan/ENEMIES-lords.md l.34, l.389). The one place the rider's rule spends a `once` hazard at a
+ * hit of its own or of its cast: one whose maker said 'hurting' gets the word 'spent' and keeps its phase,
+ * so it stays in the lists and is seen to its end; one that is spent by the word already is left; one with
+ * no word (or a word that is none of the contract's: the guard's fault, seenStrays) is spent by its phase
+ * and leaves the lists at the clean-up, as before the word.
+ */
+export function spend(h: Hazard): void {
+  if (h.seen === 'hurting') h.seen = 'spent';
+  else if (!seenSpent(h)) h.phase = 'spent';
+}
+
+/** True for a hazard that hurts no more: spent by its phase, or by the word (seenSpent, the one reading). */
+export function isSpent(h: Hazard): boolean {
+  return h.phase === 'spent' || seenSpent(h);
+}
+
+/**
  * Step 5: the share of his speed that the slow patches over him leave (types.ts, H5;
  * game-plan/ENEMIES-behaviours.md l.542: "rider movement inside it uses `BriarSpeedShare` 0.85 of the
  * current movement speed. No effect outside, no lingering slow, no stacking"; "acts when the rider's
@@ -51,8 +71,14 @@ export function hurts(h: Hazard): boolean {
  * zero would: ENEMIES-lords.md l.34, "No hit changes the knight's ground position or steering"). Every
  * share the rules lay today is a setting inside the range (tests/sim/rider/words.test.ts, B SLOW 1), so
  * no ride meets the throw. A patch in its tell or spent is not read.
+ * THE WALLS' CUT (the lead's row of Dec 6, 2026, 2:41 PM MT, found by the elites builder on BRIAR 1, and
+ * his word of 3:19 PM MT; game-plan/GAME-PLAN-settings.md l.138, "act when the ground pivot is inside the
+ * painted shape"; ENEMIES-behaviours.md l.540, the snag's circle is "clipped to dry playable floor at
+ * lock"): a patch that `cut` says is cut at his pivot is not the painted shape there, and slows nothing.
+ * The caller gives the contract's one reading (clippedAt of his pivot); with none given, no patch is cut.
+ * The data's fault throws before the cut is asked: cut at his pivot or not.
  */
-export function slowShare(hazards: readonly Hazard[], centre: Vec): number {
+export function slowShare(hazards: readonly Hazard[], centre: Vec, cut?: (h: Hazard) => boolean): number {
   let least = 1;
   for (const h of hazards) {
     if (h.effect !== 'slow' || h.phase !== 'live') continue;
@@ -61,7 +87,7 @@ export function slowShare(hazards: readonly Hazard[], centre: Vec): number {
       throw new Error(`The slow patch ${h.id} of "${h.card ?? h.attack}" says the share ${share}: a slow patch's share lies above 0 and at most 1 (src/sim/contract/types.ts, Hazard.share)`);
     }
     if (!(share < least)) continue;
-    if (shapeTouchesRider(h.shape, centre, centre, 0)) least = share;
+    if (shapeTouchesRider(h.shape, centre, centre, 0) && !(h.clip !== undefined && cut !== undefined && cut(h))) least = share;
   }
   return least;
 }
@@ -70,6 +96,14 @@ export function slowShare(hazards: readonly Hazard[], centre: Vec): number {
  * Step 10, before the hazards are read: a group whose time is over is spent no longer (the first tick at
  * or past its `groupUntil`; with none, the first tick at which no live hazard carries its number), and a
  * clock of { every } whose time has run is forgotten.
+ * PICK (src/sim/contract/types.ts, H2, "spent until no live hazard carries its number", and Hazard.seen,
+ * "Its phase stays what it was", say nothing of a hazard spent by the word here; the contract builder's
+ * mail of Dec 6, 2026, 3:43 PM MT: "your call"): a hazard whose phase is live carries its cast's number
+ * on, spent by the word or not, so a cast that is seen still on the floor stays spent, and a piece of it
+ * laid meanwhile lands no second hit (game-plan/ENEMIES-lords.md l.34, "One damage event per card, even if
+ * more than one patch overlaps the rider or the rider re-enters"). To undo: `&& !seenSpent(h)` in the
+ * asking below, and the cast is whole again on the tick after its hit, as it is where no hazard says the
+ * word.
  */
 export function wordsBegin(w: WordsOwn, hazards: readonly Hazard[], now: Tick): void {
   if (w.spent !== undefined) {
@@ -114,7 +148,7 @@ export function mayLand(w: WordsOwn, h: Hazard): boolean {
 export function wordsLanded(w: WordsOwn, hazards: readonly Hazard[], h: Hazard, now: Tick): void {
   if (h.group !== undefined) {
     (w.spent ??= {})[String(h.group)] = h.groupUntil ?? WHILE_LIVE;
-    for (const o of hazards) if (o.once && o.phase === 'live' && o.group === h.group) o.phase = 'spent';
+    for (const o of hazards) if (o.once && o.phase === 'live' && o.group === h.group) spend(o);
   }
   if (h.once || h.again === undefined) return;
   const clock = clockOf(h);

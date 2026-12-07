@@ -16,6 +16,8 @@
 export const READER = 'src/app/hand-moment/data.ts';
 /** The player: the app's count and its gate (rules 9, 10, 12 and 13). */
 const PLAYER = 'src/app/hand-moment/index.ts';
+/** The app's core: the count of a finger's rest (rule 4). */
+const CORE = 'src/app/core.ts';
 /** The words and the top strip's centre (rules 7, 11, 12 and 14). */
 const STAGE = 'src/app/hand-moment/stage.ts';
 /** Every other part of the entrance and of the choice, as shares of a frame (rules 11, 12, 13 and 14). */
@@ -60,6 +62,7 @@ export const PLAYED: Readonly<Record<string, Played>> = {
   level_up_chain_input_opens_s: { part: 'the app\'s gate after new cards stand', by: PLAYER, draws: NO_DRAWING },
   level_up_reduce_motion_fade_s: { part: 'the calm fade of the words and the cards', by: STAGE, draws: APPS },
   level_up_reduce_motion_input_opens_s: { part: 'the app\'s gate under Reduce Motion', by: PLAYER, draws: NO_DRAWING },
+  level_up_long_press_s: { part: 'a finger\'s rest on a card or a tool before its full words open', by: CORE, draws: APPS },
   // kit/addenda/044, rules 1 and 2: the two periods of the paint, each given out as a share that goes round.
   level_up_rays_turn_s: { part: 'one whole turn of the rays behind the words', by: PARTS, draws: EFFECTS },
   level_up_pip_breath_s: { part: 'one breath of the newest pip', by: PARTS, draws: EFFECTS },
@@ -71,11 +74,4 @@ export const WIRING = 'the wiring: a file of the page calls the moment';
 /** A thing owed: what it is, the settings no file reads until it is built, and whose it is. */
 export interface Owed { what: string; settings: readonly string[]; owner: string; rule: string }
 
-export const OWED: readonly Owed[] = [
-  {
-    what: 'the detail on demand: a finger\'s rest on a card or a tool before its full words open',
-    settings: ['level_up_long_press_s'],
-    owner: APPS,
-    rule: 'kit/addenda/037, rule 4 ("the sheet over the card, wherever a finger rests on a card for `level_up_long_press_s`") and rule 17, SECOND ROUND: "the detail on demand (the apps builder)"',
-  },
-];
+export const OWED: readonly Owed[] = [];

@@ -197,8 +197,8 @@
       ],
       "parts": 268,
       "by_state": {
-        "built": 38,
-        "stand-in": 230
+        "built": 44,
+        "stand-in": 224
       }
     },
     {
@@ -255,8 +255,8 @@
       ],
       "parts": 153,
       "by_state": {
-        "stand-in": 96,
-        "built": 57
+        "stand-in": 95,
+        "built": 58
       }
     },
     {
@@ -371,8 +371,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 241,
-      "stand-in": 2068,
+      "built": 248,
+      "stand-in": 2061,
       "fallback": 1
     }
   },
@@ -521,9 +521,9 @@
     {"id":"enemy_la7_gilded_hob","kind":"body","row":"bodies","unit":"land-7","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la7_huntsman_of_the_glade","kind":"body","row":"bodies","unit":"land-7","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la7_armillary_countess","kind":"body","row":"bodies","unit":"land-7","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la7_giant_redcap_cutthroat","kind":"body","row":"bodies","unit":"land-7","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la7_giant_gloam_hound","kind":"body","row":"bodies","unit":"land-7","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la7_giant_blackthorn_knight","kind":"body","row":"bodies","unit":"land-7","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la7_giant_redcap_cutthroat","kind":"body","row":"bodies","unit":"land-7","state":"built","file":null,"hash":null},
+    {"id":"enemy_la7_giant_gloam_hound","kind":"body","row":"bodies","unit":"land-7","state":"built","file":null,"hash":null},
+    {"id":"enemy_la7_giant_blackthorn_knight","kind":"body","row":"bodies","unit":"land-7","state":"built","file":null,"hash":null},
     {"id":"enemy_la7_briar_boggart","kind":"body","row":"bodies","unit":"land-7","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la7_lantern_courtier","kind":"body","row":"bodies","unit":"land-7","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la7_spore_duchess","kind":"body","row":"bodies","unit":"land-7","state":"stand-in","file":null,"hash":null},
@@ -543,9 +543,9 @@
     {"id":"enemy_la8_winged_sentinel","kind":"body","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la8_judicator_of_the_gate","kind":"body","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la8_chime_caller","kind":"body","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la8_giant_marble_acolyte","kind":"body","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la8_giant_brazen_eye_wheel","kind":"body","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la8_giant_dawn_lancer","kind":"body","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la8_giant_marble_acolyte","kind":"body","row":"bodies","unit":"land-8","state":"built","file":null,"hash":null},
+    {"id":"enemy_la8_giant_brazen_eye_wheel","kind":"body","row":"bodies","unit":"land-8","state":"built","file":null,"hash":null},
+    {"id":"enemy_la8_giant_dawn_lancer","kind":"body","row":"bodies","unit":"land-8","state":"built","file":null,"hash":null},
     {"id":"enemy_la8_gold_seam_titan","kind":"body","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la8_arbiter_of_rays","kind":"body","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la8_smoke_chain_bearer","kind":"body","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
@@ -1146,7 +1146,7 @@
     {"id":"cap.bumper","kind":"kit_piece","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null},
     {"id":"cap.trigger","kind":"kit_piece","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null},
     {"id":"cap.small","kind":"kit_piece","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null},
-    {"id":"cap.stick","kind":"kit_piece","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null},
+    {"id":"cap.stick","kind":"kit_piece","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null},
     {"id":"cap.dpad","kind":"kit_piece","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null},
     {"id":"key.square","kind":"kit_piece","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null},
     {"id":"key.wide","kind":"kit_piece","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null},

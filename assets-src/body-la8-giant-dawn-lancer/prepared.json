@@ -1,0 +1,1199 @@
+{
+ "state": "BUILT: 20 takes made, 35 keys cut of 35 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la8_giant_dawn_lancer",
+ "name": "Giant Dawn Lancer",
+ "land": 8,
+ "landName": "Dawnreach Terrace",
+ "giantOf": "Telegraphed Charger",
+ "card": {
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "from": 236,
+  "to": 249,
+  "head": {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 236,
+   "quote": "## Giant Dawn Lancer (giant of the Telegraphed Charger)"
+  }
+ },
+ "parent": {
+  "key": "EN38-5",
+  "name": "Giant Dawn Lancer",
+  "where": "only",
+  "sheet": "references/drafts/round-5/clean/Rouge lite Game - Round 5 EN38-5 - Clean - 1024x1536.webp",
+  "blob": "78da5ff81461d95e57b8169372ae464dd0f461be",
+  "seed": [
+   501,
+   766
+  ],
+  "box": [
+   159,
+   16,
+   845,
+   1517
+  ],
+  "paintPx": 535254,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN38-5-dawn-lancer-cut.png",
+   "w": 686,
+   "h": 1501,
+   "bytes": 1273759,
+   "sha256": "ebff98d93e08025e65a10789e6a63dbf2c05a6c7f3510bb18fc8a655d6729c65"
+  },
+  "crop": {
+   "file": "passed-in/EN38-5-dawn-lancer-crop.png",
+   "w": 734,
+   "h": 1549,
+   "bytes": 1115310,
+   "sha256": "bcbbed3fb28c215a088cf977c97ae3e3c755924357ca9dd7f0253486071d4e85"
+  },
+  "working": {
+   "style": "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+   "styleBlob": "b9d5c63e6f706eab3ac0eb7da9473aa999f1e016",
+   "styleIs": "the elites and giants of its first land",
+   "round": "Round 5",
+   "rule": {
+    "file": "kit/06-ASSETS.md",
+    "line": 309,
+    "quote": "Working: every picture of Rounds 5, 6 and 7"
+   },
+   "use": {
+    "file": "kit/06-ASSETS.md",
+    "line": 313,
+    "quote": "A working picture is what a part is built from"
+   }
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-dawn-lancer-crop.png",
+  "of": "original/t2_look.png",
+  "ofSha256": "ab30862eb4b487878db6b502d64a0c6a03c92052cb995a2c95db9fdc110e7026",
+  "box": [
+   186,
+   22,
+   1239,
+   1235
+  ],
+  "w": 1101,
+  "h": 1261,
+  "bytes": 1124242,
+  "sha256": "55e203f4169032631a934d5c43acaf56e39d3154907540fb38ec02d2f7705a88",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Walk",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 239,
+   "quote": "it walks with the lance braced across its chest"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 242,
+   "quote": "Opening pose: the lance driven point down in the floor, both hands on the shaft, head bowed against it. Held and breathing"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 620,
+   "quote": "the ram dropped across its feet, hands on its knees, head hung"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "line": 239,
+  "quote": "Painted apart: the lance (its own pivot at the hands); the helm wings; the tabard"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "line": 238,
+  "quote": "Picture: to be drawn"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "ram-tell",
+   "keys": [
+    "ram-tell-1",
+    "ram-tell-2",
+    "ram-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 245,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "ram-strike",
+   "keys": [
+    "ram-strike-1",
+    "ram-strike-2",
+    "ram-strike-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 245,
+    "quote": "Strike 3"
+   }
+  },
+  {
+   "clip": "ram-recovery",
+   "keys": [
+    "ram-recovery-1",
+    "ram-recovery-2",
+    "ram-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 245,
+    "quote": "Recovery 3"
+   }
+  },
+  {
+   "clip": "breaker-tell",
+   "keys": [
+    "breaker-tell-1",
+    "breaker-tell-2",
+    "breaker-tell-3",
+    "breaker-tell-4"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 248,
+    "quote": "Tell 4"
+   }
+  },
+  {
+   "clip": "breaker-strike",
+   "keys": [
+    "breaker-strike-1",
+    "breaker-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 248,
+    "quote": "Strike 2"
+   }
+  },
+  {
+   "clip": "breaker-recovery",
+   "keys": [
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 248,
+    "quote": "Recovery 3"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN38-5-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Dawn Lancer's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the walk, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 239,
+     "quote": "it walks with the lance braced across its chest"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "three keys of the walk (near step, passing, far step); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624). The sway of the tabard and the glint of the helm's wings between them are small motion by code: the parts the card names as painted apart are not prepared as layers, the lance among them.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 240,
+     "quote": "Entry: 1, it marches through the ring of light, lance braced across its chest; 2, it stamps to attention; 3, it lowers the lance to point at the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 4,
+   "keys": [
+    "rest-1",
+    "rest-2",
+    "rest-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 241,
+     "quote": "Rest: 1, lance braced across its chest; 2, helm turning; 3, a stamp"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the sway of the tabard and the glint of the helm's wings between them are small motion by code.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 242,
+     "quote": "Opening pose: the lance driven point down in the floor, both hands on the shaft, head bowed against it. Held and breathing"
+    }
+   ],
+   "pick": "two keys of the card's one held pose: the breath in and the breath out (\"Held and breathing\"). The floor is not painted, so the lance's point rests on the ground line: that it is driven into the marble is the effects' crack or is not shown.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 4,
+   "keys": [
+    "flinch-1",
+    "flinch-2",
+    "flinch-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 243,
+     "quote": "Flinch: 1, the helm rings; 2, a step back; 3, the lance steadied"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramtell",
+   "piece": "ram-tell",
+   "figures": 4,
+   "keys": [
+    "ram-tell-1",
+    "ram-tell-2",
+    "ram-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 245,
+     "quote": "Tell 3: the lance swung down and couched under the arm; the head lowered behind the helm's wings; a foot scuffed on the marble (held)"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramstrike",
+   "piece": "ram-strike",
+   "figures": 4,
+   "keys": [
+    "ram-strike-1",
+    "ram-strike-2",
+    "ram-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 245,
+     "quote": "Strike 3 (the behaviours file's 3/3/3 set): the drive off the lead foot; travel, the run with the lance levelled; the brake at the lane's end"
+    }
+   ],
+   "pick": "three keys, the card's three poses (\"the behaviours file's 3/3/3 set\"); the lane is the mark's.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramrecovery",
+   "piece": "ram-recovery",
+   "figures": 4,
+   "keys": [
+    "ram-recovery-1",
+    "ram-recovery-2",
+    "ram-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 245,
+     "quote": "Recovery 3: planted skid; head drop; stand"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_walltella",
+   "piece": "wall-tell-a",
+   "figures": 3,
+   "keys": [
+    "breaker-tell-1",
+    "breaker-tell-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of Wall Breaker, its first two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 248,
+     "quote": "Tell 4: it lifts the lance high over its head, point down; levels it along the lane; stamps once; stamps again (held)"
+    }
+   ],
+   "pick": "the card's four poses on two sheets of two keys (a sheet holds at most four figures with the reference pose; the lance is long).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_walltellb",
+   "piece": "wall-tell-b",
+   "figures": 3,
+   "keys": [
+    "breaker-tell-3",
+    "breaker-tell-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of Wall Breaker, its last two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 248,
+     "quote": "Tell 4: it lifts the lance high over its head, point down; levels it along the lane; stamps once; stamps again (held)"
+    }
+   ],
+   "pick": "the last two of the card's four poses, the two stamps.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_wallstrike",
+   "piece": "wall-strike",
+   "figures": 3,
+   "keys": [
+    "breaker-strike-1",
+    "breaker-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of Wall Breaker",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 248,
+     "quote": "Strike 2: travel, the run with the lance high; impact pose, the lance driven point down into the floor at the lane's end as the end ring's damage starts"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the lane and the end ring are the marks'. The floor is not painted, so the lance's point stands on the ground line.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_wallrecovery",
+   "piece": "wall-recovery",
+   "figures": 4,
+   "keys": [
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of Wall Breaker",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 248,
+     "quote": "Recovery 3: the lance stuck upright in the marble; it heaves at it; it pulls it free, open (`open_bonus_giant`)"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 244,
+     "quote": "Death: 1, drops the lance; 2, staggers; 3, falls across it; 4, bronze dust and gold flakes, fading"
+    }
+   ],
+   "pick": "three keys of the card's four poses: the fourth is \"bronze dust and gold flakes, fading\", the effects' dust and the code's fade over the third key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got three things wrong. First: the weapon is NOT a spear and its shaft is NOT round. It is a jousting lance of bronze made of one thick four-sided beam, square in section, with flat faces and long sharp edges, as thick as the lancer's forearm and banded with gold; and its head is no leaf-shaped spearhead but a long plain four-sided spike, a squared pyramid of bronze that tapers to a point, of one piece with the shaft. Second: the tabard carries exactly ONE gold sun, large, on the chest, and nothing below it: no second sun and no other emblem. Third: the helm's two bronze wings are long and lie swept back and a little down, like a bird's folded wings, their tips reaching behind the head and past the shoulders; they do not stand up above the helm. The lance stays braced across the chest in both hands as described, its butt clear of the legs, and the whole figure with its lance and its wings stands inside the picture with a clear empty margin on every side."
+  },
+  {
+   "file": "t2_rest",
+   "piece": "rest",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the tabard of every figure carries exactly ONE gold sun, on the chest above the belt, and the long panel of the tabard that hangs below the belt is plain dark navy cloth with a gold-trimmed hem and nothing painted on it: no second sun, no star and no emblem below the belt in any figure, the first figure too."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the point of the lance in the last figure touched the picture's right edge. Draw all four figures a little smaller and set them closer together, so that an empty band at least as wide as one figure's body stays clear between the last lance point and the picture's right edge and between the first figure and its left edge."
+  },
+  {
+   "file": "t3_flinch",
+   "piece": "flinch",
+   "take": 3,
+   "adds": "Mind this above all, since the last two tries got it wrong. First: the tabard of every figure carries exactly ONE gold sun, on the chest above the belt, and the long panel of the tabard that hangs below the belt is plain dark navy cloth with a gold-trimmed hem and nothing painted on it: no second sun, no star and no emblem below the belt in any figure, the first figure too. Second: draw all four figures a little smaller and set them closer together, so that an empty band at least as wide as one figure's body stays clear between the last lance point and the picture's right edge."
+  },
+  {
+   "file": "t2_ramstrike",
+   "piece": "ram-strike",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the tabard of every figure carries exactly ONE gold sun, on the chest above the belt, and the long panel of the tabard that hangs below the belt is plain dark navy cloth with a gold-trimmed hem and nothing painted on it: no second sun, no star and no emblem below the belt in any figure, the first figure too."
+  },
+  {
+   "file": "t2_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the tabard of every figure carries exactly ONE gold sun, on the chest above the belt, and the long panel of the tabard that hangs below the belt is plain dark navy cloth with a gold-trimmed hem and nothing painted on it: no second sun, no star and no emblem below the belt in any figure, the first figure too."
+  }
+ ],
+ "built": {
+  "keys": 35,
+  "keyNames": [
+   "breaker-recovery-1",
+   "breaker-recovery-2",
+   "breaker-recovery-3",
+   "breaker-strike-1",
+   "breaker-strike-2",
+   "breaker-tell-1",
+   "breaker-tell-2",
+   "breaker-tell-3",
+   "breaker-tell-4",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "ram-recovery-1",
+   "ram-recovery-2",
+   "ram-recovery-3",
+   "ram-strike-1",
+   "ram-strike-2",
+   "ram-strike-3",
+   "ram-tell-1",
+   "ram-tell-2",
+   "ram-tell-3",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_ramtell.png",
+   "original/t1_wallrecovery.png",
+   "original/t1_wallstrike.png",
+   "original/t1_walltella.png",
+   "original/t1_walltellb.png",
+   "original/t2_ramrecovery.png",
+   "original/t2_ramstrike.png",
+   "original/t2_rest.png",
+   "original/t3_flinch.png"
+  ],
+  "clips": {
+   "move": 3,
+   "entry": 3,
+   "open": 2,
+   "ram-tell": 3,
+   "breaker-tell": 4,
+   "breaker-strike": 2,
+   "breaker-recovery": 3,
+   "death": 3,
+   "rest": 3,
+   "ram-strike": 3,
+   "ram-recovery": 3,
+   "flinch": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-dawn-lancer-crop.png",
+   "measure": "height",
+   "px": 637,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "boots"
+ },
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:12 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN38-5-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1331520,
+   "sha256": "50c005eed2a9a836922baa81542888c9542c878c089a970334bd68a9a89dcfe6",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 6, 2026, 5:23 PM MT (it was kept as the first look and stands so on the sheet of 5:15 PM MT, beside the plan's painting EN38-5): its lance has a round shaft and a leaf-shaped spearhead, not the card's squared lance, two suns stand on the tabard, and the helm's wings stand up and do not sweep back past the shoulders. Take 2 is the look. As it was booked: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-5 of Round 5: the same lancer in black plate trimmed with bronze and gold, the winged helm and the navy tabard. STATED, my eye: the lance is braced across the chest in both hands at a slant, as the card says, where EN38-5 holds a spear upright; its head rises up and forward to the right past the helm and its butt ends out to the left at the height of the thigh, clear of both legs and boots; it stands on both boots, turned to the right. NOT as asked: the shaft is round and its head a leaf-shaped spearhead, not the squared lance with a four-sided spike; the tabard carries TWO gold suns, one on the chest and one on the skirt, not one; the helm's wings stand up and back and do not sweep past the shoulders. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 6, 2026, 5:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN38-5-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1356869,
+   "sha256": "ab30862eb4b487878db6b502d64a0c6a03c92052cb995a2c95db9fdc110e7026",
+   "kept": true,
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, the second take the lead ruled on Dec 6, 2026, 5:21 PM MT (\"a squared bronze lance whose head is a squared spike, ONE gold sun on the tabard, the helms wings swept back past the shoulders, the lance braced across the chest\"): the same lancer in black obsidian plate trimmed with bronze and gold, the closed helm, the navy tabard. STATED, my eye: the lance is a thick four-sided bronze beam with a four-sided spike for a head, braced across the chest in both hands at a slant, the spike up and to the right past the helm, the butt out to the left at the height of the hip, clear of the legs; the helm's wings sweep back past the near shoulder. A FAULT THAT REMAINS: TWO gold suns on the tabard, one on the chest and one below the belt, where ONE was asked twice. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1568210,
+   "sha256": "ee60dc777e59b05caf89ecaff62456dca83a594371e1763c3edad5f399fea804",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2200783,
+   "sha256": "f0fd41e2e5e8c44b9de6c25d9c9659e322fc2f43ca36ae98a38abb435c09af55",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1947,
+   "h": 808,
+   "bytes": 1628468,
+   "sha256": "be142b971b613e9223be9c15beca1bc8bf3ee634c1c9a1e11644e057d776dd57",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 1947x808 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramtell",
+   "piece": "ram-tell",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_ramtell",
+   "w": 2153,
+   "h": 730,
+   "bytes": 1311819,
+   "sha256": "872fedd421b25e742e52a383fce1e78f76dc14a89d236819598a2beeb97d80d4",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2153x730 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_walltella",
+   "piece": "wall-tell-a",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_walltella",
+   "w": 1916,
+   "h": 821,
+   "bytes": 1562083,
+   "sha256": "259c3750263511d8a5ef72d93ca2aa3d4449b88c0c294215deac93264e7086d0",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 1916x821 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_walltellb",
+   "piece": "wall-tell-b",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_walltellb",
+   "w": 1942,
+   "h": 809,
+   "bytes": 1352785,
+   "sha256": "e775aa91f8174784722e2c65ec31bed76fa23d5375bb7a3ea33e2351b5d1a543",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 1942x809 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_wallstrike",
+   "piece": "wall-strike",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_wallstrike",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2303114,
+   "sha256": "c95e9f9b7da2f92f6bedb5620ec95eeb773d8b1350aa45384cbb7e7c3b316626",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_wallrecovery",
+   "piece": "wall-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_wallrecovery",
+   "w": 1920,
+   "h": 819,
+   "bytes": 1560381,
+   "sha256": "257c7b3d9b790b1d77e6d653c1c7dc5545ed7b9eeacec596c21d9dbab5a79d0a",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 1920x819 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2086,
+   "h": 754,
+   "bytes": 1084518,
+   "sha256": "ae78dc3e841fc7dd7c98d0712e27d7672eb8a89f8e36c1a29729d73c2aaf9338",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2086x754 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1697707,
+   "sha256": "f0c469efd9c94ad4a252de23ba5441f8cd709de1b264de777fcd8831f7e59e69",
+   "kept": false,
+   "why": "all three keys carry a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1784240,
+   "sha256": "74aa7711627bfe5a1444e3b5d6f76641b88a09aa5dadb9694351b771bbe97bb4",
+   "kept": false,
+   "why": "the lance's point of figure 4 stands on the right edge of the canvas: 8 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; 10 solid pixels on a canvas edge."
+  },
+  {
+   "file": "t1_ramstrike",
+   "piece": "ram-strike",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_ramstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1256415,
+   "sha256": "d63f5d82dd16f3df4be4cc8ffea50e85afb35a43ac43048cb07dc4460affbb48",
+   "kept": false,
+   "why": "the last key, the brake, carries a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_ramrecovery",
+   "w": 2020,
+   "h": 778,
+   "bytes": 1615769,
+   "sha256": "f8cd80eebce8fe4eec4d6f2c1fde5f3acab07c7aa6f67ca6a94bfa38d6cfc183",
+   "kept": false,
+   "why": "the last key, the stand, carries a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2020x778 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_rest",
+   "piece": "rest",
+   "take": 2,
+   "at": "Dec 6, 2026, 6:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_rest",
+   "w": 2126,
+   "h": 740,
+   "bytes": 1689695,
+   "sha256": "eeca59fd9850df9aa414b2a08f97f62fe0a71398a2d6ebd6b6340923ffa47497",
+   "kept": true,
+   "why": "every key carries one sun, on the chest; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 2126x740 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_ramstrike",
+   "piece": "ram-strike",
+   "take": 2,
+   "at": "Dec 6, 2026, 6:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_ramstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1327281,
+   "sha256": "d1fc63afd4212a5aaf6710d1f3374fadc3e19cbd04e70fa8b575e06ef4b9c611",
+   "kept": true,
+   "why": "every key carries one sun, on the chest; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 2,
+   "at": "Dec 6, 2026, 6:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_ramrecovery",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2219260,
+   "sha256": "dfe9b6112728495bdb6957357177fdb6afc177f8aae7cff3dbfde58630cdd984",
+   "kept": true,
+   "why": "every key carries one sun, on the chest; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "at": "Dec 6, 2026, 6:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_flinch",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1132691,
+   "sha256": "ac274dfa85ed42cd53645b52530a3ec487a398e76ccb6d0d494872990fa6aff1",
+   "kept": false,
+   "why": "no solid pixel on an edge now, but the last key, the lance steadied, carries a second sun low on the tabard MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t3_flinch",
+   "piece": "flinch",
+   "take": 3,
+   "at": "Dec 6, 2026, 6:28 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t3_flinch",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1273183,
+   "sha256": "c729d3cf0203ffb67e22e661c80f0b10342625ccbc241a57a6ea5c63f9f38cc9",
+   "kept": true,
+   "why": "every key carries one sun, on the chest; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "breaker-recovery-1",
+  "breaker-recovery-2",
+  "breaker-recovery-3",
+  "breaker-strike-1",
+  "breaker-strike-2",
+  "breaker-tell-1",
+  "breaker-tell-2",
+  "breaker-tell-3",
+  "breaker-tell-4",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "flinch-3",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "ram-recovery-1",
+  "ram-recovery-2",
+  "ram-recovery-3",
+  "ram-strike-1",
+  "ram-strike-2",
+  "ram-strike-3",
+  "ram-tell-1",
+  "ram-tell-2",
+  "ram-tell-3",
+  "rest-1",
+  "rest-2",
+  "rest-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

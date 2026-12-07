@@ -5,9 +5,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
-import { CROSSED_GRAFT_KEY, crossedGraft, graftOwn } from '../../../src/sim/boss/breaker-la2';
-import { solidCircle } from '../../../src/sim/contract/index';
-import type { LevelId, Solid, Vec } from '../../../src/sim/contract/index';
+import { CROSSED_GRAFT_KEY, SEAM_ID, SEAM_KIND, SEAM_STATES, crossedGraft, graftOwn } from '../../../src/sim/boss/breaker-la2';
+import { groundStrays, groundsOf, solidCircle } from '../../../src/sim/contract/index';
+import type { FightGround, LevelId, Solid, Vec } from '../../../src/sim/contract/index';
 import { NEAR, bossBody, bossFixture, enter, hit, momentOf, moments, own, phaseLog, rideTo, tick, until } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -345,5 +345,153 @@ describe('Crossed Graft: the crossings (l.33, l.34)', () => {
     expect(f.state.boss!.own[CROSSED_GRAFT_KEY]).toBeUndefined();
     const log = phaseLog(f, () => own(f).loop === 1);
     expect(log.some((p) => p.phase === 'sign')).toBe(false);
+  });
+});
+
+// kit/REQUESTS.md R26, the mapper's row O275: the seam stood in fight.own['breaker.la2'] alone, which the
+// picture does not read, so it was unseen in a run. It is said among the fight's grounds (the contract's
+// BossFight.grounds, FightGround), in the form the contract's guard holds (groundStrays), on every tick.
+describe('Crossed Graft: the seam among the fight\'s grounds (the contract\'s BossFight.grounds; R26)', () => {
+  /** The fight's grounds as they stand, the guard asked on the way: the form holds on this tick. */
+  function grounds(f: BossFixture): readonly FightGround[] {
+    expect(groundStrays(f.state.boss, f.state.clock.tick)).toEqual([]);
+    return groundsOf(f.state.boss);
+  }
+
+  /** The side of the seam's line a place lies on, as FightGround.side words it (types.ts). */
+  function sideOf(g: FightGround, p: Vec): number {
+    if (g.shape.kind !== 'capsule') throw new Error('the seam is no line');
+    return Math.sign((g.shape.x1 - g.shape.x0) * (p.y - g.shape.y0) - (g.shape.y1 - g.shape.y0) * (p.x - g.shape.x0));
+  }
+
+  it('is one ground from the tick it is locked: its kind the seam\'s word, a line between the seam\'s two ends, shown from the lock to the fill\'s end, in its first state, its side the rider\'s (l.32 "light the nearer side\'s ticks first")', () => {
+    const f = sentinel();
+    const { rider } = offered(f);
+    const g = graftOwn(f.state.boss!);
+    const list = grounds(f);
+    expect(list.length).toBe(1);
+    const seam = list[0]!;
+    expect(seam).toEqual({ id: SEAM_ID, kind: SEAM_KIND, shape: { kind: 'capsule', ...g.seam, r: 0 }, since: g.from, until: g.until, side: sideOf(seam, rider) });
+    expect(Math.abs(seam.side!)).toBe(1);
+    expect(seam.since).toBe(f.state.clock.tick);
+    expect('state' in seam).toBe(false);
+    expect('stateSince' in seam).toBe(false);
+  });
+
+  it('changes its state at each crossing and keeps the tick of it: the first (l.33 "the far ticks turn into return arrows"), then the return; its id, its line, its ticks and its side stay', () => {
+    const f = sentinel();
+    const n = f.data.number;
+    const { rider, mid } = offered(f);
+    const g = graftOwn(f.state.boss!);
+    const first = { ...grounds(f)[0]! };
+    // Out past the seam: every tick of the ride the ground stands, in its first state until the crossing.
+    const out = { x: mid.x + n('rider_body_radius_L'), y: mid.y };
+    let crossedAt = -1;
+    for (;;) {
+      const p = f.state.rider.pos;
+      const d = Math.hypot(out.x - p.x, out.y - p.y);
+      if (d <= NEAR) break;
+      const step = Math.min(n('knight_ride_speed_L_s') / f.data.stepHz, d);
+      rideTo(f, { x: p.x + ((out.x - p.x) / d) * step, y: p.y + ((out.y - p.y) / d) * step });
+      tick(f);
+      const now = grounds(f)[0]!;
+      if (g.crossings === 0) expect(now).toEqual(first);
+      else if (crossedAt < 0) crossedAt = f.state.clock.tick;
+    }
+    expect(g.crossings).toBe(1);
+    expect(crossedAt).toBeGreaterThan(first.since);
+    expect(grounds(f)).toEqual([{ ...first, state: SEAM_STATES[0], stateSince: crossedAt }]);
+    // Back: the return is the second state, said on the tick it is ridden.
+    let returnedAt = -1;
+    for (;;) {
+      const p = f.state.rider.pos;
+      const d = Math.hypot(rider.x - p.x, rider.y - p.y);
+      if (d <= NEAR) break;
+      const step = Math.min(n('knight_ride_speed_L_s') / f.data.stepHz, d);
+      rideTo(f, { x: p.x + ((rider.x - p.x) / d) * step, y: p.y + ((rider.y - p.y) / d) * step });
+      tick(f);
+      if (g.crossings === 2 && returnedAt < 0) returnedAt = f.state.clock.tick;
+      else if (g.crossings === 1) expect(grounds(f)).toEqual([{ ...first, state: SEAM_STATES[0], stateSince: crossedAt }]);
+    }
+    expect(g.crossings).toBe(2);
+    expect(returnedAt).toBeGreaterThan(crossedAt);
+    expect(grounds(f)).toEqual([{ ...first, state: SEAM_STATES[1], stateSince: returnedAt }]);
+    expect(new Set<string>(SEAM_STATES).size).toBe(SEAM_STATES.length);
+  });
+
+  it('stands on every tick of the fill and is taken out on the tick the fill ends, the key with it: with the return ridden (the hold begins) and with none', () => {
+    for (const back of [true, false]) {
+      const f = sentinel();
+      const { rider, mid } = offered(f);
+      const g = graftOwn(f.state.boss!);
+      const end = g.until;
+      if (back) {
+        ride(f, { x: mid.x + f.data.number('rider_body_radius_L'), y: mid.y });
+        ride(f, rider);
+      }
+      while (f.state.clock.tick < end - 1) {
+        tick(f);
+        expect(grounds(f).length, `tick ${f.state.clock.tick} of a fill that ends at ${end}`).toBe(1);
+        expect(own(f).phase).toBe('sign');
+      }
+      tick(f);
+      expect(f.state.clock.tick).toBe(end);
+      expect(own(f).phase).toBe(back ? 'earned' : 'opening');
+      expect(grounds(f)).toEqual([]);
+      expect('grounds' in f.state.boss!).toBe(false);
+      // And nothing of it comes back in the hold or the opening that follows.
+      until(f, () => {
+        expect(grounds(f)).toEqual([]);
+        return own(f).loop === 1;
+      }, 'the second loop');
+    }
+  });
+
+  it('a Rise again in the fill and the Sentinel\'s death in the fill take it out at once, the key with it', () => {
+    const rose = sentinel();
+    offered(rose);
+    expect(grounds(rose).length).toBe(1);
+    boss.rest!(rose.state, rose.ctx, rose.data.number('revive_boss_rest_s'));
+    expect(grounds(rose)).toEqual([]);
+    expect('grounds' in rose.state.boss!).toBe(false);
+
+    const dead = sentinel();
+    offered(dead);
+    expect(grounds(dead).length).toBe(1);
+    expect(hit(dead, bossBody(dead).hp * 2).killed).toBe(true);
+    expect(dead.state.boss!.stage).toBe('dead');
+    expect(grounds(dead)).toEqual([]);
+    expect('grounds' in dead.state.boss!).toBe(false);
+  });
+
+  it('the second loop\'s seam is a ground anew, shown from its own lock; where no seam is offered and in another land\'s fight the key is never said', () => {
+    const f = sentinel();
+    offered(f);
+    const first = { ...grounds(f)[0]! };
+    until(f, () => own(f).loop === 1, 'the second loop');
+    const ring = ringOf(f);
+    endQuake(f, { x: ring.x - 4 * bossBody(f).radius, y: ring.y }, { x: ring.x, y: ring.y });
+    expect(own(f).phase).toBe('sign');
+    const second = grounds(f)[0]!;
+    expect(second.since).toBe(f.state.clock.tick);
+    expect(second.since).toBeGreaterThan(first.until);
+    expect(second.until - second.since).toBe(f.ctx.ticks(fillS(f, false)));
+    expect('state' in second).toBe(false);
+
+    // Not offered: the rider by the east wall and the Sentinel a rider's body from him (neither side is clear).
+    const none = sentinel();
+    const r = ringOf(none);
+    const body = none.data.number('rider_body_radius_L');
+    const by = { x: r.x + r.r - body, y: r.y };
+    endQuake(none, { x: by.x - bossBody(none).radius - 2 * body, y: r.y }, by);
+    expect(own(none).phase).toBe('opening');
+    expect('grounds' in none.state.boss!).toBe(false);
+
+    const other = bossFixture();
+    enter(other, 1);
+    phaseLog(other, () => {
+      expect('grounds' in other.state.boss!).toBe(false);
+      return own(other).loop === 1;
+    });
   });
 });

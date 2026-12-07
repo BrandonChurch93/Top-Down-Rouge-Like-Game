@@ -11,19 +11,20 @@
 //                 loads nothing.
 // Each line hangs on its pack, so a body whose sheet is not loaded keeps the scene's stand-in.
 import { frameInfo, paint } from '../../index';
+import { paintedAs } from '../plan';
 import type { BodyLine } from '../index';
 import type { FrameBook } from '../regular';
 import { deathTicks } from './big';
 import { CAPTAIN_PART, captainBody } from './captain';
 import { warchiefPainter } from './carried';
-import { GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
+import { GIANT_LANCER_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { BADGER_PART, badgerBody, strongerBadgerKey } from './badger';
 import { elitePainter } from './elite';
 import { FOX_PART, foxBody, saddleRiseL } from './fox';
-import { GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
-import { GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
-import { GIANT_GOLEM_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
+import { GIANT_GLOAM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
+import { GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
+import { GIANT_GOLEM_PART, GIANT_KNIGHT_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import type { LayeredBody } from './layered';
 import { isStrongerFrame, layeredPainter, layeredTopL } from './layered';
@@ -34,7 +35,7 @@ import { codeMotionOfBig, partKeys } from './plan';
 import type { PartName } from './plan';
 import { QUARRELMASTER_PART, quarrelmasterBody } from './quarrelmaster';
 import type { StandardBody } from './standard';
-import { STANDARD_PART, standardBody, standardPainter, strongerStandardKey } from './standard';
+import { STANDARD_PART, standardBody, standardDeathBox, standardPainter, strongerStandardKey } from './standard';
 import { partPaintedTopL, partTopL, partWholeTopL } from './top';
 import { WARCHIEF_PART, strongerKey, warchiefBody } from './warchief';
 
@@ -107,6 +108,12 @@ function badgerOnce(): BigBody {
 
 const warchiefOnce = once(() => warchiefBody(WARCHIEF_PART));
 const foxOnce = once(() => foxBody(FOX_PART));
+const redcapOnce = once(() => giantBody(GIANT_REDCAP_PART));
+const gloamOnce = once(() => flankerGiantBody(GIANT_GLOAM_PART));
+const knightOnce = once(() => heavyGiantBody(GIANT_KNIGHT_PART));
+const acolyteOnce = once(() => giantBody(GIANT_ACOLYTE_PART));
+const wheelOnce = once(() => flankerGiantBody(GIANT_WHEEL_PART));
+const lancerOnce = once(() => chargerGiantBody(GIANT_LANCER_PART));
 let standard: StandardBody | null = null;
 function standardOnce(): StandardBody {
   standard ??= standardBody(STANDARD_PART);
@@ -136,6 +143,12 @@ const BADGER = partKeys(BADGER_PART);
 const WARCHIEF = partKeys(WARCHIEF_PART);
 const STANDARD = partKeys(STANDARD_PART);
 const FOX = partKeys(FOX_PART);
+const REDCAP = partKeys(GIANT_REDCAP_PART);
+const GLOAM = partKeys(GIANT_GLOAM_PART);
+const KNIGHT = partKeys(GIANT_KNIGHT_PART);
+const ACOLYTE = partKeys(GIANT_ACOLYTE_PART);
+const WHEEL = partKeys(GIANT_WHEEL_PART);
+const LANCER = partKeys(GIANT_LANCER_PART);
 
 /** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
 export const LINES: readonly BodyLine[] = [
@@ -164,6 +177,14 @@ export const LINES: readonly BodyLine[] = [
   { pack: STANDARD.pack, look: STANDARD.look, form: STANDARD.form, painter: (frames: FrameBook) => standardPainter(standardOnce(), frames) },
   // the Fox Plunder-Rider: the rider's layer over the galloping boar, and whole baked keys (./fox.ts; BigPose.over)
   { pack: FOX.pack, look: FOX.look, form: FOX.form, painter: (frames: FrameBook) => bigPainter(foxOnce(), frames) },
+  // land 7's three giants (game-plan/boss-cards/LA7-gloaming-glade.md l.204 to l.242)
+  { pack: REDCAP.pack, look: REDCAP.look, form: REDCAP.form, painter: (frames: FrameBook) => bigPainter(redcapOnce(), frames) },
+  { pack: GLOAM.pack, look: GLOAM.look, form: GLOAM.form, painter: (frames: FrameBook) => bigPainter(gloamOnce(), frames) },
+  { pack: KNIGHT.pack, look: KNIGHT.look, form: KNIGHT.form, painter: (frames: FrameBook) => bigPainter(knightOnce(), frames) },
+  // land 8's three giants (game-plan/boss-cards/LA8-dawnreach-terrace.md l.209 to l.249)
+  { pack: ACOLYTE.pack, look: ACOLYTE.look, form: ACOLYTE.form, painter: (frames: FrameBook) => bigPainter(acolyteOnce(), frames) },
+  { pack: WHEEL.pack, look: WHEEL.look, form: WHEEL.form, painter: (frames: FrameBook) => bigPainter(wheelOnce(), frames) },
+  { pack: LANCER.pack, look: LANCER.look, form: LANCER.form, painter: (frames: FrameBook) => bigPainter(lancerOnce(), frames) },
 ];
 
 /** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
@@ -228,7 +249,7 @@ export interface BigTop { readonly look: string; readonly form: string; readonly
  * `topL`, where a line has one: the top of a body whose keys alone do not say it. A body painted in layers
  * raises its weapon by code, higher than any of its frames stands as painted (./layered.ts, layeredTopL).
  */
-const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }; radiusL: () => number; deathTicks: () => number; topL?: () => number }[] = [
+const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }; radiusL: () => number; deathTicks: () => number; topL?: () => number; deathBox?: (frames: FrameBook) => BigDeathBox | null }[] = [
   { part: GIANT_BOAR_PART, keys: GIANT, radiusL: () => giantOnce().radiusL, deathTicks: () => deathTicks(giantOnce().clips) },
   { part: OGRE_PART, keys: OGRE, radiusL: () => ogreOnce().radiusL, deathTicks: () => deathTicks(ogreOnce().clips) },
   { part: CAPTAIN_PART, keys: CAPTAIN, radiusL: () => captainOnce().radiusL, deathTicks: () => captainOnce().clips.death.ticks },
@@ -264,14 +285,21 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   // WOULD FAULT: in the stronger form a thing the scene lifts by this top lies on the taller standard while he
   // holds it up. To undo: no `keep` here, and the plain form's top rises with the stronger form's keys.
   { part: WARCHIEF_PART, keys: WARCHIEF, radiusL: () => warchiefOnce().radiusL, deathTicks: () => deathTicks(warchiefOnce().clips), topL: () => partWholeTopL(WARCHIEF_PART, (key) => !strongerKey(key)) },
-  // the standard stands as painted, by no squash and no lean (./standard.ts); it has no death of its own: no death key, no death box
+  // the standard stands as painted, by no squash and no lean (./standard.ts); it has no death key of its own: it tilts, falls and
+  // pales with its boss in the keys it lives in, and its death box is the box of that whole fall (./standard.ts, standardDeathBox)
   // the plain standard's top, as painted, for both forms (the Warchief's line above: the same pick and the same undo)
-  { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => 0, topL: () => partPaintedTopL(STANDARD_PART, (key) => !strongerStandardKey(key)) },
+  { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => standardOnce().death.hitstop + standardOnce().death.fall, deathBox: (frames) => standardDeathBox(standardOnce(), frames), topL: () => partPaintedTopL(STANDARD_PART, (key) => !strongerStandardKey(key)) },
   // the rider's keys ride over the boar's by the saddle (./fox.ts): every key with both limits whole, and over it the saddle's highest rise, stretched by the whole squash limit
   {
     part: FOX_PART, keys: FOX, radiusL: () => foxOnce().radiusL, deathTicks: () => deathTicks(foxOnce().clips),
     topL: () => partWholeTopL(FOX_PART) + saddleRiseL(FOX_PART) * (1 + codeMotionOfBig().squashShare),
   },
+  { part: GIANT_REDCAP_PART, keys: REDCAP, radiusL: () => redcapOnce().radiusL, deathTicks: () => deathTicks(redcapOnce().clips) },
+  { part: GIANT_GLOAM_PART, keys: GLOAM, radiusL: () => gloamOnce().radiusL, deathTicks: () => deathTicks(gloamOnce().clips) },
+  { part: GIANT_KNIGHT_PART, keys: KNIGHT, radiusL: () => knightOnce().radiusL, deathTicks: () => deathTicks(knightOnce().clips) },
+  { part: GIANT_ACOLYTE_PART, keys: ACOLYTE, radiusL: () => acolyteOnce().radiusL, deathTicks: () => deathTicks(acolyteOnce().clips) },
+  { part: GIANT_WHEEL_PART, keys: WHEEL, radiusL: () => wheelOnce().radiusL, deathTicks: () => deathTicks(wheelOnce().clips) },
+  { part: GIANT_LANCER_PART, keys: LANCER, radiusL: () => lancerOnce().radiusL, deathTicks: () => deathTicks(lancerOnce().clips) },
 ];
 const topOf = (line: (typeof TOP_LINES)[number]): number => (line.topL ? line.topL() : partTopL(line.part));
 
@@ -315,18 +343,25 @@ const FIRST_DEATH_KEY = 'death-1';
  * PICK (the seam's words name "the picture a body is drawn as on the tick of its death"; a giant and a boss hold,
  * through the hitstop, the pose of the tick they died, whichever it was, and the first death key follows it): the
  * box is the first death key's, as for the small bodies, so one box answers every death of a body.
- * NULL for a look and form no big body has, for a body that waits for its pack (WAITING), for a part that has no
- * death of its own (the Warchief's standard: the rules fade it with its boss), and while the pack is not entered
- * or holds no such key. NOT IN THE BOX: an elite's rim and ring, and the contact shadow.
+ * A PART WITH NO DEATH KEY OF ITS OWN (the Warchief's standard: it tilts, falls and pales with its boss in the
+ * keys it lives in): the box of every picture its painter can lay through that death, about the item's place, and
+ * its boss's ticks (./standard.ts, standardDeathBox, with its picks).
+ * NULL for a look and form no big body has, for a body that waits for its pack (WAITING), and while the pack is
+ * not entered or holds no such key. NOT IN THE BOX: an elite's rim and ring, and the contact shadow.
  * Reads the register's frames and changes nothing.
  */
 export function bigDeathBoxL(look: string, form: string, size?: number, frames: FrameBook | undefined = frameInfo): BigDeathBox | null {
   const line = TOP_LINES.find((l) => l.keys.look === look && l.keys.form === form);
-  if (!line || waits(look, form) || !frames || partKeys(line.part).clips['death'] === undefined) return null;
-  const f = frames(`${line.part}/${FIRST_DEATH_KEY}`);
-  if (!f) return null;
+  if (!line || waits(look, form) || !frames) return null;
   const radius = line.radiusL();
   const scale = size !== undefined && size > 0 && radius > 0 ? size / radius : 1;
+  if (line.deathBox) {
+    const own = line.deathBox(frames);
+    return own && { left: own.left * scale, right: own.right * scale, up: own.up * scale, down: own.down * scale, ticks: own.ticks };
+  }
+  if (partKeys(line.part).clips['death'] === undefined) return null;
+  const f = frames(`${line.part}/${FIRST_DEATH_KEY}`);
+  if (!f) return null;
   // the anchor is a share of the frame and may lie off the paint (src/world/sheets/pack.ts, FrameInfo): no side under 0
   const side = (l: number): number => Math.max(0, l) * scale;
   return { left: side(f.wL * f.ax), right: side(f.wL * (1 - f.ax)), up: side(f.hL * f.ay), down: side(f.hL * (1 - f.ay)), ticks: line.deathTicks() };
@@ -334,11 +369,12 @@ export function bigDeathBoxL(look: string, form: string, size?: number, frames: 
 
 /** Name the big bodies' painters in the register. Answers how many lines were named. */
 export function installBig(): number {
-  for (const line of BODIES) paint(line.pack, 'enemy', line.look, line.form, line.painter(frameInfo));
+  // each line draws as a body of its form (../plan.ts, paintedAs: the hit of a boss is the capped pulse with Flashing on too)
+  for (const line of BODIES) paint(line.pack, 'enemy', line.look, line.form, paintedAs(line.form, line.painter(frameInfo)));
   return BODIES.length;
 }
 
-export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART } from './giant';
+export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART, GIANT_REDCAP_PART, GIANT_ACOLYTE_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
@@ -354,9 +390,9 @@ export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt,
 export type { LayeredBody, LayeredPart, Layers, Laid, BowLay, BowLayer } from './layered';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';
-export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART } from './flanker';
-export { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_GOLEM_PART } from './heavy';
-export { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART } from './charger';
+export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART, GIANT_GLOAM_PART, GIANT_WHEEL_PART } from './flanker';
+export { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_GOLEM_PART, GIANT_KNIGHT_PART } from './heavy';
+export { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART } from './charger';
 export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, eliteRingSteps } from './elite';
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';
 export { bigPainter } from './painter';

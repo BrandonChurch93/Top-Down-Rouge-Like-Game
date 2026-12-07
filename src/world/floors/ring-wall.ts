@@ -47,6 +47,21 @@
 //      lower by what has come down and that much cut from its foot (whole device px), so its lower edge
 //      never passes where it hung to and no px of it comes inside the solid edge; all are down by the share
 //      the last stake breaks by.
+//   7. IT KEEPS OFF THE FOOT OF A SOLID OF THE MAP THAT STANDS IN THE BAND (row (c) of the lead's ruling of
+//      Dec 6, 2026, 12:49 AM MT, on the forty-seventh sheet, where the stakes ran through things of the map:
+//      "a solid that cannot break (a pillar, a stone, a wall of the map) keeps its place, and there, alone,
+//      the pieces of the ring are not laid over its foot: that last is yours, by the list of the scene").
+//      THE LIST (the contract's word since its e05eb983, `WorldItem.solids` on this kind alone; the scene fills it):
+//      `solids` on the wall's item, each a standing solid's own five numbers (its middle `x`, `y`, its radius
+//      `size`, its half spine `x2`, `y2`; 0, 0: round). Which of them stand in the band the wall reads itself,
+//      by the field's own word for it (src/sim/field/index.ts, THE BAND OF A RING IS CLEAR: from the ring's
+//      radius to it and boss_arena_band_L, a thing in it "where any part of its circle lies between the two
+//      reaches"), so the scene may list more than those. PICK (the ruling's "not laid over its foot"): a
+//      stake is left out where the box of its picture as it stands risen, or of its shade, meets such a foot;
+//      it is the same stake all through the rise, and in the break the broken picture of its place is not
+//      laid either, nor one of a place beside it that would lie over the foot; a banner is left out where its
+//      whole box meets a foot. Everything else of the wall is laid as without the solid. PICK: a gate of a
+//      Runner's ring is laid whatever stands at it: its picture says what the rules hold there, a barred way.
 // It reads the item and the sink's px, asks no clock, changes nothing and keeps nothing between two pictures.
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { mix32 } from '../../core/rng';
@@ -57,11 +72,11 @@ import { LANDS } from './index';
 import { PACK } from './layout';
 import { RING_GATE, RING_WALL } from './look';
 
-/** The kind of the wall's item, as asked of the contract (its round T48): until it holds the word, named here. */
-export const RING_WALL_KIND = 'arenaWall' as WorldKind;
+/** The kind of the wall's item: the contract's own word. */
+export const RING_WALL_KIND: WorldKind = 'arenaWall';
 
-/** A gate of the ring as the rules list it. */
-interface Gate { readonly dir: number; readonly open: boolean }
+/** A solid of the map that cannot break, as the scene lists it on the wall's item: the contract's own form, its item's five numbers (see 7). */
+type Stood = NonNullable<WorldItem['solids']>[number];
 
 const TURN = Math.PI * 2;
 const WHITE = 0xffffff;
@@ -81,6 +96,39 @@ interface Piece {
 function nearest(f: FrameInfo, x: number, y: number, cx: number, cy: number): number {
   const x0 = x - f.ax * f.wL, y0 = y - f.ay * f.hL;
   return Math.hypot(Math.max(x0 - cx, 0, cx - (x0 + f.wL)), Math.max(y0 - cy, 0, cy - (y0 + f.hL)));
+}
+
+/** How near the point (px, py) comes to the box from (x0, y0) to (x1, y1): 0 inside it. */
+const toBox = (px: number, py: number, x0: number, y0: number, x1: number, y1: number): number =>
+  Math.hypot(Math.max(x0 - px, 0, px - x1), Math.max(y0 - py, 0, py - y1));
+
+/** How near the point (px, py) comes to the stretch from (ax, ay) to (bx, by). */
+function toStretch(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+  const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+  const u = len > 0 ? clamp01(((px - ax) * dx + (py - ay) * dy) / len) : 0;
+  return Math.hypot(px - ax - dx * u, py - ay - dy * u);
+}
+
+/**
+ * How near the box from (x0, y0) to (x1, y1) comes to a solid's spine: 0 where the spine enters the box. Two
+ * shapes with no hollow that do not meet are nearest at a corner of one: an end of the spine, or a corner of the box.
+ */
+function boxToSpine(x0: number, y0: number, x1: number, y1: number, s: Stood): number {
+  const ax = s.x - s.x2, ay = s.y - s.y2, bx = s.x + s.x2, by = s.y + s.y2;
+  let near = Math.min(toBox(ax, ay, x0, y0, x1, y1), toBox(bx, by, x0, y0, x1, y1));
+  if (near === 0 || (s.x2 === 0 && s.y2 === 0)) return near;
+  // The share of the spine that lies in the box, cut side by side: any left, and the spine enters the box.
+  const dx = bx - ax, dy = by - ay;
+  let u0 = 0, u1 = 1;
+  for (const [d, lo, hi] of [[dx, x0 - ax, x1 - ax], [dy, y0 - ay, y1 - ay]] as const) {
+    if (d === 0) { if (lo > 0 || hi < 0) u1 = -1; continue; }
+    const p = lo / d, q = hi / d;
+    u0 = Math.max(u0, Math.min(p, q));
+    u1 = Math.min(u1, Math.max(p, q));
+  }
+  if (u0 <= u1) return 0;
+  near = Math.min(near, toStretch(x0, y0, ax, ay, bx, by), toStretch(x1, y0, ax, ay, bx, by), toStretch(x0, y1, ax, ay, bx, by), toStretch(x1, y1, ax, ay, bx, by));
+  return near;
 }
 
 /** The wall of a ring: nothing while the ring is neither locked nor dead, and nothing where no picture stands. */
@@ -121,7 +169,7 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   const count = Math.max(1, Math.round(whole / (wide * RING_WALL.pitchShare)));
 
   // The gates: which stands at the top and which at the bottom, read off each one's own angle.
-  const gates = (item as WorldItem & { readonly gates?: readonly Gate[] }).gates ?? [];
+  const gates = item.gates ?? [];
   const barred = frameInfo(named(F.barred));
   const openLeft = frameInfo(named(F.openLeft));
   const openRight = frameInfo(named(F.openRight));
@@ -130,6 +178,32 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   // How far to each side of a gate's middle no stake stands: half the clear way, a post, and a little.
   const post = barred === null ? 0 : (barred.wL - RING_GATE.widthL) / 2;
   const free = RING_GATE.widthL / 2 + post + wide * RING_WALL.gateGap;
+  // The solids of the map that stand in the band (see 7): any part of the foot between the ring's radius and the band's outer reach.
+  const listed = item.solids;
+  const stood = listed === undefined ? [] : listed.filter((s) => {
+    const far = Math.max(Math.hypot(s.x - s.x2 - cx, s.y - s.y2 - cy), Math.hypot(s.x + s.x2 - cx, s.y + s.y2 - cy)) + s.size;
+    return far > r && toStretch(cx, cy, s.x - s.x2, s.y - s.y2, s.x + s.x2, s.y + s.y2) - s.size < r + bandL;
+  });
+  /** Whether the box from (x0, y0) to (x1, y1) lies over the foot of one of them. */
+  const overFoot = (x0: number, y0: number, x1: number, y1: number): boolean => {
+    for (const s of stood) if (boxToSpine(x0, y0, x1, y1, s) < s.size) return true;
+    return false;
+  };
+  /** Whether the frame `f`, laid whole with its anchor at (x, y), lies over one. */
+  const frameOverFoot = (f: FrameInfo, x: number, y: number): boolean => {
+    if (stood.length === 0) return false;
+    const x0 = x - f.ax * f.wL, y0 = y - f.ay * f.hL;
+    return overFoot(x0, y0, x0 + f.wL, y0 + f.hL);
+  };
+  const sh = RING_WALL.shade;
+  /** Whether a stake `f` with its foot at (x, y), sunk by `sunk`, lies over one as it stands risen, by its picture or by its shade. */
+  const stakeOverFoot = (f: FrameInfo, x: number, y: number, sunk: number): boolean => {
+    if (stood.length === 0) return false;
+    // risen, it is laid lower by what is sunk and that much is cut from its foot: its top lies lower, its foot where it was
+    const x0 = x - f.ax * f.wL, y0 = y - f.ay * f.hL;
+    return overFoot(x0, y0 + sunk, x0 + f.wL, y0 + f.hL) || overFoot(x - wide * sh.wide, y - wide * sh.deep, x + wide * sh.wide, y + wide * sh.deep);
+  };
+
   /** Whether a thing `w` wide at `x` on the upper (`up`) or the lower half stands in a gate's way. */
   const inGate = (x: number, w: number, up: boolean): boolean => (up ? gateTop : gateBottom) !== undefined && Math.abs(x - cx) < free + w / 2;
 
@@ -165,13 +239,16 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     const u = ((which >>> 8) & 0xff) / 0xff, v = ((which >>> 16) & 0xff) / 0xff;
     const sunk = Math.round(u * steps) * px;
     const y = at.y + sunk;
+    // A solid of the map stands in the band here (see 7): no stake, whole, rising or broken.
+    if (stakeOverFoot(f, at.x, at.y, sunk)) continue;
     if (dead && t > v * fall.by) {
       // Broken: the first of the three pictures, from the hash on, whose whole box lies outside the solid edge.
       for (let b = 0; b < F.broken.length; b++) {
         const frame = named(F.broken[(which + b) % F.broken.length]!);
         const bf = frameInfo(frame);
         if (bf === null || nearest(bf, at.x, y, cx, cy) < r) continue;
-        pieces.push({ frame, f: bf, x: at.x, y, key: y, cut: 0, alpha: lying, shade: false, shadeY: y, up: 1 });
+        // (the one that would lie without the solid, or none: nothing of the wall changes for a solid but what is left out)
+        if (!frameOverFoot(bf, at.x, y)) pieces.push({ frame, f: bf, x: at.x, y, key: y, cut: 0, alpha: lying, shade: false, shadeY: y, up: 1 });
         break;
       }
       continue;
@@ -197,6 +274,8 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     const keep = lower ? low : r + bandL * RING_WALL.bannerInBand;
     const reach = Math.sqrt(Math.max(0, keep * keep - near * near));
     const y = lower ? Math.max(at.y - tall, cy + reach) : Math.min(at.y - tall, cy - reach - f.hL);
+    // Unrolling, hanging or falling it lies inside its whole box where it hangs: over a solid's foot it is not hung (see 7).
+    if (frameOverFoot(f, at.x, y)) continue;
     if (dead) {
       // THE FALL: its own number of the hash (as a stake's, past the stakes' own) says when it lets go, so that
       // it is down by `by`; it comes down over `fall.banner` of the share, faster as it goes.
@@ -225,7 +304,6 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     }
   }
   pieces.sort((p, q) => p.key - q.key || p.x - q.x);
-  const sh = RING_WALL.shade;
   for (const p of pieces) if (p.shade) sink.add('disc', p.x, p.shadeY, wide * sh.wide, wide * sh.deep, 0, sh.colour, sh.alpha * p.up);
   // Every piece is its picture at its own size, always: what does not stand yet, and what is sunk, is cut from its foot.
   for (const p of pieces) sink.picture(p.frame, p.x, p.y, p.f.wL, p.f.hL, 0, WHITE, p.alpha, p.f.ax, p.f.ay, false, p.cut);

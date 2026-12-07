@@ -22,6 +22,10 @@ A CUT piece (`cut`, the Defeat art; the lead's order of Dec 3, 2026, 8:14 PM MT)
 box of the picture Brandon picked (`take`, its byte copy under original/picked/), pixel for pixel: no pixel
 is made, scaled or repainted. The boxes are those of cut B of the working sheet (proof_defeat_art.py,
 KNIGHT_AND_SWORD and KNIGHT with that script's 7 px above and below; READ on the picture, RECIPE of the sheet).
+A CUT MADE FREE (`free`, KIT 78: the fallen knight with his sword; KIT 88: the knight alone, in a box of his
+own that holds his lower hand and his shadow) is that box under an alpha of its own: the
+hand-set outline of free/outline.json (free/cut.py: no net, no model), over a shadow and a pool of one ink. The
+knight's and the sword's colours are the picked picture's px; the ground's are gone.
 A FIGURE CUT ALONE (`alone`, the Title's default rider; the lead's ruling of Dec 5, 2026, 12:51 AM MT, (6): "you
 hand the default figure's cut on clear as a row of its own (the approved KN1-1 ...), NOT APPROVED as a cut") is
 a `cut` of a sheet on clear with the paint of its neighbours, which reaches into its box, made clear: the
@@ -168,8 +172,23 @@ PIECES = {
     # cut fades to nothing at its four sides (a soft matte of the same picture, nothing painted, no take), by at
     # least an eighth of its shorter side"; his YES of 9:58 AM MT, after the sheet of KIT 68: "THE MATTE AS
     # ORDERED: YES"). The same matte as the sheet's (proof_defeat_matte.py, `matted`).
-    'art.defeat.knight.sword.png': {'take': PICKED, 'cut': (50, 418, 460, 612), 'matte': True},
-    'art.defeat.knight.png': {'take': PICKED, 'cut': (50, 418, 460, 559), 'matte': True},
+    # KIT 78. `free`: THE KNIGHT WITH HIS SWORD CUT FREE OF HIS OWN GROUND (the lead's rulings of Dec 6, 2026: 12:56 PM
+    # MT, "YES, CUT FREE WITH HIS OWN SHADOW"; 1:00 PM MT, the outline with no net; 1:15 PM MT, "the hand outline, the
+    # shadow at 0.80, the pool at 0.45" as the working look, and "the upright phone KEEPS THE PICTURE OF TODAY (its own
+    # file, the patch with its ground) ...; the wiring you build now is for the computer, the iPad and the phone held
+    # sideways alone"). The same box of the picked picture as before, so the layout's box holds it as it did; the
+    # alpha is the hand-set outline's (free/outline.json, free/cut.py: no net, no model), over a shadow and a pool of
+    # one ink; every colour of the knight and of his sword is the picked picture's px.
+    # KIT 88. THE UPRIGHT PHONE'S CUT IS FREE TOO (the lead's ruling of Dec 6, 2026, 2:58 PM MT, a change of that of
+    # 1:15 PM: "with the field at 0.60 the upright phone takes the knight cut free at 91.0 as the working look too, so
+    # the four windows wear one look"; 3:25 PM MT: "THE PIECE cut free on the upright phone: yours, red first, as KIT 78
+    # made the other"). The knight ALONE: his sword lies under this box's foot and is no part of it. The box is the one
+    # the sheets of KIT 79 and KIT 84 drew by hand, on which he was ruled (proof_defeat_free.py, UPRIGHT_BOX): the
+    # matte's box cut his lower hand (the outline reaches y 563.3), so its foot is 15 px lower, at y 574, where his
+    # shadow ends, and its top 3 px lower, at y 421: 410 x 153 where the matte was 410 x 141. `free` names the
+    # outlines of free/outline.json a cut holds. No cut keeps the matte now (`matted` stays for one that takes it).
+    'art.defeat.knight.sword.png': {'take': PICKED, 'cut': (50, 418, 460, 612), 'free': ('knight', 'sword')},
+    'art.defeat.knight.png': {'take': PICKED, 'cut': (50, 421, 460, 574), 'free': ('knight',)},
     # The Title's default rider: the approved KN1-1 alone on clear (the record's row `knight`, its box as left,
     # top, right, bottom; `alone` is the record's `join`). NOT APPROVED as a cut.
     'art.title.rider.png': {'take': KN1, 'cut': (38, 238, 38 + 792, 238 + 543), 'alone': 6},
@@ -212,6 +231,26 @@ PIECES = {
     # colours' names). No take is made for it (the lead's ruling of Dec 5, 2026, 4:08 PM MT, (1)); the edge is
     # the take's own (the same ruling, (4)). Its height is the trim's (`recut`, by the chest's marker).
     'icon.guide_arrow.elite.png': {'take': 'original/takes/icon_guide_arrow_t1.png', 'quarter_turns': 1, 'square': True, 'gilded': {'face': 'elite_rim_gold_rgb', 'edge': 'elite_rim_dark_rgb'}},
+    # KIT 99. THE TREASURE SHOW'S WORKING PICTURES, NOT APPROVED (the lead's row of Dec 6, 2026, 10:49 PM MT: "a single
+    # gold coin, face on and edge on ...; one painted ray of light, soft at its edges, to be laid many times round the
+    # open chest; a half-open lid of the chest ... In the kits own gold, cut as the kits other pieces, not_approved in
+    # the name"). Take 1 of each, the words of the calls in RECIPE.md (KIT 99).
+    # The coin's take holds two figures side by side, the face and the edge (`figure`, counted from the left). Each
+    # is cut to its drawn box with its alpha lifted and laid in the middle of ONE clear canvas, the face's own box
+    # (the second screens helper's ask of 10:57 PM MT: "the coin's two pictures the same size across and centred, so
+    # that a spin is the face squeezed across and swapped for the edge at the thinnest"). Nothing is scaled.
+    'coin.face.not_approved.png': {'take': 'original/takes/coin_single_t1.png', 'figure': 0},
+    'coin.edge.not_approved.png': {'take': 'original/takes/coin_single_t1.png', 'figure': 1},
+    # The ray was painted on black (`light`): a pixel's alpha is its light (its brightest channel, less the ground's
+    # own, the brightest the take holds along its four sides), its colour the take's divided by that, so that laid
+    # added or laid plain over black it gives the take's px back. Cut to its lit box, its root (the middle of its
+    # lowest lit rows) at the middle of the canvas's foot (the same helper: "root at the middle of the foot, upright,
+    # straight colour with its own alpha ... its strength is the piece's alpha").
+    'light.ray.not_approved.png': {'take': 'original/takes/light_ray_t1.png', 'light': True},
+    # The chest half open: its body at the scale of the two chests of KIT 24 and on their canvas (`chest_as`: the
+    # piece whose waist and whose canvas it takes), the foot on the canvas's foot, the body in its middle. It is
+    # made AFTER them and moves neither (`chests` does not hold it).
+    'chest.front.half.not_approved.png': {'take': 'original/takes/chest_half_t1.png', 'chest_as': 'chest.front.open.png'},
 }
 # A pixel more than half there is of the shape: what a row's or a column's width is counted by.
 HALF = 127
@@ -443,6 +482,76 @@ def first_figure(im):
     return im.crop((0, 0, int(inked[at]) + 1, im.height))
 
 
+def figure(im, at):
+    """One figure of a picture that holds two side by side, counted from the left: all that lies on one side of the
+    widest stretch of clear columns that has something drawn on both sides of it."""
+    import numpy as np
+    inked = np.flatnonzero((np.array(im.getchannel('A')) > DRAWN).any(axis=0))
+    gaps = np.diff(inked)
+    gap = int(np.argmax(gaps))
+    if gaps[gap] <= 1: raise SystemExit('pieces: a picture said to hold two figures holds one')
+    return im.crop((0, 0, int(inked[gap]) + 1, im.height)) if at == 0 else im.crop((int(inked[gap + 1]), 0, im.width, im.height))
+
+
+def coin(spec):
+    """A view of the coin, in the middle of a clear canvas as large as the face's drawn box."""
+    take = Image.open(os.path.join(SRC, spec['take'])).convert('RGBA')
+    face, own = drawn(lifted(figure(take, 0))), drawn(lifted(figure(take, spec['figure'])))
+    if own.width > face.width or own.height > face.height: raise SystemExit('pieces: a view of the coin is larger than its face')
+    clear = Image.new('RGBA', face.size, (0, 0, 0, 0))
+    clear.paste(own, ((face.width - own.width) // 2, (face.height - own.height) // 2))
+    return clear
+
+
+# The ray's root is read on this share of its lit height, from the foot up (a share of the take's own picture).
+ROOT_SHARE = 0.01
+
+
+def light(spec):
+    """A light painted on black, cut from it by its own light: (the piece, the ground's light, the root's column)."""
+    import numpy as np
+    rgb = np.array(Image.open(os.path.join(SRC, spec['take'])).convert('RGB')).astype(np.float64)
+    most = rgb.max(axis=2)
+    ground = float(max(most[0].max(), most[-1].max(), most[:, 0].max(), most[:, -1].max()))
+    a = np.clip((most - ground) / (255 - ground), 0, 1)
+    colour = np.where(most[..., None] > ground, rgb / np.maximum(most[..., None], 1) * 255, 0)
+    out = np.dstack([colour, a * 255]).round().astype(np.uint8)
+    lit = out[..., 3] > 0
+    rows, cols = np.flatnonzero(lit.any(axis=1)), np.flatnonzero(lit.any(axis=0))
+    top, foot = int(rows[0]), int(rows[-1])
+    low = out[max(top, foot - max(1, round((foot - top + 1) * ROOT_SHARE)) + 1):foot + 1, :, 3].astype(np.float64)
+    root = float((low.sum(axis=0) * np.arange(low.shape[1])).sum() / low.sum())
+    half = int(np.ceil(max(root - cols[0], cols[-1] + 1 - root)))
+    left = int(round(root)) - half
+    if left < 0 or left + 2 * half > out.shape[1]: raise SystemExit('pieces: the ray leaves its take when its root is set in the middle')
+    return Image.fromarray(out[top:foot + 1, left:left + 2 * half], 'RGBA'), ground, root
+
+
+def low_body(im):
+    """A chest's body where a raised lid is wider than the body: `body` read on the picture from its middle row down
+    (the body's corner plates are then the widest row), given in px of the whole picture."""
+    top = im.height // 2
+    return body(im.crop((0, top, im.width, im.height)))
+
+
+def chest_as(spec):
+    """A chest at the scale and on the canvas of another piece of the kit, already made: its waist as wide as that
+    piece's, its body in the canvas's middle, its foot on the canvas's foot, the canvas as wide AND as high as that
+    piece's (clear over a lower chest), so that a box which lays the one whole lays the other at the same scale with
+    its foot and its sides on the same px (MEASURED on the stills of chest_lands and chest_open: the game lays a
+    chest whole and in the middle of its box, so two canvases of two heights stand on two feet)."""
+    as_ = Image.open(os.path.join(HERE, spec['chest_as']))
+    im = drawn(lifted(Image.open(os.path.join(SRC, spec['take']))))
+    k = body(as_)[0] / low_body(im)[0]
+    if k > 1: raise SystemExit('pieces: a chest would be enlarged to stand at the scale of ' + spec['chest_as'])
+    im = drawn(lifted(im.convert('RGBa').resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS).convert('RGBA')))
+    left = round(as_.width / 2 - low_body(im)[1])
+    if left < 0 or left + im.width > as_.width or im.height > as_.height: raise SystemExit('pieces: a chest is larger than the canvas of ' + spec['chest_as'])
+    clear = Image.new('RGBA', as_.size, (0, 0, 0, 0))
+    clear.paste(im, (left, as_.height - im.height))
+    return clear
+
+
 def alone(im, box, join):
     """The picture with every pixel made clear that is of no figure lying whole in the box (artlib.py `piece`).
     Painted is an alpha over DRAWN; the painted pixels grown by `join` steps up, down, left and right are the
@@ -631,15 +740,29 @@ def matted(im):
     return im
 
 
+def freed(box, holds):
+    """The box of the picked picture cut free of its ground (free/cut.py): the knight, and his sword where the cut
+    holds it, under the hand-set outline, over their shadow, over the pool at the strength the lead ruled."""
+    sys.path.insert(0, os.path.join(SRC, 'free'))
+    import cut
+    if os.path.join(SRC, PICKED) != str(cut.PICKED): raise SystemExit('pieces: free/outline.json names another picture than the cut\'s take')
+    knight, sword = cut.alphas()
+    if holds not in (('knight', 'sword'), ('knight',)): raise SystemExit(f'pieces: a free cut holds the knight, or the knight and his sword, not {holds}')
+    return cut.piece(box, 'sword' in holds, knight, sword, pool=cut.POOL_DARK)
+
+
 def make(spec):
     if spec.get('chest'): return png(CHESTS[spec['take']])
+    if 'figure' in spec: return png(coin(spec))
+    if spec.get('light'): return png(light(spec)[0])
+    if spec.get('chest_as'): return png(chest_as(spec))
     if spec.get('restyled'): return png(restyled(spec)[0])
     if spec.get('divider'): return png(divider(spec))
     if spec.get('plate'): return png(drawn(lifted(Image.open(os.path.join(SRC, spec['take'])))))
     if spec.get('cut'):
         im = Image.open(os.path.join(SRC, spec['take']))
         if spec.get('alone'): im = alone(im.convert('RGBA'), spec['cut'], spec['alone'])
-        im = im.crop(spec['cut'])
+        im = freed(spec['cut'], spec['free']) if spec.get('free') else im.crop(spec['cut'])
         if spec.get('matte'): im = matted(im)
         out = io.BytesIO()
         im.save(out, 'PNG', optimize=False, compress_level=9)
@@ -689,6 +812,8 @@ def main():
             open(path, 'wb').write(data)
         print(f'pieces: {name} {size[0]} x {size[1]} from {spec["take"]}')
         if spec.get('chest'): print(f'pieces: {name}: its waist {body(made[name])[0]} px wide, its middle at {body(made[name])[1]} of {size[0]}')
+        if spec.get('light'): print(f'pieces: {name}: cut from black by its light; the ground\'s light {light(spec)[1]:.0f} of 255, its root at column {light(spec)[2]:.1f} of the take, set at the middle of the foot')
+        if spec.get('chest_as'): print(f'pieces: {name}: its waist {low_body(Image.open(io.BytesIO(data)))[0]} px wide, its middle at {low_body(Image.open(io.BytesIO(data)))[1]} of {size[0]}, as {spec["chest_as"]}')
         if name in LID: print(f'pieces: {name}: its lid\'s rim set in iron: {LID[name]}')
         if spec.get('restyled'):
             _, edge, fill, own, margin = restyled(spec)

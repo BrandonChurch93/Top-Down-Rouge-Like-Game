@@ -31,6 +31,12 @@
     "unitInValue": "L",
     "value": 2.1
   },
+  "HitFlash_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#FFF4DE",
+    "value": "#FFF4DE"
+  },
   "LandRule.BriarSnagsCap": {
     "kind": "number",
     "parsed": true,
@@ -1121,6 +1127,12 @@
     "raw": "0.20 s",
     "unitInValue": "s",
     "value": 0.2
+  },
+  "chest_show_ground_black": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.85",
+    "value": 0.85
   },
   "clear_bonus": {
     "cell": "150, 200",

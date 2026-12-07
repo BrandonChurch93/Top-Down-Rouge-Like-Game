@@ -217,6 +217,26 @@ describe.skipIf(!ASKED)('O790, a measure: the corners of a card\'s rectangle bes
     const live = { ticks: 0, r: span(), asTold: 0, corner: span(), paintCorner: span(), toldBeside: 0 };
     let grid: string | null = null;
     let listed = 'no tick with both sides told';
+    let listedLive: string | null = null;
+    /**
+     * The scene's items of some hazards in the picture of this tick, as its own list says them: a lane's
+     * item is the capsule that lies in its box (`size` its half width, `size2` the box's half length), so
+     * the box's two ends along the march are read from the two and said from the ring's middle.
+     */
+    const itemsSaid = (of: Hazard[]): string => {
+      const u = unitOf(warlordOwn(f.fight).aim);
+      const model = new SceneModel();
+      model.tick(f.state, []);
+      const items = model.list(f.state, 0).filter((it) => of.some((h) => h.id === it.id) && (it.kind === 'hazard' || it.kind === 'shot' || it.kind === 'warning'));
+      return `${items.length} items of ${of.length} hazards: ` + items.map((it) => {
+        const far = Math.max(away({ x: it.x, y: it.y }), away({ x: it.x2, y: it.y2 })) + it.size - ring.r;
+        const mid = ((it.x + it.x2) / 2 - ring.x) * u.x + ((it.y + it.y2) / 2 - ring.y) * u.y;
+        const half = it.size2 > 0 ? it.size2 : Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2 + it.size;
+        return `${it.kind} size ${it.size.toFixed(3)} L, ${Math.hypot(it.x2 - it.x, it.y2 - it.y).toFixed(3)} L from end to end, size2 ${it.size2.toFixed(3)}, `
+          + `along the march from ${(mid - half).toFixed(3)} to ${(mid + half).toFixed(3)} L of the ring's middle, `
+          + `reaching ${far.toFixed(3)} L beyond the wall, mark ${it.mark ?? 'none'}, cut ${it.cut === undefined ? 'none' : 'given'}, paintCut ${it.paintCut === undefined ? 'none' : 'given'}`;
+      }).join('; ');
+    };
     const first = new Set<number>();
     for (let t = 0; t < RIDE_TICKS; t++) {
       tick(f);
@@ -274,18 +294,21 @@ describe.skipIf(!ASKED)('O790, a measure: the corners of a card\'s rectangle bes
           }
         }
         // The scene's items of the two told sides in the picture of this tick.
-        const model = new SceneModel();
-        model.tick(f.state, []);
-        const items = model.list(f.state, 0).filter((it) => tells.some((h) => h.id === it.id) && (it.kind === 'hazard' || it.kind === 'shot' || it.kind === 'warning'));
-        listed = `${items.length} items: ` + items.map((it) => {
-          const far = Math.max(away({ x: it.x, y: it.y }), away({ x: it.x2, y: it.y2 })) + it.size - ring.r;
-          return `${it.kind} size ${it.size.toFixed(3)} L, ${Math.hypot(it.x2 - it.x, it.y2 - it.y).toFixed(3)} L from end to end, size2 ${it.size2.toFixed(3)}, `
-            + `reaching ${far.toFixed(3)} L beyond the wall, mark ${it.mark ?? 'none'}, cut ${it.cut === undefined ? 'none' : 'given'}, paintCut ${it.paintCut === undefined ? 'none' : 'given'}`;
-        }).join('; ');
+        listed = itemsSaid(tells);
         const cell = GRID_L * GRID_L;
         grid = `the grid of the first tell (a place every ${GRID_L} L): the ring's floor beside the aisle ${floorBeside} places, ${floorBesideTold} of them told; `
           + `the aisle on the floor ${aisle} places, ${aisleTold} of them told; told on the floor ${(floorBesideTold * cell).toFixed(1)} L2, `
           + `told beyond the wall ${(beyondTold * cell).toFixed(1)} L2 (${(beyondTold / Math.max(1, floorBesideTold)).toFixed(1)} times the floor's)`;
+      }
+      // The scene's items of the two sides on the middle tick of the first march, with the row's back and
+      // the Warlord's own place along the march (the scene keeps a lane from the back of what hurts or of
+      // the body that owns the hazard, src/scenes/level/footprint.ts, keptLane).
+      if (listedLive === null && lives.length === 2 && f.state.clock.tick >= (lives[0]!.liveAt + lives[0]!.endAt) / 2) {
+        const backs = lives.map((h) => wholeOf(h.shape)).map((s) => (s.kind === 'capsule' && s.r > 0 ? Math.min((s.x0 - ring.x) * u.x + (s.y0 - ring.y) * u.y, (s.x1 - ring.x) * u.x + (s.y1 - ring.y) * u.y) - s.r : NaN));
+        const body = f.body.pos;
+        listedLive = `tick ${f.state.clock.tick} (the march from ${lives[0]!.liveAt} to ${lives[0]!.endAt}): the rows' backs ${backs.map((b) => b.toFixed(3)).join(' and ')} L along the march of the ring's middle; `
+          + `the Warlord ${((body.x - ring.x) * u.x + (body.y - ring.y) * u.y).toFixed(3)} L along it and ${((body.x - ring.x) * u.y - (body.y - ring.y) * u.x).toFixed(3)} L across it (the aisle's middle ${own.gap.toFixed(3)}), his radius ${f.body.radius}; `
+          + itemsSaid(lives);
       }
       for (const h of lives) {
         const s = wholeOf(h.shape);
@@ -311,6 +334,7 @@ describe.skipIf(!ASKED)('O790, a measure: the corners of a card\'s rectangle bes
       + `hazards of the card still told on a tick a row hurts: ${live.toldBeside}`,
     );
     console.log(`MEASURE-CORNERS W4 Muster Line, THE SCENE'S LIST on the first tell: ${listed}`);
+    console.log(`MEASURE-CORNERS W4 Muster Line, THE SCENE'S LIST on a marching tick: ${listedLive ?? 'no tick with both rows marching'}`);
     expect(told.ticks).toBeGreaterThan(0);
     expect(live.ticks).toBeGreaterThan(0);
   });

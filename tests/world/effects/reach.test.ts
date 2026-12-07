@@ -54,6 +54,22 @@ const lineOf = (look: string, seen: Seen[] = [], settings: () => EffectSettings 
 
 // a wedge of the Greatsword as the scene lists it: at the knight, its way, its half angle, its ticks
 const WEDGE = { look: 'greatsword', shape: 'sector', x: 3, y: -2, size: 2.5, angle: 0.7, arc: 0.9, stateSince: 100, until: 107 } as const;
+/** How far a layer's point is set forward of the rules' point, along the wedge's middle line (and how far off that line: 0 wanted). */
+const forward = (s: Shape, w: { x: number; y: number; angle: number } = WEDGE): { along: number; off: number } => {
+  const dx = s.x - w.x, dy = s.y - w.y, ax = Math.cos(w.angle), ay = Math.sin(w.angle);
+  return { along: dx * ax + dy * ay, off: Math.abs(dx * ay - dy * ax) };
+};
+/** A layer's rim on the wedge's middle line, from the rules' point: its point set forward and its own radius. */
+const rim = (s: Shape): number => forward(s).along + s.sx;
+/** Whether a place lies in a layer (a sector: its point, its radius, its way, its half angle). */
+const inLayer = (s: Shape, x: number, y: number): boolean => {
+  const dx = x - s.x, dy = y - s.y, d = Math.hypot(dx, dy);
+  if (d > s.sx) return false;
+  if (d === 0 || s.p0! >= Math.PI) return true;
+  let a = Math.atan2(dy, dx) - s.rot;
+  a = Math.atan2(Math.sin(a), Math.cos(a));
+  return Math.abs(a) <= s.p0!;
+};
 
 describe("the Greatsword's reach: the rules' own wedge, filled, for the item the scene lists on the ground", () => {
   it('the word of the scene is `reach`', () => {
@@ -66,33 +82,58 @@ describe("the Greatsword's reach: the rules' own wedge, filled, for the item the
     expect(fill.shapes.length).toBeGreaterThan(0);
     expect(fill.pictures).toEqual([]);
     expect(seen).toEqual([]);
-    for (const state of ['live', undefined, 'tell']) {
+    // RESTATED Dec 6, 2026, 6:02 PM MT (the tell before the hit, the lead's row of 5:41 PM MT): this clause named `tell` among the states the cut is laid
+    // for, when no shape of the Greatsword was ever in that phase; the weapons builder now lists one, and it is not the cut (weapons.test.ts holds that).
+    for (const state of ['live', undefined]) {
       const cut = run(paint, item({ ...WEDGE, state } as Partial<WorldItem>), 100);
       expect(cut.shapes).toEqual([]);
     }
-    expect(seen.map((s) => s.who)).toEqual(['greatsword', 'greatsword', 'greatsword']);
+    expect(seen.map((s) => s.who)).toEqual(['greatsword', 'greatsword']);
+    expect(run(paint, item({ ...WEDGE, state: 'tell' }), 100).shapes).toEqual([]);
+    expect(seen.length).toBe(2);
     // another geometry under the same look and word: nothing
     expect(run(paint, item({ ...WEDGE, shape: 'circle', state: REACH_STATE }), 100).shapes).toEqual([]);
   });
-  it('lies inside the wedge of the rules, every layer: no further than its radius, no wider than its half angle, at its point', () => {
+  // RESTATED Dec 6, 2026 for the lead's ruling of 2:14 PM MT (the sides softened near him): before, every layer stood AT the rules' point; now a layer's
+  // point may stand forward of it on the wedge's middle line, and what is asked is what was meant: nothing of any layer outside the rules' wedge.
+  it('lies inside the wedge of the rules, every layer: its point on the middle line at or before the rules\' point, no further than the rules\' radius, no wider than its half angle', () => {
     const l = run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
     for (const s of l) {
       expect(s.shape).toBe('sector');
-      expect([s.x, s.y]).toEqual([WEDGE.x, WEDGE.y]);
       expect(s.sx).toBe(s.sy);
-      expect(s.sx).toBeLessThanOrEqual(WEDGE.size + 1e-12);
       expect(s.p1 ?? 0).toBe(0);
-      // the layer's own two sides, both inside the rules' two sides
+      const f = forward(s);
+      expect(f.off).toBeLessThanOrEqual(1e-12);
+      expect(f.along).toBeGreaterThanOrEqual(-1e-12);
+      // a round about a point set forward by `along` lies in the rules' round when its radius is no more than the rest
+      expect(f.along + s.sx).toBeLessThanOrEqual(WEDGE.size + 1e-12);
+      // the layer's own two sides, both inside the rules' two sides (a wedge whose point lies on the middle line and whose sides turn no wider lies in the rules' wedge)
       expect(s.rot + s.p0!).toBeLessThanOrEqual(WEDGE.angle + WEDGE.arc + 1e-12);
       expect(s.rot - s.p0!).toBeGreaterThanOrEqual(WEDGE.angle - WEDGE.arc - 1e-12);
     }
-    // and it reaches the rules' rim and both of the rules' sides: the fill is the whole wedge, not a smaller one
-    expect(Math.max(...l.map((s) => s.sx))).toBeCloseTo(WEDGE.size, 12);
+    // and by places: a place just outside the rules' wedge (beyond a side, beyond the rim, behind the point) lies in no layer
+    const out = WEDGE.size / 500;
+    for (let k = 1; k <= 40; k++) {
+      const far = (WEDGE.size * k) / 40;
+      for (const sign of [-1, 1]) {
+        const a = WEDGE.angle + sign * WEDGE.arc;
+        const x = WEDGE.x + Math.cos(a) * far - sign * Math.sin(a) * out, y = WEDGE.y + Math.sin(a) * far + sign * Math.cos(a) * out;
+        // (x, y) is `out` beyond the side, on the far side of it from the middle
+        expect(l.filter((s) => inLayer(s, x, y)).length).toBe(0);
+      }
+      const b = WEDGE.angle + WEDGE.arc * ((2 * k) / 40 - 1);
+      expect(l.filter((s) => inLayer(s, WEDGE.x + Math.cos(b) * (WEDGE.size + out), WEDGE.y + Math.sin(b) * (WEDGE.size + out))).length).toBe(0);
+    }
+    expect(l.filter((s) => inLayer(s, WEDGE.x - Math.cos(WEDGE.angle) * out, WEDGE.y - Math.sin(WEDGE.angle) * out)).length).toBe(0);
+    // and it reaches the rules' rim, the rules' point and both of the rules' sides: the fill is the whole wedge, not a smaller one
+    expect(Math.max(...l.map(rim))).toBeCloseTo(WEDGE.size, 12);
+    expect(Math.min(...l.map((s) => forward(s).along))).toBeCloseTo(0, 12);
     expect(Math.max(...l.map((s) => s.rot + s.p0!))).toBeCloseTo(WEDGE.angle + WEDGE.arc, 12);
     expect(Math.min(...l.map((s) => s.rot - s.p0!))).toBeCloseTo(WEDGE.angle - WEDGE.arc, 12);
   });
-  it('its strength where the layers lie over each other is the ruled 0.32, from the first live step to the last', () => {
-    expect(REACH.alpha).toBe(0.32);
+  // The lead's ruling of Dec 6, 2026, 2:14 PM MT on the sheet of the palest paving: "YOUR PICK YES: the fill at 0.5, one setting, no line." Before: 0.32 (10:35 AM).
+  it('its strength where the layers lie over each other is the ruled 0.5, from the first live step to the last', () => {
+    expect(REACH.alpha).toBe(0.5);
     for (const now of [100, 103, 107]) expect(stacked(run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE, t: (now - 100) / 7 }), now).shapes)).toBeCloseTo(REACH.alpha, 12);
   });
   it("goes out with the cut's light and is never laid after it", () => {
@@ -116,9 +157,71 @@ describe("the Greatsword's reach: the rules' own wedge, filled, for the item the
     const sides = l.map((s) => WEDGE.angle + WEDGE.arc - (s.rot + s.p0!)).sort((a, b) => a - b);
     const step = (2 * REACH.softRad) / (REACH.layers - 1);
     sides.forEach((v, i) => expect(v).toBeCloseTo(i * step, 9));
-    // the rim: the layers' radii step evenly from the rules' radius inward, over `softR` of it
-    const rims = l.map((s) => (WEDGE.size - s.sx) / WEDGE.size).sort((a, b) => a - b);
+    // the rim: the layers' rims on the middle line step evenly from the rules' radius inward, over `softR` of it
+    const rims = l.map((s) => (WEDGE.size - rim(s)) / WEDGE.size).sort((a, b) => a - b);
     rims.forEach((v, i) => expect(v).toBeCloseTo((i * REACH.softR) / (REACH.layers - 1), 9));
+  });
+  // The lead's ruling of Dec 6, 2026, 2:14 PM MT: "REACH.softRad is widened until no ruled line shows at 300 percent near him (10:35 AM (a) stands)".
+  // MEASURED on stills of that afternoon (the fill at 0.5, the computer): with the softening by an angle alone, at 0.06, 0.12, 0.2 and 0.3, a ruled corner
+  // stood beside the horse each time: a band as wide as an angle by the distance from him is nothing at his feet. So the layers' points are set FORWARD.
+  it('no ruled line NEAR HIM: the layers\' points are set forward along the middle line, evenly from the rules\' point over `softNear` of the radius; the two layers turned as far one way as the other stand next to each other', () => {
+    expect(REACH.softNear).toBeGreaterThan(0);
+    const l = run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
+    const along = l.map((s) => forward(s).along / WEDGE.size);
+    [...along].sort((a, b) => a - b).forEach((v, i) => expect(v).toBeCloseTo((i * REACH.softNear) / (REACH.layers - 1), 9));
+    // neither side is set further in than the other by more than one place
+    for (let i = 0; i < l.length / 2; i++) {
+      const a = l[i]!, b = l[l.length - 1 - i]!;
+      expect(a.rot - WEDGE.angle).toBeCloseTo(-(b.rot - WEDGE.angle), 12);
+      expect(Math.abs(forward(a).along - forward(b).along)).toBeCloseTo((WEDGE.size * REACH.softNear) / (REACH.layers - 1), 9);
+    }
+  });
+  // RESTATED Dec 6, 2026, 2:59 PM MT, and said so in the report: this test first held "a tenth of the radius from his point, no step gathers more than
+  // an eighth of the layers". With `softRad` widened to 0.15 one step there gathers four of the twenty-four, and a count of my own (the layers' own
+  // geometry, every stride of dealing the points and a golden one) finds five or six in one step somewhere along a side under EVERY order: two
+  // softenings of 24 layers cross somewhere. The stills show no line there at 300 percent. So the count by places is a guard against the two
+  // softenings falling onto ONE line (the points dealt in the layers' own order gather 18 in a step), not a measure of what the eye sees.
+  it('no ruled line NEAR HIM, by places: from a twentieth of the radius to seven tenths of it from his point, walking in across either side in steps of a two hundredth of the radius, no step gathers more than a quarter of the layers; nor more than an eighth walking out from his point along the middle', () => {
+    const l = run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
+    const most = REACH.layers / 8, pace = WEDGE.size / 200;
+    for (const far of [0.05, 0.1, 0.2, 0.3, 0.5, 0.7]) for (const sign of [-1, 1]) {
+      const a = WEDGE.angle + sign * WEDGE.arc;
+      // the place on the rules' side this share of the radius out, and the way in from it (square to the side, towards the middle)
+      const sx = WEDGE.x + Math.cos(a) * WEDGE.size * far, sy = WEDGE.y + Math.sin(a) * WEDGE.size * far;
+      const ix = sign * Math.sin(a), iy = -sign * Math.cos(a);
+      let before = 0;
+      for (let k = 1; k <= 80; k++) {
+        const count = l.filter((s) => inLayer(s, sx + ix * pace * (k - 0.5), sy + iy * pace * (k - 0.5))).length;
+        expect(count - before).toBeLessThanOrEqual(REACH.layers / 4);
+        before = count;
+      }
+    }
+    let before = 0;
+    for (let k = 1; k <= 40; k++) {
+      const count = l.filter((s) => inLayer(s, WEDGE.x + Math.cos(WEDGE.angle) * pace * (k - 0.5), WEDGE.y + Math.sin(WEDGE.angle) * pace * (k - 0.5))).length;
+      expect(count - before).toBeLessThanOrEqual(most);
+      before = count;
+    }
+    expect(before).toBe(REACH.layers);
+  });
+  // The same ruling, the second half: MEASURED on stills of Dec 6, 2026, 2:50 to 2:54 PM MT (the computer, the palest paving, the fill at 0.5, the
+  // layers' points set forward as above, looked at at 300 and 400 percent): with `softRad` at 0.06 the upright side behind his plume still read as a
+  // ruled line, at 0.12 as a faint one, at 0.15 and 0.2 as none. So `softRad` is widened as ruled, to the least of those.
+  it('no ruled line FURTHER OUT: `softRad` is widened; at half the radius, walking in across either side, the layers are not all gathered before a sixth of the radius', () => {
+    const l = run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
+    const pace = WEDGE.size / 200;
+    for (const sign of [-1, 1]) {
+      const a = WEDGE.angle + sign * WEDGE.arc;
+      const sx = WEDGE.x + Math.cos(a) * WEDGE.size * 0.5, sy = WEDGE.y + Math.sin(a) * WEDGE.size * 0.5;
+      const ix = sign * Math.sin(a), iy = -sign * Math.cos(a);
+      let all = 0;
+      for (let k = 1; k <= 120 && all === 0; k++) if (l.filter((s) => inLayer(s, sx + ix * pace * k, sy + iy * pace * k)).length === l.length) all = k;
+      expect(all).toBeGreaterThan(0);
+      expect(all * pace).toBeGreaterThanOrEqual(WEDGE.size / 6);
+    }
+    expect(REACH.softRad).toBeGreaterThanOrEqual(0.15);
+    // the wedge is still a wedge: the sides' soft bands leave over a third of the half angle whole in the middle
+    expect(2 * REACH.softRad).toBeLessThan((2 * WEDGE.arc) / 3);
   });
   // MEASURED on the stills of Dec 6, 2026 (out/work/build_*, step 10 of the cut): sixteen layers of a fading fill were each so weak that the glass's
   // 256 levels rounded their red and green away and kept their blue: the fill went out BLUE. So a fading fill wears fewer layers, none weaker than `least`.
@@ -142,8 +245,11 @@ describe("the Greatsword's reach: the rules' own wedge, filled, for the item the
       const sides = l.map((sh) => WEDGE.angle + WEDGE.arc - (sh.rot + sh.p0!));
       if (l.length > 1) { expect(Math.min(...sides)).toBeCloseTo(0, 9); expect(Math.max(...sides)).toBeCloseTo(2 * REACH.softRad, 9); }
       else expect(sides[0]).toBeCloseTo(REACH.softRad, 9);
-      expect(Math.max(...l.map((sh) => sh.sx))).toBeCloseTo(WEDGE.size, 9);
-      for (const sh of l) { expect(sh.sx).toBeLessThanOrEqual(WEDGE.size + 1e-9); expect(sh.sx).toBeGreaterThanOrEqual(WEDGE.size * (1 - REACH.softR) - 1e-9); }
+      expect(Math.max(...l.map(rim))).toBeCloseTo(WEDGE.size, 9);
+      for (const sh of l) { expect(rim(sh)).toBeLessThanOrEqual(WEDGE.size + 1e-9); expect(rim(sh)).toBeGreaterThanOrEqual(WEDGE.size * (1 - REACH.softR) - 1e-9); }
+      // and the points: none behind the rules' point, none further forward than `softNear` of the radius; one layer alone stands on the rules' point
+      for (const sh of l) { expect(forward(sh).along).toBeGreaterThanOrEqual(-1e-12); expect(forward(sh).along).toBeLessThanOrEqual(WEDGE.size * REACH.softNear + 1e-9); }
+      if (l.length === 1) expect(forward(l[0]!).along).toBeCloseTo(0, 12);
     }
     expect(before).toBe(1);
   });
@@ -158,6 +264,8 @@ describe("the Greatsword's reach: the rules' own wedge, filled, for the item the
     const l = run(greatswordReach(lightLeft), item({ ...WEDGE, arc: Math.PI, state: REACH_STATE }), 103).shapes;
     expect(l.length).toBe(REACH.layers);
     for (const s of l) expect(s.p0).toBe(Math.PI);
+    // a round has no side and no way: every layer stands on the rules' point
+    for (const s of l) expect([s.x, s.y]).toEqual([WEDGE.x, WEDGE.y]);
     expect(stacked(l)).toBeCloseTo(REACH.alpha, 12);
   });
   it("is the cut's own pale steel: no red in it (blue over green over red), one colour, no rim", () => {
@@ -209,10 +317,35 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
         expect(nearY).toBeCloseTo(LANE.y, 9);
       }
       expect(Math.max(...l.map((s) => s.sy))).toBeCloseTo(LANE.size * 2, 12);
-      expect(Math.max(...l.map((s) => s.sx))).toBeCloseTo(out, 12);
+      // the longest layer goes as far as the point has gone while the point is on the lane; past the lane's far end the layers stand inside the round end (the test below)
+      if (out <= laneLength) expect(Math.max(...l.map((s) => s.sx))).toBeCloseTo(out, 12);
+      else expect(Math.max(...l.map((s) => s.sx))).toBeGreaterThan(laneLength);
     }
     // once the point is out, the band is as long as the hit: the lane and its round end
     expect(lanceOutL(item({ ...LANE, t: 1 }))).toBeCloseTo(laneLength + LANE.size * LANCE.cap, 12);
+  });
+  // MEASURED on the drawn stills of Dec 6, 2026, 2:40 PM MT (t54_sheet.py, the computer, both floors): 378 and 335 px of the band lay OUTSIDE the rules'
+  // lane, at the two corners of its far end: the widest layer was a box as long as the whole hit, and the rules' lane ends round. A light where the
+  // thrust does not hit is not the reach.
+  it('NO PAINT OUTSIDE THE RULES\' LANE: every corner of every layer lies inside the capsule, at every share of the thrust\'s life; and no layer is shorter than it need be', () => {
+    const ux = Math.cos(laneRot), uy = Math.sin(laneRot);
+    for (const t of [0, LANCE.outBy / 4, LANCE.outBy / 2, (3 * LANCE.outBy) / 4, LANCE.outBy, 1]) {
+      const it0 = item({ ...LANE, state: 'live', t });
+      const out = lanceOutL(it0);
+      const l = run(band, it0, 200 + t * 11).shapes;
+      expect(l.length).toBeGreaterThan(0);
+      for (const s of l) {
+        for (const end of [-1, 1]) for (const side of [-1, 1]) {
+          const cx = s.x + (ux * end * s.sx) / 2 - (uy * side * s.sy) / 2, cy = s.y + (uy * end * s.sx) / 2 + (ux * side * s.sy) / 2;
+          const along = Math.min(laneLength, Math.max(0, (cx - LANE.x) * ux + (cy - LANE.y) * uy));
+          expect(Math.hypot(cx - (LANE.x + ux * along), cy - (LANE.y + uy * along))).toBeLessThanOrEqual(LANE.size + 1e-9);
+        }
+        // as long as it may be: either as far as its share of the soft far end allows, or with its far corners ON the round end
+        const less = 1 - s.sy / (LANE.size * 2);
+        const round = laneLength + Math.sqrt(Math.max(0, LANE.size * LANE.size - (s.sy / 2) * (s.sy / 2)));
+        expect(s.sx).toBeCloseTo(Math.min(out - LANE.size * less, round), 9);
+      }
+    }
   });
   it('stands at the fill\'s own strength (the lead\'s ruling of Dec 6, 2026, 12:03 PM MT: on the palest paving the band at three quarters is "NOT found by my eye ... SO ... REACH.band 1 (the fill s own strength), one setting, inside the bound")', () => {
     expect(REACH.band).toBe(1);
@@ -223,7 +356,7 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     for (const t of [0, 0.5, 1]) {
       const a = stacked(run(band, item({ ...LANE, state: 'live', t }), 200 + t * 11).shapes);
       expect(a).toBeCloseTo(REACH.alpha * REACH.band, 12);
-      // To the last place of the test's own sum of the layers (twelve products): at the fill's own strength the sum reads 0.3200000000000004.
+      // To the last place of the test's own sum of the layers (a product a layer): the sum may stand a last place over the fill's own strength.
       expect(a).toBeLessThanOrEqual(REACH.alpha + 1e-12);
     }
   });
@@ -281,12 +414,22 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     for (const s of l) expect(s.alpha).toBeLessThanOrEqual(1 / 30);
     const wides = l.map((s) => s.sy).sort((a, b) => b - a);
     wides.forEach((v, i) => expect(v).toBeCloseTo(LANE.size * 2 * (1 - (REACH.bandSoft * i) / (REACH.bandLayers - 1)), 9));
-    const longs = l.map((s) => s.sx).sort((a, b) => b - a);
+    // each is shorter at the far end by its share of the half width, and none passes the lane's round end: so the far end is round and soft: no
+    // stretch of a twentieth of the half width holds the ends of more than a quarter of the layers
     const out = lanceOutL(item({ ...LANE, t: 1 }));
-    longs.forEach((v, i) => expect(v).toBeCloseTo(out - (LANE.size * REACH.bandSoft * i) / (REACH.bandLayers - 1), 9));
+    const byWide = [...l].sort((a, b) => b.sy - a.sy);
+    byWide.forEach((s, i) => {
+      const less = (REACH.bandSoft * i) / (REACH.bandLayers - 1);
+      expect(s.sx).toBeCloseTo(Math.min(out - LANE.size * less, laneLength + LANE.size * Math.sqrt(1 - (1 - less) * (1 - less))), 9);
+    });
+    const ends = byWide.map((s) => s.sx);
+    for (const from of ends) expect(ends.filter((e) => e >= from && e < from + LANE.size / 20).length).toBeLessThanOrEqual(REACH.bandLayers / 4);
     expect(new Set(l.map((s) => s.colour))).toEqual(new Set([REACH.colour]));
   });
-  it('lies under the thrust: on the line of the register the band is laid before the thrust, live and kept', () => {
+  // The scene builder's row of Dec 6, 2026, 1:15 PM MT (agent/scene-t54 e4a4f23a, the lead's row of 12:16 PM for the short round): the Lance's
+  // capsule is listed a SECOND time with the state `reach`, on the ground under the bodies and under the danger marks, "with every other word
+  // the first's"; "on the item of state 'reach' the band alone; on the first item the thrust alone, no band".
+  it('is laid for the item of the state `reach` and for no other; the thrust is laid for every other state and never for `reach`, live and kept', () => {
     const order: string[] = [];
     const spy = (who: string) => (): WorldPainter => () => { order.push(who); };
     const painters = {
@@ -296,10 +439,15 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     } as unknown as ShapePainters;
     const paint = shapeLines(painters, bright, FACTS).find((l) => l.look === 'knight_lance')!.painter;
     run(paint, item({ ...LANE, state: 'live', t: 0.5 }), 205);
-    expect(order).toEqual(['band', 'lance']);
-    // kept: the thrust's light is gone before the band's (AFTER.share of its life); the band is still called
+    expect(order).toEqual(['lance']);
+    order.length = 0;
+    run(paint, item({ ...LANE, state: REACH_STATE, t: 0.5 }), 205);
+    expect(order).toEqual(['band']);
+    // kept: the thrust's light is gone before the band's (AFTER.share of its life); the band of the ground's item is still called
     order.length = 0;
     run(paint, item({ ...LANE, state: 'live', t: 1, endAt: 211, keptUntil: 219 }), 218);
+    expect(order).toEqual([]);
+    run(paint, item({ ...LANE, state: REACH_STATE, t: 1, endAt: 211, keptUntil: 219 }), 218);
     expect(order).toEqual(['band']);
     // the burst of the evolved line (a circle) has no band
     order.length = 0;
@@ -320,12 +468,16 @@ describe('the lines of the game', () => {
     expect(stacked(l.shapes)).toBeCloseTo(REACH.alpha, 12);
     expect(l.pictures).toEqual([]);
   });
-  it("the Lance's line of the game lays the band with the thrust's pictures and no band where the pack holds no thrust (a band with no thrust is no weapon)", () => {
+  it("the Lance's line of the game lays the thrust's pictures for the first item and the band alone for the ground's, and no band where the pack holds no thrust (a band with no thrust is no weapon)", () => {
     const withPack = weaponLines(frames).find((l) => l.look === 'knight_lance')!.painter;
     const live = run(withPack, item({ ...LANE, state: 'live', t: 0.5 }), 205);
-    expect(live.shapes.length).toBe(REACH.bandLayers);
+    expect(live.shapes).toEqual([]);
     expect(live.pictures.length).toBeGreaterThan(0);
+    const ground = run(withPack, item({ ...LANE, state: REACH_STATE, t: 0.5 }), 205);
+    expect(ground.shapes.length).toBe(REACH.bandLayers);
+    expect(ground.pictures).toEqual([]);
     const bare = weaponLines(() => null).find((l) => l.look === 'knight_lance')!.painter;
     expect(run(bare, item({ ...LANE, state: 'live', t: 0.5 }), 205)).toEqual({ shapes: [], pictures: [] });
+    expect(run(bare, item({ ...LANE, state: REACH_STATE, t: 0.5 }), 205)).toEqual({ shapes: [], pictures: [] });
   });
 });

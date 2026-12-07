@@ -1152,6 +1152,27 @@ export const TRACK = {
   ghostOf: { LA5: 0.65 } as Readonly<Record<string, number>>,
 } as const;
 
+// THE LOOK OF A SPENT STRIKE (paint.ts, paintSpent; src/contracts/world.ts, WorldItem.seen; the lead's ruling
+// of Dec 6, 2026, 3:30 PM MT: "a hazard seen and hurting no more stays to the end of its strike ... the look
+// of a spent strike: yours, a sheet first when the word stands"). The plan: game-plan/LEAD-RULINGS.md,
+// LR279, "A mark's outline stays whole and fixed from its first tell frame until its own strike ends";
+// game-plan/ENEMIES-behaviours.md l.37, "Fade spent marks as the danger passes"; the lead's bound of Dec 6,
+// 10:16 AM MT, "THE PART THAT HURTS NOW is the strongest thing in the mark". Nothing hurts now in a spent
+// mark, so nothing of the strike's fill is laid; the outline stands.
+//   `word`: the contract's word of an item that is spent. Any other is no word.
+//   THE LOOK (the lead's ruling of Dec 6, 2026, 5:56 PM MT, from the sheet of MARKS 83: "THE LOOK IS shell
+//     ... the two edge lines whole and still, nothing inside. It is the reading of LR279 ... cold and dark
+//     are DROPPED"): the mark's two edge lines, nothing inside them; still (no `t`, no time, no part read).
+//     The two looks dropped (the wash at the tell's first strength under the two edges, or under the dark
+//     edge alone) are in no code of this head: "by my eye cold reads as a tell and dark as a stain".
+//   WIRED (the lead's order of Dec 6, 2026, 9:50 PM MT: "the marks read the word and paint the shell ... in
+//     every mark that can turn spent (ring, lane, fan, the beams fan, the bent bolt)"): every danger mark
+//     whose item says the word wears the look, in its tell and in its strike, the mark and its line; a
+//     lingering patch never. No lever stands: to undo, the word's two readings in paint.ts (spentAsked).
+//     The turn is hard, in one step, no fade (his look of MARKS 84, the same mail). No number of the game
+//     is typed here.
+export const SPENT = { word: 'spent' } as const;
+
 let trackSurround: number | undefined;
 /** How far the dark surround lies beside the lit stretch, in L: the data's `bolt_lit_surround_L` (l.156), read once. */
 export function trackSurroundL(): number {
@@ -1229,6 +1250,67 @@ export function trackGhost(land?: string): number {
 //     and its surround lose their strength evenly, to none at the tell's end, where no edge is laid; the
 //     fill is not touched. With Reduce Motion the edge stands at the data's steps, the last of them at the
 //     share where the fade begins, so at full strength. To undo: take `fadeOf` and its lines of sweep.ts out.
+//   `stripeInGame`, `asFull`: THE LOOK OF THE GAME FOR THE TELL OF EVERY BEAM (the lead's ruling of Dec 6,
+//     2026, 2:14 PM MT, after his look at the four sheets of MARKS 71: "(1) SOFTER, 0.3: YES. At 0.6 the
+//     stripe still outshouts the live beam on the darkest floor (your figures, 20.4 against 15.2 in colour);
+//     at 0.3 the live beam is the strongest thing in the fan on both floors and the stripe is still found by
+//     its line. (2) the surround lowered with the stripe: YES. (3) the darkest floor judged by colour: YES;
+//     the pale rim of the live beam carries the light. BUILD IT as the look of the game for the tell of every
+//     beam (no word of a builder needed)"). `stripeInGame` names the look a beam's tell wears under the
+//     beam's word alone: `softer`. THE ONE NAME: set to `full`, and the stripe and its surround are at
+//     their whole strength again (the look of before, the plan's GAME-PLAN-settings.md l.137 "Every pale
+//     line is `Bright interior motion` at full strength, with the dark surround", which this ruling moves
+//     for a beam's stripe alone). `asFull` asks that look by name, for a sheet's "before"; no builder
+//     writes it. The strike is not touched.
+//   `asSoft`, `asSofter`, `stripeOf`: THE STRIPE OF A BEAM'S TELL AT TWO LOWER STRENGTHS, FOR A SHEET (the
+//     lead's look at MARKS 65, Dec 6, 2026, 12:03 PM MT: "the live beam must be the strongest thing in the
+//     fan from its first step; on your sheet the tell s bright edge outshouts it. On the BUILT sheet show
+//     today beside the edge at two lower strengths; the beam is not brightened beyond its bound"). Two looks
+//     asked by name after the beam's word, as `bare` and `filled` are asked of a swept edge: no builder
+//     writes them (the beam's word alone wears the look `stripeInGame` names, above).
+//     With one of them the stripe AND its dark surround are laid at that share of their strength (the two
+//     together, as `fadeOf` lowers an edge's: a surround at full strength about a faint stripe would itself
+//     be the strongest line in the fan). The strike is not touched.
+//     PICK of the two shares (no line gives them; the lead looked and took `softer`, above): STATED, a tool's figures
+//     of four stills of today on the dev page (software drawing), the difference in colour (CIE76) from the
+//     fan's wash beside it: the stripe at full strength 26.1 on the palest floor (land 5) and 43.0 on the
+//     darkest (land 2), the live beam 17.3 and 15.2. If the difference falls evenly with the strength, the
+//     stripe stands under the beam on the palest floor below 0.66 and on the darkest below 0.35: `soft` is
+//     under the first alone, `softer` under both. What they are on drawn pictures is the sheet's to say.
+//     To undo: `stripeInGame` to `full`; to take it out, the five names and their lines of sweep.ts and paint.ts.
+//   `asKept`, `asCrossed`, `strikeInGame`, `liveOf`: THE STRIKE THAT KEEPS THE TELL'S FILL, A LOOK BY NAME
+//     (the lead's order of Dec 6, 2026, 3:19 PM MT, on the sheets of V1 by the rules, MARKS 75: "a cure on a
+//     dev lay, red first, a sheet to me first ...: the part swept takes the live colour at full, the rest
+//     stays at the strength of the last tick of the tell, and the fill does NOT fall back at the tick the
+//     danger begins. Nothing of it in the game before my look."). With `asKept` after the sweep's word the
+//     strike of a swept cone lays the tell's last fill on the WHOLE painted fan (the core's colour at the
+//     core's strength, the tell's own pieces) and over it, on the part the blade has crossed, the core's
+//     colour at the strength `liveOf` names (below). `asCrossed` asks the look of today by name (the core on the part
+//     crossed alone), for a sheet's "before". `strikeInGame` names the look the sweep's word alone wears:
+//     `kept`, BY THE LEAD'S ORDER of Dec 6, 2026, 4:46 PM MT, after his look at the sheets ("wire the kept
+//     look of the swept strike ... turn the lever, red first"; turned by the lords builder with the marks
+//     painter's yes of 4:50 PM MT; the rules' test tests/sim/boss/lords/sweep-strike-kept-wired.test.ts).
+//     THE ONE NAME: `kept`, and the game wears it; to undo, `crossed`, the look before that order.
+//     PICK (no line names "the live colour"): `Core stroke`, the colour a strike's fill is painted in
+//     (GAME-PLAN-settings.md l.137).
+//     `liveOf`, THE STRENGTH OF THE PART CROSSED (the lead's ruling of Dec 6, 2026, 4:12 PM MT, on the first
+//     sheet, where it stood at full, "a flat crimson slab with no floor through it": "THE PLAN, 0.82
+//     (GAME-PLAN-settings.md l.137, the filled part of a front), not at full: my word of 3:19 PM was looser
+//     than the plan and the plan stands. So: SWEEP.liveOf at 0.82, the fill of the tell kept on the rest"):
+//     `stroke`, the plan's strength of a filled front, read by name (PaintNumbers.stripeStrength, the
+//     prose's `core_stroke_strength`; no number typed here). The part crossed lies OVER the rest, so its
+//     layer is laid at the strength that, with the rest under it, leaves of the floor what `Core stroke` at
+//     the plan's strength leaves (sweepLiveOver below): the part STANDS at the plan's strength, not at two
+//     fills one on another. `full` is the first sheet's look, kept by name to undo. Where the rest's own
+//     strength is the plan's or more (a look whose core is laid at the plan's strength), nothing is laid
+//     over it: the fan is then one fill, as the tell's last tick.
+//     PICK, THE BLADE'S EDGE WEARS NO LINE OF ITS OWN (the lead's word of 4:12 PM MT: "your pick by what
+//     the plan gives a front"): the plan gives a pale line to a TELL's front (l.137, "Every pale line is
+//     `Bright interior motion`"; ENEMIES-lords.md l.64, V1's tell: "A bright edge sweeps through the fill")
+//     and names none of a strike; a pale line crossing the fan in the strike would read as the tell's.
+//     The tell, the
+//     head's strike (`asHead`) and the beam's (`asBeam`) are not touched. To take it out: the four names
+//     and their lines of sweep.ts and paint.ts.
 export const SWEEP = {
   word: 'sweep',
   asAgainst: 'against',
@@ -1236,11 +1318,33 @@ export const SWEEP = {
   asFilled: 'filled',
   asBeam: 'beam',
   asHead: 'head',
+  asSoft: 'soft',
+  asSofter: 'softer',
+  asFull: 'full',
+  stripeOf: { full: 1, soft: 0.6, softer: 0.3 },
+  stripeInGame: 'softer' as 'full' | 'soft' | 'softer',
+  asKept: 'kept',
+  asCrossed: 'crossed',
+  strikeInGame: 'kept' as 'crossed' | 'kept',
+  liveOf: 'stroke' as 'stroke' | 'full',
   filled: true as boolean,
   sliceRad: Math.PI / 48,
   hideOf: 0.6,
   fadeOf: 0.1,
 } as const;
+
+/**
+ * The strength of the layer a kept strike lays over the rest on the part the blade has crossed (SWEEP.liveOf
+ * above): with the rest (the core's colour at the core's strength) under it, the two leave of the floor what
+ * the core's colour at the named strength leaves. `stroke`: the plan's strength of a filled front; `full`:
+ * the whole. Nothing (0) where the rest's own strength is that strength or more.
+ */
+export function sweepLiveOver(n: { readonly coreStrength: number; readonly stripeStrength: number }): number {
+  const whole = SWEEP.stripeOf.full;
+  const stands = SWEEP.liveOf === 'full' ? whole : n.stripeStrength;
+  if (!(n.coreStrength < stands)) return 0;
+  return whole - (whole - stands) / (whole - n.coreStrength);
+}
 
 // THE ORDER NOTCHES (the Ashen Monarch's A6 Hung Chain; notch.ts). game-plan/ENEMIES-lords.md l.531: "One
 // Landing ring and one reverse Cone, 1.50 s ... One notch marks the disk, two the sweep" (the disk hurts

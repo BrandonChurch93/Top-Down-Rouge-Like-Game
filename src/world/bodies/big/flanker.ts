@@ -2,16 +2,19 @@
 // Hound of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.198 to l.209; the approved picture is EN3's
 // hound, bottom left), the Giant Dire Wolf of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.194 to
 // l.201), the Giant Marsh Leech of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.196 to l.201), the Giant
-// Jackal Raider of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.222 to l.238) and the Giant Snow Stalker of
-// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.184 to l.196). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
+// Jackal Raider of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.222 to l.238), the Giant Snow Stalker of
+// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.184 to l.196), the Giant Gloam Hound of land 7
+// (game-plan/boss-cards/LA7-gloaming-glade.md l.217 to l.229) and the Giant Brazen Eye-Wheel of land 8
+// (game-plan/boss-cards/LA8-dawnreach-terrace.md l.223 to l.234). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigOwnClip, BigPace } from './big';
 import { even } from './big';
+import type { CardTimes } from './cards';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
-import type { PartName } from './plan';
+import type { BigTimes, PartName } from './plan';
 import { bigTimes, codeMotionOfBig, gaitLs, giantGait, giantMovePoseRate, giantShadowShare, kitOfLand, landOf, partKeys, walkPoseRate } from './plan';
 
 /** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
@@ -20,6 +23,8 @@ export const GIANT_WOLF_PART: PartName = 'body-la2-giant-dire-wolf';
 export const GIANT_LEECH_PART: PartName = 'body-la3-giant-marsh-leech';
 export const GIANT_JACKAL_PART: PartName = 'body-la4-giant-jackal-raider';
 export const GIANT_STALKER_PART: PartName = 'body-la5-giant-snow-stalker';
+export const GIANT_GLOAM_PART: PartName = 'body-la7-giant-gloam-hound';
+export const GIANT_WHEEL_PART: PartName = 'body-la8-giant-brazen-eye-wheel';
 
 /** The names the boss module gives a giant Pack Flanker's two attacks and the state between two lunges (src/sim/boss/index.ts). */
 const CUT_IN = 'cutin';
@@ -74,6 +79,23 @@ function pounceOf(base: BigAttack, impacts: number, travel: number, strikeTicks:
 }
 
 /**
+ * THE DOOR OF A LENT CLIP (the lead's ruling of Dec 6, 2026, 5:50 PM MT: "a part may name the keys of another clip
+ * for a clip it lacks (the Hound: pounce-strike reads the three cutin-strike keys) ... no new picture").
+ * A part that paints no strike of its Pounce Chain (the Giant Gloam Hound; its card, LA7-gloaming-glade.md l.228:
+ * "Strike 3 per bound, the Cut-in set: drive; travel; landing crouch"; and the Giant Brazen Eye-Wheel; its card,
+ * LA8-dawnreach-terrace.md l.233: "Strike 3 per roll, the Cut-in set: drive; travel; skid entry"; the lead's word
+ * of Dec 6, 2026, 6:51 PM MT: "no pounce-strike sheet, the door of the Hound serves: yes") shows the keys of its Cut-in's strike in
+ * every bound, in their order, each for the same share of the bound: one run of frames for every lane. The
+ * strike's clip is counted by the lent clip's keys, and no frame of the clip the part lacks is ever asked.
+ */
+const LENT_STRIKE = `${CUT_IN}-strike`;
+function lentPounce(card: CardTimes, n: (clip: string) => number, times: BigTimes): BigAttack {
+  const own = `${POUNCE}-strike`;
+  const base = cardAttack(POUNCE, POUNCE, card, (clip) => n(clip === own ? LENT_STRIKE : clip), times);
+  return { ...base, strikeFrames: [Array.from({ length: n(LENT_STRIKE) }, (_, k) => `${LENT_STRIKE}-${k + 1}`)] };
+}
+
+/**
  * The crouch between two lunges. The Hound's card, l.208: "Between lunges, the 0.15 s land crouch is the third
  * pose of each Cut-in strike, held." The Wolf's card, l.200: "on each landing it plants one paw, compresses and
  * sets muzzle along next already locked lane", a key of its own (`pounce-crouch-1`).
@@ -98,7 +120,9 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
     deathKeys: n('death'),
     attacks: [
       cardAttack(CUT_IN, 'cutin', g.cutin, n, times),
-      pounceOf(cardAttack(POUNCE, 'pounce', g.pounce, n, times), n('pounce-strike'), keys.clips[POUNCE_TRAVEL] ?? 0, Math.max(1, ticksOf(g.pounce.strikeS ?? 0))),
+      keys.clips[`${POUNCE}-strike`] === undefined
+        ? lentPounce(g.pounce, n, times)
+        : pounceOf(cardAttack(POUNCE, 'pounce', g.pounce, n, times), n('pounce-strike'), keys.clips[POUNCE_TRAVEL] ?? 0, Math.max(1, ticksOf(g.pounce.strikeS ?? 0))),
     ],
     own: { [CROUCH]: crouchOf(keys.clips, n('cutin-strike'), ticksOf(g.pounce.crouchS)) },
     times,

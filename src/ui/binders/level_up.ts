@@ -2,8 +2,8 @@
 import { settingNumber } from '../../data/index';
 import { views } from '../../data/views';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
-import { cardTold } from '../../sim/cards/told';
-import type { CardTold } from '../../sim/cards/told';
+import { cardTold, toolTold } from '../../sim/cards/told';
+import type { CardTold, ToolWord } from '../../sim/cards/told';
 import { factsOf } from '../../sim/weapons/recipes';
 import type { HandCard, State } from '../../sim/contract/index';
 import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
@@ -17,7 +17,9 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, shownItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
-import { handParts, laysNew } from './hand-parts';
+import { handDetail, handStrip } from './hand-detail';
+import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
+import { HAND_DEPTHS } from '../hand-moment';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -614,6 +616,47 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
   strip.children = [...kids(strip).filter((el) => !slots.includes(el)), ...made];
 }
 
+/** The word the rules' door tells of a tool that takes its press (src/sim/cards/told.ts `ToolWord`). */
+const TOOL_READY: ToolWord = 'ready';
+
+/** The counter of the hands still owed and the words of the hand, by their keys (game-plan/GAME-PLAN-text.md). */
+const QUEUE_KEY = 'run.card.queue';
+const TITLE_KEY = 'run.card.title';
+/** The list of a tree that holds the element saying the key, and the element; null where none says it. */
+function listSaying(elements: LayoutElement[], key: string): { list: LayoutElement[]; el: LayoutElement } | null {
+  const el = elements.find((it) => it.text_key === key);
+  if (el !== undefined) return { list: elements, el };
+  for (const it of elements) { const found = listSaying(kids(it), key); if (found !== null) return found; }
+  return null;
+}
+const rightOf = (box: number[]): number => box[X]! + box[WIDTH]!;
+const footOf = (box: number[]): number => box[Y]! + box[HEIGHT]!;
+const holdsBox = (a: number[], b: number[]): boolean => a[X]! <= b[X]! && a[Y]! <= b[Y]! && rightOf(a) >= rightOf(b) && footOf(a) >= footOf(b);
+const lapsBox = (a: number[], b: number[]): boolean => a[X]! < rightOf(b) && b[X]! < rightOf(a) && a[Y]! < footOf(b) && b[Y]! < footOf(a);
+/**
+ * THE WORDS OF THE HAND STAND IN THE MIDDLE WHERE THEIR COUNTER IS NOT SHOWN (the lead's row (5) of Dec 6,
+ * 2026, 9:55 PM MT, on reader 6's table 27: "LEVEL UP 43.8 px left of the middle on the phone, its plate 79.5
+ * px left on the computer"). A file lays the words (on the computer and the iPad on their plate, with its
+ * crest) and the counter side by side, the two together in the middle of their room; with the counter hidden
+ * the banner (the words, the piece they stand on, all that lies on it) is laid in the middle of what the two
+ * held together. Every length is the file's own box; where the file lays the counter under the words (the
+ * phone held sideways) nothing moves.
+ * PICK (game-plan/SCREENS-run.md l.14, "`1 of 3` queue counter", and game-plan/GAME-PLAN-text.md l.138 name the
+ * counter and no place of the words without it): the middle of the two together. Easiest to undo: this call.
+ */
+function bannerToMiddle(elements: LayoutElement[]): void {
+  const at = listSaying(elements, QUEUE_KEY);
+  const counter = at?.el.box;
+  const words = at?.list.find((el) => el.text_key === TITLE_KEY);
+  if (at === null || counter === undefined || words?.box === undefined) return;
+  // Beside the words, not under them.
+  if (!(words.box[Y]! < footOf(counter) && counter[Y]! < footOf(words.box))) return;
+  const boxed = at.list.filter((el) => el.box !== undefined && el !== at.el && !holdsBox(el.box, counter));
+  const plates = boxed.filter((el) => el !== words && el.part !== undefined && holdsBox(el.box!, words.box!)).sort((a, b) => a.box![WIDTH]! * a.box![HEIGHT]! - b.box![WIDTH]! * b.box![HEIGHT]!);
+  const base = (plates[0] ?? words).box!;
+  const by = (Math.min(base[X]!, counter[X]!) + Math.max(rightOf(base), rightOf(counter))) / HALVES - (base[X]! + base[WIDTH]! / HALVES);
+  for (const el of boxed.filter((it) => it === words || lapsBox(it.box!, base))) el.box = el.box!.map((v, i) => (i === X ? v + by : v));
+}
 function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
@@ -630,10 +673,14 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: Bind
   cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
-  if (state.xp.handQueue.length === 0) for (const el of byKey(elements, 'run.card.queue')) el.hidden = true;
+  if (state.xp.handQueue.length === 0) { for (const el of byKey(elements, QUEUE_KEY)) el.hidden = true; bannerToMiddle(elements); }
   const c = state.charges;
+  // A TOOL IS OFF WHERE THE RULES' DOOR TELLS ANY WORD BUT READY (the lead's yes of Dec 6, 2026, 6:38 PM MT;
+  // src/sim/cards/told.ts `toolTold`: used, noItem, fixed, held): no charge is asked here and no rule worked
+  // out. Skip is never dimmed (the same yes), so it is not asked.
+  const tools = toolTold(state, overlay);
   for (const [tool, left] of [['reroll', c.reroll], ['hold', c.hold], ['banish', c.banish]] as const) {
-    for (const el of byKey(elements, `run.card.tool_${tool}`)) { el.vars = { charges: left }; if (left <= 0) el.off = true; }
+    for (const el of byKey(elements, `run.card.tool_${tool}`)) { el.vars = { charges: left }; if (tools[tool] !== TOOL_READY) el.off = true; }
   }
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
@@ -642,20 +689,106 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: Bind
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
   // "you call it in ONE line of level_up.ts when the wiring gives ui.handMoment"). Steady where Flashing is
   // not the plan's first word (reduced or off: a steady highlight in the pulse's place, rule 14). No frame,
-  // the list as laid: a still's page and a test's core draw the hand at rest.
-  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0]));
+  // the list as laid: a still's page and a test's core draw the hand at rest. The fourth is THE MOMENT ITSELF
+  // (his word of 12:53 PM MT: the words' drop and the strip's centre by its `stage`; the flight in a chain and
+  // Reduce Motion's lit slot by who was `chosen` of the cards `before`).
+  // THE DEPTHS OF THE MOMENT'S PAINT, named on the hand as laid, before the frame moves it (`layPaint`).
+  layPaint(elements);
+  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment));
+  // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
+  // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
+  // Null or absent: nothing changes.
+  handDetail(elements, { state, file }, (ui as RunUiFacts).handDetail);
+  // THE DETAIL STRIP (rule 4: "wherever a card or a tool has the focus of a mouse, keys or a controller, on
+  // every shape"; the second screens helper's `handStrip`, his word of 6:47 PM MT; the lead's of 6:48 PM: "the
+  // call line in level_up.ts is yours"): the room a file names for it, drawn from the fact of the focus. A
+  // file that names no room draws no strip.
+  handStrip(elements, { state, file }, (ui as RunUiFacts).handFocus);
 }
 
-function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {
-  bindHud(elements, state);
+/** The list an element lies in: the file's own, or the children of the element that holds it; null where it is in none. */
+function listOf(elements: LayoutElement[], el: LayoutElement): LayoutElement[] | null {
+  if (elements.includes(el)) return elements;
+  for (const other of elements) {
+    const found = other.children === undefined ? null : listOf(other.children, el);
+    if (found !== null) return found;
+  }
+  return null;
+}
+/** A mark: an element that lays nothing and names a depth (src/ui/layouts.ts `depth`); with a box, the depth's place is that box. */
+const mark = (depth: string, box?: number[]): LayoutElement => ({ name: depth, depth, ...(box !== undefined ? { box } : {}) });
+/** A box of the file's four numbers, and its second: how far down it lies. */
+const DOWN = 1;
+
+/**
+ * WHERE THE MOMENT'S PAINT LIES IN THE HAND (kit/addenda/037, rule 11; kit/addenda/044, rule 5: "the ring over
+ * the field ..., the rays and the sparks behind the words, the sweep on the words, the halo behind the newest
+ * pip"). The paint is the effects painter's and is drawn by the app (src/app/level-up-show.ts); this names
+ * its depths on the hand as laid (`HAND_DEPTHS`), and the composer tells each one's place (compose.ts `Depth`):
+ *  - the ring: straight over the hand's dim layer, under everything the hand lays over the field;
+ *  - behind the words and over them: before and after the words LEVEL UP, in the words' own list;
+ *  - the words themselves, their box at rest and their box where the fall begins (`handWordsDrop`, the
+ *    second screens helper's measure: the drop is his, not worked out here);
+ *  - behind the newest pip: after the cards, with each card's newest pip (the last one filled) laid over it.
+ * A mark lays nothing; a hand with no words, no dim layer or no filled pip has no mark for it. No rule is
+ * worked out here: a name is laid on an element the file has, or beside one.
+ */
+function layPaint(elements: LayoutElement[]): void {
+  const dim = elements.findIndex((el) => el.dim === PLAY_DIM);
+  if (dim >= 0) elements.splice(dim + 1, 0, mark(HAND_DEPTHS.ring));
+  const heading = handHeading(elements)[0];
+  const list = heading === undefined ? null : listOf(elements, heading);
+  if (heading !== undefined && list !== null) {
+    const rest = heading.box;
+    // The drop is measured on the hand as laid, before a mark stands in it.
+    const drop = handWordsDrop(elements, heading);
+    heading.depth = HAND_DEPTHS.words;
+    const at = list.indexOf(heading);
+    list.splice(at + 1, 0, mark(HAND_DEPTHS.overWords));
+    list.splice(at, 0, ...(rest === undefined ? [] : [mark(HAND_DEPTHS.rest, [...rest]), mark(HAND_DEPTHS.strike, rest.map((n, i) => (i === DOWN ? n - drop : n)))]), mark(HAND_DEPTHS.behindWords));
+  }
+  const cards = handCards(elements);
+  // PICK K3 (kit/addenda/037-level-up-is-a-moment.md l.70, "Five rank pips, the newest one pulsing", and
+  // kit/addenda/044-the-level-up-paint-keeps-time.md l.16, "the newest pip": neither says of which card, nor
+  // which pip is the newest): THE NEWEST PIP IS THE LAST FILLED PIP OF EACH CARD SHOWN, as the file's states
+  // stand (src/ui/bind.ts `setPips`); a card with no filled pip has none. To undo: this one filter.
+  const newest = cards.flatMap((card) => {
+    const pip = cardParts(card).pips.filter((p) => p.hidden !== true && p.state?.includes(FILLED) === true).pop();
+    return pip === undefined ? [] : [pip];
+  });
+  const last = cards[cards.length - 1];
+  const held = last === undefined ? null : listOf(elements, last);
+  if (newest.length === 0 || last === undefined || held === null) return;
+  for (const pip of newest) { pip.depth = HAND_DEPTHS.pip; pip.at_depth = HAND_DEPTHS.behindPip; }
+  held.splice(held.indexOf(last) + 1, 0, mark(HAND_DEPTHS.behindPip));
+}
+/** The word of a filled pip's state in the hand's files (src/ui/bind.ts `setPips`). */
+const FILLED = 'filled';
+
+/** The layer a file of the Banish prompt lays between its hand and its panel, by its word in a layout file (src/data/ui/styles.json `dim_layer_panel`). */
+const PANEL_DIM = 'panel';
+/**
+ * THE BANISH PROMPT STANDS OVER THE HAND THE PLAYER HOLDS (the lead's row of Dec 6, 2026, 6:48 PM MT, reader
+ * 6's table 26, RULED A FAULT: "with the BANISH? panel up the hand behind it is the sample of the file, not
+ * the hand of the player ...; the panel stands over the hand the player holds"). A file of the prompt lays a
+ * hand, then the prompt's own layer and its panel over it: all that is laid under that layer is bound as the
+ * hand's own binder binds it (`bindHand`: the cards dealt, the tools, the build, the frame of the moment),
+ * and the panel says the item asked for, by its name and by its picture. Before, the first card of the file
+ * was made the card asked for and the rest stayed the file's sample.
+ */
+function bindBanish(elements: LayoutElement[], ctx: BindContext & { state: NonNullable<BindContext['state']> }): void {
+  const { state } = ctx;
   const overlay = state.run.overlay;
-  if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk === null) return;
-  const c = overlay.cards[overlay.banishAsk];
-  if (c === undefined) return;
+  const c = overlay === null || overlay.kind !== 'hand' || overlay.banishAsk === null ? undefined : overlay.cards[overlay.banishAsk];
+  const under = elements.map((el) => el.dim).lastIndexOf(PANEL_DIM);
+  if (c === undefined || under < 0) { bindHud(elements, state); return; }
+  const hand = elements.slice(0, under);
+  bindHand(hand, ctx);
+  elements.splice(0, under, ...hand);
   const name = c.item === null ? '' : nameOf(c.item);
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
-  const card = [...each(elements)].find(isCard);
-  if (card) bindCard(card, c, state.meta.level.land, formOf([card], file, [...each(elements)].filter(isCard)), isLoan(state, c), cardTold(state, c));
+  // The panel's own picture is the item's (src/ui/item-art.ts `showItem`; the rules ask for no fallback, exact-rules C4).
+  if (c.item !== null) for (const el of each(elements.slice(hand.length))) showItem(el, c.item);
 }
 /**
  * The hand bound as `bind` binds it, and what the fitting of each card shown came to, in the cards' order. `tell`

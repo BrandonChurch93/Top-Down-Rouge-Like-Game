@@ -57,6 +57,8 @@ describe('a run that a solid stops ends on the solid\'s rim', () => {
   it('a giant\'s Cut-in cut short by a prop: it leans on the prop, in it by nothing, and its next Cut-in, away from the prop at a knight against its other side, is told whole', () => {
     const where = houndFight();
     const long = cut('Strike', 'long_L');
+    const wide = cut('Strike', 'wide_L');
+    expect(wide).toBeLessThan(long);
     const body = bossFixture().data.number('rider_body_radius_L');
     const r = bossFixture().data.number('prop_medium_radius_L');
     let stopped = 0;
@@ -72,7 +74,11 @@ describe('a run that a solid stops ends on the solid\'s rim', () => {
       }, 'the last tick of the entry');
       // The giant on the ring's middle; a Medium prop that leaves its lunge a part of the lane, a part of its
       // own for each way; the knight in the lane, between the two.
-      const room = (long * (WAYS + k)) / (WAYS + WAYS + 1);
+      // THE PARTS MOVED WITH THE RULE (the lead's ruling of Dec 7, 2026, 12:28 AM MT, the mapper's row O1885:
+      // "A lunge whose lane a SOLID cuts to under its marks width is not laid"): they ran from half the lane
+      // to the whole of it, and the first of them lay under the mark's width, which is no longer told
+      // (giant-lunge-short-lane.test.ts holds that); they run from over the mark's width to under the whole.
+      const room = wide + ((long - wide) * (k + 1)) / (WAYS + 2);
       place(f, ring);
       const prop = at(ring, way, room + b.radius + r);
       f.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(prop.x, prop.y, r) }];

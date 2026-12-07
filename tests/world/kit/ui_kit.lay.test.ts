@@ -65,9 +65,9 @@
 // `node tests/world/kit/lay_measure.mjs --from <dir> --text 125,150`; the kit's report says the figures), and a
 // value of every length but the level's two. No size of the game is typed: see lay_measure.mjs.
 import { spawn } from 'node:child_process';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
 import { AT_TEXT, LEVEL_ONE, MOMENTS, ROOT, ROWS, TEXT_MOMENTS, levelOneLay, measureRow } from './lay_measure.mjs';
 
@@ -124,7 +124,7 @@ const TODAY: Record<string, string> = {
   // (u), (v), (w): MEASURED Dec 6, 2026, 10:04 AM MT, on agent/world-kit 9d9f7194, which holds T52's joined head 797e7172.
   u: 'the face is too low for the name in every cell: by 11 rows on the computer (13 for Dread Hollow Sentinel), 14 on the iPad (16), 15 on the upright phone on one line, 15 on the sideways phone (16), and by 45 on the upright phone where the name takes two lines (the giant and Dread Hollow Sentinel); 5 to 8 rows of the capital stand over the face\'s top on one line, 22 on two',
   v: 'on the computer the face is 2 rows too low at Text 100 (1 row clear over the capital, 1 under the tail) and 3 at Text 150 (1 for the word with no tail); on the iPad it holds at Text 100; in the ten other cells the face is high enough and the word stands off its line, 0 or 1 rows clear under a tail\'s room',
-  w: 'the one-item chest: the face is 7 rows too low (wide), 7 (iPad), 3 (upright phone), 2 (sideways phone) at Text 100 and 9, 9, 7, 7 at Text 150; the middle card of three: 7 (wide) and 4 (iPad) at Text 100, 9, 7 and 3 (upright phone) at Text 150, and it holds on the sideways phone at Text 150; the first card of three on the phones: high enough at Text 100 with the name off its line, 3 too low at Text 150 (upright) and 32 on the sideways phone, where the name takes two lines; KIT 73, the Treasure summary and the chest that overflows (MEASURED Dec 6, 2026, 12:07 PM MT, over agent/world-kit 1adf5a5a, which holds main 7e5612b0), two names each: 6 or 7 rows too low on the computer and 3 to 5 on the iPad at Text 100, 9 or 10 and 8 to 10 at Text 150, 3 or 4 on the upright phone at Text 150; on the upright phone at Text 100 the plate holds its word; on the sideways phone at Text 100 the face is high enough and the name stands off its line (at Text 150 the layout lays lines with no ribbon)',
+  w: 'the one-item chest: the face is 7 rows too low (wide), 7 (iPad), 3 (upright phone), 2 (sideways phone) at Text 100 and 9, 9, 7, 7 at Text 150; the middle card of three: 7 (wide) and 4 (iPad) at Text 100, 9, 7 and 3 (upright phone) at Text 150, and it holds on the sideways phone at Text 150; the first card of three on the phones: high enough at Text 100 with the name off its line, 3 too low at Text 150 (upright) and 32 on the sideways phone, where the name takes two lines; KIT 73, the Treasure summary and the chest that overflows (MEASURED Dec 6, 2026, 12:07 PM MT, over agent/world-kit 1adf5a5a, which holds main 7e5612b0), two names each: 6 or 7 rows too low on the computer and 3 to 5 on the iPad at Text 100, 9 or 10 and 8 to 10 at Text 150, 3 or 4 on the upright phone at Text 150; on the upright phone at Text 100 the plate holds its word; on the sideways phone at Text 100 the face is high enough and the name stands off its line (at Text 150 the layout lays lines with no ribbon) KIT 97: the figures before this sentence are the rule\'s as it stood until then (a tail\'s room asked of every name); by the rule turned to the lead\'s ruling of 9:11 AM MT (a name with no tail by its middle, a tail by its own ink, tests/world/kit/ui_kit.lay_middle.test.ts) 41 of the 48 cells do not hold on the kit\'s line over main d76bc4f5, 43 before (MEASURED Dec 6, 2026, 6:39 PM MT, by lay_measure.mjs --from on stills of the four chest moments)',
   // (x): MEASURED Dec 6, 2026, 11:15 AM MT, on agent/world-kit 30c07055, which holds T52's first joined head 797e7172.
   x: 'the face is 3 rows too low on the computer and 4 on the sideways phone, for each of the four words (1 and 2 rows of the capital over the face\'s top, 2 clear under a tail\'s room); on the iPad and on the upright phone, where the pill is the plain dark one, it holds (3 or 4 rows clear over, 2 under)',
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
@@ -172,6 +172,11 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
     await Promise.all([draw(['--text', AT_TEXT.text, '--out', join(DIR, `words${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])]), draw(['--wordless', '--text', AT_TEXT.text, '--out', join(DIR, `bare${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])])]);
   }, DRAWS_MS);
 
+  /** The stills are this file's own and no other reads them: they go when the rows are measured, held or not
+   * (the lead's row of Dec 6, 2026, 4:46 PM MT; the folder was 777 MB). To look at a row's stills, draw them by
+   * the stills tool into a folder of your own and read them with lay_measure.mjs --from. */
+  afterAll(() => rmSync(DIR, { recursive: true, force: true }));
+
   it('names a figure of today for every row of the table, and no other', () => {
     expect(Object.keys(TODAY).sort()).toEqual((ROWS as Row[]).map((r) => r.row).sort());
     expect(CURED.filter((r) => !(r in TODAY))).toEqual([]);
@@ -194,4 +199,13 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
       expect(m.cells.filter((c) => !c.holds).map(label), table(m)).toEqual([]);
     });
   }
+});
+
+/** The lead's row of Dec 6, 2026, 4:46 PM MT: "tests/world/kit/ui_kit.lay.test.ts l.88 writes out/work/tests/lay
+ * (777 MB on reader 2's disk) and removes nothing; it clears what it wrote when it ends." This block stands after
+ * the one that draws, so it is run when that one has ended (a file's blocks run in their order). */
+describe('the faults of lay leave nothing on the disk when they are measured', { timeout: READS_MS }, () => {
+  it('the folder the stills were drawn into is gone', () => {
+    expect(existsSync(DIR), `${DIR} is left on the disk after the rows are measured`).toBe(false);
+  });
 });

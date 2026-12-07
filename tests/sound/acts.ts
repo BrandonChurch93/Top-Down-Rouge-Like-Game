@@ -66,6 +66,7 @@ import { TEST_WEAPON, at, bossFixture, hit, rideTo, tick, tickWithWall, warn } f
 import { start } from '../sim/integration/bed';
 import type { BossFixture } from '../sim/boss/helpers';
 import type { BossRide, BossRow } from './bosses';
+import { rideBegun } from './read';
 
 /** A blow of an act takes this share of the body's whole health: the script's own. */
 const BLOW = 0.01;
@@ -793,6 +794,7 @@ export function actedRides(row: BossRow, body: string, idle = false): BossRide[]
   const out: BossRide[] = [];
   for (const act of ACTS) {
     if (bodyOfCue(act.cue) !== body) continue;
+    rideBegun();
     const f = act.real ? bossFixture({ level: row.level, rider: true }) : bossFixture({ level: row.level });
     warn(f, row.fight);
     const ride: BossRide = { ...row, rider: 'acting', end: 'long', act: act.cue, also: act.also ?? [], body: '', start: { ...start, level: row.level }, events: f.ctx.events as SimEvent[], fought: 0, killed: false };

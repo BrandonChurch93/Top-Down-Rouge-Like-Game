@@ -92,8 +92,12 @@ def measure_of(text):
     return scope['Tool']
 
 
-def read_well(Tool, name, row, picture):
-    """-> (the mask as the file lies, H x W of True where the well is; the record's bounds; the mask's bounds; px of islands dropped; px of holes one row deep closed; px of a short outermost row cut)"""
+def read_well(Tool, name, row, picture, short=None):
+    """-> (the mask as the file lies, H x W of True where the well is; the record's bounds; the mask's bounds; px of islands dropped; px of holes one row deep closed; px of a short outermost row cut)
+    `short`: the tracks a short outermost row is cut from, each with the row; SHORT_ROW where none is given (the
+    record's pictures). A picture painted again is read with its own table (assets-src/ui-kit/redrawn/make.py,
+    KIT 87): a row that is short on one picture of a track need not be short on another."""
+    SHORT_ROW = globals()['SHORT_ROW'] if short is None else short
     tool = Tool()
     lying = picture.transpose(Image.ROTATE_90) if row.get('turned') else picture
     tool.P = {name: row}; tool.cache = {}; tool.image = lambda pid: lying

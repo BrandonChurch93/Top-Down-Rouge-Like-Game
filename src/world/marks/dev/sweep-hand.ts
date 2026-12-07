@@ -12,8 +12,8 @@ import type { WorldItem, WorldPainter } from '../../../contracts/world';
 import { ORDER_NOTCH, REDUCE_MOTION_BIT, SWEEP } from '../numbers';
 import { overOwnMark } from './own-mark';
 
-/** The looks a sheet asks by name. */
-export type SweepLook = 'bare' | 'filled';
+/** The looks a sheet asks by name: of a swept edge `bare` or `filled`; of a beam's stripe `full`, `soft` or `softer` (numbers.ts, SWEEP.stripeOf). */
+export type SweepLook = 'bare' | 'filled' | 'full' | 'soft' | 'softer';
 
 let word: string | null = null;
 /** The cone's whole angle, where its strike is handed as the whole fan with the part crossed beside it; else 0. */
@@ -76,9 +76,12 @@ const over: WorldPainter = (it, sink) => {
  * today). `more.reduce`: the cone's tell is handed with Reduce Motion's bit.
  * `more.beam`: the cone is one only a beam hurts in: its breadth in L and, where its strike is handed with
  * the word, the beam's middle line then (null: the strike goes as the game hands it today); the word is the
- * beam's and no look is read. To be called once the door was, and after the page's other views of a mark.
+ * beam's and no look is read. `more.strike`: the look of the strike asked by name after the other words
+ * (numbers.ts, SWEEP.asKept: the tell's last fill kept on the whole fan and the part crossed at full over
+ * it; SWEEP.asCrossed: the look of today); left out, the lever's (SWEEP.strikeInGame). Not read of a beam
+ * nor of a head. To be called once the door was, and after the page's other views of a mark.
  */
-export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?: number; reduce?: boolean; beam?: { wide: number; line: number | null }; head?: { angle: number; arc: number } | null; notches?: boolean } = {}): void {
+export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?: number; reduce?: boolean; beam?: { wide: number; line: number | null }; head?: { angle: number; arc: number } | null; notches?: boolean; strike?: 'kept' | 'crossed' } = {}): void {
   headed = turn !== null && more.head !== undefined;
   head = headed ? more.head ?? null : null;
   notched = headed && more.notches === true ? { disk: `${ORDER_NOTCH.word}.one`, cone: `${ORDER_NOTCH.word}.two` } : null;
@@ -92,10 +95,17 @@ export function sweepsOver(turn: 1 | -1 | null, look?: SweepLook, more: { full?:
   turned = turn;
   const parts: string[] = [SWEEP.word];
   if (turn === -1) parts.push(SWEEP.asAgainst);
-  if (beam) parts.push(SWEEP.asBeam);
-  else if (look === 'bare') parts.push(SWEEP.asBare);
+  if (beam) {
+    // A beam's word, and after it the look of its stripe where one is asked by name (any other: the game's, numbers.ts, SWEEP.stripeInGame).
+    parts.push(SWEEP.asBeam);
+    if (look === 'full') parts.push(SWEEP.asFull);
+    else if (look === 'soft') parts.push(SWEEP.asSoft);
+    else if (look === 'softer') parts.push(SWEEP.asSofter);
+  } else if (look === 'bare') parts.push(SWEEP.asBare);
   else if (look === 'filled') parts.push(SWEEP.asFilled);
-  else if (look !== undefined) throw new Error(`There is no look of the sweep named "${String(look)}": bare, filled`);
+  else if (look !== undefined) throw new Error(`There is no look of the swept edge named "${String(look)}": bare, filled`);
+  if (!beam && !headed && more.strike === 'kept') parts.push(SWEEP.asKept);
+  else if (!beam && !headed && more.strike === 'crossed') parts.push(SWEEP.asCrossed);
   // `more.head` (A6): the word of the head; `more.notches`: its disk and its cone are handed their notches.
   if (headed) parts.push(SWEEP.asHead);
   word = parts.join('.');
