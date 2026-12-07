@@ -1690,4 +1690,5 @@ THE PRICE, for Brandon once in a status (the lead's): Save and leave, then Resum
 | LA1.5 | 42,763 | 41,852 | 3 | 12,780; 26,918; 39,874 | 14,138; 28,894; 41,780 | 6,373 | 32 | 0 |
 
 - NO FAULT FOUND: every clause is green as built.
+- MEASURED beside it on `c293e6e7`, since `bed.ts` moved (each run alone, niced, Dec 7, 2026 AM MT): the bed's wide set, now 29 files (the 24, `fight-rider.test.ts` and the four levels), 8:18:44 to 8:28:04, exit 0, 29 files passed, 308 passed, 16 skipped, 0 failed; the whole tree's tsc 8:28:16 to 8:28:33, exit 0, 0 lines. The lead's YES to the pick of no save's first run: 8:21 AM MT. NOT RUN: the whole `npm test`, `npm run build`, the rides.
 - NOT HELD: the replay's check and the resume on these levels (the bed's whole rides of the first level hold them there); a ride that is not kept alive; the second seed; the data's own start of the view; levels six to ten and any land but the first; any rider but the fighter.
