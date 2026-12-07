@@ -12,7 +12,7 @@ import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entr
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -50,6 +50,7 @@ import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterSide, musterWay } from './muster-band';
+import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
@@ -415,6 +416,8 @@ export class SceneModel {
   private readonly wallSolidsMade: WallSolid[] = [];
   /** The figures of the rows in this picture (row-figures.ts), the highest first; used again from picture to picture. */
   private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1 }[] = [];
+  /** The land rules' patches that fade after their live time (patch-fades.ts; the mapper's row O1898): the scene's own copies, moved once a tick. */
+  private readonly patchFades = new PatchFades();
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
   /** The rolling kegs of the picture being listed, the highest first (the array's objects are used again; how many are in use is the picture's own count). */
@@ -572,6 +575,8 @@ export class SceneModel {
    * the game never turns it. A dev page and a test do, to set the two pictures side by side.
    */
   markEdges: boolean = MARK_EDGES_LISTED;
+  /** Whether a land rule's patch that ran out is listed on through its fade (kinds.ts, PATCH_FADE_LISTED): a test takes it off or on by name. */
+  patchFade: boolean = PATCH_FADE_LISTED;
   /**
    * Whether a mark's line is handed the map's walls that cut it (lineCutOf; the lead's ruling of Dec 6, 2026,
    * 12:02 AM MT): the game never turns it. A dev page and a test do, for the picture as it was before the
@@ -975,6 +980,7 @@ export class SceneModel {
     this.zoomStood = true;
     this.hazardSeen.clear();
     this.kegRolls.clear();
+    this.patchFades.reset();
     this.clips.clear();
     this.clipTick = -1;
     this.clipSolids = undefined;
@@ -1288,6 +1294,8 @@ export class SceneModel {
       } else kept.flown = roll.flown;
     }
     for (const [id, kept] of this.kegRolls) if (kept.tick !== now) this.kegRolls.delete(id);
+    // The land rules' patches as they stand after this tick: one that ran out begins its fade (patch-fades.ts).
+    this.patchFades.see(state);
     this.followBodies(state);
     this.stackNumbers(state, flashTick);
     // A body that perished at its own live blast (Departure.blast, T48; O1608): kept for its card's strike
@@ -3255,6 +3263,12 @@ export class SceneModel {
     const marks = this.marks;
     marks.length = 0;
     for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) marks.push(h);
+    // A land rule's patch that ran out, listed on through its card's harmless fade (patch-fades.ts; the
+    // mapper's row O1898): the scene's own copy of its hazard as it last stood, among the marks of this
+    // tick, so in the place of the list it had while it lived (a mark that hurts nobody: under the others).
+    // Only at the tick the scene was last ticked with: a state shown by hand has no fade behind it.
+    const fades = this.patchFade ? this.patchFades.fading(now) : NO_FADES;
+    for (const k of fades) marks.push(k.h);
     // A mark with an effect that is no solid (kinds.ts, WARNING_NEUTRAL: the Captain's bone-gold aura among
     // them) is laid before every other: game-plan/ENEMIES-elites.md l.43, "under all danger marks".
     // PICK (that line speaks of the Captain's aura alone, and a hazard does not name its footprint's family
@@ -3310,7 +3324,9 @@ export class SceneModel {
     this.fenceOf(state);
     for (const h of marks) {
       const from = this.out.length;
-      this.hazard(h, now, a, false, state.enemies);
+      const it = this.hazard(h, now, a, false, state.enemies);
+      // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
+      for (const k of fades) if (k.h === h) it.keptUntil = k.until;
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
       if (this.markEdges) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') edged.push(i);
     }

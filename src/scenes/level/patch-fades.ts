@@ -67,7 +67,8 @@ function copyOf(h: Hazard): Hazard {
   return kept;
 }
 
-const NONE: readonly PatchFade[] = [];
+/** No patch in its fade. */
+export const NO_FADES: readonly PatchFade[] = [];
 
 /** The patches that fade (above): the scene's memory of them. It moves only in `see`, once a tick. */
 export class PatchFades {
@@ -110,6 +111,6 @@ export class PatchFades {
 
   /** The patches listed on at a tick: those of the tick last seen, and none at any other (a state shown by hand has no fade behind it). */
   fading(tick: number): readonly PatchFade[] {
-    return tick === this.tick ? this.now : NONE;
+    return tick === this.tick ? this.now : NO_FADES;
   }
 }

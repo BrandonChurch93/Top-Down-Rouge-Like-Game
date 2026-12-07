@@ -135,7 +135,16 @@ export interface DrawItem {
   /**
    * kind shape, on a kept shape alone (kit/REQUESTS.md R94; src/contracts/world.ts, `keptUntil`): the last
    * tick the scene lists it, whichever length of the scene's keeps it (model.ts, keptAfter). Undefined while
-   * the shape is in the rules' list and on every other kind.
+   * the shape is in the rules' list and on every other kind but this one:
+   * kind warning, on a land rule's patch in its harmless fade alone (patch-fades.ts; the mapper's row O1898;
+   * game-plan/ENEMIES-behaviours.md l.543, the Briar Snag: "0.30 s harmless fade"): the patch is listed on,
+   * where and as it stood in its last live picture, from the tick the rules ended it, which stands in
+   * `endAt` as before (Hazard.endAt: the first tick the rules list it no more), to the tick before this
+   * one: here it is the FIRST tick the scene lists it no more, `endAt` and the ticks of the card's
+   * Recovery. So the share of the fade that is spent is `sink.now` less `endAt` over `keptUntil` less
+   * `endAt`, as on a kept shape, from 0 at its first picture to under 1 at its last. Undefined on a patch
+   * the rules still list, and on a mark that has no such fade. A NEED of the contract, said in the report:
+   * src/contracts/world.ts gives the word to a kept shape alone.
    */
   keptUntil: number | undefined;
   /**
@@ -466,6 +475,19 @@ export const MARK_LINE_LISTED: boolean = true;
  * Its cost on a real card is UNKNOWN: no measure of it is in the tree.
  */
 export const MARK_EDGES_LISTED: boolean = true;
+
+/**
+ * Whether a land rule's patch that ran out is listed on through its card's harmless fade (patch-fades.ts; the
+ * mapper's row O1898; game-plan/ENEMIES-behaviours.md l.543, the Briar Snag: "0.30 s harmless fade"). ON: the
+ * patch stands for the card's Recovery after the rules ended it, with `keptUntil` on its item
+ * (DrawItem.keptUntil), so that its painter can lay the fade (the marks' painter's row O1883). Until that
+ * painter reads the word the patch is laid on as it stood at its last live tick: more is shown than slows,
+ * for the ticks of the fade, never less.
+ * To undo: this one word; with it off a patch is listed to the end of its live time and no tick more, as
+ * before the row. The model reads it (model.ts, SceneModel.patchFade); tests/scenes/level/snag-fade.test.ts
+ * holds the listing with the switch either way.
+ */
+export const PATCH_FADE_LISTED: boolean = true;
 
 /**
  * Whether a mark of the rules is listed a second time as its line (addendum 029, rule 6: "A mark on the

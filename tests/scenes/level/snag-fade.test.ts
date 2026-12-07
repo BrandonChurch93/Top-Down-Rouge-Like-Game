@@ -13,6 +13,8 @@
 //    `keptUntil` the first tick it is listed no more; then nothing, through the rest of its site and after;
 //  - a snag the rules take off BEFORE its `endAt` (dropped: l.517) is listed no more at once (the PICK);
 //  - a patch that slows on no card of the land rules ends as before: nothing is listed on;
+//  - with the model's switch off BY NAME (SceneModel.patchFade) nothing is listed on: the list is as it was
+//    before the row; the word of kinds.ts stands ON;
 //  - reset() forgets a fade; a second tick() of the same tick (the world stands) changes nothing.
 // Not a test of the view: the bed is laid at a view of 1 by name (VIEW_OF_ONE). Every number is read from the
 // data or from the made state; the shares of a step and the distances in radii are the test's own.
@@ -23,6 +25,7 @@ import { landRuleAttack, views } from '../../../src/data/index';
 import type { LandRuleAttackCard } from '../../../src/data/index';
 import { bodyId, hostOf } from '../../../src/sim/enemies/index';
 import { SNAG_CARRIERS, leaveSnag, snagRadius, snagTimes } from '../../../src/sim/enemies/landrule';
+import { PATCH_FADE_LISTED } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { fadeTicksOf } from '../../../src/scenes/level/patch-fades';
@@ -151,6 +154,22 @@ describe('a Briar Snag that ran out is listed on through its harmless fade (O189
     expect(inRules(m, plain.id)).toBe(false);
     expect(itemsOf(m, plain.id, 0).length, 'the plain patch').toBe(0);
     expect(itemsOf(m, h.id, 0).length, 'the snag beside it').toBe(1);
+  }, RIDE_LIMIT_MS);
+
+  it('with the switch off by name nothing is listed on, and on again the fade stands; the word stands ON', () => {
+    expect(PATCH_FADE_LISTED).toBe(true);
+    const m = made();
+    expect(m.model.patchFade).toBe(PATCH_FADE_LISTED);
+    const { h, bed } = m;
+    for (let i = bed.state.clock.tick; i < h.endAt; i++) {
+      bed.step();
+      m.tick();
+    }
+    expect(inRules(m, h.id)).toBe(false);
+    m.model.patchFade = false;
+    for (const share of SHARES) expect(itemsOf(m, h.id, share).length, `off, the picture at ${share}`).toBe(0);
+    m.model.patchFade = true;
+    for (const share of SHARES) expect(itemsOf(m, h.id, share).length, `on, the picture at ${share}`).toBe(1);
   }, RIDE_LIMIT_MS);
 
   it('reset() forgets a fade; a second tick() of the same tick changes nothing', () => {
