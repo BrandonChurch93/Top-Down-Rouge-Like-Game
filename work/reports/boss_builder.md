@@ -1,5 +1,119 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 79: THE LAST RESORT OF A REFUSED GIANT (the lead's ruling of 1:23 AM), RED FIRST; THE MEASURE OF THE PLACES WITH NO ROOM TO BACK OFF ON THE FIELDS OF LAND 1 (Dec 7, 2026, 2:04 AM MT)
+
+THE HEAD: agent/boss-39. Over J 78 (ec7f8de3, TAKEN for T56 by the lead's mail of 1:23 AM): 1eb9a648 (the
+test, red first: MEASURED 32 failed, 6 passed of 38; tsc 0), 18a0ae8f (the rule, the asserts on the count, the
+measure), and this report. Never rebased, never forced. For the round after T56, as the lead ordered.
+`git diff --name-only 82bb6099 HEAD` names only files of my piece (9).
+
+THE RULING (1:23 AM): "Where a refused giant cannot give ground the width through one whole rest (the ring
+wall or a second solid at his back), the lunge is laid as the plan lays it, cut at the solid, even under its
+marks width: a short lane is a smaller fault than a knight who is never attacked."
+
+WHAT IS BUILT (src/sim/boss/index.ts).
+- giveGround (l.1555): on a tick on which a giant backs off from the rider and does not come to the place its
+  whole stride straight away from him leads to (a solid or the ring's wall stopped it or turned it, or it
+  stands on his very middle), the count `held` of its bag grows by one (l.139; the key is there only while
+  the count is over 0).
+- lastResort (l.1762): the count is as many ticks as the land's rest is long. lungeFrom (l.1722) then no
+  longer refuses a lane for a solid's cut under the mark's width: the next try lays it, cut at the solid.
+  Nothing else of lungeFrom moves: a lane shorter than one tick of the lunge is still not laid.
+- The count is spent when a lunge is told (startLunges, l.1864) and when the giant walks at the rider with
+  its lane not so cut (l.3398).
+- PICK (l.1540): the ruling names no measure of "cannot give ground ... through one whole rest"; mine is the
+  count above. A giant that backs off freely is never counted (slowed, it backs on as built). A giant that
+  SLIDES along the ring's wall or round a solid is counted on every tick it slides: a giant that creeps
+  toward the place where it stands for good would otherwise leave the knight unattacked for as long as it
+  creeps. The measure below says what that costs. To undo: drop `held` in giveGround and lastResort's one
+  reader.
+- backsOn is as in J 78 (a clause I had added to it, "no backing on under the last resort", made no test red
+  when dropped and, in a scratch trace of 8 scenes, told the lunge later in 2 and no sooner in any: taken
+  out before the commit. STATED: the trace is not kept).
+
+THE TESTS.
+- tests/sim/boss/giant-last-resort.test.ts, 42 cases and 2 todo. For the giant made of the Pack Flanker and
+  of the Charger, the knight against its body and standing still, a prop beside the line that leaves a
+  quarter of the width, and at its back the ring's wall or a wall of the field (a capsule), with no room or a
+  quarter of the width behind it, the prop on either side, at its pace and at half (32 scenes): a lunge is
+  told; its lane is under the width and as long as the body's way to the prop; its mark is laid; the giant
+  stood refused through exactly one rest of the land; the count stood at one rest's ticks when the lunge
+  spent it; the count and `backs` are gone after. MEASURED (the red-first run's twin on the rule, /tmp/r2.log,
+  STATED for this head: the lines are printed, not asserted): lanes of 0.325 L and 0.650 L (the Cut-in, mark
+  1.3 L) and 0.475 L and 0.950 L (the Ram, mark 1.9 L), told after 480 to 599 ticks.
+  Controls: with the room behind it (no wall, or a wall a width and a half behind) it backs off and tells no
+  lane the prop cuts under the width (6 cases); the count is spent where it walks at a knight who has ridden
+  off, its lane no longer cut (2 cases).
+- MUTANTS, each MEASURED on giant-last-resort.test.ts with giant-lunge-short-lane.test.ts (117 cases, 115
+  pass and 2 todo on the head), index.ts restored after (cmp): lastResort never true: 32 failed; the count
+  never grown: 34 failed; the count not spent by the lunge: 32 failed; not spent by the walk: 2 failed;
+  every backing tick counted: 16 failed; half a rest: 16 failed; two rests: 32 failed; the cut under the
+  width never refused: 107 failed.
+- FOUND WITH IT, NOT CURED, a todo in the file (2, one a giant): where the lane the last resort would lay is
+  shorter than one tick of the lunge (the prop against the giant's body, the wall at its back, the knight
+  against it), nothing is laid, as the PICK of lungeFrom (l.1714) has it for every lane, and the knight who
+  stands still is not attacked. MEASURED in a scratch trace (not kept; STATED): of 8 such scenes, no lunge in
+  6 in a level's length (36,000 ticks), a lunge after 8,640 and 10,368 ticks in 2. The measure below finds
+  no such pair on the fields of land 1. MY PICK: leave it; the cure would be a lunge with no travel, which no
+  card of the plan has.
+
+THE MEASURE (tests/sim/boss/giant-no-room.measure.test.ts; it runs only with the word, holds no rule).
+`GIANT_NO_ROOM=1 nice npx vitest run tests/sim/boss/giant-no-room.measure.test.ts`, MEASURED on 18a0ae8f's
+tree (1:49 AM, /tmp/m6.log; 2 passed, 1 skipped: the third giant of land 1 has no lunge for its plain attack).
+- WHAT IT SAMPLES: the two fights of land 1 with a giant whose plain attack is a lunge, both on an Open
+  Field: LA1.2 fight 0 (the giant of the Pack Flanker; the Cut-in, mark 1.3 L, tried to 2.4 L) and LA1.4
+  fight 1 (the giant of the Charger; the Ram, mark 1.9 L, tried to 4.5 L). The knight stands still on each
+  place of BUILD-55's lattice of 1 L; the fight is begun there, so the ring lies where the game lays it. An
+  Open Field has no end and is kept clear round the start (a first run on the start's own patch found no
+  refused pair at all), so the lattice is laid over NINE PATCHES, the start's and the eight round it at 4
+  rings' radii (the measure's own choice, on the fixture's own seed: one field of the many a seed makes).
+  For each place of the giant on the lattice of 1 L round the knight, in the ring, clear of solids, in the
+  lunge's range: the giant is set in the rest that stands in an attack's place (by the test's hand on the
+  bag) and the module's own giveGround is run for one rest, then for a second rest's ticks.
+- LA1.2 fight 0: 1,481 places of the knight; 28,736 pairs (884 more with the giant's place in a solid);
+  REFUSED 248; all 248 back off freely and their way opens; THE LAST RESORT 0.
+- LA1.4 fight 1: 1,483 places of the knight; 95,307 pairs (3,776 more in a solid); REFUSED 2,036: 1,602 back
+  off freely, 433 are held on some ticks of the rest, 1 through the whole rest. In a second rest's ticks the
+  way opens for 1,627 and the count fills for 408. THE LAST RESORT IN ALL: 409 pairs, at 229 places of the
+  knight. Let back on for 10 rests' ticks more (the rest held on by the test's hand), the way would have
+  opened for 29 of them (after 3 ticks at the least, 156 in the middle, 473 at the most) and for 380 NEVER:
+  those are the places with no room to back off. None has a lane under one tick of the lunge.
+- THE WORST PLACE: the shortest lane the last resort lays is 0.281 L (of a mark 1.9 L wide): the knight at
+  (5.00, 25.00), the giant set at (2.00, 22.00) and standing at (2.24, 21.61) after the rest, the ring's
+  middle at (6.59, 24.82).
+- THE ANSWER IN ONE LINE: of 124,043 pairs of knight and giant on the two fields, 380 (all of the Charger's
+  giant, 0.31 in a hundred) leave him no room to back off, and 29 more are laid by the last resort a second
+  or more before sliding would have opened them.
+
+MEASURED ON 18a0ae8f (hours MT, Dec 7; one run, alone, niced; /tmp/g198.log).
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts` (1:50 to 2:02 AM): 290 files: 284 passed, 1 failed, 5 skipped; 4,980
+  tests passed, 1 failed, 40 skipped, 13 todo; 740.55 s.
+- THE ONE RED, KNOWN (J 75 to J 78): tests/capture/players-ride.test.ts,
+  judged/la1-1-none-seed-20261202-wide.json: 118 of 121 checkpoints equal, checkpoint 119, step 44579, played
+  hash 5391d85ed4ce3c6f: the same hash at the same step as on J 78. J 75's mover, recorded anew once on the
+  lead's join, not by me.
+- WHICH STORED RIDE THE LAST RESORT MOVES, BY players-ride: NONE of the 15 of 16 that pass; of the 16th
+  (above) UNKNOWN past its step 44579. No ride made anew.
+- still-knight.test.ts (31 tests, 1 todo), still-knight-lands.test.ts (21), still-knight-giants.test.ts (22),
+  giant-lunge-short-lane.test.ts (75): passed in that run.
+- `nice npx tsc --noEmit`: exit 0 (2:02 AM). `nice npm run build`: exit 0, dist/ holds 987 files (2:03 AM).
+- Free disk after the run: 6,417 MB.
+- `node tools/picks.mjs --check`: names index.ts alone (4 in the code and not in the file: l.1516, l.1540,
+  l.1714, l.2633; 2 in the file and no more in the code); work/PICKS.md is main's, untouched by me.
+- NOT RUN: the whole `npm test` (the lead's order of Dec 6, 3:36 AM).
+
+PICKS over main: 3, all in src/sim/boss/index.ts. (1) runLane, l.2633, J 75, ruled YES. (2) giveGround's
+backsOff, l.1516, J 78, ruled "(A), as built". (3) NEW: the measure of the last resort, l.1540. (l.1714 is
+main's own pick of the lane under a tick, with the two RULED lines written under it: STATED.)
+
+NOT DONE.
+- The lane under one tick of the lunge (above): the lead's word.
+- The measure on a walled field: land 1 has no giant with a lunge on one; the measure rides a walled field
+  whole when it is given one (STATED: that branch of it has not run).
+- O1300 and O1849 (the Quake's hole of LA7): begun after this hand-in, one sha over main for the round after.
+- O1827, O1826, O1512: open.
+
 ## J 78: O1885 BUILT ON MY PICK (A): A GIANT'S LUNGE A SOLID CUTS UNDER ITS MARK'S WIDTH IS NOT LAID, AND A GIANT SO REFUSED BACKS OFF FROM THE RIDER UNTIL THE WAY OPENS; OVER THE LANDED MAIN 82bb6099 (Dec 7, 2026, 1:19 AM MT)
 
 THE HEAD: agent/boss-39. Over J 77 (8c0d2dbe): ccf80bbe (the test, red first: 7 red of 13), 82a5bf88 (the
