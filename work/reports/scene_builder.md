@@ -1,3 +1,57 @@
+## GUARDS SHEET 2 (owed since 3:25 AM MT), and the tool of the dust's still: 417597d0 (Dec 7, 2026, 9:31 AM MT by my clock)
+
+### 417597d06ee3946ea00f9aae96aa7de183a55e45 (over 350c7457; dev tools and one comment; NOT a hand-in for a round)
+- src/scenes/level/dev/ride.ts `roundInputs`; dev/dev.ts `dustRide`, `dustProof`, `dustPainted`, `dustLevel`;
+  dev/shuffle-dust-still.mjs. A PLAYER'S RIDE: the stored ride of judged/ of LA1.1 in the window (wide:
+  judged/la1-1-none-seed-20261202-wide.json; phoneUpright: ...-phone-upright.json), its own whole start, seed, row
+  and inputs to the tick the Ogre's body stands, then the page's rider round the Ogre through inputs alone (2.3 of
+  his radii, the way the bearing grows), to the first tick the scene's list holds 3 puffs at once inside the
+  window. No state written, the knight not kept alive. The whole window at 100 percent (PNG, and a lossy JPEG
+  copy for a mail, named so), and a cut at 300 percent; the proof is read back from the drawn picture.
+- kinds.ts, PICK (a) of RING_SHUFFLE_DUST: the lead's ruling of 8:42 AM MT written at the pick (a comment alone).
+- MEASURED (my probe, STATED until a test holds it; on the STAND-IN, no painter yet): wide: the Ogre stands at
+  tick 44391, 3 puffs at once at tick 44664 (steps of the ticks 44641 44653 44664, ways 1 1 1), 1,347 pixels
+  differ with the puffs held aside. phoneUpright: he stands at tick 44357, 3 at once at tick 44832 (44809 44821
+  44832, ways 1 1 1; his pose on that tick: wrongFoot, the trip itself), 2,852 pixels differ.
+  Three at once are three steps within 23 ticks, 90 degrees of turn: the edge of the trip. Other rounds did not
+  reach it on the phone (round 2 the other way: 0 steps said and the knight died at tick 45903; round 2 this
+  way: 13 steps, 2 at once at the most, died at 46637; rounds 1.4 and 1.7: the Ogre died first).
+- MEASURED: npx tsc --noEmit -p . printed nothing. npx vitest run tests/sim/cards/outside-rides.test.ts
+  tests/scenes/level/standins.test.ts tests/no-clock.test.ts tests/scenes/level/shuffle-dust.test.ts: 3 files
+  passed, 1 failed; 64 passed, 1 failed: the one red is the known one (assets-src/mount-destrier/
+  wing-sweep-ride.mjs, the knight painter's, lent to him by the lead at 8:52 AM MT); no file of mine is named.
+  The quick list and the build: NOT RUN on 417597d0 (dev tools and a comment; it is no hand-in).
+
+### GUARDS sheet 2
+out/work/scene/guards/"Dusk Knight - the guards of the Muster Line from the wired build beside as it was, the
+first step of the tell and mid march, computer and upright phone, the knight kept alive - main c1274b26
+scene-t55 417597d0 - 1500x4133.png", 2,118,661 B, sha256 1c8130ec3311acf8ef65f0f4b4c70c42c088ed3f9f17fd41a213d34f7e00124e.
+- HOW: a sheet's tools, committed nowhere (out/work/scene/guards/: rec.scratch.ts, guards-sheet.mjs, compose.py).
+  One ride of the real rules for each window on this tree, LA1.9, seed 20261202, THE KNIGHT KEPT ALIVE by the
+  contract's switch of a test (RunStart.keptAlive): no player's whole run, and the sheet's head says so. The
+  guards row is the rules' own (landed on main), nothing served in place. The first Muster Line of each ride.
+  The ride of sheet 1 (data 0d23a57c) does not play on this tree: replayed, it never reached the tick (stopped
+  by me after 18 minutes), so both rides were recorded anew (2 minutes each).
+- W is the build itself (no knob). O is the same picture with the old strength 0.40 laid by the sheet's knob.
+- THE PROOF, read from the drawn pictures by the script, which stops where a pane is the same as the one beside
+  it or as itself with no figure: wide tell 2,708 px (W) and 2,643 px (O) moved by the figures, 2,624 px between
+  W and O; wide march 11,814, 11,511, 11,813; phone tell 8,016, 7,903, 8,015; phone march 24,615, 23,930, 24,604.
+- MEASURED from the pictures (mean step of light from a pixel to the next over the figures' pixels, with them
+  against the bare ground): wide tell W 23.0 against 19.3, O 19.8 against 19.4; wide march W 15.3 against 8.4,
+  O 9.4 against 8.4; phone tell W 11.7 against 11.1, O 9.0 against 11.1; phone march W 11.8 against 4.8, O 6.3
+  against 4.8.
+- WHAT I SEE. Mid march, both windows: W's guards read as bodies (the Ogre-Knight's shield and helm, the Boar
+  Raider, the hound are told apart) inside the red band and its pale lane; O's are grey ghosts one has to look
+  for. W is plainly the better. FAULTS: (1) at the first step of the tell the guards are still weak in W too: on
+  the computer 3 show (the rules lay 3 on that tick: a guard shows only where its whole body is inside the round
+  wall), one of them stands behind the Warlord's own body and is all but hidden, the other two are small pale
+  shapes beside a full-strength boss; on the phone ONE guard shows on that tick, a faint shape by a ruin. (2) The
+  guards are far smaller than the Warlord: a "row of six" does not read as a row at the first step in either
+  window. (3) In the lane's pale wash (mid march) a guard loses about half its contrast against a guard on the
+  red. (4) The phone's mid march pane holds the knight's hit flash and a number over the band: the ride's, not
+  the sheet's.
+- NOT DONE: no film; the first step with all six showing (the rules do not lay them there); the Reduce motion look.
+
 ## THE LEAD'S RULINGS ON DUST rev 1 (his mail of Dec 7, 2026, 8:42 AM MT; logged 8:43 AM MT by my clock)
 
 - (1) 350c7457 is taken in place of SPIN rev 1 for round T57 ONLY TOGETHER WITH the effects' painter's child of it
