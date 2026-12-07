@@ -1139,12 +1139,77 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * A body that leaves the field (the Warlord died, the signature gives the standard up, another module
    * removed it) keeps the word it had and loses its `until`: nothing raises it.
    */
-  function sayStand(state: State, own: WarlordOwn, part: Enemy): void {
+  function sayStand(state: State, own: WarlordOwn, body: Enemy, part: Enemy): void {
     const tick = state.clock.tick;
     const how = own.toppled ? 'lie' : own.planted ? 'planted' : 'held';
-    if (part.stand?.how !== how) part.stand = { how, since: tick };
+    if (part.stand?.how !== how) {
+      part.stand = { how, since: tick };
+      // The tick it comes to lie: the side it falls to (`fallSide`). A stand that is not 'lie' names none.
+      const fall = how === 'lie' ? fallSide(state, own, body) : null;
+      if (fall !== null) part.stand.fall = fall;
+    }
     if (how === 'lie' && own.phase === 'raise' && own.until > tick) part.stand.until = own.until;
     else delete part.stand.until;
+  }
+
+  /**
+   * "A toppled standard never falls on the rider" (LA1-borderland-keep.md l.151, Never; the lead's row of
+   * Dec 6, 2026, 2:16 PM MT, on the giants painter's sight in a ride of LA1.6: it fell toward the rider and
+   * lay under him). The painted pole tips and lies to the left or to the right alone (src/world/bodies/big/
+   * standard.ts), and it was drawn on the side the part faces, the side it took when it was planted, most
+   * often the rider's. The lead's ruling of 3:05 PM MT: the side it falls to is a sign of its own, written
+   * by the rules on the topple tick, not the part's `facing` turned on that tick. The sign is the contract's
+   * `fall` on the part's stand (PartStand: 1 to the right, -1 to the left, as `facing` says the sides of the
+   * state's ground; written on the tick `how` becomes 'lie' and kept as it is while it lies). `sayStand`
+   * asks this on that tick alone, by either door (`topple`, a signature's `struck`; a stagger with
+   * `toppled`), and the stand it writes is kept whole while it lies, through the heave: so the side is the
+   * one away from the rider AS HE STOOD ON THE TOPPLE TICK, wherever he rides then (the card's word is of
+   * the fall). It is counted from the pole's foot (the banner's place). No length of the pole is read.
+   * PICK (the row's maker, J2, 2:25 PM MT; l.151 names no side for a rider on the pole's own line, his
+   * place neither left nor right of its foot): there it falls to the side away from the Warlord's own body.
+   * To undo: one side named for the line.
+   * PICK (the same; the contract's "absent ... on a lying part whose maker names no side"): the rider and
+   * the Warlord both on the pole's line, no side is named and the painter draws it as it stood. To undo:
+   * a side named there.
+   */
+  function fallSide(state: State, own: WarlordOwn, body: Enemy): 1 | -1 | null {
+    const foot = own.banner.x;
+    const from = state.rider.pos.x !== foot ? state.rider.pos.x : body.pos.x;
+    if (from === foot) return null;
+    return from < foot ? 1 : -1;
+  }
+
+  /**
+   * The Warlord's own way through the heave (the contract's Enemy.facing, E4, "its owner writes it"; the
+   * lead's ruling of Dec 6, 2026, 3:56 PM MT, on the giants painter's still: with the pole fallen away from
+   * the rider and the Warchief drawn facing the rider, he stood on the pole that lay behind him: "the rules
+   * write body.facing through the raise in warlord.ts so that he faces the side the standard fell to (the
+   * pole before him, never under him)"; LA1 l.149 "While it heaves the pole upright it stands with its back
+   * to the rider", l.152, key pose 3). Through the phase `raise` his body is told the level way to the side
+   * the standard's part says it fell to (`stand.fall`, `fallSide`), wherever the rider rides then. The
+   * tick the heave is over (`heaved`: the step began in the heave and left it; a Rise again broke it off)
+   * the way goes again: he is told no way, as before (a reader takes the way it moves). On every other
+   * tick the role leaves his way as it stands, so a way another hand told him is kept (`tend` reads one).
+   * Asked after the role's step and before the standard's body is tended, so that the standard that stands
+   * again on the heave's last tick takes its side as before (`tend`: his own `facing` where one is told,
+   * else the rider's side), not the way the heave told.
+   * PICK (the ruling names the side the standard fell to; l.149's "its back to the rider" is all the card
+   * says where no side is named, the rider and the Warlord both on the pole's line on the topple tick, or
+   * no body of the standard left): there his way is the bag's `aim`, the way from the rider to him on the
+   * tick he came to the pole. To undo: untold there.
+   * PICK (the ruling says "through the raise"; the giants painter's word of 3:48 PM MT: "`toBanner`: leave
+   * it untold"): the run to the pole is not told. A Warlord that dies in the heave keeps the way it faced
+   * (`died` has no step after it). To undo: the run's last ticks told too.
+   */
+  function sayFacing(state: State, own: WarlordOwn, body: Enemy, heaved: boolean): void {
+    if (own.phase !== 'raise') {
+      if (heaved) delete body.facing;
+      return;
+    }
+    const part = own.standard < 0 ? undefined : enemyById(state, own.standard);
+    const fall = part?.stand?.fall;
+    const way = fall !== undefined ? { x: fall, y: 0 } : unitOf(own.aim);
+    body.facing = { x: way.x + 0, y: way.y + 0 };
   }
 
   /** T51: a standard's body that leaves the field says no tick it stands again (`sayStand`). */
@@ -1195,7 +1260,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           if (fall) {
             topple(state, ctx, fight, fall.openS);
             // T51: it lies from this tick, the hit's own (Enemy.stand).
-            sayStand(state, own, part);
+            sayStand(state, own, body, part);
           }
         } else {
           part.hp = own.standardHp;
@@ -1252,7 +1317,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     part.ai['stands'] = stands;
     // T51: how it stands, beside its way (Enemy.stand).
-    sayStand(state, own, part);
+    sayStand(state, own, body, part);
     // Planted, it stands at the pole's foot; held up (the Roar, the Muster Line), it is in the Warlord's hands.
     const at = own.planted ? own.banner : body.pos;
     part.prev.x = part.pos.x;
@@ -1553,6 +1618,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     move(state, ctx, fight, body) {
       const own = warlordOwn(fight);
       const tick = state.clock.tick;
+      const heaving = own.phase === 'raise';
       stepBody(ctx, body, () => {
         bt.pre(state, ctx, fight, body);
         tidy(state, own);
@@ -1578,6 +1644,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         else if (own.phase !== 'back' && own.phase !== 'toBanner' && own.phase !== 'toPlace' && tick >= own.until) next(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
+      // His own way: told through the heave alone, before the standard takes its side from it (`sayFacing`).
+      sayFacing(state, own, body, heaving);
       // The standard's body, as the tick left the standard.
       tend(state, ctx, fight, body, true);
       hangClapper(state, ctx, fight, body);
@@ -1606,6 +1674,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       // the walk in does (the line above): no loop has begun that a rest could begin again, and no mark of
       // its own stands to be spent.
       if (own.phase === 'toPlace') return;
+      const heaving = own.phase === 'raise';
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
       own.hazards = [];
       own.gust = 0;
@@ -1637,6 +1706,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
+      // A heave the Rise again broke off tells his way no more (`sayFacing`).
+      sayFacing(state, own, body, heaving);
       tend(state, ctx, fight, body, true);
       hangClapper(state, ctx, fight, body);
       sendGuards(state, own);

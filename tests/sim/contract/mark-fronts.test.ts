@@ -179,6 +179,27 @@ describe('R-SWEEP-3, `sweep.beam`: the mark carries the beam\'s breadth, and the
     expect(frontStrays(lay(state, RING_FRONT, ring(state), BODY)).length).toBe(1);
   });
 
+  it('a beam\'s fan can hold its beam (the marks\' painter\'s guard, MARKS 68; the lead\'s row of Dec 6, 2026, 12:49 PM MT): a fan of a half turn or more, of no angle, or no longer than the beam is broad strays in the tell already, so no card carries the word where the paint would be the cone without it', () => {
+    const { state } = makeFixture();
+    const good = beamFan(state, 0);
+    expect(frontStrays(lay(state, BEAM, good, BODY))).toEqual([]);
+    // Under a half turn, by half a step of this file's angles: it stands.
+    expect(frontStrays(lay(state, BEAM, { ...good, halfAngle: (FULL + HALF) / SIDES.length }, BODY))).toEqual([]);
+    // A half turn (a half angle of a quarter turn) and more, and no angle at all.
+    for (const halfAngle of [FULL, FULL + HALF, PI, FAR - FAR]) expect([halfAngle, frontStrays(lay(state, BEAM, { ...good, halfAngle }, BODY)).length]).toEqual([halfAngle, 1]);
+    // A beam as broad as the fan is long, and broader: its two round ends would meet or cross.
+    for (const wide of [FAR, FAR + BODY]) expect([wide, frontStrays(lay(state, BEAM, good, wide)).length]).toEqual([wide, 1]);
+    // A breadth under the fan's length, by a body, stands.
+    expect(frontStrays(lay(state, BEAM, good, FAR - BODY))).toEqual([]);
+    // The clause is a beam's alone: a head's fan of a half turn stands as it did.
+    expect(frontStrays(lay(state, HEADS[0], { ...fan(state, 0), halfAngle: FULL }))).toEqual([]);
+  });
+
+  it('the sentence at the mark\'s breadth says what fan can hold a beam', () => {
+    const said = sentenceOver('src/sim/contract/types.ts', '  wide?: number;');
+    for (const bound of ['under the fan\'s rOuter', 'narrower than a half turn', 'paints the cone as without the word']) expect(said, bound).toContain(bound);
+  });
+
   it('through every tick of a strike a beam of that breadth turning from one edge of the fan to the other breaks nothing, for both ways and four aims', () => {
     expect(STEPS).toBeGreaterThan(1);
     for (const side of SIDES) for (const aim of AIMS) {

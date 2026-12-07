@@ -349,20 +349,25 @@ export interface WorldItem {
    * later tick, changed in nothing: `how` is 'planted' (it stands in the ground by itself), 'held' (the body
    * that holds it carries it or holds it up) or 'lie' (it is toppled and lies on the ground); `since` the
    * tick it came to stand so; `until`, on a lying part alone and only once the rules know it, the tick it
-   * stands again: the state of that tick is the first that holds it planted. A painter shows the part by
+   * stands again: the state of that tick is the first that holds it planted; `fall`, on a lying part alone
+   * and only where its maker names one, the side it fell to, 1 to the right and -1 to the left as `facing`
+   * names its sides, yet a sign of its own, not the item's `facing` (PartStand.fall; the lead's ruling of
+   * Dec 6, 2026, 3:05 PM MT; the plan, game-plan/boss-cards/LA1-borderland-keep.md l.151: "a toppled
+   * standard never falls on the rider"; which side keeps that line is the rules' own). A painter shows the part by
    * the word and by `sink.now` against the two ticks, keeps no memory of how it stood, and reads no rule
    * from it: whether the part is a target is the rules' own.
    * Absent: on a part whose maker says nothing, which a painter shows as it did before the word; and on
-   * every other form and kind.
+   * every other form and kind. And `fall` by itself. Absent on a lying part whose maker names no side,
+   * which a painter lays as it did before the key; and on every part that stands or is held.
    * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, the Warchief's death: "the standard tilts and
    * falls with it", names the fall and no word of a dead part; the scene's builder's no of Dec 6, 2026,
    * 1:08 AM MT to the first reading, which gave a dead part none): a dead part's item keeps the word of its
-   * last living tick, `how`, `since` and `until` as they stood, as it keeps `since` and `hitAt`; the tick
+   * last living tick, `how`, `since`, `until` and `fall` as they stood, as it keeps `since` and `hitAt`; the tick
    * `until` may lie past its `deadAt` and is not mended. So a standard that lay when its boss was killed is
    * a dead item that lies, and is not drawn standing to fall a second time. To undo: one line of the scene
    * (src/scenes/level/model.ts, layDead) and this sentence.
    */
-  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined } | undefined;
+  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined; readonly fall?: 1 | -1 | undefined } | undefined;
   /**
    * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
    * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
@@ -708,6 +713,41 @@ export interface WorldItem {
    */
   readonly from?: { readonly x: number; readonly y: number } | undefined;
   readonly flown?: number | undefined;
+  /**
+   * The path of a bolt of several pieces (the round after T53; the lead's ruling of Dec 6, 2026, 1:00 PM
+   * MT, point 5, the file lent by name at 1:04 PM MT for this one word; the scene builder's sentence of
+   * 1:00 PM MT and his (A) of 1:05 PM MT): the middle line of the one drawn thing as places on the ground
+   * in L (the measure and the axes of `x` and `y`), x then y, in the order the bolt flies it: the bow's
+   * mouth (the item's `from`), then each joint once, then the bolt's far tip (n pieces: n + 1 places,
+   * 2n + 2 numbers, never fewer than four). The same whole list on every picture of the thing's tell and
+   * of its flight, even after its first pieces are over; a list the reader neither keeps nor changes. The
+   * half breadth stays the item's `size`, the head's place and way stay `x`, `y`, `angle`, and the way
+   * flown ALONG the path from its first place to the head of the picture stays `flown`. Absent: a thing
+   * of one piece, as today.
+   * Where it comes from: the rules lay the thing as pieces that name one first piece (Hazard.pieceOf of
+   * src/sim/contract/types.ts; thingOf and piecesOf of pieces.ts) and whose joints meet in their tell
+   * (pieceStrays). The raw list is piecePathOf there: the pieces' own ends, each joint once. The scene
+   * keeps it from the tell (the first piece may be over and out of the state before the rest) and moves
+   * its two outer places out by the half breadth along the outer pieces' own ways, to the mouth and to
+   * the tip: a capsule's round ends reach half its breadth past its middle line's ends, and the rules'
+   * Hazard.flown counts from the mouth.
+   * The name: not `path`, which is the fox's dust trail's word, another list (the next word).
+   */
+  readonly boltPath?: readonly number[] | undefined;
+  /**
+   * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
+   * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
+   * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,
+   * nearest first, as the rules hold them (src/sim/boss/runner-la1.ts, fight.own['runner.la1'].trail);
+   * `x`, `y` are the Runner's shown place and `size` its body's radius. A place once on it stays; it
+   * loses places at its near end and grows at its far end alone. Absent or fewer than two places: the
+   * painter lays nothing.
+   * Its reader is src/world/marks/trail.ts, which read it before this line typed it and still takes
+   * whatever it finds there as it comes (a list that is no list of places lays nothing). No builder
+   * of the scene lists such an item yet. It is not `boltPath`: that is one bent line of numbers, x
+   * then y; this is a list of places a body will stand on.
+   */
+  readonly path?: readonly { readonly x: number; readonly y: number }[] | undefined;
   /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's

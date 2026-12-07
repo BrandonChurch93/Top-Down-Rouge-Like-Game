@@ -367,10 +367,13 @@ describe('the one crow\'s part', () => {
     expect(sets).toEqual({ windup: named('windup', t.tellKeys), strike: named('strike', t.strikeKeys), recovery: named('recovery', t.recoveryKeys), hit: named('hit', t.hitKeys), death: named('death', t.deathKeys) });
     const keys = Object.values(sets).flat();
     expect(Object.keys(index.keys).sort()).toEqual(keys.slice().sort());
-    // each key and its outline frame, and no other frame; the flash is a file and a frame of no pack (flash.ts)
-    expect(part.frames.map((f) => f.name).sort()).toEqual([...keys, ...keys.map((k) => `edge-${k}`)].sort());
+    // ONE frame a key and no other frame: the key with its outline baked into it (THE BAKED EDGE (the lead's ruling of Dec 6, 2026, 12:49 AM MT; assets-src/body-common/bake.py; baked.test.ts));
+    // the key, its outline and its flash are files, the flash a frame of no pack (flash.ts)
+    expect((part as { edge?: string }).edge).toBe('baked');
+    expect(part.frames.map((f) => f.name).sort()).toEqual(keys.slice().sort());
     for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);
-    for (const k of keys) expect(existsSync(join(PART, 'flash', `${k}.png`)), k).toBe(true);
+    for (const f of part.frames) expect(f.file, f.name).toBe(`baked/${f.name}.png`);
+    for (const k of keys) for (const sub of ['keys', 'edge', 'flash']) expect(existsSync(join(PART, sub, `${k}.png`)), `${sub}/${k}.png`).toBe(true);
   });
 
   it('is a clip of the painter\'s for every set, and every frame the painter can ask is a key of the part', () => {

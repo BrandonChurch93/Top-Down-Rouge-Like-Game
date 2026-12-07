@@ -4,6 +4,82 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 68: THE PRINT OF A BEAM'S FAN (sweep.beam), OVER THE CONTRACT'S 6b6c6664, FOR T54 (Dec 6, 2026; written 12:42 PM MT, clock read)
+
+Branch `agent/world-marks-vane`. Under it: MARKS 67 53f92b12b37a737718528bb884295e61abe4da33 and the
+contract's 6b6c6664a44bc3b5943ff2bdce8307090ab0ac3e (markPadOf, inBeamPrint), the base of T54 by the lead's
+word of 12:19 PM. The row is the lead's of 11:59 AM: under the word `sweep.beam` the printed fan is the
+plan's cone widened by half of `part.wide` a side and round about its point, the rim not moved out. It rides
+T54 with the lords' F1, not T53; the lords builder joins.
+
+- RED FIRST: 5c94845927bf9c87e9f996f9834e6487a3611f0a, MEASURED 12:15 to 12:16 PM, the two files of the
+  print alone: 37 failed, 29 passed. THE CURE: 45283417eeee988bde7367ccd624c05eeabea7e1.
+- WHAT IT HOLDS
+  - src/world/marks/shapes.ts: a wedge carries `pad` (half the beam's breadth); `padOf`, `printFill`,
+    `printStroke`: the two sides moved out by the pad, a round of the pad about the point, the rim where
+    the plan has it.
+  - src/world/marks/sweep.ts: the beam turns about the FAN'S POINT (the contract builder's reading of
+    12:03 PM): its middle line from wide/2 to radius minus wide/2, its ends round; `beamHolds` says where
+    this holds: a fan narrower than a half turn, with no hole, its beam longer than broad. Elsewhere the
+    mark is painted as without the word (PICK of mine, sweep.ts beamIn; the contract's inBeamPrint has
+    no such guard, so on such a fan my paint would NOT cover it; one card carries the word, F1, a cone
+    of 80 degrees with no hole, by the contract builder's word of 12:03 PM).
+  - src/world/marks/paint.ts: the danger's wash and line use the print under the word.
+  - tests/world/marks/sweep-beam-print.test.ts (new) and beam-print.ts: the paint covers the contract's
+    `inBeamPrint` at EVERY tick of a tell of 87 and in the strike; the wash lies once on every place of
+    the print and nowhere beyond; the tell's stripe and the strike's core are the rules' beam about the
+    fan's point and lie on the print's wash; a ring wall's face ends the print; a guard against a green
+    for nothing (the cone without the word lays nothing beside the sides nor behind the point).
+  - src/world/marks/dev/sweep-lay.ts: the dev lay hands the plan's cone from the foot (LORD 59's point
+    behind the foot is gone from the lay); dev/print-sheet.py makes the sheets and proves the stills differ.
+- MEASURED, each alone, niced, nothing beside it on my machine, on the tree of this hand-in:
+  - tsc 0 (12:39 PM).
+  - the list, 12:39:14 to 12:41:14 PM: 156 files, 2,711 passed, 2 failed, 3 expected fail, 0 skipped.
+    The two reds, both tests/world/marks/ring-fence-wired.test.ts, wait the scene's wiring of
+    `paintCut.ring` (green on a join with the scene's 383f3d58, MEASURED in MARKS 67): "at every tick a
+    boss's mark passes the face the scene's item of it carries paintCut.ring"; "at every tick the painter
+    lays on the scene's item of every mark of the boss nothing beyond the face".
+  - the three expected fails are the sentences of sweep-beam-wired.test.ts held in MARKS 67. They still
+    fail on this tree (no lord prints the word at this base), so they stay waiting here: a child of mine
+    turns them plain, measured on the lords builder's joined sha, when he names it (PICK, the lead's
+    12:16 PM: "in the same sha that makes them green").
+  - the two files of the print alone, 12:31 PM: 71 passed, 0 failed (the slowest 7.4 s of a limit of
+    60,000 ms).
+- THE SHEETS (assets-src/marks/proof/, four, a land and a window each, because both lands on one sheet
+  made a picture our reader could not open): "Dusk Knight - print of a beam fan beside the wider cone,
+  <palest|darkest> floor, <computer - 3732x2448|upright phone - 4740x2408>.png". Top row the tell:
+  LORD 59's wider cone at its last step as MARKS 66 painted it, then the print at the tell's first tick,
+  half run, last step. Bottom row the strike: the wider cone half run, then the print at the strike's
+  first tick, half run, last tick. True size, nothing made larger. Hand-set on the dev page; software
+  drawing (SwiftShader); the real GPU is UNKNOWN.
+  - MEASURED by the script before each sheet was written: 28 pairs of stills a sheet, all differ (the
+    least 18,419 px on the computer, 20,948 px on the upright phone).
+  - STATED (the tool's own figures, no test holds them): the print's tell at its last step changes 156 px
+    the wider cone did not and leaves 9,342 px the wider cone changed (computer); 154 and 9,934 (upright
+    phone).
+  - A strike's still is not registered to the pixel with a tell's (the view sits a part of a pixel off),
+    so "the print covers the live beam" is held by the test's places, not read from the pictures.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md)
+  - one thing reads as another: the tell's bright stripe is stronger than the live beam of the strike on
+    both floors; the lead said so of MARKS 65 at 12:03 PM, and it is the bound still owed on the first
+    BUILT sheet (today's edge beside two lower strengths). Not cured here.
+  - one thing reads as another: the round about the point lies under the lord's body and is hardly seen;
+    what shows of the widening is the two sides standing a little off the body.
+  - empty or unfinished area: on the upright phone the dev lay's fan is wider than the window, its two far
+    corners are off the screen. Where the Sovereign stands in play is UNKNOWN to me.
+  - visible seam or edge: none seen where the moved-out sides meet the round or the rim, at true size.
+- PICKS: "on the palest and the darkest floor" is read as the floors of the sheet; the test holds places,
+  which no floor changes (lead 11:59 AM). A cut wash is not asked within 0.02 L of its own outline (the
+  cut's chord against the arc; tests/world/marks/beam-print.ts CUT_NEAR). The joins of the print's pieces
+  (side to round, side to rim) are STATED clean from the sheets; fill-join.test.ts does not hold them.
+- NOT RUN: the whole npm test (as ruled); the build; no ride of the rules (no lord prints the word at this
+  base); the lords' trial LORD 61 was not joined (a trial, not a hand-in).
+- NOT DONE: the three plain tests of sweep-beam-wired (above); the BUILT swept-cone sheet with its two
+  figures; `cone.front`, `ring.front`; T-joins; the closing wedge with an open hole.
+- MANIFEST: src/data/MANIFEST.json, package.json and the lock are as the contract's 6b6c6664 has them.
+- DISK, MEASURED: 915 MB free at 12:41 PM. Takes: 0 made, 0 kept.
+
+
 ## MARKS 67: THREE SENTENCES OF sweep-beam-wired HELD AS WAITING TESTS FOR T53 (Dec 6, 2026; written 12:24 PM MT, clock read)
 
 Branch `agent/world-marks-t53`, a child of MARKS 66 164e09abeb3356350ad0871ea1e2a0e4c0d52b3b and nothing
