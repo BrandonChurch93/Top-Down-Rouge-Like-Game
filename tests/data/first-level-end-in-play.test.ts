@@ -85,6 +85,7 @@ import type { GemStep } from './gems-asked';
 import { HealthWatch, askHealth, healthTold } from './health-asked';
 import type { Born } from './health-asked';
 import { askHits, hitsTold } from './hits-asked';
+import { KnightWatch, askKnight, knightTold } from './knight-asked';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
@@ -124,6 +125,8 @@ describe('the first level comes to its end where the data says, in play', () => 
     gems: GemStep[];
     /** Every body on the step it first stood on the field (tests/data/health-asked.ts). */
     born: Born[];
+    /** Every step that touched the knight's own health (tests/data/knight-asked.ts). */
+    knight: KnightWatch;
     /** For each close of a hand or a chest that let play go on and was followed by a hit: the world's ticks from the close to the first hit after it. */
     hitAfterClose: number[];
     /** Each such close: its tick, and the tick before which no hit lands as it stood before the closing step and after it. */
@@ -156,11 +159,14 @@ describe('the first level comes to its end where the data says, in play', () => 
     const watch = new GemWatch(state);
     // The health each body comes with, kept as it comes (tests/data/health-asked.ts).
     const health = new HealthWatch(state);
+    // The knight's own health, watched step by step (tests/data/knight-asked.ts).
+    const knight = new KnightWatch(state);
     const hitAfterClose: number[] = [];
     const closes: Ride['closes'] = [];
     let closedAt = -1;
     for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
       watch.before();
+      knight.before();
       const open = state.run.overlay !== null;
       const tickBefore = state.clock.tick;
       const safeBefore = state.rider.safetyUntil;
@@ -187,11 +193,12 @@ describe('the first level comes to its end where the data says, in play', () => 
       if (gave) xp.push({ tick: state.clock.tick, told, level: state.xp.level, current: state.xp.current });
       watch.after(report.events);
       health.after(report.events);
+      knight.after(report.events);
       const by = land * state.build.derived.goldMult;
       if (by < least) least = by;
       if (by > most) most = by;
     }
-    kept = { events, end: state.run.end, gold: state.gold, least, most, stored, carried, picked, xp, xpFirst, gems: watch.steps, born: health.born, hitAfterClose, closes };
+    kept = { events, end: state.run.end, gold: state.gold, least, most, stored, carried, picked, xp, xpFirst, gems: watch.steps, born: health.born, knight, hitAfterClose, closes };
     return kept;
   }
 
@@ -509,6 +516,20 @@ describe('the first level comes to its end where the data says, in play', () => 
     expect(tally.returns).toBe(of(events, 'eliteReturned').length);
     // Of use: the clock's factor grew over the level.
     expect(tally.most).toBeGreaterThan(tally.least);
+  }, RUNS_THE_LOOP_MS);
+
+  it('moves his health by nothing but the hits and the heals it tells, each hit taking what the plan\'s formula gives and each kind of heal within its cap', () => {
+    const { events, knight } = ride();
+    // The account is asked by tests/data/knight-asked.ts (askKnight), which says at its head what is asked.
+    const tally = askKnight(knight, start.keptAlive === true);
+    console.log(`first level whole, seed ${SEED}: the knight: ${knightTold(tally)}; ${knight.steps.length} steps touched his health, ${knight.quiet} did not`);
+    // Every hit and every heal the ride told is in the account.
+    expect(tally.hits).toBe(of(events, 'riderHit').length);
+    expect([...tally.heals.values()].reduce((a, h) => a + h.count, 0)).toBe(of(events, 'riderHealed').length);
+    // Of use on this ride: a knight who stands is hit to the floor of a ride kept alive, and held there.
+    expect(tally.hits).toBeGreaterThan(0);
+    expect(tally.held).toBeGreaterThan(0);
+    expect(tally.least).toBe(tally.floor);
   }, RUNS_THE_LOOP_MS);
 
   it('lets no hit land on him sooner after a hand or a chest closes than overlay_safety_s, and holds him safe no longer than it', () => {
