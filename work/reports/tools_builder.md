@@ -1,5 +1,60 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T57 REV 2 (FOR THE ROUND AFTER T55): THE QUICK CHECK LEAVES build-same TO THE STEP AFTER A PUSH; THE GATE'S PRINT READ (Dec 7, 2026; written 6:50 AM MT)
+
+ONE sha that holds rev 1 (96d3c436) and so main 82bb6099 by the same merge; main is not merged again. Two
+files of tools/ move (tools/pre-push.mjs, tools/after-push.mjs), two of tests/tools/, and this report. No
+file of src; src/data/MANIFEST.json does not move. The sha, and the figures on its own tree, stand in the
+mail; the figures below are of the tree one commit before it, 723261f3 (this entry alone is laid over it).
+
+### (F) build-same leaves the quick check (the lead's yes of Dec 7, 5:23 AM MT: "YES if the whole npm test still rides it")
+
+- THE ONE LINE ASKED: the whole npm test still rides it. The file stays where it stands,
+  tests/tools/build-same.test.ts, under the runner's include `tests/**/*.test.ts` (vite.config.ts l.71).
+  MEASURED 6:41 AM: `npx vitest list --filesOnly` names it among 1,938 files; `npx vitest list --filesOnly
+  tests/tools` 35 files, with `--exclude tests/tools/build-same.test.ts` 34. A test holds it: every row of
+  the list stands, lies under tests/ and ends .test.ts. NOT MEASURED: a whole npm test on this sha.
+- tools/pre-push.mjs: `PRE_PUSH.left`, a row a file (file, reads, why), one row. The quick check rides a
+  folder without its left files by the runner's own `--exclude`, on every call; the line it rode says so,
+  and one line more names each file and the step that rides it. A left file is not held against the folder
+  as a file that did not ride; any other file that did not ride still refuses.
+- tools/after-push.mjs: `--ride` rides the left files as ONE run of their own, after the folders and before
+  the proof build; `--ride <file>` rides one alone. The print names them in TO RIDE and on the line of the
+  folder ("ridden by the quick check before the push but for 1 file it leaves, not again here"); the last
+  line names them ("GREEN: the 2 folders the round moved passed, and the tests the quick check leaves, and
+  the proof build of the packs").
+- PICK 1 of this rev (tools/after-push.mjs l.170, `leftRides`): the yes names the test and the step, not
+  which moved paths call for it. As the proof build, they ride wherever the round moved ANY path, since what
+  the bundle takes in stands in many folders; with words after `--ride`, a file rides only by its own path.
+  To undo: ask `r.src > 0` in that one function. The pick of rev 1 (YES, 5:23 AM) now stands at l.158.
+- RED 1cda0126: tests/tools/after-push.test.ts and tests/tools/pre-push.test.ts, 10 failed, 33 passed of 43
+  (6:43 AM). Cure 723261f3: 44 passed (one test more, red before its cure: 1 failed, 17 passed of 18).
+- MEASURED for real, alone, 6:44 AM, on 1cda0126 with the cure in the working tree: `node
+  tools/after-push.mjs 82bb6099... --ride tests/tools/build-same.test.ts` exit 0, "the tests the quick check
+  leaves: rode 16 s; passed", "GREEN: the tests the quick check leaves passed" (1 file, 1 test). Alone it
+  rides 16 s; the 40.9 s of section (B) was its time inside the run of the whole folder.
+- WHAT IT SAVES, MEASURED on 723261f3, alone, 6:46 to 6:49 AM: `node tools/pre-push.mjs` exit 0 PASS in
+  127 s, tests/tools 74 s (34 files, 691 passed, 0 failed, 0 skipped), tests/sim/contract 21 s (92 files, 675
+  passed), the guards 28 s (4 files, 42 passed), the data set 0d23a57c1cc6 EQUAL to 16 stored rides. On rev 1
+  the same call rode 149 s and 203 s (tests/tools 92 s and 119 s). Also there: tsc exit 0; `node
+  tools/skips.mjs --check` exit 0, 135 rows; the print of after-push exit 0 (10 paths moved, 0 of src);
+  `nice npm run build` exit 0, 47 s, 0 paths not relative, 0 outside addresses that could be loaded.
+- NOT DONE: a ride of `--ride` whole (the folders, the left files and the proof build in one call); a GREEN
+  ride of the proof build (main is red there until the boot-list cure).
+
+### (G) The whole gate on main 6315bbcc ended (the scaffold builder, Dec 7, 6:40 AM MT, with its log and json)
+
+- "FAIL (3 red of 40 lines); fail: M13, JUDGED; not measured on this host: M1; not due: M12.15", 36 PASS;
+  its own part 8:49:12 PM Dec 6 to 6:39:12 AM Dec 7 (his stamps, STATED).
+- THE 35 IS READ. phase-2.log l.11212 and l.11213, read by me in the file he sent: " Test Files  1876 passed
+  | 6 skipped (1882)" and "      Tests  30630 passed | 35 expected fail | 143 skipped | 16 todo (30824)". So
+  the reading of (C) row 2 holds: the print leaves the 35 out of "passed", the json counts them in (30,665).
+  With rev 1 the M1 line of such a run reads ", 30630 tests passed, 35 failed as marked (...)".
+- M13 and JUDGED are the two reds of (D) and (E), each with its owner's cure for the round after; M1 is the
+  kind of (C) row 1, and the gate's host adds the sparse line of the layouts before its next gate.
+- The gate's note of the disk: 2,328 MB free at the end, UNDER the 3,072 MB of the rule; his own least
+  reading 1,808 MB inside npm test (STATED). My clone: 3,325 MB free at 6:49 AM.
+
 ## T57 (FOR THE ROUND AFTER T55): THE GATE'S LINE M1 SAYS THE TESTS THAT FAILED AS MARKED; THE STEP AFTER A PUSH RIDES THE PROOF BUILD OF THE PACKS; A VIEW SET IN PART SAYS WHAT IT LACKS; THE TWO ROWS OF THE GATE; THE ROWS OF T55; THE QUICK CHECK'S COST (Dec 7, 2026; written 5:08 AM MT)
 
 ONE sha over the landed main of T55, 82bb60995024b81c7349015be89c2c66b506280a, held by a merge (the trailer in
