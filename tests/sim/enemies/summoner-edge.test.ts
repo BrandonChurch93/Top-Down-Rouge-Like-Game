@@ -108,22 +108,33 @@ const wayRound = (bed: Bed, to: number): number => Math.ceil((2 * Math.PI * to) 
 
 const BAND = bandOf();
 const DATA = makeBed(undefined, VIEW_OF_ONE);
-/** The closer start value: the setting `field_zoom_start` as the data holds it (a row of `field_zoom_start_choices`). */
-const CLOSER = DATA.data.number('field_zoom_start');
+/** The start value: the setting `field_zoom_start` as the data holds it (0.75 as the plan stands; 1 under the overlay of the view of 1). */
+const START = DATA.data.number('field_zoom_start');
+/** The closest view the data names: the least row of `field_zoom_start_choices`. */
+const CLOSEST = closerViews(DATA.data)[0] ?? VIEW_OF_ONE;
 
 describe('THE MEASURE: the lesser half of a judged window\'s view against the RitualBand\'s far edge', () => {
-  it('the start value the data holds is a closer view, a row of the choices, and the judged windows hold the two phones', () => {
-    expect(CLOSER).toBeLessThan(VIEW_OF_ONE);
-    expect(closerViews(DATA.data)).toContain(CLOSER);
+  it('the start value the data holds is a row of the choices, the data names a closer view, and the judged windows hold the two phones', () => {
+    expect([...closerViews(DATA.data), VIEW_OF_ONE]).toContain(START);
+    expect(CLOSEST).toBeLessThan(VIEW_OF_ONE);
     expect(WINDOWS[UPRIGHT]).toBeDefined();
     expect(WINDOWS[SIDEWAYS]).toBeDefined();
   }, READ_LIMIT_MS);
 
   for (const name of [UPRIGHT, SIDEWAYS]) {
-    const half = lesserHalf(viewAt(DATA, name, CLOSER));
-    it(`${name} at the closer start ${CLOSER}: the lesser half view is ${half.toFixed(PLACES)} L, the band's far edge ${BAND.to.toFixed(PLACES)} L: the band's far edge lies OUTSIDE the view, its near edge ${BAND.from.toFixed(PLACES)} L inside`, () => {
-      expect(half).toBeLessThan(BAND.to);
+    // The test holds at either start value the game is tested at (the lead's rule of the closer view): at a
+    // closer one the band's far edge lies past the phone's view, at the view of 1 the band lies inside it.
+    const half = lesserHalf(viewAt(DATA, name, START));
+    const closer = START < VIEW_OF_ONE;
+    it(`${name} at the start value the data holds, ${START}: the lesser half view is ${half.toFixed(PLACES)} L, the band's far edge ${BAND.to.toFixed(PLACES)} L, its near edge ${BAND.from.toFixed(PLACES)} L: ${closer ? 'the band\'s far edge lies OUTSIDE the view' : 'the band lies inside the view'}`, () => {
+      if (closer) expect(half).toBeLessThan(BAND.to);
+      else expect(half).toBeGreaterThan(BAND.to + BAND.radius);
       expect(half - BAND.radius).toBeGreaterThan(BAND.from);
+    }, READ_LIMIT_MS);
+
+    const least = lesserHalf(viewAt(DATA, name, CLOSEST));
+    it(`${name} at the closest view the data names, ${CLOSEST}: the lesser half view is ${least.toFixed(PLACES)} L: the band's far edge lies OUTSIDE the view`, () => {
+      expect(least).toBeLessThan(BAND.to);
     }, READ_LIMIT_MS);
 
     const whole = lesserHalf(viewAt(DATA, name, VIEW_OF_ONE));
@@ -262,7 +273,7 @@ describe('THE RULE: a Summoner walks along the inner edge of the view where its 
 
 describe('the step as the view lets it be taken (stepInView)', () => {
   it('a step that ends inside the view comes back the very step, the same two numbers; one that would end past the edge ends on its inner line', () => {
-    const bed = bedOf(UPRIGHT, CLOSER);
+    const bed = bedOf(UPRIGHT, CLOSEST);
     const side = sideways(bed.state);
     const inner = lesserHalf(bed.state.view) - BAND.radius;
     const e = put(bed, { x: side.x * BAND.from, y: side.y * BAND.from });
