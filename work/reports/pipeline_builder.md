@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 5:54 PM MT: THE JOINED HEAD OF T54 (trial/t54 e962ba75c77e4f9792a787d091bdc48c9725fc5b, the lead's order of 5:49 PM): the data stands
+
+MEASURED on a checkout of the head, alone, 5:53:14 to 5:54:01 PM, the tree clean after:
+
+- `npm run data:check`: exit 0; src/data/ equals a fresh build, 99 files; data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0.
+- `node tools/plan-values.mjs --check`: exit 0.
+- `node --test pipeline/tests/`: exit 0; 271 tests, 271 pass, 0 fail, 0 skipped.
+- `npx vitest run tests/data`: exit 0; 82 files, 373 passed, 0 failed, 0 skipped.
+- 0a0c299f is an ancestor of the head; src/data and tests/data of the head are byte for byte those of 0a0c299f. Under pipeline/ the head differs only in files that are not mine (PICTURE-MEMORY.tsv, PICTURE-MEMORY.page.json, art/LEVELS.tsv, art/ui_kit.mjs).
+- cues.B137 holds the three lines; src/sound/pairing-ahead.json is {} (the sound builder's 3a6be6cd rides over mine, STATED by the lead).
+- NOT RUN on this head: tsc, the build, tests/sound, the whole npm test, the page check. DV-T55b 4f9d9b51 is not in it (the round after).
+
 ## Dec 6, 2026, 5:13 PM MT: THE EARLY VIEWS READ FOR A NAME THAT POINTS AT NOTHING (my pick of 5:12 PM): none found, no clause written
 
 A read by a probe of mine at data set 0d23a57c (STATED until a test holds it; the figures are the probe's):
