@@ -1,0 +1,146 @@
+[
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 6, 2026, 4:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT as the look from Dec 6, 2026, 4:52 PM MT (it was kept as the first look and stands so on the sheet of 4:45 PM MT, beside the plan's painting EN32-5): its glaive is raised over the head with the blade forward, which reads as the wind-up of a blow and not as a body at rest, and the toe of its far boot touches the bottom edge of the canvas (MEASURED: 12 px of paint on the bottom row). The lead, Dec 6, 2026, 4:50 PM MT: a second take \"of the Knight (the glaive at rest)\". MEASURED: the tool gave 1254x1254; 4 islands of paint above alpha 24."
+ },
+ {
+  "file": "t2_look",
+  "piece": "look",
+  "take": 2,
+  "at": "Dec 6, 2026, 4:52 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the same knight in bronze bark-plate wound with flowering blackthorn vines, the closed bark visor under the thorn crest, the grey slab with ONE spiral held forward on the far arm. STATED, my eye: it is AT REST: the glaive lies on the near shoulder and slopes up and back behind the head, its one blade behind and above the helm, the near hand closed on the shaft in front of the chest, no hand above the shoulder; the shaft crosses the chest and neither leg nor boot; both boots stand whole; no vine lies across the face of the slab. MEASURED: the tool gave 1254x1254; 2 islands of paint above alpha 24, the largest holds the share 1.0 to five places; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four, the glaive over the near shoulder and the slab on the far arm; three keys of a walk: the near boot forward, the two legs passing, a long stride with the back boot lifted. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the three keys of the card: striding low with the slab ahead and the glaive drawn back high, bent over the slab planted on the ground line with the glaive point down, standing with the glaive upright and a hand on the planted slab. FAULT: the slab reads larger against the body in figures 3 and 4 than in the kept look. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the slab raised before the chest, the glaive stood upright with its butt on the ground line, the helm turned toward the viewer. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT. STATED, my eye, the sheet seen whole at about half of its size: the kneeling pose behind the slab with the seam of pale wood at the back of the neck in both keys. FAULT: the blade of the glaive of figure 3 touches the right edge of the picture (my own count on the file: 21 pixels of the last column, rows 686 to 706). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; 21 solid pixels on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the slab knocked back against the shoulder, a step back with the knees bent, the slab raised high again. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_shovetell",
+  "piece": "shove-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the slab drawn back to the chest, the shoulder dropped behind it, the weight sunk on the back leg with the front leg stretched out. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_shovestrike",
+  "piece": "shove-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the stamp with the near knee raised, the slab punched forward at the arms' length, the lean behind it on a long back leg. MEASURED: the tool gave 1995x788 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_shoverecovery",
+  "piece": "shove-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the slab hung low at the knee, drawn back up, set as in the kept look. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_slamtell",
+  "piece": "slam-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four, the glaive hooked behind the back with its blade over the far shoulder; the slab lifted with both arms, held flat over the head, held there risen on the toes. FAULT: the boots of figure 4 hang clear of the ground line, as in a small jump. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_slamstrike",
+  "piece": "slam-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in both, drawn larger than on the other sheets (the build scales a sheet by its first figure); the slab slammed upright on the ground line before the boots with the body bent double over it, the glaive on the back. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_slamrecovery",
+  "piece": "slam-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; kneeling behind the slab, one knee up and leaning on it, hauling it up with the back toward the left. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:45 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the glaive dropped on the ground line, sunk on its knees behind the slab, slumped against the slab with the vines fallen in loops at its feet and the armour bare of flowers. The card's fourth pose (bark chips and petals, fading) is the effects', not painted. MEASURED: the tool gave 1920x819 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_opening",
+  "piece": "opening",
+  "take": 2,
+  "at": "Dec 6, 2026, 5:47 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, with its fault named. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all three; kneeling behind the upright slab with the far hand on its top edge, the glaive level across the thighs, the helm bowed, and the seam of pale wood plain at the back of the neck in BOTH keys, the second key sagged lower. FAULT: the tip of the glaive's blade of figure 3 touches the right edge of the picture (my own count on the file: 4 pixels of the last column). Kept over take 3, whose edges are clear but whose first key shows no seam: two keys of one breath with the seam in one alone would blink at play. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; 5 solid pixels on a canvas edge."
+ },
+ {
+  "file": "t3_opening",
+  "piece": "opening",
+  "take": 3,
+  "at": "Dec 6, 2026, 5:48 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same kneeling pose, all three figures clear of every edge. FAULT: figure 2, the key of the breath in, shows no seam of pale wood on its back; figure 3 shows it; the seam would come and go between the two keys of one held pose. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ }
+]
