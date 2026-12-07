@@ -2,6 +2,56 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 48 for T54: ONE sha, ELITES 47 and BRIAR 1 with main d76bc4f5 (T53 as landed) merged in, measured again (Dec 6, 2026, 5:19 PM MT, clock read)
+
+THE CODE SHA 45c48b942c11eefb6794393768da8754a4b3b8f4 on agent/elites = the head 0609c961 (ELITES 47
+1ca741a0 + reports) + a merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1 (ba4fdbf8, clean) + a merge
+of agent/elites-briar 8520c454 (BRIAR 1; one conflict, this report's top, joined by the blocks' times, no
+line of either lost). Merges, no rebase, no force; each merge commit ends with the trailer. This block is
+a report-only commit over it. src/data/MANIFEST.json not moved.
+Against main the sha moves 8 paths: src/sim/enemies/landrule.ts (BRIAR 1, D's folder, by the lead's order
+of 1:47 PM), tests/sim/enemies/briar-snags.test.ts, tests/sim/enemies/snag-walls.test.ts (new),
+tests/sim/enemies/elites/children-loop.test.ts, real-loop-rider.test.ts (new), real-loop.ts, and the two
+reports. No file of src/sim/enemies/elites moves (ELITES 46's cure is in main).
+
+MEASURED on 45c48b94, alone on this machine, niced, one after another, 4:48:15 to 5:14:56 PM:
+- npx tsc --noEmit: exit 0.
+- tests/sim/enemies + tests/sim/director at field_zoom_start 0.75: 214 files passed, 6,025 passed, 0
+  failed, 1 skipped (631.72 s).
+- the same at 1.00 (the overlay on src/data/settings.json, committed nowhere, put back, tree clean after):
+  1 file failed, 213 passed; 1 failed, 6,022 passed, 1 skipped (674.94 s). THE ONE RED:
+  tests/sim/director/walls-ride.test.ts > "WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays
+  equal at every checkpoint and at its end": at index 0 (rideStart, tick 0) played 3eeabd2982b4b4f5,
+  recorded 76385dd0dce02aa6.
+  IT IS MAIN'S OWN UNDER THE OVERLAY, MEASURED: on main d76bc4f5 itself (detached, nothing of mine in it),
+  the same overlay, that one file alone, 5:15:18 to 5:19:09 PM: 1 failed, 4 passed, the same test, the
+  same two hashes. (The ride was recorded anew for the second head of T53 at the start value 0.75; on the
+  first head 1d699623 the file was green at 1.00, and I did not run the director at 1.00 on bb603347.)
+- the list (tests/sim/enemies tests/sim/contract tests/sim/rider/walls-clip.test.ts
+  tests/sim/boss/elites-t0.test.ts tests/engine-math.test.ts tests/no-clock.test.ts) at 0.75: 260 files
+  passed, 6,119 passed, 0 failed, 1 skipped (243.66 s).
+- npm run build: exit 0.
+- Disk 4.7 GB free before the fetch of main, 4.4 GB at the run's start, 4.4G now.
+NOT RUN on 45c48b94: the whole npm test; tests/sim/integration, tests/sim/loop, tests/sim/boss beyond
+elites-t0 (on BRIAR 1's own sha b8b07608 over 94feaed4 none of them turned: 313 files, 4,974 passed; that
+figure is of that sha, not of this one); tests/world; tests/scene; tests/ui; the rider's folder beyond
+walls-clip.
+
+PICKS on this sha beyond main's: 1 new, src/sim/enemies/landrule.ts at leaveSnag (the anchor in a wall or a
+gate locks at the carrier's last clear place; ENEMIES-behaviours.md l.539, l.266, l.519), a NAMED PICK
+until a ride of the real loop on a walled level of Land 2 holds it (the lead, 2:41 and 3:09 PM). The
+test's rider with its way round (tests/sim/enemies/elites/real-loop.ts) is a test's, as listed with
+ELITES 47.
+
+NEXT, red first over this sha, for the round after T54: THE CHILDREN'S CLASS WORD (the lead's listed
+difference: the hounds are born Light where ENEMIES-elites.md l.77 says Fodder), now that
+Host.spawnChild(body, pos, parent, small?, hpClass?) is on main. READ, not built: every summon card's
+Strike line names the class of its child ("Kennel Call raises Fodder Gargoyle Hounds", l.77; "(Fodder,
+Walk, 0.60 s `ChildGrace`, zero drops)" on Briar Ring Call, Drift Summon, Cinder Muster, Fairy Ring Snare
+and Drowned Toll; l.21 says it of all). My pick: the hand reads the health-class word of each summon
+card's Strike line from the data (src/data, enemyCards) and hands it to spawnChild for every summoner, not
+the hounds alone; a line that names two different class words is a fault at the cards' making.
+
 ## T53, THE SECOND HEAD trial/t53 bb603347: my list; and the two snags, a KNOWN DIFFERENCE as ruled (Dec 6, 2026, 3:40 PM MT, clock read)
 
 The lead's order of 3:35 PM. The head: bb6033471442e706363891b0ad43d649b8ea8364, fetched by its full sha,
