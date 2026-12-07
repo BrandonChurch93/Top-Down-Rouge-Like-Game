@@ -1,0 +1,12 @@
+Image 1 is the approved look of a small FOLDED wing of light on a brown war horse: a short feathered wing of warm ivory white and pale gold that lies closed against the horse's shoulder, just in front of the rider's knee. Its root is at its upper left; its feathers lie over one another and trail down and to the right. Ignore the horse, the rider, the lance, the red cloth and the ring of light over the horse's head in image 1: only the wing is wanted.
+Image 2 is the approved look of the same horse's wings SPREAD: the large lower wing in front, whose root is at its left end and whose long feathers fan out to the right and a little downward, is the same wing as in image 1, fully open. Ignore everything else in image 2.
+
+Make one sprite sheet in 16:9 on a fully transparent background with exactly three figures side by side in one row, well apart, so that no figure touches another and nothing is cut off by the picture's edge. Each figure is that ONE wing alone and nothing else: no horse, no rider, no cloth, no ring of light, no second wing. It is the same wing three times, seen from the same side as in the images, at one scale, painted by the same hand, with its root (the small rounded joint where it grows out of the horse's shoulder) at the LEFT end of each figure, at the same height in all three:
+
+LEFT, FOLDED: the wing of image 1 as it is drawn there: closed and short, its feathers lying over one another in three rows, the tips trailing down and to the right. It is the smallest of the three, about a third as long as the right figure.
+
+MIDDLE, OPENING: the same wing half open, caught in the middle of one beat: the wing bone lifted and swung outward, the long feathers beginning to part and fan, the tips still curved back; about two thirds as long as the right figure.
+
+RIGHT, SPREAD: the same wing fully open as the lower wing of image 2: the long feathers fanned wide to the right and a little downward, each feather separate at its tip, the short covering feathers in two rows near the root.
+
+Colour and style, the same in all three and the same as the two images: a hand-inked, painted game sprite; feathers of warm ivory white in their lit faces with pale gold in their shadows and deeper gold at the root; a firm ink line of dark amber gold round the wing and between the feathers, not black and not grey; flat painterly shading with crisp edges; a thin bright rim of warm gold light close to the outline and no wider. No soft haze, no glow cloud, no sparkles, no rays, no loose feathers, no ground shadow, no text, no number, no frame.
