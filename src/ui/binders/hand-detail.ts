@@ -22,7 +22,6 @@ import type { Line } from '../card-lines';
 import type { LayoutElement } from '../layouts';
 import { needOf } from '../own-words';
 import { hasWords } from '../words';
-import { LINES } from './stable';
 
 /**
  * The fact the app gives of a finger at rest (the apps builder's word of Dec 6, 2026, 12:47 PM MT): `card` is
@@ -219,7 +218,8 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
   const fallback = c.kind === 'heal' || c.kind === 'gold';
   const name = `detail ${card.name}`;
   const element = c.kind === 'weapon' && c.item !== null ? factsOf(c.item)?.element : undefined;
-  const stage = told.mount === null ? undefined : LINES[told.mount.element.toLowerCase()]?.[told.mount.stage - 1];
+  // The stage's id is the door's to tell (`MountTold.id`, "the id its card's text keys hold"): none is worked out here.
+  const stage = told.mount === null || !hasWords(stageName(told.mount.id)) ? undefined : told.mount.id;
   const partner = partnerLine(c.kind, c.item);
   const groups = (): LayoutElement[][] => [
     // What it is: its name as the card shows it, `New` or its rank, its element.

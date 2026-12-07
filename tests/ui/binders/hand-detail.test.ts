@@ -29,7 +29,7 @@ const HAND = 'level_up';
 const MOMENT = 'hand_standard';
 /** The file of the drawing, and what it may read: the rules' door, the plan's lines, the words, the measure. */
 const FILE = 'src/ui/binders/hand-detail.ts';
-const MAY_READ = ['../../sim/cards/told', '../../sim/weapons/recipes', '../bind', '../card-lines', '../own-words', '../words', './stable'];
+const MAY_READ = ['../../sim/cards/told', '../../sim/weapons/recipes', '../bind', '../card-lines', '../own-words', '../words'];
 /** The page behind a hand: the layer that dims it lies over the whole of it. */
 const PAGE = 'dim layer';
 const NONE = 0;
