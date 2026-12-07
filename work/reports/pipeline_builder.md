@@ -2,6 +2,28 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 3:04 AM MT: the stronger form of the boss that leaves, caught on its own level, in play (code ab3e34f6b on 17825a77; no data moved by this rev)
+
+**`tests/data/caught-runner-in-play.test.ts`, 10 tests (5 were there, the same 5 on a second level):** the five asks are now made twice, once on the plain form's level (land 1's level 3, as before) and once on the home land's level whose fight of that role is in its stronger form. The level is read, not typed: the role from the data's levels at the fight the plain ride met, then the one level of the home land whose fight of that role has `strongerForm` (one such row is asked for). There the count the chest may hold is `runner.dread_chest` alone (BALANCE.md l.1072: "Items in the stronger Runner's chest, always 5 (LR66)"; exact rules D1, l.47; ENEMIES-bosses.md l.186 and l.585), and its stored gold is `chest_gold` of that count with `war_chest_gold` over it. The rides are kept by level, so the stronger form's tests ride the plain level once and no more.
+
+**MEASURED, seed 1 (the test's own print):**
+
+| | plain form (level 3) | stronger form (level 7) |
+|---|---|---|
+| caught, of steps after its warning | 13.3 s | 19.0 s |
+| the war chest holds | 3 (the plan's counts 3, 5) | 5 (the plan's count 5) |
+| it stores | 450 (150 + 300) | 550 (250 + 300) |
+| the line `chest_gold` at its Collect | + 585.0 (gold x 1.3) | + 715.0 (gold x 1.3) |
+| `boss_gold_pile` for 2 fights won | 104.0 | 104.0 |
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): with the stronger form asked for the first count of `war_chest_odds` in place of `runner.dread_chest`, the ask of what it stores fails with "expected [ 450 ] to include 550"; the other 9 pass. Scratch copies on seeds 2 and 3 (not committed, removed): 20 passed; the stronger form held 5 and stored 550 on both (caught 22.9 s and 21.2 s), the plain form held 3 and stored 450 on both. A plain chest of 5 (15 points of 100) was not met on seeds 1 to 3: NOT SEEN in play.
+
+**SEEN in the plan, not judged, no change by me (a low row to the mapper):** BALANCE.md l.406 words the dread chest "in the land 8 lord level the Runner's chest is a dread chest of 5". ENEMIES-bosses.md l.1164 gives land 8's level 10 a Bombardier and a Breaker and no Runner; the stronger Runner stands on level 7 of every land (l.1156 for land 8; the data's levels hold 8 such fights, one a land). The game and the data follow the bosses file, which BALANCE.md l.1072 names the owner, and D1; l.406's own words name a level that holds no such boss.
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:00:21 to 3:03:42 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 105 files, 533 passed, 0 failed, 0 skipped (the list ran 3:00:41 to 3:03:13 AM); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE:** stored rides not played; a plain war chest of 5 in play; the stronger form on a land other than the first; what a screen shows.
+
 ## Dec 7, 2026, 2:54 AM MT: no other test of mine steers off the grid; the first chest of a later run in play (code ebc565434 on b85bfc13; no data moved by this rev)
 
 **The same fault looked for in every test of mine.** MEASURED by a search of tests/data: 7 `steer` inputs in all; 5 are the standing knight's (0, 0); the 2 that steer are on the grid (`first-level-defeat-in-play.test.ts` l.97, `caught-runner-in-play.test.ts` l.117). No other test of mine steered, so none had the fault.
