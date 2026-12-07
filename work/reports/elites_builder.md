@@ -2,6 +2,87 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 51: the gait and the pursuit of a summoned child held to its card's words, no rule of play moved; the trace of the 36 steps (Dec 6, 2026, 9:40 PM MT, clock read)
+
+THE CODE SHA 0b817bd5bb101b859b352c421768df3c4f416399 on agent/elites, over ELITES 50 (46224afd; main
+6315bbcc in it, no main merged since). Red first: c5e2cc3df52c23e3af50ab42fbe51628ed2fdb17. This block is a
+report-only commit over the code sha. src/data/MANIFEST.json not moved.
+
+THE ORDER (lead, 6:44 PM and 9:12 PM): the gait of a child (Walk; Run for the hounds) and the Pack Flanker
+pursuit of the hounds with Cut-in, red first; the row that turns no stored ride first.
+
+WHAT I FOUND, MEASURED by the new test: nothing of play was missing. The roster gives each of the six
+children the gait its card's Strike line names (Briar Thrall, Bog Drowned, Frost Draugr, Ash Thrall, Redcap
+Cutthroat: Walk; Gargoyle Hound: Run), Host.spawnChild leaves a child the roster's gait, behaviour and card,
+and so the hound is born a Pack Flanker that plays the Cut-in. What was missing was the card's word and a
+test that holds the born child to it; cards.ts listed the gait and the pursuit as waiting, wrongly.
+
+WHAT IT HOLDS
+- src/sim/enemies/elites/words.ts: eliteChildGait(heading). PICK (ENEMIES-elites.md l.21, l.77; no view
+  of the data names the word, and the Houndmaster's line says two gaits, "Fodder/Walk bodies" of the default
+  it leaves and "at Run speed" of its own): a gait word is a capitalised word the settings hold a speed
+  for; the child's is the one the line says with "speed" after it, else the line's one; none is null, two
+  left throw.
+- cards.ts: Summon.childGait on the six summoning cards; the waits of a child's gait and of the hounds'
+  Run and pursuit are gone (CHILD_WAITS is gone). The hand hands the word to nobody: the roster gives the
+  gait, and the test holds the roster to the word. play.ts NOT touched.
+- reads.ts, children-class.test.ts, children-loop.test.ts: header words only.
+- tests/sim/enemies/elites/children-gait.test.ts, new, 11 cases, on the module's bed at a view of 1 by
+  name: each Strike line names one gait of its child and the card carries it; no summoning card lists a
+  gait or pursuit as waiting; the roster's word is the line's; the born child, up to its first card, never
+  strides farther in a tick than that gait and strides exactly so far (to a hair of the arithmetic), and
+  the stride is no other gait's; the Houndmaster's child is of the behaviour its line names as a pursuit,
+  that behaviour's card is named in the line and is the first card the born hound sends; with more hounds
+  than the cap on the field never more than cut_in_active_cap of them are in a card at one tick, and so
+  many are at least once.
+- NOT HELD by it: which rule makes that bound (the land's WarningBudget is of the same count in LA1); the
+  real loop; a veteran's trim.
+
+THE BITE, MEASURED: on c5e2cc3d children-gait.test.ts 2 failed, 9 passed ("Kennel Call, Houndmaster:
+expected undefined to be 'Run'"; the waits of two cards); on 0b817bd5 11 passed. The 9 that were green at
+the red are the facts of play that already stood; they are held from now on.
+A fault of the test's first draft, mended before the red commit and not counted: its watch of the cap was
+too short (the cap not reached: 1 of 2); the watch now runs until the cap is reached and as long again.
+
+MEASURED on 0b817bd5, each run alone, niced, one at a time (9:19:19-9:36:29 PM):
+- tsc --noEmit: exit 0.
+- the list at 0.75: 271 files, 6,210 passed, 0 failed, 1 skipped; 258 s.
+- tests/sim/enemies/elites at 1.00 (overlay, put back, committed nowhere): 56 files, 2,741 passed,
+  0 failed, 1 skipped. At 0.75 the folder: 56 files, 2,743 passed, 1 skipped.
+- npm run build: exit 0.
+- tests/capture/players-ride.test.ts: 2 failed, 26 passed: THE SAME TWO rides as ELITES 50, and the same
+  played hashes (replays/la1-5-all-seed-0.json ab926983d65c17b3 at checkpoint 86;
+  judged/la1-10-all-seed-20261203-ipad.json 58b55d4836f90810 at checkpoint 150). This row turns no ride
+  of its own.
+NOT RUN on 0b817bd5: whole npm test; tests/sim/director whole and tests/sim/enemies whole at 1.00;
+tests/capture but for players-ride; sim/integration, loop, boss (run on 6e79e2d4, block below; this row
+moves no rule of play); world/marks, bots, app; tools; pictures. Free disk 4.1G.
+
+THE TRACE OF THE 36 STEPS (the lead's order, under half an hour: about fifteen minutes). STATED, a probe of
+mine committed nowhere: replays/la1-5-all-seed-0.json played twice through the real loop on 0b817bd5's tree,
+once as it is and once with the class word kept from Host.spawnChild in the working tree (put back), every
+body's leaving written down from step 25,600 on.
+- The two plays are one up to step 25,643 (world tick 24,997): the Houndmaster's first Kennel Call of the
+  ride bears three Gargoyle Hounds, ids 2578, 2579, 2580. Before the row: Light, health 39.1 each. With it:
+  Fodder, health 15.64 each.
+- THE FIRST DIFFERENCE IS THE DEATH OF THE SUMMONED HOUND 2579: step 25,682 with the row, step 25,700
+  without, 18 steps sooner. It pays nothing itself (a summoned child: zero experience).
+- From there the knight's weapons fall on other bodies: the Ogre-Knight 2374 leaves at the same step
+  25,782 in both with another last health (8.84 against 16.61); the Ogre-Knight 2238 leaves at 25,820
+  with the row and 25,797 without; the Battering Rammer 2449 leaves at 25,810 without the row and lives
+  past the hand with it.
+- The hand (checkpoint 86, beforeHand) comes at step 25,867 (tick 25,220) with the row and 25,903 (tick
+  25,256) without: 36 steps.
+- UNKNOWN: which pick-up of experience fills the bar at 25,867. By the hand's step FEWER paying bodies
+  have fallen with the row than without, so it is not one death that brings the hand sooner but where and
+  when the drops lie on the knight's fixed path; I did not read the rider's experience step by step.
+
+A FAULT OF MINE, said here: my one-line mail to the lead stamped "9:14 PM MT (clock read)" was stamped
+without a read of the clock. It left between the lead's mail of 9:12 PM and my next read; no figure hangs
+on it.
+
+PICKS: 86 PICK lines in src/sim/enemies/elites (+1: words.ts eliteChildGait).
+
 ## ELITES 50 for T55: ONE sha, ELITES 49 with main 6315bbcc (T54 as landed) merged in, measured again; it turns TWO stored rides on this tree (Dec 6, 2026, 9:11 PM MT, clock read)
 
 THE CODE SHA 6e79e2d40ed61607b98cb02de7b478662484220f on agent/elites = ELITES 49 (906ab271, code 9e976ead)
