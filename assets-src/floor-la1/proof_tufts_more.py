@@ -7,7 +7,9 @@ the same small flower tuft and one group of pebbles marked as repeats; the lead'
   node tests/world/floors/dev/courtyard-still.mjs --windows ipad --view data --tufts --offer out/work/floors/tufts-more --out out/work/floors/tufts-more-data
   node tests/world/floors/dev/courtyard-still.mjs --windows wide --view one  --tufts --offer out/work/floors/tufts-more --packed --out out/work/floors/tufts-more-one
   git rev-parse HEAD > out/work/floors/tufts-more-data/TREE.txt; cp out/work/floors/tufts-more-data/TREE.txt out/work/floors/tufts-more-one/
-  python3 assets-src/floor-la1/proof_tufts_more.py out/work/floors/tufts-more out/work/floors/tufts-more-data out/work/floors/tufts-more-one "<main, in words>"
+  node tests/world/floors/dev/courtyard-still.mjs --windows ipad --view data --tufts --packed --out out/work/floors/tufts-more-game   (the game's pack alone)
+  cp out/work/floors/tufts-more-data/TREE.txt out/work/floors/tufts-more-game/
+  python3 assets-src/floor-la1/proof_tufts_more.py out/work/floors/tufts-more out/work/floors/tufts-more-data out/work/floors/tufts-more-one out/work/floors/tufts-more-game "<main, in words>"
   (SHEET_DRY=1: a dry page of an uncommitted tree, under out/work/floors/tufts-more-sheet/, never mailed)
 
 THE PICTURES are cut by offer_tufts.py from one take (original/floor_tufts_t2.png) into a folder under out/ alone; the
@@ -32,7 +34,8 @@ IT PROVES BEFORE IT WRITES, for each window, ON THE STILLS (PNG), reading the dr
     and is another picture by the offer, the two bare fields differ inside its boxes; at least one new picture lies
     whole in the window;
   - A FLOWER IS DRAWN IN THE COLOUR ITS LAY NAMES, today and by the offer: its box read for violet px;
-  - the two panels of every row are not equal px for px.
+  - the two panels of every row are not equal px for px;
+  - TODAY drawn from the offer's pack lies within PACKS_APART of 255 of TODAY drawn from the pack of the game's files.
 And of the lay (the page's word, STATED): the same cells hold a tuft in both lays, each with the same mirror, lean
 and share of its painted sides, a tuft of the same picture at the same place (one of another picture lies elsewhere
 in its cell: the lay keeps a tuft inside its cell by its own sides); a cell of flowers keeps its colour.
@@ -57,9 +60,10 @@ TAKES_HERE = ("2 made for this sheet, 1 kept, each with the model gpt_image_2_6_
 FAULTS = os.path.join(HERE, 'proof', 'tufts-more-sheet-faults.txt')
 # The script's own frames and bounds, in px: none a number of the game.
 ZOOM = 4
-STRIP_GAP = 10
+STRIP_GAP = 8
 INKS = {'flowers_yellow_b': (200, 135, 0), 'flowers_violet_b': (120, 60, 210), 'stones_e': (70, 70, 70)}
 INK_WORDS = {'flowers_yellow_b': 'AMBER the new yellow clump', 'flowers_violet_b': 'VIOLET the new violet clump', 'stones_e': 'DARK GREY the new scatter of stones'}
+PACKS_APART = 1  # of 255: how far TODAY drawn from the offer's pack may lie from TODAY drawn from the game's (a frame lies elsewhere on its sheet)
 BYTES_A_PX = 4  # red, green, blue, alpha: a unit, as the ledger of picture memory counts (src/app/doorways/picture-memory.mjs, CHANNELS)
 
 
@@ -175,18 +179,21 @@ def strip(folder, offer):
 
 
 def pack_sum(pack):
-    """A pack as the packer wrote it under out/: its frames and the bytes of picture memory of its sheets once loaded (each sheet's px by BYTES_A_PX)."""
+    """Land 1's pack as the game's packer wrote it under out/: its frames, its sheets and the packer's own word of the
+    bytes of picture memory once loaded, held against this script's sum (each sheet's px by BYTES_A_PX)."""
     folder = os.path.join(ROOT, pack, 'la1')
+    word = json.load(open(os.path.join(folder, 'pack.json')))
     sheets = sorted(n for n in os.listdir(folder) if n.endswith('.png') or n.endswith('.webp'))
     px = 0
     for n in sheets:
         im = Image.open(os.path.join(folder, n))
         px += im.width * im.height
-    return {'folder': os.path.relpath(folder, ROOT), 'sheets': len(sheets), 'bytes_of_picture_memory_of_the_sheets': px * BYTES_A_PX}
+    assert len(sheets) == len(word['sheets']) and px * BYTES_A_PX == word['memoryBytes'], (pack, 'the packer\'s word of its sheets is not what lies in the folder')
+    return {'folder': os.path.relpath(folder, ROOT), 'frames': len(word['frames']), 'sheets': len(sheets), 'bytes_of_picture_memory_once_loaded_by_the_packer': word['memoryBytes']}
 
 
 def main():
-    folder_said, dir_data, dir_one, main_said = sys.argv[1:5]
+    folder_said, dir_data, dir_one, dir_game, main_said = sys.argv[1:6]
     folder = os.path.join(ROOT, folder_said)
     dry = os.environ.get('SHEET_DRY') == '1'
     here = p25.git('rev-parse', 'HEAD').stdout.strip()
@@ -200,7 +207,15 @@ def main():
     dirs = {'start': dir_data, 'whole': dir_one}
     facts = {w: json.load(open(os.path.join(ROOT, d, 'FACTS.json'))) for w, d in dirs.items()}
     trees = {w: open(os.path.join(ROOT, d, 'TREE.txt')).read().strip() for w, d in dirs.items()}
-    assert trees['start'] == trees['whole'], 'the two rides are not of one tree'
+    assert trees['start'] == trees['whole'] == open(os.path.join(ROOT, dir_game, 'TREE.txt')).read().strip(), 'the rides are not of one tree'
+    # TODAY FROM THE OFFER'S PACK AGAINST TODAY FROM THE GAME'S: the iPad's whole still of the same ride, drawn from the pack of the game's files alone.
+    def door(f): return [s for s in f['stills'] if s['window'] == 'ipad' and s['kind'] == 'through the door'][0]
+    g_facts = json.load(open(os.path.join(ROOT, dir_game, 'FACTS.json')))
+    g_still, o_still = door(g_facts), door(facts['start'])
+    assert g_still['tick'] == o_still['tick'] and g_still['view'] == o_still['view'], 'the still from the game\'s pack is of another tick or view'
+    apart = np.abs(pt.read(g_still['file']) - pt.read(o_still['file'])).max(axis=2)
+    assert int(apart.max()) <= PACKS_APART, ('TODAY drawn from the offer\'s pack is not TODAY drawn from the game\'s', int(apart.max()))
+    packs_apart = {'px_that_differ': int((apart > 0).sum()), 'by_at_most_of_255': int(apart.max()), 'the_still_from_the_games_pack': {'file': g_still['file'], 'sha256': g_still['sha256']}}
     tree, f0 = trees['start'], facts['start']
     if not dry:
         changed = [n for n in p25.git('diff', '--name-only', tree, here).stdout.split() if n]
@@ -212,7 +227,7 @@ def main():
     own = sum(s['px'][0] * s['px'][1] for s in offer['six'] if s['name']) * BYTES_A_PX
     numbers = {'made': 'python3 assets-src/floor-la1/proof_tufts_more.py', 'tree': here, 'the_stills_tree': tree, 'main': main_said, 'the_datas_start_of_the_view': start, 'seed': f0['seed'], 'dry': dry,
                'the_stills_made_by': {w: facts[w]['made'] + (' --view data' if w == 'start' else ' --view one') + ' --tufts --offer ' + folder_said for w in dirs},
-               'nothing_of_the_game_changes': True, 'the_offer': offer, 'the_packs_of_land_1_under_out': packs, 'the_three_pictures_own_px_by_4_bytes': own, 'views': {}, 'pages': [], 'fault': fault}
+               'nothing_of_the_game_changes': True, 'the_offer': offer, 'the_packs_of_land_1_under_out': packs, 'the_three_pictures_own_px_by_4_bytes': own, 'today_from_the_offers_pack_against_today_from_the_games_pack_the_ipad': packs_apart, 'views': {}, 'pages': [], 'fault': fault}
     rows = {}
     for word, w in pt.VIEWS:
         rows[word, w] = one(facts[word], w, sides)
@@ -258,14 +273,16 @@ def main():
          f"each tuft's size and lean as the game's (TUFT, l.{L['tuft']}). The lay picks a cell's picture by the cell's number over the row's length (src/world/floors/layout.ts, spotOf): with five stones in the row nearly every scatter takes another of the five, in its own cell."),
         ('WHAT IT WOULD COST, NOTHING OF IT SPENT', f"THREE FRAMES MORE FOR LAND 1'S PACK (the part floor-la1: {offer['frames_of_the_part_today']} frames today, {offer['frames_of_the_part_by_the_offer']} by the offer). "
          "THE COUNT OF THE PACK AFTER IT IS NOT YET ASKED of the sheets builder: it is asked before any cut-in, and a hand-in that would pass the room of land 1 is not taken. "
-         f"IN PICTURE MEMORY: the three pictures' own px by {BYTES_A_PX} bytes are {own:,} B (this script's sum, STATED). The packs as the game's own packer wrote them under out/ for this sheet: land 1 of the game's files {packs['the_game_s_files']['sheets']} sheets, "
-         f"{packs['the_game_s_files']['bytes_of_picture_memory_of_the_sheets']:,} B once loaded; with the three pictures {packs['the_offer_s']['sheets']} sheets, {packs['the_offer_s']['bytes_of_picture_memory_of_the_sheets']:,} B (each sheet's px by {BYTES_A_PX}, this script's sum). "
+         f"IN PICTURE MEMORY: the three pictures' own px by {BYTES_A_PX} bytes are {own:,} B (this script's sum). LAND 1'S PACK AS THE GAME'S OWN PACKER WROTE IT UNDER out/ FOR THIS SHEET, the packer's own word, held against the sheets in the folder: "
+         f"of the game's files {packs['the_game_s_files']['frames']:,} frames on {packs['the_game_s_files']['sheets']} sheets, {packs['the_game_s_files']['bytes_of_picture_memory_once_loaded_by_the_packer']:,} B once loaded; with the three pictures {packs['the_offer_s']['frames']:,} frames on {packs['the_offer_s']['sheets']} sheets, "
+         f"{packs['the_offer_s']['bytes_of_picture_memory_once_loaded_by_the_packer']:,} B: {packs['the_offer_s']['bytes_of_picture_memory_once_loaded_by_the_packer'] - packs['the_game_s_files']['bytes_of_picture_memory_once_loaded_by_the_packer']:,} B more (MEASURED on this machine's pack under out/, not on the pack the game ships). "
          "The cost at the heaviest moment by the kit builder's check: NOT MEASURED. No stored ride is touched by the offer and none was played."),
         ('WHICH PIECE IS A TAKE AND WHICH IS BY SCRIPT', "THE FLOWERS, THE STONES, THE GRASS, THE PAVING, THE WORN EARTH AND THE PILLAR ARE CUT BY SCRIPT (assets-src/floor-la1/make.py; the three new pictures by offer_tufts.py) FROM TAKES, generated; the takes' bytes are untouched. The models: "
          + '; '.join(f"{k}: {v}" for k, v in pt.MODELS.items()) + f"; the new tufts (tufts, take 2): {MODEL}. Takes made and in use before this sheet: {pt.TAKES}. BY CODE: where each tuft lies, its size, its lean and its mirror (src/world/floors/). The knight and the walls are of other parts."),
         ('THE TREE AND THE RIDE', f"THE STILLS WERE MADE ON THE TREE {tree} ({main_said}); the data's start of the view there: {start}. This script ran on the tree {here}{', DRY: not as committed' if dry else ', as committed; the two differ by this script and its list of faults at most (asserted)'}. "
          f"ONE RIDE FOR BOTH STILLS OF A ROW: the dev page's own ride of the real rules by inputs alone, seed {f0['seed']} (no committed replay; no stored ride was recorded or played), the iPad started at the data's start of the view and the computer at the whole view; "
-         "at its last tick the page draws the state as the game lays it (TODAY) and the same state with the offer's rows (THE OFFER), then the whole again, which is the first still to the byte. BOTH stills of a row are drawn from the offer's pack (the game's files and the three pictures, packed by the game's own packer under out/). "
+         "at its last tick the page draws the state as the game lays it (TODAY) and the same state with the offer's rows (THE OFFER), then the whole again, which is the first still to the byte. BOTH stills of a row are drawn from the offer's pack (the game's files and the three pictures, packed by the game's own packer under out/; the two packs were written by the still script's first run, 5:17 to 5:26 AM MT, and kept for these: --packed). "
+         f"TODAY from that pack against TODAY from the pack of the game's files alone, the iPad's whole still of the same ride: {packs_apart['px_that_differ']:,} px differ, none by more than {packs_apart['by_at_most_of_255']} of 255 (asserted: at most {PACKS_APART}; a frame lies elsewhere on its sheet). "
          "The page first holds its own lay of the game's row to what the game's painter drew, picture for picture, so its box, its word of quality and its pillars' feet are the game's. THE LAY OF THE OFFER is read from the game's layout in two passes with frames of the game standing in for the new ones (tests/world/floors/dev/courtyard.ts, MORE); "
          "one thing in it is not a cut-in's: a tuft whose middle lies outside the ground's box is taken by the reach of the game's frames, not of the larger new picture. "
          f"A dev page on the build's own scene and painters, no interface; each still is drawn at the whole tick by the page's own scene, not window.game.draw(). No enemy has come at that tick. Chrome {f0['browser']}, drawing {f0['drawing']}."),
@@ -276,11 +293,11 @@ def main():
          + ' '.join(said(word, w) for word, w in pt.VIEWS)),
         ('THE MARGINS', "Each panel of the field is the WHOLE still's own px at 100 percent, not scaled, the still's full width, one frame for both panels of a page; where the page would pass the limit of its bytes with the whole still, the rows in which the two lays differ most (the panel's label says which). "
          "THE TICKS OVER A PANEL stand at the middle of each cell that holds a NEW picture by the offer and lies whole in the window and in the panel's rows: " + ', '.join(INK_WORDS.values()) + ". Over TODAY's panel the same ticks stand at the same cells, which hold a kept picture there. "
-         f"THE STRIP (page 1) is no still: the cut files' own px on the game's base tile, each px a square of {ZOOM}."),
+         f"THE STRIP (page 2, over the computer's panels) is no still: the cut files' own px on the game's base tile, each px a square of {ZOOM}."),
     ]
     first = [legend[0], legend[1], legend[2], legend[-1],
              ('THE REST OF THE LEGEND STANDS ON PAGE 2', f"What it would cost, which piece is a take and which is by script with each take's model, the tree and the ride, and what this script proved and measured on the stills. The stills' tree: {tree} ({main_said}).")]
-    second = [('THE FIRST PART OF THE LEGEND STANDS ON PAGE 1', f"What a fresh eye would fault (my own list), what this is and its whole question, the take ({MODEL}; 2 made, 1 kept) and the three chosen, and the margins: the ticks over a panel are " + ', '.join(INK_WORDS.values()) + ", each cell that holds a new picture by the offer and lies whole in the window.")] + legend[3:-1]
+    second = [('THE FIRST PART OF THE LEGEND STANDS ON PAGE 1', f"What a fresh eye would fault (my own list), what this is and its whole question, the take ({MODEL}; 2 made, 1 kept) and the three chosen, and the margins: the strip here is the cut files' own px on the game's base tile; the ticks over a panel are " + ', '.join(INK_WORDS.values()) + ", each cell that holds a new picture by the offer and lies whole in the window.")] + legend[3:-1]
     under = "WORKING pictures, not approved: what Brandon has not seen is not approved. An offer: nothing of it is in the game."
     p35.OUT = os.path.join(ROOT, 'out', 'work', 'floors', 'tufts-more-sheet') if dry else os.path.join(HERE, 'proof')
     os.makedirs(p35.OUT, exist_ok=True)
@@ -309,7 +326,7 @@ def main():
             tk = [(cols, ink, False) for ink, cols in marks.items()]
             nt = sum(len(c) for c in marks.values())
             rows_said = 'the whole still' if tall == H else f'rows {y0} to {y0 + tall} of {H}, those in which the two lays differ most'
-            blocks = ([strip_block] if n == 0 else []) + [(f"{pt.WINDOWS[w]}, {said_view[word]}: at 100 percent, {r['px_a_L']} px a L",
+            blocks = ([strip_block] if n == 1 else []) + [(f"{pt.WINDOWS[w]}, {said_view[word]}: at 100 percent, {r['px_a_L']} px a L",
                        [[(f"TODAY, as the game lays it: two pictures of flowers and four of stones; whole in the window: {said_counts(r['pictures_whole_in_the_window_today'])}; {nt} ticks at the cells that hold a new picture by the offer ({rows_said})", a, tk)],
                         [(f"THE OFFER, not in the game: the same cells, three pictures more; whole in the window: {said_counts(r['pictures_whole_in_the_window_by_the_offer'])}; {nt} ticks at the new pictures ({rows_said})", b, tk)]])]
             try:
