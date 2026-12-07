@@ -2,11 +2,13 @@
 // screens, and the three devices. `clock`: the page's own loop steps the rules by the accumulator and draws.
 // `driven`: nothing moves and nothing is drawn until the caller asks.
 import config from 'virtual:showcase-config';
-import { Container, Graphics } from 'pixi.js';
+import { Container, Graphics, RenderTexture, Sprite } from 'pixi.js';
 import type { ControlBox, CreateGame, Game, GameWindowAsk } from '../contracts/game';
 import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
+import { createWayBack } from './way-back';
+import type { WayBackDeed } from './way-back';
 import { noInsets } from '../core/window';
 import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
@@ -133,6 +135,12 @@ export interface AppGame extends Game {
    * depths the composed screen names.
    */
   handShow(): { lights: Record<LevelUpPart, boolean>; seats: Record<keyof LevelUpShowLayers, number>; straight: Record<keyof LevelUpShowLayers, boolean>; laid: number; depths: Depth[] };
+  /**
+   * THE ONE PICTURE OF THE FIELD ON THE WAY BACK FROM A RUN, for a check on the built page (src/app/way-back.ts):
+   * whether it is held on this picture, how many were taken and let go since the page began, and the bytes of
+   * the one held (its dots, four bytes a dot; 0 with none).
+   */
+  wayBack(): { held: boolean; taken: number; dropped: number; bytes: number };
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
   handLimitSteps(): number;
   /**
@@ -167,6 +175,8 @@ export interface AppGame extends Game {
 }
 
 const S_PER_MIN = 60;
+/** The bytes of a dot of a picture held by the card: red, green, blue and its light (the door `wayBack`). */
+const BYTES_A_DOT = 4;
 const LIVE = LIVE_SCREENS;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
 
@@ -292,6 +302,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // The touch stick's ring and knob, drawn by code (src/app/stick-look.ts): over the field, under every screen.
   const stickFace = new Graphics();
   root.addChild(scene.root, stickFace, painter.root);
+  // THE WAY BACK FROM A RUN (src/app/way-back.ts; the lead's ruling of Dec 6, 2026, 5:42 PM MT): the one picture
+  // of the field the screen before stands over while the menu comes, under everything; `tendStill`.
+  const wayBack = createWayBack();
+  let fieldStill: { texture: RenderTexture; sprite: Sprite } | null = null;
+  const stills = { taken: 0, dropped: 0 };
   // THE LEVEL UP MOMENT'S PAINT (kit/addenda/037, rule 11 and 17; kit/addenda/044, rule 7: the wiring is the
   // app's): the effects painter's four Containers (src/app/level-up-show.ts), seated in the screen's picture
   // at the depths the hand's binder names (src/ui/binders/level_up.ts `layPaint`). The one over the words is
@@ -919,6 +934,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tendForms();
     refresh();
     const state = core.state();
+    // The way back from a run: the field's one picture is taken BEFORE the land is let go (it is drawn from
+    // the land's pictures), and let go at the first picture of the menu.
+    tendStill(wayBack.next({ riding: state !== null, entering: world.entering(), waits: stale }));
     // The run was left: its land's pictures are freed (not those of a land asked for at a press: world.end).
     if (state === null) world.end();
     tellQuality();
@@ -932,6 +950,48 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
     showScreen();
+  }
+
+  /**
+   * THE ONE PICTURE OF THE FIELD ON THE WAY BACK FROM A RUN (src/app/way-back.ts says when; the lead's ruling of
+   * Dec 6, 2026, 5:42 PM MT: "ONE picture of its field of the size of the canvas from the press until the menu
+   * is laid; the land is let go as today; the picture is let go when the menu is laid").
+   * Taken: the field as it was last drawn (the run is gone and is not drawn again), with no screen and no stick
+   * over it, into one texture of the canvas's size, laid under everything. Let go: the texture is destroyed.
+   * While held it fills the canvas, whatever the window has become.
+   */
+  function tendStill(deed: WayBackDeed): void {
+    if (!stage) return;
+    const r = stage.renderer;
+    if (deed === 'take' && fieldStill === null) {
+      const texture = RenderTexture.create({ width: r.screen.width, height: r.screen.height, resolution: r.resolution });
+      const was = { scene: scene.root.visible, stick: stickFace.visible, screen: painter.root.visible };
+      try {
+        scene.root.visible = true;
+        stickFace.visible = false;
+        painter.root.visible = false;
+        r.render({ container: root, target: texture });
+      } finally {
+        scene.root.visible = was.scene;
+        stickFace.visible = was.stick;
+        painter.root.visible = was.screen;
+      }
+      const sprite = new Sprite(texture);
+      root.addChildAt(sprite, 0);
+      fieldStill = { texture, sprite };
+      stills.taken += 1;
+    }
+    if (deed === 'drop') dropStill();
+    if (fieldStill !== null) fieldStill.sprite.setSize(r.screen.width, r.screen.height);
+  }
+  /** The picture of the field let go: off the card, its texture and the texture's bytes destroyed. */
+  function dropStill(): void {
+    if (fieldStill === null) return;
+    root.removeChild(fieldStill.sprite);
+    fieldStill.sprite.destroy();
+    fieldStill.texture.destroy(true);
+    fieldStill = null;
+    stills.dropped += 1;
   }
 
   /** The composed screen and the ring of the keys' focus, drawn on the card. */
@@ -1556,6 +1616,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
     },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
+    wayBack: () => ({ held: fieldStill !== null, ...stills, bytes: fieldStill === null ? 0 : fieldStill.texture.source.pixelWidth * fieldStill.texture.source.pixelHeight * BYTES_A_DOT }),
     handShow() {
       const shown = levelUpShown(handPaint);
       const lights = Object.fromEntries((Object.keys(shown) as LevelUpPart[]).map((part) => [part, shown[part] !== null])) as Record<LevelUpPart, boolean>;
@@ -1581,6 +1642,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stopDoors?.();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('gamepaddisconnected', onPadGone);
+      dropStill();
       scene.destroy();
       painter.destroy();
       // The paint's four Containers are the app's: let go after the painter has taken them out of its picture.
