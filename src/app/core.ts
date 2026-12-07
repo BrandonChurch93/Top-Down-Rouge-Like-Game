@@ -261,11 +261,24 @@ export interface Core {
    */
   handRest(control: { id: string; name: string }): boolean;
   /**
+   * THE REST BY THE CLOCK OF THE PAGE (the lead's order of Dec 7, 2026, 3:22 AM MT, on floor reader 6's table
+   * 28: "the hold is counted by the clock of the page"; his YES of 3:33 AM: "counted in the seconds of the
+   * pictures"): the seconds the finger of `handRest` has rested, told by the page at each picture. From the
+   * telling at which they reach `level_up_long_press_s` the fact `RunFacts.handDetail` stands, however few
+   * steps the page took meanwhile (a picture longer than `sim_max_frame_dt_s` steps less than its own time).
+   * Nothing where no finger rests or the hand takes no press. A page that tells no clock (a test, the driven
+   * drive) is counted in steps, as before.
+   */
+  handRested(seconds: number): void;
+  /**
    * The finger of `handRest` lifted. `tap`: it lifted before the rest was whole, and the press is the caller's
    * to act now. `read`: the detail stood; nothing is chosen. `none`: no finger rested (the hand closed under it).
    * The detail is gone in every case.
+   * `seconds`: the time the finger rested by the page's clock, where the page knows it: a finger lifted at or
+   * after `level_up_long_press_s` says `read`, whether or not a picture came to show the sheet ("A long press
+   * never chooses").
    */
-  handLift(): 'tap' | 'read' | 'none';
+  handLift(seconds?: number): 'tap' | 'read' | 'none';
   /**
    * WHAT HAS THE FOCUS ON THE OPEN HAND (kit/addenda/037, rule 4: "the detail strip, wherever a card or a tool
    * has the focus of a mouse, keys or a controller, on every shape"): the page tells the control its mouse is
@@ -1805,6 +1818,8 @@ export function createCore(options: CoreOptions): Core {
     resting = { on, steps: 0 };
     return true;
   }
+  /** RED: the clock's telling is not heard yet. */
+  function handRested(): void { /* the cure counts here */ }
   function handLift(): 'tap' | 'read' | 'none' {
     if (resting === null) return 'none';
     const read = (ui.handDetail ?? null) !== null;
@@ -2127,6 +2142,7 @@ export function createCore(options: CoreOptions): Core {
     },
     setRideDevice(device) { deviceTold = device; },
     handRest,
+    handRested,
     handLift,
     handFocus,
     setControllerLost(lost) {
