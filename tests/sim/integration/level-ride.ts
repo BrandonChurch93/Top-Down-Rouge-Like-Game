@@ -2,8 +2,14 @@
 // tests/sim/integration/fight-rider.test.ts holds that he is what his name says) on one level, on the real
 // modules, under the bed's guards at every tick. Each level has a test file of its own, so that the rides
 // are ridden side by side and a red names its level.
-// WHY: the bed's whole rides stand on the first level alone; the four levels after it were ridden by no
-// test of the bed. A player who clears the first level meets them within his first sitting.
+// WHY: the bed's whole rides stand on the first level alone; the levels after it were ridden by no test
+// of the bed. A player who clears the first level meets the next within his first sitting.
+// THE LEVELS THAT HAVE A FILE: the second to the fifth, and the eighth to the tenth. LEFT OUT AND NAMED:
+// the sixth and the seventh. Each sends the Fox Plunder-Rider, a Runner's card whose fight may end by
+// his escape and no kill (game-plan/boss-cards/LA1-borderland-keep.md l.182): on the fighter's probe of
+// Dec 7, 2026 each of the two ended by a Clear with two of its three bosses killed and one escaped, so
+// the clause below "its boss was killed" does not stand there as it is written. They wait for the lead's
+// word on a clause that takes an escape of a Runner's card as a fight's end.
 // THE RIDE: the bed's first seed; the bed's start with the level's id in its place; no save's first run
 // (a level after the first is ridden by a save that cleared the first); kept alive, so that the ride is
 // the level's whole length and not the fighter's skill; at a view of 1 BY NAME (ZOOM_NONE; the lead's rule

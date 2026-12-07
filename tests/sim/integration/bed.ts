@@ -242,6 +242,60 @@ const FAR_MARGIN = data.number('despawn_far_margin_L');
  */
 const FAR_TICKS = 2 * ticksOf(data.number('despawn_far_delay_s'));
 
+/** The plan's word of the role that runs with its loot (game-plan/ENEMIES-behaviours.md l.486). */
+const PLUNDERER = 'Plunderer';
+/** "One live Plunderer in a level at a time" (game-plan/ENEMIES-behaviours.md l.488): the plan's own count. */
+const ONE_RUNNER = 1;
+
+/**
+ * WHY A BODY AT NO HEALTH MAY STAND IN THE LIST, by the plan; null where it may not, and the bed calls it.
+ * Found Dec 7, 2026 on the fighter's rides of the levels after the fifth: the guard was written on the first
+ * level, which sends neither thing, and called both.
+ * - A boss's part (src/sim/boss/role.ts, PART_FORM; CONTRACT 3, B15; the Warchief's planted standard,
+ *   game-plan/boss-cards/LA1-borderland-keep.md l.148, l.149): "its bar is its hp over its maxHp ... the
+ *   frame's boss.damage lowers its health by the hit and never removes it". Toppled, the standard lies at
+ *   no health until it is raised "with a full bar".
+ * - A lord whose victory is locked (game-plan/ENEMIES-lords.md l.43: "On reaching zero in the final phase,
+ *   lock victory immediately, ... stop damage globally and play its six death keys ... in lord_death_s"):
+ *   the fight's own body, in a fight that has phases (BossFight.phases: "Absent ... a boss or a giant"),
+ *   and no target any more. A lord at no health who is still a target is called as before.
+ * Everything else at no health and not gone is called as before: a body of the waves, a helper, a boss or
+ * a giant. It reads the fight and the body alone, so that a test hands it both.
+ */
+export function zeroHealthLeave(
+  fight: Pick<NonNullable<State['boss']>, 'enemyId' | 'phases'> | null,
+  enemy: Pick<State['enemies'][number], 'id' | 'owner' | 'form' | 'targetable'>,
+): string | null {
+  if (enemy.owner !== 'boss') return null;
+  if (enemy.form === 'part') return 'a part of a boss: its bar is its health, and it is never removed for it';
+  if (fight !== null && fight.enemyId === enemy.id && fight.phases !== undefined && !enemy.targetable) return 'a lord whose victory is locked';
+  return null;
+}
+
+/**
+ * WHY A BODY OF THE WAVES MAY STAND FAR PAST THE SCREEN'S EDGE, by the plan; null where the far removal is
+ * its rule, and the bed calls a body left out longer than twice its delay. A Plunderer
+ * (game-plan/ENEMIES-behaviours.md l.488: "Do not escape before that clock expires ... When eligible, only
+ * crossing an authored gate on a walled field or reaching off-camera in Open Field finishes the escape ...
+ * no disappearance short of it"; game-plan/BALANCE.md l.197): on a walled field he runs from the rider past
+ * the screen's edge and stands off until his clock lets him go out by a gate, longer than the far
+ * removal's delay. Found Dec 7, 2026 on the fighter's rides of the levels after the fifth. NOT HELD by the
+ * bed in its place: that he goes at all; "One live Plunderer in a level at a time" is.
+ */
+export function farLeave(enemy: Pick<State['enemies'][number], 'role'>): string | null {
+  return enemy.role === PLUNDERER ? 'a Plunderer: he leaves by his own escape, never by the far removal' : null;
+}
+
+/**
+ * "One live Plunderer in a level at a time" (game-plan/ENEMIES-behaviours.md l.488): the fault where more
+ * than one body of the waves of that role stands not gone, else null. The guard the bed holds of a
+ * Plunderer in the place of the far removal's.
+ */
+export function runnersFault(enemies: readonly Pick<State['enemies'][number], 'id' | 'body' | 'owner' | 'role' | 'gone'>[]): string | null {
+  const runners = enemies.filter((e) => e.owner === 'enemies' && e.role === PLUNDERER && !e.gone);
+  return runners.length > ONE_RUNNER ? `${runners.length} Plunderers live at once: ${runners.map((e) => `enemy ${e.id} (${e.body})`).join(', ')}` : null;
+}
+
 /** The watch of one run: what it remembers from tick to tick. */
 interface Watch {
   far: Map<number, number>;
@@ -306,7 +360,7 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const enemy of state.enemies) {
     if (!(enemy.maxHp > 0) || enemy.hp > enemy.maxHp) faults.push(`enemy ${enemy.id} (${enemy.body}) has ${enemy.hp} health of ${enemy.maxHp}`);
     if (live && worldTick && enemy.gone) faults.push(`enemy ${enemy.id} (${enemy.body}) is gone and still in the list after the clean-up`);
-    else if (live && worldTick && enemy.hp <= 0) faults.push(`enemy ${enemy.id} (${enemy.body}) is at ${enemy.hp} health, not gone, after the tick`);
+    else if (live && worldTick && enemy.hp <= 0 && zeroHealthLeave(state.boss, enemy) === null) faults.push(`enemy ${enemy.id} (${enemy.body}) is at ${enemy.hp} health, not gone, after the tick`);
     if (!(enemy.radius > 0) || !(enemy.hurtRadius > 0)) faults.push(`enemy ${enemy.id} (${enemy.body}) has the radius ${enemy.radius} and the hurt radius ${enemy.hurtRadius}`);
   }
   if (live && worldTick) for (const hazard of state.hazards) if (hazard.phase === 'spent') faults.push(`hazard ${hazard.id} (${hazard.attack}) is spent and still in the list after the clean-up`);
@@ -387,7 +441,7 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
     const halfH = state.view.h / 2 + FAR_MARGIN;
     const seen = new Set<number>();
     for (const enemy of state.enemies) {
-      if (enemy.owner !== 'enemies' || enemy.form !== 'regular') continue;
+      if (enemy.owner !== 'enemies' || enemy.form !== 'regular' || farLeave(enemy) !== null) continue;
       const out = Math.abs(enemy.pos.x - state.view.x) > halfW + enemy.radius || Math.abs(enemy.pos.y - state.view.y) > halfH + enemy.radius;
       if (!out) continue;
       seen.add(enemy.id);
@@ -398,6 +452,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
       }
     }
     for (const id of watch.far.keys()) if (!seen.has(id)) watch.far.delete(id);
+    const runners = runnersFault(state.enemies);
+    if (runners !== null) faults.push(runners);
   }
   return faults;
 }
