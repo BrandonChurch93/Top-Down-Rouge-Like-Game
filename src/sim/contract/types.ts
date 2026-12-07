@@ -1890,6 +1890,46 @@ export interface EntryMarks {
   endAt: Tick;
 }
 
+/**
+ * R26 (kit/REQUESTS.md; the lead's yes of Dec 3, 2026, 4:12 AM MT; the mapper's row O275; built Dec 6, 2026,
+ * 5:02 PM MT): a NEUTRAL GROUND of a fight's signature: ground that is shown and is no hazard. It hurts
+ * nobody, stops nobody and slows nobody, and no rule of another module reads it: the signature's own rule
+ * stays in its own bag (BossFight.own), and a ground is what the picture may read of it. The first: the seam
+ * of Crossed Graft, the Hollow Sentinel's (game-plan/boss-cards/LA2-blackwood-weald.md l.32, "A dashed seam
+ * `sentinel.graft.seam_L` = 1.6 L long has hoof ticks on both sides"; l.33, "No damage, solid wall or slow";
+ * l.34, "Ride across the marked seam"), which stood in fight.own['breaker.la2'] and was drawn by nobody.
+ *  - `id`: which ground of the fight, a whole number its owner gives, nought or more; no two grounds of one
+ *    list say the same, and a ground keeps its number while it stands, so that a picture follows it.
+ *  - `kind`: the ground's word, one a look, an open word its owner gives and lists ('seam' the first).
+ *  - `shape`: where it lies, in L on the state's ground; a capsule of the radius nought is a line.
+ *  - `since`, `until`: the tick it is shown from and the tick it is over. A ground stands in the list from
+ *    its `since` and only while `until` is ahead of the world's tick: its owner takes it out in its own step
+ *    of the tick `until`, as BossFight.entryMarks goes on its `endAt`, and at once where the fight gives it
+ *    up (a Rise again, the death, the fight's end).
+ *  - `state`: the word of its state, by which the picture changes, an open word its owner gives and lists;
+ *    absent: its first state. The seam's: l.33, "At the first crossing through the seam, thin pale roots
+ *    follow under the horse and the far ticks turn into return arrows".
+ *  - `stateSince`: the tick `state` was written; absent where `state` is.
+ *  - `side`: on a ground that is a line, the side its owner speaks of: 1 or -1, the sign of
+ *    (x1 - x0) * (py - y0) - (y1 - y0) * (px - x0) for a place (px, py) on that side of the capsule's spine
+ *    from (x0, y0) to (x1, y1). The seam's: l.32, "light the nearer side's ticks first". Absent: no side is
+ *    told. Never on a shape that is no capsule.
+ * PICK (LA2-blackwood-weald.md l.32, l.33: the plan names the seam, its ticks and its arrows, and no list of
+ * such grounds, of their words or of their states): `kind` and `state` are open words their owner gives, as
+ * BossFight.role and BossFight.pose are, and `side` is the one fact of a line the plan asks beside them. To
+ * undo: a closed list here and one clause of groundStrays.
+ */
+export interface FightGround {
+  id: number;
+  kind: string;
+  shape: Shape;
+  since: Tick;
+  until: Tick;
+  state?: string;
+  stateSince?: Tick;
+  side?: 1 | -1;
+}
+
 export interface BossFight {
   /** The index of the fight in the level's list, and whether it is the level's last. */
   fight: number;
@@ -1945,6 +1985,19 @@ export interface BossFight {
    * not spent, a role's through the call's tell). To undo: one tick later, here and in entryMarksStray.
    */
   entryMarks?: EntryMarks;
+  /**
+   * R26 (kit/REQUESTS.md; the mapper's row O275): the neutral grounds of the fight's signature that are
+   * shown on this tick (FightGround). A ground is known by its id, not by its turn in the list. Written by
+   * the boss module alone, in its own step: a ground is laid on the tick it is first shown, its `state` is
+   * rewritten as its signature turns, and it is taken out on the tick `until`; the key is deleted with the
+   * last ground. It is read by the scene, with groundsOf(fight) of grounds.ts, for a mark that warns of
+   * nothing. No rule reads it: what a ground does (an opening earned, a crossing counted) stays the
+   * signature's own, in BossFight.own.
+   * Absent: none is shown; never empty, never null. Hashed where given, in id order (rules 3 and 5 of
+   * hash.ts), so a ride moves from the commit of the first signature that writes it, not from this one. The
+   * guard is groundStrays of grounds.ts; the bed asks it of every ride with the world's tick.
+   */
+  grounds?: FightGround[];
   /**
    * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the
    * enemies' ask; game-plan/ENEMIES-bosses.md l.67, "At 1.0 s into the warning every ordinary enemy on the
