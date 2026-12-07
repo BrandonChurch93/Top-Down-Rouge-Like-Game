@@ -2,6 +2,77 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE SHEET FOR BRANDON: ONE GREATSWORD CUT THROUGH A HALF TURN, BEFORE AND AFTER (Dec 7, 2026, 2:15 AM MT)
+
+The lead's order of Dec 7, 1:48 AM and 2:10 AM MT. A sheet and this report alone; no code, no test, no stored
+ride. The sheet rides in no round and is in no commit (4,801,800 B); it went to the lead as the mail's
+attachment: greatsword-one-cut-through-a-half-turn-before-and-after.png, 2958 x 1667 px, sha256
+d40dbd4600ccd71f8baec42b5aa1a1309972ff104e98d75f21c9dc72698a6b4f.
+
+### WHAT IT SHOWS
+
+Two rows of six pictures, the game's own stills, no picture generated, nothing scaled: each cell is a 480 px
+square cut out of the computer window (1920 x 1080, one screen pixel a picture pixel, the field's start view
+as the data has it) about the knight. Above: the game on main 82bb60995024b81c7349015be89c2c66b506280a. Below:
+the game on the joined head of the movers round f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8 (trial/t56-join; it
+holds my 5bfa5b72 after the weapons builder's efa23834; its src/sim/weapons/greatsword.ts is byte for byte my
+handed-in one, MEASURED: `git diff --quiet 5bfa5b72 f53f743e -- src/sim/weapons/greatsword.ts`, exit 0).
+
+THE RIDE, the same on both heads: level LA1.1 (Land 1, the painted floor, the level's own foes), seed
+20261202, the computer row, the first Greatsword alone; the knight stands and the foes come to him; on the
+fifth step of the left cut of his sixth attack he is steered round to the left. The six pictures are that cut's
+first step, the step before the turn, the turn, the two steps after it, and the cut's last step.
+
+### FIGURES (MEASURED; the runs' own facts, /tmp/gs/before and /tmp/gs/after on my machine)
+
+Command, on each head in turn (detached, the scratch dev functions applied, undone after):
+`node out/work/scene/gs/gs-sheet.mjs --level LA1.1 --stand --tick 339 --tag <before-339|after-339>`, exit 0
+both, no page error, the world's faults list empty on both.
+
+| | before (main 82bb6099) | after (join f53f743e) |
+|---|---|---|
+| the cut's hit span | steps 339 to 347 (9 steps) | the same |
+| the cut's middle line before the turn | -45.0 degrees | -45.0 degrees |
+| the cut's middle line from the turn's step (343) on | 135.0 degrees (it swung round) | -45.0 degrees (held) |
+| foes hit by this cut before the turn | 3 | 3 |
+| foes hit by this cut from the turn on | 2 (those behind him) | 0 |
+| foes hit by the next cut of the attack (355 to 363) | 1 | 3 |
+| foes hit over both cuts | 6 | 6 |
+
+With no turn the ride is the same on both heads in what the scout reads, to the first Level Up (each cut's
+first step, the foes alive and near, the hits: 15 rows, MEASURED by a diff of the two logs, the shapes' ids aside).
+STATED, not measured by a test: every count above is of this one probe; the rule itself is held by
+tests/sim/weapons/facing_step.test.ts (88 tests, in the hand-in below). The "sixty steps are one second" of
+the sheet is STATED from the cut's own times in the data (0.12 s to 0.27 s) and its 9 measured steps.
+
+### MY OWN LIST OF FAULTS (the same five are written on the sheet, in a player's words)
+
+1. After the turn the cut's white light stays behind his back to the cut's end (lower row, pictures 3 to 6).
+   The effects painter's to judge on a film (named to him 12:35 AM).
+2. In the same pictures the drawn knight and blade point left across the foes there, and this cut does not
+   touch them; they take the next cut (3 hits). The drawn blade and the hit disagree for those steps. The
+   total of the attack is the same here (6 and 6).
+3. NOT DRAWN: a turn inside the wind-up also leaves the cut where he faced on the wind-up's first step. That
+   is the part of the rule a player could feel as the sword not going where he pointed. Brandon's to refuse.
+4. Stills only: the cut is 9 steps. What a player sees at speed is not shown; it wants a film.
+5. One case: base Greatsword, left cut, one level, one seed, a stand and then a turn. The right cut, the
+   evolved circle (untouched) and the tell before the cut (it ends before picture 1) are not on the sheet.
+
+ALSO SEEN, not on the sheet: the two rows differ a little inside the cut's light even in pictures 1 and 2
+(the first differing pixels lie in a box about the knight and the cut; MEASURED by a pixel compare). CAUSE
+UNKNOWN to me: another piece of the round's paint, not read.
+
+### HOW IT WAS MADE (nothing of it committed)
+
+- Scratch dev functions (gsStart, gsStep, gsGround) laid into src/scenes/level/dev/dev.ts by a patch on each
+  head and taken out again (`git checkout -- src/scenes/level/dev/dev.ts`; tree clean after, MEASURED).
+- The joined head fetched by its full sha (free space read first: 4,209 MB; after its checkout 3,629 MB) and
+  checked out detached; my branch checked out again after. No trial branch merged into mine.
+- The sheet composed by a scratch script; every count written in the picture is computed from the two runs'
+  facts, none typed.
+
+NOT RUN: any test, tsc, the build (no code moved).
+
 ## THE GREATSWORD'S HELD FACING: A MOVER, ONE SHA OVER MAIN 82bb6099, FOR THE MOVERS ROUND (Dec 7, 2026, 1:46 AM MT)
 
 The lead's ruling of Dec 7, 12:28 AM MT and order of 12:53 AM and 1:23 AM MT (OWED O1901). **IT IS A MOVER:
