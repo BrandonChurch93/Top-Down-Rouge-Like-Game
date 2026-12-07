@@ -2,6 +2,119 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 8:34 PM MT: THE PEAK OF THE MUTATION PICTURES AND THE CLOSER PROPS TOGETHER (the lead's order of 8:33 PM): 285.3 MB of 300, PASS
+
+A trial line of my own, not committed and not pushed: be019363 (this branch's head, the mutation pictures over main 6315bbcc) merged with the sheets builder's 4d93822a8b3c8896ceac3b980549c462d1301b43 (fetched by its full sha; 4,177 MB free before, 4,165 MB after). One conflict, pipeline/PICTURE-MEMORY.tsv, written anew by `node src/app/doorways/picture-memory.mjs`. The merge was then given up (`git merge --abort`); this branch is as it was.
+
+MEASURED on that tree at 8:33:47 PM, `node src/app/doorways/picture-memory.mjs` and `--check`: PASS.
+
+- Peak 285.3 MB of 300 MB = the base 71.2 + the kept bytes of the let-go files 21.4 + the pictures marked over 22.2 + the pictures marked asked 37.4 + the page's own textures 2.2 + land 1 by its heaviest level LA1.10 130.8 (whole 194.8). 363 pictures under public/.
+- The played row: 243.0 MB of the tripwire of 290 MB = the ipad 112.3 MB at chest/chest_open beside LA1.10's 130.8 MB. The 112.3 is the played check's own file (pipeline/PICTURE-MEMORY.page.json), NOT measured again with the mutation pictures in the page.
+- `node pipeline/mutation-pictures.mjs --check`: PASS on that tree.
+- Alone each: the mutation pictures over main 284.0 MB; the closer props over main 282.4 MB (STATED by the lead from the sheets builder); main 281.1 MB.
+
+## Dec 6, 2026, 8:30 PM MT: MAIN 6315bbcc (T54 LANDED) MERGED, the lead's order of 8:19 PM: DV-T55c f1228401 for T55; the mutation pictures over it at 5d756213, waiting for the lead's rows
+
+Free disk read before the fetch: 4,334 MB (over 4 GB); main fetched by its full sha; 4,229 MB after the merge. kit/addenda: no file new to this branch (045 was already here; `git diff --name-only a0937d2d 6315bbcc -- kit/addenda` gives none).
+
+**DV-T55c = f1228401d2192b932e55fc62b4397816c5e020aa** = a0937d2d (DV-T55b 4f9d9b51 and two report commits) merged with main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8, no conflict, no mutation picture in it. Against main it differs in tests/data/blank-fills.test.ts, tests/data/sound-ends.test.ts and this report alone. It is a parent of this branch's head, so it is fetched by its sha. MEASURED on its own tree, alone, 8:20:36 to 8:23:14 PM:
+
+- `npm run data:check` exit 0: 99 files, data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0 (not moved).
+- `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 84 files, 391 passed, 0 failed, 0 skipped.
+- `node --test pipeline/tests/`: 271 tests, 271 pass, 0 fail, 0 skipped. `node src/app/doorways/touch-wordings.mjs --check`: current. The picture ledger `--check`: PASS, peak 281.1 MB of 300 MB.
+- The whole `npm test`: NOT RUN.
+
+**The mutation pictures over this main: 5d756213b4e428e27fbaf8998a8acb16931bc1e9** = e4bfeb86 (MU rev 1) merged with f1228401. One conflict, pipeline/PICTURE-MEMORY.tsv (the sheets builder's, changed on both sides): closed by writing it anew with `node src/app/doorways/picture-memory.mjs`, by no hand. NOT a hand-in yet: the lead lays the 18 rows of ASSETS.md and names a sha; that is merged next and the one sha comes then. MEASURED on its tree, alone, 8:24:19 to 8:28:25 PM:
+
+- `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files. The picture ledger `--check`: PASS, peak 284.0 MB of 300 MB (main alone 281.1), the played row 241.7 MB of 290.
+- data:check 0, plan-values 0, tsc 0, build 0; tests/data + engine-math + no-clock: 85 files, 405 passed, 0 failed, 0 skipped.
+- `npx vitest run tests/doorways tests/world/sheets tests/tools/marks.test.ts tests/tools/parts-rule.test.ts`: 41 files, 40 passed, 1 FAILED (tests/doorways/rights.test.ts M12.13: the 18 originals have no row in ASSETS.md). `npm run marks`: FAIL, 18 faults, the same 18. Both wait for the lead's rows.
+- NOT MEASURED: the peak with the sheets builder's closer props of land 1 (4d93822a, STATED by the lead: 282.4 MB alone, about 285.3 MB with these by a dry sum). That head is not in main 6315bbcc (the ledger of main reads 281.1 MB) and is not mine to merge unless the lead names it.
+
+## Dec 6, 2026, 7:50 PM MT: THE MUTATION PICTURES (the lead's row of 7:19 PM and yes of 7:27 PM): 36 files, zero takes; the data set NOT moved
+
+What it is: the 18 mutation stages each get two pictures, cut by a script from 18 pictures of the planning's reference round 4 that the planning's index names as passed. Nothing was generated; no model was called.
+
+Red first: `tests/data/mutation-pictures.test.ts` ran RED at 7:33:21 PM MT (1 failed suite: "Cannot find module '../../pipeline/mutation-pictures.mjs'"), before the script was written.
+
+New, all in the four paths of the lead's yes:
+
+- `assets-src/mutations/original/`: 18 PNG, byte copies of `references/drafts/round-4/clean/` (MEASURED: each equals git's own sum of the planning record's file on main d76bc4f5; 16,192,556 B; largest 1,180,761 B).
+- `assets-src/mutations/recipe.json`, `RECIPE.md`, `ASSETS-ROWS.md` (the 18 lines for the lead), `proof/Dusk Knight - Mutation pictures 18 not approved yet - 2086x2274.png` (1,874,707 B).
+- `public/assets/mutations/`: 36 WebP and pack.json. `<id>.webp` (the stall's: the whole tile, long side 822 px, hold "menus") and `<id>_cue.webp` (the cue's: the content box fitted into 144 by 113 px, hold "asked").
+- `pipeline/mutation-pictures.mjs` (writes; `--check`, `--recipe`, `--rows`, `--report`) and `tests/data/mutation-pictures.test.ts` (14 tests).
+
+Also committed: `pipeline/PICTURE-MEMORY.tsv`, the sheets builder's, lent by his mail of 7:28 PM ("lent to me by name; say it to the lead if you commit it"): written anew by `node src/app/doorways/picture-memory.mjs`, by no hand.
+
+MEASURED, alone on this machine (nothing beside any run):
+
+- `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files; 37,557,308 B loaded (stall 36,450,768; cue 1,106,540), 1,799,554 B as files.
+- The picture ledger, `node src/app/doorways/picture-memory.mjs --check`: PASS; peak 284.0 MB of 300 MB (281.0 MB before); 363 pictures under public/; the menus 89 pictures, 94.6 MB; the played row 245.7 MB of the tripwire of 290 MB. The played figures are the played check's own file, not measured again by me with these pictures.
+- Own list, 7:45:14 to 7:47:39 PM: `npm run data:check` exit 0 (99 files, data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0, unchanged); `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 85 files, 405 passed, 0 failed, 0 skipped; `npm run build` exit 0. (A first run at 7:42 PM was red at tsc on my new test's types alone; fixed by types in the script's comments; the run above is the whole list again.)
+- `npx vitest run tests/world/sheets tests/tools/marks.test.ts tests/tools/parts-rule.test.ts`, 7:48:47 to 7:49:45 PM: 21 files, 275 passed, 0 failed.
+- `npx vitest run tests/doorways`, 7:47:50 to 7:48:29 PM: 20 files, 19 passed, 1 FAILED: `tests/doorways/rights.test.ts` M12.13, each of the 36 files "its original ... has no row in ASSETS.md". `npm run marks`: FAIL, 18 faults, the same. EXPECTED and not mine to mend: ASSETS.md is the lead's.
+- TRIAL of the 18 lines (ASSETS.md changed in my tree only, restored after, never committed): with the 18 lines of `assets-src/mutations/ASSETS-ROWS.md` placed at the end of the table Pictures (after l.998), `tests/doorways/rights.test.ts` 5 passed of 5 and `npm run marks` PASS, 0 faults (1,025 pictures named by a row).
+
+The numbers of a cut, each read and none typed (the script stops by name when a line no longer reads so): 822 px = the longest side a whole tile is drawn at in the 36 stall places of src/ui/layouts times px_per_pt; 144 by 113 px = the widest and the highest of the 98 cue places times px_per_pt; 640 px = research/round7/compose/dk/art.py l.39; quality 90, method 4 = research/round7/compose/art/artlib.py l.68. Mailed to G3 at 7:30 PM as 144 by 111 (the largest single box); the script's rule gives 113 high because one place is 142 by 113. No file is scaled up either way.
+
+PICKS (3, all in assets-src/mutations/RECIPE.md): one file a stage for each use instead of the planning's 640 and 1280 cuts (those were 110,438,400 B loaded and broke the ledger); the holds (stall "menus", cue "asked"); the cue is the content box alone, drawn whole.
+
+THE PLAN'S WORD ON OTHER MOUNTS (asked by the lead): the plan wants the stage shown on the mount that is picked. game-plan/GAME-PLAN-systems.md l.399 "Pick the mount for the next run. Preview any mutation line and stage on it."; game-plan/LEAD-RULINGS.md l.404 "tapping a row previews that line and its stage on the stalled mount"; l.563 "Owed as parts of the library: ... flame and lightning laid on the mount's art"; systems l.368 "Use the six reserved places above for every mount". All 18 pictures are the knight on the Destrier (the index's note of each, MEASURED 18 of 18). So they are right for the Destrier and a stand-in for the eight other mounts (nine in tables.mounts). The planning record's MU9 (STATED by references/drafts/round-4/README.md l.413) is all six lines together at step 3 on four other mounts, not one line at one stage; the index names no MU8 or MU9 piece (MEASURED).
+
+NOT DONE: the 18 rows in ASSETS.md (the lead's); a stage on another mount's art; the binders (G3's and the Stable's, after this is on a main); the whole `npm test` NOT RUN. NOT RULED: the cue at 67 by 52 px on the computer, where the stages of a line are hard to tell apart (steel most; the proof sheet's right column).
+
+## Dec 6, 2026, 5:54 PM MT: THE JOINED HEAD OF T54 (trial/t54 e962ba75c77e4f9792a787d091bdc48c9725fc5b, the lead's order of 5:49 PM): the data stands
+
+MEASURED on a checkout of the head, alone, 5:53:14 to 5:54:01 PM, the tree clean after:
+
+- `npm run data:check`: exit 0; src/data/ equals a fresh build, 99 files; data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0.
+- `node tools/plan-values.mjs --check`: exit 0.
+- `node --test pipeline/tests/`: exit 0; 271 tests, 271 pass, 0 fail, 0 skipped.
+- `npx vitest run tests/data`: exit 0; 82 files, 373 passed, 0 failed, 0 skipped.
+- 0a0c299f is an ancestor of the head; src/data and tests/data of the head are byte for byte those of 0a0c299f. Under pipeline/ the head differs only in files that are not mine (PICTURE-MEMORY.tsv, PICTURE-MEMORY.page.json, art/LEVELS.tsv, art/ui_kit.mjs).
+- cues.B137 holds the three lines; src/sound/pairing-ahead.json is {} (the sound builder's 3a6be6cd rides over mine, STATED by the lead).
+- NOT RUN on this head: tsc, the build, tests/sound, the whole npm test, the page check. DV-T55b 4f9d9b51 is not in it (the round after).
+
+## Dec 6, 2026, 5:13 PM MT: THE EARLY VIEWS READ FOR A NAME THAT POINTS AT NOTHING (my pick of 5:12 PM): none found, no clause written
+
+A read by a probe of mine at data set 0d23a57c (STATED until a test holds it; the figures are the probe's):
+
+- src/data/first-run.json: every name in a `settings` list of its 13 parts is an entry of src/data/settings.json (0 missing of 1,356 entries read against).
+- src/data/levels.json: 224 fights in the 8 lands; each fight that is not the lord's names a card (`cardName`), and each of the 72 card names is the shown name of a body of the Bestiary in src/data/catalogue.json; src/data/boss-cards.json holds 72 cards (9 a land).
+- No clause written: the levels' reader already names a fight that finds no one card of its land as not parsed (pipeline/lib/levels.mjs l.55, "no one card of the land for this fight"), and pipeline/tests/firstrun.test.mjs l.138 holds a first-run fight's card name equal to its card's (both read, MEASURED); a second clause of the same would hold nothing new. No commit of code.
+
+## Dec 6, 2026, 5:11 PM MT: THE LOOPS READ FOR A START THAT ENDS THEM (my pick of 5:10 PM): none found; one clause holds it
+
+The code commit is b492f43523bb0928b9f9b47ee0a1a963914f9f1b, on DV-T55a 78ba220f. No data moves.
+
+- MEASURED by a read of src/data/sound-ends.json against src/data/sound-triggers.json at data set 0d23a57c: 83 loops; 0 loops with no end; 0 lines that both start a loop and end it. The one loop whose end of an attack is an earlier beat than its start of the same attack is B137 (starts at the strike, cut at the lock), which is the sound builder's row as ruled. 9 loops end at the run's end alone: A001 to A008 (a land's air, "From level start to level end") and M010 (the ground under the feet, by land): as the plan's words say.
+- `tests/data/sound-ends.test.ts`, one clause (60,000 ms by the file's own constant): every loop has a start and no line of its ends is a line of its starts. Not seen red: no fault was found.
+- MEASURED: the file alone, 1 file, 5 passed, 0 failed; tsc 0. Then the own list on cc9a5628 (this commit plus its report), alone, 5:11:34 to 5:12:38 PM: data:check 0, plan-values 0, tsc 0, vitest tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts = 84 files, 391 passed, 0 failed, 0 skipped; build 0. Handed in as DV-T55b by the lead's yes of 5:11 PM.
+- NOT RUN: the whole npm test, the page check.
+
+## Dec 6, 2026, 5:09 PM MT: DV-T55a, {boss} IS FILLED WITH THE DREAD NAMES THE LEVELS HOLD (my older NOT DONE; the lead's yes of 5:06 PM), for the round after T54
+
+The code commit is e86d11fe924db05ef56fb248229d763d82b35632, on a7305005 (DV-T54l 0a0c299f plus the report of the fallback). No data moves: the data set stays 0d23a57c, src/data untouched.
+
+- `tests/data/blank-fills.test.ts`, FAMILY.boss: the bare name of every body the row of {base_boss} names (80, MEASURED), and the Dread name of each card a level of the plan fights in its stronger form (48 cards, MEASURED from src/data/levels.json, a fight with `strongerForm`). Before, the family held a Dread name for each of the 80, giants and lords too: names the game never shows (src/ui/binders/boss_warning.ts l.61 shows the Dread name where the fight's row is of a stronger form, and nowhere else).
+- The older line of this report that said "the levels hold 42 Dread names" is mended by this count: 48 today, MEASURED. Where the 42 came from I cannot say: UNKNOWN.
+- One clause more, red first at 5:07:53 PM ("expected [ 'Dread Arbiter of Rays', ...(79) ] to deeply equal [ 'Dread Arbiter of Rays', ...(47) ]"): the bare names are all there; every card fought in its stronger form is a body the row names; the Dread names of the family are those cards' and no other; a fight of a stronger form that names no card stops by name. The plan's longest {boss}, "Dread Gold-Thief on a Sand Strider", is one of the 48, so the first clause holds as before.
+- MEASURED, alone, 5:08:30 to 5:09:34 PM: data:check 0, plan-values 0, tsc 0, vitest tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts = 84 files, 390 passed, 0 failed, 0 skipped; build 0. `npm run data` not run again (no file of pipeline/ or src/data changed since the run of 4:51:57 PM).
+- NOT RUN: the whole npm test, the page check.
+
+## Dec 6, 2026, 5:05 PM MT: THE FALLBACK OF T54 (the lead's mail of 5:03 PM): 615f86da merged with main, measured
+
+The fallback is 12d661c898684dadf669f4973b0fd0d119dadaf6: the merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1 into DV-T54k 615f86da5be76e2cf76dbdf4f6f6c3dcef32fb7f, and nothing else (it is the first parent of DV-T54l's code commit 96e7ca8f; no B137 row, no change of the hand lists). It stands on origin under agent/data-views (as an ancestor of 0a0c299f) and by its own name agent/data-views-t54-fallback.
+
+MEASURED on a checkout of 12d661c8, each run alone:
+
+- `npm run data` 5:03:30 to 5:04:08 PM, exit 0: 270 node tests pass, 0 fail; 0 settings differ; data set a5efab5418701455f2322947268de2386aa3900bf86a05678d74d0ad67c8c3c2 (unmoved from 615f86da); the tree clean after.
+- Own list 5:04:09 to 5:05:16 PM: data:check 0, plan-values 0, tsc 0, vitest tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts = 84 files, 388 passed, 0 failed, 0 skipped; build 0.
+- `npx vitest run tests/sound/pairing.test.ts` 5:05:23 to 5:05:29 PM: 1 file, 9 passed, 0 failed (the two clauses that are red over DV-T54l are green here).
+- NOT RUN: the whole npm test, the page check, the rest of tests/sound on this sha.
+- Known of it: the two hand lists are the ones of 615f86da, so the settings tool names 6 readings that no longer stand and 29 of names the list now places on this tree (no gate holds either list; DV-T54l cures both).
+
 ## Dec 6, 2026, 5:01 PM MT: DV-T54l, B137 FROM THE ENTRY ON (the sound builder's row of 4:36 PM by the lead's word of 1:04 PM), THE MERGE OF MAIN d76bc4f5, THE TWO HAND LISTS READ AGAIN
 
 The code commit is 96e7ca8f8da94aa11fe80075cdcba9cb0791928b, on 12d661c8 (the merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1 into 615f86da, DV-T54k). The data set moved: a5efab54 to 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0. src/data/MANIFEST.json moved.

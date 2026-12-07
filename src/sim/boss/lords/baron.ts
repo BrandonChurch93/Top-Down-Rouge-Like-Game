@@ -7,6 +7,7 @@
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection). At a gate he stands
 // where it caught him ("sinks him to his hips; he rises dragging it", l.211).
 import { atan2, cos, hypot, sin } from '../../../core/math';
+import { wholeOf } from '../../contract/index';
 import type { BoxShape, Ctx, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, stampCard, timesOf } from './cards';
 import { answerable, endHazards, frontFoot, laid, lay, layLane, moment, printLane, spend } from './frame';
@@ -76,7 +77,7 @@ function bogGates(code: string, heading: string): LordCard {
       // the travelling wall, and a hazard with no printed footprint is drawn from the shape that hurts, so the
       // told path left the ground the tick the wall rose (LORD 59, MEASURED). The word is the contract's of a
       // fan whose front travels inside it (T53, DANGER_MARK_KINDS): the path is a sector, the wedge left out.
-      h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
+      h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
@@ -338,7 +339,7 @@ function tollReturns(code: string, heading: string): LordCard {
         // l.31; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the wake out and the crest back are the front
         // that hurts inside it, the drop between them a warning again (the strike below).
         const h = lay(c, this, whole(c, dir), strikeAt, of);
-        h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
+        h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
         if (answerable(c, this)) break;
       }
       return of;

@@ -1,7 +1,7 @@
 // The parts of tools/views.mjs with no browser in them: a unit's views read by name from the config, what a
 // view lacks, the replay it comes from, its second as a step, the pictures of a clip. The files themselves
 // are written in the machine's Chromium (`node tools/views.mjs <unit>`), not here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   CLIP, SCROLLS, SHAPE_NEAR, clipPictures, configWindows, kindOf, replayFitsWindow, replayMoments, replayOfView, secondOfStep, stepOfSecond,
   unitViews, viewFile, viewLacks, viewsOf,
@@ -9,6 +9,14 @@ import {
 import { pictureRates } from '../../tools/lib/replay-run.mjs';
 import { buildData, firstRideStart } from '../../src/sim/index';
 import showcase from '../../config/showcase.json';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: none of this folder's files stands on the runner's own limit, which a loaded machine has run a test
+ * of seven times over (the lead's rule of Dec 4, 2026, 1:22 AM MT; tests/capture/time-limits.test.ts).
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 const data = buildData();
 const hz = data.stepHz;

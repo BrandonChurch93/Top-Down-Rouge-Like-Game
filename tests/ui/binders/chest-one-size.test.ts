@@ -315,11 +315,11 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
 
   // The lead's row (3) of Dec 6, 2026, 8:38 and 8:45 AM MT: "the peak's cards lifted together clear of the chest,
   // no card out of its window, no word smaller, red first (0 of 120 showings over half)".
-  it('CLEAR OF THE CHEST: in no showing do the cards cover more than the half of the chest; no card leaves its window, lies over another thing or writes a word smaller to get there', () => {
+  it('CLEAR OF THE CHEST: in no showing do the cards cover more than the half of a chest that is drawn; no card leaves its window, lies over another thing or writes a word smaller to get there', () => {
     const sim = opened();
     const all = carried(SCREEN);
     const most = Math.max(...counts());
-    const [covered, faults, lifted, rides] = [[] as string[], [] as string[], [] as string[], [] as string[]];
+    const [covered, faults, lifted, rides, left] = [[] as string[], [] as string[], [] as string[], [] as string[], [] as string[]];
     let [showings, peaks] = [0, 0];
     const rect = (el: LayoutElement) => ({ x0: box(el)[X]!, y0: box(el)[Y]!, x1: right(el), y1: bottom(el) });
     const meet = (a: LayoutElement, b: LayoutElement): boolean => across(a, b) && box(a)[Y]! < bottom(b) - NEAR && box(b)[Y]! < bottom(a) - NEAR;
@@ -341,8 +341,11 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
           const rows = rewardRows(elements);
           bind(elements, { screen: SCREEN, state: structuredClone(state), ui: freshRunUi(), file: c.file, sibling: fileOf });
           const chest = chestsOf(elements)[0]?.el ?? null;
-          const share = chest === null ? 0 : hiddenShare(elements, chest);
+          // A chest that has left is under nothing (IT LEAVES ONCE holds when it may leave): the gap of air the seals
+          // keep under the banner (chest-seal-gap.test.ts) stops the lift on some files, and there the chest leaves.
+          const share = chest === null || chest.hidden === true ? 0 : hiddenShare(elements, chest);
           if (share > worst.share) worst = { share, moment: c.moment };
+          if (c.moment === peak && chest !== null && chest.hidden === true) left.push(`${family}${size || ' at Text 100'} ${c.moment}`);
           if (c.moment !== peak) continue;
           // The peak's cards: in the window, over nothing but the chest, their words as large as the file writes them.
           peaks++;
@@ -390,6 +393,7 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     }
     const once = (list: string[]): string[] => [...new Set(list)];
     console.log(`clear of the chest: ${showings} showings, ${peaks} peaks bound; more than the half of the chest under the cards in ${covered.length} showings\n  ${covered.join('\n  ')}`);
+    console.log(`clear of the chest: peaks whose file holds a chest that is not drawn (${once(left).length}):\n  ${once(left).join('\n  ')}`);
     console.log(`clear of the chest: cards that stand higher or lower than their file has them (${once(lifted).length}):\n  ${once(lifted).join('\n  ')}`);
     console.log(`clear of the chest: what stands out of a card and rides over the foot of what stands over it (${once(rides).length}):\n  ${once(rides).join('\n  ')}`);
     console.log(`clear of the chest: ${once(faults).length} faults of the cards\n  ${once(faults).slice(0, 12).join('\n  ')}`);
