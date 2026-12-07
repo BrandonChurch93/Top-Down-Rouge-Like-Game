@@ -1,3 +1,32 @@
+## THE TWO DOORS OF THE DANGER MARKS (the lead's row of Dec 7, 12:28 AM MT), ONE SHA OVER MAIN 82bb6099 (Dec 7, 2026, 1:36 AM to 4:05 AM MT; clock read at 4:05 AM)
+
+src/data/MANIFEST.json DOES NOT MOVE; NO STORED RIDE MOVES; no file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit moves (MEASURED: `git diff --stat 82bb60995024b81c7349015be89c2c66b506280a..HEAD -- src/data/MANIFEST.json src/ui/layouts src/data/ui assets-src replays`: no line). THIS HEAD ADDS CODE OVER 257a6c5d (the two doors): it is for the round after, as the lead's order of 3:33 AM says. It holds main 82bb6099 by a merge; it does NOT hold the join aaae4d6a nor 257a6c5d (that is the branch agent/screens-t56-bitmaps).
+
+RED ON THIS HEAD, SAID FIRST: ONE, known, my row (O1894). `node tests/doorways/hand-paint-check.mjs`, run alone 2:22:29 AM on the built site of 8f46df3f: exit 1, 3 FAIL, the same three lines as on the head before (pictures worked out in script and laid on the card). No other red.
+
+THE HEAD: this report's own commit (its full sha by mail) on origin agent/screens-t53-laying, this file alone over 8f46df3fe7570ac93625dea085c55132f4d81161.
+
+RED FIRST, A REV OF ITS OWN:
+| the row | red | cure | what the cure is |
+|---|---|---|---|
+| the player's `danger_mark_palette` and `highlight_enemy_attacks` reach no door of the scene (named by the effects painter; RULED 12:28 AM: "you hand the two to the scene as you hand the five") | 3940646672f095e035298026c502fbd1e7141cd4, tests/app/mark-doors.test.ts: 4 failed of 4 | 8f46df3fe7570ac93625dea085c55132f4d81161 | src/app/display-doors.ts: `MARK_DOORS` (the palette as the stored word, the highlight as on or off), told by the same teller after the five, at boot before the first drawing and at each change; src/app/game.ts hands the scene as `TakesDoors`; tests/app/page-check.mjs says of each window that the scene took both at boot |
+
+PICKS AND STAND-INS, each marked in the code:
+- STAND-IN: `TakesMarks` is a type of my own in src/app/display-doors.ts, because the two members are not in the contract on main (src/contracts/level-scene.ts is the scene builder's). His YES by mail, Dec 7, 12:29 AM MT, to the two forms; his sha c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb holds `setHighlightAttacks?(on: boolean | null)` and `setMarkPalette?(word: string | null)` (READ by the raw door, not merged here). When it stands on main the type becomes `Pick<LevelScene, 'setHighlightAttacks' | 'setMarkPalette'>`: one line.
+- PICK: `MARK_DOORS` is a list of its own and `DISPLAY_DOORS` stays the five, so every reader of "the five" (tests/app/display-doors.test.ts, the page-check's line) reads what it read. Easy to undo: one list.
+
+MEASURED on 8f46df3fe7570ac93625dea085c55132f4d81161, each ALONE and niced (nice -n 15), one at a time, logs /tmp/next/chain2 and /tmp/doorsq:
+- tsc 0 (1:38 AM, and again 3:31:58 AM). `npm run build` 0 (one sha256 over the sha256 of all files of dist/: b98f5875f5446ffd...eb753431). `npm run hostcheck -- --no-build` 0.
+- `node tests/app/page-check.mjs`, whole, 1:38:30 to 2:15:16 AM: exit 0; 768 PASS, 0 FAIL, 2 NOTE (12 PASS more than the head before: the new line and the two doors' rows in each window).
+- THE 2 NOTES, the same two on every whole page-check of mine (also the one on a9153d28, 756 PASS): (1) "the kit's files asked for before the Title stood": the list of the 9 kit files the Title asks for, said for the reader, no bound on it; (2) "of the shared pack 0 files were asked for before the last of the Title's own pictures", with the names of the site's own script files asked by then: said so a reader sees no pack is fetched before the Title stands.
+- `node tests/doorways/stand-in-check.mjs` exit 0 (2:15 to 2:21 AM); `node tests/doorways/lost-context-check.mjs` exit 0 (22 PASS; the check as it stands on this branch, without the bitmaps' lines); hand-paint exit 1 (above).
+- THE QUICK LIST (`npx vitest run tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`), 3:31:58 to 4:05:33 AM, ALONE (beside it I read files and wrote drafts in /tmp, and at 3:33 AM deleted scratch folders on the lead's order: no run): exit 0; 574 files passed, 1 skipped; 5,794 passed, 6 expected fail, 45 skipped, 5 todo; 2,013 s.
+- THROWN AWAY: a first quick list, 2:23 to 2:30 AM, stopped for the lead's urgent row (the bitmaps).
+- Free disk at the end: 2,159 MB (the floor is 1,500 MB).
+NOT RUN: the whole `npm test`; `npm run replay`; tests/doorways by vitest on this tree (its three reds on the join are the picture-memory row, the prober's); hand-finger, hand-show, way-back, hand-page, title-chunk, pointer-ride on this tree (no line of theirs moves). UNKNOWN: how the marks LOOK under each palette on the page (the scene's own; no still of mine).
+
+NEXT, each ONE sha, red first, in the lead's order of 3:33 AM: the long rest counted in the seconds of the pictures; the key's lift; the Banish panel (Back is CANCEL, the arrows walk, the caps); C1, C2, C4 of table 27; then the Treasure show.
+
 ## THE HEAD'S CREST OVER A RIDE (row (5) of the round after T55; O1906), ONE SHA OVER MAIN 82bb6099 (Dec 7, 2026, 12:13 AM to 1:36 AM MT; clock read at 1:36 AM)
 
 src/data/MANIFEST.json DOES NOT MOVE; NO STORED RIDE MOVES; no file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit moves (MEASURED: `git diff --stat 82bb60995024b81c7349015be89c2c66b506280a HEAD -- src/data src/sim replays judged src/ui/layouts`: no line; `git diff --name-only 82bb6099 HEAD`: src/app/game.ts, src/ui/binders/level_up.ts, src/ui/compose.ts, tests/app/hand-finger-check.mjs, tests/ui/crest-with-block.test.ts, tests/ui/level-title-middle.test.ts and this file; the first, second, fourth and sixth are the rows of 1804c2a0, TAKEN at 12:28 AM).
