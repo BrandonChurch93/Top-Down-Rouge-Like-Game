@@ -4,18 +4,28 @@
 // round on"). Two heads of round T53 were pushed with a red of tests/tools/git-reads.test.ts that this
 // folder's run names in a minute: a file of the code that called git for an object by name and had no row.
 //
-//   node tools/pre-push.mjs            rides tests/tools
-//   node tools/pre-push.mjs <folder>   rides another folder of tests, named from the repo's root
+// The head of round T54 was pushed with a red of tests/sim/contract/world-bolt-path.test.ts, a guard that
+// reads the tree of src and went red only where two pieces met; the tools' tests alone were green. So (the
+// lead's order of Dec 6, 2026, 6:06 PM MT, ruled 6:08 PM: "the WHOLE folder tests/sim/contract joins the
+// quick check beside tests/tools ... each folder on its own line with its files and tests") the step rides
+// that folder too: MEASURED on that head, alone, 89 files, 652 tests, 16 s.
 //
-// WHAT IT DOES: it rides the folder by the runner of the tests, niced, with the runner's own print passed
-// through, and reads the runner's report by name. It then says, a line a thing, each line led by
-// "pre-push: ": the two hours (Mountain Time) and the head it stood on; the line it rode with its exit code
-// and the counts (files, tests passed, failed, skipped, to do); every red by its file and its test; what did
-// not run; the host (free disk, what rode beside); and PASS or REFUSED as its last line.
+//   node tools/pre-push.mjs                      rides tests/tools, then tests/sim/contract
+//   node tools/pre-push.mjs <folder> [<folder>]  rides the folders of tests named, from the repo's root
+//
+// WHAT IT DOES: it rides each folder in a run of its own, one after the other, by the runner of the tests,
+// niced, with the runner's own print passed through, and reads each run's report by name. A red folder does
+// not stop the next: every folder is ridden and said. It then says, a line a thing, each line led by
+// "pre-push: ": the two hours (Mountain Time) and the head it stood on; for each folder the line it rode
+// with its exit code and the counts (files, tests passed, failed, skipped, to do), every red by its file
+// and its test, what did not run, and (where more folders than one are ridden) its seconds with passed or
+// refused and why; the host (free disk, what rode beside); and PASS or REFUSED as its last line, a REFUSED
+// of several folders naming each folder that refused.
 //
 // EXIT CODE 0: the push may go. EXIT CODE 1: no push. It is 1 where
-//   - a test or a file is red, or the runner ended red;
-//   - the report was not read, or holds no test, or lacks a test file of the folder;
+//   - a test or a file of any folder is red, or a runner ended red;
+//   - a report was not read, or holds no test, or lacks a test file of its folder;
+//   - a folder named holds no test file (no run is started then);
 //   - a test that did not run says in its own words that this host could not ride it (the lead's ruling of
 //     Dec 6, 2026, 3:48 AM MT: "an unfit host never turns a step green"; tools/lib/gate-host.mjs).
 // It pushes nothing, writes nothing in the repo and changes no file: the push is its caller's.
@@ -28,8 +38,11 @@ import { pathToFileURL } from 'node:url';
 import { boundOf, hostOf, NOT_MEASURED, redsOf } from './lib/gate-host.mjs';
 import { testsOf } from './lib/gate2.mjs';
 
-/** The folder the step rides where none is named, and how a file of tests ends (vite.config.ts: `tests/**\/*.test.ts`). */
-export const PRE_PUSH = { folder: 'tests/tools', ending: '.test.ts' };
+/**
+ * The folders the step rides where none is named, in their order (`folder` is the first, the tools' own),
+ * and how a file of tests ends (vite.config.ts: `tests/**\/*.test.ts`).
+ */
+export const PRE_PUSH = { folder: 'tests/tools', folders: ['tests/tools', 'tests/sim/contract'], ending: '.test.ts' };
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -126,48 +139,86 @@ export function verdictOf(m) {
   return { ok: true, counts, lines };
 }
 
+/**
+ * What a call says of the folders it rode, in their order, and whether the push may go. Nothing is run here.
+ * One folder is said exactly as `verdictOf` says it. Of more than one, each folder's lines stand together,
+ * every line naming its folder, and end with the folder's seconds and `passed` or `refused:` with the
+ * reason; the one last line is PASS where every folder passed, else REFUSED with the folders that refused.
+ * @param {{ folder: string, seconds: number, verdict: ReturnType<typeof verdictOf> }[]} rides
+ * @returns {{ ok: boolean, lines: string[] }}
+ */
+export function joinedOf(rides) {
+  if (rides.length === 1) return { ok: rides[0].verdict.ok, lines: rides[0].verdict.lines };
+  const lines = [];
+  for (const r of rides) {
+    for (const l of r.verdict.lines.slice(0, -1)) lines.push(l.includes(r.folder) ? l : `${r.folder}: ${l}`);
+    const last = r.verdict.lines.at(-1) ?? '';
+    const why = last.replace(/^REFUSED: /, '').replace(/: no push$/, '');
+    lines.push(`${r.folder}: rode ${r.seconds} s; ${r.verdict.ok ? 'passed' : `refused: ${why}`}`);
+  }
+  const refused = rides.filter((r) => !r.verdict.ok).map((r) => r.folder);
+  lines.push(refused.length === 0
+    ? 'PASS: the push may go'
+    : `REFUSED: ${refused.length} of ${plural(rides.length, 'folder')} refused (${refused.join(', ')}): no push`);
+  return { ok: refused.length === 0, lines };
+}
+
 /** The hour in Mountain Time, as the lead's mails say it ("4:46:09 PM MST"). */
 const hourOf = (date) => date.toLocaleTimeString('en-US', { timeZone: 'America/Boise', hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
 
 /**
- * The step: rides the folder and prints its lines. @param {string[]} argv the words after the script's name
+ * The step: rides each folder and prints its lines. @param {string[]} argv the words after the script's name
  * @returns {number} the exit code
  */
 export function main(argv) {
   const say = (words) => process.stdout.write(`pre-push: ${words}\n`);
   const root = resolve(import.meta.dirname, '..');
-  if (argv.length > 1 || (argv[0] ?? '').startsWith('-')) {
-    say('REFUSED: the step takes one word at most, a folder of tests from the repo\'s root (node tools/pre-push.mjs [folder]): no push');
+  if (argv.some((word) => word.startsWith('-'))) {
+    say('REFUSED: the step takes folders of tests alone, each named from the repo\'s root (node tools/pre-push.mjs [folder ...]): no push');
     return 1;
   }
-  const folder = (argv[0] ?? PRE_PUSH.folder).replace(/\/+$/, '');
-  const onDisk = testFilesOf(root, folder);
-  if (!onDisk || onDisk.length === 0) {
-    say(`REFUSED: ${folder} holds no test file (${onDisk ? `no file that ends ${PRE_PUSH.ending}` : 'no such folder'}): no push`);
-    return 1;
+  const folders = [...new Set((argv.length > 0 ? argv : PRE_PUSH.folders).map((word) => word.replace(/\/+$/, '')))];
+  // Every folder is read before any run: a folder that holds no test file starts no run of any.
+  const onDiskOf = new Map();
+  for (const folder of folders) {
+    const onDisk = testFilesOf(root, folder);
+    if (!onDisk || onDisk.length === 0) {
+      say(`REFUSED: ${folder} holds no test file (${onDisk ? `no file that ends ${PRE_PUSH.ending}` : 'no such folder'}): no push`);
+      return 1;
+    }
+    onDiskOf.set(folder, onDisk);
   }
   const host = hostOf(root);
   const git = (args) => { const r = spawnSync('git', args, { cwd: root, encoding: 'utf8' }); return r.status === 0 ? r.stdout : null; };
   const sha = git(['rev-parse', 'HEAD'])?.trim() ?? 'a head NOT READ';
   const changed = git(['status', '--porcelain'])?.split('\n').filter((l) => l.trim() !== '').length ?? null;
   const dir = mkdtempSync(join(tmpdir(), 'pre-push-'));
-  const reportPath = join(dir, 'report.json');
-  const cmd = commandOf(folder, reportPath);
-  // The run is one of its own: where the step is itself started by a test, the runner's words to its
+  // Each run is one of its own: where the step is itself started by a test, the runner's words to its
   // workers (VITEST...) are not passed on to it.
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('VITEST')));
   const began = new Date();
-  const r = spawnSync(cmd.program, cmd.args, { cwd: root, env, stdio: ['ignore', 'inherit', 'inherit'] });
+  // PICK (the lead's order by mail of Dec 6, 2026, 6:06 PM MT, ruled 6:08 PM, names the folders and that a
+  // red second folder ends REFUSED naming it; it does not say whether a red first folder stops the step):
+  // every folder is ridden though one before it was red, so that one call names every red of the head.
+  // Easy to undo: stop the map at the first verdict that is not ok.
+  const rides = folders.map((folder, i) => {
+    const reportPath = join(dir, `report-${i}.json`);
+    const cmd = commandOf(folder, reportPath);
+    const from = Date.now();
+    const r = spawnSync(cmd.program, cmd.args, { cwd: root, env, stdio: ['ignore', 'inherit', 'inherit'] });
+    const seconds = Math.round((Date.now() - from) / 1000);
+    let report = null;
+    let fault = r.error ? r.error.message : r.signal ? `ended by ${r.signal}` : null;
+    try {
+      report = JSON.parse(readFileSync(reportPath, 'utf8'));
+    } catch (e) {
+      fault ??= `the report ${reportPath}: ${e instanceof Error ? e.message : String(e)}`;
+    }
+    return { folder, seconds, verdict: verdictOf({ folder, code: r.status, report, root, onDisk: onDiskOf.get(folder), fault }) };
+  });
   const ended = new Date();
-  let report = null;
-  let fault = r.error ? r.error.message : r.signal ? `ended by ${r.signal}` : null;
-  try {
-    report = JSON.parse(readFileSync(reportPath, 'utf8'));
-  } catch (e) {
-    fault ??= `the report ${reportPath}: ${e instanceof Error ? e.message : String(e)}`;
-  }
   rmSync(dir, { recursive: true, force: true });
-  const v = verdictOf({ folder, code: r.status, report, root, onDisk, fault });
+  const v = joinedOf(rides);
   say(`began ${hourOf(began)}, ended ${hourOf(ended)} (${Math.round((ended.getTime() - began.getTime()) / 1000)} s), on ${sha}` +
     `${changed === null ? ', the working tree NOT READ' : changed === 0 ? ', the working tree clean' : `, with ${plural(changed, 'path')} of the working tree changed or new: the run is of this tree, not of the head alone`}`);
   for (const l of v.lines.slice(0, -1)) say(l);
