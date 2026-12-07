@@ -33,8 +33,12 @@ import type { SimEvent } from '../../src/sim/index';
 import { ARMS, armRide, level, start } from './arms';
 import type { Arm, ArmRide, Way } from './arms';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { nothingRiddenAtTheRead } from './read';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
+
+// The map's row O1556 (tests/sound/read.ts): no ride of this file is ridden where it is read.
+nothingRiddenAtTheRead();
 
 const OWED_FILE = join(import.meta.dirname, 'owed-arms.json');
 const NOTE = 'The lines of the pairing (cue, trigger, key) of each weapon, evolved weapon and fusion that no ride of tests/sound/arms.test.ts asked for when this list was made: its sender is not there, or the ride does not reach its moment. The list may only fall: SOUND_ARMS_WRITE=1 npx vitest run tests/sound/arms.test.ts lowers it, never by hand.';

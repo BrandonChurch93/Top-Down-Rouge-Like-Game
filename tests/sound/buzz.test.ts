@@ -23,10 +23,14 @@ import { bossRide, middleBosses } from './bosses';
 import type { BossRide } from './bosses';
 import { madeFor } from './events';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { nothingRiddenAtTheRead } from './read';
 import { start } from './ride';
 import { undoneOf } from './undone';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
+
+// The map's row O1556 (tests/sound/read.ts): no ride of this file is ridden where it is read.
+nothingRiddenAtTheRead();
 
 /** The loop: the plan's row of the Queen's wings. */
 const BUZZ = 'B137';

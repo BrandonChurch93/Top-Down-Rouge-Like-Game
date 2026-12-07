@@ -14,8 +14,12 @@ import { fusionRow, run, still, weaponFixture } from '../sim/weapons/helper';
 import { HUNT, huntRide, start } from './hunt';
 import type { HuntRide } from './hunt';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { nothingRiddenAtTheRead, rideBegun } from './read';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
+
+// The map's row O1556 (tests/sound/read.ts): no ride of this file is ridden where it is read.
+nothingRiddenAtTheRead();
 
 /** The two cues of the ruling, by the plan's ids (game-plan/SOUND.md l.318, l.350). */
 const DIVE = 'W044';
@@ -89,8 +93,14 @@ function hear(ride: HuntRide, events: readonly SimEvent[], ask: Ask): Heard {
   return out;
 }
 
+/** The Hunt's ride, said to the count of the file's rides (tests/sound/read.ts): tests/sound/hunt.ts makes it. */
+const riding = (): HuntRide => {
+  rideBegun();
+  return huntRide();
+};
+
 describe('The Wild Hunt on a ride: each of its two attacks tells its own start', () => {
-  const ride = huntRide();
+  const ride = riding();
   const sum = (of: Map<number, number>) => [...of.values()].reduce((a, b) => a + b, 0);
 
   it('asks for W044 at each dive\'s start and at no pair of arrows, for W076 at each pair of arrows and at no dive', () => {
