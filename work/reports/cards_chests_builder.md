@@ -2,6 +2,13 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 5:45 PM MT: 9b23475d TAKEN FOR THE ROUND AFTER T54; the stand-in's row is a YES after T54 lands
+
+- THE LEAD'S WORDS (5:44 PM, STATED): 9b23475d received at 5:42 PM, after the cut of T54 (made 5:33 PM, on trial since 5:35 PM with my 543bcd60, d3de8f3e and 79346309): TAKEN FOR THE ROUND AFTER T54. Both picks stand. He names the joined head of T54 when it is pushed; then I merge the landed main when he names it and measure again.
+- THE NEXT ROW, a YES, not begun: cardTold and chests/after.ts leave their stand-in (copyOf, collecting) for the weapons' pure forms, after T54 lands, red first, with one line to the apps builder before his test is touched.
+- READ FOR IT (MEASURED by rg at 9b23475d): outside told.ts and after.ts, copyOf of cards/told is read by tests/app/card-share.test.ts alone, at l.29 (the import), l.215 and l.227; collecting by after.ts alone.
+- WAITING ON: the lead naming T54's landed main; O1758 on the way he names.
+
 ## Dec 6, 2026, 5:42 PM MT: O1785, my part handed in as 9b23475d (the stage a door tells by the table's id; the chest's door of its places; the tools' probe kept)
 
 - THE LEAD'S WORDS (STATED): 5:11 and 5:12 PM, O1785 ruled: no screen and no banner, the Level Up card whose pick brings the stage; my part YES, red first, one sha for the round after T54: mount also gives the stage's id as the table mutations names it; a test that every stage the door can tell has its three keys in the text; the toolTold probe made its kept test; the same fact by the same reader for a chest's reward, the fact alone. O1758 waits on two figures he asked of the kit and the pack; nothing of mine is built on it. 5:20 and 5:29 PM: YES to the one word id at three lines outside mine.
