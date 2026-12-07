@@ -146,6 +146,165 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE TURNS OF THE GUARDS (ENEMIES-bosses.md l.485 "Only one guard attack is allowed at a time"), built; NOT YET A HAND-IN
+
+Signed J2. Written Dec 7, 2026, 7:07 AM MT (the machine's clock, read). The lead's rulings of Dec 7, 2026, 4:44 AM and 4:50 AM MT.
+Shas, over `bb9fbf142668bbecde0c59569c8a322abf87e912` (the keep): `b1f6d54b076a4d3be1e07b42c9a69dd04e68d288` (RED, the tests alone), `e7a0a574849621f55b3a7c5c8d5fd161517b68ff` (the cure, `src/sim/boss/warlord.ts` alone), `3fb54f8e7c4fb7531037bc85493df3c41878bd06` (the merge of SIGNS A's `85ef0b75002470a96ec8e9bd088072472b24b36b`, one test file of theirs; below, THE RED IT SHOWED). Main under them: `82bb60995024b81c7349015be89c2c66b506280a`.
+It is not a hand-in: the ONE sha waits for the main of the landing that holds the reader of `Enemy.harmlessUntil` (the keep's touch half, a todo by name until then).
+
+### What is built
+
+- `turnOf` of `src/sim/boss/warlord.ts`, read by `writeGuards` on every tick of the fight: while the card of any guard is under way every guard carries `Enemy.holdAttackUntil` = the tick after its next step; when none is, one guard carries none and every other carries that hold. The turn passes down the bag's order (the ids rising, the order the guards were born in), a guard a step, round to the first. It refuses the BEGINNING of a card only (`mayStart` of the enemies asks the hold where a card begins); a card under way runs out.
+- State: one field of the bag, `guardTurn` (the id of the guard that last had the turn, or null), JSON-safe, under the role's one key.
+- No switch, no number of the game typed, no file but `warlord.ts` in `src/`.
+- PICK (ENEMIES-bosses.md l.485 names no turn for a guard that may not begin a card): a guard a stagger's pause or a beat's grace holds at that step is passed over for the turn, and no turn is given while the hold of a tell or of a beat's walk holds them all. To undo: the two conditions of `turnOf` that read the bag's holds. Marked in the code.
+- PICK (l.485 names no order): the bag's order, the ids rising; a guard that falls takes no turn from the one behind it. Ruled by the lead at 4:44 AM ("the turn passing down the order of the bag a guard a step"); said here because the code keeps the id and not a place in the bag.
+
+### Clause (1): what UNDER WAY spans, by `Enemy.act`
+
+Every state of `Enemy.act` but `move`: the tell, the strike and the recovery. The enemies tell no wind-up state. STATED (my probe on the rides below, not held by a test; the lengths are the enemies' data, 60 ticks a second):
+
+| card (kind of guard) | tell | strike | recovery | whole |
+|---|---|---|---|---|
+| Hook (Swarmer: boar raider, bog drowned) | 42 | 6 | 20 | 68 ticks |
+| Cut-in (Pack Flanker: gargoyle hound, marsh leech) | 44 | 16 | 27 | 87 ticks |
+| Shield Shove (Heavy Shieldbearer: ogre knight, mire troll) | 51 | 9 | 33 | 93 ticks |
+
+So YES: the recovery of one guard (20, 27 or 33 ticks) holds the next guard's beginning. If the recovery should not count, it is one condition of `turnOf` (`e.act.state !== 'move'` becomes tell or strike); I did not build that: the ruling says the card whole.
+
+### Clause (2): the guard that is stopped in its card, by the code
+
+- KILLED: `gone`; `turnOf` passes it over at once and `tidy` drops it from the bag on the role's next tick. A guard the weapons kill on a tick was still read by the role on that tick (the step order: boss.move before weapons.fire), so for that one step its card still held the others.
+- FROZEN or STUNNED: both write `Enemy.stunUntil` (src/sim/weapons/frame.ts l.1141 and l.1174). The enemies' `think` (src/sim/enemies/index.ts l.1598, l.1754) calls `standStill` (l.1338), which moves the card's end a tick later on every tick it stands; `Enemy.act` keeps its state. So the rules keep a frozen card under way (my STOP of 4:50 AM). Ruled: `turnOf` passes a guard over while `next step < Enemy.stunUntil`, as a card under way and for the turn; the card is not touched and runs on at the thaw (BALANCE-build.md l.94, LR80).
+- THROWN or PUSHED: the card runs on; nothing of the turn changes.
+- ROOTED in a travelling strike: the enemies stop the body and enter the recovery at the stop point (src/sim/enemies/index.ts l.1644 to l.1646); the card stays under way to the recovery's end.
+
+### Clause (3): the 16 rides, before (b1f6d54b, without the cure) and after (e7a0a574)
+
+MEASURED by `tests/sim/boss/warlord-guards-turns.test.ts` (its own prints: before from the RED run of 5:24 to 5:29 AM, after from the folder's run of 5:30 to 5:40 AM). Lands 1 and 3, both forms, both bed seeds (20261202, 20261203), the knight who rides (the bed's rider) and the knight who stands still; his health is filled before every tick. "Ready" is read by a twin of the game (a copy of the state stepped once with the holds taken off): a guard is ready on a step when its owner would begin a card there if it were free.
+
+| ride (18,000 ticks of fight each) | ticks with 2+ cards, before -> after | cards begun | guards that began one | greatest share of one guard | longest run of idle steps with a guard ready (guards living) | longest wait of one ready guard | guards ready on an idle step / began none (idle steps each stood ready) | harm by cards | harm by touch |
+|---|---|---|---|---|---|---|---|---|---|
+| land 1, plain, seed ..2, rides | 1,477 -> 0 | 99 -> 65 | 18 -> 6 | 31 of 65 (0.48) | 5 (6) | 5 (6) | 7 / 1 (1) | 23.0 -> 5.8 | 40.3 -> 86.3 |
+| land 1, plain, seed ..3, rides | 683 -> 0 | 55 -> 68 | 11 -> 9 | 28 of 68 (0.41) | 5 (6) | 5 (6) | 10 / 1 (1) | 0.0 -> 0.0 | 5.8 -> 23.0 |
+| land 1, stronger, seed ..2, rides | 872 -> 0 | 61 -> 67 | 11 -> 22 | 8 of 67 (0.12) | 6 (6) | 5 (6) | 23 / 1 (1) | 12.4 -> 12.4 | 93.0 -> 440.2 |
+| land 1, stronger, seed ..3, rides | 832 -> 0 | 49 -> 76 | 11 -> 15 | 18 of 76 (0.24) | 5 (6) | 5 (6) | 15 / 0 (none) | 12.4 -> 0.0 | 37.2 -> 210.8 |
+| land 3, plain, seed ..2, rides | 391 -> 0 | 26 -> 21 | 10 -> 6 | 11 of 21 (0.52) | 5 (6) | 5 (6) | 9 / 3 (5, 1, 3) | 12.4 -> 6.2 | 31.1 -> 62.1 |
+| land 3, plain, seed ..3, rides | 742 -> 0 | 39 -> 22 | 16 -> 5 | 8 of 22 (0.36) | 5 (6) | 5 (6) | 6 / 1 (1) | 49.7 -> 0.0 | 31.1 -> 31.1 |
+| land 3, stronger, seed ..2, rides | 2,154 -> 0 | 111 -> 71 | 29 -> 25 | 10 of 71 (0.14) | 5 (6) | 5 (6) | 25 / 0 (none) | 89.7 -> 103.5 | 503.5 -> 572.5 |
+| land 3, stronger, seed ..3, rides | 2,225 -> 0 | 96 -> 61 | 33 -> 16 | 9 of 61 (0.15) | 10 (6) | 5 (6) | 19 / 3 (1, 4, 2) | 186.2 -> 41.4 | 503.5 -> 358.6 |
+| land 1, plain, seed ..2, still | 8,705 -> 0 | 325 -> 176 | 102 -> 95 | 8 of 176 (0.05) | 5 (6) | 5 (6) | 100 / 9 (1, 1, 2, 1, 2, 1, 1, 1, 9) | 736.0 -> 494.5 | 4571.3 -> 4939.3 |
+| land 1, plain, seed ..3, still | 8,682 -> 0 | 321 -> 177 | 110 -> 97 | 7 of 177 (0.04) | 5 (6) | 5 (6) | 97 / 7 (2, 1, 1, 3, 1, 1, 4) | 776.3 -> 356.5 | 4617.3 -> 5008.3 |
+| land 1, stronger, seed ..2, still | 6,074 -> 0 | 251 -> 160 | 79 -> 58 | 9 of 160 (0.06) | 5 (6) | 5 (6) | 65 / 9 (1, 2, 2, 2, 2, 2, 1, 1, 4) | 644.8 -> 322.4 | 5146.0 -> 5437.4 |
+| land 1, stronger, seed ..3, still | 6,189 -> 0 | 254 -> 164 | 81 -> 62 | 10 of 164 (0.06) | 5 (6) | 5 (6) | 68 / 10 (4, 3, 2, 1, 2, 2, 1, 1, 2, 1) | 626.2 -> 310.0 | 5084.0 -> 5518.0 |
+| land 3, plain, seed ..2, still | 4,501 -> 0 | 180 -> 95 | 86 -> 55 | 8 of 95 (0.08) | 5 (6) | 5 (6) | 70 / 15 (1, 3, 1, 6, 1, 1, 1, 3, 1, 3, 1, 3, 1, 2, 3) | 664.8 -> 422.5 | 3789.9 -> 3510.3 |
+| land 3, plain, seed ..3, still | 4,414 -> 0 | 179 -> 95 | 84 -> 57 | 7 of 95 (0.07) | 5 (6) | 5 (6) | 73 / 17 (2, 1, 2, 1, 3, 1, 1, 2, 3, 1, 3, 1, 3, 1, 1, 1, 1) | 602.7 -> 397.6 | 3802.4 -> 3466.9 |
+| land 3, stronger, seed ..2, still | 3,431 -> 0 | 162 -> 89 | 66 -> 32 | 12 of 89 (0.13) | 5 (6) | 5 (6) | 41 / 10 (2, 1, 1, 1, 1, 1, 2, 1, 1, 1) | 544.9 -> 441.4 | 4158.9 -> 3965.8 |
+| land 3, stronger, seed ..3, still | 2,967 -> 0 | 160 -> 94 | 64 -> 37 | 11 of 94 (0.12) | 5 (6) | 5 (6) | 47 / 12 (2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 3) | 496.6 -> 351.7 | 4710.7 -> 4455.5 |
+| SUM, the knight who rides | 9,376 -> 0 | 536 -> 451 | | | | | | 385.8 -> 169.3 (-56%) | 1,245.5 -> 1,784.6 (+43%); both 1,631.3 -> 1,953.9 (+20%) |
+| SUM, the knight who stands still | 44,963 -> 0 | 1832 -> 1050 | | | | | | 5,092.3 -> 3,096.6 (-39%) | 35,880.5 -> 36,301.5 (+1%); both 40,972.8 -> 39,398.1 (-4%) |
+
+SAID STRAIGHT:
+
+- TWO OR MORE CARDS UNDER WAY: 0 ticks in all 16 rides (before: 391 to 8,705 a ride). No card begun beside another (before: 1,423 in the 16 rides, 661 of them beside two; 4 at most at once). HELD by the test.
+- CARDS BEGUN: a riding knight 21 to 76 a ride (before 26 to 111); a still knight 89 to 177 (before 160 to 325).
+- THE LONGEST IDLE RUN while a guard stood ready: 5 or 6 steps with 6 guards living in 15 rides; in ONE ride (land 3, the stronger form, seed 20261203, the knight who rides) one run of 10 steps with 6 guards living. That is over your "no more than the guards that live". By my probe (STATED): ticks 9,991 to 10,000, guard 16 stood ready 5 steps and no longer, then guard 15 stood ready 5 steps, each while the turn stood at other guards; neither waited as many steps as guards lived. What the test HOLDS is therefore the wait of ONE guard: no guard that stood ready step after step waited more steps than guards lived (0 in all 16 rides; the longest wait 5 with 6 living). The run of all guards together is printed and not held. I did not tune anything to hide it.
+- THE SHARE OF EACH GUARD: your "none at 0 where it lived and stood in reach" is NOT met to the letter. Of 675 guards that stood ready on some idle step, 99 began no card; each of those stood ready on 1 to 9 idle steps in its whole life (the last column), never as many steps running as guards lived. Why (STATED): a guard is ready for a few steps (its reach, its own places and budget are the enemies'), the turn is at another guard on those steps, and when its turn comes it is ready no more or a card has begun. The greatest share of one guard is 0.04 to 0.52 of a ride's cards.
+- HARM TO THE KNIGHT BY THE GUARDS, a ride (his health filled every tick, so it is what the hits would take): BY THEIR CARDS it falls by MORE THAN HALF for the knight who rides, in sum 385.8 to 169.3 (minus 56%), and by 39% for the still knight (5,092.3 to 3,096.6). BY THEIR TOUCH it RISES for the knight who rides, 1,245.5 to 1,784.6 (plus 43%): guards that may not begin a card walk on at him. Cards and touch together: a riding knight 1,631.3 to 1,953.9 (plus 20%), a still knight 40,972.8 to 39,398.1 (minus 4%). Single rides in which the cards' harm falls by half or more: land 1 plain ..2 rides 23.0 to 5.8; land 1 stronger ..3 rides 12.4 to 0; land 3 plain ..3 rides 49.7 to 0 (cards and touch 80.8 to 31.1, the one ride whose whole harm falls by more than half); land 3 stronger ..3 rides 186.2 to 41.4; land 1 plain ..3 still 776.3 to 356.5; land 1 stronger ..3 still 626.2 to 310.0. The riding rides are few hits each (hits of cards a ride: 0 to 14 before, 0 to 8 after; the still knight 38 to 69 before, 26 to 44 after), so a riding ride's figure is loose; the sums and the still knight's rides are the firmer ones. Yours to rule on a gap: I built none.
+
+### Clauses (a), (b), (c): the turn and the ice
+
+(c) MEASURED by the same file: the same 16 rides with the Frost Horn's evolved form laid into the build (the weapon that freezes; laid in by the test, no number typed).
+
+| ride with the Frost Horn laid in | ticks with 2+ cards, before -> after | stretches of two after / begun at a thaw | most at once after | begun beside a running card after (beside two) | cards begun | guards' ticks standing still after |
+|---|---|---|---|---|---|---|
+| land 1, plain, seed ..2, rides | 1,632 -> 0 | 0 / 0 | 1 | 0 (0) | 89 -> 79 | 1,455 |
+| land 1, plain, seed ..3, rides | 2,479 -> 69 | 1 / 1 | 2 | 0 (0) | 113 -> 68 | 1,993 |
+| land 1, stronger, seed ..2, rides | 549 -> 17 | 1 / 1 | 2 | 0 (0) | 61 -> 60 | 2,042 |
+| land 1, stronger, seed ..3, rides | 1,413 -> 87 | 3 / 3 | 2 | 0 (0) | 80 -> 72 | 1,278 |
+| land 3, plain, seed ..2, rides | 715 -> 0 | 0 / 0 | 1 | 0 (0) | 44 -> 27 | 660 |
+| land 3, plain, seed ..3, rides | 851 -> 0 | 0 / 0 | 1 | 0 (0) | 58 -> 34 | 1,437 |
+| land 3, stronger, seed ..2, rides | 1,200 -> 0 | 0 / 0 | 1 | 0 (0) | 78 -> 53 | 841 |
+| land 3, stronger, seed ..3, rides | 1,360 -> 0 | 0 / 0 | 1 | 0 (0) | 77 -> 49 | 440 |
+| land 1, plain, seed ..2, still | 4,710 -> 91 | 4 / 4 | 2 | 0 (0) | 219 -> 151 | 4,403 |
+| land 1, plain, seed ..3, still | 4,391 -> 14 | 1 / 1 | 2 | 0 (0) | 212 -> 153 | 4,416 |
+| land 1, stronger, seed ..2, still | 2,763 -> 85 | 4 / 4 | 2 | 0 (0) | 133 -> 127 | 4,279 |
+| land 1, stronger, seed ..3, still | 2,798 -> 96 | 4 / 4 | 2 | 0 (0) | 134 -> 128 | 3,818 |
+| land 3, plain, seed ..2, still | 2,946 -> 0 | 0 / 0 | 1 | 0 (0) | 119 -> 76 | 2,751 |
+| land 3, plain, seed ..3, still | 2,956 -> 0 | 0 / 0 | 1 | 0 (0) | 118 -> 77 | 2,619 |
+| land 3, stronger, seed ..2, still | 1,545 -> 0 | 0 / 0 | 1 | 0 (0) | 106 -> 79 | 2,550 |
+| land 3, stronger, seed ..3, still | 1,224 -> 0 | 0 / 0 | 1 | 0 (0) | 84 -> 66 | 2,935 |
+| SUM | 33,532 -> 459 | 18 / 18 | 2 | 0 (0) | 1725 -> 1299 | 37,917 |
+
+After the cure: 459 ticks with two cards under way, in 18 stretches, ALL 18 begun at a thaw (the tick a still guard's card ran on); 2 at most at once; 0 cards begun beside a running one, 0 beside two; the rides of land 3 show none. Before: 33,532 ticks in 691 stretches, 40 of them from a thaw, 844 cards begun beside another's (169 beside two), 4 at most at once. HELD: every stretch begins at a thaw, none begun beside one or two.
+
+(a) and (b), MEASURED by 4 rides of trials in the same file (lands 1 and 3, the plain form, seed 20261202, the still knight; on a guard in the first step of its tell the test casts the weapons' own Freeze, `modules.weapons.freeze`, or writes a stun as the weapons write it):
+
+| land, how | trials (the guard fell in) | turn passed on at the next step | another guard began a card in the freeze (cards; soonest) | card ran on at the thaw from the same point | struck on its tick | two at once from the thaw (ticks) | stretches of two / from a thaw | begun beside one (beside two) |
+|---|---|---|---|---|---|---|---|---|
+| land 1, Freeze | 90 (30) | 90 | 82 (115; 2 steps) | 68 | 61 | 43 (1,583) | 43 / 43 | 0 (0) |
+| land 1, stun | 90 (30) | 90 | 82 (115; 2 steps) | 68 | 61 | 43 (1,583) | 43 / 43 | 0 (0) |
+| land 3, Freeze | 47 (10) | 46 | 43 (51; 2 steps) | 41 | 39 | 20 (588) | 20 / 20 | 0 (0) |
+| land 3, stun | 47 (10) | 46 | 43 (51; 2 steps) | 41 | 39 | 20 (588) | 20 / 20 | 0 (0) |
+
+A stun reads the same as a Freeze to the tick. The one trial of land 3 that is not among the 46: the test reads the turn only on a step where no other card is under way, no guard fell on that tick, no hold of the bag's holds them all and another guard may take it; at that trial's next step one of these stood. Which one is UNKNOWN (not counted apart). Of the trials whose card did not run on at the thaw, the guard fell while it stood still (the column in brackets counts those; land 1: 90 = 68 + 22 that fell still, 8 more fell later; land 3: 47 = 41 + 6, 4 later, STATED by the sums); a card that ran on and did not strike is a guard that fell between the thaw and the strike. A third guard stood ready on 296 (land 1) and 239 (land 3) of the steps on which two cards ran, and began none. In the role's fixture (tests/sim/boss/warlord.test.ts) the same is held on written cards: the turn passes a still guard by at the next step and never names it; the role writes nothing on its card; from the step it runs on no guard is free, so no third begins beside two.
+
+### The 13 older tests of the hold's exact tick, worded anew; no check taken away
+
+`t` is the tick the test reads on; the turn's hold is `t + 2` (the tick after the guard's next step).
+
+| # | file, test | old | new |
+|---|---|---|---|
+| 1 | beat.test.ts, "staggers, what it takes from the guards: the glow of the guards named falls while the stand lasts, the guards named begin no attack for the seconds given, and only the Warlord's own guards are kept" | a guard not named: hold undefined; the named guard after its pause: undefined | a guard not named: undefined or `t + 2`, exactly one of those not named undefined, none with any other tick; after the pause: undefined or `t + 2`, exactly one of all guards undefined, none with any other tick. The named guard's own hold (`at + ticks(short)`) as before |
+| 2 | beat.test.ts, "a beat's guardsTo: on every tick the sending stands each living guard carries the place ... and its next step is free (LA3-blighted-mire.md l.141; OWED O297)" | after the beat every guard: no hold past its next step (`left + 1`) | exactly one guard so; every other `left + 2` and no other tick |
+| 3 | warlord.test.ts, "guards begin no attack in the Warlord's own tells: each living guard holds to the tell's end, and the hold of the tell is taken off after it: what stands then is the turn's alone (l.485; Enemy.holdAttackUntil)" (the name's end is new) | in a rest and after the tell: every guard undefined | one guard undefined, every other `t + 2`, none with any other tick; after the tell also: no guard carries the tell's end |
+| 4 | warlord.test.ts, "in the Warlord's own tells each living guard carries, on every tick, the place warlord.guard_keep_L ... (l.485)" | every tick of the tell: hold = the tell's end `u`; after it: undefined | `u` on every guard on every tick but the tell's last; on its last tick (`t + 1 = u`) `u` on exactly one guard (the one whose turn it is; `u` refuses nothing at its next step) and `u + 1` on every other; after it: no guard carries `u`, one undefined, the others `t + 2` |
+| 5 | warlord.test.ts, "a data set that names no warlord.guard_keep_L sends no guard in a tell: ... (l.485; namedOrNull)" | every tick of the tell: `u` | as row 4 |
+| 6 to 13 | warlord-guards-keep.test.ts, the eight rides "<form>, seed <seed>, the knight who <rides / stands still>: on every tick of a tell each living guard carries the place ... and the tick the tell ends no guard is sent, held or harmless" | `kept` counted a guard with any hold past `t` on the first tick after the tell: 0 | `kept` counts a hold past `t + 2`: 0; and beside it `freed` (the guards free at their next step) equals `turn` (1 where guards live and no card of a guard is under way, 0 where one is) |
+
+The todo "only one guard attack is allowed at a time" of warlord.test.ts is now four tests of the role's fixture (the turn down the bag's order; a card under way in its tell, strike and recovery frees none; the still guard passed over and no third beside two; a still guard takes no turn and a fallen guard takes none from the one behind). The todo "no guard may cut off the rider's way out" stands: the next row, asked before picked.
+
+### THE RED IT SHOWED (not of the turn), and its cure: tests/sim/boss/warlord-la7-ride.test.ts, SIGNS A's
+
+MEASURED on e7a0a574, the folder alone: 1 failed, "the stronger form, seed 20261202: while the stilts are not planted wide its body stands solid against him ...", l.179 `other.into.neither` 1, wanted 0.
+STATED (my probe, removed, not committed): tick 3,988; the Herald ends a Reave and steps back toward its banner (l.513; phase `back`) at Slow, 0.03 L a tick for two ticks, at a knight who stands on its rim and moved 0.00003 L. The test counts the fall of the distance as his step. On the tree without the cure 9 of 120 rides of other seeds count the same (each in phase `back`, the body moved, the knight came no nearer the place the body stood on); with the cure 9 of 120. The turn changed which guard attacks when, so the ride of that seed is another ride.
+RULED by the lead at 5:49 AM: E (SIGNS A) mends `ride()` himself (a step is his only where he stands nearer the place the body stood on before the step; the body's strides at him counted beside it and printed; the two checks stand), ONE sha of his over main 82bb6099, which I merge under mine. His sha `85ef0b75002470a96ec8e9bd088072472b24b36b` (one commit, one file; `stepOf`; his mail of 6:10 AM) is merged as `3fb54f8e7c4fb7531037bc85493df3c41878bd06`.
+MEASURED on 3fb54f8e in the folder's run (6:56:14 to 7:06:35 AM): `tests/sim/boss/warlord-la7-ride.test.ts` 14 of 14, its own two seeds in both forms and the plain form of seeds 20261207 and 20261252 among them. Its prints on my head: seed 20261207, the body's strides at him 0; seed 20261252, 1 stride, laid over him once, 0.0086 L inside the rim at the deepest, 1 tick (the turn makes those rides other rides than on main, as his file says).
+
+### MEASURED (each run niced 15, one at a time)
+
+| what | on | when (AM MT, Dec 7) | result |
+|---|---|---|---|
+| the five files of the turns, RED | b1f6d54b | 5:24:04 to 5:29:01 | 4 files failed, 1 passed; 53 failed, 163 passed, 4 todo (220) |
+| `npx vitest run tests/sim/boss` | e7a0a574 | 5:30:13 to 5:40:11 | 290 files: 285 passed, 1 FAILED, 4 skipped; 4,789 passed, 1 failed, 37 skipped, 12 todo (the red above) |
+| `npx vitest run tests/sim/boss` | 3fb54f8e | 6:56:14 to 7:06:35 | 290 files: 286 passed, 4 skipped; 4,796 passed, 0 failed, 37 skipped, 12 todo |
+| tsc --noEmit | b1f6d54b, e7a0a574, 3fb54f8e | | 0 on each |
+| the quick list (contract, integration, loop, sound, engine-math, no-clock, bots/replays, rider/walls-clip) | e7a0a574 | 5:44:57 to 5:55:45 | 174 files passed; 1,687 passed, 37 skipped, 4 todo |
+| `npx vitest run tests/sim/enemies` | e7a0a574 | 5:56:12 to 6:00:38 | 182 files passed; 5,574 passed, 1 skipped, 1 todo |
+| `npm run build` | e7a0a574 | 6:00:56 to 6:01:18 | exit 0; 987 files, 151,859,228 B |
+| `node tools/replay.mjs --twice --all-rates` | e7a0a574 | 6:01:34 to 6:54:13 | exit 1; 10 of 16 equal (below) |
+
+BESIDE THE RUNS, said: the folder's runs stood alone. Beside the quick list: one `git push` of e7a0a574 (your order of 5:49 AM) and reads of logs; beside the enemies' run and the build: one read of a file by `gh api` and two mails; beside the replay: the draft of this block in /tmp. No other run, no probe, no edit of the tree beside any of them. The quick list, the enemies' folder, the build and the replay are NOT run on 3fb54f8e (it differs from e7a0a574 by SIGNS A's one test file of tests/sim/boss); all are run anew on the ONE sha.
+The folder against the keep's (dfcf63b2: 289 files, 4,750 passed, 37 skipped, 13 todo): one file more (warlord-guards-turns.test.ts, 36 tests), 46 tests more passed (36 of the new file, 4 of the fixture in the todo's place, 6 of SIGNS A's file), one todo fewer.
+Free disk 2,210 MB at 7:07 AM.
+
+### The stored rides the turns move
+
+MEASURED by the replay on e7a0a574 against the keep's (dfcf63b2, /tmp/replay13.log); nothing stored, nothing recorded.
+
+- NO stored ride moves that did not move before: the same six files fail and the same ten are equal at every checkpoint and at the end, at 30, 60 and 120 pictures a second, twice.
+- `judged/la1-10-all-seed-20261203-ipad.json` MOVES SOONER by the turns: its first differing checkpoint is now 63 of 191 (beforeChest, step 18,634, world tick 18,192); with the keep alone it was 66 of 191 (livePlay, step 19,297, tick 18,793). The turns are a MOVER of this ride by name.
+- The five rides of la1-5 first differ where they did with the keep: `replays/la1-5-all-seed-0.json` checkpoint 47 of 140 (step 14,121, tick 13,800); `judged/la1-5-none-seed-20261202-ipad.json` 37 of 43 (14,728; 14,588); `-phone-sideways` 37 of 42 (14,080; 13,920); `-phone-upright` 36 of 43 (14,054; 13,914); `-wide` 36 of 40 (14,052; 13,912). Whether the turns move them too is UNKNOWN from this run: they differ from that checkpoint on already, and a ride of land 1 with guards in it is moved by the turn wherever two guards would have begun together, so I name all six as rides the turns move.
+- The ten equal rides (the la1-1 files) are not moved.
+
+### Not run, not built
+
+- The whole `npm test` (no owner runs it before a hand-in; the lead's T51).
+- No stored ride recorded.
+- The gap you may rule on the harm: not built. The way out (the end of l.485): not built, asked first.
+- The touch half of THE STILL KNIGHT stays a todo by name until the landing's main holds the reader.
+- A stamp of the block below is late by a minute: it says "written 4:39 AM MT"; the clock read 4:38:16 AM and the commit is of 4:38:52 AM.
+
 ## J2: THE GUARDS' KEEP: in the Warlord's own tells each guard is sent to the place `warlord.guard_keep_L` from the knight, harmless on its way (ENEMIES-bosses.md l.485; the lead's words of Dec 7, 2026, 3:08 and 3:11 AM MT; written 4:39 AM MT)
 
 Signed J2. Built over the seat's O297 hand-in `a001a4c30cc51c16e211ed8bd723ea5ca40c0e51`, red first,
