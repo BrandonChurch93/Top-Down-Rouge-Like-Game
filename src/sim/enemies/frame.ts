@@ -276,6 +276,17 @@ export interface Hand {
    */
   died?(state: State, ctx: Ctx, e: Enemy, host: Host, weapon: DataId | null): void;
   /**
+   * True for a hand whose body goes by a walk of the hand's own between two cards (a strafe, an orbit, a
+   * seeking, a flight from the rider), where the hand answers `busy` with no card under way (the stage is
+   * `move`). OWED O297 (the contract's Enemy.goTo and Enemy.pausedUntil, read through sentTo and pausedAt of
+   * sent.ts; the lead's order of Dec 6, 2026, 11:17 PM MT): on a tick such a body is stood still or sent by
+   * its boss the module asks the hand as on any tick, and where the hand began and holds no card it puts the
+   * body back where it stood and walks it by its own pursuit, which hears the two words (index.ts, thinkHand).
+   * A hand that says nothing keeps every step of its own: one whose bodies the module's pursuit walks
+   * (`free`) is bound there already.
+   */
+  walks?: true;
+  /**
    * The heading of the card the body has under way, as the data's tables of the cards are keyed: the module
    * asks it while the body's stage is not `move` and copies it into `Enemy.act.card` (contract 3, E15). A
    * hand without it writes its bodies' `act` itself (the second hand).
