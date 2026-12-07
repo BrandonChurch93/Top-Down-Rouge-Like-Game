@@ -22,6 +22,16 @@
 // (tests/sim/boss/runner-flick-mouth.test.ts). Asked of the contract's builder, Dec 6, 2026, 1:36 AM MT. To
 // undo: the far end, one step more on every tick (the marked line of `flownAt` here, and the role's one line).
 //
+// A BENT BOLT (the Lure Bolts' arc, LA7-gloaming-glade.md l.76; MarksmanSeams.lines, `pieceOf`): its pieces
+// are hazards of their own that the contract reads as ONE thing (pieces.ts, thingOf: Hazard.pieceOf). The
+// contract's words are of the SHOT: its mouth is "the place it left its maker" and its flown the way "from
+// its mouth along the path it flew (not the straight line, where it turns)". So every piece says the BOLT's
+// mouth, the first point of its first piece, and the BOLT's flown: the way of the whole bolt on that tick,
+// by the same PICK over the bolt's whole length and whole strike (its first piece's release to its last
+// piece's end), held to the piece's own stretch of the way. Only the first piece says nought at its
+// release. (Until Dec 6, 2026, 1:18 PM MT this file read every entry of the bag as a straight bolt of its
+// own, and clause 3 went red on the first land whose signature bends a bolt: the signs' builder's join.)
+//
 // One clause, one test:
 //   1. the plain kit, both forms, through whole loops: a line says neither through its tell; on its release
 //      tick its mouth is its line's first point, a point of its own, and its flown is nought; on every later
@@ -30,12 +40,13 @@
 //      flew (the Bolt Wall on the stronger form);
 //   2. a bolt spent in flight (a hit spends it, l.156) keeps its mouth, and its flown stays where it was;
 //   3. in every land and form with the built signatures (roles.ts, rolesOn): bolts flew, the same held of
-//      each on every tick, and no hazard of the fight strays (shotStrays) on any tick.
+//      each on every tick, and no hazard of the fight strays (shotStrays) on any tick; and a bent bolt flew
+//      and was read as one, in some land of each form (the reading above is not an empty one).
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { TAU, hypot } from '../../../src/core/math';
 import { levels } from '../../../src/data/index';
-import { shotStrays } from '../../../src/sim/contract/index';
+import { shotStrays, thingOf } from '../../../src/sim/contract/index';
 import type { Hazard, Vec } from '../../../src/sim/contract/index';
 import type { RoleName } from '../../../src/sim/boss/role';
 import { rolesOn } from '../../../src/sim/boss/roles';
@@ -69,19 +80,61 @@ const landsOf = (role: RoleName, strong: boolean): number[] =>
 const hazardOf = (f: F, id: number): Hazard | undefined => f.state.hazards.find((h) => h.id === id);
 
 /** A bolt as the watch keeps it: its hazard, its volley, its line's first point and length and its clock as locked, and what it said last. */
-interface Bolt { id: number; attack: string; first: Vec; length: number; liveAt: number; endAt: number; released: boolean; mouth: Vec | undefined; flown: number; last: number; spentAt: number }
+interface Bolt {
+  id: number; attack: string; first: Vec; length: number; liveAt: number; endAt: number; released: boolean; mouth: Vec | undefined; flown: number; last: number; spentAt: number;
+  /**
+   * A piece of a bent bolt: which piece it is, the way of the bolt before it, the bolt's whole way and the
+   * bolt's own strike (its first piece's release to its last piece's end). `first` is then the bolt's first
+   * point. Absent: a bolt whole.
+   */
+  piece?: { nth: number; before: number; whole: number; from: number; until: number };
+}
 
 /** The way behind a bolt on the tick `t` of a strike of `span` ticks (the release is tick nought): the header's PICK. */
 const flownAt = (length: number, t: number, span: number): number => (length * t) / span; // the far end: t + 1
+/** What a bolt taken up should say of its way on this tick: a bolt whole by its own line and clock; a piece the bolt's way, held to its own stretch. */
+function shouldFly(b: Bolt, tickNow: number): number {
+  if (b.piece === undefined) return flownAt(b.length, tickNow - b.liveAt, b.endAt - b.liveAt);
+  const { before, whole, from, until } = b.piece;
+  return Math.min(Math.max(flownAt(whole, tickNow - from, until - from), before), before + b.length);
+}
 
 /** One tick's reading: the lines that locked on it are taken up, and what each bolt taken up says is held against the header's words. */
 function read(f: F, bolts: Map<number, Bolt>, done: Bolt[]): void {
   const tickNow = f.state.clock.tick;
   // No hazard of the fight strays, on any tick.
   expect(f.state.hazards.filter(shotStrays).map((h) => h.id), 'the hazards that stray').toEqual([]);
+  const fresh: Bolt[] = [];
   for (const s of own(f).shots) {
     if (bolts.has(s.id) || done.some((b) => b.id === s.id)) continue;
-    bolts.set(s.id, { id: s.id, attack: s.attack, first: { x: s.x0, y: s.y0 }, length: hypot(s.x1 - s.x0, s.y1 - s.y0), liveAt: s.liveAt, endAt: s.endAt, released: false, mouth: undefined, flown: 0, last: -1, spentAt: -1 });
+    const b: Bolt = { id: s.id, attack: s.attack, first: { x: s.x0, y: s.y0 }, length: hypot(s.x1 - s.x0, s.y1 - s.y0), liveAt: s.liveAt, endAt: s.endAt, released: false, mouth: undefined, flown: 0, last: -1, spentAt: -1 };
+    bolts.set(s.id, b);
+    fresh.push(b);
+  }
+  // The lines that locked on this tick are put together as the contract reads them (thingOf): the pieces of
+  // one thing, in the order they were laid, are ONE bolt, from its first piece's first point.
+  const things = new Map<number, Bolt[]>();
+  for (const b of fresh) {
+    const h = hazardOf(f, b.id);
+    if (h === undefined) continue;
+    const thing = thingOf(h);
+    things.set(thing, [...(things.get(thing) ?? []), b]);
+  }
+  for (const pieces of things.values()) {
+    if (pieces.length < 2) continue;
+    pieces.sort((a, b) => a.id - b.id);
+    const whole = pieces.reduce((sum, b) => sum + b.length, 0);
+    const from = pieces[0]!.liveAt;
+    const until = pieces[pieces.length - 1]!.endAt;
+    const mouth = pieces[0]!.first;
+    let before = 0;
+    pieces.forEach((b, nth) => {
+      // A bolt is on one piece after another, never back: each piece's clock begins no sooner than the one before it.
+      if (nth > 0) expect(b.liveAt).toBeGreaterThanOrEqual(pieces[nth - 1]!.liveAt);
+      b.piece = { nth, before, whole, from, until };
+      b.first = mouth;
+      before += b.length;
+    });
   }
   for (const b of bolts.values()) {
     const h = hazardOf(f, b.id);
@@ -94,16 +147,19 @@ function read(f: F, bolts: Map<number, Bolt>, done: Bolt[]): void {
       expect(h.mouth, `a bolt's mouth, ${b.attack}, tick ${t} of its strike`).toEqual(b.first);
       if (!b.released) {
         expect(t).toBe(0);
-        expect(h.flown).toBe(0);
+        // Nought at the release: of a bolt whole, and of the FIRST piece of a bent one (the bolt's release).
+        if (b.piece === undefined || b.piece.nth === 0) expect(h.flown).toBe(0);
         // A point of its own: no other bolt's, and plain data (a checkpoint carries it).
         for (const other of bolts.values()) if (other !== b && other.mouth !== undefined) expect(other.mouth).not.toBe(h.mouth);
         expect(JSON.parse(JSON.stringify(h.mouth))).toStrictEqual(h.mouth);
         b.mouth = h.mouth;
       }
       expect(h.mouth).toBe(b.mouth);
-      expect(h.flown, `a bolt's flown, ${b.attack}, tick ${t} of ${span}`).toBeCloseTo(flownAt(b.length, t, span), PLACES);
+      expect(h.flown, `a bolt's flown, ${b.attack}, tick ${t} of ${span}${b.piece ? `, piece ${b.piece.nth} of a bent bolt` : ''}`).toBeCloseTo(shouldFly(b, tickNow), PLACES);
       expect(h.flown!).toBeGreaterThanOrEqual(b.flown);
-      expect(h.flown!).toBeLessThanOrEqual(b.length);
+      // Never past its own far end: a bolt whole its line's length; a piece its stretch of the bolt's way.
+      expect(h.flown!).toBeLessThanOrEqual((b.piece?.before ?? 0) + b.length + (b.piece ? 1 / 10 ** PLACES : 0));
+      if (b.piece) expect(h.flown!).toBeGreaterThanOrEqual(b.piece.before - 1 / 10 ** PLACES);
       b.released = true;
       b.flown = h.flown!;
       b.last = t;
@@ -201,19 +257,30 @@ describe('the Marksman\'s bolts say their mouth and how far they have flown (Haz
     }
   });
 
-  it('3. in every land and form with the built signatures: bolts flew, each held to the same on every tick, and no hazard of the fight strays', () => {
+  it('3. in every land and form with the built signatures: bolts flew, each held to the same on every tick, and no hazard of the fight strays; a bent bolt flew and was read as ONE bolt in each form', () => {
     const rows: string[] = [];
     for (const strong of [false, true]) {
       const lands = landsOf('Marksman', strong);
       expect(lands.length).toBeGreaterThan(0);
+      /** The pieces of bent bolts that flew in this form, over all its lands. */
+      let bentFlew = 0;
       for (const land of lands) {
         const f = built(strong, land);
         const bolts = ride(f, LOOPS);
         const flew = bolts.filter((b) => b.released);
         expect(flew.length, `bolts flew, land ${land}${strong ? ' stronger' : ''}`).toBeGreaterThan(0);
         const volleys = [...new Set(flew.map((b) => b.attack))].sort();
-        rows.push(`land ${land}${strong ? ' stronger' : ''}: ${bolts.length} lines locked, ${flew.length} flew (${volleys.join(', ')}), ${whole(bolts).length} their whole strike, ${bolts.length - flew.length} never released; lines ${Math.min(...flew.map((b) => b.length))} to ${Math.max(...flew.map((b) => b.length))} L`);
+        // The pieces of bent bolts among them (a land whose signature answers the role's lines bent).
+        const pieces = bolts.filter((b) => b.piece !== undefined);
+        bentFlew += pieces.filter((b) => b.released).length;
+        // A bent bolt that flew its whole way: its last piece says, on its last tick, the bolt's whole way less the last step (the header's PICK).
+        for (const b of pieces) {
+          if (!b.released || b.endAt !== b.piece!.until || b.last !== b.endAt - b.liveAt - 1) continue;
+          expect(b.flown).toBeCloseTo(flownAt(b.piece!.whole, b.piece!.until - b.piece!.from - 1, b.piece!.until - b.piece!.from), PLACES);
+        }
+        rows.push(`land ${land}${strong ? ' stronger' : ''}: ${bolts.length} lines locked, ${flew.length} flew (${volleys.join(', ')}), ${whole(bolts).length} their whole strike, ${bolts.length - flew.length} never released; lines ${Math.min(...flew.map((b) => b.length))} to ${Math.max(...flew.map((b) => b.length))} L; ${new Set(pieces.map((b) => `${b.piece!.from} ${b.piece!.whole}`)).size} bent bolts of ${pieces.length} pieces, ${pieces.filter((b) => b.released).length} of them flown over`);
       }
+      expect(bentFlew, `pieces of bent bolts flew and were read${strong ? ', stronger' : ''}`).toBeGreaterThan(0);
     }
     console.info(`marksman-shot-mouth, the built signatures:\n${rows.join('\n')}`);
   });

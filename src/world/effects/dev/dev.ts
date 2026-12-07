@@ -62,6 +62,8 @@ import type { ChargeWords } from './unbroken';
 import { lanceTimes } from '../../../sim/weapons/knight_lance';
 import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
+import { MUSTER_TRIAL, musterBandTrial } from './muster';
+import type { MusterLook } from './muster';
 import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, kegView, kegViewAt, rollFrame } from './kegs';
 import { BOMBARDIER_KEY } from '../../../sim/boss/bombardier';
 import { PROP as FIELD_PROP } from '../../../sim/field/index';
@@ -77,7 +79,7 @@ import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
-import { REACH_STATE, greatswordReach } from '../reach';
+import { REACH, REACH_STATE, greatswordReach } from '../reach';
 import { lightLeft } from '../weapons';
 import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
 import { pyreRing } from '../pyre';
@@ -324,6 +326,21 @@ const BOLT_HAND = 'skirmisher.shot';
 const TELL = 'tell';
 export interface QuarrelPoints { release: { forward: number; up: number }; sight: { forward: number; up: number } }
 interface QuarrelPose { id: number; state: string; share: number; way: number }
+/**
+ * A STAND-IN BOLT OF SEVERAL PIECES (a sheet's words, nothing of the game; the lead's ruling of Dec 6, 2026, 1:00 PM MT,
+ * point 5; the scene's row 2533cafe and the contract's word 1a9e8d12 are on no main this page is built on). `at`: the
+ * mouth, L from the knight. `ways`, `longs`: each piece's way in radians and its length in L along the line the bolt
+ * flies (the mouth to the first joint, joint to joint, the last joint to the tip): the PAGE'S OWN. `flown`: how far the
+ * head has flown along that line. The breadth is card M1's by name. The page lays ONE live shot of the rules at the head
+ * (as its other stand-in flights) and hands THE GAME'S painter of the kind `shot` the item the scene will list: the
+ * head, the piece's way, the mouth, `flown` and the list `boltPath` (`list` false: without the list, the tail as before
+ * the build). `tell` (default true): the pieces the head has not reached stand as lanes in their tell, `share` of it
+ * spent, so that the marks' painter of this tree paints them under the shot (each piece whole, as today); `'all'`: the
+ * piece the head is on as well (for the count of a mark's edge read through the shot that flies over its own lane).
+ */
+interface BoltStandIn { at: { dx: number; dy: number }; ways: number[]; longs: number[]; flown: number; list?: boolean; tell?: boolean | 'all'; share?: number }
+const BOLT_STAND_IN_ID = Number.MAX_SAFE_INTEGER - 7000;
+
 interface Quarrelled {
   tick: number; points: QuarrelPoints; shots: 'sheet' | 'none' | 'game'; bodies: boolean; glint: boolean; look: QuarrelLook;
   pose: QuarrelPose | null; flights: { id: number; way: number; travelled: number; free: boolean; from: { x: number; y: number } }[]; hazards: unknown[];
@@ -332,6 +349,23 @@ interface Quarrelled {
   seen: { bodies: { id: number; x: number; y: number; facing: number; state: string; share: number; glint: number | null; key: string; tilt: number; squash: number; sight: { x: number; y: number }; release: { x: number; y: number } }[]; shots: { id: number; x: number; y: number; r: number; travelled: number; way: number; drawn: { x: number; y: number; height: number; side: number } }[] };
 }
 let quarrelled: Quarrelled | null = null;
+
+/**
+ * THE MUSTER LINE'S ROW, A SHEET'S STAND-IN, NOTHING OF IT IN THE GAME (dev/muster.ts; `musterHere`). No main lists the
+ * band yet (the scene's row of Dec 6, 2026, 3:24 PM MT), and this page rides a level, not a boss's fight: the two sides
+ * of the row are stand-in hazards laid in a copy of the state as the rules lay them on a marching tick (a copy of
+ * src/sim/boss/warlord.ts, rowOf, read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
+ * round the knight, and NO WALL is drawn), each with a printed mark of the family `stampede`: the floor still to be
+ * struck on its side, from the row's back to the far wall (square at the page's wall, where the game's is cut round).
+ * The marks' painter draws them. The band is the item the scene will list (kind `burst`, look 'muster.band', form
+ * 'live'), handed to a trial of dev/muster.ts right after the last of the two marks (`A`, `B`, `C`: its looks on the
+ * capsule's own ground; `Ag`, `Bg`, `Cg`: the same grown by the marks' outset); `today`: no band, the plain live
+ * capsule the scene lists today in its place; `mark`: the marks alone.
+ */
+const MUSTER_STAND_IN_ID = Number.MAX_SAFE_INTEGER - 7100;
+type MusterShow = MusterLook | 'Ag' | 'Bg' | 'Cg' | 'today' | 'mark';
+type Mustered = { tick: number; hazards: unknown[]; items: WorldItem[]; show: MusterShow; was: { kind: WorldKind; look: string; form: string; painter: WorldPainter }[] };
+let mustered: Mustered | null = null;
 
 /**
  * THE KEGS OF THE POWDER-BADGER, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (dev/kegs.ts; `kegsHere`). The Landing
@@ -516,7 +550,8 @@ let dangerHidden = false;
 /** With `dangerHidden`: the pops' own hazards are left out too (whose picture a thing at a pop is: with them gone, what stays is neither the marks' nor the pop's). */
 let popsHidden = false;
 function shownState(): State {
-  const st0000 = shownState0();
+  const st00000 = shownState0();
+  const st0000 = mustered && mustered.tick === st00000.clock.tick ? ({ ...st00000, hazards: [...st00000.hazards, ...mustered.hazards] } as unknown as State) : st00000;
   const st000 = withPops(dangerHidden ? ({ ...st0000, hazards: st0000.hazards.filter((h) => h.owner !== 'enemies' || (!popsHidden && h.own['hand'] === POP_HAND)) } as unknown as State) : st0000);
   const st00 = shotsHidden ? ({ ...st000, hazards: st000.hazards.filter((h) => !isShot(h)) } as unknown as State) : st000;
   const st = kegged && kegged.tick === st00.clock.tick ? ({ ...st00, hazards: [...st00.hazards, ...kegged.hazards], ...(kegged.props?.length || kegged.gold?.length ? { field: { ...st00.field, props: [...st00.field.props, ...(kegged.props ?? [])], coins: [...st00.field.coins, ...(kegged.gold ?? [])] } } : {}) } as unknown as State) : st00;
@@ -543,8 +578,27 @@ function shownState(): State {
  */
 const reachTwins = new Map<number, { dir: number; half: number }>();
 const REACH_TWIN_BASE = Number.MAX_SAFE_INTEGER - 5000;
+/** The look of the Lance's lane, as the game's line names it (weapons.ts, shapeLines). */
+const LANCE_STAND_IN_LOOK = 'knight_lance';
 const reachFill = greatswordReach(lightLeft);
 let reachStoodIn = false;
+/**
+ * A SHEET'S WORDS, NOTHING OF THE GAME (the lead's row for T54 of Dec 6, 2026, 12:05 PM MT: "the Greatsword s reach on the palest paving ... today beside
+ * two ways to be found on pale ground (the fill stronger up to its bound; a thin darker line at the wedge s far arc alone, no fill change) ... nothing built
+ * before my word"). `stronger`: the game's own painter of the fill with the strength named in the place of REACH.alpha, for the pictures of this page alone
+ * (the game's own set back by `built`). `line`: the fill as built and, laid by THE PAGE over it for the stand-in's twin, one thin arc inside the wedge's rim,
+ * shorter at each side by the fill's own softening, going out with the fill. The line's three numbers are the sheet's picks, typed here and nowhere in the game.
+ */
+const GAME_REACH_ALPHA: number = REACH.alpha;
+const REACH_LINE = { colour: 0x2e3848, alpha: 0.5, wideL: 0.035 } as const;
+let reachLine = false;
+function reachLineOf(item: WorldItem, sink: WorldSink, dir: number, half: number): void {
+  if (!reachLine || !(item.size > 0)) return;
+  const left = lightLeft({ ...item, look: 'greatsword', shape: 'sector', angle: dir, arc: half, state: REACH_STATE } as WorldItem, sink);
+  if (!(left > 0)) return;
+  const round = half >= Math.PI;
+  sink.add('sector', item.x, item.y, item.size, item.size, dir, REACH_LINE.colour, REACH_LINE.alpha * left, round ? Math.PI : Math.max(0, half - REACH.softRad), 1 - REACH_LINE.wideL / item.size);
+}
 function withReachTwins(st: State): State {
   if (!reachStoodIn) return st;
   const twins: unknown[] = [];
@@ -1405,7 +1459,7 @@ const effectsDev = {
    * the rules lay at a release (src/sim/enemies/skirmisher.ts, release), flown `travelled` L along `way`
    * from his ground point. The state of the rules is not written. Answers who was posed and what was laid.
    */
-  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; look?: QuarrelLook; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[]; shaft?: number; radius?: number } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number } {
+  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; look?: QuarrelLook; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[]; shaft?: number; radius?: number; bolt?: BoltStandIn } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number; bolt?: Record<string, unknown> } {
     const was = quarrelled as Quarrelled | null;
     // `shaft` (a sheet's word, the lead's ruling of Dec 5, 2026, 9:29 AM MT: "the shaft at 0.7 to 0.8 of the disks radius, a sheet and a
     // drawn test on sixteen ways first"): the game's painter's own `shaftWide` set for the pictures of THIS page until the next call, and
@@ -1443,6 +1497,36 @@ const effectsDev = {
         own: { hand: BOLT_HAND, vx: dx * step, vy: dy * step, group: f.id, rays: 1, stays: false, free: f.free, ox: f.from.x, oy: f.from.y },
       };
     });
+    // THE STAND-IN BOLT OF SEVERAL PIECES (BoltStandIn)
+    const b0 = opts.bolt && opts.bolt.ways.length > 0 && opts.bolt.ways.length === opts.bolt.longs.length ? opts.bolt : null;
+    let bolt: null | { places: { x: number; y: number }[]; head: { x: number; y: number }; way: number; piece: number; r: number; path: number[] } = null;
+    if (b0) {
+      const br = kitCardNumber('M1', 'Tell', 'wide_L') / 2;
+      const places = [{ x: at.x + b0.at.dx, y: at.y + b0.at.dy }], starts = [0];
+      b0.ways.forEach((w, i) => { places.push({ x: places[i]!.x + Math.cos(w) * b0.longs[i]!, y: places[i]!.y + Math.sin(w) * b0.longs[i]! }); starts.push(starts[i]! + b0.longs[i]!); });
+      let piece = 0;
+      while (piece + 1 < b0.ways.length && b0.flown >= starts[piece + 1]!) piece++;
+      const way = b0.ways[piece]!, dx = Math.cos(way), dy = Math.sin(way), d = b0.flown - starts[piece]!;
+      const head = { x: places[piece]!.x + dx * d, y: places[piece]!.y + dy * d };
+      bolt = { places, head, way, piece, r: br, path: places.flatMap((pl) => [pl.x, pl.y]) };
+      (hazards as unknown[]).push({
+        id: BOLT_STAND_IN_ID, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: head.x - dx * step, y0: head.y - dy * step, x1: head.x, y1: head.y, r: br },
+        liveAt: now, endAt: now + ticks, once: true, raw: 0,
+        prev: { x: head.x - dx * step, y: head.y - dy * step },
+        own: { hand: BOLT_HAND, vx: dx * step, vy: dy * step, group: BOLT_STAND_IN_ID, rays: 1, stays: false, free: true, ox: places[0]!.x, oy: places[0]!.y },
+      });
+      const tellTicks = ticksOf(settingNumber('marksman.fan.tell_s')), spent = Math.round((b0.share ?? 0.85) * tellTicks);
+      if (b0.tell !== false) for (let j = b0.tell === 'all' ? piece : piece + 1; j < b0.ways.length; j++) {
+        // a piece's own capsule: its middle line ends half the breadth short of the tip (the list's outer places lie that far beyond: world.ts, boltPath)
+        const cx = Math.cos(b0.ways[j]!), cy = Math.sin(b0.ways[j]!), short = j === b0.ways.length - 1 ? br : 0;
+        (hazards as unknown[]).push({
+          id: BOLT_STAND_IN_ID - 1 - j, ownerId: -1, owner: 'enemies', attack: kitCard('M1').name, class: 'Hit', phase: 'tell',
+          shape: { kind: 'capsule', x0: places[j]!.x, y0: places[j]!.y, x1: places[j + 1]!.x - cx * short, y1: places[j + 1]!.y - cy * short, r: br },
+          tellAt: now - spent, liveAt: now - spent + tellTicks, endAt: now - spent + tellTicks + ticks, once: true, raw: 0, own: {},
+        });
+      }
+    }
     const body = lookFor('enemy', BOWMAN, BOWMAN_FORM);
     const shot = lookFor('shot', '', '');
     // the body's own clips, where this tree's bodies hold his line (src/world/bodies/index.ts, PAINTED): his pose is read as his painter reads it
@@ -1503,7 +1587,22 @@ const effectsDev = {
       if (f) q.seen.shots.push({ id: item.id, x: item.x, y: item.y, r: item.size, travelled: f.travelled, way: f.way, drawn: drawnAt(item.x, item.y, f) });
       if (q.shots === 'sheet') sheet(item, sink);
     });
-    return { bowman: man ? man.id : null, at: man ? { x: man.pos.x, y: man.pos.y } : null, flights: flights.length, stepL: step, settleL: settingNumber('shot_settle_L') };
+    // the stand-in bolt: the game's own painter of the kind `shot`, handed the item the scene will list (the page's words alone are the head, the way, the mouth, `flown` and the list)
+    if (bolt && b0 && q.shots === 'game' && shot) register('shot', ANY, ANY, (item, sink) => {
+      if (item.id !== BOLT_STAND_IN_ID) { shot(item, sink); return; }
+      const it = { ...item, x: bolt.head.x, y: bolt.head.y, angle: bolt.way, from: bolt.places[0]!, flown: b0.flown, ...(b0.list === false ? {} : { boltPath: bolt.path }) } as unknown as WorldItem;
+      q.seen.shots.push({ id: item.id, x: it.x, y: it.y, r: it.size, travelled: b0.flown, way: bolt.way, drawn: drawnAt(it.x, it.y, { travelled: b0.flown, way: bolt.way }) });
+      shot(it, sink);
+    });
+    const pxOf = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const boltSaid = bolt && b0 ? {
+      by: 'the dev page: a stand-in bolt of several pieces, the item the scene will list handed to the game\'s own painter of the kind shot; its lengths and bends are the page\'s own',
+      pxPerL: k, breadthL: bolt.r * 2, flownL: b0.flown, piece: bolt.piece, list: b0.list !== false, tell: b0.tell ?? true, ways: b0.ways, longsL: b0.longs,
+      placesPx: bolt.places.map((pl) => pxOf(pl.x, pl.y)), headPx: pxOf(bolt.head.x, bolt.head.y),
+      liftL: settingNumber('shot_flight_height_L'), bodyL: settingNumber('shot_body_max_len_L') * GAME_QUARREL.len, tailL: settingNumber('shot_tail_len_L'), tailPieces: GAME_QUARREL.tailPieces,
+      tailWideL: bolt.r * Math.max(GAME_QUARREL.headWide, GAME_QUARREL.vaneWide), tailEndWide: GAME_QUARREL.tailEndWide, tailTurnMost: GAME_QUARREL.tailTurnMost,
+    } : undefined;
+    return { bowman: man ? man.id : null, at: man ? { x: man.pos.x, y: man.pos.y } : null, flights: flights.length, stepL: step, settleL: settingNumber('shot_settle_L'), ...(boltSaid ? { bolt: boltSaid } : {}) };
   },
   /**
    * THE KEGS, for one still (dev/kegs.ts; nothing of the rules' state is written). Places `dx`, `dy` in L from the
@@ -2002,6 +2101,82 @@ const effectsDev = {
       .sort((a, b) => a.dL - b.dL);
     return { tick: st.clock.tick, men, shots: st.hazards.filter((h) => h.own['hand'] === BOLT_HAND && h.phase === 'live').length };
   },
+  /**
+   * THE MUSTER LINE'S ROW (see `Mustered`): `way` the march's way in radians, `gap` the aisle's middle across the march from
+   * the knight in L (to the march's left where over nought), `share` of the march run, `show` a trial's look, `today` or
+   * `mark`. null: taken off again. Answers what was laid, each place also as a point of this window.
+   */
+  musterHere(opts: null | { way: number; gap: number; share: number; show: MusterShow }): Record<string, unknown> {
+    if (mustered) for (const w of mustered.was) register(w.kind, w.look, w.form, w.painter);
+    mustered = null;
+    if (!opts) return {};
+    const st = need().state;
+    const now = st.clock.tick, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const R = settingNumber('boss_arena_radius_L'), deep = kitCardNumber('W4', 'Tell', 'deep_L'), gapL = kitCardNumber('W4', 'Tell', 'wide_L');
+    const ring = { x: st.rider.pos.x, y: st.rider.pos.y };
+    const ux = Math.cos(opts.way), uy = Math.sin(opts.way), lx = -uy, ly = ux;
+    const at = (along: number, across: number): { x: number; y: number } => ({ x: ring.x + ux * along + lx * across, y: ring.y + uy * along + ly * across });
+    const tellTicks = ticksOf(settingNumber('warlord.muster.tell_s')), marchTicks = Math.max(1, ticksOf((R + R) / settingNumber('speed_run')));
+    const gone = Math.round(opts.share * marchTicks);
+    const front = -R + (R + R) * opts.share;
+    const hazards: unknown[] = [], items: WorldItem[] = [], sides: Record<string, unknown>[] = [];
+    [1, -1].forEach((side, n) => {
+      // src/sim/boss/warlord.ts, rowOf, line for line
+      const to = Math.min(Math.max(front, -R), R);
+      const from = Math.min(Math.max(front - deep, -R), to);
+      let r = (to - from) / 2;
+      const along = to - r;
+      const edge = side * opts.gap + gapL / 2;
+      let far = Math.sqrt(Math.max(0, (R - r) * (R - r) - along * along));
+      let near = edge + r;
+      if (near > far) {
+        const room = edge + R > 0 ? (R * R - along * along - edge * edge) / ((edge + R) * 2) : 0;
+        r = Math.max(0, Math.min(r, room));
+        near = edge + r;
+        far = near;
+      }
+      near = Math.max(near, -far);
+      const a = at(along, side * near), b = at(along, side * far);
+      const id = MUSTER_STAND_IN_ID - n;
+      const times = { tellAt: now - gone - tellTicks, liveAt: now - gone, endAt: now - gone + marchTicks, once: false, raw: 1, own: {} };
+      const who = { ownerId: -1, owner: 'boss', attack: kitCard('W4').name, class: 'Hit', phase: 'live' };
+      const shape = { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+      // the side's printed mark: the floor still to be struck, from the row's back to the far wall, from the aisle's edge to the page's wall
+      const mid = at((from + R) / 2, side * (edge + R) / 2);
+      const box = R > edge && R > from ? { kind: 'box', x: mid.x, y: mid.y, hx: (ux * (R - from)) / 2, hy: (uy * (R - from)) / 2, w: (R - edge) / 2 } : null;
+      if (box) hazards.push({ id, ...who, shape, ...times, mark: { kind: 'stampede', shape: box, from: times.tellAt } });
+      if (opts.show === 'today' && r > 0) hazards.push({ id: id - 10, ...who, shape, ...times });
+      if (r > 0) items.push({ kind: 'burst', look: 'muster.band', form: 'live', id, x: a.x, y: a.y, x2: b.x, y2: b.y, size: r, angle: opts.way, t: opts.share, value: side } as unknown as WorldItem);
+      const e0 = at(along, side * edge);
+      sides.push({ side, id, r, rPx: Math.round(r * k * 100) / 100, firstPx: px(a.x, a.y), secondPx: px(b.x, b.y), aisleEdgePx: px(e0.x, e0.y), longL: far - near, markBox: box, markBoxMidPx: box ? px(box.x, box.y) : null });
+    });
+    const m: Mustered = { tick: now, hazards, items, show: opts.show, was: [] };
+    mustered = m;
+    // the lines the scene asks for the two marks' items: a draw of the copy, then its own list read
+    scene.draw(shownState(), 1);
+    const list = (scene as unknown as { model: { out: DrawItem[] } }).model.out;
+    const mine = list.filter((it) => it.id === MUSTER_STAND_IN_ID || it.id === MUSTER_STAND_IN_ID - 1);
+    const last = mine.length ? mine[mine.length - 1]!.id : -1;
+    const band = opts.show === 'today' || opts.show === 'mark' ? null : musterBandTrial(opts.show.charAt(0) as MusterLook, opts.show.endsWith('g'));
+    const seen = new Set<string>();
+    for (const it of mine) {
+      const key = `${it.kind}|${it.look}|${it.form}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const kind = it.kind as WorldKind;
+      const painter = lookFor(kind, it.look, it.form);
+      if (!painter) continue;
+      m.was.push({ kind, look: it.look, form: it.form, painter });
+      if (band) register(kind, it.look, it.form, (item, sink) => { painter(item, sink); if (item.id === last) for (const b of m.items) band(b, sink); });
+    }
+    return {
+      by: "the dev page: a stand-in row of the Muster Line on open floor (no ring's wall), the rules' own capsules a side and a printed Stampede box a side; the band is the item the scene will list, handed to a trial of dev/muster.ts",
+      pxPerL: k, way: opts.way, gapL: opts.gap, share: opts.share, show: opts.show, frontL: front, ringL: R, deepL: deep, aisleL: gapL, ringPx: px(ring.x, ring.y), marchTicks, tellTicks,
+      sides, marksListed: mine.map((it) => ({ kind: it.kind, id: it.id, look: it.look, form: it.form, mark: (it as unknown as { mark?: string }).mark ?? null })), trial: MUSTER_TRIAL,
+    };
+  },
   /** What the quarrel's wraps laid in the picture last shown (`quarrelsHere`), each place also as a point of this window: read after `show`. */
   quarrelsSeen(): { pxPerL: number; bodies: unknown[]; shots: unknown[] } {
     const v = need().state.view;
@@ -2423,12 +2598,25 @@ const effectsDev = {
   /**
    * The page's stand-in for the scene's row of the Greatsword's reach (see `withReachTwins`): `ground` lists the twin on the ground under the marks and hands it
    * to the game's own painter of the fill; `today` is the game as this tree draws it (no item of the state `reach` is listed until the scene's row stands, so no
-   * fill). The Lance's band needs no stand-in: it is laid for the lane's own item.
+   * fill). THE LANCE (from Dec 6, 2026, 1:15 PM MT the game's line lays the band for the item of the state `reach` alone, which the scene's row e4a4f23a lists
+   * and this tree does not): under `ground` the page hands the lane's own item to THE GAME'S OWN line twice, first with the state `reach` and every other word
+   * its own (the band alone), then as it is (the thrust alone). So the band lies at the lane's own item, where the build of 12:03 PM laid it; WHERE it lies among
+   * the bodies and the marks is the scene's and is not shown by this stand-in. Taken out with `withReachTwins`.
    */
   reach(mode: 'today' | 'ground'): { stoodIn: boolean } {
     reachStoodIn = mode === 'ground';
-    if (reachStoodIn) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) reachFill({ ...item, look: 'greatsword', shape: 'sector', angle: w.dir, arc: w.half, state: REACH_STATE } as WorldItem, sink); });
+    if (reachStoodIn) {
+      const lance = weaponLines(frameInfo).find((l) => l.look === LANCE_STAND_IN_LOOK)?.painter;
+      if (lance) register('shape', LANCE_STAND_IN_LOOK, ANY, (item, sink) => { lance({ ...item, state: REACH_STATE } as WorldItem, sink); lance(item, sink); });
+    }
+    if (reachStoodIn) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) { reachFill({ ...item, look: 'greatsword', shape: 'sector', angle: w.dir, arc: w.half, state: REACH_STATE } as WorldItem, sink); reachLineOf(item, sink, w.dir, w.half); } });
     return { stoodIn: reachStoodIn };
+  },
+  /** A sheet's word (see REACH_LINE): `built`, the game's own; `stronger`, the fill at the strength named; `line`, the page's thin arc over the fill as built. */
+  reachWay(way: 'built' | 'stronger' | 'line', strength?: number): { alpha: number; line: boolean; lineOf: typeof REACH_LINE } {
+    (REACH as { alpha: number }).alpha = way === 'stronger' && strength !== undefined && strength > 0 && strength <= 1 ? strength : GAME_REACH_ALPHA;
+    reachLine = way === 'line';
+    return { alpha: REACH.alpha, line: reachLine, lineOf: REACH_LINE };
   },
   blowHidden(look: string): void { register('shape', look, ANY, () => { /* nothing */ }); },
   /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
