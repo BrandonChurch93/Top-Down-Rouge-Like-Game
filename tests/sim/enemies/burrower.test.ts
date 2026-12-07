@@ -6,7 +6,7 @@ import type { Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
 import { burrower, digging, eruptCap, secondSite, underground } from '../../../src/sim/enemies/burrower';
 import type { Laid } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { classOf, num } from '../../../src/sim/enemies/reads';
+import { classOf, markTougher, num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
@@ -291,10 +291,10 @@ describe('Erupt, Burrower', () => {
     expect(run(num(ERUPT, 'capThroughLand') + 1)).toEqual([0, 1]);
   });
 
-  it('lays a longer, wider strip and rests less on a tougher level', () => {
+  it('a tougher body lays a longer, wider strip and rests less', () => {
     const { bed, e } = bedWith('regular');
-    const { state, ctx, data } = bed;
-    state.meta.level = { ...state.meta.level, level: data.number('tier2_from_level') };
+    const { state, ctx } = bed;
+    markTougher(e);
     const ring = toTell(bed, e);
     expect(ring.shape).toEqual(strip(ERUPT, e.pos, { x: 1, y: 0 }, num(ERUPT, 'tougher_stripLength_L'), num(ERUPT, 'tougher_stripWidth_L')));
     expect(bed.until(() => keysOf(e).st === 'move')).toBe(true);

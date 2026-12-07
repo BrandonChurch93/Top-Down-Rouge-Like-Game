@@ -68,9 +68,9 @@ function regular(o: Enemy): boolean {
 }
 
 /** The bodies a rally would link from where the Banner stands: the nearest first, ties by arrival, to its count. */
-export function rallyTargets(state: State, ctx: Ctx, e: Enemy): Enemy[] {
+export function rallyTargets(state: State, _ctx: Ctx, e: Enemy): Enemy[] {
   const heading = headingOf(e);
-  const count = tierOf(e) === 'elite' ? num(heading, 'targets') : tierNum(state, ctx, heading, 'targets');
+  const count = tierOf(e) === 'elite' ? num(heading, 'targets') : tierNum(e, heading, 'targets');
   return state.enemies
     .filter((o) => o.id !== e.id && eligible(state, o) && dist(o.pos, e.pos) <= num(heading, 'range_L'))
     .map((o) => ({ o, d: dist(o.pos, e.pos) }))

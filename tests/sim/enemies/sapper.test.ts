@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { classesOf, classOf, marked, num } from '../../../src/sim/enemies/reads';
+import { classesOf, classOf, markTougher, marked, num } from '../../../src/sim/enemies/reads';
 import { blastRadius, deadRadius, sapper } from '../../../src/sim/enemies/sapper';
 import { NEUTRAL_MARK_KINDS } from '../../../src/sim/contract/index';
 import { RIDE_LIMIT_MS, makeHandBed } from './handbed';
@@ -111,9 +111,9 @@ describe('Lit Fuse, Sapper', () => {
     expect(armedOf(num(LIT, 'capLaterFromLand'), apart / 2)).toBe(num(LIT, 'cap'));
   });
 
-  it('takes the tougher tier\'s radius, and its ring leaves with a body that is removed before the blast', () => {
+  it('a tougher body takes the tougher tier\'s radius, and its ring leaves with a body that is removed before the blast', () => {
     const { bed, e } = bedWith('regular', num(LIT, 'range_L'));
-    bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('tier2_from_level') };
+    markTougher(e);
     expect(blastRadius(bed.state, bed.ctx, e)).toBe(num(LIT, 'tougher_radius_L'));
     bed.step();
     expect(bed.hazardsOf(e)[0]!.shape).toMatchObject({ r: num(LIT, 'tougher_radius_L') });
@@ -243,13 +243,15 @@ describe('Dead Fuse', () => {
     }
   });
 
-  it('takes the elite\'s radius for an elite and the tougher tier\'s for a regular', () => {
+  it('takes the elite\'s radius for an elite and the tougher tier\'s for a tougher regular', () => {
     const { bed, e } = bedWith('elite', num(DEEP, 'range_L'));
     expect(deadRadius(bed.state, bed.ctx, e)).toBe(num(DEAD, 'eliteRadius_L'));
     const regular = bed.put(LAND, BODY, 'regular', { x: 0, y: 0 });
     expect(deadRadius(bed.state, bed.ctx, regular)).toBe(num(DEAD, 'radius_L'));
-    bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('tier2_from_level') };
+    markTougher(regular);
     expect(deadRadius(bed.state, bed.ctx, regular)).toBe(num(DEAD, 'tougher_radius_L'));
+    // An elite holds no tier: the word on its body changes nothing of it.
+    markTougher(e);
     expect(deadRadius(bed.state, bed.ctx, e)).toBe(num(DEAD, 'eliteRadius_L'));
   });
 });

@@ -5,7 +5,7 @@ import { shapeBox } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { charger, legOf } from '../../../src/sim/enemies/charger';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { classOf, marked, num } from '../../../src/sim/enemies/reads';
+import { classOf, markTougher, marked, num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
@@ -241,9 +241,9 @@ describe('Ram, Telegraphed Charger', () => {
     expect(active(late, true)).toBe(num(RAM, 'cap'));
   });
 
-  it('runs the tougher tier\'s longer lane in its longer time', () => {
+  it('a tougher body runs the tougher tier\'s longer lane in its longer time', () => {
     const { bed, e } = bedWith('regular', RAM);
-    bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('tier2_from_level') };
+    markTougher(e);
     expect(legOf(bed.state, bed.ctx, e, 0)).toEqual({ len: num(RAM, 'tougher_laneLength_L'), seconds: num(RAM, 'tougher_strike_s'), tell: num(RAM, 'tell_s') });
     const k = keysOf(e);
     bed.rider({ x: mid(RAM), y: num(RAM, 'tougher_laneLength_L') });

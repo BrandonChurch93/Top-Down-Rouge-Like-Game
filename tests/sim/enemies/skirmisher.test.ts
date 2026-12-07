@@ -5,7 +5,7 @@ import { hypot } from '../../../src/core/math';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { radians } from '../../../src/sim/enemies/bodies';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { classOf, marked, num } from '../../../src/sim/enemies/reads';
+import { classOf, markTougher, marked, num } from '../../../src/sim/enemies/reads';
 import { rayBearings, skirmisher, skirmisherCap } from '../../../src/sim/enemies/skirmisher';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
@@ -162,9 +162,9 @@ describe('Single Bolt, Skirmisher', () => {
     expect(caps).toEqual([num(BOLT, 'capInLessons'), num(BOLT, 'cap'), num(BOLT, 'capLater')]);
   });
 
-  it('takes the tougher tier\'s cooldown from the level the tier begins', () => {
+  it('a tougher body takes the tougher tier\'s cooldown', () => {
     const { bed, e } = bedWith('regular', BOLT);
-    bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('tier2_from_level') };
+    markTougher(e);
     bed.rider({ x: 0, y: num(BOLT, 'shotReach_L') + mid(BOLT) });
     e.pos = { x: mid(BOLT), y: bed.state.rider.pos.y };
     const k = keysOf(e);

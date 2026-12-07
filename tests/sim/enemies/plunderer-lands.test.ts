@@ -18,7 +18,7 @@ import type { Enemy } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { burstOf, playOf, plunderer } from '../../../src/sim/enemies/plunderer';
-import { num } from '../../../src/sim/enemies/reads';
+import { markTougher, num } from '../../../src/sim/enemies/reads';
 import { RIDE_LIMIT_MS, makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 import { VIEW_OF_ONE, makeBed } from './driver';
@@ -149,15 +149,18 @@ describe.each(later)('the Sprint body of $land, $name ($size x)', (row) => {
     expect(playOf(e).burstUntil).toBe(bed.state.clock.tick + bed.ctx.ticks(burst.burst_s));
   });
 
-  it('rests the tougher tier\'s shorter rest on the level it is first met, the data\'s own rest under that tier', { timeout: FILE_MS }, () => {
+  // The tier is a word of the body (the director's, by its clock: src/sim/director/tier.ts), no number of the
+  // level: under the tier's first level, on it and on the level that first meets the body alike.
+  it('a tougher body rests the tougher tier\'s shorter rest and a plain one the data\'s own, whatever the level\'s number', { timeout: FILE_MS }, () => {
     const tier = probe.data.number('tier2_from_level');
     for (const level of [row.firstMet, tier - 1, tier]) {
-      const { bed } = bedWith(row, half(), level);
-      const burst = burstOf(bed.state, bed.ctx);
-      if (!burst) return;
+      const { bed, e } = bedWith(row, half(), level);
+      const plain = burstOf(bed.state, bed.ctx, e);
+      if (!plain) return;
       const settings = bed.data.tables.settings as Record<string, { value: unknown } | undefined>;
-      const rest = level >= tier ? num(KICK, 'tougher_burstRest_s') : settings['plunderer_burst_rest_s']?.value;
-      expect(burst.rest_s, `level ${level}`).toBe(rest);
+      expect(plain.rest_s, `plain on level ${level}`).toBe(settings['plunderer_burst_rest_s']?.value);
+      markTougher(e);
+      expect(burstOf(bed.state, bed.ctx, e)!.rest_s, `tougher on level ${level}`).toBe(num(KICK, 'tougher_burstRest_s'));
     }
     expect(num(KICK, 'tougher_burstRest_s')).toBeLessThan((probe.data.tables.settings as Record<string, { value: number }>)['plunderer_burst_rest_s']!.value);
   });

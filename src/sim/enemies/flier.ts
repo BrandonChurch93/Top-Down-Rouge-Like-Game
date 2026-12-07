@@ -35,11 +35,11 @@ export function landed(state: State, e: Enemy): boolean {
   return k.st === 'recover' || (k.st === 'strike' && state.clock.tick >= playOf(e).downAt);
 }
 
-/** The radius of a dive's ring: the tougher tier's for a regular (l.447), the second dive's for an elite's second (l.454). */
-export function ringRadius(state: State, ctx: Ctx, e: Enemy, nth: number): number {
+/** The radius of a dive's ring: the tougher tier's for a tougher regular (l.447), the second dive's for an elite's second (l.454). */
+export function ringRadius(_state: State, _ctx: Ctx, e: Enemy, nth: number): number {
   const heading = headingOf(e);
   if (tierOf(e) === 'elite') return num(heading, nth === 0 ? 'ringRadius_L' : 'secondRingRadius_L');
-  return tierNum(state, ctx, heading, 'ringRadius_L');
+  return tierNum(e, heading, 'ringRadius_L');
 }
 
 /**

@@ -41,7 +41,11 @@ export type GuardPose = 'up' | 'down';
 
 /** What the module lends a hand. Every call is the module's own rule, so that each is kept in one place. */
 /** A Small Child of a body (ENEMIES-behaviours.md l.343): its health class and the id of the parent it broke from. */
-export interface SmallChild { hpClass: string; of: number }
+/**
+ * `tough`: the child is the tougher form, as the body it broke from was (./splitter.ts, childClassOf); the
+ * module writes the word on it at its birth (./reads.ts, markTougher). Absent on a plain brood's child.
+ */
+export interface SmallChild { hpClass: string; of: number; tough?: true }
 
 /**
  * A damage shape of a card that would begin, as Keep a way out reads it (ENEMIES-behaviours.md l.39; the

@@ -30,7 +30,7 @@ import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSn
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
-import { classOrNone, marked } from './reads';
+import { classOrNone, markTougher, marked, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
 import { onPost, outward, postOf } from './post';
@@ -1094,14 +1094,17 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
 }
 
 /**
- * The half angle of a body's guard on the level being ridden: the tougher tier's from the level tier2_from_level
- * of a land on (BALANCE.md l.230, "level 6 of each land"; ENEMIES-rosters.md l.23).
- * PICK (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"): the rules hold no
- * tier of a body; of the tougher tier they take this one line, the wider arc, by the level's number alone.
+ * The half angle of a body's guard: the tougher tier's wider arc for a tougher body (ENEMIES-behaviours.md
+ * l.175; ./reads.ts, tougher: the director's word of the body, by its clock of the tier, l.717 to l.719), the
+ * regular's for a plain one. No number of the level is read: on a level of the tier a body sent plain keeps
+ * the regular's arc.
+ * PICK (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"; the lead's ruling
+ * of Dec 7, 2026, 9:22 AM MT, reading (a)): a tougher body takes what its cards change and nothing of
+ * health, damage or experience; `tier2_hp`, `tier2_dmg` and `tier2_xp` are read by no rule. To undo: a
+ * multiplier at the spawn, by the same word of the body.
  */
-function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
-  if (def.guardHalfTough === def.guardHalf) return def.guardHalf;
-  return state.meta.level.level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
+function guardHalfOf(e: Enemy, def: BodyDef): number {
+  return tougher(e) ? def.guardHalfTough : def.guardHalf;
 }
 
 /**
@@ -1962,6 +1965,8 @@ export function hostOf(state: State, ctx: Ctx): Host {
         child.contactClass = 'Graze';
         child.carriesGold = false;
         ai.small = 1;
+        // The tier of the brood (./splitter.ts, childClassOf): the child of a tougher body carries the word.
+        if (small.tough) markTougher(child);
       } else if (hpClass !== undefined && classHp !== null && hpClass !== child.hpClass) {
         // A child of a class the caller names (ENEMIES-elites.md l.77, "Kennel Call raises Fodder Gargoyle
         // Hounds at Run speed with Pack Flanker pursuit and Cut-in").
@@ -2505,7 +2510,7 @@ export const enemies: EnemiesModule = {
     // Captain's does.
     // A named elite's cards are the second hand's, and so is the pose of his guard on this tick (GuardPose,
     // in its bag): down in the recovery of a card that opens him, up through his Rally's.
-    const half = guardHalfOf(state, ctx, def);
+    const half = guardHalfOf(e, def);
     const pose = handOf(e) ? (e.ai['elite'] as unknown as EliteBag | undefined)?.guard ?? 'up' : ai.st === 'recover' ? 'down' : 'up';
     const up = half > 0 && pose === 'up';
     const guarded = up && hitGuarded(state, hit, e.pos, ai.fx, ai.fy, half);

@@ -14,7 +14,7 @@ import { hypot } from '../../../src/core/math';
 import type { Enemy, Hazard, LevelId, SimEvent } from '../../../src/sim/contract/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { bodyId } from '../../../src/sim/enemies/index';
-import { num, tierNum } from '../../../src/sim/enemies/reads';
+import { num } from '../../../src/sim/enemies/reads';
 import { blastRadius, deadRadius } from '../../../src/sim/enemies/sapper';
 import { buildModules, createSim, enemyById } from '../../../src/sim/index';
 import type { RunStart, Sim } from '../../../src/sim/index';
@@ -118,8 +118,10 @@ describe('O192 on the real loop: a Sapper\'s blast and the fight\'s own body (EN
       const { state, ctx } = f.sim;
       expect(f.boss.form).toBe(form);
       const range = num(LIT, 'range_L');
-      // How far from the boss's body a regular's blast still reaches it: the level's radius of the card and the body's own.
-      const reach = tierNum(state, ctx, LIT, 'radius_L') + f.boss.hurtRadius;
+      // How far from the boss's body a regular's blast still reaches it: the radius of the card and the body's
+      // own. The Sapper this test puts is a plain body (the tier is the director's word of a body, no number of
+      // the level), so the radius is the card's plain one.
+      const reach = num(LIT, 'radius_L') + f.boss.hurtRadius;
       let sapper: Enemy | null = null;
       let ring: Hazard | null = null;
       for (let i = 0; i < f.cap && struck === 0; i++) {

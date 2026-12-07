@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { banner, eligible, linkedTo, rallyTargets, underCap } from '../../../src/sim/enemies/banner';
 import { keysOf, linked } from '../../../src/sim/enemies/hand';
-import { num } from '../../../src/sim/enemies/reads';
+import { markTougher, num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
@@ -85,11 +85,11 @@ describe('Rally, War Banner', () => {
     expect(bed.links.length).toBe(1);
   });
 
-  it('takes one more target on a tougher level', () => {
+  it('a tougher body takes one more target', () => {
     const { bed, e, near } = bedWith('regular', num(RALLY, 'tougher_targets') + 1, num(RALLY, 'range_L') / 2);
-    const { state, ctx, data } = bed;
+    const { state, ctx } = bed;
     expect(rallyTargets(state, ctx, e).length).toBe(num(RALLY, 'targets'));
-    state.meta.level = { ...state.meta.level, level: data.number('tier2_from_level') };
+    markTougher(e);
     expect(rallyTargets(state, ctx, e)).toEqual(near.slice(0, num(RALLY, 'tougher_targets')));
   });
 

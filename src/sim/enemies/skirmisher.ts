@@ -479,7 +479,7 @@ export const skirmisher: Hand = {
     } else if (k.st === 'recover' && over(state, e)) {
       k.st = 'move';
       // The cooldown runs from the recovery's end (l.254); the tougher tier's is the regular's alone (l.250).
-      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'regular' ? tierNum(state, ctx, heading, 'cooldown_s') : num(heading, 'cooldown_s'));
+      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'regular' ? tierNum(e, heading, 'cooldown_s') : num(heading, 'cooldown_s'));
     }
     if (k.st !== 'move') {
       e.vel = { x: 0, y: 0 };

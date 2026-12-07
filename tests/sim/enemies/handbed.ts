@@ -10,6 +10,7 @@ import { GAITS, bodyId, gaitSpeed, rosterBody } from '../../../src/sim/enemies/b
 import type { Gait, Hand, Host, SmallChild } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { burstOf, playOf } from '../../../src/sim/enemies/plunderer';
+import { markTougher } from '../../../src/sim/enemies/reads';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 
 /**
@@ -78,6 +79,8 @@ export function makeHandBed(hands: readonly Hand[], seed?: number, view?: number
         if (!bed.allow.child(pos)) return null;
         const child = make(body, 'regular', pos, small?.hpClass);
         child.ai['parent'] = parent ? parent.id : small ? small.of : -1;
+        // The tier of a brood, as the module writes it (src/sim/enemies/index.ts, spawnChild).
+        if (small?.tough) markTougher(child);
         bed.children.push(child);
         return child;
       },
@@ -190,7 +193,7 @@ export function makeHandBed(hands: readonly Hand[], seed?: number, view?: number
  * names no burst there is none to spend, and nothing is written.
  */
 export function spendBurst(bed: HandBed, e: Enemy): void {
-  const burst = burstOf(bed.state, bed.ctx);
+  const burst = burstOf(bed.state, bed.ctx, e);
   if (!burst) return;
   const play = playOf(e);
   play.burstUntil = bed.state.clock.tick;

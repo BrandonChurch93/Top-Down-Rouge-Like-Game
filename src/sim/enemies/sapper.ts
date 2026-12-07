@@ -34,14 +34,14 @@ function headingOf(e: Enemy): string {
   return isElite(e) ? DEEP : LIT;
 }
 
-/** The radius of a body's live blast on this level (l.287: the tougher tier's is the regular's). */
-export function blastRadius(state: State, ctx: Ctx, e: Enemy): number {
-  return isElite(e) ? num(DEEP, 'radius_L') : tierNum(state, ctx, LIT, 'radius_L');
+/** The radius of a body's live blast (l.287: the tougher tier's is a tougher regular's). */
+export function blastRadius(_state: State, _ctx: Ctx, e: Enemy): number {
+  return isElite(e) ? num(DEEP, 'radius_L') : tierNum(e, LIT, 'radius_L');
 }
 
 /** The radius of the Dead Fuse of a body (l.309). */
-export function deadRadius(state: State, ctx: Ctx, e: Enemy): number {
-  return isElite(e) ? num(DEAD, 'eliteRadius_L') : tierNum(state, ctx, DEAD, 'radius_L');
+export function deadRadius(_state: State, _ctx: Ctx, e: Enemy): number {
+  return isElite(e) ? num(DEAD, 'eliteRadius_L') : tierNum(e, DEAD, 'radius_L');
 }
 
 /**
