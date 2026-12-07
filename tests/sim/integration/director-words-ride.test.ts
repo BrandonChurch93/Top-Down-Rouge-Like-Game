@@ -6,29 +6,32 @@
 // src/sim/enemies/index.ts and hand.ts, so that their owner turns them into calls with no value moved);
 // and a ride on modules that ask the readings at every call is the ride that asks none, at every checkpoint
 // and at its end, with no fault of the bed (which asks directorWordsStray of every tick).
-// What the ride meets is counted and not typed: a lesson's beat it must meet, or the first claim is empty;
-// a ring, a stampede inside walls and a running warning it may not meet in its length: those three are
-// held by the fixtures of tests/sim/contract/director-words.test.ts.
-// No number is typed: the ride's length is a length of the plan, every count is of what the ride met.
+// What the ride meets is counted and not typed. It is the bed's kiter's ride of the first level from its
+// start to the landing of its first ring and the least gap of two events on (ev_ring_first_s, ev_ring_warn_s,
+// ev_min_gap_s), so it must meet a lesson's beat with its role and its first tell, a running warning's
+// promise and a ring's gap, or a claim is empty; a stampede inside walls it cannot meet (the first level
+// has no walls): that one is held by the fixtures of tests/sim/contract/director-words.test.ts.
+// The first form of this file (6584e785) rode run_checkpoint_s with a steer held to the right, and met no
+// lesson's beat: the first begins a minute in. The ride is lengthened here and its rider is the bed's own;
+// no claim is taken out.
+// No number is typed: the ride's length is three lengths of the plan, every count is of what the ride met.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { buildModules, crossingAt, lessonOf, promisedBodies, ringGapAt, ticksOf } from '../../../src/sim/index';
-import type { InputBody, Modules, State } from '../../../src/sim/index';
-import { BED_SEEDS, COMPASS, bedRun } from './bed';
+import type { Modules, State } from '../../../src/sim/index';
+import { BED_SEEDS, EveryTickRider, bedRun } from './bed';
 import type { BedRun } from './bed';
 import { rideLimit } from './limits';
 
 rideLimit();
 
-/** The ride's length in calls: the time between two checkpoints of live play, so the ride holds one at least beside its start's. */
-const CALLS = ticksOf(settingNumber('run_checkpoint_s'));
-/** His steer: the first way of the bed's compass, to the right. */
-const RIGHT = COMPASS[0]!;
+/** The ride's length in calls: to the landing of the level's first ring (its first time and its warning), and the least gap of two events on. */
+const CALLS = ticksOf(settingNumber('ev_ring_first_s') + settingNumber('ev_ring_warn_s') + settingNumber('ev_min_gap_s'));
 /** A count that has not begun, and a count's step: no numbers of the game. */
 const NONE = 0;
 const ONE = 1;
 
-interface Seen { calls: number; lesson: number; role: number; gap: number; crossing: number; promised: number; differ: string[] }
+interface Seen { calls: number; lesson: number; role: number; told: number; gap: number; crossing: number; promised: number; differ: string[] }
 interface Asked { modules: Modules; seen: Seen }
 
 /** What the enemies' own lines of today read of the director's bag on this tick, as they stand in their files. */
@@ -67,7 +70,7 @@ function today(state: State): { lesson: boolean; beat: string; told: boolean; ga
 /** The real modules; with `ask`, the readings are asked before the enemies' walk and before their clean-up, and set beside today's lines. */
 function modulesWith(ask: boolean): Asked {
   const real = buildModules();
-  const seen: Seen = { calls: NONE, lesson: NONE, role: NONE, gap: NONE, crossing: NONE, promised: NONE, differ: [] };
+  const seen: Seen = { calls: NONE, lesson: NONE, role: NONE, told: NONE, gap: NONE, crossing: NONE, promised: NONE, differ: [] };
   if (!ask) return { modules: real, seen };
   const check = (state: State, at: string): void => {
     const tick = state.clock.tick;
@@ -80,6 +83,7 @@ function modulesWith(ask: boolean): Asked {
     seen.calls += ONE;
     if (now.lesson) seen.lesson += ONE;
     if (now.beat !== '') seen.role += ONE;
+    if (lesson !== null && lesson.told) seen.told += ONE;
     if (now.gap !== null) seen.gap += ONE;
     if (now.crossing !== null) seen.crossing += ONE;
     if (now.promised > NONE) seen.promised += ONE;
@@ -96,26 +100,37 @@ function modulesWith(ask: boolean): Asked {
   return { modules, seen };
 }
 
-/** A ride of CALLS calls on those modules, his steer held to the right from the first call (a steer is sent when it changes). */
+/** A ride of CALLS calls on those modules: the bed's kiter, a new one each ride, on the bed's first seed. */
 function ride(name: string, asked: Asked): BedRun {
-  const inputs = (state: State): InputBody[] => (state.rider.steer.x === RIGHT[0] && state.rider.steer.y === RIGHT[1] ? [] : [{ type: 'steer', x: RIGHT[0], y: RIGHT[1] }]);
-  return bedRun(name, BED_SEEDS[0], { inputs }, { capSteps: CALLS, modules: asked.modules, keepSaves: true });
+  return bedRun(name, BED_SEEDS[0], new EveryTickRider(BED_SEEDS[0]), { capSteps: CALLS, modules: asked.modules, keepSaves: true });
+}
+
+/** The ride that asks the readings, ridden once for both claims of this file. */
+let theAsked: { asked: Asked; run: BedRun } | null = null;
+function askedRide(): { asked: Asked; run: BedRun } {
+  if (theAsked === null) {
+    const asked = modulesWith(true);
+    theAsked = { asked, run: ride('the readings asked', asked) };
+  }
+  return theAsked;
 }
 
 describe('the shared words on the real loop: the contract\'s readings say what the enemies\' lines of today say, and move no ride', () => {
-  it('at every call of the enemies in a ride each reading says what today\'s line says of the same bag, and the ride meets a lesson\'s beat with its role', () => {
-    const asked = modulesWith(true);
-    const run = ride('the readings asked', asked);
+  it('at every call of the enemies in a ride each reading says what today\'s line says of the same bag, and the ride meets a lesson\'s beat with its role and its tell, a warning\'s promise and a ring\'s gap', () => {
+    const { asked, run } = askedRide();
     expect(run.faults).toEqual([]);
     expect(asked.seen.differ).toEqual([]);
     expect(asked.seen.calls, 'calls of the enemies in the ride').toBeGreaterThan(NONE);
     expect(asked.seen.lesson, 'calls at which a lesson\'s beat ran').toBeGreaterThan(NONE);
     expect(asked.seen.role, 'calls at which the beat named its role').toBeGreaterThan(NONE);
+    expect(asked.seen.told, 'calls at which the beat\'s first tell had been seen').toBeGreaterThan(NONE);
+    expect(asked.seen.promised, 'calls at which a running warning had promised bodies').toBeGreaterThan(NONE);
+    expect(asked.seen.gap, 'calls on the tick a ring landed, its gap read').toBeGreaterThan(NONE);
   });
 
   it('a ride that asks the readings at every call is the ride that asks none: every checkpoint, the end and the faults of the bed', () => {
     const plain = ride('no reading asked', modulesWith(false));
-    const asked = ride('the readings asked', modulesWith(true));
+    const asked = askedRide().run;
     expect(plain.faults).toEqual([]);
     expect(asked.faults).toEqual([]);
     expect(asked.steps).toBe(plain.steps);
