@@ -1,5 +1,57 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 87: THE LANDED MAIN (T56, c1274b26) MERGED UNDER J 79 TO J 86, MEASURED ANEW ON THE MERGED TREE; 15 OF THE 17 STORED RIDES MOVE (Dec 7, 2026, 7:41 AM MT)
+
+THE HEAD: agent/boss-39, this report over the merge bf9ee694aa1e510b6074fe02d13788e677daf9e7 (parents: J 86
+bfbb0491 and main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9). The merge was automatic: no path closed by
+hand, no conflict marker (rg over src/sim/boss, tests/sim/boss and this file: none). Never rebased, never
+forced. Every figure below was MEASURED on bf9ee694; this report is the one thing written after.
+
+WHAT THE ONE SHA HOLDS OVER MAIN (`git diff --stat c1274b26 bf9ee694`: 20 files, all mine; MEASURED):
+J 79 (the last resort of a refused giant), J 80 (O1300 the Quake of LA7 as one mark with its hole; O1849
+the readers), J 81 (O1826, tests), J 82 (O1827, a Charge ends on the solid's rim), J 83 (tests), J 84
+(tests), J 85 (the kept turn is local), J 86 (the key `pieces` dropped). Files of src: src/sim/boss/index.ts,
+beats.ts, breaker.ts, breaker-la7.ts. src/data/MANIFEST.json: NOT MOVED by me (the diff against main does
+not name it; main's own change of it came in with the merge).
+
+THE STORED RIDES (MEASURED, tests/capture/players-ride.test.ts in the lists run; main now stores 17):
+15 of the 17 fail, each at its checkpoint `bossWarning` (the tick the fight's bag is made: J 86's drop of
+the key). The 2 that pass never reach a boss: replays/la1-1-death-revive.json, replays/la1-1-death.json.
+The 15, by name:
+replays/la1-1-all-seed-0, replays/la1-1-none-seed-0, replays/la1-5-all-seed-0, replays/la7-5-all-seed-0
+(new on main with T56);
+judged/la1-1-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide;
+judged/la1-1-none-seed-20261203-phone-upright, -wide; judged/la1-10-all-seed-20261203-ipad;
+judged/la1-5-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide.
+NOT DONE: which of the 15 would move by PLAY alone (J 79, J 80, J 82, J 85) on the rides as T56 stored
+them anew: UNKNOWN. The count of J 86 (J 82's three by play) was MEASURED on the rides of main 82bb6099,
+which T56 has since made anew; the first fault of each ride now hides what comes after it. A scratch with
+the key put back tells it; it is run after this hand-in and said in one line.
+
+THE LISTS (MEASURED, alone, 7:19 to 7:36 AM): `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`: 296 files: 290 passed,
+1 failed, 5 skipped; 5,010 passed, 15 failed, 40 skipped, 13 todo; 989.17 s. The 15 are the 15 rides above
+and nothing else (no other FAIL line in the log).
+
+THE LATTICE OF LAND 8 (MEASURED, alone, 7:37 to 7:41 AM with the build): `STILL_KNIGHT=all nice npx vitest
+run tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`: 5 passed, 17 skipped, 190.72 s. The
+longest waits are J 85's and J 86's to the figure: LA8.3 8.95 s, LA8.6 8.95 s, LA8.8 7.50 s, LA8.9
+10.05 s; the drum lying 6.80 s all four; none lying 3.10, 3.10, 4.20, 3.25 s; loops with nothing told 80,
+80, 0, 9.
+
+tsc: `nice npx tsc --noEmit` exit 0. Build: `nice npm run build` exit 0, 996 files in dist.
+Picks: `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 6 of index.ts in the code and not in the lead's
+file (l.757, l.1438, l.1462, l.1636, l.2849, l.2864), 6 in the file and no more in the code (l.783, l.789,
+l.794, l.1510, l.1680, l.2873); 2,977 picks in 635 files on both sides. Free disk 6012 MB.
+
+NOT DONE / NOT RUN:
+- The whole `npm test`: NOT RUN (the lead's standing word).
+- The other readers of stored rides outside my lists: NOT RUN; STATED red where they hold a ride to its
+  checkpoints, until the recording.
+- No ride stored by me. Not sent to A: the branch is red until the ONE recording.
+- Said plainly: the merge bf9ee694 was pushed at 7:19 AM before its runs (the 30-minute rule); nothing was
+  built on it.
+
 ## J 86: THE KEY `pieces` OF THE FIGHT'S BAG IS DROPPED (the lead's word of 6:08 AM: NOW); A MOVER OF STORED RIDES: 14 OF THE 16 MOVE, FROM THE BOSS'S WARNING ON (Dec 7, 2026, 6:29 AM MT)
 
 THE HEAD: agent/boss-39, ONE commit over J 85 (90246c48): the drop, its tests and this report together.
