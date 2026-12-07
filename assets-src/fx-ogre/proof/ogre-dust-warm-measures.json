@@ -1,0 +1,605 @@
+{
+ "main": "c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9",
+ "head": "ab036377cda24f922ac16d0f0937eea5364664c7",
+ "picks": {
+  "FOUND": 8,
+  "FAR_radii": 4.0,
+  "BODY": 48,
+  "BAND_radii": 0.3,
+  "SLACK": 2,
+  "CUT_L": 2.4,
+  "ROUND": 1
+ },
+ "picks_read_from_dev_ogre_ts": {
+  "ruledWide": 1.6,
+  "ruledPale": 0.8,
+  "ruledPiece": 0.5,
+  "ruledPieceFrom": 0.3333333333333333,
+  "ruledPieceBy": 0.5,
+  "strongTimes": 2.0,
+  "strongPale": 1.0,
+  "strongPiece": 0.8
+ },
+ "windows": {
+  "wide": {
+   "realFight": [
+    {
+     "tick": 15613,
+     "level": "1.3",
+     "age": 4,
+     "lifeTicks": 24,
+     "pxPerL": 80,
+     "radiusPx": 48,
+     "bootPx": {
+      "px": 688.88,
+      "py": 476.09
+     },
+     "ogreStands": true,
+     "mayBeWidePx": 76.8,
+     "T": {
+      "differPx": 2153,
+      "px": 1888,
+      "box": [
+       652,
+       449,
+       709,
+       492
+      ],
+      "wide": 58,
+      "high": 44,
+      "sum": 206128,
+      "most": 323,
+      "darker": 0,
+      "meanRiseOf255": 36.4,
+      "meanChangeRGB": [
+       24.7,
+       26.9,
+       44.6
+      ],
+      "redLessBlue": 57.1,
+      "floorRedLessBlue": 77.1
+     },
+     "W": {
+      "differPx": 2047,
+      "px": 1725,
+      "box": [
+       653,
+       450,
+       708,
+       491
+      ],
+      "wide": 56,
+      "high": 42,
+      "sum": 106236,
+      "most": 201,
+      "darker": 0,
+      "meanRiseOf255": 20.5,
+      "meanChangeRGB": [
+       25.9,
+       15.6,
+       10.9
+      ],
+      "redLessBlue": 92.0,
+      "floorRedLessBlue": 77.0
+     },
+     "WdiffersFromTPx": 2153,
+     "WOverTAtTheMostOf255": 0,
+     "WOfTsLight": 0.52,
+     "floorLightOf255": 125.7,
+     "floorRGB": [
+      145,
+      130,
+      47
+     ],
+     "hisTwoBootsPx": 90
+    },
+    {
+     "tick": 15619,
+     "level": "1.3",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 80,
+     "radiusPx": 48,
+     "bootPx": {
+      "px": 688.88,
+      "py": 476.09
+     },
+     "ogreStands": true,
+     "mayBeWidePx": 76.8,
+     "T": {
+      "differPx": 2387,
+      "px": 2099,
+      "box": [
+       640,
+       445,
+       705,
+       487
+      ],
+      "wide": 66,
+      "high": 43,
+      "sum": 199077,
+      "most": 270,
+      "darker": 0,
+      "meanRiseOf255": 31.6,
+      "meanChangeRGB": [
+       20.8,
+       22.6,
+       40.5
+      ],
+      "redLessBlue": 70.1,
+      "floorRedLessBlue": 89.7
+     },
+     "W": {
+      "differPx": 2282,
+      "px": 1904,
+      "box": [
+       641,
+       447,
+       705,
+       486
+      ],
+      "wide": 65,
+      "high": 40,
+      "sum": 114623,
+      "most": 190,
+      "darker": 0,
+      "meanRiseOf255": 20.1,
+      "meanChangeRGB": [
+       21.7,
+       14.0,
+       15.1
+      ],
+      "redLessBlue": 96.7,
+      "floorRedLessBlue": 90.0
+     },
+     "WdiffersFromTPx": 2387,
+     "WOverTAtTheMostOf255": 0,
+     "WOfTsLight": 0.58,
+     "floorLightOf255": 126.2,
+     "floorRGB": [
+      146,
+      130,
+      48
+     ],
+     "hisTwoBootsPx": 90
+    }
+   ],
+   "paving": [
+    {
+     "tick": 13080,
+     "level": "1.5",
+     "age": 4,
+     "lifeTicks": 24,
+     "pxPerL": 80,
+     "radiusPx": 48,
+     "bootPx": {
+      "px": 1170.61,
+      "py": 810.41
+     },
+     "ogreStands": false,
+     "mayBeWidePx": 76.8,
+     "T": {
+      "differPx": 2113,
+      "px": 1883,
+      "box": [
+       1140,
+       778,
+       1197,
+       821
+      ],
+      "wide": 58,
+      "high": 44,
+      "sum": 195293,
+      "most": 298,
+      "darker": 0,
+      "meanRiseOf255": 34.6,
+      "meanChangeRGB": [
+       16.5,
+       31.6,
+       44.8
+      ],
+      "redLessBlue": 75.2,
+      "floorRedLessBlue": 103.4
+     },
+     "W": {
+      "differPx": 1934,
+      "px": 1583,
+      "box": [
+       1140,
+       779,
+       1196,
+       820
+      ],
+      "wide": 57,
+      "high": 42,
+      "sum": 67643,
+      "most": 186,
+      "darker": 2,
+      "meanRiseOf255": 14.2,
+      "meanChangeRGB": [
+       18.1,
+       17.2,
+       0.3
+      ],
+      "redLessBlue": 120.9,
+      "floorRedLessBlue": 103.2
+     },
+     "WdiffersFromTPx": 2113,
+     "WOverTAtTheMostOf255": 0,
+     "WOfTsLight": 0.35,
+     "floorLightOf255": 148.0,
+     "floorRGB": [
+      188,
+      141,
+      79
+     ],
+     "hisTwoBootsPxOfTheRealFight": 90
+    },
+    {
+     "tick": 13080,
+     "level": "1.5",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 80,
+     "radiusPx": 48,
+     "bootPx": {
+      "px": 1170.61,
+      "py": 810.41
+     },
+     "ogreStands": false,
+     "mayBeWidePx": 76.8,
+     "T": {
+      "differPx": 2343,
+      "px": 2047,
+      "box": [
+       1135,
+       769,
+       1198,
+       811
+      ],
+      "wide": 64,
+      "high": 43,
+      "sum": 146201,
+      "most": 235,
+      "darker": 0,
+      "meanRiseOf255": 23.8,
+      "meanChangeRGB": [
+       10.4,
+       20.9,
+       31.6
+      ],
+      "redLessBlue": 79.3,
+      "floorRedLessBlue": 100.5
+     },
+     "W": {
+      "differPx": 2178,
+      "px": 1592,
+      "box": [
+       1136,
+       770,
+       1196,
+       810
+      ],
+      "wide": 61,
+      "high": 41,
+      "sum": 57764,
+      "most": 163,
+      "darker": 30,
+      "meanRiseOf255": 12.1,
+      "meanChangeRGB": [
+       11.2,
+       11.8,
+       4.0
+      ],
+      "redLessBlue": 107.4,
+      "floorRedLessBlue": 100.2
+     },
+     "WdiffersFromTPx": 2343,
+     "WOverTAtTheMostOf255": 0,
+     "WOfTsLight": 0.4,
+     "floorLightOf255": 146.4,
+     "floorRGB": [
+      184,
+      140,
+      79
+     ],
+     "hisTwoBootsPxOfTheRealFight": 90
+    }
+   ]
+  },
+  "phoneUpright": {
+   "realFight": [
+    {
+     "tick": 15050,
+     "level": "1.3",
+     "age": 4,
+     "lifeTicks": 24,
+     "pxPerL": 96.44169222903548,
+     "radiusPx": 57.87,
+     "bootPx": {
+      "px": 548.22,
+      "py": 1685.17
+     },
+     "ogreStands": true,
+     "mayBeWidePx": 92.6,
+     "T": {
+      "differPx": 2850,
+      "px": 2489,
+      "box": [
+       502,
+       1656,
+       572,
+       1707
+      ],
+      "wide": 71,
+      "high": 52,
+      "sum": 292349,
+      "most": 328,
+      "darker": 0,
+      "meanRiseOf255": 39.2,
+      "meanChangeRGB": [
+       27.6,
+       29.3,
+       46.2
+      ],
+      "redLessBlue": 52.9,
+      "floorRedLessBlue": 71.5
+     },
+     "W": {
+      "differPx": 2707,
+      "px": 2282,
+      "box": [
+       503,
+       1657,
+       572,
+       1706
+      ],
+      "wide": 70,
+      "high": 50,
+      "sum": 158007,
+      "most": 216,
+      "darker": 0,
+      "meanRiseOf255": 23.1,
+      "meanChangeRGB": [
+       29.1,
+       17.9,
+       12.0
+      ],
+      "redLessBlue": 88.5,
+      "floorRedLessBlue": 71.4
+     },
+     "WdiffersFromTPx": 2833,
+     "WOverTAtTheMostOf255": 0,
+     "WOfTsLight": 0.54,
+     "floorLightOf255": 122.2,
+     "floorRGB": [
+      139,
+      128,
+      45
+     ],
+     "hisTwoBootsPx": 120
+    },
+    {
+     "tick": 15056,
+     "level": "1.3",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 96.44169222903548,
+     "radiusPx": 57.87,
+     "bootPx": {
+      "px": 515.71,
+      "py": 1705.16
+     },
+     "ogreStands": true,
+     "mayBeWidePx": 92.6,
+     "T": {
+      "differPx": 3468,
+      "px": 3025,
+      "box": [
+       456,
+       1672,
+       534,
+       1722
+      ],
+      "wide": 79,
+      "high": 51,
+      "sum": 292935,
+      "most": 306,
+      "darker": 0,
+      "meanRiseOf255": 32.3,
+      "meanChangeRGB": [
+       21.1,
+       23.6,
+       40.3
+      ],
+      "redLessBlue": 70.7,
+      "floorRedLessBlue": 89.9
+     },
+     "W": {
+      "differPx": 3273,
+      "px": 2712,
+      "box": [
+       457,
+       1673,
+       534,
+       1722
+      ],
+      "wide": 78,
+      "high": 50,
+      "sum": 170089,
+      "most": 227,
+      "darker": 0,
+      "meanRiseOf255": 20.9,
+      "meanChangeRGB": [
+       22.4,
+       15.2,
+       15.1
+      ],
+      "redLessBlue": 97.3,
+      "floorRedLessBlue": 90.0
+     },
+     "WdiffersFromTPx": 3468,
+     "WOverTAtTheMostOf255": 0,
+     "WOfTsLight": 0.58,
+     "floorLightOf255": 127.0,
+     "floorRGB": [
+      146,
+      131,
+      48
+     ],
+     "hisTwoBootsPx": 88
+    }
+   ],
+   "paving": [
+    {
+     "tick": 13080,
+     "level": "1.5",
+     "age": 4,
+     "lifeTicks": 24,
+     "pxPerL": 96.44169222903548,
+     "radiusPx": 57.87,
+     "bootPx": {
+      "px": 352.13,
+      "py": 2015.02
+     },
+     "ogreStands": false,
+     "mayBeWidePx": 92.6,
+     "T": {
+      "differPx": 3064,
+      "px": 2754,
+      "box": [
+       314,
+       1975,
+       384,
+       2028
+      ],
+      "wide": 71,
+      "high": 54,
+      "sum": 282674,
+      "most": 295,
+      "darker": 0,
+      "meanRiseOf255": 34.2,
+      "meanChangeRGB": [
+       16.6,
+       31.5,
+       44.5
+      ],
+      "redLessBlue": 74.8,
+      "floorRedLessBlue": 102.6
+     },
+     "W": {
+      "differPx": 2827,
+      "px": 2311,
+      "box": [
+       315,
+       1977,
+       382,
+       2027
+      ],
+      "wide": 68,
+      "high": 51,
+      "sum": 97223,
+      "most": 183,
+      "darker": 3,
+      "meanRiseOf255": 14.0,
+      "meanChangeRGB": [
+       18.0,
+       17.0,
+       -0.0
+      ],
+      "redLessBlue": 120.4,
+      "floorRedLessBlue": 102.4
+     },
+     "WdiffersFromTPx": 3064,
+     "WOverTAtTheMostOf255": 0,
+     "WOfTsLight": 0.34,
+     "floorLightOf255": 147.9,
+     "floorRGB": [
+      187,
+      141,
+      79
+     ],
+     "hisTwoBootsPxOfTheRealFight": 88
+    },
+    {
+     "tick": 13080,
+     "level": "1.5",
+     "age": 10,
+     "lifeTicks": 24,
+     "pxPerL": 96.44169222903548,
+     "radiusPx": 57.87,
+     "bootPx": {
+      "px": 352.13,
+      "py": 2015.02
+     },
+     "ogreStands": false,
+     "mayBeWidePx": 92.6,
+     "T": {
+      "differPx": 3411,
+      "px": 2976,
+      "box": [
+       309,
+       1965,
+       385,
+       2016
+      ],
+      "wide": 77,
+      "high": 52,
+      "sum": 213515,
+      "most": 246,
+      "darker": 0,
+      "meanRiseOf255": 23.9,
+      "meanChangeRGB": [
+       10.6,
+       20.9,
+       31.6
+      ],
+      "redLessBlue": 79.2,
+      "floorRedLessBlue": 100.1
+     },
+     "W": {
+      "differPx": 3172,
+      "px": 2326,
+      "box": [
+       310,
+       1966,
+       382,
+       2015
+      ],
+      "wide": 73,
+      "high": 50,
+      "sum": 85207,
+      "most": 174,
+      "darker": 35,
+      "meanRiseOf255": 12.2,
+      "meanChangeRGB": [
+       11.4,
+       11.8,
+       4.1
+      ],
+      "redLessBlue": 107.2,
+      "floorRedLessBlue": 99.9
+     },
+     "WdiffersFromTPx": 3410,
+     "WOverTAtTheMostOf255": 0,
+     "WOfTsLight": 0.4,
+     "floorLightOf255": 145.9,
+     "floorRGB": [
+      183,
+      139,
+      78
+     ],
+     "hisTwoBootsPxOfTheRealFight": 88
+    }
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Ogres shuffle dust, T as it is beside T warmed, a real step on the bare earth and a stand-in step on the palest paving, computer and upright phone at true size, a draft on the dev page - main c1274b26 - 1488x1508.png",
+  "bytes": 744605,
+  "px": [
+   1488,
+   1508
+  ]
+ }
+}
