@@ -299,6 +299,12 @@ export interface Shown {
   phase?: WeaponShape['phase'];
   /** True on a shot in flight. */
   flight?: boolean;
+  /**
+   * On a shot in flight alone: how far it has flown since its way last turned, in L (src/sim/contract/types.ts,
+   * WeaponShape.sinceTurn). The weapon that lays the shape reckons it and says it on every tick the shape is
+   * listed; absent, the shape says no such word, as before it.
+   */
+  sinceTurn?: number;
 }
 
 /** The shapes said in this call of fire, in the order they were said: the weapons in slot order, then the lines. */
@@ -315,6 +321,7 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
     slot: slotIndex(f), weapon: f.id, form: formOf(f), from: at.from, until: at.until, phase: at.phase ?? 'live', shape,
   };
   if (at.flight) out.flight = true;
+  if (at.sinceTurn !== undefined) out.sinceTurn = at.sinceTurn;
   said.push({ key: `${f.id}|${name}`, shape: out });
 }
 

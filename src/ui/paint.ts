@@ -196,6 +196,36 @@ export interface Kit {
    * loads nothing; a kit given no call sends nothing and holds as before.
    */
   card?(send: (picture: Texture) => void): void;
+  /**
+   * THE ITEM PICTURES GO TO THE CARD AT THE HAND THAT SHOWS THEM (`ITEMS_AT_THE_HAND`; the lead's order of
+   * Dec 7, 2026, 4:28 AM MT). The page tells here, once a picture drawn and before its painter is shown, every
+   * single picture the interface shows or is about to show: what the knight holds, and what the hand, the
+   * chest or the reveal that stands open names, from its first step, before a card of it has risen. More than
+   * is shown costs a sending; less is caught by `beat`. Heard in a ride alone, of the ride's list alone.
+   */
+  shows?(coming: readonly string[]): void;
+  /**
+   * The painter's word, once a picture drawn (`ScreenPainter.show`), of the single pictures it has laid. With
+   * the switch on, in a ride: a picture of the list laid and not on the card is sent now (the library would
+   * lay it in this picture's drawing: never an empty well); else the first picture told as coming that is not
+   * on the card is sent, ONE a picture drawn; and each picture sent here that is neither told nor laid any
+   * more is let go (its copy on the card freed by the library's own call, the picture the kit's as before).
+   */
+  beat?(laid: Iterable<string>): void;
+  /** What the kit handed to the card at the hands, since it was made (`Handed`): for the page's measure and the played check. */
+  handed?(): Handed;
+}
+
+/** The count of `Kit.handed`. */
+export interface Handed {
+  /** The pictures sent at a picture drawn. */
+  sent: number;
+  /** The most sent at one picture drawn. */
+  most: number;
+  /** Those sent in the very picture that laid them: they were not told as coming in time. */
+  drawnFirst: number;
+  /** Those let go. */
+  freed: number;
 }
 
 /** The word of a ride: the time its list of single pictures is told with. */
@@ -242,6 +272,17 @@ export const RIDE_LEFT_FREES_SINGLES = true;
  * software GL alone (no cost seen over the spread of the frames; 3 pictures, 0.5 MB); a phone's time UNKNOWN.
  */
 export const CARD_FREED_AT_RIDE = true;
+
+/**
+ * THE SWITCH of the item pictures (the lead's order of Dec 7, 2026, 4:28 AM MT: "item pictures are sent to the
+ * card at the hand that shows them, not at the hold ... behind ONE named switch, OFF by default until measured;
+ * with it OFF the build draws and sends byte for byte as today"). THE FINDING (the sandbox's prober, his report
+ * of Dec 7, 4:03 AM MT): at the hold of a ride every single picture of the ride's list is kept on the card and
+ * sent, whether a hand ever shows it or not. Off: as before (`Kit.card`). On: a ride's telling sends none of the
+ * list's single pictures and frees their copies on the card; they go there at the hand that shows them
+ * (`Kit.shows`, `Kit.beat`), one a picture drawn, and are let go when it closes.
+ */
+export const ITEMS_AT_THE_HAND = false;
 
 /** A colour's channel at its whole (the white a tint leaves a picture as it is). */
 const WHITE_LEVEL = 0xff;
@@ -424,7 +465,7 @@ export type WindowTeller = () => Family | null;
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
   // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
   const family = (): Family | null => (teller === null ? null : teller());
   const textures = new Map<string, Texture>();
@@ -568,10 +609,55 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // THE RIDE'S PICTURES ON THE CARD (`Kit.card`): the page's call, and each picture the ride told holds there with the library's word of it as it was.
   let toCard: ((picture: Texture) => void) | null = null;
   const onCard = new Map<Texture, boolean>();
+  // THE ITEM PICTURES AT THE HAND (`ITEMS_AT_THE_HAND`): the list of the ride told, what the page told as
+  // coming and the painter as laid at the last picture drawn, and each single picture a hand has on the card
+  // with the library's word of it as it was.
+  let listed: ReadonlySet<string> | null = null;
+  let toCome: readonly string[] = [];
+  let laidLast: ReadonlySet<string> = new Set();
+  const shown = new Map<string, { picture: Texture; was: boolean }>();
+  const handedSo: Handed = { sent: 0, most: 0, drawnFirst: 0, freed: 0 };
   const sendAll = (): void => {
     if (toCard === null) return;
-    for (const picture of onCard.keys()) {
+    for (const picture of [...onCard.keys(), ...[...shown.values()].map((held) => held.picture)]) {
       try { toCard(picture); } catch { /* the library lays it in the frame that first draws it */ }
+    }
+  };
+  /** A single picture of the list is held on the card for a hand, the library's word of it kept; false where the kit has it not. */
+  const keep = (address: string): boolean => {
+    const picture = textures.get(address);
+    if (picture === undefined || picture.destroyed) return false;
+    shown.set(address, { picture, was: picture.source.autoGarbageCollect });
+    picture.source.autoGarbageCollect = false;
+    return true;
+  };
+  const shows = (told: readonly string[]): void => { if (atHand) toCome = [...told]; };
+  const beat = (laid: Iterable<string>): void => {
+    if (!atHand) return;
+    const list = listed;
+    // Outside a ride, in a ride told with no list, and on a page that gave no call: as before.
+    if (at !== RIDE || list === null || toCard === null) return;
+    const of = (address: string): boolean => list.has(address) && !own.has(address);
+    laidLast = new Set([...laid].filter(of));
+    const send = (address: string): boolean => {
+      if (!keep(address)) return false;
+      try { toCard?.(shown.get(address)!.picture); } catch { /* the library lays it in the frame that first draws it */ }
+      handedSo.sent += 1;
+      return true;
+    };
+    let now = 0;
+    // What this picture draws goes first, all of it: the library would lay it in this drawing.
+    for (const address of laidLast) if (!shown.has(address) && send(address)) { now += 1; handedSo.drawnFirst += 1; }
+    // Else ONE of what is coming.
+    if (now === 0) for (const address of toCome) if (of(address) && !shown.has(address) && send(address)) { now += 1; break; }
+    handedSo.most = Math.max(handedSo.most, now);
+    // The hand closed: what is neither told nor laid any more is let go; what the knight holds is told on.
+    const told = new Set(toCome);
+    for (const [address, held] of [...shown]) {
+      if (told.has(address) || laidLast.has(address)) continue;
+      shown.delete(address);
+      if (!held.picture.destroyed) { held.picture.source.autoGarbageCollect = held.was; held.picture.source.unload(); }
+      handedSo.freed += 1;
     }
   };
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
@@ -621,16 +707,27 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
       for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
       onCard.clear();
+      // So is what a hand held there (`ITEMS_AT_THE_HAND`); a ride left takes with it what it was told and what it laid.
+      for (const held of shown.values()) if (!held.picture.destroyed) held.picture.source.autoGarbageCollect = held.was;
+      const near = new Set(left ? [] : [...toCome, ...laidLast, ...shown.keys()]);
+      shown.clear();
+      if (left) { toCome = []; laidLast = new Set(); }
+      const list = word === RIDE && asked !== undefined ? new Set(asked) : null;
+      listed = list;
       if (word === RIDE) {
         const rides = new Set(heldIn(register, RIDE, mine));
         for (const [address, texture] of textures) {
           if (texture.destroyed) continue;
+          const single = asked !== undefined && wanted.has(address);
           // What the ride can show, the rows of a ride and the single pictures of its list, stays on the card through it.
-          if (rides.has(address) || (asked !== undefined && wanted.has(address))) {
+          if (rides.has(address) || (single && !atHand)) {
             onCard.set(texture, texture.source.autoGarbageCollect);
             texture.source.autoGarbageCollect = false;
+          // `ITEMS_AT_THE_HAND`: of the list's single pictures the telling holds there only what the ride left off
+          // showing (a screen of over behind a pause was closed): what was told or laid last. The rest go at their hand.
+          } else if (single && atHand && list !== null && list.has(address) && near.has(address)) keep(address);
           // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
-          } else if (frees) texture.source.unload();
+          else if (frees) texture.source.unload();
         }
         sendAll();
       }
@@ -655,7 +752,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, whole: () => rested, lacks, tally, faced: () => faced };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
@@ -697,9 +794,9 @@ function browserIo(register: KitRegister): KitIo {
 }
 
 let committed: Kit | null = null;
-/** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), and `behind` (heard then alone as well) makes it in two parts (`Kit.take`). */
-export function committedKit(teller: WindowTeller | null = null, behind = false): Kit {
-  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind);
+/** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), `behind` (heard then alone as well) makes it in two parts (`Kit.take`), and `atHand` (heard then alone too) is the switch of the item pictures where the page says it (`ITEMS_AT_THE_HAND`; unsaid: the switch's own word). */
+export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand);
   return committed;
 }
 
@@ -1284,6 +1381,8 @@ const SHAPE_PAINT: Paint = { color: 0xffffff, alpha: 1 };
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
+  /** The single pictures laid in the screen that stands (`art`), told to the kit at every showing (`Kit.beat`). */
+  private readonly arts = new Set<string>();
   private pool = new Map<string, Text[]>();
   /** The crops of the floors' pictures, by picture and crop; one not used by the screen shown is let go. */
   private crops = new Map<string, Texture>();
@@ -1380,7 +1479,7 @@ export class ScreenPainter {
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
     const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring, composed.depths ?? null]);
-    if (key === this.key) return;
+    if (key === this.key) { this.kit.beat?.(this.arts); return; }
     this.key = key;
     const put = (child: Container): void => {
       // A lit word's two words go back to the pool; its holder and the holder's two masks are let go.
@@ -1409,7 +1508,8 @@ export class ScreenPainter {
     this.holders = [];
     this.used.clear();
     this.glowsUsed.clear();
-    if (composed === null) { this.drain(); this.spill(laid); return; }
+    this.arts.clear();
+    if (composed === null) { this.drain(); this.spill(laid); this.kit.beat?.(this.arts); return; }
     this.lay(composed.items, composed.depths);
     if (focus !== null && ring !== null) {
       const { gold, dark } = ringLines(focus, ring.width, ring.round === true, ring.cut ?? 0);
@@ -1424,6 +1524,8 @@ export class ScreenPainter {
     }
     this.drain();
     this.spill(laid);
+    // The kit hears what this picture draws of the single pictures, once a showing (`ITEMS_AT_THE_HAND`).
+    this.kit.beat?.(this.arts);
   }
 
   /**
@@ -1572,6 +1674,7 @@ export class ScreenPainter {
   private art(item: Item, art: Art): Container | null {
     const texture = this.kit.texture(art.address);
     if (texture === undefined) { this.kit.ask?.(art.address); return null; }
+    this.arts.add(art.address);
     const drawn = new Sprite(texture);
     const size = artSize(item.rect, texture);
     drawn.label = art.address;
@@ -2006,9 +2109,11 @@ export class ScreenPainter {
     const set = groupOf(item.rect, room, { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit }, item.align, item.valign);
     // The two as one group by their INK (the composer's `across`, src/ui/strip-words.ts `besideInk`): both moved as far.
     const across = item.across ?? 0;
-    const at = { icon: { ...set.icon, x: set.icon.x + across }, words: { x: set.words.x + across, y: set.words.y } };
     // Beside its icon a one-line word in the middle of its box stands by its capitals as well (the composer's mark, `caps`): the icon's middle is the box's.
     const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
+    // A one-line word that is not set by its capitals holds its line, and its picture comes up to the middle of its capitals (the composer's `iconRise`, src/ui/strip-words.ts `besideRows`).
+    const up = caps === null && this.oneLine.has(text) ? item.iconRise ?? 0 : 0;
+    const at = { icon: { ...set.icon, x: set.icon.x + across, y: set.icon.y - up }, words: { x: set.words.x + across, y: set.words.y } };
     text.position.set(Math.round(at.words.x), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(at.words.y - lines.top * fit));
     const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
     const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];

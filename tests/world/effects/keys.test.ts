@@ -11,12 +11,13 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import settings from '../../../src/data/settings.json';
-import { frostStagesOfTheData, mutationLines, pulsePushL, pulseRadiusL, sunderLifeTicks } from '../../../src/world/effects/index';
+import { deathFacts, frostStagesOfTheData, mutationLines, pulsePushL, pulseRadiusL, sunderLifeTicks } from '../../../src/world/effects/index';
 import { FLASH, FROST, FROST_PART, FROST_PLACES, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STEEL, PUFF, PULSE, PULSE_PART, ROT_BURST, ROT_KEYS, ROT_PART, frostBreath, pushStreak, rotBurst, sporePuff, steelPulse } from '../../../src/world/effects/mutations';
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { CENSER_PART, CENSER_PART_SETTING, CURSE_PART } from '../../../src/world/effects/open';
 import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/effects/steel';
-import { LIFE_S } from '../../../src/scenes/level/standin-style';
+import { deathBurstTicks } from '../../../src/scenes/level/kinds';
+import { eliteClipTable, regularClipTable } from '../../../src/world/bodies/plan';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import rotPart from '../../../assets-src/fx-rot/part.json';
 import rotPieces from '../../../assets-src/fx-rot/pieces/index.json';
@@ -294,9 +295,20 @@ describe('the rot\'s splash at a death, from take 3\'s keys', () => {
     expect(0 < ROT_KEYS.from && ROT_KEYS.from < ROT_KEYS.lowUntil && ROT_KEYS.lowUntil < ROT_KEYS.sagFrom && ROT_KEYS.sagFrom < 1).toBe(true);
     // the first three ticks of the burst's shown life lay nothing and the fourth does (the lead: "start the burst when the flash has
     // thinned"; MEASURED on drawn stills: the death's white flash stands whole for two ticks and has thinned by the fourth)
-    const life = ticksOf(LIFE_S.burst);
-    for (const tick of [1, 2, 3]) expect(run(painter, burst({ t: tick / life }))).toEqual([]);
-    expect(run(painter, burst({ t: 4 / life })).length).toBe(1);
+    // Since Dec 7, 2026 the scene shows a death's burst for the plan's Steel fade (src/scenes/level/kinds.ts, deathBurstTicks:
+    // `steel_blood_fade_s`, game-plan/ENEMIES-behaviours.md l.63), longer than the death; the one who names the painter says the
+    // share of that life the death takes (index.ts, deathFacts), and the rot keeps its ticks: over the death and no longer (O1056).
+    const life = deathBurstTicks();
+    const death = Math.min(ticksOf(regularClipTable().deathS), ticksOf(eliteClipTable().deathS));
+    expect(life).toBeGreaterThan(death);
+    const turned = rotBurst(book, bright, () => box, deathFacts().clipShare);
+    for (const tick of [1, 2, 3]) expect(run(turned, burst({ t: tick / life })), `tick ${tick}`).toEqual([]);
+    expect(run(turned, burst({ t: 4 / life })).length).toBe(1);
+    expect(run(turned, burst({ t: (death - 1) / life })).length).toBe(1);
+    for (let tick = death; tick <= life; tick++) expect(run(turned, burst({ t: tick / life })), `tick ${tick}`).toEqual([]);
+    // and where the burst lives the death alone (no share said) the same ticks, as before
+    for (const tick of [1, 2, 3]) expect(run(painter, burst({ t: tick / death }))).toEqual([]);
+    expect(run(painter, burst({ t: 4 / death })).length).toBe(1);
     // the widest key of a body larger than the pack's picture is laid as the pack holds it, and no larger
     const large = run(rotBurst(book, bright, () => BOXES[3]!), burst({ t: (ROT_KEYS.lowUntil + ROT_KEYS.sagFrom) / 2 }))[0]!;
     expect(large.sx).toBeCloseTo(book(large.frame)!.wL, 12);

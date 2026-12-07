@@ -30,6 +30,8 @@ import { layoutWindow } from '../ui/window-rule';
 import { ringAt } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
 import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import type { Handed } from '../ui/paint';
+import { comingPictures } from '../ui/coming-pictures';
 import { iconWidth } from '../ui/beside';
 import { kinOf, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
@@ -100,6 +102,8 @@ export interface AppGame extends Game {
    * (src/ui/paint.ts `Kit.late`): none where the ride's list (src/app/ride-list.ts) was true. For the page's check.
    */
   lateAsks(): string[];
+  /** What the kit did of the item pictures at the hands (src/ui/paint.ts `Kit.handed`): null where the kit tells none. For the page's measure. */
+  handed(): Handed | null;
   /**
    * THE KIT IN TWO PARTS, for the page check: whether the page's kit is made in two parts, whether it is whole,
    * the pictures of the window's family and how many have come or failed, whether the first screen has stood, and
@@ -234,7 +238,7 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * `dev.review`: the review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026,
  * 12:07 AM MT), given by the page only where the build was made with its word (src/app/main.ts).
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor } = {}): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -303,7 +307,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // it. PICK (the ruling names the two parts and not which page): a driven page (a still's, a film's) keeps the
   // kit whole before its `ready`, so "a still taken after it shows the kit as it will stay" holds as before.
   const twoParts = !driven;
-  const kit = committedKit(() => core.layout().family, twoParts);
+  // `dev.itemsAtHand` (src/app/mode.ts `GameAsk.itemsAtHand`): the switch of the item pictures; unsaid, paint's own word.
+  const kit = dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true) : committedKit(() => core.layout().family, twoParts);
   /** True while the rest of a kit in two parts comes: a menu is laid on its own pictures, ahead of the rest. */
   const early = (): boolean => twoParts && kit.whole?.() === false;
   // THE SHARED PACK (src/app/world.ts `WorldDoor.common`): a driven page asks for it at boot, as before the word;
@@ -1129,6 +1134,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const picture = fade !== null && calmFrame !== null && composed !== null ? crossFade(calmFrame.composed, composed, fade.share, CALM_KEEPS) : composed;
     const shares = stale || picture === null || core.screen().id !== CHEST_SCREEN ? null : chestShowShares(core.ui().chestShow);
     painter.move(chestShowPaint(chestPaint, shares === null ? null : { shares, depths: picture!.depths ?? [], window: { width: core.layout().widthPx, height: core.layout().heightPx }, ...(fade === null ? {} : { light: WHOLE_LIGHT - fade.share }) }, coinPictures(kit)));
+    // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
+    { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
     painter.show(picture, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
@@ -1829,6 +1836,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
     lateAsks: () => [...(kit.late?.() ?? [])],
+    handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
     moments: () => layoutMoments(core.layout().family),

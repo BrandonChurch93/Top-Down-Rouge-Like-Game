@@ -53,6 +53,10 @@ export const ROWS: readonly Row[] = [
     reason: 'A ride of the rules alone, the stick never touched, in which one Brigand Crossbowman walks, winds up, strikes and recovers whole in the window, kept as a replay and its facts for the sheet of his lifted keys (the game\'s own stills, tick by tick): beside-ride.mjs\'s ride, rule for rule, a stored ride\'s start with its level changed, firstRun false, the app\'s own view of the window (src/world/rider/dev/ride-view.mjs) and, with --kept, keptAlive. A replay it writes is not a player\'s ride. The row is carried by its file\'s owner by the lead\'s ruling of Dec 5, 2026, 3:31 PM MT.',
   },
   {
+    file: 'assets-src/mount-destrier/wing-sweep-ride.mjs', owner: 'the knight\'s painter (Q4)', sets: ['start'],
+    reason: 'A ride of the rules alone in which the Holy line reaches the stage of the wings and the Wings of Light sweep by themselves, kept as a scratch replay and its facts (out/work/rider/sweep/, never committed) for the game\'s own page, for the sheet and the films of the wing opening with the sweep (its head: the lead\'s order of Dec 7, 2026, 1:41 AM MT): a stored ride\'s start with a weapon of the Holy line for its starter, ridden by the automated rider of bots/; nothing of the state is written by hand, every step is the rules\' own. No figure of the game hangs on it: its stills show how the wing is painted. The facts line beside its stills (playersRide: false) is not written yet: its owner\'s, in the round he next touches the file.',
+  },
+  {
     file: 'assets-src/rider/death-white.mjs', owner: 'the knight\'s painter (Q4)', sets: ['start'],
     reason: 'A ride of the rules alone in which the knight is ridden to a named place of the first level and stands there until he is felled, kept as a replay and its facts (<name>.ride.json) for the game\'s own page, for the sheet of the white of the lethal hit and the first pictures of the death moment (its head: the lead\'s row O1801 of Dec 6, 2026, 5:56 PM MT): the start of replays/la1-1-death.json with the app\'s own view of the window handed (src/world/rider/dev/ride-view.mjs), as landed-ride.mjs hands it; the tool holds the stick towards the place and lets it go there. A replay it writes is not a player\'s ride.',
   },
@@ -91,6 +95,10 @@ export const ROWS: readonly Row[] = [
   {
     file: 'src/world/marks/dev/cut.ts', owner: 'the marks\' painter (Q6)', sets: ['wave'],
     reason: 'The dev page of the cut: it draws a state at a tick it names, and writes the tick, the wave\'s clock and the gate\'s tick for the scene\'s model.',
+  },
+  {
+    file: 'src/world/marks/dev/edge-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['place'],
+    reason: 'The lay of the sheets of the cut ends of a mark\'s edge lines (the fade at a box; the list of boxes): on pack-state.ts\'s state it lays a danger disk and one cut of the Greatsword by hand and places the rider on the disk\'s outline.',
   },
   {
     file: 'src/world/marks/dev/entry-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss', 'place'],
