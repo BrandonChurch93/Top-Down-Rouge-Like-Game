@@ -146,7 +146,7 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
-## J2: THE STANDARD AT THE RING'S WALL (J2b's 4f9d19ee) READ AND RUN, joined over the Powder Ring's 339a5205; the eleven of 1d2f9725 (the lead's word of Dec 6, 2026, 9:00 PM MT; written 10:24 PM MT)
+## J2: THE STANDARD AT THE RING'S WALL (J2b's 4f9d19ee) READ AND RUN, joined over the Powder Ring's 339a5205; the eleven of 1d2f9725 (the lead's word of Dec 6, 2026, 9:00 PM MT; written 10:23 PM MT)
 
 Signed J2. The lead's word of 9:00 PM: "NEXT FOR YOU: J2bs wall 4f9d19ee and the figures 6961e14e, each a sha
 of its own, for the round after." This block is the wall; the figures are the next.
