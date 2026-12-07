@@ -1,3 +1,56 @@
+## Dec 7, 2026, 8:23 AM MT: OVER THE JOINED HEAD c7b52d26: THE ONE LINE (RIDES_WITH), THE THREE COMMENTS, AND THE MEASURES OF THE MERGE eab57615
+
+Branch `agent/rider-field-over-t56`. MANIFEST not moved (as the joined head has it). Never rebased, never
+forced. Free disk 3139 MB (MEASURED, `df -m`, 8:23 AM; under 4 GB, over 1,500 MB). No ride stored by me.
+
+THE COMMITS over eab57615 (the hand-in of 8:00 AM, which is in the joined head)
+1. 93f199cc, three comments, "22 of 25 warnings" turned to "22 of 26" as kit/addenda/048 l.46 reads (the slip
+   was mine): src/sim/rider/index.ts l.344, tests/sim/rider/camera-shown.test.ts l.10,
+   tests/sim/rider/camera-warning-aim.test.ts l.8. Comments alone.
+2. 1bfd5f97, the merge of the joined head c7b52d2602a17839a6836648be77210ce1a33e25 (trial/t57-join) under
+   them: automatic, no path closed by hand; the merged tree differs from c7b52d26 in those three comments alone
+   (MEASURED, `git diff --cached --name-status c7b52d26` before the commit).
+3. the one line: tests/sim/rider/way-out-door-rides.test.ts, `makeMind({ ...RIDES_WITH, data, seed: r.seed,
+   ...` with RIDES_WITH imported beside makeMind from bots/policy, and a comment at the call that says why it
+   takes it (the lead's ruling of 5:54 AM and yes of 6:01 AM; the riders builder's ask of 5:56 AM): the measure
+   is of the askings of the way out on the rides the riders ride and needs no knight at the boss's body.
+   STATED from bots/policy.ts l.248 of this tree: RIDES_WITH is `{}` in this round, so the ride of this file
+   is the ride it was; no count of a ride is an expected number there.
+4. this entry.
+
+MEASURED ON THIS TREE (1bfd5f97 with the one line; alone, 8:22:41 to 8:23:14 AM): `npx tsc --noEmit` exit 0;
+`npx vitest run tests/sim/rider/way-out-door-rides.test.ts tests/sim/rider/camera-shown.test.ts
+tests/sim/rider/camera-warning-aim.test.ts`: 3 files passed, 37 passed, 0 failed, 0 skipped.
+NOT RUN on this tree when this entry was written: the gate (rider and field whole, build), integration,
+contract, npm test whole. The gate is run after the hand-in and its end mailed.
+
+THE MEASURES OF THE MERGE eab576154f8b77a0fce9f6f7b47957d955928b07 (c1274b26, the landed main of T56, merged
+under 81ac4f03; they stood only in my mails of 7:43, 8:00 and 8:04 AM until now), each run alone:
+- The gate, 7:42:58 to 7:55:46 AM: tsc exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 101 files
+  passed, 2091 passed, 1 expected fail (way-out-door.test.ts l.143), 0 failed, 0 skipped; `npm run build` exit 0.
+- `npx vitest run tests/sim/integration tests/sim/contract`, 7:55:57 to 8:03:50 AM: 138 files passed, 1121
+  passed, 0 failed, 37 skipped, 4 todo.
+- `tests/sim/integration/stored-rides.test.ts` alone, 7:19:59 to 7:20:22 AM: 1 file, 2 passed, 0 failed,
+  0 skipped. It plays the shortest ride of the data set (replays/la1-1-death.json, 13,599 steps): green under
+  the side rule.
+- THE 17 STORED RIDES UNDER THE SIDE RULE, a probe (a vitest file of mine, not committed), each ride played
+  from its file by playReplay with the real modules and held against its own checkpoints and end, 7:21:06 to
+  7:37:30 AM: 17 of 17 are of this tree's data set (136ea754, build 0e7026a4d); ends 17 of 17 the same; 14
+  rides meet every checkpoint; THREE MOVE, one checkpoint each, every later checkpoint the same again:
+  - judged/la1-1-none-seed-20261202-ipad.json, checkpoint 62 of 118 (counted from 0), gate tick 27129, beforeChest;
+  - judged/la1-1-none-seed-20261202-phone-sideways.json, 34 of 115, gate tick 14251, livePlay;
+  - judged/la1-1-none-seed-20261203-wide.json, 118 of 121, gate tick 39317, livePlay.
+  None of replays/ moves (6 of 6).
+- THE MOVER IS THE SIDE RULE ALONE: those three and two more (judged/la1-5-none-seed-20261202-ipad.json,
+  judged/la1-5-none-seed-20261202-phone-sideways.json) played with src/sim/rider/index.ts of db3a56ce put over
+  the merged tree (O297's reader and O199's sender in, the side rule out), 7:37:57 to 7:42:28 AM: every
+  checkpoint met, ends the same. Taken out again.
+STATED: the three are the wider hash (the kept steps' sides, own.rode f and t, held for rider_stop_s after a
+turn) falling on a checkpoint; all later checkpoints and the ends agree, so nothing of the ride itself moved.
+UNKNOWN: the rides the capture builder records on the joined head (the boss cure moves them too, the lead's
+word of 7:59 AM); none of them is played here.
+PICKS: none new.
+
 ## Dec 7, 2026, 5:19 AM MT: THE HOLED HAZARD'S RIDE TESTS (the lead's word of 3:37 AM, item 4), ONE SHA OVER 0c7d8544, TESTS ALONE
 
 Branch `agent/rider-field-holed-rides`, made from 0c7d8544e5d89bb0cdb1551bd7db3919e36d3c8d (the side at the

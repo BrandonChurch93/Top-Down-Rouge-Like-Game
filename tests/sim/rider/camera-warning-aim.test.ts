@@ -5,7 +5,7 @@
 // stand off the pictures middle by its slide ... until the lock".
 // WHAT WAS MEASURED (work/reports/rider_field_builder.md, O902): the would-be spot of a warning is the
 // nearest free spot, and it jumps from one side of a prop to the other as he rides by; the picture went
-// after it, in 22 of 25 warnings measured, and a player meets it in the first fight of the first level.
+// after it, in 22 of 26 warnings measured, and a player meets it in the first fight of the first level.
 // The boss's part is played here as tests/sim/rider/camera-shown.test.ts plays it; the last clause rides the
 // real loop on the first walled level of the first land, and holds the camera's aim equal to the boss's own
 // would-be spot with no prop in reach (the boss's exported ringSpot, given no solid), on every tick ("you copy the walls hold from your own
