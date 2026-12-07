@@ -31,6 +31,7 @@ import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { SCROLLS, afterEndSaid, call, keepStill, openGamePage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
+import { SEAM, fingerDevice, fingerPress, stickRules, tapeOf } from './playproof.mjs';
 import {
   CLIP, CONFIG, clipPictures, configWindows, isCommitted, replayFitsWindow, replayMoments, replayOfView, secondOfStep, stepOfSecond,
   unitViews, viewFile, viewLacks, viewsOf,
@@ -74,6 +75,246 @@ export function encoderWords(from, fps, file) {
 }
 
 /**
+ * The time a clip holds a Level Up hand. The rider of a judged ride picks at once: in the clip of land-1 his
+ * hand stood 21 pictures of 1,200 (0.35 s; the capture report of Dec 6, 2026, 1:56 PM MT), and no eye reads a
+ * hand in that. The time is the ruling's, a property of the recorder and no number of the game: nothing of the
+ * ride moves by it, the replay is played as it is.
+ * PICK (the ruling names the hand and the time, not what becomes of the clip's length): the stretch of the ride
+ * a clip shows stays the config's (`second`, `lengthSeconds`), and the held pictures are ADDED, so a clip with
+ * a hand held plays longer than its stretch by them; so no rule of the judged list that reckons with the
+ * clip's stretch moves (tools/lib/judged-find.mjs). To undo: give writeClip the ride's count again.
+ * PICK (the ruling says "a hand"): the Level Up hand alone, as the page names it (ClockNow.handNo,
+ * src/capture/game-interface.ts); a chest's screens are not held.
+ */
+export const HAND_HELD = {
+  seconds: 2.5,
+  said: 'the lead\'s ruling of Dec 6, 2026, 2:14 PM MT ("the recorder holds a hand a named time, 2.5 s, said in the caption of the clip; a clip shows the read of a player, not of the bot")',
+};
+
+/** The pictures a held hand stands in a clip of `fps` pictures a second. */
+export function heldCount(fps) {
+  if (!(fps > 0)) throw new Error(`A clip's picture rate is above 0, got ${fps}.`);
+  return Math.max(1, Math.round(HAND_HELD.seconds * fps));
+}
+
+/**
+ * The pictures of a clip with its hands held. `look(j)` draws the j-th picture of the ride's stretch and
+ * gives { png, hand, step }: the picture's bytes, the name of the hand that stands open on it (null for
+ * none) and the ride's step. `picture(k)` gives the clip's k-th picture, and null after its last: the ride's
+ * pictures in their order, each drawn once, and where a hand stood fewer than `hold` pictures before it
+ * closed (or before another opened, or before the stretch ended) its last picture again until it has stood
+ * `hold`. `held` lists each hand held: { hand, step, stood, added }.
+ * @param {{ count: number, hold: number, look: (j: number) => Promise<{ png: Buffer, hand: string | null, step: number }> }} ask
+ */
+export function heldSource(ask) {
+  const { count, hold, look } = ask;
+  if (!Number.isInteger(count) || count < 1) throw new Error(`the count of a clip's pictures is a whole number above 0, got ${count}`);
+  if (!Number.isInteger(hold) || hold < 1) throw new Error(`the pictures a clip may hold a hand are a whole number above 0, got ${hold}`);
+  const held = [];
+  /** The pictures to give before the next is drawn. */
+  const waiting = [];
+  /** The hand that stands on the last picture given, with its pictures so far. */
+  let stands = null;
+  let next = 0;
+  let given = 0;
+  const close = () => {
+    if (stands === null) return;
+    const added = hold - stands.stood;
+    if (added > 0) {
+      held.push({ hand: stands.hand, step: stands.step, stood: stands.stood, added });
+      for (let i = 0; i < added; i++) waiting.push(stands.png);
+    }
+    stands = null;
+  };
+  return {
+    held,
+    /** How many pictures of the ride were drawn so far. */
+    drawn: () => next,
+    /** @param {number} k the clip's picture asked, in its order from 0 */
+    async picture(k) {
+      if (k !== given) throw new Error(`a clip's pictures are asked in their order: picture ${k} is asked where ${given} is next`);
+      given += 1;
+      if (waiting.length === 0 && next < count) {
+        const seen = await look(next);
+        if (!seen || !(seen.png instanceof Uint8Array)) throw new Error(`the ride gave no picture ${next}`);
+        next += 1;
+        if (stands !== null && seen.hand !== stands.hand) close();
+        if (seen.hand !== null && seen.hand !== undefined) stands = { hand: seen.hand, step: seen.step, stood: (stands?.stood ?? 0) + 1, png: seen.png };
+        waiting.push(seen.png);
+        // The stretch's last picture: a hand still open on it is held as one that closed.
+        if (next === count) close();
+      }
+      return waiting.length === 0 ? null : waiting.shift();
+    },
+  };
+}
+
+/**
+ * The pictures of a clip of a route (tools/lib/views-read.mjs, CLIP_ROUTES): each menu of the route drawn once
+ * and held `hold` pictures, its lead control pressed after them, and from the picture on which a run stands
+ * the level, a step a picture, until the clip holds `count`. `look()` draws the page as it stands and gives
+ * { png, screen: { id, moment }, step }: `step` is the run's step, null while no run stands. `press(screen)`
+ * presses the lead of a menu and gives the control's id; `advance()` steps the run once. `picture(k)` gives
+ * the clip's k-th picture and null after its last. `walked` lists the menus: { screen, moment, pictures,
+ * pressed }; `level()` gives { pictures, firstStep, lastStep } of the level's part (null before it).
+ * Refused: a route that reaches no level in `most` presses, a press after which the same screen and moment
+ * stand, and a route whose menus leave no picture for the level.
+ * `ride` (none: nothing is steered): the tape of a ride the level is ridden by, and the device that gives it:
+ * { steers: [{ tick, x, y }], picks: [{ tick, position }], runs(screen), steer(x, y), pick(position) }. A
+ * steering is given when the run stands at its tick, before that step is taken, as the play proof gives a
+ * tape (tools/playproof.mjs, playRoute); the last heading stands. `look()` then also gives `hand`: the name of
+ * the Level Up hand open on the picture (null for none). A hand stands to the rider's tick, is then held on
+ * its last picture, with no step, until it has stood `handHold` pictures (HAND_HELD; default: `hold`), and is
+ * picked as the rider picked it (the first card where his ride had no such hand); the heading is given again
+ * when the ride shows. A screen of the level that is neither the ride (`runs`) nor a hand is refused by name.
+ * `ridden()` gives { steers, picks, hands: [{ hand, step, stood, added, pickedAt, position }] }.
+ * @param {{ count: number, hold: number, handHold?: number, most: number, look: () => Promise<{ png: Buffer, screen: { id: string, moment: string }, step: number | null, hand?: string | null }>, press: (screen: { id: string, moment: string }) => Promise<string>, advance: () => Promise<void>, ride?: { steers: { tick: number, x: number, y: number }[], picks: { tick: number, position: number }[], runs: (screen: { id: string, moment: string }) => boolean, steer: (x: number, y: number) => Promise<void>, pick: (position: number) => Promise<void> } | null }} ask
+ */
+export function routeSource(ask) {
+  const { count, hold, most, look, press, advance, ride = null } = ask;
+  const handHold = ask.handHold ?? hold;
+  if (!Number.isInteger(count) || count < 1) throw new Error(`the count of a clip's pictures is a whole number above 0, got ${count}`);
+  if (!Number.isInteger(hold) || hold < 1) throw new Error(`the pictures a clip may hold a menu are a whole number above 0, got ${hold}`);
+  if (!Number.isInteger(handHold) || handHold < 1) throw new Error(`the pictures a clip may hold a hand are a whole number above 0, got ${handHold}`);
+  if (!Number.isInteger(most) || most < 1) throw new Error(`the most presses of a route are a whole number above 0, got ${most}`);
+  const walked = [];
+  const waiting = [];
+  let level = null;
+  let given = 0;
+  let made = 0;
+  const said = (screen) => `${screen.id}/${screen.moment}`;
+  // The ride of the level (`ride`): the tape's steerings in their order, the heading that stands, whether the
+  // device holds it, the picks used, and the hand that stands open.
+  let nextSteer = 0;
+  let aim = { x: 0, y: 0 };
+  let held = true;
+  let picked = 0;
+  let hand = null;
+  const hands = [];
+  /** The page as it was last seen in the level. */
+  let last = null;
+  /** What the rider's device does before the level's next step; true where the same picture is given again. */
+  const rideOn = async () => {
+    const step = level.lastStep;
+    if (hand !== null) {
+      // The finger leaves the stick for the hand: the heading is given again when the ride shows.
+      held = false;
+      const pick = ride.picks[picked] ?? null;
+      // The hand stands to the rider's tick, as the play proof lets it (tools/playproof.mjs, playRoute).
+      if (pick !== null && pick.tick > step) return false;
+      if (hand.stood + hand.added < handHold) { hand.added += 1; return true; }
+      hand.pickedAt = step;
+      hand.position = pick?.position ?? 0;
+      await ride.pick(hand.position);
+      return false;
+    }
+    if (!ride.runs(last.screen)) throw new Error(`the level shows the screen ${said(last.screen)} at step ${step}, which a clip of a route has no action for`);
+    while (nextSteer < ride.steers.length && ride.steers[nextSteer].tick <= step) {
+      const e = ride.steers[nextSteer++];
+      aim = { x: e.x, y: e.y };
+      held = false;
+    }
+    if (!held) { await ride.steer(aim.x, aim.y); held = true; }
+    return false;
+  };
+  /** A picture of the level, seen: the hand that opened, stands on or closed with it. */
+  const see = (seen) => {
+    last = seen;
+    if (ride === null) return;
+    const name = seen.hand ?? null;
+    if (hand !== null && name !== hand.hand) { if (hand.pickedAt !== null) picked += 1; hand = null; }
+    if (name !== null && hand === null) { hand = { hand: name, step: seen.step, stood: 0, added: 0, pickedAt: null, position: null }; hands.push(hand); }
+    if (hand !== null) hand.stood += 1;
+  };
+  return {
+    walked,
+    level: () => (level === null ? null : { ...level }),
+    /** What the ride gave the level so far: the tape's steerings whose tick came, the picks pressed, each hand; null where nothing is steered. */
+    ridden: () => (ride === null ? null : { steers: nextSteer, picks: hands.filter((h) => h.pickedAt !== null).length, hands: hands.map((h) => ({ ...h })) }),
+    /** @param {number} k the clip's picture asked, in its order from 0 */
+    async picture(k) {
+      if (k !== given) throw new Error(`a clip's pictures are asked in their order: picture ${k} is asked where ${given} is next`);
+      given += 1;
+      if (waiting.length === 0 && made < count) {
+        if (level !== null) {
+          if (ride !== null && (await rideOn())) {
+            // A hand held: the picture it stands on, again, and no step.
+            level.pictures += 1;
+            waiting.push(last.png);
+            made += 1;
+          } else {
+            await advance();
+            const seen = await look();
+            if (seen.step === null) throw new Error(`the run of the route ended on ${said(seen.screen)} before the clip was full`);
+            level.pictures += 1;
+            level.lastStep = seen.step;
+            see(seen);
+            waiting.push(seen.png);
+            made += 1;
+          }
+        } else {
+          let seen = await look();
+          const before = walked.at(-1);
+          if (seen.step === null && before && before.screen === seen.screen.id && before.moment === seen.screen.moment) throw new Error(`the screen ${said(seen.screen)} still stands after its lead ${before.pressed} was pressed`);
+          if (seen.step === null) {
+            if (walked.length === most) throw new Error(`the route reaches no level in ${most} presses: it stands on ${said(seen.screen)} after ${walked.map((w) => w.screen).join(', ')}`);
+            if (count - made <= hold) throw new Error(`the route leaves no picture of the clip's ${count} for the level: ${said(seen.screen)} is its menu ${walked.length + 1}, each held ${hold} pictures`);
+            for (let i = 0; i < hold; i++) waiting.push(seen.png);
+            made += hold;
+            walked.push({ screen: seen.screen.id, moment: seen.screen.moment, pictures: hold, pressed: await press(seen.screen) });
+          } else {
+            level = { pictures: 1, firstStep: seen.step, lastStep: seen.step };
+            see(seen);
+            waiting.push(seen.png);
+            made += 1;
+          }
+          seen = null;
+        }
+      }
+      return waiting.length === 0 ? null : waiting.shift();
+    },
+  };
+}
+
+/** What a ridden clip of a route says of what the page took of its ride's tape (routeClip, `rideTaken`, `rideEqual`). */
+export function rideTakenWords(r) {
+  if (!r.rideTaken) return '';
+  const t = r.rideTaken;
+  return `; the page's own replay holds ${t.steersTaken} of the tape's ${t.steers} steerings and ${t.picksTaken} of its ${t.picks} picks before the last step at their ticks, number for number; ${r.rideEqual === true ? 'the state of its last step is the ride\'s own, played headless to that step' : `the state of its last step is NOT the ride\'s own played headless to that step${r.startApart?.length ? `: the run the route began differs from the ride's start in ${r.startApart.join(', ')}` : ''}`}${r.rideCommitted === true ? '' : ' (the ride NOT committed)'}`;
+}
+
+/**
+ * What a clip of a route says of itself: each menu with its time and the control pressed after it, then the level.
+ * @param {{ route: string, fps: number, walked: { screen: string, moment: string, pictures: number, pressed: string }[], level: { pictures: number, firstStep: number, lastStep: number } | null, levelId: string | null, seed: number, ride?: string, ridden?: { steers: number, picks: number, hands: { hand: string, step: number, stood: number, added: number, pickedAt: number | null, position: number | null }[] } | null }} r
+ */
+export function routeWords(r) {
+  const seconds = (pictures) => `${Number((pictures / r.fps).toFixed(3))} s`;
+  const menus = r.walked.map((w) => `${w.screen}/${w.moment} ${seconds(w.pictures)} then ${w.pressed} pressed`).join(', ');
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const hands = (r.ridden?.hands ?? []).map((h) => `the hand ${h.hand} of step ${h.step} stood ${seconds(h.stood + h.added)}${h.pickedAt === null ? ' and stands at the clip\'s end' : ` and card ${h.position + 1} was pressed at step ${h.pickedAt}`}`);
+  const rode = r.ridden ? `ridden by the tape of ${r.ride}: ${plural(r.ridden.steers, 'steering')} and ${plural(r.ridden.picks, 'pick')} given${hands.length ? `; ${hands.join('; ')}` : ''}` : 'nothing steered';
+  const level = r.level === null ? 'no level' : `the level ${r.levelId ?? 'it enters'} ${seconds(r.level.pictures)} (seed ${r.seed}, steps ${r.level.firstStep} to ${r.level.lastStep}, ${rode})`;
+  return `the route ${r.route}: ${menus}; ${level}`;
+}
+
+/**
+ * A clip's length in a line: its stretch of the ride and its pictures, and where hands are held how long it plays.
+ * @param {{ lengthSeconds: number, pictures: number, ridePictures?: number, playsSeconds?: number, fps: number }} r
+ */
+export function clipLength(r) {
+  const ride = r.ridePictures ?? r.pictures;
+  if (ride === r.pictures) return `${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second`;
+  return `${r.lengthSeconds} s of the ride as ${ride} pictures at ${r.fps} a second, ${r.pictures} pictures with the held ones: it plays ${r.playsSeconds} s`;
+}
+
+/** What a clip says of its held hands; nothing where none was held. */
+export function heldWords(held, fps) {
+  if (!Array.isArray(held) || held.length === 0) return '';
+  const each = held.map((h) => `the hand at step ${h.step} stood ${h.stood} ${h.stood === 1 ? 'picture' : 'pictures'} in the ride and is held ${h.added} ${h.added === 1 ? 'picture' : 'pictures'} more`);
+  return `; ${held.length} Level Up ${held.length === 1 ? 'hand' : 'hands'} held ${HAND_HELD.seconds} s by the recorder (${heldCount(fps)} pictures), the ride itself played as it is: ${each.join(', ')}; by ${HAND_HELD.said}`;
+}
+
+/**
  * A clip written as its pictures come. `picture(k)` gives the k-th picture's PNG bytes; each is handed to the
  * encoder before the next is asked for, and none is kept on the disk unless `framesDir` names a folder (then
  * each lies there as it was given). Gives { width, height, pictures }. When a picture cannot be drawn or the
@@ -84,9 +325,12 @@ export function encoderWords(from, fps, file) {
  * report of Dec 6, 2026, 12:11 PM MT).
  */
 export async function writeClip(ask) {
-  const { count, fps, file, picture } = ask;
+  const { fps, file, picture } = ask;
+  // With no count the clip is written until `picture` gives null: a clip whose hands are held (heldSource)
+  // knows its length only as the ride is played.
+  const count = ask.count === undefined ? null : ask.count;
   const framesDir = typeof ask.framesDir === 'string' ? ask.framesDir : null;
-  if (!(count > 0)) throw new Error('a clip that holds no picture is not written');
+  if (count !== null && !(count > 0)) throw new Error('a clip that holds no picture is not written');
   mkdirSync(dirname(at(file)), { recursive: true });
   rmSync(at(file), { force: true });
   if (framesDir !== null) {
@@ -112,16 +356,23 @@ export async function writeClip(ask) {
   });
   let size = null;
   try {
-    for (let k = 0; k < count; k++) {
+    let given = 0;
+    for (let k = 0; count === null || k < count; k++) {
       const bytes = await picture(k);
+      if (bytes === null) {
+        if (count !== null) throw new Error(`picture ${k} of ${count} is not given`);
+        break;
+      }
       size ??= pngSize(bytes);
       if (framesDir !== null) writeFileSync(at(framesDir, frameName(k)), bytes);
       await hand(bytes);
+      given += 1;
     }
+    if (given === 0) throw new Error('a clip that holds no picture is not written');
     child.stdin.end();
     const end = await ended;
     if (end.code !== 0) throw new Error(end.fault === null ? refusal() : `the encoder failed: ${end.fault}`);
-    return { ...size, pictures: count };
+    return { ...size, pictures: given };
   } catch (e) {
     child.stdin.destroy();
     child.kill();
@@ -230,6 +481,194 @@ async function toldFlashing(page, asked) {
   return told;
 }
 
+/** The calls of the page a clip of a route stands on, beside the views' own (NEEDS). */
+const ROUTE_NEEDS = ['controls', 'seedNextRun', 'advanceUntil', 'gameReplay', 'clock'];
+
+/**
+ * The clip of a route (tools/lib/views-read.mjs, CLIP_ROUTES), written: the page is opened at the route's
+ * first screen as the play proof opens it (tools/playproof.mjs, SEAM.routes), the next run is given the
+ * view's seed, and the page is pressed on by a finger at each screen's lead control (SEAM.lead) until a run
+ * stands; then the level is stepped, a picture a step, nothing steered.
+ * PICK (the table's words are "from Main"): the route's first screen, the Title, is pressed on before the
+ * clip's first picture, so the clip begins at Main. To undo: draw before that press.
+ * PICK (no plan names how long a menu stands in a clip): each menu stands the time a Level Up hand is held
+ * (HAND_HELD: "a clip shows the read of a player, not of the bot"). A menu is laid still (its picture after a
+ * call of the loop is the picture before it: said in `stillMenus`, refused where it is not so, since a menu
+ * that moves would need a picture a step).
+ * PICK (the windows' devices: the plan gives the wide screen no touch): the route is pressed by a finger, so
+ * the window is one that takes one; another is refused by name.
+ * The state of the level's last step is held against the rules played headless from the run's own replay
+ * (window.showcase.gameReplay), as a view of a replay is.
+ */
+async function routeClip(opened, window, view, { hz, fps, file, framesDir, picture, headless, ride = null }) {
+  const { page } = opened;
+  if (fps !== hz) throw new Error(`a clip of a route holds a picture a step of the rules (${hz} a second), not ${fps}`);
+  if (typeof view.ride === 'string' && ride === null) throw new Error(`the view names the ride ${view.ride} and the clip was given none to ride by`);
+  const { first, before, pressLead, said, cdp } = await routeOpen(opened, window, view, picture);
+  // The ride of the level: the finger of the play proof, given the tape of the view's ride.
+  const tape = ride === null ? null : tapeOf(ride.replay);
+  if (tape !== null && tape.seed !== view.seed) throw new Error(`the ride ${ride.path} is of the seed ${tape.seed}, and the route's run is given the view's seed ${view.seed}`);
+  const device = ride === null ? null : fingerDevice({ page, cdp }, ride.grid, ride.stick);
+  let stillMenus = 0;
+  const count = Math.round(view.lengthSeconds * fps);
+  const source = routeSource({
+    count, hold: heldCount(fps), most: ROUTE_PRESSES_MOST,
+    look: async () => {
+      const run = await call(page, 'run');
+      const screen = await call(page, 'screen');
+      const png = (await stillBytes(page, picture)).png;
+      if (run === null) {
+        // A menu is held as one picture: it must be one that stands still.
+        await call(page, 'advanceUntil', 1);
+        const again = (await stillBytes(page, picture)).png;
+        if (!png.equals(again)) throw new Error(`the menu ${said(screen)} is not the same picture a call of the loop later: a menu that moves is not held as one picture`);
+        stillMenus += 1;
+        return { png, screen, step: null, hand: null };
+      }
+      // The Level Up hand alone, as the page names it (HAND_HELD).
+      const clock = screen.id === SEAM.screens.hand ? await call(page, 'clock') : null;
+      return { png, screen, step: run.step, hand: Number.isInteger(clock?.handNo) ? `hand ${clock.handNo}` : null };
+    },
+    press: pressLead,
+    advance: async () => { await call(page, 'advance', 1); },
+    ride: tape === null ? null : {
+      steers: tape.timed.filter((e) => e.type === 'steer'),
+      picks: tape.picks,
+      runs: (screen) => SEAM.screens.run.includes(screen.id),
+      steer: (x, y) => device.steer(x, y),
+      pick: async (position) => {
+        const controls = await call(page, 'controls');
+        const cards = controls.filter((c) => SEAM.controls.isCard(c.id));
+        const control = cards.find((c) => c.id === SEAM.controls.card(Math.min(position, Math.max(0, cards.length - 1))) && c.enabled) ?? null;
+        if (control === null) throw new Error(`the hand shows no card ${position + 1} that takes a press (it shows ${cards.map((c) => c.id).join(', ') || 'none'})`);
+        await device.press(control);
+      },
+    },
+  });
+  const written = await writeClip({ fps, file, framesDir, picture: source.picture });
+  if (device !== null) await device.rest();
+  const level = source.level();
+  if (level === null || written.pictures !== count) throw new Error(`the clip holds ${written.pictures} of its ${count} pictures and ${level === null ? 'no level' : 'a level'}`);
+  const now = await call(page, 'run');
+  const replay = await call(page, 'gameReplay');
+  if (now === null || replay === null) throw new Error('no run stands at the clip\'s end');
+  if (replay.seed !== view.seed) throw new Error(`the run the route began has the seed ${replay.seed}, not the view's ${view.seed}`);
+  if (tape !== null && tape.level !== replay.start.level) throw new Error(`the ride ${ride.path} is of the level ${tape.level}, and the route enters ${replay.start.level}`);
+  if (now.step !== level.lastStep) throw new Error(`the run stands at step ${now.step} after the clip's last picture of step ${level.lastStep}`);
+  if (!headless) throw new Error('a clip of a route is held against the rules played headless, and none are given');
+  const state = await call(page, 'gameState');
+  const build = state?.meta?.buildCommit ?? replay.buildCommit ?? '';
+  const hash = headless(`route ${view.route} seed ${view.seed} ${window.name}`, replay, build, now.step);
+  if (hash !== now.hash) throw new Error(`the page's state at step ${now.step} (${now.hash}) is not the state of the rules played headless from the run's own replay (${hash})`);
+  // Whether the page rode the ride itself, step for step: its state at the clip's last step against the ride's
+  // own replay played headless to that step. Said, not asked: the clip's proof is the line above.
+  const ridden = source.ridden();
+  const rideEqual = tape === null ? null : headless(`ride ${ride.path}`, ride.replay, build, now.step) === now.hash;
+  // Where the page's run began otherwise than the ride: the words of the start that differ, and the cap row.
+  const startApart = tape === null ? null : [
+    ...[...new Set([...Object.keys(ride.replay.start), ...Object.keys(replay.start)])].filter((k) => JSON.stringify(ride.replay.start[k]) !== JSON.stringify(replay.start[k])).sort(),
+    ...(JSON.stringify(ride.replay.capRow) === JSON.stringify(replay.capRow) ? [] : ['capRow']),
+  ];
+  return {
+    route: view.route, seed: view.seed, level: replay.start.level, lengthSeconds: view.lengthSeconds, fps, pictures: written.pictures, playsSeconds: Number((written.pictures / fps).toFixed(3)),
+    before: { screen: first, pressed: before }, walked: source.walked, stillMenus, levelPart: level, heldSeconds: HAND_HELD.seconds,
+    ...(tape === null ? {} : { ride: ride.path, rideCommitted: ride.committed ?? null, ridden, rideTaken: taken(tape, replay, level.lastStep), rideEqual, startApart }),
+    stateEqual: 'headless', stateHash: hash, width: written.width, height: written.height, bytes: statSync(at(file)).size, sha256: fileHash(file), frames: framesDir,
+  };
+}
+
+/**
+ * What the page took of a ride's tape: of the tape's steerings and picks whose tick lies before `lastStep`,
+ * how many the page's own replay holds at the same tick, number for number.
+ * @param {{ timed: { type: string, tick: number, x?: number, y?: number }[], picks: { tick: number, position: number }[] }} tape tools/playproof.mjs, tapeOf
+ * @param {{ inputs: { type: string, tick: number, x?: number, y?: number, position?: number }[] }} replay the page's own
+ */
+export function taken(tape, replay, lastStep) {
+  const has = (type, tick, same) => replay.inputs.some((i) => i.type === type && i.tick === tick && same(i));
+  const steers = tape.timed.filter((e) => e.type === 'steer' && e.tick < lastStep);
+  const picks = tape.picks.filter((e) => e.tick < lastStep);
+  return {
+    steers: steers.length, steersTaken: steers.filter((e) => has('steer', e.tick, (i) => i.x === e.x && i.y === e.y)).length,
+    picks: picks.length, picksTaken: picks.filter((e) => has('pick', e.tick, (i) => i.position === e.position)).length,
+  };
+}
+
+/**
+ * The route of a clip begun on a page: the route's first screen opened as the play proof opens it, the next
+ * run given the view's seed, the first screen's lead pressed. Gives the first screen, the control pressed on
+ * it, and the press of a later screen's lead.
+ */
+async function routeOpen(opened, window, view, picture = {}) {
+  const { page } = opened;
+  if (window.touch !== true) throw new Error(`a clip of a route is pressed on by a finger, and the window ${window.name} takes none (the plan's reference shapes)`);
+  const missing = await page.evaluate((names) => names.filter((n) => typeof window.showcase[n] !== 'function'), ROUTE_NEEDS);
+  if (missing.length) throw new Error(`window.showcase lacks ${missing.join(', ')}: a clip of a route can not be pressed on`);
+  const route = SEAM.routes[view.route];
+  if (!route) throw new Error(`the play proof rides no route "${view.route}" (tools/playproof.mjs, SEAM.routes)`);
+  const cdp = await opened.context.newCDPSession(page);
+  const said = (screen) => `${screen.id}/${screen.moment}`;
+  const pressLead = async (screen) => {
+    const id = SEAM.lead(screen);
+    if (id === null) throw new Error(`the play proof names no control that leads on from ${said(screen)} (tools/playproof.mjs, SEAM.lead)`);
+    // The app lays a screen's controls with its first picture (as the play proof finds, controlsNow there):
+    // a screen that names no control yet is drawn once and asked again.
+    let controls = await call(page, 'controls');
+    if (controls.length === 0) { await stillBytes(page, picture); controls = await call(page, 'controls'); }
+    const control = controls.find((c) => c.id === id && c.enabled) ?? null;
+    if (control === null) throw new Error(`${said(screen)} shows no control ${id} that takes a press`);
+    await fingerPress(page, cdp, control);
+    // One call of the loop, as after every press of the play proof: the app takes the press in it.
+    await call(page, 'advanceUntil', 1);
+    // A press that starts a level asks the door for the level's land first, and the ride begins when the door
+    // has answered (tools/playproof.mjs says so of src/app/core.ts, R119): until then the screen before
+    // stays. A picture waits for what the page asked for, so where nothing has moved yet, one picture.
+    const now = await call(page, 'screen');
+    if (now.id === screen.id && now.moment === screen.moment && (await call(page, 'run')) === null) await stillBytes(page, picture);
+    return id;
+  };
+  await call(page, 'openScreen', route.screen, route.moment);
+  await call(page, 'seedNextRun', view.seed);
+  const first = await call(page, 'screen');
+  if (first.id !== route.screen || first.moment !== route.moment) throw new Error(`"${said(first)}" stands, not the route's first screen ${route.screen}/${route.moment}`);
+  const before = await pressLead(first);
+  return { first, before, pressLead, said, cdp };
+}
+
+/**
+ * A route walked with no picture kept (the judged command's proof of a clip of a route, tools/judged.mjs): the
+ * page pressed on as the clip presses it, until a run stands. Gives the screens passed after the route's
+ * first, in their order, the level entered and the seed of its run; `level` is null where the route reaches
+ * none in the presses a route may take.
+ * @param {Awaited<ReturnType<typeof openGamePage>>} opened
+ * @param {{ name: string, touch?: boolean }} window
+ * @param {{ route: string, seed: number }} view
+ */
+export async function routeWalk(opened, window, view) {
+  const { page } = opened;
+  const { pressLead } = await routeOpen(opened, window, view);
+  const walked = [];
+  for (let n = 0; n <= ROUTE_PRESSES_MOST; n++) {
+    const replay = await call(page, 'gameReplay');
+    if ((await call(page, 'run')) !== null && replay !== null) return { walked, level: replay.start.level, seed: replay.seed };
+    if (n === ROUTE_PRESSES_MOST) break;
+    const screen = await call(page, 'screen');
+    walked.push(screen.id);
+    // As the clip looks at a menu before it presses on: a picture, a call of the loop, a picture. The app lays
+    // a screen's controls with its pictures (a screen pressed on after one picture alone names its lead late).
+    await stillBytes(page, {});
+    await call(page, 'advanceUntil', 1);
+    await stillBytes(page, {});
+    await pressLead(screen);
+  }
+  return { walked, level: null, seed: null };
+}
+
+/** The calls of the page a route is pressed on by, for a tool that opens the page itself. */
+export const ROUTE_PAGE_NEEDS = ['openScreen', 'screen', 'run', 'gamePng', ...ROUTE_NEEDS];
+
+/** The most presses a route may take to a level: a bound of this tool (the returning route takes four after the Title), no number of the game. */
+const ROUTE_PRESSES_MOST = 8;
+
 /**
  * The views of one window, written: the one engine of the judged list's views and of the level's stills and
  * clips (tools/view.mjs). `jobs`, of this window: [{ entry: { name, kind, view }, replay: { path, replay } | null,
@@ -290,6 +729,11 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         if (view.afterEnd !== undefined && (job.replay === null || kind !== 'still')) throw new Error(`the view asks ${view.afterEnd} calls of the loop after the ride's end, and that is of a still of a ride`);
         if (view.afterEnd !== undefined && (!Number.isInteger(view.afterEnd) || view.afterEnd < 0)) throw new Error(`the view asks "${view.afterEnd}" calls after the ride's end: a whole number, none or more`);
         if (view.afterEnd !== undefined && view.scroll !== undefined) throw new Error('the view asks calls after the ride\'s end and a list turned: in the death moment no list stands to be turned');
+        if (kind === 'clip' && typeof view.route === 'string') {
+          done.push({ ...base, ...(await routeClip(opened, window, view, { hz, fps, file, framesDir: keepFrames ? `${out}/${job.file ? `${job.file}-frames` : FRAMES}` : null, picture, headless, ride: job.ride ?? null })), seconds: secondsSince(startedAt) });
+          loaded = null;
+          continue;
+        }
         if (job.replay === null) {
           await call(opened.page, 'openScreen', view.screen, ...(typeof view.moment === 'string' ? [view.moment] : []));
           loaded = null;
@@ -366,20 +810,27 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         rmSync(at(framesDir), { recursive: true, force: true });
         let first = null;
         let end = null;
-        const written = await writeClip({
-          count: pictures.length, fps, file, framesDir: keepFrames ? framesDir : null,
-          picture: async (k) => {
-            end = await call(opened.page, 'toTick', pictures[k].step);
+        // The ride's pictures in their order, a Level Up hand held its time (HAND_HELD): the clip's own length
+        // is known when its last picture is given.
+        const source = heldSource({
+          count: pictures.length, hold: heldCount(fps),
+          look: async (j) => {
+            end = await call(opened.page, 'toTick', pictures[j].step);
             first ??= end;
-            return (await stillBytes(opened.page, { ...picture, alpha: pictures[k].alpha })).png;
+            const clock = await call(opened.page, 'clock');
+            const png = (await stillBytes(opened.page, { ...picture, alpha: pictures[j].alpha })).png;
+            return { png, hand: Number.isInteger(clock?.handNo) ? `hand ${clock.handNo}` : null, step: pictures[j].step };
           },
         });
+        const written = await writeClip({ fps, file, framesDir: keepFrames ? framesDir : null, picture: source.picture });
+        if (source.drawn() !== pictures.length) throw new Error(`the clip ended after ${source.drawn()} of the ${pictures.length} pictures of its stretch`);
         const size = { width: written.width, height: written.height };
         const picturesSeconds = secondsSince(startedAt);
         const proof = await stateProof(opened.page, path, replay, last.step, headless);
         const flashingTold = await toldFlashing(opened.page, job.flashing);
         done.push({
-          ...base, ...from, flashingTold, lengthSeconds: view.lengthSeconds, fps, pictures: pictures.length, firstStep: pictures[0].step, lastStep: last.step,
+          ...base, ...from, flashingTold, lengthSeconds: view.lengthSeconds, fps, pictures: written.pictures, ridePictures: pictures.length,
+          playsSeconds: Number((written.pictures / fps).toFixed(3)), held: source.held, heldSeconds: HAND_HELD.seconds, firstStep: pictures[0].step, lastStep: last.step,
           firstTick: first.tick, lastTick: end.tick, ...proof, ...size, bytes: statSync(at(file)).size, sha256: fileHash(file),
           frames: keepFrames ? framesDir : null, seconds: secondsSince(startedAt), picturesSeconds,
         });
@@ -438,6 +889,25 @@ export async function main(a = args()) {
       if (lacks.length) { results.push({ name: entry.name, kind: entry.kind, window: entry.view?.window ?? null, shows: entry.view?.shows ?? null, notSet: lacks, fault: `not set: it lacks ${lacks.join(', ')}` }); continue; }
       const window = { ...windows[entry.view.window], name: entry.view.window };
       if (entry.kind === 'still' && typeof entry.view.screen === 'string') { jobs.push({ entry, window, replay: null }); continue; }
+      if (entry.kind === 'clip' && typeof entry.view.route === 'string') {
+        // The ride its level is ridden by, where the view names one: read, refused by name as a view's replay
+        // is, and of a committed file where the view is the config's.
+        let ride = null;
+        if (typeof entry.view.ride === 'string') {
+          try {
+            const found = readReplay(entry.view.ride);
+            rules.sim.refuseReplay(found.replay, rules.data);
+            const committed = isCommitted(found.path);
+            if (!trial && committed !== true) throw new Error(`${found.path} is not committed${committed === null ? ' as far as git says' : ' (or is changed since)'}: a view is ridden by a committed replay`);
+            ride = { path: entry.view.ride, replay: found.replay, committed, grid: rules.sim.STEER_GRID, stick: await stickRules(rules) };
+          } catch (e) {
+            results.push({ name: entry.name, kind: entry.kind, window: window.name, shows: entry.view.shows ?? null, fault: isRefusal(e) ? `its ride is refused (${e.name}): ${e.message}` : String(e.message ?? e) });
+            continue;
+          }
+        }
+        jobs.push({ entry, window, replay: null, ride });
+        continue;
+      }
       try {
         const found = replayOfView(entry, clip, window);
         // Refused by name before a step: a replay of another data set or another file format is no view's.
@@ -492,7 +962,8 @@ export async function main(a = args()) {
   const pass = results.length > 0 && written.length === results.length;
   for (const r of results) {
     if (r.fault) console.log(`views:   FAIL  ${r.name}${r.window ? ` (${r.window})` : ''}: ${r.fault}`);
-    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
+    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${clipLength(r)}${heldWords(r.held, r.fps)}` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
+    else if (r.route) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second; ${routeWords({ route: r.route, fps: r.fps, walked: r.walked, level: r.levelPart, levelId: r.level, seed: r.seed, ride: r.ride, ridden: r.ridden })}${rideTakenWords(r)}; before its first picture ${r.before.screen.id}/${r.before.screen.moment} was pressed on by ${r.before.pressed}; each menu held ${r.heldSeconds} s; the state of its last step equal to the rules played headless from the run's own replay`);
     else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}`);
   }
   writeJson(`${out}/views.json`, record({ made: mt(), unit, from: where, trial, stepHz: hz, clipFps: fps, encoder, browser: launched?.version ?? null, drawing: launched?.drawing ?? null, pass, views: results }));

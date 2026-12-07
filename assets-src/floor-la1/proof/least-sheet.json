@@ -1,0 +1,627 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_least.py",
+ "tree": "bd6f9e58c1c147d4a4836d8c70ff56f651852708",
+ "the_stills_tree": "d6540d8e924dea8adeef3ee539f08a41acd91006",
+ "main": "the bodies as on main 7e5612b0",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_stills_made_by": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad,phoneUpright --toward 0,1 --share 0.5 --seconds 20 --view one --paving --offer out/work/floors/earth8 --packed",
+ "the_offer": {
+  "folder": "out/work/floors/earth8",
+  "pack": "out/work/floors/earth8-pack",
+  "files": [
+   "base.png",
+   "wear_a.png",
+   "wear_b.png",
+   "wear_c.png",
+   "wear_d.png",
+   "wear_e.png"
+  ],
+  "made": "python3 assets-src/floor-la1/offer_earth.py <the earth's take or -> <the base's take> <folder>",
+  "part": "floor-la1",
+  "offer": "earth",
+  "take": "floor_base_t11.png",
+  "take_sha256": "5c668b58f08bb3c9632b0bd6dca9976ca4c41d5bc4eaa961f509ef667fbd1f74",
+  "base_sha256": "912e0d57521437f08e423f1e119c6a49e9493c7a6b70d9ffe2b359115ac44a12",
+  "base_px": [
+   1094,
+   1094
+  ],
+  "base_in_use_sha256": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+  "overlap_px": 160,
+  "earth_take": "floor_earth_t8.png",
+  "earth_in_use": "floor_earth_t7.png",
+  "earth_in_use_sha256": "713ca6ff30834a5b8a2dd41539d1e4521b322ee893ca0e626ea89a3e1d22b87c",
+  "wear": {
+   "wear_a": {
+    "sha256": "b106004559fdd3ae1de0cd80d10313ccab3f6fa20f04a7bd23a8b1677aa8267e",
+    "px": [
+     985,
+     335
+    ]
+   },
+   "wear_b": {
+    "sha256": "888cb5cc507c9c0bf91b47b3e1071a2ea41bb329c25220101daaa1fc2501be9a",
+    "px": [
+     690,
+     296
+    ]
+   },
+   "wear_c": {
+    "sha256": "0fd1294300f0e1dd2b7e52d8490f9c3b9d95b6cec7c7c2b6de24608bd4b038d3",
+    "px": [
+     591,
+     414
+    ]
+   },
+   "wear_d": {
+    "sha256": "7c9cedb194e7f2bbddbc89d68b6b8fe6d2aa97fc2ddde105b7315d89b4fc7647",
+    "px": [
+     394,
+     296
+    ]
+   },
+   "wear_e": {
+    "sha256": "b3961f09ad6fd649f4680067357e59f836d51c1e3bda4a4eaa7d530d4b92aff2",
+    "px": [
+     256,
+     197
+    ]
+   }
+  },
+  "frames_added": 0,
+  "earth_take_sha256": "74a0d38bc69143e6c4f8235d666e7f7c1eed4ee31c3c1f3c54dfa2878b5b77e9",
+  "earth_take_px": [
+   1254,
+   1254
+  ],
+  "earth_mean_rgb": [
+   203.9,
+   152.1,
+   75.5
+  ],
+  "earth_in_use_mean_rgb": [
+   204.4,
+   150.5,
+   78.2
+  ]
+ },
+ "the_bounds": {
+  "least": 3,
+  "twins": 0.25
+ },
+ "the_cuts": {
+  "l4a8": {
+   "frames_json_sha256": "d511b69f1c9333b02c2d87621b8bc0ab649abed44e9a2a35a537d2c257f3373b",
+   "least": 4,
+   "alike": 0.8,
+   "lots_in_the_row": 116,
+   "pairs_of_one_outline_in_the_row": 3,
+   "the_least_slabs_of_a_lot_of_the_row": 4,
+   "lots_of_the_row_of_fewer_slabs_than_its_least": 0,
+   "over_every_place_of_the_test": {
+    "wide": {
+     "the_view_L": [
+      24,
+      13.5
+     ],
+     "places_looked_at": 1681,
+     "lots_wholly_in_view_mean": 29.87,
+     "the_least_slabs_of_a_lot_laid": 4,
+     "with_a_twin_of_all": 0,
+     "the_worst_place_share_with_a_twin": 0,
+     "by_the_outline": {
+      "with_a_twin_of_all": 0.0175,
+      "the_worst_place_share_with_a_twin": 0.16,
+      "the_courtyard_about_its_middle_with_a_twin": 0
+     },
+     "the_courtyard_about_its_middle": {
+      "lots_wholly_in_view": 26,
+      "with_a_twin": 0,
+      "the_least_slabs": 4
+     }
+    },
+    "ipad": {
+     "the_view_L": [
+      20.785,
+      15.588
+     ],
+     "places_looked_at": 1681,
+     "lots_wholly_in_view_mean": 29.88,
+     "the_least_slabs_of_a_lot_laid": 4,
+     "with_a_twin_of_all": 0,
+     "the_worst_place_share_with_a_twin": 0,
+     "by_the_outline": {
+      "with_a_twin_of_all": 0.0144,
+      "the_worst_place_share_with_a_twin": 0.16,
+      "the_courtyard_about_its_middle_with_a_twin": 0
+     },
+     "the_courtyard_about_its_middle": {
+      "lots_wholly_in_view": 21,
+      "with_a_twin": 0,
+      "the_least_slabs": 4
+     }
+    },
+    "phoneUpright": {
+     "the_view_L": [
+      12.225,
+      26.503
+     ],
+     "places_looked_at": 1681,
+     "lots_wholly_in_view_mean": 29.04,
+     "the_least_slabs_of_a_lot_laid": 4,
+     "with_a_twin_of_all": 0,
+     "the_worst_place_share_with_a_twin": 0,
+     "by_the_outline": {
+      "with_a_twin_of_all": 0.0121,
+      "the_worst_place_share_with_a_twin": 0.1481,
+      "the_courtyard_about_its_middle_with_a_twin": 0
+     },
+     "the_courtyard_about_its_middle": {
+      "lots_wholly_in_view": 26,
+      "with_a_twin": 0,
+      "the_least_slabs": 4
+     }
+    },
+    "phoneSideways": {
+     "the_view_L": [
+      26.503,
+      12.225
+     ],
+     "places_looked_at": 1681,
+     "lots_wholly_in_view_mean": 29.81,
+     "the_least_slabs_of_a_lot_laid": 4,
+     "with_a_twin_of_all": 0,
+     "the_worst_place_share_with_a_twin": 0,
+     "by_the_outline": {
+      "with_a_twin_of_all": 0.019,
+      "the_worst_place_share_with_a_twin": 0.1875,
+      "the_courtyard_about_its_middle_with_a_twin": 0
+     },
+     "the_courtyard_about_its_middle": {
+      "lots_wholly_in_view": 27,
+      "with_a_twin": 0,
+      "the_least_slabs": 4
+     }
+    }
+   }
+  },
+  "l6a8": {
+   "frames_json_sha256": "1550400342732abb3b8cf874889b7e32d821eef2882c9208bbcf21b365330528",
+   "least": 6,
+   "alike": 0.8,
+   "lots_in_the_row": 87,
+   "pairs_of_one_outline_in_the_row": 3,
+   "the_least_slabs_of_a_lot_of_the_row": 5,
+   "lots_of_the_row_of_fewer_slabs_than_its_least": 1,
+   "over_every_place_of_the_test": {
+    "wide": {
+     "the_view_L": [
+      24,
+      13.5
+     ],
+     "places_looked_at": 1681,
+     "lots_wholly_in_view_mean": 27.66,
+     "the_least_slabs_of_a_lot_laid": 5,
+     "with_a_twin_of_all": 0.0015,
+     "the_worst_place_share_with_a_twin": 0.1,
+     "by_the_outline": {
+      "with_a_twin_of_all": 0.0226,
+      "the_worst_place_share_with_a_twin": 0.24,
+      "the_courtyard_about_its_middle_with_a_twin": 0
+     },
+     "the_courtyard_about_its_middle": {
+      "lots_wholly_in_view": 23,
+      "with_a_twin": 0,
+      "the_least_slabs": 6
+     }
+    },
+    "ipad": {
+     "the_view_L": [
+      20.785,
+      15.588
+     ],
+     "places_looked_at": 1681,
+     "lots_wholly_in_view_mean": 27.6,
+     "the_least_slabs_of_a_lot_laid": 5,
+     "with_a_twin_of_all": 0.0257,
+     "the_worst_place_share_with_a_twin": 0.2308,
+     "by_the_outline": {
+      "with_a_twin_of_all": 0.0456,
+      "the_worst_place_share_with_a_twin": 0.2759,
+      "the_courtyard_about_its_middle_with_a_twin": 0
+     },
+     "the_courtyard_about_its_middle": {
+      "lots_wholly_in_view": 19,
+      "with_a_twin": 0,
+      "the_least_slabs": 6
+     }
+    },
+    "phoneUpright": {
+     "the_view_L": [
+      12.225,
+      26.503
+     ],
+     "places_looked_at": 1681,
+     "lots_wholly_in_view_mean": 26.71,
+     "the_least_slabs_of_a_lot_laid": 5,
+     "with_a_twin_of_all": 0.0039,
+     "the_worst_place_share_with_a_twin": 0.1333,
+     "by_the_outline": {
+      "with_a_twin_of_all": 0.0241,
+      "the_worst_place_share_with_a_twin": 0.2609,
+      "the_courtyard_about_its_middle_with_a_twin": 0
+     },
+     "the_courtyard_about_its_middle": {
+      "lots_wholly_in_view": 24,
+      "with_a_twin": 0,
+      "the_least_slabs": 5
+     }
+    },
+    "phoneSideways": {
+     "the_view_L": [
+      26.503,
+      12.225
+     ],
+     "places_looked_at": 1681,
+     "lots_wholly_in_view_mean": 27.7,
+     "the_least_slabs_of_a_lot_laid": 5,
+     "with_a_twin_of_all": 0,
+     "the_worst_place_share_with_a_twin": 0,
+     "by_the_outline": {
+      "with_a_twin_of_all": 0.0227,
+      "the_worst_place_share_with_a_twin": 0.2222,
+      "the_courtyard_about_its_middle_with_a_twin": 0
+     },
+     "the_courtyard_about_its_middle": {
+      "lots_wholly_in_view": 25,
+      "with_a_twin": 0,
+      "the_least_slabs": 6
+     }
+    }
+   }
+  },
+  "l6a7": {
+   "frames_json_sha256": "0071e56b7a0c5080af99591494876bc7dd8fd12a35b4e2467e33447275d864c9",
+   "least": 6,
+   "alike": 0.7,
+   "lots_in_the_row": 45,
+   "pairs_of_one_outline_in_the_row": 0,
+   "the_least_slabs_of_a_lot_of_the_row": 5,
+   "lots_of_the_row_of_fewer_slabs_than_its_least": 1
+  },
+  "l4a7": {
+   "frames_json_sha256": "1f1961aee6053a836647ebd1e2237cb1a64470477a64b286935266b4e4f89eb7",
+   "least": 4,
+   "alike": 0.7,
+   "lots_in_the_row": 68,
+   "pairs_of_one_outline_in_the_row": 0,
+   "the_least_slabs_of_a_lot_of_the_row": 4,
+   "lots_of_the_row_of_fewer_slabs_than_its_least": 0
+  }
+ },
+ "the_lots_test_on_each_cut_run_in_the_working_tree_not_committed": {
+  "l4a8": {
+   "held": 8,
+   "not_held": [],
+   "its_words": []
+  },
+  "l6a8": {
+   "held": 7,
+   "not_held": [
+    "\u00d7 BOUND 2 BY THE OUTLINE: the count takes two different lots of one outline for twins, and still no more than the bound's share of the lots wholly in view have a twin 795ms"
+   ],
+   "its_words": [
+    "AssertionError: ipad at -104.63, 112.61: 8 of 29 have a twin by the outline: expected 8 to be less than or equal to 7.25"
+   ]
+  },
+  "l6a7": {
+   "held": 6,
+   "not_held": [
+    "\u00d7 BOUND 2: with the whole field in view, in each of the four windows, no more than the bound's share of the lots wholly in view have a twin, at any place looked at 6ms",
+    "\u00d7 BOUND 2 BY THE OUTLINE: the count takes two different lots of one outline for twins, and still no more than the bound's share of the lots wholly in view have a twin 3ms"
+   ],
+   "its_words": [
+    "AssertionError: wide at -132.63, -139.39: 8 of 31 have a twin: expected 8 to be less than or equal to 7.75",
+    "AssertionError: wide at -132.63, -139.39: 8 of 31 have a twin by the outline: expected 8 to be less than or equal to 7.75"
+   ]
+  },
+  "l4a7": {
+   "held": 5,
+   "not_held": [
+    "\u00d7 BOUND 2: with the whole field in view, in each of the four windows, no more than the bound's share of the lots wholly in view have a twin, at any place looked at 80ms",
+    "\u00d7 BOUND 2 BY THE OUTLINE: the count takes two different lots of one outline for twins, and still no more than the bound's share of the lots wholly in view have a twin 77ms",
+    "\u00d7 covers with its slabs' paint no less of the field than nine tenths of what the six groups covered at 9afb20b0's lay, with more lots 55ms"
+   ],
+   "its_words": [
+    "AssertionError: wide at -118.63, -90.39: 8 of 30 have a twin: expected 8 to be less than or equal to 7.5",
+    "AssertionError: wide at -118.63, -90.39: 8 of 30 have a twin by the outline: expected 8 to be less than or equal to 7.5",
+    "AssertionError: expected 0.06641261349489747 to be greater than or equal to 0.06687000000000001"
+   ]
+  }
+ },
+ "nothing_built_no_file_of_the_game_moved": true,
+ "windows": {
+  "ipad": {
+   "l4a8": {
+    "window": "ipad",
+    "tick": 59,
+    "px_a_L": 98.53,
+    "the_view": {
+     "x": 0,
+     "y": -4.727431885322541,
+     "w": 20.784609690826528,
+     "h": 15.588457268119896
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": -3.800000000000005
+    },
+    "the_start_of_the_view": 1,
+    "on_the_still": {
+     "the_share_of_the_window_that_is_slabs": 0.0543,
+     "places": 30,
+     "places_wholly_in_the_window": 22,
+     "outlines_among_them": 22,
+     "of_them_with_a_twin": 0,
+     "the_largest_place_L2": 1.14,
+     "the_middle_place_L2": 0.55
+    },
+    "the_smallest_paved_place_wholly_in_the_window_L2": 0.355,
+    "stills": {
+     "whole": "out/work/floors/l4a8-one/courtyard-ipad-at-one-through-the-door.png",
+     "bare": "out/work/floors/l4a8-one/courtyard-ipad-at-one-paving-bare.png",
+     "earth": "out/work/floors/l4a8-one/courtyard-ipad-at-one-paving-earth.png"
+    },
+    "by_the_lays_list_on_the_still": {
+     "lots_of_the_list_wholly_in_view": 22,
+     "different_lots_among_them": 22,
+     "of_them_with_a_twin": 0,
+     "the_least_slabs_of_one": 4,
+     "each_found_in_its_box_slab_px_against_painted_px": [
+      0.934,
+      1.065
+     ],
+     "slab_px_outside_every_lots_box_share": 0.0
+    },
+    "px_in_which_the_bare_field_differs_from": {
+     "l6a8": 540198,
+     "l6a7": 553761
+    },
+    "slab_px_that_differ_from": {
+     "l6a8": 157698,
+     "l6a7": 165020
+    }
+   },
+   "l6a8": {
+    "window": "ipad",
+    "tick": 59,
+    "px_a_L": 98.53,
+    "the_view": {
+     "x": 0,
+     "y": -4.727431885322541,
+     "w": 20.784609690826528,
+     "h": 15.588457268119896
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": -3.800000000000005
+    },
+    "the_start_of_the_view": 1,
+    "on_the_still": {
+     "the_share_of_the_window_that_is_slabs": 0.0576,
+     "places": 28,
+     "places_wholly_in_the_window": 20,
+     "outlines_among_them": 20,
+     "of_them_with_a_twin": 0,
+     "the_largest_place_L2": 1.21,
+     "the_middle_place_L2": 0.71
+    },
+    "the_smallest_paved_place_wholly_in_the_window_L2": 0.476,
+    "stills": {
+     "whole": "out/work/floors/l6a8-one/courtyard-ipad-at-one-through-the-door.png",
+     "bare": "out/work/floors/l6a8-one/courtyard-ipad-at-one-paving-bare.png",
+     "earth": "out/work/floors/l6a8-one/courtyard-ipad-at-one-paving-earth.png"
+    },
+    "by_the_lays_list_on_the_still": {
+     "lots_of_the_list_wholly_in_view": 20,
+     "different_lots_among_them": 20,
+     "of_them_with_a_twin": 0,
+     "the_least_slabs_of_one": 6,
+     "each_found_in_its_box_slab_px_against_painted_px": [
+      0.906,
+      1.035
+     ],
+     "slab_px_outside_every_lots_box_share": 0.0
+    },
+    "px_in_which_the_bare_field_differs_from": {
+     "l6a7": 591806
+    },
+    "slab_px_that_differ_from": {
+     "l6a7": 178584
+    }
+   },
+   "l6a7": {
+    "window": "ipad",
+    "tick": 59,
+    "px_a_L": 98.53,
+    "the_view": {
+     "x": 0,
+     "y": -4.727431885322541,
+     "w": 20.784609690826528,
+     "h": 15.588457268119896
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": -3.800000000000005
+    },
+    "the_start_of_the_view": 1,
+    "on_the_still": {
+     "the_share_of_the_window_that_is_slabs": 0.0555,
+     "places": 34,
+     "places_wholly_in_the_window": 24,
+     "outlines_among_them": 22,
+     "of_them_with_a_twin": 4,
+     "the_largest_place_L2": 1.39,
+     "the_middle_place_L2": 0.51
+    },
+    "the_smallest_paved_place_wholly_in_the_window_L2": 0.401,
+    "stills": {
+     "whole": "out/work/floors/l6a7-one/courtyard-ipad-at-one-through-the-door.png",
+     "bare": "out/work/floors/l6a7-one/courtyard-ipad-at-one-paving-bare.png",
+     "earth": "out/work/floors/l6a7-one/courtyard-ipad-at-one-paving-earth.png"
+    }
+   }
+  },
+  "phoneUpright": {
+   "l4a8": {
+    "window": "phoneUpright",
+    "tick": 59,
+    "px_a_L": 96.44,
+    "the_view": {
+     "x": 0,
+     "y": -3.3088017808011143,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": -3.800000000000005
+    },
+    "the_start_of_the_view": 1,
+    "on_the_still": {
+     "the_share_of_the_window_that_is_slabs": 0.0615,
+     "places": 29,
+     "places_wholly_in_the_window": 25,
+     "outlines_among_them": 24,
+     "of_them_with_a_twin": 2,
+     "the_largest_place_L2": 1.22,
+     "the_middle_place_L2": 0.67
+    },
+    "the_smallest_paved_place_wholly_in_the_window_L2": 0.262,
+    "stills": {
+     "whole": "out/work/floors/l4a8-one/courtyard-phoneUpright-at-one-through-the-door.png",
+     "bare": "out/work/floors/l4a8-one/courtyard-phoneUpright-at-one-paving-bare.png",
+     "earth": "out/work/floors/l4a8-one/courtyard-phoneUpright-at-one-paving-earth.png"
+    },
+    "by_the_lays_list_on_the_still": {
+     "lots_of_the_list_wholly_in_view": 25,
+     "different_lots_among_them": 25,
+     "of_them_with_a_twin": 0,
+     "the_least_slabs_of_one": 4,
+     "each_found_in_its_box_slab_px_against_painted_px": [
+      0.832,
+      1.079
+     ],
+     "slab_px_outside_every_lots_box_share": 0.0
+    },
+    "px_in_which_the_bare_field_differs_from": {
+     "l6a8": 605334,
+     "l6a7": 618026
+    },
+    "slab_px_that_differ_from": {
+     "l6a8": 164854,
+     "l6a7": 184779
+    }
+   },
+   "l6a8": {
+    "window": "phoneUpright",
+    "tick": 59,
+    "px_a_L": 96.44,
+    "the_view": {
+     "x": 0,
+     "y": -3.3088017808011143,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": -3.800000000000005
+    },
+    "the_start_of_the_view": 1,
+    "on_the_still": {
+     "the_share_of_the_window_that_is_slabs": 0.067,
+     "places": 28,
+     "places_wholly_in_the_window": 21,
+     "outlines_among_them": 21,
+     "of_them_with_a_twin": 0,
+     "the_largest_place_L2": 1.21,
+     "the_middle_place_L2": 0.73
+    },
+    "the_smallest_paved_place_wholly_in_the_window_L2": 0.487,
+    "stills": {
+     "whole": "out/work/floors/l6a8-one/courtyard-phoneUpright-at-one-through-the-door.png",
+     "bare": "out/work/floors/l6a8-one/courtyard-phoneUpright-at-one-paving-bare.png",
+     "earth": "out/work/floors/l6a8-one/courtyard-phoneUpright-at-one-paving-earth.png"
+    },
+    "by_the_lays_list_on_the_still": {
+     "lots_of_the_list_wholly_in_view": 22,
+     "different_lots_among_them": 22,
+     "of_them_with_a_twin": 0,
+     "the_least_slabs_of_one": 5,
+     "each_found_in_its_box_slab_px_against_painted_px": [
+      0.909,
+      1.035
+     ],
+     "slab_px_outside_every_lots_box_share": 0.0
+    },
+    "px_in_which_the_bare_field_differs_from": {
+     "l6a7": 651098
+    },
+    "slab_px_that_differ_from": {
+     "l6a7": 186947
+    }
+   },
+   "l6a7": {
+    "window": "phoneUpright",
+    "tick": 59,
+    "px_a_L": 96.44,
+    "the_view": {
+     "x": 0,
+     "y": -3.3088017808011143,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": -3.800000000000005
+    },
+    "the_start_of_the_view": 1,
+    "on_the_still": {
+     "the_share_of_the_window_that_is_slabs": 0.0684,
+     "places": 33,
+     "places_wholly_in_the_window": 23,
+     "outlines_among_them": 21,
+     "of_them_with_a_twin": 4,
+     "the_largest_place_L2": 1.39,
+     "the_middle_place_L2": 0.59
+    },
+    "the_smallest_paved_place_wholly_in_the_window_L2": 0.337,
+    "stills": {
+     "whole": "out/work/floors/l6a7-one/courtyard-phoneUpright-at-one-through-the-door.png",
+     "bare": "out/work/floors/l6a7-one/courtyard-phoneUpright-at-one-paving-bare.png",
+     "earth": "out/work/floors/l6a7-one/courtyard-phoneUpright-at-one-paving-earth.png"
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The paving's lots of at least 6 slabs beside today's 4, and two lots alike at 0.7 beside 0.8, with take 8 of the worn earth in take 11 of the grass, LA1.3, the whole view, the bodies as on main 7e5612b0 - 1735x4589.jpg",
+   "bytes": 2888400,
+   "quality": 92,
+   "size": [
+    1735,
+    4589
+   ]
+  }
+ ],
+ "fault": "(1) THE REPEAT: with no lot of fewer than 6 slabs the row holds fewer different lots, and a lot is met twice in a window at some places of the field more often than the second bound allows (each of the three other cuts fails the lots' test there; at alike 0.7 four places of 24 have a twin on the iPad's still itself). (2) EMPTY OR UNFINISHED AREA, today's cut: the lots of 4 and 5 slabs read as scraps strewn evenly over the field rather than as the rest of a paved court; least 6 reads more as broken paths, but also as more stone (slabs on a little more of the window). (3) In all three the paved places lie at even distances from each other (the lay's cells): a pattern a fresh eye finds on the whole window, most on the upright phone. (4) THE PAGE: the frame at 100 percent is chosen by script where two cuts differ most, not where a player looks; the paper under the iPad's panel is empty (the upright phone's panel is higher).",
+ "seen": "LOOKED AT, at the page's own px: all nine panels of the first run of this page (the whole windows at 42 and 34 percent there); of the run before this one, which differs from it in this paragraph alone: the head and the legend whole, all three panels of today's cut, and the upright phone's and the 100 percent panel of the two other cuts. TODAY'S CUT: many small places, the smallest of 4 slabs, no twin by the lot in view. LEAST 6: fewer and larger places, the smallest clearly larger (measured on the still), reading more as stretches of an old paved way; no twin on these two stills, yet over the whole field the test finds a place on the iPad where 8 of 29 lots have a twin by the outline. LEAST 6 AND ALIKE 0.7: 45 lots in the row, none of one outline with another, but so few that twins by the lot come into view (on these stills 4 places with a twin on each device). LEAST 4 AND ALIKE 0.7 (no still): 68 lots, twins at a place of the wide window, and the slabs cover a little less than the test asks. MY PICK: TODAY'S CUT STAYS; least 6 looks the better field to me, and would first need the row's order searched again for 87 lots (a row after T53, on the lead's word).",
+ "the_frame_at_100_percent_px": [
+  560,
+  382,
+  1120,
+  1149
+ ]
+}

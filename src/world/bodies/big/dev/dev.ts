@@ -287,6 +287,10 @@ let PART: { item: WorldItem; painter: WorldPainter } | null = null;
  * memory: the first tick the page drew it lying; of the tick he took it up the page keeps none and says this one.
  */
 function partFromRules(item: WorldItem): WorldItem {
+  // The game's own word first: since T51 the rules write how a part stands and the scene's item carries it
+  // (src/sim/boss/warlord.ts, sayStand; src/scenes/level/bodies.ts), so the item is handed as it stands and
+  // the page's own reading of the bag, below, is for an item that carries none (a ride of an older tree).
+  if (item.stand !== undefined) return item;
   const state = calls.gameState();
   const bag = (state?.boss?.own as Record<string, unknown> | undefined)?.[STANDARD_BAG] as { toppled?: boolean; planted?: boolean; phase?: string; until?: number } | undefined;
   if (!state || !bag) return item;

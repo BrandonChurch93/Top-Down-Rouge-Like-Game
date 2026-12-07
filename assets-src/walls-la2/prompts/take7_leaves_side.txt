@@ -1,0 +1,18 @@
+A sprite sheet for a pixel-art action game seen from a high, tilted camera (a three-quarter view from above, like a classic 16-bit action RPG: the ground is seen from above). A TALL picture on a fully transparent background.
+
+It holds TWO separate straight strips of LOW GROUND GROWTH ALONE: the leafy hem that lies on the ground at the foot of an old dark oak wood. The two strips stand side by side like two columns of a newspaper, with clear transparent space between them. Each strip runs perfectly straight from the picture's TOP edge to its BOTTOM edge and is cut off flat by both.
+
+Each strip is ONLY what grows flat on the ground along the LEFT side of a forest clearing in that game. The wood itself is NOT painted here: it would stand to the LEFT of the strip; the open clearing lies to the RIGHT. The first image is that left side of the clearing, already painted, trees and all: this picture is only its hem of ground ivy and moss, painted alone, WIDER and far MORE RAGGED than there.
+
+From LEFT to RIGHT, each strip is:
+- a clean, straight, vertical LEFT edge, filled with dense dark ground ivy from the top of the picture to the bottom with no gap (this side will be tucked under the roots of the trees);
+- a carpet of ground ivy leaves, moss cushions, small flat round leaves, a few dark brown fallen oak leaves and a few tiny pale flowers, all LYING FLAT on the ground and seen from above. Nothing here is taller than the sole of a boot: NO fern frond standing up, no stalk, no foxglove, no thorn, no mushroom, NO root, NO stone, NO trunk, no twig;
+- a very RAGGED RIGHT edge that reaches IN AND OUT strongly. In some places the growth is only a thin band beside the left edge; in others long tongues, lobes and drifts of ivy creep three or four times as far out to the right; between them deep bays cut back in. The tongues are of UNLIKE length and width and lie at UNEVEN distances; here and there a small loose tuft or a few single leaves lie just off the edge like islands. No stretch of the right edge runs straight for longer than a few leaves. NOT a regular wave, not a scalloped border, no shape repeated.
+
+At the top end and at the bottom end of each strip there is only the same low growth: the strips will be joined end to end into one long hem.
+
+The two strips have the same greatest width and the same scale but differ in everything else: where the tongues lie, how far they reach, where the moss and the flowers are.
+
+NOTHING to the right of the ragged edge and nothing between the tongues: no grass, no earth, no ground, no cast shadow, NO mist, NO haze, NO glow, no pale veil. Everything that is not a leaf or moss is fully, cleanly transparent. Every leaf is fully opaque with a crisp pixel edge and a thin dark outline: no soft fade, no half-transparent fringe.
+
+Scale and style: exactly the ground ivy and moss of the first image: the leaves here are the SAME SIZE and seen from the SAME camera as there, as dark and as cool. Also the game's approved land painting (second image): crisp hand-pixelled 16-bit look, thin dark outlines, cold dusk light from the upper left, muted dark blue-green colours. Nothing bright: the lightest things are pale moss and a few tiny pale flowers. No text, no labels, no frame, no characters.

@@ -46,13 +46,13 @@
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, isTick, keepEntryMarks, seamsOf, tellEntryMarks } from './role';
+import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
@@ -436,6 +436,12 @@ function orderOf(own: WarlordOwn): Place[] {
   return own.strong ? ['call', 'roar', 'muster', 'reaveOrCall'] : ['call', 'roar', 'reaveOrCall'];
 }
 
+/**
+ * The two sides of a Muster Line's aisle, each by its way across the march (`leftOf`): to the march's left,
+ * then to its right. The order of the role's two hazards of the card (`own.hazards`). No number of the game.
+ */
+const MUSTER_SIDES: readonly number[] = [1, -1];
+
 /** The step to the left of a march (y grows down the screen): the aim turned a quarter against the clock. */
 function leftOf(aim: number): Vec {
   const u = unitOf(aim);
@@ -780,12 +786,58 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const ring = fight.ring!;
     // Wide enough to reach the wall from any aisle a rider inside the ring can be given.
     const half = ring.r + kit.muster.offsetL + kit.muster.gapL;
-    return [1, -1].map((side) => {
+    return MUSTER_SIDES.map((side) => {
       const across = gap + side * (kit.muster.gapL / 2 + half);
       const a = ringPoint(fight, aim, -ring.r, across);
       const b = ringPoint(fight, aim, ring.r, across);
       return { kind: 'capsule' as const, x0: a.x, y0: a.y, x1: b.x, y1: b.y, r: half };
     });
+  }
+
+  /**
+   * The row along the march from the ring's middle, its front that far along it: from its back (`from`), the
+   * card's depth behind its front, to its front (`to`), each cut at the two walls (l.522 "1.2 L deep from
+   * front to back"; l.524).
+   */
+  function rowReach(fight: BossFight, kit: WarlordKit, front: number): { from: number; to: number } {
+    const ring = fight.ring!;
+    const to = Math.min(Math.max(front, -ring.r), ring.r);
+    return { from: Math.min(Math.max(front - kit.muster.deepL, -ring.r), to), to };
+  }
+
+  /**
+   * One side's mark for the paint (contract 3, H7; the lead's ruling of Dec 6, 2026, 1:23 PM MT, O790 (C)
+   * and (B): "the floor AHEAD of the row stays marked while the row marches and clears behind it", "you
+   * give each side its mark for the paint, the box from wall to wall along the march and from the edge of
+   * the aisle to the wall"). A Stampede band's (l.522 "Tell: Stampede band, way B (FX6-5), over the row's
+   * whole path (LR105)"), a box along the march, its start at the start wall's side so that its fill sweeps
+   * the march's way (LR105 "Way B: the fill sweeps from the start wall to the far wall"): along the march
+   * from `back` to the far wall, across it from the aisle's edge to the wall on this side, and no farther
+   * than the wall on the other (a side that holds the whole ring, the aisle beyond the far wall). The box's
+   * four corners lie beyond the round wall: the cut of a mark at a ring's wall (l.154) is the picture's.
+   * `back` is the start wall in the tell and the row's back in the strike (l.524 "Behind the row the mark
+   * clears as the row passes").
+   * PICK (l.524 says that the mark clears behind the row and not who clears it; the dive's lane of
+   * skylord.ts, laneMark, stands whole and leaves the clearing to the picture, which keeps a lane from the
+   * back of what hurts OR of the body that owns the hazard, whichever is farther back, src/scenes/level/
+   * footprint.ts, keptLane: right for a body that runs its own lane, and the Warlord runs no row, he stands
+   * near the start wall on one side's floor, so that side would stay marked behind the row): the role
+   * draws the box in itself, tick by tick, so what the mark says is the floor still to be struck and the
+   * floor being struck, whoever reads it. To undo: `back` is the start wall on every tick (the caller in
+   * the strike), and the clearing is the picture's.
+   * PICK (l.522, LR105 name no mark for a side with no floor, the aisle's edge at or beyond the wall on that
+   * side): that side says no mark at all (`none`), its box without width on the wall's line; its row is a
+   * point without size (rowOf). To undo: the kind is a Stampede band's whatever the width.
+   */
+  function sideMark(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, back: number, from: Tick): HazardMark {
+    const ring = fight.ring!;
+    // Across the march, counted outward on this side: from the aisle's edge, no nearer than the other
+    // wall, to this wall.
+    const wide = Math.max(0, ring.r - Math.max(side * gap + kit.muster.gapL / 2, -ring.r));
+    const across = side * (ring.r - wide / 2);
+    const a = ringPoint(fight, aim, back, across);
+    const b = ringPoint(fight, aim, ring.r, across);
+    return { kind: wide > 0 ? 'stampede' : 'none', shape: laneBox({ x0: a.x, y0: a.y, x1: b.x, y1: b.y, length: ring.r - back }, wide), from };
   }
 
   /**
@@ -806,8 +858,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   function rowOf(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): Shape {
     const ring = fight.ring!;
     // Along the march from the ring's middle: the band from its back to its front, cut at the two walls.
-    const to = Math.min(Math.max(front, -ring.r), ring.r);
-    const from = Math.min(Math.max(front - kit.muster.deepL, -ring.r), to);
+    const { from, to } = rowReach(fight, kit, front);
     let r = (to - from) / 2;
     const along = to - r;
     // Across the march, counted outward on this side: the aisle's edge, and the farthest middle of a disc
@@ -870,8 +921,14 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     // The row crosses the whole ring at its pace and fades at the far wall (l.524).
     const endAt = liveAt + Math.max(1, ctx.ticks((ring.r + ring.r) / m.paceLs));
     const raw = frame.raw(state, ctx, m.class);
-    own.hazards = sidesOf(fight, kit, aim, gap).map((shape) =>
-      addHazard(state, { ownerId: body.id, owner: 'boss', attack: m.name, class: m.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }).id,
+    const tick = state.clock.tick;
+    // The two sides in the order of sidesOf: to the march's left, then to its right. Each is told as before
+    // (the way-out check's shape) and carries its mark for the paint: its floor from wall to wall (sideMark).
+    own.hazards = sidesOf(fight, kit, aim, gap).map((shape, k) =>
+      addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: m.name, class: m.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {},
+        tellAt: tick, mark: sideMark(fight, kit, aim, gap, MUSTER_SIDES[k]!, -ring.r, tick),
+      }).id,
     );
   }
 
@@ -1351,9 +1408,13 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           // The row marches from the wall behind the Warlord to the far wall (l.524).
           const ring = fight.ring!;
           const front = -ring.r + (ring.r + ring.r) * share;
-          [1, -1].forEach((side, k) => {
+          // Behind the row the mark clears as the row passes (l.524): each side's mark from the row's back on.
+          const back = rowReach(fight, kit, front).from;
+          MUSTER_SIDES.forEach((side, k) => {
             const hazard = state.hazards.find((h) => h.id === own.hazards[k]);
-            if (hazard) hazard.shape = rowOf(fight, kit, own.aim, own.gap, side, front);
+            if (!hazard) return;
+            hazard.shape = rowOf(fight, kit, own.aim, own.gap, side, front);
+            if (hazard.mark !== undefined) hazard.mark = sideMark(fight, kit, own.aim, own.gap, side, back, hazard.mark.from);
           });
         }
         break;

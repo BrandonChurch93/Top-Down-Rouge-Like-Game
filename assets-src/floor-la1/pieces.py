@@ -14,10 +14,12 @@ side by side leave no line of grass in the joint they share. Two pieces TOUCH wh
 other. A piece's file is the box of its own paint as the packer cleans it (pipeline/art/lib/image.mjs, cleanAlpha:
 above CLEAN_LO of 255), so its packed frame is its file.
 
-WHERE A PIECE LIES: the game lays a group with the middle of its packed frame on the group's place and draws it as
-wide as its file is (src/world/floors/frames.json), a few px wider than the frame. A piece is drawn by the same
-stretch, and its place is told from the middle of the group's packed frame, so that all of a group's pieces laid at
-the group's place make the group where it lies today.
+WHERE A PIECE LIES: the game lays a group with the middle of its packed frame on the group's place and draws it at
+the sides src/world/floors/frames.json names. Since the mend of the stretch (Dec 6, 2026) those are the packed
+frame's own sides (make.py, kept_box), so a group and its pieces are drawn at the px they were painted at (`cut` is
+given the packed frame's sides and its stretch is 1; before, the sides were the file's, a few px wider than the
+frame, and a piece was drawn by the same stretch). A piece's place is told from the middle of the group's packed
+frame, so that all of a group's pieces laid at the group's place make the group where it lies.
 
 A LOT (lots): some of one group's pieces that hang together (each touches another of the lot) and hold at least LEAST
 slabs; the whole group is a lot too. Of two lots of one group that share ALIKE of the paint either holds, only the
@@ -28,9 +30,18 @@ whole field in view (config/showcase.json through the view's area and bounds of 
 of cells that would hold the same lot is weighed by the share of a window's places that could hold both wholly (a
 lot roams its whole cell, so two lie a cell nearer than their cells; the window less the narrowest and the lowest
 lot's box), the least sum wins. A sum of 0 says: no window with the whole field in view can hold one lot twice.
+ALIKE BY THE OUTLINE (outlines; the lead's word of Dec 6, 2026, 11:59 AM MT: "the test that counts a twin by outline is
+your row after it, red first"): two DIFFERENT lots of the row can be of one outline to the eye, as the sheet of the lots
+measured on the upright phone's still. Each lot's outline is drawn here as the game draws it (each piece's paint at its
+place in the lot, at a window's px a L, the paint the eye sees, closed over the joints) and one is laid on the other,
+shifted and mirrored, by the very measure of the sheets (assets-src/floor-la1/proof_paving.py, `same`, l.78; its SAME
+l.53, SLACK l.52, CLOSE_L l.49): of one outline where the px both hold are SAME of the px either holds. That is done
+at the px a L of each of the game's four windows with the whole field in view, and a pair alike in any of them is
+written to both lots' `like` in frames.json. No lot is taken out for it: the test counts such a pair as twins.
 The PICKS stand in PICK below and nowhere else; none is a number of the game."""
 import itertools, math
 import numpy as np
+from PIL import Image
 from scipy import ndimage as ndi
 
 # 'pieces': how many pieces each group is parted into (the sheet's cut was four, four, four, three, three, three, by
@@ -53,8 +64,21 @@ from scipy import ndimage as ndi
 # 'alike': the share of their joined paint above which two lots of a group are one outline.
 # 'cell_l': the side of the paving's cell the order is searched for, in L (src/world/floors/look.ts, PAVING.cellL: a
 # test holds the two equal). 'shuffle': the salt of the row's shuffle.
+# 'same', 'slack_px', 'close_l': the sheets' own measure of one outline, the one the lead's bound was ruled on
+# (proof_paving.py l.53, l.52, l.49: the px both hold over the px either holds; the px of shift tried each way; the
+# closing over the joints in L). NO MARGIN is laid under 'same', and what that leaves is said: this is the PAINT's
+# outline, a still tells what the eye is left of it. MEASURED on the four stills of the lots' sheet (tree 52ccc46c),
+# every pair of lots wholly in a window, 1,156 pairs: the still and the paint say the same of all but one; that one
+# (the upright phone, lots 22 and 37 of the row, pieces 3 4 5 and 3 5 of one group counted from 0) is a twin at 0.842 on the still
+# because four loose stones of the floor lie over the middle piece of the first (LOOKED AT on the still at twice its
+# px), the paint says 0.785 to 0.798. With a margin of 0.06 under 'same' the row has 38 such pairs in place of 3 and
+# the count says 5 to 7 twins in the Courtyard's windows where the stills show 0, 0, 2 and 0: tried, MEASURED, not
+# kept. 'seen': the alpha
+# of 255 above which a piece's paint is told from the earth under it on a still (the sheets tell a slab's px where the
+# field with it differs from the field without by more than 12 of 255: paint thinner than this does not).
 PICK = {'pieces': {'paving_a': 8, 'paving_b': 7, 'paving_c': 7, 'paving_d': 6, 'paving_e': 4, 'paving_f': 3},
-        'lum': 120, 'warm': 12, 'slab': 40, 'full': 165, 'grow': 1, 'touch': 3, 'least': 4, 'alike': 0.8, 'cell_l': 2.3, 'shuffle': 977}
+        'lum': 120, 'warm': 12, 'slab': 40, 'full': 165, 'grow': 1, 'touch': 3, 'least': 4, 'alike': 0.8, 'cell_l': 2.3, 'shuffle': 977,
+        'same': 0.8, 'slack_px': 4, 'close_l': 0.03, 'seen': 40}
 # The packer's own cleaning of a see-through frame's alpha (pipeline/art/lib/image.mjs, cleanAlpha: lo = 12).
 CLEAN_LO = 12
 LUM = np.array([0.299, 0.587, 0.114])
@@ -117,16 +141,18 @@ def cut(name, a, w_l, h_l, px_per_l):
     piece, paint, slabs = part_group(a, k)
     assert int((piece > 0).sum()) == int(paint.sum()), 'every px of paint lies in one piece'
     gx0, gy0, gx1, gy1 = box_of(paint)
-    # the game draws the packed frame (gx1 - gx0 px wide) as wide as the file
+    # the game draws the packed frame (gx1 - gx0 px wide) w_l wide: 1 where w_l is the packed frame's own side (make.py)
     kx, ky = w_l * px_per_l / (gx1 - gx0), h_l * px_per_l / (gy1 - gy0)
     mid = [(gx0 + gx1) / 2, (gy0 + gy1) / 2]
     rows = []
+    alphas = {name: a[..., 3].copy()}  # each picture's alpha, for the outlines (outlines)
     for j in range(1, k + 1):
         own = piece == j
         grown = ndi.binary_dilation(own, iterations=PICK['grow']) & paint if PICK['grow'] else own
         out = a.copy()
         out[~grown] = 0
         x0, y0, x1, y1 = box_of(out[..., 3] > CLEAN_LO)
+        alphas[f'{name}_p{j}'] = out[y0:y1, x0:x1, 3].copy()
         rows.append({'frame': f'{name}_p{j}', 'px': out[y0:y1, x0:x1], 'slabs': slabs[j - 1], 'paint_px': int(own.sum()),
                      'wL': (x1 - x0) * kx / px_per_l, 'hL': (y1 - y0) * ky / px_per_l,
                      'xL': ((x0 + x1) / 2 - mid[0]) * kx / px_per_l, 'yL': ((y0 + y1) / 2 - mid[1]) * ky / px_per_l})
@@ -135,7 +161,7 @@ def cut(name, a, w_l, h_l, px_per_l):
         near = ndi.binary_dilation(piece == i, iterations=PICK['touch'])
         for j in range(i + 1, k + 1):
             if (near & (piece == j)).any(): touch.append([i - 1, j - 1])
-    return {'group': name, 'wL': w_l, 'hL': h_l, 'pieces': rows, 'touch': touch, 'slabs': sum(slabs), 'paint_px': int(paint.sum()), 'l2_a_px': kx * ky / px_per_l / px_per_l}
+    return {'group': name, 'wL': w_l, 'hL': h_l, 'alphas': alphas, 'pieces': rows, 'touch': touch, 'slabs': sum(slabs), 'paint_px': int(paint.sum()), 'l2_a_px': kx * ky / px_per_l / px_per_l}
 
 
 def hangs(group, some):
@@ -208,3 +234,50 @@ def order(found, windows_l):
             s = sum(v for (dx, dy), v in weight.items() if (a * dx + b * dy) % n == 0)
             if best is None or s < best[0] - 1e-12: best = (s, a, b)
     return row, [best[1], best[2]], best[0]
+
+
+def outline(lot, alphas, pxl):
+    """A lot's outline at `pxl` px a L, as a still shows it: each of its pictures' paint at its place in the lot's box, closed over the joints; the box of what is left."""
+    pad = PICK['slack_px']
+    m = np.zeros((int(round(lot['hL'] * pxl)) + 2 * pad + 2, int(round(lot['wL'] * pxl)) + 2 * pad + 2), bool)
+    for q in lot['parts']:
+        w, h = max(1, int(round(q['wL'] * pxl))), max(1, int(round(q['hL'] * pxl)))
+        seen = np.asarray(Image.fromarray(alphas[q['frame']], 'L').resize((w, h), Image.BILINEAR)) > PICK['seen']
+        x = int(round((q['xL'] - q['wL'] / 2 + lot['wL'] / 2) * pxl)) + pad; y = int(round((q['yL'] - q['hL'] / 2 + lot['hL'] / 2) * pxl)) + pad
+        m[y:y + h, x:x + w] |= seen
+    m = ndi.binary_closing(m, iterations=max(1, round(PICK['close_l'] * pxl)))
+    x0, y0, x1, y1 = box_of(m)
+    return m[y0:y1, x0:x1]
+
+
+def likeness(a, b):
+    """The most of the px both outlines hold over the px either holds, one laid on the other shifted by up to 'slack_px' each way, mirrored or not (proof_paving.py, same)."""
+    k, best = PICK['slack_px'], 0.0
+    for bb in (b, b[:, ::-1]):
+        if abs(a.shape[0] - bb.shape[0]) > 2 * k or abs(a.shape[1] - bb.shape[1]) > 2 * k: continue
+        h, w = max(a.shape[0], bb.shape[0]) + 2 * k, max(a.shape[1], bb.shape[1]) + 2 * k
+        big = np.zeros((h, w), bool)
+        big[k:k + a.shape[0], k:k + a.shape[1]] = a
+        for dy in range(2 * k + 1):
+            for dx in range(2 * k + 1):
+                lay = np.zeros((h, w), bool)
+                lay[dy:dy + bb.shape[0], dx:dx + bb.shape[1]] = bb
+                best = max(best, float((big & lay).sum()) / float((big | lay).sum()))
+    return best
+
+
+def outlines(row, groups, px_a_l):
+    """For each lot of the row the other lots of one outline with it (their places in the row), at any of the px a L given; and what was measured."""
+    alphas = {}
+    for g in groups: alphas.update(g['alphas'])
+    like = [set() for _ in row]
+    nearest_under = 0.0
+    for pxl in px_a_l:
+        ms = [outline(lot, alphas, pxl) for lot in row]
+        for i in range(len(row)):
+            for j in range(i + 1, len(row)):
+                v = likeness(ms[i], ms[j])
+                if v >= PICK['same']: like[i].add(j); like[j].add(i)
+                else: nearest_under = max(nearest_under, v)
+    pairs = sorted({(min(i, j), max(i, j)) for i in range(len(row)) for j in like[i]})
+    return [sorted(s) for s in like], {'px_a_L': [round(v, 6) for v in px_a_l], 'pairs': [list(p) for p in pairs], 'the_nearest_under_the_measure': round(nearest_under, 4)}
