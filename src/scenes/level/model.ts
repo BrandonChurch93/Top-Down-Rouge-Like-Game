@@ -8,7 +8,7 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { atan2 } from '../../core/math';
-import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -4870,10 +4870,15 @@ export class SceneModel {
       }
     } else {
       it.look = hazardLook(shape, h.class);
-      // The body that laid it (kinds.ts, DrawItem.maker; R123): the rules' owner where a body of the row
-      // enemy made it (src/sim/contract/types.ts, Hazard.ownerId: "The enemy that made it (its id), or -1
-      // for one of the field"); none on a boss's mark.
-      if (!shot && h.owner === 'enemies' && h.ownerId >= 0) it.maker = h.ownerId;
+      // The body that laid it (kinds.ts, DrawItem.maker; R123; src/contracts/world.ts, WorldItem.maker, turned
+      // for the edges by the lead's order of Dec 6, 2026, 10:03 PM MT: "maker on a bosss and a lords mark
+      // (Hazard.ownerId names the body)"): the rules' own reading, makerOf (src/sim/contract/maker.ts), which
+      // is the mark's ownerId wherever it names a body, whichever module owns the mark; none where no body
+      // made it (the field's).
+      if (!shot) {
+        const maker = makerOf(h);
+        if (maker !== null) it.maker = maker;
+      }
     }
     it.t = this.toldShare(h, printed, now, alpha);
     // A spawn mark turns in place over its tell and stands turned through its strike (entry-marks.ts).

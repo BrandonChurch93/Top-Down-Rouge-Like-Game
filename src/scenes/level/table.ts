@@ -68,6 +68,13 @@ export interface PartSink {
    * mark's maker. Absent: the one who lays cannot say.
    */
   laidBox?: WorldSink['laidBox'];
+  /**
+   * The box on the ground about every picture laid so far in this picture for the knight's own item
+   * (src/contracts/world.ts, WorldSink.riderBox): the marks' painter asks it for a mark's `edges`, which are
+   * never laid over the rider, and lays nothing of them where the word is absent. The view's sink carries it
+   * (view.ts); a sink made over it reads it through. Absent: the one who lays cannot say.
+   */
+  riderBox?: WorldSink['riderBox'];
 }
 
 /**

@@ -122,6 +122,9 @@ function laid(): Laid {
 function listOf(state: State, markLine = true): DrawItem[] {
   const model = new SceneModel();
   model.markLine = markLine;
+  // The line alone is asked here: the edges over the weapons' shapes, a third listing, are held by tests of
+  // their own (mark-edges.test.ts, mark-edges-view.test.ts) and are laid off here by name.
+  model.markEdges = false;
   model.tick(state, []);
   return copy(model.list(state, 0));
 }
@@ -207,6 +210,7 @@ describe('R123, the list: a danger mark is listed a second time as its line', ()
     // A model starts by the tree's one switch (kinds.ts, MARK_LINE_LISTED), and a view by its model.
     const model = new SceneModel();
     expect(model.markLine).toBe(MARK_LINE_LISTED);
+    model.markEdges = false;
     model.tick(state, []);
     expect(copy(model.list(state, 0))).toEqual(MARK_LINE_LISTED ? on : off);
   }, TEST_MS);
@@ -467,6 +471,8 @@ describe('R123, laidBox: the box about every picture laid so far for a body', ()
       const scene = new viewModule.LevelView();
       expect(scene.markLine, name).toBe(MARK_LINE_LISTED);
       scene.markLine = true;
+      // The line alone: the edges are laid off by name (mark-edges-view.test.ts holds them on this sink).
+      scene.markEdges = false;
       scene.resize(px.width, px.height);
       scene.tick(state, dev.events);
       const body = state.enemies.find((e) => !e.gone)!;

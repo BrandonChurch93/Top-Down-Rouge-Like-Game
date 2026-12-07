@@ -324,16 +324,18 @@ export interface DrawItem {
    * knight's, so that no line crosses a painted body that laid it nor the rider. Every other field stands
    * on it as on the first, and `line` is true on it too: a painter that reads `line` and not this word lays
    * the pale line alone and never the mark a second time.
-   * A NEED of the contract (src/contracts/world.ts has no such word yet; the lead ordered it of the
-   * contract's builder at 10:03 PM MT): until it stands the word is the scene's own, read by its stand-in
-   * alone. Undefined on every other listing and every other kind; there is no false.
+   * The contract's word for it: src/contracts/world.ts, WorldItem.edges (the contract's builder's 6da2950b),
+   * read by the marks' painter before `line` (src/world/marks/paint.ts, edgesOf), who asks the sink's
+   * `riderBox()` and `laidBox(maker)` for the two boxes (view.ts). Undefined on every other listing and every
+   * other kind; there is no false.
    */
   edges: true | undefined;
   /**
    * kind hazard (R123; src/contracts/world.ts, WorldItem.maker): the id of the body that laid the mark, the
-   * `id` of its own item of the kind enemy: the rules' Hazard.ownerId where Hazard.owner is 'enemies' and a
-   * body made it (src/sim/contract/types.ts, Hazard.ownerId: "or -1 for one of the field"). On both
-   * listings. Undefined on a boss's mark, on one of the field and on every other kind.
+   * `id` of its own item of the kind enemy: the rules' `makerOf(hazard)` (src/sim/contract/maker.ts), which
+   * is Hazard.ownerId wherever it names a body, on an enemy's mark and on a boss's and a lord's alike (the
+   * lead's order of Dec 6, 2026, 10:03 PM MT, with the edges). On every listing. Undefined on a mark no body
+   * made (the field's) and on every other kind.
    */
   maker: number | undefined;
   /**
@@ -449,18 +451,21 @@ export const MARK_LINE_LISTED: boolean = true;
 /**
  * THE ONE SWITCH of the edges over the weapons' shapes (DrawItem.edges; the lead's ruling of Dec 6, 2026,
  * 10:03 PM MT: "every danger mark that hurts is listed once more right after the last weapon shape with
- * line true and your word edges true, behind the one switch MARK_EDGES_LISTED, OFF in this sha, so nothing
- * of the page moves by it ... THE FLIP is a later row").
- * OFF: the marks' painter of the tree reads `line` and not `edges`, so of such an item it would lay the
- * pale line alone, whole over a boss's or a lord's own body (their marks carry no `maker` yet) and over the
- * knight, and game-plan/ENEMIES-lords.md l.31 says "never over the rider". With it off the scene lists no
- * such item and every picture is as it was.
- * THE FLIP waits on: the contract's word, `maker` on a boss's and a lord's mark and a way to ask the
- * knight's laid box (the contract's builder), and the painting of the two lines less both boxes (the
- * marks' painter). To flip: this one word; tests/scenes/level/mark-edges.test.ts holds the listing with
- * the switch either way (SceneModel.markEdges, LevelView.markEdges) and the word as it stands.
+ * line true and your word edges true, behind the one switch MARK_EDGES_LISTED").
+ * ON (the lead's order of Dec 6, 2026, 11:22 PM MT: "THE FLIP of MARK_EDGES_LISTED ... flip the switch red
+ * first ... ONE sha; your flip and his painter ride ONE round, neither alone"), over the marks' painter's
+ * MARKS 101 (6fd18d0c) and the contract's 6da2950b: the painter of that tree reads `edges` before `line`
+ * and lays of such an item the dark outer and the pale inner edge alone, less the knight's box and the
+ * maker's (src/world/marks/paint.ts, edgesOf), which the view's sink answers (view.ts, riderBox and
+ * laidBox), a boss's and a lord's mark naming its maker now (model.ts, makerOf). It was OFF while the
+ * painter read `line` alone: it would have laid the pale line whole over a boss's own body and over the
+ * knight, and game-plan/ENEMIES-lords.md l.31 says "never over the rider".
+ * To undo: this one word; with it off the scene lists no such item and every picture is as it was.
+ * tests/scenes/level/mark-edges.test.ts holds the listing with the switch either way (SceneModel.markEdges,
+ * LevelView.markEdges) and the word as it stands; mark-edges-view.test.ts what the view's sink answers.
+ * Its cost on a real card is UNKNOWN: no measure of it is in the tree.
  */
-export const MARK_EDGES_LISTED: boolean = false;
+export const MARK_EDGES_LISTED: boolean = true;
 
 /**
  * Whether a mark of the rules is listed a second time as its line (addendum 029, rule 6: "A mark on the
