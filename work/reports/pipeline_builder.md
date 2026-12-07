@@ -2,6 +2,34 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 9:34 PM MT: THE VIEW landRuleNames: the text key of the name of a land's rule, by land; d4d6a887c91188a3a933cdff99026a46e81c9ed6 (the lead's yes of 9:25 PM; for the round after T55; THE DATA SET MOVES: a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722, from 0d23a57c…)
+
+Why: finding 3 of the block below. `menu.land.event_rule` = "Land rule: {rule}" (game-plan/GAME-PLAN-text.md l.440, "Levels 2 and 3 in LA2 to LA8"). src/ui/binders/land_view.ts l.60 shows no featured event on those levels by its marked PICK (2): "needs the rule's name, which no view of the data gives". The plan gives the fill in the row of the blank, l.82: "Land rule name (`menu.codex.rule_la2` to `_la8`)".
+
+What it is (additive: one view more; no entry of a file already there and no export changed; `git diff --numstat` of src/data: views.json +53 −0, provenance/views.json +36 −0, views.ts +12 −0, MANIFEST.json 6 lines):
+
+- `views.landRuleNames` = `{ blank, run, order, byLand: { <land code>: { land, number, key } }, without }`. On this plan: blank `rule`; run "`menu.codex.rule_la2` to `_la8`"; LA2 to LA8, a key each; without: LA1.
+- `landRuleNameKey(land: string): TextKey | null` of src/data: the key; null for a land the run leaves out; a throw for a code that is no land.
+- THE THREE RULES: it names its file, its line and how it was read (provenance/views.json, `landRuleNames`: game-plan/GAME-PLAN-text.md l.82, the words of the run, and each key's own line, l.614 to l.620); it stops by name (no row that gives a run of keys ending in a land's code, two such rows, a row of two blanks, a first key that does not end as the last, a run that goes down, a code that is no land, a land whose number is not its code's, a key the text does not hold) and falls back to nothing; it keeps the plan's own names (the blank's, the keys').
+- The row is found by what it says, not by the blank's name: no name of the game is typed in the reader. The codes of the lands are the rosters' own (levels.json).
+- Reader `pipeline/lib/landrulenames.mjs`; wired in `pipeline/lib/build.mjs` and `pipeline/lib/indexts.mjs`; one paragraph of `pipeline/README.md`; the note of the row of `menu.land.event_rule` in `pipeline/words-unread.read.tsv`.
+
+RED FIRST: `pipeline/tests/landrulenames.test.mjs` at 9:26:26 PM MT (the module missing). `tests/data/land-rule-names.test.ts` was written before the reader and NOT run red. One line of the node test was wrong at its first green run (it asked for the fault of a first key by changing the last key's letters, which reads as "no row"); the line was mended, the reader was not.
+
+MEASURED on d4d6a887's own tree (staged whole before the runs, committed after with no change), alone, 9:31 to 9:33:55 PM MT:
+
+- `npm run data` (9:28:35 PM): 0 settings that differ from the plan plus the overrides; a second run leaves the tree as it is.
+- `node --test pipeline/tests/`: 280 tests, 280 pass, 0 fail, 0 skipped (277 before).
+- `npm run data:check` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 86 files, 409 passed, 0 failed, 0 skipped (85 and 406 before).
+- `node src/app/doorways/touch-wordings.mjs --check`: current (text.json is not moved).
+- `node pipeline/words-unread.mjs`: 128 of 128 read by hand, 0 that no longer stand, 0 without a reading.
+- The whole `npm test`: NOT RUN (the lead's rule).
+
+What the tests hold beside the reader: every land of the data has a key or stands in `without`; each key ends in its land's code, is a string of the text and stands in code marks on the line its record names; the plan's named longest value of the blank ("Geometric Formation") is one of the seven names; the lands the row of a string that holds the blank names ("LA2 to LA8") are the first and the last of the view.
+
+NOT DONE: the binder's line (its owner's: `words('menu.land.event_rule', { rule: words(landRuleNameKey(code)) })` in the place of pick (2)); not seen on a built page. PICKS: none.
+
 ## Dec 6, 2026, 9:23 PM MT: A COMMENT IS NO READER: the two unread lists read the code without its comments; 582e0f98414e2c0d4ec1e35fc954fa82a8a71d92 (my own row, for the round after T55; the data set is NOT moved)
 
 What was wrong: `node pipeline/settings-unread.mjs` and `node pipeline/words-unread.mjs` read each file of the code with its comments. A name that a line of prose spoke of counted as "named in the game's code", so a setting whose reader was never built, or was taken out, stood as read. Found on `level_up_long_press_s`: the list said its hand reading "may go" because a file of the code named it, and the file named it in a comment alone.
