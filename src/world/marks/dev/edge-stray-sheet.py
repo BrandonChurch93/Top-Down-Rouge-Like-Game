@@ -20,6 +20,18 @@
 # picture of the one is the other's, pixel for pixel: the trees differ in the listing less the boxes alone);
 # that at every step shown the picture as built differs between the two; that the two counts differ. Else
 # no sheet is written.
+#
+# ONE FOLDER (the row of MARKS 119: "the same count where a body crosses an ARC, a sheet before any cure"):
+#   python3 -B src/world/marks/dev/edge-stray-sheet.py --one <stills> --window <name> --shown "<steps>"
+#       --out "<path with WxH>" [--close Z]
+# from stills of dev/edge-still.mjs --walk N (dev/edge-lay.ts, EDGE_LAY: a hound's disk, bodies walking in
+# over its outline). No two trees: the sheet shows ONE state, the picture as built and its map, a row a step,
+# and under them the place of the most stray pixels clear of every body's box, close up: as built beside the
+# picture with the listing not laid, and the map. IT PROVES before it writes: that the count is not nothing,
+# and that the two pictures of the place close up differ (it says in how many pixels). Else no sheet.
+# A PART OF THE COUNT, and the sheet says so: on a line under a weapon's look the pictures cannot tell a stray
+# pixel from a fade's (both differ from both other pictures); those are counted by outlines in
+# tests/world/marks/edge-fade-ring-pixels.test.ts alone.
 # The numbers here are the sheet's own and none is a number of the game.
 import argparse
 import json
@@ -37,11 +49,14 @@ GAP = 8
 EDGE = 18
 STRONG = 0.25
 RING = 4
+# The place close up: its breadth and height in px of the picture.
+CLOSE = (72, 40)
 INK = (20, 20, 24)
 PAPER = (244, 242, 236)
 MARK = (214, 40, 40)
 FAINT = (205, 203, 197)
 PAID = (40, 90, 214)
+PAID_FAINT = (196, 214, 244)
 WINDOWS = {"wide": "computer", "phoneUpright": "upright phone"}
 
 
@@ -82,10 +97,130 @@ def read(folder, window):
     return steps, {t: {k: load(v) for k, v in by[t].items()} for t in steps}, facts, by[steps[0]]["built"]
 
 
+def one(a):
+    """The sheet of one folder: the picture as built and its map, a row a step; the densest place close up."""
+    shown = [int(t) for t in a.shown.split(",")]
+    steps, pics, facts, first = read(a.one, a.window)
+    by = {int(s["walk"]): s for s in facts["stills"] if s["window"] == a.window and s.get("walk") is not None and not s.get("show")}
+    maps, strong, under = {}, {}, {}
+    for t in steps:
+        off = pics[t]["off"]
+        d = np.abs(pics[t]["built"] - off).max(axis=2)
+        shows = np.abs(pics[t]["whole"] - off).max(axis=2) > 0
+        maps[t] = (d > 0) & ~shows
+        strong[t] = int((maps[t] & (d > STRONG * 255)).sum())
+        under[t] = int(shows.sum())
+    each = [int(maps[t].sum()) for t in steps]
+    new = [int((maps[t] & ~maps[steps[i - 1]]).sum()) for i, t in enumerate(steps) if i > 0]
+    stand = int(np.logical_and.reduce([maps[t] for t in steps]).sum())
+    # PROOF 1: the count is not nothing.
+    if sum(each) == 0:
+        sys.exit("stray sheet: the folder holds no stray pixel at any step: no sheet is written")
+    for t in shown:
+        if t not in pics:
+            sys.exit(f"stray sheet: the step {t} is not in the folder")
+    reach = np.zeros(pics[steps[0]]["built"].shape[:2], dtype=bool)
+    for t in steps:
+        reach |= np.abs(pics[t]["built"] - pics[t]["off"]).max(axis=2) > 0
+        reach |= np.abs(pics[t]["whole"] - pics[t]["off"]).max(axis=2) > 0
+    ys, xs = np.nonzero(reach)
+    h, w = reach.shape
+    x0, y0, x1, y1 = max(0, xs.min() - MARGIN), max(0, ys.min() - MARGIN), min(w, xs.max() + 1 + MARGIN), min(h, ys.max() + 1 + MARGIN)
+    cw, ch = x1 - x0, y1 - y0
+    # The place close up, of the first step shown: the window of CLOSE with the most stray pixels that meets no body's box.
+    t0 = shown[0]
+    boxes = [by[t0]["rider"]] + list(by[t0].get("cover") or []) + ([by[t0]["maker"]] if by[t0].get("maker") else [])
+    clear = np.ones((h, w), dtype=bool)
+    for b in boxes:
+        clear[max(0, int(b["y0"]) - CLOSE[1]):int(b["y1"]) + 1, max(0, int(b["x0"]) - CLOSE[0]):int(b["x1"]) + 1] = False
+    sums = np.cumsum(np.cumsum(np.pad(maps[t0].astype(np.int32), ((1, 0), (1, 0))), axis=0), axis=1)
+    count = sums[CLOSE[1]:, CLOSE[0]:] - sums[:-CLOSE[1], CLOSE[0]:] - sums[CLOSE[1]:, :-CLOSE[0]] + sums[:-CLOSE[1], :-CLOSE[0]]
+    count = np.where(clear[:count.shape[0], :count.shape[1]], count, -1)
+    py, px_ = np.unravel_index(int(np.argmax(count)), count.shape)
+    held = int(count[py, px_])
+    if held <= 0:
+        sys.exit("stray sheet: no place clear of the bodies' boxes holds a stray pixel: no sheet is written")
+    crop = lambda im: im[py:py + CLOSE[1], px_:px_ + CLOSE[0]]
+    # PROOF 2: the two pictures of the place close up differ.
+    apart = int((np.abs(crop(pics[t0]["built"]) - crop(pics[t0]["off"])).max(axis=2) > 0).sum())
+    if apart == 0:
+        sys.exit("stray sheet: the place close up is one picture as built and with the listing not laid: no sheet is written")
+    z = a.close
+    big = lambda im: np.repeat(np.repeat(im, z, axis=0), z, axis=1)
+    def chart(t, cut=None, zoom=1):
+        look = np.abs(pics[t]["whole"] - pics[t]["off"]).max(axis=2) > 0
+        m = maps[t]
+        if cut is None:
+            look, m = look[y0:y1, x0:x1], m[y0:y1, x0:x1]
+        else:
+            look, m = cut(look), cut(m)
+        im = np.full(look.shape + (3,), 255, dtype=np.uint8)
+        im[look] = PAID_FAINT
+        im[m] = MARK
+        im = np.repeat(np.repeat(im, zoom, axis=0), zoom, axis=1)
+        out = Image.fromarray(im)
+        if zoom == 1:
+            d = ImageDraw.Draw(out)
+            for y, x in zip(*np.nonzero(m)):
+                d.rectangle((x - RING, y - RING, x + RING, y + RING), outline=MARK)
+        return out
+    f_title, f_text, f_small, f_head = font(20, True), font(15), font(12), font(15, True)
+    width = max(EDGE * 2 + cw * 2 + GAP, EDGE * 2 + CLOSE[0] * z * 3 + GAP * 2)
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    notes = [
+        f"BEFORE ANY CURE: the painter as it stands. HELD: the window does not move. HAND-SET (dev/edge-lay.ts, EDGE_LAY): a hound's danger disk, the knight and the hound on its outline, one cut of the Greatsword held at one step of its own time, three plain hounds walking in over the outline, {len(steps)} steps of the clock of the game. "
+        f"{WINDOWS.get(a.window, a.window)} {first['width']}x{first['height']}, {first['pxPerL']:.1f} px to one L, TRUE SIZE (the place close up: each pixel {z} by {z}, nothing smoothed). Drawn in {facts.get('drawing', 'UNKNOWN')}: a software drawer; on a real GPU UNKNOWN.",
+        "A row a step: the picture as built; its map. A map: RED in a red square, each STRAY pixel: the edges' listing less the boxes paints it, and the listing of the whole lines changes nothing in it. Pale blue: every pixel the listing of the whole lines changes (a weapon's look over the line; and single pixels off it, where the whole lines themselves do not lie on the ground's own to the pixel). "
+        "A PART OF THE COUNT: on a line under a weapon's look (pale blue) the pictures cannot tell a stray pixel from a fade's, and none is marked there (those are counted by outlines in tests/world/marks/edge-fade-ring-pixels.test.ts alone).",
+        "MEASURED by this script from the drawn pictures before it wrote the sheet (it stops if the count is nothing, or if the place close up is one picture as built and with the listing not laid):",
+        f"{sum(each)} stray pixels over the {len(steps)} steps ({min(each)} to {max(each)} a step; each: {' '.join(map(str, each))}); the same pixel stray at all {len(steps)} steps: {stand}; NEW against the step before: {sum(new)} over {len(new)} steps (most {max(new)}); differing by more than a quarter of the scale: {sum(strong.values())}. "
+        f"Pixels in which the whole lines' listing shows: {min(under.values())} to {max(under.values())} a step.",
+        f"THE PLACE CLOSE UP (step {t0}; {CLOSE[0]} by {CLOSE[1]} px from x {px_}, y {py}; the place of the most stray pixels clear of every body's box): {held} stray pixels; as built and with the listing not laid it differs in {apart} pixels.",
+    ]
+    wrapped = [wrap(probe, n, f_text, width - EDGE * 2) for n in notes]
+    title = f"Dusk Knight - marks 119, the single pixels where a cut ring's lines are laid, before any cure, {WINDOWS.get(a.window, a.window)}, HELD"
+    while probe.textlength(title, font=f_title) > width - EDGE * 2:
+        f_title = font(f_title.size - 1, True)
+    head_h = 46 + sum(len(x) * 20 + 6 for x in wrapped) + 8 + 22
+    row_h = 18 + ch + GAP
+    close_h = 22 + 18 + CLOSE[1] * z + GAP
+    height = head_h + row_h * len(shown) + close_h + EDGE
+    sheet = Image.new("RGB", (width, height), PAPER)
+    d = ImageDraw.Draw(sheet)
+    d.text((EDGE, 12), title, font=f_title, fill=INK)
+    y = 46
+    for x in wrapped:
+        for l in x:
+            d.text((EDGE, y), l, font=f_text, fill=INK)
+            y += 20
+        y += 6
+    y = head_h - 22
+    for i, word in enumerate(("AS BUILT", "the stray pixels (red)")):
+        d.text((EDGE + i * (cw + GAP), y), word, font=f_head, fill=INK)
+    y = head_h
+    for t in shown:
+        d.text((EDGE, y), f"step {t}: {each[steps.index(t)]} stray pixels", font=f_small, fill=INK)
+        sheet.paste(Image.fromarray(pics[t]["built"][y0:y1, x0:x1].astype(np.uint8)), (EDGE, y + 18))
+        sheet.paste(chart(t), (EDGE + cw + GAP, y + 18))
+        y += row_h
+    d.text((EDGE, y), f"THE PLACE CLOSE UP, step {t0}, at {z}00 percent", font=f_head, fill=INK)
+    y += 22
+    for i, (word, im) in enumerate((("AS BUILT", Image.fromarray(big(crop(pics[t0]["built"]).astype(np.uint8)))), ("THE LISTING NOT LAID", Image.fromarray(big(crop(pics[t0]["off"]).astype(np.uint8)))), ("the stray pixels (red)", chart(t0, crop, z)))):
+        d.text((EDGE + i * (CLOSE[0] * z + GAP), y), word, font=f_small, fill=INK)
+        sheet.paste(im, (EDGE + i * (CLOSE[0] * z + GAP), y + 18))
+    out = a.out.replace("WxH", f"{width}x{height}")
+    sheet.save(out, optimize=True)
+    print(f"stray sheet: {out} {width}x{height}")
+    for n in notes[3:]:
+        print("stray sheet: MEASURED " + n)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--before", required=True)
-    ap.add_argument("--after", required=True)
+    ap.add_argument("--before")
+    ap.add_argument("--after")
+    ap.add_argument("--one", help="one folder of stills of a walk: the sheet of one state")
+    ap.add_argument("--close", type=int, default=8, help="with --one: how many times the place close up is enlarged")
     ap.add_argument("--window", required=True)
     ap.add_argument("--shown", required=True, help="the steps laid on the sheet, with commas")
     ap.add_argument("--out", required=True)
@@ -93,6 +228,11 @@ def main():
     ap.add_argument("--after-word", default="AFTER")
     ap.add_argument("--zoom", type=int, default=1)
     a = ap.parse_args()
+    if a.one:
+        one(a)
+        return
+    if not a.before or not a.after:
+        sys.exit("stray sheet: say --before and --after, or --one")
     shown = [int(t) for t in a.shown.split(",")]
     steps, before, facts, first = read(a.before, a.window)
     steps2, after, facts2, _ = read(a.after, a.window)
