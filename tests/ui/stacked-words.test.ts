@@ -1,0 +1,156 @@
+// TWO WORDS, ONE OVER THE OTHER, ALONE ON ONE BUTTON STAND AS ONE BLOCK IN THE MIDDLE OF ITS LIT FLAT FACE (the
+// lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT: a word alone on a plate stands in the middle of the
+// painted face up and down by its capitals' height, to 2 px; Brandon's first point: "Pretty much everything is
+// misaligned inside of its container"; the eighth of the lead's nine crops, the Level Up hand's Skip with its
+// "+18 XP" under it: 6 rows over its capitals, 16 under its figure on the upright phone, the reader's count).
+// The files lay the two words' boxes in the plate's middle; the upper word's line holds its tail's room and its
+// leading and the lower word ends on its baseline, so the ink stood up to 5.5 px over the middle on the phones.
+//
+// WHAT IS READ: every carried layout file, composed in its own window at its own Text size (src/ui/compose.ts,
+// the composer's own answer), and of it every piece drawn with a lit flat face in the table of parts
+// (src/ui/part-edges.json `flat`) on which exactly two words stand, each of one line and in the middle of its
+// box, the one wholly over the other, and nothing else. The rows are counted as a reader counts them on the still
+// (`litRows`, `tailRow`); the baselines are the painter's (`lineBase`: the line's box in the middle of the word's
+// box, the baseline on a whole point).
+// The numbers here are the build's own, not numbers of the game.
+import { readdirSync, readFileSync } from 'node:fs';
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { Item } from '../../src/ui/compose';
+import type { LayoutFile } from '../../src/ui/layouts';
+import edges from '../../src/ui/part-edges.json';
+import { capsOf, lineBase, litRows, TAIL_CLEAR_PX, tailOf, tailRow, TOO_HIGH_ROWS } from '../../src/ui/strip-words';
+import tailPlates from '../../src/ui/tail-plates.json';
+import { composed, ready } from './warning-walk';
+
+/** The limit of each test here, its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT): every carried file is read and composed. */
+const STACKS_MS = 480_000;
+/** How far the middle of a block's ink may stand off the middle of its plate's lit flat face, in px of the window (the rule of a word in its box: "to 2 px"). */
+const MIDDLE_PX = 2;
+const HALF = 2;
+/** A hair for the sums of halves. */
+const HAIR = 1e-6;
+
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; flat?: [number, number] }> }).parts;
+const STACKS = (tailPlates as unknown as { stacks: { parts: string[]; left: string[] } }).stacks;
+const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
+
+type Word = Item & { kind: 'text' };
+/** Two words stacked on a piece of a carried file, as the composer lays them. */
+interface Stack {
+  file: string; part: string; words: [string, string];
+  /** Rows of the lit flat face over the upper word's capitals and under the lower word's baseline. */
+  over: number; under: number;
+  /** How far the ink's middle stands under (+) or over (-) the middle of the face, in px. */
+  off: number;
+  /** The clear rows of the face under the lower word's tail; null where it holds none. */
+  clear: number | null;
+  /** The pixels of a point in the file's window. */
+  unit: number;
+}
+const stacks: Stack[] = [];
+/** The pieces with a face on which a carried file stacks two words, each with a file that does. */
+const seen = new Map<string, string>();
+let files = 0;
+
+beforeAll(async () => {
+  await ready();
+  for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
+    const dir = new URL(`${screen}/`, LAYOUTS);
+    for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+      const file = JSON.parse(readFileSync(new URL(name, dir), 'utf8')) as LayoutFile;
+      if (!Array.isArray(file.elements)) continue;
+      files += 1;
+      const items = composed(file);
+      // The piece a word stands on: the last one drawn before it that holds the word's middle.
+      const on = new Map<number, Word[]>();
+      items.forEach((word, n) => {
+        if (word.kind !== 'text' || word.alpha <= 0) return;
+        const [x, y] = [word.rect.x + word.rect.width / HALF, word.rect.y + word.rect.height / HALF];
+        for (let i = n - 1; i >= 0; i -= 1) {
+          const it = items[i]!;
+          if (it.kind === 'text' || (it.piece === undefined && it.fill === null)) continue;
+          if (x < it.rect.x || x > it.rect.x + it.rect.width || y < it.rect.y || y > it.rect.y + it.rect.height) continue;
+          on.set(i, [...(on.get(i) ?? []), word]);
+          return;
+        }
+      });
+      for (const [i, words] of on) {
+        const plate = items[i]!;
+        if (plate.kind === 'text' || plate.piece === undefined || words.length !== HALF) continue;
+        const edge = EDGES[plate.piece.part];
+        const [upper, lower] = [...words].sort((p, q) => p.rect.y - q.rect.y) as [Word, Word];
+        if (edge?.flat === undefined || upper.lines !== 1 || lower.lines !== 1 || (upper.told?.length ?? 1) > 1 || (lower.told?.length ?? 1) > 1) continue;
+        if (upper.valign !== 'middle' || lower.valign !== 'middle' || lower.rect.y < upper.rect.y + upper.rect.height - HAIR) continue;
+        seen.set(plate.piece.part, seen.get(plate.piece.part) ?? `${screen}/${name}`);
+        if (!STACKS.parts.includes(plate.piece.part)) continue;
+        const scale = plate.rect.height / edge.size[1];
+        const face = { top: plate.rect.y + edge.flat[0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat[1] * scale };
+        const rows = litRows(face);
+        const [first, last] = [lineBase(upper, 1), lineBase(lower, 1)];
+        const caps = capsOf(upper.sizePx, upper.weight);
+        const tail = tailOf(lower.text, lower.sizePx, lower.weight);
+        if (first === null || last === null || caps === null || upper.unit === undefined) throw new Error(`${screen}/${name}: the line of "${upper.text}" or of "${lower.text}" is not told`);
+        stacks.push({
+          file: `${screen}/${name}`, part: plate.piece.part, words: [upper.text, lower.text], unit: upper.unit,
+          over: first - Math.round(caps) - rows.first, under: rows.last - (last - 1),
+          off: (first - caps + last) / HALF - (face.top + face.foot) / HALF,
+          clear: tail === null ? null : rows.last - tailRow(last, tail),
+        });
+      }
+    }
+  }
+}, STACKS_MS);
+
+/** A stack in a line of words. */
+const told = (s: Stack): string => `${s.file} ${s.part} "${s.words[0]}" over "${s.words[1]}": ${s.over} rows over, ${s.under} under, the ink ${Math.abs(s.off).toFixed(1)} px ${s.off < 0 ? 'over' : 'under'} the middle${s.clear === null ? '' : `, ${s.clear} clear under the tail`}`;
+const few = (list: Stack[]): string => `${list.length}: ${list.slice(0, 6).map(told).join(' | ')}`;
+
+describe('two words, one over the other, alone on one button', () => {
+  it('the walk met the carried files and their stacks', () => {
+    console.log(`stacked-words: ${files} files; ${stacks.length} stacks on the buttons of the table; by piece: ${[...new Set(stacks.map((s) => s.part))].sort().map((part) => `${part} ${stacks.filter((s) => s.part === part).length}`).join(', ')}`);
+    expect(files).toBeGreaterThan(0);
+    expect(stacks.length).toBeGreaterThan(0);
+  }, STACKS_MS);
+
+  it('every piece with a face on which a carried file stacks two words is named in the table, as a button of the rule or as left', () => {
+    const unnamed = [...seen].filter(([part]) => !STACKS.parts.includes(part) && !STACKS.left.includes(part)).map(([part, file]) => `${part} (${file})`);
+    expect(unnamed, unnamed.join(', ')).toEqual([]);
+    const idle = [...STACKS.parts, ...STACKS.left].filter((part) => !seen.has(part));
+    expect(idle, `named and met in no carried file: ${idle.join(', ')}`).toEqual([]);
+  }, STACKS_MS);
+
+  it('A BLOCK WHOSE LOWER WORD HOLDS NO TAIL STANDS BY ITS MIDDLE: the middle of its ink within 2 px of the middle of the lit flat face', () => {
+    const plain = stacks.filter((s) => s.clear === null);
+    const off = plain.filter((s) => Math.abs(s.off) > MIDDLE_PX + HAIR);
+    console.log(`stacked-words: blocks whose lower word holds no tail: ${plain.length}; farther than ${MIDDLE_PX} px off the middle: ${off.length}; the farthest ${Math.max(0, ...plain.map((s) => Math.abs(s.off))).toFixed(1)} px`);
+    expect(plain.length).toBeGreaterThan(0);
+    expect(off, few(off)).toEqual([]);
+  }, STACKS_MS);
+
+  it('A BLOCK WHOSE LOWER WORD HOLDS A TAIL stands by its middle too, or over it where its tail needs the rows: never under the middle, and lifted no farther than the tail needs', () => {
+    const tailed = stacks.filter((s) => s.clear !== null);
+    const low = tailed.filter((s) => s.off > MIDDLE_PX + HAIR);
+    // Lifted with no need: over the middle by more than the bound, and a point lower the tail would still keep its rows.
+    const high = tailed.filter((s) => s.off < -MIDDLE_PX - HAIR && s.clear! - s.unit >= TAIL_CLEAR_PX);
+    // Lifted too far (THE WORD HOLDS): 3.0 rows high or more, or the capitals over the face's first row.
+    const far = tailed.filter((s) => s.off < -MIDDLE_PX - HAIR && ((s.under - s.over) / HALF >= TOO_HIGH_ROWS || s.over < 0));
+    console.log(`stacked-words: blocks whose lower word holds a tail: ${tailed.length}; under the middle by more than ${MIDDLE_PX} px: ${low.length}; over it with no need: ${high.length}; lifted ${TOO_HIGH_ROWS}.0 rows high or more: ${far.length}; lifted for the tail: ${tailed.filter((s) => s.off < -MIDDLE_PX - HAIR).length}`);
+    expect(tailed.length).toBeGreaterThan(0);
+    expect(low, few(low)).toEqual([]);
+    expect(high, few(high)).toEqual([]);
+    expect(far, few(far)).toEqual([]);
+  }, STACKS_MS);
+
+  it('a tail of the lower word keeps 2 clear rows of the face, but on a plate too short for two lines and a tail (a point higher the block would stand 3.0 rows high or more, or over the face): listed', () => {
+    const short = stacks.filter((s) => s.clear !== null && s.clear < TAIL_CLEAR_PX);
+    // Too short: lifted a point at a time until the tail keeps its rows, the block would stand so high.
+    const lifts = (s: Stack): number => Math.ceil((TAIL_CLEAR_PX - s.clear!) / s.unit) * s.unit;
+    const tooShort = (s: Stack): boolean => (s.under + lifts(s) - (s.over - lifts(s))) / HALF >= TOO_HIGH_ROWS || s.over - lifts(s) < 0;
+    const listed = short.filter(tooShort);
+    const fault = short.filter((s) => !tooShort(s));
+    const byPart = new Map<string, number>();
+    for (const s of listed) byPart.set(s.part, (byPart.get(s.part) ?? 0) + 1);
+    console.log(`stacked-words: blocks whose tail keeps fewer than ${TAIL_CLEAR_PX} clear rows: ${short.length}; all on a plate too short for two lines and a tail (the kit's or the planner's rows): ${[...byPart].map(([part, n]) => `${part} ${n}`).join(', ')}; the least ${Math.min(Infinity, ...short.map((s) => s.clear!))} clear rows; e.g. ${listed.slice(0, 3).map(told).join(' | ')}`);
+    expect(fault, few(fault)).toEqual([]);
+  }, STACKS_MS);
+});

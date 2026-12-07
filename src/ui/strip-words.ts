@@ -1149,6 +1149,8 @@ const SHADE_PLATES = new Set((tailPlates as unknown as { shade: string[] }).shad
 /** The plates whose lit face fades to its foot (src/ui/tail-plates.json `fades`: the chest's tall ribbon): a clear row of such a face is a row wholly on it (`litRows`). */
 const FADE_PLATES = new Set((tailPlates as unknown as { fades: string[] }).fades);
 /** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`), each as its screen and its part. */
+/** From how many rows high a block is not lifted for its tail (the lead's ruling THE WORD HOLDS: "Where that line would stand 3.0 or more high, the plate is too short for its letters: list it [...] and leave the line"). */
+export const TOO_HIGH_ROWS = 3;
 const BOXED_PLATES = new Set(Object.entries((tailPlates as unknown as { boxed: Record<string, string[]> }).boxed).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
 /** A letter or a figure: what a word must hold to have a capital's height to stand by. */
 const LETTER = /[\p{L}\p{N}]/u;
