@@ -146,6 +146,170 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE GUARDS' WAY OUT, A PROOF: every card a guard begins asked the way and was answered open (ENEMIES-bosses.md l.485; ENEMIES-behaviours.md l.39; the lead's ruling of Dec 7, 2026, 10:10 AM MT; written 11:22 AM MT)
+
+Signed J2. Head `8d2e8458a27f12fc79465e4cd408f3204f5f2536`, two commits over the handed
+`9bdcbc223173d610f9732a163b53acf31306237b` (`07eb8342`, the proof; `8d2e8458`, one bar of its fixture
+made to read the answer, below), before this block's own commit. TESTS ALONE: MEASURED,
+`git diff --name-only 9bdcbc22..8d2e8458` names `tests/sim/boss/warlord-guards-way-out.test.ts` and no
+other path. So no file of `src/`, no stored ride, no input of the replay moved; `src/data/MANIFEST.json`
+not moved. The role builds nothing: the row is a proof (the lead's reading A).
+
+### What the file holds (20 tests, each with its own limit by name)
+
+- **THE RIDES (16 tests)**: the Warlord's fights of lands 1 and 3, both forms, the two seeds of the bed,
+  the knight who rides (the kiter) and the knight who stands still, each in the real loop to half the
+  level's length. The registry's modules are watched and nothing is answered for them: the rider's
+  `wayOut` and `tellWayOut` and the boss's `move` are wrapped and pass through. An asking is a guard's
+  where its first laid shape starts at that guard's place. BARS a ride: the guards began cards; every
+  card a guard began has an asking of its own on its own tick, answered open; none began on an asking
+  answered none; nothing of the fight told `begunWithNone`; the held starts add up (begun later +
+  given up + still held = delayed).
+- **THE LAST GAP (4 tests)**: lands 1 and 3, the stronger form, the still knight. After a hurting mark of
+  the Warlord's own was seen in the ride (the Muster Line; its attack, class and raw are copied), on a
+  step a guard's card begins, the state before the step is copied twice: the plain copy (the card begins,
+  answered open) and the ringed copy, where a hazard of the Warlord's (owner 'boss', the fight's body)
+  stands live as a ring about the knight, its hole `EscapeGap`/2 + `ClearancePad` wide in radius, until
+  the card's own end. Ground of the fixture: the guard asked, was answered none, and the same asking with
+  nothing laid was open (the pocket was the last way out and the guard's shape closed it). BARS: the card
+  did not begin, the guard shows no wind-up, laid no shape, its start is held and told `delayed`, nothing
+  told `begunWithNone`; while the ring stands no guard's card begins without an open answer and no answer
+  is a disk in the ring's band while the ring stands; after the ring a guard's card begins again.
+- **READING C (printed by every ride, no bar)**: the Warlord's marks that locked, those beside a guard's
+  card under way, and each pair of a mark of its in the tell beside a guard's shape that still hurt, asked
+  of the rider's reader, and asked again on a copy with the guards' shapes spent.
+
+### THE RIDES, MEASURED (tests/sim/boss on 8d2e8458, 10:49:50 to 11:01:57 AM MT)
+
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | plain | 20261202 | rides | 78 | 78 | 0 | 53 | 0 | 53 | 53 | 0 | 6 | 4 | 4 | 2 | 1 | 1 |
+| 1 | plain | 20261202 | stands still | 176 | 176 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | plain | 20261203 | rides | 64 | 64 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 0 | 0 | 0 |
+| 1 | plain | 20261203 | stands still | 177 | 177 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | stronger | 20261202 | rides | 65 | 65 | 22 | 19 | 0 | 19 | 19 | 0 | 23 | 12 | 10 | 2 | 0 | 0 |
+| 1 | stronger | 20261202 | stands still | 160 | 160 | 57 | 14 | 0 | 14 | 14 | 0 | 20 | 20 | 17 | 15 | 13 | 13 |
+| 1 | stronger | 20261203 | rides | 79 | 79 | 28 | 16 | 0 | 16 | 16 | 0 | 25 | 12 | 9 | 2 | 0 | 0 |
+| 1 | stronger | 20261203 | stands still | 164 | 164 | 57 | 12 | 0 | 12 | 12 | 0 | 20 | 20 | 17 | 15 | 15 | 15 |
+| 3 | plain | 20261202 | rides | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3 | plain | 20261202 | stands still | 95 | 95 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3 | plain | 20261203 | rides | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3 | plain | 20261203 | stands still | 95 | 95 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3 | stronger | 20261202 | rides | 55 | 55 | 25 | 104 | 0 | 104 | 104 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
+| 3 | stronger | 20261202 | stands still | 89 | 89 | 29 | 0 | 0 | 0 | 0 | 0 | 14 | 13 | 13 | 6 | 6 | 6 |
+| 3 | stronger | 20261203 | rides | 56 | 56 | 27 | 68 | 0 | 68 | 68 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| 3 | stronger | 20261203 | stands still | 94 | 94 | 27 | 0 | 0 | 0 | 0 | 0 | 14 | 13 | 13 | 7 | 7 | 7 |
+
+("beside a Warlord shape": the cards begun while a shape of the Warlord's hurt and had not ended. The
+last six columns are reading C.)
+
+- ALL 16 RIDES: 1,487 cards begun by guards, 1,487 asked on their own tick and answered open, 0 not;
+  272 of them began beside a shape of the Warlord's that still hurt, each with an open answer; begun
+  with none 0 in every ride.
+- The knight who rides: 437 cards, 260 starts delayed. The knight who stands still: 1,050 cards, 26
+  starts delayed.
+- **FINDING, the held starts**: in every ride delayed = cancelled = the steps held, and begun later = 0.
+  A start a guard is refused is given up one step later and never begun later. READ: the Warlord's turn
+  (`warlord.ts`, `Enemy.holdAttackUntil` on each guard but the one whose turn it is) passes on at the
+  next step, the held guard asks for its place no more (the enemies' `heldBack`, so `mayStart` is
+  false) and the enemies' clean-up tells it `cancelled` ("a start held for want of one is given up on
+  the first tick its body asks no more", `src/sim/enemies/index.ts`, cleanUp). l.39 allows both: "delay
+  the later attack, or cancel it before showing any mark or wind-up". MY PICK: left as built (holding
+  the turn for a refused guard would idle the others); nothing built. A QUESTION of the lead's.
+- Land 3, the stronger form, the knight who rides: 104 and 68 starts refused beside 55 and 56 cards
+  begun. Said for the riders' tables: the guards of that fight are refused more often than they begin.
+
+### THE LAST GAP, MEASURED (the same run)
+
+| land | seed | cut on tick | the guard | the plain copy | the ringed copy | told on the step | while the ring stood on | a card again after the ring |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 20261202 | 790 | Pack Flanker | began, asked, open | answered none (open with nothing laid); not begun, no wind-up, 0 shapes, held | delayed 1, begun 0, cancelled 0, begun with none 0 | 1 card begun, open; 12 askings none | 44 ticks |
+| 1 | 20261203 | 792 | Pack Flanker | began, asked, open | the same | the same | 1 card begun, open; 11 askings none | 42 ticks |
+| 3 | 20261202 | 1275 | Heavy Shieldbearer | began, asked, open | the same | the same | 1 card begun, open; 1 asking none | 225 ticks |
+| 3 | 20261203 | 1265 | Heavy Shieldbearer | began, asked, open | the same | the same | 1 card begun, open; 0 askings none | 225 ticks |
+
+**THE RED OF 07eb8342, SAID**: the folder's run on `07eb8342` (10:27:31 to 10:39:33 AM MT) was RED: 1
+file failed, 2 tests failed (the two fixtures of land 3), 4,967 passed. Not mailed. The failing bar was
+mine and wrong: it held that no card begun while the ring stands may have a shape that hurts before the
+ring's end. READ and then MEASURED: in land 3 a card began with the ring 56 and 54 ticks from its end,
+its shape to hurt from 51 to 60 ticks on; the reader's answer was a disk ridden to on the very tick the
+ring ended (56 and 54 ticks on), its middle 0.15 and 0.11 L from where the ring had stood. The reader
+counts a shape "not ended as he comes" (`src/sim/rider/way-out.ts`, diskAt), so that answer is a way out
+by l.39 and the guard was right to begin. The bar now reads the answer: no card without an open answer,
+and no answer a disk in the ring's band while the ring stands. No check of the plan's line was taken
+away; a check that asked more than the line was made to ask the line.
+
+### MUTANTS (uncommitted probes on the final file, each restored by git checkout; 10:45 to 10:49 AM MT)
+
+| Mutant | Where | Result |
+|---|---|---|
+| M1: `wayKept` answers true for a helper before asking | `src/sim/enemies/index.ts` | 20 failed of 20, by assertion, no time-out |
+| M2: `gather` skips the hazards of owner 'boss' | `src/sim/rider/way-out.ts` | 4 failed (the fixtures), 16 passed |
+| M3: `wayKept` lets a helper begin on 'shut' | `src/sim/enemies/index.ts` | 11 failed, 9 passed |
+
+M2 says why the fixture is in the file: the rides alone do not catch a reader blind to the Warlord's
+marks; the last gap does. Logs `/tmp/pk/way-m1-b.log`, `way-m2-b.log`, `way-m3-b.log` (not committed).
+
+### READ: "No formation is a closed ring" (l.39), for the guards as for regulars (STATED, by reading; nothing built)
+
+- The words stand nowhere in `src/sim` (MEASURED: `rg -i "closed ring" src/sim` prints nothing).
+- FOR DAMAGE SHAPES the line is held by what Keep a way out refuses: a card takes its place by
+  `takePlace` → `wayKept` → `askWay` → the rider's `wayOut`, and a guard (owner 'enemies', form 'helper')
+  rides that same path with no branch on its form. So for shapes: YES, the same as for regulars, and
+  the rides above measure it.
+- The director's Ring event keeps a gap of its own (`ev_ring_gap_L`; `src/sim/director/index.ts`,
+  `gapDir`, `gapL`): that is the waves' formation, not the guards'. UNKNOWN whether a Ring event can
+  fall inside a Warlord's fight; not measured.
+- FOR BODIES there is no such rule in the code, for regulars or for guards. The rider's reader counts
+  small bodies (the crowd's slow) and a Heavy or an Elite (the slide) for the probe's pace, and counts
+  as solids only a giant's, a boss's or a lord's body (`src/sim/rider/stand.ts`). The guards enter on
+  the Call to Arms' marks, set evenly round the ring's WALL, each at least `kit.call.clearL` from the
+  knight (`warlord.ts`, `entryMarks`): round the arena, not round him. Nothing in the code keeps the
+  guards' bodies from standing all round him later.
+- A CORRECTION of my mail of 10:10 AM: "a guard's body blocks nothing" was loose. A small guard slows
+  him and a Heavy slides him; neither is a solid for the widths. The lead's B NO stands.
+
+### READING C, MEASURED in the same rides (nothing built; the check is J's)
+
+- READ: J's check (`wayOutOf`, `src/sim/boss/index.ts`) counts the handed mark, the ring, the props,
+  the boss's body and raised solids, and reads no hazard of the field. So it does not count a guard's
+  shape that still hurts as the Warlord locks a mark.
+- MEASURED, all 16 rides: the Warlord's marks locked 157 times, 98 of them beside a guard's card under
+  way. A mark of its in the tell stood beside a guard's shape that still hurt in 87 pairs; the rider's
+  reader answered none for 49; 42 of those were open with the guards' shapes taken away, and in all 42
+  the knight's hurt circle lay over the guard's shape as it was asked (he stood in the card).
+- By knight: the one who rides, 27 pairs, 6 none, 1 open without the guards' shapes. The one who stands
+  still, 60 pairs, 43 none, 41 open without the guards' shapes. So for a knight who rides it is rare
+  (1 pair of 27, 16 rides); for one who stands in a guard's card as the Warlord locks, it is the rule.
+- THE OTHER 7 (none with the guards' shapes taken away) are the Warlord's own marks. STATED, of an
+  uncommitted probe (`/tmp/pk/way-probeC.log`, `way-probeC2.log`): all 7 stay none with the Warlord's
+  tells alone on the field. 6 are the Muster Line (the knight inside one side's capsule in the tell, 29
+  to 43 ticks before it hurts; the side's shape is rewritten every tick of the march, `warlord.ts`,
+  act, 'muster', and the reader reads a shape as standing where it is until its end, so its none
+  beside a marching row is no measure of a closed way). 1 is a Scimitar Reave: land 1, the plain form,
+  seed 20261202, tick 11,319, the knight who rides, 0.19 L from the sector's point and 5.64 L from
+  the centre of a ring of 6 L, inside the sector 41 ticks before it hurts; his pivot was still inside
+  the sector while it hurt. UNKNOWN whether the hit landed and whether a ride out stood (not read);
+  UNKNOWN what J's check answered at that lock. MY PICK: I read that one lock after the tidy, as a
+  probe, and say it to the lead and to J; nothing built on it.
+
+### MEASURED on 8d2e8458 (each alone, niced 15; the machine's clock)
+
+| Run | When (AM MT, Dec 7) | Result |
+|---|---|---|
+| `npx tsc --noEmit` | ended 10:45:09 | exit 0 |
+| `npx vitest run tests/sim/boss` | 10:49:50 to 11:01:57 | 297 files: 292 passed, 5 skipped; 4,969 tests passed, 40 skipped, 10 todo, 0 failed |
+| the quick list | 11:02:09 to 11:12:35 | 177 files passed; 1,739 passed, 37 skipped, 4 todo, 0 failed |
+| `npx vitest run tests/sim/enemies` | 11:12:53 to 11:17:16 | 185 files passed; 5,634 passed, 1 skipped, 1 todo, 0 failed |
+| `npm run build` | 11:17:54 to 11:18:21 | exit 0; dist 996 files, 157,869,747 B |
+
+Beside the folder's run and the quick list: reads of files by rg and sed, nothing else. Beside the
+build: one mail sent. Free disk 1,537 MB before and after the build.
+
+NOT RUN: the whole `npm test` (the lead's rule of T51); the replay (no input of it moved: the diff is
+one test file); the scene's and the world's folders; no ride recorded, nothing stored.
+
+PICKS: none new. The two of J2 stand (`src/sim/boss/warlord.ts`, both ENEMIES-bosses.md l.485).
+
 ## J2: THE JOINED HEAD c7b52d26 UNDER J2: THE STILL KNIGHT WHOLE, THE SENT GUARD'S TOUCH, THE PLAIN ANSWER, RIDES_WITH, THE CITADEL'S SLAM (written Dec 7, 2026, 10:04 AM MT)
 
 Signed J2. By the lead's orders of 7:18 AM, 8:09 AM and 8:21 AM MT. The tree measured is
