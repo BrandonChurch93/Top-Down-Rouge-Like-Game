@@ -1,5 +1,5 @@
 {
- "tree": "1ceb878ae1e806177af8cf7f58832779f879b83f, no uncommitted file of src/ or assets-src/",
+ "tree": "7565ac3c54836457fa355f059fe739a0ed8cb347, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
@@ -32,6 +32,14 @@
   "flashes": 96,
   "flashStepsLeast": 1,
   "flashStepsMost": 3,
+  "wholeFlashStepsLeast": 3,
+  "short": [
+   {
+    "from": 20325,
+    "steps": 1,
+    "where": "cut by the end of the listed steps"
+   }
+  ],
   "startToStartLeast": 21,
   "share": 0.0394,
   "fullestSecond": 9
@@ -128,5 +136,5 @@
    "spreadInShapeMost": 0.1156
   }
  },
- "sheet": "Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight, upright phone, main 82bb6099 - 2410x2574.jpg"
+ "sheet": "Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight, upright phone, main 82bb6099 - 2410x2602.jpg"
 }
