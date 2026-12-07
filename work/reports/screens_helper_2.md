@@ -4,6 +4,54 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LOOKS OWED: O1793 (the chest's peak) and O1796 (Victory's weapons list), Dec 6, 2026, 7:11 PM MT (clock read)
+
+No file of src or of tests changed; this section is the one thing added. The lead's order, 6:48 PM MT: "Next as
+you say: the looks you owe (O1793, O1796)". The mapper closes rows; this is the looker's word and its pictures.
+
+THE BUILD LOOKED AT: a scratch build of my head b5370c17b6a42f67c2b984cbdf40284cd8d78ef1 (main d76bc4f5 with my
+pieces for the round after T54 on it: the results fold, aslant, the chest on the phones, toolTold, the line at
+its middle, the detail strip, and the cards builder's 9b23475d). It is under no branch that is main or a trial:
+the looks hold for these pieces, and are owed again on the landed main. Text size 100 only.
+
+O1793, "every seal whole under the banner's foot, none over it". 12 stills: the peaks of one, three and five in
+the four windows (LR515). WHAT THE PROBE SET BY HAND: the chest of the ride it reached (seed as the earlier
+looks, a chest of three) had its places and its count written over, before and after every step, to one
+(Longbow), three (Longbow, Plague Mire, Hourglass) or five (those, Reliquary, Greatsword), each a rank; the
+show ran by the game's own steps from there. The moments the page told: chest_lands, chest_open, chest_burst,
+chest_peak_one / chest_peak_three / chest_peak_five, then chest_summary_one / chest_summary_no_redraw /
+chest_war_chest; each still is of the moment its name says.
+LOOKED AT, each of the 12: YES. Every seal is whole (none cut by a card, the banner or an edge) and stands
+under the banner's foot. The gap, in px of the still, from the last row of the banner's shadow to the first
+row of the highest seal (STATED: read off the stills by a scratch script, /tmp/one/seals.py and a column read;
+no test holds them):
+- wide (1920x1080): banner's frame ends at row 303, its shadow at 306; highest seal at row 325 at every peak.
+- iPad (2048x1536): frame 419, shadow 424; highest seal 450 (one), 496 (three), 434 (five). Least gap 10.
+- sideways phone (2556x1179): frame 267, shadow 272; highest seal 305 (one, three), 357 (five).
+- upright phone (1179x2556): frame 594, shadow 599; highest seal 687 (one, three) and 599 (five).
+THE THIN ONE: on the upright phone at a peak of five the two first seals begin on the row where the banner's
+shadow ends: 5 px under the frame, no px over it, no gap to the shadow. Not over the banner, so YES by the
+row's words; a player sees the seals touch the banner's shade. Offered as a row (red first) if the lead wants
+air there: the first line of cards a few points lower on that window at five.
+ALSO SEEN, not the row's matter: (1) at five on the iPad and at three and five on the upright phone the lower
+cards stand over the open lid of the chest (the lid is hidden behind them; the chest's body shows whole);
+(2) at five on the sideways phone the hint by Skip is not drawn (the cards take its room), as built.
+
+O1796, "each total with its rate", Victory. 8 stills: Victory in the four windows, with the run's own weapon
+and with six. WHAT THE PROBE SET BY HAND: a ride was ended by Pause, Leave, End the run (twice), which lays
+Defeat; then run.end.route was written to clear, and the page laid Victory (moment victory_first_clear). So the
+gold lines all read 0 and the time 00:05: those are of the probe's hand, not of a ride won. For the six: the
+build's weapons and the damage by weapon were written to six weapons with totals 6 down to 1.
+LOOKED AT, each of the 8: YES. Every line shows the weapon's picture, its name, its total above nought and its
+rate (DPS) beside it; nothing cut, nothing over another. wide and iPad show the six lines whole; the upright
+phone shows three lines and the sideways phone four, the rest under the list's own scroll (the bar is drawn),
+as the results fold lays it. Not looked at: the lines under the scroll (the probe did not scroll), Victory of a
+ride truly won, the moments victory_unopened_chests and victory_weapon_revealed, Text 125 and 150.
+
+SHEETS (scratch, mailed, never committed): /tmp/one/looks-o1793-peaks.jpg (1.2 MB; the 12 peaks and two crops
+at whole size of the banner's foot at five) and /tmp/one/looks-o1796-victory.jpg (0.6 MB; Victory with six in
+the four windows). The script that made them (/tmp/one/sheet-looks.py) first proves the 16 stills differ.
+
 ## THE DETAIL STRIP rev 1 (handStrip: what a card says on demand, in the room the file names, from ui.handFocus), Dec 6, 2026, 6:47 PM MT (clock read)
 
 Branch `agent/screens-2-detail-strip`, over my 96aad900 (the list's line at its middle). For the round after T54.
