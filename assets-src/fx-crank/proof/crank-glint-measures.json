@@ -1,0 +1,1974 @@
+{
+ "main": "82bb60995024b81c7349015be89c2c66b506280a",
+ "head": "f634ddd05cdd356b3ccd216b8ef6452a52110d99",
+ "piece": {
+  "name": "fx-steel/glint",
+  "filePx": [
+   123,
+   98
+  ],
+  "L": [
+   0.582143,
+   0.460714
+  ]
+ },
+ "picks": {
+  "FOUND": 8,
+  "STRONG": 90,
+  "LEAVE": 3,
+  "HIS": 3.2,
+  "CUT": 2.3,
+  "RISE": 0.8
+ },
+ "windows": {
+  "wide": {
+   "pictures": [
+    1920,
+    1080
+   ],
+   "level": "1.4",
+   "seed": 20261202,
+   "pxPerL": 80,
+   "ticks": [
+    {
+     "tick": 13545,
+     "rules": {
+      "left": 60,
+      "spins": true,
+      "phase": "recovery",
+      "attack": "fan"
+     },
+     "wholeTicks": 60,
+     "spentTicks": 0,
+     "frame": "bow-1",
+     "state": "recovery",
+     "spins": true,
+     "twinkleLaid": true,
+     "knucklePx": {
+      "px": 700.79,
+      "py": 276.5
+     },
+     "feetPx": {
+      "px": 688.13,
+      "py": 363.99
+     },
+     "pxPerL": 80,
+     "offers": {
+      "A": {
+       "laid": true,
+       "differPx": 71,
+       "differBox": [
+        693,
+        268,
+        709,
+        283
+       ],
+       "light": {
+        "px": 63,
+        "box": [
+         693,
+         269,
+         708,
+         283
+        ],
+        "mid": [
+         700.95,
+         276.55
+        ],
+        "most": 625,
+        "wide": 16,
+        "high": 15,
+        "darker": 0
+       },
+       "mayBeWidePx": 46.6,
+       "offKnucklePx": [
+        0.16,
+        0.05
+       ],
+       "offKnuckle": 0.17,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.55,
+       "offSweepMiddle": 32.26
+      },
+      "B": {
+       "laid": true,
+       "differPx": 127,
+       "differBox": [
+        688,
+        265,
+        711,
+        284
+       ],
+       "light": {
+        "px": 111,
+        "box": [
+         690,
+         266,
+         709,
+         284
+        ],
+        "mid": [
+         700.84,
+         276.16
+        ],
+        "most": 554,
+        "wide": 20,
+        "high": 19,
+        "darker": 0
+       },
+       "mayBeWidePx": 27.9,
+       "offKnucklePx": [
+        0.05,
+        -0.34
+       ],
+       "offKnuckle": 0.34,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.74,
+       "offSweepMiddle": 32.05
+      },
+      "C": {
+       "laid": true,
+       "differPx": 127,
+       "differBox": [
+        688,
+        265,
+        711,
+        284
+       ],
+       "light": {
+        "px": 111,
+        "box": [
+         690,
+         266,
+         709,
+         284
+        ],
+        "mid": [
+         700.86,
+         276.2
+        ],
+        "most": 702,
+        "wide": 20,
+        "high": 19,
+        "darker": 0
+       },
+       "mayBeWidePx": 46.6,
+       "offKnucklePx": [
+        0.07,
+        -0.3
+       ],
+       "offKnuckle": 0.31,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.71,
+       "offSweepMiddle": 32.07
+      }
+     },
+     "differ": {
+      "A-B": 126,
+      "B-C": 70
+     },
+     "twin": {
+      "differPx": 4324,
+      "differBox": [
+       673,
+       168,
+       765,
+       292
+      ],
+      "strongPx": 112,
+      "sweepBox": [
+       686,
+       216,
+       759,
+       289
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 124,
+      "light": {
+       "px": 105,
+       "box": [
+        690,
+        266,
+        709,
+        283
+       ],
+       "mid": [
+        700.69,
+        276.15
+       ],
+       "most": 473,
+       "wide": 20,
+       "high": 18,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 27.9,
+      "sceneOwnPx": 17671,
+      "mostAgainstCOn": [
+       473,
+       702
+      ]
+     }
+    },
+    {
+     "tick": 13554,
+     "rules": {
+      "left": 51,
+      "spins": true,
+      "phase": "recovery",
+      "attack": "fan"
+     },
+     "wholeTicks": 60,
+     "spentTicks": 9,
+     "frame": "bow-2",
+     "state": "recovery",
+     "spins": true,
+     "twinkleLaid": true,
+     "knucklePx": {
+      "px": 690.94,
+      "py": 282.27
+     },
+     "feetPx": {
+      "px": 688.13,
+      "py": 363.99
+     },
+     "pxPerL": 80,
+     "offers": {
+      "A": {
+       "laid": true,
+       "differPx": 346,
+       "differBox": [
+        671,
+        266,
+        711,
+        297
+       ],
+       "light": {
+        "px": 300,
+        "box": [
+         671,
+         266,
+         709,
+         297
+        ],
+        "mid": [
+         691.42,
+         281.81
+        ],
+        "most": 386,
+        "wide": 39,
+        "high": 32,
+        "darker": 0
+       },
+       "mayBeWidePx": 46.6,
+       "offKnucklePx": [
+        0.48,
+        -0.46
+       ],
+       "offKnuckle": 0.66,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.97,
+       "offSweepMiddle": 43.51
+      },
+      "B": {
+       "laid": true,
+       "differPx": 126,
+       "differBox": [
+        677,
+        271,
+        703,
+        292
+       ],
+       "light": {
+        "px": 111,
+        "box": [
+         678,
+         274,
+         703,
+         291
+        ],
+        "mid": [
+         690.62,
+         281.89
+        ],
+        "most": 557,
+        "wide": 26,
+        "high": 18,
+        "darker": 0
+       },
+       "mayBeWidePx": 27.9,
+       "offKnucklePx": [
+        -0.32,
+        -0.38
+       ],
+       "offKnuckle": 0.5,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.41,
+       "offSweepMiddle": 44.1
+      },
+      "C": {
+       "laid": true,
+       "differPx": 368,
+       "differBox": [
+        671,
+        266,
+        711,
+        297
+       ],
+       "light": {
+        "px": 315,
+        "box": [
+         671,
+         266,
+         709,
+         297
+        ],
+        "mid": [
+         691.13,
+         281.82
+        ],
+        "most": 711,
+        "wide": 39,
+        "high": 32,
+        "darker": 0
+       },
+       "mayBeWidePx": 46.6,
+       "offKnucklePx": [
+        0.19,
+        -0.45
+       ],
+       "offKnuckle": 0.49,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.71,
+       "offSweepMiddle": 43.71
+      }
+     },
+     "differ": {
+      "A-B": 368,
+      "B-C": 346
+     },
+     "twin": {
+      "differPx": 4538,
+      "differBox": [
+       670,
+       182,
+       771,
+       296
+      ],
+      "strongPx": 89,
+      "sweepBox": [
+       679,
+       202,
+       760,
+       295
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 122,
+      "light": {
+       "px": 106,
+       "box": [
+        678,
+        274,
+        703,
+        291
+       ],
+       "mid": [
+        690.65,
+        281.85
+       ],
+       "most": 477,
+       "wide": 26,
+       "high": 18,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 27.9,
+      "sceneOwnPx": 0,
+      "mostAgainstCOn": [
+       477,
+       711
+      ]
+     }
+    },
+    {
+     "tick": 13561,
+     "rules": {
+      "left": 44,
+      "spins": true,
+      "phase": "recovery",
+      "attack": "fan"
+     },
+     "wholeTicks": 60,
+     "spentTicks": 16,
+     "frame": "bow-3",
+     "state": "recovery",
+     "spins": true,
+     "twinkleLaid": false,
+     "knucklePx": {
+      "px": 681.6,
+      "py": 285.44
+     },
+     "feetPx": {
+      "px": 688.13,
+      "py": 363.99
+     },
+     "pxPerL": 80,
+     "offers": {
+      "A": {
+       "laid": false,
+       "differPx": 0
+      },
+      "B": {
+       "laid": true,
+       "differPx": 133,
+       "differBox": [
+        669,
+        274,
+        694,
+        293
+       ],
+       "light": {
+        "px": 112,
+        "box": [
+         671,
+         274,
+         691,
+         293
+        ],
+        "mid": [
+         681.58,
+         285.08
+        ],
+        "most": 553,
+        "wide": 21,
+        "high": 20,
+        "darker": 0
+       },
+       "mayBeWidePx": 27.9,
+       "offKnucklePx": [
+        -0.02,
+        -0.36
+       ],
+       "offKnuckle": 0.36,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.59,
+       "offSweepMiddle": 47.79
+      },
+      "C": {
+       "laid": true,
+       "differPx": 133,
+       "differBox": [
+        669,
+        274,
+        694,
+        293
+       ],
+       "light": {
+        "px": 112,
+        "box": [
+         671,
+         274,
+         691,
+         293
+        ],
+        "mid": [
+         681.58,
+         285.08
+        ],
+        "most": 553,
+        "wide": 21,
+        "high": 20,
+        "darker": 0
+       },
+       "mayBeWidePx": 27.9,
+       "offKnucklePx": [
+        -0.02,
+        -0.36
+       ],
+       "offKnuckle": 0.36,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.59,
+       "offSweepMiddle": 47.79
+      }
+     },
+     "differ": {
+      "A-B": 133,
+      "B-C": 0
+     },
+     "twin": {
+      "differPx": 5092,
+      "differBox": [
+       664,
+       193,
+       771,
+       299
+      ],
+      "strongPx": 136,
+      "sweepBox": [
+       669,
+       207,
+       764,
+       298
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 125,
+      "light": {
+       "px": 106,
+       "box": [
+        671,
+        274,
+        690,
+        293
+       ],
+       "mid": [
+        681.51,
+        285.19
+       ],
+       "most": 490,
+       "wide": 20,
+       "high": 20,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 27.9,
+      "sceneOwnPx": 20272,
+      "mostAgainstCOn": [
+       490,
+       553
+      ]
+     }
+    },
+    {
+     "tick": 13574,
+     "rules": {
+      "left": 31,
+      "spins": true,
+      "phase": "recovery",
+      "attack": "fan"
+     },
+     "wholeTicks": 60,
+     "spentTicks": 29,
+     "frame": "bow-4",
+     "state": "recovery",
+     "spins": true,
+     "twinkleLaid": true,
+     "knucklePx": {
+      "px": 640.1,
+      "py": 268.97
+     },
+     "feetPx": {
+      "px": 688.13,
+      "py": 363.99
+     },
+     "pxPerL": 80,
+     "offers": {
+      "A": {
+       "laid": true,
+       "differPx": 354,
+       "differBox": [
+        619,
+        252,
+        659,
+        284
+       ],
+       "light": {
+        "px": 307,
+        "box": [
+         619,
+         253,
+         659,
+         284
+        ],
+        "mid": [
+         640.74,
+         268.51
+        ],
+        "most": 386,
+        "wide": 41,
+        "high": 32,
+        "darker": 0
+       },
+       "mayBeWidePx": 46.6,
+       "offKnucklePx": [
+        0.64,
+        -0.46
+       ],
+       "offKnuckle": 0.79,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.76,
+       "offSweepMiddle": 3.74
+      },
+      "B": {
+       "laid": true,
+       "differPx": 131,
+       "differBox": [
+        626,
+        258,
+        652,
+        278
+       ],
+       "light": {
+        "px": 119,
+        "box": [
+         626,
+         259,
+         652,
+         278
+        ],
+        "mid": [
+         640.35,
+         268.38
+        ],
+        "most": 556,
+        "wide": 27,
+        "high": 20,
+        "darker": 0
+       },
+       "mayBeWidePx": 27.9,
+       "offKnucklePx": [
+        0.25,
+        -0.59
+       ],
+       "offKnuckle": 0.64,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 1.13,
+       "offSweepMiddle": 3.35
+      },
+      "C": {
+       "laid": true,
+       "differPx": 376,
+       "differBox": [
+        619,
+        252,
+        659,
+        284
+       ],
+       "light": {
+        "px": 329,
+        "box": [
+         619,
+         253,
+         659,
+         284
+        ],
+        "mid": [
+         640.61,
+         268.44
+        ],
+        "most": 692,
+        "wide": 41,
+        "high": 32,
+        "darker": 0
+       },
+       "mayBeWidePx": 46.6,
+       "offKnucklePx": [
+        0.51,
+        -0.53
+       ],
+       "offKnuckle": 0.74,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.89,
+       "offSweepMiddle": 3.61
+      }
+     },
+     "differ": {
+      "A-B": 376,
+      "B-C": 353
+     },
+     "twin": {
+      "differPx": 5037,
+      "differBox": [
+       627,
+       235,
+       753,
+       314
+      ],
+      "strongPx": 232,
+      "sweepBox": [
+       627,
+       252,
+       646,
+       284
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 125,
+      "light": {
+       "px": 112,
+       "box": [
+        626,
+        260,
+        652,
+        278
+       ],
+       "mid": [
+        640.61,
+        268.35
+       ],
+       "most": 471,
+       "wide": 27,
+       "high": 19,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 27.9,
+      "sceneOwnPx": 0,
+      "mostAgainstCOn": [
+       471,
+       692
+      ]
+     }
+    },
+    {
+     "tick": 13594,
+     "rules": {
+      "left": 11,
+      "spins": true,
+      "phase": "rest",
+      "attack": ""
+     },
+     "wholeTicks": 60,
+     "spentTicks": 49,
+     "frame": "bow-1",
+     "state": "rest",
+     "spins": true,
+     "twinkleLaid": true,
+     "knucklePx": {
+      "px": 665.73,
+      "py": 217.8
+     },
+     "feetPx": {
+      "px": 693.3,
+      "py": 319.54
+     },
+     "pxPerL": 80,
+     "offers": {
+      "A": {
+       "laid": true,
+       "differPx": 350,
+       "differBox": [
+        645,
+        201,
+        685,
+        233
+       ],
+       "light": {
+        "px": 307,
+        "box": [
+         645,
+         202,
+         685,
+         233
+        ],
+        "mid": [
+         666.28,
+         217.27
+        ],
+        "most": 386,
+        "wide": 41,
+        "high": 32,
+        "darker": 0
+       },
+       "mayBeWidePx": 46.6,
+       "offKnucklePx": [
+        0.55,
+        -0.53
+       ],
+       "offKnuckle": 0.76,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.32,
+       "offSweepMiddle": 3.37
+      },
+      "B": {
+       "laid": true,
+       "differPx": 127,
+       "differBox": [
+        652,
+        206,
+        676,
+        226
+       ],
+       "light": {
+        "px": 111,
+        "box": [
+         653,
+         207,
+         676,
+         225
+        ],
+        "mid": [
+         666.38,
+         217.37
+        ],
+        "most": 409,
+        "wide": 24,
+        "high": 19,
+        "darker": 0
+       },
+       "mayBeWidePx": 27.9,
+       "offKnucklePx": [
+        0.65,
+        -0.43
+       ],
+       "offKnuckle": 0.78,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.18,
+       "offSweepMiddle": 3.49
+      },
+      "C": {
+       "laid": true,
+       "differPx": 370,
+       "differBox": [
+        645,
+        201,
+        685,
+        233
+       ],
+       "light": {
+        "px": 324,
+        "box": [
+         645,
+         202,
+         685,
+         233
+        ],
+        "mid": [
+         666.31,
+         217.28
+        ],
+        "most": 676,
+        "wide": 41,
+        "high": 32,
+        "darker": 0
+       },
+       "mayBeWidePx": 46.6,
+       "offKnucklePx": [
+        0.58,
+        -0.52
+       ],
+       "offKnuckle": 0.78,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.29,
+       "offSweepMiddle": 3.4
+      }
+     },
+     "differ": {
+      "A-B": 369,
+      "B-C": 350
+     },
+     "twin": {
+      "differPx": 4985,
+      "differBox": [
+       650,
+       189,
+       774,
+       278
+      ],
+      "strongPx": 251,
+      "sweepBox": [
+       651,
+       200,
+       674,
+       232
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 120,
+      "light": {
+       "px": 99,
+       "box": [
+        657,
+        207,
+        676,
+        225
+       ],
+       "mid": [
+        666.54,
+        217.28
+       ],
+       "most": 340,
+       "wide": 20,
+       "high": 19,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 27.9,
+      "sceneOwnPx": 0,
+      "mostAgainstCOn": [
+       340,
+       676
+      ]
+     }
+    },
+    {
+     "tick": 13602,
+     "rules": {
+      "left": 3,
+      "spins": true,
+      "phase": "rest",
+      "attack": ""
+     },
+     "wholeTicks": 60,
+     "spentTicks": 57,
+     "frame": "bow-1",
+     "state": "rest",
+     "spins": true,
+     "twinkleLaid": false,
+     "knucklePx": {
+      "px": 670.62,
+      "py": 192.46
+     },
+     "feetPx": {
+      "px": 699.31,
+      "py": 294.66
+     },
+     "pxPerL": 80,
+     "offers": {
+      "A": {
+       "laid": false,
+       "differPx": 0
+      },
+      "B": {
+       "laid": true,
+       "differPx": 114,
+       "differBox": [
+        660,
+        181,
+        680,
+        200
+       ],
+       "light": {
+        "px": 86,
+        "box": [
+         660,
+         182,
+         679,
+         200
+        ],
+        "mid": [
+         670.61,
+         192.06
+        ],
+        "most": 112,
+        "wide": 20,
+        "high": 19,
+        "darker": 0
+       },
+       "mayBeWidePx": 27.9,
+       "offKnucklePx": [
+        -0.01,
+        -0.4
+       ],
+       "offKnuckle": 0.4,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.99,
+       "offSweepMiddle": 2.67
+      },
+      "C": {
+       "laid": true,
+       "differPx": 114,
+       "differBox": [
+        660,
+        181,
+        680,
+        200
+       ],
+       "light": {
+        "px": 86,
+        "box": [
+         660,
+         182,
+         679,
+         200
+        ],
+        "mid": [
+         670.61,
+         192.06
+        ],
+        "most": 112,
+        "wide": 20,
+        "high": 19,
+        "darker": 0
+       },
+       "mayBeWidePx": 27.9,
+       "offKnucklePx": [
+        -0.01,
+        -0.4
+       ],
+       "offKnuckle": 0.4,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.99,
+       "offSweepMiddle": 2.67
+      }
+     },
+     "differ": {
+      "A-B": 114,
+      "B-C": 0
+     },
+     "twin": {
+      "differPx": 4912,
+      "differBox": [
+       655,
+       164,
+       780,
+       252
+      ],
+      "strongPx": 248,
+      "sweepBox": [
+       656,
+       175,
+       679,
+       207
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 110,
+      "light": {
+       "px": 81,
+       "box": [
+        661,
+        182,
+        679,
+        200
+       ],
+       "mid": [
+        670.78,
+        191.9
+       ],
+       "most": 92,
+       "wide": 19,
+       "high": 19,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 27.9,
+      "sceneOwnPx": 0,
+      "mostAgainstCOn": [
+       92,
+       112
+      ]
+     }
+    }
+   ]
+  },
+  "phoneUpright": {
+   "pictures": [
+    1179,
+    2556
+   ],
+   "level": "1.4",
+   "seed": 20261202,
+   "pxPerL": 96.44169222903548,
+   "ticks": [
+    {
+     "tick": 15333,
+     "rules": {
+      "left": 60,
+      "spins": true,
+      "phase": "recovery",
+      "attack": "fan"
+     },
+     "wholeTicks": 60,
+     "spentTicks": 0,
+     "frame": "bow-1",
+     "state": "recovery",
+     "spins": true,
+     "twinkleLaid": true,
+     "knucklePx": {
+      "px": 457.47,
+      "py": 415.96
+     },
+     "feetPx": {
+      "px": 499.09,
+      "py": 537.88
+     },
+     "pxPerL": 96.44169222903548,
+     "offers": {
+      "A": {
+       "laid": true,
+       "differPx": 108,
+       "differBox": [
+        445,
+        406,
+        469,
+        424
+       ],
+       "light": {
+        "px": 99,
+        "box": [
+         445,
+         406,
+         468,
+         424
+        ],
+        "mid": [
+         457.64,
+         415.64
+        ],
+        "most": 607,
+        "wide": 24,
+        "high": 19,
+        "darker": 0
+       },
+       "mayBeWidePx": 56.1,
+       "offKnucklePx": [
+        0.17,
+        -0.32
+       ],
+       "offKnuckle": 0.36,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.87,
+       "offSweepMiddle": 3.7
+      },
+      "B": {
+       "laid": true,
+       "differPx": 186,
+       "differBox": [
+        440,
+        402,
+        470,
+        427
+       ],
+       "light": {
+        "px": 163,
+        "box": [
+         440,
+         402,
+         470,
+         426
+        ],
+        "mid": [
+         457.64,
+         415.15
+        ],
+        "most": 554,
+        "wide": 31,
+        "high": 25,
+        "darker": 0
+       },
+       "mayBeWidePx": 33.7,
+       "offKnucklePx": [
+        0.17,
+        -0.81
+       ],
+       "offKnuckle": 0.83,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.93,
+       "offSweepMiddle": 3.64
+      },
+      "C": {
+       "laid": true,
+       "differPx": 186,
+       "differBox": [
+        440,
+        402,
+        470,
+        427
+       ],
+       "light": {
+        "px": 163,
+        "box": [
+         440,
+         402,
+         470,
+         426
+        ],
+        "mid": [
+         457.66,
+         415.24
+        ],
+        "most": 703,
+        "wide": 31,
+        "high": 25,
+        "darker": 0
+       },
+       "mayBeWidePx": 56.1,
+       "offKnucklePx": [
+        0.19,
+        -0.72
+       ],
+       "offKnuckle": 0.74,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.88,
+       "offSweepMiddle": 3.67
+      }
+     },
+     "differ": {
+      "A-B": 185,
+      "B-C": 107
+     },
+     "twin": {
+      "differPx": 7269,
+      "differBox": [
+       440,
+       379,
+       590,
+       480
+      ],
+      "strongPx": 312,
+      "sweepBox": [
+       441,
+       395,
+       466,
+       434
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 182,
+      "light": {
+       "px": 155,
+       "box": [
+        441,
+        403,
+        470,
+        425
+       ],
+       "mid": [
+        457.97,
+        415.05
+       ],
+       "most": 480,
+       "wide": 30,
+       "high": 23,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 33.7,
+      "sceneOwnPx": 0,
+      "mostAgainstCOn": [
+       480,
+       703
+      ]
+     }
+    },
+    {
+     "tick": 15342,
+     "rules": {
+      "left": 51,
+      "spins": true,
+      "phase": "recovery",
+      "attack": "fan"
+     },
+     "wholeTicks": 60,
+     "spentTicks": 9,
+     "frame": "bow-2",
+     "state": "recovery",
+     "spins": true,
+     "twinkleLaid": true,
+     "knucklePx": {
+      "px": 502.83,
+      "py": 390.34
+     },
+     "feetPx": {
+      "px": 552.07,
+      "py": 516.01
+     },
+     "pxPerL": 96.44169222903548,
+     "offers": {
+      "A": {
+       "laid": true,
+       "differPx": 507,
+       "differBox": [
+        477,
+        370,
+        527,
+        409
+       ],
+       "light": {
+        "px": 438,
+        "box": [
+         479,
+         371,
+         526,
+         408
+        ],
+        "mid": [
+         503.51,
+         389.73
+        ],
+        "most": 386,
+        "wide": 48,
+        "high": 38,
+        "darker": 0
+       },
+       "mayBeWidePx": 56.1,
+       "offKnucklePx": [
+        0.68,
+        -0.61
+       ],
+       "offKnuckle": 0.91,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.23,
+       "offSweepMiddle": 58.52
+      },
+      "B": {
+       "laid": true,
+       "differPx": 192,
+       "differBox": [
+        486,
+        376,
+        518,
+        402
+       ],
+       "light": {
+        "px": 166,
+        "box": [
+         487,
+         377,
+         517,
+         402
+        ],
+        "mid": [
+         502.94,
+         389.74
+        ],
+        "most": 559,
+        "wide": 31,
+        "high": 26,
+        "darker": 0
+       },
+       "mayBeWidePx": 33.7,
+       "offKnucklePx": [
+        0.11,
+        -0.6
+       ],
+       "offKnuckle": 0.61,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.61,
+       "offSweepMiddle": 58.99
+      },
+      "C": {
+       "laid": true,
+       "differPx": 543,
+       "differBox": [
+        477,
+        370,
+        527,
+        409
+       ],
+       "light": {
+        "px": 467,
+        "box": [
+         479,
+         371,
+         526,
+         408
+        ],
+        "mid": [
+         503.31,
+         389.68
+        ],
+        "most": 697,
+        "wide": 48,
+        "high": 38,
+        "darker": 0
+       },
+       "mayBeWidePx": 56.1,
+       "offKnucklePx": [
+        0.48,
+        -0.66
+       ],
+       "offKnuckle": 0.82,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.26,
+       "offSweepMiddle": 58.72
+      }
+     },
+     "differ": {
+      "A-B": 543,
+      "B-C": 506
+     },
+     "twin": {
+      "differPx": 7301,
+      "differBox": [
+       486,
+       361,
+       630,
+       475
+      ],
+      "strongPx": 271,
+      "sweepBox": [
+       487,
+       376,
+       616,
+       468
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 184,
+      "light": {
+       "px": 157,
+       "box": [
+        487,
+        377,
+        517,
+        401
+       ],
+       "mid": [
+        503.11,
+        389.62
+       ],
+       "most": 473,
+       "wide": 31,
+       "high": 25,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 33.7,
+      "sceneOwnPx": 26608,
+      "mostAgainstCOn": [
+       473,
+       697
+      ]
+     }
+    },
+    {
+     "tick": 15349,
+     "rules": {
+      "left": 44,
+      "spins": true,
+      "phase": "recovery",
+      "attack": "fan"
+     },
+     "wholeTicks": 60,
+     "spentTicks": 16,
+     "frame": "bow-3",
+     "state": "recovery",
+     "spins": true,
+     "twinkleLaid": false,
+     "knucklePx": {
+      "px": 539.84,
+      "py": 380.01
+     },
+     "feetPx": {
+      "px": 594.68,
+      "py": 502.89
+     },
+     "pxPerL": 96.44169222903548,
+     "offers": {
+      "A": {
+       "laid": false,
+       "differPx": 0
+      },
+      "B": {
+       "laid": true,
+       "differPx": 188,
+       "differBox": [
+        523,
+        366,
+        553,
+        392
+       ],
+       "light": {
+        "px": 169,
+        "box": [
+         523,
+         367,
+         553,
+         391
+        ],
+        "mid": [
+         540.01,
+         379.56
+        ],
+        "most": 558,
+        "wide": 31,
+        "high": 25,
+        "darker": 0
+       },
+       "mayBeWidePx": 33.7,
+       "offKnucklePx": [
+        0.17,
+        -0.45
+       ],
+       "offKnuckle": 0.48,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 1.17,
+       "offSweepMiddle": 56.06
+      },
+      "C": {
+       "laid": true,
+       "differPx": 188,
+       "differBox": [
+        523,
+        366,
+        553,
+        392
+       ],
+       "light": {
+        "px": 169,
+        "box": [
+         523,
+         367,
+         553,
+         391
+        ],
+        "mid": [
+         540.01,
+         379.56
+        ],
+        "most": 558,
+        "wide": 31,
+        "high": 25,
+        "darker": 0
+       },
+       "mayBeWidePx": 33.7,
+       "offKnucklePx": [
+        0.17,
+        -0.45
+       ],
+       "offKnuckle": 0.48,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 1.17,
+       "offSweepMiddle": 56.06
+      }
+     },
+     "differ": {
+      "A-B": 188,
+      "B-C": 0
+     },
+     "twin": {
+      "differPx": 7310,
+      "differBox": [
+       523,
+       350,
+       666,
+       465
+      ],
+      "strongPx": 269,
+      "sweepBox": [
+       524,
+       365,
+       645,
+       460
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 178,
+      "light": {
+       "px": 158,
+       "box": [
+        523,
+        368,
+        552,
+        391
+       ],
+       "mid": [
+        540.08,
+        379.73
+       ],
+       "most": 465,
+       "wide": 30,
+       "high": 24,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 33.7,
+      "sceneOwnPx": 0,
+      "mostAgainstCOn": [
+       465,
+       558
+      ]
+     }
+    },
+    {
+     "tick": 15362,
+     "rules": {
+      "left": 31,
+      "spins": true,
+      "phase": "recovery",
+      "attack": "fan"
+     },
+     "wholeTicks": 60,
+     "spentTicks": 29,
+     "frame": "bow-4",
+     "state": "recovery",
+     "spins": true,
+     "twinkleLaid": true,
+     "knucklePx": {
+      "px": 613.68,
+      "py": 366.32
+     },
+     "feetPx": {
+      "px": 676.07,
+      "py": 487.9
+     },
+     "pxPerL": 96.44169222903548,
+     "offers": {
+      "A": {
+       "laid": true,
+       "differPx": 510,
+       "differBox": [
+        588,
+        346,
+        637,
+        385
+       ],
+       "light": {
+        "px": 439,
+        "box": [
+         588,
+         347,
+         637,
+         384
+        ],
+        "mid": [
+         614.35,
+         365.83
+        ],
+        "most": 386,
+        "wide": 50,
+        "high": 38,
+        "darker": 0
+       },
+       "mayBeWidePx": 56.1,
+       "offKnucklePx": [
+        0.67,
+        -0.49
+       ],
+       "offKnuckle": 0.83,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.36,
+       "offSweepMiddle": 3.94
+      },
+      "B": {
+       "laid": true,
+       "differPx": 192,
+       "differBox": [
+        597,
+        352,
+        629,
+        378
+       ],
+       "light": {
+        "px": 166,
+        "box": [
+         598,
+         353,
+         628,
+         377
+        ],
+        "mid": [
+         613.81,
+         365.62
+        ],
+        "most": 555,
+        "wide": 31,
+        "high": 25,
+        "darker": 0
+       },
+       "mayBeWidePx": 33.7,
+       "offKnucklePx": [
+        0.13,
+        -0.7
+       ],
+       "offKnuckle": 0.71,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.7,
+       "offSweepMiddle": 3.37
+      },
+      "C": {
+       "laid": true,
+       "differPx": 546,
+       "differBox": [
+        588,
+        346,
+        637,
+        385
+       ],
+       "light": {
+        "px": 465,
+        "box": [
+         588,
+         347,
+         637,
+         384
+        ],
+        "mid": [
+         614.16,
+         365.73
+        ],
+        "most": 721,
+        "wide": 50,
+        "high": 38,
+        "darker": 0
+       },
+       "mayBeWidePx": 56.1,
+       "offKnucklePx": [
+        0.48,
+        -0.59
+       ],
+       "offKnuckle": 0.76,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 0.41,
+       "offSweepMiddle": 3.73
+      }
+     },
+     "differ": {
+      "A-B": 546,
+      "B-C": 508
+     },
+     "twin": {
+      "differPx": 7182,
+      "differBox": [
+       595,
+       332,
+       745,
+       440
+      ],
+      "strongPx": 370,
+      "sweepBox": [
+       596,
+       345,
+       624,
+       384
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 189,
+      "light": {
+       "px": 160,
+       "box": [
+        598,
+        353,
+        628,
+        377
+       ],
+       "mid": [
+        614.02,
+        365.71
+       ],
+       "most": 489,
+       "wide": 31,
+       "high": 25,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 33.7,
+      "sceneOwnPx": 0,
+      "mostAgainstCOn": [
+       489,
+       721
+      ]
+     }
+    },
+    {
+     "tick": 15368,
+     "rules": {
+      "left": 25,
+      "spins": true,
+      "phase": "recovery",
+      "attack": "fan"
+     },
+     "wholeTicks": 60,
+     "spentTicks": 35,
+     "frame": "bow-1",
+     "state": "recovery",
+     "spins": true,
+     "twinkleLaid": false,
+     "knucklePx": {
+      "px": 777.34,
+      "py": 361.56
+     },
+     "feetPx": {
+      "px": 714.2,
+      "py": 485.17
+     },
+     "pxPerL": 96.44169222903548,
+     "offers": {
+      "A": {
+       "laid": false,
+       "differPx": 0
+      },
+      "B": {
+       "laid": true,
+       "differPx": 188,
+       "differBox": [
+        763,
+        348,
+        793,
+        373
+       ],
+       "light": {
+        "px": 164,
+        "box": [
+         765,
+         348,
+         792,
+         372
+        ],
+        "mid": [
+         777.61,
+         360.9
+        ],
+        "most": 556,
+        "wide": 28,
+        "high": 25,
+        "darker": 0
+       },
+       "mayBeWidePx": 33.7,
+       "offKnucklePx": [
+        0.27,
+        -0.66
+       ],
+       "offKnuckle": 0.71,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 1.18,
+       "offSweepMiddle": 3.03
+      },
+      "C": {
+       "laid": true,
+       "differPx": 188,
+       "differBox": [
+        763,
+        348,
+        793,
+        373
+       ],
+       "light": {
+        "px": 164,
+        "box": [
+         765,
+         348,
+         792,
+         372
+        ],
+        "mid": [
+         777.61,
+         360.9
+        ],
+        "most": 556,
+        "wide": 28,
+        "high": 25,
+        "darker": 0
+       },
+       "mayBeWidePx": 33.7,
+       "offKnucklePx": [
+        0.27,
+        -0.66
+       ],
+       "offKnuckle": 0.71,
+       "insideSweepBox": true,
+       "toNearestHandlePx": 1.18,
+       "offSweepMiddle": 3.03
+      }
+     },
+     "differ": {
+      "A-B": 188,
+      "B-C": 0
+     },
+     "twin": {
+      "differPx": 7068,
+      "differBox": [
+       644,
+       327,
+       795,
+       434
+      ],
+      "strongPx": 361,
+      "sweepBox": [
+       766,
+       340,
+       794,
+       379
+      ]
+     },
+     "off": {
+      "laid": true,
+      "differPx": 176,
+      "light": {
+       "px": 152,
+       "box": [
+        765,
+        348,
+        792,
+        371
+       ],
+       "mid": [
+        777.47,
+        360.88
+       ],
+       "most": 473,
+       "wide": 28,
+       "high": 24,
+       "darker": 0
+      },
+      "steadyMayBeWidePx": 33.7,
+      "sceneOwnPx": 0,
+      "mostAgainstCOn": [
+       473,
+       556
+      ]
+     }
+    },
+    {
+     "tick": 15369,
+     "rules": {
+      "left": 24,
+      "spins": false,
+      "phase": "opening",
+      "attack": ""
+     },
+     "wholeTicks": 60,
+     "spentTicks": null,
+     "frame": null,
+     "state": "opening",
+     "spins": false,
+     "twinkleLaid": false,
+     "knucklePx": null,
+     "feetPx": {
+      "px": 720.56,
+      "py": 484.97
+     },
+     "pxPerL": 96.44169222903548,
+     "offers": {
+      "A": {
+       "laid": false,
+       "differPx": 0
+      },
+      "B": {
+       "laid": false,
+       "differPx": 0
+      },
+      "C": {
+       "laid": false,
+       "differPx": 0
+      }
+     },
+     "twin": {
+      "differPx": 0,
+      "differBox": null,
+      "strongPx": 0,
+      "sweepBox": null
+     },
+     "off": {
+      "laid": false,
+      "differPx": 0,
+      "sceneOwnPx": 0
+     }
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The Quarrelmasters crank glint, three offers beside the game as it is, the computer at true size, a draft on the dev page - main 82bb6099 - 1206x1386.png",
+   "bytes": 627208,
+   "px": [
+    1206,
+    1386
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Quarrelmasters crank glint, three offers beside the game as it is, the upright phone at true size, a draft on the dev page - main 82bb6099 - 1396x1614.png",
+   "bytes": 825449,
+   "px": [
+    1396,
+    1614
+   ]
+  }
+ ]
+}

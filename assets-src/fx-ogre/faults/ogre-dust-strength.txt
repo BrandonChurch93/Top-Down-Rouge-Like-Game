@@ -1,0 +1,53 @@
+THE OGRE'S SHUFFLE DUST, THE FILM'S STRENGTH BESIDE ONE STRONGER: WHAT A FRESH EYE WOULD FAULT (no picture gets a number until the comparison sets exist;
+the kinds are kit/FAULTS.md's). The order is the lead's mail of Dec 7, 2026, 6:47 AM MT on the film of f634ddd0. Nothing is built: both strengths are ways of
+the dev page's draft (src/world/effects/dev/ogre.ts: S the ruled puff at the film's strength, T the same puff stronger). No take.
+The sheet: proof/"Dusk Knight - The Ogres shuffle dust, the films strength beside one stronger, ... - main 82bb6099 - 1488x1508.png"; its measures
+proof/ogre-dust-strength-measures.json; its script ../ogre_dust_strength_sheet.py.
+
+WHAT IS RULED AND SHOWN (the lead, 6:47 AM)
+ (a) THE CLODS OUT. MEASURED on all eight sets, both strengths: 0 px darker than the game as it is.
+ (b) THE PALE SHAPE ALONE FOR THE FIRST THIRD OF THE LIFE, THE PIECE IN AFTER IT. Shown in the real fight's two sets: 4 ticks on of 24 (the pale shape
+     alone) and 10 ticks on (the piece half in; it is whole at half the life). PICK of the draft (dev/ogre.ts, ruledPieceFrom, ruledPieceBy): the piece
+     comes in evenly from a third to a half of the life, so that no tick shows it pop in (the ruling names where it begins, not how fast).
+ THE STRONGER STRENGTH, STRENGTH ALONE. T lays the same pale shape twice, each at full strength on the step (S: once, at 0.8), and the kept piece at 0.8
+     (S: 0.5); the shapes, the breadth laid and the soft rim are the same code line. MEASURED: T adds 1.89 to 1.97 times the light of S; the greatest rise
+     of one px is 57 to 67 of 255 for S on grass and bare earth and 92 to 108 for T; on the palest paving 44 to 46 for S and 77 to 79 for T.
+ THE BREADTH WITHIN HIS TWO BOOTS. MEASURED: S 56 to 63 px and T 58 to 66 px on the computer against his two boots as drawn 66 px (the lesser of the two
+     ticks; 72 on the other); S 68 to 76 px and T 70 to 80 px on the upright phone against 100 (108). The draft may lay 76.8 px and 92.6 px at the most.
+ THE FLOORS. MEASURED, the floor's light under the puff: level 1.1's grass 118.8 of 255 (the darkest of the three), level 1.3's bare earth 125 to 127,
+     level 1.5's paving 146.3 to 146.4 (the palest). That 1.1 and 1.5 are the darkest and the palest floors of ALL land 1 is STATED from my earlier sheets,
+     not measured here over every level.
+
+HOW THE TWO FLOORS WERE MADE, SAID PLAINLY
+ The page's ride reaches NO OGRE on level 1.1 or 1.5 (MEASURED by scan: 0 steps heard to tick 30000 on 1.1 and 45000 on 1.5; he is the second fight of
+ 1.1 and the third of 1.5, and the page's rider is still in the first). So on those two floors the step is a STAND-IN: one step 10 ticks old, of the
+ Ogre's own radius (read from his painter of the game), laid beside the rider; NO OGRE STANDS at it, and the cuts say so. It is laid inside that level's
+ first fight because the camera stands there as it does in his fight: MEASURED 80 px a L on the computer and 96.44 on the phone, his radius 48 and 57.87 px,
+ equal to the real fight's (the script stops if not). MY SLIP, CAUGHT BEFORE THE SHEET: my first stand-in stills were made at tick 900, out of a fight,
+ where the camera stands nearer (106.67 px a L): the puff was drawn a third larger than a player ever meets it. Those were thrown away, never mailed.
+ The place on level 1.5 was moved ONCE (the first lay half under a ruin outside the ring). The real fight's sets are level 1.3, his own step, with him.
+
+FAULTS
+ 1. EMPTY: FAINT AT TRUE SIZE (the film's strength). On the palest paving S is all but lost: a px rises 14.5 of 255 on the mean, 46 at the most; I find it
+    only because I know where it lies. On the grass and the bare earth it is a thin haze that a glance in a fight would pass. This is the lead's own fault
+    of the film, measured.
+ 2. ONE THING READS AS ANOTHER (the stronger, 4 ticks on). On the step's first ticks T is a whitish bar with a firm lower edge beside his boot: it reads
+    as a scrap of cloth or a streak of chalk more than as dust rising. By 10 ticks on, with the piece in, it reads as a puff.
+ 3. ONE THING READS AS ANOTHER: THE COLOUR. T is paler and greyer than the land's earth: on the grass it reads a little as smoke or steam. The kept piece
+    is the dust's own tan and the pale shape under it is near white; laid twice the white leads. Strength alone was ordered, so the colour was not touched.
+ 4. THE BREADTH IS AT ITS LIMIT. T at 10 ticks on reads 66 px on the computer against his two boots 66 px as drawn on that tick: equal, not over, with no
+    px to spare. T reads 2 to 5 px broader than S though both are laid at one breadth, because more of the soft rim crosses what the eye (and the script's
+    FOUND) can see. A strength above T would read over his boots.
+ 5. FLAT MATERIAL / MOTION THAT FLOATS. As the film's fault 5: the puff lies where it fell and thins; it does not rise or roll. Stronger makes that
+    plainer: T at 10 ticks is a soft pale blot of two lobes. Whether it floats in motion at this strength: UNKNOWN (stills; no second film was ordered).
+ 6. ON THE PALEST PAVING EVEN THE STRONGER IS MODEST. T's mean rise there is 23.8 to 23.9 of 255 (S on the grass has 22.6 to 22.7): T on the paving is
+    about as plain as the film's strength was on the grass. Found at a glance in the cut, yes; in a full fight with marks and bodies about: UNKNOWN.
+ 7. THE STAND-IN FLOORS SHOW NO BODY. In his fight the Ogre stands over part of the cloud for its first ticks (the dust lies under the bodies); the two
+    floors' cuts show the whole cloud bare, which flatters both strengths alike. The real fight's sets show what is left beside him.
+ 8. CLUTTER IN THE DARKEST FLOOR'S CUT, not the puff's: the fight's fence at the left edge, the knight's own gallop dust (the pale curl), the shards.
+    Said so that no one reads the curl as the Ogre's.
+
+MY PICK: THE STRONGER (T), marked on the sheet by the warm frame. Why: l.37 names the puff among what the player sees, the film's strength is lost on
+ the paving (fault 1), and T is found in every cut while it stays within his boots and keeps the soft rim. What I would watch after the scene's row lands:
+ faults 2 and 3 in motion, in the count of three quick puffs in a real Wrong Foot (the row that stays open, the lead's 6:47 AM (d)).
+NOT TUNED: T stands as first drawn (no second try of its strength).

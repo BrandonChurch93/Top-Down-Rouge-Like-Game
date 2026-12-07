@@ -14,6 +14,7 @@ import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { KEEP } from '../floors/look';
+import { eliteClipTable, regularClipTable } from '../bodies/plan';
 import { greatswordCut } from './greatsword';
 import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, CURSE_PART_SETTING, FIREBALL_PART_SETTING, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust } from './open';
 import type { DeathFacts, EffectSettings, FrameBook } from './steel';
@@ -230,9 +231,26 @@ export function dustKept(quality: string): number {
 export const STONE: ReadonlySet<string> = new Set([
   'enemy_la1_gargoyle_hound', 'enemy_la1_giant_gargoyle_hound', 'enemy_la1_rookery_gargoyle', 'enemy_la1_battlement_gargoyle',
 ]);
-/** What a death's painter is told of the bodies. */
+/**
+ * The share of a death's shown burst the death itself takes: the shortest death of the plan's Clip table
+ * (game-plan/ENEMIES-behaviours.md l.629, the row Death: a regular's and an elite's) against the life the scene
+ * shows a death's burst for, the plan's Steel fade (`steel_blood_fade_s`, l.63; src/scenes/level/kinds.ts,
+ * deathBurstTicks). Each read by its name; 1 where the fade is no longer than the death.
+ * PICK (src/scenes/level/kinds.ts l.2073, deathBurstTicks; game-plan/ENEMIES-behaviours.md l.63): the setting is
+ * read here by the name the scene reads, not imported from the scene, which itself builds on this folder; a test
+ * holds the two equal (tests/world/effects/flashes.test.ts). To undo: this function.
+ * PICK (game-plan/ENEMIES-behaviours.md l.629; O1056, "last no longer than the death"): the SHORTEST death for
+ * every form, as the burst lived before Dec 7, 2026 (one life for every death, the scene's word), so that the
+ * cut, the fan and the rot stand tick for tick as they were approved. To undo: read the form's own row.
+ */
+export function deathClipShare(): number {
+  const life = ticksOf(settingNumber('steel_blood_fade_s'));
+  const death = Math.min(ticksOf(regularClipTable().deathS), ticksOf(eliteClipTable().deathS));
+  return life > death && death > 0 ? death / life : 1;
+}
+/** What a death's painter is told of the bodies, and of the life the scene shows the burst for. */
 export function deathFacts(): DeathFacts {
-  return { dry: STONE, upToL: packedUpToL() };
+  return { dry: STONE, upToL: packedUpToL(), clipShare: deathClipShare() };
 }
 
 /**
@@ -252,7 +270,7 @@ export const bodyBoxOf: BodyBoxOf = (look, form) => {
  */
 export function deathPainter(book: FrameBook, boxOf: BodyBoxOf = bodyBoxOf): WorldPainter {
   const death = steelDeath(book, effects, paintedForL(), deathFacts());
-  const rot = rotBurst(book, effects, boxOf);
+  const rot = rotBurst(book, effects, boxOf, deathClipShare());
   return (item, sink): void => { death(item, sink); rot(item, sink); };
 }
 

@@ -1,0 +1,79 @@
+THE QUARRELMASTER'S CRANK GLINT (O1461), A SHEET BEFORE ANY BUILD: WHAT A FRESH EYE WOULD FAULT (no picture gets a number until the comparison sets exist;
+the kinds are kit/FAULTS.md's). The order is the lead's of Dec 7, 2026, 5:57 AM and 6:26 AM MT ("Go on with O1461, the glint of the crank, by a sheet").
+Nothing is built: the glint is the draft of the dev page (src/world/effects/dev/crank.ts) laid after his body's own painter of the game. No take was made.
+
+HOW THIS WAS JUDGED (STATED). Stills alone: twelve ticks, the computer and the upright phone, cuts at 100 percent, level 1.4's first fight (a real fight of
+the rules, seed 20261202), the plain form on land 1's grass. No film was made, so every word on how it MOVES is UNKNOWN. The measures are the script's
+(proof/crank-glint-measures.json); it stops before a sheet is written if one fails.
+
+THE PLAN AND WHAT STANDS IN THE GAME
+ The plan (game-plan/boss-cards/LA1-borderland-keep.md l.65): "after every Fan Volley the crank handle spins by itself with a fast ratchet clatter and a
+ glint on the gear, for `quarrel.crank_wind_s` = 1.0 s. While it spins the Quarrelmaster cannot leap." l.66: come within reach while it spins and he
+ fumbles and stands open. So the glint is the sign of a window the player can use.
+ The rules (src/sim/boss/marksman-la1.ts, `crankSpins`): the window is 60 ticks from the first tick of the Fan Volley's recovery. MEASURED on this ride to
+ tick 17000: five windows; two ran whole (36 ticks of recovery, then 24 of rest), two were ended at their tick 36 by an opening (the rider came in and
+ the rule answered), one was last heard at its tick 23 (why: UNKNOWN, not looked into).
+ The body (src/world/bodies/big/quarrelmaster.ts): the handle turns through the recovery ALONE, three turns; no gear is painted (a handle, its arm, a
+ shaft into the stock); the steep aim-down layer holds no crank at all.
+
+THE FAULTS, by kind
+ 1. ONE THING READS AS ANOTHER. The one clean glint the effects hold is the star of a hit a guard halved. Tinted pale brass it is still that star's
+    shape; at its most a twinkle is 39 to 41 px broad on the computer (48 to 50 on the phone), about the breadth of his head. Where he aims up the screen
+    the handle lies over his belt (the computer's first three rows) and the star sits on his body: it can read as a hit landed on him.
+ 2. DOES NOT MATCH THE PLAN. "A glint on the gear": there is no gear in his pictures. The glint lies on the handle's knuckle (the joint the handle turns
+    about). A gear would be a new picture of the bodies' painter's, not of mine.
+ 3. PICTURE OUT OF STEP WITH THE RULES. On the window's last 24 ticks (the computer's rows of ticks 49 and 57) he walks with the handle STILL while the
+    rules' crank spins and the window is open: the glint lies on a handle that does not turn. Without the glint the game as it is shows the window for 36
+    of its 60 ticks.
+ 4. EMPTY OR UNFINISHED. Where the steep aim-down layer is shown there is no handle and the draft lays nothing: MEASURED on the upright phone at tick
+    13325 (the window's tick 8; a probe run of the still job, its pictures not kept) the layer was the aim-down picture and no knuckle could be placed. The sign is dark while the window is open.
+ 5. EMPTY OR UNFINISHED (offer A alone). Between two twinkles offer A is the game as it is, pixel for pixel: MEASURED at the window's ticks 16 and 57
+    (computer) and 16 and 35 (phone). By the draft's pace it is dark 6 ticks in every 20.
+ 6. FLAT (offer B alone). One steady star 20 to 27 px broad on the computer (28 to 31 on the phone) that does not move reads to my eye as a painted
+    highlight of the handle, not as a thing happening. Whether its dying over the last quarter is seen is UNKNOWN (no film).
+ 7. WEAK UNDER FLASHING OFF AND REDUCED. Laid as paint the steady glint's greatest rise is 340 to 490 against offer C's 553 to 721 under ON while the
+    glint holds (the three colours' rise summed, at the most 765), and 92 against 112 on its dying tick 57; at the window's tick 49 on the computer I
+    can hardly find it at true size.
+ 8. SMALL. The handle as drawn is 20 to 24 x 33 px on the computer and 26 to 29 x 40 px on the upright phone (the px that change when it stands half a turn
+    on). A sign that small at the edge of a boss the player is riding away from is easily missed; the plan gives it a sound as well (the ratchet
+    clatter), which is not mine.
+ 9. FLICKER OR POP, the bodies' painter's, said because the measure met it: the four pictures of the bow layer differ from each other over the WHOLE bow,
+    not at the handle alone (the twin stands off the game as it is at 4,324 to 5,092 px on the computer, of which 89 to 251 px strongly, the handle).
+    Whether the bow is seen to shimmer while the handle turns is UNKNOWN (no film; the faint part is faint).
+ 10. NOT SHOWN. The stronger form (its knuckle's place is computed by the still job, never pictured); the iPad and the sideways phone; the paving and the
+    other lands' floors; a nearer body across him (the glint is laid with his body, so whatever covers him covers it).
+ STATED, of the dev page and not of the game: on the upright phone he stood outside the page's picture through both whole windows of this ride (his feet at
+ px -138 of 1179 at tick 13545), so the phone's sheet shows a window an opening ended at its tick 36. The page's camera is the page's; the game's camera at
+ a boss is the build team's and was not looked at here.
+
+MEASURED, in short (both windows, every tick the draft lays something)
+ ONE RIDE: each offer is the game as it is outside the kept piece's box about the knuckle; whole where it lays nothing; whole once the window is over.
+ THEY DIFFER: each offer from the game as it is (71 to 546 px), A from B on every tick (114 to 546 px), B from C on a twinkle's tick (70 to 508 px).
+ THE PLACE: the light's middle lies 0.2 to 0.9 px from the knuckle's px the page said (0 wanted) and 0.2 to 1.2 px from the nearest px of the handle AS
+   DRAWN. On three of the computer's ticks and two of the phone's the twin's strong px reach beyond the handle (see 9), so its box says little there;
+   the distance to the nearest handle px is the measure that counts.
+ THE SIZE: at the most 41 x 32 px (computer) and 50 x 38 px (phone) against the piece's file of 123 x 98 px: never drawn larger than its file.
+ FLASHING OFF: the offer differs from the game under Flashing off inside the knuckle's box alone; its light is no broader than the steady glint may be
+   (no twinkle laid). The game as it is under Flashing off differs from itself under ON on three of the twelve ticks (17,671 to 26,608 px): the scene's
+   own lights, not this draft's.
+
+THE ROWS IT WOULD ASK, none asked before the lead's word
+ The scene: his item says the rules' window (the ticks left and the whole), read and never written. The bodies' painter already names this as its own
+   undoing: "To undo: a flag of the scene for the spin".
+ The bodies' painter: the knuckle's place told beside the bolt's mouth in its layers file (the page reckons it from the source pictures today), the handle
+   turned through the whole window, and a word on the aim-down layer.
+ The drawing order: with his body, as the page lays it.
+
+QUESTIONS, each with my pick (I build nothing on any of them)
+ (a) WHICH OFFER. My pick: C, the steady glint with the twinkles over it. B alone reads as paint and A alone goes dark inside its own window.
+ (b) THE PLACE. My pick: the handle's knuckle, since no gear is painted; no new picture asked for a gear.
+ (c) THE TIME. My pick: the rules' whole window (60 ticks), and the row to the bodies' painter that the handle turns all through it, so that glint and
+     handle say one thing.
+ (d) REDUCED AND OFF. My pick: the steady glint as paint, no twinkle, as drawn; if you find it too weak at true size, it goes to full strength (one PICK
+     of the draft, `calmAlpha`), nothing else.
+ (e) THE TWINKLE'S PACE. My pick: as drawn, by the data's one named cap of flashes a second (`chest_flashes_most_per_s`): a twinkle every 20 ticks,
+     three in a window. No new number is asked of the plan.
+ (f) A FILM before a build, as for the Ogre: my pick YES, one film of offer C at true size, computer and upright phone, one whole window and one an
+     opening ends, since fault 1 (the star on his body) and fault 6 are questions of motion.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
