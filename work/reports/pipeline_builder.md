@@ -2,6 +2,35 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 12:15 AM MT: the two doubts of the 21 measured (code a3a03652 over 599556af; no data moved)
+
+The lead's order of 11:58 PM, Dec 6: "the two doubts measured (a cone in level 1 of land 1 by play; RUN_REACH against the carried frames)". Both are measured; the count of the 21 does not move (1 met with a fault open + 10 met with no fault found + 10 not met). Both settings stay "met, no fault found", now on a measure and not on a doubt.
+
+**1. A cone in LA1.1, by play: YES, in 3 of 3 rides, first at 5:00 (MEASURED, 12:05–12:09 AM MT).**
+
+- How: a scratch test, NOT committed (it would cost the list four minutes): `createSim(firstRideStart(data) with keptAlive, seed, 'computer', buildModules())`, the bed's `EveryTickRider(seed)` giving the inputs of every tick, seeds 1, 2, 3, until the run's end or three level lengths of steps; after every step each new hazard is counted by the kind of its shape and its mark, and a cone (shape `sector`) is counted as laid when the scene's own rule says so (`isGround`, src/scenes/level/footprint.ts).
+- `Giant Hook` of the Giant Boar Raider: on the ground in every ride, first at the wave clock 300.0 s (100, 97 and 8 of them); half angle 0.480 rad, no hole. By src/world/marks/shapes.ts l.65–68 that is a cone the painter builds as a pie, whose arc is laid with the surround (src/world/marks/paint.ts l.894). READ as code from the measured numbers; the arc's pixels NOT MEASURED.
+- `Quake Stomp` of the Siege-Breaker Ogre: on the ground in every ride at the wave clock 600.0 s (28, 9, 11); half angle 2.531 rad with a hole of 1 L, so no pie.
+- `Heavy Cleave` of the Ironclad Captain: 3 on one ride (seed 1), none on the other two.
+- The regulars' `Hook` (Boar Raider): a cone of the mark `none`, 12, 88 and 4 laid and none on the ground, as the lead's ruling of Dec 3 has it.
+- Seen beside it and NOT JUDGED: seeds 1 and 2 reached no end within three level lengths (the first fight held the clock for about 890 s on seed 1); seed 3 cleared the level at tick 54,662. The rider is the test bed's kiter, not a rider of the plan; bots/out/LA1.1.md STATES the plan's riders win that fight in 10 to 40 s.
+
+**2. `RUN_REACH` against the carried frames: no fault found (MEASURED, 12:11 AM MT).**
+
+- The carried record (assets-src/ui-kit/kit.json, `record.sha256`) is main's research/round7/compose/parts/parts.json byte for byte: both c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e. The file on main was read by `gh api` at 6315bbcc, nothing fetched into the clone.
+- The loader's report on main (research/round7/compose/proof/KIT-LOADED.md) names, for 64 sides of 16 frames, the corner number, where the run begins, and what was used. The rule worked again from those two numbers and this data's `RUN_REACH` (1.5) gives the report's slice on 64 of 64 sides (15 at the run, 20 at the corner, 24 with no corner number, 5 past the reach and not taken).
+- Of the 19 frames the game carries, the report still speaks of three, and 12 of their 12 sides equal the carried slices: `panel.frame` (four sides at the run: 1.43, 1.18, 1.41 and 1.12 times the corner number), `panel.parchment.frame` (top and bottom past the reach at 8.14 and 8.97 times, not taken; left and right at the corner) and `tooltip` (no corner number: the reach is not asked).
+- Six carried frames are redraws whose slices are given, so the reach is not asked of them (LR511): `card.frame.default`, `.dark`, `.gold`, `.evolved`, `field.text`, `plate.row`. Ten are no hollow frame of the report. Seven frames of the report are not carried under that name (`ribbon.caption`, `card.frame.cosmetic.1` to `.6`).
+- So any reach from 1.43 to 8.14 lays the same carried slices: the value 1.5 is not near an edge for any frame the game holds. (`field.text` top at 1.58 was the near one; it is a redraw now.)
+- NOT MEASURED: a picture of a screen. The shipped register (public/assets/ui/kit/register.json) makes six of the 19 smaller together with their slices (13 of 19 equal the carried ones): the kit packer's work, held by its own tests, not read further here.
+- A STALE LINE NUMBER IN THE PLAN, said and not changed (the plan is not mine): LEAD-RULINGS.md l.638 and LR511 cite `load_kit.py` lines 53 and 183; on main the two lines are 67 and 282.
+
+**What changed:** `pipeline/settings-unread.read.tsv`, the note (column 7) of `cone_arc_surround_L` and of `RUN_REACH`. Nothing else. A SLIP, cured before the commit: the note of `RUN_REACH` first carried a stamp I had not read from a clock (12:14 AM); it reads 12:11 AM, the clock at the writing.
+
+**MEASURED on a3a03652's tree, alone on this machine, 12:12:55–12:14:19 AM MT:** data:check 0; plan-values 0; tsc 0; build 0; own list 98 files, 467 passed, 0 failed, 0 skipped. `node --test pipeline/tests/`: 288 of 288. Settings list: 139 of 139 hand readings stand. Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**PICKS:** none. **Disk:** 3,716 MB free; nothing fetched.
+
 ## Dec 6, 2026, 11:57 PM MT: the 21 settings no file of the game names, read against the second T55 head (code ecdfe39a over 1bda1e49; no data moved)
 
 The lead's order of 11:50 PM: read the 21 against the second T55 head (657fe240, merged under at 12178a7f), give the mapper a row for each a player would meet in the first ten minutes, and count them in one line.
