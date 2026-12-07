@@ -281,14 +281,16 @@ beforeAll(async () => {
         onPlates.push({ item, plate, base });
         if (canTail(item.text) && BOXED.has(`${file.screen_id} ${plate.piece.part}`)) { boxedWords += 1; continue; }
         // ONE ROW: the words alone on plates of the same rows, their own boxes on the same rows, their letters of one size and weight.
-        const key = `${screen}/${name} ${[plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ')}`;
+        // A TILTED PLATE STANDS ON NO ROW WITH AN UPRIGHT ONE, and is no like plate of it (the lead's word of Dec 6, 2026, 6:44 PM MT on the kit builder's pick 1, told by him at 8:24 PM MT: "the middle card of the fan is no
+        // row with its tilted neighbours, its name by its middle"): the plate's turn is of its row and of its kind.
+        const key = `${screen}/${name} ${[plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, item.sizePx * fit, item.weight, plate.turn ?? 0].join(' ')}`;
         const row = rowsOf.get(key) ?? [];
         rowsOf.set(key, row);
         // MAIN'S LINE: the word's one line in the middle of its box, its baseline on a whole point, as the painter places a word that is not marked (the face's rise and fall in whole points, as the browser tells them).
         const unit = item.unit ?? 1;
         const line = item.sizePx * Math.max(item.lineHeight, 1);
         const main = paint.wordPlace(item.rect, 'center', 'middle', 0, paint.lineBox(line, 1, { ascent: 0, content: line }, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit }), fit).y;
-        const likeKey = [plate.piece.part, plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight].join(' ');
+        const likeKey = [plate.piece.part, plate.rect.height, item.rect.y - plate.rect.y, item.rect.height, item.sizePx * fit, item.weight, plate.turn ?? 0].join(' ');
         const word: InRow = { told, part: plate.piece.part, like: likeKey, judged: own || (canTail(item.text) && TURNING.has(`${file.screen_id} ${plate.piece.part}`)), base, main, lift, own, line: null };
         if (canTail(item.text) && TURNING.has(`${file.screen_id} ${plate.piece.part}`)) turningSeen.add(`${file.screen_id} ${plate.piece.part}`);
         row.push(word);
