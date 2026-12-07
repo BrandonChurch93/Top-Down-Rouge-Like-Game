@@ -12,6 +12,34 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE HOOF DUST IN LAND 1'S PACK, DRY (the lead's asks of 2:21 and 2:41 PM MT Dec 7; mailed 2:51 PM MT, clock read)
+
+Main is d84a114ef638213131950148c2f37b699f84ab89 (round T57 landed 2:13 PM MT; tree 2e0fbcbe, read back). The scene's hand-in bc2d23c719a57caa657e42c37589134c5622e188 (over that main) brings `assets-src/fx-hoof/` (part.json: pack `la1`, six frames kick-1/2/3 young and late, size 247 px); `pack --check` on it names the six as not in the pack (14 faults). The floors builder's 8915e72425f6f53b7816bc9fc46268bff1794642 (over his 670593e1, main c1274b26 under it) holds the two tufts and the pillars' repeat.
+
+HOW: two dry packs (`npm run art`, levels --write, the ledger, pack --check, `measure()`) on local trees, never pushed, every changed file put back after: (A) bc2d23c7 as it stands, 2:42 to 2:46 PM MT; (B) bc2d23c7 with 8915e724 merged in (local merge 8677ec75, no clash), 2:47 to 2:51 PM MT. No test, no tsc, no build, no played check ran.
+
+| | Main today | (A) the six frames | (B) the six, the two tufts, the pillars |
+|---|---|---|---|
+| Frames of land 1 | 2,111 | 2,117 | 2,119 |
+| Sheets | 34 | 34 | 34 |
+| Bytes once loaded | 194,832,528 | 194,865,296 (+32,768) | 194,603,152 (-229,376) |
+| la1-0.webp | 2048x2032, 4,836,808 B | 2048x2036, 4,859,894 B | 2048x2020, 4,896,356 B |
+| la1-1.webp | 2048x1232, 2,356,984 B | the same | 2048x1216, 2,355,764 B |
+| The base of the pack | 31,526,032 B | 31,558,800 B | 31,296,656 B |
+| LA1.10 (LEVELS.tsv) | 130,754,704 B | 130,787,472 B | 130,525,328 B |
+| The ledger's peak | 289,127,689 B | 289,160,457 B | 288,898,313 B |
+| Under the 297 line | 7,872,311 B | 7,839,543 B | 8,101,687 B |
+| pack --check | whole on main; 14 faults on bc2d23c7 | whole, 3,230 frames | whole, 3,232 frames |
+| Files moved (git status) | | la1-0.webp, pack.json, LEVELS.tsv, PICTURE-MEMORY.tsv | the same and la1-1.webp |
+
+- All six frames lie on the base sheet la1-0.webp (sheet 0); in (A) 171 of the 2,111 old frames change their lay.
+- (B) is lighter than today: with the eight new frames the packer's tightest of its lays is another one.
+- The played rows of pipeline/PICTURE-MEMORY.page.json (wide 109,875,124 B; iPad 115,896,248 B; upright phone 120,901,548 B; sideways phone 117,985,188 B) count what a ride holds beside its land, so the pack moves none. With LA1.10 of (A), by sum: 240,662,596; 246,683,720; 251,689,020; 248,772,660 B, all under 290. Not played with the pack: UNKNOWN.
+- src/data/MANIFEST.json is not moved. Stored rides: none by the pack, STATED by reading (the 12 files of judged/ hold steps, no sheet).
+- With both pictures of a regular listed too (+540,672 B), (B) stands at about 289,438,985 B, STATED by sum.
+
+MY PICK, mailed: ONE pack over the landed main with bc2d23c7 and 8915e724 merged under it and the list of both pictures in the same sha; on the lead's word.
+
 ## THE FIRST CUT OF ROUND T57, MY OWN LIST ON IT (the lead's order of 10:37 AM MT Dec 7; mailed 11:07 AM MT, clock read)
 
 Head d95c206c3efc6b34bb507cf1cd57ed89138be61b, tree 9feb5317fa27b3d6c0c78424f2e8b7189a43d46f (`trial/t57-cut1`), fetched by its full sha and read back before the run; my 383485a8 is an ancestor. Run alone, 10:38 to 11:07 AM MT, by /tmp/closer/cut-check.sh; the build in /dev/shm; Chromium 156.0.8078.48. Nothing pushed, nothing written. Free 10,759 MB after.
