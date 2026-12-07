@@ -1,6 +1,6 @@
 # Report of core_math_builder (newest on top)
 
-## SOUND 49u: SOUND 49t over the second T55 trial head 657fe240, the deep rides on it; the kept rides' later measures written (Dec 7, 2026; written 11:59 PM MT, the clock read)
+## SOUND 49u: SOUND 49t over the second T55 trial head 657fe240, the deep rides on it; the kept rides' later measures written (Dec 6, 2026; written 11:59 PM MT, the clock read)
 
 The order. The lead, 11:33 PM, Dec 6: "THE SECOND T55 HEAD ...: trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52,
 tree 8af647f6e850fb1dcddfdbb18c733967aac6b264 ... It is NOT main ... YOUR ORDER: the deep rides once on it, alone,
@@ -25,7 +25,7 @@ MEASURED:
   of its rides (each of the 64 rides with its ticks, end, signals and kinds) are byte for byte those of SOUND
   49's deep run on main 6315bbcc, and the quick list's 23 lines byte for byte too (one md5 each of the two
   logs' lines, sorted). deaf.json, owed.json, owed-arms.json, owed-calls.json as they stood.
-- The trailer check (the lead's format): 374 commits over main 6315bbcc, the trial's among them, 0 with an empty trailer; 8 over the second head, 0 empty (counted with this report's commit).
+- The trailer check (the lead's format): 375 commits over main 6315bbcc, the trial's among them, 0 with an empty trailer; 9 over the second head, 0 empty (counted with this report's two commits).
 
 NOT RUN:
 - The whole npm test (the lead's rule; his readers run it on the trial).
