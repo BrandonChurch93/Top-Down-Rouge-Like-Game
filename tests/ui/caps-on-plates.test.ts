@@ -59,6 +59,20 @@ const CLEAR_PX = 2;
 const WHOLE_PX = 1;
 /** The share of a row that must be the lit flat face for the row to count as the face's (the lead's ruling of 6:41 AM MT: "its light within 4 of the face's own"; by the readers' rows a last row of which 0.43 is the face's counts, one of 0.33 does not; and MORE than the share: the upright phone's "Escaping" on T52's joined head 797e7172, whose plate's last row holds the share itself, light 26 beside the face's 31, is no row of the face, the seventh reader's count and the lead's order of 9:11 AM MT (a)). */
 const ROW_SHARE = 0.4;
+/** The plates whose lit face fades to its foot (src/ui/tail-plates.json `fades`): a clear row of such a face is a row WHOLLY on it. */
+const FADES = new Set((tailPlates as unknown as { fades: string[] }).fades);
+/** The words with a tail on such a plate, seen, and those of them whose plate's foot falls in a row of which more than the share and less than the whole is the face's. */
+let fadeWords = 0;
+let fadeHalves = 0;
+/**
+ * THE LAST ROW OF A FACE AS LAID. Of a face of one light to its foot: the last row of which more than `ROW_SHARE` is the face's. OF A FACE THAT FADES TO
+ * ITS FOOT (`whole`): the last row of the still that is WHOLLY the face's (the lead's word of Dec 6, 2026, 6:44 PM MT on the kit builder's pick, told by
+ * him at 8:24 PM MT: "a clear row is a whole row of the still, the half row of the table of G3 does not stand"; the kit builder's rows on the computer's
+ * summary, "Knight's Lance" on the tall ribbon: the face ends in the middle of row y519, whose light is 30.4 where the face's beside the letters is 35.3
+ * and the row over it holds 32.0, so y519 is no row of the face). A hair of a sum's rounding is forgiven: a face that ends a hair short of a row's end
+ * holds that row.
+ */
+const lastRow = (foot: number, whole: boolean): number => (whole ? Math.floor(foot + HAIR) : Math.ceil(foot - ROW_SHARE - HAIR)) - WHOLE_PX;
 /** Under so many px a plate's line stands apart at two moments, against the plate's top: the plate's own rows fall on the grid by where it is laid, and the line is counted in whole rows of them. */
 const MOMENT_PX = 2;
 const LINE = ink as unknown as { rise: number; fall: number };
@@ -303,7 +317,7 @@ beforeAll(async () => {
         const deepest = Math.max(...Object.values(face.tails)) * item.sizePx * fit;
         const tailRow = base + Math.round(deepest) - WHOLE_PX;
         // THE LIT FLAT FACE as laid (the lead's rulings of 4:09, 5:37 and 6:41 AM MT): from the first whole row
-        // under the top's shade and highlight to the last row of which more than `ROW_SHARE` is the face's (`flat`; the
+        // under the top's shade and highlight to its last row (`lastRow`: of which more than `ROW_SHARE` is the face's; wholly the face's where the face fades to its foot; `flat`; the
         // face where the table tells no such rows).
         if (edge.flat === undefined && own) unflat.add(laid.part);
         const [topIn, footIn] = edge.flat ?? [edge.face[1], edge.face[3]];
@@ -312,11 +326,13 @@ beforeAll(async () => {
         // A TAIL MAY STAND ON THE BOTTOM SHADE of the plates so named (`SHADE`): there the clear rows are counted to the last row of the ground before the gold line (`face`).
         const shade = SHADE.has(plate.piece.part);
         const foot = Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - (shade ? edge.face[3]! : footIn) * scale;
-        if (shade) { shadeWords += 1; if (lift > 0 && Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - (tailRow + lift) >= CLEAR_PX) shadeLifts.push(`${told} on ${plate.piece.part}: lifted ${lift} px where its tail in the middle keeps ${Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - (tailRow + lift)} rows to the gold line`); }
-        word.line = { clear: Math.ceil(foot - ROW_SHARE - HAIR) - WHOLE_PX - tailRow, over: base - Math.round(caps) - Math.ceil(top - HAIR) };
+        const fades = FADES.has(plate.piece.part);
+        if (fades) { fadeWords += 1; if (lastRow(foot, true) < lastRow(foot, false)) fadeHalves += 1; }
+        if (shade) { shadeWords += 1; if (lift > 0 && lastRow(foot, fades) - (tailRow + lift) >= CLEAR_PX) shadeLifts.push(`${told} on ${plate.piece.part}: lifted ${lift} px where its tail in the middle keeps ${lastRow(foot, fades) - (tailRow + lift)} rows to the gold line`); }
+        word.line = { clear: lastRow(foot, fades) - tailRow, over: base - Math.round(caps) - Math.ceil(top - HAIR) };
         // A TAIL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM: the plate's ground (`face`) as laid, from the first row under its top rim to the last before its foot's.
         const ground = { top: Math.max(plate.rect.y, laid.y) + edge.face[1]! * scale, foot: Math.min(plate.rect.y + plate.rect.height, laid.y + (laid.kind === 'slices' ? laid.height * scale : laid.height)) - edge.face[3]! * scale };
-        const toRim = Math.ceil(ground.foot - ROW_SHARE - HAIR) - WHOLE_PX - tailRow;
+        const toRim = lastRow(ground.foot, fades) - tailRow;
         const rise = base - Math.round(caps) - Math.ceil(ground.top - HAIR);
         if (RIM.has(plate.piece.part)) toRimOf.set(told, toRim);
         if (word.judged && toRim < CLEAR_PX && rise > 0 && !RIM.has(plate.piece.part)) rimOpen.set(plate.piece.part, (rimOpen.get(plate.piece.part) ?? 0) + 1);
@@ -477,6 +493,13 @@ describe('a word is set up and down by its capitals only where it stands alone i
     console.log(`caps-on-plates: places where one plate shows two words or more at two moments: ${turned.length}; with a hop: ${hops.length}${hops.slice(0, SHOWN).map((h) => `\n  ${h}`).join('')}`);
     expect(turned.length).toBeGreaterThan(shapes.size);
     expect(told(hops)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('A FACE THAT FADES TO ITS FOOT (src/ui/tail-plates.json `fades`; the lead\'s word of 6:44 PM MT: "a clear row is a whole row of the still"): every plate so named holds a word with a tail in the carried files, and at some place its foot falls inside a row, which is then no row of its face', () => {
+    console.log(`caps-on-plates: words with a tail on a plate whose face fades to its foot: ${fadeWords}; of them on a plate whose foot falls inside a row: ${fadeHalves}`);
+    expect(FADES.size).toBeGreaterThan(0);
+    expect(fadeWords).toBeGreaterThan(0);
+    expect(fadeHalves).toBeGreaterThan(0);
   }, CAPS_MS);
 
   it('every plate the table calls one whose word changes in place (src/ui/tail-plates.json `turning`) carries a marked word of small letters in its screen\'s carried files', () => {

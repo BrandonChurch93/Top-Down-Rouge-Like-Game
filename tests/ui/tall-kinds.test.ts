@@ -29,6 +29,10 @@ import { composed, holds, ready, WHOLE_PX } from './warning-walk';
 /** The limit of each test here, its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT): carried files are read and composed. */
 const TALL_MS = 240_000;
 const HALF = 2;
+/** A hair of a sum's rounding. */
+const HAIR = 1e-6;
+/** The plates whose lit face fades to its foot (src/ui/tail-plates.json `fades`): a clear row of such a face is a row wholly on it. */
+const FADES = new Set((tailPlates as unknown as { fades: string[] }).fades);
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const TALL = (tailPlates as unknown as { tall: Record<string, Record<string, string>> }).tall;
 const PARTS = COMMITTED.parts as Record<string, { size: [number, number] }>;
@@ -119,7 +123,10 @@ beforeAll(async () => {
         const edge = EDGES[plate.piece!.part];
         if (edge?.flat === undefined) { names.push({ file: `${screen}/${name}`, text: `no flat face of ${plate.piece!.part} in the table`, over: -Infinity, below: -Infinity, under: null }); continue; }
         const scale = plate.rect.height / edge.size[1];
-        const lit = litRows({ top: plate.rect.y + edge.flat[0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat[1] * scale });
+        // THE FACE OF A TALL RIBBON FADES TO ITS FOOT (src/ui/tail-plates.json `fades`; the lead's word of 6:44 PM MT: "a clear row is a whole row of the still"): its last row is the last one wholly on it.
+        const foot = plate.rect.y + plate.rect.height - edge.flat[1] * scale;
+        const rows = litRows({ top: plate.rect.y + edge.flat[0] * scale, foot });
+        const lit = FADES.has(plate.piece!.part) ? { first: rows.first, last: Math.floor(foot + HAIR) - WHOLE_PX } : rows;
         for (const word of items) {
           if (word.kind !== 'text' || word.alpha <= 0 || word.lines !== 1 || !holds(plate.rect, word.rect)) continue;
           const size = word.sizePx * (word.fit ?? 1);
