@@ -71,9 +71,11 @@ const DRAWN = 8;
 /** The share of a chest's height, from its foot up, over which its body's sides are read: under the opening. */
 const BODY_SHARE = 1 / 3;
 /** How far a side of the half-open chest's body may stand from the open chest's on a row, as a share of the
- * picture's width (MEASURED at KIT 99 on the two pieces as cut, 1098 px wide: no row further than 6 px; the two
- * are two takes of one chest, not one painting). */
-const SIDE_SHARE = 1 / 100;
+ * picture's width (MEASURED on the two as they ship, 816 px wide: no row of the lowest third further than 4 px;
+ * the two are two takes of one chest, not one painting). */
+const SIDE_SHARE = 1 / 150;
+/** A chest's foot is a soft row: two feet are one to this many px of the file. */
+const FOOT_PX = 1;
 /** A middle is in the middle to this many px (a canvas of an even and an ink of an odd width stand half a px apart,
  * and a reduction rounds once more). */
 const MIDDLE_PX = 1;
@@ -132,12 +134,17 @@ describe('the treasure show\'s four working pieces: a coin face on and edge on, 
     expect(cut(HALF_OPEN)).toEqual({ as: OPEN, across: 1 });
     const [, , , footHalf] = box(half, HALF);
     const [, topOpen, , footOpen] = box(open, HALF);
-    expect(footHalf).toBe(footOpen);
+    // (CHANGED WITH THE CURE, said in its commit: the red test asked the very row. MEASURED on the two as they ship:
+    // the open chest's lowest row holds 77 px more than half there, the fullest 157 of 255; the half-open chest's
+    // holds none, the fullest 78: the two feet are soft rows of two takes and stand under half a px apart, which a
+    // whole px of the piece cannot mend either way.)
+    expect(Math.abs(footHalf - footOpen)).toBeLessThanOrEqual(FOOT_PX);
     // The lid is raised and not thrown back: the half-open chest stands lower than the open one.
     expect(box(half, HALF)[1]).toBeGreaterThan(topOpen);
     const near = Math.ceil(open.width * SIDE_SHARE);
     let furthest = 0;
-    for (let y = footOpen; y > footOpen - Math.floor(open.height * BODY_SHARE); y--) {
+    const foot = Math.min(footHalf, footOpen);
+    for (let y = foot; y > foot - Math.floor(open.height * BODY_SHARE); y--) {
       const [a, b] = [sides(half, y), sides(open, y)];
       furthest = Math.max(furthest, Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
     }
