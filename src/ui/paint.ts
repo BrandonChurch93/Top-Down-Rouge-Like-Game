@@ -175,6 +175,26 @@ export interface Kit {
   card?(send: (picture: Texture) => void): void;
 }
 
+/**
+ * A GUEST CUT TO A WORD'S LETTERS (`ScreenPainter.guest`, `by`): the guest's own Container and, last, a copy of
+ * the word in one colour, laid on the holder by its light. The guest is not the painter's: `release` takes it
+ * out whole and gives the copy back for the pool; the holder is then let go.
+ */
+export class Guested extends Container {
+  readonly by: AlphaMask;
+  constructor(readonly guest: Container, readonly shape: Text) {
+    super();
+    this.addChild(guest, shape);
+    this.by = new AlphaMask({ mask: shape });
+    this.addEffect(this.by);
+  }
+  release(): Text {
+    this.removeEffect(this.by);
+    this.removeChild(this.guest, this.shape);
+    return this.shape;
+  }
+}
+
 /** The word of a ride: the time its list of single pictures is told with. */
 const RIDE: Hold = 'run';
 /** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
@@ -1178,6 +1198,17 @@ export class ScreenPainter {
     const fresh = laid !== this.laid;
     this.laid = laid;
     if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); } else spillWords(IDLE_WORDS_BYTES);
+  }
+
+  /**
+   * Seat a guest at a depth: from the next screen laid, `layer` stands in the picture where the composed
+   * screen names the depth `depth` (before everything laid at it), straight on the painter's root, under no
+   * mask and no filter of the painter's. With `by`, the name of another depth that is a word: the guest is
+   * drawn only on that word's letters (`Guested`), and not at all where the screen lays no such word.
+   * The guest stays its owner's: the painter adds it and takes it out, and lets nothing of it go.
+   */
+  guest(_depth: string, _layer: Container, _by: string | null = null): void {
+    // RED REV: the door is declared and seats nothing; the cure is the next commit.
   }
 
   /**

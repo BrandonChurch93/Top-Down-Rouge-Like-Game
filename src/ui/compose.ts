@@ -174,7 +174,17 @@ export interface Scroll {
   lead?: string;
 }
 
-export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[] }
+/**
+ * A DEPTH OF THE PICTURE (`LayoutElement.depth`, set by a binder): where in `items` the element of that name
+ * stands. `at`: the place in the order where the depth begins, before everything laid at it (`at_depth`) and
+ * before the element's own; `from` to `to`: the element's own items and its children's, `to` not among them;
+ * `rect`: its box in the window, as drawn. A mark (an element with a depth and nothing to draw) has `from`
+ * and `to` alike. A painter seats a guest at `at` (src/ui/paint.ts `Painter.guest`).
+ */
+export interface Depth { name: string; at: number; from: number; to: number; rect: Rect }
+
+/** `depths`: the depths a binder named, in the order met; the key is absent where none was named. */
+export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[]; depths?: Depth[] }
 
 export interface ComposeOptions {
   /** A run is on: the layout's own picture of the field (a stand-in of the composing) is left out; the scene is under it. */
