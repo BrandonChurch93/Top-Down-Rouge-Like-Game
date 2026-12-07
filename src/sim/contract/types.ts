@@ -544,6 +544,22 @@ export interface Build {
  *    shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
  *    with its shape (hash.ts, rule 9: no word of the state is left out of the hash for a look's sake), so
  *    the rev that fills it moves the end hash of every ride that lays such a shape.
+ *  - `sinceTurn`: on a shape that says `flight` alone, how far it has flown since its way last turned, in
+ *    L: the length of the straight way from the place it last turned (the place it was released, where
+ *    it has never turned) to its place on this tick. Nought on a tick it stands on its turn or its
+ *    release. (The lead's yes of Dec 6, 2026, 5:41 PM MT; the effects painter's ask through the scene
+ *    builder, 5:46 PM MT.) Why: a Rune Stone turns at a foe and at its box's edge (BALANCE-weapons.md
+ *    l.703, "then bounce off foes and off the edges of a fixed 10.0 x 10.0 L box"), and the trace the
+ *    scene draws behind a shape in flight must not lie along the new way past the corner. Written on
+ *    every tick the shape is listed, by the weapon that lays it; never under nought. Absent on every
+ *    shape reads as before the word: the trace as the scene draws it today. The weapons fill it; no rule
+ *    reads it. The guard is sinceTurnStrays of shapes.ts, which the bed asks of every state of every
+ *    ride. Hashed with its shape (hash.ts, rule 9), so the rev that fills it moves the end hash of every
+ *    ride that lays such a shape.
+ *    PICK (BALANCE-weapons.md l.703 names the bounce and no measure of a trace): the far end is the
+ *    shape's place on THIS tick, not the place of the tick before (as `flown` of a hazard's shot is), since
+ *    a weapon's shape in flight is listed as a circle at its place and not as the piece flown. To undo:
+ *    the word's sentence, and its writer takes the last step off.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
  * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
@@ -562,6 +578,7 @@ export interface WeaponShape {
   phase: 'tell' | 'armed' | 'live';
   flight?: true;
   show?: true;
+  sinceTurn?: number;
   shape: AnyShape;
 }
 
@@ -869,6 +886,26 @@ export interface Enemy {
    * undo: the one comparison of partStandStrays.
    */
   stand?: PartStand;
+  /**
+   * A body that passes a gate (the weapons builder's ask of Dec 6, 2026, 5:31 PM MT, by the lead's order of
+   * 5:29 PM MT). True on a body for which its owner asks stopsGround(solid, GATE_PASSER): the escaping
+   * Plunderer whose clock is over (BALANCE-feel.md l.307, "passable only by an escaping Plunderer once its
+   * chase timer ends"; ENEMIES-behaviours.md l.488, "Do not escape before that clock expires"). Absent on
+   * every other body, and on him until then: a gate stops it as it stops all. The clock stays its owner's;
+   * the contract keeps none, and this word is the owner's answer handed on, for a module that must reckon
+   * where the owner will put the body (the weapons' reckoned end of a push) and cannot read that clock.
+   * WRITTEN by the body's owner alone, in its own step, on every tick: set where it asks the gates for the
+   * body as their passer on that step, taken off (deleted, never false) where it does not. READ through
+   * passerOf(enemy) of gate-pass.ts, the one reading: stopsGround(solid, passerOf(enemy)) is the question
+   * the owner asks. No rule of the owner's reads its own word back. Hashed where given (rule 5 of hash.ts:
+   * an absent key is not hashed, so a ride with no such body hashes as before the word).
+   * gatePassStrays(enemies) of gate-pass.ts names what a list breaks of this form; the bed holds it on every ride.
+   * PICK (ENEMIES-behaviours.md l.488 names the clock and no tick of a reader): the word is the owner's
+   * answer of its LAST step. A module that steps before the owner on the tick the clock runs out reads the
+   * tick before, and reckons the gate shut for that one tick. To undo: the owner writes the word a step
+   * ahead, from its own clock; no reader changes.
+   */
+  passesGates?: true;
 }
 
 /** A push asked of a body (revision 1): the whole displacement in L, and the world tick it was asked on. */
@@ -1890,6 +1927,46 @@ export interface EntryMarks {
   endAt: Tick;
 }
 
+/**
+ * R26 (kit/REQUESTS.md; the lead's yes of Dec 3, 2026, 4:12 AM MT; the mapper's row O275; built Dec 6, 2026,
+ * 5:02 PM MT): a NEUTRAL GROUND of a fight's signature: ground that is shown and is no hazard. It hurts
+ * nobody, stops nobody and slows nobody, and no rule of another module reads it: the signature's own rule
+ * stays in its own bag (BossFight.own), and a ground is what the picture may read of it. The first: the seam
+ * of Crossed Graft, the Hollow Sentinel's (game-plan/boss-cards/LA2-blackwood-weald.md l.32, "A dashed seam
+ * `sentinel.graft.seam_L` = 1.6 L long has hoof ticks on both sides"; l.33, "No damage, solid wall or slow";
+ * l.34, "Ride across the marked seam"), which stood in fight.own['breaker.la2'] and was drawn by nobody.
+ *  - `id`: which ground of the fight, a whole number its owner gives, nought or more; no two grounds of one
+ *    list say the same, and a ground keeps its number while it stands, so that a picture follows it.
+ *  - `kind`: the ground's word, one a look, an open word its owner gives and lists ('seam' the first).
+ *  - `shape`: where it lies, in L on the state's ground; a capsule of the radius nought is a line.
+ *  - `since`, `until`: the tick it is shown from and the tick it is over. A ground stands in the list from
+ *    its `since` and only while `until` is ahead of the world's tick: its owner takes it out in its own step
+ *    of the tick `until`, as BossFight.entryMarks goes on its `endAt`, and at once where the fight gives it
+ *    up (a Rise again, the death, the fight's end).
+ *  - `state`: the word of its state, by which the picture changes, an open word its owner gives and lists;
+ *    absent: its first state. The seam's: l.33, "At the first crossing through the seam, thin pale roots
+ *    follow under the horse and the far ticks turn into return arrows".
+ *  - `stateSince`: the tick `state` was written; absent where `state` is.
+ *  - `side`: on a ground that is a line, the side its owner speaks of: 1 or -1, the sign of
+ *    (x1 - x0) * (py - y0) - (y1 - y0) * (px - x0) for a place (px, py) on that side of the capsule's spine
+ *    from (x0, y0) to (x1, y1). The seam's: l.32, "light the nearer side's ticks first". Absent: no side is
+ *    told. Never on a shape that is no capsule.
+ * PICK (LA2-blackwood-weald.md l.32, l.33: the plan names the seam, its ticks and its arrows, and no list of
+ * such grounds, of their words or of their states): `kind` and `state` are open words their owner gives, as
+ * BossFight.role and BossFight.pose are, and `side` is the one fact of a line the plan asks beside them. To
+ * undo: a closed list here and one clause of groundStrays.
+ */
+export interface FightGround {
+  id: number;
+  kind: string;
+  shape: Shape;
+  since: Tick;
+  until: Tick;
+  state?: string;
+  stateSince?: Tick;
+  side?: 1 | -1;
+}
+
 export interface BossFight {
   /** The index of the fight in the level's list, and whether it is the level's last. */
   fight: number;
@@ -1945,6 +2022,19 @@ export interface BossFight {
    * not spent, a role's through the call's tell). To undo: one tick later, here and in entryMarksStray.
    */
   entryMarks?: EntryMarks;
+  /**
+   * R26 (kit/REQUESTS.md; the mapper's row O275): the neutral grounds of the fight's signature that are
+   * shown on this tick (FightGround). A ground is known by its id, not by its turn in the list. Written by
+   * the boss module alone, in its own step: a ground is laid on the tick it is first shown, its `state` is
+   * rewritten as its signature turns, and it is taken out on the tick `until`; the key is deleted with the
+   * last ground. It is read by the scene, with groundsOf(fight) of grounds.ts, for a mark that warns of
+   * nothing. No rule reads it: what a ground does (an opening earned, a crossing counted) stays the
+   * signature's own, in BossFight.own.
+   * Absent: none is shown; never empty, never null. Hashed where given, in id order (rules 3 and 5 of
+   * hash.ts), so a ride moves from the commit of the first signature that writes it, not from this one. The
+   * guard is groundStrays of grounds.ts; the bed asks it of every ride with the world's tick.
+   */
+  grounds?: FightGround[];
   /**
    * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the
    * enemies' ask; game-plan/ENEMIES-bosses.md l.67, "At 1.0 s into the warning every ordinary enemy on the

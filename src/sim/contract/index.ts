@@ -18,6 +18,8 @@ export * from './clip';
 export * from './pieces';
 export * from './figures';
 export * from './seen';
+export * from './grounds';
+export * from './gate-pass';
 export * from './post';
 export * from './ground';
 export * from './hits';
