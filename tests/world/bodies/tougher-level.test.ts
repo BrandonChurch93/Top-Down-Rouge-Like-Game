@@ -16,7 +16,7 @@ import { furtherPictures, PAINTED } from '../../../src/world/bodies/index';
 
 type Note = { first: string; further: string; draws: number; pictures: Record<string, number>; parts: Record<string, number> };
 type Still = { look: string; file: string; sha256: string; side: number; tick: number };
-type Level = { level: string; ended: string; said: Record<string, Note>; stills: Still[] };
+type Level = { level: string; said: Record<string, Note>; stills: Still[] };
 const RECORD = 'assets-src/body-common/proof/tougher-level.json';
 const M = (existsSync(resolve(RECORD)) ? JSON.parse(readFileSync(resolve(RECORD), 'utf8')) : null) as null | {
   tree: string; sources: Record<string, string>; seed: number; stepHz: number; tier2FromLevel: number; window: string;

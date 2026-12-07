@@ -1281,6 +1281,67 @@ function bossHit(look: string, form: string, way: BossHit): { way: BossHit } {
 }
 function bossHitSaid(): string { return bossHitNote; }
 /**
+ * WHAT THE REGISTER'S OWN LINE LAYS OF A REGULAR WITH A FURTHER PICTURE, IN THE REAL LEVEL (the mapper's row O1438:
+ * the tougher form in the game itself, not in the page's stills). `partsOf()` lays a note round the painter the
+ * register holds for each such look as the form `regular` (../index.ts, furtherPictures): nothing of the game is
+ * changed, the painter is asked as it was with a sink that writes down the part of every frame it lays. The
+ * scene's sink that measures a body's top outside the draw (src/scenes/level/measure.ts) is not noted.
+ * `partsSaid()`: for each look, the draws noted, how many carried which `picture` ('none': the item named none)
+ * and how many frames were laid of which part.
+ */
+type PartsNote = { first: string; further: string; draws: number; pictures: Record<string, number>; parts: Record<string, number> };
+let partsWas: { look: string; form: string; was: WorldPainter }[] = [];
+let partsNote: Record<string, PartsNote> = {};
+function partsOf(): { look: string; form: string; first: string; further: string }[] {
+  for (const w of partsWas) register('enemy', w.look, w.form, w.was);
+  partsWas = [];
+  partsNote = {};
+  return furtherPictures().map((f) => {
+    const was = lookFor('enemy', f.id, f.form);
+    if (was === null) throw new Error(`No painter is registered for the enemy "${f.id}" of form "${f.form}"`);
+    const first = PAINTED.find((b) => b.id === f.id)!.part;
+    const note: PartsNote = partsNote[f.id] = { first, further: f.part, draws: 0, pictures: {}, parts: {} };
+    partsWas.push({ look: f.id, form: f.form, was });
+    // the painter keeps the words it carries for the scene
+    register('enemy', f.id, f.form, Object.assign(((it, sink) => {
+      if (measuresTop(sink)) { was(it, sink); return; }
+      note.draws++;
+      const named = it.picture === undefined ? 'none' : String(it.picture);
+      note.pictures[named] = (note.pictures[named] ?? 0) + 1;
+      const picture: WorldSink['picture'] = (frame, ...rest) => {
+        const part = frame.slice(0, Math.max(0, frame.indexOf('/')));
+        note.parts[part] = (note.parts[part] ?? 0) + 1;
+        sink.picture(frame, ...rest);
+      };
+      was(it, Object.assign(Object.create(sink) as WorldSink, { picture }));
+    }) as WorldPainter, was));
+    return { look: f.id, form: f.form, first, further: f.part };
+  });
+}
+function partsSaid(): Record<string, PartsNote> { return partsNote; }
+/**
+ * Ride on, a tick at a time, from where the run stands, until a living body of that look and form stands well
+ * inside the view (INSIDE of its width and height, as rideToFrozen's); at most `seconds` more of the rules' clock. Nothing is drawn on the way.
+ * His id and the tick, or `found: null` with where the ride stopped and how many of that look and form the level
+ * then holds (none: the level has not sent him yet).
+ */
+function rideToSeen(seconds: number, look: string, form: string): { found: { tick: number; id: number } | null; tick: number; end: string | null; held: number } {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  const his = (e: { body: string; form: string; gone: boolean; hp: number }): boolean => e.body === look && e.form === form && !e.gone && e.hp > 0;
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const st = sim.state, v = st.view;
+    const e = st.enemies.find((x) => his(x) && Math.abs(x.pos.x - v.x) < (INSIDE * v.w) / 2 && Math.abs(x.pos.y - v.y) < (INSIDE * v.h) / 2);
+    if (e) return { found: { tick: st.clock.tick, id: e.id }, tick: st.clock.tick, end: null, held: st.enemies.filter(his).length };
+  }
+  const st = sim.state;
+  return { found: null, tick: st.clock.tick, end: st.run.end === null ? null : String((st.run.end as { kind?: unknown }).kind ?? 'ended'), held: st.enemies.filter(his).length };
+}
+/**
  * The word of the player's Flashing, handed to the page's scene as the app hands it (src/contracts/level-scene.ts,
  * setFlashing: the scene's list and the painters' `sink.flashing`). 'on' takes the word back: the scene as the
  * page shows it elsewhere, no word handed, which every painter reads as on. Answers false where the scene has no
@@ -2135,7 +2196,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, fullestThrough, crowdNow,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToSeen, fullestThrough, crowdNow,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
