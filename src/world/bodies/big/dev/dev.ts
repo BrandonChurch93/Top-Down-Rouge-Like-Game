@@ -49,7 +49,7 @@ import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } fr
 import { installBodies } from '../../index';
 import { levelLooks } from '../../../../scenes/level/level-looks';
 import { packsToEnter } from './packs';
-import { LINES as BODIES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
+import { LINES as BODIES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
@@ -64,7 +64,8 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
   giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART),
   giantBody(GIANT_SKITTERER_PART), flankerGiantBody(GIANT_JACKAL_PART), heavyGiantBody(GIANT_GOLEM_PART),
   giantBody(GIANT_DRAUGR_PART), flankerGiantBody(GIANT_STALKER_PART), chargerGiantBody(GIANT_RAM_PART),
-  quarrelmasterBody(QUARRELMASTER_PART), badgerBody(BADGER_PART), warchiefBody(WARCHIEF_PART), foxBody(FOX_PART)];
+  quarrelmasterBody(QUARRELMASTER_PART), badgerBody(BADGER_PART), warchiefBody(WARCHIEF_PART), foxBody(FOX_PART),
+  giantBody(GIANT_REDCAP_PART), flankerGiantBody(GIANT_GLOAM_PART), heavyGiantBody(GIANT_KNIGHT_PART)];
 /** A body in layers (../layered.ts): its painter is the layers' own, and its item needs the aim. */
 const layered = (b: BigBody): b is LayeredBody => 'layers' in b;
 /** The painter of a big body: the layers' own where the body stands in layers. */

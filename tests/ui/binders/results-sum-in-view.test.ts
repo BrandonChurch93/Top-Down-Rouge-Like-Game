@@ -30,7 +30,7 @@ const RING = 'defeat_boss_ring';
 const REVEALED = /weapon_revealed$/;
 const ROWS_FORM = 'defeat_standard';
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
-const [, , UPRIGHT, SIDEWAYS] = FAMILIES;
+const [, , UPRIGHT] = FAMILIES;
 /** The time every weapon is held and the step between two totals, the test's own. */
 const TEN = '0123456789'.length;
 const HELD_S = TEN * TEN * TEN;
@@ -55,6 +55,8 @@ function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui
 }
 
 const isRow = (el: LayoutElement): boolean => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0;
+const isArt = (el: LayoutElement): boolean => /^damage art /.test(el.name) && el.picture !== undefined && el.box !== undefined;
+const isLine = (el: LayoutElement): boolean => /^line /.test(el.name) && !/ amount$/.test(el.name);
 const isPane = (el: LayoutElement): boolean => el.clip === 'y' || el.clip === true;
 const isSum = (el: LayoutElement): boolean => /^total gold: /.test(el.name);
 const isButton = (el: LayoutElement): boolean => el.role === 'primary' || el.role === 'secondary';
@@ -78,7 +80,7 @@ function rowsIn(pane: LayoutElement): { name: string; top: number; foot: number 
   return out;
 }
 
-interface Bound { at: string; family: string; elements: LayoutElement[]; composed: Composed }
+interface Bound { at: string; family: string; elements: LayoutElement[]; composed: Composed; composedAs: LayoutElement[][] }
 function boundAll(): Bound[] {
   const { state, ui } = ended();
   const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
@@ -96,7 +98,7 @@ function boundAll(): Bound[] {
     // (src/ui/flow.ts): both lines of the things won stand, the name and the price.
     const told = REVEALED.test(c.moment) ? { ...ui, revealedNow: SOLD } : ui;
     bindResults(elements, { screen: c.screen, state: own, ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
-    return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements) };
+    return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements), composedAs: [c.file.elements, ...(form === null ? [] : [form.elements])] };
   });
 }
 let kept: Bound[] | null = null;
@@ -126,12 +128,17 @@ describe('the lists of Victory and of Defeat where they scroll', () => {
     expect(faults).toEqual(NOT_BUILT);
   }, G2_READS_FILES_MS);
 
-  it('NO ROW CUT THROUGH ITS WORDS at rest: on the sideways phone what scrolls rests on whole rows at its start and at its end', () => {
+  // In every window (the lead's word of Dec 6, 2026, 4:12 PM MT, on two rows of reader 6: "by my rule of 8:50 AM
+  // (what scrolls rests on whole rows) [...] on the upright phone the fold of the scrolling list cuts the gold
+  // total through its figures [...]; at Text 100 a damage row cut"), not on the sideways phone alone.
+  it('NO ROW CUT THROUGH ITS WORDS at rest: in every window what scrolls rests on whole rows at its start and at its end', () => {
     const faults: string[] = [];
     let [files, windows] = [0, 0];
+    const families = new Set<string>();
     for (const b of bound()) {
-      if (b.family !== SIDEWAYS || NOT_BUILT.includes(b.at)) continue;
+      if (NOT_BUILT.includes(b.at)) continue;
       files++;
+      if (b.composed.scrolls.length > 0) families.add(b.family);
       for (const s of b.composed.scrolls) {
         const pane = paneOf(b, s.name);
         windows++;
@@ -143,8 +150,60 @@ describe('the lists of Victory and of Defeat where they scroll', () => {
         }
       }
     }
-    console.log(`no row cut at rest: ${files} files of the sideways phone, ${windows} windows that scroll, ${faults.length} rows cut`);
+    console.log(`no row cut at rest: ${files} files, ${windows} windows that scroll in ${families.size} families, ${faults.length} rows cut`);
     expect(windows).toBeGreaterThan(0);
+    // A list scrolls in every window: the computer, the iPad and both phones.
+    expect([...families].sort()).toEqual([...FAMILIES].sort());
+    expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
+  }, G2_READS_FILES_MS);
+
+  // The lead's word of Dec 6, 2026, 4:12 PM MT, the second row of reader 6: "on the computer Defeat at 150 keeps
+  // Base pay 10 under the fold with about 60 bare rows beneath the list."
+  it('NO BARE BAND UNDER A LIST THAT HIDES A LINE: a window of the gold\'s lines that scrolls ends where the block of the sum under it begins', () => {
+    const faults: string[] = [];
+    let [windows, files] = [0, 0];
+    const families = new Set<string>();
+    for (const b of bound()) {
+      const sum = b.elements.find(isSum);
+      if (sum === undefined || NOT_BUILT.includes(b.at)) continue;
+      const mine = b.composed.scrolls.map((s) => paneOf(b, s.name)).filter((pane) => kids(pane).some((k) => kids(k).some(isLine)) && b.elements.includes(pane));
+      if (mine.length > 0) files++;
+      for (const pane of mine) {
+        const [its, under] = [boxOf(pane), boxOf(sum)];
+        if (!(under.x < its.x + its.w - HAIR && its.x < under.x + under.w - HAIR) || under.y < its.y) continue;
+        windows++;
+        families.add(b.family);
+        const bare = under.y - (its.y + its.h);
+        if (Math.abs(bare) > HAIR) faults.push(`${b.at}: ${pane.name} ends ${bare} over the sum's block`);
+      }
+    }
+    console.log(`no bare band under a list that hides a line: ${windows} windows of the gold's lines over a sum in ${files} files, ${[...families].join(', ')}; ${faults.length} with a bare band: ${faults.slice(0, 30).join(' | ')}`);
+    expect(windows).toBeGreaterThan(0);
+    expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
+  }, G2_READS_FILES_MS);
+
+  // The lead's yes of Dec 6, 2026, 3:52 PM MT to my question (b): "YES, the picture keeps its size in a grown
+  // row, with the next row of results.ts, red first."
+  it('A ROW THAT GREW KEEPS ITS PICTURE: the picture of every row of the damage is of a size its file, or the form its rows are laid in, composes; it stands inside its row and across the row\'s middle', () => {
+    const faults: string[] = [];
+    const sizeOf = (el: LayoutElement): string => `${el.box![2]} x ${el.box![3]}`;
+    let [rows, grown] = [0, 0];
+    for (const b of bound()) {
+      const composed = b.composedAs.map((list) => [...each(list)]);
+      const sizes = new Set(composed.flatMap((list) => list.filter(isArt).map(sizeOf)));
+      const tall = Math.max(...composed.flatMap((list) => list.filter(isRow).map((row) => row.box![3]!)));
+      for (const row of [...each(b.elements)].filter((el) => isRow(el) && el.hidden !== true)) {
+        const art = kids(row).find(isArt);
+        if (art === undefined) continue;
+        rows++;
+        if (row.box![3]! > tall + HAIR) grown++;
+        if (!sizes.has(sizeOf(art))) faults.push(`${b.at}: ${row.name}, ${row.box![3]} high: its picture is ${sizeOf(art)}, composed ${[...sizes].join(', ')}`);
+        const [top, foot, middle] = [art.box![1]!, art.box![1]! + art.box![3]!, row.box![3]! / (PIXEL + PIXEL)];
+        if (top < -HAIR || foot > row.box![3]! + HAIR || top > middle || foot < middle) faults.push(`${b.at}: ${row.name}, ${row.box![3]} high: its picture stands from ${top} to ${foot}`);
+      }
+    }
+    console.log(`a grown row keeps its picture: ${rows} rows with a picture, ${grown} higher than any row composed, ${faults.length} faults`);
+    expect(grown).toBeGreaterThan(0);
     expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 

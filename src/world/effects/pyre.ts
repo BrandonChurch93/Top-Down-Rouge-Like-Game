@@ -49,6 +49,7 @@
  * Reads the item and the sink's step; changes nothing; no clock of the wall, no dice.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { flareLaid } from './flare';
 import { TRAIL_PART } from './mutations';
 import { FIREBALL_PART } from './open';
 import type { FrameBook, SettingsOf } from './steel';
@@ -162,10 +163,12 @@ export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, e
     // the birth: while the ring is smaller than its flame is high the embers stand for it, the middle of their paint on the middle of the band
     const born = clamp01((seam / reach - PYRE.birth.from) / (PYRE.birth.whole - PYRE.birth.from));
     const e = embersPartL > 0 ? book(EMBERS) : null;
+    const lit = flareLaid(sink);
     if (e && born < 1) {
       const k = (outer + inner) / 2 / (PYRE.embers.midOfPart * embersPartL), a = (1 - born) * strength;
       sink.picture(EMBERS, item.x, item.y, e.wL * k, e.hL * k, 0, WHITE, a * PYRE.body, e.ax, e.ay, false);
-      sink.picture(EMBERS, item.x, item.y, e.wL * k, e.hL * k, 0, WHITE, a * PYRE.glow, e.ax, e.ay, true);
+      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+      if (lit) sink.picture(EMBERS, item.x, item.y, e.wL * k, e.hL * k, 0, WHITE, a * PYRE.glow, e.ax, e.ay, true);
     }
     if (!(born > 0)) return;
     // a chord's paint over its side: the ends lie over each other, and the wedge between two chords is closed out in the flame
@@ -190,7 +193,8 @@ export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, e
         // the picture's length along the ring, its upper side (the flame) away from the knight
         sink.picture(FRONT, x, y, flip * long, tall, th + Math.PI / 2, WHITE, alpha * PYRE.body, f.ax, f.ay, false);
         // the light: the halves of two feathered ends meet on the joint and add up to one whole light along it
-        sink.picture(FRONT, x, y, flip * side * whole, tall, th + Math.PI / 2, WHITE, alpha * PYRE.glow, f.ax, f.ay, true);
+        // (not laid under `flashing` reduced or off: flare.ts; the paint above closes the ring by itself, its ends over each other)
+        if (lit) sink.picture(FRONT, x, y, flip * side * whole, tall, th + Math.PI / 2, WHITE, alpha * PYRE.glow, f.ax, f.ay, true);
       }
     }
   };

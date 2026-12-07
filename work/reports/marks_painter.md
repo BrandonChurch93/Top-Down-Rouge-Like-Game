@@ -4,6 +4,43 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 89: MARKS 85 AND MARKS 86 LAID AGAIN ON THE MAIN OF ROUND T54, ONE SHA FOR T55 (Dec 6, 2026; written 8:27 PM MT, clock read)
+
+The lead's order of 8:19 PM MT: "lay MARKS 85 2bf2618c and MARKS 86 987b870fa6f946bfaf62c18a8dacd8187915de75 on
+this main (merge, the marks list and the build on the merged tree), ONE sha for T55." Branch
+`agent/world-marks-t55`, one commit over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8.
+
+HOW IT IS LAID, AND A PICK. The two heads are NOT merged whole: between this main and 987b870f lie 22 commits,
+among them the sheets of MARKS 72, 82, 83 and 84 (a bent bolt as one line, the look of a spent strike), which
+the lead ruled ride no round (5:41 PM, 5:56 PM, 6:12 PM MT). PICK: the changes of MARKS 85 and MARKS 86 alone,
+laid by hand on this main as one commit (the lead, 6:16 PM MT: "lay the three lines and the test as ONE sha
+over the main that T54 becomes"; 6:57 PM: "it rides as ONE sha over the landed main of T54"). To undo: merge
+987b870f whole.
+
+WHAT IT HOLDS.
+- MARKS 85 (source: red 9e40b0fe7, cure a56d763d3): `tests/world/marks/own-words.test.ts` as it was; three
+  lines: `src/world/marks/trail.ts` reads `it.path`, `src/world/marks/paint.ts` castOf reads `it.cast` and
+  gapsOf reads `it.gates`, each as the contract's own word and through no cast of the item.
+- MARKS 86 (source: red 3b7f9ab72, cure cb0f658c6): `tests/world/marks/line-join.test.ts`; `darkWide` in
+  paint.ts (the dark edge line laid on under the pale line to its middle), used by paintDanger, paintPatch
+  and barOf; `src/world/marks/dev/rim.ts` lays the cure's whole line as wide.
+- LEFT OUT, AND WHY: this main holds no `paintSpent` (MARKS 83) and no `tests/world/marks/bolt-one.test.ts`
+  (MARKS 72), so the hunk of paintSpent, the edit of bolt-one.test.ts and the clause of a spent mark in
+  line-join.test.ts (10 lines of the test, and its import) are not here; the test's header says so. They come
+  back when those heads are laid. The sheet's tool `dev/line-seam-sheet.py` and the proof sheet of MARKS 86
+  are left on 987b870f: a sheet rides no round.
+
+MEASURED on this tree, each alone, niced (free space 15,034 MB after the fetch of main by its full sha):
+- RED FIRST on main's own source with the two tests laid (8:22 PM MT): 2 files, 83 clauses, 64 failed, 19
+  passed (own-words.test.ts 4 of its 5; line-join.test.ts the rest).
+- After the cure: tsc 0 (8:23 PM); the marks list 170 files, 2,972 passed, 0 failed, 0 skipped (8:23 to
+  8:26 PM, 137.47 s); build 0 (8:26 PM).
+- NOT RUN: the whole npm test; any still or film of this tree (no picture was made: the look of MARKS 86 was
+  looked at by the lead on its sheet at 6:57 PM MT, on the head 987b870f). The real GPU: UNKNOWN.
+
+Takes: 0 made, 0 kept.
+
+
 ## MARKS 81: WHICH OLDER SHEETS CARRY THE SHAKE OF THE DEV PAGE; AND TWO HAND-OFFS (Dec 6, 2026; written 5:02 PM MT, clock read)
 
 Branch `agent/world-marks-shake`: MARKS 79 e01af674, the tools 1668e75dc96793b310255efe5d23f90619b494cf, main
