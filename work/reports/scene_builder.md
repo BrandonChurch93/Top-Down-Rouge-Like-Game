@@ -4,6 +4,39 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE HOOF DUST READS holdStillKept (the lead's order of Dec 7, 3:19 PM MT; written Dec 7, 3:40 PM MT by my clock)
+
+THE HAND-IN: 7f70de04d79e0eb5da6ae539b17130b1ad5c5d16 on scene-hoof, ONE row over the read of Enemy.tougher
+(4b844283), with the bosses' builder's 6b089cb760ea4b25c1e552e5af54bddf8c772441 merged under it (19c7734b, one
+merge, no file met). Red first: its parent. The commit over it holds this file alone.
+- hoof-dust.ts, stoodTicks: asks `holdStillKept(fight)`; null where the fight keeps no Hold Still, the kept count
+  `still` where it does. No try. The pick "a fight whose reader throws kicks no dust" is GONE with the guard (the
+  five picks of the hoof dust are four now); the need is met.
+- WHAT CHANGES FOR A PLAYER: nothing in a fight as the rules make it. A fault in the reading of a kept state is
+  thrown on now; before, the guard took it for a fight with no Hold Still and the knight kicked no dust.
+MEASURED (my clone, Dec 7, 3:27 to 3:39 PM MT):
+- RED on the parent: `npx vitest run tests/scenes/level/hoof-dust.test.ts`: 10 tests, 1 failed (the new one: a
+  reading that throws was not thrown on), 9 passed.
+- On 7f70de04: `npx tsc --noEmit` exit 0 (run on the same tree before the commit). `npx vitest run
+  tests/scenes/level tests/world/effects tests/no-clock.test.ts tests/app/world-looks.test.ts
+  tests/world/sheets/groups.test.ts tests/sim/boss/hold-still-reader.test.ts` exit 0: 250 files of 250; 1,833
+  passed, 0 failed, 5 expected fail, 3 skipped (1,841); 629.47 s. `npm run build` exit 0: dist/ 996 files,
+  158,168,017 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- MANIFEST NOT moved; replays/ and public/ not moved (`git diff d84a114e 7f70de04 --stat -- src/data/MANIFEST.json
+  replays public`: nothing). No ride stored by me.
+NOT MEASURED: a whole `npm test`; the rest of tests/sim/boss; the bots; the step script on this sha.
+
+THE LEAD'S QUESTION of 3:28 PM MT, from the code:
+- pictureOf reads no pack: a body that carries the word says the further picture (2), whatever the pack holds.
+  What is drawn is the painter's. STATED (src/world/bodies/further.ts l.22 to l.37, read, not run): the bodies'
+  painter lays the FIRST picture for a picture its line has no part for, and for a part whose frames the book
+  does not hold. A body with no painter is the scene's stand-in, which reads no picture. Never nothing.
+- The carrion crow swarm of Land 1: the plan lists a tougher picture of it (game-plan/GAME-PLAN-catalogue.md
+  l.228, "Tougher: EN8-4"). MEASURED on the committed pack (public/assets/la1/pack.json): it holds ONE row of
+  the look (form regular, part body-la1-carrion-crow-swarm) and no further picture of it. Of the pack's 27 rows
+  of (look, form) of the kind enemy, 2 hold a picture 2: the brigand crossbowman and the warhorn herald.
+  So to say the flock twice would load nothing more today.
+
 ## THE PICTURE OF A BODY BY ITS OWN WORD, Enemy.tougher (the lead's order of Dec 7, 9:40 AM MT, made the first row at 2:56 PM MT; written Dec 7, 3:25 PM MT by my clock)
 
 BRANCH scene-hoof (origin: agent/scene-hoof). THE HAND-IN: 4b84428389a (its full sha in the mail), over my head
