@@ -172,11 +172,19 @@ export const PLAN = {
     rider: 'none',
     views: {
       still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results', clip: 'chestIntoEvolution',
-      still5: 'defeatInRing', still6: 'defeatInRing', still7: 'defeatInRing', still8: 'defeatInRing', still9: 'defeatInRing', still10: 'defeatInRing',
+      // THE DEFEAT INSIDE A RING WAITS (the lead's word of Dec 7, 2026, 2:54 AM MT, "C": "Seed 20261202 stays in
+      // every window; the four views of Defeat in a ring (screens-run still5 to still8) WAIT this round, waitsOn
+      // written back in the config ... made by your way A in the round after"): on the movers' join f53f743e the
+      // rider who has bought nothing passes the Powder-Badger's fight of the middle level on seed 20261202 (wide)
+      // and dies later outside a ring, so the seed's ride lacks the view, and by the rule of the one seed the
+      // seed would be passed over in every window. still5 to still8 (`defeatInRing`, one a window) and still9
+      // and still10 (the same rule with the list turned, on the two phones) are out of the plan; the config says
+      // on what each waits. To undo: write the six back here, each `defeatInRing`, and in `level` below, each
+      // MIDDLE_OF_LAND, and set `screens-run` again; way A is to let them ride apart (`apart`), each from the
+      // first later seed whose ride of the level in its window ends in a ring.
       still11: 'knightThrown', still12: 'knightThrown', still13: 'knightThrown', still14: 'knightThrown',
     },
     level: {
-      still5: MIDDLE_OF_LAND, still6: MIDDLE_OF_LAND, still7: MIDDLE_OF_LAND, still8: MIDDLE_OF_LAND, still9: MIDDLE_OF_LAND, still10: MIDDLE_OF_LAND,
       still11: MIDDLE_OF_LAND, still12: MIDDLE_OF_LAND, still13: MIDDLE_OF_LAND, still14: MIDDLE_OF_LAND,
     },
     clipSeconds: 20,
