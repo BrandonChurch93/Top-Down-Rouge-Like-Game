@@ -2,6 +2,38 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 7:50 PM MT: THE MUTATION PICTURES (the lead's row of 7:19 PM and yes of 7:27 PM): 36 files, zero takes; the data set NOT moved
+
+What it is: the 18 mutation stages each get two pictures, cut by a script from 18 pictures of the planning's reference round 4 that the planning's index names as passed. Nothing was generated; no model was called.
+
+Red first: `tests/data/mutation-pictures.test.ts` ran RED at 7:33:21 PM MT (1 failed suite: "Cannot find module '../../pipeline/mutation-pictures.mjs'"), before the script was written.
+
+New, all in the four paths of the lead's yes:
+
+- `assets-src/mutations/original/`: 18 PNG, byte copies of `references/drafts/round-4/clean/` (MEASURED: each equals git's own sum of the planning record's file on main d76bc4f5; 16,192,556 B; largest 1,180,761 B).
+- `assets-src/mutations/recipe.json`, `RECIPE.md`, `ASSETS-ROWS.md` (the 18 lines for the lead), `proof/Dusk Knight - Mutation pictures 18 not approved yet - 2086x2274.png` (1,874,707 B).
+- `public/assets/mutations/`: 36 WebP and pack.json. `<id>.webp` (the stall's: the whole tile, long side 822 px, hold "menus") and `<id>_cue.webp` (the cue's: the content box fitted into 144 by 113 px, hold "asked").
+- `pipeline/mutation-pictures.mjs` (writes; `--check`, `--recipe`, `--rows`, `--report`) and `tests/data/mutation-pictures.test.ts` (14 tests).
+
+Also committed: `pipeline/PICTURE-MEMORY.tsv`, the sheets builder's, lent by his mail of 7:28 PM ("lent to me by name; say it to the lead if you commit it"): written anew by `node src/app/doorways/picture-memory.mjs`, by no hand.
+
+MEASURED, alone on this machine (nothing beside any run):
+
+- `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files; 37,557,308 B loaded (stall 36,450,768; cue 1,106,540), 1,799,554 B as files.
+- The picture ledger, `node src/app/doorways/picture-memory.mjs --check`: PASS; peak 284.0 MB of 300 MB (281.0 MB before); 363 pictures under public/; the menus 89 pictures, 94.6 MB; the played row 245.7 MB of the tripwire of 290 MB. The played figures are the played check's own file, not measured again by me with these pictures.
+- Own list, 7:45:14 to 7:47:39 PM: `npm run data:check` exit 0 (99 files, data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0, unchanged); `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 85 files, 405 passed, 0 failed, 0 skipped; `npm run build` exit 0. (A first run at 7:42 PM was red at tsc on my new test's types alone; fixed by types in the script's comments; the run above is the whole list again.)
+- `npx vitest run tests/world/sheets tests/tools/marks.test.ts tests/tools/parts-rule.test.ts`, 7:48:47 to 7:49:45 PM: 21 files, 275 passed, 0 failed.
+- `npx vitest run tests/doorways`, 7:47:50 to 7:48:29 PM: 20 files, 19 passed, 1 FAILED: `tests/doorways/rights.test.ts` M12.13, each of the 36 files "its original ... has no row in ASSETS.md". `npm run marks`: FAIL, 18 faults, the same. EXPECTED and not mine to mend: ASSETS.md is the lead's.
+- TRIAL of the 18 lines (ASSETS.md changed in my tree only, restored after, never committed): with the 18 lines of `assets-src/mutations/ASSETS-ROWS.md` placed at the end of the table Pictures (after l.998), `tests/doorways/rights.test.ts` 5 passed of 5 and `npm run marks` PASS, 0 faults (1,025 pictures named by a row).
+
+The numbers of a cut, each read and none typed (the script stops by name when a line no longer reads so): 822 px = the longest side a whole tile is drawn at in the 36 stall places of src/ui/layouts times px_per_pt; 144 by 113 px = the widest and the highest of the 98 cue places times px_per_pt; 640 px = research/round7/compose/dk/art.py l.39; quality 90, method 4 = research/round7/compose/art/artlib.py l.68. Mailed to G3 at 7:30 PM as 144 by 111 (the largest single box); the script's rule gives 113 high because one place is 142 by 113. No file is scaled up either way.
+
+PICKS (3, all in assets-src/mutations/RECIPE.md): one file a stage for each use instead of the planning's 640 and 1280 cuts (those were 110,438,400 B loaded and broke the ledger); the holds (stall "menus", cue "asked"); the cue is the content box alone, drawn whole.
+
+THE PLAN'S WORD ON OTHER MOUNTS (asked by the lead): the plan wants the stage shown on the mount that is picked. game-plan/GAME-PLAN-systems.md l.399 "Pick the mount for the next run. Preview any mutation line and stage on it."; game-plan/LEAD-RULINGS.md l.404 "tapping a row previews that line and its stage on the stalled mount"; l.563 "Owed as parts of the library: ... flame and lightning laid on the mount's art"; systems l.368 "Use the six reserved places above for every mount". All 18 pictures are the knight on the Destrier (the index's note of each, MEASURED 18 of 18). So they are right for the Destrier and a stand-in for the eight other mounts (nine in tables.mounts). The planning record's MU9 (STATED by references/drafts/round-4/README.md l.413) is all six lines together at step 3 on four other mounts, not one line at one stage; the index names no MU8 or MU9 piece (MEASURED).
+
+NOT DONE: the 18 rows in ASSETS.md (the lead's); a stage on another mount's art; the binders (G3's and the Stable's, after this is on a main); the whole `npm test` NOT RUN. NOT RULED: the cue at 67 by 52 px on the computer, where the stages of a line are hard to tell apart (steel most; the proof sheet's right column).
+
 ## Dec 6, 2026, 5:54 PM MT: THE JOINED HEAD OF T54 (trial/t54 e962ba75c77e4f9792a787d091bdc48c9725fc5b, the lead's order of 5:49 PM): the data stands
 
 MEASURED on a checkout of the head, alone, 5:53:14 to 5:54:01 PM, the tree clean after:
