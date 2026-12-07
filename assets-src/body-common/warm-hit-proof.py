@@ -27,12 +27,13 @@ import sheet as S
 import differ as D
 
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, the palest and the darkest floor of land 1, at 100 percent and enlarged"
+STEM = "Dusk Knight - The hit's colour, plain white as today beside the warm whites the game holds, on a regular, an elite and a giant, at 100 percent and enlarged"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # THE SHEET'S OWN, no number of the game: the enlarged cell; a pixel is NEAR WHITE where its darkest channel is at least
 # this (the measure of the held hit's sheets, held-hit-proof.py); a pixel is the body's where the body covers half of it;
-# the clear floor kept round the body's own pixels in a cell, in px.
-LARGE, NEAR_WHITE, BODY_FROM, ROOM = 3, 230, 0.5, 10
+# the clear floor kept round the body's own pixels in a cell at 100 percent and in an enlarged cell, in px (the enlarged
+# cells are most of a sheet's bytes: the limit of 3 MB a sheet).
+LARGE, NEAR_WHITE, BODY_FROM, ROOM, ROOM_LARGE = 3, 230, 0.5, 10, 2
 PAD, GAP = 10, 14
 GROUND, WORDS, HEAD = (24, 24, 26), (236, 236, 236), (255, 214, 120)
 WINDOWS = {'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone', 'wide': 'computer', 'ipad': 'iPad'}
@@ -104,8 +105,8 @@ def main(out_at):
     for w in windows:
         record['windows'][w] = {}
         for word in ('on', 'reduced'):
-            rows = []
             for floor in ('palest', 'darkest'):
+                rows = []
                 for b in said['bodies']:
                     name = b['name']
                     def still(ground, how):
@@ -121,7 +122,9 @@ def main(out_at):
                     none, s0 = still(floor, 'none')
                     if none.size != black.size:
                         stop(f'{name}, {w}: the stills on the floor and on the flat ground are of two sizes')
-                    box = (max(0, int(xs.min()) - ROOM), max(0, int(ys.min()) - ROOM), min(none.width, int(xs.max()) + 1 + ROOM), min(none.height, int(ys.max()) + 1 + ROOM))
+                    def room(r):
+                        return (max(0, int(xs.min()) - r), max(0, int(ys.min()) - r), min(none.width, int(xs.max()) + 1 + r), min(none.height, int(ys.max()) + 1 + r))
+                    box, big = room(ROOM), room(ROOM_LARGE)
                     floor_l = round(float(lab(np.asarray(Image.open(os.path.join(ROOT, s0['floorFile'])).convert('RGB'), dtype=np.float64))[..., 0].mean()), 1)
                     key = record['windows'][w].setdefault(name, {'look': b['look'], 'form': b['form'], 'pxPerL': s0['pxPerL'], 'bodyPx': int(mask.sum()), 'floors': {}})
                     at = key['floors'].setdefault(floor, {'floorMeanL': floor_l, 'none': facts_of(none, mask)})
@@ -142,7 +145,7 @@ def main(out_at):
                             D.must_differ(im.crop(box), none.crop(box), f'{w}, {floor}, {name}, {word}: plain and no hit')
                         at.setdefault(word, {})[c['name']] = f
                         label = f"{c['name']} {hexa(c['rgb'])}"
-                        cells += [(im.crop(box), f'{label}, 100 %', None), (im.crop(box).resize(((box[2] - box[0]) * LARGE, (box[3] - box[1]) * LARGE), Image.NEAREST), f'{label}, each pixel {LARGE} times', None)]
+                        cells += [(im.crop(box), f'{label}, 100 %', None), (im.crop(big).resize(((big[2] - big[0]) * LARGE, (big[3] - big[1]) * LARGE), Image.NEAREST), f'{label}, each pixel {LARGE} times', None)]
                     title = f"{WINDOWS.get(w, w)}, {s0['pxPerL']:.1f} px a L, the {floor} place of the floor (mean L* {floor_l}), {BODIES[name]}, Flashing {word}: " + '; '.join(
                         f"{c['name']} near white {at[word][c['name']]['nearWhitePct']} %, L* {at[word][c['name']]['meanL']}, b* {at[word][c['name']]['meanB']}" for c in colours) + f"; no hit L* {at['none']['meanL']}"
                     widths = [max(im.width, int(probe.textlength(t, font=font)) + 4) for im, t, _ in cells]
@@ -158,17 +161,17 @@ def main(out_at):
                         row.paste(im, (x, top + 26))
                         x += cw + GAP
                     rows.append(row)
-            body = Image.new('RGB', (max(r.width for r in rows) + 2 * PAD, sum(r.height for r in rows) + GAP * (len(rows) - 1) + 2 * PAD), GROUND)
-            y = PAD
-            for r in rows:
-                body.paste(r, (PAD, y))
-                y += r.height + GAP
-            sheets[(w, word)] = body
+                body = Image.new('RGB', (max(r.width for r in rows) + 2 * PAD, sum(r.height for r in rows) + GAP * (len(rows) - 1) + 2 * PAD), GROUND)
+                y = PAD
+                for r in rows:
+                    body.paste(r, (PAD, y))
+                    y += r.height + GAP
+                sheets[(w, word, floor)] = body
     return said, colours, record, sheets
 
 
-def span(record, word, colour, what):
-    vals = [f[word][colour][what] for w in record['windows'].values() for b in w.values() for f in b['floors'].values()]
+def span(record, w, floor, word, colour, what):
+    vals = [b['floors'][floor][word][colour][what] for b in record['windows'][w].values()]
     return f'{min(vals)} to {max(vals)}' if min(vals) != max(vals) else f'{min(vals)}'
 
 
@@ -180,26 +183,27 @@ def write(said, colours, record, sheets, fault=None):
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
     files = []
-    for (w, word), body in sheets.items():
+    for (w, word, floor), body in sheets.items():
         measured = ' '.join(
-            f"{c['name']} {hexa(c['rgb'])}: near white {span(record, word, c['name'], 'nearWhitePct')} % of the body's pixels, mean L* {span(record, word, c['name'], 'meanL')}, b* {span(record, word, c['name'], 'meanB')}"
-            + ('' if c['name'] == 'plain' else f"; pixels that differ from plain by more than {D.SEEN} of 255: {span_seen(record, word, c['name'])}") + '.' for c in colours)
+            f"{c['name']} {hexa(c['rgb'])}: near white {span(record, w, floor, word, c['name'], 'nearWhitePct')} % of the body's pixels, mean L* {span(record, w, floor, word, c['name'], 'meanL')}, b* {span(record, w, floor, word, c['name'], 'meanB')}"
+            + ('' if c['name'] == 'plain' else f"; pixels that differ from plain by more than {D.SEEN} of 255: {span_seen(record, w, floor, word, c['name'])}") + '.' for c in colours)
         words = [
             f"NOTHING IS WIRED: a lever of the bodies' dev page lays the hit's own shape in the colour named (src/world/bodies/dev/dev.ts, outlineStill, hit); the game lays plain. Each body alone, living, at tick 0, by its own painter, its item carrying the flag of a hit; seed {said['seed']}; Vite's dev server, not the built site. Every cell is cut round the body's own pixels with {ROOM} px of floor.",
             "THE PLAN: game-plan/GAME-PLAN-settings.md l.96, with Flashing on \"0.05 s local warm-white hit pulse\"; l.97, under Reduce Motion \"enemy HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse\"; l.36, \"reduced caps luminance pulses\". The plan gives the warm white no value.",
             f"THE COLOURS, each read by its name, none typed: {names}. NOT SHOWN: #FFD6C2, the pale colour of the danger marks' blue_yellow palette (GAME-PLAN-settings.md l.199): a danger colour goes on no body.",
-            f"MEASURED over both floors and the three bodies of this sheet (near white: a pixel of the body whose darkest channel is at least {NEAR_WHITE}; b* is the yellow of CIE L*a*b*, 0 for a grey): {measured} Every figure of every cell: assets-src/body-common/proof/warm-hit.json.",
+            f"MEASURED over the three bodies of this sheet (near white: a pixel of the body whose darkest channel is at least {NEAR_WHITE}; b* is the yellow of CIE L*a*b*, 0 for a grey): {measured} Every figure of every cell: assets-src/body-common/proof/warm-hit.json.",
             f"THE CAPPED PULSE OF A BOSS AND THE PALE VEIL OF REDUCED are ONE lay and one colour today: both are plan.ts reducedHitTint(), the hit's own colour ({hexa(capped['rgb'])}) at {capped['alpha']} of on's (HIT_LOOK.reducedAlpha) for {capped['ticks']} ticks; tests/world/bodies/boss-hit-door.test.ts holds that a boss under on lays what reduced lays. They would stay one under any colour here, if the one name HIT_SHAPE_RGB is changed. The sheets of Flashing reduced show that lay in each colour (no boss is drawn: the page's still calls a painter outside the game's line that says its form).",
             "THE FILES A WIRING WOULD TOUCH, AND WHOSE: src/world/bodies/plan.ts (HIT_SHAPE_RGB, the one name; the bodies builder's), regular.ts and battlement.ts (the white lay reads it; the bodies builder's); src/world/bodies/lord.ts and big/painter.ts, elite.ts, standard.ts, carried.ts, layered.ts (each lays its own WHITE at the hit: one line each; the giants' painter's); tests/world/bodies/ (red first; the bodies builder's) and the record boss-flash.json anew (it holds plan.ts's hash). If the colour is to be a value of the plan: game-plan/ and src/data by npm run data (the planner's and the lead's, not a builder's). If it is DEAD_FUSE.warmWhite: src/world/effects/deadfuse.ts is read, not edited (the effects' seat's). UNKNOWN: whether the scene's stand-ins lay a hit's flash of their own colour (src/scenes/level/, the scene builder's; not read for this sheet).",
+            "THE GIANT: by the lead's ruling of Dec 6, 2026, 9:13 PM MT a giant takes the cap of a boss (not yet landed when these stills were made). Each painter is asked here by itself, so the giant under Flashing on stands the whole shape as it stood, and the giant under Flashing reduced is the capped pulse it will lay with Flashing on too.",
             "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): not yet said: the sheet is looked at whole first.",
             STATUS,
         ]
         if fault:
             words = [x if not x.startswith('WHAT A FRESH EYE') else fault for x in words]
-        out = S.legend(body, f"THE HIT'S COLOUR, Flashing {word}, {WINDOWS.get(w, w)}: plain white as the game lays it today beside the warm whites the game holds; a regular, an elite and a giant; the palest and the darkest floor of land 1; a sheet, nothing wired", words)
-        file = f"{STEM}, Flashing {word}, {WINDOWS.get(w, w)}, {S.main_of()} - {out.width}x{out.height}.jpg"
+        out = S.legend(body, f"THE HIT'S COLOUR, Flashing {word}, {WINDOWS.get(w, w)}: plain white as the game lays it today beside the warm whites the game holds; a regular, an elite and a giant; the {floor} place of land 1's floor; a sheet, nothing wired", words)
+        file = f"{STEM}, Flashing {word}, {WINDOWS.get(w, w)}, the {floor} floor, {S.main_of()} - {out.width}x{out.height}.jpg"
         size = S.write(out, os.path.join(PROOF, file), fine=True)
-        files.append({'window': w, 'word': word, 'file': file, 'bytes': size})
+        files.append({'window': w, 'word': word, 'floor': floor, 'file': file, 'bytes': size})
         print(f'WROTE {file} ({size} bytes)')
     rec = {'tree': f"{said['tree']}, no uncommitted file of src/ or assets-src/", 'browser': said['browser'], 'drawing': said['drawing'], 'seed': said['seed'], 'colours': colours, 'capped': capped,
            'nearWhiteFrom': NEAR_WHITE, 'seenOver': D.SEEN, 'bodyFrom': BODY_FROM, **record, 'sheets': files}
@@ -208,8 +212,8 @@ def write(said, colours, record, sheets, fault=None):
     print('WROTE warm-hit.json')
 
 
-def span_seen(record, word, colour):
-    vals = [f[word][colour]['fromPlainPx']['seen'] for w in record['windows'].values() for b in w.values() for f in b['floors'].values()]
+def span_seen(record, w, floor, word, colour):
+    vals = [b['floors'][floor][word][colour]['fromPlainPx']['seen'] for b in record['windows'][w].values()]
     return f'{min(vals)} to {max(vals)}'
 
 
