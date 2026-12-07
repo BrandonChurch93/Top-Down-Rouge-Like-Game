@@ -20,24 +20,23 @@
 //      the scene is handed no word for which attack a wind-up is of (Enemy.act.card is '' through it and
 //      BossFight.pose says the phase alone), and the role's bag is not read. The rings of the Split and of
 //      the Lit Fuse are not rings of the Keg Lob. To undo: change `lobTold`.
-//   4. THE KNIGHT IS NOT STILL as the rules count it: `holdStillOwn(fight).still === 0` of the boss builder's
-//      src/sim/boss/bombardier-la1.ts ("the still knight read through the reader of the boss builder,
-//      holdStillOwn(fight), never the bag by its key"; this new reading of fight.own is ordered by name).
-//      PICK (the reader throws where the fight keeps no Hold Still, and the scene is given no other word for
-//      "this fight keeps it"): a fight whose reader throws keeps none and kicks no dust. A NEED, named in my
-//      report: a reader of the boss builder that answers null there. To undo: drop the try.
+//   4. THE KNIGHT IS NOT STILL as the rules count it: the count `still` of the fight's kept Hold Still is 0,
+//      read through the bosses' builder's reader `holdStillKept(fight)` of src/sim/boss/bombardier-la1.ts
+//      ("the still knight read through the reader of the boss builder ..., never the bag by its key"). The
+//      reader answers null where the fight keeps no Hold Still (another boss's fight, the Bombardier with no
+//      signature): such a fight kicks no dust.
+//      The lead's order of Dec 7, 2026, 3:19 PM MT ("the dust reads holdStillKept in place of the guard you
+//      wrote round holdStillOwn"). Before it the scene asked `holdStillOwn`, which throws there, inside a
+//      guard that took every throw for "keeps none"; a fault in the reading is now thrown on.
 import type { BossFight, State } from '../../sim/contract';
-import { holdStillOwn } from '../../sim/boss/bombardier-la1';
+import { holdStillKept } from '../../sim/boss/bombardier-la1';
 import { strideFallsOn } from '../../world/effects/hoof';
 import { isLobRing } from './kegs';
 
-/** The rules' count of the ticks the knight has stood, of a fight that keeps Hold Still; null of any other fight (the PICK of 4). */
+/** The rules' count of the ticks the knight has stood, of a fight that keeps Hold Still; null of any other fight (4 of the head). */
 export function stoodTicks(fight: BossFight): number | null {
-  try {
-    return holdStillOwn(fight).still;
-  } catch {
-    return null;
-  }
+  const kept = holdStillKept(fight);
+  return kept === null ? null : kept.still;
 }
 
 /** True while a ring of the Keg Lob stands in its tell (the PICK of 3). */
