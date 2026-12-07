@@ -2,6 +2,111 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE KEEP OF THE WORD: A FALCON'S DIVE WRITES `sinceTurn`, EVERY FLOWN CIRCLE IS HELD TO IT, THE HUNT'S ARROW IS MEASURED (Dec 7, 2026, 10:33 AM MT)
+
+FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED by playing them: 17 of 17 play whole equal to their checkpoints
+on this tree). src/data/MANIFEST.json: NOT MOVED. No ride stored by me. It is a mover of the hash of any ride on
+which a falcon dives (the Storm Falcons, the Storm Eagles, The Wild Hunt); the rides T57 records are not on my
+tree and are NOT PLAYED by me. FOR THE ROUND AFTER T57 (the lead's condition).
+
+The lead's yes of Dec 7, 9:40 AM MT (the row as changed; the lend of src/sim/weapons/storm_falcons.ts for the
+ONE writer of the dive; ONE sha over 5b119230; one low line went to the weapons builder at 9:41 AM MT before I
+touched it). The code is 6b4cf162b4fb6417c9ee56ad2d5ff3acbd61f191; this report is one commit on top and moves no
+code; the head is named in my mail.
+
+### A CORRECTION OF MY OWN MAIL
+
+My mail of 9:38 AM MT said the weapons lay a shot in flight at FIVE sites. WRONG: there are SIX. The sixth is the
+falcon's dive (storm_falcons.ts, the shape `dive<n>@<born>`, `flight` while it flies), a circle at its place
+that said no word. I said so at 9:39 AM MT. The keep test below is what found it and now holds the count.
+
+### WHAT IS IN IT (over 5b119230, 5 files)
+
+| file | what |
+|---|---|
+| src/sim/weapons/storm_falcons.ts | the writer: a dive keeps the perch it left (`rx`, `ry`, set on every tick of its rise) and, while it is a shot in flight, its shape says the straight way from there. No rule, no hit, no flight is moved |
+| tests/sim/weapons/since_turn_keep.test.ts | new, 43 tests: every weapon at its first rank and evolved and every fusion that has a file is run, and every shape in flight laid as a circle says the word; the weapons that lay one are the four named and no other |
+| tests/sim/weapons/falcon_dive_since_turn.test.ts | new, 12 tests: four rules on the Storm Falcons, the Storm Eagles and The Wild Hunt's flock |
+| tests/sim/weapons/wild_hunt_arrow_way.test.ts | new, 1 test: a measure with no bar, printed |
+| work/reports/weapons_helper.md | this file |
+
+### THE RULE AS BUILT (the lead's working pick of 9:40 AM MT, marked at its line with its undo)
+
+- A DIVE HAS NO TURN. It flies toward its foe's place of each tick; the bends toward a foe that moves are none.
+- THE RELEASE is the perch it left: its place on its circle on the last tick of its rise.
+- IN FLIGHT its shape says the straight length from that perch to its place on this tick: one step on the first
+  tick of the flight, as the glaive on the tick of its throw (the same pick, accepted at 9:37 AM MT).
+- RISING (a tell) and STRIKING it is no shot in flight and says none (the guard sinceTurnStrays forbids it).
+- The Wild Hunt's flock is the same code (`flock` of storm_falcons.ts), so its dives say it too.
+- To undo: say no `sinceTurn` at the dive's `show`, and take `rx`, `ry` off the dive.
+
+### THE TWO ANGLES (the lead's ask: printed, no bar). BOTH ARE OVER 20 DEGREES.
+
+Each is the greatest angle between the shot's way on a tick and the straight line from its release to its place
+on that tick, at a lone foe that runs across the knight's way at the build's mount speed, the knight standing.
+No test holds either figure: each test holds only its bed and prints.
+
+| shot | row | greatest angle | at tick | printed by |
+|---|---|---|---|---|
+| the dive | Storm Falcons Rank 1, Storm Eagles, The Wild Hunt's flock (the three are equal) | 24.39 degrees | 33 | falcon_dive_since_turn.test.ts, rule (3), `FALCON DIVE, ...` |
+| the Hunt's arrow | The Wild Hunt | 25.54 degrees | 23 | wild_hunt_arrow_way.test.ts, `WILD HUNT ARROW, ...` (60 arrow ticks read, 28 with a turn) |
+
+For the dive the word is the straight line and tells no lie of its length; the bend is the look's to draw, as
+the glaive's back leg (the lead's ruling of 8:50 AM MT). UNKNOWN: whether any look draws a trace behind a dive
+or an arrow today (I read no line of src/world).
+
+### MY PICK ON THE ARROW: NO WORD. IT STANDS AS IT IS.
+
+- Its shape is a capsule: the piece it flew on this tick, both ends. A look that wants a trace has the true way
+  tick by tick from the capsules themselves, bends and all, and needs no word.
+- The contract's own PICK at `sinceTurn` (types.ts) rests on "a weapon's shape in flight is listed as a circle
+  at its place and not as the piece flown". A capsule IS the piece flown; the word has no one place to end at.
+- The Longbow's arrow and the Cinder Hatchets are capsules in flight and say none: one habit for capsules.
+- Its way turns on up to every tick (28 of 60 here; BALANCE-weapons.md l.1122, "turning up to 360 deg a
+  second"). A word set to nought at each turn would be one step for ever; a word from the hand lies by 25.54
+  degrees here and by more at a foe that passes behind.
+- The other way, if the lead rules it: the straight way from the hand on the capsule, as the dive; it moves the
+  hash of every ride on which the Hunt looses, and the contract's sentence wants a line for capsules first
+  (the contract builder's file, not mine).
+
+### FINDING
+
+- The contract's sentence at `sinceTurn` says "on a shape that says `flight` alone" and its PICK presumes a
+  circle. Three capsules in flight (longbow.ts, cinder_hatchets.ts, the_wild_hunt.ts) say no word and the guard
+  lets them. since_turn_keep.test.ts holds the circles alone and names that in its head. If the contract
+  builder wants the sentence to say "a circle in flight", it is one line of his.
+
+### MEASURED (all on head 6b4cf162, the code's own commit, over 5b119230 over main c1274b26)
+
+| what | command | result |
+|---|---|---|
+| red first, the two tests alone (commit da166ca4) | `npx vitest run tests/sim/weapons/since_turn_keep.test.ts tests/sim/weapons/falcon_dive_since_turn.test.ts` | 15 red of 55: the dive's 12 of 12, and the keep's 3 rows (storm_falcons Rank 1, storm_falcons Evolved, the_wild_hunt), each by the word's absence |
+| the two files with the writer | the same command | 55 of 55 green, exit 0 |
+| the test's teeth: three made faults of the writer, each laid and undone | the same command on each | the word said while it rises: 3 of 55 red; the perch not kept (the release = the knight's place): 6 of 55 red; the sum of the steps in place of the straight way: 3 of 55 red. I read the counts alone, not which rows: the rows are UNKNOWN |
+| the arrow's measure | `npx vitest run tests/sim/weapons/wild_hunt_arrow_way.test.ts` | 1 of 1 green, the line printed |
+| the falcons' and the Hunt's own tests beside it | `npx vitest run tests/sim/weapons/dive_tell.test.ts tests/sim/weapons/shape_show.test.ts tests/sim/weapons/storm_falcons tests/sim/weapons/the_wild_hunt` | 8 files, 159 of 159 green |
+| my folder | `nice npx vitest run tests/sim/weapons` | exit 0: 114 files, 3,396 tests, 3,395 passed, 1 skipped, 0 failed (9:45:49 to 10:04:59 AM MT; before it 111 files and 3,340 tests: the 3 new files and their 56 tests) |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0: 177 files, 1,780 tests, 1,739 passed, 37 skipped, 4 todo, 0 failed (10:04:59 to 10:15:54 AM MT) |
+| the stored rides, played | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0: 29 of 29 green, of them the 17 rows "<ride> passes the guard, played whole" (6 of replays/, 11 of judged/), 0 failed (10:15:54 to 10:32:43 AM MT) |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0 |
+| the build | `nice npm run build` | exit 0 (tsc and the build 10:32:43 to 10:33:24 AM MT; dist/ removed after) |
+| the three new files at the start view of 1.00 | `/tmp/lay1.sh` (field_zoom_start 1.00, undone after, never committed), then the three files | 56 of 56 green, the two angles the same to the last digit (the folder run is at the data's 0.75) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+THE WHOLE `npm test`: NOT RUN (the lead's rule). tests/scenes, tests/world: NOT RUN (not my folders).
+STATED: `storm_falcons` and `the_wild_hunt` are in no stored ride's list of weapons (the table of the Rune
+Stones' section below, my probe of 8:11 AM MT on 8c08e4d3), which is why none moves; the dive's kept perch
+(`rx`, `ry`, the slot's own state, from the tick a dive begins) and the shape's word are hashed (hash.ts, rules
+1 and 9), so a ride that holds the Falcons or the Hunt would hash anew from its first dive.
+
+### OPEN
+
+- UNKNOWN: how the trace looks in the game with the word (no still made).
+- The scene's nought (finding 1 of the Rune Stones' section below) cannot meet a dive: its word in flight is one
+  step or more on the first tick (STATED from the rule; rule (2) of the test holds the one step at a still foe).
+
+The chain ran alone on my machine (nothing beside it), each step on a clean tree at 6b4cf162 (its begin file: the head, no line of `git status --short`). Main was c1274b26 still at 10:33 AM MT (`git ls-remote origin refs/heads/main`), so no main is merged under this.
+
 ## THE RIME GLAIVE WRITES `WeaponShape.sinceTurn`: THE STRAIGHT WAY FROM THE RELEASE, THEN FROM ITS TURN (Dec 7, 2026, 9:37 AM MT)
 
 FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED by playing them: 17 of 17 play whole equal to their checkpoints
