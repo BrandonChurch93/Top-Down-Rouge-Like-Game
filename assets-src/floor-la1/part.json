@@ -29,6 +29,11 @@
       "from": "original/floor_decals_t1.png"
     },
     {
+      "name": "flowers_violet_b",
+      "file": "flowers_violet_b.png",
+      "from": "original/floor_tufts_t2.png"
+    },
+    {
       "name": "flowers_yellow",
       "file": "flowers_yellow.png",
       "from": "original/floor_decals_t1.png"
@@ -287,6 +292,11 @@
       "name": "stones_d",
       "file": "stones_d.png",
       "from": "original/floor_decals_t2.png"
+    },
+    {
+      "name": "stones_e",
+      "file": "stones_e.png",
+      "from": "original/floor_tufts_t2.png"
     },
     {
       "name": "wear_a",

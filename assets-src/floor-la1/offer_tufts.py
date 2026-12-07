@@ -107,7 +107,10 @@ def main():
         open(os.path.join(folder, 'all', f'{i + 1}.png'), 'wb').write(png)
         six.append(fact)
         if name is None: continue
-        assert name not in names, name
+        # SINCE THE CUT-IN (the lead's ruling of Dec 7, 2026, 5:44 AM MT: the violet (4) and the cobbles (6) are in the
+        # game, make.py, TUFTS_MORE): a chosen picture the part already holds is the game's and no offer; it stays in
+        # the strip (all/). The sheet of more pictures of tufts is of its own tree (13ebe938), where all three were offers.
+        if name in names: continue
         open(os.path.join(folder, name + '.png'), 'wb').write(png)
         part['frames'].append({'name': name, 'file': name + '.png', 'from': 'original/' + TAKE})
         more.append({'row': row, 'name': name, 'wL': fact['wL'], 'hL': fact['hL'], 'n': i + 1})

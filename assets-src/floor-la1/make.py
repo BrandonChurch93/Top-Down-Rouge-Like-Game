@@ -193,6 +193,12 @@ def cut(im, box, factor, pad=6):
 # held by tests/world/floors/floor.test.ts against the pack on disk, frame by frame.
 PACK_CLEAN_LO = 12
 
+# The take of more tufts (six cut-outs in reading order) and the two of it that are cut: the name each takes, its
+# place among the six and the kin whose scale it is cut at (a pick of names; the lead's ruling names the two).
+TUFTS_TAKE = 'floor_tufts_t2.png'
+TUFTS_CUT_OUTS = 6
+TUFTS_MORE = {'flowers_violet_b': (4, 'flowers'), 'stones_e': (6, 'stones')}
+
 def kept_box(png, whole):
     """The part of a file the pack keeps, [x0, y0, x1, y1) in the file's px: the whole file where the pack does
     not trim, else the box of every pixel whose alpha is above the packer's clean floor."""
@@ -245,6 +251,16 @@ def build():
     slab2_px_per_l = one_slab_px(im) / SLAB_L
     for name, box in zip(['stones_a', 'stones_b', 'stones_c', 'stones_d'], boxes[4:]):
         out = cut(im, box, px_per_l / slab2_px_per_l); came[name] = 'original/floor_decals_t2.png'
+        files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
+    # TWO PICTURES OF TUFTS MORE (the lead's ruling of Dec 7, 2026, 5:44 AM MT on the sheet of more pictures of
+    # tufts: "the two violet tufts (4) and the six cobbles (6) are cut in, the yellow crescent stays out"): the
+    # fourth and the sixth cut-out of the take of tufts (TUFTS_MORE), each cut as its kin above and AT ITS KIN'S
+    # SCALE: the violet at the px a L of the flowers of take 1, the cobbles at that of the stones of take 2 (the
+    # take was painted with those two as its references). The take's other four are not cut.
+    im, boxes = parts_of(orig(TUFTS_TAKE), grow=81)
+    assert len(boxes) == TUFTS_CUT_OUTS, boxes
+    for name, (n, kin) in TUFTS_MORE.items():
+        out = cut(im, boxes[n - 1], px_per_l / {'flowers': flowers_px_per_l, 'stones': slab2_px_per_l}[kin]); came[name] = 'original/' + TUFTS_TAKE
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
     # The paving: the six groups of the sixth sheet (flat tan slabs in loose grids, seven to sixteen to a
     # group and one of five lying apart), at the size that makes its middle slab LA1's 0.27 L, its stone and

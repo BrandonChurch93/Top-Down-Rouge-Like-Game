@@ -175,13 +175,25 @@ const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'pa
  *  - `lean`: 0.2 radians either way (about 11 degrees): a flower still stands and a stone's shade still falls its way;
  *  - the flowers' row names the violet as often as the yellow (until Dec 7, 2026 the yellow twice of three).
  * tests/world/floors/tufts.test.ts holds the row and that the cut moved the tufts alone.
+ * TWO PICTURES OF TUFTS MORE (the same finding of blind reading 3; the lead's ruling of Dec 7, 2026, 2:33 AM MT,
+ * "two or three more pictures of tufts on ONE sheet first", and on that sheet, 5:44 AM MT: "the two violet tufts (4)
+ * and the six cobbles (6) are cut in, the yellow crescent stays out"): `flowers_violet_b` and `stones_e`, cut by
+ * assets-src/floor-la1/make.py from the take of tufts at their kin's scale. Two frames more for land 1's pack.
+ * PICK (the two rows' order, none a number of the game):
+ *  - the flowers' row is the row of two said twice with the new violet in the second violet place: a cell of
+ *    flowers keeps its colour (the lay takes a cell's picture by its number over the row's length, layout.ts,
+ *    spotOf), a yellow cell holds the picture it held, the violet is still named as often as the yellow, and of the
+ *    violet cells half hold the new picture;
+ *  - the small stones' row names the new scatter last: five pictures, each in a fifth of the stones' cells, so
+ *    nearly every scatter of the field takes another picture than it had (as on the sheet the lead looked at).
+ * tests/world/floors/tufts.test.ts holds both rows and that this cut changed pictures alone.
  */
 const TUFT = { sizes: [0.8, 1], lean: 0.2 } as const;
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },
   PAVING,
-  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1, ...TUFT },
-  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1, ...TUFT },
+  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'stones_e'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1, ...TUFT },
+  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow', 'flowers_violet_b'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1, ...TUFT },
 ];
 
 /**

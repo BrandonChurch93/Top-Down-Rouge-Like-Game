@@ -38,6 +38,22 @@
       "original": "assets-src/floor-la1/original/floor_decals_t1.png",
       "original_sha256": "d376616225f5aef991056e3d1e95d4ae621b67bbd8c35651ad89a56d8b5c0b84"
     },
+    "flowers_violet_b": {
+      "px": [
+        69,
+        54
+      ],
+      "box": [
+        1,
+        1,
+        68,
+        53
+      ],
+      "wL": 0.679965,
+      "hL": 0.527734,
+      "original": "assets-src/floor-la1/original/floor_tufts_t2.png",
+      "original_sha256": "38eb21fb8a4f4f57e52d213d67f93685db7cd8cfa107d8e73a6b995232683a29"
+    },
     "flowers_yellow": {
       "px": [
         59,
@@ -1078,6 +1094,22 @@
       "original": "assets-src/floor-la1/original/floor_decals_t2.png",
       "original_sha256": "b15d277dbb7f6871a9187eac028f1cbafe13069103906c37d6722d3472e3d070"
     },
+    "stones_e": {
+      "px": [
+        95,
+        70
+      ],
+      "box": [
+        1,
+        1,
+        94,
+        69
+      ],
+      "wL": 0.943832,
+      "hL": 0.690114,
+      "original": "assets-src/floor-la1/original/floor_tufts_t2.png",
+      "original_sha256": "38eb21fb8a4f4f57e52d213d67f93685db7cd8cfa107d8e73a6b995232683a29"
+    },
     "wear_a": {
       "px": [
         985,
@@ -1162,6 +1194,7 @@
   "files": {
     "base.png": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
     "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
+    "flowers_violet_b.png": "f622f3d567282f338d8779ab23310c835664ea1a86ae82725c2580163832c0bd",
     "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
     "paving_a.png": "0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d",
     "paving_a_p1.png": "ad87ac32ef9df5fecb93af2c81e95a08a7c7a63559909bec7d49040dcfa2cbc4",
@@ -1227,6 +1260,7 @@
     "stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
     "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
     "stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f",
+    "stones_e.png": "8903c84b6b11a6c07612d1792c00533648e8c99cf28228064432fe17b5148818",
     "wear_a.png": "26538ee5a2e55b9797dedcac0756a96c6d3a796dc4afc4ece213959021230d2d",
     "wear_b.png": "09e5bc37fe714975a810be8e42032878a130c983e07fbda1ac98be11d2b213ea",
     "wear_c.png": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127",
@@ -1237,6 +1271,7 @@
     "original/floor_base_t9.png": "5df3984a747d6e390023ae071da40cfcc741a0a9beb0e80f28029b1a6f231c2b",
     "original/floor_decals_t1.png": "d376616225f5aef991056e3d1e95d4ae621b67bbd8c35651ad89a56d8b5c0b84",
     "original/floor_decals_t2.png": "b15d277dbb7f6871a9187eac028f1cbafe13069103906c37d6722d3472e3d070",
+    "original/floor_tufts_t2.png": "38eb21fb8a4f4f57e52d213d67f93685db7cd8cfa107d8e73a6b995232683a29",
     "original/floor_decals_t6.png": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563",
     "original/floor_earth_t7.png": "713ca6ff30834a5b8a2dd41539d1e4521b322ee893ca0e626ea89a3e1d22b87c",
     "original/solid_small_sheet_t1.png": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9",
