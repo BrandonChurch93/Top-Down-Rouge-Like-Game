@@ -50,6 +50,18 @@
  *   - where all six show, the land's three guards stand twice each;
  *   - nothing else is written: no helper is called for a figure and no hazard but the row's says the key.
  * The rider is put at other places of the ring from loop to loop, so that the aisle lies at other places.
+ * THE CASES of this test's ride, MEASURED by its own count on the cure (its MUSTER-CASE lines; 12 Muster
+ * Lines; the gap's middle in L to the left of the ring's middle; the chord at the start wall holds 3.39 L
+ * for the widest body; before the cure 2 of 6 showed in the first tell, the red):
+ *   - one side holds the whole chord and all the six, 6 of 6 show in the tell: the gap at 5.12 and at
+ *     -4.98 (the six 0.68 L apart);
+ *   - the side beyond the aisle has no floor on the chord and its guards wait for the wall: 5 of 6 show
+ *     with the gap at 2.50 or -2.50 (four Muster Lines, the five 0.70 L apart) and at 3.89 (0.85 L apart);
+ *     4 of 6 at 1.91 and at -1.93 (the four 0.74 and 0.75 L apart);
+ *   - the gap near the chord's middle, a short floor on either side, where a side's guards lie over one
+ *     another: 6 of 6 at -0.12 (three on 0.43 L, three on 0.18 L) and at 0.27 (three on 0.03 L, three on
+ *     0.58 L); 3 of 6 at 0.46 (three on 0.77 L; the other side's three wait). 10 pairs of neighbours stand
+ *     nearer than their two radii, all of them on these three Muster Lines; on the nine others none.
  * Before the cure of O1774 no hazard of the Muster Line said the key; before the cure of the tell the places
  * of the widest row stood at the start wall too, and those beyond the wall did not show there (ruleBefore).
  */
