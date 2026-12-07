@@ -403,13 +403,20 @@ export interface WorldItem {
    * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
    * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
    * WHILE THE WORLD STANDS (a hand, a pause, a chest: the gate's tick goes on, the world's does not, and
-   * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT) the scene runs a
-   * show of the rules and every kept shape out on the gate's ticks: `stateSince`, `until`, `endAt` and
-   * `keptUntil` are then EARLIER than the rules' ticks by the gate's ticks the world has stood since the
-   * scene first saw the show, and `t` by the same count, so that `sink.now` less `endAt` and `sink.now`
-   * less `stateSince` read as if the world's time had gone on; a show that ran out under a stand is listed
-   * kept (`t` 1, `endAt`, `keptUntil`) though the rules still list it, then no more, and does not come back
-   * when the world goes on. A show is a shape that says so (WeaponShape.show of
+   * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT, turned by his
+   * order of Dec 7, 2026, 2:23 AM MT: "a look of a shape stands by the WORLD's ticks while the world
+   * stands under a hand, a pause or a chest, and goes on from where it stood") a show of the rules WITH
+   * LIFE LEFT (its `until` ahead of the world's tick) stands with the world: at every step of the stand
+   * it is given as the rules say it, as on the step the world stopped, and when the world goes on it is
+   * listed on every tick the rules list it and goes on from where it stood. The scene runs out on the
+   * gate's ticks a show ON ITS LAST TICK when the world stops, every show after a run's end and every
+   * kept shape (which show runs is the scene's word: kinds.ts, SHOW_RUNS_OUT_WHEN): of these
+   * `stateSince`, `until`, `endAt` and `keptUntil` are then EARLIER than the rules' ticks by the gate's
+   * ticks the world has stood since the show began to run (a kept shape's: since it left the rules'
+   * list), and `t` by the same count, so that `sink.now` less `endAt` and `sink.now` less `stateSince`
+   * read as if the world's time had gone on; a show that ran out so is listed kept (`t` 1, `endAt`,
+   * `keptUntil`), then no more: on its last tick the rules list it no more once the world goes on, so
+   * nothing of it comes back. A show is a shape that says so (WeaponShape.show of
    * src/sim/contract/types.ts) and, where it does not say the word, a shape of no flight whose told life
    * is under the scene's short time (kinds.ts, shortShowTicks). A thing that stands in the world (a
    * flight, a shape of a longer told life, one whose end the rules rewrite each tick) is given as the rules
