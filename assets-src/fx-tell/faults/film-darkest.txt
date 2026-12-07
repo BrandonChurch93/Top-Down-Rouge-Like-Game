@@ -1,0 +1,35 @@
+THE RIM IN MOTION ON THE DARKEST FLOOR, THE FOUR WINDOWS (row O1920; the lead's order of Dec 7, 2026, 3:45 AM MT: "O1920 the rim in motion first")
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+TWO FILMS (mailed, committed nowhere: no film is committed), each 1920x1080, 16.67 s, RIM left beside HALF right, each window at true speed then at a quarter:
+- "Dusk Knight - The tell of a round about him then the strike in a crowd, RIM beside HALF, a foe's danger mark across it, true speed then a quarter, computer and iPad, the darkest floor of land 1, a stand-in - main 82bb6099 under 978020eb - 1920x1080.mp4" (2,867,940 B). Measures: proof/film-darkest-computer-ipad-measures.json.
+- "Dusk Knight - The tell of a round about him then the strike in a crowd, RIM beside HALF, a foe's danger mark across it, true speed then a quarter, sideways and upright phone, the darkest floor, a stand-in - main 82bb6099 under 978020eb - 1920x1080.mp4" (2,915,236 B). Measures: proof/film-darkest-phones-measures.json.
+Made by assets-src/fx-tell/film_windows.py from stills of src/world/effects/dev/still.mjs (level 1.1, seed 20261202, the Pyre Nova as starter, the page's own rider steered at the bodies from tick 900; NOT a stored ride). Each pane is the window's own picture cut about him at 100 percent (960x1000 of the window, never enlarged): a phone's or the iPad's whole window is not in the film.
+"The darkest floor of land 1" is level 1.1, a meadow (the pane's mean colour about 130,110,50 by my read of a look picture, STATED): the darkest of the land's floors I have, not a dark floor.
+
+No number is given. What a fresh eye would fault, by the kinds of kit/FAULTS.md. READ FROM STRIPS OF THE FILMS' PICTURES, not from watching them move: what only motion shows is UNKNOWN to me and is the lead's look.
+
+1. Flicker or pop. The RIM stands whole on the tell's first tick and is gone whole on the tick the ring begins: no rise, no fall, in all four windows. Over a quarter of a second it is a blink of a pale disc. (The same fault as on the palest paving, faults/film.txt fault 1.)
+2. One thing reads as another. On the meadow the RIM is a pale white disc, strongest at its rim: it reads as mist or frost about him, not as fire gathering. Nothing in it says the Pyre Nova. It is found at once in all four windows.
+3. One thing reads as another (kept from faults/film.txt fault 2, unchanged by the floor). The middle is left clear and the fire begins at the middle: the band says the strike lands on the band.
+4. Visible seam or edge. Where the foe's danger mark lies across the round, the round's pale light is cut at the mark's border: the rim of the round breaks there and takes up again on the far side. In all four windows.
+5. The mark under the round reads a little weaker under the RIM than under the HALF in all four windows: pixels that lean toward rose in the cut during the round's tell, RIM against HALF: computer 134,240 against 142,903; iPad 186,041 against 196,693; sideways phone 175,399 against 190,826; upright phone 208,226 against 218,483 (MEASURED, the two measures files). The mark is found in both.
+6. Empty or unfinished area: the HALF is a faint disc on this floor; it is found, more weakly than the RIM. Blurry where it should be sharp: the outer edge of both is soft, for a thing that says a reach.
+7. NOT A FAULT OF THE PAINT, said so the film is not misread: at tick 976 (the ring's first) the rules stand for 20 steps in every window, because a hand of cards opens (the first level up from the kills). The dev page draws no hand and its rider takes the first card; the film keeps those 20 pictures and its bar says THE RULES STAND. After the card a pale wedge of another weapon shows beside him in the ring's time. On the sideways phone the knight is hit on the tell's last tick (the scene's white flash on him).
+8. A STAND-IN, said in the films' names: the tell is the dev page's twin laid over the rules' own wind-up (ticks 961 to 975; the scene lists no tell of this weapon), and the mark is a copy of a foe's Heavy Cleave seen on level 1.5's scans (no foe's mark came on level 1.1 by tick 1600), laid at tick 958; it hurts nobody.
+
+MEASURED ON THE DRAWN PICTURES (the films' script proves these before it writes a film, and dies otherwise):
+- The two ways are one ride: outside the tell's 15 ticks the RIM's and the HALF's pictures differ in 0 px, in every window.
+- In the tell they differ in every tick: computer 277,541 to 279,697 px; iPad 423,664 to 430,340; sideways phone 406,696 to 410,762; upright phone 413,300 to 419,024.
+- The round's size on the still: computer 640 by 640 px drawn (640.0 by the page, 106.67 px to a length); iPad 788 to 789 (788.3, 131.38); both phones 771 to 772 (771.5, 128.59).
+- The round's place: the middle of the drawn round off the knight's point of that picture, the worst tick: computer 0.5 px, iPad 0.4, sideways phone 0.3, upright phone 0.2 (0 wanted); the listed twin 0.0 off in all.
+- The mark is read back from the drawn picture: rose-leaning px gained by the last tick before the round's tell against the sector's laid area: computer 60,829 against 68,263; iPad 91,047 against 103,557; sideways phone 89,084 against 99,202; upright phone 103,531 against 99,202.
+- Bodies in the round as the ring begins: computer 6, iPad 3, sideways phone 2, upright phone 4.
+
+NOT DONE: the evolved forms (Pyre of Kings, Frostfire Maelstrom) in a ride. No start gives an evolved form: the starter is the base weapon at its first rank and an evolved form comes only by the recipes in a long earned ride; the dev page writes nothing into a state. MY PICK: taken when the scene lists a rules' tell of the weapon, or in a long ride later; nothing is built for it.
+
+MY PICK: the RIM stays the working value as ruled until Brandon has seen it move; faults 1 to 4 are named for that look, nothing is built on them.
+
+CORRECTION, Dec 7, 2026, 5:16 AM MT (said to the lead at 4:46 AM MT; his word of 4:47 AM MT: "read as NOT JUDGED"). Nothing above is rewritten.
+- Fault 5 is NOT PROVEN and is not judged. Its count is every rose-leaning px of the whole cut, the floor included, so it says nothing of the mark's own edge; and the mark's two edge lines are laid ABOVE the weapons' looks on this tree (MARK_EDGES_LISTED, src/scenes/level/kinds.ts l.477, STATED; seen by eye on the stills). It is replaced by THE EDGE COUNT, faults/edge-count.txt (the lead's word of 4:47 AM MT), which counts the mark's dark edge and its pale line on the drawn pictures, under the round's light against beside it.
+- The line of "MEASURED ON THE DRAWN PICTURES" that reads the mark back by rose-leaning px stands as a proof that a mark is drawn; it is no measure of how well its edge reads.

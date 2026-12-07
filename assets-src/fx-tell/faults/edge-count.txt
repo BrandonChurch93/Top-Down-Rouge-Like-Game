@@ -1,0 +1,30 @@
+THE COUNT OF A DANGER MARK'S EDGE UNDER THE ROUND'S LIGHT, RIM AND HALF, THE FOUR WINDOWS (the lead's word of Dec 7, 2026, 4:47 AM MT: "the px of the marks dark edge and of its pale line under the rounds light against beside it, RIM and HALF, the four windows, at the tick of the rounds strongest light; that is the measure that says whether a weapons light hides where a danger ends")
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written Dec 7, 2026, 5:16 AM MT. It takes the place of fault 5 of faults/film-darkest.txt (NOT PROVEN). Script: assets-src/fx-tell/edge_count.py (its head says the stills and what is counted); the stills' cut for the disk: edge_count_cut.py. Measures: proof/edge-count-measures.json. Proof (1060x1590, 1,703,864 B): "Dusk Knight - A danger marks dark edge and pale line alone, under the RIM and under the HALF of the rounds tell, the four windows, the darkest floor - main 82bb6099 under 2b66ad4a - 1060x1590.png".
+
+A STAND-IN, as the films: the round's tell is the dev page's twin over the rules' own wind-up ticks (961 to 975; the scene lists no tell of this weapon); the mark is a copy of a foe's Heavy Cleave laid by the page at tick 958, it hurts nobody. One ride of the page a state (level 1.1, seed 20261202, the Pyre Nova), six states a window: the mark and the round (RIM, HALF), the mark alone, the round alone (RIM, HALF), neither. Everything below is read from the DRAWN pictures, none of it from the state.
+
+MEASURED (the script proves the first three before it counts, and dies otherwise):
+- One ride: the six states of a window hold the same ticks and his point is drawn at the same px in each.
+- The states differ: on the tick counted each pair the count reads is not equal pixel for pixel, in every window and way.
+- THE ROUND TOUCHES NO PX OF THE MARK'S EDGE: of the dark edge's px and of the pale line's px, 0 are changed at all by the round, RIM or HALF, in all four windows (the mark's lines are laid over the weapons' looks).
+- THE DARK EDGE (a px of the mark under 70 of light and 50 or more darker than the picture without the mark; the sheets' own pick): under the round's light every px still passes the same test against the round alone: computer 6,248 of 6,248 (RIM) and 9,175 of 9,175 (HALF); iPad 8,277 of 8,277 and 11,457 of 11,457; sideways phone 8,029 of 8,029 and 12,646 of 12,646; upright phone 5,528 of 5,528 and 6,611 of 6,611. It stands DARKER against the lit floor than against the bare one: on the computer 151.6 under the RIM against 103.1 before the round (129.3 against 103.7 under the HALF).
+- THE PALE LINE (a px of the mark 40 or more lighter than the picture without the mark, within 4 px of the dark edge; PICKS of the script): the line keeps its own colour, but the floor it lies on is lit toward it. Px of the line under the light that still stand 40 or more above the round alone:
+    computer        RIM   257 of 2,964 (9 in 100)    HALF 2,472 of 4,307 (57 in 100)    beside the light 1,380 of 1,382
+    iPad            RIM   362 of 4,004 (9 in 100)    HALF 3,409 of 5,443 (63 in 100)    beside the light 1,613 of 1,613
+    sideways phone  RIM   298 of 3,917 (8 in 100)    HALF 3,235 of 5,954 (54 in 100)    beside the light 2,227 of 2,227
+    upright phone   RIM   989 of 2,492 (40 in 100)   HALF 1,743 of 3,169 (55 in 100)    beside the light 2,948 of 2,948
+  How far the line stands above the picture without the mark, the mean, before the round and under it: computer 69.9 then 19.1 (RIM), 70.1 then 43.9 (HALF); iPad 72.2 then 21.3, 73.0 then 46.7; sideways phone 69.3 then 19.3, 70.2 then 43.8; upright phone 65.7 then 34.1, 71.8 then 47.3.
+- The light itself where it falls about the mark, the mean and the most it adds: RIM 38.5 and 91.3 (computer; the other windows 38.2 to 38.6 and 88.7 to 94.0); HALF 23.3 and 49.1 (23.4 to 23.6 and 48.6 to 49.1).
+- The tick counted is the tell's tick at which the two ways together add the most light about the mark (computer 975, iPad 962, sideways phone 972, upright phone 963); the light added differs by under 3 in 100 from tick to tick of the tell (the RIM is whole on every tick), so the tick moves with what lies in the cut as he rides.
+- Beside the light, the px the round changes that the round alone does not: 1 to 31 (RIM), 49 to 214 (HALF), a window: where the mark's wash lies over the round's faint end.
+
+WHAT IT SAYS:
+1. The round's light does NOT hide where a danger ends: the mark's dark edge is whole under it, untouched, and reads darker against the lit floor than against the bare one. In all four windows, both ways.
+2. One thing reads as another, weakly: the pale line loses most of its lead over the floor under the RIM (about 70 down to about 20; 8 to 9 px in 100 still pass on the computer, the iPad and the sideways phone, 40 in 100 on the upright phone) and about a third of it under the HALF (about 70 down to about 45; 54 to 63 in 100 pass). The RIM flattens it more than the HALF in all four windows. By my eye on the proof at 100 percent the pink line is still found under the RIM, because it lies against the dark edge; what reads weaker is the mark's inside, washed toward the round's pale white.
+3. So the direction of the old fault 5 holds (the mark is weaker under the RIM than under the HALF) and its size is now measured where it matters: the edge is safe, the pale line and the inside pay.
+
+NOT COUNTED: the strike's ring over a mark (the ring is the rules' own shape and brighter; the films show it); another weapon's light; the palest paving; a mark's chevrons.
+
+MY PICK: nothing is built. The RIM stays the working value as ruled, until Brandon has seen it move. If his look finds the mark washed under the round, the cure is mine and small: the RIM's own strength taken down, by name (a cure inside a mark's reach alone is not possible by paint: the round lies under the mark).

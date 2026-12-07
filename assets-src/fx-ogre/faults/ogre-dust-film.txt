@@ -1,0 +1,56 @@
+THE OGRE'S SHUFFLE DUST AS RULED, IN MOTION: WHAT A FRESH EYE WOULD FAULT (no picture gets a number until the comparison sets exist; the kinds are
+kit/FAULTS.md's). The ruling is the lead's mail of Dec 7, 2026, 5:57 AM MT on the sheet of 86a6c11d. Nothing is built: the dust is the way R of the dev
+page's draft (src/world/effects/dev/ogre.ts). The film is scratch (out/work/mail, committed nowhere); the strip of this folder's proof/ is its stills.
+
+HOW THIS WAS JUDGED (STATED). I cannot watch a film move. Every line below is read from the strip (each cut at 100 percent) and from pictures pulled back
+out of the encoded film, and from the script's measures (proof/ogre-dust-film-measures.json). What only an eye on the moving film can say is marked UNKNOWN.
+
+THE THREE CHANGES RULED, AND WHAT THE PICTURES SAY OF EACH
+ SOFT AT ITS RIM FROM THE FIRST TICK. Met to my eye on every cut: the cloud is the kept piece's own shape laid pale under the piece, no disc of the code.
+ NO WIDER THAN HIS TWO BOOTS. MEASURED: the cloud at its broadest 52 to 57 px on the computer against his two boots 80 px (the least of six measures on
+   the twin with no body), 61 to 69 px on the upright phone against 98. The draft may lay at the most 76.8 px (computer) and 92.59 px (phone).
+   The first make of this film laid it narrower (43 to 47 px against 80) and was all but unseen at true size; it was widened ONCE to the breadth the
+   sheet's B had, and the stills made again. No other tuning.
+ STRONGEST ON THE STEP, THINNED TO NOTHING BY ITS END. The PAINT is so (its strength falls evenly from the step's tick to nothing). What the EYE gets
+   is not: MEASURED, the light the cloud adds to the picture is most 9 to 10 ticks on of 24 on the two steps he walks (2 to 4 ticks on where he stands),
+   because the dust lies under the bodies and he stands on it on the step and walks off it. From its most it falls without a rise to 0 px left at the end
+   of the life on five of six steps (the sixth, the first step on the computer, wavers by a few px of his own moving limbs).
+
+FAULTS
+ 1. EMPTY OR UNFINISHED AREA. On the tick of the step the least is seen (he stands on it): a grey smudge under and beside the boot. The card's words are
+    "dust under the boot" (LA1-borderland-keep.md l.41) and the ruled place is under the bodies, so this is the ruling's own cost, not a slip of the draft.
+ 2. ONE THING READS AS ANOTHER: THE CLODS READ AS PEBBLES. Three dark specks beside the boot for five to six ticks; at true size they lie as dark dots on
+    the ground, they do not read as earth thrown. MY VERDICT BY THE RULING: OUT.
+ 3. FLICKER OR POP. The clods go at once: MEASURED 62 to 97 dark px held for five ticks, then none within one to two ticks.
+ 4. ONE THING READS AS ANOTHER. On the first four ticks the cloud is grey-brown (the thick kept piece is the grass's own dull tan): under the boot it reads
+    as a patch of shadow or wet earth; it reads as pale dust only from about 8 ticks on, when he has left it.
+ 5. FLAT MATERIAL / MOTION THAT FLOATS. The puff does not rise, roll or spread as a kicked cloud would; it lies where it fell, drifts a few px back
+    (MEASURED up to 8.7 px off the boot's px over its first three ticks) and thins. Soft and thinning, yes; a PUFF, only just: at 12 and 16 ticks on it
+    is a soft pale blot on the ground behind him. Whether it floats in motion: UNKNOWN (stills).
+ 6. EMPTY: SMALL AND FAINT AT TRUE SIZE. In the pictures pulled from the film at true speed it is a pale mark some 55 px across for under half a second
+    (seen on 23 ticks of 60 a second). On the tan earth (the third step) it stands off the floor less than on the grass.
+ 7. DOES NOT MATCH THE APPROVED PICTURE, as on the sheet: the body shows no lifted or planted boot on the step; the draft guesses the stepping boot.
+ 8. Shown on one floor alone (land 1's grass and bare earth). Paler and darker floors are not shown.
+
+CAN THE THREE PUFFS BE COUNTED WHILE HE WALKS (the lead's question)
+ MEASURED: never do two steps' dust live at once (the script dies if they do). The second and third steps fall 29 ticks apart on the computer (31 on the
+   phone); between the last px of one puff and the first of the next stand 6 ticks with no dust (8 on the phone); their places lie about 83 px apart on the
+   computer's picture. The first step stands 146 ticks before the second (149 on the phone).
+ MY READING: two puffs a half second apart at two places can be told as two. But THE RIDE HOLDS NO THREE QUICK STEPS: in this ride of level 1.3 the rules
+   give one step alone and then two quick ones; the third quick step (the card's l.37, the boots cross) is not among the steps the scan of 86a6c11d
+   found (six on the computer, seven on the phone, from tick 12780 on). So the film
+   shows three steps, of which only two run together. Whether three quick puffs can be counted is UNKNOWN from this ride: a third would
+   fall at a third place soon after the second's dust is gone, and I would expect it to count, but I have not seen it.
+ The count is weakest at the step itself (fault 1): each puff is seen best a sixth of a second AFTER its step, so the eye counts late.
+
+UNDER REDUCE MOTION (ruled): the cloud whole, the clods dropped. If the clods go OUT by fault 2, Reduced and ON are one picture.
+
+THE ROW FOR THE SCENE stays as written in faults/ogre-dust.txt (1), with the way R's breadth and strength; it is asked only after the lead's word on the film.
+
+QUESTIONS, each with my pick
+ (a) The clods. MY PICK: OUT (they read as pebbles and they pop).
+ (b) The grey first ticks (fault 4). MY PICK: the pale shape alone on the first third, the kept piece coming in over it after (paint alone, no take);
+     shown in a sheet with the scene's row, not in another film.
+ (c) Seen late (fault 1). MY PICK: leave it; the card says under the boot, and the sound carries the step's own tick.
+ (d) Three QUICK steps are not in this ride. MY PICK: do not hunt a ride for them now; the count is proved when the Wrong Foot is seen in a real fight
+     (a film of the scene's own, after the row lands).
