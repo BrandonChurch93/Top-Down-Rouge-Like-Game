@@ -2,6 +2,34 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 1:29 AM MT: the first level ridden whole in play (code 9974a5d7 on 42a7d2e9; no data moved)
+
+The lead's YES of 1:23 AM ("Your NEXT, the rest of the first level the same way: YES"). No mover: no file of src/, no stored ride, no setting, MANIFEST not moved; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 as before.
+
+**NEW tests/data/first-level-end-in-play.test.ts (6 tests; about 57 s alone, one ride of some 43,100 steps kept for all six; limit 240,000 ms).** The game's own first start (level 1 of land 1), kept alive, the real modules, a knight who gives no steer, an overlay answered as the bed's rider does, seed 1, ridden to the run's end. The wave clock stands still through a fight (game-plan/ENEMIES-behaviours.md l.697), so after the first fight each time is read on the wave clock as it stood when the event was sent.
+
+| What | The data's word | MEASURED, seed 1 | Held |
+|---|---|---|---|
+| The fights | `data.level(id).fights` (`boss_times_s`) | Giant Boar Raider warned with the wave clock on 300.0 s, Siege-Breaker Ogre on 600.0 s (625.2 s of the world's clock); each killed; the last alone says `last` | yes |
+| A boss's chest | ENEMIES-behaviours.md l.697: "Middle boss kills each pay a chest ... The clear pays its bonus, not a closing chest" | one chest dropped on the tick of the first kill, none on the tick of the last | yes |
+| Later elites | `eliteTimesS(level)` | 90, 180, 375, 450, 525 s of the wave clock, and no other | yes |
+| Quarter marks | `quarterBonusMarksS(lengthS)` | 150, 300, 450 s of the wave clock; `gold.quarters` 3 | yes |
+| Events | `ev_<kind>_first_s`, `ev_min_gap_s`, `ev_boss_clear_s` (BALANCE.md l.323 to l.330) | stampede 120.0, 210.0, ring 240.0, stampede 300.0, ambush 320.0, stampede 390.0, ring 410.0, ambush 430.0, stampede 480.0, ring 540.0, ambush 560.0; none before its kind's first time, none nearer the one before than 20 s, none in the 20 s before a warning | yes |
+| The end | the contract's EndRoute | `clear` at 718.4 s of the world's clock; one `runEnded`, its gold the state's | yes |
+| Gold banked | the sum of `gold.lines` | 1,056 = coin 140 + pouch 50 + chest_gold 180 + boss_gold_pile 80 + breakable 1 + chest_gold_at_end 180 + quarter_bonus 75 + clear_bonus 150 + first_clear_bonus 200 | yes |
+| The lines by a setting | `quarter_bonus` x 3 marks, `clear_bonus`, `first_clear_bonus`, `boss_gold_pile` x 2 fights, each times what gold is multiplied by (`land_gold_step` and Gold gain, read at every step: 1 at the least and the most) | 75, 150, 200, 80 | yes |
+| Chests left closed | GAME-PLAN-exact-rules.md l.63 (D9) | 3 of 6 dropped never opened; `chest_gold_at_end` 180 = `gold.chestGoldAtEnd`, no less than 3 x the least of `chest_gold` | yes |
+
+The two figures I did not understand before the test are understood: `boss_gold_pile` 80 is the setting 40 for each of the two fights (BALANCE.md l.399, "Boss's pile at death"), and `chest_gold_at_end` is the stored base gold of each chest never opened (60 each for the three of seed 1).
+
+**Not red first:** the game agrees with every row. Shown able to fail: a scratch copy (the route word changed, one gold added to each line's floor, one tick added to each fight's, each elite's time and to the gap, the chests' floor raised) gave 6 failed of 6; removed, never committed.
+
+**SEEN, NOT JUDGED (a question to the lead with my pick).** On the very tick the first boss dies (wave clock 300.0 s) the stampede that fell due at the fight's own time starts, and the first ambush follows 20 s later (320.0 s), both inside the 30 s the plan calls "a breath to read the chest" (`post_boss_dip_s`, BALANCE.md l.291: "Minimum and flow drop after each boss"). The plan lays that breath on the minimum and the flow, and forbids an event only in the 20 s BEFORE a warning (l.330); no line forbids one after a kill. A player meets it at about 5:25 of his first level. MY PICK: leave it as it is, by the letter; if the breath is to hold for events too it is a plan line (the lead's) and then the events' owner's row.
+
+**NOT MEASURED:** seed 2 by the committed test (a scratch ride of seed 2 before the test, removed, gave the same times, the last boss killed 67.6 s after its warning and 1,157 gold banked: 131, 50, 180, 80, 21, 270, 75, 150, 200); a knight who steers; any screen; the 16 stored rides (not played on my tree; the lead's join records them once).
+
+**MEASURED own list on this tree, alone (nothing beside it on my machine), 1:26:41 to 1:28:29 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; tests/data with the two of every quick list: 101 files, 497 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule).
+
 ## Dec 7, 2026, 1:17 AM MT: the first level's beats held in play (code 9a316afc on e4ba85c5; no data moved)
 
 The lead's YES of 1:13 AM ("Your next, the first-run table against play by a knight who fights: YES"). The data's first-run table (src/data/first-run.json) is a list of what the first run needs, heading by heading, not a list of beats; the beats are the views and settings it names for the spawn director and the chest. Each was measured in play first (scratch rides, not committed), then held. The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
