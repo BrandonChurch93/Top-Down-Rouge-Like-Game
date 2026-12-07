@@ -242,6 +242,9 @@ def main():
         gray = {t: jobs['wing'][t][1].sum(axis=2)[PH - 130:PH - 10, 20:PW - 20] for t in ticks}
         moves = []
         for t in ticks[:-1]:
+            # a hit shakes the camera (the build team's): a pair of stills with a tick on which he stands white of a hit, or in the hurt after it, is left out
+            if t in white or t + 1 in white or t in hurting or t + 1 in hurting:
+                continue
             a0 = gray[t][10:-10, 14:-14]
             best = min(((float(np.abs(a0 - np.roll(np.roll(gray[t + 1], dx, 1), dy, 0)[10:-10, 14:-14]).mean()), dx, dy) for dx in range(-13, 14) for dy in range(-9, 10)))
             # where the camera is held at the level's edge (the paving's lower wall) HE moves in the pane and the floor moves the less: his ride over the floor
@@ -256,7 +259,7 @@ def main():
         strongest = max(life, key=lambda r: r['light_added'])
         after = [r for r in life if r['step'] >= strongest['step']]
         rises = [r['step'] for p, r in zip(after, after[1:]) if r['light_added'] > p['light_added']]
-        tips = [r['tips_across_his_way_half_their_difference_px'] for r in after if 'tips_across_his_way_half_their_difference_px' in r and r['tick'] not in white and r['tick'] not in hurting]
+        tips = [r['tips_across_his_way_half_their_difference_px'] for r in after if 'tips_across_his_way_half_their_difference_px' in r and r['px_lightened_by_SOLID_or_more'] > 0 and r['tick'] not in white and r['tick'] not in hurting]   # read while some px is still lightened by SOLID or more: a thinner light falls under FOUND in places on the paving, and a tip not found is no place of the light
         panes.append({'floor': fl, 'window': win, 'title': title, 'jobs': jobs, 'him': him, 'box': box, 'white': white, 'hurting': hurting, 'rows': rows,
                       'measures': {'floor': FLOOR[fl], 'window': win, 'window_px': said['window_px'], 'pane_cut_of_the_window': box, 'px_per_L': px_per_l,
                                    'his_way_in_the_picture_at_the_sweep_and_at_the_last_tick': [[round(v, 3) for v in ways[at]], [round(v, 3) for v in ways[ticks[-1]]]],
@@ -265,7 +268,7 @@ def main():
                                    'the_hurt_after_it_at_ticks': [hurting[0], hurting[-1]] if hurting else [],
                                    'lit_steps': [lit[0], lit[-1]], 'the_strongest_step': strongest['step'], 'px_changed_most': max(r['px_changed'] for r in rows),
                                    'steps_after_the_strongest_on_which_the_light_added_rises': rises,
-                                   'tips_across_his_way_half_their_difference_px_least_and_most_after_the_strongest': [min(tips), max(tips)] if tips else None,
+                                   'tips_across_his_way_half_their_difference_px_least_and_most_from_the_strongest_step_while_some_px_is_lightened_by_SOLID_or_more': [min(tips), max(tips)] if tips else None,
                                    'the_wing_px_changed_mean_by_state': means,
                                    'the_wing_px_changed_least_and_most_by_state': {k: [min(v), max(v)] for k, v in by_state.items()},
                                    'rideAs': said.get('rideAs'), 'each_step': rows}})
