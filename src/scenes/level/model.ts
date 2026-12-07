@@ -4269,7 +4269,8 @@ export class SceneModel {
       // where its first listing stands, with the rules' own phase; the reach is listed from its strike on.
       // PICK (the effects' painter asked the tell "on the ground under every danger mark's fill and every
       // body (where the reach is)"; the ruling says "on its own layer"): the layer its first listing has
-      // today, so no tell of another weapon moves. To undo: this line and its like below.
+      // today, so no tell of another weapon moves. A WORKING PICK: the lead rules the layer (his mail of
+      // 8:26 PM MT), and no test holds it. To undo: this line and its like below.
       if (reach && sh.phase === SHAPE_TELL) continue;
       if (blocking && sh.phase === CHARGE_ARMED && sh.weapon === CHARGE_LOOK && sh.shape.kind === CHARGE_SHIELD_SHAPE) continue;
       const seen = this.shapesSeen.get(sh.id);

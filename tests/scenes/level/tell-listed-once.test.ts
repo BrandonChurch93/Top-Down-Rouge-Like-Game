@@ -6,18 +6,16 @@
 // twice over").
 // THE TWO SHAPES that have a reach twin (kinds.ts, SHAPES_REACH_UNDER_THE_MARKS): the Greatsword's sector and
 // the Lance's capsule. Held here of both, in every window of Phase 1, at each part of a picture:
-//  - in the phase `tell` the shape is listed ONCE, with the state `tell`, ON ITS OWN LAYER (where its first
-//    listing stands while it is live: the sword's over the knight, the Lance's where its live thrust is), and
-//    no item of it says the reach;
+//  - in the phase `tell` the shape is listed ONCE, with the state `tell`, and no item of it says the reach;
 //  - RED CONTROL: the same shape `live` beside it is listed twice, as before the row;
 //  - a tell that goes live is listed twice from that tick; a tell that left the rules' list and never struck
 //    has no reach twin while the scene keeps it;
 //  - a tell of a weapon that has no reach twin is listed once, as before.
 // RED before the row: a tell of either was listed twice, the second as `reach`.
-// PICK (the lead's "on its own layer"; the effects' painter asked the tell "on the ground under every danger
-// mark's fill and every body (where the reach is)"): the layer the shape's first listing has today, so no
-// tell of another weapon moves (a rising falcon's own circle is a tell and no ground mark). To undo: the one
-// condition in model.ts (shapes), or a row of a list of tells that lie on the ground.
+// THE LAYER OF THE ONE LISTING IS NOT HELD HERE (the lead's mail of Dec 6, 2026, 8:26 PM MT: the layer its
+// first listing has today "stands as your working pick for this sha; I rule it after reading the plan and the
+// effects painters ask, and no test of yours may pin the layer before that"). The working pick is in
+// model.ts (shapes), marked there.
 // Not a test of the view: the bed is laid at a view of 1 by name. No number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -75,16 +73,14 @@ function begin(name: (typeof PHASE_1_WINDOWS)[number]): { state: State; model: S
 }
 
 const shapesOf = (list: DrawItem[], id: number): DrawItem[] => list.filter((it) => it.kind === 'shape' && it.id === id);
-/** How many items of the list that are no weapon's shape stand before the place `at`: the layer, as a count. */
-const before = (list: DrawItem[], at: number): number => list.slice(0, at).filter((it) => it.kind !== 'shape').length;
 
-describe("the tell of a knight's weapon is listed once, on its own layer, with no reach twin", () => {
+describe("the tell of a knight's weapon is listed once, with no reach twin", () => {
   it('the bed is of the row: the two shapes that have a reach twin, and a circle that has none', () => {
     expect(SHAPES_REACH_UNDER_THE_MARKS.map(([look, shape]) => `${look} ${shape}`).sort()).toEqual([`${greatsword.id} sector`, `${knightLance.id} capsule`].sort());
     expect(isShapeReachUnderTheMarks(greatsword.id, 'circle')).toBe(false);
   }, TEST_MS);
 
-  it('a tell is listed once, with the state `tell`, where its first listing stands while live; the live shape beside it twice (RED CONTROL), in every window of Phase 1', () => {
+  it('a tell is listed once, with the state `tell`; the live shape beside it twice (RED CONTROL), in every window of Phase 1', () => {
     for (const name of PHASE_1_WINDOWS) {
       const { state, model } = begin(name);
       for (const alpha of ALPHAS) {
@@ -95,11 +91,8 @@ describe("the tell of a knight's weapon is listed once, on its own layer, with n
           // RED CONTROL: live, twice: the reach and the first listing.
           const both = shapesOf(list, live);
           expect(both.map((it) => it.state), `${where}: ${what}, live`).toEqual([SHAPE_REACH, 'live']);
-          // The tell: once, by its own word, in the layer of the live one's first listing.
-          const one = shapesOf(list, tell);
-          expect(one.map((it) => it.state), `${where}: ${what}, tell`).toEqual(['tell']);
-          expect(before(list, list.indexOf(one[0]!)), `${where}: ${what}, the tell's layer is its first listing's`).toBe(before(list, list.indexOf(both[1]!)));
-          expect(before(list, list.indexOf(one[0]!)), `${where}: ${what}, the tell lies not where the reach does`).toBeGreaterThan(before(list, list.indexOf(both[0]!)));
+          // The tell: once, by its own word (its layer is not held: the lead rules it).
+          expect(shapesOf(list, tell).map((it) => it.state), `${where}: ${what}, tell`).toEqual(['tell']);
         }
         // A tell with no reach twin: once, as before.
         expect(shapesOf(list, ID.discTell).map((it) => it.state), `${where}: a tell of no row`).toEqual(['tell']);
