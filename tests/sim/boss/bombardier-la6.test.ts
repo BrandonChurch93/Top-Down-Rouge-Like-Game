@@ -937,34 +937,82 @@ describe('the Slag-Vent Slam\'s plus lies inside a locked ring (row O1851; ENEMI
     expect(own(f).loop).toBe(TWO);
   });
 
-  it('the wait is the walk across the ring and no longer: held at the wall, the Cannon Warden stands waiting for him for the ticks of a walk across the whole ring at Walk, not open, and the loop\'s opening follows', () => {
-    const f = open(wardens());
+  /** True while the Cannon Warden stands waiting at the Slam's joint: a stand, the Slam next. */
+  const waits = (f: F): boolean => own(f).phase === 'beat' && own(f).inter?.part === 'stand' && own(f).inter?.next === 'ring';
+  /**
+   * The first loop against a Hammer Warden the test holds at the wall, by the knight, before every tick, to
+   * the loop's opening: the ticks the Cannon Warden waited for him, those of them he stood open, and those
+   * on which he moved. `each`: the test's own hand before a tick, told whether he waits and the ticks waited.
+   */
+  function heldWait(f: F, each?: (waiting: boolean, waited: number) => void): { waited: number; openIn: number; movedIn: number } {
     const put = putOf(f, AT_THE_WALL[[].length]!);
-    const waits = (): boolean => own(f).phase === 'beat' && own(f).inter?.part === 'stand' && own(f).inter?.next === 'ring';
-    let i = [].length;
-    let waited = [].length;
-    let openIn = [].length;
-    let movedIn = [].length;
-    until(f, () => {
-      if (own(f).phase === 'opening') return true;
+    const out = { waited: [].length, openIn: [].length, movedIn: [].length };
+    // Long enough for a loop: a limit of the test, no number of the game.
+    const cap = TWO * f.ctx.ticks(n(f, 'level_length_s'));
+    for (let i = [].length; i < cap && own(f).phase !== 'opening'; i += ONE) {
       rideTo(f, put(i));
-      i += ONE;
       const h = hammerOf(f.state, f.fight);
       if (h) h.pos = at(middle(f), way(middle(f), f.state.rider.pos), f.fight.ring!.r - h.radius);
+      const was = waits(f);
+      each?.(was, out.waited);
       const stood = { ...cannon(f).pos };
-      if (waits()) {
-        waited += ONE;
-        if (f.fight.open) openIn += ONE;
+      if (was) {
+        out.waited += ONE;
+        if (f.fight.open) out.openIn += ONE;
       }
-      const was = waits();
       tick(f);
-      if (was && waits() && far(stood, cannon(f).pos) > [].length) movedIn += ONE;
-      return false;
-    }, 'the loop\'s opening');
+      if (was && waits(f) && far(stood, cannon(f).pos) > [].length) out.movedIn += ONE;
+    }
+    expect(own(f).phase).toBe('opening');
+    return out;
+  }
+
+  it('the wait is the walk across the ring and no longer: held at the wall, the Cannon Warden stands waiting for him for the ticks of a walk across the whole ring at Walk, not open, and the loop\'s opening follows', () => {
+    const f = open(wardens());
+    const r = heldWait(f);
     expect(rings(f, 'ring')).toEqual([]);
-    expect(waited).toBe(walkTicks(f));
-    expect(openIn).toBe([].length);
-    expect(movedIn).toBe([].length);
+    expect(r.waited).toBe(walkTicks(f));
+    expect(r.openIn).toBe([].length);
+    expect(r.movedIn).toBe([].length);
+  });
+
+  it('a tick a Freeze holds him is no tick of his walk (LR67): frozen in the wait for ticks of the test\'s own, the Slam waits that many ticks longer', () => {
+    const f = open(wardens());
+    // The test's own hold: the ticks of the loop's opening, no number of this rule.
+    const frozen = f.ctx.ticks(n(f, 'boss_opening_s'));
+    const r = heldWait(f, (waiting, waited) => {
+      if (waiting && waited === ONE) hammer(f).stunUntil = now(f) + ONE + frozen;
+    });
+    expect(rings(f, 'ring')).toEqual([]);
+    expect(r.waited).toBe(walkTicks(f) + frozen);
+  });
+
+  it('a Rise again in the wait ends it (LR34): the ticks he walked are not kept, the state holds no word of a walk from the next tick, and the Slam of the loop begun again waits the whole walk for him', () => {
+    const f = open(wardens());
+    const words = Object.keys(sign(f)).sort().join();
+    // The test's own: the Rise again falls half the walk into the wait, and its rest is the loop's opening's seconds.
+    const half = Math.floor(walkTicks(f) * HALF);
+    let rose = [].length;
+    let after = [].length;
+    // The ticks after the Rise again on which he does not wait and the state yet holds a word of a walk.
+    let bare = [].length;
+    const r = heldWait(f, (waiting, waited) => {
+      if (rose > [].length) {
+        if (!waiting) bare += Object.keys(sign(f)).sort().join() === words ? [].length : ONE;
+        else after += ONE;
+        return;
+      }
+      if (!waiting || waited < half) return;
+      expect(Object.keys(sign(f)).sort().join()).not.toBe(words);
+      f.role.rest!(f.state, f.ctx, f.fight, f.body, n(f, 'boss_opening_s'));
+      rose = waited;
+      tick(f);
+    });
+    expect(rose).toBe(half);
+    expect(bare).toBe([].length);
+    expect(after).toBe(walkTicks(f));
+    // The ticks counted before it: the half, and the tick of the Rise again itself.
+    expect(r.waited).toBe(half + ONE + walkTicks(f));
   });
 });
 
