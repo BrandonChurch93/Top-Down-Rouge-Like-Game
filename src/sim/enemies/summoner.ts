@@ -1,9 +1,11 @@
 // The Summoner (game-plan/ENEMIES-behaviours.md l.360 to l.406): a body that keeps the RitualBand and adds
 // bodies of the land's swarm. Its cards: Raise (the regular), Rank Raise (the elite), and the LA7
 // Ring-Weaver's two, Fairy-ring Raise and Fairy-ring Rank Raise, whose ring is a danger mark.
-// NOT BUILT: "Walk along the inner screen edge" (l.362: the camera is not the rules'); "Respect ... safe route
-// before starting" (l.399: the way out rule, l.39, is not built); a summon gives "no independent experience
-// or loot" (l.369): the module's kill reads `isSummon` once the hands are wired.
+// "Respect ... safe route before starting" (l.399) asks Keep a way out (l.39) with the land's place
+// (takePlace below: a ring's disk; a cast with no ring lays no damage shape and asks nothing); a summon gives
+// "no independent experience or loot" (l.369): the module's kill reads `isSummon` (index.ts, paysNothing).
+// NOT BUILT: "Walk along the inner screen edge" (l.362): the body keeps the RitualBand and reads no edge of
+// state.view.
 import { rosterRaise, summonerRaiseCount } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, JsonObject, State, Vec } from '../contract/index';
