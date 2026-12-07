@@ -1,3 +1,82 @@
+## Dec 7, 2026, 3:35 AM MT: O297, THE READER OF A SENT GUARD'S HARMLESS TOUCH, ONE SHA OVER J2 a001a4c3 (the lead's row of 3:02 AM; the boss roles builder's mail of 3:06 AM)
+
+Branch `agent/rider-field-o297-reader`, made from J2 a001a4c30cc51c16e211ed8bd723ea5ca40c0e51 (fetched by its full
+sha). MANIFEST not moved. Never rebased, never forced. Free disk 3244 MB (MEASURED, `df -m`, 3:34 AM; under 4 GB).
+For the round after the movers round. It is over J2 AND over fd2eb7d2 (B rev 3, taken): see THE SHAPE.
+
+THE SHAPE (my pick, mailed to the lead at 3:05 AM, built on with no word against it)
+The reader was written before this row: `src/sim/rider/index.ts`, takeHits, `if (!e.contact || e.gone ||
+harmlessAt(e, now)) continue;` (red 4b6a81cb, line e414482a, held by `tests/sim/rider/harmless.test.ts`, eight
+tests on a made state; taken as fd2eb7d2 and in the joined head f53f743e). J2's own tree does not hold it.
+So the branch is three commits over J2:
+1. ca81d73c, RED FIRST: the new test alone over J2 (`tests/sim/rider/harmless-sent.test.ts`), red there.
+2. c896157f, the merge of my head 09e7955a (fd2eb7d2 and two report commits): it brings files of the rider
+   alone (MEASURED, `git diff --cached --name-status` before the commit: src/sim/rider/index.ts, five files of
+   tests/sim/rider, this report). The reader comes in with it, word for word as taken. No line of it changed.
+3. this entry.
+No new line of code of the game is in this sha beyond fd2eb7d2's: the row's new thing is the test in the real
+loop.
+
+THE TEST (`tests/sim/rider/harmless-sent.test.ts`, five tests; its time limits are named: RIDE_LIMIT_MS 240,000
+for the rides, TEST_LIMIT_MS 60,000 for the read of the card)
+- It names the plan's line and reads it: game-plan/boss-cards/LA3-blighted-mire.md l.141, "Already risen guards
+  walk to the indicated bank, harmless while moving" (one test holds that the card has the words once; the
+  land is read off the card's name).
+- The real loop with every real module, land 3's Warlord in both forms, the bed's first seed, through the
+  fight's first sending. THE HAND, all of it said in the file's head: the fight is set up as
+  tests/sim/boss/warlord-sent-ride.test.ts sets it; health filled before every tick; THE STILL KNIGHT is put
+  on a bank on the tick the sending names it and steers nowhere from then on. One ride for each bank.
+- (1) a guard on its way by a sending does not hurt by touch: on every tick the sending stood, every touch of
+  a guard that reached him was harmless (harmlessAt) and none landed; guards did reach him in each ride.
+- (2) THE STILL KNIGHT: on the second bank the guards walk to him and stand on him; on the tick the sending
+  ends the guard that touched him harmlessly the tick before still touches him, no living guard carries the
+  word, his two timers are run out, and that guard's touch lands on that very tick; through the longer of
+  his timers after it, no tick on which his timers are run out and a guard touches him is without a hit.
+- No number of the game is typed: the radii and timers are settings, the ticks are read off the ride.
+
+WHY THE SECOND BANK AND NOT THE FIRST FROM THE START (read in src/sim/boss/warlord-la3.ts on J2, and MEASURED by
+a probe, never committed): the first toll sends the guards to the first bank, the second to the other, where
+the clapper is. A knight who stands on the clapper's bank from the first toll rings it: the sending ends early
+(tick 790 in place of 963) with every guard walking away from him. A knight who stands on the first bank is
+left by the guards at the second toll: at the sending's end they are 6.9 to 8.9 L from him. So case (2) puts
+him on the second bank on the tick it is named, when the clapper's window is shut.
+
+MEASURED, mine (each run alone on this machine, niced; beside each only my wait for its end)
+| what | tree | result | when (MT) |
+|---|---|---|---|
+| the new file alone | J2 a001a4c3 (no reader) | RED: 4 failed, 1 passed. (1): touches of a sent guard land on ticks 715 and 745 (first form), 681 and 711 (stronger). (2): his timers are not run out on the tick the sending ends (a touch landed inside the sending) | 3:12:53 to 3:12:57 AM |
+| the new file, tests/sim/rider/harmless.test.ts, tests/sim/boss/warlord-sent-ride.test.ts | c896157f | GREEN: 3 files, 21 passed, 1 todo (his, waiting for this sha), 0 failed | 3:13:24 to 3:13:29 AM |
+| the new file, with J2's writer changed in my tree to keep the word ONE TICK past the sending (never committed; `git checkout` after) | c896157f + that change | (2) RED in both forms ("expected [ 4, 5 ] to deeply equal []", "[ 3, 4, 5 ]"), (1) green: 2 failed, 3 passed | 3:13:41 to 3:13:44 AM |
+| `npx tsc --noEmit` | c896157f | exit 0 | 3:14:29 AM on |
+| `npx vitest run tests/sim/rider tests/sim/field` | c896157f | 99 files passed; 2072 tests: 2071 passed, 1 expected fail, 0 failed, 0 skipped | to 3:26:04 AM |
+| `npm run build` | c896157f | exit 0 | to 3:26:28 AM |
+| `npx vitest run tests/sim/boss tests/sim/integration/enemy-sent-ride.test.ts` (where his writer and my reader meet) | c896157f | 289 files: 285 passed, 4 skipped; 4783 tests: 4735 passed, 37 skipped, 11 todo, 0 failed | 3:26:44 to 3:34:31 AM |
+A first start of the tsc, rider and field run at 3:13:57 AM was killed by me after some seconds (I had read
+files beside it) and is thrown away; the run above is the one started alone at 3:14:29 AM.
+
+NOT RUN on this tree: the whole `npm test` (the plan-values check and the whole vitest list); every test
+outside tests/sim/rider, tests/sim/field, the filter `tests/sim/boss` and the one file of
+tests/sim/integration named above; the stored rides' replays (none played, none recorded by me); `npm run bots`.
+UNKNOWN: whether any other test of the joined head reads a sent guard's touch.
+
+DOES A STORED RIDE MOVE
+- The reader: NONE. STATED by the code, with two things MEASURED on this tree: `ls judged` holds eleven rides and
+  every name begins `la1-`; `rg "guardsTo:" src/sim/boss` finds one place that names a bank,
+  src/sim/boss/warlord-la3.ts l.167, land 3's signature, and `rg -l harmlessUntil src` finds one writer,
+  src/sim/boss/warlord.ts. A ride of land 1 holds no tick on which the word stands, so the reader's clause is
+  never true in it. NOT PLAYED.
+- The sha as a whole carries fd2eb7d2, which MOVES EVERY STORED RIDE WITH A FIGHT (the O902 cure; said in the
+  entries below; STATED). J2's own word for its piece is in its report. No stored ride was recorded by me.
+
+PICKS: none new (0 in the new file). The reader's own comment in src/sim/rider/index.ts stands as taken.
+
+FOR THE BOSS ROLES BUILDER: his `it.todo` of tests/sim/boss/warlord-sent-ride.test.ts (a sent guard's touch
+lands no hit in the real loop) can be turned over this sha; no file of his was touched.
+
+STILL OPEN, not of this row: the lead's word on the three differences of addendum 048 and on the slip "22 of
+25" (it is 22 of 26; three comments and one report entry, not cured); O199's sender; the holed hazard's ride
+tests.
+
 ## Dec 7, 2026, 2:51 AM MT: THE BED'S THREE REDS ON THE JOINED HEAD f53f743e (the lead's orders of 2:23, 2:29 and 2:35 AM): all five cases lie inside the warning; the tests are turned by their owner; no code of mine moves
 
 Branch `agent/rider-field-o447`. NO CODE CHANGED: fd2eb7d222b7dc3debe54c289bcab66e5816e452 stands as taken; this
