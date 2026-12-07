@@ -5,7 +5,14 @@
 // (l.108). The contract's names (src/sim/contract/types.ts, DANGER_MARK_KINDS; agent/contract-t52 5d0528bb): the
 // maker writes Hazard.mark = { kind: sweepWordOf(turn), shape: the WHOLE fan as laid at the lock, from: the
 // tell's first tick }, does not move mark.shape in the strike, and the part that hurts on a live tick stays
-// Hazard.shape. W2 (the Warden's hooked fan, the same maker) carries no such mark until the lead rules its card.
+// Hazard.shape.
+//
+// W2 Crooked Axe (the Warden's hooked fan, the same maker) prints the same mark (the lead's ruling of Dec 6,
+// 2026, 12:56 PM MT: "W2 prints its whole hooked fan under the word sweep by its turn, one flag on the card in
+// warden.ts, red first"; l.31 "Every card marks its exact reachable danger"; l.32 "Cone marks V1/V5/W2/F1";
+// l.153 "Warn the outer 1.05 L to 2.5 L of a 100-degree sweep, with the unfilled pocket under the haft. A wedge
+// moves left to right through the edge"; the ruling of 10:16 AM MT: the told footprint stays the mark to the
+// last live tick). Its fan has a near edge: the pocket inside it is no part of the mark.
 //
 // No number of the game is typed here: the measures are the plan's own lines (plan-lords.ts).
 import { describe, expect, it, vi } from 'vitest';
@@ -34,6 +41,7 @@ const [, v1Angle, v1Reach] = take(V1, 'Strike', '^NUM s, Heavy\\. The blade cros
 const [v5Within] = take(V5, 'When', '^Rider within NUM L');
 const [, v5Angle, v5Reach] = take(V5, 'Strike', '^NUM s, Heavy\\. The hook sweeps back across a NUM-degree fan out to NUM L');
 const [w2Within] = take(W2, 'When', '^Within NUM L');
+const [w2Near, w2Reach, w2Angle] = take(W2, 'Tell', 'Warn the outer NUM L to NUM L of a NUM-degree sweep');
 
 /** Vane at the first tick of V1's tell, the rider inside its reach to the south. */
 function atV1(): { f: LordFixture; h: Hazard } {
@@ -51,6 +59,15 @@ function atV5(): { f: LordFixture; h: Hazard } {
   toPhase(f, 3);
   until(f, () => { rideRound(f, v5Within! - NEAR, SOUTH); return own(f).step === 'tell'; }, 'the tell of V5');
   expect(own(f)).toMatchObject({ card: 'V5', fallback: false });
+  return { f, h: hazards(f)[0]! };
+}
+
+/** The Horned Warden at the first tick of W2's tell, the rider inside its range to the south. */
+function atW2(): { f: LordFixture; h: Hazard } {
+  const f = lordFixture({ land: WARDEN_LAND });
+  enter(f);
+  toTell(f, 'W2', () => rideRound(f, w2Within! - NEAR, SOUTH));
+  expect(hazards(f)).toHaveLength(1);
   return { f, h: hazards(f)[0]! };
 }
 
@@ -176,15 +193,76 @@ describe('the contract\'s own rule of a swept fan (sweepStrays) is asked of both
   });
 });
 
-describe('W2, the same maker\'s hooked fan, waits for the lead\'s ruling of its card', () => {
-  it('prints no mark of its own: neither in its tell nor in its strike', () => {
-    const f = lordFixture({ land: WARDEN_LAND });
-    enter(f);
-    toTell(f, 'W2', () => rideRound(f, w2Within! - NEAR, SOUTH));
-    expect(hazards(f)).toHaveLength(1);
-    expect(hazards(f)[0]!.mark).toBeUndefined();
-    toStrike(f);
-    expect(hazards(f)[0]!.phase).toBe('live');
-    expect(hazards(f)[0]!.mark).toBeUndefined();
+describe('W2 Crooked Axe, the same maker\'s hooked fan, prints its whole fan under the word of its turn', () => {
+  it('the word of a wedge that moves "left to right through the edge": WITH the growing angle', () => {
+    const { h } = atW2();
+    expect(h.mark?.kind).toBe(sweepWordOf(1));
+  });
+
+  it('the mark\'s shape is the WHOLE hooked fan as laid at the lock, by the plan\'s angle, near edge and reach, and no shape shared with the hazard\'s own', () => {
+    const { f, h } = atW2();
+    const fan = h.mark?.shape as Fan | undefined;
+    expect(fan).toEqual(h.shape);
+    expect(fan).not.toBe(h.shape);
+    expect(fan!.kind).toBe('sector');
+    expect(fan!.dir).toBeCloseTo(own(f).aim);
+    expect(fan!.halfAngle).toBeCloseTo(radians(w2Angle!) / 2);
+    expect([fan!.rInner, fan!.rOuter]).toEqual([w2Near, w2Reach]);
+  });
+
+  it('the pocket under the haft is no part of the mark: its near edge stands off the fan\'s point', () => {
+    const { h } = atW2();
+    const fan = h.mark?.shape as Fan | undefined;
+    expect(fan?.rInner).toBeGreaterThan(0);
+    const foot = { x: fan!.x, y: fan!.y };
+    expect(inside(fan!, at(foot, fan!.dir, fan!.rInner / 2))).toBe(false);
+  });
+
+  it('the mark is from the tell\'s first tick', () => {
+    const { f, h } = atW2();
+    expect(h.mark?.from).toBe(own(f).from);
+    expect(own(f).from).toBe(f.state.clock.tick);
+  });
+
+  it('through the tell and the strike mark.shape and mark.from are what they were at the lock, while Hazard.shape is rewritten: less than the whole fan until the last tick', () => {
+    const { f, h } = atW2();
+    const whole = h.mark === undefined ? undefined : { ...(h.mark.shape as Fan) };
+    const from = h.mark?.from;
+    expect(whole).toBeDefined();
+    while (own(f).step === 'tell') {
+      expect([f.state.clock.tick, hazards(f)[0]!.mark?.shape, hazards(f)[0]!.mark?.from]).toEqual([f.state.clock.tick, whole, from]);
+      tick(f);
+    }
+    const of = toStrike(f);
+    let moved = 0;
+    for (let t = 0; t < of; t++) {
+      const live = hazards(f)[0]!;
+      expect([t, live.phase]).toEqual([t, 'live']);
+      expect([t, live.mark?.shape]).toEqual([t, whole]);
+      expect([t, live.mark?.from]).toEqual([t, from]);
+      if ((live.shape as Fan).halfAngle < whole!.halfAngle - NEAR) moved += 1;
+      if (t < of - 1) tick(f);
+    }
+    expect(moved).toBe(of - 1);
+  });
+
+  it('the contract\'s own rule of a swept fan (sweepStrays) is asked of it on every tick, from the tell\'s first to the strike\'s last, and it breaks none of it', () => {
+    const { f } = atW2();
+    const faults: string[] = [];
+    let asked = 0;
+    const ask = (): void => {
+      for (const h of hazards(f)) {
+        if (sweepTurnOf(h.mark?.kind ?? '') !== 0) asked += 1;
+        for (const fault of sweepStrays(h)) faults.push(`W2 at the tick ${f.state.clock.tick}: ${fault}`);
+      }
+    };
+    const first = f.state.clock.tick;
+    while (own(f).step === 'tell') { ask(); tick(f); }
+    expect(own(f).step).toBe('strike');
+    const of = own(f).until - own(f).from;
+    for (let t = 0; t < of; t++) { ask(); if (t < of - 1) tick(f); }
+    expect(faults).toEqual([]);
+    // One hazard a tick, through the tell and the strike: the rule was asked and not passed by.
+    expect(asked).toBe(own(f).until - first);
   });
 });

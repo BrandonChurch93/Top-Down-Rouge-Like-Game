@@ -1,5 +1,51 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 47m: SOUND 47 over the landed main 6315bbcc (T54), one sha for T55; the kept rides of SOUND 47, the longest named (Dec 6, 2026; written 8:48 PM MT, the clock read)
+
+The order. The lead, 8:19 PM: "ROUND T54 IS LANDED: main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 ... MERGE THIS
+MAIN INTO YOUR BRANCH, never rebase, never force; fetch it by its full sha after a read of free space ... YOUR
+LINE: SOUND 47 7f7a53e3...: merge this main into agent/sound, the quick list and the deep rides on the merged
+tree, ONE sha for T55." And, 7:30 PM: "Say the longest kept ride in that hand-in."
+
+Commits over SOUND 47 7f7a53e3: 1227a159 (the merge of main 6315bbcc, fetched by its full sha with 4.4 GB free;
+automatic; it moved 526 paths and none of tests/sound or src/sound, by git diff --cached --name-only at the
+merge), and this report. Made on a side line (sound-t55) from 7f7a53e3, so that SOUND 48's red commit, which
+stands on agent/sound and is not green yet, is no part of this sha. src/data/MANIFEST.json not moved by me.
+
+MEASURED (each run alone on this machine, niced, but where I say otherwise):
+- THE HANDED TREE 1227a159, one chain 8:21:35 to 8:47:45 PM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files passed, 273 passed, 0 failed, 0 skipped, 407.97 s (439 kinds on 16 rides, 304 heard, 135 deaf; 22 listed); npm run build 0; the deep file (SOUND_DEEP=1)
+  81 passed, 0 failed, 64 rides, 1,110.99 s (1,246 kinds, 814 heard, 432 deaf; 22 listed, none outside the list; on SOUND 47 before this main: 1,205, 784, 421: the landed main moved them, no file of mine did). Free disk 4.2 GB; git status clean. Beside it: writes of this draft and reads of logs outside the
+  clone. This report is the one file that differs from the measured tree.
+- THE KEPT RIDES on SOUND 47 7f7a53e3 (before this merge), SOUND_KEPT=1, each test's time printed, 7:28:11 to
+  8:15:16 PM: 57 passed, 0 failed, 40 rides (16 of the first levels, 24 kept), 2,823.31 s; 2,194 kinds, 1,390
+  heard, 804 deaf; 22 listed, none outside the list. THE LONGEST KEPT RIDE: LA8.10 at, kept alive, 182,751 ms
+  of its 240,000 (76 of 100). The tenth level of every land is the long one: 128,121 ms (LA2.10) to 182,751;
+  the fourth and seventh levels 63,526 to 92,421 ms. The longest ride of a knight who may fall: 73,392 ms.
+  Beside its last forty minutes: edits of other test files of tests/sound in the clone (SOUND 48, not run)
+  and reads; its counts stand, its times are a little long if anything.
+- The trailer check before the push (git log origin/main..HEAD, the lead's format): no commit of mine over the landed main with an empty trailer, the merge and this report among them (run again after this commit, before the push).
+
+NOT RUN:
+- The whole npm test (the lead's rule).
+- SOUND_KEPT=1 on the merged tree; SOUND_REST, SOUND_REST_KEPT, SOUND_SEED, SOUND_KEPT_AWAY on SOUND 47 or on
+  the merge; the tool (SOUND_DEAF_WRITE=1).
+
+STATED / UNKNOWN:
+- The kept run's kinds (2,194; 1,390; 804) are not SOUND 45's (2,189; 1,388; 801 on 69e259c8): the two heads
+  differ by T53's main and the data's 0a0c299f. Which of them moved the five kinds is UNKNOWN, not traced. The
+  quick and the deep lines of SOUND 47 are byte for byte SOUND 46's, so the cure of O1556 moved none.
+- A KEPT RIDE OF A TENTH LEVEL STANDS AT THREE QUARTERS OF ITS LIMIT, ALONE ON THE MACHINE. On a slower machine,
+  or in a run that is not alone, it passes 240,000 ms and is red with no fault of the sound. STATED from the
+  times above; no such run was made. My pick, asked of the lead: a named limit of their own for the kept rides
+  in tests/sound/limits.ts, longer than the sound's; until his word they stand under SOUND_TEST_LIMIT_MS as he
+  ruled.
+
+PICKS: none new (53).
+
+NOT DONE: SOUND 48 (the same cure for owed, arms, hunt, and for buzz and acts, which ride at the read too: red
+de9718c3 on agent/sound, green not made yet). The rest as SOUND 47 lists it.
+
 ## SOUND 47: O1556: each ride of the deaf list is a test of its own under the sound's named limit, and nothing is ridden where the file is read (Dec 6, 2026; written 7:28 PM MT, the clock read)
 
 The order. The map's row O1556 (OWED rev 152): "The deaf list's test rides where its file is read, outside any

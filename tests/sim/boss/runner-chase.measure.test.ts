@@ -46,6 +46,12 @@
  * stood; how far the rider stood from it (the middle of the fight's ticks and the nearest); the hits the
  * rider took in the fight, the health they took in his whole healths, and the lowest share of his health.
  *
+ * AND WHETHER IT GOT AWAY WHILE IT COULD NOT BE HIT (the lead's question of Dec 6, 2026, 11:54 AM MT;
+ * ENEMIES-bosses.md l.542, LR63: the bar "also stops while the Runner cannot be hit"): by the body's own
+ * word of it (Enemy.targetable), read before the step and after it: the ticks of the fight the body could
+ * not be hit; the ticks the bar ran on such a tick; the step and the tick the bar ran out and whether the
+ * body could be hit then; the ticks of its leaving after that, and how many of them it could not be hit.
+ *
  * No number of the game is typed.
  */
 import { readFileSync } from 'node:fs';
@@ -151,6 +157,21 @@ interface Ride {
   took: number;
   low: number;
   steps: number;
+  /** The ticks its body stood in the fight and could not be hit (Enemy.targetable false after the step). */
+  dark: number;
+  /** The ticks the bar ran while the body could not be hit: after the step, and both before and after it. */
+  ranDark: number;
+  ranDarkBoth: number;
+  /** The step and the tick on which the bar first read nothing left, and whether the body could be hit then. */
+  outStep: number;
+  outTick: number;
+  outHit: 'yes' | 'no' | 'never ran out';
+  /** The ticks the body stood after the bar ran out (its leaving), and how many of them it could not be hit. */
+  leaving: number;
+  leavingDark: number;
+  /** On the last tick its body stood: whether it could be hit, and the fight's stage by the frame's word. */
+  lastHit: boolean | null;
+  lastStage: string;
 }
 
 /** One ride of a level by a seed and a rider, to the end of the Runner's fight. */
@@ -160,8 +181,13 @@ function ride(want: Want, seed: number, who: RiderName): Ride {
   const state = sim.state;
   const mind = makeMind({ data, seed, ...plan(), modelWay: false, lord: levelFactsOf(want.level, data).lord });
   const cap = CAP_LENGTHS * ticksOf(sim.data.level(want.level).lengthS);
-  const out: Ride = { ended: 'not met', from: -1, level: 0, ticks: 0, bar: 0, ran: 0, left: 1, apart: [], hits: 0, took: 0, low: 1, steps: 0 };
+  const out: Ride = {
+    ended: 'not met', from: -1, level: 0, ticks: 0, bar: 0, ran: 0, left: 1, apart: [], hits: 0, took: 0, low: 1, steps: 0,
+    dark: 0, ranDark: 0, ranDarkBoth: 0, outStep: -1, outTick: -1, outHit: 'never ran out', leaving: 0, leavingDark: 0, lastHit: null, lastStage: '',
+  };
   let barWas: number | undefined;
+  // Whether the Runner's body could be hit before this step (nothing before the fight names its body).
+  let hitWas: boolean | undefined;
   for (; out.steps < cap && state.run.end === null; out.steps++) {
     const body = who === 'chases' ? quarry(state, want.fight) : undefined;
     const events = sim.step((body !== undefined ? chase(state, body) : null) ?? decide(state, mind)).events;
@@ -185,6 +211,7 @@ function ride(want: Want, seed: number, who: RiderName): Ride {
     out.ticks += 1;
     // The escape bar as the role says it (BossFight.escapeLeft, the ticks left by the role's own clock).
     const barNow = fight.escapeLeft;
+    const barBefore = barWas;
     if (barNow !== undefined) {
       if (barWas === undefined) out.bar = barNow;
       else if (barNow < barWas) out.ran += barWas - barNow;
@@ -196,6 +223,25 @@ function ride(want: Want, seed: number, who: RiderName): Ride {
       out.left = now.hp / now.maxHp;
       out.apart.push(hypot(now.pos.x - state.rider.pos.x, now.pos.y - state.rider.pos.y));
     }
+    // The body's own word of whether it can be hit, beside the bar's run on this tick (LR63).
+    if (now !== undefined) {
+      const ranNow = barNow !== undefined && barBefore !== undefined && barNow < barBefore;
+      if (!now.targetable) out.dark += 1;
+      if (ranNow && !now.targetable) out.ranDark += 1;
+      if (ranNow && !now.targetable && hitWas === false) out.ranDarkBoth += 1;
+      if (out.outStep >= 0) {
+        out.leaving += 1;
+        if (!now.targetable) out.leavingDark += 1;
+      }
+      if (out.outStep < 0 && barNow === 0) {
+        out.outStep = out.steps;
+        out.outTick = state.clock.tick;
+        out.outHit = now.targetable ? 'yes' : 'no';
+      }
+      out.lastHit = now.targetable;
+      out.lastStage = fight.stage;
+    }
+    hitWas = now?.targetable;
   }
   return out;
 }
@@ -221,6 +267,13 @@ describe.runIf(ASKED.length > 0)('a measure: the Runner before the plan\'s all-u
             `MEASURE-RUNNER ${want.level}${want.strong ? ' stronger' : ' plain'} | seed ${seed} | ${who} | ${r.ended} | fight from tick ${r.from} (rider level ${r.level}), ${(r.ticks / data.stepHz).toFixed(1)} s, its bar ran ${(r.ran / data.stepHz).toFixed(1)} s of ${(r.bar / data.stepHz).toFixed(1)} s | ` +
               `health left ${share(r.left)} | apart middle ${middle(r.apart).toFixed(2)} L, nearest ${Math.min(...r.apart).toFixed(2)} L | hits ${r.hits}, took ${r.took.toFixed(2)} healths, lowest ${share(r.low)} | ` +
               `${r.steps} steps, ${((Date.now() - began) / 1000).toFixed(0)} s of the machine`,
+          );
+          console.info(
+            `MEASURE-RUNNER-HIT ${want.level}${want.strong ? ' stronger' : ' plain'} | seed ${seed} | ${who} | ${r.ended} | ` +
+              `could not be hit on ${r.dark} ticks its body stood | the bar ran on ${r.ranDark} of them (${r.ranDarkBoth} of them not to be hit before the step too) | ` +
+              `the bar ran out at step ${r.outStep}, tick ${r.outTick}, the body to be hit then: ${r.outHit} | ` +
+              `after it the body stood ${r.leaving} ticks, ${r.leavingDark} of them not to be hit | ` +
+              `on its last tick: ${r.lastHit === null ? 'no body seen' : r.lastHit ? 'to be hit' : 'not to be hit'}, stage ${r.lastStage}`,
           );
           expect(r.ended === 'killed' || r.ended === 'got away', `${want.level} seed ${seed} ${who}: ${r.ended}`).toBe(true);
         }

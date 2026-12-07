@@ -252,6 +252,13 @@ export function warden(ctx: Ctx, section: LordSection, kit: LordKit): Lord {
         inner: measure(w2, 'Tell', 'L', PLACE.FIRST),
         reach: named(w2, 'Tell', 'to_L'),
         strikeS: named(w2, 'Strike', 'duration_s'),
+        // The hooked fan is PRINTED, whole, from the tell's first tick to the hook's last live tick, under the
+        // word of its turn (the lead's ruling of Dec 6, 2026, 12:56 PM MT; l.31 "Every card marks its exact
+        // reachable danger"; l.32 "Cone marks V1/V5/W2/F1"; l.153 "A wedge moves left to right through the
+        // edge"): the strike rewrites the hazard's own shape into the part the hook has crossed, and with no
+        // printed footprint the fan ahead of the hook left the ground (LORD 59, MEASURED: the told fan listed
+        // on 9 of 189 live ticks). The pocket under the haft is no part of the mark (rInner, the near edge).
+        edge: true,
       }),
       // "One snare lands at the locked rider point"; "Hit at 0.09 s, as roots breach the ring".
       W3: stampCard('W3', w3, named(w3, 'Keys', 'time_s'), named(w3, 'Strike', 'duration_s'), (c) => [
