@@ -48,6 +48,8 @@ afterEach(() => {
 function ringOf(state: State, x: number, y: number, liveAt: number): Hazard {
   return addHazard(state, { ownerId: state.boss!.enemyId, owner: 'boss', attack: LOB, class: 'Heavy', phase: 'tell', shape: { kind: 'circle', x, y, r: LOB_RADIUS }, liveAt, endAt: liveAt + STRIKE, once: true, raw: 0, own: {} });
 }
+/** A danger mark of the list, told (a mark that hurts nobody yet is listed as a warning) or live. */
+const isMark = (o: DrawItem): boolean => o.kind === 'hazard' || o.kind === 'warning';
 const shadows = (list: readonly DrawItem[]): DrawItem[] => list.filter(isKegShadow);
 const kegs = (list: readonly DrawItem[]): DrawItem[] => list.filter((o) => o.kind === KEG_KIND && o.look === KEG_LOB && !isKegShadow(o));
 /** What the two items of one keg say alike: all of an item but its form. */
@@ -98,13 +100,17 @@ describe('the shadow of the keg in the air: an item of its own, over the danger 
         expect(said(shadow), `${what}: the shadow says what the keg says`).toEqual(said(keg));
         expect([shadow.id, shadow.x, shadow.y, shadow.size]).toEqual([ring.id, spot.x, spot.y, LOB_RADIUS]);
         const at = list.indexOf(shadow);
-        const mark = list.findIndex((o) => o.kind === 'hazard' && o.id === ring.id);
+        // The ring's own mark: its fill is the first item the list holds of it (a mark's line and its edges are listed again, over the bodies).
+        const mark = list.findIndex((o) => isMark(o) && o.id === ring.id);
         expect(mark, `${what}: the ring's own mark is listed`).toBeGreaterThanOrEqual(0);
+        expect(mark, `${what}: the ring's own mark lies under the shadow`).toBeLessThan(at);
+        const firstBody = list.findIndex((o) => o.kind === 'enemy' || isKnight(o));
         const stoodOn = list.findIndex((o) => o.kind === 'enemy' && o.id === bodyId);
         expect(stoodOn, `${what}: the body on the ring's middle is listed`).toBeGreaterThanOrEqual(0);
         expect(at, `${what}: the body on the ring's middle lies over the shadow`).toBeLessThan(stoodOn);
         list.forEach((o, n) => {
-          if (o.kind === 'hazard') expect(n, `${what}: the mark ${o.id} lies under the shadow`).toBeLessThan(at);
+          // Every mark that lies under the bodies lies under the shadow: none between the shadow and the first body.
+          if (isMark(o) && n < firstBody) expect(n, `${what}: the mark ${o.id} lies under the shadow`).toBeLessThan(at);
           if (o.kind === 'enemy' || isKnight(o)) expect(n, `${what}: the ${o.kind} ${o.id} lies over the shadow`).toBeGreaterThan(at);
           if (o.kind === 'enemy' || o.kind === 'rider') expect(n, `${what}: the ${o.kind} ${o.id} lies under the keg`).toBeLessThan(list.indexOf(keg));
         });

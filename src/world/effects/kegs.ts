@@ -194,13 +194,26 @@ function standing(sink: WorldSink, book: FrameBook, gx: number, gy: number, lift
   return true;
 }
 
-/** THE KEG IN THE AIR: its shadow growing on the ring's middle, the keg tumbling on its arc, its fuse lit. `shadowAlpha`: the plan's `shot_shadow_alpha`. */
-export function kegLob(sink: WorldSink, book: FrameBook, k: KegLob, shadowAlpha: number, alone = false): boolean {
+/**
+ * The parts of the keg in the air a call lays: both (a sheet, a test), the keg alone with its fuse and its light,
+ * or its shadow alone. The scene lists the two apart (the lead's ruling of Dec 7, 2026, 4:20 PM MT: "the keg's
+ * shadow an item of its own, laid under the bodies with the ring, and the keg in the air over them"): the keg's
+ * item lies over every body, and a shadow laid in its call darkened a body that stood on the ring's middle.
+ * Written by the scene's builder with the effects' painter's yes of 4:24 PM MT.
+ */
+export type KegLobPart = 'both' | 'keg' | 'shadow';
+
+/**
+ * THE KEG IN THE AIR: its shadow growing on the ring's middle, the keg tumbling on its arc, its fuse lit. `shadowAlpha`: the plan's `shot_shadow_alpha`.
+ * `part`: which of it is laid (KegLobPart); both where none is named. `alone` lays no shadow, whatever the part.
+ */
+export function kegLob(sink: WorldSink, book: FrameBook, k: KegLob, shadowAlpha: number, alone = false, part: KegLobPart = 'both'): boolean {
   const f = book(STAND);
   if (!f) return false;
   const t = clamp01(k.share);
   const grow = mix(KEGS.shadowFrom, 1, t);
-  if (!alone) softDisc(sink, k.to.x, k.to.y, f.wL * KEGS.standShadow * grow, f.wL * KEGS.standShadow * KEGS.standFlat * grow, edgeAndShadow().shadowRgb, shadowAlpha * mix(KEGS.shadowAlphaFrom, KEGS.shadowAlphaTo, t));
+  if (!alone && part !== 'keg') softDisc(sink, k.to.x, k.to.y, f.wL * KEGS.standShadow * grow, f.wL * KEGS.standShadow * KEGS.standFlat * grow, edgeAndShadow().shadowRgb, shadowAlpha * mix(KEGS.shadowAlphaFrom, KEGS.shadowAlphaTo, t));
+  if (part === 'shadow') return true;
   const at = kegLobAt(k);
   // `standing` lifts the keg's FOOT over the ground point; the arc is the keg's middle's: its foot half its height lower
   return standing(sink, book, at.x, at.y + (f.ay - 0.5) * f.hL * at.scale, 0, at.rot, at.scale, alone);
@@ -434,11 +447,13 @@ export interface KegFacts {
 export const KEG_SHADOW_FORM = 'shadow';
 
 /** What the scene hands of a keg (src/contracts/world.ts, WorldItem; `flown` from the scene's T48 on). */
-interface KegItem { readonly id: number; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly size: number; readonly angle: number; readonly t: number; readonly flown?: number }
+interface KegItem { readonly id: number; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly size: number; readonly angle: number; readonly t: number; readonly flown?: number; readonly form?: string }
 
 /**
  * THE PAINTER OF A LOOK, on the scene's item: `keg_lob`: x, y the ring's middle, x2, y2 where his body stood at the
- * lock, size the ring's radius, t the share of the tell that is spent. `keg_set`: x, y where it stands. `keg_blast`:
+ * lock, size the ring's radius, t the share of the tell that is spent; on the form KEG_SHADOW_FORM (the scene's
+ * second item of the keg, under the bodies) its shadow alone, on any other form the keg, its fuse and its light and
+ * no shadow. `keg_set`: x, y where it stands. `keg_blast`:
  * x, y the ring's middle, size its radius, t the share of the blast's life that is spent (the life: kegBlastLife of
  * the strike's ticks). `keg_roll`: x, y the front point of the rules' leading band, angle the lane's heading, `flown`
  * the L it has rolled. It reads the item and changes nothing. `alone` (a sheet's measuring still): each keg's own
@@ -447,7 +462,7 @@ interface KegItem { readonly id: number; readonly x: number; readonly y: number;
 export function kegPainter(look: KegLook, book: FrameBook, facts: () => KegFacts, alone = false, settings?: SettingsOf): (item: KegItem, sink: WorldSink) => void {
   return (item, sink): void => {
     const f = facts();
-    if (look === 'keg_lob') kegLob(sink, book, { id: item.id, from: { x: item.x2, y: item.y2, up: f.pawUpL }, to: { x: item.x, y: item.y }, ringL: item.size, share: item.t }, f.shadowAlpha, alone);
+    if (look === 'keg_lob') kegLob(sink, book, { id: item.id, from: { x: item.x2, y: item.y2, up: f.pawUpL }, to: { x: item.x, y: item.y }, ringL: item.size, share: item.t }, f.shadowAlpha, alone, item.form === KEG_SHADOW_FORM ? 'shadow' : 'keg');
     else if (look === 'keg_set') kegSet(sink, book, { id: item.id, at: { x: item.x, y: item.y } }, f.shadowAlpha, alone);
     else if (look === 'keg_blast') { if (!alone) kegBlast(sink, book, { id: item.id, at: { x: item.x, y: item.y }, ringL: item.size, ago: clamp01(item.t) * kegBlastLife(f.strikeTicks), strikeTicks: f.strikeTicks, ...(settings ? { bright: settings(sink).brightness } : {}) }); }
     else kegRoll(sink, book, { id: item.id, front: { x: item.x, y: item.y }, way: item.angle, rolled: item.flown ?? 0, laneWideL: f.laneWideL }, f.shadowAlpha, alone);
