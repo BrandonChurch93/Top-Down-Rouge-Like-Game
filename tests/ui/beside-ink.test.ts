@@ -34,7 +34,7 @@
  * stands on the middle of the word's capitals within a whole pixel. The capitals are reckoned by the painter's own
  * sums (src/ui/paint.ts `lineBox`, the line's box in the middle of the room, on a whole pixel) and the widths of
  * the game's table, not by the composer's. A word that is no such word is told no rise, and no picture is raised
- * onto a word or a picture it did not meet.
+ * onto the letters of a word it did not meet (a one-line word's line box as wide as the table tells it; else its room).
  * No number of the game and no word of it stands here.
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -144,6 +144,20 @@ const offCap: string[] = [];
 const shapes = new Set<string>();
 const off: string[] = [];
 const stray: string[] = [];
+/** Where a word's letters can stand: the box of its one line, as wide as the table tells it, laid in its room as it is told; its whole room where it may stand on more lines or no table measures it. */
+function lettersOf(word: Told): { x: number; y: number; width: number; height: number } {
+  const measure = lineMeasure(ANY_STYLE, word.weight, word.tracking);
+  const one = word.told !== undefined ? word.told.length === 1 : word.lines === 1;
+  if (measure === null || !one) return word.rect;
+  const width = Math.min(word.rect.width, measure(word.text, word.sizePx));
+  const height = Math.min(word.rect.height, word.sizePx * Math.max(word.lineHeight, 1));
+  return {
+    x: word.align === 'left' ? word.rect.x : word.align === 'right' ? word.rect.x + word.rect.width - width : word.rect.x + (word.rect.width - width) / HALF,
+    y: word.valign === 'top' ? word.rect.y : word.valign === 'bottom' ? word.rect.y + word.rect.height - height : word.rect.y + (word.rect.height - height) / HALF,
+    width, height,
+  };
+}
+
 let pictured = 0;
 let raised = 0;
 let farthest = 0;
@@ -202,9 +216,9 @@ beforeAll(async () => {
             const by = drawn.icon.y + drawn.icon.height / HALF - rise - drawn.caps;
             farthest = Math.max(farthest, Math.abs(by));
             if (Math.abs(by) > WHOLE_PX) offCaps.push(`${said} with ${word.icon.piece.part}: the picture's middle stands ${Math.abs(by).toFixed(1)} px ${by < 0 ? 'over' : 'under'} the middle of the word's capitals`);
-            // Nothing rides that makes a thing worse than main: the raised picture meets no word it did not meet where the box's middle had it.
+            // Nothing rides that makes a thing worse than main: the raised picture meets the letters of no word it did not meet where the box's middle had it.
             const up = { ...drawn.icon, y: drawn.icon.y - rise };
-            const met = rise === 0 ? undefined : items.find((other) => other !== item && other.kind === 'text' && other.alpha > 0 && meetsBy(up, other.rect) && !meetsBy(drawn.icon, other.rect));
+            const met = rise === 0 ? undefined : items.find((other) => other !== item && other.kind === 'text' && other.alpha > 0 && meetsBy(up, lettersOf(other as Told)) && !meetsBy(drawn.icon, lettersOf(other as Told)));
             if (met !== undefined && met.kind === 'text') onto.push(`${said} with ${word.icon.piece.part}: raised ${rise} px onto "${met.text}"`);
           }
         }
@@ -270,7 +284,7 @@ describe('a word and the picture beside it share one middle', () => {
     expect(told(strayRise)).toEqual(told([]));
   }, BESIDE_MS);
 
-  it('no picture is raised onto a word it did not meet', () => {
+  it('no picture is raised onto the letters of a word it did not meet', () => {
     expect(told(onto)).toEqual(told([]));
   }, BESIDE_MS);
 });

@@ -1923,9 +1923,11 @@ export class ScreenPainter {
     const set = groupOf(item.rect, room, { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit }, item.align, item.valign);
     // The two as one group by their INK (the composer's `across`, src/ui/strip-words.ts `besideInk`): both moved as far.
     const across = item.across ?? 0;
-    const at = { icon: { ...set.icon, x: set.icon.x + across }, words: { x: set.words.x + across, y: set.words.y } };
     // Beside its icon a one-line word in the middle of its box stands by its capitals as well (the composer's mark, `caps`): the icon's middle is the box's.
     const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
+    // A one-line word that is not set by its capitals holds its line, and its picture comes up to the middle of its capitals (the composer's `iconRise`, src/ui/strip-words.ts `besideRows`).
+    const up = caps === null && this.oneLine.has(text) ? item.iconRise ?? 0 : 0;
+    const at = { icon: { ...set.icon, x: set.icon.x + across, y: set.icon.y - up }, words: { x: set.words.x + across, y: set.words.y } };
     text.position.set(Math.round(at.words.x), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(at.words.y - lines.top * fit));
     const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
     const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];

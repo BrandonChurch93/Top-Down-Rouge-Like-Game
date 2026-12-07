@@ -1769,3 +1769,50 @@ export function besideInk(items: Item[], iconWide: (icon: NonNullable<(Item & { 
     if (across !== 0) item.across = across;
   }
 }
+
+/**
+ * A WORD AND THE PICTURE BESIDE IT SHARE ONE MIDDLE (the lead's order of Dec 7, 2026, 2:26 AM MT: "capitals in
+ * their own box, one middle for a figure and its picture", and his yes of 2:29 AM to G3's pick: "the word holds,
+ * the picture comes to it (the composer tells the painter how far up the picture stands so its middle is on the
+ * middle of the capitals); no word moves"). The painter stands a picture at the middle of its word's box
+ * (src/ui/beside.ts `groupOf`) and a word that is not set by its capitals on its line's box (`besideBase`), so the
+ * middle of the capitals stood over the picture's: the arrows of Skip on the hand's plate 8 px on the upright
+ * phone, the coins of Gold kept on Defeat, the horseshoe of a mutation's line.
+ * Here the painter is told how far up the picture stands (`iconRise`, whole pixels of the window, so the picture
+ * keeps the part of a pixel main draws it on): from the box's middle to the middle of the capitals on the word's
+ * line. The word and its row keep their line.
+ * Called after `capsOnPlates`: only a word that does NOT keep the mark for its capitals (the picture of a marked
+ * word stands at the box's middle with the capitals, `inkRow`), seen, in the middle of its box up and down, on
+ * one line (as it is told; where the page breaks its lines, where the word with its picture has the room of one,
+ * `wide`), with its picture at its left or its right. `seated`: the icon of a plate's seat, which the painter sets
+ * in its socket. Left as laid: every other word.
+ */
+/**
+ * The baseline's row of a one-line word BESIDE ITS PICTURE that is not set by its capitals, drawn at `fit` of its
+ * size: the painter lays the line's box in the middle of the room and puts the canvas on a whole PIXEL
+ * (src/ui/paint.ts `beside`), where a word with no picture stands on a whole point (`lineBase`); null where the
+ * item does not tell the pixels of a point.
+ */
+export function besideBase(item: { rect: Rect; sizePx: number; lineHeight: number; unit?: number }, fit: number): number | null {
+  const unit = item.unit;
+  if (unit === undefined || !(unit > 0)) return null;
+  const line = item.sizePx * Math.max(item.lineHeight, 1);
+  const under = baseUnder(line, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit });
+  return Math.round(item.rect.y + (item.rect.height - line * fit) / HALF + under * fit);
+}
+
+export function besideRows(items: Item[], wide: (item: Item) => number | null, seated: (icon: NonNullable<(Item & { kind: 'text' })['icon']>) => boolean): void {
+  for (const item of items) {
+    if (item.kind !== 'text' || item.icon === undefined || item.icon.side === 'top' || item.caps === true || item.valign !== 'middle' || item.alpha <= 0 || seated(item.icon)) continue;
+    const all = wide(item);
+    // A word of one line is made smaller to its room, never broken (src/ui/paint.ts `layingOf`).
+    const one = item.told !== undefined ? item.told.length === 1 : item.lines === 1 || (all !== null && all <= item.rect.width);
+    if (!one) continue;
+    const fit = all !== null && all > item.rect.width ? item.fit : 1;
+    const caps = fit === undefined ? null : capsOf(item.sizePx * fit, item.weight);
+    const line = fit === undefined ? null : besideBase(item, fit);
+    if (caps === null || line === null) continue;
+    const rise = Math.round(item.rect.y + item.rect.height / HALF - (line - caps / HALF));
+    if (rise !== 0) item.iconRise = rise;
+  }
+}
