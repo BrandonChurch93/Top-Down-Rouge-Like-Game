@@ -39,11 +39,12 @@ function endsOf(events: readonly SimEvent[]): Ended[] {
   return events.filter((e): e is Ended => e.type === 'hazardEnded');
 }
 
-/** The marks of the boss that stand: every hazard of its own that is not spent and no further piece of another's mark. */
+/**
+ * The marks of the boss that stand: every hazard of its own that is not spent. The frame's bag holds no
+ * list of further pieces (the key `pieces` is dropped: the Quake's band is one hazard, the strip its hole).
+ */
 function standing(f: BossFixture): Hazard[] {
-  // A fight that is over (a Runner that got away) holds no pieces.
-  const pieces = f.state.boss ? own(f).pieces : [];
-  return f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent' && !pieces.includes(h.id));
+  return f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent');
 }
 
 /** A mark that stands, by what the state holds: the first of its pieces that stands, and whether any of them is live. */

@@ -13,6 +13,7 @@ import { attackCard, attackCardHas, attackCardLaysMark, bossAttackCards, groundM
 import type { BossAttack, BossAttackCard } from '../../../src/data/index';
 import { standingStone } from '../../../src/sim/boss/breaker-la7';
 import { kitOf } from '../../../src/sim/boss/kit';
+import { isHoled, shapeHoled, wholeOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, HazardShape, LevelId } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, groundOf, own, rideTo, tick, untold } from './helpers';
 import type { BossFixture } from './helpers';
@@ -31,7 +32,8 @@ interface Seen { card: string; kind: string; firstPhase: string; toldTicks: numb
 const GRAIN_L = 1 / 16;
 
 /**
- * The floor's proof of the marks that are a group (Hazard.group: the hazards of one cast): how many pieces
+ * The floor's proof of the marks that are a group (Hazard.group: the hazards of one cast) or carry a hole
+ * (one piece, a cast of its own): how many pieces
  * that hurt were held against their group's tell (a piece on a tick), how many places of the floor that
  * took, how many of those places no piece of the group's tell had shown, and how many pieces were too thin
  * for the grid to hold a place of.
@@ -118,14 +120,16 @@ function play(f: BossFixture, spoil?: Spoil, hide?: Hide): { seen: Seen[]; floor
     const now = new Map<number, HazardShape[]>();
     for (const h of f.state.hazards as Hazard[]) {
       if (h.owner !== 'boss') continue;
-      // The hazards of one cast are one mark (the contract's H2, Hazard.group): a Quake whose band is left
-      // unfilled in a strip lays its tell and its strike in pieces (index.ts, layPieces), and the pieces of
-      // the tell are not, one for one, the pieces of the strike. So a mark that is a group is held to the
-      // line by the floor: every piece of it that hurts lies, by sampled ground, inside what the pieces of
-      // its group's tell showed (helpers.ts, untold). A piece with no tell of its own passes only where
-      // other pieces of its cast told all its ground.
+      // The hazards of one cast are one mark (the contract's H2, Hazard.group), laid in pieces, and the
+      // pieces of the tell are not, one for one, the pieces of the strike. So a mark that is a group is held
+      // to the line by the floor: every piece of it that hurts lies, by sampled ground, inside what the
+      // pieces of its group's tell showed (helpers.ts, untold). A piece with no tell of its own passes only
+      // where other pieces of its cast told all its ground.
+      // A MARK WITH A HOLE is held by the floor the same way, as a cast of one piece: a Quake whose band is
+      // left unfilled in a strip is one hazard, the band with the strip as its hole (index.ts, quakeMark;
+      // the contract's 3C), and the hole is tested, not filled (helpers.ts, inside).
       const mark = h.group ?? h.id;
-      if (h.group !== undefined) {
+      if (h.group !== undefined || isHoled(h.shape)) {
         if (!shown.has(mark)) shown.set(mark, new Map());
         const tells = shown.get(mark)!;
         if (h.phase === 'tell') {
@@ -202,7 +206,7 @@ const INHERITED = [...new Set(GIANTS.flatMap((b) => b.attacks.filter((a) => a.ki
 /** The cards that laid a mark before their hit, over every boss played. */
 const laid = new Set<string>();
 let bossesWithMark = 0;
-/** The floor's proof over every boss played, and the bosses that laid a mark in pieces. */
+/** The floor's proof over every boss played, and the bosses that laid a mark in pieces or with a hole. */
 const proved: Floor = { groups: 0, pieces: 0, places: 0, untold: 0, late: 0, thin: 0 };
 const inPieces: string[] = [];
 
@@ -240,30 +244,34 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
     });
   }
 
-  it('M9: a mark laid in pieces is held by the floor, and the proof goes red when one piece that hurts is laid outside its cast\'s tell', () => {
-    // The Breaker of land 7 lays its Quake in pieces where its stone shelters a strip (breaker-la7.ts).
+  it('M9: a mark with a hole is held by the floor, and the proof goes red when it hurts outside its tell: turned, its hole filled, or told late', () => {
+    // The Breaker of land 7 lays its Quake with a hole where its stone shelters a strip (breaker-la7.ts).
     const b = BREAKERS.find((x) => Number(x.land.slice(2)) === standingStone().land)!;
     const whole = play(fixtureOf(b)).floor;
     expect(whole.groups).toBeGreaterThan(0);
     expect(whole.places).toBeGreaterThan(0);
     expect(whole.untold).toBe(0);
     // Control 1: the first piece that hurts is laid turned half round, across the kit's gap. One piece, one tick.
-    const turned = play(fixtureOf(b), (h) => (h.shape.kind === 'sector' ? { ...h.shape, dir: h.shape.dir + Math.PI } : null)).floor;
+    const turned = play(fixtureOf(b), (h) => {
+      const band = wholeOf(h.shape);
+      return isHoled(h.shape) && band.kind === 'sector' ? shapeHoled({ ...band, dir: band.dir + Math.PI }, h.shape.hole) : null;
+    }).floor;
     expect(turned.pieces).toBe(whole.pieces);
     expect(turned.untold).toBeGreaterThan(0);
-    // Control 2: a piece of the band beyond the stone's far side is laid in the strip itself, as wide as the
-    // strip at that band's outer edge. One piece, one tick.
+    // Control 2: the band beyond the stone's far side is laid with its hole filled, over the strip itself.
+    // One piece, one tick.
     const f = fixtureOf(b);
     const inStrip = play(f, (h) => {
       const lee = own(f).lee;
-      if (lee === null || h.shape.kind !== 'sector' || h.shape.rInner < lee.fromL) return null;
-      return { ...h.shape, dir: lee.dir, halfAngle: Math.asin(lee.halfL / h.shape.rOuter) };
+      const band = wholeOf(h.shape);
+      if (lee === null || !isHoled(h.shape) || band.kind !== 'sector' || band.rInner < lee.fromL) return null;
+      return band;
     }).floor;
     expect(inStrip.pieces).toBe(whole.pieces);
     expect(inStrip.untold).toBeGreaterThan(0);
-    // Control 4, the late-laid tell: one piece of a tell is left unseen on the first tick of its cast's tell
-    // and seen on every tick after. Read over the whole tell at once every place was shown on some tick, so
-    // the first reading holds nothing against it; read tick by tick the places of that piece are late.
+    // Control 4, the late-laid tell: the mark's tell is left unseen on the first tick of its cast's tell and
+    // seen on every tick after. Read over the whole tell at once every place was shown on some tick, so the
+    // first reading holds nothing against it; read tick by tick every place it hurts is late.
     expect(whole.late).toBe(0);
     let lateLaid = -1;
     const laidLate = play(fixtureOf(b), undefined, (h, nth) => {
@@ -275,12 +283,12 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
     expect(laidLate.pieces).toBe(whole.pieces);
     expect(laidLate.untold).toBe(0);
     expect(laidLate.late).toBeGreaterThan(0);
-    expect(laidLate.late).toBeLessThan(laidLate.places);
+    expect(laidLate.late).toBeLessThanOrEqual(laidLate.places);
     // Control 3: a piece whose cast told nothing: every place of it is untold.
     const some: AnyShape = { kind: 'circle', x: 0, y: 0, r: GRAIN_L * 4 };
     expect(untold([], some, GRAIN_L).length).toBe(groundOf(some, GRAIN_L).length);
     expect(untold([some], some, GRAIN_L)).toHaveLength(0);
-    console.log(`M9 control (${b.land} ${b.name}): as laid ${whole.groups} casts in pieces, ${whole.pieces} pieces that hurt, ${whole.places} places, ${whole.untold} untold; one piece turned across the gap: ${turned.untold} untold; one piece laid in the strip: ${inStrip.untold} untold; one piece of a tell laid a tick late: ${laidLate.untold} untold, ${laidLate.late} late`);
+    console.log(`M9 control (${b.land} ${b.name}): as laid ${whole.groups} casts with a hole, ${whole.pieces} pieces that hurt (the mark on a tick), ${whole.places} places, ${whole.untold} untold; the band turned across the gap on one tick: ${turned.untold} untold; its hole filled on one tick: ${inStrip.untold} untold; its tell laid a tick late: ${laidLate.untold} untold, ${laidLate.late} late`);
   });
 
   it('M9: the count of the cards of this folder with a ground mark and without, each beside the list\'s', () => {
@@ -294,12 +302,12 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
     expect(BREAKERS.length).toBe(levels.length);
     for (const heading of INHERITED) expect(attackCardHas('behaviours', heading), heading).toBe(true);
     expect(bossesWithMark).toBe(GIANTS.length + BREAKERS.length);
-    // The floor's proof was no empty one: a boss laid a mark in pieces, places of the floor were held, none untold.
+    // The floor's proof was no empty one: a boss laid a mark in pieces or with a hole, places of the floor were held, none untold.
     expect(proved.groups).toBeGreaterThan(0);
     expect(proved.places).toBeGreaterThan(0);
     expect(proved.untold).toBe(0);
     expect(proved.late).toBe(0);
-    console.log(`M9: marks laid in pieces (${inPieces.join('; ')}): ${proved.groups} casts, ${proved.pieces} pieces that hurt (a piece on a tick), ${proved.places} places of the floor held against their cast's tell, ${proved.untold} untold (shown on no tick of the tell), ${proved.late} late (not shown on some tick of it); ${proved.thin} pieces too thin for the grid of ${GRAIN_L} L`);
+    console.log(`M9: marks laid in pieces or with a hole (${inPieces.join('; ')}): ${proved.groups} casts, ${proved.pieces} pieces that hurt (a piece on a tick), ${proved.places} places of the floor held against their cast's tell, ${proved.untold} untold (shown on no tick of the tell), ${proved.late} late (not shown on some tick of it); ${proved.thin} pieces too thin for the grid of ${GRAIN_L} L`);
     const withMark = bossesWithMark + cards.filter((c) => laid.has(c)).length;
     const without = 0;
     console.log(`M9: the bosses' loop (${GIANTS.length} giants, ${BREAKERS.length} Breakers, the kit's ${KIT.join(' ')}, the ${INHERITED.length} inherited giant moves): with a ground mark ${withMark}, without ${without}; ${withMark + without} rows played`);

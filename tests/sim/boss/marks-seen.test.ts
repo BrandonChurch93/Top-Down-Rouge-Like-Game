@@ -6,6 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { shapeBox, shapeHoled } from '../../../src/sim/index';
 import type { AnyShape, Hazard, SimEvent, State } from '../../../src/sim/index';
 import { hiddenMarker, owedFaults, Seen } from './marks-seen';
 import type { AttackSeen, Marker } from './marks-seen';
@@ -20,7 +21,7 @@ const disc = (x: number): AnyShape => ({ kind: 'circle', x, y: 0, r: 1 });
 const OUT = disc(20);
 const EDGE = disc(10.5);
 
-interface Made { id: number; attack: string; phase: Hazard['phase']; shape: AnyShape; liveAt: number; tellAt?: number; mark?: Hazard['mark']; effect?: Hazard['effect']; owner?: Hazard['owner'] }
+interface Made { id: number; attack: string; phase: Hazard['phase']; shape: Hazard['shape']; liveAt: number; tellAt?: number; mark?: Hazard['mark']; effect?: Hazard['effect']; owner?: Hazard['owner'] }
 const hazard = (m: Made): Hazard => ({ owner: 'boss', ...m }) as Hazard;
 const stateOf = (hazards: Hazard[]): State => ({ rider: { pos: { x: 0, y: 0 } }, hazards }) as unknown as State;
 const hit = (attack: string, tick: number): SimEvent => ({ type: 'riderHit', class: 'Heavy', raw: 1, taken: 1, attack, from: 0, tick }) as SimEvent;
@@ -247,5 +248,28 @@ describe('the edge marker of a hidden danger mark (addendum 041): when it would 
     const a = walk([{ hazards: [tell(disc(10.5))] }]).get('Blow')!;
     expect(a.hidden).toBe(0);
     expect(a.markerSteps).toBe(0);
+  });
+  it('a mark with a hole (row O1849): a strike does not reach a knight who lies wholly inside its hole, and passes him by his rim\'s way to the hole\'s edge; his body over the edge, it reaches him', () => {
+    // A mark of radius 4 about him, with a straight strip through it along the line through him: the test's own lengths.
+    const over: AnyShape = { kind: 'circle', x: 0, y: 0, r: BODY * 4 };
+    const strip = (half: number): Hazard['shape'] => shapeHoled(over, shapeBox(-BODY * 8, 0, BODY * 8, 0, half));
+    const steps = (shape: Hazard['shape']) => [
+      { hazards: [hazard({ id: 5, attack: 'Band', phase: 'tell', shape, liveAt: 2, tellAt: 1 })] },
+      { hazards: [hazard({ id: 5, attack: 'Band', phase: 'live', shape, liveAt: 2, tellAt: 1 })] },
+    ];
+    // The strip half as wide again as his body: he lies wholly inside it, his rim half a body from its edge.
+    const inside = walk(steps(strip(BODY * 1.5))).get('Band')!;
+    expect(inside.strikes).toBe(1);
+    expect(inside.reached).toBe(0);
+    expect(inside.passed).toBe(1);
+    // Nearer than that it is not counted to have passed: the gap is his rim's way to the edge, not nought.
+    expect(walk(steps(strip(BODY * 1.5)), BODY / 4).get('Band')!.passed).toBe(0);
+    expect(walk(steps(strip(BODY * 1.5)), null).get('Band')!.tells).toEqual([]);
+    // The strip narrower than his body: he is over its edges, and the strike reaches him as the whole mark does.
+    const across = walk(steps(strip(BODY / 2))).get('Band')!;
+    expect(across.reached).toBe(1);
+    expect(across.passed).toBe(0);
+    const whole = walk(steps(over)).get('Band')!;
+    expect(whole.reached).toBe(1);
   });
 });
