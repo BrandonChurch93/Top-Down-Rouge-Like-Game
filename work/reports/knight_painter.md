@@ -1,5 +1,19 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 7, 2026, 8:52 AM MT (the clock read before this was written): ONE ROW IN THE LIST OF RIDES OUTSIDE THE PLAYERS' WAY, FOR MY `wing-sweep-ride.mjs`: A RED UNDER MY SHAS CURED; NOTHING ELSE
+
+By the lead's order of Dec 7, 8:52 AM MT (`THE CURE IS YOURS, the row lent to you by the lead by name: one row for that file in tests/sim/cards/outside-rides.list.ts (file, owner, sets, your reason, as your rows there already read), and nothing else of that file ... FIRST AND ALONE: ONE sha over 94d349de with the row or rows`); the list's owner, the cards and chests builder, said YES, LENT BY NAME, at 8:52 AM MT. Branch `agent/knight-outside-row`, one commit over 94d349de1d49b2f8f410717e9c9173c38ec8fa58.
+
+- THE FAULT WAS MINE: `assets-src/mount-destrier/wing-sweep-ride.mjs` (of my commit 9469aed0, in my 7edbdf48 and every head over it) makes a sim from a stored ride's start with another starter (l.37) and I gave it no row. I did not run `tests/sim/cards/outside-rides.test.ts` before those hand-ins: it was in none of the lists I ran. It stands in my list before every hand-in from now.
+- WHAT THIS SHA HOLDS: one row in `tests/sim/cards/outside-rides.list.ts`, set before the row of `assets-src/rider/death-white.mjs` (file, owner Q4, sets `start`, the reason); this entry. Nothing else of that file, nothing of `src/`.
+- MEASURED on 94d349de itself, RED THEN GREEN: `npx vitest run tests/sim/cards/outside-rides.test.ts`: before the row 1 file, 47 passed, 1 failed, 0 skipped (the one line: `assets-src/mount-destrier/wing-sweep-ride.mjs: start`; it names NO other script of mine: the film drivers open the proof page and make no sim); with the row 1 file, 49 passed, 0 failed, 0 skipped.
+- `src/data/MANIFEST.json`: NOT MOVED (STATED: this commit holds no path but the list and this report). No frame of a pack changes; no stored ride moves.
+- NOT RUN: the whole npm test; tsc and the build (no line of `src/` changes; the list is a test's file, read by vitest in the run above).
+- STAYS MINE, by the list's head and the cards builder's word: the facts line beside the stills that hang on this script (playersRide: false), and HAND-SET in their first words until they name their replay and what the ride was handed. NOT DONE in this sha (the order says the row alone); I name it as a row of my list.
+- TAKES: none.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
 ## Dec 7, 2026, 8:46 AM MT (the clock read before this was written): THE SWEEP'S BEAT AT STAGE 3 ON ONE FILM, AS BUILT BESIDE ONE OFFER; THE OFFER IS A PROOF PAGE'S HAND, NOT BUILT; NO TAKE
 
 By the lead's row of Dec 7, 8:09 AM MT (`NEXT ROW (no cut, no new picture, nothing wired beyond a dev page): (1) ONE film of the beat as built at stage 3, gallop and halt, palest and darkest floor, upright phone at true size, true speed then a quarter; (2) beside it in the same film ONE offer: at the gallop the near wing turned the OTHER way about its root, down and out from the flank and clear of the cape, so that the wing grows to the eye at WHOLE; at the halt a wider turn of the raised wings, the angle your pick, marked. I rule with the film. Say your free disk before you begin`). Branch `agent/knight-sweep-film`, one commit over the handed 65e240791a7ac93a680f29966400cc06be0b7fd8 (main not merged into it again).
