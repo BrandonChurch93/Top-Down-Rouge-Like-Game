@@ -942,6 +942,90 @@ export class PocketRider implements BedRider {
 }
 
 /**
+ * The knight who stands in a pillar's pocket through a boss's warning on a walled map
+ * (kit/addenda/007-a-ring-and-the-solids.md, rule 2: the ring that would lock is slid off a solid that would
+ * make a pocket at its wall; game-plan/BALANCE-feel.md l.305, the Walled Courtyard's pinned pillars). A
+ * PocketRider finds his pocket where the kiter's ride happens to pass one; on a walled level the bed's kiter
+ * passes none in the warning, so this rider goes to one. He rides as EveryTickRider does, and answers a hand,
+ * a chest and the prompt as he does, until the world's tick `goFrom`. From then, while no ring is told, he
+ * rides to the spot on the map's middle line, side to side, that lies on the level of a pillar: of the
+ * pillars nearest the map's middle, the one nearest him on that tick (`pillar`). He slows inside his own
+ * body's radius of the spot and stands on it. Through the warning he rides at full tilt straight at the
+ * pillar, side to side alone, so that a ring that slides off it slides the way the view has to cross
+ * (kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md, rule 3), and reads as a PocketRider
+ * does how far the ring that would lock stands off him side to side (`most`, `mostAt`). `offLevel`: how far
+ * he stood from that spot when he first saw the warning's ring. From the world's tick `standFrom` on, while
+ * the ring is not locked, he lets go and stands (`stood` askings); with POCKET_NEVER he rides on to the
+ * pillar: the scout. `lockAt`, `sideAtLock`: as a PocketRider's. After the lock he is the kiter again. On a
+ * map with no walls or no pillar he is the kiter throughout. A rider's reading and no rule: it writes nothing.
+ */
+export class PillarRider implements BedRider {
+  private readonly kiter: EveryTickRider;
+  pillar: Vec | null = null;
+  offLevel = Infinity;
+  most = 0;
+  mostAt: number = POCKET_NEVER;
+  lockAt: number = POCKET_NEVER;
+  sideAtLock = 0;
+  stood = 0;
+
+  constructor(seed: number, private readonly goFrom: number, private readonly standFrom: number = POCKET_NEVER) {
+    this.kiter = new EveryTickRider(seed);
+  }
+
+  inputs(state: State): InputBody[] {
+    // The kiter is asked every tick, so that his answers and his stream go on as in a ride of his own.
+    const ridden = this.kiter.inputs(state);
+    const bounds = state.field.bounds;
+    if (state.run.overlay !== null || state.clock.tick < this.goFrom || this.lockAt !== POCKET_NEVER) return ridden;
+    if (bounds === undefined || bounds.x0 === null || bounds.x1 === null || bounds.y0 === null || bounds.y1 === null) return ridden;
+    const at = state.rider.pos;
+    const mid = { x: (bounds.x0 + bounds.x1) / 2, y: (bounds.y0 + bounds.y1) / 2 };
+    if (this.pillar === null) {
+      let least = Infinity;
+      let near = Infinity;
+      for (const solid of solidsOf(state)) {
+        if (solid.class !== 'pillar' || solid.shape.kind !== 'circle') continue;
+        const fromMid = hypot(solid.shape.x - mid.x, solid.shape.y - mid.y);
+        const fromHim = hypot(solid.shape.x - at.x, solid.shape.y - at.y);
+        // Nearer the map's middle wins; of those as near it (to a thousandth of his body), the one nearer him.
+        if (fromMid < least - BODY_L / STEER_GRID || (fromMid <= least + BODY_L / STEER_GRID && fromHim < near)) {
+          least = Math.min(least, fromMid);
+          near = fromHim;
+          this.pillar = { x: solid.shape.x, y: solid.shape.y };
+        }
+      }
+      if (this.pillar === null) return ridden;
+    }
+    const ring = state.boss === null ? null : state.boss.ring;
+    if (ring === null) {
+      const dx = mid.x - at.x;
+      const dy = this.pillar.y - at.y;
+      const d = hypot(dx, dy);
+      if (!(d > 0)) return [{ type: 'steer', x: 0, y: 0 }];
+      const tilt = Math.min(1, d / BODY_L);
+      return [{ type: 'steer', x: Math.round((dx / d) * tilt * STEER_GRID) + 0, y: Math.round((dy / d) * tilt * STEER_GRID) + 0 }];
+    }
+    if (this.offLevel === Infinity) this.offLevel = hypot(mid.x - at.x, this.pillar.y - at.y);
+    const off = Math.abs(ring.x - at.x);
+    if (ring.locked) {
+      this.lockAt = state.clock.tick;
+      this.sideAtLock = off;
+      return ridden;
+    }
+    if (off > this.most) {
+      this.most = off;
+      this.mostAt = state.clock.tick;
+    }
+    if (this.standFrom !== POCKET_NEVER && state.clock.tick >= this.standFrom) {
+      this.stood += 1;
+      return [{ type: 'steer', x: 0, y: 0 }];
+    }
+    return [{ type: 'steer', x: (this.pillar.x < at.x ? -STEER_GRID : STEER_GRID) + 0, y: 0 }];
+  }
+}
+
+/**
  * The riders' kind of input: a new steering every tick. The rider wanders by a draw of his own stream and
  * turns away from the bodies that come near, as a player who reads the screen would. A solid in his way
  * he rides round, and he does not ride on into a corner of a solid and a ring's wall (clearSteer).
