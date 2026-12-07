@@ -14,6 +14,8 @@
 // The ride is this script's own, on the tree it is run from; no committed replay is read.
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
+// THE STILLS ARE HAND-SET, and their names say so in their first words: the ride is no player's way to the
+// fight (the fights before it marked done, the clock put a tick before it, the knight kept alive).
 // The stills go to out/work/scene/hoof/ (git ignores it), with FACTS.json: each file's sha256 and what it holds.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -40,6 +42,9 @@ const ROOM = 110;
 const TIMES = 3;
 const MOST = 9000;
 const OUT = 'out/work/scene/hoof';
+// What of the ride is set by hand (dev.ts, hoofRide; its row of tests/sim/cards/outside-rides.list.ts): said
+// with every still in FACTS.json and once aloud; a still's name begins HAND-SET (a name holds no more).
+const HAND_SET = 'the fights before the Badger marked done, the clock a tick before his, the knight kept alive';
 const PAGE = '/src/scenes/level/dev/index.html';
 const plan = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8'));
 // The main the tree stands on is named by hand (--main): a clone that fetches no branch name holds a stale origin/main.
@@ -84,6 +89,7 @@ try {
   if (!world.shared || world.faults.length) throw new Error(`the packs did not stand (shared ${world.shared}, land ${world.land}; ${world.faults.join(' | ') || 'no fault given'})`);
   const got = await page.evaluate(([s, h, d, m]) => { const r = window.sceneDev.hoofRide('computer', s, h, m); window.sceneDev.pointScale(d); return r; }, [seed, share, plan.windows[name].deviceScale, MOST]);
   console.log(`hoof step: ${name}: the ride ${got.end} after ${got.steps} steps on ${got.level}: tick ${got.tick}, stage ${got.stage}, told ${got.told}, a stride ${got.stride}, the rules' standing count ${got.still}, kicks listed ${got.kicks}, one stride ${got.lifeTicks} ticks`);
+  console.log(`hoof step: ${name}: HAND-SET: ${HAND_SET}`);
   if (!got.found) { failed = true; console.error(`hoof step: ${name}: no kick was born within ${MOST} steps`); }
   else {
     // One step a call from here: `n` 0 is the tick of the first kick as the ride left it.
@@ -132,9 +138,9 @@ try {
       const bytes = pngBytes(shot.cut);
       const w = (shot.box[2] - shot.box[0]) * TIMES;
       const h = (shot.box[3] - shot.box[1]) * TIMES;
-      const file = `${OUT}/Dusk Knight - the Badger's hoof dust - step ${String(n).padStart(2, '0')} ${n > RIDE ? 'stood' : 'ridden'} ${lays ? 'dust drawn' : now.kicks > 0 ? 'a kick listed and NOT drawn' : 'no kick listed'} - ${got.level} tick ${now.tick} ${name} cut at ${TIMES * 100} percent - main ${main} ${branch} ${head} - ${w}x${h}.${STILL_KIND}`;
+      const file = `${OUT}/HAND-SET - Dusk Knight - the Badger's hoof dust - step ${String(n).padStart(2, '0')} ${n > RIDE ? 'stood' : 'ridden'} ${lays ? 'dust drawn' : now.kicks > 0 ? 'a kick listed and NOT drawn' : 'no kick listed'} - ${got.level} tick ${now.tick} ${name} cut at ${TIMES * 100} percent - main ${main} ${branch} ${head} - ${w}x${h}.${STILL_KIND}`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, seed, percent: TIMES * 100, cutBox: shot.box, proof: shot.listed, proofStandIn: shot.standIn, step: n, hudTopShare: share, ...now, drawing, browser: version, main, branch, head });
+      facts.push({ handSet: HAND_SET, file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, seed, percent: TIMES * 100, cutBox: shot.box, proof: shot.listed, proofStandIn: shot.standIn, step: n, hudTopShare: share, ...now, drawing, browser: version, main, branch, head });
     }
     const born = steps.filter((s) => s.bornNow);
     const bornStood = born.filter((s) => s.still > 0 || !s.rides);
