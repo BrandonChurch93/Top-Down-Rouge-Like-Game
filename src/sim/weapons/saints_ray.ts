@@ -16,6 +16,8 @@ import { sized } from './shapes';
 interface Sweep extends JsonObject {
   /** The tick the beams appear and the ticks a full circle takes. */
   from: Tick; ticks: number;
+  /** The tick the cast began: the first tick of its wind-up, for its tell. */
+  cast: Tick;
   /** The angle the first beam appeared on (the facing then), and the turn already made, in whole ticks. */
   angle: number; turned: number;
   /** The bodies each beam has hit on this pass, a list a beam. */
@@ -41,7 +43,7 @@ function tick(f: Fire): void {
     const sweepS = row(f, 'sweep_s');
     const scale = animScale(periodS(f, cooldown), sweepS);
     sweeps.push({
-      from: f.now + f.ctx.ticks(num('w_ray_windup_s') * scale), ticks: f.ctx.ticks(sweepS * scale), angle: 0, turned: -1,
+      from: f.now + f.ctx.ticks(num('w_ray_windup_s') * scale), ticks: f.ctx.ticks(sweepS * scale), cast: f.now, angle: 0, turned: -1,
       taken: Array.from({ length: row(f, 'beams') }, () => []),
     });
   }
@@ -54,7 +56,23 @@ function tick(f: Fire): void {
   const damage = row(f, 'damage');
   const smite = rowFlag(f, 'smite');
   for (const s of sweeps) {
-    if (f.now < s.from) continue;
+    if (f.now < s.from) {
+      // THE TELL (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "one show ... in the place and shape the strike
+      // takes, from the first tick of the wind-up; where the place can still move in the wind-up the show goes
+      // with it"; BALANCE-weapons.md l.139 names the wind-up's time): each beam where it would appear on this
+      // tick, from the knight, the first on his facing as it is now (the start angle is fixed only on the tick
+      // the beam appears, so the tell turns with him until then). A shape of its own beside the beam's
+      // (`tell<beam>@`, phase `tell` for its whole life): no rule reads it. To undo: this one `show`.
+      // PICK (l.139, "appears on the facing ... and turns one full circle"): the tell is the beam where it
+      // appears, the place the strike starts from, and not the whole circle it then turns through.
+      const facing = facingAngle(f.state);
+      const beams = s.taken.length;
+      for (let b = 0; b < beams; b++) {
+        const angle = facing + (b * TURN) / beams;
+        show(f, `tell${b}@${s.from}`, shapeBox(at.x, at.y, at.x + cos(angle) * length, at.y + sin(angle) * length, half), { from: s.cast, until: s.from - 1, phase: 'tell' });
+      }
+      continue;
+    }
     // The start angle is fixed on the tick the beam appears (l.139).
     if (s.turned < 0) {
       s.angle = facingAngle(f.state);

@@ -36,8 +36,11 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `clip.ts` | The walls' clip: `isHazardClip`, `clipCentre`, `clipStrays` (the guard), `clipWalls`, `clipCuts`, `clippedAt` (the one reading of `Hazard.clip`), `cutFrom` (the same reading from a place that is no hazard's centre) |
 | `pieces.ts` | A piece of one drawn thing: `thingOf`, `piecesOf` (the one reading of `Hazard.pieceOf`), `pieceEndsOf` (a piece's two ends), `piecePathOf` (the raw middle line of a thing, each joint once), `pieceStrays` (the guard, which the bed asks of every ride). |
 | `gate-pass.ts` | A body that passes a gate: `passerOf` (the one reading of `Enemy.passesGates`), `gatePassStrays` (the guard) |
+| `sent.ts` | A helper its boss sends or stands still: `sentTo`, `harmlessAt`, `pausedAt` (the one readings of `Enemy.goTo`, `harmlessUntil`, `pausedUntil`), `sentStrays` (the guard) |
+| `maker.ts` | The maker of a mark: `NO_MAKER`, `makerOf` (the one reading of `Hazard.ownerId`), `makerStrays` (the guard) |
+| `director-words.ts` | The words two modules share in a bag: `DIRECTOR_WORDS`, `lessonOf`, `ringGapAt`, `crossingAt`, `promisedBodies`; `CARRY_WORDS`, `carryOf`, `carryBack`; `directorWordsStray` (the guard) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
-| `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded` |
+| `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded`. O199: `hitPlace` (where a mark's or a shot's hit on the knight comes from), `riderHitPosStrays` (the guard of `riderHit.pos`) |
 
 ## What a module is
 
@@ -1372,3 +1375,51 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - PICK (the lead's yes of 6:01 PM MT; the sentence of `src/contracts/world.ts` at `shape`; `BALANCE-weapons.md` l.703): `arc` 0 reads both as not told and as nought, since on the tick of a turn there is no trace to lay. To undo: a second word of the item, which is a key and the lead's.
 - The name stands as `sinceTurn` (the lead, 6:01 PM MT): `Hazard.flown` already means another length.
 
+
+### A helper its boss sends, and one it stands still: `Enemy.goTo`, `harmlessUntil`, `pausedUntil` (Dec 6, 2026, 9:02 PM MT; OWED O297, ASKS N5 and N6, the boss roles builder's ask; the lead's yes of 9:00 PM MT)
+
+- WHY: `boss-cards/LA3-blighted-mire.md` l.141, "Already risen guards walk to the indicated bank, harmless while moving"; `boss-cards/LA4-scorched-wastes.md` l.158, "pauses that opposite flank's guards for 1.0 s". The place and the pause stood in the Warlord's own bag (`src/sim/boss/warlord.ts`, `guardsTo`, `paused`), which the body's owner cannot read: a sent guard began no attack (`Enemy.holdAttackUntil`) but chased the knight with a touch that hurt, and a paused guard walked.
+- THE KEYS (`types.ts`, on `Enemy`, each optional): `goTo?: Vec` (the place its boss sends it: it walks there and stands, in place of its chase), `harmlessUntil?: Tick` (its touch lands no hit before this tick), `pausedUntil?: Tick` (it does not walk before this tick). Written by its boss alone, in `boss.move`; a place is taken off (deleted) when the sending ends, a tick is taken off or left to pass, so a word ends by itself if the boss is gone.
+- THE ONE READINGS (`sent.ts`): `sentTo(enemy)`, `harmlessAt(enemy, tick)`, `pausedAt(enemy, tick)`. The walk's reader is the body's owner, one tick later (step 6 calls `enemies.move` before `boss.move`); the touch's reader is where a body's touch is tested against the rider.
+- THE GUARD (`sent.ts`, `sentStrays(enemies)`): a place is a pair of finite numbers; a tick is a whole number from nought on, never `NO_TICK` and never null. A row of the bed.
+- Additive. Hashed where given (rule 5 of `hash.ts`), so a ride moves from the commit of the owner that first writes one, and only a ride that meets a Warlord whose guards are sent or paused. Held on the real loop: a ride whose bodies carry the three keys with no value hashes at every checkpoint as the ride without them (`tests/sim/integration/enemy-sent-ride.test.ts`).
+- NOT a stun and not the post: no status is shown for a pause (`Enemy.shown`), `Enemy.stunUntil` stays the weapons'; `Enemy.post` (R73) is not widened, its `face` is a compass word of LA8 held by `postStrays`.
+- PICK (`types.ts`, at `goTo`; `LA3-blighted-mire.md` l.141): one place for a body, as its boss names it; several sent to one place stand about it by their owner's own keeping apart. To undo: the boss writes a place for each.
+- PICK (`types.ts`, at `harmlessUntil`; `LA3-blighted-mire.md` l.141): the touch alone; a strike begun before the sending runs out as it stands. To undo: the reader of a hazard's hit asks `harmlessAt` of its owner too.
+- PICK (`types.ts`, at `pausedUntil`; `LA4-scorched-wastes.md` l.158): the feet alone, by the body's own walk; a push or a carry moves it as on any tick, and a paused body that is also sent walks on when the pause ends. To undo: one line of the owner's walk.
+- Not picked: `goTo` as `Vec | null` (the asker's form: a null is hashed and a save keeps it; an absent key is neither); one key for the walk and the harm (a boss may hold a touch off a body it sends nowhere).
+- Who: the boss roles' builder writes the three (`src/sim/boss/warlord.ts`, `writeGuards`); the enemies' builder walks and stands (`enemies.move`); the rider field's builder reads the touch (`src/sim/rider/index.ts`, the contact test). No line of theirs is moved here; their parts are movers and ride one round together on the lead's word.
+- Held by `tests/sim/contract/enemy-sent-paused.test.ts` (11 tests). Red first: 9 of 11 and tsc 6 lines (40222abc).
+
+### The place a hit on the knight came from: `riderHit.pos` (Dec 6, 2026, 9:40 PM MT; OWED O199, ASKS N3, the scene builder's ask; the lead's yes of 9:00 PM MT)
+
+- WHY: his flinch is "away from the attacker" (`BALANCE-feel.md` l.252), and the kit's request for the rider's item says of its angle "or from the hit's place" (`kit/REQUESTS.md` l.25, R9). The event named a body (`from`) and no place, so a hit no standing body dealt (a mark with no owner, a shot whose owner is gone) is drawn as met head on, against his facing (`src/scenes/level/model.ts`, its PICK at `riderHit`).
+- THE KEYS: `pos?: Vec` on the event `riderHit` (`events.ts`) and on the hit handed to `rider.hurt` (`RiderHit`, `modules.ts`). The maker of a hit names the place where it knows one; the rider sends it on as the event's `pos`. Absent = none: a reader reads `from` as before.
+- THE ONE READING (`hits.ts`): `hitPlace(shape, x, y)`, where a mark's or a shot's hit comes from for a body at a place: the middle of a circle or a ring, the apex of a sector, the nearest point of the middle line of a capsule or a box, and for a shape with a hole that of its whole.
+- THE GUARD (`hits.ts`, `riderHitPosStrays(event)`): a place is a pair of finite numbers, or the key is left out. A row of the bed's events.
+- Additive, and no hash moves by it at all: an event is no part of the state. What moves is the picture of a hit, from the commit of the scene that reads it.
+- PICK (`events.ts`, at `riderHit`; `BALANCE-feel.md` l.252): the place is where the hurt came from on the ground, not the body that owns it. To undo: the sender hands the owner's place where one stands; no reader changes.
+- Who: the rider field's builder sends (`src/sim/rider/index.ts`, `land` and its two callers); the scene's builder reads (`src/scenes/level/model.ts`, `riderHit`); the sound may. No line of theirs is moved here.
+- Held by `tests/sim/contract/rider-hit-pos.test.ts` (8 tests). Red first: 6 of 8 and tsc 4 lines (9763ecd8).
+
+### The marks' edges over the weapons' effects: `WorldItem.edges`, the maker of a boss's mark, `WorldSink.riderBox` (Dec 6, 2026, 10:16 PM MT; the lead's order of 10:03 PM MT)
+
+- WHY: "draw marks above weapon effects, never over the rider" (`game-plan/ENEMIES-lords.md` l.31, Danger marks). A weapon's shape is laid over a mark, so under a build's spells a mark's rim is lost. The scene lists every hurting mark once more after the last weapon's shape, behind a switch of its own; the painter of marks lays its two edges there.
+- THE WORD ON THE ITEM (`src/contracts/world.ts`, after `maker`): `edges?: true`, on that last listing alone. The item says `line` too, so a painter of before the word lays the pale line of it and never the whole mark (the scene's builder's caution, "it fails soft"). Painted: the dark outer edge and the pale inner edge (`GAME-PLAN-settings.md` l.118); no wash, no fill and no front.
+- THE MAKER (`world.ts`, `maker`; `types.ts`, `Hazard.ownerId`): the sentence is turned, no sender is: a boss's and a lord's mark name their body already (STATED from a search of the writers of `ownerId` in `src/sim`, not proven writer by writer; the guard asks it of every ride of the bed). THE ONE READING (`maker.ts`): `makerOf(hazard)`, the body's id whichever module owns the mark, null for `NO_MAKER`. THE GUARD (`maker.ts`, `makerStrays(hazards, nextEnemy)`): a whole number, `NO_MAKER` or an id the state has given. A row of the bed.
+- THE KNIGHT'S BOX (`world.ts`, on the sink beside `laidBox`): `riderBox?(): LaidBox | null`, the box about his painted body in this picture; no asking of `laidBox`, since his item's id 0 may be an enemy's too. Absent: the painter lays nothing of an item with `edges`.
+- Additive, and no hash moves by it: no key of the state is added. What moves is a picture, from the commits of the scene (the listing, its switch on) and of the marks' painter.
+- PICK (`world.ts`, at `edges`; the order: "WorldItem.edges, or line as edges; your pick, say which"): a word of its own beside `line`. To undo: take the field out; the listing is then a second `line`.
+- Who: the scene's builder lists the item, drops `h.owner === 'enemies'` at his `maker` and fills `riderBox` in his view; the marks' painter paints the two edges and asks the two boxes. No line of theirs is moved here.
+- Held by `tests/sim/contract/world-mark-edges.test.ts` (15 tests). Red first: 9 of 15 and tsc 12 lines (51c365fd).
+
+### The words two modules share in a bag: `director-words.ts` (Dec 7, 2026, 12:26 AM MT; OWED O433, O43, O44 and O1884, the row of `pending` and `crossing`; the lead's yes of Dec 6, 10:05 PM MT)
+
+- WHY: the enemies read six words of the director's own bag by a typed string (`lessonUntil`, `lessonRole`, `lessonTold`, `gap`, `crossing`, `pending`), and the director carries two words of a withdrawn elite's bag (`left`, `note`): stand-ins that named themselves, each waiting on a word of the contract. No player meets any of it.
+- THE NAMES: `DIRECTOR_WORDS` (the director writes, the enemies read) and `CARRY_WORDS` (the enemies write, the director carries).
+- THE ONE READINGS: `lessonOf(state)` (the beat that runs: its end, its role, whether its first tell was seen; `ENEMIES-behaviours.md` l.38, l.646), `ringGapAt(state, tick)` (`BALANCE.md` l.326), `crossingAt(state, tick)`, `promisedBodies(state)`, `carryOf(enemy)` and `carryBack(enemy, carry)` (`ENEMIES-bosses.md` l.71).
+- THE GUARD (`directorWordsStray(state)`): each of the six, where the bag holds it, has its form. A row of the bed.
+- NO HASH MOVES, by this or by the owner's turning: the words lie where they lay, in the form they had. Held on the real loop by `tests/sim/integration/director-words-ride.test.ts`: at every call of the enemies in the bed's kiter's ride to the first ring (it meets a lesson's beat with its role and its tell, a warning's promise and a ring's gap) each reading says what the enemies' line of today says, and a ride that asks the readings is the ride that asks none.
+- PICK (`director-words.ts`, its head; `work/OWED.md` O433: "A field of the contract (A's) would replace three reads"): readers over the bag and not fields of the state, since `lessonUntil` and `gap` lie in the bag from tick 0 and a field would move the hash of every stored ride. To undo: give the state the fields and turn the bodies of these functions alone.
+- Who: the enemies' builder turns his six reads (`src/sim/enemies/index.ts`: `promisedBodies`, `openBook`, `capOf`, the body's first tick twice; `hand.ts`, `inLesson`) and the director's two (`src/sim/director/index.ts`, `withdrawElites` and the return) into calls. No line of his is moved here.
+- Held by `tests/sim/contract/director-words.test.ts` (15 tests) and `tests/sim/integration/director-words-ride.test.ts` (2 tests). Red first: 6584e785 (17 of 17 red, tsc 4 lines) and 96015691 (the ride lengthened to the first ring, the bed's kiter its rider: 17 of 17 red).

@@ -1010,7 +1010,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The steps since the run's end, for the knight's fall (the lead's ruling of Dec 6, 2026, 7:39 AM MT;
     // src/app/core.ts `sinceEnd`): told before each drawing; null while the run lives or none stands.
     tellSinceEnd(scene as TakesSinceEnd, core.sinceEnd());
-    const shown = state !== null && !world.entering();
+    // (After a lost card's return the world waits for the land's sheets to be loaded again: `world.returning`.)
+    const shown = state !== null && !world.entering() && !world.returning();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
     showScreen();
@@ -1653,7 +1654,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const ready = (async (): Promise<void> => {
     const win = core.window();
     stage = await createStage(canvas, win.width, win.height);
-    world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }); // each sheet of a land on the card before its first step (src/app/world.ts `card`)
+    // Each sheet of a land on the card before its first step (src/app/world.ts `card`); the played game tells the
+    // door of each sheet sent, the driven drive never (the lead's ruling of Dec 6, 2026, 9:51 PM MT: its bitmaps
+    // stay, and a recording is the same whether or not its card was lost).
+    world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }, !driven);
     kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); }); // and each picture of the kit a ride can show, at the ride's telling (src/ui/paint.ts `Kit.card`)
     // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
     // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and
@@ -1662,7 +1666,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // press; its caller steps it, and a recording must be the same whether or not its card lost the context.
     if (!driven) {
       stage.context.onChange((event) => {
-        if (event !== 'lost') { core.contextBack(); return; }
+        // THE CARD IS BACK (the lead's order of Dec 7, 2026, 2:29 AM MT): the door loads the land's sheets again
+        // from their files, they are sent and told anew (src/app/world.ts `back`), and only then does the core's
+        // hold of the lost context end: a press before that answer is no fresh press (Resume is held), and the
+        // world is not drawn until it (`world.returning`, in `paint`). A return a newer loss overtook ends nothing.
+        // PICK (the order says "Resume is held"; exact-rules l.195 names no look for it): held as every press is
+        // while the card is gone (`core.pressed` false: the press is dropped), and no new look is drawn for the
+        // control; the screen over the world is drawn as it stands. Easiest to undo: this one line.
+        if (event !== 'lost') { void world.back().then((newest) => { if (newest) core.contextBack(); }); return; }
+        world.lost();
         letGo();
         const paused = core.contextLost();
         if (paused !== null) void keep(paused.state, paused.why);

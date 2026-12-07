@@ -1,0 +1,427 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/move-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_move.png",
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/move-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_move.png",
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/move-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_move.png",
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/move-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_move.png",
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/move-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_move.png",
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/move-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_move.png",
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/move-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_move.png",
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/move-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_move.png",
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/move-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_move.png",
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/pace-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pace.png",
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pace-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pace.png",
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/pace-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pace.png",
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/pace-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pace.png",
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pace-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pace.png",
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/pace-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pace.png",
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/pace-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pace.png",
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pace-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pace.png",
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/pace-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pace.png",
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/entry-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_entry.png",
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/entry-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_entry.png",
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/entry-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_entry.png",
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/entry-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_entry.png",
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/entry-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_entry.png",
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/entry-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_entry.png",
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/entry-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_entry.png",
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/entry-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_entry.png",
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/entry-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_entry.png",
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/rest-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_rest.png",
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/rest-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_rest.png",
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/rest-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_rest.png",
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/rest-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_rest.png",
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/rest-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_rest.png",
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/rest-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_rest.png",
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/rest-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_rest.png",
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/rest-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_rest.png",
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/rest-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_rest.png",
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/open-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_opening.png",
+   "sha256": "d2cd3321f22ef0267bcbd6fe97af628d81074c216488d4831e10170a47ed4abd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/open-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_opening.png",
+   "sha256": "d2cd3321f22ef0267bcbd6fe97af628d81074c216488d4831e10170a47ed4abd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/open-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_opening.png",
+   "sha256": "d2cd3321f22ef0267bcbd6fe97af628d81074c216488d4831e10170a47ed4abd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/open-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_opening.png",
+   "sha256": "d2cd3321f22ef0267bcbd6fe97af628d81074c216488d4831e10170a47ed4abd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/open-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_opening.png",
+   "sha256": "d2cd3321f22ef0267bcbd6fe97af628d81074c216488d4831e10170a47ed4abd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/open-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_opening.png",
+   "sha256": "d2cd3321f22ef0267bcbd6fe97af628d81074c216488d4831e10170a47ed4abd"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-tell-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png",
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-tell-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png",
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/cutin-tell-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png",
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-tell-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png",
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-tell-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png",
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/cutin-tell-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png",
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-tell-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png",
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-tell-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png",
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/cutin-tell-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png",
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-strike-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png",
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-strike-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png",
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/cutin-strike-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png",
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-strike-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png",
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-strike-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png",
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/cutin-strike-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png",
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-strike-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png",
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-strike-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png",
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/cutin-strike-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png",
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/pounce-tell-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncetell.png",
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-tell-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncetell.png",
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/pounce-tell-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncetell.png",
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/pounce-tell-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncetell.png",
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-tell-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncetell.png",
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/pounce-tell-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncetell.png",
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/pounce-tell-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncetell.png",
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-tell-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncetell.png",
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/pounce-tell-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncetell.png",
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/pounce-recovery-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncerecovery.png",
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-recovery-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncerecovery.png",
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/pounce-recovery-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncerecovery.png",
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/pounce-recovery-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncerecovery.png",
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-recovery-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncerecovery.png",
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/pounce-recovery-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncerecovery.png",
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/pounce-recovery-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncerecovery.png",
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-recovery-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncerecovery.png",
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/pounce-recovery-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_pouncerecovery.png",
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/death-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png",
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/death-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png",
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/death-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png",
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/death-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png",
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/death-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png",
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/death-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png",
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/death-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png",
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/death-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png",
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/death-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png",
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/flinch-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t2_flinch.png",
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/flinch-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t2_flinch.png",
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/flinch-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t2_flinch.png",
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/flinch-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t2_flinch.png",
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/flinch-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t2_flinch.png",
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/flinch-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t2_flinch.png",
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/flinch-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t2_flinch.png",
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/flinch-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t2_flinch.png",
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/flinch-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t2_flinch.png",
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-recovery-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t3_cutinrecovery.png",
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t3_cutinrecovery.png",
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/cutin-recovery-1.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t3_cutinrecovery.png",
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-recovery-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t3_cutinrecovery.png",
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t3_cutinrecovery.png",
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/cutin-recovery-2.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t3_cutinrecovery.png",
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-recovery-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t3_cutinrecovery.png",
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t3_cutinrecovery.png",
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13"
+  },
+  "assets-src/body-la8-giant-brazen-eye-wheel/flash/cutin-recovery-3.png": {
+   "original": "assets-src/body-la8-giant-brazen-eye-wheel/original/t3_cutinrecovery.png",
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13"
+  }
+ }
+}

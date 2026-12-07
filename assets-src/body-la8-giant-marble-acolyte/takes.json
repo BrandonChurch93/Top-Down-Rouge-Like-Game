@@ -16,5 +16,131 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, the second take the lead ruled on Dec 6, 2026, 5:21 PM MT (\"the hood clear of the canvas edge, the blank face of the card\"): the same hooded statue of dark slate in the navy stone robe banded with gilded bronze, the notched bronze short-sword upright at its chest in both hands. STATED, my eye: the face inside the hood is one smooth blank oval of dark slate with nothing on it; the hood's peak stands clear of the canvas; it is turned a little to the right, both boots whole under the hem; it is broader at the hem than take 1 and its robe spreads like a bell. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2001x786 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2038x771 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hooktell",
+  "piece": "hook-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT from Dec 6, 2026, 7:59 PM MT (it was kept and its three keys were cut at 6:28 PM MT): the lead's look of Dec 6, 2026, 6:51 PM MT, \"in the three keys of hook-tell the sword is long and notched, a different blade from the short plain one of every other key\". Take 2 is the sheet. As it was booked: the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hookstrike",
+  "piece": "hook-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hookrecovery",
+  "piece": "hook-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_crystrike",
+  "piece": "cry-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cryrecovery",
+  "piece": "cry-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_crytell",
+  "piece": "cry-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "figure 3 holds two swords: one laid across the hood and a second upright at the chest; the body carries one short-sword MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_crytell",
+  "piece": "cry-tell",
+  "take": 2,
+  "at": "Dec 6, 2026, 6:26 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "one sword in every figure; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_hooktell",
+  "piece": "hook-tell",
+  "take": 2,
+  "at": "Dec 6, 2026, 7:59 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the sword of figures 2, 3 and 4 is the short broad plain blade of the kept look and of every other key (the lead's look of Dec 6, 2026, 6:51 PM MT: take 1 painted it long and notched); STATED, my eye: the one small bite of the look's blade is not painted on it in figures 2, 3 and 4; the four figures stand apart and whole MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
  }
 ]

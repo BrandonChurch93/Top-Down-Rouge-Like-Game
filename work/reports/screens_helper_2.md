@@ -4,6 +4,141 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O1887 THE KEY CAPS OF THE BANISH PROMPT (Dec 6, 2026, 11:16 PM MT, clock read)
+
+The lead's order of 10:23 PM and his yes of 10:42 PM; the pieces as the apps builder's mail of 10:27 PM names them.
+Branch `agent/screens-2-banish-caps`: the piece over main 6315bbcc, the T55 trial head 9909ab68 merged under
+it (clean; no file of the piece is touched by that head), and my report commit cf77a7a7.
+
+WHAT IS LAID. `pipeline/compose/moments/banish_confirm.py` lays the planning's two moments again as
+`banish_carried_not_approved` and `banish_new_not_approved`, 24 files, lint PASS, the `--prove` gate first (12
+equal, 12 equal but for the root of a path, 0 differ). Carried by `CARRY.json`'s `build` list (MANIFEST names
+each `notApproved`). On the computer and the iPad each button holds two children at its trailing end:
+`CANCEL cap keys` (key.wide, Esc), `CANCEL cap pad` (cap.round, B), `BANISH cap keys` (key.wide, Enter),
+`BANISH cap pad` (cap.round, A). The two phones are the planning's layout under the build's name.
+
+WHY THE PANEL IS WIDER. In the planning's plates no word holds beside a cap at any step of its ladder (12 of 12
+capped files). So the library plans the prompt again with each plate's ends grown by its widest cap and the
+small room, and the prompt is asked one step of the library's own ladder wider until the pair stands side by
+side (LR354; the library would stack the pair). The words keep their sizes (held by the test).
+
+WHAT THE CAP COSTS (read from the committed files; the room figures STATED from the lay's own measure):
+
+| file | panel, planning to capped | plates CANCEL, BANISH | caps Esc, Enter, round |
+|---|---|---|---|
+| computer carried T100 | 505.5x483.5 to 672x411.5 | 219, 219 to 296, 309 | 63, 91, 35.5 |
+| computer carried T125 | 588x530.5 to 784x440.5 | 260.5 to 358.5 | 73, 108, 43 |
+| computer carried T150 | 672x577.5 to 784x523.5 | 302.5 to 358.5 | 83, 125, 51 |
+| computer new T100, T125, T150 | 505.5x411.5 to 672x375.5; 505.5x485.5 to 784x395.5; 588x523.5 to 784x469.5 | as above | as above |
+| iPad carried T100 | 361x324 to 480x300 | 163.5, 149.5 to 216, 216 | 45, 59, 28 |
+| iPad carried T125 | 361x379.5 to 560x319.5 | to 256, 256 | 48, 69, 28 |
+| iPad carried T150 | 420x411 to 560x375 | 186 to 256 | 54, 80, 33 |
+| iPad new T100, T125, T150 | 361x300 to 480x276; 361x349.5 to 560x289.5; 420x375 to 560x339 | as above | as above |
+
+At Text 150 on the computer the word's room beside its widest cap is 173.7 (CANCEL, 211.7 with no cap in the
+planning's plate) and 154.4 (BANISH, 234.4); on the iPad 123.4 (115.4) and 115.2 (133.2). No word shrinks.
+
+THE WORD'S PLACE. A button whose cap the sample shows (the computer's CANCEL) keeps the cap's room by `pad`;
+a button with no cap shown keeps its word in the middle of its plate. In the game G3's `capRooms` ends the
+room at whichever cap is shown, so: BANISH's word stands in the middle while it has no cap and steps aside
+when it takes the focus (about half the cap and the small room: 51 px by the keyboard at Text 100 on the
+computer, 23 px by a controller; STATED, reckoned from the caps' widths). KNOWN: on the computer by the finger
+CANCEL's word stands aside of an empty room (the `pad` of the sample), the one state that is lopsided.
+
+THE SHEETS (scratch, not committed; mailed): `sheet-caps-t100.jpg`, `-t125.jpg`, `-t150.jpg`, each the two
+buttons at true size on the computer and the iPad, CANCEL in focus and BANISH in focus, by the keyboard and by
+a controller, and by the finger. The binder is not built: the states are set on the loaded file's own pieces
+by `hidden` and `focus` on the game's own page (dev server), drawn by the game's renderer. The script compared
+every two crops of one window and Text size: 60 pairs, none equal, the least 3,123 px differing.
+
+TESTS. `tests/ui/banish-caps.test.ts` (new, red first: 1 of 1 red before the files; 12 of 25 red before the
+word's place was laid; 25 green now). `tests/ui/turned-pieces.test.ts`: the held count 3719 to 3791 (the 24
+files hold 72 turned field tiles, as the planning's 24 do).
+
+MEASURED on ba7cc67f (the piece with the T55 trial head 9909ab68 and cf77a7a7 merged; this report's commit moves
+no file of code or test), ended 11:31 PM MT (clock read):
+- tests/ui (binders with it), tests/tools/git-reads.test.ts, the twelve outside tests, tests/sim/cards,
+  tests/sim/chests: 277 files, 275 passed, 1 failed, 1 skipped; 3,422 tests, 3,408 passed, 1 failed, 6 expected
+  fail, 7 skipped. THE ONE RED IS THE T55 HEAD'S OWN (the lead's mail of 10:49 PM): tests/sim/cards/
+  outside-rides.test.ts wants a row for assets-src/rider/death-white.mjs, cured by fe30b362, which this head
+  does not hold. No file of the piece is in it.
+- Before the merge, on the piece alone over main 6315bbcc: tests/ui without the binders, 140 files, 2 failed
+  (the held count of turned elements, put right in the commit), 137 passed, 2 skipped.
+- tsc --noEmit 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+- No stored ride moves: the piece changes no file of src/sim, src/data or src/app and no replay.
+
+PUT RIGHT: I said 36 carried files of banish_confirm earlier; the planning's are 24.
+
+PICKS: D36 the caps at the plates' trailing ends with the prompt wider (ruling (A) of the tool row; LR354),
+not under the buttons. D37 a button with no cap shown keeps its word in the middle (SCREENS-run.md l.1050).
+D38 the iPad's sample shows no cap (it holds no focus: by the finger). D39 the caps grow with Text as the
+tools' do (key.wide and cap.round at the small bold size).
+
+## THE TREASURE SHOW, A LOOK (nothing wired) and the 36 stills of O1793 (Dec 6, 2026, 10:42 PM MT, clock read); no new rev
+
+Report only: no file of code or test moved since 594c480b.
+
+### The look (the lead's row of 9:35 PM and his ruling of 9:43 PM)
+
+Method, MEASURED: the game's own page under the vite dev server (`?mode=capture&window=<w>&scene=game`), the code
+of 594c480b with `chest_lock_in` carried on a LOCAL scratch branch (CARRY.json and the twelve files by
+`node src/ui/carry-layouts.mjs`; never pushed). The real ride, seed 1, is stepped to its first chest (7,338
+steps on the computer, 7,224 on the upright phone); the chest holds knight_lance, greatsword and
+relic_gilded_spurs; `stats.chests` is set past the lesson. A scratch hook stands on the renderer's draw: it finds
+the painter's root, MOVES the painter's own children (the chest, the items) and lays its own containers of light
+meshes and coin meshes among them (under the heading and items; coins over), and takes all away after the
+draw. The lights are the kit's gold to its palest (`lightBytes` of `src/app/level-up-show.ts`), blend add; the
+coin is one face cut from `icon.coin`. The schedule is read from `chestShow(ask, showData())`: lands 0 to 47,
+lid 48 to 107, rise 108 to 197, locks at 198, 228, 258 (30 each), peak 288 to 359, the summary at 360; flashes
+at 198, 228, 258, 288, 318, 348 with Flashing on, none with it off. The page's moments met the schedule step
+for step (0 misses), both windows. Under Reduce Motion the schedule is one calm moment of 12 steps.
+
+Films (not committed; each true speed, half a second held, then every step four pictures long; 60 a second;
+1,942 pictures, the Reduce Motion ones 202), MEASURED bytes: computer 1280x720 moving 2,472,230, Flashing off
+2,151,989, Reduce Motion 155,294; upright phone 590x1278 moving 2,473,835, Flashing off 2,210,679, Reduce
+Motion 168,124. Strips of 12 steps, as built over the look; the script dies where two stills of the look are
+equal (moving and Flashing off passed); as built 4 neighbours of 11 are one picture in each strip.
+
+What the look shows: lands (a fall of 1.7 chest heights, the strike at step 13, a squash, a ring of dust, a
+glow at the keyhole); lid (the chest springs, the mouth glows, a flare with Flashing on, a steady ring
+otherwise, nine coins leap); rise (a pillar and nine thin rays, the items rise from the mouth one after
+another, a fountain of coins); locks (the composed chest_lock_in: the tile swells and settles in 10 steps, a
+flash and a ring on its first step, a stream of coins on an arc into the counter); peak (a beam a card on the
+schedule's beat; for five a turning wheel is coded, not filmed). Every figure of the look is a PICK of a
+scratch, none a number of the data (D32 to D35 in the mail of 10:41 PM).
+
+Flashing off (GAME-PLAN-settings.md l.36): no flare, no beat, a steady mouth glow, a steady ring on each
+locked tile; the motion stays. Reduce Motion (l.98, quoted in the mail): the calm frame with a steady glow.
+
+Found as built, STATED (one probe, no test holds them):
+- Reduce Motion: the summary comes whole on step 21 where the schedule's calm moment is 12 steps, and no
+  opacity fade is drawn between the calm frame and the summary (a pop). Both windows. The apps builder's.
+- Reduce Motion, computer: between neighbour stills as built something moves in the box 897,427 to 1096,574
+  (over the chest: the field behind the dim layer). UNKNOWN what; not a piece of the show.
+- Upright phone: the three items of chest_burst lie over one another.
+- The locked tile of chest_lock_in is drawn as a plain dark square: its part is `well.art.chosen` (three in
+  the file), not held at that moment; the lead's ruling of 9:43 PM moves the hold.
+
+Faults F1 to F13 by the kinds of kit/FAULTS.md: in the mail of 10:41 PM (grave is my reading; no reviewers).
+
+The wiring, after the lead's look (red first, one sha): a pure drawer under src/ui that takes shares and no
+setting (G3's rule of 9:40 PM), CARRY.json and the twelve files. Needs of others: `ui.chestShow` gives part,
+locked and gold but no step inside the moment; a seam in paint.ts to lay a drawer's children among the
+painter's.
+
+### O1793, the 36 stills (mailed 9:51 PM)
+
+Three peaks (one, three, five) by four windows by three Text sizes on the dist of 594c480b: 36 stills looked
+at, 36 YES by my eye (STATED). PUT RIGHT: the script proved each still of Text 125 and of Text 150 differs
+from its still of Text 100; it did not compare 125 with 150. Also seen (to the mapper, 9:52 PM; now O1869):
+upright phone, Text 125, the peak of one with the first chest's lesson: the lesson's plate touches the
+chest's foot.
+
+### Leave given
+
+tests/ui/turned-groups.test.ts (my K1): YES at 10:29 PM to G3's patch (`unmarked`: `caps` and `lift` left
+out of the two compares, nothing else), read and not run by me; he commits it in his hand-in.
+
 ## G2 FOR T55 rev 1: ONE SHA OVER THE LANDED MAIN 6315bbcc, with the seals' named gap (Dec 6, 2026, 8:42 PM MT, clock read)
 
 The lead's mail of 8:19 PM MT: "A hand-in for the round after is ONE sha over this main"; "THE NAMED-GAP ROW
