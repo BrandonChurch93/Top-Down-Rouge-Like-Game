@@ -23,31 +23,19 @@ type Way = {
 const M = JSON.parse(readFileSync(resolve('assets-src/body-common/proof/boss-flash.json'), 'utf8')) as {
   tree: string; sources: Record<string, string>; ride: string; window: string; stepHz: number;
   boss: { id: number; body: string; hits: number; first: number; last: number; thickFrom: number; thickHits: number };
-  flag: { steps: number; flagged: number; plain: number; notListed: number; flashes: number; flashStepsLeast: number; flashStepsMost: number; startToStartLeast: number; share: number; fullestSecond: number };
+  flag: { steps: number; flagged: number; plain: number; notListed: number; flashes: number; flashStepsLeast: number; flashStepsMost: number; wholeFlashStepsLeast: number; short: { from: number; steps: number; where: string }[]; startToStartLeast: number; share: number; fullestSecond: number };
   plan: Record<string, number>; theSecond: Record<'built' | 'white' | 'reduced' | 'off', string>; ways: Record<'built' | 'white' | 'reduced' | 'off', Way>; sheet: string;
 };
 const HZ = settingNumber('sim_step_hz');
 const count = (s: string): number => [...s].filter((c) => c === '1').length;
 
 describe('A BOSS WHEN HIT, THE CAPPED PULSE AND THE WHOLE WHITE MEASURED IN THE REAL LEVEL (assets-src/body-common/proof/boss-flash.json)', () => {
-  // OWED ANEW, AND SAID SO BY A CASE THAT MUST FAIL (the bodies builder's pick of Dec 6, 2026, 11:30 PM MT, the lead to
-  // rule): the wiring of addendum 047 moved src/world/bodies/plan.ts and land 8 in code moved big/index.ts, so this
-  // record is of the look BEFORE both: its whole shape was the typed white. It cannot be made anew on this tree:
-  // src/world/bodies/dev/boss-flash.mjs plays the stored ride judged/la1-5-none-seed-20261202-phone-upright.json, and
-  // the replay refuses a ride of another data set (MEASURED 11:27 PM MT: "ReplayDataSetError: This replay was made on
-  // the data set 0d23a57c...; the data set here is d4e5fbe5.... It is refused and not played."). The stored rides are
-  // made anew once, on the lead's join (his word of 10:39 PM and 10:50 PM MT); then the tool and
-  // assets-src/body-common/boss-flash-proof.py run again and this case loses its `fails`: `it.fails` goes RED by itself
-  // on the day the sums agree, so the mark cannot outlive the record.
-  it.fails('OWED ANEW AFTER THE JOIN\'S STORED RIDE: the measure is of the look before the wiring of addendum 047: the bodies\' plan and the great bodies\' door have changed since', () => {
+  it('the measure is of this look: the bodies\' plan, their lines and the great bodies\' door have not changed since (else: boss-flash.mjs and boss-flash-proof.py again), on a tree with no uncommitted file', () => {
+    // the bodies' plan and lines, and the great bodies' door, which names the boss of this fight last (big/index.ts, installBig)
+    expect(Object.keys(M.sources)).toEqual(['src/world/bodies/plan.ts', 'src/world/bodies/index.ts', 'src/world/bodies/big/index.ts']);
     for (const [path, sum] of Object.entries(M.sources)) {
       expect(`${path} ${createHash('sha256').update(readFileSync(resolve(path))).digest('hex')}`).toBe(`${path} ${sum}`);
     }
-  });
-
-  it('the measure names its sources (the bodies\' plan, their lines and the great bodies\' door: else boss-flash.mjs and boss-flash-proof.py again), and was made on a tree with no uncommitted file', () => {
-    // the bodies' plan and lines, and the great bodies' door, which names the boss of this fight last (big/index.ts, installBig)
-    expect(Object.keys(M.sources)).toEqual(['src/world/bodies/plan.ts', 'src/world/bodies/index.ts', 'src/world/bodies/big/index.ts']);
     expect(M.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
     expect(M.stepHz).toBe(HZ);
     expect(existsSync(resolve(M.ride))).toBe(true);
@@ -66,9 +54,13 @@ describe('A BOSS WHEN HIT, THE CAPPED PULSE AND THE WHOLE WHITE MEASURED IN THE 
   it('THE FLAG is the plan\'s HitFlash long and no hit holds it: every flash is that many steps, on a small share of the fight, not on three frames of four', () => {
     const flash = ticksOf(proseNumber('HitFlash_s'));
     expect(M.plan['HitFlash_s']).toBe(proseNumber('HitFlash_s'));
-    expect(M.flag.flashStepsLeast).toBe(flash);
+    // every WHOLE flash: one the edge of the listed steps cuts (the fight is listed from its first hit to its last, and
+    // the last hit's flash runs on past the list) is named with where it stands, and none is cut short inside the fight
+    expect(M.flag.wholeFlashStepsLeast).toBe(flash);
     expect(M.flag.flashStepsMost).toBe(flash);
-    expect(M.flag.flagged).toBe(M.flag.flashes * flash);
+    for (const s of M.flag.short) expect(`step ${s.from}: ${s.where}`).not.toBe(`step ${s.from}: inside the fight`);
+    expect(M.flag.short.length).toBeLessThanOrEqual(2);
+    expect(M.flag.flagged).toBe(M.flag.flashes * flash - M.flag.short.reduce((n, s) => n + flash - s.steps, 0));
     // a flash begins no sooner after the last than the flash itself is long, so the body is read between two
     expect(M.flag.startToStartLeast).toBeGreaterThan(flash);
     // the flag of any one second: no more than the flashes that fit it by the measured rest, each the plan's length

@@ -24,37 +24,40 @@ type Case = {
 };
 const M = JSON.parse(readFileSync(resolve('assets-src/body-ice/proof/phial-measures.json'), 'utf8')) as {
   tree: string; into: number; drawing: string; picturesTimed: number; sources: Record<string, string>; cases: Record<string, Case>;
+  notHad: Record<string, string>;
+  heaviest: {
+    now: { case: string; heldInView: number; inView: number; ride: string; freeze: string };
+    everMeasured: { madeAnew: boolean; ofThisTree: boolean; heldInView: number; inView: number; window: string; ride: string; freeze: string; recordTree: string; from: string; statedByTheLead: string };
+    weakerThanEverMeasured: boolean;
+  };
 };
 /** The order's own word: "more than a tenth of the frame". PICK (bodies builder): read as the time of one picture of the level against the same picture with the colour alone. No number of the game. */
 const TENTH = 1.1;
 /** The draw calls an added picture costs: it ends a batch before it and after it. */
 const A_BODY = 2;
 /** The real Freezes (the rules' own, by a Stillwater Phial of a stored ride) and the page's stand-in for a fuller screen than any stored ride gives. */
-const REAL = ['wide', 'phoneUpright', 'phoneSideways'] as const;
+const REAL = ['wide', 'phoneUpright'] as const;
+/**
+ * THE CASE THE STORED RIDES DO NOT GIVE (Dec 7, 2026, the joined head 86ef8dca of round T56; the lead's ruling of 4:54 AM
+ * MT): the rides were recorded anew and neither ride of the sideways phone bears a Stillwater Phial (MEASURED with the
+ * rules alone, src/world/bodies/dev/phial-scan.mjs). It was the HEAVIEST case of this measure. OWED: the day a
+ * sideways-phone ride with a Phial is stored the record made anew holds the case, this name leaves `notHad`, and the
+ * test below is red until the case is put back among the real ones.
+ */
+const NOT_HAD = ['phoneSideways'] as const;
 const STAND_IN = 'cap';
 const ALL = [...REAL, STAND_IN];
 
 describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED (assets-src/body-ice/proof/phial-measures.json)', () => {
-  // OWED ANEW, AND SAID SO BY A CASE THAT MUST FAIL (the bodies builder's pick of Dec 6, 2026, 11:49 PM MT, the lead to
-  // rule): the wiring of addendum 047 moved src/world/bodies/regular.ts (the hit's line lays the setting's colour and no
-  // typed white; nothing of the ice or of a held body's draws), so the sums below part. The measure cannot be made anew
-  // on this tree: src/world/bodies/dev/ice-phial.mjs plays stored rides, and the replay refuses a ride of another data
-  // set (MEASURED 11:49 PM MT: "ReplayDataSetError: This replay was made on the data set 0d23a57c...; the data set here
-  // is d4e5fbe5.... It is refused and not played."). The stored rides are made anew once, on the lead's join (his word
-  // of 10:50 PM MT); then the tool and assets-src/body-ice/phial-proof.py run again and this case loses its `fails`:
-  // `it.fails` goes RED by itself on the day the sums agree, so the mark cannot outlive the record.
-  it.fails('OWED ANEW AFTER THE JOIN\'S STORED RIDES: the measure is of the painter before the wiring of addendum 047: src/world/bodies/regular.ts has changed since', () => {
+  it('the measure is of this ice and this painter: nothing it stands on has changed since (else: ice-phial.mjs and phial-proof.py again)', () => {
+    expect(Object.keys(M.sources).sort()).toEqual(['src/world/bodies/ice.ts', 'src/world/bodies/regular.ts']);
     for (const [path, sum] of Object.entries(M.sources)) {
       expect(`${path} ${createHash('sha256').update(readFileSync(resolve(path))).digest('hex')}`).toBe(`${path} ${sum}`);
     }
-  });
-
-  it('the measure names what it stands on (this ice and this painter: else ice-phial.mjs and phial-proof.py again), and was made on a tree with no uncommitted file', () => {
-    expect(Object.keys(M.sources).sort()).toEqual(['src/world/bodies/ice.ts', 'src/world/bodies/regular.ts']);
     expect(M.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
   });
 
-  it('the Freezes: the rules\' own on the computer, the upright phone and the sideways phone, every held body in view of a baked part or nearly; the fuller screen is the page\'s stand-in and is said so', () => {
+  it('the Freezes: the rules\' own on the computer and the upright phone, every held body in view of a baked part or nearly; the fuller screen is the page\'s stand-in and is said so', () => {
     expect(Object.keys(M.cases).sort()).toEqual([...ALL].sort());
     for (const name of REAL) {
       const c = M.cases[name]!;
@@ -70,6 +73,28 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     // fuller than either real Freeze: every body in view held
     expect(cap.held.inView).toBe(cap.inView);
     for (const name of REAL) expect(cap.held.bakedInView).toBeGreaterThan(M.cases[name]!.held.bakedInView);
+  });
+
+  it('THE CASE NOT HAD is said by name with its rides and its reason, and is no case of the record', () => {
+    expect(Object.keys(M.notHad).sort()).toEqual([...NOT_HAD].sort());
+    for (const name of NOT_HAD) {
+      expect(M.cases[name]).toBeUndefined();
+      expect(M.notHad[name]).toMatch(/^no stored ride of this window touches a Stillwater Phial \(played with the rules alone: judged\/[^)]*-phone-sideways\.json, judged\/[^)]*-phone-sideways\.json\)$/);
+    }
+  });
+
+  it('THE MEASURE IS WEAKER THAN IT WAS AND SAYS SO: its heaviest real case is named, and beside it the heaviest ever measured, said as not made anew and not of this tree', () => {
+    const h = M.heaviest;
+    const most = [...REAL].reduce((best, name) => (M.cases[name]!.held.inView > M.cases[best]!.held.inView ? name : best));
+    expect(h.now.case).toBe(most);
+    expect(h.now.heldInView).toBe(M.cases[most]!.held.inView);
+    expect(h.everMeasured.madeAnew).toBe(false);
+    expect(h.everMeasured.ofThisTree).toBe(false);
+    expect(h.everMeasured.window).toBe('phoneSideways');
+    expect(h.everMeasured.recordTree.slice(0, 40)).not.toBe(M.tree.slice(0, 40));
+    // no reader may take this record's heaviest case for the worst of the game
+    expect(h.everMeasured.heldInView).toBeGreaterThan(h.now.heldInView);
+    expect(h.weakerThanEverMeasured).toBe(true);
   });
 
   it('THE DRAW CALLS: the fifth way on every held body adds one picture a held baked body and two draw calls a picture; the trial costs the same', () => {

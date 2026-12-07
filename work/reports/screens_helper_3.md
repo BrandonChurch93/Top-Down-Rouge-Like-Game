@@ -2,6 +2,31 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 5:22 AM MT: THE TIME LIMIT OF A CASE THAT PLAYS A WHOLE STORED RIDE IS SIZED BY THE RIDE (the lead's orders of 4:44, 4:50 and 5:05 AM MT), ONE commit over the joined head 86ef8dca
+
+Branch agent/screens-3-ride-limit, ONE commit whose parent is 86ef8dcadbe95dd3b3af5cf2ae5905d693b57d3d. It moves three test files and this report, nothing of src, no MANIFEST, no stored ride, no judged picture.
+
+THE RED (not mine to measure; the readers'): on 86ef8dca, each file alone, niced 10, four cores, the iPad's window, the ride la7-5-all-seed-0.json of 46,401 steps: tests/ui/ride-list.test.ts 29 passed, 1 FAILED of 30, TestTimeoutError 240000 ms, the case took 261,451 ms (floor reader 4, 4:23:40 to 4:38:08 AM); tests/ui/words-made.test.ts 5 passed, 1 FAILED of 6, 256,905 ms and again 251,170 ms (floor reader 3). No assertion differed in either: the ride played to its end. Both stood on the least of a test that rides the real loop (RIDES_LOOP_MS, 240,000), ride-list by its name on each `it`, words-made through tests/ui/fit/limit-loop.ts.
+
+THE CURE:
+- tests/ui/fit/patience.ts, LINES ADDED ONLY at its end (the pen lent for them by the lead's word of 4:50 AM): `RIDE_STEP_TOOK_MS` 5.63 (the slowest whole ride measured, ms a step), `RIDE_STEP_TIMES_OVER` 4, and ONE function `ridePatience(steps)`: the greater of RIDES_LOOP_MS and the steps times the two. 22.52 ms a step, over the lead's floor of 5:05 AM ("no less than 15 ms a step", sized on the loaded case). RIDES_LOOP_MS, READS_FILES_MS, TIMES_OVER and limit-loop.ts do not move. The measures stand in its comment.
+- tests/ui/ride-list.test.ts (mine): the five cases of a ride stand on `rideMs(file)` = ridePatience of the file's own `steps`, read where the cases are declared (the files are 94 to 299 KB). The header names no ride: the rides are read from the folder. The first case of a ride prints how long the ride took, the ms a step and its limit.
+- tests/ui/words-made.test.ts (the pen lent for this one change by the lead's word of 4:50 AM): its one case a ride stands on the same `rideMs(file)` and prints the same line. No expect moved.
+
+THE LIMIT IT GIVES, the same in both files (ms): la1-1-all-seed-0 (39,304 steps) 885,127; la1-1-death-revive (15,053) 338,994; la1-1-death (13,599) 306,250; la1-1-none-seed-0 (42,146) 949,128; la1-5-all-seed-0 (41,835) 942,125; la7-5-all-seed-0 (46,401) 1,044,951. The three shortest of the function's sum are over the least too, so no ride stands on RIDES_LOOP_MS today; a ride under 10,658 steps would.
+
+MEASURED by me, my sandbox, four cores, niced 15, nothing beside, each file alone, one after the other, 4:51:31 to 5:21:16 AM MT, on 86ef8dca with the three files as committed here but for seven comment lines of patience.ts written after the run (the ruling of 5:05 AM came during it; the file with its comments taken out is the same before and after by hash, 6973d4e718c2c9b1; tsc 0 after):
+- tests/ui/ride-list.test.ts, 4:51:31 to 5:06:09: 1 file, 30 passed, 0 failed, 0 skipped. The rides: la1-1-all 158.5 s (4.03 ms a step), la1-1-death-revive 47.3 s (3.14), la1-1-death 41.9 s (3.08), la1-1-none 178.1 s (4.23), la1-5-all 178.9 s (4.28), la7-5-all 267.6 s (5.77).
+- tests/ui/words-made.test.ts, 5:06:09 to 5:21:16: 1 file, 6 passed, 0 failed, 0 skipped. The rides: la1-1-all 162.0 s (4.12), la1-1-death-revive 49.4 s (3.28), la1-1-death 44.8 s (3.30), la1-1-none 189.1 s (4.49), la1-5-all 187.9 s (4.49), la7-5-all 270.0 s (5.82).
+- tsc --noEmit 0. NOT RUN: the build, the whole of tests/ui and tests/app, npm test (the order names the two files alone; no src moved).
+- Free disk at the end 3,620 MB.
+
+A run thrown away: ride-list alone begun 4:48:40 with the number typed in the file, stopped 4:50:37 when the order of 4:50 AM moved the number to patience.ts.
+
+PICK (the lead's, kept): four times over the slowest lone measure of the readers (5.63 ms a step), not over my own slower 5.82: the lead's floor is 15 and 22.52 leaves about 3.9 times my own slowest lone run, about 2.5 times the reader's sum of a loaded run (415 to 425 s, STATED by him).
+
+STATED, not measured by me: any time of a ride inside a whole run of the suite.
+
 ## Dec 7, 2026, 1:06 AM MT: THE COMMA OF A STAT'S FIGURE (the kit builder's finding on e458d8bb), the mount's mutation pictures bound, main 82bb6099 merged under
 
 HEAD: see the mail. Local branch agent/screens-3-cue over e458d8bb, then main 82bb60995024b81c7349015be89c2c66b506280a (T55 landed 12:50 AM MT) merged under by cc4116dae (no conflict; src/ui/compose.ts joined by git). e458d8bb is NOT a hand-in: it holds the fault below.
