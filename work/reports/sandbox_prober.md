@@ -2,6 +2,240 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 9:05 PM MT: THE BITMAPS NOT CLOSED, COUNTED AT FIVE MOMENTS: a scratch the sheets builder takes as his red (16 FAIL today); the ruling passed on; A CORRECTION of the entry below
+
+THE LEAD'S RULING of 9:00 PM: "(1) THE FILES IN THE WAIT: closed. ... (2) THE BITMAPS BESIDE THE CARD: taken as
+STATED until a test holds it ... RULED: A YES, a row for the sheets builder for the round after T55, red first (a
+count of the bitmaps not closed after a land is laid and after it is left; the two sheets alive under the Main
+menu named in it): each sheet closed once it is on the card and at part, and the forced-loss test must still pass
+with the pictures loaded again from their files. B YES after A, for the owner of src/ui/paint.ts: name him by the
+files history and mail him and me. C NOT ORDERED: there is no iPad here; it goes to Brandon as one line that
+stops nothing. YOUR NEXT, nothing built in the games tree: make your count a scratch the sheets builder can take
+as his red (the bitmaps not closed and their bytes at four moments: the Title, a land laid, in the ride, back at
+the Main menu) and mail it to him with your figures and this ruling; then hold for the T55 head."
+
+THE SCRATCH: /tmp/t54g/bitmaps-not-closed.mjs (31,849 B, sha256 d6e6008980ba9399...; not in the tree), mailed to the
+sheets builder at 9:05 PM with the ruling and the figures, and to the apps builder for B. It is the ride-first
+measure's line, road and presses with one count: every ImageBitmap handed to texImage2D or texSubImage2D, kept
+by a WeakRef, counted alive and not closed after three rounds of HeapProfiler.collectGarbage, at FIVE moments
+(the Defeat screen beside the four ordered), told apart as the page's own (the kit's) or not (the library's
+worker: the sheets), named by the ledger's rows of its size. It judges four lines a window: no sheet's bitmap
+alive and not closed with a land laid, in the ride, on the Defeat screen, and back at the Main menu (there each
+one the card no longer holds is named). A PICK in it: the common sheet is judged with the land's.
+RUN, alone, a build of 70a4b088's code (main 6315bbcc and my peak row), a fast line, a ride of 8 s on LA1.1, the
+four windows, 9:02:55 to 9:04:16 PM: exit 1, 16 FAIL of 16 (ipad alone before it, 9:01:52 to 9:02:15 PM: 4 FAIL).
+STATED (a scratch's figures). The same bytes in every window where one figure is given:
+
+| moment | the card, B (wide, ipad, phoneUpright, phoneSideways) | the kit's bitmaps not closed, B | of them on the card | the worker's alive and not closed |
+|---|---|---|---|---|
+| the Title stands | 14,154,008; 15,202,584; 12,548,376; 15,202,584 | 16,721,264; 11,850,320 to 16,660,984; 12,287,900; 13,264,468 | 9, 11,662,544 B | 0 |
+| a land is laid | 167,711,080; 167,719,272; 166,504,808; 167,719,272 | 82,838,732 | 158, 82,838,732 B | 11, 83,152,016 B |
+| in the ride | 167,711,080; 170,660,200; 166,504,808; 171,282,792 | 82,838,732 | 158, 82,838,732 B | 11, 83,152,016 B |
+| the Defeat screen | 171,766,116; 172,626,276; 168,970,596; 173,248,868 | 105,088,436 | 158, 82,838,732 B | 11, 83,152,016 B |
+| back at the Main menu | 89,846,464; 89,682,624; 86,151,872; 89,813,696 | 124,737,788 | 129, 68,989,624 B | 3 or 4: 36,408,464 B (ipad, phoneSideways), 36,908,176 B (wide, phoneUpright) |
+
+UNDER THE MAIN MENU, alive and not on the card: la1-0.webp 16,777,216 B and la1-2.webp 4,787,344 B in all four
+windows (three runs of ipad, two of wide); in wide and phoneUpright la1-5.webp 499,712 B too in this run (not in
+wide's run of 8:54 PM). UNKNOWN who holds them.
+A CORRECTION of the entry of 8:56 PM below and of my mail of 8:57 PM: the kit's 105,088,436 B does NOT stand
+"through the whole ride". IN THE RIDE the kit's bitmaps are 82,838,732 B (158, each on the card too); the
+105,088,436 B stand from the Defeat screen on (the 40 made there and not yet drawn, 22,249,704 B). So in the
+ride on LA1.1 the three together are 167.7 to 171.3 MB on the card, 82.8 MB of the kit's and 83.2 MB of the
+sheets': 333.7 to 337.3 MB; on the Defeat screen 360.9 MB as said.
+THE OWNER OF src/ui/paint.ts BY THE FILE'S HISTORY (`git log -- src/ui/paint.ts`, 92 commits on main): the kit's
+loader came with agent/screens, the apps builder's (Kit.hold, Kit.card, Kit.late, the kit in two parts; "the one
+call, lent by the apps builder" in 3ad8a913); screens_helper_3 wrote the freeing of the card's copies at a ride
+(5efa1c22, `CARD_FREED_AT_RIDE`), which B touches; the peak row's cut is mine. B mailed to the apps builder at
+9:05 PM, low, not for T55. WHO WROTE `keptIo` itself: UNKNOWN (the search needs blobs my clone does not hold).
+NOT RUN: the whole npm test, the page check; LA1.10; the slow line. Free disk 4.1 GB. No file of the game moved.
+
+## Dec 6, 2026, 8:56 PM MT: THE MENUS' FILES THAT COME IN THE WAIT AFTER RIDE (named: my own mend, no row of T54), AND THE BITMAPS BESIDE THE CARD (which, their bytes, my pick of a cure; nothing built)
+
+THE LEAD'S ORDER of 8:44 PM: "A ROW UNTIL THE T55 HEAD, alone, no file of the game moved: (1) NAME the 2 to 3 files
+of the menus that now come in the wait after RIDE (path and bytes, in each of the four windows), say which code asks
+for them, and which commit between d76bc4f5 and 6315bbcc began it (read the asking code first; builds only if the
+read does not settle it). (2) If time is left: the row bitmaps beside the card (274.0 to 278.3 MB in one frame on
+the way back): which bitmaps stand unpacked together, the bytes of each, and your pick of a cure, nothing built.
+Both as one report by 9:40 PM; stop where you are when the T55 head comes."
+No file of the game moved: the tools are scratch copies of tests/doorways/ride-first-measure.mjs outside the tree
+(/tmp/t54g/measure.mjs prints the names; measure2.mjs counts the bitmaps sent to the card). EVERY FIGURE BELOW IS
+OF A SCRATCH TOOL: measured on my machine, alone, STATED until a test holds it. Builds of 703d564e (the code of
+cb0ebfaa), Chromium 159.0.8154.6, SwiftShader.
+
+(1) THE FILES. The slow line (1,500,000 B/s), RIDE pressed as the Title stood, 8:45:35 to 8:49:51 PM, exit 0. The
+times are after the press on RIDE.
+| window | come in the wait | asked | come | the first step seen |
+|---|---|---|---|---|
+| wide | assets/ui/kit/badge.iron.png 6,248 B; base.knight.png 8,681 B; button.danger.png 175,965 B | 29,608 to 29,609 ms | 29,610; 29,610; 30,072 ms | 30,121 ms |
+| ipad | the same three (190,894 B) | 29,768 to 29,770 ms | 29,771; 29,771; 30,153 ms | 30,407 ms |
+| phoneUpright | the same three and button.danger.c.t1.webp 280,698 B (471,592 B) | 29,709 to 29,710 ms | 29,711; 29,711; 30,136; 30,351 ms | 30,415 ms |
+| phoneSideways | the same three (190,894 B) | 29,818 to 29,819 ms | 29,823; 29,866; 30,250 ms | 30,361 ms |
+(The run of 8:30 PM said 2 files, 14,929 B, at wide: the two small ones; the third came 49 ms before the step here.)
+Asked in the same gang and still on the line at the first step, each window: assets/ui/icon/icon-any-512.png
+454,285 B, button.danger.c.t1.webp 280,698 B, button.dock.png 298,206 B (asked with the three), then
+button.seat.png 94,999 B, button.second2.png 310,828 B, chip.selected.png 119,207 B (asked 12 to 44 ms before the
+step). The two files come by the press are the Title's own (art.title.computer.webp 354,070 B, art.title.rider.png
+474,137 B).
+WHICH CODE: `Kit.bring` (src/ui/paint.ts): the bytes of the rows left, a gang of `REST_AT_ONCE`, in the order of
+the list `skipped`; it is told by the line beside `brought` in `refresh` (src/app/game.ts). The six asked at once
+are that gang's first six.
+WHICH COMMIT: NONE between d76bc4f5 and 6315bbcc. It is MY mend 8c8b39dc (in cb0ebfaa, not on main): the bytes are
+asked when the land is entered (`!world.entering()`), which is one picture before the rules' first step, and a
+picture of this machine's software card takes 0.3 to 0.5 s; the measure counts "the wait" until it sees the first
+step. So the gang's first files come inside what the measure calls the wait. No file of the land is on the line
+then (STATED by reading `entering`: the land's own sheets have come), and the wait is not longer: 30.1 to 30.4 s here.
+HELD BY A BUILD (the read was not left alone): a scratch build with that one line put back to
+`riding.clock.tick > 0` (the tree restored at once, `git status` clean), wide and ipad, 8:50:28 to 8:52:47 PM:
+menus' files come in the wait 0, asked in the ride 67, the first step 30,452 and 30,453 ms after the press.
+THE LEAD'S YES of 8:19 PM stands on this: "the bytes are asked when the land is entered ... or at the ride end".
+On a real card a picture is 16.7 ms, and the head start is that one picture. To undo: the step's count again, with
+the Pause's corner beside it (the red of 6:00 PM).
+
+(2) THE BITMAPS BESIDE THE CARD. A fast line (100,000,000 B/s), a ride of 16 s on LA1.1 left by the four presses,
+windows ipad and wide, 8:53:22 to 8:55:16 PM, exit 0, the same bytes in both and in two runs. Counted on the
+Defeat screen before the press on its way back, after the browser's own collecting (three rounds, by the
+browser's own tool): the bitmaps the page's call made and has not closed (as the measure counts), and every
+bitmap that was sent to the card and is still alive and not closed (a count of this scratch: it also sees the
+bitmaps the canvas library makes in its worker, which the measure's count does not).
+
+| on the Defeat screen, ipad | pictures | bytes |
+|---|---|---|
+| on the card (the ledger's count) | | 172,626,276 |
+| bitmaps of the kit, made by the page's call (src/ui/paint.ts `keptIo`), not closed | 198 | 105,088,436 |
+| of them: base | 113 | 54,956,760 |
+| of them: asked (the items' pictures) | 42 | 26,452,864 |
+| of them: over | 39 | 22,244,952 |
+| of them: sizes two groups share | 4 | 1,433,860 |
+| of the 198: sent to the card | 158 | 82,838,732 |
+| of the 198: never sent (made, not yet drawn) | 40 | 22,249,704 |
+| bitmaps made by the library's worker, alive: the land's sheets and the common sheet | 11 | 83,152,016 |
+| of them: LA1's ten sheets | 10 | 68,308,112 |
+| of them: assets/common/common-0.webp | 1 | 14,843,904 |
+| ALL THREE TOGETHER | | 360,866,728 |
+
+THE LAND'S SHEETS, each alive beside its copy on the card: la1-0.webp 2048x2048 16,777,216 B; la1-28 2048x1208
+9,895,936; la1-20 2048x1088 8,912,896; la1-1 2048x1056 8,650,752; la1-23 1024x2020 8,273,920; la1-6 1024x1432
+5,865,472; la1-2 1094x1094 4,787,344; la1-18 512x1992 4,079,616; la1-17 512x276 565,248; la1-5 256x488 499,712.
+THE KIT'S LARGEST: the items' 432x432 twelve times 8,957,952 B together; floor.iron.webp 6,291,456;
+floor.parchment.webp 5,930,280; frame.page.corners.t2.png 4,800,000; frame.page.rails.t1.png 4,796,800;
+cap.trigger.wide.png 2,596,440; bar.boss.dread and its well 2,280,000; chest.front.open.png 2,199,936;
+panel.frame.webp 2,108,608; panel.parchment.frame.webp 2,076,480 (the whole list: /tmp/t54g/run.log).
+SO THE ROW IS WIDER THAN IT WAS NAMED. The 274.0 to 278.3 MB "in one frame on the way back" is the card (171.9 to
+173.1 MB) and the kit's 105.1 MB, and it stands so through the whole ride, not on the way back alone: every
+picture the kit loads keeps its unpacked bitmap for as long as it is held. And the land's sheets keep theirs too
+(83.2 MB on LA1.1), which no count of mine saw before today. Together 360.9 MB of unpacked pixels on LA1.1; on
+LA1.10 (the ledger: 129.4 MB) about 61 MB more BY SUM, not measured.
+WITH THE MAIN MENU LAID after it: the card 89,682,624 B; the kit's bitmaps 124,737,788 B (the menus' are made);
+the worker's bitmaps alive 36,408,464 B: common-0 (on the card, as it should be) and TWO SHEETS OF THE LAND THAT
+IS LET GO, la1-0.webp 16,777,216 B and la1-2.webp 4,787,344 B, not on the card (the ledger's count holds none of
+their size) and still alive after three collectings, both windows, both runs. UNKNOWN who holds them.
+READ in node_modules/pixi.js (lib/rendering/.../TextureSource.mjs, the loaders): the library never closes a
+bitmap; at `destroy` it forgets it and the browser's collector frees it when it will. `keptIo.unload` closes the
+kit's; src/world/sheets/load.ts `part` (the sheets builder's) calls `Assets.unload` and closes nothing.
+UNKNOWN, and it decides the worth of the row: whether an iPad's Safari counts a bitmap that was sent to the card
+in the page's memory (this machine's Chromium holds it unpacked). No WebKit on this machine.
+
+MY PICK OF A CURE, nothing built, three steps, each alone and red first:
+ A. THE LAND'S SHEETS: close a sheet's bitmap when its picture is on the card, and at `part` close what is still
+    open (src/world/sheets/load.ts, the sheets builder's). No bytes kept: a land is loaded again from the
+    browser's kept answers. The most for the least: 68.3 MB on LA1.1, 129.4 MB on LA1.10, and the two that stay
+    alive after the let-go with it. THE RISK, STATED by reading: the library sends every picture again when the
+    card's context comes back, and a closed bitmap cannot be sent; the land must then be loaded again as at
+    `enter`. tests/doorways/lost-context-check.mjs is the judge and would need a line for it.
+ B. THE KIT: `keptIo` for every row, not the menus' alone: the packed bytes kept (the kit's 220 pictures are
+    26,413,464 B packed, the sheets builder's figure of Dec 6, 12:44 AM), the bitmap closed when the picture is
+    on the card, the picture made again of the bytes where the card lost it (`CARD_FREED_AT_RIDE` frees the rows
+    of over at a ride and lays them again in the frame they are drawn: with a closed bitmap that frame needs a
+    stand-in or the making ahead). 82.8 MB of the 105.1 at once; the 40 never drawn stay open until they are.
+ C. BEFORE EITHER: one reading on a real iPad (Safari's own memory of the page with a land loaded), so that the
+    row is not built against a cost the device does not pay. No leave of mine reaches a device: the lead's.
+ NOT MY PICK: sending every picture to the card when it is loaded and closing it then (the 40 never drawn, 22.2
+ MB, would be added to the card's own peak, which the tripwire judges).
+NOT RUN: the whole npm test, the page check; LA1.10; the slow line for (2); phoneUpright and phoneSideways for (2).
+Free disk 4.1 GB.
+
+## Dec 6, 2026, 8:43 PM MT: THE RIDE-FIRST MEASURE ON THE HANDED TREE cb0ebfaa, THE FRAMES WITH AND WITHOUT, AND THE DRAW-COST ROW ON MAIN 6315bbcc
+
+THE LEAD'S MAIL of 8:19 PM: "K1 rev 2 cb0ebfaa9b89b572a28ab619e5cc8ff6803f4a39 RECEIVED; it rides through the apps
+builder one sha. YOUR QUESTION: YES, your pick stands: the bytes are asked when the land is entered (the loop own
+condition for a step) or at the ride end; my 12:29 PM word meant once the ride goes; a race with a Pause is a fault
+and the mend is right. OWED before the apps builder hands in: the ride-first measure on its tree once (the wait
+after RIDE on the slow line, the four windows) and, if it is not handed in yet, the measure asked 12:29 PM (the
+frames of the first 15 s of a ride with and without). THE DRAW-COST ROW on this main as begun."
+THE TRAILER CHECK of that mail, run on 6315bbcc..cb0ebfaa: 5 commits, no empty middle field (MEASURED).
+
+THE RIDE-FIRST MEASURE, MEASURED on cb0ebfaa's own tree, alone on my machine (build exit 0, 945 files, 145,715,337
+B, 8:30:09 to 8:30:27 PM): `node tests/doorways/ride-first-measure.mjs dist=dist rate=1500000 ridden=16000`,
+8:30:27 to 8:34:25 PM, exit 0. The line 1,500,000 B a second, RIDE pressed as the Title stood, a ride of 16 s left
+by Pause, Leave, End the run twice, the Defeat screen's Main menu pressed the moment it could be. Windows wide,
+ipad, phoneUpright, phoneSideways; beside it the row of 250d7f9c (round T53, the entry of 3:11 PM below).
+
+| | cb0ebfaa (over main 6315bbcc) | 250d7f9c (over main 7e5612b0) | main 7e5612b0 |
+|---|---|---|---|
+| wait after RIDE, s | 30.1, 30.3, 30.2, 30.0 | 29.9, 30.1, 29.9, 30.2 | 37.5, 37.9, 36.8, 37.5 |
+| the Title stood after, s | 7.2, 7.1, 7.1, 7.0 | | |
+| menus' files come in that wait | 2, 3, 3, 3 (14,929 B; 190,894 B three times) | 0 | 67 |
+| menus' files asked in the ride / from its end | 61, 58, 58, 58 / 0 | 67 / 0 | 0 / 0 |
+| Main menu laid after the press on the way back, s | 1.7, 2.4, 2.0, 2.2 | 2.4, 3.3, 2.3, 3.2 | 2.3, 3.0, 2.3, 3.2 |
+| frames of the way back laid on the menu with fewer pictures than it holds | 0 | 0 | 0 |
+| frames holding the menus' and a land's pictures together | 0 | 0 | 0 |
+| the card's most, MB | 173.6, 174.4, 169.6, 175.2 (end_run_confirm, on the result screen) | 175.9, 177.1, 172.8, 178.3 (of 175,853,736; 177,115,304; 172,771,496; 178,262,184 B) | the same |
+| the kit's pictures unpacked at most, MB | 124.7 each (defeat/defeat_standard, on the way back) | | |
+| the two in one frame at most, MB | 277.0, 277.6, 274.0, 278.3 | | |
+| page faults | 0 | 0 | 0 |
+
+The ledger holds 74 files of the menus on this main. NEW AGAINST T53: 2 to 3 files of the menus come in the wait
+(up to 190,894 B, an eighth of a second of the slow line); UNKNOWN which (the measure prints their count and
+bytes, not their names) and by which row of T54; the wait is the same within the spread of two runs (0.4 s). The
+two in one frame (the card and the unpacked bitmaps of the kit, 274.0 to 278.3 MB) is the row "bitmaps beside the
+card", known and not this row's.
+
+THE FRAMES OF A RIDE'S FIRST 15 SECONDS (the 12:29 PM order): handed in for 86743bcb in round T53 (below). MEASURED
+ONCE MORE on the new main, since the mend moved the moment of the asking: a window of 320x180 (in the judged
+windows the software card paints no frame within 33 ms, as said then), the slow line, three runs each, alone, 8:35:03
+to 8:41:42 PM. "With" is cb0ebfaa's build; "without" is main 6315bbcc's own build (it asks nothing in the ride:
+the menus come in the wait). A frame is over when it came more than 33 ms after the one before.
+
+| | with (cb0ebfaa) | without (main 6315bbcc) |
+|---|---|---|
+| frames on a screen of the ride itself | 451, 450, 447 | 447, 449, 448 |
+| of them over 33 ms | 10, 8, 8 | 11, 9, 6 |
+| the longest of them, ms | 84.9, 119.6, 144.6 | 87.5, 86.1, 124.4 |
+| all frames of the 15 s | 814, 825, 824 | 828, 828, 836 |
+| of them over 33 ms | 22, 17, 16 | 20, 20, 17 |
+| the longest, ms | 92.6, 127.2, 144.6 | 126.8, 149.2, 124.4 |
+| the rules' steps taken | 469, 470, 470 | 469, 470, 469 |
+| menus' files asked in the 15 s | 59, 61, 59 (8,928,136 to 9,333,963 B; the last byte 11.2 s after the first step) | 0 |
+| wait after RIDE at this window, s | 29.6, 29.4, 29.4 | 37.2, 37.3, 37.2 |
+
+No more of the ride's frames are over with the asking than without (8 to 10 against 6 to 11); the wait after RIDE
+is 7.6 to 7.9 s shorter. Both sides hold more frames over than the T53 rows did (3 to 6 and 5 to 9 then): the
+main's, not the asking's, or the machine's evening; UNKNOWN which. NOT MEASURED: the fast line (T53's row stands
+for 86743bcb, STATED for this tree), a real card.
+A SLIP, said: the first try of "without" ran the measure with main checked out, where the measure's file is not
+(exit 1 three times, 8:38 PM, no figure); run again from my branch against main's built dist.
+
+THE DRAW-COST ROW ON MAIN 6315bbcc (T54 landed: packs and the judged set moved), MEASURED, alone on my machine,
+main checked out and built (build exit 0, 8:12:37 to 8:12:56 PM), `node tests/doorways/draw-cost-check.mjs`
+8:12:56 to 8:29:42 PM, exit 0, PASS "the cost of the drawing is measured" (no second site named: nothing judged
+beside it). The densest stored ride of 16 that are the ipad window's own (3; on d76bc4f5: of 15, 2):
+judged/la1-1-none-seed-20261202-ipad.json, 154 bodies at step 39385, the 100 pictures steps 39335 to 39434 (the
+same ride, step and bodies as on d76bc4f5); ipad 2048 by 1536 px; Chromium 159.0.8154.6, SwiftShader.
+
+| | main 6315bbcc (T54) | main d76bc4f5 (T53) |
+|---|---|---|
+| draw calls a frame | 31.73 (the same in each of 3 runs) | 31.73 |
+| the frame's time at the 95th of 100, ms | 525.10, the middle of 550.30, 518.30, 525.10 | 508.50, of 520.30, 508.50, 485.90 |
+| by the body, ms | 4.02 (mean of the 3: 4.07) | 3.90 (3.87) |
+| the step of the rules, mean ms (the runs) | 3.24 (3.05, 3.22, 3.47) | 3.00 (2.95, 3.06, 2.99) |
+| the step: median, 95th, worst, ms | 2.80, 4.90, 21.80 | 2.70, 4.70, 13.10 |
+| steps over the time a step has at play (sim_step_hz) | 1 of 300 (the runs: 0, 1, 0) | 0 of 300 |
+
+The draw calls are the same; the 95th is 3.3% over the row of d76bc4f5 (16.60 ms), inside the spread of one
+build's own three runs (32.00 ms here, 34.40 there) and inside the rule's tenth. ONE step of 300 went over (21.80
+ms, run 2); the state was equal at step 39434 in all three runs. UNKNOWN whether that step is the machine's or the
+code's: one reading; the next row will say if it comes again.
+
 ## Dec 6, 2026, 8:12 PM MT: THE PEAK ROW OVER THE NEW MAIN 6315bbcc (T54 landed): merged, a red of the merge found and mended, handed to the apps builder
 
 THE APPS BUILDER'S ASK of 5:26 PM: "YOUR 86743bcb51ad44029379611e1614965eea782810 DOES NOT MERGE OVER THE NEW MAIN

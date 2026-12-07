@@ -203,7 +203,10 @@ describe('the detail strip of the hand: what a card says on demand, in the room 
         const { all, room, hint } = roomed(h);
         const was = structuredClone(all);
         const plate = handStrip(all, ctxOf(h), focus, plain);
+        // The finger's hand is the same hand with the room not drawn: a tool's plate rests on the borders of what
+        // is drawn about it (the caption's rest), and a room that is drawn is one of them.
         const by = structuredClone(was);
+        for (const el of by) if (el.name === STRIP) el.hidden = true;
         const finger = handDetail(by, ctxOf(h), focus, plain);
         expect([h.at, tool.name, finger !== null, plate]).toEqual([h.at, tool.name, true, finger]);
         expect([h.at, tool.name, all[all.length - ONE] === plate, all.length, shown(room), shown(hint)]).toEqual([h.at, tool.name, true, was.length + ONE, false, true]);
