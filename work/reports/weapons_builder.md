@@ -19,7 +19,10 @@ Written at 02:46:22 MT, Dec 7, 2026 (24-hour clock, read at the writing). src/da
 
 - The nine test files that read the two beds (cinder_hatchets_wall, foe_at_wall, iron_snares_ring, iron_snares_wall, longbow_wall, rime_glaive_wall, stormward_snares_ring, stormward_snares_wall, the_wild_hunt_wall), alone on the machine: at 0.75 as the data stands 02:45:37-02:45:56: 9 files, 100 passed, 0 failed; with the one line 1.00 laid over src/data/settings.json l.2752 (committed nowhere, put back) 02:45:56-02:46:17: 9 files, 100 passed, 0 failed.
 - `npx tsc --noEmit`: exit 0, no line (ended 02:45:14).
-- NOT RUN at the writing: the whole folder tests/sim/weapons on the join, npm test whole, npm run build, the replay, the bots, the play proof. The whole folder is run next, alone; its figure is mailed.
+- THE WHOLE FOLDER on the join with the cure (code b6bf2fdcd6888c702dcf2d2c54e258c0c986211f), `npx vitest run tests/sim/weapons`, alone on the machine (beside it only a mail and reads of text), at 0.75 as the data stands, 02:47:12-03:05:19: 109 files passed, 3,313 passed, 0 failed, 1 skipped.
+- `npm run build` on the same code: exit 0 (ended 03:06:16).
+- EVERY OTHER RIDE OF THE SAME MAKE in tests/sim/weapons (a tap of rider_stop_s steps or less out of a ride, which the test expects to turn him): NONE FOUND. MEASURED by the folder's 0 failed; STATED by a reading of every steer of the folder: aim_proof.test.ts l.74 lets go after one step from the level's start (a tap from a standstill, kept as built); steel_pulse_landed.test.ts l.96, steel_pulse_wall.test.ts l.147, rune_stones_box.test.ts l.624-633 and foe_at_wall.test.ts l.41 steer and ride on, no let-go that a test expects to turn him. No expect would have to move.
+- NOT RUN at the writing (03:06 MT): the whole folder at 1.00 on the join (the nine readers of the two beds are MEASURED at 1.00 above), npm test whole, the plan-values check, the replay, the bots, the play proof, the tests outside tests/sim/weapons.
 
 ## THE TELLS ROW WITH THE SECOND TRIAL HEAD OF T55 MERGED UNDER IT (the lead's mail of 11:33 PM MT, Dec 6, 2026)
 
