@@ -1,5 +1,78 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 48: no ride where a file is read, in owed, arms, hunt, buzz and acts (the map's row O1556, the rest of it), over the landed main 6315bbcc (Dec 6, 2026; written 9:17 PM MT, the clock read)
+
+The order. The lead, 7:30 PM: "YES, the same cure red first for owed.test.ts, arms.test.ts and hunt.test.ts l.93
+as SOUND 48, after the kept run ends." And, 8:51 PM: "if SOUND 48 is green with its figures by 9:35 PM, name the
+one sha in its place."
+
+Commits over SOUND 47m 0077f1b1: de9718c3 (RED), bd5ed7e7 (the merge of SOUND 47m, and with it of main 6315bbcc,
+into the sound's line; automatic), 407ac1d5 (GREEN), and this report. src/data/MANIFEST.json not moved by me.
+Written only in tests/sound/ and this report.
+
+WHAT IT HOLDS:
+- tests/sound/read.ts (new): the count of the rides begun (rideBegun, said by every maker of a ride of
+  tests/sound: bosses.ts, acts.ts, arms.ts, ride.ts, ticks.ts), the test "nothing is ridden where the file is
+  read: no ride stands outside a test and its named limit" (nothingRiddenAtTheRead: the count as it stood
+  before the file's first test), and `once` (a thing made at the first ask and kept).
+- That test stands in eight files: owed, arms, hunt, buzz, acts (red before the cure) and matriarch, ticks,
+  count (green before and after: the controls).
+- owed.test.ts: each fight of a middle boss (120 rows of the data) is ridden by a test of its own, "rides
+  <boss>, <level>[, the stronger form]", under SOUND_TEST_LIMIT_MS; a test holds that every fight was ridden by
+  its own test under a name of its own; the lists (bosses, every, lists, silent) are made at the first ask from
+  those rides, and say "Run tests/sound/owed.test.ts whole, not one test by its name" if a fight is missing.
+- arms.test.ts: each arm (42) is ridden by a test of its own, "rides <word>"; a test holds that every arm was
+  ridden, in the data's order; the same door.
+- hunt.test.ts: the Hunt's one ride is ridden once, inside the first test that asks for it. tests/sound/hunt.ts
+  (the weapons helper's turn, by my yes) is not touched: the count is taken around huntRide in the test file.
+- buzz.test.ts (the Queen's 4 rides) and acts.test.ts (212 acted rides) rode at the read too: found by the
+  count, not named in the order. Cured the same way: ridden once, inside the first test that asks.
+- NOT each ride a test of its own in three of the five: the Hunt's (one ride), the Queen's (4 rides in one
+  test) and the acted fights (212 rides in one test, 19 s of its 240 s). In owed a test is a fight (4 riders
+  and its acted rides), in arms an arm (1 to 3 rides). Each stands inside a test and under the named limit;
+  the split of acts by fight is written and not taken (it would ride the 212 again or tie its tests in order).
+- deaf.test.ts keeps its own count in the file (SOUND 47); it is not moved to read.ts in this rev.
+- No owed list moved: tests/sound/owed.json, owed-arms.json, owed-calls.json, deaf.json are byte for byte
+  SOUND 47m's (git diff --name-only 0077f1b1 HEAD names none of them).
+
+MEASURED (each run alone on this machine, niced, but where I say otherwise):
+- RED, de9718c3 on 7f7a53e3's tree, each file alone, 8:15:42 to 8:20:51 PM (tsc 0): owed 1 failed, 11 passed,
+  526 rides at the read, 53.12 s; arms 1 failed, 7 passed, 52 rides, 89.37 s; hunt 1 failed, 5 passed, 1 ride,
+  51.29 s; buzz 1 failed, 8 passed, 4 rides, 1.47 s; acts 1 failed, 3 passed, 212 rides, 18.59 s; the controls
+  matriarch, ticks and count 3 files, 31 passed, 0 failed, 70.41 s. The one failed test of each is the test of
+  the read, by its words "N rides were ridden before the first test of the file began".
+- GREEN, the eight files in one run on the merged tree with the cure not yet committed, 8:49:04 to 8:51:29 PM:
+  8 files, 234 passed, 0 failed, 0 skipped, 142.06 s: owed 133 tests (12 before), arms 51 (8), hunt 6, buzz 9,
+  acts 4, matriarch 4, ticks 12, count 15. tsc 0 before it.
+- THE HANDED TREE 407ac1d5, one chain alone, 8:51:58 to 9:17:07 PM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files, 445 passed, 0 failed, 0 skipped, 344.72 s (273 on
+  SOUND 47m: 8 tests of the read, 121 of owed, 43 of arms more) (439 kinds on 16 rides, 304 heard, 135 deaf, 22 listed: as SOUND 47m); npm run build 0; the deep file
+  (SOUND_DEEP=1) 81 passed, 0 failed, 64 rides, 1,114.11 s (1,246 kinds, 814 heard, 432 deaf, 22 listed, none outside
+  the list: as SOUND 47m). Free disk 4.2 GB; git status clean. Beside it: writes of this draft and reads of logs
+  outside the clone. This report is the one file that differs from the measured tree.
+- The trailer check before the push (git log 6315bbcc..HEAD, the lead's format): 13 commits over main, 0 with an empty trailer.
+
+NOT RUN:
+- The whole npm test (the lead's rule).
+- SOUND_KEPT=1, SOUND_REST, SOUND_REST_KEPT, SOUND_SEED, SOUND_KEPT_AWAY on this tree: this rev moves no line of
+  the sound and no list, and no file those switches ride but by the shared makers' one line (rideBegun, a
+  count). The kept rides' last run is SOUND 47's, on 7f7a53e3 (below).
+- The tools (SOUND_OWED_WRITE, SOUND_ARMS_WRITE, SOUND_DEAF_WRITE): the lists do not move.
+- A test of one fight or one arm run by its name alone.
+
+STATED / UNKNOWN:
+- vitest 5.1.2 does not cut short a test that blocks past its limit; it fails it when it returns (a probe of
+  mine, held by no test). So a ride inside a test is red by its limit and not stopped by it.
+- With the rides inside tests, the time of a file is its tests' and not its read's: owed's read was 95 of 100
+  of its 53 s at the red.
+- THE NAMED LIMITS OF THE KEPT RIDES (the lead's yes, 8:51 PM: the tenth levels 600,000 ms beside the slowest
+  measure 182,751 ms; the other levels 300,000 ms beside 92,421 ms; no kept ride dropped or cut short) are the
+  rev after this one, by his word, so that this red stays readable. Not in this sha.
+
+PICKS: none new (53).
+
+NOT DONE: SOUND 49 (the two named limits of the kept rides). The rest as SOUND 47 lists it.
+
 ## SOUND 47m: SOUND 47 over the landed main 6315bbcc (T54), one sha for T55; the kept rides of SOUND 47, the longest named (Dec 6, 2026; written 8:48 PM MT, the clock read)
 
 The order. The lead, 8:19 PM: "ROUND T54 IS LANDED: main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 ... MERGE THIS
