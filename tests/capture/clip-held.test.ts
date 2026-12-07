@@ -7,12 +7,14 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { at } from '../../tools/lib.mjs';
 import { ENCODER, HAND_HELD, clipLength, encoderFound, heldCount, heldSource, heldWords, writeClip } from '../../tools/views.mjs';
 
 /** The time one case may take: the encoder is started once on pictures of a thumb's size. */
 const CASE_MS = 60_000;
+// The hooks and any case that names none stand on it too, never on the runner's own limit (tests/capture/time-limits.test.ts).
+vi.setConfig({ testTimeout: CASE_MS, hookTimeout: CASE_MS });
 /** The made-up clips' pictures a second: the hand's time is then a count of pictures the cases read, never type. */
 const FPS = 4;
 const HOLD = heldCount(FPS);

@@ -11,7 +11,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { State } from '../../../src/sim/contract/index';
 import { each } from '../../../src/ui/bind';
 import type { RunUi } from '../../../src/ui/flow';
-import { handCards, handHeading, handParts, wordsEased } from '../../../src/ui/binders/hand-parts';
+import { handCards, handHeading, handParts, handWordsDrop, wordsEased } from '../../../src/ui/binders/hand-parts';
 import type { CardShare, HandFrame, HandShares, WordsShare } from '../../../src/ui/binders/hand-parts';
 import { bind } from '../../../src/ui/binders/level_up';
 import type { LayoutElement } from '../../../src/ui/layouts';
@@ -158,6 +158,23 @@ describe('the words LEVEL UP on a frame of the Level Up moment, by the schedule\
     // The easing is no even run: somewhere the words are further along than the steps (they fall fast and settle).
     expect(shares.some((fall) => wordsEased({ light: WHOLE, fall, scale: evenSize(fall) }).fall > fall + DUST)).toBe(true);
   });
+
+  // The apps builder's ask of Dec 6, 2026, 2:19 PM MT, for the frame of the effects painter's paint (`words.drop`:
+  // "HOW FAR OVER IT THEIR FALL BEGINS", the hand as laid before handParts): the one measure the drop itself uses.
+  it('HOW FAR OVER THEIR REST THE FALL BEGINS is told by `handWordsDrop`, in the file\'s units: the very lift of the words where their fall is none; it changes nothing it is given', () => {
+    const rose = new Set<string>();
+    for (const h of worded) {
+      const word = h.heading[0]!;
+      const before = JSON.stringify(h.elements);
+      const drop = handWordsDrop(h.elements, word);
+      expect([h.at, JSON.stringify(h.elements) === before, Number.isFinite(drop) && drop >= NONE]).toEqual([h.at, true, true]);
+      const drawn = handParts(h.elements, atRest(h.cards), false, stage({ light: WHOLE, fall: NONE, scale: OWN }));
+      const up = midY(inFile(h.elements, word)!) - midY(inFile(drawn, sameIn(h.elements, drawn, word))!);
+      expect([h.at, Math.abs(up - (WHOLE - wordsEased({ light: WHOLE, fall: NONE, scale: OWN }).fall) * drop) < DUST]).toEqual([h.at, true]);
+      if (drop > DUST) rose.add(h.of.family);
+    }
+    expect([...rose].sort()).toEqual(expect.arrayContaining([FAMILIES[0], FAMILIES[1]].sort()));
+  }, G2_READS_FILES_MS);
 
   it('THE DROP, by the schedule\'s own frames of an entrance: no words before they begin; then they come down to their rest and never under it, about their own middle, at a size inside the sizes, over no piece of the strip that stays; at its end the element given', () => {
     const frames = entrance(false);

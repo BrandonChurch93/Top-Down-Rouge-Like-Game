@@ -147,6 +147,12 @@ describe('a regular\'s strike paints no ground mark: mark kind none on its own b
     }
   });
 
+  // Written where the next hand meets it (the lead, Dec 6, 2026, 5:41 PM MT; nothing built in src): bodyDef
+  // reads every form that is no elite as a regular, so a body of the form giant that came through it would
+  // lay no mark. No giant does today: the boss's module adds its giants itself and plays its own cards
+  // (src/sim/boss/index.ts, addEnemy with the owner boss; kit.ts, the Giant Shield Shove), read and not tested.
+  it.todo('ENEMIES-behaviours.md l.169: a body of the form giant with the Shield Shove lays the cone of l.169 as its mark, if a giant ever comes through bodyDef');
+
   for (const [heading, play] of Object.entries(ELITES)) {
     it(`${nameOf(heading)}, an elite's card: its mark is laid in its tell and is no kind none`, () => {
       expect(attackCardLaysMark(SET, heading, false)).toBe(true);
