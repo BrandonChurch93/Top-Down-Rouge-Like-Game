@@ -123,8 +123,9 @@ function ownOf(state: State): FieldOwn {
  * (ENEMIES-lords.md l.38, l.43; the contract's BossStage). The three the contract's README names for the
  * readers of a fight's stage; the lead's order of Dec 4, 2026, 8:04 PM MT, his and not a pick: the receipt
  * "reads a stage of break or dying as it reads fight". Not the warning before the ring locks, not `dead`.
- * The lords write the two stages behind their own switch (src/sim/boss/lords/seam.ts), off today: until it
- * turns no state holds them and this reads as it read.
+ * The lords write the two stages behind their own switch (src/sim/boss/lords/seam.ts,
+ * LORD_WRITES_BREAK_AND_DYING_STAGES), which is on: were it off, no state would hold them and this would read
+ * as it read before them.
  */
 const IN_THE_FIGHT: readonly BossStage[] = ['fight', 'break', 'dying'];
 

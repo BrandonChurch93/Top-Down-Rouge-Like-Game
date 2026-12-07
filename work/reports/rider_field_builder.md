@@ -1,3 +1,274 @@
+## Dec 6, 2026, 9:17 PM MT: THE LIFT, MEASURED (the lead's order of 8:51 PM): a table and a test alone, no rule built
+
+Branch `agent/rider-field-o447`, over 0c7bcf23 (taken for T55). MANIFEST not moved. Never rebased, never forced.
+Free disk 3498 MB (MEASURED, `df -m`, 9:17 PM). What this commit holds: tests/sim/rider/lift-measure.test.ts
+(new, 7 tests), the cure of the stale words of O1182 (a comment of src/sim/field/index.ts, no code), this report.
+NOTHING OF A RULE IS IN src: the rider's step is as it was.
+
+THE QUESTION (the lead's): a thumb rides one way and lifts while rolling; how far does the last steer sample
+stand from the way he rode in the last tenth of a second, and how often is it over 30 degrees. It matters
+because rider.dir, the way his forward weapons strike while he stands (GAME-PLAN-systems.md l.92; addendum 036),
+is the way of the LAST sample that was not at rest (clause (1) of the test holds that to the bit in all 8,976
+scripted lifts).
+
+HOW IT IS MEASURED (STATED: the test's own code; MEASURED: its run below)
+- The rides go through the page's own readers, src/app/inputs/touch.ts `TouchStick` (floating, the data's start
+  values, radius 12 mm = 72.4 pt = 217.3 px on iPhone 15/16) and src/app/inputs/gamepad.ts `PadReader`, a sample
+  a tick, into the rider's own `steer` and `move` (makeFixture, the real module). After the lift he is stepped
+  until he stands, and his `dir` is read.
+- "The way he rode in the last tenth of a second": from where he was 6 ticks before his last told sample to
+  where he is at it (his own places in the sim). Beside it, the table's last line of each device holds the same
+  lifts to the way he HELD before the thumb came loose (the script knows it): the first measure is bent by the
+  roll itself, which steers him while it lasts.
+- THE SCRIPTS ARE MY PICKS, and no thumb's record (UNKNOWN: what a real thumb or Brandon's does; no ride of a
+  hand is in the repo and I cannot hold a phone):
+  TOUCH, 4,800 lifts: he rides at 0, 30, 90, 200 degrees; the thumb leans 0.145 (between the stick's dead zone
+  0.14 and facing_flip_deadzone 0.15), 0.2, 0.3, 0.5, 0.85 (steer_full_tilt, the gallop) and 1.35 radii (the
+  chase's reach); it rolls 0.5, 1, 2, 3, 4 mm, in 8 bearings from his way, over 1, 2, 3, 4 or 6 ticks, and is gone.
+  CONTROLLER, 4,032 lifts: he rides at a tilt of 0.3, 0.6, 1.0; the stick is back at its middle in 1, 2 or 3
+  ticks, drawn 0, 0.05, 0.10 or 0.20 aside on the way (to either side), and then swings 0, 0.05, 0.10, 0.16,
+  0.20 or 0.30 past its middle for 1, 2 or 3 ticks.
+  What the sizes lean on (STATED, read on the web, not measured by me): a contact point moves "1 millimeter,
+  2 millimeters" at lift-off ([a lift-off patent](https://patents.google.com/patent/US8773396B1/en)); 3 and 4 mm
+  are my own stretch and stand on no source. A stick's swing past its middle is "typically" 0.10 to 0.20 for
+  30 to 80 ms and up to 0.30 ([gpadlab's glossary](https://gpadlab.com/learn/glossary/snapback)); a tester's bands
+  are to 0.05 excellent, to 0.15 good, 0.15 to 0.30 worn ([gpadlab's test](https://gpadlab.com/tools/snapback-test)).
+- THE "ALL" LINES DEPEND ON MY MIX OF SCRIPTS (2,268 of the controller's 4,032 lifts swing past the dead zone
+  because three of my six swings do). Read the rows; an ALL line is a count of the scripts, not a share of real lifts.
+
+WHAT THE MEASURE SAYS, AS BUILT (MEASURED, the table below)
+- TOUCH AT THE GALLOP IS SOUND: at a lean of 0.85 radii or more no scripted lift stands over 30 degrees off
+  (the most: 18.2 degrees, a 4 mm roll). A roll of 1 mm or less is under 30 degrees at every lean (the most 25.1).
+- TOUCH AT A WALK IS NOT: at a lean of 0.3 radii (3.6 mm of thumb travel) a 3 mm roll leaves him over 30 degrees
+  off in 25 % of the scripts (the most 48.0), a 4 mm roll in 35 % (65.4); at 0.2 radii a 2 mm roll already in
+  25 % (47.7); at the dead zone's edge a 4 mm roll in 45 %, up to a whole half turn. The thumb's travel is short
+  there, so a small roll is a large angle.
+- A CONTROLLER'S STICK THAT SWINGS PAST gamepad_deadzone (0.15) TURNS HIM ROUND: in every one of the 2,268
+  lifts with a swing of 0.16, 0.20 or 0.30 he stands a half turn from the way he held (clause (5)): his forward
+  weapons strike back the way he came. Held to the way he rode in his last tenth of a second it is 85 to 100 %
+  over 30 degrees a row, because in the rest the swing itself had already turned his travel. A swing of 0.10 or
+  less is told on no tick and costs nothing. A stick drawn 0.20 aside on its way back: 33 % over 30 degrees (the
+  most 45.8); 0.10 aside: none (the most 29.4).
+
+THE WORKING RULE W (the way taken only from a tilt past facing_flip_deadzone) CURES NOTHING (MEASURED)
+- Controller: W changes no lift but one on the dead zone's own edge, by the grid's rounding (clause (2)):
+  2,306 of 4,032 over 30 degrees as built, 2,306 under W. gamepad_deadzone is 0.15 and facing_flip_deadzone is
+  0.15: every sample the stick tells is already past it.
+- Touch: W changes only the lifts whose last sample lies between 0.14 and 0.15 (clause (3)), and it is WORSE
+  on the whole (557 over 30 degrees against 440): a thumb that walks him at a lean under 0.15 never gives him
+  a way at all under W, so he strikes the way he stood before.
+- So I take my working rule back. What cures a lift is not HOW FAR the stick leans at the last sample but WHEN
+  the sample was taken.
+
+THREE RULES OF "WHEN", LAID IN THE TEST ALONE, NO NEW NUMBER (MEASURED)
+- S: on the tick he lets go, the way kept is the way he had rider_stop_s (4 ticks) before his last sample.
+- T: S, but where he stood at rest 4 ticks before his last sample the way stays as built (a tap from a
+  standstill turns him).
+- T+: T with the look back of rider_accel_s and rider_stop_s together (9 ticks, 0.15 s). facing_flip_s, the
+  plan's own tenth of a second, is 0 in the data (BUILD-38) and can lend none.
+- Over 30 degrees, held to the way he held before the thumb came loose:
+  TOUCH (4,800): as built 790 (16.5 %), W 900 (18.8 %), S 18 (0.4 %), T 38 (0.8 %), T+ 0.
+  CONTROLLER (4,032): as built 2,548 (63.2 %), W 2,548, S 144 (3.6 %), T 204 (5.1 %), T+ 0.
+  Held to the way he rode in his last tenth of a second (the lead's measure):
+  TOUCH: as built 440 (9.2 %), W 557 (11.6 %), S 92 (1.9 %), T 72 (1.5 %), T+ 164 (3.4 %).
+  CONTROLLER: as built 2,306 (57.2 %), W 2,306, S 393 (9.7 %), T 333 (8.3 %), T+ 520 (12.9 %).
+  (T+ looks worse on the second measure only because it gives back the way he held, and the roll or the swing
+  had bent his travel meanwhile.)
+- Clause (4): where the thumb is loose for no longer than the look back, S, T and T+ give the way he held,
+  to the bit; under T+ that is every lift of these scripts (the longest is 6 ticks loose).
+- WHAT THEY COST (clause (6), the two last tables): a turn he MEANS that is no longer than the look back is
+  lost. S loses a tap of 4 ticks (67 ms) or less from a standstill, and that is a fault a player would meet;
+  T and T+ keep every tap. S and T lose a flick of 4 ticks or less out of a ride (ride right, flick left, let
+  go inside 67 ms); T+ loses one of 9 ticks (150 ms) or less. UNKNOWN: how short a flick a player means.
+- What T leaves: a lift whose roll or return passes through the dead zone 4 ticks before the last sample is
+  read as a tap and stays as built (the 38 and the 204 above).
+
+MY PICK, FOR THE LEAD'S RULING: T (the look back of rider_stop_s, a tap kept). It takes the whole of the common
+lift (a roll or a swing of 4 ticks or less: 0 over 30 degrees in those scripts, clause (4)), it costs no tap, and
+the flick it loses is 67 ms, shorter than his own stop. T+ is the stronger cure and the dearer one (a 150 ms
+flick out of a ride is lost); I would not take it without a hand's own record. It reads GAME-PLAN-systems.md l.92
+as "the last direction RIDDEN", not the last direction the stick told while it was being let go; whether l.92 and
+addendum 036 bear that is the lead's to read. NOT BUILT, in src or anywhere but the test's own sums.
+
+WHAT THE MEASURE DOES NOT SAY (UNKNOWN)
+- Whether the lift is what Brandon met ("I have no way to know where my attack is coming from", Dec 5). On
+  touch at a gallop the scripts say it is not; at a walk, or with a roll past 2 mm, it can be. His own thumb
+  is not measured.
+- A real thumb's roll (size, bearing, how many samples it lasts), a real stick's swing, and how the page's
+  pointer events fall on ticks on a phone: the script hands one sample a tick.
+- A swing past the middle after a TAP (not scripted), the fixed stick, the other sizes and sensitivities, the
+  D-pad and the keys (they tell whole ways and no roll).
+
+A STILL: my tools give no picture of the game for this (a lift is a thing of samples, not of pixels), so the
+step-by-step below stands for it, and a DRAWING of the same two lifts at true size (the ring 217.3 px) went to
+the lead by mail; it is no file of the repo.
+
+MEASURED, THE GATES ON THIS TREE (the test file and the comment as committed; no other run beside it, niced;
+small reads of files only; /tmp/o-box/rt8.log; 9:05:26 to 9:17:06 PM)
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field`: 95 files passed of 95; 2,029 tests: 2,028 passed, 1 expected
+  fail (tests/sim/rider/way-out-door.test.ts), 0 failed, 0 skipped; 659.44 s; exit 0. The new file: 7 of 7.
+- `npm run build`: exit 0.
+- The table below is the one that run wrote (LIFT_TABLE=/tmp/o-box/lift-table.md, written 9:15:09 PM).
+- A RUN THROWN AWAY: the same script started 9:03:07 PM and was killed by me at about 9:05 PM (I drew the
+  diagram beside it and then changed clause (5) of the test); nothing of it is counted.
+
+NOT RUN: the whole `npm test` (about 96 minutes on these two cores); every folder but tests/sim/rider and
+tests/sim/field; the replay of the 16 rides; npm run bots; the play proof. No file of src changes but a comment,
+so no ride can differ by it (STATED, not run).
+
+PICKS: none new (no reading of the plan is taken; the scripts' sizes are a measure's, named in the test, and
+said above). QUESTION, with my pick: which rule, if any: T.
+
+O1182, MY PART (the lead: "rides with your next sha"): src/sim/field/index.ts l.126 to l.128 no longer say the
+lords' switch is "off today": LORD_WRITES_BREAK_AND_DYING_STAGES is true (src/sim/boss/lords/seam.ts l.133,
+STATED: read). A comment alone.
+
+THE ROWS THAT CAN CLOSE, sent to the mapper with file and line: O1230 (src/sim/rider/index.ts l.2196 to l.2203,
+tests/sim/rider/regen-held.test.ts), O1642 step 2 (src/sim/rider/field-zoom.ts l.96), my part of O1206
+(src/sim/rider/index.ts l.2066, tests/sim/rider/face-told.test.ts). A NEW ROW asked of it: the way kept at
+let-go is the last steer sample; measured here; waits on the lead's ruling.
+
+THE TABLE (MEASURED: written by the test in the run above)
+
+Lifts: touch 4800, controller 4032, taps 72, flicks 72. Angles in degrees, of the way he stands with from the way he rode in the last tenth of a second before his last sample (6 ticks); "over 30 deg" counts the lifts past 30.
+Controller: 2268 lifts swing past gamepad_deadzone, and in every one he stands a half turn from the way he held (clause (5)).
+Read from the data: facing_flip_deadzone 0.15, touch_stick_deadzone 0.14, gamepad_deadzone 0.15, steer_full_tilt 0.85, rider_stop_s 4 ticks, rider_accel_s 5 ticks, the stick's radius 12 mm (72.4 pt, 217.3 px on iPhone 15/16), the chase 1.35 radii.
+
+### TOUCH: by the thumb's lean and its roll (each row: 4 ways he rides x 8 bearings of the roll x rolls of 1, 2, 3, 4 and 6 ticks)
+
+Each cell: the median in degrees / the most in degrees / how many lifts over 30 degrees (their share).
+
+| the lifts | n | AS BUILT | W | S | T | T+ |
+|---|---|---|---|---|---|---|
+| lean 0.145 of the radius (1.7 mm) | roll 0.5 mm | 160 | 2.7 / 13.7 / 0 (0.0 %) | 7.9 / 160.2 / 44 (27.5 %) | 1.0 / 6.9 / 0 (0.0 %) | 1.0 / 6.9 / 0 (0.0 %) | 1.0 / 9.7 / 0 (0.0 %) |
+| lean 0.145 of the radius (1.7 mm) | roll 1 mm | 160 | 2.9 / 25.1 / 0 (0.0 %) | 13.1 / 159.8 / 45 (28.1 %) | 1.5 / 13.2 / 0 (0.0 %) | 1.5 / 13.2 / 0 (0.0 %) | 1.6 / 18.5 / 0 (0.0 %) |
+| lean 0.145 of the radius (1.7 mm) | roll 2 mm | 160 | 3.5 / 40.4 / 24 (15.0 %) | 19.1 / 159.8 / 69 (43.1 %) | 2.6 / 23.9 / 0 (0.0 %) | 2.6 / 23.9 / 0 (0.0 %) | 2.6 / 33.0 / 8 (5.0 %) |
+| lean 0.145 of the radius (1.7 mm) | roll 3 mm | 160 | 17.5 / 89.9 / 56 (35.0 %) | 22.2 / 159.8 / 71 (44.4 %) | 11.5 / 87.9 / 16 (10.0 %) | 11.5 / 32.1 / 8 (5.0 %) | 12.0 / 87.9 / 24 (15.0 %) |
+| lean 0.145 of the radius (1.7 mm) | roll 4 mm | 160 | 26.1 / 180.0 / 72 (45.0 %) | 26.1 / 180.0 / 72 (45.0 %) | 14.0 / 180.0 / 44 (27.5 %) | 13.0 / 44.1 / 32 (20.0 %) | 16.1 / 180.0 / 52 (32.5 %) |
+| lean 0.200 of the radius (2.4 mm) | roll 0.5 mm | 160 | 5.1 / 9.9 / 0 (0.0 %) | 5.1 / 9.9 / 0 (0.0 %) | 2.1 / 5.0 / 0 (0.0 %) | 2.1 / 5.0 / 0 (0.0 %) | 2.4 / 7.0 / 0 (0.0 %) |
+| lean 0.200 of the radius (2.4 mm) | roll 1 mm | 160 | 9.8 / 19.5 / 0 (0.0 %) | 9.8 / 19.5 / 0 (0.0 %) | 4.3 / 9.8 / 0 (0.0 %) | 4.3 / 9.8 / 0 (0.0 %) | 4.9 / 13.8 / 0 (0.0 %) |
+| lean 0.200 of the radius (2.4 mm) | roll 2 mm | 160 | 15.3 / 47.7 / 40 (25.0 %) | 8.7 / 32.9 / 8 (5.0 %) | 8.0 / 19.9 / 0 (0.0 %) | 8.0 / 19.9 / 0 (0.0 %) | 9.4 / 28.7 / 0 (0.0 %) |
+| lean 0.200 of the radius (2.4 mm) | roll 3 mm | 160 | 17.9 / 72.3 / 64 (40.0 %) | 17.9 / 72.3 / 64 (40.0 %) | 10.9 / 31.9 / 8 (5.0 %) | 10.9 / 31.9 / 8 (5.0 %) | 12.6 / 46.7 / 24 (15.0 %) |
+| lean 0.200 of the radius (2.4 mm) | roll 4 mm | 160 | 19.8 / 86.3 / 64 (40.0 %) | 19.8 / 86.3 / 64 (40.0 %) | 13.1 / 43.2 / 24 (15.0 %) | 13.1 / 43.2 / 24 (15.0 %) | 15.2 / 62.8 / 40 (25.0 %) |
+| lean 0.300 of the radius (3.6 mm) | roll 0.5 mm | 160 | 3.5 / 6.7 / 0 (0.0 %) | 3.5 / 6.7 / 0 (0.0 %) | 1.4 / 3.4 / 0 (0.0 %) | 1.4 / 3.4 / 0 (0.0 %) | 1.6 / 4.7 / 0 (0.0 %) |
+| lean 0.300 of the radius (3.6 mm) | roll 1 mm | 160 | 6.6 / 13.0 / 0 (0.0 %) | 6.6 / 13.0 / 0 (0.0 %) | 2.9 / 6.6 / 0 (0.0 %) | 2.9 / 6.6 / 0 (0.0 %) | 3.3 / 9.3 / 0 (0.0 %) |
+| lean 0.300 of the radius (3.6 mm) | roll 2 mm | 160 | 11.9 / 28.3 / 0 (0.0 %) | 11.9 / 28.3 / 0 (0.0 %) | 5.6 / 12.9 / 0 (0.0 %) | 5.6 / 12.9 / 0 (0.0 %) | 6.6 / 17.9 / 0 (0.0 %) |
+| lean 0.300 of the radius (3.6 mm) | roll 3 mm | 160 | 15.1 / 48.0 / 40 (25.0 %) | 15.1 / 48.0 / 40 (25.0 %) | 7.9 / 19.4 / 0 (0.0 %) | 7.9 / 19.4 / 0 (0.0 %) | 9.6 / 28.5 / 0 (0.0 %) |
+| lean 0.300 of the radius (3.6 mm) | roll 4 mm | 160 | 17.1 / 65.4 / 56 (35.0 %) | 17.1 / 65.4 / 56 (35.0 %) | 10.1 / 27.5 / 0 (0.0 %) | 10.1 / 27.5 / 0 (0.0 %) | 11.9 / 40.6 / 16 (10.0 %) |
+| lean 0.500 of the radius (6.0 mm) | roll 0.5 mm | 160 | 2.1 / 4.0 / 0 (0.0 %) | 2.1 / 4.0 / 0 (0.0 %) | 0.9 / 2.0 / 0 (0.0 %) | 0.9 / 2.0 / 0 (0.0 %) | 1.0 / 2.8 / 0 (0.0 %) |
+| lean 0.500 of the radius (6.0 mm) | roll 1 mm | 160 | 4.1 / 7.9 / 0 (0.0 %) | 4.1 / 7.9 / 0 (0.0 %) | 1.7 / 4.0 / 0 (0.0 %) | 1.7 / 4.0 / 0 (0.0 %) | 2.0 / 5.6 / 0 (0.0 %) |
+| lean 0.500 of the radius (6.0 mm) | roll 2 mm | 160 | 7.8 / 15.3 / 0 (0.0 %) | 7.8 / 15.3 / 0 (0.0 %) | 3.4 / 7.9 / 0 (0.0 %) | 3.4 / 7.9 / 0 (0.0 %) | 3.9 / 11.0 / 0 (0.0 %) |
+| lean 0.500 of the radius (6.0 mm) | roll 3 mm | 160 | 11.0 / 24.8 / 0 (0.0 %) | 11.0 / 24.8 / 0 (0.0 %) | 5.2 / 11.7 / 0 (0.0 %) | 5.2 / 11.7 / 0 (0.0 %) | 5.9 / 16.2 / 0 (0.0 %) |
+| lean 0.500 of the radius (6.0 mm) | roll 4 mm | 160 | 13.4 / 36.4 / 24 (15.0 %) | 13.4 / 36.4 / 24 (15.0 %) | 6.8 / 15.3 / 0 (0.0 %) | 6.8 / 15.3 / 0 (0.0 %) | 7.8 / 21.2 / 0 (0.0 %) |
+| lean 0.850 of the radius (10.2 mm) | roll 0.5 mm | 160 | 1.2 / 2.4 / 0 (0.0 %) | 1.2 / 2.4 / 0 (0.0 %) | 0.5 / 1.2 / 0 (0.0 %) | 0.5 / 1.2 / 0 (0.0 %) | 0.6 / 1.7 / 0 (0.0 %) |
+| lean 0.850 of the radius (10.2 mm) | roll 1 mm | 160 | 2.5 / 4.7 / 0 (0.0 %) | 2.5 / 4.7 / 0 (0.0 %) | 1.0 / 2.3 / 0 (0.0 %) | 1.0 / 2.3 / 0 (0.0 %) | 1.1 / 3.3 / 0 (0.0 %) |
+| lean 0.850 of the radius (10.2 mm) | roll 2 mm | 160 | 4.9 / 9.3 / 0 (0.0 %) | 4.9 / 9.3 / 0 (0.0 %) | 2.0 / 4.7 / 0 (0.0 %) | 2.0 / 4.7 / 0 (0.0 %) | 2.2 / 6.5 / 0 (0.0 %) |
+| lean 0.850 of the radius (10.2 mm) | roll 3 mm | 160 | 7.0 / 13.7 / 0 (0.0 %) | 7.0 / 13.7 / 0 (0.0 %) | 3.0 / 6.9 / 0 (0.0 %) | 3.0 / 6.9 / 0 (0.0 %) | 3.3 / 9.7 / 0 (0.0 %) |
+| lean 0.850 of the radius (10.2 mm) | roll 4 mm | 160 | 9.5 / 18.2 / 0 (0.0 %) | 9.5 / 18.2 / 0 (0.0 %) | 3.9 / 9.1 / 0 (0.0 %) | 3.9 / 9.1 / 0 (0.0 %) | 4.3 / 12.8 / 0 (0.0 %) |
+| lean 1.350 of the radius (16.2 mm) | roll 0.5 mm | 160 | 0.8 / 1.5 / 0 (0.0 %) | 0.8 / 1.5 / 0 (0.0 %) | 0.3 / 0.7 / 0 (0.0 %) | 0.3 / 0.7 / 0 (0.0 %) | 0.4 / 1.0 / 0 (0.0 %) |
+| lean 1.350 of the radius (16.2 mm) | roll 1 mm | 160 | 1.6 / 3.0 / 0 (0.0 %) | 1.6 / 3.0 / 0 (0.0 %) | 0.6 / 1.5 / 0 (0.0 %) | 0.6 / 1.5 / 0 (0.0 %) | 0.7 / 2.1 / 0 (0.0 %) |
+| lean 1.350 of the radius (16.2 mm) | roll 2 mm | 160 | 3.2 / 5.9 / 0 (0.0 %) | 3.2 / 5.9 / 0 (0.0 %) | 1.3 / 2.9 / 0 (0.0 %) | 1.3 / 2.9 / 0 (0.0 %) | 1.5 / 4.1 / 0 (0.0 %) |
+| lean 1.350 of the radius (16.2 mm) | roll 3 mm | 160 | 4.8 / 8.8 / 0 (0.0 %) | 4.8 / 8.8 / 0 (0.0 %) | 1.9 / 4.4 / 0 (0.0 %) | 1.9 / 4.4 / 0 (0.0 %) | 2.2 / 6.2 / 0 (0.0 %) |
+| lean 1.350 of the radius (16.2 mm) | roll 4 mm | 160 | 6.2 / 11.6 / 0 (0.0 %) | 6.2 / 11.6 / 0 (0.0 %) | 2.6 / 5.9 / 0 (0.0 %) | 2.6 / 5.9 / 0 (0.0 %) | 3.0 / 8.2 / 0 (0.0 %) |
+| ALL | 4800 | 5.2 / 180.0 / 440 (9.2 %) | 5.8 / 180.0 / 557 (11.6 %) | 2.2 / 180.0 / 92 (1.9 %) | 2.2 / 44.1 / 72 (1.5 %) | 2.6 / 180.0 / 164 (3.4 %) |
+| ALL, held to the way he HELD before the thumb came loose | 4800 | 8.9 / 180.0 / 790 (16.5 %) | 9.5 / 180.0 / 900 (18.8 %) | 0.0 / 37.7 / 18 (0.4 %) | 0.0 / 180.0 / 38 (0.8 %) | 0.0 / 0.0 / 0 (0.0 %) |
+
+### CONTROLLER: by the stick's swing past its middle and how far it is drawn aside on its way back (each row: 4 ways x 3 tilts x 1, 2, 3 ticks back x 1, 2, 3 ticks past, both sides)
+
+Each cell: the median in degrees / the most in degrees / how many lifts over 30 degrees (their share).
+
+| the lifts | n | AS BUILT | W | S | T | T+ |
+|---|---|---|---|---|---|---|
+| past the middle 0.00 | drawn aside 0.00 | 36 | 0.0 / 0.2 / 0 (0.0 %) | 0.0 / 0.2 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| past the middle 0.00 | drawn aside 0.05 | 72 | 6.0 / 16.2 / 0 (0.0 %) | 6.0 / 16.2 / 0 (0.0 %) | 1.1 / 2.4 / 0 (0.0 %) | 1.1 / 2.4 / 0 (0.0 %) | 1.1 / 2.4 / 0 (0.0 %) |
+| past the middle 0.00 | drawn aside 0.10 | 72 | 12.0 / 29.4 / 0 (0.0 %) | 12.0 / 29.4 / 0 (0.0 %) | 2.1 / 4.4 / 0 (0.0 %) | 2.1 / 4.4 / 0 (0.0 %) | 2.1 / 4.4 / 0 (0.0 %) |
+| past the middle 0.00 | drawn aside 0.20 | 72 | 22.3 / 45.8 / 24 (33.3 %) | 22.3 / 45.8 / 24 (33.3 %) | 4.0 / 14.5 / 0 (0.0 %) | 4.0 / 14.5 / 0 (0.0 %) | 4.0 / 14.5 / 0 (0.0 %) |
+| past the middle 0.05 | drawn aside 0.00 | 108 | 0.0 / 0.2 / 0 (0.0 %) | 0.0 / 0.2 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| past the middle 0.05 | drawn aside 0.05 | 216 | 6.0 / 16.2 / 0 (0.0 %) | 6.0 / 16.2 / 0 (0.0 %) | 1.1 / 2.4 / 0 (0.0 %) | 1.1 / 2.4 / 0 (0.0 %) | 1.1 / 2.4 / 0 (0.0 %) |
+| past the middle 0.05 | drawn aside 0.10 | 216 | 12.0 / 29.4 / 0 (0.0 %) | 12.0 / 29.4 / 0 (0.0 %) | 2.1 / 4.4 / 0 (0.0 %) | 2.1 / 4.4 / 0 (0.0 %) | 2.1 / 4.4 / 0 (0.0 %) |
+| past the middle 0.05 | drawn aside 0.20 | 216 | 22.3 / 45.8 / 72 (33.3 %) | 22.3 / 45.8 / 72 (33.3 %) | 4.0 / 14.5 / 0 (0.0 %) | 4.0 / 14.5 / 0 (0.0 %) | 4.0 / 14.5 / 0 (0.0 %) |
+| past the middle 0.10 | drawn aside 0.00 | 108 | 0.0 / 0.2 / 0 (0.0 %) | 0.0 / 0.2 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| past the middle 0.10 | drawn aside 0.05 | 216 | 6.0 / 16.2 / 0 (0.0 %) | 6.0 / 16.2 / 0 (0.0 %) | 1.1 / 2.4 / 0 (0.0 %) | 1.1 / 2.4 / 0 (0.0 %) | 1.1 / 2.4 / 0 (0.0 %) |
+| past the middle 0.10 | drawn aside 0.10 | 216 | 12.0 / 29.4 / 0 (0.0 %) | 12.0 / 29.4 / 0 (0.0 %) | 2.1 / 4.4 / 0 (0.0 %) | 2.1 / 4.4 / 0 (0.0 %) | 2.1 / 4.4 / 0 (0.0 %) |
+| past the middle 0.10 | drawn aside 0.20 | 216 | 22.3 / 45.8 / 72 (33.3 %) | 22.3 / 45.8 / 72 (33.3 %) | 4.0 / 14.5 / 0 (0.0 %) | 4.0 / 14.5 / 0 (0.0 %) | 4.0 / 14.5 / 0 (0.0 %) |
+| past the middle 0.16 | drawn aside 0.00 | 108 | 179.9 / 180.0 / 100 (92.6 %) | 179.9 / 180.0 / 100 (92.6 %) | 0.0 / 180.0 / 8 (7.4 %) | 0.0 / 180.0 / 4 (3.7 %) | 0.0 / 180.0 / 8 (7.4 %) |
+| past the middle 0.16 | drawn aside 0.05 | 216 | 175.6 / 180.0 / 208 (96.3 %) | 175.6 / 180.0 / 208 (96.3 %) | 2.5 / 164.5 / 24 (11.1 %) | 2.5 / 110.0 / 16 (7.4 %) | 4.4 / 164.5 / 24 (11.1 %) |
+| past the middle 0.16 | drawn aside 0.10 | 216 | 171.3 / 180.0 / 208 (96.3 %) | 171.3 / 180.0 / 208 (96.3 %) | 4.8 / 152.0 / 24 (11.1 %) | 4.8 / 86.0 / 16 (7.4 %) | 8.7 / 152.0 / 32 (14.8 %) |
+| past the middle 0.16 | drawn aside 0.20 | 216 | 163.4 / 180.0 / 216 (100.0 %) | 163.4 / 180.0 / 216 (100.0 %) | 9.8 / 62.9 / 40 (18.5 %) | 9.8 / 62.9 / 40 (18.5 %) | 16.6 / 121.6 / 72 (33.3 %) |
+| past the middle 0.20 | drawn aside 0.00 | 108 | 180.0 / 180.0 / 94 (87.0 %) | 180.0 / 180.0 / 94 (87.0 %) | 0.0 / 180.0 / 16 (14.8 %) | 0.0 / 180.0 / 12 (11.1 %) | 0.0 / 180.0 / 16 (14.8 %) |
+| past the middle 0.20 | drawn aside 0.05 | 216 | 175.2 / 180.0 / 204 (94.4 %) | 175.2 / 180.0 / 204 (94.4 %) | 2.9 / 180.0 / 32 (14.8 %) | 2.9 / 180.0 / 24 (11.1 %) | 4.8 / 180.0 / 32 (14.8 %) |
+| past the middle 0.20 | drawn aside 0.10 | 216 | 170.7 / 180.0 / 204 (94.4 %) | 170.7 / 180.0 / 204 (94.4 %) | 5.7 / 180.0 / 32 (14.8 %) | 5.7 / 180.0 / 24 (11.1 %) | 9.3 / 180.0 / 48 (22.2 %) |
+| past the middle 0.20 | drawn aside 0.20 | 216 | 162.4 / 180.0 / 212 (98.1 %) | 162.4 / 180.0 / 212 (98.1 %) | 11.0 / 180.0 / 48 (22.2 %) | 11.0 / 180.0 / 48 (22.2 %) | 17.6 / 180.0 / 80 (37.0 %) |
+| past the middle 0.30 | drawn aside 0.00 | 108 | 180.0 / 180.0 / 92 (85.2 %) | 180.0 / 180.0 / 92 (85.2 %) | 0.0 / 180.0 / 16 (14.8 %) | 0.0 / 180.0 / 12 (11.1 %) | 0.0 / 180.0 / 16 (14.8 %) |
+| past the middle 0.30 | drawn aside 0.05 | 216 | 174.9 / 180.0 / 192 (88.9 %) | 174.9 / 180.0 / 192 (88.9 %) | 3.1 / 180.0 / 40 (18.5 %) | 3.1 / 180.0 / 32 (14.8 %) | 5.1 / 180.0 / 48 (22.2 %) |
+| past the middle 0.30 | drawn aside 0.10 | 216 | 170.0 / 180.0 / 200 (92.6 %) | 170.0 / 180.0 / 200 (92.6 %) | 6.1 / 180.0 / 48 (22.2 %) | 6.1 / 180.0 / 40 (18.5 %) | 10.0 / 180.0 / 56 (25.9 %) |
+| past the middle 0.30 | drawn aside 0.20 | 216 | 160.9 / 180.0 / 208 (96.3 %) | 160.9 / 180.0 / 208 (96.3 %) | 11.8 / 180.0 / 65 (30.1 %) | 11.8 / 180.0 / 65 (30.1 %) | 19.1 / 180.0 / 88 (40.7 %) |
+| ALL | 4032 | 77.0 / 180.0 / 2306 (57.2 %) | 77.0 / 180.0 / 2306 (57.2 %) | 2.1 / 180.0 / 393 (9.7 %) | 1.9 / 180.0 / 333 (8.3 %) | 2.1 / 180.0 / 520 (12.9 %) |
+| ALL, held to the way he HELD before the thumb came loose | 4032 | 179.9 / 180.0 / 2548 (63.2 %) | 179.9 / 180.0 / 2548 (63.2 %) | 0.0 / 60.2 / 144 (3.6 %) | 0.0 / 180.0 / 204 (5.1 %) | 0.0 / 0.0 / 0 (0.0 %) |
+
+### TAPS, what the rules cost: the way he stands with from the way he TAPPED (each row: 4 ways he stood x a quarter and a half turn; the stick of a controller at its full tilt, from a standstill)
+
+Each cell: the median in degrees / the most in degrees / how many lifts over 30 degrees (their share).
+
+| the lifts | n | AS BUILT | W | S | T | T+ |
+|---|---|---|---|---|---|---|
+| a tap of 1 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| a tap of 2 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| a tap of 3 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| a tap of 4 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| a tap of 5 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| a tap of 6 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| a tap of 8 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| a tap of 9 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| a tap of 10 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| ALL | 72 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 180.0 / 32 (44.4 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+
+### FLICKS, what the rules cost: the way he stands with from the way he FLICKED (the same turns straight out of a ride, no rest between)
+
+Each cell: the median in degrees / the most in degrees / how many lifts over 30 degrees (their share).
+
+| the lifts | n | AS BUILT | W | S | T | T+ |
+|---|---|---|---|---|---|---|
+| a flick of 1 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 135.0 / 180.0 / 8 (100.0 %) |
+| a flick of 2 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 135.0 / 180.0 / 8 (100.0 %) |
+| a flick of 3 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 135.0 / 180.0 / 8 (100.0 %) |
+| a flick of 4 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 135.0 / 180.0 / 8 (100.0 %) | 135.0 / 180.0 / 8 (100.0 %) |
+| a flick of 5 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) |
+| a flick of 6 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) |
+| a flick of 8 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) |
+| a flick of 9 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 135.0 / 180.0 / 8 (100.0 %) |
+| a flick of 10 ticks | 8 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| ALL | 72 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 180.0 / 32 (44.4 %) | 0.0 / 180.0 / 32 (44.4 %) | 90.0 / 180.0 / 64 (88.9 %) |
+
+### ONE BAD LIFT OF EACH, STEP BY STEP (tick 0 is the last steady sample; x and y of the thumb in mm from the stick's middle, of the stick in shares of its swing; y down the screen)
+
+touch: he rides 200 deg at a lean of 0.300 radii (3.6 mm); the thumb rolls 3 mm at 225 deg from his way over 1 ticks and is gone.
+
+| tick | thumb or stick (x, y) | steer (x, y) | tilt | AS BUILT way deg | W way deg | S way deg | T way deg | T+ way deg |
+|---|---|---|---|---|---|---|---|---|
+| -2 | -3.38, -1.23 | -282, -103 | 0.300 | -159.9 | -159.9 | -159.9 | -159.9 | -159.9 |
+| -1 | -3.38, -1.23 | -282, -103 | 0.300 | -159.9 | -159.9 | -159.9 | -159.9 | -159.9 |
+| 0 | -3.38, -1.23 | -282, -103 | 0.300 | -159.9 | -159.9 | -159.9 | -159.9 | -159.9 |
+| 1 | -2.12, 1.49 | -176, 124 | 0.215 | 144.8 | 144.8 | 144.8 | 144.8 | 144.8 |
+| 2 | 0.00, 0.00 | 0, 0 | 0.000 | 144.8 | 144.8 | -159.9 | -159.9 | -159.9 |
+
+He stands: AS BUILT 48.0 deg from the way he rode in his last tenth of a second; W 48.0, S 7.2, T 7.2, T+ 7.2.
+
+controller: he rides 0 deg at a tilt of 0.30; let go, the stick is back in 1 ticks, drawn 0.00 aside, and swings 0.20 past its middle for 1 ticks.
+
+| tick | thumb or stick (x, y) | steer (x, y) | tilt | AS BUILT way deg | W way deg | S way deg | T way deg | T+ way deg |
+|---|---|---|---|---|---|---|---|---|
+| -2 | 0.30, 0.00 | 300, 0 | 0.300 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| -1 | 0.30, 0.00 | 300, 0 | 0.300 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 0 | 0.30, 0.00 | 300, 0 | 0.300 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1 | 0.00, 0.00 | 0, 0 | 0.000 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 2 | -0.20, 0.00 | -200, 0 | 0.200 | -180.0 | -180.0 | -180.0 | -180.0 | -180.0 |
+| 3 | 0.00, 0.00 | 0, 0 | 0.000 | -180.0 | -180.0 | 0.0 | 0.0 | 0.0 |
+
+He stands: AS BUILT 180.0 deg from the way he rode in his last tenth of a second; W 180.0, S 0.0, T 0.0, T+ 0.0.
+
+
 ## Dec 6, 2026, 8:44 PM MT: THE PIECE FOR T55 OVER THE LANDED MAIN OF T54 (6315bbcc): merged, measured on its own tree
 
 Branch `agent/rider-field-o447`. THE MEASURED HEAD IS d9b959136f934e16caa4f65fc7f57920c29eeba9, the merge of main
