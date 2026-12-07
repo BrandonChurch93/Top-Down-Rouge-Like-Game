@@ -7,7 +7,7 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
-## THE PLAY RECORD OF MAIN d76bc4f5 (T53), for the scaffold builder's whole gate; written Dec 6, 2026, 5:49 PM MT (sandbox clock by `TZ=America/Boise date`)
+## THE PLAY RECORD OF MAIN d76bc4f5 (T53), for the scaffold builder's whole gate; written Dec 6, 2026, 5:48 PM MT (sandbox clock by `TZ=America/Boise date`: 5:48:17 PM; a first writing of this line said 5:49 PM, a minute ahead of the clock, a slip, put right here)
 
 Asked by the scaffold builder at 4:47 PM; mailed to him at 5:47 PM with the record attached (a copy of out/work/playproof/phase-2.json in out/work/mail/, 67,931 bytes, sha256 207b05592e1c; in no commit).
 
@@ -16,7 +16,7 @@ Asked by the scaffold builder at 4:47 PM; mailed to him at 5:47 PM with the reco
 - MEASURED: the dist the record carries: 944 files, 145,782,675 bytes, sha256 a94e86eaae49dd905e2a0aff780d62d0cbd7af6107fb5c595b5a93855b438c03. Whether the gate's fresh build gives the same sum is UNKNOWN to me.
 - DISK, said once: the proof's own pictures took 2,110 MB and free disk stood at 1,796 MB at its end (under the 3 GB floor); I threw away those pictures (my own, of a landed round; the five records stay): free 3,906 MB after.
 
-## T54 HAND-IN: 29c49bad OVER MAIN d76bc4f5: the lord in a later phase (land-1 still 3), the menus' clip ridden by the tape of the judged ride, the ride named by `--set` and held by `--check`; written Dec 6, 2026, 5:30 PM MT (sandbox clock by `TZ=America/Boise date`)
+## T54 HAND-IN: 29c49bad OVER MAIN d76bc4f5: the lord in a later phase (land-1 still 3), the menus' clip ridden by the tape of the judged ride, the ride named by `--set` and held by `--check`; drafted after the hand-in mail of 5:28 PM, committed Dec 6, 2026, 5:48 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 Orders: the lead's 2:14 PM (the hand held 2.5 s), 3:52 PM ("the level part steered by the tape of the judged ride, red first"), 4:46 PM (the cut of T54 at about 5:45 PM, ONE sha with its figures by 5:35 PM). Mailed 5:28 PM with the clip and the still.
 
