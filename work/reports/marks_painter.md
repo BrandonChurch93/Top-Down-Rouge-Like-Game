@@ -4,7 +4,7 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
-## MARKS 93: THE PLAIN TELL'S SIDE JOINS: RED FIRST, A CURE BUILT AND WITHDRAWN (IT BREAKS THE MARKS' OWN RULE OF MADE SHAPES), THE FAULT HELD BY A TEST, A SHEET (Dec 6, 2026; written 9:49 PM MT, clock read 9:48:22 PM)
+## MARKS 93: THE PLAIN TELL'S SIDE JOINS: RED FIRST, A CURE BUILT AND WITHDRAWN (IT BREAKS THE MARKS' OWN RULE OF MADE SHAPES), THE FAULT HELD BY A TEST, A SHEET (Dec 6, 2026; written 9:48 PM MT, clock read 9:48:22 and 9:48:58)
 
 The lead, 9:35 PM MT: MARKS 92 RULED (b): the cut mark's lone px stay listed, the test holds the fault, no new
 shape is asked of the scene now. "NEXT: your pick, row 5 on a held still, red first if a px shows, a sheet
@@ -64,7 +64,7 @@ of the rim far from the strip changing in MARKS 87's sheet (cause unread: MY NEX
 closes a narrow lee wedge of the Quake (UNKNOWN).
 
 
-### MARKS 93, AFTER THE MAIL (written 9:52 PM MT, clock read): the lead's YES and the next row; the read of the rim px BEGUN AND LAID DOWN
+### MARKS 93, AFTER THE MAIL (written 9:50 PM MT, clock read 9:50:45): the lead's YES and the next row; the read of the rim px BEGUN AND LAID DOWN
 
 The lead, 9:50 PM MT: row 5 LISTED under (b), the withdrawn cure right. NEXT ROW, before the read of the rim px:
 THE SPENT LOOK WIRED, one sha over the T55 head, red first; MARKS 84 (a) the turn hard, in one step: YES; (b) the
