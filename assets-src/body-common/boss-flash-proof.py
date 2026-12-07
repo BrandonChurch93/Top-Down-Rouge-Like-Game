@@ -21,6 +21,13 @@ pixels white in the frame of the whole white) how much of his picture is left (t
 none in a flat cutout). THE SCRIPT STOPS where the frames the pixels call white under the lever are not the frames
 the scene flags, where the two ways differ in a frame the scene does not flag, where the game's own way is white in
 any frame, or where it leaves a flagged frame as the whole white has it.
+THE FLASH'S WHITE, AND NO OTHER WHITE OF THE LEVEL (Dec 6, 2026, 6:35 PM MT, on the head of round T54, the lead's
+word of 6:13 PM MT for the measure made anew there): a pixel counts where it is white in the frame AND NOT white in
+the frame of Flashing off at the same step. Off lays no flash (the script proves it below, 2c), so what is white there
+is the level's own: on that head a white sweep of the knight's blow crosses the boss's box in frames the scene does
+not flag, and by the plain count of white pixels it read as a flash of the boss. The white of the level in the box
+is written to the record beside (`whiteNotOfTheFlash`). Of Flashing off itself this count is nought by its making:
+what holds off is 2c (no flash laid where on lays one) and its own frames on the sheet.
 Writes assets-src/body-common/proof/boss-flash.json (tests/world/bodies/boss-flash.test.ts holds it) and one sheet.
 The sizes below are the sheet's own, none a number of the game.
 """
@@ -112,7 +119,10 @@ def main():
     flags = [s['flag'] == '1' for s in said['ways']['white']['stills']]
     if not any(flags):
         sys.exit('STOPPED: the scene flags no step of the thickest second')
-    white = {way: [float((pics[way][i].min(axis=2) >= WHITE).mean()) for i in range(hz)] for way in WAYS}
+    plain = {way: [pics[way][i].min(axis=2) >= WHITE for i in range(hz)] for way in WAYS}
+    laid = {way: [plain[way][i] & ~plain['off'][i] for i in range(hz)] for way in WAYS}   # the flash's white: not the level's own
+    white = {way: [float(laid[way][i].mean()) for i in range(hz)] for way in WAYS}
+    level = [float(plain['off'][i].mean()) for i in range(hz)]
     stands = {way: [x >= SEEN for x in white[way]] for way in WAYS}
     # 1. the pixels and the flag say one thing of the whole white
     if stands['white'] != flags:
@@ -147,7 +157,7 @@ def main():
         # 4. and two pictures in every frame it flags
         if same:
             sys.exit(f'STOPPED: step {first + i}: the capped pulse is the picture of the whole white')
-        shape = pics['white'][i].min(axis=2) >= WHITE
+        shape = laid['white'][i]
         for way in WAYS:
             spread[way].append(float(lum(pics[way][i])[shape].std()))
     for way in WAYS:
@@ -203,6 +213,8 @@ def main():
         f"THE FLAG, MEASURED (the scene's, unchanged): a hit is flagged on {flag['flagged']} of the fight's {flag['steps']} steps ({100 * flag['share']:.1f} percent): {flag['flashes']} flashes, each {flag['flashStepsLeast']} to {flag['flashStepsMost']} steps long, never begun less than {flag['startToStartLeast']} steps after the last; the fullest second holds {flag['fullestSecond']['flagged']} flagged steps of {hz}. THE PLAN: `HitFlash` lasts {views['HitFlash_s']['value']} s (game-plan/GAME-PLAN-settings.md l.97; ENEMIES-animation.md l.87 and l.112), {round(views['HitFlash_s']['value'] * hz)} steps of the rules' {hz} a second; no line of it says whether a new hit starts it again.",
         f"BUILT ON THE LEAD'S RULING, a working value Brandon may change: on a body of the form boss alone (a lord's body carries that form too), with Flashing on, the capped pulse Flashing `reduced` has; a regular and an elite keep the whole white of the plan. MEASURED on the {hz} stills of the thickest second: AS BUILT the boss is a whole white shape in {b['secondFramesWhite']} frames and his picture is read in each of the {b['secondFlagged']} flagged ones; AS IT STOOD he was a whole white shape in exactly those {w['secondFramesWhite']}, white over up to {100 * w['whiteShareMost']:.1f} percent of his box. The two ways are one picture in every frame without a flag. UNDER REDUCED AND OFF, which the ruling does not touch, he is a whole white shape in {r['secondFramesWhite']} and {o['secondFramesWhite']} frames; reduced is on's picture as built in {r['framesAsBuilt']} of the {hz} frames, off in {o['framesAsBuilt']}.",
         "WHAT A FRESH EYE WOULD FAULT as built, by the kinds of kit/FAULTS.md (the painter's word, no measure): `flicker or pop`, milder: a pale wash comes and goes on him as often as the white did, three frames at a time. In these frames the knight on his horse stands over the boss, so part of his shape is hidden by the knight in both ways alike.",
+        (f"A WHITE THAT IS NOT THE BOSS'S: in the steps {first + min(i for i in range(hz) if level[i] >= SEEN)} to {first + max(i for i in range(hz) if level[i] >= SEEN)} a white sweep of the knight's blow crosses the box (at most {100 * max(level):.1f} percent of it white, with Flashing off too). It is counted out of every way: a pixel is the flash's white where it is white in the frame and not white in the frame of Flashing off at the same step."
+         if any(x >= SEEN for x in level) else "No other white of the level reaches 1 percent of the box in this second; a pixel is the flash's white where it is white in the frame and not white in the frame of Flashing off at the same step."),
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it. The script stops where the white frames of the lever are not the flagged frames, where the two ways differ in a frame with no flag, where the boss is white in a frame as built or under reduced or off, where a flagged frame as built is the whole white's, or where off is on's picture in every flagged frame. No comparison set holds an approved key of a boss at a hit: no picture here carries a number of the look.",
         STATUS,
     ]
@@ -220,7 +232,10 @@ def main():
         'boss': {'id': fight['id'], 'body': fight['body'], 'hits': fight['hits'], 'guardedHits': fight['guardedHits'], 'first': fight['first'], 'last': fight['last'], 'thickFrom': first, 'thickHits': fight['thick']['hits']},
         'flag': {k: flag[k] for k in ('steps', 'flagged', 'plain', 'notListed', 'flashes', 'flashStepsLeast', 'flashStepsMost', 'startToStartLeast')} | {'share': round(flag['share'], 4), 'fullestSecond': flag['fullestSecond']['flagged']},
         'plan': {'HitFlash_s': views['HitFlash_s']['value'], 'flash_vignette_pulse_max_per_s': views['flash_vignette_pulse_max_per_s']['value']},
-        'white': WHITE, 'seen': SEEN, 'theSecond': {way: said['ways'][way]['theSecond'] for way in WAYS}, 'ways': facts, 'sheet': file,
+        'white': WHITE, 'seen': SEEN,
+        'whiteNotOfTheFlash': {'what': 'white in the frame of Flashing off at the same step: the level\'s own, counted out of every way',
+                               'shareMost': round(max(level), 4), 'steps': [first + i for i in range(hz) if level[i] >= SEEN]},
+        'theSecond': {way: said['ways'][way]['theSecond'] for way in WAYS}, 'ways': facts, 'sheet': file,
     }
     json.dump(record, open(os.path.join(PROOF, 'boss-flash.json'), 'w'), indent=1)
     print(f'{file}  {size} bytes')
