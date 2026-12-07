@@ -76,6 +76,39 @@ phone; 21 to 112 px of the rim far from the strip changing in MARKS 87's sheet (
 field.ts closes a narrow lee wedge of the Quake (UNKNOWN).
 
 
+### MARKS 92, AFTER THE MAIL: ROW 4 READ ON HELD STILLS, AND WHY I BUILD NO CURE OF IT (written 9:37 PM MT, clock read)
+
+My next row as mailed: "row 5 read on a held still (does a px show), red first if it does, a sheet first" (row 4 of
+this report). READ, no code changed, nothing committed but this note.
+STILLS (HELD, software drawing): `sweep-still.mjs --lands LA2 --windows wide,phoneUpright --cards W2 --set look
+--nolord --held --only today-25,today-50,today-75` (the tell of W2 by its card alone, no word of a sweep), in
+out/work/marks/cutjoin/today/. Counted by dev/lone-px-sheet.py's census (STATED, no test holds a count):
+- the computer: 3 px weaker by 26 to 27 of 255 at 50 and at 75 hundredths of the tell, all on ONE straight line
+  (975, 415; 951, 428; 938, 435 at 50): a side of the cone, where the fill's ring and its side box meet;
+  none at 25.
+- the upright phone: 3 px weaker by 27 at 50 (446, 1274; 441, 1282; 436, 1290), one line again; none at 25, 75.
+So a px DOES show: the same kind as a cut mark's (a seam of single px, one layer weaker), on a plain mark.
+The census's other finds there (stronger by 11 to 20, one of them at 1132, 390 in every still) lie where the
+floor's own px parts from its neighbours under the paint (STATED, read of one): not of the paint.
+
+WHY NO RED AND NO CURE NOW (a pick, said before I build round it): the two cures I can lay in my folders both
+cost more than the fault:
+(1) the ring parted at the box's two ends at true shares, as `fill` parts the strike's (shapes.ts, the
+    precedent of fill-join.test.ts): the fill moves every tick, so two of its made shapes are new in every
+    picture (src/scenes/level/view.ts makes a made shape anew when the picture before did not ask it; the
+    mapper's O1546; sweep.ts was built to make none);
+(2) the same in steps, as the fill's inner end is kept today: one end of the box or of a part then stands up
+    to half a line's width off its place, in sight (beside the hole's corner, or behind the head's line).
+THE CLEAN CURE IS THE SAME WORD OF THE SCENE as row 3's: with a three-sided piece of free corners each side
+strip is two triangles on the ring's WHOLE side (from the fill's inner end to its head), inside the paint at
+both ends (the inner one inside the round corner at the hole, the outer one inside the fill's circle): no
+made shape, no step, no piece on the middle of a side. So row 4 waits on the same answer as row 3.
+The test holds the two pairs as they stand (cut-join.test.ts, PLAIN_SIDES).
+
+NEXT ROW, named by me (the lead's rule of 8:56 AM): the read of the 21 to 112 px of the rim that change far
+from the strip in MARKS 87's sheet (cause unread).
+
+
 ## MARKS 91: THE STRAIGHT BITS OF A LINE ARE LAID OVER THEIR NEIGHBOURS (THE LAP OF A LINE'S PIECES AT EACH MEETING); A SHEET FIRST, IN NO ROUND (Dec 6, 2026; written 9:13 PM MT, clock read)
 
 The lead, 8:42 PM MT: "the side line of the T-join at the rim, red first, a sheet first; then the lap of a
