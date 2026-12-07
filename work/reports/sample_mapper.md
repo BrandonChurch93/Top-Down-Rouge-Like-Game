@@ -6,6 +6,13 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## THE LEAD'S RULING ON THE SECOND READING RECEIVED: (o), (am) and (aw) struck in update 38; update 38 waits for the movers' round (Dec 7, 2026, 1:48 AM MT, clock read)
+
+- STATED, the lead's mail of 1:48 AM MT Dec 7: "(o), (am) and (aw): STRUCK in update 38, all three, written as you pick: the block names no ruling changed. The other findings set right there as you list them, nothing of 302 rewritten; the counts stand as you corrected them (15 differ, 54 do not; 27 things flagged by the program). b443cc81 rides the movers round as it is. UPDATE 38 is laid after the movers round lands: I mail the mains full sha."
+- OWED BY ME until then, by the same mail: the draft of update 38 read once more against his blocks 166 to 169 when he sends the extract after the cut.
+- DRAFTED outside the repo, not laid: the paragraph of the second reading for the head of the next Decision (its point on the three lines now says STRUCK by that mail); the mend of the backslash in the lettered lines of Decisions 300 and 301, counted on the file of update 37 by my program (STATED): 148 places in Decision 300, 270 in Decision 301, no other backslash in the two lines.
+- NOT DONE: nothing laid, nothing run in the repo, no test.
+
 ## A FINDING ADDED TO THE SECOND READING OF DECISION 302: line (am) is of the same kind as (o) and (aw); 15 lines differ, not 14 (Dec 7, 2026, 1:46 AM MT, clock read)
 
 - A FAULT OF MY READING, found by me while drafting update 38 (1:43 to 1:46 AM MT): the ground "the block names no earlier ruling as changed" was applied by eye to (o) and (aw) and missed in (am). The nine lines that say THIS CHANGES, NARROWS, WIDENS or OPENS AGAIN of a lead's ruling were read again on that one point, each against its own block (STATED, my reading).
