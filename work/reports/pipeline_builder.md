@@ -2,6 +2,33 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:22 PM MT: MEASURED: the rules of words looked up in play, and the tenth number of the land rules' view; c7ea13e5850166284d7358dda488925afa01067c (over 2af8926b). The data set is not moved
+
+1. THE SNAG'S FADE (the tenth number of `views.landRuleAttacks`, `recovery_s` 0.30; game-plan/ENEMIES-behaviours.md l.543: "0.30 s harmless fade; tips unhook, fold and become flat leaf scraps"). MEASURED by reading: the hand reads the snag's card for its Tell and its Strike alone (src/sim/enemies/landrule.ts l.263, l.270) and lays the patch to end at `liveAt` plus the live time (l.310); no line of code of src/world, src/scenes or src/app asks a card for its 'Recovery' but the Dead Fuse's (src/world/effects/index.ts l.437). So no line of the game reads the 0.30 s. UNKNOWN: what a player sees at the snag's end (not run; a patch's painter stands in src/world/marks/paint.ts). A row for the mapper, the enemies' builder's or the marks' painter's; a fade of 0.3 s in land 2, not a fault of the first ten minutes.
+
+2. THE RULES OF WORDS (the rows of the kind `rule` of pipeline/settings-unread.read.tsv; my list said "not measured by a run"). A rule is no number: the hand builds it as words. I looked for the owner's test that holds each in play, by the test's own NAME (I did not read the tests' bodies), and ran those files alone, 10:17:37 to 10:17:54 PM MT: 11 files, 591 passed, 0 failed.
+
+| The rule | In play by | |
+|---|---|---|
+| `aim_hold_when_empty` | tests/sim/weapons/longbow.test.ts l.42; storm_falcons.test.ts l.94 | named |
+| `aim_strongest_rule` | part_aim.test.ts l.90, l.161 (the file's head l.4 names the rule) | named |
+| `rider_turn_instant` | tests/sim/rider/dir.test.ts l.88, "(c) it turns at once with his steering" | named |
+| `w_bulwark_block_rule` | iron_bulwark.test.ts l.224, l.241 | named |
+| `w_glaive_pierce` | rime_glaive.test.ts l.114, "every foe it passes is hit once a leg" | named |
+| `w_lance_couch_pierce` | knight_lance.test.ts l.61, "a couched thrust that hits every foe in its lane" | named |
+| `w_mire_place_rule` | plague_mire.test.ts l.124, l.158, l.172 | named |
+| `w_runestones_bounce_rule` | rune_stones.test.ts l.133, "each on a foe it has not hit" | named |
+| `w_fireball_quiver_rule` | fusions.test.ts l.193 (the fusion's ball); the Fireball's own test of it not looked for | in part |
+| `weapon_anim_scale_rule` | contract3.test.ts l.951 asks the hand's own `animScale` for what it expects | NOT measured apart from the hand |
+| `w_longbow_spare_rule` | no test of the weapon's names the spare arrows; MEASURED by a test of mine (below) | measured |
+| `weapon_mark_colour_rule` | as its row said before; not looked at again | not done |
+
+`w_longbow_spare_rule` ("with fewer foes than arrows, spare arrows go to the nearest foe again", game-plan/BALANCE-weapons.md l.300): tests/data/longbow-spare-in-play.test.ts, 3 tests, with the weapons' own fixture (tests/sim/weapons/helper.ts, read and not changed). One row of the plan's check looses more than one arrow a shot (the evolved row, 3). On it a lone foe takes all 3; of two foes at a right angle the nearer takes 2 and the farther 1. Not red first (a measure, green at its first run, 10:19:03 PM MT); shown able to fail at 10:19:32 PM by a wrong expectation ("expected [ 2, 1 ] to deeply equal [ 1, 2 ]"), restored.
+
+MEASURED on c7ea13e5's own tree (staged whole, committed after with no change), alone, 10:21:06 to 10:22:31 PM MT: data:check 0 (data set a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722); plan-values 0; tsc 0; build 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 91 files, 421 passed, 0 failed, 0 skipped. Before the staging, on the same files: `node --test pipeline/tests/` 288 of 288; `node pipeline/settings-unread.mjs`: 139 of 139 rows stand; `node pipeline/data-unread.mjs`: 24 of 24 stand.
+
+NOT DONE: the whole `npm test` (the lead's rule); `weapon_anim_scale_rule` and `weapon_mark_colour_rule` by a measure of their own; addendum 022's row (ruled no), LA1's gold, `dreadlie-1` as before.
+
 ## Dec 6, 2026, 10:13 PM MT: MEASURED: the 16 second doors of the third list, in a table and read by hand; one finding; 2af8926b47c2ea474b2ac17066486f0fae6418f4 (over 19acec44). The data set is not moved
 
 WHAT. The third list counted 16 exports "another door to a view the game takes otherwise" and named them on one line. It now tells each in a table: the export, the view, by which other export and in which file by its name after `views` the game takes that view, and the code outside the game that takes the export (`secondDoors` of pipeline/lib/dataunread.mjs; pipeline/data-unread.mjs stops if the table's exports are not the ones it counted). No row by hand is asked of a second door: the view is read.
