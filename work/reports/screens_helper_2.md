@@ -4,6 +4,91 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE CHEST'S LIST ON THE PHONE rev 1 (a name takes its lines, the frame as high as its lines, centred in its room), Dec 6, 2026, 6:08 PM MT (clock read)
+
+Branch `agent/screens-2-chest-phone-text`, over the Longbow aslant 45eca938 (itself over the wells efd12d93, taken
+for T54). For the round after T54. The lead's row, 3:56 PM MT: "the faults of the upright phone at Text 150 are a
+row of yours in chest.ts (the picture of the chest not drawn at 125 and 150, the figures of the Reliquary a bare
+line, the bare band under the last row, Plague Mire in two lines)"; 5:41 PM MT: "NEXT as you named, red first".
+
+WHAT IT HOLDS (paths over 45eca938: src/ui/binders/chest.ts, tests/ui/binders/chest-list.test.ts NEW):
+- A NAME TAKES THE LINES ITS WORDS ASK, on every line of a list (`nameRoom`, called in `bindRow`): the lines are
+  those `needOf` of own-words.ts says for the name in its cell; the name, its rank's pill and its tags are laid
+  as the file's own line of that many name lines is; where the file holds no such line, the name keeps its top,
+  is as high as its lines, the tags follow it and the pill stays. So the Reliquary's figures stand right under
+  its name (its line was composed for a name of two), and a name of two on a line composed for one is no longer
+  pressed into its tags.
+- THE FRAME IS AS HIGH AS ITS LINES (`restack` for a list, `ownWindow`): it ends under its last line by as much
+  as it keeps over its first; the file's own window ends on the foot of the last thing it shows.
+- ON A FILE THAT HOLDS NO CHEST THE FRAME STANDS CENTRED IN ITS ROOM (`centred`): between the foot of what is
+  shown over it and the top of what is shown under it, never into the box of the thing under it; the note of
+  more rewards rides with the frame; where the lines ask more than the room, it is a window from the room's top.
+  Where nothing stands over the frame (the sideways phone) its middle stays where the file has it and it never
+  rises over the file's top.
+- NOT TOUCHED: a file that holds the chest (the upright phone at Text 100, the computer, the iPad).
+
+RED FIRST: e6ed7c80 (3 failed, 1 passed). That first test bound fewer ranks than a file's lines by hand, which
+the app never does (src/ui/chest-extras.ts closes those lines before the binder), so its figures of frames and
+rooms were too high; set right in a second red, 82d77564, MEASURED on the binder of 45eca938: 3 failed, 1 passed;
+names 1620 on 16 lists, 75 that ask two lines, 75 faults; frames 26 faults; rooms 149 faults, 0 centred.
+CURE c40d5d484db9f61512cff5961b6d5996c2c341ac.
+
+MEASURED on c40d5d48:
+- chest-list.test.ts 4 passed: names 1620 on 16 lists, 75 that ask two lines, 0 faults; frames 859 with every
+  line whole, 41 that scroll, 0 faults; rooms 74 centred between two things, 7 as low as the box under them
+  lets, 39 that scroll, 89 with nothing over them, 120 with the note, 0 faults.
+- tests/ui/binders with tests/tools/git-reads.test.ts: 93 files, 778 passed, 0 failed, 2 skipped, 5 expected fail
+  (git-reads 39 of the passed; the binders alone 92 files, 739 passed).
+- tsc 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+
+STILLS (scratch, not committed; the Treasure summary, five rewards set by my probe's hand: Longbow, Plague Mire,
+Hourglass, Reliquary, Greatsword, each to rank 2; before 747b8cde built, after c40d5d48 built). A script proves by
+pixels what differs (a pixel differs where any channel differs by more than 8):
+- upright phone, Text 100: 0 px (the file holds the chest; untouched).
+- upright phone, Text 125: 508472 px (16.87%), box 48, 714 to 1131, 1812: the same list, centred in its room.
+- upright phone, Text 150: 825962 px (27.41%), box 48, 635 to 1131, 1958.
+- upright phone, Text 150, Cinder Hatchets first: 784776 px (26.04%), box 48, 627 to 1131, 1958.
+- sideways phone, Text 100, 125, 150: 289317 px (9.60%), 483523 px (16.05%), 615851 px (20.44%).
+LOOKED AT, both sheets and the lists at their own pixels:
+- upright, Text 150, before: the frame from under the title to the gold, the Reliquary's figures a bare line
+  under its name, a bare band under the Greatsword. After: every line its own height, the frame ends under the
+  Greatsword, the band is gone, the frame stands midway between the title and the gold.
+- upright, Text 150, Cinder Hatchets first, before: "Cinder Hatchets" in two lines over its own tag (the two run
+  into each other), "Plague Mire" in two lines over "Damage +33%" (the same), the Reliquary and the Hourglass
+  with a bare line. After: none of the four.
+- upright, Text 125: before the list hung under the title with all the bare room under it; after it is centred.
+- sideways, all three sizes: the same lines, the frame a little shorter and on its old middle; nothing new cut,
+  the frame clear of the gold and of COLLECT.
+
+FAULTS I SEE, not cured here:
+- Sideways phone, Text 100: the second line of the list is some 4 of the file's units higher than the others
+  (the file composes it for two lines of tags; with one line of tags the binder keeps the room). It was so
+  before this rev; STATED from the still and the file, no test holds it.
+- Growth on the sideways phone still goes down only (nothing stands over the frame to centre it on).
+- The lines of a place that pays gold are closed by src/ui/chest-extras.ts, not by this binder (not my file).
+- No still of the list with the note of more rewards or of a place that pays gold: the test holds both (120
+  frames with the note, the way of gold bound through `chestFile`), the look is owed.
+- The stills are of my probe's five rewards; no still of the computer or the iPad was made (their files hold
+  the chest and the test's figures say they are not lists).
+
+PICKS (D18 to D22):
+- D18 "The picture of the chest not drawn at 125 and 150" is NOT cured by drawing it. RULES.md l.105 (rule 16):
+  "The panel is as high as its lines ask and stands centred in its room. The opened chest is not drawn"; the
+  lead's 4:31 AM ruling (no chest on a file that holds none) stands; and the composed files of Text 125 and 150
+  hold no chest themselves (STATED from the files: at 125 the frame is composed from 238 to 630 between the
+  title's foot at 203.5 and the gold at 665, midway, with no room for a chest). What the player sees of that
+  fault, the bare room under the list, is cured by the centring. QUESTION to the lead, my pick: the chest stays
+  undrawn on those two files.
+- D19 "Plague Mire in two lines" STANDS: RULES.md l.100 (rule 11), the name "is never shrunk to its cell; it
+  takes two lines first". What is cured is that every name gets the room of its lines.
+- D20 The room's foot is the top of what is SHOWN under the frame (the gold block without the war chest's pill
+  begins at its plate), but the frame never enters the box of the thing under it (rule 16; chest-lines.test.ts
+  "the rewards lies on chest gold" holds it).
+- D21 On the sideways phone, where nothing stands over the frame, its middle stays where the file has it and it
+  does not rise over the file's top (rule 16 names a room; the file gives it no thing over the frame).
+- D22 A file with no line of that many name lines: the name keeps its top, is as high as its lines, its tags
+  follow, the pill stays (rule 11; no carried file is edited).
+
 ## THE LONGBOW ASLANT rev 1 (wired, by the table of the ink held to the pack's record), Dec 6, 2026, 5:38 PM MT (clock read)
 
 Branch `agent/screens-2-aslant`, over the wells over main efd12d93 (taken for T54). For the round after T54.
