@@ -2,6 +2,37 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 1:56 AM MT: the gold runner in play, and a defeat in land 2 (code 2afcfa79d on be9f7f2b; no data moved)
+
+The lead's YES of 1:48 AM ("the gold runner in play on the first level that has one, and the lands gold factor on a defeat in land 2; no mover"). No value changed: no file of src/, no stored ride, no setting; MANIFEST not moved; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 as before. be9f7f2b TAKEN for the movers round (1:48 AM).
+
+**NEW tests/data/gold-runner-in-play.test.ts (2 tests; about 9 s alone; limit 240,000 ms).** The level is the one the roster first meets the land's gold runner on, by the game's own reading (src/sim/director/plan-of-level.ts, goldLessonLevel: level 6 of land 1; kit/addenda/004-the-model-corrected.md, rule 4), the first start laid on it, kept alive, real modules, a knight who stands, seed 1, ridden to his first time and the gap and one second.
+
+| What | The data's word | MEASURED, seed 1 | Held |
+|---|---|---|---|
+| Where he runs | addendum 004, rule 4 | none on level 1, none on level 5, one on level 6 (Camp Looter) | yes |
+| His first coming | `goldRunnerTimesS(lengthS)`: 135 s (BALANCE.md l.328, "2:15") | the event is said with the wave clock on 140.0 s; the stampede came at 120.0 s | held as: on his time or after it, no later than the time and `ev_min_gap_s`, no nearer the event before than the gap, and exactly the gap after an event that stood inside it |
+| The body | the level's gold runner | one sent in the span, on the tick the event is said | yes |
+
+**FOUND, a question to the lead with my pick (not a fault of the game by my reading): the plan's two times of a 10 minute level cannot be met as written.** BALANCE.md l.328 gives the gold runner 2:15 and 8:00; l.325 gives the stampede 2:00 and then about every 90 s (2:00, 3:30, 5:00, 6:30, 8:00); l.330 says "No two events within 20 s of each other". 2:15 is 15 s after the stampede of 2:00, and 8:00 is the stampede's own tick. The game follows l.330 by the director's marked pick (src/sim/director/index.ts l.1100: "a due event waits, and starts on the first tick both hold"), so he comes at 2:20 and, MEASURED by a scratch ride of the whole of level 6 (seed 1, removed), at 8:20 (500.0 s, the stampede at 480.0 s going first). The view `goldRunnerTimesS` reads the plan's line as it stands (135, 480). MY PICK: leave the game and the data as they are; a low row to the mapper as a thing of the plan's wording (5 s and 20 s late by the plan's own gap rule), and the plan's line is the lead's to reword or leave.
+
+**tests/data/first-level-defeat-in-play.test.ts, now 10 tests (about 10 s alone): the same on the first level of land 2.** The five tests run on land 1 and on the land after it, each with its land's gold factor (`land_gold_step`: 1 and 1.25).
+
+| Land | MEASURED: falls at (seeds 1 to 4) | Gold collected (whole) | Banked |
+|---|---|---|---|
+| 1 | 30.6, 98.7, 85.3, 36.2 s | 0, 6, 3, 3 | 10, 14, 12, 12 |
+| 2 | 14.6, 28.5, 42.4, 15.7 s | 0, 1, 0, 1 | 12, 12, 12, 12 (floor(1.25 x 0.75) 0 + floor(10 x 1.25) 12) |
+
+One test more on both lands: each coin, pouch or pile picked up is credited as its setting times the land's factor and the rider's Gold gain of that step (a coin of land 2 is 1.25). In land 2 the line `defeat_floor` is 12.
+
+**tests/data/first-level-end-in-play.test.ts (7 tests still):** the events' test now also holds that the first level has no gold runner and no gold event from end to end.
+
+**Not red first:** the game agrees with what is held. Shown able to fail: scratch copies gave 2 failed of 2 (the gold runner's; the second with his coming asked on the plan's 135 s: "expected 8400 to be 8100") and 6 failed of 10 (the defeat's, the land's factor and the credit moved; the four that ask neither passed); removed, never committed.
+
+**NOT MEASURED:** his second coming by a committed test (a whole ride of level 6 is some 63,600 steps; the scratch ride's 500.0 s is said above); the lord level's three times; whether a rider who chases catches him (a knight who stands caught none: no line `purse`); his escape after `gold_runner_escape_s`; another seed; any screen; the 16 stored rides. SEEN on the scratch ride of level 6, not judged: a stampede said at 332.7 s (its time was 300 s; the ambush came on 300.0 s).
+
+**MEASURED own list on this tree, alone (nothing beside it on my machine), 1:53:01 to 1:55:28 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; tests/data with the two of every quick list: 104 files, 516 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule).
+
 ## Dec 7, 2026, 1:46 AM MT: level 3 ridden whole in play, and the chests of a clear (code d636daebc on 944816d2; no data moved)
 
 The lead's YES of 1:41 AM ("level 3 whole in play, and the chests against BALANCE.md l.55; a report, no value changed without a row"). No value changed: no file of src/, no stored ride, no setting; MANIFEST not moved; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 as before. 944816d2 TAKEN for the movers round (1:41 AM).
