@@ -750,7 +750,7 @@ export function bodyGap(from: Vec, to: Vec, b: Seen['bodies'][number], senses: S
  * The cost of riding from where he is to a place after the look ahead: the marks on the way there (so that of
  * two ways out of a mark the shorter one costs less), the bodies and the locked ring at the place itself.
  */
-function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean): number {
+function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean, ridden: readonly Vec[] | null = null): number {
   let cost = 0;
   const margin = senses.hurtR + senses.bodyR;
   const p = state.rider.pos;
@@ -763,7 +763,10 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
     const clock = seen.clocks[s]!;
     for (let i = 1; i <= OWN.pathSamples; i++) {
       const t = i / OWN.pathSamples;
-      const d = shapeDistance(shape, p.x + (x - p.x) * t, p.y + (y - p.y) * t);
+      // The place a mark is read at: the share of the straight line to the place, or, where the fight's body
+      // stands in his way with the switch Mind.bossBody on, the place of the way as he rides it (wayAsRidden).
+      const on = ridden ? ridden[i - 1]! : null;
+      const d = on ? shapeDistance(shape, on.x, on.y) : shapeDistance(shape, p.x + (x - p.x) * t, p.y + (y - p.y) * t);
       if (d >= margin) continue;
       const whole = (OWN.markCost * (1 + (margin - d))) / OWN.pathSamples;
       // THE CLOCK (the switch Mind.laneClock, off in every stored, judged and table ride; the lead's ruling of
@@ -888,6 +891,9 @@ function aimsNow(state: State, mind: Mind, cuts: readonly WeaponShape[]): boolea
  * into nothing. It bends where a heading takes him alone: the way to his goal (wayRound) is as it was.
  * To undo: drop the lines under `mind.bossBody` (the switch is off in every stored, judged and table ride).
  */
+/** The stop that is the fight's body (stops), told from a solid of the field by its own word. */
+type BodyStop = Stop & { body: true };
+
 function stops(state: State, mind: Mind, solids: readonly Solid[], reach: number): Stop[] {
   const p = state.rider.pos;
   const near = reach + mind.senses.bodyR;
@@ -897,7 +903,8 @@ function stops(state: State, mind: Mind, solids: readonly Solid[], reach: number
     const boss = fight && fight.enemyId >= 0 ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
     if (boss) {
       const shape = solidCircle(boss.pos.x, boss.pos.y, boss.radius);
-      if (solidGap(shape, p.x, p.y) < near) about.push({ shape });
+      const body: BodyStop = { shape, body: true };
+      if (solidGap(shape, p.x, p.y) < near) about.push(body);
     }
   }
   return about;
@@ -908,6 +915,49 @@ function landsAt(about: readonly Stop[], p: Vec, bodyR: number, reach: number, s
   const x = p.x + (sx / STEER_GRID) * reach;
   const y = p.y + (sy / STEER_GRID) * reach;
   return about.length > 0 ? slideTo(about, p.x, p.y, bodyR, x - p.x, y - p.y) : { x, y };
+}
+
+/**
+ * THE WAY AS RIDDEN (under the switch Mind.bossBody; the lead's ruling of Dec 7, 2026, 6:39 AM MT: "the cause
+ * first ... If YES, the fault is the riders steering: your pick of its cure"). Where the fight's body is one of
+ * the things that stop him, the places a mark is read at on a heading (placeCost) are the places the heading
+ * takes him to after each share of the look ahead, slid as the place at its end is (landsAt); null where the
+ * body is not about him: the marks are then read on the straight line to the place, as they were.
+ * Why: read on the straight line from his place to the slid place, the way round a body is a line THROUGH the
+ * body, and the ground under a boss is free of the marks it lays about itself. In a Powder Ring of the join's
+ * rules (LA1.5, seed 2, tick 13,470 of the first fight: the Badger 1.72 L off, he on one arm of the plus) the
+ * heading at the body was the cheapest of his seventeen by that line, and it took him along the rim into the
+ * next arm, where he stood and was hit; with the switch off the same twenty cleared 13 times and with it on 5
+ * (work/reports/riders_builder.md, RIDERS-BD).
+ * PICK (game-plan/BALANCE-feel.md l.250 makes the body solid to the mount; the plan gives a rider no way to
+ * read a mark past one): the shares are the ones a mark is read at on a straight way (OWN.pathSamples), each
+ * slid by itself. To undo: give back null always.
+ */
+function wayAsRidden(about: readonly Stop[], p: Vec, bodyR: number, reach: number, sx: number, sy: number): Vec[] | null {
+  if (!about.some((s) => 'body' in s)) return null;
+  const way: Vec[] = [];
+  for (let i = 1; i <= OWN.pathSamples; i++) way.push(landsAt(about, p, bodyR, (reach * i) / OWN.pathSamples, sx, sy));
+  return way;
+}
+
+/**
+ * The places a mark is read at on the heading (sx, sy) of the grid, nearest first: OWN.pathSamples of them, the
+ * last where the heading takes him in one look ahead (ridesTo).
+ */
+export function wayOf(state: State, mind: Mind, sx: number, sy: number): Vec[] {
+  const p = state.rider.pos;
+  const reach = state.build.derived.mountSpeed * mind.senses.lookS;
+  const solids = OWN.roundSolids > 0 ? solidsOf(state) : [];
+  const about = stops(state, mind, solids, reach);
+  const ridden = wayAsRidden(about, p, mind.senses.bodyR, reach, sx, sy);
+  if (ridden) return ridden;
+  const { x, y } = landsAt(about, p, mind.senses.bodyR, reach, sx, sy);
+  const way: Vec[] = [];
+  for (let i = 1; i <= OWN.pathSamples; i++) {
+    const t = i / OWN.pathSamples;
+    way.push({ x: p.x + (x - p.x) * t, y: p.y + (y - p.y) * t });
+  }
+  return way;
 }
 
 /** The place he judges a heading by (steerOf): where the steering (sx, sy) of the grid takes him in one look ahead, by his own sums. */
@@ -1003,7 +1053,7 @@ export function steerOf(state: State, mind: Mind): Vec {
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
     const { x, y } = landsAt(about, p, senses.bodyR, reach, sx, sy);
-    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread);
+    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread, wayAsRidden(about, p, senses.bodyR, reach, sx, sy));
     for (const t of loose) if (dist(x, y, t.x, t.y) < t.at) cost -= OWN.gatherPull;
     for (const t of far) {
       const d = dist(x, y, t.x, t.y);
