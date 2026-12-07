@@ -1,4 +1,4 @@
-## THE WING SWEEP: the light rides and turns with the knight while his wing is open (the lead's two rows of Dec 7, 2026, 5:29 AM MT) (Dec 7, 2026, 7:09 AM MT by my clock)
+## THE WING SWEEP: the light rides and turns with the knight while his wing is open (the lead's two rows of Dec 7, 2026, 5:29 AM MT) (Dec 7, 2026, 7:08 AM MT by my clock)
 
 ONE sha: **d67f7aea9b8015a2146bb14945f438f7323a3eea** (agent/scene-t55), over the fading box 19f5179644e783327d2c094c582425b9b0a55dfd.
 The chain over it: 415eac2761cbfccd659d47267dc3534c860e5151 (the merge of the knight painter's
