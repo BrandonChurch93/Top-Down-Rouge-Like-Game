@@ -255,6 +255,14 @@ export const SPARKS = {
   fadeFrom: 0.3,
   body: 0.35,
   glow: 0.8,
+  /**
+   * The crackles' paint where their light is not laid (the player's Flashing `reduced` or `off`: flare.ts).
+   * PICK (the lead's ruling of Dec 6, 2026, 9:28 PM MT, on the sheet of the sparks under the two words: "sparks
+   * 0.7 under Reduced/Off YES"; game-plan/GAME-PLAN-settings.md l.36, "`reduced` caps luminance pulses and
+   * drops bright strike flares": the light is dropped, and the paint, which is no flare, must still be seen):
+   * a share of whole, laid over and never added. To undo: set it to `body`.
+   */
+  bodyAlone: 0.7,
 } as const;
 
 /**
@@ -279,14 +287,16 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
     const first = shareOf(id, 0) * TURN;
     const u = 1 - t;
     const grow = k * (SPARKS.from + (1 - SPARKS.from) * (1 - u * u * u));
+    const lit = flareLaid(sink);
     for (let i = 0; i < n; i++) {
       const a = first + (i / n) * TURN;
       const x = item.x + Math.cos(a) * ring, y = item.y + Math.sin(a) * ring;
       const rot = shareOf(id, i + 1) * TURN;
       const sx = f.wL * grow * (i % 2 === 0 ? 1 : -1), sy = f.hL * grow;
-      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.body, f.ax, f.ay, false);
+      // the paint: at `body` under its light, at `bodyAlone` where the light is not laid (SPARKS)
+      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * (lit ? SPARKS.body : SPARKS.bodyAlone), f.ax, f.ay, false);
       // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
-      if (flareLaid(sink)) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
+      if (lit) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
     }
   };
 }

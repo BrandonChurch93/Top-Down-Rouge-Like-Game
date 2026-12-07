@@ -170,7 +170,12 @@ export function makeDynamicShape(shape: DynamicShape, p0: number, p1: number): G
     else ringOf(ctx, inner, 1, 8, 12);
   } else {
     const half = Math.min(Math.max(p0, 0), Math.PI);
-    const steps = Math.max(2, Math.ceil((half * 2) / (Math.PI / 24)));
+    // As fine as the ring's own rim (ringOf above: 8 bands of 12 steps, a step of a 48th of a half turn), so
+    // that a fan's far arc and the part of a ring a painter lays as true sectors beside a hole
+    // (src/world/marks/hole.ts) are the same polygon as the whole ring's (the marks painter's ask, MARKS 96;
+    // the lead's order of Dec 6, 2026, 10:54 PM MT; before it a 24th, and the far rim stepped where a hole
+    // first met it). The view alone reads these outlines (view.ts, dynamicShape); no rule of the game does.
+    const steps = Math.max(2, Math.ceil((half * 2) / (Math.PI / 48)));
     // Bands of a right angle at most, so no outline bends back on itself.
     const bands = Math.max(1, Math.ceil((half * 2) / (Math.PI / 2)));
     const each = Math.max(1, Math.ceil(steps / bands));

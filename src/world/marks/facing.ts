@@ -177,6 +177,6 @@ export function paintBlade(sink: WorldSink, x: number, y: number, way: number, n
  * the blade lies under every body whatever lists it.
  */
 export function facing(it: WorldItem, sink: WorldSink): void {
-  if (it.line) return;
+  if (it.line || it.edges) return;
   paintBlade(sink, it.x, it.y, it.angle);
 }

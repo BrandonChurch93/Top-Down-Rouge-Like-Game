@@ -12,7 +12,7 @@
 // model's campaign row, which every level has. No lever is named here and no number of the plan moves by it.
 // No clock of the machine is read here; the command reads the wall time outside.
 import { levelId } from '../src/sim/contract/index';
-import type { LevelId, RunStart, SimData, ViewSize } from '../src/sim/contract/index';
+import type { LevelId, RunStart, SimData, State, ViewSize } from '../src/sim/contract/index';
 import { barViewOf } from './bar-view';
 import type { Teller } from './bar-view';
 import { CAP_ROW, GATE_SEEDS, REPLAY_FOLDER, levelFactsOf, startWindow, weaponIdsByName } from './command';
@@ -26,7 +26,7 @@ import { makeMind } from './policy';
 import { campaign, ownsRevive, ranksBought, riderStart } from './riders';
 import type { Campaign, CampaignRide } from './riders';
 import { median, rateInterval, readLr93 } from './stats';
-import { show } from './table';
+import { harmNotes, show } from './table';
 
 /** Where the campaign's record and the shares of an attempt are written: under out/, never committed. */
 export const CAMPAIGN_FOLDER = `${REPLAY_FOLDER}/campaign`;
@@ -185,6 +185,16 @@ export interface AttemptRide extends CampaignRide {
   fights: FightSight[];
 }
 
+/**
+ * Says of each fight that began since he last said so what he holds now: that is what he came to it with. A
+ * fight is said once, and what he gains after it began is not written back into its sight. A ride that falls
+ * before the first fight says none (tests/bots/campaign.test.ts tests what a sight holds on a laid state, so
+ * that no test holds as a figure that one live ride comes to a fight).
+ */
+export function sightFights(fights: FightSight[], state: Pick<State, 'stats' | 'xp' | 'build'>): void {
+  while (fights.length < state.stats.bossStartTicks.length) fights.push({ level: state.xp.level, kills: state.stats.kills, weapons: state.build.weapons.map((w) => ({ item: w.item, rank: w.rank })) });
+}
+
 /** The start of the expected rider on a level with this much banked, under a view the caller took at the app's door. */
 function startUnder(setup: CampaignSetup, level: LevelId, banked: number, rodeBefore: boolean, view: ViewSize): RunStart {
   return riderStart('expected', { level, view, modelWay: false, data: setup.data, banked, buyOrder: setup.order.value, rodeBefore });
@@ -222,7 +232,7 @@ export function playAttempt(setup: CampaignSetup, ask: AttemptAsk, part: { index
         aliveAtS: [],
         tell: (state) => {
           // A fight began since the last step: what he holds now is what he came to it with.
-          while (fights.length < state.stats.bossStartTicks.length) fights.push({ level: state.xp.level, kills: state.stats.kills, weapons: state.build.weapons.map((w) => ({ item: w.item, rank: w.rank })) });
+          sightFights(fights, state);
           return tell(state);
         },
       });
@@ -296,6 +306,7 @@ export function campaignText(setup: CampaignSetup, result: CampaignResult, rules
     '',
     `Data set ${data.hash}, build ${setup.buildCommit}. ${rules}`,
     '',
+    ...harmNotes(setup.levels.map((id) => ({ id, fights: data.level(id).fights }))).flatMap((line) => [line, '']),
     `The model's campaign row of the land, the corrected copy (${model.file} l.${model.line}, ${model.value.seeds} seeds an attempt): ${model.value.ranksOnArrival} ranks on arrival, ${show(model.value.goldByLandEnd)} gold banked by the land's end; the plan's file (${plan.file} l.${plan.line}): ${plan.value.ranksOnArrival} ranks, ${show(plan.value.goldByLandEnd)} gold. The word of a row is LR93's, by the share itself; the 95% interval beside a share says how much ${setup.args.seeds} rides can show. No lever is named here.`,
     '',
     bar(['Level', 'Gold banked on arrival', 'Ranks on arrival', 'Revive', 'First attempt: clears', "The model's first attempt, corrected copy", "The plan's line, expected rider", 'Word', 'Attempts ridden', 'Share still stuck', 'At each fight of the first attempt: level, weapons held, kills (medians of the rides that came to it)']),
