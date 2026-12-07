@@ -70,8 +70,13 @@ export interface SweepCard {
   turn: 1 | -1;
 }
 
-/** Of a beam's cone: how far behind the foot the fan of its whole sweep is drawn from (sovereign.ts, borealSweep: `back`); else 0. */
-export const backOf = (card: SweepCard): number => (card.wide > 0 ? card.wide / 2 / Math.sin(card.full / 2) : 0);
+/**
+ * Of a beam's cone: how far behind the foot its fan is drawn from. Nought: the fan is the plan's cone from
+ * the foot itself, and the mark's print is widened by the painter (sweep.ts, THE FAN; the lead's order of
+ * Dec 6, 2026, 11:59 AM MT). Before that the rules' wider cone about the whole sweep was laid from behind
+ * the foot (LORD 59: half the breadth over the sine of the half angle).
+ */
+export const backOf = (_card: SweepCard): number => 0;
 
 /** The card as the data holds it. Throws where the data names no such card or no class for it. */
 export function sweepCardOf(which: SweepWhich): SweepCard {
@@ -201,8 +206,7 @@ export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
     return addHazard(state, { ...more, phase: now.head ? 'live' : 'tell', shape: now.head && ask.whole !== true ? now.head : shape, own: { card: card.code, part: 'sweep' } });
   }
   if (card.wide > 0) {
-    // sovereign.ts, borealSweep: the fan of the beam's whole sweep, from a point behind the foot; in the
-    // strike the beam alone, a lane from the foot.
+    // The plan's cone from the foot (backOf); in the strike the beam alone, a lane from the foot.
     const back = backOf(card);
     const from = along(ask.at, ask.aim, -back);
     shape = { kind: 'sector', x: from.x, y: from.y, rInner: 0, rOuter: card.reach + back, dir: ask.aim, halfAngle: card.full / 2 };

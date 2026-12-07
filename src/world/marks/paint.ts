@@ -21,7 +21,7 @@ import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
 import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
-import { beamFront, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
+import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { grain, trail } from './trail';
 import { wallsOf } from './wall-cut';
@@ -771,13 +771,26 @@ function sweepOf(it: WorldItem, card: Card): Sweep | null {
   if (ask === null) return null;
   if (ask.beam) {
     // A beam (sweep.ts): only where its breadth is handed beside the word, and in its strike its middle line too.
+    // Where the fan cannot hold it, or its strike's line lies outside the fan: the cone as without the word.
     const beam = beamPart(it);
-    return beam === null || (it.form === 'live' && beam.angle === null) ? null : { ask, part: null, beam };
+    return beam === null || !beamHolds(card, beam, it.form === 'live') ? null : { ask, part: null, beam };
   }
   if (it.form !== 'live') return { ask, part: null, beam: null };
   // The strike: only where the part the blade has crossed is handed beside the whole fan (sweep.ts, sweepStrike).
   const part = sweepPart(it);
   return part === null ? null : { ask, part, beam: null };
+}
+
+/**
+ * THE PRINT OF A BEAM'S FAN (sweep.ts, the beam, THE FAN; shapes.ts, Card `pad`): the card an item's mark is
+ * laid on. Of a cone that wears a beam (sweepOf) the plan's cone with its two sides moved out by half the
+ * beam's breadth and round about its point: the wash, the two edges and the second listing's pale line all
+ * follow it, in the tell from its first tick and in the strike. Every other item's card as it came.
+ */
+function printed(it: WorldItem, card: Card): Card {
+  if (card.kind !== 'wedge') return card;
+  const sweep = sweepOf(it, card);
+  return sweep && sweep.beam ? { ...card, pad: beamPad(sweep.beam) } : card;
 }
 
 /**
@@ -1085,7 +1098,7 @@ const NO_CUT: Cutter[] = [];
  * the line begins.
  */
 function dangerOf(it: WorldItem, sink: WorldSink): void {
-  const card = cardFor(it);
+  const card = printed(it, cardFor(it));
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
@@ -1146,7 +1159,7 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
       if (h) box = lessOf(sidesOf(h));
     }
   }
-  const card = cardFor(it);
+  const card = printed(it, cardFor(it));
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
