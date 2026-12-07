@@ -72,7 +72,12 @@ try {
       const walk = Math.max(0, Math.round(Number(a.walk ?? 0)));
       const walked = [];
       for (let w = 0; w < walk; w++) for (const show of [null, 'off', 'whole']) walked.push([`walk-${String(w).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], walk: w }, show]);
-      const shots = walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
+      // --worst N [--over]: the worst rim of the game (dev/edge-lay.ts, WORST_LAY) with N plain hounds along its
+      // outer outline (or over its band), five stills: as built, `off`, `whole`, `square`, `faded`.
+      const worst = a.worst === undefined ? -1 : Math.max(0, Math.round(Number(a.worst)));
+      const over = a.over === true || a.over === 'true';
+      const worsts = worst < 0 ? [] : [null, 'off', 'whole', 'square', 'faded'].map((show) => [`worst-${worst}${over ? '-over' : ''}${show ? `-${show}` : ''}`, { worst, over, cut: false }, show]);
+      const shots = worst >= 0 ? worsts : walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
       const bodies = 1 + (walk > 0 ? 3 : crowd);
       for (const [shot, ask, show = null] of shots) {
         const asked = { land: floor.land, level: floor.level, lay: 'edge', pack: 'none', marks: 'live', still: true, place: floor.place, ...ask };
@@ -87,9 +92,9 @@ try {
         // The window looks at the knight's place: a place of the world in pixels of the still.
         const toPx = (b) => b ? { x0: width / 2 + (b.x0 - floor.place.x) * px, y0: height / 2 + (b.y0 - floor.place.y) * px, x1: width / 2 + (b.x1 - floor.place.x) * px, y1: height / 2 + (b.y1 - floor.place.y) * px } : null;
         if (!boxes.rider) throw new Error(`${file}: the view says no box of the knight`);
-        if (boxes.laid.length !== bodies) throw new Error(`${file}: the view says ${boxes.laid.length} boxes of bodies, not ${bodies}`);
+        if (worst < 0 && boxes.laid.length !== bodies) throw new Error(`${file}: the view says ${boxes.laid.length} boxes of bodies, not ${bodies}`);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, show, walk: ask.walk ?? null, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), cover: boxes.cover ? boxes.cover.map(toPx) : null, at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
+        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, show, walk: ask.walk ?? null, worst: ask.worst ?? null, over: ask.over ?? null, bodiesDrawn: boxes.laid.length, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), cover: boxes.cover ? boxes.cover.map(toPx) : null, at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
         console.log(`edge still: ${file} ${width}x${height}, ${loaded.hazards} hazards (${loaded.makers} of a body), ${cost.draws} draws ${cost.indices} indices, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }

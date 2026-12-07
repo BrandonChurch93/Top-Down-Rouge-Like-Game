@@ -245,6 +245,12 @@ export interface Asked {
    */
   walk?: number;
   /**
+   * Of the lay `edge` alone (dev/edge-lay.ts, WORST_LAY): the worst rim of the game in place of the disk, with so
+   * many plain hounds along its outer outline, or with `over` in rows over its band. Left out, the disk.
+   */
+  worst?: number;
+  over?: boolean;
+  /**
    * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
    * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
    * last and one tick of the strike (or of the tell) further run, so that no two are one shape. 1 where left out.
@@ -594,7 +600,7 @@ export function packState(asked: Asked, aspect: number): PackState {
     const mid = asked.place ?? { x: 0, y: 0 };
     state.view.x = mid.x;
     state.view.y = mid.y;
-    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}) });
+    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true } : {}) });
     // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
     return { state, tick: tick + Math.max(0, Math.round(asked.walk ?? 0)), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
   } else if (asked.lay === 'snag') {

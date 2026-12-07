@@ -32,6 +32,8 @@ BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 MARGIN_L = 0.3
 BAR_PX = 20
 SHORT_PX = 40
+# A piece of so many pixels or fewer is a piece between two boxes and no stretch of the line (the measure's own).
+BAR_AREA = 400
 GAP = 6
 EDGE = 18
 INK = (20, 20, 24)
@@ -67,6 +69,10 @@ def main():
     ap.add_argument("--window", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--word", default="")
+    # --from N: the strip shows the steps from N on (every count is still of all the steps). --zoom Z: each
+    # pixel of a cell is laid Z by Z, nothing smoothed, and the strip says so in place of TRUE SIZE.
+    ap.add_argument("--from", dest="first", type=int, default=0)
+    ap.add_argument("--zoom", type=int, default=1)
     a = ap.parse_args()
     facts = json.load(open(a.dir + "/FACTS.json"))
     stills = [s for s in facts["stills"] if s["window"] == a.window and s.get("walk") is not None]
@@ -116,11 +122,12 @@ def main():
         changed = [int((edge[i] ^ edge[i - 1]).sum()) for i in range(1, len(steps))]
         uncut = [int((whole[i] ^ whole[i - 1]).sum()) for i in range(1, len(steps))]
         moved = [int(np.any(built[i] != built[i - 1], axis=2).sum()) for i in range(1, len(steps))]
-        pieces, short = [], []
+        pieces, short, longest = [], [], []
         for e in edge:
             n, _, stats, _ = cv2.connectedComponentsWithStats(e.astype(np.uint8), connectivity=8)
             areas = [int(stats[k, cv2.CC_STAT_AREA]) for k in range(1, n)]
             pieces.append(len(areas))
+            longest.append(max((int(round(float(np.hypot(stats[k, cv2.CC_STAT_WIDTH], stats[k, cv2.CC_STAT_HEIGHT])))) for k in range(1, n) if stats[k, cv2.CC_STAT_AREA] <= BAR_AREA), default=0))
             short.append(sum(1 for v in areas if v <= SHORT_PX))
         # THE FLICKER ITSELF: a pixel that is edge for ONE step alone (not the step before, not the step after),
         # and a pixel that is bare for one step alone between two steps of edge. A piece that slides has none.
@@ -133,16 +140,18 @@ def main():
             f"the edge uncut changes {min(uncut)} to {max(uncut)} (each: {' '.join(map(str, uncut))}); "
             f"the whole picture changes {min(moved)} to {max(moved)} px a step in the cell; "
             f"pieces a step: {' '.join(map(str, pieces))}, of them {SHORT_PX} px or fewer: {' '.join(map(str, short))}; "
-            f"px that are edge for ONE step alone: {' '.join(map(str, blink))}; px bare for one step alone: {' '.join(map(str, gap))}")
+            f"px that are edge for ONE step alone: {' '.join(map(str, blink))}; px bare for one step alone: {' '.join(map(str, gap))}; the longest piece of {BAR_AREA} px or fewer, corner to corner of its box, a step: {' '.join(map(str, longest))} px")
         rows.append((name, floor, px, steps, built, edge, by[(steps[0], None)]))
     f_title, f_text, f_small, f_head = font(22, True), font(15), font(12), font(15, True)
-    cell_w = max(r[4][0].shape[1] for r in rows)
-    n_steps = max(len(r[3]) for r in rows)
+    # What is shown: the steps from --from on, each pixel --zoom by --zoom.
+    big = lambda im: np.repeat(np.repeat(im, a.zoom, axis=0), a.zoom, axis=1)
+    cell_w = max(r[4][0].shape[1] for r in rows) * a.zoom
+    n_steps = max(len([t for t in r[3] if t >= a.first]) for r in rows)
     width = EDGE * 2 + n_steps * cell_w + (n_steps - 1) * GAP
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     s0 = rows[0][6]
     notes = [
-        f"HELD: the window does not move (the Screen shake handed as none). HAND-SET (dev/edge-lay.ts): the knight on the outline of a hound's live disk, three plain hounds walking across the outline at the data's walking speed, one cut of the Greatsword over them, its look held at one step of its own time. {WINDOWS.get(a.window, a.window)} {s0['width']}x{s0['height']}, {s0['pxPerL']:.1f} px to one L, TRUE SIZE. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
+        f"HELD: the window does not move (the Screen shake handed as none). HAND-SET (dev/edge-lay.ts): the knight on the outline of a hound's live disk, three plain hounds walking across the outline at the data's walking speed, one cut of the Greatsword over them, its look held at one step of its own time. {WINDOWS.get(a.window, a.window)} {s0['width']}x{s0['height']}, {s0['pxPerL']:.1f} px to one L, {'TRUE SIZE' if a.zoom == 1 else f'AT {a.zoom}00 PERCENT (each pixel {a.zoom} by {a.zoom}, nothing smoothed)'}{'' if a.first == 0 else f', the steps from {a.first} on (the counts are of all the steps)'}. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
         "Each floor, two rows, a column a step of the game's clock: ABOVE the picture as built; UNDER it THE EDGE read from the drawn pictures (every pixel in which the picture differs from the same with the edges' listing not laid): black where it stood at the step before too, red where it came, blue where it went.",
         "MEASURED by this script before it wrote the strip (two steps that are one picture, or a step with no edge, stop it):",
     ] + measured + ([a.word] if a.word else [])
@@ -151,7 +160,7 @@ def main():
     while probe.textlength(title, font=f_title) > width - EDGE * 2:
         f_title = font(f_title.size - 1, True)
     head_h = 46 + sum(len(w) * 20 + 6 for w in wrapped) + 8
-    row_hs = [26 + 18 + r[4][0].shape[0] * 2 + GAP * 2 for r in rows]
+    row_hs = [26 + 18 + r[4][0].shape[0] * a.zoom * 2 + GAP * 2 for r in rows]
     height = head_h + sum(row_hs) + EDGE
     sheet = Image.new("RGB", (width, height), PAPER)
     d = ImageDraw.Draw(sheet)
@@ -166,17 +175,19 @@ def main():
     for (name, floor, px, steps, built, edge, _), row_h in zip(rows, row_hs):
         d.text((EDGE, y), f"{name.upper()} FLOOR ({floor})", font=f_head, fill=INK)
         y += 26
-        h = built[0].shape[0]
+        h = built[0].shape[0] * a.zoom
         for i, t in enumerate(steps):
-            x = EDGE + i * (cell_w + GAP)
+            if t < a.first:
+                continue
+            x = EDGE + (i - sum(1 for u in steps if u < a.first)) * (cell_w + GAP)
             d.text((x, y), f"step {t}", font=f_small, fill=INK)
-            sheet.paste(Image.fromarray(built[i].astype(np.uint8)), (x, y + 18))
+            sheet.paste(Image.fromarray(big(built[i].astype(np.uint8))), (x, y + 18))
             m = np.full(built[i].shape, 255, dtype=np.uint8)
             m[edge[i]] = STAYS
             if i > 0:
                 m[edge[i] & ~edge[i - 1]] = CAME
                 m[~edge[i] & edge[i - 1]] = WENT
-            sheet.paste(Image.fromarray(m), (x, y + 18 + h + GAP))
+            sheet.paste(Image.fromarray(big(m)), (x, y + 18 + h + GAP))
         y += row_h - 26
     out = a.out.replace("WxH", f"{width}x{height}")
     sheet.save(out, optimize=True)

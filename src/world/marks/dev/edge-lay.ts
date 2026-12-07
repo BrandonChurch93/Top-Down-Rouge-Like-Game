@@ -19,7 +19,7 @@
 // edges alone: HAND-SET, and the strip says so.
 //
 // A dev tool: no file of the game reads it. It types no number of the game: the lay's own are named here.
-import { proseNumber, settingNumber, settingNumbers } from '../../../data/index';
+import { kitCardNumber, proseNumber, settingNumber, settingNumbers } from '../../../data/index';
 import { addHazard } from '../../../sim/contract/index';
 import type { Enemy, State, Vec } from '../../../sim/contract/index';
 import { paintNumbers } from '../numbers';
@@ -41,6 +41,54 @@ export const EDGE_LAY = { radius: 1.3, up: 0.3, makerTurn: 0.16, liveFor: 12, on
 const DEG = Math.PI / 180;
 const TURN = Math.PI * 2;
 
+// THE WORST RIM (the lead's order of Dec 7, 2026, 4:25 AM MT: "on the worst rim of the game (name it: the
+// largest mark with the cap of bodies standing on it) count the parts and the indices with and without the
+// fade"): with `worst`, no disk, no hound and no cut: the band of the Quake Stomp's tell (kit card B3: from
+// its inner radius to the ring wall, with its gap), laid LIVE about `place`, where the window looks; the
+// knight stands in the gap, clear of every line; and so many plain hounds stand along the outer outline,
+// evenly, or with `over` in `worstRows` rows from the inner outline to the outer (as tests/world/marks/
+// edge-fade-worst.test.ts lays its boxes). HAND-SET, every part; a body outside the window is not drawn and
+// cuts nothing. `worstTurn`: where the band's middle looks, in turns (its gap to the right). The lay's own.
+export const WORST_LAY = { card: 'B3', worstTurn: 0.5, worstRows: 6 } as const;
+
+/** Lay the worst rim about `place` (see WORST_LAY). */
+function layWorst(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, bodies: number, over: boolean): EdgeLaid {
+  const inner = kitCardNumber(WORST_LAY.card, 'Tell', 'inside_L');
+  const outer = kitCardNumber(WORST_LAY.card, 'Strike', 'to_L');
+  const half = ((360 - kitCardNumber(WORST_LAY.card, 'Tell', 'wide_deg')) / 2) * DEG;
+  const dir = WORST_LAY.worstTurn * TURN;
+  const outset = paintNumbers().outsetL;
+  // The knight in the middle of the gap, halfway out along the band.
+  const stand = { x: place.x - Math.cos(dir) * (inner + outer) / 2, y: place.y - Math.sin(dir) * (inner + outer) / 2 };
+  state.rider.pos = { ...stand };
+  state.rider.prev = { ...stand };
+  addHazard(state, {
+    ownerId: -1, owner: 'enemies', attack: 'edge lay worst rim', class: 'Hit', phase: 'live',
+    shape: { kind: 'sector', x: place.x, y: place.y, rInner: inner, rOuter: outer, dir, halfAngle: half }, liveAt: tick - EDGE_LAY.liveFor, endAt: tick + EDGE_LAY.on, once: false, own: {},
+  });
+  const crowd: Vec[] = [];
+  const along = (n: number, r: number): void => {
+    for (let i = 0; i < n; i++) {
+      const t = dir - half + ((i + 0.5) / n) * 2 * half;
+      const at = { x: place.x + Math.cos(t) * r, y: place.y + Math.sin(t) * r };
+      body(at.x, at.y);
+      crowd.push(at);
+    }
+  };
+  if (!over) along(bodies, outer + outset);
+  else {
+    const radii = Array.from({ length: WORST_LAY.worstRows }, (_, k) => inner - outset + ((outer + outset - (inner - outset)) * k) / (WORST_LAY.worstRows - 1));
+    const whole = radii.reduce((s, r) => s + r, 0);
+    let left = bodies;
+    radii.forEach((r, k) => {
+      const share = k === WORST_LAY.worstRows - 1 ? left : Math.min(left, Math.round((bodies * r) / whole));
+      left -= share;
+      along(share, r);
+    });
+  }
+  return { middle: place, maker: stand, outline: outer + outset, cut: { radius: 0, dir, half }, crowd };
+}
+
 /** How many ticks the Greatsword's first cut is live, as the weapon reads its window (greatsword.ts, cutWindow) with no haste. */
 export function cutTicks(): number {
   const hz = settingNumber('sim_step_hz');
@@ -54,7 +102,8 @@ export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { rad
  * the hound at a place and gives him back. `cut` false: no weapon's look (the lines lie on themselves).
  * `since`: how many ticks of the cut's own time are run at the still.
  */
-export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number }): EdgeLaid {
+export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean }): EdgeLaid {
+  if (ask.worst !== undefined) return layWorst(state, place, tick, body, Math.max(0, Math.round(ask.worst)), ask.over === true);
   state.rider.pos = { ...place };
   state.rider.prev = { ...place };
   const outline = EDGE_LAY.radius + paintNumbers().outsetL;
