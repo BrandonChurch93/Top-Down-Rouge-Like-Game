@@ -108,8 +108,6 @@ try {
   await page.goto(`${base}/src/world/bodies/dev/index.html`);
   await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
   await page.evaluate(() => window.bodiesDev.load());
-  // the colour the game lays a hit's shape in, as the page's painters hand it (dev.ts, hitColours: the setting HitFlash_rgb, addendum 047)
-  facts.pulse = await page.evaluate(() => window.bodiesDev.hitColours().pulse);
   facts.marks = await page.evaluate(() => { window.bodiesDev.floorOn(); return window.bodiesDev.marksOn(); });
   facts.game = await page.evaluate(() => window.bodiesDev.gameOn());
   Object.assign(facts, { width, height });

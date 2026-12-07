@@ -9,7 +9,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, settingWord } from '../../../src/data/index';
 import { hitFlashMostPerS } from '../../../src/data/views';
 import { reducedHitTint } from '../../../src/world/bodies/plan';
 
@@ -21,7 +21,7 @@ type Case = {
 };
 const PROOF = 'assets-src/body-common/proof';
 const M = JSON.parse(readFileSync(resolve(PROOF, 'held-strip-body-la1-warhorn-herald.json'), 'utf8')) as {
-  tree: string; part: string; mostPerS: Record<string, number>; holds: Record<string, number>;
+  tree: string; part: string; hitColour: string; blownFromL: number; mostPerS: Record<string, number>; holds: Record<string, number>;
   mostBegunInOneHold: { status: Record<string, number>; phial: Record<string, number> }; cases: Case[]; sheets: { window: string; word: string; file: string; bytes: number }[];
 };
 /** The lead's rule of Dec 3, 2026, 1:03 AM MT for a proof sheet: at most 3 MB a file. A number of the kit, not of the game. */
@@ -33,6 +33,11 @@ describe('A HELD BODY UNDER MANY HITS: THE SHEETS\' MEASURE (assets-src/body-com
     expect(M.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
     expect(M.cases.map((c) => `${c.window} ${c.word}`)).toEqual(['wide on', 'wide reduced', 'phoneUpright on', 'phoneUpright reduced']);
     for (const c of M.cases) { expect(c.hit?.flash, `${c.window} ${c.word}`).toBe(true); expect(c.firstSecond.stills).toBe(Math.round(c.hz)); }
+  });
+
+  it('the record says the colour of the pulse it read, the setting HitFlash_rgb (addendum 047), and counts a blown-out pixel by lightness', () => {
+    expect(M.hitColour.toUpperCase()).toBe(settingWord('HitFlash_rgb').toUpperCase());
+    expect(M.blownFromL).toBeGreaterThan(0);
   });
 
   it('the record holds the plan\'s most flashes a second and its lengths of a hold as src/data gives them by name', () => {
