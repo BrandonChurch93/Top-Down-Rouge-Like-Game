@@ -1,3 +1,84 @@
+## T55, SIXTH REV: agent/scene-t55 at ea0107bddf0841c6ea23b1a997cfdf51f4b2b7c2 (Dec 6, 2026, 8:19 PM MT by my clock)
+
+Over rev 5 (fd68d9af, taken at 7:19 PM for the round after T54). The lead's order of 7:19 PM: ROW B red first, and
+one more strip of a death in a crowd. Two commits, nothing else. src/data/MANIFEST.json is not moved. The landed main
+of T54 is not named to me yet: nothing is merged, the whole npm test is NOT RUN.
+
+### What it holds
+
+1. ROW B: THE TELL OF A KNIGHT'S WEAPON IS LISTED ONCE, ON ITS OWN LAYER, WITH NO REACH TWIN (the lead's 6:34 PM and
+   7:19 PM). It waited on nothing. Red 20be6818c397329b20a08ce86c39ca1cb675d917 (2 of 3 red: "expected [ 'reach',
+   'tell' ] to deeply equal [ 'tell' ]"), cure ea0107bd (3 of 3).
+   - model.ts (shapes): with `reach`, a shape of SHAPES_REACH_UNDER_THE_MARKS (the Greatsword's sector, the Lance's
+     capsule) whose phase is `tell` is passed over; a kept one whose last listing said `tell` too. Its first listing is
+     untouched: once, the rules' own phase in `state`, where it stood before. From the tick it strikes it is listed
+     twice as before (reach, then its first listing). kinds.ts: SHAPE_TELL, the one word.
+   - tests/scenes/level/tell-listed-once.test.ts, every window of Phase 1, at three shares of a picture: a tell of each
+     of the two shapes is listed once with the state `tell`, in the layer of the live one's first listing and over the
+     layer of the reach; RED CONTROL the live shape beside it twice; a circle of the sword's look (no row) once; a tell
+     that goes live is listed twice from that tick; a tell that left the list without a strike is kept once at the
+     most, as `tell`. Bed at a view of 1 by name; no number of the game typed.
+   - STATED: no weapon of the two says a tell today on a ride (the weapons builder's tells row is not landed), so no
+     picture of a ride moves by this rev.
+   - PICK, and a QUESTION: "on its own layer" is read as the layer the shape's first listing has today (the sword's
+     over the knight). The effects' painter asked at 5:58 PM for the knight's weapon's tell "on the ground under every
+     danger mark's fill and every body (where the reach is)". I did not move it there: the ruling's words are "on its
+     own layer", and a move of every tell to the ground would put a diving falcon's own circle (a tell while the bird
+     rises) under the bodies. To undo or to turn: the one condition in model.ts, or a list of the tells that lie on the
+     ground. Told to the effects' painter in this rev's mail.
+2. THE STRIP OF A DEATH IN A CROWD UNDER MANY HITS (the lead's 7:19 PM: "one hit foe alone is in the cut").
+   - NO STORED RIDE HAS ONE. MEASURED by a probe test (deleted, committed nowhere): of the five rides of replays/ two
+     end in death; la1-1-death ends with one white body (the wolf of the first sheet), la1-1-death-revive with one; the
+     three others end in clear. So the ride is one of the real rules made for the strip: the stored ride la1-1-death's
+     own taps to step 12,638, then no hand (a steer of 0, 0: he stands in the pack). It ends in death at step 12,662,
+     tick 12,422. Found by a scan of 99 such rides (the tap's last step from 11,900 to 12,782 by 9): 52 end with no
+     white body, 28 with one item, 9 with two, 3 with three, 4 with four, 3 with five items (a body is listed as more
+     than one item: by eye five foes are white in the cut). The ride's file (sim.replay()) is out/work/scene/film/
+     crowd-death-la1-1-death-T12638.json, 91,866 B, sha256 19f89bf3...63cbb4, committed nowhere.
+   - Stored rides with the revive bought (la1-5-all-seed-0) cannot give one: the prompt stands between the last hit and
+     the end, and the flash runs out under it (four such rides: 0 white bodies at the end of three, 2 of one).
+   - THE SHEET: out/work/scene/film/"Dusk Knight - the flash after the death in a crowd under many hits, before beside
+     after (ten pictures from the ending step) - main d76bc4f5 - 3510x772.jpg", 972,907 B, sha256
+     afd9c640ab084db93d3cdaea804ecaaf442342123b6d4067139b5361148dae48. Made by out/work/scene/film/crowd-sheet.py from
+     two films of the built page (end-film.mjs, 1920x1080, 60 pictures to the second): BEFORE a build of rev 4
+     60bb07dd, AFTER the build of rev 5 fd68d9af (Row B's two commits touch nothing a flash reads), both over main
+     d76bc4f5.
+   - MEASURED, the script's proof before it writes (pixels of the cut 340x280 that differ before/after by more than 24
+     of 255; white pixels before; white pixels after), by the picture after the ending step: 0: 0, 9,718, 9,718;
+     1: 16,598, 9,718, 8,212; 2: 17,876, 9,718, 8,040; 3: 19,178, 4,481, 2,126; 4: 20,662, 4,481, 86; 5: 21,515,
+     4,482, 42; 6: 21,628, 4,480, 42; 7: 20,847, 4,480, 36; 8: 23,748, 4,482, 37; 9: 28,047, 4,484, 40. The sheet is
+     refused unless every pair from 3 on differs and the before holds more white.
+   - WHAT I SEE. The ending step, both rows alike: the knight and his horse are one flat white shape (his own pulse of
+     the last hit) and left of him a pack of hounds is white under the Greatsword's pale fan, with blood spurts and
+     sparks. BEFORE: the knight's white ends at picture 3 after; the five hounds stay flat white shapes on every
+     picture to the tenth, the fan and the sparks stand still. AFTER: from the first picture after the end the hounds
+     are their own pictures again, the sparks fly outward and fade, the fan thins out; by pictures 7 to 9 the upper two
+     hounds are pale red and half gone (they died of that sweep and fade out, as in play). FAULTS I see: in the after
+     row the knight is still white on pictures 1 and 2 while the hounds beside him are not (his pulse is a longer one;
+     it ends at 3 in both rows: not a thing this row moved); the fireball beside the horse stands still in both rows
+     (the rules step no more; it is a thing of the rules' list, not of the scene's clock). Neither is new.
+
+### MEASURED on ea0107bd
+
+- The quick list (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract
+  tests/app), alone on the machine (I wrote nothing beside it but the draft of this report):
+  as the data stands (0.75): 480 files, 5,979 passed, 0 failed, 3 skipped (5 expected fail, 1 todo), 7:51 to 8:05 PM;
+  with 1.00 laid over src/data/settings.json and put back: 480 files, 5,978 passed, 0 failed, 3 skipped, 8:05 to
+  8:17 PM.
+- `npx tsc --noEmit -p .`: no line.
+- `nice -n 15 npm run build`: exit 0, "dist/ holds 944 files, 145798379 bytes".
+- `node tools/picks.mjs`, then `rg -c` on my folders: 247 rows (2 new: model.ts shapes, tell-listed-once.test.ts);
+  work/PICKS.md put back.
+- Free disk: 1,698 MB (8:18 PM). Old proof stills of landed rounds of mine thrown away for it (out/work/scene/ash,
+  muster, fox, aim, four old films).
+- NOT RUN: the whole npm test (it is ordered once, on the head merged with T54's landed main).
+
+### NOT DONE
+
+- The merge of T54's landed main and of the contract's step two (LaidShape.shape becomes HazardShape): neither is
+  named to me yet.
+- A reading of FightGround (groundsOf): no order.
+
 ## T55, FIFTH REV: agent/scene-t55 at fd68d9af31ab9a5ec55464fb5c4869e30a528af3 (Dec 6, 2026, 7:16 PM MT by my clock)
 
 Over rev 4 (60bb07dd, noted for the round after T54). The lead's orders of 6:08 PM and 6:34 PM. It holds the contract's
