@@ -43,6 +43,11 @@
  *     of them shows;
  *   - FROM THE RING'S MIDDLE TO THE FAR WALL each side's list is the list the rule before the tell's cure
  *     gives (ruleBefore, below), figure by figure: that half of the march is not moved;
+ *   - EVENLY ON EVERY TICK (the head of the seat's word of Dec 7, 2026, 1:44 AM MT: "on every tick of the
+ *     first half each side's guards stand evenly on that side's floor (l.524's 'evenly spaced outside the
+ *     gap' then holds on every tick of the march, which is the letter of the line)"): on every tick, the
+ *     tell, the first half of the march and the second, the figures a side lists stand the same space apart
+ *     across the march, read from the figures alone, each body whole outside the gap and inside the wall;
  *   - NO JUMP (NO_JUMP, below): from one tick to the next no figure moves as far as the radius of its own
  *     body, the tell's last tick to the strike's first among them, and a figure that has shown and gone
  *     beyond the wall does not come back;
@@ -156,6 +161,8 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
     const seen = {
       musters: 0, tellTicks: 0, liveTicks: 0, figures: 0, tellFigures: 0, most: 0, all: 0, hidden: 0, none: 0, bare: 0, quiet: 0,
       joins: 0, steps: 0, farthestStep: 0, tightest: Infinity, spread: 0, onChord: 0, waiting: 0, over: 0, asBefore: 0,
+      // Ticks of a side with three or more figures, where "the same space apart" is a word that can fail.
+      evenTell: 0, evenOut: 0, evenBack: 0,
     };
     const first = new Set<number>();
     const shared = new Set<number>();
@@ -342,14 +349,20 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
           standing.set(key, { x: g.x, y: g.y, live });
           shownOnce.add(key);
         }
-        // In the tell a side's guards stand the same space apart (two or more of them).
-        if (!live) {
-          const outs = figures.map((g) => side * ((g.x - ring.x) * u.y - (g.y - ring.y) * u.x));
-          for (let i = 2; i < outs.length; i++) {
-            expect(Math.abs(outs[i]! - outs[i - 1]! - (outs[1]! - outs[0]!)), `tick ${now}: side ${side}: evenly on the chord (${outs.join(', ')})`).toBeLessThanOrEqual(NEAR);
-          }
-          if (outs.length > 1) seen.tightest = Math.min(seen.tightest, outs[1]! - outs[0]!);
+        // EVENLY ON EVERY TICK: in the tell, in the march's first half and in its second, a side's guards stand
+        // the same space apart across the march (three or more of them), read from the figures alone.
+        const outs = figures.map((g) => side * ((g.x - ring.x) * u.y - (g.y - ring.y) * u.x));
+        const when = !live ? 'the tell' : outward ? 'the march, before the ring\'s middle' : 'the march, from the ring\'s middle on';
+        for (let i = 2; i < outs.length; i++) {
+          expect(Math.abs(outs[i]! - outs[i - 1]! - (outs[1]! - outs[0]!)), `tick ${now} (${when}): side ${side}: evenly on its floor (${outs.join(', ')})`).toBeLessThanOrEqual(NEAR);
         }
+        if (outs.length > 2) {
+          if (!live) seen.evenTell += 1;
+          else if (outward) seen.evenOut += 1;
+          else seen.evenBack += 1;
+        }
+        // The narrowest space two neighbours of a tell stand apart.
+        if (!live && outs.length > 1) seen.tightest = Math.min(seen.tightest, outs[1]! - outs[0]!);
         shown += figures.length;
         // Each place that is not listed lies beyond the round wall, its body with it: on the line the row
         // stands on, or, where no figure says the line, anywhere within the hair of the reading.
@@ -410,5 +423,9 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
     expect(seen.spread).toBeGreaterThan(0);
     expect(seen.steps).toBeGreaterThan(0);
     expect(seen.joins).toBeGreaterThan(0);
+    // "The same space apart" was asked of three or more guards of a side in the tell and in both halves.
+    expect(seen.evenTell).toBeGreaterThan(0);
+    expect(seen.evenOut).toBeGreaterThan(0);
+    expect(seen.evenBack).toBeGreaterThan(0);
   });
 });
