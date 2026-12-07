@@ -1058,9 +1058,11 @@ describe('the judged list present', () => {
     const part = { ...units, menus: { ...units.menus, views: { still1: screen, still2: { ...ride, level: 'B.9' } } } };
     const r = g.readJudged({ ...base, units: part });
     expect(r.state).toBe('FAIL');
-    expect(r.text).toContain('1 view set in part: menus.still2 (level)');
+    // The words in the brackets are what the view LACKS (Dec 7, 2026: "screens-menus.clip (level, second)" was
+    // read as what it holds).
+    expect(r.text).toContain('1 view set in part: menus.still2 (lacks level)');
     const half = { ...units, menus: { ...units.menus, views: { still1: { ...screen, moment: undefined }, still2: later } } };
-    expect(g.readJudged({ ...base, units: half }).text).toContain('1 view set in part: menus.still1 (moment)');
+    expect(g.readJudged({ ...base, units: half }).text).toContain('1 view set in part: menus.still1 (lacks moment)');
   });
   it('is not built with nothing written and no view set', () => {
     const empty = { rider: { builtInPhase: 4, views: { still1: { seed: null, level: null, second: null, window: 'wide' } } } };
