@@ -375,6 +375,16 @@ Fully transparent background. No ground, no floor, no cast shadow, no dust, no m
 - AS RUN on main d76bc4f5 (Dec 6, 2026): the places `-4.33,0.66` (palest) and `-6.02,-1.79` (darkest); the rides' sha256 stand in `proof/death-white-sheet.json`.
 - WHY THE STILLS ARE DRAWN AT THE LOOP'S SHARE ZERO (`SHARE`, death-white.mjs): the page's still is drawn at the share of one whole call (`src/capture/game-interface.ts`, gamePng) and the scene adds the share to its count since the end (`src/scenes/level/view.ts`), so a plain still of the ending step is already one call into the white: two white pictures and the fall on the third. At share zero the ending step counts nought and the white stands on three.
 
+## The hurt's outline on the struck pose under Flashing off (the lead's ruling of Dec 6, 2026, 6:36 PM MT, on row O1801; code and a strip, nothing in the pack, no take)
+
+- WHAT IS BUILT: `src/world/rider/index.ts`, `poseAt` (its last word `flashing`, given by the painter from the sink's word or a proof page's own): under `off`, for the pictures of the white's length of the death moment, `hurt` is the outline of the hit that felled him at the width of the tick the world stands on; under on and reduced, and from the first picture of the fall, nothing moved. Held by `tests/world/rider/struck-outline.test.ts`, a clause a test.
+- THE STRIP: `struck-outline-strip.py` with its words `struck-outline-strip.json`; it PROVES on the stills, before it writes, that on and reduced are the same before and after pixel for pixel, that off differs on the white's pictures and on no later one, and that nothing differs outside the cell shown. The measures stand in `proof/struck-outline-strip.json`.
+- THE ORDER, from the repo's root, with the two rides of the section above in `out/work/rider/death-white/`:
+  1. on the tree BEFORE the change (any tree whose `poseAt` has no word `flashing`), for each of `palest` and `darkest`: `node assets-src/rider/death-white.mjs pictures --replay out/work/rider/death-white/<name>.json --out out/work/rider/death-white/before`
+  2. on the tree WITH the change, the same with `--out out/work/rider/death-white/after` (the tool builds `dist/` where it is older than its sources)
+  3. `python3 -B assets-src/rider/struck-outline-strip.py`
+- AS RUN on Dec 6, 2026: before on the tree of agent/knight-t54 30302ca5 (its `src/` is main d76bc4f5's), after on agent/knight-t55. The stills (some 5 MB each) are scratch and are not kept.
+
 ## What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
 - THE GOLD AFTER A RISE AS RULED AND BUILT (RIDER 21; the sheet `proof/Dusk Knight - Gold after a rise, the look of BUILD-43 ... - 2708x2291.jpg`, looked at whole and in quarters at its own size):
   - one thing reads as another: at 100 percent and at 300 his lit edge reads as a pale gold OUTLINE some 2 px wide round the whole of knight and horse, at every one of the four ticks and not only at the breath's most. It lies inside his own contour, breathes and ends with the safety, where the elite's rim is steady with a dark line outside it; but the manager's word is `never a line`, and a fresh eye calls this one. Made wider and softer it eats his thin legs; made weaker it is cream again. Brandon's eye.
