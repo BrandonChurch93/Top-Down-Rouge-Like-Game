@@ -4,6 +4,76 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O1887 THE KEY CAPS OF THE BANISH PROMPT (Dec 6, 2026, 11:16 PM MT, clock read)
+
+The lead's order of 10:23 PM and his yes of 10:42 PM; the pieces as the apps builder's mail of 10:27 PM names them.
+Branch `agent/screens-2-banish-caps`: the piece over main 6315bbcc, the T55 trial head 9909ab68 merged under
+it (clean; no file of the piece is touched by that head), and my report commit cf77a7a7.
+
+WHAT IS LAID. `pipeline/compose/moments/banish_confirm.py` lays the planning's two moments again as
+`banish_carried_not_approved` and `banish_new_not_approved`, 24 files, lint PASS, the `--prove` gate first (12
+equal, 12 equal but for the root of a path, 0 differ). Carried by `CARRY.json`'s `build` list (MANIFEST names
+each `notApproved`). On the computer and the iPad each button holds two children at its trailing end:
+`CANCEL cap keys` (key.wide, Esc), `CANCEL cap pad` (cap.round, B), `BANISH cap keys` (key.wide, Enter),
+`BANISH cap pad` (cap.round, A). The two phones are the planning's layout under the build's name.
+
+WHY THE PANEL IS WIDER. In the planning's plates no word holds beside a cap at any step of its ladder (12 of 12
+capped files). So the library plans the prompt again with each plate's ends grown by its widest cap and the
+small room, and the prompt is asked one step of the library's own ladder wider until the pair stands side by
+side (LR354; the library would stack the pair). The words keep their sizes (held by the test).
+
+WHAT THE CAP COSTS (read from the committed files; the room figures STATED from the lay's own measure):
+
+| file | panel, planning to capped | plates CANCEL, BANISH | caps Esc, Enter, round |
+|---|---|---|---|
+| computer carried T100 | 505.5x483.5 to 672x411.5 | 219, 219 to 296, 309 | 63, 91, 35.5 |
+| computer carried T125 | 588x530.5 to 784x440.5 | 260.5 to 358.5 | 73, 108, 43 |
+| computer carried T150 | 672x577.5 to 784x523.5 | 302.5 to 358.5 | 83, 125, 51 |
+| computer new T100, T125, T150 | 505.5x411.5 to 672x375.5; 505.5x485.5 to 784x395.5; 588x523.5 to 784x469.5 | as above | as above |
+| iPad carried T100 | 361x324 to 480x300 | 163.5, 149.5 to 216, 216 | 45, 59, 28 |
+| iPad carried T125 | 361x379.5 to 560x319.5 | to 256, 256 | 48, 69, 28 |
+| iPad carried T150 | 420x411 to 560x375 | 186 to 256 | 54, 80, 33 |
+| iPad new T100, T125, T150 | 361x300 to 480x276; 361x349.5 to 560x289.5; 420x375 to 560x339 | as above | as above |
+
+At Text 150 on the computer the word's room beside its widest cap is 173.7 (CANCEL, 211.7 with no cap in the
+planning's plate) and 154.4 (BANISH, 234.4); on the iPad 123.4 (115.4) and 115.2 (133.2). No word shrinks.
+
+THE WORD'S PLACE. A button whose cap the sample shows (the computer's CANCEL) keeps the cap's room by `pad`;
+a button with no cap shown keeps its word in the middle of its plate. In the game G3's `capRooms` ends the
+room at whichever cap is shown, so: BANISH's word stands in the middle while it has no cap and steps aside
+when it takes the focus (about half the cap and the small room: 51 px by the keyboard at Text 100 on the
+computer, 23 px by a controller; STATED, reckoned from the caps' widths). KNOWN: on the computer by the finger
+CANCEL's word stands aside of an empty room (the `pad` of the sample), the one state that is lopsided.
+
+THE SHEETS (scratch, not committed; mailed): `sheet-caps-t100.jpg`, `-t125.jpg`, `-t150.jpg`, each the two
+buttons at true size on the computer and the iPad, CANCEL in focus and BANISH in focus, by the keyboard and by
+a controller, and by the finger. The binder is not built: the states are set on the loaded file's own pieces
+by `hidden` and `focus` on the game's own page (dev server), drawn by the game's renderer. The script compared
+every two crops of one window and Text size: 60 pairs, none equal, the least 3,123 px differing.
+
+TESTS. `tests/ui/banish-caps.test.ts` (new, red first: 1 of 1 red before the files; 12 of 25 red before the
+word's place was laid; 25 green now). `tests/ui/turned-pieces.test.ts`: the held count 3719 to 3791 (the 24
+files hold 72 turned field tiles, as the planning's 24 do).
+
+MEASURED on ba7cc67f (the piece with the T55 trial head 9909ab68 and cf77a7a7 merged; this report's commit moves
+no file of code or test), ended 11:31 PM MT (clock read):
+- tests/ui (binders with it), tests/tools/git-reads.test.ts, the twelve outside tests, tests/sim/cards,
+  tests/sim/chests: 277 files, 275 passed, 1 failed, 1 skipped; 3,422 tests, 3,408 passed, 1 failed, 6 expected
+  fail, 7 skipped. THE ONE RED IS THE T55 HEAD'S OWN (the lead's mail of 10:49 PM): tests/sim/cards/
+  outside-rides.test.ts wants a row for assets-src/rider/death-white.mjs, cured by fe30b362, which this head
+  does not hold. No file of the piece is in it.
+- Before the merge, on the piece alone over main 6315bbcc: tests/ui without the binders, 140 files, 2 failed
+  (the held count of turned elements, put right in the commit), 137 passed, 2 skipped.
+- tsc --noEmit 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+- No stored ride moves: the piece changes no file of src/sim, src/data or src/app and no replay.
+
+PUT RIGHT: I said 36 carried files of banish_confirm earlier; the planning's are 24.
+
+PICKS: D36 the caps at the plates' trailing ends with the prompt wider (ruling (A) of the tool row; LR354),
+not under the buttons. D37 a button with no cap shown keeps its word in the middle (SCREENS-run.md l.1050).
+D38 the iPad's sample shows no cap (it holds no focus: by the finger). D39 the caps grow with Text as the
+tools' do (key.wide and cap.round at the small bold size).
+
 ## THE TREASURE SHOW, A LOOK (nothing wired) and the 36 stills of O1793 (Dec 6, 2026, 10:42 PM MT, clock read); no new rev
 
 Report only: no file of code or test moved since 594c480b.
