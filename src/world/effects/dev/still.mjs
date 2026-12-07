@@ -1554,8 +1554,11 @@ try {
       const wayAsked = typeof a.reachway === 'string' ? a.reachway : 'built';
       const [wayName, wayNum] = wayAsked.split(':');
       const way = await w.page.evaluate(([n, x]) => window.effectsDev.reachWay(n, x), [wayName, wayNum === undefined ? undefined : Number(wayNum)]);
-      const stateAs = wayName === 'built' ? state : `${state}-${wayAsked.replace(':', '-')}`;
+      const stateAs = (wayName === 'built' ? state : `${state}-${wayAsked.replace(':', '-')}`) + (typeof a.flashing === 'string' ? `-flashing-${a.flashing}` : '');
       if (state === 'none') await w.page.evaluate(([l]) => window.effectsDev.blowHidden(l), [look]);
+      // --flashing reduced|off: the word of the player's flashing handed to the scene (dev.ts, sceneMotion), as in --keys; the pictures are named <state>-flashing-<word>
+      const reachFlashing = typeof a.flashing === 'string' ? a.flashing : null;
+      if (reachFlashing) await w.page.evaluate(([f]) => window.effectsDev.sceneMotion(false, f), [reachFlashing]);
       let got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
       // --reachfilm 300: no blow is looked for; from the tick named the ride goes on that many STEPS and every step is one picture, as
       // <out>/reachfilm-<window>-<look>-<state>/NNNN.png (the caller sets them to a film at the rules' ticks a second; no film is committed).
@@ -1586,8 +1589,9 @@ try {
         const now = await w.page.evaluate(([l, n]) => window.effectsDev.blowNow(l, n), [look, nearL]);
         const fresh = now.ids.filter((id) => !before.has(id));
         if (fresh.length && fresh.length === now.ids.length && (!phase || now.shapes.every((x) => x.phase === phase))) {
-          if (now.aimed >= crowd && now.ahead >= left) { begun = now; begunStep = got.step; break; }
-          passed.push([now.tick, now.aimed, now.ahead, now.near]);
+          // --reachbody powder_badger: and a living body whose name holds that word stands in the blow (dev.ts, blowNow, named); --reachbodyoff 0.3: no further off the sector's middle than that, in radians
+          if (now.aimed >= crowd && now.ahead >= left && (typeof a.reachbody !== 'string' || (now.named ?? []).some((n, i) => n.includes(a.reachbody) && (typeof a.reachbodyoff !== 'string' || (now.namedOff ?? [])[i] <= Number(a.reachbodyoff))))) { begun = now; begunStep = got.step; break; }
+          passed.push(typeof a.reachbody === 'string' ? [now.tick, now.aimed, now.ahead, now.near, ...(now.namedOff ?? []).filter((_, i) => now.named[i].includes(a.reachbody)).map((x) => Math.round(x * 100) / 100)] : [now.tick, now.aimed, now.ahead, now.near]);
         }
         before = new Set(now.ids);
       }

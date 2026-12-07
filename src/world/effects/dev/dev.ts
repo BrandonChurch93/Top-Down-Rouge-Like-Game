@@ -254,6 +254,17 @@ const liftedRally = rallyAura(AURA_LIFTED);
  * asked `markOver` for since the count was last read (`asksSeen`). The sink is not changed: the painter is
  * handed one that hands every call on.
  */
+/** A sink that hands every call on but a picture of added light, which it lays at `share` of its strength, or not at all at 0 (see `reachWay`, `glow`). */
+function glowAt(share: number, sink: WorldSink): WorldSink {
+  const out = Object.create(sink) as WorldSink;
+  const add = (sink as unknown as Record<string, unknown>)['add'];
+  if (typeof add === 'function') (out as unknown as Record<string, unknown>)['add'] = (add as (...a: unknown[]) => unknown).bind(sink);
+  (out as { picture: WorldSink['picture'] }).picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, added, cutFoot) => {
+    if (added && share <= 0) return;
+    sink.picture(frame, x, y, sx, sy, rot, tint, added ? alpha * share : alpha, ax, ay, added, cutFoot);
+  };
+  return out;
+}
 const asked = { boxes: 0, places: 0, yes: 0 };
 function counting(sink: WorldSink): WorldSink {
   const over = sink.markOver;
@@ -2659,7 +2670,7 @@ const effectsDev = {
    * own, read only), by id, with the tick each is listed from, its phase and its kind; the living bodies within `nearL` of the knight, and those of them the blow is aimed at (`ahead`). A still's script calls it
    * every tick and takes a blow by the first tick an id is listed.
    */
-  blowNow(look: string, nearL: number): { tick: number; ids: number[]; shapes: { id: number; kind: string; phase: string; from: number; until: number }[]; near: number; ahead: number; aimed: number; bodies: number } {
+  blowNow(look: string, nearL: number): { tick: number; ids: number[]; shapes: { id: number; kind: string; phase: string; from: number; until: number }[]; near: number; ahead: number; aimed: number; bodies: number; named: string[]; namedOff: number[] } {
     const st = need().state, at = st.rider.pos;
     const shapes = (st.shapes ?? []).filter((sh) => sh.weapon === look).map((sh) => ({ id: sh.id, kind: String(sh.shape.kind), phase: String((sh as unknown as { phase?: string }).phase ?? ''), from: sh.from, until: sh.until }));
     const living = st.enemies.filter((e) => (e as unknown as { hp: number }).hp > 0);
@@ -2679,12 +2690,16 @@ const effectsDev = {
       const u = Math.max(0, Math.min(1, ((e.x - x0) * dx + (e.y - y0) * dy) / (dx * dx + dy * dy)));
       return Math.hypot(e.x - (x0 + dx * u), e.y - (y0 + dy * u)) <= (g.r ?? 0) + e.r;
     });
-    const stand = living.map((e) => ({ x: e.pos.x, y: e.pos.y, r: e.radius }));
+    const stand = living.map((e) => ({ x: e.pos.x, y: e.pos.y, r: e.radius, body: String(e.body) }));
     const near = stand.filter((e) => Math.hypot(e.x - at.x, e.y - at.y) <= nearL);
-    const ahead = near.filter(inBlow).length;
+    const struck = near.filter(inBlow);
+    const ahead = struck.length;
     const aimed = blowStood.filter(inBlow).length;
     blowStood = stand;
-    return { tick: st.clock.tick, ids: shapes.map((x) => x.id), shapes, near: near.length, ahead, aimed, bodies: living.length };
+    // `named`: the bodies' names of the living in the blow (a sheet's way to a blow that crosses a boss: still.mjs, --reachbody)
+    // `namedOff`: how far each of them stands off the middle of a sector of the blow, in radians (a capsule: 0)
+    const offOf = (e: { x: number; y: number }): number => Math.min(...geo.map(({ g }) => (g.kind === 'sector' ? off(Math.atan2(e.y - (g.y ?? 0), e.x - (g.x ?? 0)), g.dir ?? 0) : 0)), Math.PI);
+    return { tick: st.clock.tick, ids: shapes.map((x) => x.id), shapes, near: near.length, ahead, aimed, bodies: living.length, named: struck.map((e) => e.body), namedOff: struck.map(offOf) };
   },
   /**
    * The items of the kind `shape` with one of those looks in the picture just drawn (the scene's own list, read only), each with its two places as points of this
@@ -2730,7 +2745,17 @@ const effectsDev = {
     return { stoodIn: reachStoodIn };
   },
   /** A sheet's word (see REACH_LINE): `built`, the game's own; `stronger`, the fill at the strength named; `line`, the page's thin arc over the fill as built. */
-  reachWay(way: 'built' | 'stronger' | 'line', strength?: number): { alpha: number; line: boolean; lineOf: typeof REACH_LINE } {
+  reachWay(way: 'built' | 'stronger' | 'line' | 'glow', strength?: number): { alpha: number; line: boolean; lineOf: typeof REACH_LINE; glow?: number } {
+    // `glow` (A SHEET'S TRIAL OF THE PLAYER'S `flashing`, my pick mailed to the lead on Dec 6, 2026, 6:41 PM MT; nothing of the game): the Greatsword's and the
+    // Lance's own lines of the game, handed a sink that lays every picture of ADDED LIGHT at the share named (0: not at all) and every other call as it is.
+    if (way === 'glow') {
+      const share = strength !== undefined && strength >= 0 && strength <= 1 ? strength : 1;
+      for (const look of ['greatsword', 'knight_lance']) {
+        const line = weaponLines(frameInfo).find((l) => l.look === look)?.painter;
+        if (line) register('shape', look, ANY, (item, sink) => line(item, glowAt(share, sink)));
+      }
+      return { alpha: REACH.alpha, line: reachLine, lineOf: REACH_LINE, glow: share };
+    }
     (REACH as { alpha: number }).alpha = way === 'stronger' && strength !== undefined && strength > 0 && strength <= 1 ? strength : GAME_REACH_ALPHA;
     reachLine = way === 'line';
     return { alpha: REACH.alpha, line: reachLine, lineOf: REACH_LINE };
