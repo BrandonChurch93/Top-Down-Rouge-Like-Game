@@ -27,7 +27,8 @@ import { FLASHING_OFF, FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, hitC
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { withWord } from './made';
 
-const WHITE = 0xffffff;
+/** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
+const PULSE = parseInt(settingWord('HitFlash_rgb').slice(1), 16);
 /** Every frame a painter asks for is there: the test reads what is laid, not where. */
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 1 });
 /** The player's word of Flashing as the game starts with it (on), read by name. */
@@ -51,8 +52,8 @@ function hitOf(paint: WorldPainter, look: string, form: string, flashing: string
   return laid.filter((l) => l.frame.includes('/flash-'));
 }
 const of = (line: BodyLine, flashing: string | undefined): Laid[] => hitOf(line.painter(every), line.look, line.form, flashing);
-/** The layers that are the hit's: the shape in white (whole under on, capped under reduced). A line round an elite is in a colour of its own. */
-const ofHit = (laid: Laid[]): Laid[] => laid.filter((l) => l.tint === WHITE);
+/** The layers that are the hit's: the shape in the pulse's colour (whole under on, capped under reduced). A line round an elite is in a colour of its own. */
+const ofHit = (laid: Laid[]): Laid[] => laid.filter((l) => l.tint === PULSE);
 const name = (line: BodyLine): string => `${line.look} as ${line.form}`;
 
 /** The scene's form of a giant (src/contracts/world.ts, WorldItem.form): a word of the contract's forms, not a number of the game. */
@@ -129,7 +130,7 @@ describe('THE HIT ON A BOSS AND ON A GIANT, A CAPPED PULSE WITH FLASHING ON (pla
         // the same layers in the same order, an elite's lines among them unchanged
         expect(laid.map((l) => `${l.frame} ${l.tint}`), name(line)).toEqual(reduced.map((l) => `${l.frame} ${l.tint}`));
         laid.forEach((l, n) => {
-          if (l.tint !== WHITE) { expect(l, name(line)).toEqual(reduced[n]); return; }
+          if (l.tint !== PULSE) { expect(l, name(line)).toEqual(reduced[n]); return; }
           // on lays the shape whole; reduced the same shape at the capped share of it
           expect(reduced[n]!.alpha, name(line)).toBeCloseTo(l.alpha * tint.alpha);
           expect(l.alpha, name(line)).toBeGreaterThan(reduced[n]!.alpha);

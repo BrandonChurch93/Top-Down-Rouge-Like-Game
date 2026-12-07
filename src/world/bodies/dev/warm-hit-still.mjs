@@ -3,6 +3,9 @@
 // the hit pulse on a regular, an elite and a giant, plain white as today beside two or three warm whites that the palette
 // of the game already holds, on the palest and the darkest floor of land 1, computer and upright phone").
 // NOTHING OF THE GAME IS BUILT OR CHANGED BY IT: the colour is a lever of the bodies' dev page (dev.ts, outlineStill, `hit`).
+// SINCE THE WIRING OF ADDENDUM 047 (kit/addenda/047-a-hits-pulse-is-warm-white.md): the game lays the hit's shape in the
+// setting HitFlash_rgb. The column `pulse` is the game's own lay, no lever; `plain` (no tint, the white laid before the
+// addendum) and the two other warm whites are the lever's. The dead fuse's own warm white is written beside, not shown.
 //   node src/world/bodies/dev/warm-hit-still.mjs --seed <seed> --out out/work/bodies/<folder> [--windows wide,phoneUpright]
 // EACH BODY ALONE, living, at tick 0, by its own painter, its item carrying the flag of a hit (FLAG.flash), as the scene
 // sets it for the hit's time:
@@ -44,7 +47,7 @@ const server = await createServer({
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 let failed = false;
 const stills = [];
-let colours = null, bodies = null, capped = null;
+let colours = null, bodies = null, capped = null, deadFuse = null;
 try {
   rmSync(at(OUT), { recursive: true, force: true });
   mkdirSync(at(OUT), { recursive: true });
@@ -73,9 +76,10 @@ try {
       return { ...window.bodiesDev.hitColours(), deadFuse: fuse.DEAD_FUSE.warmWhite };
     });
     capped = read.capped;
+    deadFuse = read.deadFuse;
     colours = [
-      { name: 'plain', rgb: read.plain, key: 'the shape as the painters lay it today (src/world/bodies/regular.ts, WHITE; plan.ts, HIT_SHAPE_RGB)' },
-      { name: 'deadFuse', rgb: read.deadFuse, key: 'DEAD_FUSE.warmWhite (src/world/effects/deadfuse.ts)' },
+      { name: 'plain', rgb: read.plain, key: 'no tint, the white the painters laid before addendum 047 (the page\'s lever)' },
+      { name: 'pulse', rgb: read.pulse, key: 'HitFlash_rgb, the setting of addendum 047, as the game lays the hit (src/world/bodies/plan.ts, hitPulseRgb; no lever)' },
       { name: 'ringLight', rgb: read.ringLight, key: 'veteran_ring_light_rgb (the plan\'s data)' },
       { name: 'edgeIvory', rgb: read.edgeIvory, key: 'edge_ivory_rgb (the plan\'s data)' },
     ];
@@ -114,7 +118,7 @@ try {
         if (none.hitLays !== 0) throw new Error(`${b.look}: the word off laid ${none.hitLays} shape(s) of a hit`);
         keep(b, floor, 'none', none, { floorFile: f.file });
         for (const word of ['on', 'reduced']) for (const c of colours) {
-          const s = await still(b, under, 'sbe', c.name === 'plain' ? { flashing: word } : { flashing: word, rgb: c.rgb });
+          const s = await still(b, under, 'sbe', c.name === 'pulse' ? { flashing: word } : { flashing: word, rgb: c.rgb });
           if (s.hitLays < 1) throw new Error(`${b.look}, ${word}, ${c.name}: no shape of a hit was laid`);
           keep(b, floor, `${word}-${c.name}`, s, { floorFile: f.file, word, colour: c.name, rgb: c.rgb });
         }
@@ -124,7 +128,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies warm hit: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/STILLS.json`), JSON.stringify({ browser: version, drawing, seed, tree, dirty: dirty === '' ? [] : dirty.split('\n'), pack: PACK, colours, capped, bodies, stills }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/STILLS.json`), JSON.stringify({ browser: version, drawing, seed, tree, dirty: dirty === '' ? [] : dirty.split('\n'), pack: PACK, colours, capped, deadFuse, bodies, stills }, null, 1) + '\n');
 } catch (e) {
   failed = true;
   console.error(`bodies warm hit: ${e.stack ?? e}`);

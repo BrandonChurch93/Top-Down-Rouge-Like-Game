@@ -94,10 +94,10 @@ describe('A HIT\'S PULSE IS THE SETTING HitFlash_rgb (addendum 047), AND NO PAIN
     // the regulars' painter: the line that lays the whole shape of a hit
     const whole = source('regular.ts').filter((l) => l.includes('hit === \'white\'') && l.includes('flash-'));
     expect(whole.length).toBeGreaterThan(0);
-    for (const l of whole) expect(l, l.trim()).not.toMatch(/\bWHITE\b|0x[0-9a-f]{6}/i);
+    for (const l of whole) expect(l, l.trim()).not.toMatch(/\bWHITE\b|0x[0-9a-fA-F]{6}/);
     // the Battlement Gargoyle's painter: the line that lays its hit's shape
     const boss = source('battlement.ts').filter((l) => l.includes('hitLook') && l.includes('layShape'));
     expect(boss.length).toBeGreaterThan(0);
-    for (const l of boss) expect(l, l.trim()).not.toMatch(/\bWHITE\b|0x[0-9a-f]{6}/i);
+    for (const l of boss) expect(l, l.trim()).not.toMatch(/\bWHITE\b|0x[0-9a-fA-F]{6}/);
   });
 });

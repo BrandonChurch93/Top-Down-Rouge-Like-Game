@@ -225,6 +225,8 @@ const FLASH_PLACES = 2000;
 const PLAIN_TINT = 0xffffff;
 /** The colour a painter lays a hit's shape in (../plan.ts, reducedHitTint: the setting HitFlash_rgb, addendum 047): how the page tells a hit's shape from a line round a body. */
 const hitTint = (): number => reducedHitTint().rgb;
+/** Whether a shape of a flash laid in this colour is a hit's own: the pulse's colour, or no tint (a painter of the giants' painter's lays its whole shape plain until his own wiring of addendum 047). */
+const isHit = (tint: number): boolean => tint === hitTint() || tint === PLAIN_TINT;
 const noFlash = (): { made: number; stored: number; dropped: number; white: number; wash: number; other: number; at: { x: number; y: number; kind: FlashKind }[] } => ({ made: 0, stored: 0, dropped: 0, white: 0, wash: 0, other: 0, at: [] });
 let flashLaid = noFlash();
 const isFlashFrame = (name: string): boolean => name.slice(name.indexOf('/') + 1).startsWith(FLASH.prefix);
@@ -299,7 +301,7 @@ const VEIL_WAYS: readonly (readonly { add: boolean; whole: boolean }[])[] = [
 function darkEdged(name: string, tint: number): { t: Texture; lays: readonly { add: boolean; whole: boolean }[] } | null {
   const from = madeFrom(name);
   if (from === null) return null;
-  const lays = tint === hitTint() ? Array.from({ length: edgeDark.hit }, () => ({ add: true, whole: false })) : tint === iceVeil().rgb ? VEIL_WAYS[edgeDark.veil]! : [];
+  const lays = isHit(tint) ? Array.from({ length: edgeDark.hit }, () => ({ add: true, whole: false })) : tint === iceVeil().rgb ? VEIL_WAYS[edgeDark.veil]! : [];
   if (lays.length === 0 || frameInfo(from)?.baked !== true) return null;
   const t = frame(from);
   return t ? { t, lays } : null;
@@ -324,7 +326,7 @@ function laySprite(row: Container, t: Texture, name: string, x: number, y: numbe
 function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
   const { shapeOf, ...wordless } = sink;
   const note = (x: number, y: number, colour: number): void => {
-    const kind: FlashKind = colour === hitTint() ? 'white' : colour === iceVeil().rgb ? 'wash' : 'other';
+    const kind: FlashKind = isHit(colour) ? 'white' : colour === iceVeil().rgb ? 'wash' : 'other';
     flashLaid[kind]++;
     if (flashLaid.at.length < FLASH_PLACES) flashLaid.at.push({ x, y, kind });
   };
@@ -2102,8 +2104,8 @@ function ringLightAs(how: RingHow): number {
  * two pale warm colours the plan's data holds for a line round a body (veteran_ring_light_rgb, edge_ivory_rgb; ../plan.ts), and the
  * capped shape of reduced and of a boss (../plan.ts, reducedHitTint: its colour, its share of on's, its ticks).
  */
-function hitColours(): { plain: number; ringLight: number; edgeIvory: number; capped: { rgb: number; alpha: number; ticks: number } } {
-  return { plain: PLAIN_TINT, ringLight: veteranRing().lightRgb, edgeIvory: edgeAndShadow().ivoryRgb, capped: reducedHitTint() };
+function hitColours(): { plain: number; pulse: number; ringLight: number; edgeIvory: number; capped: { rgb: number; alpha: number; ticks: number } } {
+  return { plain: PLAIN_TINT, pulse: hitTint(), ringLight: veteranRing().lightRgb, edgeIvory: edgeAndShadow().ivoryRgb, capped: reducedHitTint() };
 }
 /** What a sheet of the ring's lever says of the lines, every value the plan's by its name (../plan.ts): the colours, the widths in px, and the light line's colour under each word. */
 function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number; darkPx: number }; ring: { lightRgb: number; darkRgb: number; lightPx: number; darkPx: number; fromLevel: number }; edgeDarkRgb: number; lightAs: Record<RingHow, number> } {
@@ -2226,7 +2228,7 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     const ringLine = name.includes('/flash-') && tint === ringLight;
     if (ringLine) ringLays++;
     // THE HIT'S LEVER: the hit's own shape is a flash frame laid in the pulse's colour (hitTint): the page lays it in the colour the lever names
-    const hitShape = name.includes('/flash-') && tint === hitTint();
+    const hitShape = name.includes('/flash-') && isHit(tint);
     if (hitShape) hitLays++;
     const s = new Sprite(t);
     s.anchor.set(ax, ay);

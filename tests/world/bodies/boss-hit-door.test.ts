@@ -21,7 +21,8 @@ import { BODIES, installBig } from '../../../src/world/bodies/big/index';
 import { FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, hitCapped, reducedHitTint } from '../../../src/world/bodies/plan';
 import { withWord } from './made';
 
-const WHITE = 0xffffff;
+/** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
+const PULSE = parseInt(settingWord('HitFlash_rgb').slice(1), 16);
 const ON = settingWord('flashing');
 type Laid = { frame: string; tint: number; alpha: number };
 /** The white layers a painter lays of a hit body's shape under a word of `flashing` (./boss-hit-cap.test.ts, hitOf). */
@@ -33,7 +34,7 @@ function hitOf(painter: WorldPainter, look: string, form: string, flashing: stri
     ...(flashing === undefined ? {} : { flashing }),
   } as unknown as WorldSink);
   painter({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: FLAG.flash } as WorldItem, sink);
-  return laid.filter((l) => l.frame.includes('/flash-') && l.tint === WHITE);
+  return laid.filter((l) => l.frame.includes('/flash-') && l.tint === PULSE);
 }
 
 /** The lines of the register as the two doors leave them: kind, look and form, the last naming standing. */
