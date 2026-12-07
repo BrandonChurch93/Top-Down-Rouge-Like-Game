@@ -15,8 +15,8 @@
 // - `warlord.keep_L` (l.477 "hangs back at Slow, keeping 5 L away"; named since DV16): in its rests the
 //   Warlord backs off at Slow to that far from the rider (`move`).
 // - `warlord.banner_radius_L` (l.477 "Guards inside 3 L of the planted banner"): read by `writeGuards`, below.
-// - `warlord.guard_keep_L` (l.485 "guards keep their distance (2 L)"): read into the kit; a guard's walk is
-//   the enemies' own, with no word of the contract for it (the last line of this head).
+// - `warlord.guard_keep_L` (l.485 "guards keep their distance (2 L)"): read into the kit; in the Warlord's
+//   own tells each living guard is sent to the place that far from the knight (`keepPlace`, `writeGuards`).
 // WAITS FOR THE DATA:
 // - The guards of each land (l.477 "Keep: two Ogre-Knights, two Boar Raiders, two Gargoyle Hounds"; l.495
 //   "later lands use their own guards"): see GUARDS below.
@@ -46,8 +46,16 @@
 //   and, since O297, carries the tick its pause ends as `Enemy.pausedUntil` from the stagger's tick: the
 //   bag's own tick (`paused`), so that it stands where it stood through the pause's seconds as the state
 //   shows them; taken off on the tick the bag forgets the pause, at a Rise again and at the death.
-// - "guards keep their distance (2 L)" in the Warlord's tells (l.485): `warlord.guard_keep_L` is read into
-//   the kit; a guard's walk is the enemies' own, with no word of the contract for it.
+// - "guards keep their distance (2 L)" in the Warlord's tells (l.485): on every tick of a tell of its own
+//   each living guard carries, as `Enemy.goTo`, the place `warlord.guard_keep_L` from the knight on its own
+//   side of him (`keepPlace`) and a harmless touch (`Enemy.harmlessUntil`, a tick ahead); both are taken off
+//   on the tick the tell ends, at a Rise again and at the death. A beat that sends the guards (Beat.guardsTo)
+//   stands before the keep. From the knight, and harmless: the lead's rulings of Dec 7, 2026, 3:08 AM and
+//   3:11 AM MT. The walk is the enemies' own, on the word. A card a guard had under way when the tell
+//   began runs out as it stands (the hold is asked where a card begins; his ruling of 3:11 AM MT: l.485 is
+//   read as BEGIN NO ATTACK). The rest of l.485, "Only
+//   one guard attack is allowed at a time, and none may cut off the rider's way out", is not built: the
+//   contract shows no boss which guard's card is under way, and the plan names no measure of a way cut off.
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
@@ -56,9 +64,9 @@ import { beats, beatsOwn } from './beat';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { bodyIdOf, rad } from './kit';
-import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import type { Footing, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
 export const STANDARD = 'standard';
@@ -1576,6 +1584,37 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
+   * Where a guard keeps off in the Warlord's own tells (ENEMIES-bosses.md l.485 "During the Warlord's own
+   * tells, guards keep their distance (2 L) and do not attack"; `warlord.guard_keep_L`): the place that far
+   * from the knight on the guard's own side of him, as near it as the ground lets a body of its size stand
+   * (freeSpot: clear of a prop, inside the map's walls). It is written as the guard's `Enemy.goTo` (O297: "a
+   * place for each", the contract's own word), read anew on every tick of the tell, so a guard nearer than
+   * that walks off, one farther comes no nearer than it, and each stands on its side of a knight who rides.
+   * A guard that stands on the knight's own place has no side: it takes the side of the ring's middle.
+   * From the knight: the lead's ruling of Dec 7, 2026, 3:08 AM MT on l.485 ("the sentence before it is about
+   * the way out of the rider; the line keeps guards off him while he reads a tell of the Warlord"). Harmless
+   * by touch for as long as it is kept off so, as a guard a beat sends is (`writeGuards`): his ruling of
+   * 3:11 AM MT ("a guard sent off in a tell of the Warlord hurts nobody by touch, the knight who rides into
+   * it included").
+   * PICK (ENEMIES-bosses.md l.485 names no place for a guard whose side of the knight ends at the ring's wall
+   * nearer than the keep): the place on the wall where its body meets it, on the line from the ring's middle
+   * through the place asked; the guard stands there, nearer him than the keep, since the wall leaves it no
+   * more. To undo: the lines of `keepPlace` that ask `ring`.
+   */
+  function keepPlace(state: State, fight: BossFight, footing: Footing, e: Enemy, keepL: number): Vec {
+    const k = state.rider.pos;
+    const ring = fight.ring ?? null;
+    const side = unitOf(angleTo(k, e.pos, ring ? angleTo(k, ring, 0) : 0));
+    let at = { x: k.x + side.x * keepL, y: k.y + side.y * keepL };
+    if (ring) {
+      const out = dist(at, ring);
+      const most = ring.r - e.radius;
+      if (out > most && out > 0) at = { x: ring.x + ((at.x - ring.x) / out) * most, y: ring.y + ((at.y - ring.y) / out) * most };
+    }
+    return freeSpot(footing, ring, e.radius, at);
+  }
+
+  /**
    * What the Warlord writes on its living guards, last thing on a tick (CONTRACT 3, E7 (b) and (c)).
    * `holdAttackUntil` (l.485 "During the Warlord's own tells, guards ... do not attack"): the latest of the
    * hold of its own tells and its beats' walks, a stagger's pause and a beat's grace; taken off the guard
@@ -1588,7 +1627,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * through sentTo, harmlessAt and pausedAt of sent.ts): `goTo`, the place a beat names (Beat.guardsTo;
    * LA3-blighted-mire.md l.141), a pair of the guard's own, and `harmlessUntil`, the tick after this one,
    * on every tick the sending stands; `pausedUntil`, the tick the bag says a stagger's pause ends
-   * (Stagger.hold; LA4-scorched-wastes.md l.158). Each is deleted, never nulled, when what it says stands no
+   * (Stagger.hold; LA4-scorched-wastes.md l.158). In a tell of the Warlord's own with no beat's sending the
+   * place is the guard's keep from the knight (`keepPlace`; l.485), with the same harmless touch, on every
+   * tick of the tell. Each is deleted, never nulled, when what it says stands no
    * more, and with `off`. Only the Warlord's own guards are written: a helper of another's is left as it is.
    */
   function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
@@ -1597,6 +1638,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const tick = state.clock.tick;
     const glows = !off && own.planted && !own.toppled && own.phase !== 'opening' && kit.bannerL !== null;
     const to = off ? null : own.guardsTo;
+    // The keep of its own tells (l.485): where the hold of a tell stands and no beat sends the guards.
+    const keepL = off || to !== null || own.phase !== 'tell' ? null : kit.guardKeepL;
+    const footing = keepL === null ? null : footingOf(state);
     for (const g of own.guards) {
       const e = enemyById(state, g.id);
       if (!e || e.gone) continue;
@@ -1609,9 +1653,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       else if (e.holdAttackUntil !== undefined) delete e.holdAttackUntil;
       if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - heldShare(kit.bannerGuardShare);
       else if (e.takenMult !== undefined) delete e.takenMult;
-      // O297: the place it is sent to and its harmless touch, for as long as the sending stands.
-      if (to) {
-        if (e.goTo === undefined || e.goTo.x !== to.x || e.goTo.y !== to.y) e.goTo = { x: to.x, y: to.y };
+      // O297: the place it is sent to and its harmless touch, for as long as the sending stands; in the
+      // Warlord's own tells the place it keeps off at (l.485), harmless on its way as a sent guard is.
+      const at = to ?? (keepL === null ? null : keepPlace(state, fight, footing!, e, keepL));
+      if (at) {
+        if (e.goTo === undefined || e.goTo.x !== at.x || e.goTo.y !== at.y) e.goTo = { x: at.x, y: at.y };
         e.harmlessUntil = tick + AHEAD;
       } else {
         if (e.goTo !== undefined) delete e.goTo;
