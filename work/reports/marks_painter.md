@@ -4,6 +4,53 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 101: THE SECOND T55 HEAD UNDER MARKS 95 AND UNDER THE MARKS' EDGES: TWO MERGES THAT CLOSED BY THEMSELVES, EACH MEASURED ON ITS OWN TREE, ALL GREEN (Dec 6, 2026; written 11:40 PM MT, clock read)
+
+The lead's order of 11:33 PM MT: "where your sha holds 9909ab68 merged under, merge the second head under
+in its place at your next hand-in, ONE sha"; and of 11:08 PM MT: "lay MARKS 95 over it and tell me whether
+the merge stands." The second head: trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52 (tree 8af647f6, as
+he named it; fetched by its full sha, 14 GB free).
+
+TWO MERGES, so that the spent look can ride without the edges if the scene's flip is not in the same round
+(the lead, 11:22 PM MT: "his flip and your painter ride ONE round, neither alone"):
+A. 41deb6612244d169e0a0d8ff53a529c2a2c300f7 on `agent/world-marks-spent-wired`: MARKS 95 ef5cc1fc with
+   657fe240 merged under. THE MERGE STANDS: it closed by itself and touches NO file of my piece; the six
+   paths it brings are the six the lead named (judged/README.md, judged/la1-10-all-seed-20261203-ipad.json,
+   pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv, tests/sim/cards/outside-rides.list.ts,
+   work/reports/sandbox_prober.md). No report rev on it: its report is this section.
+B. 47c1d37122f06454f044279347df26d459da4e7a on `agent/world-marks-edges`: MARKS 100 ce1821a9 with A merged
+   under (one merge of the second head for both). It closed by itself and touches no file of my piece.
+   Over it this section alone.
+
+MEASURED (each alone on this machine, niced, nothing beside it):
+- A 41deb661: THE LIST 11:33:44 to 11:36:02 PM MT: 175 files; 3,028 passed, 0 failed, 0 skipped; 135.62 s.
+  tsc to 11:36:12 PM, exit 0. The build to 11:36:26 PM, exit 0.
+- B 47c1d371: THE LIST 11:36:38 to 11:39:01 PM MT: 179 files; 3,186 passed, 0 failed, 0 skipped; 141.39 s.
+  tsc to 11:39:11 PM, exit 0. The build to 11:39:26 PM, exit 0.
+- the red of MARKS 95 to 100 (tests/sim/cards/outside-rides.test.ts, the missing row) is cured by the
+  second head: MEASURED green in both lists.
+NOT RUN: the whole npm test (the ruling of 3:36 AM MT); any picture of the game; a real GPU (UNKNOWN).
+
+DOES A STORED RIDE MOVE: by my piece, STATED no, as MARKS 95 and MARKS 100 say; no stored ride was made
+anew by me. The second head itself brings one judged ride recorded anew (the LA1.10 iPad's): not mine.
+
+THE STRIP OF THE EDGES IS NOT FILMED. My pick of 11:32 PM MT (the scene's 3b36797c under mine, his
+switch turned by hand) was said YES by the lead at 11:33 PM MT, and FALLS: the scene builder's mail of
+11:32 PM MT says 3b36797c holds the listing with NO `riderBox` on the sink, and my painter lays NOTHING of
+an edges' item on such a sink (the contract's sentence). I read his tree and it is so: no `riderBox` in
+src/scenes/level/. The local scratch merge (scratch/edges-film) is in no sha handed and is not pushed; no
+file of his was edited. The strip and the sheet wait for his flip, which he names to me by its full sha.
+His answer to my question (STATED by him, not run): the view's lineSink cuts an item with `line` by the
+solids that stood before it in the picture, never by a box; an edges' item goes through it too.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 5,410 at 11:40 PM MT. Free space 14 GB.
+
+NOT DONE (carried): the strip and the sheet of the edges (wait for the scene's flip); the snag's three
+fade keys (OWED O1883, moved to me by the lead's ruling of 11:17 PM MT as the mapper mailed it at 11:37
+PM MT; waits on the scene builder's ending or endAt, O1898); the rim px's ONE green sha; the rows of
+MARKS 99 and MARKS 100.
+
+
 ## MARKS 100: THE MARKS' EDGES OVER THE WEAPONS' EFFECTS: THE PAINTER READS `edges`, RED FIRST, OVER MARKS 95 WITH THE CONTRACT'S WORD MERGED UNDER; THE SWITCH IS OFF, NO PICTURE MOVES (Dec 6, 2026; written 11:31 PM MT, clock read)
 
 The lead's row of 10:03 PM MT ("THE MARKS EDGES OVER WEAPON EFFECTS ... of that item paint the dark outer
