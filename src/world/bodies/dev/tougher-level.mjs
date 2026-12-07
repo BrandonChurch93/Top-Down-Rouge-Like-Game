@@ -40,6 +40,13 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/tougher-level';
 const WINDOW = typeof a.window === 'string' ? a.window : 'phoneUpright';
 /** How long a level is ridden at most for a body's first sight, in seconds of the rules' clock. The page's own, no number of the game. */
 const WITHIN = typeof a.within === 'string' ? Number(a.within) : 600;
+/**
+ * --ride meet: the page's rider goes at the giant or boss of a fight's ring (dev.ts, inputs: the meeting rider), so that
+ * the fight is won and the wave's clock goes on to the level's later minutes. On the slow round (the default, the
+ * first measure's own ride) a level may stand in its first fight's ring to the end, and a body of a later minute
+ * never comes: the Warhorn Herald of land 1's levels 5 and 6 rides one row of the minute pattern alone, late.
+ */
+const RIDE = a.ride === 'meet' ? 'meet' : 'round';
 /** The box cut round a body, in his radii each way; and how many steps after the still are drawn for the note. The page's own. */
 const BOX_RADII = 4;
 const AFTER = 12;
@@ -67,7 +74,7 @@ const { width, height } = cfg.windows[WINDOW];
 const row = pageRowOf(WINDOW);
 const facts = {
   tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`,
-  browser: version, drawing, page: 'Vite\'s dev server, not the built site', stepHz: HZ, tier2FromLevel: FROM, seed: SEED, only: ONLY, window: WINDOW, width, height, capRow: row, within: WITHIN, after: AFTER, levels: {},
+  browser: version, drawing, page: 'Vite\'s dev server, not the built site', stepHz: HZ, tier2FromLevel: FROM, seed: SEED, only: ONLY, ride: RIDE, window: WINDOW, width, height, capRow: row, within: WITHIN, after: AFTER, levels: {},
 };
 let failed = false;
 try {
@@ -96,13 +103,13 @@ try {
       const met = {};
       let both = true;
       for (const { level } of [...LEVELS].reverse()) {
-        await page.evaluate(([r, s, lv]) => { window.bodiesDev.ride('round'); window.bodiesDev.startRun(r, s, true, null, lv); }, [row, seed, level]);
+        await page.evaluate(([r, s, lv, rd]) => { window.bodiesDev.ride(rd); window.bodiesDev.startRun(r, s, true, null, lv); }, [row, seed, level, RIDE]);
         const line = (await page.evaluate(() => window.bodiesDev.partsOf())).find((l) => l.look === ONLY);
         if (!line) throw new Error(`the bodies name no regular "${ONLY}" with a further picture`);
         const rode = await page.evaluate(([w, l, f]) => window.bodiesDev.rideToSeen(w, l, f), [WITHIN, line.look, line.form]);
-        met[level] = rode.found ? { tick: rode.found.tick } : { tick: null, rideStoodAtTick: rode.tick, runEnded: rode.end, formsThen: await page.evaluate((l) => window.bodiesDev.formsOf(l), ONLY) };
+        met[level] = rode.found ? { tick: rode.found.tick } : { tick: null, rideStoodAtTick: rode.tick, waveS: rode.waveS, runEnded: rode.end, formsThen: await page.evaluate((l) => window.bodiesDev.formsOf(l), ONLY) };
         await page.evaluate(() => window.bodiesDev.partsOf());
-        console.log(`bodies tougher level: seed ${seed}, ${level}: ${ONLY}: ${rode.found ? `met at tick ${rode.found.tick}` : `NOT met in ${WITHIN} s (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''}; forms of him then: ${JSON.stringify(met[level].formsThen)})`}`);
+        console.log(`bodies tougher level: seed ${seed}, ${level}: ${ONLY}: ${rode.found ? `met at tick ${rode.found.tick}` : `NOT met in ${WITHIN} s (the ride stood at tick ${rode.tick}, the wave's clock at ${rode.waveS} s${rode.end ? `, the run ended: ${rode.end}` : ''}; forms of him then: ${JSON.stringify(met[level].formsThen)})`}`);
         if (!rode.found) { both = false; break; }
       }
       facts.seedsTried.push({ seed, met });
@@ -120,12 +127,12 @@ try {
     let lines = [];
     // a ride for each regular with a further picture: from the level's start to the first card he plays whole
     for (let n = 0; n === 0 || n < lines.length; n++) {
-      await page.evaluate(([r, s, lv]) => { window.bodiesDev.ride('round'); window.bodiesDev.startRun(r, s, true, null, lv); }, [row, SEED, level]);
+      await page.evaluate(([r, s, lv, rd]) => { window.bodiesDev.ride(rd); window.bodiesDev.startRun(r, s, true, null, lv); }, [row, SEED, level, RIDE]);
       lines = (await page.evaluate(() => window.bodiesDev.partsOf())).filter((l) => ONLY === null || l.look === ONLY);
       if (lines.length === 0) throw new Error(ONLY === null ? 'the bodies name no regular with a further picture' : `the bodies name no regular "${ONLY}" with a further picture`);
       const line = lines[n];
       const rode = await page.evaluate(([w, l, f]) => window.bodiesDev.rideToSeen(w, l, f), [WITHIN, line.look, line.form]);
-      rides.push({ look: line.look, found: rode.found, tick: rode.tick, end: rode.end, held: rode.held });
+      rides.push({ look: line.look, found: rode.found, tick: rode.tick, waveS: rode.waveS, end: rode.end, held: rode.held });
       if (rode.found) {
         // the still: the first tick he stands well inside the view, as the game draws it
         await page.evaluate(() => { window.bodiesDev.show(0); });
