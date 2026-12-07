@@ -134,7 +134,10 @@ function inkAcross(p: Plate): { from: number; to: number } {
 function inkRows(p: Plate): { top: number; base: number } {
   const size = p.word.sizePx;
   const tall = p.boxes[0]!.height;
-  const under = baseUnder(tall, { rise: LINE.rise * size, fall: LINE.fall * size });
+  // The painter's own sum (src/ui/paint.ts `lineBox`): the face's rise and fall in whole points, the half leading floored to a whole point.
+  const unit = p.word.unit;
+  const under = unit === undefined ? baseUnder(tall, { rise: LINE.rise * size, fall: LINE.fall * size })
+    : baseUnder(tall, { rise: Math.round((LINE.rise * size) / unit), fall: Math.round((LINE.fall * size) / unit), unit });
   return { top: p.boxes[0]!.y + under - capsOf(size, p.word.weight)!, base: p.boxes[p.boxes.length - 1]!.y + under };
 }
 

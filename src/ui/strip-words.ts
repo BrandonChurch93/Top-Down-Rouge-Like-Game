@@ -714,6 +714,85 @@ function groupMoved(frame: LayoutElement, kids: readonly LayoutElement[], wideOf
   return moved;
 }
 
+/** The plates on which the pictures before the words and the words are one group, as "screen part" (src/ui/tail-plates.json `groups`; held by tests/ui/plate-groups.test.ts). */
+const GROUP_PLATES = new Set(Object.entries((tailPlates as unknown as { groups: Record<string, string[]> }).groups).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
+/** What `plateGroups` is told of a word: the lines it is drawn on, where the ink of each ends right of the word's left, its size, its weight and how high a line of it stands, in the file's units. */
+export interface GroupLines { lines: readonly string[]; ends: readonly number[]; size: number; weight: number; line: number }
+
+/**
+ * THE PICTURES BEFORE A PLATE'S WORDS AND THE WORDS ARE ONE GROUP IN THE MIDDLE OF THE PLATE (the lead's order of
+ * Dec 6, 2026, 4:12 PM MT on the sixth reader's row of 4:08 PM, the mount's plate of the card a change is shown
+ * on, Evolution and Fusion: "lay the words by the middle of the face they have"; his rule of a word in its box,
+ * 1:50 AM MT, point 2: an icon and its word stand as one group). The files lay the pictures at the plate's left
+ * end and the words after them in a box that runs on to the plate's right end, cut to the layout tool's measure of
+ * the words; the lines a window draws are shorter, so the group stood up to 123 px left of the plate's middle,
+ * and the words, set by their lines' boxes, stood 2 to 6 px high on it.
+ * A plate the table names for the file's screen (src/ui/tail-plates.json `groups`), at any depth, with the pieces
+ * laid after it on it: where those are pictures and ONE word, the word set left and every picture ending before
+ * it, they are moved as one, the room between them and the pictures' rows as the file lays them, so that THE
+ * GROUP'S INK has its middle at the middle between the plate's inner rims (src/ui/part-edges.json `flat_ends`):
+ * from the first picture's left to the last ink of the word's widest line (`linesOf`: the breaker's lines, each
+ * line's ink end). The word's box keeps its right end where the breaker tells the same lines of the narrower box,
+ * else its width: THE LINES ARE THE FILE'S, none is broken anew.
+ * UP AND DOWN, a word on more lines than one that names no place in its box stands by its ink: the middle between
+ * its first line's capitals' top and its last line's baseline at the middle of the plate's lit flat face (`flat`).
+ * PICK (that order, "the middle of the face they have"; the rule of a word alone on a plate is by the capitals'
+ * height, and a block's capitals are its first line's, its foot its last line's baseline). A word on one line is
+ * the composer's, by its capitals, as every such word.
+ * Left as laid: a plate with no picture or with any other piece on it (the strip's pills: a kit piece and a
+ * figure), with more words than one, a word not set left (the pictures over the words), a picture that does not
+ * end before the word, lines not known.
+ */
+export function plateGroups<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, linesOf: (word: LayoutElement) => GroupLines | null): F {
+  if (![...GROUP_PLATES].some((key) => key.startsWith(`${file.screen_id} `))) return file;
+  const laid = plateGroupsIn(file.screen_id, file.elements, linesOf);
+  return laid === null ? file : { ...file, elements: laid };
+}
+function plateGroupsIn(screen: string, elements: readonly LayoutElement[], linesOf: (word: LayoutElement) => GroupLines | null): LayoutElement[] | null {
+  let laid: LayoutElement[] | null = null;
+  elements.forEach((el, at) => {
+    const under = el.children === undefined ? null : plateGroupsIn(screen, el.children, linesOf);
+    if (under === null) return;
+    laid ??= elements.slice();
+    laid[at] = { ...el, children: under };
+  });
+  elements.forEach((plate, at) => {
+    const own = boxOf(plate);
+    const row = plate.part === undefined ? undefined : EDGES[plate.part];
+    if (own === null || row === undefined || !GROUP_PLATES.has(`${screen} ${plate.part}`)) return;
+    const on = (laid ?? elements).map((kid, index) => ({ kid, index, box: boxOf(kid) }))
+      .filter((k): k is { kid: LayoutElement; index: number; box: Box } => k.index > at && k.box !== null && k.box[0] >= own[0] && k.box[1] >= own[1] && k.box[0] + k.box[2] <= own[0] + own[2] && k.box[1] + k.box[3] <= own[1] + own[3]);
+    const words = on.filter((k) => isWord(k.kid));
+    const pictures = on.filter((k) => !isWord(k.kid));
+    const word = words[0];
+    if (words.length !== 1 || word === undefined || pictures.length === 0) return;
+    if (word.kid.part !== undefined || word.kid.align !== 'left' || word.kid.size === undefined || word.kid.icon !== undefined) return;
+    if (pictures.some((k) => k.kid.picture === undefined || k.kid.part !== undefined || k.box[0] + k.box[2] > word.box[0])) return;
+    const told = linesOf(word.kid);
+    if (told === null || told.ends.length === 0) return;
+    // A plate in slices is drawn on its whole box, its picture's rows and its ends by the box's height.
+    const times = own[3] / row.size[1];
+    const [rimL, rimR] = row.flat_ends ?? [0, 0];
+    const [flatTop, flatFoot] = row.flat ?? [0, 0];
+    const from = Math.min(...pictures.map((k) => k.box[0]));
+    const to = word.box[0] + Math.max(...told.ends);
+    const dx = (own[0] + rimL * times + own[0] + own[2] - rimR * times) / HALF - (from + to) / HALF;
+    // Up and down: the lines' block stands in the middle of the word's box; its ink's middle stands over the block's by half the capitals' height less what the baseline stands under the line's middle.
+    const caps = capsOf(told.size, told.weight);
+    const under = baseUnder(told.line, { rise: Math.round(LINE.rise * told.size), fall: Math.round(LINE.fall * told.size), unit: 1 });
+    const dy = told.lines.length < HALF || caps === null || word.kid.valign === 'top' || word.kid.valign === 'bottom' ? 0
+      : (own[1] + flatTop * times + own[1] + own[3] - flatFoot * times) / HALF + told.line / HALF + caps / HALF - under - midY(word.box);
+    if (dx === 0 && dy === 0) return;
+    laid ??= elements.slice();
+    for (const k of pictures) laid[k.index] = { ...k.kid, box: [k.box[0] + dx, k.box[1], k.box[2], k.box[3]] };
+    const whole: LayoutElement = { ...word.kid, box: [word.box[0] + dx, word.box[1] + dy, word.box[2], word.box[3]] };
+    const kept: LayoutElement = { ...whole, box: [word.box[0] + dx, word.box[1] + dy, word.box[2] - dx, word.box[3]] };
+    const again = dx > 0 && word.box[2] - dx > 0 ? linesOf(kept) : null;
+    laid[word.index] = again !== null && again.lines.length === told.lines.length && again.lines.every((line, i) => line === told.lines[i]) ? kept : whole;
+  });
+  return laid;
+}
+
 /**
  * A PLATE'S OWN WORD THAT KEEPS THE SAME ROOM AT BOTH ENDS STANDS IN THE MIDDLE OF THE PLATE (the lead's rule
  * of a word in its box, Dec 6, 2026, 1:50 AM MT, points 1, 5 and 6: a head word stands on the middle of what

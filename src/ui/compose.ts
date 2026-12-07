@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type Inked, type PlateWords } from './strip-words';
+import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -1061,7 +1061,19 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const drawn = layPart(COMMITTED, { part, pt: 1 }, { x: 0, y: 0, width: side, height: side });
     return drawn.kind === 'whole' ? drawn.width : side;
   };
-  const file = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
+  const lined = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
+  // Then the pictures before a plate's words stand with the words, as one group, in the middle of the plate, and a word on more lines
+  // than one by its ink up and down (the lead's order of Dec 6, 2026, 4:12 PM MT on the mount's plate; `plateGroups`): the lines are the breaker's.
+  const linesIn = (el: LayoutElement): GroupLines | null => {
+    const said = saidOf(el);
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    if (said === null || el.size === undefined || measure === null) return null;
+    const [size, weight] = [sizeAt(el, lined), textPaint(el.style).weight];
+    const lines = linesTold(el, lined, said) ?? [said];
+    const ends = lines.map((line) => measure(line, size) - (wordInk(line, size, weight)?.right ?? 0));
+    return { lines, ends, size, weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+  };
+  const file = plateGroups(lined, linesIn);
   const items: Item[] = [];
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
