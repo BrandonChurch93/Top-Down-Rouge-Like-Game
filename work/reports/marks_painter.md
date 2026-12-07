@@ -4,6 +4,111 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 88: A CLOSING WEDGE WITH AN OPEN HOLE IS LAID BESIDE ITS ISLAND (Dec 6, 2026; written 8:29 PM MT, clock read)
+
+The lead's order of 6:57 PM MT: "NEXT, red first: the side line of the T-join at the rim and the closing wedge,
+as you name them." This is the closing wedge; the side line of the T-join is NOT DONE (below). Branch
+`agent/world-marks-strip-end`: red ac228f6577d2e1da0018acc812459cac72533fd8, cure
+c7f712db9ec1a9a668d859ad7cf0d23b3b99d6f2, dev lay 91911d7401f0854589ad6492ef7a98e771bd6a30, then this sheet and
+report. A SHEET: nothing is wired, it rides no round, and no card of the game is such a band.
+
+A CORRECTION OF MARKS 87 (below, "NOT A FAULT OF THE FIRST TEN MINUTES"). I STATED there that the Quake's pieces
+"lay LA7's strip as ring sectors beside a wedge. So the game's real case is ... the closing wedge, MARKS 88".
+A closer reading of `quakePieces` (src/sim/boss/index.ts l.797 to 827) says otherwise, STATED by reading, no
+test of mine holds it: the pieces are a cast of separate sector hazards, painted by the cast's field
+(field.ts), and the plain Quake (the kit's gap `breaker.quake.gap_deg`, its band from `innerL`) is built
+`band` under the paint, not `closing`. So NO CARD OF THE GAME IS A CLOSING WEDGE WITH AN OPEN HOLE
+(tests/world/marks/fill-join.test.ts, its header, says the same of its own cones). Whether field.ts paints a
+lee wedge narrower than twice the growth closed is UNKNOWN (unread).
+
+THE SHAPE. A band wider than a half turn whose hole stays open under the paint while its safe wedge is
+narrower than twice the growth at the hole (shapes.ts, wedgeBuild: `closing`). The plan's footprint is the
+hit shape grown as a true offset (GAME-PLAN-settings.md l.132), so the paint closes the wedge's mouth between
+the two corners where the sides end on the hole, and the floor about the middle point stays bare as an
+ISLAND: the round of the hole less the growth and, toward the wedge, a point between the two corners' rounds.
+
+THE FAULT AS IT STOOD (MEASURED by the red test, 8:02 PM MT: 34 clauses, 22 failed, 12 passed): the closed
+part was two triangles from the apex, laid OVER the island (a notch of paint in bare floor, with no line on
+its edge); where the hole's corner lay beyond the foot of the grown apex the mouth was left open between the
+corners (floor that hurts, unpainted) and its tip drawn to a point; and the sector's inner end lay on the
+middle of the triangles' side (the T-join of fill-join.test.ts, "THE FAULT AS IT STANDS").
+
+THE CURE (shapes.ts): `islandOf` (the island's lengths on the wedge's middle way), `closedBeside` (the fill,
+a side each: pieces that lie on no other and share every side end for end), `closedLine` (the edge line, a
+side each, the island's edge too). A closing wedge whose hole is CLOSED is laid as before.
+A TEST EDITED AFTER ITS RED, said plainly: tests/world/marks/fill-join.test.ts, its last clause, held the
+fault as it stood (some fault); it asks the law now (no fault), and its header says so.
+
+MEASURED, each alone, niced:
+- closing-hole.test.ts after the cure: 34 passed (8:06 PM MT).
+- On the cure's tree c7f712db: the marks list 175 files, 3,094 passed, 0 failed, 0 skipped (8:06 to 8:09 PM,
+  166.53 s); tsc 0; build 0.
+- On the dev lay's tree 91911d74: tsc 0; the marks list 175 files, 3,094 passed, 0 failed, 0 skipped (8:18
+  to 8:21 PM, 171.16 s). The build NOT RUN on that tree (the dev page is served from the source).
+- NOT RUN: the whole npm test. The real GPU: UNKNOWN (stills of a software drawing).
+
+THE SHEET (HELD; the band is the dev page's stand-in): `assets-src/marks/proof/Dusk Knight - marks closing
+wedge with open hole before and after HELD - 1656x3564.png` (143,308 bytes). Made by
+`src/world/marks/dev/seen-hole-sheet.py --near 70`, which PROVES the two stills of every row differ before it
+writes a sheet (MEASURED: it refused a first stand-in whose two stills were one picture, below). Stills:
+`src/world/marks/dev/closing-still.mjs` (the lay `closing`: dev/pack-places.ts, CLOSING, three bands about the
+place of the pack page's ring, the hole a count of `mark_paint_outset_L` by its name; no number of the game
+typed). BEFORE: the dev lay with shapes.ts of ac228f65; AFTER: the tree 91911d74. Looked at in two halves at
+62 percent, and the top at 95 percent. Px that differ, MEASURED by the tool:
+- the hole ends BEFORE the foot, computer, tell and strike alike: 827 (405 painted before and bare after: the
+  notch over the island; 422 painted in both: the line);
+- the hole ends BEYOND the foot, computer: 713 (560 bare before and painted after: the mouth; 153 the other way);
+- a narrow safe wedge and a wide hole, computer: 2,266 (1,696 painted before and bare after);
+- BEYOND, upright phone: 1,052 (825 bare before and painted after); narrow, upright phone: 3,295.
+A FIRST STAND-IN THAT WAS NO CASE: `narrow` at first closed its wedge WHOLLY under the paint (wedgeBuild:
+`round`, painted as a ring), its two stills one picture px for px; the tool wrote no sheet. The band was set
+again, and closingBand throws now where a stand-in is not built `closing`.
+
+WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md:
+- EMPTY OR UNFINISHED AREA, row 1 (the tell), BEFORE AND AFTER ALIKE: a paler patch at the wedge's mouth, between
+  the island and the open wedge. It is the tell's front (paint.ts, the front of a wedge: a sector from the hole
+  and a box along each grown side from the foot of the grown apex), which fills nothing of the closed part.
+  Not of this row; it stands on a closing wedge with no hole too (STATED, by reading the same lines). No card
+  of the game is built `closing` as far as this file's cones go; whether any card is: UNKNOWN.
+- VISIBLE SEAM, single bare px inside the paint, each beside a line where two of its pieces meet (MEASURED on
+  the stills, a px equal to the floor's with paint all round; tell and strike alike): BEFORE 7 in the six
+  stand-ins (computer: beyond 2, narrow 2; phone: beyond 2, narrow 1; before-the-foot 0 and 0); AFTER 5
+  (computer: before-the-foot 1 at the island's point, narrow 1; phone: beyond 1 at the neck, narrow 2). Two of
+  the five (narrow, the open wedge's tip) are the same px before and after, of a join this row does not touch;
+  three are at joins of the new line (closedLine). Each piece is laid by its own transform, so two pieces
+  that share a side can leave a px whose middle falls between them; the test reads places in L and does not
+  see it. NOT CURED.
+- ONE THING READS AS ANOTHER (mild): where the hole ends beyond the foot the two lines of the mouth and of
+  the island run together into a dark blot at the neck, wider than a line.
+
+PICKS (each the working way until the lead's look):
+1. The closed part is laid as the true offset: the corners' rounds, the island bare with its point
+   (GAME-PLAN-settings.md l.132, "as a true offset with round corners"). To undo: shapes.ts, islandOf gives
+   null.
+2. The island's edge wears the two edge lines as every edge of the mark does (GAME-PLAN-settings.md l.137,
+   "dark edge, pale edge"). To undo: stroke, leave closedLine out.
+3. The stand-ins of the dev page are the page's own (dev/pack-places.ts, CLOSING): three bands, no number of
+   the game.
+
+NOT DONE:
+- THE SIDE LINE OF THE T-JOIN AT THE RIM (the strip's ivory side line where it meets the rim: a square end at
+  a slanted rim, 0.48 to 1.12 px notch, STATED) and the crescent of dark line beyond a seen strip's far end
+  where it falls inside the rim's band (no test): the next row, red first.
+- The single bare px where two pieces of a line meet (above): my pick, a row of its own, red first on the
+  drawn stills of this dev lay, the cure a lap of the line's pieces at each meeting (a line at full strength
+  may lie over itself); it would mend the open wedge's tip too.
+- The tell's front on a closing wedge (above): a row of its own, red first, if any card is built so.
+- A closing wedge whose hole is CLOSED and ends beyond the foot of the grown apex: the kite and the side
+  strips paint a little over one another between the corners' rounds and the grown apex (STATED, by
+  geometry; no test).
+- T-joins of the cut's unlapped translucent layers (W2 with the stone, 20 to 134 places, STATED); one bare px
+  in V1's wash with the old stone on the upright phone (STATED); a line across a seen strip's near end; 21 to
+  112 px of the rim far from the strip that change between MARKS 87's before and after (cause unread).
+- The two re-lays for T55 are MARKS 89 (branch agent/world-marks-t55, 450f94c2), handed 8:27 PM MT.
+
+Takes: 0 made, 0 kept.
+
+
 ## MARKS 87: THE HOLE OF A MARK THAT HURTS IS SEEN DRAWN IN BY THE PAINT'S GROWTH (Dec 6, 2026; written 7:54 PM MT, clock read)
 
 THE ROW AS IT WAS NAMED RESTED ON A WRONG PREMISE, AND MY FIRST CURE WAS WRONG. The lead, 6:57 PM MT: "NEXT, red
