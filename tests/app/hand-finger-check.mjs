@@ -21,7 +21,12 @@
 //      controller, on every shape"): the mouse moved over a card, the fact `ui().handFocus` says that card;
 //      moved off every control, it says nothing; a key pressed, it says what the keys' focus is on
 //      (`window.game.focus()`); and none of it chooses;
-//   7. a tap, down and up at once, chooses: the choice is told.
+//   7. a tap, down and up at once, chooses: the choice is told;
+//   8. THE MOUSE (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release
+//      on the same card"): the mouse pressed on a card and held chooses nothing at the press, and released
+//      off that card it chooses nothing;
+//   9. with `--choose=mouse` the choice of 7 is the mouse's: pressed on the card and held it chooses nothing,
+//      and its release on the same card chooses.
 // Last line: `hand-finger: PASS` or `hand-finger: FAIL`; exit code 0 only on PASS.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -75,6 +80,8 @@ const WATCH_SCRIPT = `(() => {
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
 const only = arg('window') ?? WINDOW;
 const stills = arg('stills');
+/** Who makes the one choice of the check: the finger (as it stood) or the mouse. */
+const chooseBy = arg('choose') ?? 'finger';
 
 ensureBuilt();
 const site = await serveDist();
@@ -260,12 +267,47 @@ try {
   say(focus !== null && focus.keys === true, `${name}: a key pressed: the fact says what the keys' focus is on (${focus?.keysOn}: ${JSON.stringify(focus?.keysSaid ?? null)})`);
   say(focus !== null && focus.after.part === 'rest' && same(focus.before, focus.after), `${name}: the focus chose nothing (${JSON.stringify(focus === null ? null : { part: focus.after.part, hand: focus.after.hand })})`);
 
-  // 7. A tap chooses.
+  // 8. The mouse pressed on a card and released off it.
+  let press = null;
+  if (focus !== null && focus.places.on !== null && focus.places.off !== null && await atRest()) {
+    const before = await read();
+    await page.mouse.move(focus.places.on.x, focus.places.on.y);
+    await page.mouse.down();
+    await pictures(AFTER);
+    const held = await read();
+    await page.mouse.move(focus.places.off.x, focus.places.off.y);
+    await page.mouse.up();
+    await pictures(AFTER);
+    press = { before, held, after: await read() };
+  }
+  say(press !== null && press.held.part === 'rest' && same(press.before, press.held),
+    `${name}: the mouse pressed on ${LAST_CARD} and held chose nothing at the press (${JSON.stringify(press === null ? null : { part: press.held.part, hand: press.held.hand })})`);
+  say(press !== null && press.after.part === 'rest' && same(press.before, press.after),
+    `${name}: the mouse released off the card chose nothing (${JSON.stringify(press === null ? null : { part: press.after.part, hand: press.after.hand })})`);
+
+  // 7 and 9. A tap chooses; or the mouse's release on the card it pressed.
   let tap = null;
+  let heldBy = null;
   if (tool !== null && tool.fault === undefined && await atRest()) {
     const before = await read();
-    await finger('pointerdown', FIRST_CARD);
-    await finger('pointerup', FIRST_CARD);
+    if (chooseBy === 'mouse') {
+      const at = await page.evaluate((id) => {
+        const canvas = document.getElementById('stage');
+        const r = canvas.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id);
+        return k ? { x: r.left + r.width * (k.x + k.width / 2) / canvas.width, y: r.top + r.height * (k.y + k.height / 2) / canvas.height } : null;
+      }, FIRST_CARD);
+      if (at !== null) {
+        await page.mouse.move(at.x, at.y);
+        await page.mouse.down();
+        await pictures(AFTER);
+        heldBy = await read();
+        await page.mouse.up();
+      }
+    } else {
+      await finger('pointerdown', FIRST_CARD);
+      await finger('pointerup', FIRST_CARD);
+    }
     const chose = await until('the choice', () => {
       const g = window.game;
       const s = g.state();
@@ -274,8 +316,10 @@ try {
     });
     tap = { before, chose, after: await read() };
   }
+  if (chooseBy === 'mouse') say(tap !== null && heldBy !== null && heldBy.part === 'rest' && same(tap.before, heldBy),
+    `${name}: the mouse pressed on ${FIRST_CARD} and held chose nothing at the press (${JSON.stringify(heldBy === null ? null : { part: heldBy.part, hand: heldBy.hand })})`);
   say(tap !== null && tap.chose && (tap.after.part === 'choice' || tap.after.hand !== tap.before.hand),
-    `${name}: a tap on ${FIRST_CARD} chose (${JSON.stringify(tap === null ? null : { part: tap.after.part, hand: tap.after.hand, from: tap.before.hand })})`);
+    `${name}: ${chooseBy === 'mouse' ? 'the mouse released on' : 'a tap on'} ${FIRST_CARD} chose (${JSON.stringify(tap === null ? null : { part: tap.after.part, hand: tap.after.hand, from: tap.before.hand })})`);
 
   const told = await page.evaluate(() => window.__handFinger);
   console.log(`hand-finger: NOTE  ${name}: the ride before the first hand was hastened by ${told.hastened} steps of the page's own core; the page paused itself on a stalled picture and was resumed ${told.resumed} times (software drawing)`);
