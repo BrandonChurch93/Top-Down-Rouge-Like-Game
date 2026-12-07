@@ -1,10 +1,10 @@
 {
- "tree": "0de369bf0161db64a92c5c5b8791a49d9b1a0dd5, no uncommitted file of src/ or assets-src/",
+ "tree": "e8a492c11d7e3f88df0dbc76be4b1c70729f9d1c, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
  "sources": {
-  "src/world/bodies/index.ts": "189c3aae4b6dc6d002a4fdefa23a0a254dea02a035db7c232516e6b611a02bce"
+  "src/world/bodies/index.ts": "d9997e1f450d062bbe17d20905da89f73ff82343415a63356df67ee9fbe0482f"
  },
  "seed": 20261202,
  "stepHz": 60,
@@ -38,7 +38,7 @@
      "form": "regular",
      "id": 185,
      "tick": 11284,
-     "sha256": "dbe1ad082bd165ef42378f1ce70ef445e8ff015a2352fdcacd690c4bfbc9eb11",
+     "sha256": "96b59ff45973fa1d6c3eb18c5e328256a6857e7fecb67c11e0b26ba3bebde8d8",
      "side": 185,
      "radiusPx": 23.146006134968516,
      "pxPerL": 96.44169222903548,
@@ -68,7 +68,7 @@
      "form": "regular",
      "id": 217,
      "tick": 15014,
-     "sha256": "c74e86f7615f6f599215064b872e25feaaff4cb8aea766583ada129aba840f5a",
+     "sha256": "4dd74018559224b562d17e5dbb7652c2ddf65b911581d96c10d72550cb48ebcc",
      "side": 185,
      "radiusPx": 23.146006134968516,
      "pxPerL": 96.44169222903548,
@@ -78,7 +78,7 @@
   }
  },
  "stillsDiffer": {
-  "enemy_la1_brigand_crossbowman": 32454
+  "enemy_la1_brigand_crossbowman": 32422
  },
  "notMet": {
   "enemy_la1_warhorn_herald": [
@@ -98,5 +98,6 @@
    }
   ]
  },
- "sheet": "Dusk Knight - The tougher form in the real level, a regular Crossbowman in the level before the tougher tier and in the first level of it, at 100 percent and enlarged, upright phone, main d76bc4f5 - 2060x1052.jpg"
+ "sheet": "Dusk Knight - The tougher form in the real level, a regular Crossbowman in the level before the tougher tier and in the first level of it, at 100 percent and enlarged, upright phone, main 6315bbcc - 2060x1028.jpg",
+ "ride": "round"
 }
