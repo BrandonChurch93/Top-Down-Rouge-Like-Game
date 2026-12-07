@@ -12,7 +12,9 @@
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Texture } from 'pixi.js';
-import { addressOf, heldIn, readRegister, type Hold } from '../../src/ui/kit-register';
+import { heldIn, readRegister, type Hold } from '../../src/ui/kit-register';
+import type { Item } from '../../src/ui/compose';
+import { readRegister as registerOf } from '../../src/ui/kit-register';
 import type { Kit, KitIo } from '../../src/ui/paint';
 
 const [RUN, OVER, MENUS]: Hold[] = ['run', 'over', 'menus'];
@@ -30,7 +32,6 @@ const RAW = {
 };
 const { register: MADE_UP } = readRegister(RAW);
 const RIDES = [...heldIn(MADE_UP, RUN)].sort();
-const OF_OVER = addressOf('kit/in_over.webp');
 const single = (name: string): string => `made_up/singles/${name}.webp`;
 const [ONE, TWO, THREE, FOUR] = [single('one'), single('two'), single('three'), single('four')];
 const LIST = [ONE, TWO, THREE, FOUR];
@@ -124,8 +125,7 @@ describe('the item pictures go to the card at the hand that shows them (ITEMS_AT
     await kit.hold!(OVER);
     freed.length = 0;
     await kit.hold!(RUN, LIST);
-    expect(freed).toContain(ONE);
-    expect(freed).toContain(OF_OVER);
+    expect(sorted(freed)).toEqual(sorted(LIST));
   });
 
   it('ON: the pictures told as coming are sent ONE a picture drawn, in the order told', async () => {
@@ -282,5 +282,68 @@ describe('the item pictures go to the card at the hand that shows them (ITEMS_AT
     kit.shows!(coming);
     expect(() => { for (const _ of coming) kit.beat!([]); }).not.toThrow();
     expect(sent.length - from).toBe(coming.length);
+  });
+});
+
+describe('the painter tells the kit the single pictures it has laid, once a showing (Kit.beat)', () => {
+  let pixi: typeof import('pixi.js');
+  let paint: typeof import('../../src/ui/paint');
+  const { register: NO_KIT } = registerOf({ version: 1, fonts: {}, parts: {} });
+  const BOX = { x: 0, y: 0, width: 8, height: 8 };
+  const item = (address: string): Item => ({ kind: 'rect', rect: BOX, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: 1, art: { address, fit: 'contain', darken: 0 } });
+  const screen = (...addresses: string[]): { items: Item[]; controls: []; scrolls: [] } => ({ items: addresses.map(item), controls: [], scrolls: [] });
+
+  beforeAll(async () => {
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    pixi = await import('pixi.js');
+    paint = await import('../../src/ui/paint');
+  });
+
+  /** A kit that holds the pictures named and hears the painter: `beats` takes what each showing told. */
+  const hearing = (held: readonly string[], beats: string[][]): Kit => {
+    const pictures = new Map(held.map((address) => [address, new pixi.Texture({ source: new pixi.TextureSource({ width: BOX.width, height: BOX.height }) })] as const));
+    return { register: NO_KIT, texture: (address) => pictures.get(address), face: () => paint.STAND_IN_FACE, stamp: () => 0, ready: Promise.resolve(), faults: () => [], ask: () => undefined, beat: (laid) => { beats.push([...laid].sort()); } };
+  };
+
+  it('a screen shown: the kit hears each single picture laid, once', () => {
+    const beats: string[][] = [];
+    const painter = new paint.ScreenPainter(hearing([ONE, TWO], beats));
+    painter.show(screen(TWO, ONE, ONE), null, null);
+    expect(beats).toEqual([[ONE, TWO]]);
+    painter.destroy();
+  });
+
+  it('the same screen shown again is not laid again and is told again: a showing is a picture drawn', () => {
+    const beats: string[][] = [];
+    const painter = new paint.ScreenPainter(hearing([ONE], beats));
+    const same = screen(ONE);
+    painter.show(same, null, null);
+    painter.show(same, null, null);
+    expect(beats).toEqual([[ONE], [ONE]]);
+    painter.destroy();
+  });
+
+  it('a picture the kit does not have is not laid and not told', () => {
+    const beats: string[][] = [];
+    const painter = new paint.ScreenPainter(hearing([ONE], beats));
+    painter.show(screen(ONE, TWO), null, null);
+    expect(beats).toEqual([[ONE]]);
+    painter.destroy();
+  });
+
+  it('the screen after it tells its own and none of the screen before; no screen tells none', () => {
+    const beats: string[][] = [];
+    const painter = new paint.ScreenPainter(hearing([ONE, TWO], beats));
+    painter.show(screen(ONE), null, null);
+    painter.show(screen(TWO), null, null);
+    painter.show(null, null, null);
+    expect(beats).toEqual([[ONE], [TWO], []]);
+    painter.destroy();
+  });
+
+  it('what a screen asks the kit for (`asksOf`) is no showing: the kit hears no laying by it', () => {
+    const beats: string[][] = [];
+    paint.asksOf(hearing([ONE], beats), screen(ONE));
+    expect(beats).toEqual([]);
   });
 });
