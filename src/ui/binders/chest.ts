@@ -389,9 +389,10 @@ function nameRoom(row: LayoutElement, name: LayoutElement, form: RowForm, file: 
 /**
  * The tags of a list's line: side by side from the file's place, the file's hairline between two, a new row
  * where the next does not hold in the line's width (the tags stand under the pill of the rank change, so the
- * whole line is their room; beside the pill, the room left of it). The line is as high as its rows of tags ask,
- * never lower than the file's lowest line, and its picture stands at its middle. Returns what the line grew by
- * (less than nothing where it closed).
+ * whole line is their room; beside the pill, the room left of it). The line is as high as its words ask (from
+ * the highest of its name, its pill and its tags to the lowest foot of them), never lower than the file's lowest
+ * line, and its words and its picture stand at its middle (`wordsMid`, `lineHigh`). Returns what the line grew
+ * by (less than nothing where it closed).
  */
 function layLine(row: LayoutElement, words: LayoutElement, lines: Line[], form: RowForm, file: LayoutFile): number {
   const rest = kids(row).filter((k) => k.text_key === undefined && !TAG_MARK.test(k.name));
@@ -419,14 +420,40 @@ function layLine(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
     x += wide;
     made.push(copy);
   });
-  const high = Math.max(form.least, lines.length === 0 ? 0 : y + tall, ...rest.filter((k) => k === pill || k.text !== undefined).map(bottom));
-  const grew = high - boxOf(row)[H]!;
-  if (Math.abs(grew) >= HAIR) lineHigh(row, high);
   row.children = [...rest, ...made];
+  const said = saidIn(row);
+  const high = Math.max(form.least, said.length === 0 ? 0 : Math.max(...said.map(bottom)) - Math.min(...said.map((k) => boxOf(k)[Y]!)));
+  const grew = high - boxOf(row)[H]!;
+  if (Math.abs(grew) >= HAIR) lineHigh(row, high); else wordsMid(row);
   return grew;
 }
 
-/** A list's line as high as `high`, its picture at its middle. */
+/** What a list's line says: its name, the pill of its rank change, its tags. */
+function saidIn(row: LayoutElement): LayoutElement[] {
+  const words = rankWords(row);
+  return kids(row).filter((k) => k.hidden !== true && (k.text_key !== undefined || k.name_id !== undefined || k.text !== undefined || (words !== null && k !== words && holds(k, words))));
+}
+
+/**
+ * THE WORDS OF A LIST'S LINE STAND AT THE LINE'S MIDDLE (the lead's row of Dec 6, 2026, 6:12 PM MT: on the
+ * sideways phone "the second line of the list some 4 units higher than the others"). A file's line is composed
+ * for its sample's rows of tags: every composed line of the carried lists holds the block of its words (name,
+ * pill, tags) at its middle, to the half of a unit, and a line whose words fill it holds them from its top. A
+ * line bound to other rows of tags, or to a name of other lines, kept its sample's places in a line of another
+ * height. The block goes, whole, to the line's middle, as `lineHigh` sets the picture; a block that stands
+ * there already (less than a half off) stays where the file has it.
+ */
+function wordsMid(row: LayoutElement): void {
+  const said = saidIn(row);
+  if (said.length === 0) return;
+  const top = Math.min(...said.map((k) => boxOf(k)[Y]!));
+  const spare = boxOf(row)[H]! - (Math.max(...said.map(bottom)) - top);
+  if (Math.abs(spare / HALF - top) < 1 / HALF) return;
+  const by = Math.floor(spare) / HALF - top;
+  for (const k of kids(row)) if (said.includes(k) || TAG_MARK.test(k.name)) lowered(k, by);
+}
+
+/** A list's line as high as `high`, its picture and its words at its middle. */
 function lineHigh(row: LayoutElement, high: number): void {
   const words = rankWords(row);
   const rest = kids(row).filter((k) => k.text_key === undefined && !TAG_MARK.test(k.name));
@@ -434,6 +461,7 @@ function lineHigh(row: LayoutElement, high: number): void {
   row.box = [boxOf(row)[X]!, boxOf(row)[Y]!, boxOf(row)[W]!, high];
   const tile = rest.find((k) => k !== pill && find([k], (d) => d.picture !== undefined) !== null);
   if (tile !== undefined) tile.box = [boxOf(tile)[X]!, Math.floor((high - boxOf(tile)[H]!) / HALF * HALF) / HALF, boxOf(tile)[W]!, boxOf(tile)[H]!];
+  wordsMid(row);
 }
 
 const lowered = (el: LayoutElement, by: number): void => { el.box = [boxOf(el)[X]!, boxOf(el)[Y]! + by, boxOf(el)[W]!, boxOf(el)[H]!]; };
