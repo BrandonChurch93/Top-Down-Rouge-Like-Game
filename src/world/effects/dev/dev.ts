@@ -1519,6 +1519,16 @@ const effectsDev = {
     const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
     return points.map((p) => { const dx = (p.x - cam.x - shake.x) * k, dy = (p.y - cam.y - shake.y) * k; return { px: width / 2 + dx * cos - dy * sin, py: height / 2 + dx * sin + dy * cos }; });
   },
+  /**
+   * The knight's item as the scene lists it in the picture just drawn, for the question "what draws his pale outline" (the knight's painter lays the hurt's
+   * outline from `hitAt` to `endAt`, src/world/rider/index.ts): the scene's tick, the tick of his last hit, the tick that hit's safety ends, the item's state and
+   * flags, and the rules' own `safetyUntil` and health beside them. Read only.
+   */
+  riderHurt(): { tick: number; hitAt: number | null; endAt: number | null; state: string | null; flags: number | null; safetyUntil: number; hp: number; maxHp: number } {
+    const st = need().state;
+    const knight = (scene as unknown as { model: { out: WorldItem[] } }).model.out.find((it) => it.kind === 'rider') as (WorldItem & { hitAt?: number; endAt?: number }) | undefined;
+    return { tick: st.clock.tick, hitAt: knight?.hitAt ?? null, endAt: knight?.endAt ?? null, state: knight ? String(knight.state) : null, flags: knight ? knight.flags : null, safetyUntil: st.rider.safetyUntil, hp: st.rider.hp, maxHp: st.rider.maxHp };
+  },
   /** The bodies the last `pulseHere` laid a capsule by: id, place and radius in L (for a sheet's measure on the drawn still). */
   pulsed(): { id: number; x: number; y: number; r: number }[] { return pulsedBodies; },
   /**
