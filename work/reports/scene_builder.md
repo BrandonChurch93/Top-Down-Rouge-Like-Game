@@ -1,3 +1,56 @@
+## THE RED OF bombardier-la8 ON THE FIRST CUT OF T57: my answer to the lead's order of 11:17 AM MT (Dec 7, 2026, 11:22 AM MT by my clock)
+
+Mailed at 11:21 AM MT. Nothing built, no test of tests/sim/boss changed, nothing pushed onto another branch.
+
+### (1) What of my line under 25d226a7 is on main c1274b26: nothing, it never came
+- MEASURED, `git log c1274b26..25d226a7`: 17 commits. Mine, 13: the flip (a7141da4 RED, ec359a5b), the two
+  doors (73057731 RED, dd1daf6e), O1898 (44e11d7d RED, 24dd4185), the burst's life (0cbc66ce RED, 24727498),
+  the cost script c97c7aa1, the show that stands (b780dcad RED, e7bda9f3), row (c) (751071e5 RED, 25d226a7).
+  The marks painter's MARKS 103 44a8176c (not on main). Three merges: d4106bf8 (MARKS 101 6fd18d0c, on main),
+  6f15268c (main 82bb6099), 7e3b636c (MARKS 103).
+- MEASURED, `git cat-file -e c1274b26:<path>`: main lacks src/scenes/level/patch-fades.ts, dev/mark-edges-cost.mjs,
+  tests/scenes/level/less-edges.ts and the tests mark-doors, mark-edges-view, mark-edges-painted, death-burst-life,
+  show-stands, snag-fade; src/contracts/level-scene.ts on main names neither setMarkPalette nor setHighlightAttacks.
+- It is the base of every sha handed since 2:08 AM MT: c97c7aa1, 7b68dc99, 19f51796, d67f7aea, c90d4ef1, 350c7457
+  (MEASURED: `git merge-base --is-ancestor 25d226a7` for c90d4ef1 and 350c7457; `git log --first-parent
+  c1274b26..350c7457` for the others).
+
+### (2) One item on main, two on the cut
+- MEASURED: MARK_EDGES_LISTED is false on main (kinds.ts l.463) and on c7b52d26, true on 25d226a7 (l.477), on
+  350c7457 and on the cut d95c206c (l.503; read by gh api raw).
+- The flip (the lead's order of Dec 6, 11:22 PM MT) lists every mark that hurts once more after the last
+  weapon's shape: kind hazard, the same id and shape, `edges: true`. tests/sim/boss/bombardier-la8.test.ts
+  l.742 asks by id and kind and finds both. MEASURED on 7b5a080c: `npx vitest run
+  tests/sim/boss/bombardier-la8.test.ts` = 1 failed, 33 passed, "expected [ 'hazard', 'hazard' ] to deeply
+  equal [ 'hazard' ]".
+
+### (3) What the cut holds of the line
+- MEASURED by blob shas (`gh api .../contents/<dir>?ref=` at c7b52d26 and d95c206c against `git ls-tree -r`
+  of 350c7457 and of c1274b26; src/scenes, src/scenes/level, its dev/, src/scenes/test, src/contracts,
+  tests/scenes/level, the files of each folder itself): the cut equals 350c7457 in every file but
+  tests/scenes/level/mark-edges-painted.test.ts (the two lent lines e14125b9 and 5c1b751c); c7b52d26 equals
+  main in every file. Cut less join: 17 src files and 40 test files.
+- MEASURED by `gh api .../compare/<sha>...d95c206c` (behind 0): 350c7457, 0b50ad4f, 25d226a7, bbd34d6f and
+  67a294a0 are all ancestors of the cut. So the line comes in by the contract builder's piece AND by my
+  350c7457 under the effects painter's 0b50ad4f: laying the contract's piece anew does not take the flip out.
+
+### (4) The cure, my pick: one line in the test, its owner's pen
+- l.742 of tests/sim/boss/bombardier-la8.test.ts: the filter gains `it.edges !== true &&`. The rule the test
+  names (Dec 3, 9:02 PM MT) asks one shape for the rider and for the picture; both listings carry that shape.
+- MEASURED: a copy of the file with that line under tests/scenes/level/ (its three imports of ./ pointed at
+  ../../sim/boss/), untracked and removed again: 34 passed on 7b5a080c. STATED: DrawItem.edges stands on main
+  (kinds.ts l.331), so the line holds there too.
+- Not my pick: MARK_EDGES_LISTED = false from my pen (undoes the ordered flip, turns mark-edges-view,
+  marks-under-rider and the marks painter's rows).
+
+### My fault
+- I ran no file of tests/sim/boss on the flip. The test stood on main 82bb6099 with that line; ec359a5b
+  (12:48 AM MT) turned it and six hand-ins carried it red. My quick list was tests/scenes, tests/no-clock.test.ts,
+  tests/world/marks, tests/world/effects, tests/sim/contract, tests/app (and outside-rides since 8:52 AM).
+- MEASURED on 7b5a080c, the 13 test files outside that list that import the scene's model, view or index
+  (`rg -l "scenes/level/(model|view|index)'" tests`): 10 passed, 2 skipped (the two measure files, 14 tests),
+  1 failed (this one); 108 tests passed. All 13 are in the quick list from now (out/work/scene/cap/t55-both.sh).
+
 ## THE WRONG FOOT STILL (the lead's row of 8:42 AM MT, (4)): the three quick steps in the game, at true size, computer and upright phone (Dec 7, 2026, 9:41 AM MT by my clock)
 
 ### The head: 38f73fcc2151358a1a6ed4383d2bc1db8622b89f (agent/scene-t55; NOT a hand-in for a round)
