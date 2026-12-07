@@ -3,6 +3,34 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 66: LORD 65 with the contract's 12d5bc7b merged (O1300 step two), cards.ts closed by hand; for T55
+
+Written 9:42 PM MT, Dec 6 (clock read). The lead's order of 9:22 PM MT (the dry cut of T55 found my 0899d962
+in conflict with the contract builder's 12d5bc7bcf51012e0197618cf1551a6ff843ccbd in src/sim/boss/lords/cards.ts).
+THE MEASURED CODE HEAD IS cf6cb469848f8853aba1c74c8d3061dffc8360ce (a merge commit, first parent LORD 65
+0899d9626e17d7b95719fd678410fb76ee733920); this report is the one commit over it, of this file alone. No red
+stands on it by what I ran. MANIFEST: not moved by me.
+
+THE ONE CONFLICT, closed by me as the file's owner: cards.ts, fanCard, the mark's line. His side: the one
+line `if (m.edge) h.mark = { ... shape: { ...wholeOf(h.shape) } ... }`. Mine: the block with seenToItsEnd(h)
+after the mark. Closed as BOTH: my block, with his wholeOf on the mark's line; the import of wholeOf is his
+and merged by itself. sovereign.ts merged by itself. Nothing else of the merge was touched by hand.
+
+MEASURED, each alone, niced, on cf6cb469
+- tsc --noEmit: exit 0.
+- The four whole rides (LA1.10), 9:27:31 to 9:40:14 PM, alone: 1 file, 63 passed, 0 failed, 14 skipped,
+  760.04 s; 84 of 84 lines equal to those I measured on trial/t54 e962ba75 and on LORD 65 (diff exit 0).
+- My folders (lords, ridges, shards, sand-ridges) with sweep-beam-wired and writers-named, 9:40:21 to
+  9:42:28 PM: 99 files passed, 1 skipped; 1500 passed, 0 failed, 19 skipped; 126.40 s.
+- The trailer check (git log origin/main..HEAD, origin/main set by hand to 6315bbcc): no empty middle field.
+NOT RUN on cf6cb469: the build; the readers; plan-values --check; the whole npm test.
+
+THE LOOK OWED (the lead's 9:00 PM MT), in work on a scratch join of LORD 65 with the scene builder's
+ae9e1bda (local, never pushed); the sheet goes by mail. MEASURED on that join: tsc exit 0; my list 9:07:54
+to 9:10:03 PM 99 files passed, 1 skipped, 1500 passed, 0 failed; the readers to 9:26:33 PM 392 files
+passed, 4203 passed, 0 failed, 40 skipped, 4 todo, 982.23 s. The join showed no red.
+DISK: 2,279 MB free before the fetch of 12d5bc7b (said to the lead at 9:26 PM MT).
+
 ## LORD 65: LORD 64 over main 6315bbcc (T54 landed), and the end of a seen mark said as a hit; for T55
 
 Written 8:57 PM MT, Dec 6 (clock read). The lead's order of 8:19 PM MT ("merge this main into
