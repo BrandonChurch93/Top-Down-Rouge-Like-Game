@@ -224,6 +224,13 @@ export interface DrawItem {
    */
   pose: EnemyPose | undefined;
   poseSince: number | undefined;
+  /**
+   * kind enemy: THE TICKS ITS CRANK STILL SPINS (src/contracts/world.ts, WorldItem.spin; the lead's row of
+   * Dec 7, 2026, 6:56 AM MT): on the fight's own living body, the rules' count of the Crank Wind on every
+   * tick the rules say the crank spins (crank-wind.ts, crankSpinOf). A count of the rules' ticks, no tick
+   * of a clock. Undefined where it does not spin, on every other body and on every other kind.
+   */
+  spin: number | undefined;
   /** kind shape: the kind of its geometry (src/contracts/world.ts, WorldItem.shape; kit/REQUESTS.md R24). */
   shape: string | undefined;
   /** kinds hazard and warning: the kind of the printed footprint it is drawn from (src/contracts/world.ts, WorldItem.mark). */
@@ -543,7 +550,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
-    pose: undefined, poseSince: undefined,
+    pose: undefined, poseSince: undefined, spin: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
