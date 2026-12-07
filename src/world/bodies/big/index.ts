@@ -35,7 +35,7 @@ import { codeMotionOfBig, partKeys } from './plan';
 import type { PartName } from './plan';
 import { QUARRELMASTER_PART, quarrelmasterBody } from './quarrelmaster';
 import type { StandardBody } from './standard';
-import { STANDARD_PART, standardBody, standardPainter, strongerStandardKey } from './standard';
+import { STANDARD_PART, standardBody, standardDeathBox, standardPainter, strongerStandardKey } from './standard';
 import { partPaintedTopL, partTopL, partWholeTopL } from './top';
 import { WARCHIEF_PART, strongerKey, warchiefBody } from './warchief';
 
@@ -229,7 +229,7 @@ export interface BigTop { readonly look: string; readonly form: string; readonly
  * `topL`, where a line has one: the top of a body whose keys alone do not say it. A body painted in layers
  * raises its weapon by code, higher than any of its frames stands as painted (./layered.ts, layeredTopL).
  */
-const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }; radiusL: () => number; deathTicks: () => number; topL?: () => number }[] = [
+const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }; radiusL: () => number; deathTicks: () => number; topL?: () => number; deathBox?: (frames: FrameBook) => BigDeathBox | null }[] = [
   { part: GIANT_BOAR_PART, keys: GIANT, radiusL: () => giantOnce().radiusL, deathTicks: () => deathTicks(giantOnce().clips) },
   { part: OGRE_PART, keys: OGRE, radiusL: () => ogreOnce().radiusL, deathTicks: () => deathTicks(ogreOnce().clips) },
   { part: CAPTAIN_PART, keys: CAPTAIN, radiusL: () => captainOnce().radiusL, deathTicks: () => captainOnce().clips.death.ticks },
@@ -265,9 +265,10 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   // WOULD FAULT: in the stronger form a thing the scene lifts by this top lies on the taller standard while he
   // holds it up. To undo: no `keep` here, and the plain form's top rises with the stronger form's keys.
   { part: WARCHIEF_PART, keys: WARCHIEF, radiusL: () => warchiefOnce().radiusL, deathTicks: () => deathTicks(warchiefOnce().clips), topL: () => partWholeTopL(WARCHIEF_PART, (key) => !strongerKey(key)) },
-  // the standard stands as painted, by no squash and no lean (./standard.ts); it has no death of its own: no death key, no death box
+  // the standard stands as painted, by no squash and no lean (./standard.ts); it has no death key of its own: it tilts, falls and
+  // pales with its boss in the keys it lives in, and its death box is the box of that whole fall (./standard.ts, standardDeathBox)
   // the plain standard's top, as painted, for both forms (the Warchief's line above: the same pick and the same undo)
-  { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => 0, topL: () => partPaintedTopL(STANDARD_PART, (key) => !strongerStandardKey(key)) },
+  { part: STANDARD_PART, keys: STANDARD, radiusL: () => standardOnce().radiusL, deathTicks: () => standardOnce().death.hitstop + standardOnce().death.fall, deathBox: (frames) => standardDeathBox(standardOnce(), frames), topL: () => partPaintedTopL(STANDARD_PART, (key) => !strongerStandardKey(key)) },
   // the rider's keys ride over the boar's by the saddle (./fox.ts): every key with both limits whole, and over it the saddle's highest rise, stretched by the whole squash limit
   {
     part: FOX_PART, keys: FOX, radiusL: () => foxOnce().radiusL, deathTicks: () => deathTicks(foxOnce().clips),
@@ -316,18 +317,25 @@ const FIRST_DEATH_KEY = 'death-1';
  * PICK (the seam's words name "the picture a body is drawn as on the tick of its death"; a giant and a boss hold,
  * through the hitstop, the pose of the tick they died, whichever it was, and the first death key follows it): the
  * box is the first death key's, as for the small bodies, so one box answers every death of a body.
- * NULL for a look and form no big body has, for a body that waits for its pack (WAITING), for a part that has no
- * death of its own (the Warchief's standard: the rules fade it with its boss), and while the pack is not entered
- * or holds no such key. NOT IN THE BOX: an elite's rim and ring, and the contact shadow.
+ * A PART WITH NO DEATH KEY OF ITS OWN (the Warchief's standard: it tilts, falls and pales with its boss in the
+ * keys it lives in): the box of every picture its painter can lay through that death, about the item's place, and
+ * its boss's ticks (./standard.ts, standardDeathBox, with its picks).
+ * NULL for a look and form no big body has, for a body that waits for its pack (WAITING), and while the pack is
+ * not entered or holds no such key. NOT IN THE BOX: an elite's rim and ring, and the contact shadow.
  * Reads the register's frames and changes nothing.
  */
 export function bigDeathBoxL(look: string, form: string, size?: number, frames: FrameBook | undefined = frameInfo): BigDeathBox | null {
   const line = TOP_LINES.find((l) => l.keys.look === look && l.keys.form === form);
-  if (!line || waits(look, form) || !frames || partKeys(line.part).clips['death'] === undefined) return null;
-  const f = frames(`${line.part}/${FIRST_DEATH_KEY}`);
-  if (!f) return null;
+  if (!line || waits(look, form) || !frames) return null;
   const radius = line.radiusL();
   const scale = size !== undefined && size > 0 && radius > 0 ? size / radius : 1;
+  if (line.deathBox) {
+    const own = line.deathBox(frames);
+    return own && { left: own.left * scale, right: own.right * scale, up: own.up * scale, down: own.down * scale, ticks: own.ticks };
+  }
+  if (partKeys(line.part).clips['death'] === undefined) return null;
+  const f = frames(`${line.part}/${FIRST_DEATH_KEY}`);
+  if (!f) return null;
   // the anchor is a share of the frame and may lie off the paint (src/world/sheets/pack.ts, FrameInfo): no side under 0
   const side = (l: number): number => Math.max(0, l) * scale;
   return { left: side(f.wL * f.ax), right: side(f.wL * (1 - f.ax)), up: side(f.hL * f.ay), down: side(f.hL * (1 - f.ay)), ticks: line.deathTicks() };
