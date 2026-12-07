@@ -1,0 +1,2052 @@
+{
+ "head": "82bb60995024b81c7349015be89c2c66b506280a",
+ "tree": "0faf5e1a98fb52e34ed327e57a273d79c87090aa",
+ "picksOfTheScript": {
+  "strong": 24,
+  "bin": 16,
+  "shown": 12,
+  "edgeDark": 70,
+  "edgeDrop": 50,
+  "outerFrom": 0.8,
+  "cutL": [
+   -1.6,
+   4.6,
+   -2.55,
+   2.55
+  ]
+ },
+ "palettes": {
+  "default": {
+   "rim": "#240812",
+   "core": "#CD2449",
+   "fill": "#E63962",
+   "bright": "#FF9EB5"
+  },
+  "red_green": {
+   "rim": "#0A1633",
+   "core": "#1A75FF",
+   "fill": "#2E86FF",
+   "bright": "#A6E9FF"
+  },
+  "blue_yellow": {
+   "rim": "#260904",
+   "core": "#E03A14",
+   "fill": "#F05024",
+   "bright": "#FFD6C2"
+  }
+ },
+ "cases": {
+  "thunder_bell 1.5": {
+   "default": {
+    "tick": 916,
+    "markOffsetPx": [
+     0.38,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.41,
+     "bottom": -0.34
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 22360,
+    "lookPxBesideTheMark": 17860,
+    "lookPxInTheMark": 4500,
+    "coloursTheMarkAloneShows": 77,
+    "besideOfAColourTheMarkShows": 89,
+    "insideOfAColourTheMarkShows": 443,
+    "besideNearCoreOrFill": 195,
+    "insideNearCoreOrFill": 2,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 9.0,
+     "tenthOfThePixelsWithin": 90.2,
+     "halfWithin": 122.0
+    },
+    "insideToThePalette": {
+     "least": 8.6,
+     "tenthOfThePixelsWithin": 58.1,
+     "halfWithin": 93.0
+    },
+    "meanColourOfTheLookBeside": [
+     142,
+     156,
+     176
+    ],
+    "meanColourOfTheMarkAlone": [
+     180,
+     98,
+     81
+    ],
+    "edgePx": 15168,
+    "edgePxTheLookChanges": 223,
+    "edgeMeanChange": 29.6,
+    "edgeOuterPx": 9803,
+    "edgeOuterPxTheLookChanges": 223,
+    "edgeOuterMeanChange": 29.6,
+    "edgeInnerPx": 5365,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 36.2,
+    "edgeLightWithout": 35.9,
+    "edgeOuterChangedOffTheKnightPx": [
+     -37,
+     24,
+     -104,
+     -2
+    ],
+    "ride": null,
+    "cut": [
+     787,
+     387,
+     1448,
+     931
+    ],
+    "before": {
+     "edgePx": 15003,
+     "edgePxTheLookChanges": 239,
+     "edgeLightWithTheLook": 36.1,
+     "edgeLightWithout": 35.9,
+     "lookPx": 22369,
+     "lookPxInTheMark": 4509,
+     "insideNearCoreOrFill": 2,
+     "besideNearCoreOrFill": 195
+    }
+   },
+   "red_green": {
+    "tick": 916,
+    "markOffsetPx": [
+     0.38,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.41,
+     "bottom": -0.34
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 22089,
+    "lookPxBesideTheMark": 17755,
+    "lookPxInTheMark": 4334,
+    "coloursTheMarkAloneShows": 95,
+    "besideOfAColourTheMarkShows": 2053,
+    "insideOfAColourTheMarkShows": 2316,
+    "besideNearCoreOrFill": 143,
+    "insideNearCoreOrFill": 1,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 0.0,
+     "tenthOfThePixelsWithin": 39.6,
+     "halfWithin": 102.5
+    },
+    "insideToThePalette": {
+     "least": 19.1,
+     "tenthOfThePixelsWithin": 79.9,
+     "halfWithin": 110.8
+    },
+    "meanColourOfTheLookBeside": [
+     143,
+     157,
+     176
+    ],
+    "meanColourOfTheMarkAlone": [
+     115,
+     127,
+     139
+    ],
+    "edgePx": 15056,
+    "edgePxTheLookChanges": 220,
+    "edgeMeanChange": 27.6,
+    "edgeOuterPx": 9712,
+    "edgeOuterPxTheLookChanges": 220,
+    "edgeOuterMeanChange": 27.6,
+    "edgeInnerPx": 5344,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 51.2,
+    "edgeLightWithout": 50.8,
+    "edgeOuterChangedOffTheKnightPx": [
+     -37,
+     24,
+     -104,
+     -2
+    ],
+    "ride": null,
+    "cut": [
+     787,
+     387,
+     1448,
+     931
+    ],
+    "before": {
+     "edgePx": 14915,
+     "edgePxTheLookChanges": 234,
+     "edgeLightWithTheLook": 51.1,
+     "edgeLightWithout": 50.7,
+     "lookPx": 22089,
+     "lookPxInTheMark": 4334,
+     "insideNearCoreOrFill": 1,
+     "besideNearCoreOrFill": 143
+    }
+   },
+   "blue_yellow": {
+    "tick": 916,
+    "markOffsetPx": [
+     0.38,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.41,
+     "bottom": -0.34
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 22424,
+    "lookPxBesideTheMark": 17847,
+    "lookPxInTheMark": 4577,
+    "coloursTheMarkAloneShows": 55,
+    "besideOfAColourTheMarkShows": 10,
+    "insideOfAColourTheMarkShows": 15,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 17.0,
+     "tenthOfThePixelsWithin": 69.4,
+     "halfWithin": 131.3
+    },
+    "insideToThePalette": {
+     "least": 8.1,
+     "tenthOfThePixelsWithin": 67.3,
+     "halfWithin": 115.3
+    },
+    "meanColourOfTheLookBeside": [
+     142,
+     156,
+     176
+    ],
+    "meanColourOfTheMarkAlone": [
+     184,
+     108,
+     62
+    ],
+    "edgePx": 15153,
+    "edgePxTheLookChanges": 224,
+    "edgeMeanChange": 30.3,
+    "edgeOuterPx": 9791,
+    "edgeOuterPxTheLookChanges": 224,
+    "edgeOuterMeanChange": 30.3,
+    "edgeInnerPx": 5362,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 38.1,
+    "edgeLightWithout": 37.9,
+    "edgeOuterChangedOffTheKnightPx": [
+     -37,
+     24,
+     -104,
+     -2
+    ],
+    "ride": null,
+    "cut": [
+     787,
+     387,
+     1448,
+     931
+    ],
+    "before": {
+     "edgePx": 14990,
+     "edgePxTheLookChanges": 240,
+     "edgeLightWithTheLook": 38.0,
+     "edgeLightWithout": 37.8,
+     "lookPx": 22430,
+     "lookPxInTheMark": 4583,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   }
+  },
+  "rune_stones 1.5": {
+   "default": {
+    "tick": 947,
+    "markOffsetPx": [
+     -0.05,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.42,
+     "right": -0.52,
+     "top": -0.41,
+     "bottom": -0.35
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 119,
+    "lookPxBesideTheMark": 89,
+    "lookPxInTheMark": 30,
+    "coloursTheMarkAloneShows": 125,
+    "besideOfAColourTheMarkShows": 5,
+    "insideOfAColourTheMarkShows": 1,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 14.1,
+     "tenthOfThePixelsWithin": 45.9,
+     "halfWithin": 97.2
+    },
+    "insideToThePalette": {
+     "least": 22.2,
+     "tenthOfThePixelsWithin": 44.8,
+     "halfWithin": 88.4
+    },
+    "meanColourOfTheLookBeside": [
+     222,
+     198,
+     184
+    ],
+    "meanColourOfTheMarkAlone": [
+     176,
+     100,
+     85
+    ],
+    "edgePx": 13538,
+    "edgePxTheLookChanges": 0,
+    "edgeMeanChange": 0,
+    "edgeOuterPx": 8918,
+    "edgeOuterPxTheLookChanges": 0,
+    "edgeOuterMeanChange": 0,
+    "edgeInnerPx": 4620,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 36.7,
+    "edgeLightWithout": 36.7,
+    "edgeOuterChangedOffTheKnightPx": null,
+    "ride": null,
+    "cut": [
+     776,
+     363,
+     1437,
+     907
+    ],
+    "before": {
+     "edgePx": 13366,
+     "edgePxTheLookChanges": 0,
+     "edgeLightWithTheLook": 36.7,
+     "edgeLightWithout": 36.7,
+     "lookPx": 694,
+     "lookPxInTheMark": 33,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   },
+   "red_green": {
+    "tick": 947,
+    "markOffsetPx": [
+     -0.05,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.42,
+     "right": -0.52,
+     "top": -0.41,
+     "bottom": -0.35
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 119,
+    "lookPxBesideTheMark": 89,
+    "lookPxInTheMark": 30,
+    "coloursTheMarkAloneShows": 79,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 0,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 52.2,
+     "tenthOfThePixelsWithin": 90.9,
+     "halfWithin": 111.2
+    },
+    "insideToThePalette": {
+     "least": 97.8,
+     "tenthOfThePixelsWithin": 105.2,
+     "halfWithin": 118.8
+    },
+    "meanColourOfTheLookBeside": [
+     222,
+     198,
+     184
+    ],
+    "meanColourOfTheMarkAlone": [
+     118,
+     127,
+     138
+    ],
+    "edgePx": 13489,
+    "edgePxTheLookChanges": 0,
+    "edgeMeanChange": 0,
+    "edgeOuterPx": 8907,
+    "edgeOuterPxTheLookChanges": 0,
+    "edgeOuterMeanChange": 0,
+    "edgeInnerPx": 4582,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 51.1,
+    "edgeLightWithout": 51.1,
+    "edgeOuterChangedOffTheKnightPx": null,
+    "ride": null,
+    "cut": [
+     776,
+     363,
+     1437,
+     907
+    ],
+    "before": {
+     "edgePx": 13239,
+     "edgePxTheLookChanges": 0,
+     "edgeLightWithTheLook": 51.2,
+     "edgeLightWithout": 51.2,
+     "lookPx": 688,
+     "lookPxInTheMark": 35,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 3
+    }
+   },
+   "blue_yellow": {
+    "tick": 947,
+    "markOffsetPx": [
+     -0.05,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.42,
+     "right": -0.52,
+     "top": -0.41,
+     "bottom": -0.35
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 119,
+    "lookPxBesideTheMark": 89,
+    "lookPxInTheMark": 30,
+    "coloursTheMarkAloneShows": 99,
+    "besideOfAColourTheMarkShows": 3,
+    "insideOfAColourTheMarkShows": 0,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 18.4,
+     "tenthOfThePixelsWithin": 40.9,
+     "halfWithin": 63.3
+    },
+    "insideToThePalette": {
+     "least": 8.2,
+     "tenthOfThePixelsWithin": 25.3,
+     "halfWithin": 47.0
+    },
+    "meanColourOfTheLookBeside": [
+     222,
+     198,
+     184
+    ],
+    "meanColourOfTheMarkAlone": [
+     180,
+     109,
+     67
+    ],
+    "edgePx": 13559,
+    "edgePxTheLookChanges": 0,
+    "edgeMeanChange": 0,
+    "edgeOuterPx": 8918,
+    "edgeOuterPxTheLookChanges": 0,
+    "edgeOuterMeanChange": 0,
+    "edgeInnerPx": 4641,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 38.7,
+    "edgeLightWithout": 38.7,
+    "edgeOuterChangedOffTheKnightPx": null,
+    "ride": null,
+    "cut": [
+     776,
+     363,
+     1437,
+     907
+    ],
+    "before": {
+     "edgePx": 13400,
+     "edgePxTheLookChanges": 0,
+     "edgeLightWithTheLook": 38.6,
+     "edgeLightWithout": 38.6,
+     "lookPx": 693,
+     "lookPxInTheMark": 34,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 1
+    }
+   }
+  },
+  "frost_horn 1.5": {
+   "default": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.38,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.46,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 35491,
+    "lookPxBesideTheMark": 18678,
+    "lookPxInTheMark": 16813,
+    "coloursTheMarkAloneShows": 41,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 2380,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 53.0,
+     "tenthOfThePixelsWithin": 76.6,
+     "halfWithin": 96.1
+    },
+    "insideToThePalette": {
+     "least": 11.2,
+     "tenthOfThePixelsWithin": 61.8,
+     "halfWithin": 83.9
+    },
+    "meanColourOfTheLookBeside": [
+     169,
+     178,
+     152
+    ],
+    "meanColourOfTheMarkAlone": [
+     185,
+     101,
+     84
+    ],
+    "edgePx": 16212,
+    "edgePxTheLookChanges": 1256,
+    "edgeMeanChange": 33.2,
+    "edgeOuterPx": 10279,
+    "edgeOuterPxTheLookChanges": 402,
+    "edgeOuterMeanChange": 33.9,
+    "edgeInnerPx": 5933,
+    "edgeInnerPxTheLookChanges": 854,
+    "edgeInnerMeanChange": 32.9,
+    "edgeLightWithTheLook": 37.3,
+    "edgeLightWithout": 36.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     76,
+     99,
+     -144,
+     -62
+    ],
+    "ride": null,
+    "cut": [
+     911,
+     150,
+     1572,
+     694
+    ],
+    "before": {
+     "edgePx": 16179,
+     "edgePxTheLookChanges": 2283,
+     "edgeLightWithTheLook": 38.8,
+     "edgeLightWithout": 36.0,
+     "lookPx": 36712,
+     "lookPxInTheMark": 18033,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   },
+   "red_green": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.38,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.46,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 32092,
+    "lookPxBesideTheMark": 18678,
+    "lookPxInTheMark": 13414,
+    "coloursTheMarkAloneShows": 67,
+    "besideOfAColourTheMarkShows": 1181,
+    "insideOfAColourTheMarkShows": 7419,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 15.7,
+     "tenthOfThePixelsWithin": 74.2,
+     "halfWithin": 120.4
+    },
+    "insideToThePalette": {
+     "least": 19.8,
+     "tenthOfThePixelsWithin": 89.4,
+     "halfWithin": 118.8
+    },
+    "meanColourOfTheLookBeside": [
+     169,
+     178,
+     152
+    ],
+    "meanColourOfTheMarkAlone": [
+     120,
+     131,
+     143
+    ],
+    "edgePx": 16197,
+    "edgePxTheLookChanges": 1250,
+    "edgeMeanChange": 30.5,
+    "edgeOuterPx": 10266,
+    "edgeOuterPxTheLookChanges": 397,
+    "edgeOuterMeanChange": 31.1,
+    "edgeInnerPx": 5931,
+    "edgeInnerPxTheLookChanges": 853,
+    "edgeInnerMeanChange": 30.2,
+    "edgeLightWithTheLook": 53.3,
+    "edgeLightWithout": 51.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     76,
+     99,
+     -144,
+     -62
+    ],
+    "ride": null,
+    "cut": [
+     911,
+     150,
+     1572,
+     694
+    ],
+    "before": {
+     "edgePx": 16164,
+     "edgePxTheLookChanges": 2275,
+     "edgeLightWithTheLook": 55.7,
+     "edgeLightWithout": 51.0,
+     "lookPx": 33066,
+     "lookPxInTheMark": 14387,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   },
+   "blue_yellow": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.38,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.46,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 36318,
+    "lookPxBesideTheMark": 18678,
+    "lookPxInTheMark": 17640,
+    "coloursTheMarkAloneShows": 34,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 771,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 13.9,
+     "tenthOfThePixelsWithin": 66.1,
+     "halfWithin": 104.6
+    },
+    "insideToThePalette": {
+     "least": 29.3,
+     "tenthOfThePixelsWithin": 84.5,
+     "halfWithin": 100.2
+    },
+    "meanColourOfTheLookBeside": [
+     169,
+     178,
+     152
+    ],
+    "meanColourOfTheMarkAlone": [
+     189,
+     111,
+     64
+    ],
+    "edgePx": 16211,
+    "edgePxTheLookChanges": 1258,
+    "edgeMeanChange": 34.3,
+    "edgeOuterPx": 10278,
+    "edgeOuterPxTheLookChanges": 401,
+    "edgeOuterMeanChange": 35.1,
+    "edgeInnerPx": 5933,
+    "edgeInnerPxTheLookChanges": 857,
+    "edgeInnerMeanChange": 33.9,
+    "edgeLightWithTheLook": 38.8,
+    "edgeLightWithout": 38.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     76,
+     99,
+     -144,
+     -62
+    ],
+    "ride": null,
+    "cut": [
+     911,
+     150,
+     1572,
+     694
+    ],
+    "before": {
+     "edgePx": 16178,
+     "edgePxTheLookChanges": 2286,
+     "edgeLightWithTheLook": 39.5,
+     "edgeLightWithout": 38.0,
+     "lookPx": 37516,
+     "lookPxInTheMark": 18837,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   }
+  },
+  "fireball 1.5": {
+   "default": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.04,
+     0.38
+    ],
+    "markEdgesOffPx": {
+     "left": -0.0,
+     "right": 0.07,
+     "top": 0.34,
+     "bottom": 0.41
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 56705,
+    "lookPxBesideTheMark": 25412,
+    "lookPxInTheMark": 31293,
+    "coloursTheMarkAloneShows": 55,
+    "besideOfAColourTheMarkShows": 357,
+    "insideOfAColourTheMarkShows": 826,
+    "besideNearCoreOrFill": 123,
+    "insideNearCoreOrFill": 2188,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 14.9,
+     "tenthOfThePixelsWithin": 58.5,
+     "halfWithin": 81.6
+    },
+    "insideToThePalette": {
+     "least": 27.0,
+     "tenthOfThePixelsWithin": 42.1,
+     "halfWithin": 66.8
+    },
+    "meanColourOfTheLookBeside": [
+     219,
+     105,
+     43
+    ],
+    "meanColourOfTheMarkAlone": [
+     182,
+     99,
+     81
+    ],
+    "edgePx": 13988,
+    "edgePxTheLookChanges": 1608,
+    "edgeMeanChange": 63.0,
+    "edgeOuterPx": 8673,
+    "edgeOuterPxTheLookChanges": 36,
+    "edgeOuterMeanChange": 61.0,
+    "edgeInnerPx": 5315,
+    "edgeInnerPxTheLookChanges": 1572,
+    "edgeInnerMeanChange": 63.0,
+    "edgeLightWithTheLook": 43.2,
+    "edgeLightWithout": 36.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     39,
+     92,
+     -98,
+     227
+    ],
+    "ride": null,
+    "cut": [
+     873,
+     379,
+     1535,
+     923
+    ],
+    "before": {
+     "edgePx": 13589,
+     "edgePxTheLookChanges": 2894,
+     "edgeLightWithTheLook": 49.5,
+     "edgeLightWithout": 35.9,
+     "lookPx": 58678,
+     "lookPxInTheMark": 32994,
+     "insideNearCoreOrFill": 2185,
+     "besideNearCoreOrFill": 103
+    }
+   },
+   "red_green": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.04,
+     0.38
+    ],
+    "markEdgesOffPx": {
+     "left": -0.0,
+     "right": 0.07,
+     "top": 0.34,
+     "bottom": 0.41
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 58657,
+    "lookPxBesideTheMark": 25263,
+    "lookPxInTheMark": 33394,
+    "coloursTheMarkAloneShows": 87,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 124,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 81.0,
+     "tenthOfThePixelsWithin": 209.2,
+     "halfWithin": 258.8
+    },
+    "insideToThePalette": {
+     "least": 30.3,
+     "tenthOfThePixelsWithin": 109.9,
+     "halfWithin": 165.3
+    },
+    "meanColourOfTheLookBeside": [
+     219,
+     105,
+     43
+    ],
+    "meanColourOfTheMarkAlone": [
+     117,
+     129,
+     140
+    ],
+    "edgePx": 13889,
+    "edgePxTheLookChanges": 1606,
+    "edgeMeanChange": 67.0,
+    "edgeOuterPx": 8584,
+    "edgeOuterPxTheLookChanges": 36,
+    "edgeOuterMeanChange": 62.5,
+    "edgeInnerPx": 5305,
+    "edgeInnerPxTheLookChanges": 1570,
+    "edgeInnerMeanChange": 67.1,
+    "edgeLightWithTheLook": 54.6,
+    "edgeLightWithout": 50.9,
+    "edgeOuterChangedOffTheKnightPx": [
+     39,
+     92,
+     -98,
+     227
+    ],
+    "ride": null,
+    "cut": [
+     873,
+     379,
+     1535,
+     923
+    ],
+    "before": {
+     "edgePx": 13562,
+     "edgePxTheLookChanges": 2899,
+     "edgeLightWithTheLook": 58.0,
+     "edgeLightWithout": 50.8,
+     "lookPx": 60670,
+     "lookPxInTheMark": 35134,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   },
+   "blue_yellow": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.04,
+     0.38
+    ],
+    "markEdgesOffPx": {
+     "left": -0.0,
+     "right": 0.07,
+     "top": 0.34,
+     "bottom": 0.41
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 56483,
+    "lookPxBesideTheMark": 25409,
+    "lookPxInTheMark": 31074,
+    "coloursTheMarkAloneShows": 25,
+    "besideOfAColourTheMarkShows": 1070,
+    "insideOfAColourTheMarkShows": 1655,
+    "besideNearCoreOrFill": 7013,
+    "insideNearCoreOrFill": 6329,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 2.2,
+     "tenthOfThePixelsWithin": 18.8,
+     "halfWithin": 53.7
+    },
+    "insideToThePalette": {
+     "least": 1.0,
+     "tenthOfThePixelsWithin": 20.6,
+     "halfWithin": 59.4
+    },
+    "meanColourOfTheLookBeside": [
+     219,
+     105,
+     43
+    ],
+    "meanColourOfTheMarkAlone": [
+     186,
+     109,
+     61
+    ],
+    "edgePx": 13974,
+    "edgePxTheLookChanges": 1606,
+    "edgeMeanChange": 62.7,
+    "edgeOuterPx": 8660,
+    "edgeOuterPxTheLookChanges": 36,
+    "edgeOuterMeanChange": 60.8,
+    "edgeInnerPx": 5314,
+    "edgeInnerPxTheLookChanges": 1570,
+    "edgeInnerMeanChange": 62.7,
+    "edgeLightWithTheLook": 45.2,
+    "edgeLightWithout": 38.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     39,
+     92,
+     -98,
+     227
+    ],
+    "ride": null,
+    "cut": [
+     873,
+     379,
+     1535,
+     923
+    ],
+    "before": {
+     "edgePx": 13586,
+     "edgePxTheLookChanges": 2892,
+     "edgeLightWithTheLook": 51.4,
+     "edgeLightWithout": 37.9,
+     "lookPx": 58492,
+     "lookPxInTheMark": 32815,
+     "insideNearCoreOrFill": 6374,
+     "besideNearCoreOrFill": 6993
+    }
+   }
+  },
+  "thunder_bell 1.1": {
+   "default": {
+    "tick": 916,
+    "markOffsetPx": [
+     -0.25,
+     -0.02
+    ],
+    "markEdgesOffPx": {
+     "left": -0.28,
+     "right": -0.22,
+     "top": 0.44,
+     "bottom": -0.49
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 19163,
+    "lookPxBesideTheMark": 14139,
+    "lookPxInTheMark": 5024,
+    "coloursTheMarkAloneShows": 166,
+    "besideOfAColourTheMarkShows": 1042,
+    "insideOfAColourTheMarkShows": 1095,
+    "besideNearCoreOrFill": 41,
+    "insideNearCoreOrFill": 12,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 14.2,
+     "tenthOfThePixelsWithin": 96.9,
+     "halfWithin": 128.7
+    },
+    "insideToThePalette": {
+     "least": 11.4,
+     "tenthOfThePixelsWithin": 63.2,
+     "halfWithin": 98.0
+    },
+    "meanColourOfTheLookBeside": [
+     143,
+     174,
+     192
+    ],
+    "meanColourOfTheMarkAlone": [
+     161,
+     94,
+     68
+    ],
+    "edgePx": 15030,
+    "edgePxTheLookChanges": 354,
+    "edgeMeanChange": 40.0,
+    "edgeOuterPx": 10027,
+    "edgeOuterPxTheLookChanges": 354,
+    "edgeOuterMeanChange": 40.0,
+    "edgeInnerPx": 5003,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 37.4,
+    "edgeLightWithout": 36.6,
+    "edgeOuterChangedOffTheKnightPx": [
+     -76,
+     0,
+     -271,
+     12
+    ],
+    "ride": null,
+    "cut": [
+     760,
+     188,
+     1421,
+     732
+    ],
+    "before": {
+     "edgePx": 14672,
+     "edgePxTheLookChanges": 1042,
+     "edgeLightWithTheLook": 40.8,
+     "edgeLightWithout": 36.7,
+     "lookPx": 20177,
+     "lookPxInTheMark": 6330,
+     "insideNearCoreOrFill": 13,
+     "besideNearCoreOrFill": 41
+    }
+   },
+   "red_green": {
+    "tick": 916,
+    "markOffsetPx": [
+     -0.25,
+     -0.02
+    ],
+    "markEdgesOffPx": {
+     "left": -0.28,
+     "right": -0.22,
+     "top": 0.44,
+     "bottom": -0.49
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 18907,
+    "lookPxBesideTheMark": 14103,
+    "lookPxInTheMark": 4804,
+    "coloursTheMarkAloneShows": 170,
+    "besideOfAColourTheMarkShows": 1374,
+    "insideOfAColourTheMarkShows": 1406,
+    "besideNearCoreOrFill": 129,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 1.7,
+     "tenthOfThePixelsWithin": 37.0,
+     "halfWithin": 91.7
+    },
+    "insideToThePalette": {
+     "least": 12.2,
+     "tenthOfThePixelsWithin": 68.6,
+     "halfWithin": 114.7
+    },
+    "meanColourOfTheLookBeside": [
+     143,
+     174,
+     192
+    ],
+    "meanColourOfTheMarkAlone": [
+     100,
+     122,
+     123
+    ],
+    "edgePx": 14578,
+    "edgePxTheLookChanges": 292,
+    "edgeMeanChange": 37.6,
+    "edgeOuterPx": 9641,
+    "edgeOuterPxTheLookChanges": 292,
+    "edgeOuterMeanChange": 37.6,
+    "edgeInnerPx": 4937,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 51.9,
+    "edgeLightWithout": 51.1,
+    "edgeOuterChangedOffTheKnightPx": [
+     -76,
+     0,
+     -271,
+     12
+    ],
+    "ride": null,
+    "cut": [
+     760,
+     188,
+     1421,
+     732
+    ],
+    "before": {
+     "edgePx": 14126,
+     "edgePxTheLookChanges": 903,
+     "edgeLightWithTheLook": 55.4,
+     "edgeLightWithout": 51.1,
+     "lookPx": 19754,
+     "lookPxInTheMark": 5941,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 116
+    }
+   },
+   "blue_yellow": {
+    "tick": 916,
+    "markOffsetPx": [
+     -0.25,
+     -0.02
+    ],
+    "markEdgesOffPx": {
+     "left": -0.28,
+     "right": -0.22,
+     "top": 0.44,
+     "bottom": -0.49
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 19236,
+    "lookPxBesideTheMark": 14190,
+    "lookPxInTheMark": 5046,
+    "coloursTheMarkAloneShows": 150,
+    "besideOfAColourTheMarkShows": 809,
+    "insideOfAColourTheMarkShows": 589,
+    "besideNearCoreOrFill": 3,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 5.0,
+     "tenthOfThePixelsWithin": 73.5,
+     "halfWithin": 136.5
+    },
+    "insideToThePalette": {
+     "least": 10.6,
+     "tenthOfThePixelsWithin": 66.7,
+     "halfWithin": 113.7
+    },
+    "meanColourOfTheLookBeside": [
+     143,
+     174,
+     192
+    ],
+    "meanColourOfTheMarkAlone": [
+     165,
+     103,
+     50
+    ],
+    "edgePx": 15015,
+    "edgePxTheLookChanges": 368,
+    "edgeMeanChange": 40.7,
+    "edgeOuterPx": 10015,
+    "edgeOuterPxTheLookChanges": 368,
+    "edgeOuterMeanChange": 40.7,
+    "edgeInnerPx": 5000,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 39.2,
+    "edgeLightWithout": 38.5,
+    "edgeOuterChangedOffTheKnightPx": [
+     -76,
+     0,
+     -271,
+     12
+    ],
+    "ride": null,
+    "cut": [
+     760,
+     188,
+     1421,
+     732
+    ],
+    "before": {
+     "edgePx": 14722,
+     "edgePxTheLookChanges": 1105,
+     "edgeLightWithTheLook": 42.4,
+     "edgeLightWithout": 38.6,
+     "lookPx": 20246,
+     "lookPxInTheMark": 6350,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 3
+    }
+   }
+  },
+  "rune_stones 1.1": {
+   "default": {
+    "tick": 963,
+    "markOffsetPx": [
+     0.11,
+     -0.46
+    ],
+    "markEdgesOffPx": {
+     "left": 0.08,
+     "right": 0.15,
+     "top": -0.46
+    },
+    "markEdgesCutByTheWindow": [
+     "bottom"
+    ],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 3773,
+    "lookPxBesideTheMark": 2100,
+    "lookPxInTheMark": 1673,
+    "coloursTheMarkAloneShows": 35,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 0,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 62.9,
+     "tenthOfThePixelsWithin": 122.3,
+     "halfWithin": 139.1
+    },
+    "insideToThePalette": {
+     "least": 71.0,
+     "tenthOfThePixelsWithin": 89.3,
+     "halfWithin": 96.5
+    },
+    "meanColourOfTheLookBeside": [
+     87,
+     94,
+     83
+    ],
+    "meanColourOfTheMarkAlone": [
+     161,
+     94,
+     64
+    ],
+    "edgePx": 15495,
+    "edgePxTheLookChanges": 0,
+    "edgeMeanChange": 0,
+    "edgeOuterPx": 9599,
+    "edgeOuterPxTheLookChanges": 0,
+    "edgeOuterMeanChange": 0,
+    "edgeInnerPx": 5896,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 36.0,
+    "edgeLightWithout": 36.0,
+    "edgeOuterChangedOffTheKnightPx": null,
+    "ride": null,
+    "cut": [
+     904,
+     551,
+     1566,
+     1080
+    ],
+    "before": {
+     "edgePx": 15466,
+     "edgePxTheLookChanges": 6,
+     "edgeLightWithTheLook": 36.0,
+     "edgeLightWithout": 36.0,
+     "lookPx": 4079,
+     "lookPxInTheMark": 1979,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   },
+   "red_green": {
+    "tick": 963,
+    "markOffsetPx": [
+     0.11,
+     -0.46
+    ],
+    "markEdgesOffPx": {
+     "left": 0.08,
+     "right": 0.15,
+     "top": -0.46
+    },
+    "markEdgesCutByTheWindow": [
+     "bottom"
+    ],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 2738,
+    "lookPxBesideTheMark": 2100,
+    "lookPxInTheMark": 638,
+    "coloursTheMarkAloneShows": 36,
+    "besideOfAColourTheMarkShows": 34,
+    "insideOfAColourTheMarkShows": 64,
+    "besideNearCoreOrFill": 8,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 8.6,
+     "tenthOfThePixelsWithin": 82.9,
+     "halfWithin": 204.8
+    },
+    "insideToThePalette": {
+     "least": 81.0,
+     "tenthOfThePixelsWithin": 114.0,
+     "halfWithin": 168.7
+    },
+    "meanColourOfTheLookBeside": [
+     87,
+     94,
+     83
+    ],
+    "meanColourOfTheMarkAlone": [
+     96,
+     124,
+     123
+    ],
+    "edgePx": 15183,
+    "edgePxTheLookChanges": 0,
+    "edgeMeanChange": 0,
+    "edgeOuterPx": 9422,
+    "edgeOuterPxTheLookChanges": 0,
+    "edgeOuterMeanChange": 0,
+    "edgeInnerPx": 5761,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 51.0,
+    "edgeLightWithout": 51.0,
+    "edgeOuterChangedOffTheKnightPx": null,
+    "ride": null,
+    "cut": [
+     904,
+     551,
+     1566,
+     1080
+    ],
+    "before": {
+     "edgePx": 15155,
+     "edgePxTheLookChanges": 6,
+     "edgeLightWithTheLook": 51.0,
+     "edgeLightWithout": 51.0,
+     "lookPx": 3905,
+     "lookPxInTheMark": 1805,
+     "insideNearCoreOrFill": 8,
+     "besideNearCoreOrFill": 8
+    }
+   },
+   "blue_yellow": {
+    "tick": 963,
+    "markOffsetPx": [
+     0.11,
+     -0.46
+    ],
+    "markEdgesOffPx": {
+     "left": 0.08,
+     "right": 0.15,
+     "top": -0.46
+    },
+    "markEdgesCutByTheWindow": [
+     "bottom"
+    ],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 3838,
+    "lookPxBesideTheMark": 2100,
+    "lookPxInTheMark": 1738,
+    "coloursTheMarkAloneShows": 38,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 5,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 60.1,
+     "tenthOfThePixelsWithin": 132.1,
+     "halfWithin": 153.3
+    },
+    "insideToThePalette": {
+     "least": 86.8,
+     "tenthOfThePixelsWithin": 93.3,
+     "halfWithin": 105.5
+    },
+    "meanColourOfTheLookBeside": [
+     87,
+     94,
+     83
+    ],
+    "meanColourOfTheMarkAlone": [
+     165,
+     104,
+     45
+    ],
+    "edgePx": 15476,
+    "edgePxTheLookChanges": 0,
+    "edgeMeanChange": 0,
+    "edgeOuterPx": 9587,
+    "edgeOuterPxTheLookChanges": 0,
+    "edgeOuterMeanChange": 0,
+    "edgeInnerPx": 5889,
+    "edgeInnerPxTheLookChanges": 0,
+    "edgeInnerMeanChange": 0,
+    "edgeLightWithTheLook": 38.0,
+    "edgeLightWithout": 38.0,
+    "edgeOuterChangedOffTheKnightPx": null,
+    "ride": null,
+    "cut": [
+     904,
+     551,
+     1566,
+     1080
+    ],
+    "before": {
+     "edgePx": 15447,
+     "edgePxTheLookChanges": 6,
+     "edgeLightWithTheLook": 38.0,
+     "edgeLightWithout": 38.0,
+     "lookPx": 4093,
+     "lookPxInTheMark": 1993,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   }
+  },
+  "frost_horn 1.1": {
+   "default": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.42,
+     -0.17
+    ],
+    "markEdgesOffPx": {
+     "left": 0.38,
+     "right": 0.45,
+     "top": -0.21,
+     "bottom": -0.14
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 37119,
+    "lookPxBesideTheMark": 19438,
+    "lookPxInTheMark": 17681,
+    "coloursTheMarkAloneShows": 42,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 1707,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 57.3,
+     "tenthOfThePixelsWithin": 83.0,
+     "halfWithin": 114.2
+    },
+    "insideToThePalette": {
+     "least": 10.7,
+     "tenthOfThePixelsWithin": 65.2,
+     "halfWithin": 89.2
+    },
+    "meanColourOfTheLookBeside": [
+     154,
+     173,
+     137
+    ],
+    "meanColourOfTheMarkAlone": [
+     168,
+     96,
+     67
+    ],
+    "edgePx": 16214,
+    "edgePxTheLookChanges": 1286,
+    "edgeMeanChange": 33.0,
+    "edgeOuterPx": 10266,
+    "edgeOuterPxTheLookChanges": 417,
+    "edgeOuterMeanChange": 33.5,
+    "edgeInnerPx": 5948,
+    "edgeInnerPxTheLookChanges": 869,
+    "edgeInnerMeanChange": 32.8,
+    "edgeLightWithTheLook": 37.4,
+    "edgeLightWithout": 36.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     72,
+     95,
+     -269,
+     -61
+    ],
+    "ride": null,
+    "cut": [
+     906,
+     149,
+     1567,
+     693
+    ],
+    "before": {
+     "edgePx": 16184,
+     "edgePxTheLookChanges": 2337,
+     "edgeLightWithTheLook": 38.8,
+     "edgeLightWithout": 36.0,
+     "lookPx": 38410,
+     "lookPxInTheMark": 18968,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   },
+   "red_green": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.42,
+     -0.17
+    ],
+    "markEdgesOffPx": {
+     "left": 0.38,
+     "right": 0.45,
+     "top": -0.21,
+     "bottom": -0.14
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 33732,
+    "lookPxBesideTheMark": 19438,
+    "lookPxInTheMark": 14294,
+    "coloursTheMarkAloneShows": 97,
+    "besideOfAColourTheMarkShows": 3933,
+    "insideOfAColourTheMarkShows": 6905,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 8.8,
+     "tenthOfThePixelsWithin": 87.3,
+     "halfWithin": 133.1
+    },
+    "insideToThePalette": {
+     "least": 15.7,
+     "tenthOfThePixelsWithin": 85.8,
+     "halfWithin": 126.9
+    },
+    "meanColourOfTheLookBeside": [
+     154,
+     173,
+     137
+    ],
+    "meanColourOfTheMarkAlone": [
+     103,
+     126,
+     127
+    ],
+    "edgePx": 15871,
+    "edgePxTheLookChanges": 1221,
+    "edgeMeanChange": 30.4,
+    "edgeOuterPx": 10002,
+    "edgeOuterPxTheLookChanges": 402,
+    "edgeOuterMeanChange": 30.7,
+    "edgeInnerPx": 5869,
+    "edgeInnerPxTheLookChanges": 819,
+    "edgeInnerMeanChange": 30.3,
+    "edgeLightWithTheLook": 53.3,
+    "edgeLightWithout": 51.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     72,
+     95,
+     -269,
+     -61
+    ],
+    "ride": null,
+    "cut": [
+     906,
+     149,
+     1567,
+     693
+    ],
+    "before": {
+     "edgePx": 15840,
+     "edgePxTheLookChanges": 2265,
+     "edgeLightWithTheLook": 55.7,
+     "edgeLightWithout": 51.0,
+     "lookPx": 34738,
+     "lookPxInTheMark": 15296,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   },
+   "blue_yellow": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.42,
+     -0.17
+    ],
+    "markEdgesOffPx": {
+     "left": 0.38,
+     "right": 0.45,
+     "top": -0.21,
+     "bottom": -0.14
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 37916,
+    "lookPxBesideTheMark": 19438,
+    "lookPxInTheMark": 18478,
+    "coloursTheMarkAloneShows": 36,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 274,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 17.7,
+     "tenthOfThePixelsWithin": 76.7,
+     "halfWithin": 123.0
+    },
+    "insideToThePalette": {
+     "least": 24.6,
+     "tenthOfThePixelsWithin": 84.0,
+     "halfWithin": 100.5
+    },
+    "meanColourOfTheLookBeside": [
+     154,
+     173,
+     137
+    ],
+    "meanColourOfTheMarkAlone": [
+     172,
+     106,
+     48
+    ],
+    "edgePx": 16196,
+    "edgePxTheLookChanges": 1285,
+    "edgeMeanChange": 34.1,
+    "edgeOuterPx": 10251,
+    "edgeOuterPxTheLookChanges": 416,
+    "edgeOuterMeanChange": 34.5,
+    "edgeInnerPx": 5945,
+    "edgeInnerPxTheLookChanges": 869,
+    "edgeInnerMeanChange": 34.0,
+    "edgeLightWithTheLook": 38.8,
+    "edgeLightWithout": 38.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     72,
+     95,
+     -269,
+     -61
+    ],
+    "ride": null,
+    "cut": [
+     906,
+     149,
+     1567,
+     693
+    ],
+    "before": {
+     "edgePx": 16166,
+     "edgePxTheLookChanges": 2336,
+     "edgeLightWithTheLook": 39.5,
+     "edgeLightWithout": 38.0,
+     "lookPx": 39175,
+     "lookPxInTheMark": 19733,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   }
+  },
+  "fireball 1.1": {
+   "default": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.07,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.53,
+     "right": -0.4,
+     "top": -0.47,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 57525,
+    "lookPxBesideTheMark": 39195,
+    "lookPxInTheMark": 18330,
+    "coloursTheMarkAloneShows": 58,
+    "besideOfAColourTheMarkShows": 2062,
+    "insideOfAColourTheMarkShows": 4161,
+    "besideNearCoreOrFill": 11,
+    "insideNearCoreOrFill": 461,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 18.9,
+     "tenthOfThePixelsWithin": 64.4,
+     "halfWithin": 89.4
+    },
+    "insideToThePalette": {
+     "least": 27.0,
+     "tenthOfThePixelsWithin": 52.9,
+     "halfWithin": 78.9
+    },
+    "meanColourOfTheLookBeside": [
+     204,
+     107,
+     44
+    ],
+    "meanColourOfTheMarkAlone": [
+     164,
+     94,
+     65
+    ],
+    "edgePx": 15003,
+    "edgePxTheLookChanges": 612,
+    "edgeMeanChange": 62.7,
+    "edgeOuterPx": 10267,
+    "edgeOuterPxTheLookChanges": 183,
+    "edgeOuterMeanChange": 72.9,
+    "edgeInnerPx": 4736,
+    "edgeInnerPxTheLookChanges": 429,
+    "edgeInnerMeanChange": 58.3,
+    "edgeLightWithTheLook": 38.6,
+    "edgeLightWithout": 36.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     -111,
+     -96,
+     -149,
+     -117
+    ],
+    "ride": null,
+    "cut": [
+     713,
+     268,
+     1374,
+     812
+    ],
+    "before": {
+     "edgePx": 14909,
+     "edgePxTheLookChanges": 2443,
+     "edgeLightWithTheLook": 46.9,
+     "edgeLightWithout": 36.1,
+     "lookPx": 60100,
+     "lookPxInTheMark": 20735,
+     "insideNearCoreOrFill": 473,
+     "besideNearCoreOrFill": 5
+    }
+   },
+   "red_green": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.07,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.53,
+     "right": -0.4,
+     "top": -0.47,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 58435,
+    "lookPxBesideTheMark": 38930,
+    "lookPxInTheMark": 19505,
+    "coloursTheMarkAloneShows": 111,
+    "besideOfAColourTheMarkShows": 91,
+    "insideOfAColourTheMarkShows": 807,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 71.9,
+     "tenthOfThePixelsWithin": 185.2,
+     "halfWithin": 259.5
+    },
+    "insideToThePalette": {
+     "least": 39.9,
+     "tenthOfThePixelsWithin": 140.2,
+     "halfWithin": 193.2
+    },
+    "meanColourOfTheLookBeside": [
+     205,
+     108,
+     44
+    ],
+    "meanColourOfTheMarkAlone": [
+     99,
+     124,
+     123
+    ],
+    "edgePx": 14647,
+    "edgePxTheLookChanges": 568,
+    "edgeMeanChange": 65.2,
+    "edgeOuterPx": 10007,
+    "edgeOuterPxTheLookChanges": 156,
+    "edgeOuterMeanChange": 78.1,
+    "edgeInnerPx": 4640,
+    "edgeInnerPxTheLookChanges": 412,
+    "edgeInnerMeanChange": 60.3,
+    "edgeLightWithTheLook": 52.3,
+    "edgeLightWithout": 50.9,
+    "edgeOuterChangedOffTheKnightPx": [
+     -111,
+     -96,
+     -149,
+     -120
+    ],
+    "ride": null,
+    "cut": [
+     713,
+     268,
+     1374,
+     812
+    ],
+    "before": {
+     "edgePx": 14544,
+     "edgePxTheLookChanges": 2347,
+     "edgeLightWithTheLook": 56.7,
+     "edgeLightWithout": 50.9,
+     "lookPx": 61080,
+     "lookPxInTheMark": 21982,
+     "insideNearCoreOrFill": 0,
+     "besideNearCoreOrFill": 0
+    }
+   },
+   "blue_yellow": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.07,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.53,
+     "right": -0.4,
+     "top": -0.47,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 57467,
+    "lookPxBesideTheMark": 39324,
+    "lookPxInTheMark": 18143,
+    "coloursTheMarkAloneShows": 39,
+    "besideOfAColourTheMarkShows": 2446,
+    "insideOfAColourTheMarkShows": 3173,
+    "besideNearCoreOrFill": 9270,
+    "insideNearCoreOrFill": 2447,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 1.4,
+     "tenthOfThePixelsWithin": 19.7,
+     "halfWithin": 64.2
+    },
+    "insideToThePalette": {
+     "least": 4.7,
+     "tenthOfThePixelsWithin": 28.1,
+     "halfWithin": 61.2
+    },
+    "meanColourOfTheLookBeside": [
+     204,
+     107,
+     44
+    ],
+    "meanColourOfTheMarkAlone": [
+     168,
+     104,
+     46
+    ],
+    "edgePx": 14982,
+    "edgePxTheLookChanges": 612,
+    "edgeMeanChange": 62.3,
+    "edgeOuterPx": 10249,
+    "edgeOuterPxTheLookChanges": 183,
+    "edgeOuterMeanChange": 72.5,
+    "edgeInnerPx": 4733,
+    "edgeInnerPxTheLookChanges": 429,
+    "edgeInnerMeanChange": 58.0,
+    "edgeLightWithTheLook": 40.6,
+    "edgeLightWithout": 38.0,
+    "edgeOuterChangedOffTheKnightPx": [
+     -111,
+     -96,
+     -149,
+     -117
+    ],
+    "ride": null,
+    "cut": [
+     713,
+     268,
+     1374,
+     812
+    ],
+    "before": {
+     "edgePx": 14889,
+     "edgePxTheLookChanges": 2441,
+     "edgeLightWithTheLook": 48.8,
+     "edgeLightWithout": 38.1,
+     "lookPx": 60082,
+     "lookPxInTheMark": 20590,
+     "insideNearCoreOrFill": 2572,
+     "besideNearCoreOrFill": 9217
+    }
+   }
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - AFTER the marks lines over the looks - the Bell, the Rune Stones, the Horn and the Fireball beside a danger mark in the three palettes, the palest paving, wide - main 82bb6099 under 0faf5e1a - 2058x3659.jpg",
+   "bytes": 2347902
+  },
+  {
+   "file": "Dusk Knight - AFTER the marks lines over the looks - the Bell, the Rune Stones, the Horn and the Fireball beside a danger mark in the three palettes, the darkest floor, wide - main 82bb6099 under 0faf5e1a - 2058x3663.jpg",
+   "bytes": 2225454
+  },
+  {
+   "file": "Dusk Knight - before and after the marks lines over the looks - the Fireball beside a danger mark in the three palettes, the palest paving, wide - T55 trial 657fe240 over main 82bb6099 under 0faf5e1a - 2058x1883.png",
+   "bytes": 2754555
+  }
+ ],
+ "beforeAndAfter": {
+  "case": "fireball 1.5",
+  "pairs": {
+   "default": {
+    "pxThatDiffer": 9563,
+    "of": 360128
+   },
+   "red_green": {
+    "pxThatDiffer": 9555,
+    "of": 360128
+   },
+   "blue_yellow": {
+    "pxThatDiffer": 9570,
+    "of": 360128
+   }
+  }
+ }
+}
