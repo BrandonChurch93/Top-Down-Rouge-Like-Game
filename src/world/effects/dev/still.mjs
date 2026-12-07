@@ -1856,7 +1856,13 @@ try {
         if (typeof a.wings === 'string' && !wingsSaid) { const [p, l, sh, pa] = a.wings.split(','); wingsSaid = { ...(await w.page.evaluate(([x, y, z, q]) => window.effectsDev.wingsAs(x, y, z, q), [Number(p), Number(l), sh === 'offer' ? 'offer' : 'game', pa === undefined ? 1 : Number(pa)])), by: 'the dev page: the wings\' boxes as twins on the ground under the marks, outside the ground looks\' capped layer; nothing of it in the game' }; }
         // --marksstand "circle,1.6,1.2,0.5;capsule,0,-1,0.5,quarter" [--marksfrom <a tellscan's json>]: A SHEET'S STAND-IN MARKS laid at the tick of --pulse (dev.ts, marksStand), copies of
         // the ride's own marks or of the copies a scan of another ride wrote; with them every later still is drawn once more WITHOUT them, as level-<window>-t<tick>-nomarks.png
-        if (typeof a.marksstand === 'string' && !marksSaid && pulsed) {
+        // --marksat 904 (a film's): the marks are laid at that tick, before the pulse, in place of at the pulse's (the ride must not have passed it: --tick below it)
+        const marksAt = typeof a.marksat === 'string' ? Number(a.marksat) : -1;
+        if (typeof a.marksstand === 'string' && !marksSaid && marksAt > 0 && marksAt <= t) {
+          const here = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [marksAt]);
+          if (here.tick !== marksAt) { failed = true; console.error(`effects still: ${name}: --marksat ${marksAt}: the ride stands at tick ${here.tick}`); break; }
+        }
+        if (typeof a.marksstand === 'string' && !marksSaid && (marksAt > 0 ? marksAt <= t : pulsed)) {
           if (typeof a.marksfrom === 'string') { const given = JSON.parse(readFileSync(at(a.marksfrom), 'utf8')).copies; for (const c of given) await w.page.evaluate(([k, h, n]) => window.effectsDev.markGive(k, h, n), [c.kind, c.hazard, c.seen]); }
           const list = a.marksstand.split(';').map((row) => { const [kind, dx, dy, share, q] = row.split(','); return { kind, dxL: Number(dx), dyL: Number(dy), share: Number(share), quarter: q === 'quarter' }; });
           marksSaid = { laid: await w.page.evaluate(([ls]) => window.effectsDev.marksStand(ls), [list]), by: 'the dev page: stand-in danger marks in a copy of the state, standing where they were laid; they hurt nobody; not of a ride' };
