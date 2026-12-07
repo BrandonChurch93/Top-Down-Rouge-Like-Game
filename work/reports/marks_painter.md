@@ -4,6 +4,102 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 83: THE LOOK OF A SPENT STRIKE (WorldItem.seen 'spent'), THREE LOOKS BY HAND; A SHEET FIRST, NOTHING WIRED (Dec 6, 2026; written 5:46 PM MT, clock read)
+
+The lead's ruling of 3:30 PM MT: "a hazard seen and hurting no more stays to the end of its strike (the word:
+the contract builder; the rule: the rider field builder; the look of a spent strike: yours, a sheet first when
+the word stands)". My row named in the mail of MARKS 82; his YES at 5:41 PM MT: "the look of a spent strike,
+red first on a dev lay, a sheet first."
+
+BRANCH `agent/world-marks-spent`, made from MARKS 82's head 788e210c (which holds the contract's e05eb983: the
+word `seen`, src/contracts/world.ts l.546). Main was d76bc4f5 when written; nothing of this branch is in it.
+NOT MERGED HERE: the scene's 869a69d7 that WRITES the word. So the word is handed by hand on the dev page.
+
+THE PLAN'S LINES: game-plan/LEAD-RULINGS.md l.366 (LR279: "A mark's outline stays whole and fixed from its
+first tell frame until its own strike ends, then clears all at once"); the lead's bound of 10:16 AM MT ("THE
+PART THAT HURTS NOW is the strongest thing in the mark"); the word itself, src/contracts/world.ts l.546.
+
+THE LAW AS BUILT (numbers.ts, SPENT; paint.ts, paintSpent, spentLook, spentByHand):
+- A spent mark keeps its OUTLINE whole and fixed (LR279) and loses everything that says "this hurts now": the
+  hot fill, the front, the crescent, the accent. It is STILL: the same parts in its tell at every share, in
+  its strike at every time, with Reduce Motion or without.
+- Three looks, a name each, for the ruling: `shell` (the two edge lines, nothing inside); `cold` (the two
+  edge lines and the wash at the tell's first strength); `dark` (the dark edge and that wash, no pale edge,
+  and no pale line above the bodies).
+- THE LEVER `SPENT.inGame` IS OFF: with it off the game's painter lays a spent item as one with no word, part
+  for part (a clause holds it). `spentByHand` is called by the dev page alone.
+
+PICKS (working picks, each for the lead's ruling):
+1. The kept look is `shell` (LR279, LEAD-RULINGS.md l.366: the outline is what stays; the 10:16 AM bound:
+   nothing in a mark that hurts nobody may be as strong as a part that hurts).
+2. A spent item still in its TELL wears the same look as one in its strike (STATED by the scene builder's
+   mail of 5:34 PM MT: his 869a69d7 writes the word "in its tell and in its strike"; not read by me).
+3. A lingering patch is never spent: it is painted as before the word (a patch has no strike to be spent).
+4. A word other than `spent` is no word: the mark is painted as before, by hand too.
+5. On the dev page a swept cone is handed as the WHOLE fan as locked (the sum of dev/sweep-hand.ts), not as
+   the part the blade has crossed.
+6. Under `dark` the wash reaches under the dark edge (no pale edge lies there to end it under).
+
+RED FIRST: 2634ee4dc, tests/world/marks/spent.test.ts, 11 clauses. MEASURED 5:35 PM MT on the painter of
+MARKS 82: 10 failed, 1 passed (the one green: "nothing is wired").
+
+THE TEST WAS MENDED TWICE AFTER ITS RED, said plainly:
+(a) the outline. The first writing took every line-coloured part of the strike for the outline; a cone's
+    strike lays its crescent in those colours. Now `outlineOf(name)` is the strike's line-coloured parts that
+    the tell's first frame and the tell's middle lay alike. Used in the SHELL, COLD and DARK clauses.
+(b) the DARK clause's wash. The first writing asked the strike's wash part for part; that wash ends under the
+    pale edge, and with no pale edge the first sheet showed a bare line of floor inside the dark edge. Now the
+    clause asks: the wash at the tell's first strength once wherever the strike lays its own, and no bare
+    place where the strike's pale edge lies. The painter was changed with it (pick 6).
+Two unused names were taken out of the test for tsc (the import of `widths` and one constant).
+
+MEASURED (5:42 to 5:45 PM MT, ALONE on this machine, niced; nothing ran beside):
+- THE LIST (tests/world/marks, tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts,
+  tests/sim/contract, tests/scenes/level/aura-clear-of-bar.test.ts, tests/no-clock.test.ts,
+  tests/engine-math.test.ts, tests/tools/mark-floor.test.ts): 170 files, 2,917 passed / 0 failed / 0 skipped,
+  135.5 s. Against MARKS 82's 169 files and 2,905: spent.test.ts (11) and one more clause of limits.test.ts
+  (77 to 78: the new file's time limit).
+- tsc: 0 errors. `npm run build`: exit 0.
+- Free space after: 15,275 MB.
+- 48 stills (two lands, two windows, 12 shots each; software drawing, SwiftShader; the real GPU UNKNOWN), each
+  asked HELD (the page's word `still`). The page handed marks as spent on the 24 spent shots and on no other
+  (the script stops otherwise).
+- Each sheet is written only after its 19 pictures are proved to differ, every two of them: 171 pairs a sheet.
+- The stills and sheets were made after the last change of code.
+
+THE SHEETS (assets-src/marks/proof/, each under 3,000,000 B; hand-set on the dev page, HELD, not wired):
+- Dusk Knight - spent strike three looks palest floor computer - 3812x2512.png
+- Dusk Knight - spent strike three looks darkest floor computer - 3812x2512.png
+- Dusk Knight - spent strike three looks palest floor upright phone - 4562x2571.png
+- Dusk Knight - spent strike three looks darkest floor upright phone - 4562x2571.png
+Rows: a ring under a pack; a lane under a pack; Castellan Vane's swept cone V1 with the lord's stand-in and
+the rider in the fan; the ring's rim under a body made 3 times larger. Columns: the tell | the strike that
+hurts | shell | cold | dark.
+
+WHAT A FRESH EYE WOULD FAULT (all four looked at, at half size; two cuts at full size), by kit/FAULTS.md:
+- `cold`, ONE THING READS AS ANOTHER: it is a tell at its start. On the darkest floor it stands closest of
+  the three to the strike that hurts: the same pale edge, a wash a little weaker.
+- `shell`, ONE THING READS AS ANOTHER (lesser): an empty outline may be read as a warning that has just
+  begun. EMPTY OR UNFINISHED AREA: on a large fan nothing says why the line is there.
+- `dark`, VISIBLE SEAM OR EDGE lost: on the darkest floor the dark edge nearly joins the floor and the mark
+  reads as a stain, with no line above the bodies to carry its edge across them.
+- FLICKER OR POP at the tick a strike turns spent: UNKNOWN, no film was made.
+- The swept cone's spent look is the whole fan while its strike showed a part: the outline does not move, the
+  fill goes. Whether that reads as a pop is UNKNOWN without a film.
+
+NOT RUN, NOT DONE:
+- The whole `npm test`: NOT RUN (the rule of 3:36 AM MT). No ride of the game. No film.
+- Nothing is wired: `SPENT.inGame` is false. The scene's writer (869a69d7) is not merged here, so no still of
+  the game holds a spent mark.
+- The neutral notice and the Muster Line's plain band carry the word too (the scene builder's mail of 5:34
+  PM MT); neither goes through this painter's danger path, and neither is read here.
+- Other dev pages, the other mark kinds of the lords (beam, bolt, gust), a chain's marks: not on the sheet.
+- Still open from before: T-joins; the closing wedge with an open hole; an `over` still of the game; a still
+  of the game with the kept strike; `boltLine.track` joined with the one line; the shake on other dev pages.
+
+Takes: 0 made, 0 kept (this part is code: kit/03 l.114). Start 2:32 AM MT Dec 3. Working minutes: 5,056.
+
+
 ## MARKS 82: A BENT BOLT'S ONE FILL, ONE HEAD LINE AND CLOSED END, READ OFF boltTold AND boltOver; A SHEET FIRST, NOTHING WIRED (Dec 6, 2026; written 5:29 PM MT, clock read)
 
 The lead's order of 5:03 PM MT: "the reader of boltTold and boltOver (a bolts one fill and closed end), red
