@@ -78,7 +78,7 @@ import type { HoldStillOwn } from '../../../sim/boss/bombardier-la1';
 import { soundCues } from '../../../data/index';
 import { ogreBoot, ogreDust, ogreDustPieces } from './ogre';
 import type { OgreDustWay } from './ogre';
-import { hoofDust, hoofRingLong, hoofRingWide } from './hoof';
+import { hoofDust, hoofKickAt, hoofRingLong, hoofRingWide } from './hoof';
 import type { HoofDustWay, HoofStride } from './hoof';
 import { crankGlint, crankGlintFacts } from './crank';
 import type { CrankGlintWay, CrankSpin } from './crank';
@@ -2556,8 +2556,10 @@ const effectsDev = {
    * THE HOOF-DUST OF A SHEET (see `withHoofDust`): the offer the page lays on every stride that fell through a throw's tell while he rode, from the next
    * picture on; null: none (the game as it is). Answers the puff's life in ticks (one stride), and for each such stride alive at this tick where it fell in
    * the picture (px), his radius in px, the share of its life gone and the ring's breadth the draft lays at that share.
+   * `share`: the share between two ticks the next picture is drawn at (`show(share)`; the painter's moment is the tick plus that share, src/contracts/world.ts,
+   * `now`): the facts of the kick (F, H: which piece, how much of it is left, `drawnAfter` the stride) are said for THAT moment, as the picture draws them.
    */
-  hoofDustAs(way: HoofDustWay | null, layer: 'under' | 'ground' = 'under'): { way: string | null; layer: string; lifeTicks: number; live: { tick: number; age: number; t: number; px: number; py: number; rPx: number; widePx: number; hx: number; hy: number }[] } {
+  hoofDustAs(way: HoofDustWay | null, layer: 'under' | 'ground' = 'under', share = 0): { way: string | null; layer: string; lifeTicks: number; live: { tick: number; age: number; t: number; px: number; py: number; rPx: number; widePx: number; hx: number; hy: number; kick: { frame: string; rootPx: number[]; widePx: number; highPx: number; side: number; left: number; drawnAfter: number } | null }[] } {
     const st = need().state;
     if (way && layer === 'ground' && (st.shapes ?? []).some((sh) => (sh as unknown as { weapon?: string }).weapon === HOOF_GROUND_LOOK)) throw new Error(`hoofDustAs: this ride carries a shape of the look ${HOOF_GROUND_LOOK}; the offer in the ground looks' layer is not shown on it`);
     // the painter of the look the last offer wore is taken away; the page's own painter of that look is not put back (no ride of this sheet carries either)
@@ -2566,7 +2568,7 @@ const effectsDev = {
     if (way) register('shape', layer === 'ground' ? HOOF_GROUND_LOOK : PYRE_LOOK, ANY, (item, sink) => { const s = hoofDustOf.get(item.id); if (s) hoofDust(frameInfo, hoofDustWay ?? 'P', s, ((sink.now ?? need().state.clock.tick) - s.tick) / strideTicks(), sink); });
     const v = st.view, k = Math.max(width / v.w, height / v.h), life = strideTicks(), now = st.clock.tick;
     const r2 = (n: number): number => Math.round(n * 100) / 100;
-    const live = stridesSeen.filter((s) => s.told && s.rode && now - s.tick >= 0 && now - s.tick < life).map((s) => ({ tick: s.tick, age: now - s.tick, t: (now - s.tick) / life, px: r2(width / 2 + (s.x - v.x) * k), py: r2(height / 2 + (s.y - v.y) * k), rPx: r2(s.r * k), widePx: r2((way === 'Q' || way === 'R' || way === 'U' || way === 'K' ? hoofRingLong((now - s.tick) / life) : hoofRingWide(s.r, (now - s.tick) / life)) * k), hx: s.hx, hy: s.hy }));
+    const live = stridesSeen.filter((s) => s.told && s.rode && now - s.tick >= 0 && now - s.tick < life).map((s) => ({ tick: s.tick, age: now - s.tick, t: (now - s.tick) / life, px: r2(width / 2 + (s.x - v.x) * k), py: r2(height / 2 + (s.y - v.y) * k), rPx: r2(s.r * k), widePx: r2((way === 'Q' || way === 'R' || way === 'U' || way === 'K' ? hoofRingLong((now - s.tick) / life) : hoofRingWide(s.r, (now - s.tick) / life)) * k), hx: s.hx, hy: s.hy, kick: way === 'F' || way === 'H' ? ((): { frame: string; rootPx: number[]; widePx: number; highPx: number; side: number; left: number; drawnAfter: number } | null => { const q = hoofKickAt(frameInfo, s, (now + share - s.tick) / life, way === 'H'); return q ? { drawnAfter: now + share - s.tick, frame: q.frame, rootPx: [r2(width / 2 + (q.x - v.x) * k), r2(height / 2 + (q.y - v.y) * k)], widePx: r2(q.w * k), highPx: r2(q.h * k), side: q.side, left: r2(q.left) } : null; })() : null }));
     return { way, layer: hoofDustLayer, lifeTicks: life, live };
   },
   /** THE STRIDES the page saw in the Badger's fight so far (see `watchStrides`), the Keg Lob's rings with the ticks of each throw's tell, and what the rules say on this tick: the ticks he has stood, whether a throw's tell is on. */

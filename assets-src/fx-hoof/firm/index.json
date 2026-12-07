@@ -1,0 +1,167 @@
+{
+ "made_from": "pieces/index.json",
+ "take_sha256": "ff204836363a00ad9e586323e3dd736de9f96f4966dde8edc6a81feb47c21de6",
+ "wide_share_of_the_horse": 0.42,
+ "horse_long_L": 0.9555,
+ "edge_dark_L": 0.0207,
+ "take_px_a_L_at_the_laid_size": 615.48,
+ "outline_wanted_px": 12.74,
+ "pieces": [
+  {
+   "name": "kick-1-young",
+   "file": "firm/kick-1-young.png",
+   "size": [
+    261,
+    210
+   ],
+   "root": [
+    194,
+    188
+   ],
+   "root_share": [
+    0.7433,
+    0.8952
+   ],
+   "outline_before_px": 7,
+   "grown_px": 6,
+   "outline_after_px": 13,
+   "outline_colour": [
+    22,
+    8,
+    2
+   ],
+   "painted_px": 34253,
+   "bytes": 57222
+  },
+  {
+   "name": "kick-2-young",
+   "file": "firm/kick-2-young.png",
+   "size": [
+    287,
+    211
+   ],
+   "root": [
+    210,
+    195
+   ],
+   "root_share": [
+    0.7317,
+    0.9242
+   ],
+   "outline_before_px": 8,
+   "grown_px": 5,
+   "outline_after_px": 13,
+   "outline_colour": [
+    23,
+    8,
+    2
+   ],
+   "painted_px": 38359,
+   "bytes": 65241
+  },
+  {
+   "name": "kick-3-young",
+   "file": "firm/kick-3-young.png",
+   "size": [
+    313,
+    257
+   ],
+   "root": [
+    231,
+    220
+   ],
+   "root_share": [
+    0.738,
+    0.856
+   ],
+   "outline_before_px": 8,
+   "grown_px": 5,
+   "outline_after_px": 13,
+   "outline_colour": [
+    22,
+    8,
+    2
+   ],
+   "painted_px": 44820,
+   "bytes": 77144
+  },
+  {
+   "name": "kick-1-late",
+   "file": "firm/kick-1-late.png",
+   "size": [
+    391,
+    258
+   ],
+   "root": [
+    295,
+    239
+   ],
+   "root_share": [
+    0.7545,
+    0.9264
+   ],
+   "outline_before_px": 7,
+   "grown_px": 6,
+   "outline_after_px": 13,
+   "outline_colour": [
+    24,
+    9,
+    2
+   ],
+   "painted_px": 60898,
+   "bytes": 98564
+  },
+  {
+   "name": "kick-2-late",
+   "file": "firm/kick-2-late.png",
+   "size": [
+    413,
+    290
+   ],
+   "root": [
+    313,
+    266
+   ],
+   "root_share": [
+    0.7579,
+    0.9172
+   ],
+   "outline_before_px": 7,
+   "grown_px": 6,
+   "outline_after_px": 13,
+   "outline_colour": [
+    23,
+    9,
+    2
+   ],
+   "painted_px": 69612,
+   "bytes": 111151
+  },
+  {
+   "name": "kick-3-late",
+   "file": "firm/kick-3-late.png",
+   "size": [
+    444,
+    302
+   ],
+   "root": [
+    330,
+    282
+   ],
+   "root_share": [
+    0.7432,
+    0.9338
+   ],
+   "outline_before_px": 7,
+   "grown_px": 6,
+   "outline_after_px": 13,
+   "outline_colour": [
+    24,
+    9,
+    2
+   ],
+   "painted_px": 76906,
+   "bytes": 122083
+  }
+ ]
+}

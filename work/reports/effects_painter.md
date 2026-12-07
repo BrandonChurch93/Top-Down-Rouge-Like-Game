@@ -1,5 +1,45 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 10:37 AM MT: THE ONE TAKE OF THE HOOF-DUST PIECE (the kick) and ITS SHEET, beside the game as it is; a scratch on the dev page
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A SCRATCH: nothing built, nothing wired, in no pack of the game, rides in no round. The head is a push, not a hand-in. src/data/MANIFEST.json: not moved. No ride stored.
+
+THE ORDER (lead, 9:50 AM): "THE FILM LOSES K. RULED by my ruling of 8:09 AM (b): YES, ONE take as you describe it (two or three small shapes of dry earth thrown back from a hoof, the dark outline of the game, its angle; laid small and whole at the hind hooves early in the stride and gone quickly, one firm beat a stride); a sheet before any build, on the fill of a tell and on bare earth, computer and upright phone at true size, beside the game as it is."
+
+THE TAKE (take 37 of this job in all; 1 of this folder; made 10:11 AM MT, the clock read after the tool answered)
+- Model `gpt_image_2_6_flare`, named in the call; `background: "transparent"`; asked 16:9, the tool gave 1536x1024 RGBA. MEASURED on the file: 1,569,696 B, sha256 ff204836363a00ad9e586323e3dd736de9f96f4966dde8edc6a81feb47c21de6, its `caBX` block 23,588 B with the version string `gpt-image-2.6-flare`.
+- Passed in: the cut of approved EN4-3 (the Badger; the same file the kegs' takes passed in) for the style and the outline; the knight's horse's kept key `horse-gallop-1` for the weight of the outline and the size of one hoof. Nothing rejected passed in. The prompt whole: `assets-src/fx-hoof/original/prompts.json`.
+- What came: six pieces, none touching: three young kicks and the same three opened, tan billows and dark clods in a dark outline, thrown to the left from a root at the lower right. As asked. KEPT as a working picture. Brandon has not seen it. IN THE GAME: NO.
+- The danger colour (`research/round6/tools/danger_check.py` of main c1274b26, read by its path with no fetch): 268,128 px, 0 in the window: PASS. On the picture: no letter, number, character or brand (LOOKED AT).
+- `assets-src/fx-hoof/cut.py` cuts the six by the alpha (nothing scaled or repainted) into `pieces/` with each piece's root; `firm.py` (NO TAKE) grows each outline outward by code in its own colour to the bodies' dark edge at the laid size (`edge_dark_L`, BALANCE-feel.md l.214, read by name): 7 or 8 px of the take before, 13 after, 12.74 wanted. `RECIPE.md` holds the record. No `part.json`: the packer leaves the folder out.
+
+THE DRAFT (src/world/effects/dev/ alone)
+- `hoof.ts`: ways `F` (the cut pieces) and `H` (the grown outline). One kick a stride that falls through a throw's tell while he rides (as P to K before it), which of the three by the stride's own tick; its root on the hind hoof as the knight's rig marks it (rig.json, fallPlay.hoof, read and not written), thrown back from the way the horse is drawn; WHOLE from its first tick; the young piece, then the opened piece at the same scale; whole until 0.4 of the stride, gone by 0.52. Under the marks and under the bodies (the place ruled for the Ogre's dust, 5:57 AM). Every share a PICK of the sheet (`HOOF_KICK`), none a number of the game.
+- `still.mjs --scratchpieces <folder>:<pack>:<part>[,...]`: lists the pieces in the run's own COPIED pack (a sheet each), never in public/assets. `--hoofway <way>` for the film mode. `dev.ts hoofDustAs(way, layer, share)`: the kick's facts are now said for the moment the picture is DRAWN at (the tick plus the share between two ticks). FOUND AND CURED on the way: the first facts said "0.67 of it left" from the state's tick while the picture, drawn a tick's share later, laid 0.33 (the stills' own difference from the game as it is fell to 0.31 of the whole piece's, not 0.67); the stills were made again and the sheet says what was drawn.
+
+THE SHEET (committed under assets-src/fx-hoof/proof/, mailed): `Dusk Knight - The Badgers hoof-dust, the kick of the one take beside the game as it is, on the fill of a tell and on bare earth, computer and upright phone at true size, a scratch - main c1274b26 - 1604x1487.png`, 2,053,359 B.
+- Each window: the game as it is, F, H, at seven moments of ONE ride (level 1.5, seed 20261202, the reins never let go): on the fill early in a tell, on two fills deep (the young piece, the opened piece, thinning out), on bare earth (the same three); and the place doubled for H at three of them. The bodies are those of main c1274b26.
+- MEASURED by `kick_sheet.py` on the stills (proof/kick-measures.json): on every tick the three stills are of one size and no two equal pixel for pixel (F against H differ in 412 to 1,481 px); no px differs from the game as it is outside the box the page laid; on the 20 stills of a whole piece each side of the differing box lies within 1.53 px of the laid side (0 wanted; 19 of the 20 within 1 px). The laid pieces: young 35.74 px across on the computer and 43.09 on the phone (39.12 and 47.16 for the third kick), opened 51.86 and 62.52 (55.89 and 67.38).
+- HOW STRONG, the mean difference of the differing px from the game as it is (sum of the three colours; computer, the phone within 3 of it): on bare earth F 159.5, H 185.9 (young), F 121.3, H 142.7 (opened); on the fill early in the tell F 101.9, H 124.4; two fills deep F 66.0, H 78.2 (young), F 60.4, H 77.1 (opened); thinning out 20 to 44.
+- TRIED AND DROPPED (not on the sheet): H in the ground looks' layer (over the fill, under the bodies, held to the plan's cap). MEASURED anew at 10:37 AM on four stills of the computer (out/work/hg_w, the first stills having been written over; the same measure, the stills' px differing from the game as it is): two fills deep 82.9 against H's 78.2 (young) and 70.3 against 77.1 (opened); on bare earth 68.8 against 185.9 (young) and 78.5 against 142.7 (opened). No gain under a fill worth the name, and on bare earth 0.37 to 0.55 of H. It cures nothing and weakens the mark (as the lead said of Kg). The phone: NOT measured for it.
+
+WHAT A FRESH EYE WOULD FAULT (assets-src/fx-hoof/faults/kick.txt, by the kinds of kit/FAULTS.md; LOOKED AT at true size, not in motion)
+- On bare earth it is found at a glance on both windows: a small firm tan shape with a dark outline at the hind hooves. H holds the shape better than F (F's outline is about 1 px on the computer, thinner than every body's edge).
+- One thing reads as another: the billows are round like a small cloud; under a fill the kick takes the fill's red and is a darker drawn shape inside the danger mark, not found at a glance two fills deep, found if looked for.
+- Flicker or pop, motion: the change from the young to the opened piece (half as wide again) at once, and whether one a stride reads as a firm beat: UNKNOWN until a film.
+- Parts pass through each other: at the gallop the hind legs swing over the root on some keys (the kick is under the bodies).
+
+MEASURED on this tree: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/effects/ --testTimeout 240000`: 41 files, 726 passed, 0 failed, 0 skipped, 5 expected fail. The build: NOT RUN (a push of a scratch).
+
+NOT DONE: no film of the kick; nothing built or wired; no part.json; the scene says no word of a stride (a line for kit/REQUESTS.md only after a ruling).
+
+QUESTIONS to the lead, each with my pick
+- (a) F or H: H (the outline of the bodies' own weight, by code, no take).
+- (b) The place: under the marks, as ruled; then the kick is firm on bare earth and faint inside a deep fill. My pick: YES, it stays under the marks (nothing may hide a warning), and the fault goes with it.
+- (c) ONE film before any build (H beside the game as it is, riding through a tell and stopping, both windows, true speed then a quarter): YES.
+
 ## Dec 7, 2026, 9:48 AM MT: THE FILM OF THE BADGER'S HOOF-DUST (K beside the game as it is), a draft on the dev page; and THE CAUSE of the Ogre dust's downward offset
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

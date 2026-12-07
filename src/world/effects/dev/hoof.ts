@@ -25,6 +25,17 @@
 // laid in the pale colour alone, once; the painted puff itself, which is smoke, is not laid. No take.
 // R, THE SAME CURE OF THE PUFF: P of the breadth of the horse's own length at its end in place of `ruledWide` of the knight's radius. Everything else is P's.
 //
+// F, THE KICK OF THE ONE TAKE (the film of K, Dec 7, 2026, 9:48 AM MT, LOST K: under a Keg Lob's fill it is a paler patch of the fill and no dust; the lead's
+// ruling of 9:50 AM MT: "YES, ONE take as you describe it (two or three small shapes of dry earth thrown back from a hoof, the dark outline of the game, its
+// angle; laid small and whole at the hind hooves early in the stride and gone quickly, one firm beat a stride); a sheet before any build, on the fill of a tell
+// and on bare earth, computer and upright phone at true size, beside the game as it is"): one of the three kicks of assets-src/fx-hoof (a WORKING picture, in no
+// pack of the game: the page's still tool lists the cut pieces in its own copied pack, still.mjs --scratchpieces), the kick by the stride's own tick, its root
+// (where the hoof struck) on the hind hoof as the knight's rig marks it, thrown back from the way the horse is drawn; whole from its first tick (no coming in),
+// the young piece first, the opened piece after, gone well before the next stride. No ring, no pale shape, nothing of the Ogre's puff.
+// H, F WITH THE GAME'S OWN WEIGHT OF OUTLINE (the first stills of F: laid this small the take's outline is thinner on the screen than the dark edge the bodies
+// wear, game-plan/BALANCE-feel.md l.214): the same kicks, the same place, size and time, the pieces of assets-src/fx-hoof/firm (firm.py: the outline of each
+// cut piece grown outward by code, in its own colour, to `edge_dark_L` at the laid size; no take).
+//
 // What a stride would say as an item of the scene (the page hands the same): where the stride fell (his place on the ground), his radius, the way he rode, and
 // `t`, the share of the puff's life gone. The life is handed in by the page, which reads it by name (one stride of the gallop's painted keys, the knight's
 // painter's own plan): no number of the game is typed here. What stands in HOOF_DUST is the LOOK alone: shares, each a PICK of the sheet. Nothing here reads a
@@ -38,7 +49,7 @@ import RIG from '../../rider/rig.json';
 /** A stride as an item would say it: the tick it fell, his place on the ground on that tick, his radius, the unit way he rode. */
 export type HoofStride = { tick: number; x: number; y: number; r: number; hx: number; hy: number };
 /** The sheet's two offers. P: the ruled puff by the knight's radius. O: one small ring of hoof-dust. */
-export type HoofDustWay = 'P' | 'O' | 'Q' | 'R' | 'U' | 'K';
+export type HoofDustWay = 'P' | 'O' | 'Q' | 'R' | 'U' | 'K' | 'F' | 'H';
 
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
@@ -60,6 +71,44 @@ export const HOOF_DUST = {
   /** K: the firm piece's shape is laid this strong. */
   firm: 0.8,
 } as const;
+
+/** F: the frames of the kick as the still tool lists them in its copied pack (`<part>/<name>` of assets-src/fx-hoof/pieces/index.json). */
+export const HOOF_KICK_PART = 'fx-hoof-scratch';
+/** H: the frames of the kick with the grown outline (assets-src/fx-hoof/firm/index.json), listed the same way. */
+export const HOOF_FIRM_PART = 'fx-hoof-firm';
+const kickFrame = (n: number, age: 'young' | 'late', firm = false): string => `${firm ? HOOF_FIRM_PART : HOOF_KICK_PART}/kick-${n}-${age}`;
+/** THE LOOK of the kick, each a PICK of the sheet (none a number of the game): shares of the horse's own length and of one stride. */
+export const HOOF_KICK = {
+  /** So many kicks the take holds; one is laid a stride, by the stride's own tick. */
+  kinds: 3,
+  /** The FIRST kick's young piece is this share of the horse's length across; every piece is laid at that one scale, so the opened piece is as much larger as the take painted it. */
+  wide: 0.42,
+  /** The young piece until this share of the stride, the opened piece after it; whole until `thinFrom`, thinned evenly to nothing by `goneBy` (no pop at its end). */
+  youngTo: 0.16, thinFrom: 0.4, goneBy: 0.52,
+} as const;
+/** The hind hoof on the ground, in L from the rider's place for a rider looking right: the one hind hoof the knight's rig marks (../../rider/rig.json, fallPlay.hoof, the standing key; read, never written). */
+export function hindHoof(): readonly [number, number] {
+  const h = (RIG.fallPlay.hoof as unknown as Record<string, number[]>)['halt-1']!;
+  return [h[0]!, h[1]!];
+}
+/** F: which kick a stride wears, and the one scale every piece of it is laid at (L of the game for one L of the pack's frame). */
+export function hoofKickOf(book: FrameBook, s: HoofStride): { n: number; scale: number } | null {
+  const first = book(kickFrame(1, 'young'));
+  if (!first || !(first.wL > 0)) return null;
+  return { n: 1 + Math.min(HOOF_KICK.kinds - 1, Math.floor(shareOf(s.tick, 5) * HOOF_KICK.kinds)), scale: (horseLong() * HOOF_KICK.wide) / first.wL };
+}
+/** F: what is laid of a stride at the share `t` of the stride: the frame, where its root lies, its breadth and height in L, the side it is thrown from, how much of it is left. Null: nothing. */
+export function hoofKickAt(book: FrameBook, s: HoofStride, t: number, firm = false): { frame: string; x: number; y: number; w: number; h: number; side: number; left: number; ax: number; ay: number } | null {
+  const K = HOOF_KICK;
+  if (!(t >= 0) || t >= K.goneBy) return null;
+  const of = hoofKickOf(book, s);
+  if (!of) return null;
+  // H is laid at F's own scale (the cut piece's), so the inside of the kick is the same size and the grown outline lies outside it
+  const frame = kickFrame(of.n, t < K.youngTo ? 'young' : 'late', firm), f = book(frame);
+  if (!f) return null;
+  const side = s.hx < 0 ? -1 : 1, hind = hindHoof();
+  return { frame, x: s.x + side * hind[0], y: s.y + hind[1], w: f.wL * of.scale, h: f.hL * of.scale, side, left: t < K.thinFrom ? 1 : (K.goneBy - t) / (K.goneBy - K.thinFrom), ax: f.ax, ay: f.ay };
+}
 
 /**
  * The stride as a step of the ruled puff: the "boot" stands where the stride fell and the dust is left behind the way he rode (./ogre.ts, ogreBoot, lays the
@@ -91,6 +140,12 @@ export function hoofRingLong(t: number): number {
 export function hoofDust(book: FrameBook, way: HoofDustWay, s: HoofStride, t0: number, sink: WorldSink): void {
   const t = clamp01(t0);
   if (!(s.r > 0) || t >= 1) return;
+  if (way === 'F' || way === 'H') {
+    // the take is painted for a horse riding to the right (the kick thrown back to the left, its root at the lower right): mirrored for a horse drawn looking left
+    const k = hoofKickAt(book, s, t0, way === 'H');
+    if (k) sink.picture(k.frame, k.x, k.y, k.side * k.w, k.h, 0, WHITE, k.left, k.ax, k.ay);
+    return;
+  }
   if (way === 'P') { ogreDust(book, 'T', hoofStep(s), t, sink); return; }
   // R: the ruled puff of the breadth of the horse's own length at its end (the radius that gives it by the puff's own share)
   if (way === 'R') { ogreDust(book, 'T', hoofStep({ ...s, r: horseLong() / OGRE_DUST.ruledWide }), t, sink); return; }

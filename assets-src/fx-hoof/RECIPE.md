@@ -1,0 +1,47 @@
+# Recipe: the Badger's hoof-dust, the kick (`fx-hoof`)
+
+Kept by effects_painter (Q7). Every claim below is MEASURED on the files of this folder unless it says otherwise.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). ONE take, by the lead's ruling of Dec 7, 2026, 9:50 AM MT on the film of the hoof-dust K ("THE FILM LOSES K. RULED by my ruling of 8:09 AM (b): YES, ONE take as you describe it (two or three small shapes of dry earth thrown back from a hoof, the dark outline of the game, its angle; laid small and whole at the hind hooves early in the stride and gone quickly, one firm beat a stride); a sheet before any build, on the fill of a tell and on bare earth, computer and upright phone at true size, beside the game as it is"). A WORKING PICTURE: Brandon has not seen it. IN THE GAME: NO. No `part.json` stands here, so the packer leaves the folder out; the page's still tool lists the cut pieces in its own COPIED pack alone (`src/world/effects/dev/still.mjs --scratchpieces`), and nothing of the game draws them.
+
+## The plan and the rule
+
+- game-plan/boss-cards/LA1-borderland-keep.md l.93 (Hold Still, Sees): "a small ring of hoof-dust puffs under the horse with every stride. When the horse stops, the puffs stop". l.245: "the hoof-dust shows him why it works".
+- The rules count the ticks he has stood (`src/sim/boss/bombardier-la1.ts`, HoldStillOwn.still). Nothing of the rules is read by this folder.
+
+## What is here
+
+- `original/t1_hoof_kick.png`: the picture as the tool handed it, bytes untouched (never saved again by a program, so it still carries its content credentials block `caBX`). `original/prompts.json` holds the prompt whole.
+- `passed-in/`: the two pictures passed in.
+- `cut.py`: cuts the six pieces by the alpha (the haze of alpha 1 to 11 left out, 43,997 px), nothing scaled, nothing repainted: `pieces/kick-1-young.png` to `kick-3-young.png` (the instant after the hoof struck), `pieces/kick-1-late.png` to `kick-3-late.png` (the same three a moment later), and `pieces/index.json` with what it measured: each box in the take, its size, its painted px and THE ROOT (where the hoof struck; PICK: the middle of the lowest tenth of the paint of the piece's right third: the take was asked with the root at the lower right, the dust thrown back to the left).
+- `firm.py`: NO TAKE. Grows the outline of each cut piece outward by code, in the piece's own outline colour, to the breadth of the dark edge the bodies wear (`edge_dark_L`, game-plan/BALANCE-feel.md l.214, read by name from src/data/settings.json) at the size the sheet lays it: `firm/kick-*.png`, `firm/index.json` (the outline before 7 or 8 px of the take, after 13 px; 12.74 wanted).
+- `hoof_dust_film.py`, `proof/`, `faults/`: the film and strip of K (the offer before this take, LOST by the lead's look of 9:50 AM MT) and, newer, the sheet of the kick.
+
+## Tool, model, pictures passed in
+
+- Tool: `generate_image` of the workspace. Model named in the call: `model: "gpt_image_2_6_flare"`. MEASURED on the file, read from its own PNG chunk `caBX` (23,588 bytes): the version string `gpt-image-2.6-flare`.
+- `aspect_ratio: "16:9"` and `background: "transparent"` were asked; the tool gave 1536x1024, RGBA (not 16:9).
+- Passed in, two pictures: (1) `passed-in/EN4-3-crop.png`, the cut of `references/approved/Dusk Knight - Approved - EN4 - Borderland Keep bosses A - 1672x941.png` (git blob f76ea397), the box 1110,140 to 1672,880: the Powder-Badger (EN4-3) alone, the same file the kegs' takes passed in (`assets-src/fx-keg/passed-in/EN4-3-crop.png`), for the painted style and the dark outline; (2) `passed-in/horse-gallop-1.png`, a copy of `assets-src/mount-destrier/keys/horse-gallop-1.png` (a kept key of the knight's horse, the knight's painter's own file, read and not written), for the weight of the outline and the size of one hoof. The prompt forbids any horse, hoof, badger or character in the picture. Nothing rejected was passed in.
+- The skills `media` and `user:reference-derby` were loaded in this job before the take.
+- Date: Dec 7, 2026, 10:11 AM MT (the clock read after the tool answered).
+
+## Takes: 1 made, 1 kept as a working picture (the tripwire of 12: 1)
+
+| take | file | bytes | sha256 | size | kept |
+|---|---|---|---|---|---|
+| 1 | `original/t1_hoof_kick.png` | 1,569,696 | ff204836363a00ad9e586323e3dd736de9f96f4966dde8edc6a81feb47c21de6 | 1536x1024 RGBA | YES, for the sheet |
+
+- What was asked and what came: six pieces in two rows of three, none touching (`cut.py` proves no paint on a border between two cells): three young kicks (247x196, 275x199, 301x245 px) and the same three later (377x244, 399x276, 430x288 px), each a few billows of tan dust with a few dark clods (LOOKED AT, not counted by a program), every form in a dark outline (MEASURED by `firm.py`: 7 or 8 px wide at the piece's rim), thrown to the left from a root at the lower right. As asked. The mean colours of the pieces: (136,101,68) to (154,116,77).
+- The danger colour (`research/round6/tools/danger_check.py` of main c1274b26, read by its path with no fetch): 268,128 px of body, 0 in the danger window, 0.000 percent: PASS. (The tool notes that the sheet is more than one body; no piece holds a px of the window, since the whole holds none.)
+- On the picture: no letter, no number, no title word, no character, no brand. LOOKED AT at its own size on the page's flat ground colour.
+- WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md, before the sheet: (one thing reads as another) the billows are round and cloud-like, nearer a puff of smoke than thrown earth, and it is the clods and the tan that say earth; (does not match the approved picture) no approved picture shows hoof-dust, so it is matched to the Badger's painting by its outline and finish alone; (flat or plastic material) none seen at its own size. What the sheet finds of it in the game stands in `faults/` and in the report.
+
+## The sheet of the kick (Dec 7, 2026, 10:33 AM MT; a scratch, nothing built)
+
+- THE ORDER (the lead, 9:50 AM MT): "a sheet before any build, on the fill of a tell and on bare earth, computer and upright phone at true size, beside the game as it is".
+- THE STILLS: `node src/world/effects/dev/still.mjs --windows wide --level 1.5 --zoom 0.75 --packed public/assets --scratchpieces assets-src/fx-hoof/pieces:la1:fx-hoof-scratch,assets-src/fx-hoof/firm:la1:fx-hoof-firm --hoof 13687,13712,13716,13721,13764,13768,13773 --hoofways bare,F,H --out out/work/hs_w`, and the same with `--windows phoneUpright --out out/work/hs_p`. One ride a window, the reins never let go, so the stride of tick 13762 falls on bare earth while the third throw's tell is still on. `--scratchpieces` lists the pieces in the run's own COPIED pack (under `--out`), a sheet each, by the pack's own px a L; `public/assets` is never written.
+- THE DRAFT: `src/world/effects/dev/hoof.ts`, ways `F` (the cut pieces) and `H` (the pieces of `firm/`): the kick by the stride's own tick, its root on the hind hoof as the knight's rig marks it (`src/world/rider/rig.json`, `fallPlay.hoof`, the standing key), mirrored for a horse drawn looking left; the young piece, then the opened piece, both at one scale; whole until `thinFrom`, gone by `goneBy`. Each share of `HOOF_KICK` is a PICK of the sheet, none a number of the game.
+- THE SHEET: `kick_sheet.py` (`DK_MAIN`, `DK_HEAD`): `proof/Dusk Knight - The Badgers hoof-dust, the kick of the one take beside the game as it is, on the fill of a tell and on bare earth, computer and upright phone at true size, a scratch - main c1274b26 - 1604x1487.png` and `proof/kick-measures.json`. It PROVES on the stills, and dies where it cannot: on every tick the three stills (the game as it is, F, H) are of one size and no two equal pixel for pixel; no px differs from the game as it is outside the box the page laid (1 px of leave); each side's offset from the laid side is written.
+- WHAT A FRESH EYE WOULD FAULT: `faults/kick.txt`.

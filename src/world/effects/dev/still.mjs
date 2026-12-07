@@ -76,6 +76,29 @@ if (typeof a.packed === 'string') {
   mkdirSync(at(OUT), { recursive: true });
   cpSync(a.packed, at(`${OUT}/assets`), { recursive: true });
   console.log(`effects still: the pack of ${a.packed}, not packed again`);
+  // --scratchpieces <folder>:<pack>:<part>: A SCRATCH OF THE PAGE'S OWN, in no pack of the game (a sheet before a build: the pieces of a working take are shown on a real
+  // fight without a part.json, so the packer of the game never sees them). Each piece named in <folder>/index.json (`pieces`: name, file, size, root_share) is copied
+  // beside the COPIED pack of this run and listed in its pack.json as a sheet of its own and a frame `<part>/<name>`, by the pack's own px a L (the piece's own px, never
+  // drawn larger than its file by a painter that lays it smaller), its anchor the piece's `root_share`. Only the copy under --out is written; public/assets is never touched.
+  if (typeof a.scratchpieces === 'string') {
+    // more than one folder: <folder>:<pack>:<part>,<folder>:<pack>:<part>
+    for (const one of a.scratchpieces.split(',')) {
+      const [folder, pack, part] = one.split(':');
+      const index = JSON.parse(readFileSync(at(`${folder}/index.json`), 'utf8'));
+      const file = at(`${OUT}/assets/${pack}/pack.json`);
+      const json = JSON.parse(readFileSync(file, 'utf8'));
+      for (const piece of index.pieces) {
+        const from = `${folder}/${piece.file.split('/').pop()}`;
+        const bytes = readFileSync(at(from));
+        const name = `scratch-${part}-${piece.name}.png`;
+        writeFileSync(at(`${OUT}/assets/${pack}/${name}`), bytes);
+        json.sheets.push({ file: name, width: piece.size[0], height: piece.size[1], bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
+        json.frames[`${part}/${piece.name}`] = { sheet: json.sheets.length - 1, x: 0, y: 0, w: piece.size[0], h: piece.size[1], wL: piece.size[0] / json.pxPerL, hL: piece.size[1] / json.pxPerL, ax: piece.root_share[0], ay: piece.root_share[1], from: [from] };
+      }
+      writeFileSync(file, JSON.stringify(json));
+      console.log(`effects still: ${index.pieces.length} scratch pieces of ${folder} listed in the copied pack ${pack} as ${part}/<name> (in no pack of the game)`);
+    }
+  }
 } else {
   const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', `${OUT}/assets`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
   process.stdout.write(packed.stdout);
@@ -1222,7 +1245,7 @@ try {
           const shot = await w.page.evaluate(([o]) => {
             const d = window.effectsDev;
             // `Qg`: Q listed in the ground looks' layer (over the marks' fill, under the bodies) in place of under the marks
-            const laid = o && o.endsWith('g') ? d.hoofDustAs(o.slice(0, -1), 'ground') : d.hoofDustAs(o);
+            const laid = o && o.endsWith('g') ? d.hoofDustAs(o.slice(0, -1), 'ground', 1) : d.hoofDustAs(o, 'under', 1);
             const counts = d.show(1);
             return { laid, url: d.png(1), unpainted: counts.unpainted, knight: d.riderNow(), log: d.stridesLog() };
           }, [way]);
@@ -1246,6 +1269,8 @@ try {
   // the whole picture's px. Nothing of the rules' state is written.
   if (typeof a.hooffilm === 'string') {
     const [from, count] = a.hooffilm.split(':').map(Number);
+    // --hoofway <way>: the offer of dev/hoof.ts filmed beside the game as it is (K where none is named; F: the kick of the one take, with --scratchpieces)
+    const fway = typeof a.hoofway === 'string' ? a.hoofway : 'K';
     const box = typeof a.hoofbox === 'string' ? a.hoofbox.split(',').map(Number) : null;
     for (const name of names) {
       const w = await open(name);
@@ -1257,9 +1282,9 @@ try {
       let cutProved = null, life = null;
       for (let i = 0; i < count && got.end === 'reached'; i++) {
         got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
-        const shot = await w.page.evaluate(([b, prove]) => {
+        const shot = await w.page.evaluate(([b, prove, fw]) => {
           const d = window.effectsDev, out = {};
-          out.laid = d.hoofDustAs('K');
+          out.laid = d.hoofDustAs(fw, 'under', 1);
           if (b) out.K = d.pngCut(1, b[0], b[1], b[2], b[3]); else d.show(1);
           if (b && prove) out.wholeK = d.png(1);
           d.hoofDustAs(null);
@@ -1268,12 +1293,12 @@ try {
           const log = d.stridesLog();
           out.log = { still: log.still, told: log.told, halt: log.halt, card: log.card, strideTicks: log.strideTicks, lastStrides: log.strides.slice(-4), lobs: log.lobs.slice(-6) };
           return out;
-        }, [box, i === 0]);
+        }, [box, i === 0, fway]);
         const n = String(i).padStart(4, '0');
         if (box) {
-          writeFileSync(at(`${dir}/K-${n}.png`), pngBytes(shot.K));
+          writeFileSync(at(`${dir}/${fway}-${n}.png`), pngBytes(shot.K));
           writeFileSync(at(`${dir}/bare-${n}.png`), pngBytes(shot.bare));
-          if (shot.wholeK) { writeFileSync(at(`${dir}/whole-K-${n}.png`), pngBytes(shot.wholeK)); cutProved = `whole-K-${n}.png`; }
+          if (shot.wholeK) { writeFileSync(at(`${dir}/whole-${fway}-${n}.png`), pngBytes(shot.wholeK)); cutProved = `whole-${fway}-${n}.png`; }
         }
         life = shot.laid.lifeTicks;
         const k = shot.knight;
@@ -1281,7 +1306,7 @@ try {
       }
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
       writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, from, box, halt: haltAt, wholeOfFirst: cutProved, pxPerL: got.pxPerL, perSecond: got.hz ?? null, lifeTicks: life,
-        by: 'the dev page on a real fight: the rules\' own Keg Lob and their own count of the ticks he has stood; the strides are the knight\'s painter\'s own keys by the tick; the dust is the draft painter of dev/hoof.ts (K) on a stand-in twin shown to the scene\'s draw in a copy of the state (dev.ts, withHoofDust); nothing of it in the game', pictures: said }));
+        by: 'the dev page on a real fight: the rules\' own Keg Lob and their own count of the ticks he has stood; the strides are the knight\'s painter\'s own keys by the tick; the dust is the draft painter of dev/hoof.ts (' + fway + ') on a stand-in twin shown to the scene\'s draw in a copy of the state (dev.ts, withHoofDust); nothing of it in the game', pictures: said }));
       console.log(`effects still: ${dir}: ${said.length} ticks from ${from}${box ? ', two pictures a tick, cut to ' + box.join(',') : ', facts alone'}`);
       await w.context.close();
     }
