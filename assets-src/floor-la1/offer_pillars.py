@@ -20,7 +20,14 @@ its colour (the bloom's soft edge) are taken with it, and within it its heart (a
 spray's pink shade), never the picture's dark line.
 HOW IT IS TONED: each px of the bloom takes the colour of a LEAF of the same picture (the px greener than red and blue)
 at the same place in the order of light: the bloom's darkest px the leaves' darker green, its lightest their lighter.
-The picture's dark outline and every other px stay byte for byte (asserted). It says in offer.json how many px moved."""
+The picture's dark outline and every other px stay byte for byte (asserted). It says in offer.json how many px moved.
+
+CUT IN SINCE THE LEAD'S RULING OF DEC 7, 2026, 10:39 AM MT ("YES, cut the offer in as it is"): solids.py calls `tone`
+of this file on the two pictures as it cuts them from the take, so make.py writes them toned and the game's files ARE
+the offer's. `main` reads the game's files, which then hold no such bloom any more: it stops and says so. The sheet of
+the offer (proof_pillars.py) is of its own tree, 7867f24f.
+
+  python3 assets-src/floor-la1/offer_pillars.py blooms     says what `said` reads of the pictures as cut from the take"""
 import hashlib, json, os, sys
 sys.dont_write_bytecode = True
 import numpy as np
@@ -86,8 +93,48 @@ def toned(a, m):
     return out, int(leaf.sum())
 
 
+def said(im, which):
+    """What is read of one bloom of a picture as cut (a PIL image): its px, its box (x0, y0, x1, y1), the bloom's own px."""
+    u8 = np.asarray(im.convert('RGBA'))
+    m, clusters = bloom(u8.astype(np.float64) / 255, which)
+    ys, xs = np.nonzero(m)
+    return m, {'px': int(m.sum()), 'box': [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1], 'clusters_of_the_colour_px': clusters[:5]}
+
+
+def tone(im, which):
+    """A picture as cut (a PIL image) with its bloom of the colour `which` toned to its own leaves; and what was read.
+    No px of alpha moves and every px outside the bloom stays as it was (asserted)."""
+    u8 = np.asarray(im.convert('RGBA'))
+    a = u8.astype(np.float64) / 255
+    m, facts = said(im, which)
+    out, leaves = toned(a, m)
+    o8 = np.round(out * 255).astype(np.uint8)
+    assert (o8[..., 3] == u8[..., 3]).all() and (o8[~m] == u8[~m]).all(), which
+    # read back by the colour alone: the toned picture holds no px of the bloom's colour in the bloom's box
+    x0, y0, x1, y1 = facts['box']
+    assert not colour(o8.astype(np.float64) / 255, which)[y0:y1, x0:x1].any(), which
+    return Image.fromarray(o8, 'RGBA'), {**facts, 'leaf_px_read': leaves}
+
+
+def colour(a, which):
+    """The px of a bloom's own colour (floats 0 to 1, RGBA): the reading the tests hold a toned bloom to (READ below)."""
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    if which == 'violet': return (al > SOLID) & ((r + b) / 2 - g > VIOLET_OVER) & (b > r * VIOLET_BLUE)
+    return (al > SOLID) & (np.minimum(r, g) - b > YELLOW_OVER) & (r > YELLOW_RED) & (g > YELLOW_GREEN)
+
+
+# How a bloom's colour is read, for solids.json (a test reads the pictures by it and types none of it).
+READ = {'yellow': {'over': YELLOW_OVER, 'red': YELLOW_RED, 'green': YELLOW_GREEN}, 'violet': {'over': VIOLET_OVER, 'blue': VIOLET_BLUE}, 'solid': SOLID}
+BLOOMS = ('yellow', 'violet')
+
+
 def main(folder):
     assert folder.startswith('out/'), 'the offer is written under out/ alone'
+    for name, which in TONED.items():
+        u8 = np.asarray(Image.open(os.path.join(HERE, name + '.png')).convert('RGBA'))
+        x = colour(u8.astype(np.float64) / 255, which)
+        lab, n = ndi.label(ndi.binary_dilation(x, iterations=JOIN_PX))
+        if n == 0 or max(ndi.sum(x, lab, range(1, n + 1))) < 40: sys.exit(f"the offer is CUT IN: {name}.png holds no {which} bloom any more (solids.py tones it as it cuts it); there is nothing left to offer")
     os.makedirs(folder, exist_ok=True)
     told = {'part': PART, 'what': 'the pillars\' repeat: a keeps both blooms, b the violet alone, c the yellow alone; by script, no take', 'files': {}}
     for name, which in TONED.items():
@@ -110,4 +157,7 @@ def main(folder):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    if sys.argv[1] == 'blooms':
+        import solids  # noqa: E402 (beside this file)
+        for row in solids.blooms_of(): print(row)
+    else: main(sys.argv[1])

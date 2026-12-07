@@ -7,7 +7,7 @@
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
-import { SOLID_SHADOW, WALL_LOOK } from './look';
+import { PILLAR_SHADOW, SOLID_SHADOW, WALL_LOOK } from './look';
 import made from './solids.json';
 import { shadowOf } from './things';
 import { MAP_GATE_CLASS, MAP_WALL_CLASS, MAP_WALL_FOOT, groundOf, mapGate, mapWall, mapWallFoot } from './walls';
@@ -75,9 +75,14 @@ export function leftOf(item: WorldItem): number {
   return item.t <= 0 ? 1 : item.t >= 1 ? 0 : 1 - item.t;
 }
 
+/** The class of a Walled Courtyard's pillar (src/sim/contract/types.ts, SolidClass): its shadow has a width of its own (look.ts, PILLAR_SHADOW). */
+const PILLAR_CLASS = 'pillar';
+
 function painterOf(rows: readonly SolidRow[]): WorldPainter {
   const ways = waysOf(rows);
   const walls = rows.some((r) => r.angleDeg !== undefined);
+  // A class's rows are of one class (byClass): the pillar's shadow is the pillar's own width, every other solid's the solids'.
+  const shadowWide = rows.every((r) => r.class === PILLAR_CLASS) ? PILLAR_SHADOW.wide : SOLID_SHADOW.wide;
   return (item: WorldItem, sink: WorldSink): void => {
     const left = leftOf(item);
     if (left <= 0) return;
@@ -92,7 +97,7 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
     }
     const f = frameInfo(row.frame);
     if (!f) return;
-    shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
+    shadowOf(sink, item.x, item.y, row.bodyL, shadowWide, spin, left);
     // The size in L and the anchor are the pack's; a cleared solid is drawn lower by the share that is left.
     sink.picture(row.frame, item.x, item.y, mirror ? -f.wL : f.wL, f.hL * left, rot, WHITE, left, f.ax, f.ay);
   };

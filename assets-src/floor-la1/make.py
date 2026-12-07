@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FRAMES_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')
 SOLIDS_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'solids.json')
 sys.path.insert(0, HERE)
-from solids import WAITING, build_solids  # noqa: E402 (the three solid props: solids.py beside this file)
+from solids import WAITING, build_solids, repeat  # noqa: E402 (the three solid props: solids.py beside this file; the pillars' repeat)
 from ground import quilt, wear, cast, stone, quiet  # noqa: E402 (the base that repeats by itself; the worn paths; the colour moves)
 from stand import stands, STAND  # noqa: E402 (the top of what stands, by column: stand.py beside this file)
 import pieces as lots_of_pieces  # noqa: E402 (the paving's groups cut into pieces and gathered into lots: pieces.py beside this file)
@@ -304,7 +304,8 @@ def build():
     # `from`: the pack's word for the tool's untouched file a frame was made from (it hashes the file itself).
     for f in frames: f['from'] = came[f['name']]
     # The three solid props (solids.py): their frames carry their own ground pivot and `from`.
-    solid_files, solid_frames, solid_rows, solid_originals = build_solids(px_per_l, png_bytes)
+    solid_blooms = []
+    solid_files, solid_frames, solid_rows, solid_originals = build_solids(px_per_l, png_bytes, solid_blooms)
     files.update(solid_files); frames.extend(solid_frames); originals.update(solid_originals)
     for f, row in zip(solid_frames, solid_rows): sizes[f['name']] = row['px']; came[f['name']] = f['from']
     # THE TOP OF WHAT STANDS, BY COLUMN (stand.py): every solid's picture stands; nothing is said of the ground's.
@@ -342,7 +343,9 @@ def build():
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()
     out[FRAMES_JSON] = (json.dumps(meta, indent=2) + '\n').encode()
-    out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': [r for r in solid_rows if r['class'] not in WAITING], 'waiting': [r for r in solid_rows if r['class'] in WAITING]}, indent=2) + '\n').encode()
+    out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': [r for r in solid_rows if r['class'] not in WAITING], 'waiting': [r for r in solid_rows if r['class'] in WAITING],
+                                   # THE PILLARS' REPEAT (solids.py, offer_pillars.py): each bloom of each picture of the pillar, kept or toned; how a bloom's colour is read
+                                   'blooms': solid_blooms, 'blooms_read': repeat.READ}, indent=2) + '\n').encode()
     return out, meta
 
 def main():

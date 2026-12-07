@@ -284,6 +284,20 @@ export const BREAK = { burstShare: 0.2, fadeShare: 0.5 } as const;
 export const SOLID_SHADOW = { wide: 1.15 } as const;
 
 /**
+ * How wide the contact shadow of a Walled Courtyard's PILLAR is, as a share of its painted body's width: a value
+ * of its own (the lead's ruling of Dec 7, 2026, 10:39 AM MT, after his look at the sheet of the widths: "width
+ * 1.9 for the pillar alone ... a WORKING PICK"; at `SOLID_SHADOW.wide` the pillar "sits like a sticker", one
+ * step narrower than this is "too faint to tell", one wider "a stain of its own"). The plan gives a contact
+ * shadow for the rider alone (game-plan/BALANCE-feel.md l.216: "Shadows are for grounding, not substitutes for
+ * outline contrast") and no width for a pillar: THE WIDTH IS THE BUILD'S PICK. The fallen block, the pikes and
+ * every other solid keep `SOLID_SHADOW.wide`.
+ * TWO FAULTS THAT STAY, named with the ruling: the shadow is the plan's oval and the pillar's base a square block
+ * seen cornerwise, so the dark shows as two wings beside the base and not before its near corner; and it darkens
+ * the lit side of the pillar as much as the far side.
+ */
+export const PILLAR_SHADOW = { wide: 1.9 } as const;
+
+/**
  * The map walls of land 1 (kit/addenda/016-the-hold-under-the-strip.md, rule 6; game-plan/BALANCE-feel.md
  * l.175; kit/02-SUBJECT.md l.21). WORKING picks of the floors' builder for the first sheet (the lead's order
  * of Dec 4, 2026, 1:06 AM MT): nothing here is in the game until the lead's word on the sheet and the

@@ -56,6 +56,14 @@ WAITING = ()
 # The wall, painted in five directions: two rows, read in reading order.
 LONG = ('solid_long_sheet_t1.png', 'long', 'prop_long_length_L', ['solid_long_a', 'solid_long_b', 'solid_long_c', 'solid_long_d', 'solid_long_e'], 2)
 
+# THE PILLARS' REPEAT (the lead's ruling of Dec 7, 2026, 10:39 AM MT, after his look at the sheet: "YES, cut the offer
+# in as it is"): the three pictures of the pillar are one take's and each was cut with the same yellow flower and the
+# same violet spray; eight pillars stand in a Courtyard. Which bloom leaves which picture, and how it is toned to the
+# leaves of its own picture, is offer_pillars.py's (TONED, tone): no px of alpha moves, so no size and no anchor does.
+# A FAULT THAT STAYS, by the lead's look: the toned bloom reads on picture b as leaves and on c as a stiff sprig; it
+# lessens the repeat and does not end it.
+import offer_pillars as repeat  # noqa: E402 (beside this file)
+
 def sha(b): return hashlib.sha256(b).hexdigest()
 
 def joined(alpha):
@@ -100,8 +108,9 @@ def round_things(sheet, a, radius, px_per_l):
         got.append((scaled(c, factor), ax, ay, src_px_per_l))
     return got
 
-def build_solids(px_per_l, png_bytes):
-    """Gives (files, frames of part.json, the rows of solids.json, the originals with their sha256)."""
+def build_solids(px_per_l, png_bytes, blooms=None):
+    """Gives (files, frames of part.json, the rows of solids.json, the originals with their sha256). `blooms`, a list:
+    it is given a row for each bloom of each picture of the pillar (which, where, how many px, kept or toned)."""
     files, frames, rows, originals = {}, [], [], {}
     def sheet_of(name):
         path = os.path.join(HERE, 'original', name)
@@ -120,6 +129,12 @@ def build_solids(px_per_l, png_bytes):
         things = round_things(sheet, a, radius, px_per_l)
         assert len(things) == len(names), f'{original} holds {len(things)} joined things, {len(names)} are named'
         for name, (out, ax, ay, src_px_per_l) in zip(names, things):
+            if cls == 'pillar':
+                for which in repeat.BLOOMS:
+                    lose = repeat.TONED.get(name) == which
+                    if lose: out, facts = repeat.tone(out, which)
+                    else: facts = repeat.said(out, which)[1]
+                    if blooms is not None: blooms.append({'frame': 'floor-la1/' + name, 'bloom': which, 'box': facts['box'], 'px': facts['px'], 'kept': not lose})
             keep(name, out, ax, ay, original,
                  {'class': cls, 'setting': setting, 'bodyL': round(2 * radius, 4), 'source_px_per_L': round(src_px_per_l, 3)})
 
@@ -147,3 +162,11 @@ def build_solids(px_per_l, png_bytes):
         keep(name, scaled(c, factor), ax, ay, original,
              {'class': cls, 'setting': setting, 'bodyL': round(length, 4), 'angleDeg': round(angle, 2), 'source_px_per_L': round(src_px_per_l, 3)})
     return files, frames, rows, originals
+
+
+def blooms_of():
+    """The blooms of the pillar's pictures as this file cuts and tones them today (for a look; make.py writes them)."""
+    import make  # noqa: E402 (beside this file: its px a L and its PNG writer)
+    got = []
+    build_solids(make.sharpest()[0], make.png_bytes, got)
+    return got
