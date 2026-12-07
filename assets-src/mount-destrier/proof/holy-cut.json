@@ -1,0 +1,454 @@
+{
+ "note": "MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/holycut.py). MEASURED on the three pictures of Holy stage 3 as written: `px`, the picture's size; `anchor`, the point the rig lays and turns it by; `paintL`, how wide and how high its paint stands, in L; `paintPx`, the pixels of its paint; the ring besides: the rays picked, the band's width and the ring's width and height with its rays, in L, as the look measured them. `game`: where the rig lays each on every key of the horse (rig.json, `wing.raised`).",
+ "pxPerL": 337,
+ "pictures": {
+  "raised-wing": {
+   "take": "original/t1_wing.png",
+   "takePxPerL": 760.0,
+   "px": [
+    298,
+    174
+   ],
+   "anchor": [
+    283.39,
+    34.18
+   ],
+   "paintL": [
+    0.866,
+    0.481
+   ],
+   "paintPx": 26298,
+   "file": "holy/raised-wing.png",
+   "sha256": "47c57f42fb360cdc6b156ad0606bcfd6e5f35e35433dd713b9d5ee57b2c8bd45",
+   "takeSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "far-wing": {
+   "take": "original/t2_wing.png",
+   "takePxPerL": 950.0,
+   "px": [
+    207,
+    150
+   ],
+   "anchor": [
+    196.35,
+    129.48
+   ],
+   "paintL": [
+    0.591,
+    0.421
+   ],
+   "paintPx": 16710,
+   "file": "holy/far-wing.png",
+   "sha256": "ec0a8c9f01563e15b32ae189dd4c0b200f39ce2dee1ef744e2e746ead19f3b27",
+   "takeSha256": "5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358"
+  },
+  "rayed-ring": {
+   "take": "original/t3_halo.png",
+   "takePxPerL": 1969.39,
+   "px": [
+    141,
+    75
+   ],
+   "anchor": [
+    70.59,
+    37.84
+   ],
+   "paintL": [
+    0.398,
+    0.205
+   ],
+   "paintPx": 2747,
+   "rays": "eight",
+   "bandWideL": 0.294,
+   "wideWithRaysL": 0.405,
+   "highWithRaysL": 0.207,
+   "file": "holy/rayed-ring.png",
+   "sha256": "91717bc98c534173da1309aadbb4ac6697a24a3c7c873c738ef46f13c78fac46",
+   "takeSha256": "4346e4ea48622a6c5d4dbff0d9bdfb090ba6142da0cf54ed9c10289a80ba3fae"
+  }
+ },
+ "game": {
+  "fromStage": 3,
+  "near": "raised-wing",
+  "far": "far-wing",
+  "ring": "rayed-ring",
+  "at": {
+   "gallop-1": {
+    "raised-wing": [
+     -0.0052,
+     -0.5852,
+     0.3142
+    ],
+    "far-wing": [
+     -0.1252,
+     -0.7252,
+     0.0
+    ],
+    "rayed-ring": [
+     0.3198,
+     -0.8052,
+     0
+    ]
+   },
+   "gallop-2": {
+    "raised-wing": [
+     -0.0052,
+     -0.5852,
+     0.3142
+    ],
+    "far-wing": [
+     -0.1252,
+     -0.7252,
+     0.0
+    ],
+    "rayed-ring": [
+     0.3198,
+     -0.8052,
+     0
+    ]
+   },
+   "gallop-3": {
+    "raised-wing": [
+     -0.0052,
+     -0.4903,
+     0.3142
+    ],
+    "far-wing": [
+     -0.1252,
+     -0.6303,
+     0.0
+    ],
+    "rayed-ring": [
+     0.3198,
+     -0.7103,
+     0
+    ]
+   },
+   "gallop-4": {
+    "raised-wing": [
+     -0.0052,
+     -0.542,
+     0.3142
+    ],
+    "far-wing": [
+     -0.1252,
+     -0.682,
+     0.0
+    ],
+    "rayed-ring": [
+     0.3198,
+     -0.762,
+     0
+    ]
+   },
+   "gallop-5": {
+    "raised-wing": [
+     -0.0052,
+     -0.5701,
+     0.3142
+    ],
+    "far-wing": [
+     -0.1252,
+     -0.7101,
+     0.0
+    ],
+    "rayed-ring": [
+     0.3198,
+     -0.7901,
+     0
+    ]
+   },
+   "gallop-6": {
+    "raised-wing": [
+     -0.0052,
+     -0.5852,
+     0.3142
+    ],
+    "far-wing": [
+     -0.1252,
+     -0.7252,
+     0.0
+    ],
+    "rayed-ring": [
+     0.3198,
+     -0.8052,
+     0
+    ]
+   },
+   "halt-1": {
+    "raised-wing": [
+     0.0448,
+     -0.615,
+     0.9076
+    ],
+    "far-wing": [
+     -0.1252,
+     -0.759,
+     0.0873
+    ],
+    "rayed-ring": [
+     0.2548,
+     -1.11,
+     0
+    ]
+   },
+   "halt-2": {
+    "raised-wing": [
+     0.0148,
+     -0.5543,
+     0.9076
+    ],
+    "far-wing": [
+     -0.1252,
+     -0.7583,
+     0.0873
+    ],
+    "rayed-ring": [
+     0.2548,
+     -1.1093,
+     0
+    ]
+   },
+   "rear-1": {
+    "raised-wing": [
+     -0.1501,
+     -0.7097,
+     0.4427
+    ],
+    "far-wing": [
+     -0.3666,
+     -0.7622,
+     -0.3776
+    ],
+    "rayed-ring": [
+     -0.1843,
+     -1.2463,
+     0
+    ]
+   },
+   "rear-2": {
+    "raised-wing": [
+     -0.1431,
+     -0.9606,
+     0.0215
+    ],
+    "far-wing": [
+     -0.3622,
+     -0.92,
+     -0.7988
+    ],
+    "rayed-ring": [
+     -0.3937,
+     -1.4364,
+     0
+    ]
+   }
+  },
+  "stop": {
+   "raised-wing": [
+    0,
+    0,
+    0.6632
+   ],
+   "far-wing": [
+    0.0,
+    -0.01,
+    0.0873
+   ],
+   "rayed-ring": [
+    -0.065,
+    -0.281,
+    0
+   ]
+  },
+  "sweep": {
+   "gallop-1": {
+    "raised-wing": [
+     -0.06,
+     0.05,
+     -0.5236
+    ],
+    "far-wing": [
+     0,
+     0,
+     0.0
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gallop-2": {
+    "raised-wing": [
+     -0.06,
+     0.05,
+     -0.5236
+    ],
+    "far-wing": [
+     0,
+     0,
+     0.0
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gallop-3": {
+    "raised-wing": [
+     -0.06,
+     0.05,
+     -0.5236
+    ],
+    "far-wing": [
+     0,
+     0,
+     0.0
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gallop-4": {
+    "raised-wing": [
+     -0.06,
+     0.05,
+     -0.5236
+    ],
+    "far-wing": [
+     0,
+     0,
+     0.0
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gallop-5": {
+    "raised-wing": [
+     -0.06,
+     0.05,
+     -0.5236
+    ],
+    "far-wing": [
+     0,
+     0,
+     0.0
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gallop-6": {
+    "raised-wing": [
+     -0.06,
+     0.05,
+     -0.5236
+    ],
+    "far-wing": [
+     0,
+     0,
+     0.0
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   },
+   "halt-1": {
+    "raised-wing": [
+     -0.08,
+     -0.06,
+     -0.2443
+    ],
+    "far-wing": [
+     -0.1,
+     0,
+     -0.6981
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   },
+   "halt-2": {
+    "raised-wing": [
+     -0.08,
+     -0.06,
+     -0.2443
+    ],
+    "far-wing": [
+     -0.1,
+     0,
+     -0.6981
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   },
+   "rear-1": {
+    "raised-wing": [
+     -0.08,
+     -0.06,
+     -0.2443
+    ],
+    "far-wing": [
+     -0.1,
+     0,
+     -0.6981
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   },
+   "rear-2": {
+    "raised-wing": [
+     -0.08,
+     -0.06,
+     -0.2443
+    ],
+    "far-wing": [
+     -0.1,
+     0,
+     -0.6981
+    ],
+    "rayed-ring": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "sweepStop": {
+   "raised-wing": [
+    -0.02,
+    -0.11,
+    0.2793
+   ],
+   "far-wing": [
+    -0.1,
+    0,
+    -0.6981
+   ],
+   "rayed-ring": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

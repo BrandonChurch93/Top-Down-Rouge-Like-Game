@@ -81,7 +81,82 @@ const RIG = rigJson as unknown as {
   fallPlay: FallPlay;
   /** The painter's picks of the look, each Brandon's lever (rig-marks.json, `look`). */
   look: Look;
+  /** The near wing (assets-src/mount-destrier/wing-cut-marks.json, `game`, with the cue's length out of the data): see `WING`. */
+  wing: Wing;
 };
+/**
+ * The near wing as the rig tells it: `states`, the states that are cut; `word`, the Holy line's word in the item's
+ * look; `fromStage`, the stage whose wing these frames are; `cue`, the name of the sweep's cue and `cueS` its length
+ * in the data; `beat`, the states a sweep plays, each with its share of that length; `rest`, the state between sweeps.
+ */
+interface Wing { states: string[]; word: string; fromStage: number; cue: string; cueS: number; beat: [string, number][]; rest: string; raised: Raised }
+/**
+ * THE STAGE AFTER THE WING'S (the Holy line's wings and rayed ring; the lead's rulings of Dec 7, 2026, 6:01 AM MT
+ * and 6:44 AM MT): three pictures of the mount, ONE EACH, laid by the rig and never drawn larger than they are
+ * held (assets-src/mount-destrier/holycut.py): `near`, the raised near wing; `far`, the far wing; `ring`, the rayed
+ * ring. `at`, a key of the horse: each picture's place in L from his place on the ground (for a rider looking
+ * right) and its turn in radians, clockwise; `stop`: what is added to it on a key of the gallop by the share of
+ * his riding speed he has lost (`RiderPose.slack`), so that the wing rises as the cape falls. THE SWEEP'S BEAT AT
+ * THIS STAGE (the lead's ruling of Dec 7, 2026, 7:25 AM MT: `the ONE picture turned further by the rig through the
+ * beat, no new picture`; which way and how far: his ruling of 8:50 AM MT on the film): `sweep`, a key of the horse: what is added to each picture's place and turn where the wing
+ * is whole in its beat (`wingOpen`), and `sweepStop`, what is added to that on a key of the gallop by the speed lost.
+ */
+interface Raised { fromStage: number; near: string; far: string; ring: string; at: Record<string, Record<string, number[]>>; stop: Record<string, number[]>; sweep: Record<string, Record<string, number[]>>; sweepStop: Record<string, number[]> }
+const RIG_WING = RIG.wing;
+/**
+ * THE NEAR WING AT THE DESTRIER'S SHOULDER (the Holy line's stage of the wings, Wings of Light; the lead's rulings
+ * of Dec 6, 2026, 11:45 PM MT and Dec 7, 12:28 AM MT). `HOLY`: the word of that line in the item's `look`, as the
+ * scene writes it (src/scenes/level/mount-look.ts). The wing's frames are `<MOUNT>/wing-<state>-horse-<key>` with
+ * their white shapes `flash-wing-...` (assets-src/mount-destrier/wingcut.py), one a state of the wing and a key of
+ * the horse: each holds the wing with its dark line, and its shade on the horse's own paint, where that key wears it.
+ */
+export const WING = 'wing';
+export const HOLY = RIG_WING.word;
+/** The Holy stage the rider's item tells, 0 where it tells none: read as `frostRank` reads the frost's. */
+export function holyStage(item: WorldItem): number {
+  if (item.look === '') return 0;
+  for (const word of item.look.split(' ')) {
+    if (!word.startsWith(HOLY)) continue;
+    const stage = Number(word.slice(HOLY.length));
+    if (Number.isInteger(stage) && stage > 0) return stage;
+  }
+  return 0;
+}
+/**
+ * The state of the wing `since` ticks after the tick of a sweep (undefined: none told): the beat's states, each for
+ * its share of the cue's own length (rig.json `wing`: `beat`, and `cueS`, the length of the cue `cue` as the data
+ * holds it, read by build-rig.py by the cue's name); the state of rest before the sweep and once the cue is over.
+ */
+export function wingState(since: number | undefined): string {
+  if (since === undefined || since < 0) return RIG_WING.rest;
+  const cue = RIG_WING.cueS * stepHz();
+  let to = 0;
+  for (const [state, share] of RIG_WING.beat) {
+    to += share * cue;
+    if (since < to) return state;
+  }
+  return RIG_WING.rest;
+}
+/**
+ * How far the wing is in its beat `since` ticks after the tick of a sweep, a share: none where no sweep is told, on
+ * the sweep's tick and once the cue is over; growing through the beat's FIRST share of the cue (the wing opens), whole
+ * through the shares between (the steps the scene lists the sweep's light from there on: src/scenes/level/kinds.ts,
+ * wingOpenSteps), falling through its LAST (the wing closes). It starts and ends each way slowly (the curve of a
+ * smooth step: a form, no number of the game). Read by the stage whose wing is ONE picture turned by the rig.
+ */
+export function wingOpen(since: number | undefined): number {
+  if (since === undefined || since <= 0) return 0;
+  const cue = RIG_WING.cueS * stepHz();
+  const beat = RIG_WING.beat;
+  const opened = beat[0]![1] * cue;
+  let closing = 0;
+  for (let i = 0; i < beat.length - 1; i++) closing += beat[i]![1] * cue;
+  const over = closing + beat[beat.length - 1]![1] * cue;
+  const smooth = (share: number): number => share * share * (3 - 2 * share);
+  if (since < opened) return smooth(since / opened);
+  if (since <= closing) return 1;
+  return since < over ? smooth((over - since) / (over - closing)) : 0;
+}
 /**
  * How the death moment plays (rig-marks.json, `fall.play`, where each is told): the painter's eye, no number of
  * the game. Every share is a share of the fall, which is the death moment less the white's length before it.
@@ -299,6 +374,12 @@ export interface RiderPose {
   /** The turn of the tail and of the cape about their roots, for a rider looking right. */
   tailRot: number;
   capeRot: number;
+  /**
+   * The share of his riding speed he has lost on a key of the gallop, from 0 at the whole riding speed toward 1 as
+   * he comes to a stand: by it the cape and the tail fall, and the wings of the Holy line's higher stage turn. 0
+   * at the halt, whose keys are laid as they stand.
+   */
+  slack: number;
   /** From -1 to 1: the facing times the share of the squash flip. */
   width: number;
   /** The throw of a hit, in L. */
@@ -700,7 +781,7 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
   const down = !struck && (item.flags & world.FLAG.down) !== 0;
   const halted = down || fall !== null || m.speed === 0;
   const seconds = now / stepHz();
-  let state: string, mane: string, tail: string, cape: string, tailRot = 0, capeRot = 0;
+  let state: string, mane: string, tail: string, cape: string, tailRot = 0, capeRot = 0, slack = 0;
   if (halted) {
     const still = down || fall !== null;
     const step = still ? 0 : seconds * p.haltRate;
@@ -723,7 +804,7 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
     // stand over `rider_stop_s` and up over `rider_accel_s`): at the whole riding speed they stream level, at
     // none they lie as the hanging ones do. Read off the item alone: the painter keeps nothing.
     if (m.speed !== undefined && p.rideSpeed > 0 && m.speed < p.rideSpeed) {
-      const slack = 1 - m.speed / p.rideSpeed;
+      slack = 1 - m.speed / p.rideSpeed;
       capeRot = RIG.haltTurn.cape * slack;
       tailRot = RIG.haltTurn.tail * slack;
     }
@@ -786,7 +867,7 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
   // any word. To undo: drop `&& now - m.hitAt < p.flashTicks`.
   const lone = struck && flashing === 'off' && m.hitAt !== undefined && now - m.hitAt < p.flashTicks;
   const hurt = down || (struck && !lone) || fall || aura > 0 ? 0 : hurtWidth(m, now, p.hurt);
-  return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy, hurt, aura, fall: fall ? { key: fall.key, at: fall.at, rot: fall.rot } : null, turn: fall ? fall.turn : 0, pivot: fall ? fall.pivot : [0, 0] };
+  return { halted, state, mane, tail, cape, tailRot, capeRot, slack, width, dx, dy, hurt, aura, fall: fall ? { key: fall.key, at: fall.at, rot: fall.rot } : null, turn: fall ? fall.turn : 0, pivot: fall ? fall.pivot : [0, 0] };
 }
 
 /**
@@ -859,6 +940,11 @@ export interface Proof {
   ring?: boolean;
   /** A plan that is not the data's: the tests' own, and a proof page's where the data holds no width of the aura yet. */
   plan?: RiderPlan;
+  /**
+   * Another beat of the raised wings tried by a proof page in the place of the rig's `sweep` and `sweepStop`: an
+   * offer set beside the beat as built on a film, without the rig being built anew. The game gives none.
+   */
+  sweep?: Pick<Raised, 'sweep' | 'sweepStop'>;
 }
 
 /** A colour moved a share of the way from white to `to`, channel by channel: the gold of the ring and of a fleck, whose pieces are painted pale. */
@@ -996,6 +1082,41 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const name = `${FROST}-${rank}-horse-${pose.state}`;
       if (frames(`${MOUNT}/${name}`)) frost = name;
     }
+    // THE NEAR WING: where the item tells the Holy stage of the wings or a higher one (PICK: until a higher stage is
+    // cut it wears this one), the frame of the wing's state for the key the horse is laid on; '' where it tells
+    // none or none is cut. Laid as a layer of its own at the horse's place, size and turn, over the mane and under
+    // the cape and the knight: its frame holds its own dark line and its shade on the horse, and wears no edge key.
+    // PICK, as the frost: the gold light of a rise is not laid on it, which has no `rim-` frame.
+    // THE STAGE AFTER (`Raised`): the raised near wing in the place of the stage's wing, the far wing and the rayed
+    // ring, one picture each, laid by the rig where `at` tells it for the horse's key, moved by `stop` times the
+    // pose's slack, and carried round the hind hoof with the horse in the death moment. Each is laid where its
+    // frame is in the book; where the raised wing is in none, he wears the stage before. PICK: a higher stage wears
+    // this one until it is cut.
+    // THE SWEEP (src/contracts/world.ts, WorldItem.sweepAt: the tick of his last sweep of the Wings of Light, earlier
+    // by the gate's ticks the world has stood since, so that the sink's tick less it is the sweep's age): the wing
+    // plays its beat by that age. At the stage of the wing, the state's frame (`wingState`); at the stage after, the
+    // ONE picture moved and turned by the rig's `sweep` times the share the wing is in its beat (`wingOpen`), each
+    // wing by its own figures and the ring not at all. RULED: under every word of Flashing alike (his picture moving, no light).
+    const holy = holyStage(item);
+    const high = RIG_WING.raised;
+    const swept = item.sweepAt === undefined ? undefined : (sink.now ?? 0) - item.sweepAt;
+    const open = wingOpen(swept);
+    const lift = (name: string): [string, number[], number] | null => {
+      if (holy < high.fromStage || !frames(`${MOUNT}/${name}`) || !frames(`${MOUNT}/${high.near}`)) return null;
+      const beat = proof.sweep ?? high;
+      const at = high.at[pose.state], stop = high.stop[name], sweep = beat.sweep[pose.state], more = beat.sweepStop[name];
+      if (!at || !at[name] || !stop || !sweep || !sweep[name] || !more) return null;
+      const [x, y, rot] = at[name] as [number, number, number];
+      const [sx, sy, srot] = sweep[name] as [number, number, number];
+      const beatX = (sx + more[0]! * pose.slack) * open, beatY = (sy + more[1]! * pose.slack) * open, beatRot = (srot + more[2]! * pose.slack) * open;
+      return [name, turnedAbout([x + stop[0]! * pose.slack + beatX, y + stop[1]! * pose.slack + beatY], pose.pivot, pose.turn), rot + stop[2]! * pose.slack + beatRot + pose.turn];
+    };
+    const farWing = lift(high.far), nearWing = lift(high.near), halo = lift(high.ring);
+    let wing = '';
+    if (!nearWing && holy >= RIG_WING.fromStage) {
+      const name = `${WING}-${wingState(swept)}-horse-${pose.state}`;
+      if (frames(`${MOUNT}/${name}`)) wing = name;
+    }
     // every layer's own shape (its `flash-` frame, the key in white) laid RING_LAYS times round its place, `far`
     // outside it, in one colour: the stuff of the aura and of the hurt's outline, on his own picture and under it
     // THE WHITE SHAPE OF A LAYER, MADE AT THE DRAW (src/contracts/world.ts, `WorldSink.shapeOf`; the lead's order
@@ -1005,7 +1126,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // key's own name and the key's numbers and makes the shape; no pack holds a `flash-` frame of a whole key, and
     // a sink without the word, or one that names it undefined, is laid none. `whole` false: a layer whose white
     // shape is not its own alpha (the frost's: the horse-with-frost's shape less the horse's own), a stored frame
-    // of the pack laid by `picture` under every sink.
+    // of the pack laid by `picture` under every sink. The wing's is such a one too: the wing's shape where the
+    // horse's own is not whole, so that no place of the horse is whitened twice.
     const shape = (part: string, key: string, x: number, y: number, rot: number, tint: number, share: number, add: boolean | undefined, whole: boolean): void => {
       if (whole) {
         const made = sink.shapeOf ? frames(`${part}/${key}`) : null;
@@ -1023,10 +1145,14 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
           shape(part, key, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, rot, tint, share, add, whole);
         }
       };
+      if (farWing) lay(MOUNT, farWing[0], farWing[1], farWing[2]);
       lay(MOUNT, pose.tail, dock, pose.tailRot);
       lay(MOUNT, `horse-${pose.state}`, here, pose.turn);
       if (frost !== '') lay(MOUNT, frost, here, pose.turn, false);
       lay(MOUNT, pose.mane, poll, maneRot);
+      if (wing !== '') lay(MOUNT, wing, here, pose.turn, false);
+      if (nearWing) lay(MOUNT, nearWing[0], nearWing[1], nearWing[2]);
+      if (halo) lay(MOUNT, halo[0], halo[1], halo[2]);
       lay(KNIGHT, pose.cape, collar, pose.capeRot);
       lay(KNIGHT, 'knight', seat, join.lean);
     };
@@ -1042,16 +1168,24 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // what is laid over a layer: the hit's white shape at its share
     const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       if (lit > 0) {
-        shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, WHITE, lit, undefined, key !== frost);
+        shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, WHITE, lit, undefined, key !== frost && key !== wing);
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
       }
     };
-    const rig: [string, string, readonly number[], number, boolean][] = [
+    const rig: [string, string, readonly number[], number, boolean][] = [];
+    // the far wing lies under the whole horse; the raised wing and the ring over the mane, under the cape and the
+    // knight, so that no ray lies over his helm or his lance. None of the three wears an edge key: the wings'
+    // pictures hold their own dark line
+    if (farWing) rig.push([MOUNT, farWing[0], farWing[1], farWing[2], false]);
+    rig.push(
       [MOUNT, pose.tail, dock, pose.tailRot, true],
       [MOUNT, `horse-${pose.state}`, here, pose.turn, true],
-    ];
+    );
     if (frost !== '') rig.push([MOUNT, frost, here, pose.turn, false]);
     rig.push([MOUNT, pose.mane, poll, maneRot, true]);
+    if (wing !== '') rig.push([MOUNT, wing, here, pose.turn, false]);
+    if (nearWing) rig.push([MOUNT, nearWing[0], nearWing[1], nearWing[2], false]);
+    if (halo) rig.push([MOUNT, halo[0], halo[1], halo[2], false]);
     if (pose.fall) {
       // the death moment: the knight out of the saddle, with his cape and his lance in the key
       rig.push([KNIGHT, pose.fall.key, pose.fall.at, pose.fall.rot, true]);

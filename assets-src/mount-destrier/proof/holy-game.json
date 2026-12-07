@@ -1,0 +1,2670 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/holy-game-proof.py. MEASURED on the game's own stills (src/world/rider/dev/proof.mjs --wing --holy --slow): how many pixels the stage changes against the still of the same tick without it, the box of them in L from his place on the ground, and what the script proved before it laid the sheets. The pictures are of MY OWN RIDE; the Holy stage, the pose, the share of his speed lost, the hit and the fall are said by the proof page.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "replay": "replays/la1-1-none-seed-0.json",
+ "treeData": "136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7",
+ "stage": 3,
+ "lost": [
+  0,
+  0.2,
+  0.4,
+  0.6,
+  0.8,
+  0.98
+ ],
+ "pack": {
+  "note": "the scratch pack the stills were drawn from, packed from this tree by the game's packer (assets-src/mount-destrier/wing-sweep-pack.sh)",
+  "frames": 301,
+  "sheets": [
+   [
+    2048,
+    1924
+   ]
+  ],
+  "memoryBytes": 15761408,
+  "theThree": {
+   "raised-wing": [
+    114,
+    64
+   ],
+   "far-wing": [
+    78,
+    56
+   ],
+   "rayed-ring": [
+    53,
+    27
+   ]
+  },
+  "whiteShapesOfTheThreeStored": 0,
+  "theMountIsHeldAtPxPerL": 131.379261
+ },
+ "windows": {
+  "wide": {
+   "name": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 106.66666666666667,
+   "aPackPixelOfTheMountIsDrawn": 0.812,
+   "steps": [
+    2,
+    23
+   ],
+   "foesOnTheField": 0,
+   "places": [
+    [
+     -4.26,
+     0.63
+    ],
+    [
+     -5.91,
+     -1.7
+    ]
+   ],
+   "floors": {
+    "the palest floor": {
+     "keys": {
+      "gallop-1": {
+       "pixelsChanged": 3592,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.334
+       ],
+       "pixelsTheWholeBeatChanges": 4840
+      },
+      "gallop-2": {
+       "pixelsChanged": 3549,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 4839
+      },
+      "gallop-3": {
+       "pixelsChanged": 3771,
+       "boxL": [
+        -0.891,
+        -1.009,
+        0.516,
+        -0.231
+       ],
+       "pixelsTheWholeBeatChanges": 4821
+      },
+      "gallop-4": {
+       "pixelsChanged": 3660,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.288
+       ],
+       "pixelsTheWholeBeatChanges": 4846
+      },
+      "gallop-5": {
+       "pixelsChanged": 3582,
+       "boxL": [
+        -0.891,
+        -1.084,
+        0.516,
+        -0.316
+       ],
+       "pixelsTheWholeBeatChanges": 4840
+      },
+      "gallop-6": {
+       "pixelsChanged": 3613,
+       "boxL": [
+        -0.891,
+        -1.103,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 4825
+      },
+      "halt-1": {
+       "pixelsChanged": 2107,
+       "boxL": [
+        -0.713,
+        -1.216,
+        0.45,
+        -0.522
+       ],
+       "pixelsTheWholeBeatChanges": 2830
+      },
+      "halt-2": {
+       "pixelsChanged": 2614,
+       "boxL": [
+        -0.741,
+        -1.216,
+        0.45,
+        -0.466
+       ],
+       "pixelsTheWholeBeatChanges": 3306
+      }
+     },
+     "sides": {
+      "right-gallop": 3613,
+      "right-halt": 2594,
+      "left-gallop": 3619,
+      "left-halt": 2600
+     },
+     "stop": [
+      {
+       "pixelsChanged": 3613,
+       "key": "gallop-6",
+       "lostSaid": 0,
+       "slackThePainterRead": 0
+      },
+      {
+       "pixelsChanged": 3461,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 6623,
+       "lostSaid": 0.2,
+       "slackThePainterRead": 0.2
+      },
+      {
+       "pixelsChanged": 3057,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 6143,
+       "lostSaid": 0.4,
+       "slackThePainterRead": 0.4
+      },
+      {
+       "pixelsChanged": 2791,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 5849,
+       "lostSaid": 0.6,
+       "slackThePainterRead": 0.6
+      },
+      {
+       "pixelsChanged": 2529,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 5701,
+       "lostSaid": 0.8,
+       "slackThePainterRead": 0.8
+      },
+      {
+       "pixelsChanged": 2268,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 5434,
+       "lostSaid": 0.98,
+       "slackThePainterRead": 0.98
+      },
+      {
+       "pixelsChanged": 2594,
+       "key": "halt-2",
+       "pixelsFromTheStepBefore": 15510
+      }
+     ],
+     "more": {
+      "flash": 1796,
+      "hurt": 4549,
+      "fall-rear-1": 1541,
+      "fall-rear-2": 1617
+     },
+     "sweep": {
+      "gallop": [
+       {
+        "ticksSince": 0,
+        "key": "gallop-6",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "gallop-6",
+        "pixelsFromRest": 3001,
+        "pixelsFromTheStepBefore": 3001
+       },
+       {
+        "ticksSince": 4,
+        "key": "gallop-6",
+        "pixelsFromRest": 3613,
+        "pixelsFromTheStepBefore": 3397
+       },
+       {
+        "ticksSince": 6,
+        "key": "gallop-6",
+        "pixelsFromRest": 4258,
+        "pixelsFromTheStepBefore": 3555
+       },
+       {
+        "ticksSince": 8,
+        "key": "gallop-6",
+        "pixelsFromRest": 4661,
+        "pixelsFromTheStepBefore": 3516
+       },
+       {
+        "ticksSince": 10,
+        "key": "gallop-6",
+        "pixelsFromRest": 4811,
+        "pixelsFromTheStepBefore": 3250
+       },
+       {
+        "ticksSince": 11,
+        "key": "gallop-6",
+        "pixelsFromRest": 4825,
+        "pixelsFromTheStepBefore": 2804
+       },
+       {
+        "ticksSince": 31,
+        "key": "gallop-6",
+        "pixelsFromRest": 4825
+       },
+       {
+        "ticksSince": 32,
+        "key": "gallop-6",
+        "pixelsFromRest": 4811,
+        "pixelsFromTheStepBefore": 2804
+       },
+       {
+        "ticksSince": 34,
+        "key": "gallop-6",
+        "pixelsFromRest": 4661,
+        "pixelsFromTheStepBefore": 3250
+       },
+       {
+        "ticksSince": 36,
+        "key": "gallop-6",
+        "pixelsFromRest": 4258,
+        "pixelsFromTheStepBefore": 3516
+       },
+       {
+        "ticksSince": 38,
+        "key": "gallop-6",
+        "pixelsFromRest": 3613,
+        "pixelsFromTheStepBefore": 3555
+       },
+       {
+        "ticksSince": 40,
+        "key": "gallop-6",
+        "pixelsFromRest": 3001,
+        "pixelsFromTheStepBefore": 3397
+       },
+       {
+        "ticksSince": 42,
+        "key": "gallop-6",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 3001
+       }
+      ],
+      "halt": [
+       {
+        "ticksSince": 0,
+        "key": "halt-2",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "halt-2",
+        "pixelsFromRest": 2188,
+        "pixelsFromTheStepBefore": 2188
+       },
+       {
+        "ticksSince": 4,
+        "key": "halt-2",
+        "pixelsFromRest": 2464,
+        "pixelsFromTheStepBefore": 2294
+       },
+       {
+        "ticksSince": 6,
+        "key": "halt-2",
+        "pixelsFromRest": 2762,
+        "pixelsFromTheStepBefore": 2192
+       },
+       {
+        "ticksSince": 8,
+        "key": "halt-2",
+        "pixelsFromRest": 3105,
+        "pixelsFromTheStepBefore": 2173
+       },
+       {
+        "ticksSince": 10,
+        "key": "halt-2",
+        "pixelsFromRest": 3285,
+        "pixelsFromTheStepBefore": 2084
+       },
+       {
+        "ticksSince": 11,
+        "key": "halt-2",
+        "pixelsFromRest": 3295,
+        "pixelsFromTheStepBefore": 1745
+       },
+       {
+        "ticksSince": 31,
+        "key": "halt-2",
+        "pixelsFromRest": 3295
+       },
+       {
+        "ticksSince": 32,
+        "key": "halt-2",
+        "pixelsFromRest": 3285,
+        "pixelsFromTheStepBefore": 1745
+       },
+       {
+        "ticksSince": 34,
+        "key": "halt-2",
+        "pixelsFromRest": 3105,
+        "pixelsFromTheStepBefore": 2084
+       },
+       {
+        "ticksSince": 36,
+        "key": "halt-2",
+        "pixelsFromRest": 2762,
+        "pixelsFromTheStepBefore": 2173
+       },
+       {
+        "ticksSince": 38,
+        "key": "halt-2",
+        "pixelsFromRest": 2464,
+        "pixelsFromTheStepBefore": 2192
+       },
+       {
+        "ticksSince": 40,
+        "key": "halt-2",
+        "pixelsFromRest": 2188,
+        "pixelsFromTheStepBefore": 2294
+       },
+       {
+        "ticksSince": 42,
+        "key": "halt-2",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 2188
+       }
+      ]
+     }
+    },
+    "the darkest floor": {
+     "keys": {
+      "gallop-1": {
+       "pixelsChanged": 3567,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 4834
+      },
+      "gallop-2": {
+       "pixelsChanged": 3505,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 4818
+      },
+      "gallop-3": {
+       "pixelsChanged": 3708,
+       "boxL": [
+        -0.891,
+        -1.0,
+        0.516,
+        -0.231
+       ],
+       "pixelsTheWholeBeatChanges": 4800
+      },
+      "gallop-4": {
+       "pixelsChanged": 3660,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.278
+       ],
+       "pixelsTheWholeBeatChanges": 4840
+      },
+      "gallop-5": {
+       "pixelsChanged": 3590,
+       "boxL": [
+        -0.891,
+        -1.084,
+        0.516,
+        -0.306
+       ],
+       "pixelsTheWholeBeatChanges": 4838
+      },
+      "gallop-6": {
+       "pixelsChanged": 3590,
+       "boxL": [
+        -0.891,
+        -1.094,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 4807
+      },
+      "halt-1": {
+       "pixelsChanged": 2159,
+       "boxL": [
+        -0.713,
+        -1.216,
+        0.45,
+        -0.522
+       ],
+       "pixelsTheWholeBeatChanges": 2808
+      },
+      "halt-2": {
+       "pixelsChanged": 2648,
+       "boxL": [
+        -0.741,
+        -1.206,
+        0.45,
+        -0.456
+       ],
+       "pixelsTheWholeBeatChanges": 3319
+      }
+     },
+     "sides": {
+      "right-gallop": 3590,
+      "right-halt": 2631,
+      "left-gallop": 3583,
+      "left-halt": 2631
+     },
+     "stop": [
+      {
+       "pixelsChanged": 3590,
+       "key": "gallop-6",
+       "lostSaid": 0,
+       "slackThePainterRead": 0
+      },
+      {
+       "pixelsChanged": 3432,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 6627,
+       "lostSaid": 0.2,
+       "slackThePainterRead": 0.2
+      },
+      {
+       "pixelsChanged": 3046,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 6148,
+       "lostSaid": 0.4,
+       "slackThePainterRead": 0.4
+      },
+      {
+       "pixelsChanged": 2780,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 5867,
+       "lostSaid": 0.6,
+       "slackThePainterRead": 0.6
+      },
+      {
+       "pixelsChanged": 2487,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 5701,
+       "lostSaid": 0.8,
+       "slackThePainterRead": 0.8
+      },
+      {
+       "pixelsChanged": 2272,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 5426,
+       "lostSaid": 0.98,
+       "slackThePainterRead": 0.98
+      },
+      {
+       "pixelsChanged": 2631,
+       "key": "halt-2",
+       "pixelsFromTheStepBefore": 15464
+      }
+     ],
+     "more": {
+      "flash": 1784,
+      "hurt": 4553,
+      "fall-rear-1": 1540,
+      "fall-rear-2": 1583
+     },
+     "sweep": {
+      "gallop": [
+       {
+        "ticksSince": 0,
+        "key": "gallop-6",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "gallop-6",
+        "pixelsFromRest": 3005,
+        "pixelsFromTheStepBefore": 3005
+       },
+       {
+        "ticksSince": 4,
+        "key": "gallop-6",
+        "pixelsFromRest": 3621,
+        "pixelsFromTheStepBefore": 3386
+       },
+       {
+        "ticksSince": 6,
+        "key": "gallop-6",
+        "pixelsFromRest": 4265,
+        "pixelsFromTheStepBefore": 3550
+       },
+       {
+        "ticksSince": 8,
+        "key": "gallop-6",
+        "pixelsFromRest": 4650,
+        "pixelsFromTheStepBefore": 3495
+       },
+       {
+        "ticksSince": 10,
+        "key": "gallop-6",
+        "pixelsFromRest": 4798,
+        "pixelsFromTheStepBefore": 3219
+       },
+       {
+        "ticksSince": 11,
+        "key": "gallop-6",
+        "pixelsFromRest": 4807,
+        "pixelsFromTheStepBefore": 2821
+       },
+       {
+        "ticksSince": 31,
+        "key": "gallop-6",
+        "pixelsFromRest": 4807
+       },
+       {
+        "ticksSince": 32,
+        "key": "gallop-6",
+        "pixelsFromRest": 4798,
+        "pixelsFromTheStepBefore": 2821
+       },
+       {
+        "ticksSince": 34,
+        "key": "gallop-6",
+        "pixelsFromRest": 4650,
+        "pixelsFromTheStepBefore": 3219
+       },
+       {
+        "ticksSince": 36,
+        "key": "gallop-6",
+        "pixelsFromRest": 4265,
+        "pixelsFromTheStepBefore": 3495
+       },
+       {
+        "ticksSince": 38,
+        "key": "gallop-6",
+        "pixelsFromRest": 3621,
+        "pixelsFromTheStepBefore": 3550
+       },
+       {
+        "ticksSince": 40,
+        "key": "gallop-6",
+        "pixelsFromRest": 3005,
+        "pixelsFromTheStepBefore": 3386
+       },
+       {
+        "ticksSince": 42,
+        "key": "gallop-6",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 3005
+       }
+      ],
+      "halt": [
+       {
+        "ticksSince": 0,
+        "key": "halt-2",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "halt-2",
+        "pixelsFromRest": 2210,
+        "pixelsFromTheStepBefore": 2210
+       },
+       {
+        "ticksSince": 4,
+        "key": "halt-2",
+        "pixelsFromRest": 2483,
+        "pixelsFromTheStepBefore": 2309
+       },
+       {
+        "ticksSince": 6,
+        "key": "halt-2",
+        "pixelsFromRest": 2784,
+        "pixelsFromTheStepBefore": 2200
+       },
+       {
+        "ticksSince": 8,
+        "key": "halt-2",
+        "pixelsFromRest": 3099,
+        "pixelsFromTheStepBefore": 2146
+       },
+       {
+        "ticksSince": 10,
+        "key": "halt-2",
+        "pixelsFromRest": 3277,
+        "pixelsFromTheStepBefore": 2092
+       },
+       {
+        "ticksSince": 11,
+        "key": "halt-2",
+        "pixelsFromRest": 3287,
+        "pixelsFromTheStepBefore": 1731
+       },
+       {
+        "ticksSince": 31,
+        "key": "halt-2",
+        "pixelsFromRest": 3287
+       },
+       {
+        "ticksSince": 32,
+        "key": "halt-2",
+        "pixelsFromRest": 3277,
+        "pixelsFromTheStepBefore": 1731
+       },
+       {
+        "ticksSince": 34,
+        "key": "halt-2",
+        "pixelsFromRest": 3099,
+        "pixelsFromTheStepBefore": 2092
+       },
+       {
+        "ticksSince": 36,
+        "key": "halt-2",
+        "pixelsFromRest": 2784,
+        "pixelsFromTheStepBefore": 2146
+       },
+       {
+        "ticksSince": 38,
+        "key": "halt-2",
+        "pixelsFromRest": 2483,
+        "pixelsFromTheStepBefore": 2200
+       },
+       {
+        "ticksSince": 40,
+        "key": "halt-2",
+        "pixelsFromRest": 2210,
+        "pixelsFromTheStepBefore": 2309
+       },
+       {
+        "ticksSince": 42,
+        "key": "halt-2",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 2210
+       }
+      ]
+     }
+    }
+   }
+  },
+  "ipad": {
+   "name": "iPad",
+   "width": 2048,
+   "height": 1536,
+   "pxPerL": 131.37926125559483,
+   "aPackPixelOfTheMountIsDrawn": 1.0,
+   "steps": [
+    2,
+    23
+   ],
+   "foesOnTheField": 0,
+   "places": [
+    [
+     -4.26,
+     0.57
+    ],
+    [
+     4.57,
+     0.87
+    ]
+   ],
+   "floors": {
+    "the palest floor": {
+     "keys": {
+      "gallop-1": {
+       "pixelsChanged": 5473,
+       "boxL": [
+        -0.893,
+        -1.06,
+        0.522,
+        -0.329
+       ],
+       "pixelsTheWholeBeatChanges": 7339
+      },
+      "gallop-2": {
+       "pixelsChanged": 5377,
+       "boxL": [
+        -0.893,
+        -1.052,
+        0.522,
+        -0.329
+       ],
+       "pixelsTheWholeBeatChanges": 7334
+      },
+      "gallop-3": {
+       "pixelsChanged": 5729,
+       "boxL": [
+        -0.893,
+        -1.006,
+        0.522,
+        -0.23
+       ],
+       "pixelsTheWholeBeatChanges": 7322
+      },
+      "gallop-4": {
+       "pixelsChanged": 5532,
+       "boxL": [
+        -0.893,
+        -1.06,
+        0.522,
+        -0.283
+       ],
+       "pixelsTheWholeBeatChanges": 7353
+      },
+      "gallop-5": {
+       "pixelsChanged": 5452,
+       "boxL": [
+        -0.893,
+        -1.082,
+        0.522,
+        -0.314
+       ],
+       "pixelsTheWholeBeatChanges": 7356
+      },
+      "gallop-6": {
+       "pixelsChanged": 5465,
+       "boxL": [
+        -0.893,
+        -1.098,
+        0.522,
+        -0.321
+       ],
+       "pixelsTheWholeBeatChanges": 7324
+      },
+      "halt-1": {
+       "pixelsChanged": 3286,
+       "boxL": [
+        -0.711,
+        -1.212,
+        0.454,
+        -0.519
+       ],
+       "pixelsTheWholeBeatChanges": 4308
+      },
+      "halt-2": {
+       "pixelsChanged": 3985,
+       "boxL": [
+        -0.741,
+        -1.212,
+        0.454,
+        -0.458
+       ],
+       "pixelsTheWholeBeatChanges": 5039
+      }
+     },
+     "sides": {
+      "right-gallop": 5465,
+      "right-halt": 3968,
+      "left-gallop": 5479,
+      "left-halt": 3978
+     },
+     "stop": [
+      {
+       "pixelsChanged": 5465,
+       "key": "gallop-6",
+       "lostSaid": 0,
+       "slackThePainterRead": 0
+      },
+      {
+       "pixelsChanged": 5247,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 10036,
+       "lostSaid": 0.2,
+       "slackThePainterRead": 0.2
+      },
+      {
+       "pixelsChanged": 4640,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 9289,
+       "lostSaid": 0.4,
+       "slackThePainterRead": 0.4
+      },
+      {
+       "pixelsChanged": 4230,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8886,
+       "lostSaid": 0.6,
+       "slackThePainterRead": 0.6
+      },
+      {
+       "pixelsChanged": 3824,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8665,
+       "lostSaid": 0.8,
+       "slackThePainterRead": 0.8
+      },
+      {
+       "pixelsChanged": 3417,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8212,
+       "lostSaid": 0.98,
+       "slackThePainterRead": 0.98
+      },
+      {
+       "pixelsChanged": 3968,
+       "key": "halt-2",
+       "pixelsFromTheStepBefore": 23560
+      }
+     ],
+     "more": {
+      "flash": 2656,
+      "hurt": 6828,
+      "fall-rear-1": 2340,
+      "fall-rear-2": 2408
+     },
+     "sweep": {
+      "gallop": [
+       {
+        "ticksSince": 0,
+        "key": "gallop-6",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "gallop-6",
+        "pixelsFromRest": 4558,
+        "pixelsFromTheStepBefore": 4558
+       },
+       {
+        "ticksSince": 4,
+        "key": "gallop-6",
+        "pixelsFromRest": 5493,
+        "pixelsFromTheStepBefore": 5158
+       },
+       {
+        "ticksSince": 6,
+        "key": "gallop-6",
+        "pixelsFromRest": 6496,
+        "pixelsFromTheStepBefore": 5405
+       },
+       {
+        "ticksSince": 8,
+        "key": "gallop-6",
+        "pixelsFromRest": 7083,
+        "pixelsFromTheStepBefore": 5317
+       },
+       {
+        "ticksSince": 10,
+        "key": "gallop-6",
+        "pixelsFromRest": 7317,
+        "pixelsFromTheStepBefore": 4921
+       },
+       {
+        "ticksSince": 11,
+        "key": "gallop-6",
+        "pixelsFromRest": 7324,
+        "pixelsFromTheStepBefore": 4291
+       },
+       {
+        "ticksSince": 31,
+        "key": "gallop-6",
+        "pixelsFromRest": 7324
+       },
+       {
+        "ticksSince": 32,
+        "key": "gallop-6",
+        "pixelsFromRest": 7317,
+        "pixelsFromTheStepBefore": 4291
+       },
+       {
+        "ticksSince": 34,
+        "key": "gallop-6",
+        "pixelsFromRest": 7083,
+        "pixelsFromTheStepBefore": 4921
+       },
+       {
+        "ticksSince": 36,
+        "key": "gallop-6",
+        "pixelsFromRest": 6496,
+        "pixelsFromTheStepBefore": 5317
+       },
+       {
+        "ticksSince": 38,
+        "key": "gallop-6",
+        "pixelsFromRest": 5493,
+        "pixelsFromTheStepBefore": 5405
+       },
+       {
+        "ticksSince": 40,
+        "key": "gallop-6",
+        "pixelsFromRest": 4558,
+        "pixelsFromTheStepBefore": 5158
+       },
+       {
+        "ticksSince": 42,
+        "key": "gallop-6",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 4558
+       }
+      ],
+      "halt": [
+       {
+        "ticksSince": 0,
+        "key": "halt-2",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "halt-2",
+        "pixelsFromRest": 3328,
+        "pixelsFromTheStepBefore": 3328
+       },
+       {
+        "ticksSince": 4,
+        "key": "halt-2",
+        "pixelsFromRest": 3747,
+        "pixelsFromTheStepBefore": 3502
+       },
+       {
+        "ticksSince": 6,
+        "key": "halt-2",
+        "pixelsFromRest": 4214,
+        "pixelsFromTheStepBefore": 3344
+       },
+       {
+        "ticksSince": 8,
+        "key": "halt-2",
+        "pixelsFromRest": 4693,
+        "pixelsFromTheStepBefore": 3284
+       },
+       {
+        "ticksSince": 10,
+        "key": "halt-2",
+        "pixelsFromRest": 4971,
+        "pixelsFromTheStepBefore": 3185
+       },
+       {
+        "ticksSince": 11,
+        "key": "halt-2",
+        "pixelsFromRest": 4994,
+        "pixelsFromTheStepBefore": 2609
+       },
+       {
+        "ticksSince": 31,
+        "key": "halt-2",
+        "pixelsFromRest": 4994
+       },
+       {
+        "ticksSince": 32,
+        "key": "halt-2",
+        "pixelsFromRest": 4971,
+        "pixelsFromTheStepBefore": 2609
+       },
+       {
+        "ticksSince": 34,
+        "key": "halt-2",
+        "pixelsFromRest": 4693,
+        "pixelsFromTheStepBefore": 3185
+       },
+       {
+        "ticksSince": 36,
+        "key": "halt-2",
+        "pixelsFromRest": 4214,
+        "pixelsFromTheStepBefore": 3284
+       },
+       {
+        "ticksSince": 38,
+        "key": "halt-2",
+        "pixelsFromRest": 3747,
+        "pixelsFromTheStepBefore": 3344
+       },
+       {
+        "ticksSince": 40,
+        "key": "halt-2",
+        "pixelsFromRest": 3328,
+        "pixelsFromTheStepBefore": 3502
+       },
+       {
+        "ticksSince": 42,
+        "key": "halt-2",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 3328
+       }
+      ]
+     }
+    },
+    "the darkest floor": {
+     "keys": {
+      "gallop-1": {
+       "pixelsChanged": 5391,
+       "boxL": [
+        -0.886,
+        -1.067,
+        0.522,
+        -0.329
+       ],
+       "pixelsTheWholeBeatChanges": 7325
+      },
+      "gallop-2": {
+       "pixelsChanged": 5371,
+       "boxL": [
+        -0.886,
+        -1.06,
+        0.522,
+        -0.329
+       ],
+       "pixelsTheWholeBeatChanges": 7304
+      },
+      "gallop-3": {
+       "pixelsChanged": 5665,
+       "boxL": [
+        -0.893,
+        -0.999,
+        0.522,
+        -0.23
+       ],
+       "pixelsTheWholeBeatChanges": 7295
+      },
+      "gallop-4": {
+       "pixelsChanged": 5487,
+       "boxL": [
+        -0.886,
+        -1.044,
+        0.522,
+        -0.283
+       ],
+       "pixelsTheWholeBeatChanges": 7317
+      },
+      "gallop-5": {
+       "pixelsChanged": 5441,
+       "boxL": [
+        -0.893,
+        -1.09,
+        0.522,
+        -0.314
+       ],
+       "pixelsTheWholeBeatChanges": 7338
+      },
+      "gallop-6": {
+       "pixelsChanged": 5477,
+       "boxL": [
+        -0.886,
+        -1.105,
+        0.522,
+        -0.329
+       ],
+       "pixelsTheWholeBeatChanges": 7310
+      },
+      "halt-1": {
+       "pixelsChanged": 3241,
+       "boxL": [
+        -0.711,
+        -1.219,
+        0.454,
+        -0.527
+       ],
+       "pixelsTheWholeBeatChanges": 4262
+      },
+      "halt-2": {
+       "pixelsChanged": 3979,
+       "boxL": [
+        -0.741,
+        -1.219,
+        0.454,
+        -0.466
+       ],
+       "pixelsTheWholeBeatChanges": 5034
+      }
+     },
+     "sides": {
+      "right-gallop": 5477,
+      "right-halt": 3978,
+      "left-gallop": 5482,
+      "left-halt": 3972
+     },
+     "stop": [
+      {
+       "pixelsChanged": 5477,
+       "key": "gallop-6",
+       "lostSaid": 0,
+       "slackThePainterRead": 0
+      },
+      {
+       "pixelsChanged": 5198,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 10042,
+       "lostSaid": 0.2,
+       "slackThePainterRead": 0.2
+      },
+      {
+       "pixelsChanged": 4627,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 9288,
+       "lostSaid": 0.4,
+       "slackThePainterRead": 0.4
+      },
+      {
+       "pixelsChanged": 4248,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8885,
+       "lostSaid": 0.6,
+       "slackThePainterRead": 0.6
+      },
+      {
+       "pixelsChanged": 3812,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8658,
+       "lostSaid": 0.8,
+       "slackThePainterRead": 0.8
+      },
+      {
+       "pixelsChanged": 3449,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8218,
+       "lostSaid": 0.98,
+       "slackThePainterRead": 0.98
+      },
+      {
+       "pixelsChanged": 3978,
+       "key": "halt-2",
+       "pixelsFromTheStepBefore": 23478
+      }
+     ],
+     "more": {
+      "flash": 2728,
+      "hurt": 6907,
+      "fall-rear-1": 2346,
+      "fall-rear-2": 2432
+     },
+     "sweep": {
+      "gallop": [
+       {
+        "ticksSince": 0,
+        "key": "gallop-6",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "gallop-6",
+        "pixelsFromRest": 4550,
+        "pixelsFromTheStepBefore": 4550
+       },
+       {
+        "ticksSince": 4,
+        "key": "gallop-6",
+        "pixelsFromRest": 5479,
+        "pixelsFromTheStepBefore": 5143
+       },
+       {
+        "ticksSince": 6,
+        "key": "gallop-6",
+        "pixelsFromRest": 6465,
+        "pixelsFromTheStepBefore": 5376
+       },
+       {
+        "ticksSince": 8,
+        "key": "gallop-6",
+        "pixelsFromRest": 7075,
+        "pixelsFromTheStepBefore": 5351
+       },
+       {
+        "ticksSince": 10,
+        "key": "gallop-6",
+        "pixelsFromRest": 7299,
+        "pixelsFromTheStepBefore": 4920
+       },
+       {
+        "ticksSince": 11,
+        "key": "gallop-6",
+        "pixelsFromRest": 7310,
+        "pixelsFromTheStepBefore": 4231
+       },
+       {
+        "ticksSince": 31,
+        "key": "gallop-6",
+        "pixelsFromRest": 7310
+       },
+       {
+        "ticksSince": 32,
+        "key": "gallop-6",
+        "pixelsFromRest": 7299,
+        "pixelsFromTheStepBefore": 4231
+       },
+       {
+        "ticksSince": 34,
+        "key": "gallop-6",
+        "pixelsFromRest": 7075,
+        "pixelsFromTheStepBefore": 4920
+       },
+       {
+        "ticksSince": 36,
+        "key": "gallop-6",
+        "pixelsFromRest": 6465,
+        "pixelsFromTheStepBefore": 5351
+       },
+       {
+        "ticksSince": 38,
+        "key": "gallop-6",
+        "pixelsFromRest": 5479,
+        "pixelsFromTheStepBefore": 5376
+       },
+       {
+        "ticksSince": 40,
+        "key": "gallop-6",
+        "pixelsFromRest": 4550,
+        "pixelsFromTheStepBefore": 5143
+       },
+       {
+        "ticksSince": 42,
+        "key": "gallop-6",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 4550
+       }
+      ],
+      "halt": [
+       {
+        "ticksSince": 0,
+        "key": "halt-2",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "halt-2",
+        "pixelsFromRest": 3359,
+        "pixelsFromTheStepBefore": 3359
+       },
+       {
+        "ticksSince": 4,
+        "key": "halt-2",
+        "pixelsFromRest": 3779,
+        "pixelsFromTheStepBefore": 3528
+       },
+       {
+        "ticksSince": 6,
+        "key": "halt-2",
+        "pixelsFromRest": 4245,
+        "pixelsFromTheStepBefore": 3349
+       },
+       {
+        "ticksSince": 8,
+        "key": "halt-2",
+        "pixelsFromRest": 4727,
+        "pixelsFromTheStepBefore": 3296
+       },
+       {
+        "ticksSince": 10,
+        "key": "halt-2",
+        "pixelsFromRest": 5003,
+        "pixelsFromTheStepBefore": 3175
+       },
+       {
+        "ticksSince": 11,
+        "key": "halt-2",
+        "pixelsFromRest": 5023,
+        "pixelsFromTheStepBefore": 2592
+       },
+       {
+        "ticksSince": 31,
+        "key": "halt-2",
+        "pixelsFromRest": 5023
+       },
+       {
+        "ticksSince": 32,
+        "key": "halt-2",
+        "pixelsFromRest": 5003,
+        "pixelsFromTheStepBefore": 2592
+       },
+       {
+        "ticksSince": 34,
+        "key": "halt-2",
+        "pixelsFromRest": 4727,
+        "pixelsFromTheStepBefore": 3175
+       },
+       {
+        "ticksSince": 36,
+        "key": "halt-2",
+        "pixelsFromRest": 4245,
+        "pixelsFromTheStepBefore": 3296
+       },
+       {
+        "ticksSince": 38,
+        "key": "halt-2",
+        "pixelsFromRest": 3779,
+        "pixelsFromTheStepBefore": 3349
+       },
+       {
+        "ticksSince": 40,
+        "key": "halt-2",
+        "pixelsFromRest": 3359,
+        "pixelsFromTheStepBefore": 3528
+       },
+       {
+        "ticksSince": 42,
+        "key": "halt-2",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 3359
+       }
+      ]
+     }
+    }
+   }
+  },
+  "phoneUpright": {
+   "name": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 128.5889229720473,
+   "aPackPixelOfTheMountIsDrawn": 0.979,
+   "steps": [
+    2,
+    23
+   ],
+   "foesOnTheField": 0,
+   "places": [
+    [
+     -0.35,
+     -5.85
+    ],
+    [
+     1.02,
+     4.1
+    ]
+   ],
+   "floors": {
+    "the palest floor": {
+     "keys": {
+      "gallop-1": {
+       "pixelsChanged": 5163,
+       "boxL": [
+        -0.891,
+        -1.063,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7015
+      },
+      "gallop-2": {
+       "pixelsChanged": 5100,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 6994
+      },
+      "gallop-3": {
+       "pixelsChanged": 5428,
+       "boxL": [
+        -0.891,
+        -1.001,
+        0.516,
+        -0.224
+       ],
+       "pixelsTheWholeBeatChanges": 7004
+      },
+      "gallop-4": {
+       "pixelsChanged": 5286,
+       "boxL": [
+        -0.891,
+        -1.048,
+        0.516,
+        -0.278
+       ],
+       "pixelsTheWholeBeatChanges": 7035
+      },
+      "gallop-5": {
+       "pixelsChanged": 5195,
+       "boxL": [
+        -0.891,
+        -1.079,
+        0.516,
+        -0.309
+       ],
+       "pixelsTheWholeBeatChanges": 7025
+      },
+      "gallop-6": {
+       "pixelsChanged": 5219,
+       "boxL": [
+        -0.891,
+        -1.095,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7001
+      },
+      "halt-1": {
+       "pixelsChanged": 3137,
+       "boxL": [
+        -0.712,
+        -1.211,
+        0.454,
+        -0.519
+       ],
+       "pixelsTheWholeBeatChanges": 4119
+      },
+      "halt-2": {
+       "pixelsChanged": 3834,
+       "boxL": [
+        -0.743,
+        -1.211,
+        0.454,
+        -0.457
+       ],
+       "pixelsTheWholeBeatChanges": 4817
+      }
+     },
+     "sides": {
+      "right-gallop": 5219,
+      "right-halt": 3821,
+      "left-gallop": 5237,
+      "left-halt": 3819
+     },
+     "stop": [
+      {
+       "pixelsChanged": 5219,
+       "key": "gallop-6",
+       "lostSaid": 0,
+       "slackThePainterRead": 0
+      },
+      {
+       "pixelsChanged": 5044,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 9631,
+       "lostSaid": 0.2,
+       "slackThePainterRead": 0.2
+      },
+      {
+       "pixelsChanged": 4472,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8910,
+       "lostSaid": 0.4,
+       "slackThePainterRead": 0.4
+      },
+      {
+       "pixelsChanged": 4072,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8537,
+       "lostSaid": 0.6,
+       "slackThePainterRead": 0.6
+      },
+      {
+       "pixelsChanged": 3656,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8297,
+       "lostSaid": 0.8,
+       "slackThePainterRead": 0.8
+      },
+      {
+       "pixelsChanged": 3351,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 7929,
+       "lostSaid": 0.98,
+       "slackThePainterRead": 0.98
+      },
+      {
+       "pixelsChanged": 3821,
+       "key": "halt-2",
+       "pixelsFromTheStepBefore": 22591
+      }
+     ],
+     "more": {
+      "flash": 2566,
+      "hurt": 6595,
+      "fall-rear-1": 2258,
+      "fall-rear-2": 2340
+     },
+     "sweep": {
+      "gallop": [
+       {
+        "ticksSince": 0,
+        "key": "gallop-6",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "gallop-6",
+        "pixelsFromRest": 4369,
+        "pixelsFromTheStepBefore": 4369
+       },
+       {
+        "ticksSince": 4,
+        "key": "gallop-6",
+        "pixelsFromRest": 5258,
+        "pixelsFromTheStepBefore": 4929
+       },
+       {
+        "ticksSince": 6,
+        "key": "gallop-6",
+        "pixelsFromRest": 6183,
+        "pixelsFromTheStepBefore": 5143
+       },
+       {
+        "ticksSince": 8,
+        "key": "gallop-6",
+        "pixelsFromRest": 6773,
+        "pixelsFromTheStepBefore": 5089
+       },
+       {
+        "ticksSince": 10,
+        "key": "gallop-6",
+        "pixelsFromRest": 6988,
+        "pixelsFromTheStepBefore": 4696
+       },
+       {
+        "ticksSince": 11,
+        "key": "gallop-6",
+        "pixelsFromRest": 7001,
+        "pixelsFromTheStepBefore": 4091
+       },
+       {
+        "ticksSince": 31,
+        "key": "gallop-6",
+        "pixelsFromRest": 7001
+       },
+       {
+        "ticksSince": 32,
+        "key": "gallop-6",
+        "pixelsFromRest": 6988,
+        "pixelsFromTheStepBefore": 4091
+       },
+       {
+        "ticksSince": 34,
+        "key": "gallop-6",
+        "pixelsFromRest": 6773,
+        "pixelsFromTheStepBefore": 4696
+       },
+       {
+        "ticksSince": 36,
+        "key": "gallop-6",
+        "pixelsFromRest": 6183,
+        "pixelsFromTheStepBefore": 5089
+       },
+       {
+        "ticksSince": 38,
+        "key": "gallop-6",
+        "pixelsFromRest": 5258,
+        "pixelsFromTheStepBefore": 5143
+       },
+       {
+        "ticksSince": 40,
+        "key": "gallop-6",
+        "pixelsFromRest": 4369,
+        "pixelsFromTheStepBefore": 4929
+       },
+       {
+        "ticksSince": 42,
+        "key": "gallop-6",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 4369
+       }
+      ],
+      "halt": [
+       {
+        "ticksSince": 0,
+        "key": "halt-2",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "halt-2",
+        "pixelsFromRest": 3201,
+        "pixelsFromTheStepBefore": 3201
+       },
+       {
+        "ticksSince": 4,
+        "key": "halt-2",
+        "pixelsFromRest": 3596,
+        "pixelsFromTheStepBefore": 3357
+       },
+       {
+        "ticksSince": 6,
+        "key": "halt-2",
+        "pixelsFromRest": 4026,
+        "pixelsFromTheStepBefore": 3208
+       },
+       {
+        "ticksSince": 8,
+        "key": "halt-2",
+        "pixelsFromRest": 4507,
+        "pixelsFromTheStepBefore": 3138
+       },
+       {
+        "ticksSince": 10,
+        "key": "halt-2",
+        "pixelsFromRest": 4785,
+        "pixelsFromTheStepBefore": 3035
+       },
+       {
+        "ticksSince": 11,
+        "key": "halt-2",
+        "pixelsFromRest": 4785,
+        "pixelsFromTheStepBefore": 2523
+       },
+       {
+        "ticksSince": 31,
+        "key": "halt-2",
+        "pixelsFromRest": 4785
+       },
+       {
+        "ticksSince": 32,
+        "key": "halt-2",
+        "pixelsFromRest": 4785,
+        "pixelsFromTheStepBefore": 2523
+       },
+       {
+        "ticksSince": 34,
+        "key": "halt-2",
+        "pixelsFromRest": 4507,
+        "pixelsFromTheStepBefore": 3035
+       },
+       {
+        "ticksSince": 36,
+        "key": "halt-2",
+        "pixelsFromRest": 4026,
+        "pixelsFromTheStepBefore": 3138
+       },
+       {
+        "ticksSince": 38,
+        "key": "halt-2",
+        "pixelsFromRest": 3596,
+        "pixelsFromTheStepBefore": 3208
+       },
+       {
+        "ticksSince": 40,
+        "key": "halt-2",
+        "pixelsFromRest": 3201,
+        "pixelsFromTheStepBefore": 3357
+       },
+       {
+        "ticksSince": 42,
+        "key": "halt-2",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 3201
+       }
+      ]
+     }
+    },
+    "the darkest floor": {
+     "keys": {
+      "gallop-1": {
+       "pixelsChanged": 5166,
+       "boxL": [
+        -0.891,
+        -1.063,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7014
+      },
+      "gallop-2": {
+       "pixelsChanged": 5118,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7008
+      },
+      "gallop-3": {
+       "pixelsChanged": 5428,
+       "boxL": [
+        -0.891,
+        -1.009,
+        0.516,
+        -0.231
+       ],
+       "pixelsTheWholeBeatChanges": 6979
+      },
+      "gallop-4": {
+       "pixelsChanged": 5294,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.286
+       ],
+       "pixelsTheWholeBeatChanges": 7003
+      },
+      "gallop-5": {
+       "pixelsChanged": 5201,
+       "boxL": [
+        -0.891,
+        -1.087,
+        0.516,
+        -0.317
+       ],
+       "pixelsTheWholeBeatChanges": 7013
+      },
+      "gallop-6": {
+       "pixelsChanged": 5238,
+       "boxL": [
+        -0.891,
+        -1.102,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 6991
+      },
+      "halt-1": {
+       "pixelsChanged": 3057,
+       "boxL": [
+        -0.712,
+        -1.211,
+        0.454,
+        -0.527
+       ],
+       "pixelsTheWholeBeatChanges": 4089
+      },
+      "halt-2": {
+       "pixelsChanged": 3764,
+       "boxL": [
+        -0.743,
+        -1.211,
+        0.454,
+        -0.465
+       ],
+       "pixelsTheWholeBeatChanges": 4788
+      }
+     },
+     "sides": {
+      "right-gallop": 5238,
+      "right-halt": 3775,
+      "left-gallop": 5239,
+      "left-halt": 3818
+     },
+     "stop": [
+      {
+       "pixelsChanged": 5238,
+       "key": "gallop-6",
+       "lostSaid": 0,
+       "slackThePainterRead": 0
+      },
+      {
+       "pixelsChanged": 4981,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 9623,
+       "lostSaid": 0.2,
+       "slackThePainterRead": 0.2
+      },
+      {
+       "pixelsChanged": 4433,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8900,
+       "lostSaid": 0.4,
+       "slackThePainterRead": 0.4
+      },
+      {
+       "pixelsChanged": 4068,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8530,
+       "lostSaid": 0.6,
+       "slackThePainterRead": 0.6
+      },
+      {
+       "pixelsChanged": 3644,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8302,
+       "lostSaid": 0.8,
+       "slackThePainterRead": 0.8
+      },
+      {
+       "pixelsChanged": 3262,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 7854,
+       "lostSaid": 0.98,
+       "slackThePainterRead": 0.98
+      },
+      {
+       "pixelsChanged": 3775,
+       "key": "halt-2",
+       "pixelsFromTheStepBefore": 22395
+      }
+     ],
+     "more": {
+      "flash": 2602,
+      "hurt": 6615,
+      "fall-rear-1": 2211,
+      "fall-rear-2": 2288
+     },
+     "sweep": {
+      "gallop": [
+       {
+        "ticksSince": 0,
+        "key": "gallop-6",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "gallop-6",
+        "pixelsFromRest": 4372,
+        "pixelsFromTheStepBefore": 4372
+       },
+       {
+        "ticksSince": 4,
+        "key": "gallop-6",
+        "pixelsFromRest": 5258,
+        "pixelsFromTheStepBefore": 4927
+       },
+       {
+        "ticksSince": 6,
+        "key": "gallop-6",
+        "pixelsFromRest": 6182,
+        "pixelsFromTheStepBefore": 5152
+       },
+       {
+        "ticksSince": 8,
+        "key": "gallop-6",
+        "pixelsFromRest": 6770,
+        "pixelsFromTheStepBefore": 5077
+       },
+       {
+        "ticksSince": 10,
+        "key": "gallop-6",
+        "pixelsFromRest": 6985,
+        "pixelsFromTheStepBefore": 4708
+       },
+       {
+        "ticksSince": 11,
+        "key": "gallop-6",
+        "pixelsFromRest": 6991,
+        "pixelsFromTheStepBefore": 4085
+       },
+       {
+        "ticksSince": 31,
+        "key": "gallop-6",
+        "pixelsFromRest": 6991
+       },
+       {
+        "ticksSince": 32,
+        "key": "gallop-6",
+        "pixelsFromRest": 6985,
+        "pixelsFromTheStepBefore": 4085
+       },
+       {
+        "ticksSince": 34,
+        "key": "gallop-6",
+        "pixelsFromRest": 6770,
+        "pixelsFromTheStepBefore": 4708
+       },
+       {
+        "ticksSince": 36,
+        "key": "gallop-6",
+        "pixelsFromRest": 6182,
+        "pixelsFromTheStepBefore": 5077
+       },
+       {
+        "ticksSince": 38,
+        "key": "gallop-6",
+        "pixelsFromRest": 5258,
+        "pixelsFromTheStepBefore": 5152
+       },
+       {
+        "ticksSince": 40,
+        "key": "gallop-6",
+        "pixelsFromRest": 4372,
+        "pixelsFromTheStepBefore": 4927
+       },
+       {
+        "ticksSince": 42,
+        "key": "gallop-6",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 4372
+       }
+      ],
+      "halt": [
+       {
+        "ticksSince": 0,
+        "key": "halt-2",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "halt-2",
+        "pixelsFromRest": 3165,
+        "pixelsFromTheStepBefore": 3165
+       },
+       {
+        "ticksSince": 4,
+        "key": "halt-2",
+        "pixelsFromRest": 3565,
+        "pixelsFromTheStepBefore": 3343
+       },
+       {
+        "ticksSince": 6,
+        "key": "halt-2",
+        "pixelsFromRest": 4013,
+        "pixelsFromTheStepBefore": 3170
+       },
+       {
+        "ticksSince": 8,
+        "key": "halt-2",
+        "pixelsFromRest": 4489,
+        "pixelsFromTheStepBefore": 3122
+       },
+       {
+        "ticksSince": 10,
+        "key": "halt-2",
+        "pixelsFromRest": 4757,
+        "pixelsFromTheStepBefore": 3003
+       },
+       {
+        "ticksSince": 11,
+        "key": "halt-2",
+        "pixelsFromRest": 4775,
+        "pixelsFromTheStepBefore": 2494
+       },
+       {
+        "ticksSince": 31,
+        "key": "halt-2",
+        "pixelsFromRest": 4775
+       },
+       {
+        "ticksSince": 32,
+        "key": "halt-2",
+        "pixelsFromRest": 4757,
+        "pixelsFromTheStepBefore": 2494
+       },
+       {
+        "ticksSince": 34,
+        "key": "halt-2",
+        "pixelsFromRest": 4489,
+        "pixelsFromTheStepBefore": 3003
+       },
+       {
+        "ticksSince": 36,
+        "key": "halt-2",
+        "pixelsFromRest": 4013,
+        "pixelsFromTheStepBefore": 3122
+       },
+       {
+        "ticksSince": 38,
+        "key": "halt-2",
+        "pixelsFromRest": 3565,
+        "pixelsFromTheStepBefore": 3170
+       },
+       {
+        "ticksSince": 40,
+        "key": "halt-2",
+        "pixelsFromRest": 3165,
+        "pixelsFromTheStepBefore": 3343
+       },
+       {
+        "ticksSince": 42,
+        "key": "halt-2",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 3165
+       }
+      ]
+     }
+    }
+   }
+  },
+  "phoneSideways": {
+   "name": "sideways phone",
+   "width": 2556,
+   "height": 1179,
+   "pxPerL": 128.58892297204727,
+   "aPackPixelOfTheMountIsDrawn": 0.979,
+   "steps": [
+    2,
+    23
+   ],
+   "foesOnTheField": 0,
+   "places": [
+    [
+     -4.27,
+     0.59
+    ],
+    [
+     -5.89,
+     -1.71
+    ]
+   ],
+   "floors": {
+    "the palest floor": {
+     "keys": {
+      "gallop-1": {
+       "pixelsChanged": 5215,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.524,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7043
+      },
+      "gallop-2": {
+       "pixelsChanged": 5132,
+       "boxL": [
+        -0.891,
+        -1.071,
+        0.524,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7018
+      },
+      "gallop-3": {
+       "pixelsChanged": 5477,
+       "boxL": [
+        -0.883,
+        -1.001,
+        0.524,
+        -0.231
+       ],
+       "pixelsTheWholeBeatChanges": 7008
+      },
+      "gallop-4": {
+       "pixelsChanged": 5320,
+       "boxL": [
+        -0.883,
+        -1.056,
+        0.524,
+        -0.286
+       ],
+       "pixelsTheWholeBeatChanges": 7047
+      },
+      "gallop-5": {
+       "pixelsChanged": 5219,
+       "boxL": [
+        -0.891,
+        -1.087,
+        0.524,
+        -0.317
+       ],
+       "pixelsTheWholeBeatChanges": 7052
+      },
+      "gallop-6": {
+       "pixelsChanged": 5270,
+       "boxL": [
+        -0.891,
+        -1.102,
+        0.524,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7017
+      },
+      "halt-1": {
+       "pixelsChanged": 3081,
+       "boxL": [
+        -0.712,
+        -1.211,
+        0.454,
+        -0.527
+       ],
+       "pixelsTheWholeBeatChanges": 4085
+      },
+      "halt-2": {
+       "pixelsChanged": 3802,
+       "boxL": [
+        -0.736,
+        -1.211,
+        0.454,
+        -0.457
+       ],
+       "pixelsTheWholeBeatChanges": 4811
+      }
+     },
+     "sides": {
+      "right-gallop": 5270,
+      "right-halt": 3808,
+      "left-gallop": 5293,
+      "left-halt": 3823
+     },
+     "stop": [
+      {
+       "pixelsChanged": 5270,
+       "key": "gallop-6",
+       "lostSaid": 0,
+       "slackThePainterRead": 0
+      },
+      {
+       "pixelsChanged": 4990,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 9615,
+       "lostSaid": 0.2,
+       "slackThePainterRead": 0.2
+      },
+      {
+       "pixelsChanged": 4460,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8912,
+       "lostSaid": 0.4,
+       "slackThePainterRead": 0.4
+      },
+      {
+       "pixelsChanged": 4110,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8541,
+       "lostSaid": 0.6,
+       "slackThePainterRead": 0.6
+      },
+      {
+       "pixelsChanged": 3676,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8322,
+       "lostSaid": 0.8,
+       "slackThePainterRead": 0.8
+      },
+      {
+       "pixelsChanged": 3286,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 7891,
+       "lostSaid": 0.98,
+       "slackThePainterRead": 0.98
+      },
+      {
+       "pixelsChanged": 3808,
+       "key": "halt-2",
+       "pixelsFromTheStepBefore": 22532
+      }
+     ],
+     "more": {
+      "flash": 2616,
+      "hurt": 6610,
+      "fall-rear-1": 2245,
+      "fall-rear-2": 2312
+     },
+     "sweep": {
+      "gallop": [
+       {
+        "ticksSince": 0,
+        "key": "gallop-6",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "gallop-6",
+        "pixelsFromRest": 4386,
+        "pixelsFromTheStepBefore": 4386
+       },
+       {
+        "ticksSince": 4,
+        "key": "gallop-6",
+        "pixelsFromRest": 5264,
+        "pixelsFromTheStepBefore": 4937
+       },
+       {
+        "ticksSince": 6,
+        "key": "gallop-6",
+        "pixelsFromRest": 6195,
+        "pixelsFromTheStepBefore": 5155
+       },
+       {
+        "ticksSince": 8,
+        "key": "gallop-6",
+        "pixelsFromRest": 6792,
+        "pixelsFromTheStepBefore": 5107
+       },
+       {
+        "ticksSince": 10,
+        "key": "gallop-6",
+        "pixelsFromRest": 7005,
+        "pixelsFromTheStepBefore": 4730
+       },
+       {
+        "ticksSince": 11,
+        "key": "gallop-6",
+        "pixelsFromRest": 7017,
+        "pixelsFromTheStepBefore": 4131
+       },
+       {
+        "ticksSince": 31,
+        "key": "gallop-6",
+        "pixelsFromRest": 7017
+       },
+       {
+        "ticksSince": 32,
+        "key": "gallop-6",
+        "pixelsFromRest": 7005,
+        "pixelsFromTheStepBefore": 4131
+       },
+       {
+        "ticksSince": 34,
+        "key": "gallop-6",
+        "pixelsFromRest": 6792,
+        "pixelsFromTheStepBefore": 4730
+       },
+       {
+        "ticksSince": 36,
+        "key": "gallop-6",
+        "pixelsFromRest": 6195,
+        "pixelsFromTheStepBefore": 5107
+       },
+       {
+        "ticksSince": 38,
+        "key": "gallop-6",
+        "pixelsFromRest": 5264,
+        "pixelsFromTheStepBefore": 5155
+       },
+       {
+        "ticksSince": 40,
+        "key": "gallop-6",
+        "pixelsFromRest": 4386,
+        "pixelsFromTheStepBefore": 4937
+       },
+       {
+        "ticksSince": 42,
+        "key": "gallop-6",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 4386
+       }
+      ],
+      "halt": [
+       {
+        "ticksSince": 0,
+        "key": "halt-2",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "halt-2",
+        "pixelsFromRest": 3217,
+        "pixelsFromTheStepBefore": 3217
+       },
+       {
+        "ticksSince": 4,
+        "key": "halt-2",
+        "pixelsFromRest": 3609,
+        "pixelsFromTheStepBefore": 3363
+       },
+       {
+        "ticksSince": 6,
+        "key": "halt-2",
+        "pixelsFromRest": 4042,
+        "pixelsFromTheStepBefore": 3203
+       },
+       {
+        "ticksSince": 8,
+        "key": "halt-2",
+        "pixelsFromRest": 4511,
+        "pixelsFromTheStepBefore": 3154
+       },
+       {
+        "ticksSince": 10,
+        "key": "halt-2",
+        "pixelsFromRest": 4793,
+        "pixelsFromTheStepBefore": 3037
+       },
+       {
+        "ticksSince": 11,
+        "key": "halt-2",
+        "pixelsFromRest": 4805,
+        "pixelsFromTheStepBefore": 2452
+       },
+       {
+        "ticksSince": 31,
+        "key": "halt-2",
+        "pixelsFromRest": 4805
+       },
+       {
+        "ticksSince": 32,
+        "key": "halt-2",
+        "pixelsFromRest": 4793,
+        "pixelsFromTheStepBefore": 2452
+       },
+       {
+        "ticksSince": 34,
+        "key": "halt-2",
+        "pixelsFromRest": 4511,
+        "pixelsFromTheStepBefore": 3037
+       },
+       {
+        "ticksSince": 36,
+        "key": "halt-2",
+        "pixelsFromRest": 4042,
+        "pixelsFromTheStepBefore": 3154
+       },
+       {
+        "ticksSince": 38,
+        "key": "halt-2",
+        "pixelsFromRest": 3609,
+        "pixelsFromTheStepBefore": 3203
+       },
+       {
+        "ticksSince": 40,
+        "key": "halt-2",
+        "pixelsFromRest": 3217,
+        "pixelsFromTheStepBefore": 3363
+       },
+       {
+        "ticksSince": 42,
+        "key": "halt-2",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 3217
+       }
+      ]
+     }
+    },
+    "the darkest floor": {
+     "keys": {
+      "gallop-1": {
+       "pixelsChanged": 5186,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7025
+      },
+      "gallop-2": {
+       "pixelsChanged": 5128,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7017
+      },
+      "gallop-3": {
+       "pixelsChanged": 5396,
+       "boxL": [
+        -0.891,
+        -1.001,
+        0.516,
+        -0.231
+       ],
+       "pixelsTheWholeBeatChanges": 6968
+      },
+      "gallop-4": {
+       "pixelsChanged": 5286,
+       "boxL": [
+        -0.891,
+        -1.056,
+        0.516,
+        -0.286
+       ],
+       "pixelsTheWholeBeatChanges": 7023
+      },
+      "gallop-5": {
+       "pixelsChanged": 5185,
+       "boxL": [
+        -0.891,
+        -1.087,
+        0.516,
+        -0.309
+       ],
+       "pixelsTheWholeBeatChanges": 7025
+      },
+      "gallop-6": {
+       "pixelsChanged": 5256,
+       "boxL": [
+        -0.891,
+        -1.102,
+        0.516,
+        -0.325
+       ],
+       "pixelsTheWholeBeatChanges": 7003
+      },
+      "halt-1": {
+       "pixelsChanged": 3120,
+       "boxL": [
+        -0.712,
+        -1.211,
+        0.454,
+        -0.519
+       ],
+       "pixelsTheWholeBeatChanges": 4095
+      },
+      "halt-2": {
+       "pixelsChanged": 3800,
+       "boxL": [
+        -0.743,
+        -1.211,
+        0.454,
+        -0.457
+       ],
+       "pixelsTheWholeBeatChanges": 4802
+      }
+     },
+     "sides": {
+      "right-gallop": 5256,
+      "right-halt": 3804,
+      "left-gallop": 5207,
+      "left-halt": 3821
+     },
+     "stop": [
+      {
+       "pixelsChanged": 5256,
+       "key": "gallop-6",
+       "lostSaid": 0,
+       "slackThePainterRead": 0
+      },
+      {
+       "pixelsChanged": 5000,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 9652,
+       "lostSaid": 0.2,
+       "slackThePainterRead": 0.2
+      },
+      {
+       "pixelsChanged": 4414,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8933,
+       "lostSaid": 0.4,
+       "slackThePainterRead": 0.4
+      },
+      {
+       "pixelsChanged": 4075,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8523,
+       "lostSaid": 0.6,
+       "slackThePainterRead": 0.6
+      },
+      {
+       "pixelsChanged": 3642,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 8292,
+       "lostSaid": 0.8,
+       "slackThePainterRead": 0.8
+      },
+      {
+       "pixelsChanged": 3280,
+       "key": "gallop-6",
+       "pixelsFromTheStepBefore": 7890,
+       "lostSaid": 0.98,
+       "slackThePainterRead": 0.98
+      },
+      {
+       "pixelsChanged": 3804,
+       "key": "halt-2",
+       "pixelsFromTheStepBefore": 22446
+      }
+     ],
+     "more": {
+      "flash": 2638,
+      "hurt": 6621,
+      "fall-rear-1": 2233,
+      "fall-rear-2": 2317
+     },
+     "sweep": {
+      "gallop": [
+       {
+        "ticksSince": 0,
+        "key": "gallop-6",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "gallop-6",
+        "pixelsFromRest": 4364,
+        "pixelsFromTheStepBefore": 4364
+       },
+       {
+        "ticksSince": 4,
+        "key": "gallop-6",
+        "pixelsFromRest": 5257,
+        "pixelsFromTheStepBefore": 4916
+       },
+       {
+        "ticksSince": 6,
+        "key": "gallop-6",
+        "pixelsFromRest": 6212,
+        "pixelsFromTheStepBefore": 5163
+       },
+       {
+        "ticksSince": 8,
+        "key": "gallop-6",
+        "pixelsFromRest": 6766,
+        "pixelsFromTheStepBefore": 5087
+       },
+       {
+        "ticksSince": 10,
+        "key": "gallop-6",
+        "pixelsFromRest": 6987,
+        "pixelsFromTheStepBefore": 4695
+       },
+       {
+        "ticksSince": 11,
+        "key": "gallop-6",
+        "pixelsFromRest": 7003,
+        "pixelsFromTheStepBefore": 4092
+       },
+       {
+        "ticksSince": 31,
+        "key": "gallop-6",
+        "pixelsFromRest": 7003
+       },
+       {
+        "ticksSince": 32,
+        "key": "gallop-6",
+        "pixelsFromRest": 6987,
+        "pixelsFromTheStepBefore": 4092
+       },
+       {
+        "ticksSince": 34,
+        "key": "gallop-6",
+        "pixelsFromRest": 6766,
+        "pixelsFromTheStepBefore": 4695
+       },
+       {
+        "ticksSince": 36,
+        "key": "gallop-6",
+        "pixelsFromRest": 6212,
+        "pixelsFromTheStepBefore": 5087
+       },
+       {
+        "ticksSince": 38,
+        "key": "gallop-6",
+        "pixelsFromRest": 5257,
+        "pixelsFromTheStepBefore": 5163
+       },
+       {
+        "ticksSince": 40,
+        "key": "gallop-6",
+        "pixelsFromRest": 4364,
+        "pixelsFromTheStepBefore": 4916
+       },
+       {
+        "ticksSince": 42,
+        "key": "gallop-6",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 4364
+       }
+      ],
+      "halt": [
+       {
+        "ticksSince": 0,
+        "key": "halt-2",
+        "pixelsFromRest": 0
+       },
+       {
+        "ticksSince": 2,
+        "key": "halt-2",
+        "pixelsFromRest": 3183,
+        "pixelsFromTheStepBefore": 3183
+       },
+       {
+        "ticksSince": 4,
+        "key": "halt-2",
+        "pixelsFromRest": 3589,
+        "pixelsFromTheStepBefore": 3325
+       },
+       {
+        "ticksSince": 6,
+        "key": "halt-2",
+        "pixelsFromRest": 4029,
+        "pixelsFromTheStepBefore": 3196
+       },
+       {
+        "ticksSince": 8,
+        "key": "halt-2",
+        "pixelsFromRest": 4514,
+        "pixelsFromTheStepBefore": 3128
+       },
+       {
+        "ticksSince": 10,
+        "key": "halt-2",
+        "pixelsFromRest": 4777,
+        "pixelsFromTheStepBefore": 3017
+       },
+       {
+        "ticksSince": 11,
+        "key": "halt-2",
+        "pixelsFromRest": 4795,
+        "pixelsFromTheStepBefore": 2450
+       },
+       {
+        "ticksSince": 31,
+        "key": "halt-2",
+        "pixelsFromRest": 4795
+       },
+       {
+        "ticksSince": 32,
+        "key": "halt-2",
+        "pixelsFromRest": 4777,
+        "pixelsFromTheStepBefore": 2450
+       },
+       {
+        "ticksSince": 34,
+        "key": "halt-2",
+        "pixelsFromRest": 4514,
+        "pixelsFromTheStepBefore": 3017
+       },
+       {
+        "ticksSince": 36,
+        "key": "halt-2",
+        "pixelsFromRest": 4029,
+        "pixelsFromTheStepBefore": 3128
+       },
+       {
+        "ticksSince": 38,
+        "key": "halt-2",
+        "pixelsFromRest": 3589,
+        "pixelsFromTheStepBefore": 3196
+       },
+       {
+        "ticksSince": 40,
+        "key": "halt-2",
+        "pixelsFromRest": 3183,
+        "pixelsFromTheStepBefore": 3325
+       },
+       {
+        "ticksSince": 42,
+        "key": "halt-2",
+        "pixelsFromRest": 0,
+        "pixelsFromTheStepBefore": 3183
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "proven": [
+  "all four windows on the same data of this tree, no error of the page, at the stage the rig names",
+  "on every key of the gallop and of the halt, on both floors, the still at the stage differs from the still without it in 12 pixels or more",
+  "on every key and both floors the still on the sweep's own tick is the still at rest pixel for pixel, and the still on the first whole tick the wing has opened differs from it",
+  "the beat step by step at each gait: the sweep's tick and the first tick after the cue are the still at rest; every step of the opening and of the closing differs from the step before it; the first step it has opened and the last before it closes are one picture, which differs from rest",
+  "facing right and left, at the gallop and at the halt: each differs from the one without the stage, and the four from each other",
+  "every step of the stop differs from the step before it and the share lost the painter read grows with it",
+  "in the hit's white shape, in the hurt's outline and on both keys of the fall the still at the stage differs from the one without it"
+ ],
+ "sheets": [
+  "Dusk Knight - Holy stage 3 DRAWN BY THE GAME, wide screen, halt and gallop, both facings, the palest and the darkest floor - 968x724.jpg",
+  "Dusk Knight - Holy stage 3 DRAWN BY THE GAME, iPad, halt and gallop, both facings, the palest and the darkest floor - 1178x750.jpg",
+  "Dusk Knight - Holy stage 3 DRAWN BY THE GAME, upright phone, halt and gallop, both facings, the palest and the darkest floor - 1156x742.jpg",
+  "Dusk Knight - Holy stage 3 DRAWN BY THE GAME, sideways phone, halt and gallop, both facings, the palest and the darkest floor - 1156x742.jpg",
+  "Dusk Knight - Holy stage 3 DRAWN BY THE GAME, the stop step by step, upright phone - 1322x1310.jpg",
+  "Dusk Knight - Holy stage 3 DRAWN BY THE GAME, the sweep's beat step by step, upright phone - 2285x2374.jpg",
+  "Dusk Knight - Holy stage 3 DRAWN BY THE GAME, a hit, the hurt's outline and the fall, upright phone - 1322x760.jpg"
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "note": "Marks for the second wing LOOK (assets-src/mount-destrier/wing-edge-look.py). Told by eye on a grid (the script's `grid`, the rig at 300 px a L): STATED, not measured. Nothing here is read by the game. Every value is a PICK of the painter for the look alone; the row is not wired.",
+ "piecePadPx": 16,
+ "stage2Share": {
+  "spread": 0.85
+ },
+ "shade": {
+  "underL": [
+   -0.01,
+   0.035
+  ],
+  "share": 0.45,
+  "softL": 0.012,
+  "form": 0.55,
+  "formCurve": 1.4,
+  "formRgb": [
+   0.62,
+   0.47,
+   0.36
+  ],
+  "farRgb": [
+   0.72,
+   0.62,
+   0.52
+  ]
+ },
+ "near": {
+  "fromWithersL": {
+   "halt": [
+    0.075,
+    0.164
+   ],
+   "gallop": [
+    0.045,
+    0.19
+   ]
+  },
+  "turnDeg": {
+   "folded": 0,
+   "opening": 4,
+   "spread": 7
+  },
+  "gaitTurnDeg": {
+   "halt": 0,
+   "gallop": 20
+  },
+  "nudgeL": {}
+ },
+ "far": {
+  "fromWithersL": {
+   "halt": [
+    0.105,
+    0.039
+   ],
+   "gallop": [
+    0.105,
+    0.055
+   ]
+  },
+  "turnDeg": {
+   "opening": 0,
+   "spread": 0
+  },
+  "gaitTurnDeg": {
+   "halt": 0,
+   "gallop": 0
+  },
+  "nudgeL": {}
+ },
+ "ring": {
+  "fromWithersL": {
+   "halt": [
+    0.24,
+    -0.191
+   ],
+   "gallop": [
+    0.305,
+    -0.05
+   ]
+  }
+ },
+ "head": {
+  "halfWideL": 0.1
+ },
+ "film": {
+  "framesASecond": 60,
+  "beatBeginsAtS": 2.0,
+  "beatShares": [
+   0.25,
+   0.5,
+   0.25
+  ],
+  "crf": 20
+ }
+}

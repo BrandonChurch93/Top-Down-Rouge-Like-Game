@@ -65,7 +65,10 @@ try {
   const start = bots.riderStart(riderAsk, { level, view: ws.view, modelWay: false, data });
   start.keptAlive = true;
   const run = sim.createSim(structuredClone(start), seed, ws.capRow, sim.buildModules(), { data, buildCommit: '' });
-  const mind = bots.makeMind({ data, seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(level, data).lord });
+  // The rider takes the fight's boss body as solid, as every rider the tables are made by (bots/policy.ts,
+  // RIDES_WITH; the riders' builder's line of Dec 7, 2026, 5:56 AM MT): this page needs him nowhere at her body.
+  // Before RIDERS-BB joins the name is absent and the spread lays nothing.
+  const mind = bots.makeMind({ ...bots.RIDES_WITH, data, seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(level, data).lord });
   const st = run.state;
   // A shape's middle and its reach, for "lie over each other": two whose middles are nearer than their reaches' sum.
   const round = (s) => (s.kind === 'capsule' ? { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2, r: Math.hypot(s.x1 - s.x0, s.y1 - s.y0) / 2 + s.r }

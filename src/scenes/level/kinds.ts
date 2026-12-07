@@ -4,6 +4,8 @@ import { catalogue, dataTableIds, enemyCards, fusions, hitFlashMostPerS as planH
 import type { FlashingWord } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { stepHz } from '../../sim/contract/ticks';
+import riderRig from '../../world/rider/rig.json';
 import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
@@ -102,6 +104,15 @@ export interface DrawItem {
    */
   turnFrom: number | undefined;
   hitAt: number | undefined;
+  /**
+   * kind rider: THE TICK OF HIS LAST WING SWEEP (the lead's row of Dec 7, 2026, 5:29 AM MT, (2): "the riders
+   * item says the tick of the last weaponFired of mutation_holy"; the knight's painter's name, a tick as
+   * `hitAt` is): the tick of the last sweep of the Wings of Light (WING_LOOK, below: what a sweep is),
+   * earlier by the gate's ticks the world has stood since it (model.ts, the wing's clock), so that a
+   * painter's `sink.now` less it is the sweep's age on the scene's own clock, the one its light is listed
+   * by. Undefined before the first sweep and on every other kind. Told under every word of Flashing.
+   */
+  sweepAt: number | undefined;
   deadAt: number | undefined;
   /**
    * A solid prop a lord's ring cleared (kit/addenda/009-a-lords-ring.md): the tick it was cleared. With it
@@ -325,6 +336,13 @@ export interface DrawItem {
    */
   line: true | undefined;
   /**
+   * kind shape: OUTSIDE THE CAP. True on a shape of a ground look (GROUND_SHAPE_LOOKS) that is NOT laid in
+   * the ground looks' one capped layer (view.ts, isGroundLook): the light of the wing sweep (WING_LOOK,
+   * below), which the lead's row of Dec 7, 2026, 5:29 AM MT lists "in the layer under the marks, outside
+   * the cap". The scene's own word: no painter reads it. Undefined on every other item; there is no false.
+   */
+  noCap: true | undefined;
+  /**
    * kind hazard: THE EDGES OVER THE WEAPONS' SHAPES (the lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT,
    * on game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never over the rider"; the fault:
    * the Greatsword's arc drawn over a lord's mark greyed its two lines). True on the item a danger mark is
@@ -523,10 +541,10 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
@@ -1616,6 +1634,65 @@ export function shapeCases(): [string, string][] {
 /** The looks of a weapon's hit line (the kind `trace`): the number of its slot, as the model writes it. */
 export function traceLooks(): string[] {
   return Array.from({ length: settingNumbers('slot_counts')[0]! }, (_, slot) => String(slot));
+}
+
+/**
+ * THE WING SWEEP (the lead's two rows of Dec 7, 2026, 5:29 AM MT, ruled on the effects' painter's film, offer
+ * A: "the light rides and turns with the knight while the wing is open"):
+ *  (1) "the two boxes of the look mutation_holy are listed on after they leave the rules list, not for
+ *      SHAPE_KEPT_S but to the step the knights wing begins to close: the steps of the riders cue of the wing
+ *      less its closing share, read by name from the riders rig wing ..., counted from the tick of the rules
+ *      event weaponFired whose weapon is mutation_holy, on the scenes own clock as a short show; on each step
+ *      each box is listed anew as the rules would lay it on that step: at the knights shown place, across his
+ *      way of that step, as CHARGE_BLOCK follows him; stateSince the sweeps tick; t the share of that life
+ *      gone; in the layer under the marks, outside the cap."
+ *  (2) "the riders item says the tick of the last weaponFired of mutation_holy" (DrawItem.sweepAt).
+ *  "Under Reduced and Off nothing of this is listed (the paint whole, no light laid: his words)."
+ * The look is the Holy line's id as the rules name its shapes (src/sim/weapons/frame.ts, mutationId), made
+ * of the word the rider's rig knows the line by; the shape is the kind of the wings' geometry
+ * (src/sim/weapons/mutation.ts, holy: `shapeBox`, a box a side for one tick).
+ *
+ * PICKS, each with what undoes it (no plan line names the light: game-plan/BALANCE-build.md l.159 gives the
+ * wings their rule alone):
+ *  (a) WHAT A SWEEP IS. The rules fire `weaponFired` of this line at the Radiant Glory's flash too
+ *      (mutation.ts, holy, the third stage), which lays circles and opens no wing. A sweep is that event on
+ *      a tick on which the rules list a BOX of the look begun on that tick. To undo: model.ts, wingSwept.
+ *  (b) THE LIFE, in whole steps: the first whole step the knight's painter lays the closing picture on
+ *      (wingOpenSteps, below). The light is listed on every step before it and on none from it on; `until`
+ *      is that step, so `t` is the contract's own share (now less `stateSince` over `until` less
+ *      `stateSince`), 0 on the sweep's tick and under 1 on its last picture.
+ *  (c) THE CLOCK: the gate's count, as the flash of the Charge's block is aged (model.ts, shapes): where the
+ *      world stands the light runs out, and its ticks and the rider's `sweepAt` are earlier by what the
+ *      world has stood since the sweep, so that light and wing run out together. To undo (the light and the
+ *      wing then stand with the world and go on from where they stood): model.ts, wingOff, return 0.
+ *  (d) UNDER REDUCED AND OFF the two boxes are listed as before the row: on their tick and the scene's short
+ *      kept time, where the rules laid them, in the ground looks' capped layer. `sweepAt` is told all the
+ *      same: what the knight's wing does under those words is its painter's (sink.flashing).
+ *  (e) THE LAYER: where the Pyre Nova's ring lies (SHAPES_UNDER_THE_MARKS), after it. The look stays a
+ *      ground look (GROUND_SHAPE_LOOKS) for every other reading; its item says `noCap`.
+ */
+export const WING_LOOK = `${MUTATION_HEAD}${riderRig.wing.word}`;
+export const WING_SHAPE = 'box' satisfies AnyShape['kind'];
+/** True for a weapon's shape of the wing sweep: a box of the Holy line (WING_LOOK, WING_SHAPE). */
+export function isWingBox(look: string, shape: string | undefined): boolean {
+  return look === WING_LOOK && shape === WING_SHAPE;
+}
+
+/**
+ * How many steps the knight's wing is open after a sweep, read by name from the rider's rig
+ * (src/world/rider/rig.json, `wing`: `cueS`, the cue's length in seconds, and `beat`, its states each with
+ * its share of the cue; the knight's painter's words of Dec 7, 2026, 5:43 AM MT: "the cue's steps times (1
+ * less the share of the LAST entry of `wing.beat`) ... the painter lays the closing picture from the first
+ * whole step after it"): the first whole step the closing picture is laid on, summed as the painter sums
+ * it (src/world/rider/index.ts, wingState: a state lasts while the steps since the sweep are under the
+ * running sum of share times cue). No number of the game: the painter's rig, read, never typed.
+ */
+export function wingOpenSteps(): number {
+  const cue = riderRig.wing.cueS * stepHz();
+  const beat = riderRig.wing.beat as [state: string, share: number][];
+  let to = 0;
+  for (let i = 0; i < beat.length - 1; i++) to += beat[i]![1] * cue;
+  return Math.ceil(to);
 }
 
 /** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */

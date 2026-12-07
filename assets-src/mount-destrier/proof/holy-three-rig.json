@@ -1,0 +1,424 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/holy-three-rig.py. A LOOK laid by a script, not the game: Holy stage 3, the raised wing by the rig. `changesPx`: how many pixels of the cell differ from the rig alone on the same floor; `apartPx`: how many pixels differ between the two cells named.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "rings": {
+  "short": {
+   "take": "original/t1_halo.png",
+   "piece": 0,
+   "bandWideL": 0.294,
+   "wideWithRaysL": 0.394,
+   "highWithRaysL": 0.146
+  },
+  "twelve": {
+   "take": "original/t3_halo.png",
+   "piece": 0,
+   "bandWideL": 0.294,
+   "wideWithRaysL": 0.39,
+   "highWithRaysL": 0.186
+  },
+  "eight": {
+   "take": "original/t3_halo.png",
+   "piece": 1,
+   "bandWideL": 0.294,
+   "wideWithRaysL": 0.405,
+   "highWithRaysL": 0.207
+  }
+ },
+ "byTheRig": {
+  "packPxPerL": 131.312,
+  "enlarged": 1.4706,
+  "turnedDeg": {
+   "halt": 69,
+   "gallop": 31
+  }
+ },
+ "theOnePicture": {
+  "pixelsAsThePackWouldHoldIt": [
+   116,
+   68
+  ]
+ },
+ "windows": {
+  "wide": {
+   "name": "wide screen",
+   "pxPerL": 106.56397613266097,
+   "drawnOfThePack": 1.193,
+   "floors": [
+    "wear a",
+    "grass 1"
+   ],
+   "side": [
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "changesPx": [
+      4097,
+      4361,
+      3782
+     ],
+     "apartPx": 2582,
+     "theOnePictureFromTheLookPx": 2025
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "changesPx": [
+      4994,
+      5494,
+      4715
+     ],
+     "apartPx": 3718,
+     "theOnePictureFromTheLookPx": 3159
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "changesPx": [
+      4092,
+      4351,
+      3772
+     ],
+     "apartPx": 2575,
+     "theOnePictureFromTheLookPx": 2016
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "changesPx": [
+      4993,
+      5482,
+      4715
+     ],
+     "apartPx": 3707,
+     "theOnePictureFromTheLookPx": 3160
+    }
+   ],
+   "strip": [
+    {
+     "key": "gallop-1",
+     "slack": 0.0,
+     "turnedDeg": 31.0,
+     "apartFromTheStepBeforePx": null
+    },
+    {
+     "key": "gallop-2",
+     "slack": 0.25,
+     "turnedDeg": 40.5,
+     "apartFromTheStepBeforePx": 14753
+    },
+    {
+     "key": "gallop-3",
+     "slack": 0.5,
+     "turnedDeg": 50.0,
+     "apartFromTheStepBeforePx": 15889
+    },
+    {
+     "key": "gallop-4",
+     "slack": 0.75,
+     "turnedDeg": 59.5,
+     "apartFromTheStepBeforePx": 15024
+    },
+    {
+     "key": "gallop-5",
+     "slack": 1.0,
+     "turnedDeg": 69.0,
+     "apartFromTheStepBeforePx": 14441
+    },
+    {
+     "key": "halt-1",
+     "slack": null,
+     "turnedDeg": 69,
+     "apartFromTheStepBeforePx": 15580
+    }
+   ],
+   "halt": [
+    {
+     "floor": "the palest floor",
+     "cell": "COLUMN 3 BY THE RIG (the ring of take 1 over the lance, the far wing as the first round laid it)",
+     "changesPx": 4361,
+     "apartFromTheFirstPx": 0
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "THE RING OVER THE EARS, the lance drawn over it",
+     "changesPx": 4279,
+     "apartFromTheFirstPx": 511
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "THE FAR WING A TONE DARKER",
+     "changesPx": 4362,
+     "apartFromTheFirstPx": 614
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "THE FAR WING FURTHER BACK",
+     "changesPx": 4207,
+     "apartFromTheFirstPx": 952
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "TWELVE BROAD RAYS (take 3, left)",
+     "changesPx": 4403,
+     "apartFromTheFirstPx": 373
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "EIGHT BROAD RAYS (take 3, right)",
+     "changesPx": 4424,
+     "apartFromTheFirstPx": 401
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "MY PICK TOGETHER: the ring over the lance, the far wing darker AND further back, eight broad rays",
+     "changesPx": 4269,
+     "apartFromTheFirstPx": 1395
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "COLUMN 3 BY THE RIG (the ring of take 1 over the lance, the far wing as the first round laid it)",
+     "changesPx": 4351,
+     "apartFromTheFirstPx": 0
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "THE RING OVER THE EARS, the lance drawn over it",
+     "changesPx": 4272,
+     "apartFromTheFirstPx": 510
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "THE FAR WING A TONE DARKER",
+     "changesPx": 4351,
+     "apartFromTheFirstPx": 613
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "THE FAR WING FURTHER BACK",
+     "changesPx": 4202,
+     "apartFromTheFirstPx": 953
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "TWELVE BROAD RAYS (take 3, left)",
+     "changesPx": 4392,
+     "apartFromTheFirstPx": 372
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "EIGHT BROAD RAYS (take 3, right)",
+     "changesPx": 4414,
+     "apartFromTheFirstPx": 397
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "MY PICK TOGETHER: the ring over the lance, the far wing darker AND further back, eight broad rays",
+     "changesPx": 4263,
+     "apartFromTheFirstPx": 1391
+    }
+   ]
+  },
+  "phoneUpright": {
+   "name": "upright phone",
+   "pxPerL": 128.58777552565698,
+   "drawnOfThePack": 1.44,
+   "floors": [
+    "wear a",
+    "grass 1"
+   ],
+   "side": [
+    {
+     "floor": "the palest floor",
+     "key": "halt-1",
+     "changesPx": [
+      5912,
+      6303,
+      5459
+     ],
+     "apartPx": 3722,
+     "theOnePictureFromTheLookPx": 2909
+    },
+    {
+     "floor": "the palest floor",
+     "key": "gallop-1",
+     "changesPx": [
+      7277,
+      8014,
+      6887
+     ],
+     "apartPx": 5401,
+     "theOnePictureFromTheLookPx": 4580
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "halt-1",
+     "changesPx": [
+      5910,
+      6295,
+      5450
+     ],
+     "apartPx": 3706,
+     "theOnePictureFromTheLookPx": 2892
+    },
+    {
+     "floor": "the darkest floor",
+     "key": "gallop-1",
+     "changesPx": [
+      7266,
+      7992,
+      6877
+     ],
+     "apartPx": 5387,
+     "theOnePictureFromTheLookPx": 4581
+    }
+   ],
+   "strip": [
+    {
+     "key": "gallop-1",
+     "slack": 0.0,
+     "turnedDeg": 31.0,
+     "apartFromTheStepBeforePx": null
+    },
+    {
+     "key": "gallop-2",
+     "slack": 0.25,
+     "turnedDeg": 40.5,
+     "apartFromTheStepBeforePx": 21370
+    },
+    {
+     "key": "gallop-3",
+     "slack": 0.5,
+     "turnedDeg": 50.0,
+     "apartFromTheStepBeforePx": 23047
+    },
+    {
+     "key": "gallop-4",
+     "slack": 0.75,
+     "turnedDeg": 59.5,
+     "apartFromTheStepBeforePx": 21789
+    },
+    {
+     "key": "gallop-5",
+     "slack": 1.0,
+     "turnedDeg": 69.0,
+     "apartFromTheStepBeforePx": 20886
+    },
+    {
+     "key": "halt-1",
+     "slack": null,
+     "turnedDeg": 69,
+     "apartFromTheStepBeforePx": 22522
+    }
+   ],
+   "halt": [
+    {
+     "floor": "the palest floor",
+     "cell": "COLUMN 3 BY THE RIG (the ring of take 1 over the lance, the far wing as the first round laid it)",
+     "changesPx": 6303,
+     "apartFromTheFirstPx": 0
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "THE RING OVER THE EARS, the lance drawn over it",
+     "changesPx": 6189,
+     "apartFromTheFirstPx": 730
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "THE FAR WING A TONE DARKER",
+     "changesPx": 6307,
+     "apartFromTheFirstPx": 902
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "THE FAR WING FURTHER BACK",
+     "changesPx": 6098,
+     "apartFromTheFirstPx": 1388
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "TWELVE BROAD RAYS (take 3, left)",
+     "changesPx": 6345,
+     "apartFromTheFirstPx": 528
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "EIGHT BROAD RAYS (take 3, right)",
+     "changesPx": 6370,
+     "apartFromTheFirstPx": 563
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "MY PICK TOGETHER: the ring over the lance, the far wing darker AND further back, eight broad rays",
+     "changesPx": 6162,
+     "apartFromTheFirstPx": 2030
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "COLUMN 3 BY THE RIG (the ring of take 1 over the lance, the far wing as the first round laid it)",
+     "changesPx": 6295,
+     "apartFromTheFirstPx": 0
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "THE RING OVER THE EARS, the lance drawn over it",
+     "changesPx": 6175,
+     "apartFromTheFirstPx": 722
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "THE FAR WING A TONE DARKER",
+     "changesPx": 6288,
+     "apartFromTheFirstPx": 901
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "THE FAR WING FURTHER BACK",
+     "changesPx": 6082,
+     "apartFromTheFirstPx": 1388
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "TWELVE BROAD RAYS (take 3, left)",
+     "changesPx": 6334,
+     "apartFromTheFirstPx": 523
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "EIGHT BROAD RAYS (take 3, right)",
+     "changesPx": 6360,
+     "apartFromTheFirstPx": 561
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "MY PICK TOGETHER: the ring over the lance, the far wing darker AND further back, eight broad rays",
+     "changesPx": 6141,
+     "apartFromTheFirstPx": 2029
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "proof/Dusk Knight - Holy stage 3, the raised wing BY THE RIG, a LOOK laid by a script, wide screen, beside the look and the turn between the gaits - 3206x2545.jpg",
+   "bytes": 2188415,
+   "quality": 92
+  },
+  {
+   "file": "proof/Dusk Knight - Holy stage 3, the raised wing BY THE RIG, a LOOK laid by a script, wide screen, the halt, the ring's place, the far wing and the rays - 2366x2257.jpg",
+   "bytes": 1679274,
+   "quality": 92
+  },
+  {
+   "file": "proof/Dusk Knight - Holy stage 3, the raised wing BY THE RIG, a LOOK laid by a script, upright phone, beside the look and the turn between the gaits - 3854x2952.jpg",
+   "bytes": 2767678,
+   "quality": 92
+  },
+  {
+   "file": "proof/Dusk Knight - Holy stage 3, the raised wing BY THE RIG, a LOOK laid by a script, upright phone, the halt, the ring's place, the far wing and the rays - 2846x2476.jpg",
+   "bytes": 2043926,
+   "quality": 92
+  }
+ ],
+ "leastPixelsApartOfTwoCellsOfTheHalt": 372
+}

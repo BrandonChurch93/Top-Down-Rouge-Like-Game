@@ -55,6 +55,15 @@
 //                                               blade on the ground along the way, and the blade alone (level.ts, `pose`, `way`); for assets-src/rider/lance-turn-sheet.py
 //     --floor ... --place ... --sides           each piece twice more, at the gallop by the page's hand, looking right and looking left (level.ts, `pose`):
 //                                               right-<i>.png, left-<i>.png: HIS TWO PAINTED SIDES on one piece of the floor
+//     --wing <step> --holy <stage> --place "dx,dy;dx,dy" --box "x0,y0,x1,y1" [--window <key>] [--limit 600] [--ages 200] [--slow "s,s"] [--sweep <every>]
+//       (--slow: the stills of the Holy stage after the wing's too, assets-src/mount-destrier/holy-game.sh: both
+//        facings on one tick at each gait, and a stop step by step, his item made to have lost each share of its speed)
+//                                               no still into --out: THE NEAR WING DRAWN BY THE GAME (level.ts, `wing`, `cut`), my own ride stepped to <step>,
+//                                               the stick let go for good, then on a step at a time until every key of the gallop and of the halt was laid by the page's hand (`pose`):
+//                                               on each key and each piece of the floor his picture cut round him (--box, in L from his place) without the
+//                                               wing, with it at rest, and on the first tick of the first two parts of its beat (rig.json `wing`, the cue's
+//                                               length in the page's ticks); then looking left, in a hit and its outline by the page's hand, and through the
+//                                               fall. Into out/work/rider/wing[-<key>]/ with wing.json; for assets-src/mount-destrier/wing-game-proof.py
 //     --zoom <row>                              with any of the others: MY OWN RIDE WHOSE FIELD STARTS AT THAT ZOOM (a row of the setting
 //                                               `field_zoom_start_choices`; the start's own `fieldZoomStart`, kit/addenda/032): the closer view
 //     --floor ... --gold "name=key:value,key:value;name=..."   THE GOLD AFTER A RISE ON A SHEET (BUILD-43, 5; level.ts, `gold`): beside each picture
@@ -102,7 +111,7 @@ const stillStep = Number(a.still);
 const only = typeof a.window === 'string' ? a.window : 'wide';
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
-if (a.scan === undefined && a.lance === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+if (a.scan === undefined && a.lance === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.wing === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
@@ -466,6 +475,134 @@ try {
       await context.close();
       break;
     }
+    if (a.wing !== undefined) {
+      // no still into --out: THE NEAR WING DRAWN BY THE GAME, one window. See the head of this file.
+      if (key !== only) { await context.close(); continue; }
+      const dir = `out/work/rider/wing${only === 'wide' ? '' : `-${only}`}`;
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const rigWing = JSON.parse(readFileSync(at('src/world/rider/rig.json'), 'utf8'));
+      const stage = Number(a.holy), box = String(a.box).split(',').map(Number), limit = Number(a.limit ?? 600);
+      const places = String(a.place).split(';').map((q) => q.split(',').map(Number));
+      if (!Number.isInteger(stage) || box.length !== 4 || !box.every(Number.isFinite) || !places.every((q) => q.length === 2 && q.every(Number.isFinite))) throw new Error('--wing <step> --holy <stage> --place "dx,dy;dx,dy" --box "x0,y0,x1,y1"');
+      // the beat as the painter plays it: each part's first whole tick after the sweep, and the first tick after the cue
+      const cue = rigWing.wing.cueS * loaded.hz;
+      const beat = [];
+      let from = 0;
+      for (const [state, share] of rigWing.wing.beat) { beat.push({ state, since: Math.ceil(from) }); from += share * cue; }
+      const over = Math.ceil(from);
+      // what is cut on every key: no wing, the wing at rest, the first two parts of the beat
+      const STATES = [['none', null, null], [rigWing.wing.rest, stage, null], ...beat.slice(0, 2).map((b) => [b.state, stage, b.since])];
+      const keys = [...rigWing.gallop, ...rigWing.halt];
+      const stood = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.wing));
+      // MY OWN RIDE: the stick let go for good at <step>, so that he and the view stand while the ticks run through the keys
+      await page.evaluate(([p, q]) => window.riderLevel.letGo(p, q), [stood.step, file.steps + 1]);
+      const start = await page.evaluate(() => window.riderLevel.where());
+      const shots = [];
+      const put = async (i) => {
+        const now = await page.evaluate(() => window.riderLevel.where());
+        await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [start.x + places[i][0] - now.x, start.y + places[i][1] - now.y]);
+      };
+      const cutOne = async (file, i, what, step, [name, holy, since], hit = null) => {
+        const got = await page.evaluate(([h, s, x, b]) => { window.riderLevel.wing(h, s, x); return window.riderLevel.cut(0, b); }, [holy, since, hit, box]);
+        writeFileSync(at(`${dir}/${file}.png`), pngBytes(got.url));
+        shots.push({ file: `${file}.png`, place: i, what, key: got.state, state: name, since, hit, step, x: got.x, y: got.y, w: got.w, h: got.h, pxPerL: got.pxPerL });
+        return got;
+      };
+      const seen = new Map();
+      let step = stood.step;
+      for (; seen.size < keys.length && step < stood.step + limit; step++) {
+        if (step > stood.step) await page.evaluate((s) => window.riderLevel.stepTo(s), step);
+        for (const how of ['gallop', 'halt']) {
+          await page.evaluate((h) => { window.riderLevel.wing(null, null, null); window.riderLevel.pose(h, 1); }, how);
+          await put(0);
+          const state = await page.evaluate(() => window.riderLevel.show(0).pose.state);
+          if (seen.has(state) || !keys.includes(state)) continue;
+          seen.set(state, step);
+          for (const i of places.keys()) {
+            await put(i);
+            for (const st of STATES) await cutOne(`${i}-${state}-${st[0]}`, i, 'key', step, st);
+            // on the first key laid: the rest of the beat and the first tick after the cue, for the sheet's proof of the beat
+            if (seen.size === 1) {
+              for (const [n, b] of beat.slice(2).entries()) await cutOne(`${i}-${state}-beat${n + 2}-${b.state}`, i, 'beat', step, [b.state, stage, b.since]);
+              await cutOne(`${i}-${state}-over`, i, 'over', step, [rigWing.wing.rest, stage, over]);
+            }
+          }
+        }
+      }
+      if (seen.size < keys.length) throw new Error(`the keys laid within ${limit} steps: ${[...seen.keys()].join(', ')}`);
+      // looking left at the gallop and at the halt; then a hit and the hurt's outline by the page's hand, looking right at the gallop
+      for (const i of places.keys()) {
+        await put(i);
+        for (const how of ['gallop', 'halt']) {
+          await page.evaluate((h) => window.riderLevel.pose(h, -1), how);
+          for (const st of STATES) await cutOne(`${i}-left-${how}-${st[0]}`, i, `left-${how}`, step, st);
+        }
+        await page.evaluate(() => window.riderLevel.pose('gallop', 1));
+        for (const hit of ['flash', 'hurt']) for (const st of [STATES[0], STATES[1], STATES[STATES.length - 1]]) await cutOne(`${i}-${hit}-${st[0]}`, i, hit, step, st, hit);
+      }
+      // --slow: both facings on this one tick at each gait, without the stage and with it; then THE STOP STEP BY STEP,
+      // his item made to have lost each share of the riding speed (the painter's own turn between the gaits), and the halt
+      const slow = a.slow === undefined ? [] : String(a.slow).split(',').map(Number);
+      if (!slow.every((v) => Number.isFinite(v) && v >= 0 && v < 1)) throw new Error('--slow "<share lost>,<share lost>": each from 0 to under 1');
+      if (slow.length) for (const i of places.keys()) {
+        await put(i);
+        for (const [side, facing] of [['right', 1], ['left', -1]]) for (const how of ['gallop', 'halt']) {
+          await page.evaluate(([h, f]) => window.riderLevel.pose(h, f), [how, facing]);
+          for (const st of STATES.slice(0, 2)) await cutOne(`${i}-side-${side}-${how}-${st[0]}`, i, `side-${side}-${how}`, step, st);
+        }
+        for (const [n, lost] of slow.entries()) {
+          await page.evaluate((l) => window.riderLevel.pose('gallop', 1, l), lost);
+          for (const st of STATES.slice(0, 2)) await cutOne(`${i}-slow-${n}-${st[0]}`, i, 'slow', step, st).then(async (g) => { shots[shots.length - 1].lost = lost; shots[shots.length - 1].slack = await page.evaluate(() => window.riderLevel.show(0).pose.slack); return g; });
+        }
+        await page.evaluate(() => window.riderLevel.pose('halt', 1));
+        for (const st of STATES.slice(0, 2)) await cutOne(`${i}-slow-${slow.length}-${st[0]}`, i, 'slow', step, st);
+      }
+      // --sweep <every>: THE SWEEP'S BEAT STEP BY STEP on this one tick, at each gait, looking right: his item made to
+      // say a sweep that many ticks ago (the item's own `sweepAt`, by the page's hand), at the stage asked. The ticks
+      // are read from the rig's beat: every <every>th from the sweep's tick to the first whole one after the beat's
+      // first share (the wing has opened), the last before its last share begins, every <every>th through that share
+      // (the wing closes) and the first after the cue
+      const every = a.sweep === undefined ? 0 : Number(a.sweep);
+      if (!Number.isInteger(every) || every < 0) throw new Error('--sweep <every>: a whole number of ticks');
+      const sweep = [];
+      if (every > 0) {
+        const opened = beat[1].since, closing = beat[beat.length - 1].since;
+        for (let t = 0; t < opened; t += every) sweep.push(t);
+        sweep.push(opened, closing - 1);
+        for (let t = closing; t < over; t += every) sweep.push(t);
+        sweep.push(over);
+      }
+      if (sweep.length) for (const i of places.keys()) {
+        await put(i);
+        for (const how of ['gallop', 'halt']) {
+          await page.evaluate((h) => window.riderLevel.pose(h, 1), how);
+          for (const since of sweep) await cutOne(`${i}-sweep-${how}-${since}`, i, `sweep-${how}`, step, [`since-${since}`, stage, since]);
+        }
+      }
+      // through the fall: the ages of the death moment by the page's hand until both rearing keys were laid
+      await page.evaluate(() => { window.riderLevel.wing(null, null, null); window.riderLevel.pose(null, null); });
+      const reared = new Set();
+      for (let age = 0; reared.size < rigWing.rear.length && age < Number(a.ages ?? 200); age++) {
+        await page.evaluate((n) => { window.riderLevel.wing(null, null, null); window.riderLevel.fall(n); }, age);
+        await put(0);
+        const state = await page.evaluate(() => window.riderLevel.show(0).pose.state);
+        if (reared.has(state) || !rigWing.rear.includes(state)) continue;
+        reared.add(state);
+        for (const i of places.keys()) {
+          await put(i);
+          for (const st of STATES.slice(0, 2)) await cutOne(`${i}-fall-${state}-${st[0]}`, i, 'fall', step, st).then((g) => { shots[shots.length - 1].age = age; return g; });
+        }
+      }
+      await page.evaluate(() => { window.riderLevel.fall(null); window.riderLevel.wing(null, null, null); window.riderLevel.place(null, 0); });
+      const fact = { made: `node src/world/rider/dev/proof.mjs ${process.argv.slice(2).join(' ')}`, window: w.name, key, width, height, replay, base: packBase, treeData: loaded.treeData, sameData: loaded.sameData, hz: loaded.hz,
+        step: stood.step, enemies: stood.enemies, lastStep: step, stage, box, places, slow, sweep, cueTicks: cue, beat, over, keys: Object.fromEntries(seen), reared: [...reared], asked, shots, errors, outside };
+      writeFileSync(at(`${dir}/wing.json`), JSON.stringify(fact, null, 2) + '\n');
+      console.log(`proof: the wing in ${w.name}: ${shots.length} cuts on ${seen.size} keys and ${reared.size} of the fall, steps ${stood.step} to ${step}, in ${dir}`);
+      if (errors.length || outside.length || reared.size < rigWing.rear.length) { failed = true; console.error(`proof: FAULT in the wing of ${key}: ${errors.join(' | ')} ${[...reared].join(', ')}`); }
+      await context.close();
+      continue;
+    }
     if (a.floor !== undefined) {
       // no still: THE AURA OVER TWO PIECES OF THE FLOOR, the wide window. The ride stepped to <step>; without --place one picture of
       // the field (floor.png, floor.json) from which the sheet's script names the palest and the darkest piece; with
@@ -675,7 +812,7 @@ try {
     if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
     await context.close();
   }
-  if (a.scan === undefined && a.lance === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (a.scan === undefined && a.lance === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.wing === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`proof: ${e.message}`);
