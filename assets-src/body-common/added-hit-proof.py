@@ -25,11 +25,13 @@ import differ as D
 PROOF = os.path.join(HERE, 'proof')
 STEM = "Dusk Knight - The hit as the body's own key added over itself beside the flat shape of today, the darkest and the palest regular of land 1, Flashing on and reduced, computer and upright phone, at 100 percent and enlarged"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
-# THE SHEET'S OWN, no number of the game: the enlarged cell; a pixel is NEAR WHITE where its darkest channel is at least
-# this and BURNT where its palest channel is the most a channel holds (the measures of the hit's other sheets,
-# warm-hit-proof.py); a pixel is the body's where the body covers half of it; THE LINES are the darkest share of the body's
-# own pixels with no hit on it and THE FILL the paler half of them; the clear floor round the body in a cell, in px.
-LARGE, NEAR_WHITE, BURNT, BODY_FROM, LINES_SHARE, FILL_SHARE, ROOM = 3, 230, 255, 0.5, 0.1, 0.5, 8
+# THE SHEET'S OWN, no number of the game: the enlarged cell (twice: the sheet stays under 1500 px wide, so a look at it
+# reduced to that width is still a look at the game's size); a pixel is NEAR WHITE where its darkest channel is at least
+# this (the measure of the hit's other sheets, warm-hit-proof.py: it calls the ruled warm white itself NOT near white, its
+# blue being under it) and BLOWN OUT where its CIE L* is at least this (fair to a warm white: the sheet's words use it);
+# a pixel is the body's where the body covers half of it; THE LINES are the darkest share of the body's own pixels with
+# no hit on it and THE FILL the paler half of them; the clear floor round the body in a cell, in px.
+LARGE, NEAR_WHITE, BLOWN_L, BODY_FROM, LINES_SHARE, FILL_SHARE, ROOM = 2, 230, 90, 0.5, 0.1, 0.5, 4
 PAD, GAP = 10, 14
 GROUND, WORDS, HEAD = (24, 24, 26), (236, 236, 236), (255, 214, 120)
 WINDOWS = {'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone', 'wide': 'computer', 'ipad': 'iPad'}
@@ -76,7 +78,7 @@ def facts_of(im, mask, lines, fill, gap0):
     a = np.asarray(im.convert('RGB'), dtype=np.float64)
     l = LAB(a)[..., 0]
     gap = float(l[fill].mean() - l[lines].mean())
-    return {'nearWhitePct': round(float((a[mask].min(axis=1) >= NEAR_WHITE).mean()) * 100, 1), 'burntPct': round(float((a[mask].max(axis=1) >= BURNT).mean()) * 100, 1),
+    return {'nearWhitePct': round(float((a[mask].min(axis=1) >= NEAR_WHITE).mean()) * 100, 1), 'blownPct': round(float((l[mask] >= BLOWN_L).mean()) * 100, 1),
             'meanL': round(float(l[mask].mean()), 1), 'linesL': round(float(l[lines].mean()), 1), 'fillL': round(float(l[fill].mean()), 1),
             'linesKeptPct': None if gap0 is None else round(gap / gap0 * 100)}
 
@@ -189,7 +191,7 @@ def write(said, picked, record, body, fault=None, choice=None):
             os.remove(os.path.join(PROOF, f))
     measured = ' '.join(
         f"THE {name.upper()} BODY, Flashing {word}: " + '; '.join(
-            f"{label}: lift +{span(record, name, word, how, 'liftL')}, lines kept {span(record, name, word, how, 'linesKeptPct')} %, near white {span(record, name, word, how, 'nearWhitePct')} %" for how, label in ways) + '.'
+            f"{label}: lift +{span(record, name, word, how, 'liftL')}, lines kept {span(record, name, word, how, 'linesKeptPct')} %, blown out {span(record, name, word, how, 'blownPct')} %" for how, label in ways) + '.'
         for name in ('dark', 'pale') for word in ('on', 'reduced'))
     rank = ', '.join(f"{r['look'].replace(said['land'], '')} {r['meanL']}" for r in picked['rank'])
     left = '; '.join(f"{l['look'].replace(said['land'], '')}: {LEFT.get(l['look'], l['why'])}" for l in picked['left']) or 'none'
@@ -197,7 +199,7 @@ def write(said, picked, record, body, fault=None, choice=None):
         f"NOTHING IS WIRED: a lever of the bodies' dev page (src/world/bodies/dev/dev.ts, outlineStill, hit.added); the game lays the flat shape, plain. Each body alone, living, at tick 0, by its own painter, its item carrying the flag of a hit, in each window at that window's own camera. In each row, above: the cells at 100 percent, the size of the game; below: the same cells, each pixel {LARGE} times.",
         f"THE WAYS: `flat, plain (today)`: the body's white shape as the game lays it. `flat, the ruled colour`: the same shape in {ruled} (DEAD_FUSE.warmWhite, the lead's ruling of 10:02 PM MT, not wired). `key added n times`: in the place of the shape, the body's OWN KEY tinted {ruled} and laid over itself by the blend add, n times. Under Flashing reduced every lay is at {capped['alpha']} of on's (plan.ts, reducedHitTint), the flat shape and each added key alike.",
         f"THE TWO BODIES, FOUND BY A MEASURE: the mean L* of each regular body of land 1 alone on flat black, its own pixels, in the {WINDOWS.get(picked['window'], picked['window'])} window: {rank}. The darkest and the palest are shown. LEFT OUT: {left}.",
-        f"MEASURED on the stills as the browser drew them, the span over the two windows. LIFT: how far the mean L* of the body's own pixels rises over the body with no hit. LINES KEPT: THE LINES are the darkest {round(LINES_SHARE * 100)} percent of the body's pixels with no hit, THE FILL the paler {round(FILL_SHARE * 100)} percent; the figure is the gap of L* between the two under the hit as a share of that gap with no hit (0: the lines are gone; 100: as with no hit). NEAR WHITE: a pixel whose darkest channel is at least {NEAR_WHITE}. {measured}",
+        f"MEASURED on the stills as the browser drew them, the span over the two windows. LIFT: how far the mean L* of the body's own pixels rises over the body with no hit. LINES KEPT: THE LINES are the darkest {round(LINES_SHARE * 100)} percent of the body's pixels with no hit, THE FILL the paler {round(FILL_SHARE * 100)} percent; the figure is the gap of L* between the two under the hit as a share of that gap with no hit (0 or under: the lines are gone; 100: as with no hit; over 100: the fill rose more than the lines). BLOWN OUT: a pixel of the body whose L* is at least {BLOWN_L}. {measured}",
         "THE COST, STATED and not measured: the flat shape is one picture a hit body for the pulse's ticks; the key added n times is n pictures in its place.",
         f"THE SHEET'S FLOOR: land 1's painted floor as the game draws it, the {said['floor']} place of each window's still.",
         "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): not yet said: the sheet is looked at whole first.",
@@ -214,7 +216,7 @@ def write(said, picked, record, body, fault=None, choice=None):
     size = S.write(out, os.path.join(PROOF, file), fine=True)
     print(f'WROTE {file} ({size} bytes)')
     rec = {'tree': f"{said['tree']}, no uncommitted file of src/ or assets-src/", 'browser': said['browser'], 'drawing': said['drawing'], 'seed': said['seed'], 'colours': said['colours'], 'ruled': said['ruled'],
-           'adds': said['adds'], 'capped': capped, 'floor': said['floor'], 'nearWhiteFrom': NEAR_WHITE, 'burntFrom': BURNT, 'bodyFrom': BODY_FROM, 'linesShare': LINES_SHARE, 'fillShare': FILL_SHARE, 'seenOver': D.SEEN,
+           'adds': said['adds'], 'capped': capped, 'floor': said['floor'], 'nearWhiteFrom': NEAR_WHITE, 'blownFromL': BLOWN_L, 'bodyFrom': BODY_FROM, 'linesShare': LINES_SHARE, 'fillShare': FILL_SHARE, 'seenOver': D.SEEN,
            'picked': {'window': picked['window'], 'land': picked['land'], 'dark': picked['dark'], 'pale': picked['pale'], 'rank': picked['rank'], 'left': [{'look': l['look'], 'why': LEFT.get(l['look'], l['why'])} for l in picked['left']]},
            **record, 'sheet': {'file': file, 'bytes': size, 'width': out.width, 'height': out.height}}
     json.dump(rec, open(os.path.join(PROOF, 'added-hit.json'), 'w'), indent=1)
