@@ -3,6 +3,195 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 66: LORD 65 with the contract's 12d5bc7b merged (O1300 step two), cards.ts closed by hand; for T55
+
+Written 9:42 PM MT, Dec 6 (clock read). The lead's order of 9:22 PM MT (the dry cut of T55 found my 0899d962
+in conflict with the contract builder's 12d5bc7bcf51012e0197618cf1551a6ff843ccbd in src/sim/boss/lords/cards.ts).
+THE MEASURED CODE HEAD IS cf6cb469848f8853aba1c74c8d3061dffc8360ce (a merge commit, first parent LORD 65
+0899d9626e17d7b95719fd678410fb76ee733920); this report is the one commit over it, of this file alone. No red
+stands on it by what I ran. MANIFEST: not moved by me.
+
+THE ONE CONFLICT, closed by me as the file's owner: cards.ts, fanCard, the mark's line. His side: the one
+line `if (m.edge) h.mark = { ... shape: { ...wholeOf(h.shape) } ... }`. Mine: the block with seenToItsEnd(h)
+after the mark. Closed as BOTH: my block, with his wholeOf on the mark's line; the import of wholeOf is his
+and merged by itself. sovereign.ts merged by itself. Nothing else of the merge was touched by hand.
+
+MEASURED, each alone, niced, on cf6cb469
+- tsc --noEmit: exit 0.
+- The four whole rides (LA1.10), 9:27:31 to 9:40:14 PM, alone: 1 file, 63 passed, 0 failed, 14 skipped,
+  760.04 s; 84 of 84 lines equal to those I measured on trial/t54 e962ba75 and on LORD 65 (diff exit 0).
+- My folders (lords, ridges, shards, sand-ridges) with sweep-beam-wired and writers-named, 9:40:21 to
+  9:42:28 PM: 99 files passed, 1 skipped; 1500 passed, 0 failed, 19 skipped; 126.40 s.
+- The trailer check (git log origin/main..HEAD, origin/main set by hand to 6315bbcc): no empty middle field.
+NOT RUN on cf6cb469: the build; the readers; plan-values --check; the whole npm test.
+
+THE LOOK OWED (the lead's 9:00 PM MT), in work on a scratch join of LORD 65 with the scene builder's
+ae9e1bda (local, never pushed); the sheet goes by mail. MEASURED on that join: tsc exit 0; my list 9:07:54
+to 9:10:03 PM 99 files passed, 1 skipped, 1500 passed, 0 failed; the readers to 9:26:33 PM 392 files
+passed, 4203 passed, 0 failed, 40 skipped, 4 todo, 982.23 s. The join showed no red.
+DISK: 2,279 MB free before the fetch of 12d5bc7b (said to the lead at 9:26 PM MT).
+
+## LORD 65: LORD 64 over main 6315bbcc (T54 landed), and the end of a seen mark said as a hit; for T55
+
+Written 8:57 PM MT, Dec 6 (clock read). The lead's order of 8:19 PM MT ("merge this main into
+agent/lords-held, your list and tsc on the merged tree, ONE sha for T55"). THE MEASURED CODE HEAD IS
+ff32ff3df00a3553da828b0b11a5ea81ea372cd9; this report is the one commit over it, of this file alone. No red
+stands on it by what I ran. MANIFEST: not moved (MEASURED: no path of src/data differs from main 6315bbcc).
+
+THE LINE, first parent from LORD 64 3933c85f66390975446ebab295bbc8bd06bff8ae: 5ab2d29edf007d057ee01456c48f447fb5b520f5
+(merge of main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8, no conflict) -> 80bd563fa5690e97e555a4a6c26fd67051e1e2bb (my red)
+-> ff32ff3d (the cure). AGAINST MAIN 6315bbcc THE TREE DIFFERS BY SEVEN PATHS (MEASURED by git diff): of
+src/sim/boss/lords beats.ts, cards.ts, frame.ts, sovereign.ts; of tests/sim/boss/lords beats.test.ts and
+seen-word.test.ts; this file. The contract's word (700a5c41) is in main already.
+
+WHAT CHANGED SINCE LORD 64, AND WHY LORD 64'S "A PLAYER SEES NOTHING NEW" NO LONGER HOLDS
+- Main 6315bbcc holds the rider's rule that writes 'spent' by the word (src/sim/rider/words.ts, spend and
+  isSpent; src/sim/rider/index.ts l.2131 and l.2175: "One its maker laid to be seen to its end is spent by
+  the word and keeps its phase and its place in the list"). LORD 64 had it not, and my test played his hand.
+  On this head the two halves meet: a swept fan of V1, V5, W2 and the beam of F1 that has hit the rider
+  stays in the lists, live and hurting no more, to the last tick of its strike. THAT IS THE ROW OF THE
+  LEAD'S 3:30 PM MT, WHOLE in the rules. Its picture is not looked at by me (UNKNOWN, below).
+- THE MEETING SHOWED ONE RED OF MINE on the merge 5ab2d29e (MEASURED, my list, 8:20:10 to 8:22:31 PM: 98
+  files passed, 1 failed, 1 skipped; 1497 passed, 3 failed): tests/sim/boss/lords/beats.test.ts, "with the
+  real rider standing still, a mark that landed ends as a hit, once for each hit of his the rider took",
+  lands 1, 2 and 5. The frame said the end of such a mark as a MISS: it found the mark still standing, and
+  ended it itself at the strike's end (land 1: 4 hits of Gate Sweep taken, no end of Gate Sweep said as a hit).
+- RED FIRST, 80bd563f: beats.test.ts alone: the test's own reading of the state now says that a mark the
+  lord's step ended is a hit where it stood seen and spent (seenSpent). MEASURED 3 of 33 red.
+- THE CURE, ff32ff3d: src/sim/boss/lords/beats.ts alone: StoodMark.landed (read by the contract's
+  seenSpent in marksOf); sayMarks says hazardEnded with hit true where the mark was gone OR had landed.
+  MEASURED 33 of 33, and seen-word.test.ts 8 of 8 beside it.
+
+PICKS (1 new; LORD 64's PICK 1 stands, ruled YES at 6:34 PM MT)
+- PICK 2, src/sim/boss/lords/beats.ts (head of the file, and sayMarks): a mark laid to be seen to its
+  strike's end says its ONE hazardEnded at the strike's last tick, hit true, and none on the tick after the
+  hit. Before the word it was said a tick after the hit, since the hazard was gone then. The contract's
+  line (src/sim/contract/events.ts l.201 to l.206): "a hazard is over: a shot ended, hit or missed; a
+  lasting thing is gone ... the end of a boss's lasting thing ends its loop of the sound". The plan line
+  the word stands on: ENEMIES-lords.md l.31. `riderHit` says the blow on its own tick as before.
+  WHO READS IT: whoever hears or shows hazardEnded of a lord (the sound's seat): for V1, V5, W2 and F1 the
+  end of a strike that hit now comes later by the rest of the strike. To undo: say the end at the hit and
+  none at the strike's end, by a mark of its own in the frame's memory.
+
+MEASURED, each alone, niced, on ff32ff3d unless said
+- node tools/plan-values.mjs --check: exit 0.
+- tsc --noEmit: exit 0 (and on the merge 5ab2d29e, 8:19:39 to 8:19:56 PM: exit 0).
+- My folders (lords, ridges, shards, sand-ridges) with sweep-beam-wired and writers-named, 8:24:33 to
+  8:26:46 PM: 99 files passed, 1 skipped; 1500 passed, 0 failed, 19 skipped; 131.13 s.
+- npm run build, 8:26:51 to 8:27:18 PM: exit 0 (dist/ holds 945 files).
+- The four whole rides (LA1.10, Castellan Vane), 8:27:25 to 8:40:23 PM, alone: 1 file, 63 passed, 0
+  failed, 14 skipped, 775.99 s; 84 of 84 lines equal to those I measured on trial/t54 e962ba75 (diff exit
+  0). So the word and the rider's rule together move no line of the fight: the fan hit once before and
+  hits once now.
+- The readers (tests/sim/contract, tests/sim/integration, tests/scenes/level, tests/world/marks and the
+  three edge files of tests/ui), 8:40:30 to 8:56:08 PM: 382 files passed, 0 failed; 4147 passed, 0 failed,
+  40 skipped, 4 todo; 935.92 s.
+- The trailer check of the lead's 8:19 PM MT (git log origin/main..HEAD, my origin/main set by hand to
+  6315bbcc, no fetch of a name): no line with an empty middle field before each push.
+
+STATED, not measured
+- A stored ride of another seat that hashes a hazard of V1, V5, W2 or F1 moves from my 2ab1ca7b (the
+  contract builder, 3:43 PM MT); its owner records it anew (the lead, 6:08 PM MT).
+- The contract builder's ten lines of wholeOf in my folder (his mail of 6:48 PM MT, step two of the flip,
+  lent to him by the lead) are NOT on this head; one of them is cards.ts fanCard, a few lines over my
+  seenToItsEnd. I see no clash: his edit is inside `h.mark = { ... }`, mine is the line after it.
+
+NOT RUN: the whole npm test (the lead's rule of Dec 6); W2 (land 2), V5's stage and F1 (land 5) in a whole
+ride of the game (the rides ride LA1.10 alone; lands 2 and 5 are held by beats.test.ts with the real rider
+and by the folder's tests); no picture filmed, no pixel read on this head.
+UNKNOWN: the look of a fan or of the beam after its hit, now that it stays to the strike's end: whether the
+scene and the marks painter draw a hazard that is seen and spent as the plan asks. LORD 63's sheet showed
+the mark gone from the strike's tick 8 with the rider standing; on this head the rules keep it, and I have
+not looked.
+NOT LOOKED AT YET by the lead (kept in /tmp/scratch, not in the repo): five of the six sheets of V1 of LORD
+63, and LORD 62's three stills of F1. Both are of heads BEFORE the rider's rule met the word.
+DISK: 2,445 MB free at 8:56 PM MT (2,607 MB before the fetch, said to the lead at 8:19 PM MT).
+
+## LORD 64: the word seen on the swept strikes, over the contract's 700a5c41; the child of LORD 63
+
+Written 6:29 PM MT, Dec 6 (clock read). The lead's orders of 4:06 PM ("Merge it by its full name, red first;
+your sha with it replaces db68229f in the round after") and of 5:41 PM MT ("NEXT as you named: the word seen
+over the contract 700a5c41, O1773"). FOR THE ROUND AFTER T54, not for T54. THE MEASURED CODE HEAD IS
+4d704f776995edc4056fa3b237d0bc8c0a80f150; this report is the one commit over it, of this file alone. No red
+stands on it by what I ran. MANIFEST: not moved (MEASURED: no path of src/data differs from main d76bc4f5).
+
+THE LINE, first parent from LORD 63 e58e6f326fb28591cbfb873f8c816b42eba26212: 0ed4ff30880f3f3ae7cce584729efe1e03112574
+(merge of the contract builder's 700a5c4185c5dd01faf980f7dcf51eff7f3aad3e) -> 7bc19600952f492d7b28219eb2b909e087972476
+(my red) -> 2ab1ca7b18b2054e3231313d79865f85877cd0f4 (the cure) -> 4d704f77 (merge of my fc7da21f708606497055c0be5b06b886d398285d,
+the cure of T54's one red, handed apart at 6:08 PM MT and taken for the landing of T54).
+NOT UNDER IT: the main of T54's landing (not named to me yet); trial/t54 e962ba75 is not merged here.
+
+WHAT IT HOLDS
+- RED FIRST, 7bc19600: tests/sim/boss/lords/seen-word.test.ts, 8 clauses; MEASURED 6 of 8 red before the
+  cure, 8 of 8 green after. The swept strikes, from the first tick of the tell: the hazard says 'hurting' and
+  is one a hit spends; the contract's guard seenStrays finds no fault on any tick; the frame notes the hit on
+  the tick after the word and on no later tick, and the hazard stays live with its id and its mark, its shape
+  rewritten each tick to the strike's end.
+- THE CURE, 2ab1ca7b, three files of src/sim/boss/lords:
+  frame.ts: seenToItsEnd(h) writes the contract's first word of HAZARD_SEENS ('hurting') on a hazard as it is
+  laid; noteLanded reads the contract's one reading seenSpent(h) and counts the hit ONCE (the hazard's own bag
+  remembers it under 'hitNoted', no word of the contract); the hazard stays the card's, so the strike goes on
+  rewriting its shape and the strike's end ends it.
+  cards.ts, fanCard: every fan that prints the swept cone's mark (m.edge) says it: V1 Gate Sweep, V5 Banner
+  Reversal, W2 Crooked Axe.
+  sovereign.ts, F1: the beam says it.
+- THE MERGE 4d704f77: tests/sim/boss/lords/pikes-what.test.ts alone differs from 2ab1ca7b (MEASURED by git
+  diff: 8 lines in, 28 out): clause 6 out by the lead's ruling of 6:08 PM MT, the five clauses of the word stand.
+
+WHAT A PLAYER SEES OF IT ON THIS HEAD: NOTHING NEW. 'spent' is written by the rider's rule alone (the
+contract builder's word of 3:43 PM MT; src/sim/rider/index.ts, the rider and field builder's), and that rule
+is not on this head: my test plays the rider's hand (it writes 'spent' itself). Until that rule lands, a hit
+still ends the hazard as before, and the mark is still gone after the hit. The row of the lead's 3:30 PM MT
+("a hazard that is seen and hurts no more stays in the lists to the end of its strike") is therefore HALF
+DONE by this rev: the makers' half.
+
+MEASURED, each alone, niced
+- node tools/plan-values.mjs --check on 4d704f77: exit 0.
+- tsc --noEmit on 4d704f77, ended 6:26:01 PM: exit 0.
+- My folders (lords, ridges, shards, sand-ridges) with sweep-beam-wired and writers-named, on 4d704f77,
+  6:26:05 to 6:28:18 PM: 99 files passed, 1 skipped; 1500 passed, 0 failed, 19 skipped; 130.66 s. (On
+  2ab1ca7b, 5:34:26 to 5:36:40 PM: 99 files, 1501 passed; the one fewer is clause 6.)
+- The readers (tests/sim/contract, tests/sim/integration, tests/scenes/level, tests/world/marks and the
+  three edge files of tests/ui), on 4d704f77, 6:09:31 to 6:25:29 PM: 376 files passed, 0 failed; 4113
+  passed, 0 failed, 40 skipped, 4 todo; 955.77 s.
+- npm run build on 4d704f77, 6:29:22 to 6:29:49 PM: exit 0 (dist/ holds 944 files).
+- The four whole rides (LA1.10, Castellan Vane), on 2ab1ca7b, 5:38:12 to 5:51:16 PM, alone: 1 file, 63
+  passed, 0 failed, 14 skipped, 780.88 s; 84 of 84 lines equal to LORD 63's (which equal T53's second head
+  bb603347). NOT RUN AGAIN on 4d704f77: one test file differs, which the rides do not read.
+  WHY THEY DO NOT MOVE: the word is on the hazard, and no rule on this head reads it to change the fight.
+
+STATED, not measured
+- The stored rides that reach a lord's swept card hash the word where it is given (the contract builder's
+  word of 3:43 PM MT: "your rides move from YOUR commit that writes 'hurting'"). The four rides above print
+  the fight's lines, not that hash, and stood equal; a stored hash of another seat over V1, V5, W2 or F1
+  (the capture's judged ride of LA1.10) is recorded anew by its owner (the lead's 6:08 PM MT).
+- My four rides against trial/t54 e962ba75 moved in 44 of 84 lines from T53 (mailed 6:07 PM MT); on the main
+  of T54 the lines to equal are those of trial/t54, not LORD 63's.
+
+PICKS (1)
+- PICK 1, src/sim/boss/lords/cards.ts (fanCard, at seenToItsEnd): the lead named V1 and the Sovereign; V5
+  Banner Reversal and W2 Crooked Axe say 'hurting' too, since they are the same maker and print the same
+  swept mark. Plan l.34 ("One damage event per card") and l.31 ("Marks that outlast the wind-up remain as an
+  active outline until the last damaging frame") are of every card. To undo for one card: that line under
+  its own flag.
+
+O1773 (the mapper's row of 4:06 PM MT: sweep.head and sweep.against.head "no rule writes them")
+- 'sweep.head' IS written: src/sim/boss/lords/monarch.ts l.345 on this head (A6 Hung Chain), from LORD 60,
+  which is under main d76bc4f5. That half of the row is wrong; said to the mapper at 5:37 PM MT.
+- 'sweep.against.head' has no writer in src/sim/boss/lords (MEASURED by rg on this head; the contract says
+  the same, src/sim/contract/types.ts l.1146: "none yet"). My pick: none is written until a card asks it:
+  A6's head turns with the state's growing angle (my PICK at monarch.ts l.342, plan l.533 "names the far
+  edge and no side"), and no other card of my folder turns a head. The mapper closes the row, not I.
+
+NOT RUN: the whole npm test (the lead's rule of Dec 6); the four rides on 4d704f77 itself;
+anything on the main of T54's landing; W2 (land 2), V5's stage and F1 (land 5) in a whole ride of the game
+(the rides ride LA1.10 alone: V1 is in them, the others are held by the tests of the folder).
+UNKNOWN: the look of the strike once the rider's rule writes 'spent' (no still of it: the rule is not here);
+whether the scene and the marks painter draw a hazard that is seen and spent as the plan asks.
+NOT LOOKED AT YET by the lead (kept in /tmp/scratch, not in the repo): five of the six sheets of V1 of LORD
+63, and LORD 62's three stills of F1.
+DISK: 2,607 MB free at 6:25 PM MT (under 3 GB, said before; no new clone, no fetch made for this rev).
+
 ## LORD 63: the kept look of the swept strike wired (the lever), over main d76bc4f5 (T53 landed); the child of LORD 62
 
 Written 5:29 PM MT, Dec 6 (clock read). The lead's orders of 2:33 PM (the child of db68229f with main merged) and of
