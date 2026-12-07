@@ -4,6 +4,66 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 93: THE PLAIN TELL'S SIDE JOINS: RED FIRST, A CURE BUILT AND WITHDRAWN (IT BREAKS THE MARKS' OWN RULE OF MADE SHAPES), THE FAULT HELD BY A TEST, A SHEET (Dec 6, 2026; written 9:49 PM MT, clock read 9:48:22 PM)
+
+The lead, 9:35 PM MT: MARKS 92 RULED (b): the cut mark's lone px stay listed, the test holds the fault, no new
+shape is asked of the scene now. "NEXT: your pick, row 5 on a held still, red first if a px shows, a sheet
+first." Branch `agent/world-marks-strip-end`, over MARKS 92. In no round. NO SOURCE OF THE MARKS IS CHANGED in
+the handed tree: a test, a dev tool's two new words, a sheet.
+
+1. A PX SHOWS (kit/FAULTS.md: a visible seam or edge). STATED (the tool's census on HELD stills, software
+   drawing, a real GPU UNKNOWN): W2's tell by its card alone, at 50 hundredths: 3 px weaker by 27 of 255 on
+   the computer and 3 on the upright phone; at 25 none. By my arithmetic from the still's own facts (apex and
+   the side's far end in px, FACTS.json), the middles of the three px on the computer stand 0.1 px off the
+   cone's side line, 1.09 to 1.48 L from the apex: between the hole and the box's far end. So they are of
+   the join of the fill's ring and its side box.
+2. RED FIRST: rev f8e887e6e64ef9a2823b38b365311b88683059f2, tests/world/marks/tell-join.test.ts, 15 failed of 34
+   (a cone with a hole, W2; a cone wider than a half turn; eight shares of the tell each), tsc 0.
+3. THE CURE BUILT (paint.ts, front: the ring parted where a box begins and where it ends, at true shares, as
+   shapes.ts parts the strike's): all 38 clauses of the file green; each of five mutations of it red
+   (no innermost piece 4, no middle piece 15, no outer piece 2, never parted 17, the innermost in steps 1).
+   THEN THE LIST, MEASURED 9:40 to 9:43 PM MT: 179 files, 3,183 passed, 4 FAILED, 0 skipped:
+   - tests/world/marks/shapes-asked.test.ts, "a ring with its gap, its tell: no more shapes cut ten times
+     finer, and fewer than the scene keeps": 3,077 made shapes cut ten times finer where the coarser cut asks 320;
+   - the same file, "an event's ring with its gap, its tell: ...": 1,942 where the coarser asks 211;
+   - tests/world/marks/hole.test.ts, "a ring with its gap, the strip behind a stone: ... a translucent piece
+     lies beside it", and the same with "a strip that passes the middle by".
+   The first two are a rule of the marks, not a fault of the tests: the scene keeps 96 made shapes and makes
+   one anew when the picture before did not ask it; a fill that moves, parted at true shares, asks two new
+   ones in every picture. THE CURE IS WITHDRAWN, never committed (its diff is kept outside the repo, in
+   out/work/marks/run/tell-join-cure-withdrawn.diff). I did not read the two reds of hole.test.ts further.
+4. WHY NO OTHER CURE IN MY FOLDERS, STATED: parted in steps (as the fill's inner end is kept today), an end of
+   a box or of a part stands up to half a step off its place, in the open fill beside the hole's corner or
+   behind the head's line, and moves as the fill grows: a pop in the place of three px. The cure that costs
+   nothing is the scene's word the lead ruled is not asked now (each side's strip as two three-sided pieces
+   of free corners on the ring's WHOLE side). So, as row 3 of MARKS 92: LISTED, the test holds the fault.
+5. THE TEST AS IT STANDS, EDITED AFTER ITS RED, said plainly: tell-join.test.ts's 16 clauses "no piece of the
+   fill ends on the middle of another's side" are turned round to "THE FAULT AS IT STANDS: ... where the fill
+   has its boxes, each ends on the middle of the ring's side, and no other piece does" (as many pairs as
+   boxes); "laid once and whole" now also asks ONE piece of the ring in every picture (the rule of point 3).
+   34 clauses. cut-join.test.ts is as in MARKS 92.
+6. THE SHEET, HELD: `assets-src/marks/proof/Dusk Knight - marks lone px of a plain tell as they stand HELD - 1672x1271.png`,
+   279,645 B: W2's tell at 50 hundredths beside the same at 25, the computer and the upright phone, the lone
+   px ringed and enlarged. Made by dev/lone-px-sheet.py (new words: a row's fifth field, the second still's
+   stem; --names; --heads), which PROVES the two stills of a row differ: MEASURED 84,648 and 124,867 px.
+   Looked at whole at about 74 percent. What a fresh eye would fault: nothing is seen of the fault but the
+   rings; the px are single and one layer weaker (27 of 255).
+   CORRECTION of my note of 9:37 PM below: there I called the cost of cure (1) STATED; point 3 MEASURES it.
+
+MEASURED on this tree (alone, niced, nothing beside): LIST 9:45 to 9:47 PM MT, 179 files, 3,183 passed, 0
+failed, 0 skipped; tsc 0; build 0. Free space 14,926 MB.
+NOT RUN: the whole npm test; a still of the game; a real GPU; the withdrawn cure's stills.
+PICKS: none new of the game. Takes 0 made, 0 kept.
+
+NOT DONE (carried): the T-joins of a cut mark's translucent layers and of a plain tell's side boxes (both
+listed by the lead's (b); opened again by a still of a real GPU or a film at true size); the two reds of
+hole.test.ts under the withdrawn cure, unread; a still of a strip across a straight side; the crescent (left,
+a pick); a line across a seen strip's near end; the tell's front on a closing wedge; a closing wedge with a
+closed hole beyond the foot; one bare px in V1's wash with the old stone on the upright phone; 21 to 112 px
+of the rim far from the strip changing in MARKS 87's sheet (cause unread: MY NEXT ROW); whether field.ts
+closes a narrow lee wedge of the Quake (UNKNOWN).
+
+
 ## MARKS 92: THE DARK PX READ (NO FAULT); THE T-JOINS OF A CUT MARK'S TRANSLUCENT LAYERS: THE FAULT AS IT STANDS, HELD BY A TEST, A SHEET, AND WHY I CANNOT CURE IT IN MY FOLDERS (Dec 6, 2026; written 9:30 PM MT, clock read 9:29:53 and 9:30:40)
 
 The lead, 9:13 PM MT: "YOUR PICK OF 11: YES, in that order: the dark pixel read first (red first if it is a

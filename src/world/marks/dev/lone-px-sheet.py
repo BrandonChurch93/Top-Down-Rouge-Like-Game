@@ -1,6 +1,8 @@
 """THE LONE PX IN THE PAINT OF A CUT MARK, as they stand, on the drawn stills (tests/world/marks/cut-join.test.ts).
 
     python3 src/world/marks/dev/lone-px-sheet.py --row "<words>|<cut dir>|<plain dir>|<stem>" [--row ...] --said <words> [--note <words>] --out <file.png>
+    Two other states of one place: a row with a fifth field, the second still's stem (same land, window and
+    card), and --names "<first>|<second>" (in the counts) and --heads "<FIRST>|<SECOND>" (on the pictures).
 
 Reads the stills of dev/sweep-still.mjs of ONE rev of the marks' source, made twice: with the stand-in stone's
 strip cut out of the mark (--stone through) and with no stone. For each row the same still (<stem>.png: land,
@@ -58,20 +60,20 @@ def census(pic, floor):
     return out, painted
 
 
-def row_of(words, cut, plain, stem):
+def row_of(words, cut, plain, stem, other, names):
     floor_name = "-".join(stem.split("-")[:3]) + "-floor.png"
     floors = [load(os.path.join(d, floor_name)) for d in (cut, plain)]
     if floors[0].shape != floors[1].shape or not np.array_equal(floors[0], floors[1]):
         sys.exit(f"lone px sheet: {stem}: the two floors are not one picture: the stills are not of one place")
-    pics = [load(os.path.join(d, stem + ".png")) for d in (cut, plain)]
+    pics = [load(os.path.join(cut, stem + ".png")), load(os.path.join(plain, other + ".png"))]
     if pics[0].shape != pics[1].shape:
         sys.exit(f"lone px sheet: {stem}: the two stills are not of one size")
     differ = int((np.abs(pics[0] - pics[1]).max(axis=2) > 0).sum())
     if differ == 0:
-        sys.exit(f"lone px sheet: {stem}: the cut still and the plain still are one picture, px for px: no sheet")
+        sys.exit(f"lone px sheet: {stem}: the two stills are one picture, px for px: no sheet")
     got = [census(p, floors[0]) for p in pics]
     tell = []
-    for name, (lone, _) in zip(("cut", "plain"), got):
+    for name, (lone, _) in zip(names, got):
         weak = sum(1 for p in lone if p[3])
         tell.append(f"{name}: {len(lone)} lone px ({weak} weaker, {len(lone) - weak} stronger" + (f", the farthest by {max(p[2] for p in lone)} of 255)" if lone else ")"))
     said = f"{words}: {tell[0]}; {tell[1]}; the two stills differ in {differ} px"
@@ -84,14 +86,16 @@ def main():
     ap.add_argument("--row", action="append", required=True)
     ap.add_argument("--said", required=True)
     ap.add_argument("--note", default="")
+    ap.add_argument("--names", default="cut|plain")
+    ap.add_argument("--heads", default="CUT BY THE STONE'S STRIP|PLAIN, NO STONE")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     rows = []
     for r in a.row:
         parts = r.split("|")
-        if len(parts) != 4:
-            sys.exit("lone px sheet: a row is <words>|<cut dir>|<plain dir>|<stem>")
-        rows.append(row_of(*parts))
+        if len(parts) not in (4, 5):
+            sys.exit("lone px sheet: a row is <words>|<cut dir>|<plain dir>|<stem>[|<the second still's stem>]")
+        rows.append(row_of(parts[0], parts[1], parts[2], parts[3], parts[4] if len(parts) == 5 else parts[3], a.names.split("|")))
     try:
         font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
         small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
@@ -125,7 +129,7 @@ def main():
             for x, y, _, weaker in r["lone"][j]:
                 cx, cy = left + (x + 0.5 - box[0]) * scale, top + (y + 0.5 - box[1]) * scale
                 d.ellipse((cx - RING, cy - RING, cx + RING, cy + RING), outline=(255, 255, 255) if weaker else (90, 200, 255))
-            d.text((left + 6, top + 4), ("CUT BY THE STONE'S STRIP", "PLAIN, NO STONE")[j], font=small, fill=(255, 255, 255))
+            d.text((left + 6, top + 4), a.heads.split("|")[j], font=small, fill=(255, 255, 255))
         most = sorted(r["lone"][0], key=lambda p: -p[2])[:SHOWN]
         zoom = CLOSE // (2 * REACH + 1)
         for k, (x, y, apart, weaker) in enumerate(most):
