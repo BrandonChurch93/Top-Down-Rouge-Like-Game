@@ -206,10 +206,11 @@ def write(said, picked, record, body, fault=None, choice=None):
         "THE BODIES BUILDER'S PICK: not yet said.",
         STATUS,
     ]
+    # a line handed in types no time of the game: `{ticks}` is the pulse's length as the page read it (plan.ts, reducedHitTint)
     if fault:
-        words = [fault if x.startswith('WHAT A FRESH EYE') else x for x in words]
+        words = [fault.replace('{ticks}', str(capped['ticks'])) if x.startswith('WHAT A FRESH EYE') else x for x in words]
     if choice:
-        words = [choice if x.startswith("THE BODIES BUILDER'S PICK") else x for x in words]
+        words = [choice.replace('{ticks}', str(capped['ticks'])) if x.startswith("THE BODIES BUILDER'S PICK") else x for x in words]
     out = S.legend(body, "THE HIT AS THE BODY'S OWN KEY ADDED OVER ITSELF, beside the flat shape of today: a dark and a pale regular of land 1, Flashing on and reduced, computer and upright phone. A sheet, nothing wired.", words)
     file = f"{STEM}, {S.main_of()} - {out.width}x{out.height}.jpg"
     # `fine`: the sheet is about dark lines of a pixel or two inside a small body
