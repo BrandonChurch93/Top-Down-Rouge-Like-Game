@@ -90,6 +90,20 @@ describe('a line answers the geometry its rules lay', () => {
     // a Fireball's tell is its flight and is drawn still (fireballOf)
     expect(lay('fireball', { shape: 'circle', state: TELL, stateSince: 0, until: 40, x2: 3 }, 30).length).toBeGreaterThan(0);
   });
+  it('THE TELL BEFORE THE HIT is not painted as the blow (the weapons builder\'s row of Dec 6, 2026, 5:41 PM MT by the lead; his word of 5:57 PM MT: a shape of its own in the phase tell, the hit\'s whole shape, ending the tick before the first live tick): the Greatsword\'s sector, the Frost Horn\'s sector and the Pyre Nova\'s circle in that phase lay nothing of the cut, the gust or the ring', () => {
+    for (const [look, shape] of [['greatsword', 'sector'], ['frost_horn', 'sector'], ['pyre_nova', 'circle'], ['pyre_nova', 'ring']] as const) {
+      for (const form of ['base', 'evolved']) {
+        for (const now of [0, 3, 7]) {
+          expect(lay(look, { shape, form, state: TELL, stateSince: 0, until: 7, size: 2, arc: 1 }, now), `${look} ${shape} ${form} at ${now}`).toEqual([]);
+          expect(lay(look, { shape, form, state: TELL, stateSince: 0, until: 7, endAt: 7, size: 2, arc: 1 }, 7 + now), `${look} ${shape} ${form} let go`).toEqual([]);
+        }
+      }
+    }
+    // the blow itself is drawn from its first live tick, as before
+    expect(lay('greatsword', { shape: 'sector', state: 'live', stateSince: 8, until: 20, size: 2, arc: 1 }, 8).map((s) => s.who)).toEqual(['greatsword']);
+    expect(lay('frost_horn', { shape: 'sector', state: 'live', stateSince: 8, until: 20, size: 2, arc: 1 }, 8).map((s) => s.who)).toEqual(['horn']);
+    expect(lay('pyre_nova', { shape: 'ring', state: 'live', stateSince: 8, until: 20, size: 2, size2: 1 }, 8).map((s) => s.who)).toEqual(['pyre']);
+  });
   it("the Sunder's one-tick circle at the lane's end is the burst's and not a thrust: its share of life is counted from the tick it was laid", () => {
     const circle = { shape: 'circle', stateSince: 5, until: 5, t: 1 };
     const first = lay('knight_lance', circle, 5);
