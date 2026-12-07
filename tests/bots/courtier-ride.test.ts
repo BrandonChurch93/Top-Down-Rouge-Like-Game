@@ -2,7 +2,8 @@
 // 5:11 PM MT: "ONE ride of her fight stored after the mend"). Her Lure Bolts are each ONE drawn thing laid as
 // several hazards (src/sim/contract/types.ts, Hazard.pieceOf; game-plan/boss-cards/LA7-gloaming-glade.md
 // l.76, "Three curved Bolt lines"), and the rider draws once for a thing (bots/policy.ts, see; ruling O10).
-// Here the rider of this tree rides the stored ride's own start and seed anew, by his own `decide` in the
+// Here the rider of this tree (made as bots/record.ts makes him, with the switches of RIDES_WITH) rides the
+// stored ride's own start and seed anew, by his own `decide` in the
 // order `playRun` keeps (bots/play.ts), to the end of the level's first fight, and what the file and the
 // report say of it is read from that ride: nothing is typed.
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ import { levelFactsOf, startWindow, weaponIdsByName } from '../../bots/command';
 import type { HudStrip } from '../../bots/command';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { NO_END_WORDS, STEP_GUARD } from '../../bots/play';
-import { decide, makeMind } from '../../bots/policy';
+import { RIDES_WITH, decide, makeMind } from '../../bots/policy';
 import { readReplayLines } from '../../bots/record';
 import { STEERING_ROLE } from '../../bots/table';
 import { buildText, data, modelText, read, systemsText } from './files';
@@ -79,7 +80,7 @@ function rideHerFight(): Fight {
   const { viewOfKind } = startWindow(simIndex, { read }, data, strip);
   const tell = barViewOf(hudTop, data, level, viewOfKind).teller();
   const run = simIndex.createSim(structuredClone(stored.start), stored.seed, stored.capRow, simIndex.buildModules(), { data, buildCommit: stored.buildCommit });
-  const mind = makeMind({ data, seed: stored.seed, score, recipes, modelWay: false, lord: levelFactsOf(level, data).lord });
+  const mind = makeMind({ ...RIDES_WITH, data, seed: stored.seed, score, recipes, modelWay: false, lord: levelFactsOf(level, data).lord });
   const state = run.state;
   const guard = data.level(level).lengthS * data.stepHz * STEP_GUARD;
   const fight: Fight = { bent: new Map(), strays: 0, underPiece: 0, drawn: new Set(), reacted: new Set(), things: new Set(), hazards: new Set(), met: 0, ended: null, inputs: [] };

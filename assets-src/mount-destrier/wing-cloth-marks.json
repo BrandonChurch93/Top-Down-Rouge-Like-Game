@@ -1,0 +1,15 @@
+{
+ "note": "A LOOK'S PICKS (wing-cloth-look.py), no number of the game: ways to tell the FOLDED wing from a saddle cloth at true size (the lead, Dec 7, 2026, 3:45 AM MT). Every value a PICK of the painter told by eye on the look's own grid (STATED). `ways`: what each way changes of wing-cut-marks.json for the folded wing alone. `line`: the shade the wing casts on the horse (`cast`), darker, wider and set further under it, so that a dark line stands where the wing meets the flank. `tips`: the folded wing is the take's half-open piece (`piece`), drawn smaller (`share`: its share of the take's own size) and turned (`turnDeg`, clockwise), so that its lower edge is feather tips, each apart, and not one hem. `pale`: the wing's own shade toward its lower feathers (`form`) taken down, so that it stays the palest thing on the horse. `all`: the three together. `keys`, `windows`: what is laid. `boxL`: the cut of a true-size cell, in L from his place. `closeBoxL`, `times`: the cut of an enlarged cell and how much it is enlarged. `close`: which key is enlarged on which floor (one a floor, so that the sheet stays under its most bytes).",
+ "ways": {
+  "line": {"cast": {"underL": [0.02, 0.05], "share": 0.9, "softL": 0.02}},
+  "tips": {"piece": "opening", "share": 0.8, "turnDeg": 4},
+  "pale": {"form": {"share": 0.18, "curve": 1.4, "rgb": [0.62, 0.47, 0.36]}},
+  "all": {"cast": {"underL": [0.02, 0.05], "share": 0.9, "softL": 0.02}, "piece": "opening", "share": 0.8, "turnDeg": 4, "form": {"share": 0.18, "curve": 1.4, "rgb": [0.62, 0.47, 0.36]}}
+ },
+ "keys": ["halt-1", "gallop-1"],
+ "windows": ["wide", "phoneUpright"],
+ "boxL": [-1.05, -1.4, 0.95, 0.3],
+ "closeBoxL": [-0.7, -0.85, 0.4, -0.05],
+ "close": {"the palest": ["halt-1"], "the darkest": ["gallop-1"]},
+ "times": 3
+}

@@ -19,10 +19,17 @@
 //    alone; never another lands body, never a giant shrunk"). Read as: a painter of the kind `enemy`, the
 //    body's look and the form `regular` is registered, and it is that look's own line (not the line of
 //    every look). A stand-in is never a guard. To undo: figureLook.
-//  - HOW STRONG: `effect_in_mark_alpha` (game-plan/BALANCE-weapons.md l.1208 to l.1210: what an effect inside
-//    an enemy danger mark is held down to, so that the mark stays readable): the guards are "a formation
-//    effect" that stands in its own danger band. The plan says "see-through" and no share. To undo:
-//    figureStrength.
+//  - HOW STRONG: `shot_tail_alpha` (game-plan/BALANCE-feel.md l.202, l.479), A PICK OF Dec 7, 2026 (the lead's
+//    ruling of 3:25 AM MT on the sheet of the guards at the first step of the tell: "At 0.40 the thing that
+//    hurts reads as a smudge; at 0.60 the body reads and is still see-through, which is what l.522 asks";
+//    "The guards are the strike of an enemy, not an effect of a weapon: l.1209 binds the listed weapons and
+//    says the mark itself is never dimmed, so it does not hold the row to 0.40"). The plan says
+//    "see-through" and no share, and no setting is the row's own: the strength borrows the name of the
+//    data that holds the share ruled, and WANTS A SETTING OF ITS OWN (the lead writes the row in
+//    kit/REQUESTS.md). Before it read `effect_in_mark_alpha` (BALANCE-weapons.md l.1208 to l.1210).
+//    MEASURED on the sheet (the upright phone, the first step of the tell): the mean step of light from a
+//    pixel to the next over the guards' pixels 9.1 as it was, under the bare ground's own 10.0, and 12.9
+//    at this strength. To undo: figureStrength.
 //  - HOW PALE: the plan's one pale neutral (`neutral_cue_inner_rgb`, game-plan/GAME-PLAN-settings.md), laid
 //    over each picture as its own shape so that of what is seen the body's own colours are the strength and
 //    the pale the rest. The plan says "a pale wash" and no colour. To undo: figurePale, and paleBy.
@@ -79,9 +86,14 @@ export function figureFacing(h: Hazard): 1 | -1 {
   return s !== undefined && s.kind === 'box' && s.hx < 0 ? -1 : 1;
 }
 
-/** How strong a figure is laid, over 0 and under 1. */
+/**
+ * How strong a figure is laid, over 0 and under 1.
+ * PICK (the lead's ruling of Dec 7, 2026, 3:25 AM MT; game-plan/ENEMIES-bosses.md l.524: "pale and
+ * see-through", no share named; game-plan/BALANCE-feel.md l.479, `shot_tail_alpha`): the row has no setting
+ * of its own yet and reads the name of the data that holds the share ruled. To undo: one name.
+ */
 export function figureStrength(): number {
-  return settingNumber('effect_in_mark_alpha');
+  return settingNumber('shot_tail_alpha');
 }
 
 /** The pale a figure is washed with, as a number. */

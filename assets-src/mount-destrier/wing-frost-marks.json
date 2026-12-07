@@ -1,0 +1,14 @@
+{
+ "note": "PICKS of a LOOK, nothing cut, nothing wired, no take: THE WING BESIDE THE FROST, drawn by the game (wing-frost.sh, wing-frost-proof.py). No number of the game: the ranks are the frost's own (frostcut), the Holy stage, the step, the floor and the box are those of wing-cut-marks.json. `ranks`: the frost's ranks shown. `rankWords`: how the sheet names a rank (the names of RECIPE.md). `windows`: the windows shown. `keys`: the key of the halt and the key of the gallop shown. `columns`: the stills of a row, each [key, state of the wing] (`none`: the frost alone). `floor`: which piece of the floor the enlarged row stands on (0 the palest, 1 the darkest); the true-size row shows both. `closeBoxL`: the cut of a cell round him, in L from his place. `times`: how much the enlarged row is made larger. `leastPx`: how many pixels two stills set side by side must differ in. `verdict`, `faults`: my own words after I looked.",
+ "ranks": [1, 2, 3],
+ "rankWords": {"1": "its first rank", "2": "its second rank (Rime Horns)", "3": "its third rank (Winter Crown)"},
+ "windows": ["wide", "phoneUpright"],
+ "keys": {"halt": "halt-1", "gallop": "gallop-4"},
+ "columns": [["halt", "none"], ["halt", "folded"], ["halt", "spread"], ["gallop", "folded"], ["gallop", "spread"]],
+ "floor": 0,
+ "closeBoxL": [-1.0, -1.3, 1.0, 0.1],
+ "times": 3,
+ "leastPx": 30,
+ "verdict": "The two do not meet and are told apart. The frost is a cold blue-white at his muzzle and, in its higher ranks, on his brow; the wing is a warm cream at the flank, behind the rider's leg. Under every rank the wing changes the same pixels (measured), so neither is laid over the other on these keys. I would cut nothing for this. NOT SHOWN here: facing left, a hit's white shape with both, the fall, the rear, the iPad and the sideways phone, the far wing and the ring of the next Holy stage.",
+ "faults": ["ONE THING READS AS ANOTHER: at true size on the wide screen the frost's three ranks are told apart by a few pixels at the head; beside the wing, which is the larger pale thing, the frost's rank is the weaker word of the two (the frost's own, not made by the wing).", "ONE THING READS AS ANOTHER (the lead's, standing): at the halt on the wide screen the folded wing is a small pale tuft behind his leg.", "PARTS PASS THROUGH EACH OTHER (standing): the wing's root goes under leg and saddle with no joint; half of the folded wing stands behind his leg at the halt.", "DOES NOT MATCH THE APPROVED PICTURE: there is none of the two together; whether a horse of the frost should bear a wing with rime on it is Brandon's to say, and nothing here shows it.", "NOT JUDGED IN MOTION BY ME: stills alone."]
+}

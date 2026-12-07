@@ -50,10 +50,20 @@ const turns = (f: Fixture): object[] => f.ctx.takeEvents().filter((e) => e.type 
   const { tick: _tick, ...rest } = e as SimEvent & { tick?: number };
   return rest;
 });
-/** Him but for his facing and the told side. */
+/**
+ * Him but for his facing and the told side, and but for those two as the let-go's memory keeps them: each of
+ * his last steps remembers the side his picture showed and the side told on it (src/sim/rider/index.ts,
+ * Rode; the lead's ruling of Dec 7, 2026, 3:58 AM MT), which are his facing and the told side again. The
+ * ways of those steps, and every other key of his own part, stay in.
+ */
 function rest(f: Fixture): unknown {
   const { facing: _facing, faceTold: _told, ...others } = f.state.rider;
-  return JSON.parse(JSON.stringify(others));
+  const all = JSON.parse(JSON.stringify(others)) as { own: { rode?: { f?: number; t?: number }[] } };
+  for (const step of all.own.rode ?? []) {
+    delete step.f;
+    delete step.t;
+  }
+  return all;
 }
 
 describe('R102 (a): where a side is told, his facing is that side', () => {
@@ -122,6 +132,7 @@ describe('R102 (b): riderTurned is sent once when the told side flips him', () =
 
 describe('R102 (c): nothing else of him changes', () => {
   it('a ride of every heading with a side told is, but for his facing, the same ride with none told, on every tick', () => {
+    let kept = 0;
     for (const side of [START, OTHER]) {
       const f = fixture();
       const bare = fixture();
@@ -133,9 +144,59 @@ describe('R102 (c): nothing else of him changes', () => {
           expect(rest(f)).toEqual(rest(bare));
           expect(f.state.view).toEqual(bare.state.view);
           expect(f.state.rider.facing).toBe(side);
+          // The ways of his last steps are compared above, and there were some to compare.
+          kept += ((f.state.rider.own as unknown as { rode?: unknown[] }).rode ?? []).length;
         }
       }
     }
+    expect(kept).toBeGreaterThan(0);
+  });
+
+  it('the compare above leaves out those two sides and nothing else: on a ride with no side told all of him is equal, the memory with it, on every tick', () => {
+    // The lead's clause of Dec 7, 2026, 4:11 AM MT: "on a ride with NO side told, all of him compares equal as
+    // today, the memory with it, so the narrowing lets nothing else through." All of him: every key of
+    // state.rider, his facing and the let-go's memory whole, with the sides it keeps.
+    const all = (f: Fixture): unknown => JSON.parse(JSON.stringify(f.state.rider));
+    type Kept = { x: number; y: number; f: Rider['facing']; t?: Rider['facing'] };
+    const memory = (f: Fixture): Kept[] => (f.state.rider.own as unknown as { rode?: Kept[] }).rode ?? [];
+    const f = fixture();
+    const bare = fixture();
+    let kept = 0;
+    for (const [x, y] of [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1], [0, 0]] as const) {
+      for (const g of [f, bare]) steer(g, x, y);
+      for (let i = 0; i < ACCEL + STOP; i++) {
+        for (const g of [f, bare]) tick(g);
+        expect('faceTold' in f.state.rider).toBe(false);
+        expect(all(f)).toEqual(all(bare));
+        // The memory was there to compare: each kept step holds the side his picture showed, and none a told side.
+        for (const step of memory(f)) {
+          expect([1, -1]).toContain(step.f);
+          expect('t' in step).toBe(false);
+        }
+        expect(memory(f)[memory(f).length - 1]?.f ?? f.state.rider.facing).toBe(f.state.rider.facing);
+        kept += memory(f).length;
+      }
+    }
+    expect(kept).toBeGreaterThan(0);
+  });
+
+  it('the two sides left out are in the memory of a ride with a side told: the side his picture showed and the side told, on every kept step', () => {
+    type Kept = { f: Rider['facing']; t?: Rider['facing'] };
+    const memory = (f: Fixture): Kept[] => (f.state.rider.own as unknown as { rode?: Kept[] }).rode ?? [];
+    let kept = 0;
+    for (const side of [START, OTHER]) {
+      const f = fixture();
+      tell(f, side);
+      for (const [x, y] of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) {
+        steer(f, x, y);
+        for (let i = 0; i < ACCEL + STOP; i++) {
+          tick(f);
+          for (const step of memory(f)) expect([step.f, step.t]).toEqual([side, side]);
+          kept += memory(f).length;
+        }
+      }
+    }
+    expect(kept).toBeGreaterThan(0);
   });
 });
 
