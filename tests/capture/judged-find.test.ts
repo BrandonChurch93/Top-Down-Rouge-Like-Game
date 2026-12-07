@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { FINDERS, SEVERAL, SEVERAL_LEAST, SEVERAL_SAID, findMoment } from '../../tools/lib/judged-find.mjs';
 
-type Boss = { fight: number; last: boolean; stage: string; phase?: number; phases?: number; whole?: boolean };
+type Boss = { fight: number; last: boolean; stage: string; phase?: number; phases?: number; whole?: boolean; flash?: boolean };
 type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string; mutation?: string; mutationFinal?: string; pickupsInView?: number; statusInView?: number; named?: string; namedWhole?: string; chests?: string; drops?: string; bare?: string };
 type Part = Partial<Omit<Step, 'step'>>;
 
@@ -327,7 +327,7 @@ describe('a chest opening into an evolution', () => {
 // committed replay of one of the land's middle levels"). The names and the counts are these traces' own.
 describe('the lord in a later phase', () => {
   /** A lord's fight of three phases, the level's last: in `phase`, his body whole in the view or not. */
-  const lord = (phase: number, whole = true, stage = 'fight'): Boss => ({ fight: 2, last: true, stage, phase, phases: 3, whole });
+  const lord = (phase: number, whole = true, stage = 'fight', flash = false): Boss => ({ fight: 2, last: true, stage, phase, phases: 3, whole, flash });
   /** A boss or a giant: a fight of one phase, as the trace says it. */
   const plain: Boss = { ...firstBoss, phase: 1, phases: 1, whole: true };
 
@@ -338,7 +338,7 @@ describe('the lord in a later phase', () => {
       [2, { boss: lord(2), bossMarks: 2 }], [2, { boss: lord(2), bossMarks: 5 }],
       [1, { boss: lord(3), bossMarks: 5 }], [1, { boss: lord(3), bossMarks: 4 }],
     );
-    expect(findMoment('lordLaterPhase', trace)).toEqual({ step: 7, words: 'the lord (fight 3) in phase 2 of 3, whole in the view, with 5 of his marks on the ground, the most of his phases after the first' });
+    expect(findMoment('lordLaterPhase', trace)).toEqual({ step: 7, words: 'the lord (fight 3) in phase 2 of 3, whole in the view and not in the white of a hit, with 5 of his marks on the ground, the most of his phases after the first' });
   });
 
   it('passes over a step of his phase break, of his death, under a hand, and one at which he does not stand whole in the view', () => {
@@ -347,7 +347,25 @@ describe('the lord in a later phase', () => {
       [1, { boss: lord(2, true, 'break'), bossMarks: 9 }], [1, { boss: lord(2, false), bossMarks: 9 }], [1, { boss: lord(2), bossMarks: 9, ...hand }],
       [1, { boss: lord(2), bossMarks: 1 }], [1, { boss: lord(3), bossMarks: 3 }], [1, { boss: lord(3, true, 'dying'), bossMarks: 9 }],
     );
-    expect(findMoment('lordLaterPhase', trace)).toEqual({ step: 5, words: 'the lord (fight 3) in phase 3 of 3, whole in the view, with 3 of his marks on the ground, the most of his phases after the first' });
+    expect(findMoment('lordLaterPhase', trace)).toEqual({ step: 5, words: 'the lord (fight 3) in phase 3 of 3, whole in the view and not in the white of a hit, with 3 of his marks on the ground, the most of his phases after the first' });
+  });
+
+  // The lead's word of Dec 6, 2026, 5:29 PM MT ("a step where the lord is not in his white flash"): the still of
+  // T54 showed him as a white shape, caught in the flash of a hit. `flash` of the trace says where his body may
+  // show it (tools/lib/judged-ride.mjs, fightFlash).
+  it('RED FIRST: passes over a step at which he is in the white of a hit, though it holds more marks', () => {
+    const struck = (phase: number): Boss => lord(phase, true, 'fight', true);
+    const trace = traceOf(
+      [1, { boss: lord(1), bossMarks: 8 }],
+      [2, { boss: struck(2), bossMarks: 9 }], [1, { boss: lord(2), bossMarks: 4 }], [1, { boss: struck(2), bossMarks: 9 }],
+      [1, { boss: lord(2), bossMarks: 4 }], [1, { boss: struck(3), bossMarks: 7 }], [1, { boss: lord(3), bossMarks: 2 }],
+    );
+    expect(findMoment('lordLaterPhase', trace)).toEqual({ step: 3, words: 'the lord (fight 3) in phase 2 of 3, whole in the view and not in the white of a hit, with 4 of his marks on the ground, the most of his phases after the first' });
+  });
+
+  it('RED FIRST: says it where he is in the white of a hit at every step he stands whole in the view in a later phase', () => {
+    const trace = traceOf([1, { boss: lord(1), bossMarks: 4 }], [3, { boss: lord(2, true, 'fight', true), bossMarks: 2 }], [1, { boss: lord(2, false), bossMarks: 2 }]);
+    expect(() => findMoment('lordLaterPhase', trace)).toThrow(/the lord is never out of the white of a hit while he stands whole in the view in a phase after the first/);
   });
 
   it('says what the ride lacks: no lord, no phase after the first, never whole in the view there, no mark', () => {

@@ -9,16 +9,18 @@
 //   2. and on the real field's raise, with the tick of its raise;
 //   3. the word rides the rows when the tips landed on the knight;
 //   4. the end of each row is told with the word: at the recovery's end, by the frame's own lower;
-//   5. and at a gate;
-//   6. no stored ride (replays/, judged/) starts in a level with a lord's fight: the word, which is written
-//      into the state, is written in none of them.
+//   5. and at a gate.
+//
+// A sixth clause stood here from T49 to T54: "no stored ride (replays/, judged/) starts in a level with a
+// lord's fight: the word, which is written into the state, is written in none of them". It held a fact of
+// the day the word was built (no stored ride had to be recorded anew for it), not a law of the game: in T54
+// the capture stores a judged ride of LA1.10 (judged/la1-10-all-seed-20261203-ipad.json, 766a09c4), recorded
+// with the word in its state, and the clause is taken out (Dec 6, 2026; the red of trial/t54 e962ba75).
 //
 // Nothing of the game is typed here: the card's numbers are the plan's own lines (plan-lords.ts).
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { BARRIER_WHATS } from '../../../../src/sim/contract/index';
-import type { Barrier, ReplayFile } from '../../../../src/sim/contract/index';
+import type { Barrier } from '../../../../src/sim/contract/index';
 import { field } from '../../../../src/sim/field/index';
 import { enter, events, lordFixture, own, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
@@ -116,27 +118,5 @@ describe('a lord\'s solid prop says what it is: Barrier.what (T49)', () => {
     expect(barriers(f)).toHaveLength(0);
     expect(ended(f).map((e) => e.id).sort()).toEqual(ids);
     for (const e of ended(f)) expect(e).toMatchObject({ how: 'lowered', what: WORD });
-  });
-
-  it('6. no stored ride starts in a level with a lord\'s fight: the word is written into none of them', () => {
-    const root = path.resolve(__dirname, '../../../..');
-    const stored = ['replays', 'judged'].flatMap((folder) => {
-      const full = path.join(root, folder);
-      if (!fs.existsSync(full)) return [];
-      return fs.readdirSync(full).filter((n) => n.endsWith('.json')).sort().map((n) => ({
-        name: `${folder}/${n}`,
-        file: JSON.parse(fs.readFileSync(path.join(full, n), 'utf8')) as ReplayFile,
-      }));
-    });
-    // There are stored rides to speak of.
-    expect(stored.length).toBeGreaterThan(0);
-    // The levels of the plan's table whose row holds a lord's fight (helpers.ts, lordLevel reads the same row).
-    const f = lordFixture();
-    const lordLevels = f.data.tables.levels.flatMap((land) =>
-      land.levels.filter((l) => l.fights.some((x) => x.lord === true)).map((l) => `LA${land.number}.${l.level}`));
-    expect(lordLevels.length).toBeGreaterThan(0);
-    expect(lordLevels).toContain(f.state.meta.start.level);
-    const withLord = stored.filter((s) => lordLevels.includes(s.file.start.level));
-    expect(withLord.map((s) => s.name)).toEqual([]);
   });
 });

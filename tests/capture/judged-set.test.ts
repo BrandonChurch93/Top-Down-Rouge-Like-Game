@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { FIRST_SCREEN, FOLDER, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isRouteRule, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
-import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fileWord, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
@@ -732,8 +732,8 @@ describe('whether a chest lies bare in the picture', () => {
     const fighter = (x: number, y: number) => ({ id: 7, body: 'a_lord', form: 'boss', pos: { x, y }, radius: 0.5 });
     const fight = (more: Record<string, unknown> = {}) => ({ fight: 2, last: true, stage: 'fight', enemyId: 7, ...more });
     // A boss or a giant writes no phase: 1 of 1 (src/sim/contract/types.ts, BossFight.phase: "Absent = 1 and 1").
-    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toEqual({ fight: 2, last: true, stage: 'fight', phase: 1, phases: 1, whole: true });
-    expect(factsOf(state({ boss: fight({ phase: 2, phases: 3 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toEqual({ fight: 2, last: true, stage: 'fight', phase: 2, phases: 3, whole: true });
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toEqual({ fight: 2, last: true, stage: 'fight', phase: 1, phases: 1, whole: true, flash: false });
+    expect(factsOf(state({ boss: fight({ phase: 2, phases: 3 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toEqual({ fight: 2, last: true, stage: 'fight', phase: 2, phases: 3, whole: true, flash: false });
     // His picture 1 high and 1 wide over his feet: at the view's side, under the strip, and under a part of the interface he is not whole.
     expect(factsOf(state({ boss: fight(), enemies: [fighter(3.6, 0)] }), 0, { picture }).boss).toMatchObject({ whole: false });
     expect(factsOf(state({ boss: fight(), enemies: [fighter(0, -1.1)] }), 0, { picture }).boss).toMatchObject({ whole: false });
@@ -743,6 +743,48 @@ describe('whether a chest lies bare in the picture', () => {
     expect(factsOf(state({ boss: fight({ enemyId: -1 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toMatchObject({ whole: false });
     expect(factsOf(state({ boss: fight({ enemyId: 8 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toMatchObject({ whole: false });
     expect(factsOf(state({ boss: fight(), enemies: [fighter(0, 0)] }), 0).boss).toMatchObject({ phase: 1, phases: 1, whole: false });
+  });
+
+  // The lead's word of Dec 6, 2026, 5:29 PM MT: "a step where the lord is not in his white flash". The scene
+  // lays the white on a body from the hit that began it for the flash's length (src/scenes/level/model.ts,
+  // the event enemyHit and `life.flash`; a hit a guard halved lays none). The counts are this test's own.
+  it('RED FIRST: keeps the world tick of the last hit the fight\'s own body took, not a guarded one and not another body\'s', () => {
+    const fight = { fight: 2, last: true, stage: 'fight', enemyId: 7 };
+    const at = (tick: number, boss: unknown = fight) => state({ boss, clock: { tick } });
+    const hit = (id: number, more: Record<string, unknown> = {}) => ({ type: ENEMY_HIT, id, ...more });
+    expect(sim.EVENT_TYPES).toContain(ENEMY_HIT);
+    expect(fightStruck(null, [], at(4))).toBeNull();
+    expect(fightStruck(null, [hit(7)], at(4))).toEqual({ id: 7, tick: 4 });
+    expect(fightStruck({ id: 7, tick: 4 }, [hit(8), hit(7, { guarded: true }), { type: ENEMY_KILLED, id: 7 }], at(6))).toEqual({ id: 7, tick: 4 });
+    expect(fightStruck({ id: 7, tick: 4 }, [hit(8), hit(7)], at(6))).toEqual({ id: 7, tick: 6 });
+    // No fight, a warning with no body yet, another fight's body: the stamp of the body before is dropped.
+    expect(fightStruck({ id: 7, tick: 4 }, [], at(6, null))).toBeNull();
+    expect(fightStruck({ id: 7, tick: 4 }, [hit(7)], at(6, { ...fight, enemyId: -1 }))).toBeNull();
+    expect(fightStruck({ id: 7, tick: 4 }, [], at(6, { ...fight, enemyId: 9 }))).toBeNull();
+  });
+
+  it('RED FIRST: says of a fight whether its body may show the white of a hit: for the flash\'s steps from the hit, and not after', () => {
+    const fighter = { id: 7, body: 'a_lord', form: 'boss', pos: { x: 0, y: 0 }, radius: 0.5 };
+    const fight = { fight: 2, last: true, stage: 'fight', enemyId: 7 };
+    const at = (tick: number) => state({ boss: fight, enemies: [fighter], clock: { tick } });
+    const measures = { picture, flashSteps: 3 };
+    const flash = (tick: number, struck: { id: number; tick: number } | null, m: Record<string, unknown> = measures) => (factsOf(at(tick), 0, m, [], [], struck).boss as { flash: boolean }).flash;
+    expect(flash(10, null)).toBe(false);
+    expect([10, 11, 12, 13, 14].map((tick) => flash(tick, { id: 7, tick: 10 }))).toEqual([true, true, true, false, false]);
+    // A stamp of another body is not this fight's; and with no length of the flash handed, nothing is said.
+    expect(flash(10, { id: 8, tick: 10 })).toBe(false);
+    expect(flash(10, { id: 7, tick: 10 }, { picture })).toBe(false);
+  });
+
+  it('RED FIRST: reads the flash\'s length from the scene\'s own file, in steps as the scene turns it', async () => {
+    const kinds = await import('../../src/scenes/level/kinds');
+    const asked: string[] = [];
+    const measures = await flashMeasures({ sim, load: async (file: string) => { asked.push(file); return kinds; } });
+    expect(asked).toEqual([SCENE_KINDS]);
+    // src/scenes/level/model.ts: `flash: ticksOf(hitFlashS())`.
+    expect(measures).toEqual({ flashSteps: sim.ticksOf(kinds.hitFlashS()) });
+    expect(measures.flashSteps).toBeGreaterThan(0);
+    await expect(flashMeasures({ sim, load: async () => ({}) })).rejects.toThrow(/src\/scenes\/level\/kinds\.ts gives no length of a hit's flash \(hitFlashS\)/);
   });
 
   it('says no of a chest under the knight: as wide as his mount is long or as he is drawn high, the wider; as high over his feet as he is drawn, and his radius under them', () => {
