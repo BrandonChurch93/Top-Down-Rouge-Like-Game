@@ -2,6 +2,20 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 8:02 AM MT: my three lists read against the mapper's OWED rev 167 (report only, over cee67c2a5; no code, no data)
+
+**WHAT I READ (MEASURED, by a script over the three hand-reading lists and work/OWED.md of the mapper's head 86ca4995, read by gh):** every setting, word and offer that my lists call `unbuilt`, `typed` or `moment` on the landed main c1274b26.
+
+- Settings: `unbuilt` 5 (`mark_preview_dash_L`, `mark_preview_gap_L`, `hud_status_chip_pt`, `tier_first_beat_s`, `chest_show_ground_black`) and `typed` 1 (`steel_blood_fade_s`): each named by a row of his. The 20 "named by no file of the game" are each read by hand as followed another way (by place on a card, by a worked value held equal by a test, or outside the game), not as owed.
+- Words: `unbuilt` 8 and `moment` 8: named by his rows O1786, O1788 and O1789 (my one line of Dec 6, laid by him as five rows) or by their own key. The 9 of kind `plan` are the plan's own (version 1.1, or hidden by its line).
+- Data: `typed` 1 (`views.composeDefaults`, his O654), `pick` 1 (`views.landRuleNames`, named).
+
+**IN NO ROW OF HIS, sent low to the mapper at 8:01 AM MT (two):** `w_mire_anim_s` (BALANCE-weapons.md l.1375; read by no file of the game; no effect at the plan's periods, by reading src/sim/weapons/plague_mire.ts l.62, not measured in play) and `packsPlaceholders` (the blanks of the pack list; the build setting packs is off in the showcase build). Neither is a thing a player meets.
+
+**ALSO TOLD HIM:** the three rows dropped at 7:39 AM (`HitFlash_rgb`, `views.landRuleAttacks`, `views.rosterRaises`) are built now.
+
+**NOT DONE:** I did not read each of his rows for whether its words still hold on c1274b26: only that the name stands in his file.
+
 ## Dec 7, 2026, 7:59 AM MT: the rides of the bots' riders in tests/data ride on through a list of seeds (code 69a4e42c0 on d75668331; no data moved, no file of the game touched)
 
 **WHY.** The red of 7:26 AM (above) was a ride's luck, not a rule of the game, and a trial in a fresh clone would have met it. Three of my files ride the bots' own riders (bots/policy.ts decide), whose rides move with every cure of the game: each of their asks "of use" stood on one seed.
