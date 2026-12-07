@@ -2,6 +2,53 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 9:05 PM MT: THE BITMAPS NOT CLOSED, COUNTED AT FIVE MOMENTS: a scratch the sheets builder takes as his red (16 FAIL today); the ruling passed on; A CORRECTION of the entry below
+
+THE LEAD'S RULING of 9:00 PM: "(1) THE FILES IN THE WAIT: closed. ... (2) THE BITMAPS BESIDE THE CARD: taken as
+STATED until a test holds it ... RULED: A YES, a row for the sheets builder for the round after T55, red first (a
+count of the bitmaps not closed after a land is laid and after it is left; the two sheets alive under the Main
+menu named in it): each sheet closed once it is on the card and at part, and the forced-loss test must still pass
+with the pictures loaded again from their files. B YES after A, for the owner of src/ui/paint.ts: name him by the
+files history and mail him and me. C NOT ORDERED: there is no iPad here; it goes to Brandon as one line that
+stops nothing. YOUR NEXT, nothing built in the games tree: make your count a scratch the sheets builder can take
+as his red (the bitmaps not closed and their bytes at four moments: the Title, a land laid, in the ride, back at
+the Main menu) and mail it to him with your figures and this ruling; then hold for the T55 head."
+
+THE SCRATCH: /tmp/t54g/bitmaps-not-closed.mjs (31,849 B, sha256 d6e6008980ba9399...; not in the tree), mailed to the
+sheets builder at 9:05 PM with the ruling and the figures, and to the apps builder for B. It is the ride-first
+measure's line, road and presses with one count: every ImageBitmap handed to texImage2D or texSubImage2D, kept
+by a WeakRef, counted alive and not closed after three rounds of HeapProfiler.collectGarbage, at FIVE moments
+(the Defeat screen beside the four ordered), told apart as the page's own (the kit's) or not (the library's
+worker: the sheets), named by the ledger's rows of its size. It judges four lines a window: no sheet's bitmap
+alive and not closed with a land laid, in the ride, on the Defeat screen, and back at the Main menu (there each
+one the card no longer holds is named). A PICK in it: the common sheet is judged with the land's.
+RUN, alone, a build of 70a4b088's code (main 6315bbcc and my peak row), a fast line, a ride of 8 s on LA1.1, the
+four windows, 9:02:55 to 9:04:16 PM: exit 1, 16 FAIL of 16 (ipad alone before it, 9:01:52 to 9:02:15 PM: 4 FAIL).
+STATED (a scratch's figures). The same bytes in every window where one figure is given:
+
+| moment | the card, B (wide, ipad, phoneUpright, phoneSideways) | the kit's bitmaps not closed, B | of them on the card | the worker's alive and not closed |
+|---|---|---|---|---|
+| the Title stands | 14,154,008; 15,202,584; 12,548,376; 15,202,584 | 16,721,264; 11,850,320 to 16,660,984; 12,287,900; 13,264,468 | 9, 11,662,544 B | 0 |
+| a land is laid | 167,711,080; 167,719,272; 166,504,808; 167,719,272 | 82,838,732 | 158, 82,838,732 B | 11, 83,152,016 B |
+| in the ride | 167,711,080; 170,660,200; 166,504,808; 171,282,792 | 82,838,732 | 158, 82,838,732 B | 11, 83,152,016 B |
+| the Defeat screen | 171,766,116; 172,626,276; 168,970,596; 173,248,868 | 105,088,436 | 158, 82,838,732 B | 11, 83,152,016 B |
+| back at the Main menu | 89,846,464; 89,682,624; 86,151,872; 89,813,696 | 124,737,788 | 129, 68,989,624 B | 3 or 4: 36,408,464 B (ipad, phoneSideways), 36,908,176 B (wide, phoneUpright) |
+
+UNDER THE MAIN MENU, alive and not on the card: la1-0.webp 16,777,216 B and la1-2.webp 4,787,344 B in all four
+windows (three runs of ipad, two of wide); in wide and phoneUpright la1-5.webp 499,712 B too in this run (not in
+wide's run of 8:54 PM). UNKNOWN who holds them.
+A CORRECTION of the entry of 8:56 PM below and of my mail of 8:57 PM: the kit's 105,088,436 B does NOT stand
+"through the whole ride". IN THE RIDE the kit's bitmaps are 82,838,732 B (158, each on the card too); the
+105,088,436 B stand from the Defeat screen on (the 40 made there and not yet drawn, 22,249,704 B). So in the
+ride on LA1.1 the three together are 167.7 to 171.3 MB on the card, 82.8 MB of the kit's and 83.2 MB of the
+sheets': 333.7 to 337.3 MB; on the Defeat screen 360.9 MB as said.
+THE OWNER OF src/ui/paint.ts BY THE FILE'S HISTORY (`git log -- src/ui/paint.ts`, 92 commits on main): the kit's
+loader came with agent/screens, the apps builder's (Kit.hold, Kit.card, Kit.late, the kit in two parts; "the one
+call, lent by the apps builder" in 3ad8a913); screens_helper_3 wrote the freeing of the card's copies at a ride
+(5efa1c22, `CARD_FREED_AT_RIDE`), which B touches; the peak row's cut is mine. B mailed to the apps builder at
+9:05 PM, low, not for T55. WHO WROTE `keptIo` itself: UNKNOWN (the search needs blobs my clone does not hold).
+NOT RUN: the whole npm test, the page check; LA1.10; the slow line. Free disk 4.1 GB. No file of the game moved.
+
 ## Dec 6, 2026, 8:56 PM MT: THE MENUS' FILES THAT COME IN THE WAIT AFTER RIDE (named: my own mend, no row of T54), AND THE BITMAPS BESIDE THE CARD (which, their bytes, my pick of a cure; nothing built)
 
 THE LEAD'S ORDER of 8:44 PM: "A ROW UNTIL THE T55 HEAD, alone, no file of the game moved: (1) NAME the 2 to 3 files
