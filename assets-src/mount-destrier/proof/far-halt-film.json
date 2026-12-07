@@ -1,0 +1,150 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/far-halt-film.py of the pictures of far-halt-film.mjs. THE FILM IS NOT COMMITTED (scratch under out/work/rider/far-halt-film/; it goes with the mail). AS BUILT NOW is the rig; AS IT WAS is a proof page's hand (src/world/rider/dev/level.ts, `beat`) laying the beat of b528fba9.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "window": "upright phone",
+ "width": 1179,
+ "height": 2556,
+ "pxPerL": 128.5889229720473,
+ "replay": "replays/la1-1-none-seed-0.json",
+ "step": 2,
+ "foesOnTheField": 0,
+ "stage": 3,
+ "treeData": "136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7",
+ "sameData": true,
+ "boxL": [
+  -1.6,
+  -1.75,
+  1.1,
+  0.75
+ ],
+ "places": [
+  [
+   -0.35,
+   -5.85
+  ],
+  [
+   1.02,
+   4.1
+  ]
+ ],
+ "was": {
+  "near": {
+   "gallop": [
+    -0.06,
+    0.05,
+    -30
+   ],
+   "halt": [
+    -0.08,
+    -0.06,
+    -14
+   ]
+  },
+  "far": {
+   "gallop": [
+    0,
+    0,
+    0
+   ],
+   "halt": [
+    -0.1,
+    0,
+    -40
+   ]
+  }
+ },
+ "wasFrom": "holy-sweep-film.json `offer`",
+ "theBeat": {
+  "cueTicks": 42,
+  "wholeFromTick": 11,
+  "closingFromTick": 32,
+  "overAtTick": 42
+ },
+ "film": {
+  "file": "Dusk Knight - Holy stage 3, the far wing at the halt, AS IT WAS beside AS BUILT NOW, drawn by the game at true size, upright phone - 732x882.mp4",
+  "bytes": 1749366,
+  "size": [
+   732,
+   882
+  ],
+  "ticks": 180,
+  "ticksASecond": 60,
+  "secondsAtTrueSpeed": 3.0,
+  "thenTimesSlower": 4,
+  "seconds": 15.0,
+  "keysSeen": {
+   "halt": [
+    "halt-1",
+    "halt-2"
+   ]
+  },
+  "keysSeenWhileTheBeatIsWhole": [
+   "halt-1",
+   "halt-2"
+  ],
+  "pairsOfPicturesThatDiffer": 164,
+  "proven": [
+   "the rig moves the far wing by the beat on no key",
+   "on every tick with the wing at rest the two pictures are one, byte for byte",
+   "on every tick the beat is whole the two differ",
+   "every key of the rig's halt was laid while the film ran",
+   "the page said no error"
+  ],
+  "notFilmed": "the rearing keys of the death moment, which take the halt's beat by the rig (a test holds the far wing still on them)"
+ },
+ "sheet": {
+  "file": "Dusk Knight - Holy stage 3, the far wing at the halt, AS IT WAS beside AS BUILT NOW, at rest and whole, upright phone - 1089x1518.jpg",
+  "bytes": 633679,
+  "size": [
+   1089,
+   1518
+  ],
+  "leastPx": 200,
+  "rows": [
+   {
+    "floor": "the palest floor",
+    "key": "halt-1",
+    "keyAtRest": "halt-1",
+    "tickAfterTheSweep": 21,
+    "pixelsThatDiffer": {
+     "restAndWas": 8040,
+     "restAndNow": 7169,
+     "wasAndNow": 2049
+    }
+   },
+   {
+    "floor": "the palest floor",
+    "key": "halt-2",
+    "keyAtRest": "halt-2",
+    "tickAfterTheSweep": 24,
+    "pixelsThatDiffer": {
+     "restAndWas": 7378,
+     "restAndNow": 6371,
+     "wasAndNow": 1848
+    }
+   },
+   {
+    "floor": "the darkest floor",
+    "key": "halt-1",
+    "keyAtRest": "halt-1",
+    "tickAfterTheSweep": 21,
+    "pixelsThatDiffer": {
+     "restAndWas": 8054,
+     "restAndNow": 7177,
+     "wasAndNow": 2788
+    }
+   },
+   {
+    "floor": "the darkest floor",
+    "key": "halt-2",
+    "keyAtRest": "halt-2",
+    "tickAfterTheSweep": 24,
+    "pixelsThatDiffer": {
+     "restAndWas": 7407,
+     "restAndNow": 6401,
+     "wasAndNow": 1858
+    }
+   }
+  ]
+ }
+}

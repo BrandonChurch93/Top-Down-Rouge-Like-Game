@@ -1,0 +1,24 @@
+{
+ "note": "PICKS of the film `the far wing at the halt, AS IT WAS beside AS BUILT NOW` (far-halt-film.mjs, far-halt-film.py; the lead's ruling of Dec 7, 2026, 9:58 AM MT: `A FILM by the test page of the game before I take it (true speed and a quarter, upright phone, both floors), since motion is unknown from stills`): a film's picks, no number of the game, NOTHING READ BY THE GAME. The film is scratch and is never committed. `window`: the window of the film. `boxL`: the cut round him, in L from his place on the ground (the box of the film of 8:50 AM MT, holy-sweep-film.json). `floors`: which of the two pieces of floor found by measure (assets-src/rider/moment-proof.py floor-pick: 0 the palest, 1 the darkest). `leadTicks`, `tailTicks`: the ticks before and after each beat with the wing at rest. `sweeps`: how many beats one after the other. `slowTimes`: how many times slower the second pass is. `wasFrom`, `wasKey`: where the beat AS IT WAS is read by name (the offer ruled into the rig at 8:50 AM MT, the rig of b528fba9: the far wing moved and turned at the halt); it is typed nowhere here. `leastPx`: the sheet's own, by how many pixels two stills set side by side must differ at least. `paper`, `crf`, `most`: the film's ground, its quality and its most bytes.",
+ "window": "phoneUpright",
+ "boxL": [
+  -1.6,
+  -1.75,
+  1.1,
+  0.75
+ ],
+ "floors": [
+  0,
+  1
+ ],
+ "leadTicks": 24,
+ "tailTicks": 24,
+ "sweeps": 2,
+ "slowTimes": 4,
+ "wasFrom": "holy-sweep-film.json",
+ "wasKey": "offer",
+ "leastPx": 200,
+ "paper": "18161C",
+ "crf": 20,
+ "most": 10000000
+}

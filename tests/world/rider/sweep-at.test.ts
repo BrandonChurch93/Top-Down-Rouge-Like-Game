@@ -253,8 +253,19 @@ describe('the sweep\'s beat as the rig tells it (assets-src/mount-destrier/holyc
     for (const n of NAMES) for (let i = 0; i < 3; i++) expect(raised.sweepStop[n]![i], n).toBeCloseTo(raised.sweep[rig.halt[0]!]![n]![i]! - raised.sweep[rig.gallop[0]!]![n]![i]!, 4);
   });
 
-  it('is the offer of the film as ruled (the lead, Dec 7, 2026, 8:50 AM MT: `THE OFFER GOES INTO THE RIG AT BOTH GAITS AS MARKED (assets-src/mount-destrier/holy-sweep-film.json l.10)`)', () => {
-    expect(marks.sweep.beat).toEqual(film.offer);
+  it('is the offer of the film as ruled (the lead, Dec 7, 2026, 8:50 AM MT: `THE OFFER GOES INTO THE RIG AT BOTH GAITS AS MARKED (assets-src/mount-destrier/holy-sweep-film.json l.10)`), but for the far wing at the halt', () => {
+    expect(marks.sweep.beat.near).toEqual(film.offer.near);
+    expect(marks.sweep.beat.far.gallop).toEqual(film.offer.far.gallop);
+    expect(marks.sweep.beat.far.halt).not.toEqual(film.offer.far.halt);
+  });
+
+  it('leaves the far wing where it is on every key the beat plays as the halt, the two standing keys and the two rearing keys, as at the gallop (the lead, Dec 7, 2026, 9:58 AM MT: `the far wing is not moved by the beat at the halt, as at the gallop, tone as built ... every key of the halt the beat plays on, not halt-1 alone`)', () => {
+    expect(marks.sweep.beat.far.halt).toEqual([0, 0, 0]);
+    // every key of the rig that is no key of the gallop is one of these: no key is left out
+    expect([...rig.halt, ...rig.rear].sort()).toEqual(Object.keys(raised.sweep).filter((key) => !rig.gallop.includes(key)).sort());
+    expect(rig.halt.length + rig.rear.length).toBeGreaterThan(1);
+    for (const key of [...rig.halt, ...rig.rear]) expect(raised.sweep[key]![raised.far], key).toEqual([0, 0, 0]);
+    expect(raised.sweepStop[raised.far]).toEqual([0, 0, 0]);
   });
 
   it('turns the near wing the OTHER way than the stop turns it, at both gaits (down and out from him, clear of the cape), and leaves the far wing where it is at the gallop', () => {
@@ -264,7 +275,6 @@ describe('the sweep\'s beat as the rig tells it (assets-src/mount-destrier/holyc
       expect(Math.sign(rot), key).toBe(-Math.sign(raised.stop[raised.near]![2]!));
     }
     for (const key of rig.gallop) expect(raised.sweep[key]![raised.far], key).toEqual([0, 0, 0]);
-    expect(raised.sweep[rig.halt[0]!]![raised.far]![2]).toBeLessThan(0);
   });
 
   it('leaves the ring where it is: the ring is moved by no sweep', () => {
