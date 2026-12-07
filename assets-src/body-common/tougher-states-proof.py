@@ -49,6 +49,7 @@ TAGS = ['flash', 'hit', 'held', 'heldFlash', 'dying', 'dyingHeld', 'leaving', 'o
 ORDERED = [('on', 'flash'), ('reduced', 'flash'), ('off', 'hit'), ('on', 'held'), ('on', 'dying')]
 TAG_WORDS = {'flash': 'under a hit (the flag)', 'hit': 'in its hit clip, no flag', 'held': 'held in the ice', 'heldFlash': 'held and hit', 'dying': 'dying', 'dyingHeld': 'dying inside a Freeze', 'leaving': 'going off', 'other': 'none of these'}
 LARGE = 3          # the enlarged cell: each pixel of the still this many times, no smoothing
+MIDDLE = 3 / 4     # and it holds the middle of the still, three of its four radii to each side (the sheet's 3 MB)
 PAD, GAP = 10, 16
 GROUND, WORDS = (24, 24, 26), (236, 236, 236)
 NAMES = {'enemy_la1_brigand_crossbowman': 'Brigand Crossbowman', 'enemy_la1_warhorn_herald': 'Warhorn Herald'}
@@ -98,6 +99,13 @@ def cells_row(ims, caps, font, large):
         row.paste(im, (x, top))
         x += max(im.width, 150) + GAP
     return row
+
+
+def middle(im):
+    """The middle of a still: MIDDLE of its side each way."""
+    w, h = round(im.width * MIDDLE), round(im.height * MIDDLE)
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
 
 
 def window(key):
@@ -171,12 +179,12 @@ def window(key):
             else:
                 ims += [ia, ib]
                 caps += [what(a, 'PLAIN'), what(b, 'TOUGHER')]
-        blocks += [cells_row(ims, caps, font, 1), cells_row(ims, ['each pixel %d times' % LARGE] * len(ims), font, LARGE)]
+        blocks += [cells_row(ims, caps, font, 1), cells_row([middle(im) for im in ims], ['its middle, each pixel %d times' % LARGE] * len(ims), font, LARGE)]
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
     wide = max(b.width for b in blocks)
     head = S.wrap(probe, f"{WINDOWS[key].upper()} {said['width']}x{said['height']}: a regular without the word (PLAIN, its first part) and one with it (TOUGHER, the part `-tougher`), "
                          + ', '.join(f"{TAG_WORDS[tag]} the {name_of(shown[tag])}" for tag in SHEET)
-                         + f". Every still is cut at 100 percent of the game's window, four of his radii to each side, and repeated under it with each pixel {LARGE} times.", head_font, wide)
+                         + f". Every still is cut at 100 percent of the game's window, four of his radii to each side, and its middle (three of the four radii) is repeated under it with each pixel {LARGE} times.", head_font, wide)
     rows = Image.new('RGB', (wide, 24 * len(head) + 6 + sum(b.height for b in blocks) + GAP * (len(blocks) - 1)), GROUND)
     draw, y = ImageDraw.Draw(rows), 24 * len(head) + 6
     for i, l in enumerate(head):
@@ -209,7 +217,7 @@ def main(bed):
         *([f"THE TREE IS A PROOF BED: {bed}."] if bed else []),
         "THE QUESTION: does a tougher body keep its tougher look under a hit, in the ice and dying, or fall to the first picture for a step? THE ANSWER, MEASURED: IT KEEPS IT. From the first tick a level held a regular with a further picture the scene was asked its list on every tick under the player's Flashing on, reduced and off, and every draw of such a body was noted by the word of its body and the state its item says: no draw of a body with the word carried another picture than the further or laid a frame or a made shape of the first part, and none without the word carried a picture or laid a frame of the further part. A body the rules hold no more (a dying one) is noted by the word it carried on the last tick it lived.",
         *[w for g in got.values() for w in g[5]],
-        f"THE STILLS are of a second ride of the same seed to the tick the first ride kept: of each state the tick a body in it stood well inside the view with the fewest other living bodies within {said['nearL']} L of it (a hit on its first ticks, the hold after {said['heldInto']} ticks, a death between three and six tenths of its clip); the second ride asks the scene whether that body is in that state there and stops if not. The plain and the tougher of a pair are not the same pose, tick or place. A hit's three stills are ONE tick drawn under the three Flashings. The script stops where two stills set side by side are the same picture (differ.py).",
+        f"THE STILLS are of a second ride of the same seed to the tick the first ride kept: of each state the tick a body in it stood well inside the view with the fewest other living bodies within {said['nearL']} L of it and, of equals, farthest from the knight (a hit on its first ticks, the hold after {said['heldInto']} ticks, a death between three and six tenths of its clip); the second ride asks the scene whether that body is in that state there and stops if not. The plain and the tougher of a pair are not the same pose, tick or place. A hit's three stills are ONE tick drawn under the three Flashings. The script stops where two stills set side by side are the same picture (differ.py).",
         "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word, no measure): see the bodies' report of this sheet.",
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it.",
         STATUS,
