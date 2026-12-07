@@ -165,6 +165,10 @@ export type TouchStickSizeWord =${union([...views.touchStickSize.order])};
 export type FlashingWord =${union([...views.hitFlashMostPerS.order])};
 /** The most times one body begins a flash in a second, by the word of the player's flashing (file, line and how each was read stand in provenance/views.json under hitFlashMostPerS). perS: a number of the plan's words, or 0 where the plan's own words say the word removes every flash. */
 export interface HitFlashMostPerS { ofSetting: SettingName; order: FlashingWord[]; perS: Record<FlashingWord, number> }
+/** The gaits of a regular's walk, as the cell of views.regularMovePoseRate writes them after its rates. */
+export type MoveGait =${union([...views.regularMovePoseRate.order])};
+/** The poses a second of a regular's walk, by its gait: the plan's own name (name; no setting of the data) in code marks in a cell of its table of clips (file, line and how it was read stand in provenance/views.json under regularMovePoseRate). */
+export interface RegularMovePoseRate { name: string; unit: string; row: string; column: string; order: MoveGait[]; perS: Record<MoveGait, number> }
 /** Where across the design box the fixed touch stick stands, in the words of the where table for the places of the ruling's sentence (pipeline/touch-stick-place.where.tsv). */
 export type TouchStickAcross =${union([...new Set(Object.values(views.touchStickPlace.across).map((a) => a.at))])};
 /** The window families the ruling's sentence names for the fixed touch stick (a family with no touch stick is not among them). */
@@ -359,6 +363,7 @@ export interface Views {
   roleCaps: RoleCaps;
   touchStickPlace: TouchStickPlace;
   hitFlashMostPerS: HitFlashMostPerS;
+  regularMovePoseRate: RegularMovePoseRate;
   cardOverrides: { cell: string; noneWord: string; order: string[]; pairs: Record<string, CardOverride>; byBody: Record<string, string[]> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
@@ -461,6 +466,12 @@ export function hitFlashMostPerS(word: FlashingWord): number {
   if (n === undefined) throw new Error('the plan names no word ' + word + ' of the setting ' + views.hitFlashMostPerS.ofSetting);
   return n;
 }
+/** The poses a second of a regular's walk at a gait: the plan's views.regularMovePoseRate.name. Throws on a gait the plan's cell does not name. */
+export function regularMovePoseRatePerS(gait: MoveGait): number {
+  const n = (views.regularMovePoseRate.perS as Record<string, number | undefined>)[gait];
+  if (n === undefined) throw new Error('the plan names no pose rate of a walk at the gait ' + gait + ' (' + views.regularMovePoseRate.name + ')');
+  return n;
+}
 /** Where the centre of the touch stick stands for a window family when its place is fixed (the word views.touchStickPlace.mode of the setting views.touchStickPlace.ofSetting): pt inside the design box's bottom edge, and where across. null for a family the ruling's sentence does not name (no touch stick there). The place is the same at every size of the stick. */
 export function touchStickPlace(family: FieldNumberFamily): TouchStickPlaceOf | null {
   const a = views.touchStickPlace.across[family];
@@ -519,7 +530,7 @@ export function pickWord(name: string): string {
   if (e === undefined) throw new Error('the picks hold no value named ' + name);
   return e.value;
 }
-/** The number of a pick that is a number the plan lends, by its name (enemy_turn_hold_s: the plan's own value of facing_flip_s, before the row of the overrides). Throws for a name the picks do not hold and for a pick that is a word. */
+/** The number of a pick that is a number, by its name: one the plan lends (enemy_turn_hold_s: the plan's own value of facing_flip_s, before the row of the overrides) or one laid by an order, the figures of its own row (chest_reward_weapon_laid_on_side_ratio_min). Throws for a name the picks do not hold and for a pick that is a word. */
 export function pickNumber(name: string): number {
   const e = (views.picks.values as Record<string, PickValue | undefined>)[name];
   if (e === undefined) throw new Error('the picks hold no value named ' + name);

@@ -45,6 +45,7 @@ import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
+import { readRegularMovePoseRate, RegularMovePoseRateError } from './regularmoveposerate.mjs';
 import { readLawful, checkLawful } from './lawful.mjs';
 import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
@@ -57,6 +58,7 @@ import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
 import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs';
 import { readWindowPromise } from './windowpromise.mjs';
+import { readStylesAdded, StyleAddedError } from './stylesadded.mjs';
 import { makeGroundMarks } from './groundmarks.mjs';
 import { readEliteNumbers } from './elitenumbers.mjs';
 
@@ -317,6 +319,18 @@ export function buildData(root, opt = {}) {
   // window_rule, nothing changed. The provenance keeps the carried file's own hash and names what was added.
   const windowPromise = readWindowPromise(firstRun.byPath, `${planDir}/rulings/LR515.md`, ui.rules);
   uiProv.rules.added = { by: 'pipeline/lib/windowpromise.mjs', note: windowPromise.note, values: windowPromise.provenance };
+  // A ground of the styles an addendum of the kit lays (the composed styles are carried and not edited by hand):
+  // one name a row of pipeline/styles-added.where.tsv, its black a setting's value, nothing changed. The
+  // provenance keeps the carried file's own hash and names what was added.
+  const stylesAdded = (() => {
+    const stylesWhere = 'pipeline/styles-added.where.tsv', by = 'pipeline/lib/stylesadded.mjs';
+    let r;
+    try {
+      r = readStylesAdded({ path: stylesWhere, text: fs.readFileSync(path.join(root, stylesWhere), 'utf8') }, ui.styles, settings, settingsProv, by);
+    } catch (e) { if (e instanceof StyleAddedError) throw new BuildError(`styles added: ${e.message}`); throw e; }
+    uiProv.styles.added = { by, values: r.provenance };
+    return r;
+  })();
 
   // The order of a relic's card lines as the plan's rows have it, and the sizes of a number in the field.
   // PICK: a file of the planning record that a view reads and that is not in this clone is read from the plan
@@ -498,6 +512,20 @@ export function buildData(root, opt = {}) {
     } catch (e) { if (e instanceof HitFlashMostError) throw new BuildError(`view hitFlashMostPerS: ${e.message}`); throw e; }
     views.values.hitFlashMostPerS = r.value;
     views.provenance.hitFlashMostPerS = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // The poses a second of a regular's walk, by its gait (views.regularMovePoseRate): the plan's own name in code
+  // marks in a cell of its table of clips, by the row of pipeline/regular-move-pose-rate.where.tsv.
+  const regularMovePoseRate = (() => {
+    const rateWhere = 'pipeline/regular-move-pose-rate.where.tsv';
+    let r;
+    try {
+      r = readRegularMovePoseRate({ path: rateWhere, text: fs.readFileSync(path.join(root, rateWhere), 'utf8') }, planDir, (file) => firstRun.byPath.get(file)?.lines);
+    } catch (e) { if (e instanceof RegularMovePoseRateError) throw new BuildError(`view regularMovePoseRate: ${e.message}`); throw e; }
+    views.values.regularMovePoseRate = r.value;
+    views.provenance.regularMovePoseRate = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -987,6 +1015,8 @@ export function buildData(root, opt = {}) {
   counts.roleCaps = roleCaps.counts;
   counts.touchStickPlace = touchStickPlace.counts;
   counts.hitFlashMost = hitFlashMost.counts;
+  counts.regularMovePoseRate = regularMovePoseRate.counts;
+  counts.stylesAdded = stylesAdded.count;
   const wordOverrideRows = wordOverrides.map((key) => ({ key, ...words.provenance[key].overridden, plan_file: words.provenance[key].file, plan_line: words.provenance[key].line }));
   return { files, manifest, counts, notParsed, overrides, wordOverrideRows, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, lawfulCards: { path: lawfulCardsName, rows: lawfulCardRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

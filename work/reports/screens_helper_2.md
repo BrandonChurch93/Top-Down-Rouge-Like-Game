@@ -4,7 +4,96 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE WELLS OVER MAIN (chest tile, ONE child over d76bc4f5), Dec 6, 2026, 5:14 PM MT (clock read)
+
+The lead's word of 5:11 PM MT: the Treasure summary's painted wells ride T54 as one child over main d76bc4f5.
+This head is `agent/screens-2-chest-tile` 09c3845c (code ed37c590, handed in as 15eb60d7) with main d76bc4f5
+merged in (cbae5103); the merge was clean, no file edited by hand.
+
+MEASURED on cbae5103 (the code is the same on this report's commit):
+- tests/ui/binders: 90 files, 733 passed, 0 failed, 2 skipped, 5 expected fail.
+- tests/tools/git-reads.test.ts: 39 passed, 0 failed.
+- tsc --noEmit 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+- one still looked at, the built page of this head, wide window, Text 100, the Treasure summary of a war chest
+  with the probe's five items: five wells painted, the Longbow laid on its side, the Greatsword and the two
+  relics standing (scratch, not committed).
+
+PATHS OVER MAIN (38): mine: src/ui/binders/chest.ts, hand-detail.ts, hand-parts.ts, src/ui/item-shapes.ts,
+tests/ui/binders/chest-tile, hand-detail, hand-flight, hand-parts, hand-words (.test.ts), this report.
+The data builder's c12baf57, carried: 17 paths of pipeline/, 4 of src/data (MANIFEST.json MOVES, by his
+sha alone; src/data is as c12baf57 lays it, measured by git diff), 6 of tests/data, his report.
+NOT MEASURED by me: tests/data and pipeline/tests (the data builder's).
+
+FAULTS THAT RIDE: the Longbow is a sliver on both phones until the aslant row is wired; two frames stand round
+the picture on the computer and the iPad; on the upright phone at Text 125 and 150 the faults of the lead's
+3:56 PM ruling (a later row of chest.ts). hand-detail.ts is called by no file of src on this head.
+
+A FAULT OF MY WORK, said plainly: at about 5:07 PM I ran `git grep` over three whole trees with no path in this
+partial clone; it began to fetch every blob. I killed it; about 400 MB of the disk went (10,337 to 9,937 MB
+free), no tmp_pack was left. THE LESSON: no grep of a whole tree in a partial clone; name the path.
+Also: the stamp "5:09 PM (clock read)" of my mail on the wells was reckoned, not read; the clock read 5:08 PM
+right after it.
+
 ## Revs (newest on top)
+
+### G2 T54: THE DAMAGE'S WINDOW RESTS ON WHOLE ROWS WHERE THE HINT MADE IT SHORTER (Dec 6, 2026, 3:44 PM MT)
+
+The lead's yes of 2:41 PM MT: "by my rule of 8:50 AM (what scrolls rests on whole rows): the window of the damage
+rests on whole rows where the hint made it shorter, red first, a child of bf9cd81f". Branch
+`agent/screens-2-t54-damage-rows`, four commits over bf9cd81f: 0c7fd001 RED, 1837b989 the cure, b5601552 RED of a
+fault I saw on my own still, 9313d589 its cure. Files of mine: `src/ui/binders/results.ts`,
+`tests/ui/binders/results-first-buy.test.ts`, this report. MANIFEST.json not moved; no layout file touched.
+
+WHAT IT DOES.
+- `lineOfTheForm` tells the damage's rows it made shorter (their composed window, or the box that `layRing` makes
+  a window of where the rows pass it); `listsAtRest` rests that window on whole rows on every shape
+  (`restWhole`: the rows over the one its foot would cut grow alike, in halves of a unit, till the foot is a whole
+  row's foot; at its end the list is longer by what brings the window's top to a row's top). It keeps its height:
+  no row is given up for a bare band. Before, the damage's own window kept `layRing`'s rule alone (a third of the
+  last row may show, LR494 (2)(h)), and with the hint its foot cut a row through its words.
+- `tallerRow` (the growing of a row at rest, used by `restWhole` on every shape): the words that stand over or
+  under the row's middle (the name over its figures) go down together by half of what the row grew, so they stay
+  as near as they stood, in the row's middle. Before, the name stayed at the row's top and the figures went to its
+  foot. Grounds and rules as before.
+
+RED FIRST, MEASURED, each test alone. 0c7fd001: 22 windows of the damage made shorter by the hint over the builds
+of one weapon to as many as a file has rows (computer and iPad at the three Text sizes; the phones' rings hold no
+such window), 19 faults. After 1837b989: 0. The second red: 2 faults (defeat_boss_ring_ipad_t125, six weapons: the
+words of the two rows in view 23.5 and 23 apart, those of a row not grown 0). After 9313d589: 0.
+
+MEASURED on 9313d589: results-first-buy 8 passed; `npx vitest run tests/ui/binders` 90 files passed, 736 passed,
+5 expected fail, 2 skipped, exit 0 (3:32 to 3:34 PM MT by clock reads); tsc 0; plan-values --check 0; npm run
+build 0. OVER THE SECOND HEAD OF T53 (bb603347, the lead's word of 3:35 PM MT), by a merge of my own clone that is
+not pushed: tests/ui/binders 90 files passed, 737 passed, 5 expected fail, 2 skipped, exit 0 (3:41 to 3:43 PM);
+tsc 0; plan-values 0; `git merge-tree` of the chest tile and of the hand's sheet with that head: no conflict.
+NOT RUN: the whole npm test. No file of the row calls git.
+
+STILLS (scratch, mailed, not committed): the built game, a real ride into the first ring ended by End the run;
+SET BY THE PROBE'S HAND: six weapons with six damages, and the fact of the first buy. Before = the build of
+e94942f1. Four sheets: computer and iPad at Text 100 and 125, the hint shown, before | after, with what differs at
+its own pixels. The script proves that the hint changes each still, that with no hint the two builds draw the
+same (0 px in all), and says how far after differs from before with the hint: 3.57, 4.01, 3.56, 2.16 percent of
+the pixels. The two phones at Text 125: 0 px differ, with the hint and without (their rings hold no window of the
+damage that the hint makes shorter; shot, no sheet). STATED figures of a probe, not held by a test.
+
+MY OWN LIST OF FAULTS, from the look at the four sheets:
+a. iPad, Text 125, six weapons: TWO rows in view where three stood cut; each grew by 23, so they stand in much
+   air. Whole, and loose. With five weapons at that size my probe gave rows of uneven heights (71.5, 45, 71.5,
+   38.5, 38.5; STATED, not looked into: I take it for names of one line and of two).
+b. The same still: the picture of a row that grew is drawn larger than the pictures of the rows under it (its
+   box grows with the row).
+c. Where the window now ends on a row's foot, the soft band lies over that row's own air: only the bar says
+   that more rows are under it (computer and iPad, Text 100).
+d. Computer, Text 150, four to six weapons: the rows stand at thirds of a unit (75.33): `layRing`'s own rest
+   divides by the rows; it was so before this row, with the hint and without. Not cured here.
+e. NOT SHOT: Text 150; builds of fewer than six weapons; a ring with a weapon revealed.
+f. The kit builder's child 9e27ec1e (KIT 84) writes results.ts too (the knight's place, FIELD_DIM): other lines
+   than mine: `git merge-tree` of 9313d589 with it gives no conflict (MEASURED); the tests on the two together
+   NOT RUN.
+
+PICKS (2, marked in the code): (1) the damage's window keeps its height and its rows grow, rather than the window
+ending on a bare band as the other windows the hint made shorter do where they cannot rest; (2) the words of a row
+that grew go to the row's middle together, on every shape (the sideways phone's rest uses the same growing).
 
 ### G2 T54 rev 2: THE HINT IN A RING ON THE SIDEWAYS PHONE AT TEXT 125 AND 150 (Dec 6, 2026, 2:28 PM MT)
 
@@ -133,6 +222,127 @@ MY LIST OF FAULTS (looked at on the four sheets).
 
 NOT DONE: the type of the fact is a cast in results.ts (`RunUi & { firstBuy?: FirstBuy }`) until the apps
 builder's `RunFacts.firstBuy` is under this head; stills at T125 and T150; a still of a true first death.
+### G2 THE LONGBOW ASLANT, ONE SHEET, NOTHING WIRED; and the tile at Text 125 and 150 (Dec 6, 2026, 3:51 PM MT)
+
+The lead's word of 3:24 PM MT: "ONE SHEET FIRST [...]: the Longbow laid aslant, corner to corner, in the square
+tile of both phones (the way the picture of the Greatsword points), beside as built, at true size; nothing wired
+before my look. [...] With that sheet: Text 125 and 150 on the computer and the upright phone." This head adds
+this section only: no source and no test moved, 15eb60d7 stays the hand-in of the picture's field as listed.
+
+THE SHEET (scratch, `/tmp/one/tile/sheet-aslant.jpg`, mailed, not committed): a phone a band; three stills of
+each, whole and small, and under them the first tiles of each at their own pixels: AS BUILT (ed37c590c, the bow
+standing), ASLANT AS LONG AS STANDING, ASLANT 1.2 TIMES AS LONG. Made by a scratch edit of `layFields` in a room
+not broader than high, built to /tmp and taken back (`cmp` of chest.ts with the built one: the same); the five
+rewards are SET BY THE PROBE on the open chest's places, as on the sheets of 3:18 PM.
+- The script PROVES every two stills of a window differ and that what differs lies in the cut shown (STATED, the
+  script's own figures, no test holds them): upright phone 1494, 1849, 1474 px; sideways phone 1489, 1865, 1490
+  px; every box of what differs is the Longbow's tile alone.
+- THE TURN needs no number typed: the half of a quarter turn less the lean of the file's own diagonal (the bow
+  runs corner to corner in its file, 228 x 432, so 45 less 27.8 = 17.2 degrees clockwise). It points then as the
+  Greatsword's picture does, hilt low and left.
+- THE SIZE: "as long as standing" is the picture as large as today, turned. "1.2 times" is a number TYPED IN THE
+  SCRATCH: the bow's ink turned is about 345 x 348 of the file's 432 (my probe with PIL, STATED), so it may be up
+  to 1.24 times as long before its ink passes the room; the file's box turned is 480 high, only its bare corners
+  pass. A wired 1.2 asks the ink's shape of the data (the view `itemPictureSize` I asked of the data's builder,
+  or a pick of the data); the binder knows the file's breadth and height only.
+MY LIST OF FAULTS on the sheet:
+ a. As long as standing, the bow is no larger than today: it leans, and stays a sliver. At 1.2 it fills the tile
+    as the Greatsword does.
+ b. Of the 56 pictures of public/assets/items the Longbow is the one weapon over the data's measure (1.895
+    against 1.5; the Hourglass and the Reliquary are relics): the rule would touch one picture today (STATED, a
+    look of mine with PIL). A tall picture that stands straight in its file would want another turn than this one.
+ c. In a window that cuts it stands, as the lying one does (the composer cuts a turned item by its upright box).
+
+THE TILE AT TEXT 125 AND 150 (`/tmp/one/tile/sheet-text-wide.jpg`, `sheet-text-phoneUpright.jpg`, mailed, not
+committed; the build of ed37c590c; the script proves every two sizes of a window differ: computer 30.56, 35.91,
+33.98 %; upright phone 23.90, 26.69, 23.92 %, STATED). Against the build before the field (e94942f1) at the same
+sizes the stills differ ONLY inside the pictures' fields (computer 125: 3.69 %, box y 338 to 441; 150: 5.58 %, y
+338 to 487; upright phone 125: 1.70 %, 150: 1.69 %, box x 70 to 217; STATED, my probe): so everything below but
+the field itself and the lying bow was there before this row.
+ 1. Computer, Text 125: five cards; the field is low and broad, the Longbow lies in it; the other pictures are
+    small in the low field.
+ 2. Computer, Text 150: three cards in a window that cuts, a bar at its right; the Longbow STANDS, small (the
+    listed fault of 3:24 PM). The HUD's weapon slots, drawn at 100 and 125, are NOT DRAWN at 150 (cause UNKNOWN,
+    not looked into, not my folder).
+ 3. Upright phone, Text 125 and 150: the chest's picture is not drawn (at 100 it stands under the list). The tile
+    keeps its size while the words grow.
+ 4. Upright phone, Text 150: the Reliquary's figures stand a bare line under its name; a bare band under the last
+    row; "Plague Mire" in two lines; the rank's chip close to the name.
+NOT SHOT: the iPad and the sideways phone at 125 and 150; the fan at the peak (the app gives the probe no fact of
+the show; taken as unshot by the lead).
+
+### G2 THE PICTURE'S FIELD OF THE CHEST'S CARD, and two things of the afternoon (Dec 6, 2026, 3:18 PM MT)
+
+The lead's row of 1:04 PM MT: "the tile (the element item picture tile of src/ui/layouts/chest/*.json, a flat fill
+today, 108 files [...]) is drawn as the part well.art.field of the kit (nine slices [...]); (ii) in the binder
+chest.ts [...] a WEAPON whose picture is more than a named measure as high as wide is laid on its side in the broad
+tile; NO relic is ever turned (the Reliquary and the Hourglass stand). [...] Red first; no size of the card
+changes, no chest moves; the four stills of the game itself with the Longbow, one broad picture and the Hourglass".
+Branch `agent/screens-2-chest-tile`: the merge 3929f32c of the data builder's c12baf57 (the measure
+`chest_reward_weapon_laid_on_side_ratio_min`; MANIFEST.json moved by that merge), RED e4b6dd6d, CURE ed37c590.
+
+WHAT IT HOLDS. `src/ui/item-shapes.ts` (new): `tallnessOf(id)`, a picture's height over its width, read at build
+time from `sheets[]` of public/assets/items/pack.json. `src/ui/binders/chest.ts`: `layFields(elements, rows,
+rewards)`, called last before the binder answers: every element `item picture tile` of a bound row takes the part
+`well.art.field` with its own `slice_pt` (the file's line times `BAND_OF_A_LINE`), and the picture of a reward that
+is no relic, taller than the measure, in a room wider than high, is turned a quarter clockwise about its middle
+(on a fan card it takes the card's turn and moved middle too). No carried layout JSON was written; no box of a card
+or of the chest changes (the test holds every box equal to the file's). `tests/ui/binders/chest-tile.test.ts`.
+
+MEASURED. On e4b6dd6d the test alone: 3 of 4 failed. On ed37c590: chest-tile 4 passed; tests/ui/binders 90 files
+passed, 732 tests passed, 5 expected fail, 2 skipped, exit 0 (3:05 to 3:07 PM MT by clock reads); tsc 0;
+plan-values --check 0; npm run build 0. NOT RUN: the whole npm test (the lead's disk rule). `git merge-tree
+--write-tree` of ed37c590 with bf9cd81f, with 0a3bf342 and with the first head 1d699623: no conflict (MEASURED).
+No file of the row calls git (tests/tools/git-reads.test.ts not owed by it).
+
+THE STILLS (scratch, mailed, not committed): the game itself, built from ed37c590, in the four windows at Text size
+100, the chest of the ride of seed 1; ITS PLACES SET BY THE PROBE'S HAND to the Longbow, Plague Mire (the broadest
+weapon's picture, 0.84), the Hourglass, the Reliquary and the Greatsword (the ride's own chest gave Fireball,
+Fireball, Greatsword), so the moment is the war chest's summary. Before: the build of e94942f1 (no field). The
+sheet script proves the two stills of each window differ: wide 6.36 % of the pixels, iPad 5.37 %, upright phone
+1.71 %, sideways phone 1.69 %, each inside the row of tiles (MEASURED by the script; STATED until a test holds it).
+STATED from the pack's rows: of the 56 pictures three are over the measure 1.5: the Reliquary 2.32 and the
+Hourglass 1.75 (relics: they stand) and the Longbow 1.89, the one weapon that turns today; the next weapons are
+the Iron Bulwark 1.41 and the Greatsword and the Knight's Lance 1.35.
+
+MY OWN LIST OF FAULTS, from the look at the four sheets and a doubled crop:
+1. Wide and iPad: the turned Longbow fills its room end to end: each tip stands about 8 px of the wide still from
+   the field's gold line. It touches nothing, but it has less air than the pictures that stand.
+2. The two phones: the tile is square, so by my pick the Longbow stands; it is a thin sliver there (as before the
+   row). Laying it slantwise in a square tile would read better: not built, no line asks it.
+3. The Greatsword and the Lance (1.35) stand in the broad tile with empty room at both sides: the measure says so.
+4. NOT SHOT: the peak (the fan of cards). The app of this head gives no `chestShow` fact, so the game shows the
+   chest landing and then the summary; the fan's turn is held by the test alone.
+5. NOT SHOT: Text sizes 125 and 150.
+6. NOT BUILT: in a window that cuts (`clip`: chest_summary_*_upright_phone_t125/t150, chest_war_chest_computer_t150,
+   _ipad_t150, _upright_phone_t150, any pane the binder makes) the tall weapon stands, because compose's `sight`
+   cuts a turned item by its upright box (compose.ts is not mine).
+7. The lesson's files (teach_captions tiles) are untouched: their tile stays as it was.
+8. The bundle now carries the pack's 56 `sheets` rows (about 8 KB): a view of src/data that gives a picture's shape
+   would take it out (asked of the data builder).
+
+PICKS (6), each marked in the code with its line: (1) the band is the file's line times three (the register's note
+on the part, "about three times its line"); (2) the turn is a quarter clockwise (the row says "on its side", not
+which); (3) every reward that is no relic may turn (weapons, evolved weapons, fusions); (4) "the broad tile" is a
+room wider than high, so a square tile turns nothing; (5) the shape is read from the pack's `sheets`; (6) on a
+fan card the picture takes the card's turn with its own.
+
+THE GIT GUARD (the lead's order of 3:07 PM MT, the red of tests/tools/git-reads.test.ts on the first head):
+9be20c805aa21cbb4f48a3ec903902e3ad9aa340, one child of 1d699623, branch `agent/screens-2-t53-git-guard`: the script
+src/ui/carry-first-chest-lesson.mjs calls git with GIT_NO_LAZY_FETCH=1 and names a file it cannot read; a new test
+of tests/ui/binders/chest-lesson.test.ts starts the script with a git of its own on the PATH and reads the guard of
+every call (RED before the cure: 1 call, 1 without the guard). The two rows of GIT_READERS are the tools builder's
+(ee2905c9, STATED by the lead: 39 passed over my two files). LESSON TAKEN: tests/tools/git-reads.test.ts is run
+before a hand-in whenever a file of mine calls git.
+
+THE PACK, MY FAULT. For the second table of part edges (46e626d4) I ran `git archive` of the whole tree of
+b2f35fec in this partial clone: git fetched every blob of the tree, one pack of 10.18 GB and 38,009 objects written
+at 3:00:43 PM MT (MEASURED: the pack's size, count and stamp; STATED: that the archive was the cause, by the
+hour). I saw it at 3:10 PM (2,184 MB free after removing 650 MB of my scratch) and said it to the lead in the
+same mail as the guard. On his word of 3:14 PM, on his bounds, the pack's four files were removed: count-objects
+-v before in-pack 129863, packs 15, size-pack 12114813; after in-pack 91854, packs 14, size-pack 2167686; with
+GIT_NO_LAZY_FETCH=1 `cat-file -e` of HEAD and of its tree 0, `git status` clean; 11,963 MB free. LESSON: no git
+archive of a whole tree in a partial clone; a file of another head is read by its path.
 
 ### G2 LENT ROWS OF THE LEVEL UP MOMENT: the drop of the words, the flight, the detail on demand (Dec 6, 2026, 1:16 PM MT)
 
