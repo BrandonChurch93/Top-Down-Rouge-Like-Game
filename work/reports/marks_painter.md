@@ -64,6 +64,20 @@ of the rim far from the strip changing in MARKS 87's sheet (cause unread: MY NEX
 closes a narrow lee wedge of the Quake (UNKNOWN).
 
 
+### MARKS 93, AFTER THE MAIL (written 9:52 PM MT, clock read): the lead's YES and the next row; the read of the rim px BEGUN AND LAID DOWN
+
+The lead, 9:50 PM MT: row 5 LISTED under (b), the withdrawn cure right. NEXT ROW, before the read of the rim px:
+THE SPENT LOOK WIRED, one sha over the T55 head, red first; MARKS 84 (a) the turn hard, in one step: YES; (b) the
+seam of a listless spent bolt waits for BOLT_ONE: YES.
+THE RIM PX, as far as read, STATED (my probe on the held stills of out/work/marks/cutjoin, the cut still against
+the plain one): beside the strip's one large patch, 137 to 354 small patches (224 to 578 px), 1 to 19 px
+each, on the rim's lines and the fill's edge, some 230 px from the strip (V5, the upright phone). GUESS, not
+proved: `round` in hole.ts lays a round piece the cutter meets as straight slices of its own width
+(SLICE_MOST, or finer by the tolerance), while the scene's made shape is a polygon of its own steps; the two
+lie off the true circle by different fractions of a px, so px along the whole piece change, not only at the
+cut. If so it is no fault within one mark (a mark's cutter does not change in its life). NOT DONE: the proof.
+
+
 ## MARKS 92: THE DARK PX READ (NO FAULT); THE T-JOINS OF A CUT MARK'S TRANSLUCENT LAYERS: THE FAULT AS IT STANDS, HELD BY A TEST, A SHEET, AND WHY I CANNOT CURE IT IN MY FOLDERS (Dec 6, 2026; written 9:30 PM MT, clock read 9:29:53 and 9:30:40)
 
 The lead, 9:13 PM MT: "YOUR PICK OF 11: YES, in that order: the dark pixel read first (red first if it is a
