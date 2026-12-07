@@ -2,6 +2,14 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 7, 2026, 2:36 PM MT: O1377 RULED NO BY THE LEAD (2:36 PM MT); THE ROW WAITS FOR THE LOOK SAMPLE OF PHASE 3
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE LEAD'S RULING on cfeee933ce6b2c235dc4a313d27b5ceb5ce90a66, 2:36 PM MT, after his look (both pages whole and reduced; at true size the iPad's and the computer's rows of both walls, both phones' rows and the knight beside the gate; not at true size: the iPad's gates at 200 percent and the take as it came): "RULED NO, YOUR OWN PICK, BY (c)". (1) nothing of take 2 is cut in; the side gate stays as it is today; the row O1377 waits for the look sample of Phase 3. (2) "NO third take, no shade laid by script, nothing more built on this row now." (3) both takes stay kept as working pictures; the ASSETS.md row of take 2 is the lead's, owed. (4) the place of the left wall's bay: "seen, no chase now"; it stays written in the block below. (5) cfeee933 rides no round and stays where it is pushed, as the record.
+- NEXT, by the same mail: I stand on the pillars' piece 8915e724; "merge nothing and build nothing until then" (his look at its four pages, his answer on my condition (1) and on the four reds, in a mail of their own).
+- THIS BLOCK and one line in the take's recipe are all that this sha moves: no file of the game, no picture, no test run for it. `src/data/MANIFEST.json` does not move.
+
 ## Dec 7, 2026, 2:28 PM MT: O1377, THE SIDE GATE'S SECOND AND LAST TAKE ON ONE SHEET OF TWO PAGES; NOTHING CUT IN; BY MY EYE IT DOES NOT YET READ AS A GATE
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
