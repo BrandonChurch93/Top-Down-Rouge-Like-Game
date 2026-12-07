@@ -108,8 +108,12 @@ export interface BombardierSeams extends BeatSeams {
    * the attack is asked for again; with `skip` the attack is left out and what follows it follows.
    * `waitS`: having come there it first stands that long, shut, and the open seconds follow the wait (a
    * stand of a wait alone is never open: LA8-dawnreach-terrace.md, the Arbiter's sidestep).
+   * With `plain` the plain attack takes the attack's place (ENEMIES-bosses.md l.144, l.145: the Keg Lob,
+   * `plainInstead`): it begins at once from where the Bombardier stands, the attack is not asked for
+   * again, and what follows the attack in the loop follows the Keg Lob. For a signature whose own way to
+   * an attack has failed (a walk that did not arrive), as the kit's own walk before a Powder Ring ends.
    */
-  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number; waitS?: number } | { skip: true } | null;
+  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number; waitS?: number } | { skip: true } | { plain: true } | null;
   /**
    * Asked when rings would lock, before their way-out check: each ring of a Keg Lob (`nth` its number, from
    * 0), the end ring of a Fuse Roll, the four of a Powder Ring, the one of a Great Barrel. The answer's rings
@@ -1226,6 +1230,11 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const first = seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
     if (first) {
       if ('skip' in first) return after(state, ctx, fight, body);
+      if ('plain' in first) {
+        // What was off the frame is back before the tell (LR106, l.370), as before any attack of the loop.
+        own.kegs = { out: 0, of: 0 };
+        return plainInstead(state, ctx, fight);
+      }
       return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false, first.waitS ?? 0);
     }
     // What was off the frame is back before the tell (LR106, l.370).
