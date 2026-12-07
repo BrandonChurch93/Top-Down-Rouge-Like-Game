@@ -1,0 +1,215 @@
+{
+ "made": "python3 assets-src/walls-la1/proof_side_take.py out/work/floors/side-today out/work/floors/side-offer \"main c1274b26\"",
+ "dry": false,
+ "the_tree_of_the_stills": "36daa7a4044aa20b6ba51ab63943cae1645e652c",
+ "the_tree_of_this_script": "0224f10424fb0b6bd66838fdbaffff48a82e21c9",
+ "main": "main c1274b26",
+ "GROW_px": 3,
+ "the_offer": {
+  "what": "the left wall's gate bay as take 1 painted it, laid into the kept left run by script; nothing of the game is cut",
+  "take": "Dusk Knight - Working - Side gate LA1 bars standing - take 1 - 941x1671.png",
+  "take_sha256": "9285d272dbbe91aaa5df87796bf8593b90842f65b032285e64232a27d5e8a8ce",
+  "bay_rows_px": [
+   1674,
+   1873
+  ],
+  "kept_iron_rows_px": [
+   1676,
+   1870
+  ],
+  "the_take_lies_apart_of_255": {
+   "as_it_is": 12.8,
+   "the_next_nearest_shift": 20.73
+  },
+  "px_that_differ_in_the_whole_run": 19504,
+  "columns_that_differ": [
+   4,
+   111
+  ],
+  "rows_that_differ": [
+   1674,
+   1872
+  ],
+  "pier_past_the_face": {
+   "rows_px": [
+    1749,
+    1821
+   ],
+   "px_laid_over_the_foot": 499
+  },
+  "frames_added": 0,
+  "picks": {
+   "CROP": [
+    1560,
+    1990
+   ],
+   "CANVAS": [
+    242,
+    430
+   ],
+   "OFFSET": 33,
+   "RIM": 2,
+   "SHIFT": 4,
+   "PIER_PX": 9,
+   "PIER_LIGHT": 100
+  },
+  "files": {
+   "run_left.png": "096c957869a82c01ba15770a181ce25bc1ec03b7b4a583f1b7f0f6a0d05d264f",
+   "run_left_1.png": "ea0135875168b06eb027deff91e97c9f9aa6cf63ae40db5a25c5583348b9841d",
+   "run_left_1_foot.png": "6ce6376b7dfd2a08257788a5bedea11bc1f15c1041dbbea285dd62fe5e6b3ffe",
+   "run_left_2.png": "5cf43df1d67425b9bc989c93ae9b74ca8e84cf7508612e2f47d6a67e23c1b1a7",
+   "run_left_2_foot.png": "10f3f738bfeaa9424ba8e376563a599a6951f59a5b09dd8af9020b2472668d0e"
+  }
+ },
+ "windows": [
+  {
+   "window": "ipad",
+   "today": "out/work/floors/side-today/walls-ipad-side-in-the-game.png",
+   "sha256_today": "94e659ab82a95a3ab7ce6152013963c9c119522e03a09f6446fd2c87004a5703",
+   "offer": "out/work/floors/side-offer/walls-ipad-side-in-the-game.png",
+   "sha256_offer": "170baa4d4d4a059680ecedc3273832022d5e5757417c4a9c70127f3683260209",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 9,
+   "view": {
+    "x": -11.705771365940052,
+    "y": -0.46765371804359734,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "px_a_L": 131.379,
+   "the_bays_box_px": [
+    63,
+    682,
+    211,
+    955
+   ],
+   "the_face_line_px": 197.1,
+   "the_walls_outer_side_px": 58.4,
+   "px_that_differ": 34907,
+   "they_lie_in_px": [
+    66,
+    685,
+    208,
+    952
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    58.4,
+    696.8,
+    209.1,
+    962.1
+   ],
+   "the_drawn_bay_stands_off_px": [
+    3.3,
+    -10.9
+   ],
+   "iron_today": {
+    "px": 1826,
+    "wide_px": 16,
+    "tall_px": 261
+   },
+   "iron_offer": {
+    "px": 2867,
+    "wide_px": 94,
+    "tall_px": 98
+   }
+  },
+  {
+   "window": "wide",
+   "today": "out/work/floors/side-today/walls-wide-side-in-the-game.png",
+   "sha256_today": "84b9597faacdf8d64384f44df0d37fde9f9c3737770103654499a819ff85807c",
+   "offer": "out/work/floors/side-offer/walls-wide-side-in-the-game.png",
+   "sha256_offer": "b02d0acb71db447fb7fca98876f8e630bcfd05e8dbdd9742c20e9c90846bc0f0",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 9,
+   "view": {
+    "x": -10.5,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "px_a_L": 106.667,
+   "the_bays_box_px": [
+    51,
+    469,
+    172,
+    692
+   ],
+   "the_face_line_px": 160.0,
+   "the_walls_outer_side_px": 47.4,
+   "px_that_differ": 23027,
+   "they_lie_in_px": [
+    54,
+    472,
+    169,
+    689
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    47.4,
+    475.5,
+    169.7,
+    690.9
+   ],
+   "the_drawn_bay_stands_off_px": [
+    2.9,
+    -2.7
+   ],
+   "iron_today": {
+    "px": 1071,
+    "wide_px": 12,
+    "tall_px": 212
+   },
+   "iron_offer": {
+    "px": 1875,
+    "wide_px": 76,
+    "tall_px": 79
+   }
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - A side gate that reads as bars standing, today beside one take laid in by script, LA1.3, the iPad and the computer at the closer start, main c1274b26 - 1950x3795.jpg",
+   "bytes": 1974349,
+   "quality": 92,
+   "size": [
+    1950,
+    3795
+   ]
+  }
+ ],
+ "the_panels_cuts": [
+  {
+   "window": "ipad",
+   "cut_px": [
+    22,
+    558,
+    482,
+    1078
+   ],
+   "close_cut_px": [
+    51,
+    668,
+    281,
+    968
+   ]
+  },
+  {
+   "window": "wide",
+   "cut_px": [
+    12,
+    360,
+    412,
+    800
+   ],
+   "close_cut_px": [
+    40,
+    456,
+    230,
+    706
+   ]
+  }
+ ]
+}
