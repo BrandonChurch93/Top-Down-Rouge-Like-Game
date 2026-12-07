@@ -2,6 +2,29 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 11:04 AM MT: HELD, not handed in: the knight's own health asked in play (742ca0d5468704cc747b403e9ca8fb8b9521d76b, tests only, over the taken 3e9f8709). The MANIFEST does not move by it.
+
+**WHY:** the lead's YES of 8:21 AM MT to more asks of tests/data with no new ride, while this line stands for the landing of round T57 (the lead, 10:50 AM MT: 3e9f8709 TAKEN for the round of the tougher foes; "No build is ordered of you now"). This sha is not a hand-in: it is named in the next one.
+
+**WHAT:** `tests/data/knight-asked.ts` (a helper, no ride of its own) and one test more in each of `tests/data/first-level-end-in-play.test.ts` (now 18) and `tests/data/three-fight-level-in-play.test.ts` (now 10): "moves his health by nothing but the hits and the heals it tells, each hit taking what the plan's formula gives and each kind of heal within its cap". Asked of every step of the ride:
+- each hit told takes what game-plan/BALANCE-build.md l.41 gives (`after_armour = max(raw x armour_floor_share, raw - (p_armour + Barding))`, a Crushing one `min(after_armour, max_HP x crushing_cap_share)`), the two formulas read from the plan's own line and the file stopping by name where the line no longer writes them;
+- his health after a step is his health before it, less the hits and more the heals in the order told; with the start's keptAlive no lower than the floor the contract's own words name (src/sim/contract/types.ts); a risen maximum raises his health by as much; what is left is one step's regeneration at the most;
+- his maximum from `knight_health` to `knight_health` x `max_health_mult_cap`, his Armour within `armour_cap`, his regeneration within `regen_cap_per_s`;
+- the heals by source: a mutation's within `mutation_heal_cap_per_s` over the rolling window its own row gives (BALANCE-build.md l.192), a carried weapon's within `kill_heal_cap_per_s` so (l.193), food's within `food_heal`, the full build's within `full_build_heal` of his maximum; a heal of another source stops the ask by name.
+No number of the game is typed; no data file moves; src/data untouched.
+
+**NOT RED FIRST, AND SAID SO:** both tests were green at their first run: an ask of the game as it stands, no fault found. Shown able to fail (MEASURED about 10:55 AM MT on scratch copies, removed, never committed): eleven of eleven changes went red by name (a heal not told, a hit not told, a hit taking a tenth less, an Armour of 2, his health 0.01 over and 0.01 under, two mutation heals on one tick, a source nobody knows, a start not whole, a ride not kept alive, a maximum over its cap).
+
+**MEASURED (the run's own lines, own list of 10:59 AM MT):**
+- first level whole, seed 1: 489 hits took what the formula gives (0 lessened by Armour, 0 by the cap of a Crushing one, 469 leaving him at the floor 1); 536 heals of a mutation giving 134.00, at the most 0.25 in a window (the cap binds); windows of 1 s and 1 s; 0 steps of regeneration; 0 rises of his maximum; 1,019 steps touched his health, 42,467 did not.
+- level of three fights whole, seed 1: 839 hits (0 by Armour, 0 Crushing, 821 at the floor 1); 557 heals of a mutation giving 139.25, at the most 0.25 in a window; 0 steps of regeneration; 0 rises; 1,391 steps touched his health, 47,781 did not.
+
+**WHAT THESE TWO RIDES DO NOT EXERCISE (so the ask is thin there, and I say so):** Armour over nothing, a Crushing hit at its cap, regeneration, a rise of his maximum, a weapon's heal, food, the full build's heal: the rides hold none. The branches stand and went red on the scratch changes named above where a change could reach them (Armour, the maximum's cap); the others are UNKNOWN in play until a ride holds them. One seed each.
+
+**MEASURED on 742ca0d5's tree:** my own list ALONE (nothing beside it on this machine), 10:59:03 to 11:03:19 AM MT: data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 108 files, 563 passed, 0 failed, 0 skipped. Pipeline tests 288 of 288 (11:04 AM MT). The data set stands: facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. The whole npm test: NOT run (the lead's rule).
+
+**NOT DONE:** no merge of main (none landed since c1274b26 that I was told of; no fetch made, disk under 4 GB); no ride stored; nothing mailed for this sha.
+
 ## Dec 7, 2026, 10:45 AM MT: THE MANIFEST MOVED. The tougher tier's two numbers of the Swarmer and the Pack Flanker are in the data (code a3434cc0ac15641161ded81dd73f26787d6e1891, over the taken 236d9b5b on this line; for a round of its own, NOT round T57); and the hits on the rider asked in play (f00deec2, tests only)
 
 **THE ORDER:** the lead, 9:37 AM MT, on a find of the enemies builder on the joined head c7b52d26: two numbers of the plan for the tougher tier stood in no data and were read by no hand. The lead's YES to my pick at 9:42 AM MT: one sha over 236d9b5b on the head of my own line, carrying the tests of tests/data I held. The two names were settled with the enemies builder (his mail of 9:42 AM MT) and copied to the lead at 9:43 AM MT.
