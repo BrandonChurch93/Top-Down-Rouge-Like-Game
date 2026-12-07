@@ -7,6 +7,15 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## T54, THE LANDING HEAD aa73b7e9: tests/capture AND --check ON IT, BOTH GREEN; written Dec 6, 2026, 7:20 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead's order of 6:59 PM: trial/t54 = aa73b7e9f403b2664d2dfdc6378907be9469f0f1 (tree 76adb56c; e962ba75 plus eight merges, my 8e283edd whole in it; 14 paths over mine, none of judged/, config/, tools/, tests/capture or src/capture, MEASURED by the diff). Mailed 7:11 PM and 7:20 PM.
+
+- MEASURED, alone, nothing beside it, a worktree detached at the sha, status clean before and after, real node_modules: `npm run build` exit 0 (6:59:21 to 6:59:35 PM); `npx vitest run tests/capture` exit 0, 6:59:35 to 7:10:57 PM: 28 files passed of 28, 537 cases passed, 0 failed, 0 skipped.
+- MEASURED, alone: `node tools/judged.mjs --check` exit 0, 7:11:07 to 7:20:10 PM: "37 views of the config found again at their seconds in their replays; 6 of 6 views of a screen stand on the built page in their windows as the config names them; 1 of 1 clips of a route pass their screens into a level on the built page and hold the ride their rule gives".
+- NOT RUN on this head: the whole `npm test`, the play record. Free disk 3,615 MB.
+- For the round after (the lead, 6:48 PM): the elites builder's 9e976ead turns one stored ride (replays/la1-5-all-seed-0.json); the riders builder records it anew on that round's joined head, and I check the judged eleven there.
+
 ## T54, THE ONE SHA OVER THE HEAD: 8e283edd OVER trial/t54 e962ba75: the eleven judged rides recorded anew on the data set 0d23a57c1cc6, land-1 still 3 out of the lord's white flash, the riders' five rides and the effects painter's line joined; written Dec 6, 2026, 6:55 PM MT (sandbox clock by `TZ=America/Boise date`: 6:55:54 PM)
 
 Orders: the lead's 5:29 PM (the cure of still 3, red first), 5:49 PM (ONE child over e962ba75), 5:52 PM (merge the riders' child), 6:04 and 6:13 PM (join the effects painter's commit), 6:16 PM (more files to measure), 6:22 PM (why the one ride moved). Taken by the lead at 6:48 PM, first in the list of the landing.
