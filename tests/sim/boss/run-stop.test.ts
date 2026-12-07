@@ -227,6 +227,64 @@ describe('a run that a solid stops ends on the solid\'s rim', () => {
     }
   });
 
+  it('the second run of a Twin Charge stopped by a prop: it leans on the prop, in it by nothing', () => {
+    const where = ogreFight(true);
+    const probe = bossFixture({ level: where.level });
+    const front = probe.data.number('boss_leading_edge_L');
+    const long = probe.data.number('breaker.charge.length_L');
+    const body = probe.data.number('rider_body_radius_L');
+    const r = probe.data.number('prop_medium_radius_L');
+    for (let k = 0; k < WAYS; k++) {
+      const f = bossFixture({ level: where.level });
+      const b = enter(f, where.fight);
+      const ring = f.state.boss!.ring!;
+      const what = `way ${k}`;
+      until(f, () => {
+        rideTo(f, b.pos);
+        return own(f).phase === 'rest' && own(f).attack === 'quake' && own(f).until - f.state.clock.tick <= 1;
+      }, 'the last tick of the rest before the Twin Charge');
+      // The first run: from the ring's west, at a knight on its middle, a lane clear of the wall and of every solid.
+      place(f, { x: ring.x - ring.r + b.radius + front, y: ring.y });
+      const from = { ...b.pos };
+      f.state.field.solids = [];
+      rideTo(f, ring);
+      rideTo(f, ring);
+      tick(f);
+      expect(own(f).phase, what).toBe('tell');
+      expect(own(f).attack, what).toBe('twin');
+      expect(own(f).toWall, `${what}: the first run stops short of the wall`).toBe(false);
+      // Where the first run ends: its lane's length along its aim.
+      const end = at(from, own(f).aim, own(f).lane);
+      until(f, () => own(f).phase === 'strike' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the first run');
+      // The second run's way: back over the ring, a turn of the test's own to each side of the way to its middle.
+      const way = Math.atan2(ring.y - end.y, ring.x - end.x) + ((k + 1) / (WAYS + 1) - 1 / 2) * (Math.PI / 2);
+      // How far the ring's wall is from where it stops, along that way.
+      const px = end.x - ring.x;
+      const py = end.y - ring.y;
+      const along = px * Math.cos(way) + py * Math.sin(way);
+      const wall = -along + Math.sqrt(along * along - (px * px + py * py) + ring.r * ring.r);
+      // A Medium prop in that way, a lane of the front or more from its body; the knight beyond the prop.
+      const most = Math.min(long, wall - b.radius - 2 * r - 2 * body - NEAR);
+      expect(most, `${what}: room for a lane of the front`).toBeGreaterThan(front);
+      const room = front + ((most - front) * (k + 1)) / (WAYS + 2);
+      const prop = at(end, way, room + b.radius + r);
+      f.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(prop.x, prop.y, r) }];
+      const knight = at(end, way, room + b.radius + 2 * r + body + NEAR);
+      rideTo(f, knight);
+      rideTo(f, knight);
+      tick(f);
+      expect(Math.hypot(b.pos.x - end.x, b.pos.y - end.y), `${what}: the first run ended where its lane ends`).toBeLessThanOrEqual(NEAR);
+      expect(own(f).phase, what).toBe('tell');
+      expect(own(f).run, `${what}: the second run is told`).toBe(1);
+      expect(own(f).lane, `${what}: the prop cuts the second lane`).toBeCloseTo(room);
+      untilPhase(f, 'wallStun', 'twin');
+      expect(own(f).run, what).toBe(1);
+      const gap = solidGap(f.state.field.solids[0]!.shape, b.pos.x, b.pos.y, b.radius);
+      expect(gap, `${what}: in the prop by nothing`).toBeGreaterThanOrEqual(-HAIR_L);
+      expect(gap, `${what}: on the prop`).toBeLessThanOrEqual(HAIR_L);
+    }
+  });
+
   it('a Charge that no solid stops ends where its lane ends: a prop its body passes clear of moves its end by nothing, to the bit', () => {
     const where = ogreFight();
     const end = (withProp: boolean): Vec => {

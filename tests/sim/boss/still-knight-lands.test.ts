@@ -24,9 +24,9 @@
  *     nothing (the measure's `after`), so the knight under the drum is attacked again in the next loop.
  * AND ITS TIME (the lead's clause of Dec 7, 2026, 4:25 AM MT: the bound "made from the numbers of the kit
  * (the life of the drum and the longest way to the next tell)"): a time between two attacks is held in its
- * two parts, each under a bound made below of numbers read by name (`waitBounds`): the part in which the
- * low solid lies in the field, under its life less the recovery that follows its laying; and the part
- * after it is gone, under one loop of places rested for. The plan gives the drum its life
+ * two parts, each no longer than a bound made below of numbers read by name (`waitBounds`): the part in
+ * which the low solid lies in the field, its life less the recovery that follows its laying at the most;
+ * and the part after it is gone, one loop of places rested for at the most. The plan gives the drum its life
  * (LA8-dawnreach-terrace.md l.56, `titan.drum_life_s`) and names no bound of the wait itself: the two
  * bounds are what the life and the loop's own rests come to, and the second is the time's form of "never
  * two loops running with nothing told". The longest time between two attacks, uncut by the ride's end, is
@@ -117,7 +117,7 @@ describe('BUILD-55, point 3: the Breakers of every other land on their walled fi
           expect(t.bareClear, `no loop with nothing told but with its low solid lying on him (${t.cause})`).toBe(0);
           expect(t.twice, `never two loops running with nothing told (${t.cause})`).toBe(0);
           const bound = waitBounds(land, t.steps);
-          console.log(`READING ${w.level} fight ${w.fight}, a time between two attacks in its two parts (a loop of ${t.steps} places): with its low solid lying ${secs(t.lowTicks)} s at the most, held under ${secs(bound.low)} s; with none lying ${secs(t.clearTicks)} s at the most, held under ${secs(bound.clear)} s`);
+          console.log(`READING ${w.level} fight ${w.fight}, a time between two attacks in its two parts (a loop of ${t.steps} places): with its low solid lying ${secs(t.lowTicks)} s at the most, held to ${secs(bound.low)} s at the most; with none lying ${secs(t.clearTicks)} s at the most, held to ${secs(bound.clear)} s at the most`);
           expect(t.lowTicks, `a wait with its low solid lying, the knight at (${t.lowAt?.x}, ${t.lowAt?.y})`).toBeLessThanOrEqual(bound.low);
           expect(t.clearTicks, `a wait with no low solid lying, the knight at (${t.clearAt?.x}, ${t.clearAt?.y})`).toBeLessThanOrEqual(bound.clear);
         }
