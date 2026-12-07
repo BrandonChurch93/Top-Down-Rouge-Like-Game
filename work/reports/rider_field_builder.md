@@ -1,7 +1,7 @@
-## Dec 7, 2026, 8:24 AM MT: OVER THE JOINED HEAD c7b52d26: THE ONE LINE (RIDES_WITH), THE THREE COMMENTS, AND THE MEASURES OF THE MERGE eab57615
+## Dec 7, 2026, 8:23 AM MT: OVER THE JOINED HEAD c7b52d26: THE ONE LINE (RIDES_WITH), THE THREE COMMENTS, AND THE MEASURES OF THE MERGE eab57615
 
 Branch `agent/rider-field-over-t56`. MANIFEST not moved (as the joined head has it). Never rebased, never
-forced. Free disk 3147 MB (MEASURED, `df -m`, 8:24 AM; under 4 GB, over 1,500 MB). No ride stored by me.
+forced. Free disk 3139 MB (MEASURED, `df -m`, 8:23 AM; under 4 GB, over 1,500 MB). No ride stored by me.
 
 THE COMMITS over eab57615 (the hand-in of 8:00 AM, which is in the joined head)
 1. 93f199cc, three comments, "22 of 25 warnings" turned to "22 of 26" as kit/addenda/048 l.46 reads (the slip
