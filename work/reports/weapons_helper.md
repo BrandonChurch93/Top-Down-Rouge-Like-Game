@@ -2,6 +2,174 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE FIREBALL'S QUIVER: THE SPOT RULE AND THE CAP, TWO COMMITS OVER ea13b0c6 (Dec 7, 2026, 1:39 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. A MOVER OF EVERY RIDE WITH A FIREBALL AND A QUIVER, AND NO STORED
+RIDE IS ONE: none of the 17 stored rides carries the Quiver at any tick (PRINTED by my own probe, held by no
+test), and tests/capture/players-ride.test.ts plays them all as recorded on the cap's tree (MEASURED, below).
+No ride stored by me.
+
+The code is 9de36d5e6c124728fe8282b27bb361adf23fa6cc: two commits over ea13b0c65485ade126c28bbb4901e7021c9e46d1,
+so the two movers can be told apart; this report is one commit on top. main was c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9
+when I read it (12:23 PM and again 1:38 PM MT, `git ls-remote origin main`), and it is inside this head: no merge was owed.
+
+- 7860a0cc81d45d1b1188adf692907d5eb4aae8cf THE SPOT RULE (the lead, 11:53 AM MT, on game-plan/BALANCE-weapons.md
+  l.346 and l.953): "Each extra ball of a cast goes to the densest spot at least 1.5 times the blast radius
+  from every ball of that cast before it; if no such spot holds a foe, the densest again, the search as built.
+  The search of the first ball is not touched".
+- 9de36d5e6c124728fe8282b27bb361adf23fa6cc THE CAP (the lead, 11:58 AM MT, on game-plan/BALANCE-build.md l.24):
+  "THE CAP HOLDS FOR THE FIREBALL, before and after evolving. Of the Quivers extras of one cast a foe takes at
+  most ONE hit at the share, from the first extra in spawn order that holds it; the later extras pass that foe
+  by and still hit every other foe they hold. The first balls whole hit is untouched, and so are the evolved
+  weapons own four outer blasts".
+
+THE TWO YESES, before the hand-in as ordered:
+- the weapons builder, 12:19 PM MT: "YES to the diff ea13b0c6..9de36d5e6c124728fe8282b27bb361adf23fa6cc in my
+  folder, both commits, and YES to your picks (i), (ii), (iii). STATED: read whole on the src side ... nothing
+  run by me." His yes does not cover tests/data.
+- the pipeline builder, 12:19 PM MT: "YES to the part tests/data/fireball-quiver-in-play.test.ts of 9de36d5e...,
+  all of it, the mirrored bed included. READ, not run by me". His note, not a no: the mirrored bed's sum holds
+  that a second extra, passed by the spared foe, strikes the foe of the whole ball; "if the order of quiverSpots
+  ever changes, that one bar is the one to read again."
+
+### WHAT IS BUILT (STATED: read)
+
+- src/sim/weapons/fireball.ts, `quiverSpots` (commit 1): for each extra before evolving,
+  `densestSpot(f, radius, spotsNear(f, used, gap)) ?? densestSpot(f, radius, used)`, the gap
+  `planWord('w_mire_place_gap_radii') * radius`: the Mire's own view of the plan's number, none typed, none new.
+  The first ball's search (`densestSpot(f, radius)`) is as it was.
+- src/sim/weapons/frame.ts, `spotsNear` (commit 1): the Mire's `near` moved, letter for letter; plague_mire.ts
+  calls it and nothing else of the Mire changes.
+- src/sim/weapons/fireball.ts, `asQuiver` and `burst` (commit 2): the Quiver's blasts alone carry the key
+  `quiver: true` (the extra balls before evolving, the diagonal child blasts after); for such a blast `burst`
+  passes a foe by once the marked blasts of the same cast that have taken it number
+  `quiver_extra_same_target_cap`. The blasts of a cast land on one tick and are read in the order thrown.
+- A CAST WITHOUT THE QUIVER KEEPS ITS HASH, and so does the Comet Flail's cast with or without it: no key is
+  written, no search of a first ball is touched (STATED by the read; MEASURED so far as the stored rides go:
+  six of them throw the Fireball, 967 casts, three throw the Comet Flail's ball, 1,037 casts, and all play as
+  recorded).
+
+### RED FIRST (MEASURED, each before its code)
+
+| | command | red | green |
+|---|---|---|---|
+| the spot rule, the four rides | `npx vitest run tests/sim/weapons/fireball_quiver_spots.test.ts` | 4 of 5 failed, 1,443 faults (183 + 186 + 522 + 552), 12:05 PM | 5 of 5 passed, 0 faults, 12:10 PM |
+| the spot rule, the beds | `npx vitest run tests/sim/weapons/fireball_quiver_far.test.ts` | 10 of 16 failed (the fallback's beds green, as they must be), 12:06 PM | 16 of 16 passed |
+| the cap, the beds | the same file with the cap's beds | 21 of 22 failed, 12:13 PM | 22 of 22 passed, 12:14 PM |
+| the cap, the pipeline's file | `npx vitest run tests/data/fireball-quiver-in-play.test.ts` | 11 of 12 failed, 12:13 PM | 12 of 12 passed, 12:14 PM |
+
+THE BARS ON THE FOUR RIDES (tests/sim/weapons/fireball_quiver_spots.test.ts, by a spy on the Fireball's own
+`tick`, the crowd read as the weapon read it): no extra ball nearer than the gap to a ball of its cast before
+it where a spot that far held a foe; where none did, the spot of the search as built; and, on a cast of plain
+bodies alone, the spot is the fullest of those the gap away. THE BEDS (fireball_quiver_far.test.ts, every row
+before evolving and every rank of the Quiver): two groups; the fallback (a lone foe); a lone boss and a lone
+giant; the cap before evolving; the cap after evolving.
+
+### THE FOUR RIDES PRINTED ANEW BESIDE THE FIGURES OF TODAY
+
+The same four rides of the first level as the measure (the Quiver at Rank 1 and Rank 5, seeds 20261202 and
+20261203, to tick 18,780). PRINTED by the test (`FIREBALL QUIVER, ...`); what a bar holds is said above, the
+rest is held by no test. A ride is not the same ride after a cure (the foes die otherwise), so the counts of
+casts differ by a few. Runs ended: as built 12:05 PM, the spot rule 12:10 PM, the cap 12:17 PM MT.
+
+| ALL THE FOUR RIDES | AS BUILT (ea13b0c6) | THE SPOT RULE (7860a0cc) | THE SPOT RULE AND THE CAP (9de36d5e) |
+|---|---|---|---|
+| casts before evolving | 792 | 791 | 792 |
+| casts with an extra ball | 788 | 787 | 787 |
+| extra balls | 1578 | 1579 | 1579 |
+| foes a weapon may aim at on a cast, mean | 27.8 | 26.2 | 26.2 |
+| from the ball before it, middle, in L | 0.707 | 3.202 | 3.202 |
+| the same, mean, in L | 1.047 | 3.709 | 3.717 |
+| the same in radii of the ball, middle | 0.566 | 2.635 | 2.668 |
+| the same in radii, mean | 0.853 | 3.002 | 3.005 |
+| on a spot BESIDE the ball before it | 1096 of 1578 (69.5%) | 15 of 1579 (0.9%) | 13 of 1579 (0.8%) |
+| its CENTRE INSIDE the ball before it (under one radius) | 1329 of 1578 (84.2%) | 20 of 1579 (1.3%) | 20 of 1579 (1.3%) |
+| the two circles overlap (one radius to under two) | 121 of 1578 (7.7%) | 569 of 1579 (36.0%) | 551 of 1579 (34.9%) |
+| APART (two radii or more) | 128 of 1578 (8.1%) | 990 of 1579 (62.7%) | 1008 of 1579 (63.8%) |
+| foes the first ball holds, mean | 5.98 | 5.12 | 5.10 |
+| foes an extra ball holds, mean | 4.97 | 2.51 | 2.47 |
+| of them, foes NO ball before it holds, mean | 0.67 | 1.85 | 1.83 |
+| extra balls that hold NO foe but those a ball before it holds | 949 of 1578 (60.1%) | 264 of 1579 (16.7%) | 241 of 1579 (15.3%) |
+| extra balls that hold ONLY foes no ball before it holds | 96 of 1578 (6.1%) | 835 of 1579 (52.9%) | 864 of 1579 (54.7%) |
+| THE CAP: a foe took MORE THAN the cap of one cast at the share (of the pairs of foe and cast) | 370 of 2163 (17.1%) | 215 of 3499 (6.1%) | 0 of 3479 (0.0%) |
+| THE CAP: hits at the share OVER the cap (of all hits at the share) | 419 of 2582 (16.2%) | 225 of 3724 (6.0%) | 0 of 3479 (0.0%) |
+| THE CAP: casts with a foe over the cap | 205 of 788 (26.0%) | 129 of 787 (16.4%) | 0 of 787 (0.0%) |
+
+| each ride: as built / the spot rule / the spot rule and the cap | Quiver Rank 1, seed 20261202 | Rank 1, seed 20261203 | Rank 5, seed 20261202 | Rank 5, seed 20261203 |
+|---|---|---|---|---|
+| extra balls | 195 / 193 / 193 | 198 / 198 / 198 | 588 / 594 / 591 | 597 / 594 / 597 |
+| from the ball before it, middle, in radii | 0.417 / 1.718 / 1.718 | 0.417 / 1.697 / 1.697 | 0.566 / 3.298 / 3.394 | 0.566 / 2.795 / 2.828 |
+| its centre inside the ball before it | 177 of 195 (90.8%) / 0 of 193 (0.0%) / 0 of 193 (0.0%) | 182 of 198 (91.9%) / 2 of 198 (1.0%) / 2 of 198 (1.0%) | 468 of 588 (79.6%) / 13 of 594 (2.2%) / 11 of 591 (1.9%) | 502 of 597 (84.1%) / 5 of 594 (0.8%) / 7 of 597 (1.2%) |
+| apart (two radii or more) | 8 of 195 (4.1%) / 70 of 193 (36.3%) / 70 of 193 (36.3%) | 10 of 198 (5.1%) / 75 of 198 (37.9%) / 75 of 198 (37.9%) | 77 of 588 (13.1%) / 457 of 594 (76.9%) / 458 of 591 (77.5%) | 33 of 597 (5.5%) / 388 of 594 (65.3%) / 405 of 597 (67.8%) |
+| foes an extra ball holds that no ball before it holds, mean | 1.18 / 2.53 / 2.53 | 0.96 / 2.57 / 2.57 | 0.50 / 1.60 / 1.66 | 0.56 / 1.63 / 1.53 |
+| extra balls that hold no new foe | 71 of 195 (36.4%) / 15 of 193 (7.8%) / 15 of 193 (7.8%) | 89 of 198 (44.9%) / 16 of 198 (8.1%) / 16 of 198 (8.1%) | 409 of 588 (69.6%) / 110 of 594 (18.5%) / 96 of 591 (16.2%) | 380 of 597 (63.7%) / 123 of 594 (20.7%) / 114 of 597 (19.1%) |
+| the cap: pairs of foe and cast over the cap | 0 of 434 (0.0%) / 0 of 567 (0.0%) / 0 of 567 (0.0%) | 0 of 414 (0.0%) / 0 of 752 (0.0%) / 0 of 752 (0.0%) | 174 of 623 (27.9%) / 79 of 922 (8.6%) / 0 of 964 (0.0%) | 196 of 692 (28.3%) / 136 of 1258 (10.8%) / 0 of 1196 (0.0%) |
+| the cap: hits at the share over the cap | 0 of 434 (0.0%) / 0 of 567 (0.0%) / 0 of 567 (0.0%) | 0 of 414 (0.0%) / 0 of 752 (0.0%) / 0 of 752 (0.0%) | 205 of 828 (24.8%) / 83 of 1005 (8.3%) / 0 of 964 (0.0%) | 214 of 906 (23.6%) / 142 of 1400 (10.1%) / 0 of 1196 (0.0%) |
+| the cap: casts with a foe over the cap | 0 of 195 (0.0%) / 0 of 193 (0.0%) / 0 of 193 (0.0%) | 0 of 198 (0.0%) / 0 of 198 (0.0%) / 0 of 198 (0.0%) | 99 of 196 (50.5%) / 54 of 198 (27.3%) / 0 of 197 (0.0%) | 106 of 199 (53.3%) / 75 of 198 (37.9%) / 0 of 199 (0.0%) |
+| the bar: extra balls with a spot the gap away that held a foe | 195 / 193 / 193 | 197 / 196 / 196 | 579 / 574 / 576 | 584 / 583 / 586 |
+| the bar: with none (the search as built) | 0 / 0 / 0 | 1 / 2 / 2 | 9 / 20 / 15 | 13 / 11 / 11 |
+| the bar: FAULTS | 183 / 0 / 0 | 186 / 0 / 0 | 522 / 0 / 0 | 552 / 0 / 0 |
+
+IN WORDS. As built the centre of 84 extra balls in 100 lay inside the ball before it and an extra ball brought
+0.67 new foes; with the spot rule it is 1.3 in 100 (the fallback's cases) and 1.85 new foes, and 15 extra balls
+in 100 hold no new foe where 60 did. THE CAP, HOW OFTEN (the lead's (4), no bar on the count): as built a foe
+took more than the cap of one cast on 370 of 2,163 pairs of foe and cast (17.1%), 419 hits over the cap, on 205
+casts of 788, all of it on the two rides of Rank 5 (the Quiver's first rank has one extra and cannot pass the
+cap); the spot rule alone brought that to 215 of 3,499 (6.1%), 225 hits, 129 casts; with the cap it is 0 of
+3,479. The foes the Quiver's balls strike at the share rose from 2,163 pairs to 3,479.
+
+### THE LEAD'S (5), A READ (STATED: `rg extraCount src/sim/weapons`, `rg quiver_extra_same_target_cap src/sim/weapons`)
+
+NINE weapons take the Quiver's extras (my "eight" of 11:57 AM was wrong):
+- READ THE CAP, before today, SEVEN: the Cinder Hatchets, the Longbow, the Rime Glaive, the Rune Stones, the
+  Storm Falcons, the Thunder Bell, the Wild Hunt (each by pairs of its volley and the foe).
+- READS THE CAP FROM 9de36d5e: the Fireball, before and after evolving.
+- DOES NOT READ IT: the Comet Flail (comet_flail.ts l.43 to l.50: its extra balls go through the Fireball's
+  `burst` unmarked, and its own loop is the search as built, so its extra balls neither spread nor are capped).
+No other weapon reads `extraCount` (stormward_snares.ts names the Quiver only to say it takes none).
+
+### PICKS
+
+1. THE FALLBACK is the search as built (the densest spot no ball of the cast has taken), the lead's words,
+   where the Mire's own "densest again" is its first spot once more. To undo: `?? first`.
+2. THE COMET FLAIL IS NOT TOUCHED in either commit ("Nothing built on any other weapon before my word"). MY
+   PICK FOR THE LEAD'S WORD: bring it along, its extra balls by `quiverSpots` and marked, since the ruling of
+   Dec 6 has it take the Quiver "by the Fireball's rule before evolving"; a mover of every ride with the Comet
+   Flail and a Quiver (no stored ride is one).
+3. THE MARK is a key on the blast (`quiver: true`) and not a second list, so that a cast without the Quiver is
+   written as it was.
+4. tests/data/fireball-quiver-in-play.test.ts: BEYOND THE LINES THE LEAD NAMED, the bed of the two foes
+   mirrored is turned too (max of the two no more than the cap, the sum `Math.min(q.extras, cap + cap)`): it
+   was red at the ranks of three extras. The pipeline builder's yes covers it.
+
+### THE STORED RIDES
+
+PRINTED by my own probe (a scratch test, never committed; held by no test), on the tree of the spot rule,
+12:11 to 12:28 PM MT: all 17 stored rides (6 of replays/, 11 of judged/) play as recorded to the last
+checkpoint; on none is `relic_quiver` in the build at any tick; the Fireball throws on six (179, 141, 134, 134,
+130, 249 casts), the Comet Flail's ball on three (177, 181, 679), no cast with an extra ball. So NO STORED RIDE
+MOVES by either commit. A ride recorded from here on with a Fireball and a Quiver moves from its first such
+cast (by the spot, and by the key `quiver` in the weapon's own blasts). Told to the capture builder.
+
+### MEASURED ON THE TREE OF 9de36d5e (two cores, each run alone, niced)
+
+| what | command | result |
+|---|---|---|
+| my folder at the data's start view (0.75) | `nice npx vitest run tests/sim/weapons` | exit 0: 116 files, 3,423 tests, 3,422 passed, 1 skipped, 0 failed (12:29:01 to 12:49:37 PM MT; before it 115 files and 3,401 tests: the new file of beds and its 22 tests) |
+| my folder at the start view of 1.00 | `/tmp/lay1.sh` (field_zoom_start 1.00 laid in the working tree, put back after, never committed), then the same | exit 0: 116 files, 3,423 tests, 3,422 passed, 1 skipped, 0 failed (1:18:30 to 1:38:41 PM MT) |
+| the pipeline's file, at 0.75 and at 1.00 | `nice npx vitest run tests/data/fireball-quiver-in-play.test.ts` | exit 0 both: 12 of 12 passed (1:18:26 PM; at 1.00 1:38:41 PM MT) |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0: 177 files, 1,780 tests, 1,739 passed, 37 skipped, 4 todo, 0 failed (12:49:37 PM to 1:00:41 PM MT) |
+| the stored rides, played | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0: 29 of 29 passed, 0 failed (1:00:41 to 1:17:39 PM MT): no stored ride moves |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0 |
+| the build | `nice npm run build` | exit 0 (tsc and the build 1:17:39 to 1:18:26 PM MT; dist/ removed after) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+Every step began on the clean tree of 9de36d5e6c124728fe8282b27bb361adf23fa6cc (the two runs at 1.00 with the one
+laid line of src/data/settings.json and no other change), alone on my machine. The tests/data folder as a
+whole: NOT RUN (one file of it, above). Free space after: 3,765 MB.
+
+NOT RUN, by name: the whole `npm test`; tests/scenes; tests/world; every folder not named above.
+
 ## O1904, A MEASURE AND NO CODE: WHERE THE FIREBALL'S QUIVER BALL LANDS FROM THE BALL BEFORE IT, ON REAL CROWDS (Dec 7, 2026, 11:41 AM MT)
 
 FIRST LINE: NO STORED RIDE MOVES AND NO HASH MOVES: one new test file and this report, no file of src touched
