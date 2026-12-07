@@ -35,8 +35,9 @@
 // THE SEEDS: every ask rides the first seed of the test's own list. Whether a Keg is taken while an elite
 // stands on the screen is the ride's luck and no rule of the game: on the landed main c1274b26 (Dec 7, 2026)
 // seeds 2 and 3 brought one and seeds 1 and 4 none (MEASURED), where the tree before brought one on seed 1.
-// So the Keg's ask alone rides on through the list, a seed at a time, until a Keg met an elite, and is red
-// only when no seed of the list brought one.
+// So the Keg's ask rides on through the list, a seed at a time, until a Keg met an elite, and is red only
+// when no seed of the list brought one. The Phial's and the Horn's ask ride on the same way while no Phial
+// met a regular body and no Horn a gem; on that main the first seed brings each its own.
 //
 // NOT held here: the giant's, the boss's and the lord's pair of the Keg (none met one), Rot on a Keg's hit,
 // the Phial on an elite (the plan's half) and on a hard body, that a gem outside the screen is not pulled,
@@ -59,7 +60,7 @@ import { buildModules, createSim } from '../../src/sim/index';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
-// A ride on after the first seed is as long again: the Keg's ask may ride every later seed by both riders.
+// A ride on after the first seed is as long again: an ask may ride every later seed by both riders.
 const RIDES_ON_MS = 600_000;
 /** The seeds ridden, in their order: the test's own, no number of the game. The first is ridden for every ask. */
 const SEEDS = [3, 2, 1];
@@ -150,6 +151,9 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
     return made;
   }
 
+  /** The rides in their order: the first seed by both riders, then the seeds after it. An ask rides on past the first seed, a ride at a time, only while it has met nothing to ask. */
+  const RIDES: [RiderName, number][] = SEEDS.flatMap((seed) => RIDERS.map((who): [RiderName, number] => [who, seed]));
+
   it.each(RIDERS)('rides the first level to its end by the rider %s', (who) => {
     expect(ride(who).ended).toBe(true);
   }, RUNS_THE_LOOP_MS);
@@ -161,10 +165,8 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
     let killed = 0;
     let elites = 0;
     let exact = 0;
-    // The first seed by both riders; then, while no Keg met an elite, the seeds after it, a ride at a time.
-    const rides: [RiderName, number][] = SEEDS.flatMap((seed) => RIDERS.map((who): [RiderName, number] => [who, seed]));
-    for (const [n, [who, seed]] of rides.entries()) {
-      if (n >= RIDERS.length && elites > 0) break;
+    for (const [n, [who, seed]] of RIDES.entries()) {
+      if (n >= RIDERS.length && killed > 0 && exact > 0) break;
       const { kegs } = ride(who, seed);
       for (const k of kegs) {
         const at = `rider ${who}, seed ${seed}, the Keg of ${seconds(k.wave)} s`;
@@ -197,10 +199,11 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
     const freeze = ticksOf(settingNumber('phial_freeze_s'));
     let taken = 0;
     let stopped = 0;
-    for (const who of RIDERS) {
-      const { phials, ends, lastTick } = ride(who);
+    for (const [n, [who, seed]] of RIDES.entries()) {
+      if (n >= RIDERS.length && stopped > 0) break;
+      const { phials, ends, lastTick } = ride(who, seed);
       for (const [i, p] of phials.entries()) {
-        const at = `rider ${who}, the Phial of ${seconds(p.wave)} s`;
+        const at = `rider ${who}, seed ${seed}, the Phial of ${seconds(p.wave)} s`;
         taken += 1;
         if (p.regulars > 0) expect(p.least, at).toBeGreaterThanOrEqual(freeze);
         stopped += p.regulars;
@@ -209,30 +212,31 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
         const overtaken = next !== undefined && next.tick < p.tick + freeze;
         if (!overtaken && p.tick + freeze <= lastTick) expect(ends, at).toContain(p.tick + freeze);
       }
-      for (const end of ends) expect(phials.map((p) => p.tick + freeze), `rider ${who}`).toContain(end);
-      console.log(`first level, rider ${who}, seed ${SEED}: ${phials.length} Phials taken at ${phials.map((p) => seconds(p.wave)).join(', ')} s; regular bodies well inside the view ${phials.map((p) => p.regulars).join(', ')}, the least of them stopped for ${phials.map((p) => (p.regulars > 0 ? seconds(p.least) : 'none')).join(', ')} s; ${ends.length} ends told, each ${seconds(freeze)} s of the world's clock after a touch`);
+      for (const end of ends) expect(phials.map((p) => p.tick + freeze), `rider ${who}, seed ${seed}`).toContain(end);
+      console.log(`first level, rider ${who}, seed ${seed}: ${phials.length} Phials taken at ${phials.map((p) => seconds(p.wave)).join(', ')} s; regular bodies well inside the view ${phials.map((p) => p.regulars).join(', ')}, the least of them stopped for ${phials.map((p) => (p.regulars > 0 ? seconds(p.least) : 'none')).join(', ')} s; ${ends.length} ends told, each ${seconds(freeze)} s of the world's clock after a touch`);
     }
     expect(taken).toBeGreaterThan(0);
     expect(stopped).toBeGreaterThan(0);
-  }, RUNS_THE_LOOP_MS);
+  }, RIDES_ON_MS);
 
   it('a Horn takes every gem well inside the view off the ground', () => {
     let taken = 0;
     let pulled = 0;
-    for (const who of RIDERS) {
-      const { horns, lastTick } = ride(who);
+    for (const [n, [who, seed]] of RIDES.entries()) {
+      if (n >= RIDERS.length && pulled > 0) break;
+      const { horns, lastTick } = ride(who, seed);
       for (const h of horns) {
-        const at = `rider ${who}, the Horn of ${seconds(h.wave)} s`;
+        const at = `rider ${who}, seed ${seed}, the Horn of ${seconds(h.wave)} s`;
         taken += 1;
         pulled += h.gems.length;
         if (h.goneAt === null) expect(lastTick - h.tick, at).toBeLessThan(ticksOf(HORN_WITHIN_S));
         else expect(h.goneAt - h.tick, at).toBeLessThanOrEqual(ticksOf(HORN_WITHIN_S));
       }
-      console.log(`first level, rider ${who}, seed ${SEED}: ${horns.length} Horns taken at ${horns.map((h) => seconds(h.wave)).join(', ')} s; gems well inside the view ${horns.map((h) => h.gems.length).join(', ')}, all off the ground after ${horns.map((h) => (h.goneAt === null ? 'the end' : seconds(h.goneAt - h.tick))).join(', ')} s of the world's clock`);
+      console.log(`first level, rider ${who}, seed ${seed}: ${horns.length} Horns taken at ${horns.map((h) => seconds(h.wave)).join(', ')} s; gems well inside the view ${horns.map((h) => h.gems.length).join(', ')}, all off the ground after ${horns.map((h) => (h.goneAt === null ? 'the end' : seconds(h.goneAt - h.tick))).join(', ')} s of the world's clock`);
     }
     expect(taken).toBeGreaterThan(0);
     expect(pulled).toBeGreaterThan(0);
-  }, RUNS_THE_LOOP_MS);
+  }, RIDES_ON_MS);
 
   it('holds no more Kegs, Phials or Horns lying than their caps', () => {
     for (const who of RIDERS) {

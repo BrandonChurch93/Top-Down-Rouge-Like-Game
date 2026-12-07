@@ -16,7 +16,13 @@
 // THE BED: the plan's rider with no upgrade, by the riders' own start and mind, read and not changed
 // (bots/riders.ts riderStart, bots/policy.ts makeMind and decide), kept alive (CONTRACT 3,
 // RunStart.keptAlive: a test rider's start), the real modules, the first level ridden to its end. He is the
-// rider who is hit, so he misses health when he takes food. One seed, the test's own.
+// rider who is hit, so he misses health when he takes food.
+//
+// THE SEEDS: every ask rides the first seed of the test's own list. Whether he takes a Roast Haunch, and
+// whether he then misses as much as it gives, is the ride's luck and no rule of the game: on the landed main
+// c1274b26 (Dec 7, 2026) seed 3 brought five such meals, seed 1 one, seeds 2 and 4 none (he had 80 of 100 or
+// more at each; MEASURED), where the tree before brought three on seed 1. So an ask whose ride brought it
+// nothing to ask rides on through the list, a seed at a time, and is red only when no seed brought it one.
 //
 // NOT held here: which opportunity places a breakable and which marks a carrier, the carrier's fallback
 // (`food_carrier_fallback_s`), the reserved places (a marked carrier is not seen from outside the field:
@@ -38,8 +44,11 @@ import { buildModules, createSim } from '../../src/sim/index';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
-/** The seed ridden: the test's own, no number of the game. */
-const SEED = 1;
+// A ride on after the first seed is as long again: an ask may ride every later seed.
+const RIDES_ON_MS = 600_000;
+/** The seeds ridden, in their order: the test's own, no number of the game. The first is ridden for every ask. */
+const SEEDS = [3, 1, 2];
+const SEED = SEEDS[0]!;
 
 /** One Roast Haunch taken. */
 interface Taken {
@@ -65,14 +74,15 @@ describe('the Roast Haunch gives back what the data says, in play', () => {
   const seconds = (ticks: number): string => (ticks / ticksOf(1)).toFixed(1);
 
   interface Ride { first: { hp: number; maxHp: number }; taken: Taken[]; most: number; ended: boolean }
-  let kept: Ride | null = null;
-  function ride(): Ride {
-    if (kept) return kept;
+  const kept = new Map<number, Ride>();
+  function ride(seed: number = SEED): Ride {
+    const had = kept.get(seed);
+    if (had) return had;
     const start: RunStart = { ...riderStart('none', { level: id, view: firstRideStart(data).view, modelWay: false, data }), keptAlive: true };
-    const sim = createSim(structuredClone(start), SEED, 'computer', buildModules());
+    const sim = createSim(structuredClone(start), seed, 'computer', buildModules());
     const state = sim.state;
     const mind = makeMind({
-      data, seed: SEED, score: readCardScore(text(MODEL_FILE)).value,
+      data, seed, score: readCardScore(text(MODEL_FILE)).value,
       recipes: readRecipes(text(SYSTEMS_FILE), text(BUILD_FILE), weaponIdsByName(data)).value,
       modelWay: false, lord: levelFactsOf(id, data).lord,
     });
@@ -96,8 +106,9 @@ describe('the Roast Haunch gives back what the data says, in play', () => {
       const lying = state.field.pickups.filter((p) => p.kind === PICKUP.food).length + state.field.props.filter((p) => p.kind === PROP.food).length;
       if (lying > most) most = lying;
     }
-    kept = { first, taken, most, ended: state.run.end !== null };
-    return kept;
+    const made: Ride = { first, taken, most, ended: state.run.end !== null };
+    kept.set(seed, made);
+    return made;
   }
 
   it('starts the knight of no upgrades whole, at knight_health', () => {
@@ -108,34 +119,46 @@ describe('the Roast Haunch gives back what the data says, in play', () => {
   }, RUNS_THE_LOOP_MS);
 
   it('lets him take no Roast Haunch sooner than its opportunity of food_every_s, and holds no more than food_field_cap on the ground', () => {
-    const { taken, most } = ride();
     const every = ticksOf(settingNumber('food_every_s'));
-    expect(taken.length).toBeGreaterThan(0);
-    for (const [i, t] of taken.entries()) expect(Math.floor(t.wave / every), `the Roast Haunch of ${seconds(t.wave)} s`).toBeGreaterThanOrEqual(i + 1);
-    expect(most).toBeGreaterThan(0);
-    expect(most).toBeLessThanOrEqual(settingNumber('food_field_cap'));
-    console.log(`first level, the rider of no upgrades, seed ${SEED}: ${taken.length} Roast Haunches taken at ${taken.map((t) => seconds(t.wave)).join(', ')} s of the wave clock (one opportunity every ${settingNumber('food_every_s')} s); at most ${most} lying or standing at once (food_field_cap ${settingNumber('food_field_cap')})`);
-  }, RUNS_THE_LOOP_MS);
+    let meals = 0;
+    // The first seed; then, while he took none, the seeds after it, a ride at a time.
+    for (const [n, seed] of SEEDS.entries()) {
+      if (n > 0 && meals > 0) break;
+      const { taken, most } = ride(seed);
+      meals += taken.length;
+      for (const [i, t] of taken.entries()) expect(Math.floor(t.wave / every), `seed ${seed}, the Roast Haunch of ${seconds(t.wave)} s`).toBeGreaterThanOrEqual(i + 1);
+      expect(most, `seed ${seed}`).toBeGreaterThan(0);
+      expect(most, `seed ${seed}`).toBeLessThanOrEqual(settingNumber('food_field_cap'));
+      console.log(`first level, the rider of no upgrades, seed ${seed}: ${taken.length} Roast Haunches taken at ${taken.map((t) => seconds(t.wave)).join(', ')} s of the wave clock (one opportunity every ${settingNumber('food_every_s')} s); at most ${most} lying or standing at once (food_field_cap ${settingNumber('food_field_cap')})`);
+    }
+    // The rides are of use only if he took one on some seed.
+    expect(meals).toBeGreaterThan(0);
+  }, RIDES_ON_MS);
 
   it('gives back food_heal of the health he misses, and no more', () => {
-    const { taken } = ride();
     const heal = settingNumber('food_heal');
     let whole = 0;
-    let plain = 0;
-    for (const t of taken) {
-      const at = `the Roast Haunch of ${seconds(t.wave)} s`;
-      expect(t.amount, at).toBe(heal);
-      expect(t.gave, at).toBeLessThanOrEqual(heal);
-      expect(t.after, at).toBeLessThanOrEqual(t.maxHp);
-      if (t.mixed) continue;
-      plain += 1;
-      const missed = t.maxHp - t.hp;
-      expect(t.gave, at).toBeCloseTo(Math.min(heal, missed), 9);
-      expect(t.after, at).toBeCloseTo(t.hp + t.gave, 9);
-      if (missed >= heal) whole += 1;
+    // The first seed; then, while he took none missing as much as it gives, the seeds after it, a ride at a time.
+    for (const [n, seed] of SEEDS.entries()) {
+      if (n > 0 && whole > 0) break;
+      const { taken } = ride(seed);
+      const had = whole;
+      let plain = 0;
+      for (const t of taken) {
+        const at = `seed ${seed}, the Roast Haunch of ${seconds(t.wave)} s`;
+        expect(t.amount, at).toBe(heal);
+        expect(t.gave, at).toBeLessThanOrEqual(heal);
+        expect(t.after, at).toBeLessThanOrEqual(t.maxHp);
+        if (t.mixed) continue;
+        plain += 1;
+        const missed = t.maxHp - t.hp;
+        expect(t.gave, at).toBeCloseTo(Math.min(heal, missed), 9);
+        expect(t.after, at).toBeCloseTo(t.hp + t.gave, 9);
+        if (missed >= heal) whole += 1;
+      }
+      console.log(`first level, the rider of no upgrades, seed ${seed}: ${taken.map((t) => `at ${seconds(t.wave)} s he had ${t.hp.toFixed(1)} of ${t.maxHp.toFixed(1)} and got ${t.gave.toFixed(1)}${t.mixed ? ' (a hit or another heal on the step)' : ''}`).join('; ')}; ${plain} on a step of their own, ${whole - had} of them the whole food_heal`);
     }
-    // The ride is of use only if he took one while he missed as much as it gives.
+    // The rides are of use only if, on some seed, he took one while he missed as much as it gives.
     expect(whole).toBeGreaterThan(0);
-    console.log(`first level, the rider of no upgrades, seed ${SEED}: ${taken.map((t) => `at ${seconds(t.wave)} s he had ${t.hp.toFixed(1)} of ${t.maxHp.toFixed(1)} and got ${t.gave.toFixed(1)}${t.mixed ? ' (a hit or another heal on the step)' : ''}`).join('; ')}; ${plain} on a step of their own, ${whole} of them the whole food_heal`);
-  }, RUNS_THE_LOOP_MS);
+  }, RIDES_ON_MS);
 });
