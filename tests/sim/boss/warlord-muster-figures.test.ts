@@ -11,6 +11,12 @@
  *   gap ...; where the round wall cuts the row short, those beyond the wall do not show. ... They are a
  *   formation effect, not helpers, and they do not count toward the cap."
  *
+ * THE GUARDS IN THE TELL (the lead's ruling of Dec 7, 2026, 1:23 AM MT, on the sheet of the row, where two
+ * of the six showed at the start wall): "In the tell the six stand evenly on the chord the row has at the
+ * start wall, outside the gap, none in the gap and none through the wall; as the row marches they spread
+ * without a jump to the even spacing of l.524; at the far side those beyond the round wall do not show, as
+ * l.524 says. The hurt, the band, the gap and the mark do not move by it: the guards are a picture."
+ *
  * What is held here, of the rules alone (no picture is read): from the first tick of its tell to its end
  * each of the two hazards of a Muster Line says its side's figures;
  *   - each figure wears one of the land's guards (the roster's bodies of the role's three behaviours), by
@@ -18,15 +24,24 @@
  *   - all the figures of a tick stand on one straight line across the march: in the tell the middle line of
  *     the row as it stands whole at the start wall, the card's depth inside it; in the strike the row's
  *     middle line as it marches, and at the far wall the same;
- *   - the row has as many places as the Warlord's guards at full count (six), shared between the two sides
- *     of the gap as their floors are long, and each side's stand evenly over its own floor from the aisle's
- *     edge to the wall, so that all six show where the row is widest; a side's list runs from the aisle
- *     outward;
- *   - a place whose body would reach beyond the round wall does not show, every other does;
+ *   - IN THE TELL all six show, on every tick: on the chord that line has inside the round wall, each body
+ *     whole inside the wall and whole outside the gap, a side's guards the same space apart; the six are
+ *     shared between the two sides as their floors on that chord are long, and a guard keeps its side to
+ *     the row's end (none crosses the gap);
+ *   - IN THE STRIKE they spread as the row's line grows longer between the walls, from the places of the
+ *     tell to the even spacing of l.524 (each side's guards evenly over its own floor from the aisle's edge
+ *     to the wall, half a space from each), which they hold from the ring's middle on; until the middle
+ *     all six show;
+ *   - NO JUMP (NO_JUMP, below): from one tick to the next no figure moves as far as the radius of its own
+ *     body, the tell's last tick to the strike's first among them, and a figure that has gone beyond the
+ *     wall does not come back;
+ *   - beyond the middle a place whose body would reach beyond the round wall does not show, every other
+ *     does;
  *   - where all six show, the land's three guards stand twice each;
  *   - nothing else is written: no helper is called for a figure and no hazard but the row's says the key.
  * The rider is put at other places of the ring from loop to loop, so that the aisle lies at other places.
- * Before the cure no hazard of the Muster Line said the key.
+ * Before the cure of O1774 no hazard of the Muster Line said the key; before the cure of the tell the places
+ * of the strike's widest row stood at the start wall too, and those beyond the wall did not show there.
  */
 import { describe, expect, it, vi } from 'vitest';
 // THE TIME LIMIT of every test of this file, in milliseconds: a named number of the file's own (the lead's
@@ -55,11 +70,23 @@ const PLACES: readonly { share: number; turn: number }[] = [
   { share: 0.8, turn: 0.5 }, { share: 0.8, turn: 1.5 }, { share: 0.8, turn: 2.5 }, { share: 0.8, turn: 3.5 },
 ];
 
-/** One place of the row as the plan's words give it: its side, its turn from the aisle outward, how far out, whose walk. */
-interface Place { side: number; turn: number; out: number; body: string; radius: number }
+/**
+ * NO JUMP, the measure of "they spread without a jump" (the lead's ruling of Dec 7, 2026, 1:23 AM MT).
+ * PICK (the ruling and ENEMIES-bosses.md l.522, l.524 name no measure of a jump): from one tick to the next
+ * a figure's ground point moves by less than this share of the radius of its own body, so the body of the
+ * new tick still covers the point it stood on. One whole radius. A condition of the test, no number of the
+ * game. To undo: another share here.
+ */
+const NO_JUMP = 1;
+
+/**
+ * One place of the row as the ruling's words give it: its side, its turn from the aisle outward, how far out
+ * it stands in the tell (`start`) and from the ring's middle on (`wide`), whose walk.
+ */
+interface Place { side: number; turn: number; start: number; wide: number; body: string; radius: number }
 
 describe('W4 Muster Line: the figures of the row, each side\'s hazard its own guards (O1774; ENEMIES-bosses.md l.522, l.524)', () => {
-  it('from the tell\'s first tick to the row\'s end each side says its figures: the land\'s guards, evenly spaced outside the gap on one line across the march, those beyond the round wall not shown', () => {
+  it('from the tell\'s first tick to the row\'s end each side says its figures: the six on the start wall\'s chord in the tell, spreading without a jump to the even spacing outside the gap, those beyond the far round wall not shown', () => {
     const f = roleFixture<WarlordKit>(warlord, 'Warlord', true);
     const ring = f.fight.ring!;
     const m = f.kit.muster;
@@ -74,9 +101,18 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
     expect(looks.length, 'the land\'s guards').toBe(f.kit.guards.length);
     // "Six spectral guards" (l.522): the Warlord's guards at full count, as many of each as the cap gives.
     const six = f.kit.perGuard * f.kit.guards.length;
-    const seen = { musters: 0, tellTicks: 0, liveTicks: 0, figures: 0, tellFigures: 0, most: 0, all: 0, hidden: 0, none: 0, bare: 0, quiet: 0 };
+    // The widest of the land's guards: the body the chord at the start wall is read for.
+    const widest = Math.max(...looks.map((l) => l.radius));
+    const seen = {
+      musters: 0, tellTicks: 0, liveTicks: 0, figures: 0, tellFigures: 0, most: 0, all: 0, hidden: 0, none: 0, bare: 0, quiet: 0,
+      joins: 0, steps: 0, farthestStep: 0, tightest: Infinity, otherShare: 0, spread: 0,
+    };
     const first = new Set<number>();
+    const shared = new Set<number>();
     let before = -Infinity;
+    // Where each place's figure stood on the tick before (by side and turn), and the places that have gone.
+    let stood = new Map<string, { x: number; y: number; live: boolean }>();
+    let gone = new Set<string>();
     for (let t = 0; t < RIDE_TICKS; t++) {
       const own = warlordOwn(f.fight);
       // Between two Muster Lines the rider is put at the loop's place; while one is told or marches he stays.
@@ -107,6 +143,8 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
         first.add(of[0]!.id);
         seen.musters += 1;
         before = -Infinity;
+        stood = new Map();
+        gone = new Set();
       }
       if (live) seen.liveTicks += 1;
       else seen.tellTicks += 1;
@@ -122,22 +160,39 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
       const front = live ? Math.min(-ring.r + perTick * (now - liveAt), ring.r) : -ring.r;
       const line = Math.max(front, m.deepL - ring.r) - m.deepL / 2;
       const hair = live ? perTick + perTick : NEAR;
-      // The row's whole line from wall to wall outside the gap: each side's floor across the march, from
-      // the aisle's edge (no nearer than the other wall) to this side's wall. The six are shared between
-      // the two sides as their floors are long, to the nearest whole guard, and each side's guards stand
-      // evenly over their own floor: half a space of theirs from the aisle's edge, half a space from the wall.
-      const floors = [1, -1].map((side) => Math.max(0, ring.r - Math.max(side * mine.gap + m.gapL / 2, -ring.r)));
+      // THE SHARE OF THE SIX, by the chord of the tell. The line the row forms on at the start wall, and
+      // the chord it has there for the middle of the widest guard's body: the body whole inside the round
+      // wall. On that chord each side's floor runs from the aisle's edge and the body's radius more (the body
+      // whole outside the gap; no nearer than the chord's other end) to the chord's end. The six are shared
+      // as those floors are long, to the nearest whole guard (the left side's count rounded, the right side
+      // the rest), and a guard keeps its side.
+      const formed = m.deepL / 2 - ring.r;
+      const reach = Math.sqrt(Math.max(0, (ring.r - widest) * (ring.r - widest) - formed * formed));
+      const edges = [1, -1].map((side) => Math.max(side * mine.gap + m.gapL / 2, -ring.r));
+      const nearest = edges.map((edge) => Math.max(edge + widest, -reach));
+      const floors = nearest.map((near) => Math.max(0, reach - near));
       const whole = floors[0]! + floors[1]!;
-      expect(whole, `tick ${now}: the row has floor`).toBeGreaterThan(0);
+      expect(whole, `tick ${now}: the chord at the start wall has floor outside the gap`).toBeGreaterThan(0);
       const left = Math.round((six * floors[0]!) / whole);
       const counts = [left, six - left];
+      // The even spacing of l.524, the row at its widest: each side's floor across the march from the aisle's
+      // edge (no nearer than the other wall) to this side's wall, its guards evenly over it, half a space of
+      // theirs from the aisle's edge and half a space from the wall.
+      const wides = edges.map((edge) => Math.max(0, ring.r - edge));
+      // For the report alone: the Muster Lines whose share by the chord is not the share by the widest row.
+      if (!shared.has(of[0]!.id)) {
+        shared.add(of[0]!.id);
+        if (Math.round((six * wides[0]!) / (wides[0]! + wides[1]!)) !== left) seen.otherShare += 1;
+      }
       // Whose walk each place wears: the land's guards in turn along the row from its left end to its right.
+      // In the tell a side's guards stand evenly on its floor of the chord from end to end: the first body
+      // at the aisle's edge, the last at the wall, one alone in the floor's middle.
       const places: Place[][] = [1, -1].map((side, k) => {
-        const edge = ring.r - floors[k]!;
-        const space = counts[k]! > 0 ? floors[k]! / counts[k]! : 0;
-        return Array.from({ length: counts[k]! }, (_, turn) => {
+        const n = counts[k]!;
+        return Array.from({ length: n }, (_, turn) => {
           const look = looks[(side > 0 ? left - 1 - turn : left + turn) % looks.length]!;
-          return { side, turn, out: edge + (turn + 1 / 2) * space, body: look.id, radius: look.radius };
+          const start = n > 1 ? nearest[k]! + (turn * floors[k]!) / (n - 1) : nearest[k]! + floors[k]! / 2;
+          return { side, turn, start, wide: edges[k]! + ((turn + 1 / 2) * wides[k]!) / n, body: look.id, radius: look.radius };
         });
       });
       expect(places[0]!.length + places[1]!.length, `tick ${now}: the places of the row`).toBe(six);
@@ -160,7 +215,25 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
         expect(stands, `tick ${now}: the row never steps back`).toBeGreaterThanOrEqual(before - NEAR);
         before = stands;
       }
+      // HOW FAR THEY HAVE SPREAD: as the row's line has grown longer between the walls since it formed, from
+      // the chord at the start wall to the ring's whole width at its middle; from the middle on, wholly (the
+      // row "reaches from wall to wall of the ring wherever it stands", l.522). Read at the line the figures
+      // stand on; where none shows, at the line of the reading.
+      const at = alongs.length > 0 ? stands : line;
+      const span = (along: number): number => (along < 0 ? Math.sqrt(Math.max(0, ring.r * ring.r - along * along)) : ring.r);
+      const grown = ring.r - span(formed);
+      const share = grown > 0 ? Math.min(1, Math.max(0, (span(at) - span(formed)) / grown)) : 1;
+      const outOf = (place: Place): number => place.start + (place.wide - place.start) * share;
+      if (share > 0 && share < 1) seen.spread += 1;
+      // In the tell, and in the strike until the row's line is past the ring's middle, all six show (a
+      // tick's march of the reading's hair before the middle at the latest).
+      const out6 = !live || line <= -hair;
+      if (out6) {
+        const said = listed.reduce((n, s) => n + s.figures.length, 0);
+        expect(said, `tick ${now} (${live ? 'the strike, before the ring\'s middle' : 'the tell'}): the six stand, ${listed.map((s) => `side ${s.side} ${s.figures.length}`).join(', ')}`).toBe(six);
+      }
       let shown = 0;
+      const standing = new Map<string, { x: number; y: number; live: boolean }>();
       for (const { side, figures } of listed) {
         const mineOf = places[side > 0 ? 0 : 1]!;
         // A side with no place of the row: its floor too short for a guard, or none.
@@ -171,8 +244,8 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
         for (const g of figures) {
           // Across the march to its left (warlord.ts, leftOf: (u.y, -u.x)), counted outward on this side.
           const out = side * ((g.x - ring.x) * u.y - (g.y - ring.y) * u.x);
-          const at = mineOf.findIndex((p) => Math.abs(p.out - out) <= NEAR);
-          expect(at, `tick ${now}: side ${side}, a figure ${out} out from the ring's middle is a place of the row (${mineOf.map((p) => p.out).join(', ')})`).toBeGreaterThanOrEqual(0);
+          const at = mineOf.findIndex((p) => Math.abs(outOf(p) - out) <= NEAR);
+          expect(at, `tick ${now}: side ${side}, a figure ${out} out from the ring's middle is a place of the row (${mineOf.map((p) => outOf(p)).join(', ')})`).toBeGreaterThanOrEqual(0);
           expect(at, `tick ${now}: side ${side}, from the aisle outward`).toBeGreaterThan(turn);
           turn = at;
           const place = mineOf[at]!;
@@ -180,18 +253,40 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
           expect(Math.hypot(g.x - ring.x, g.y - ring.y) + place.radius, `tick ${now}: side ${side}, place ${at}: the body inside the round wall`).toBeLessThanOrEqual(ring.r + NEAR);
           // Outside the gap, its body too.
           expect(out - place.radius, `tick ${now}: side ${side}, place ${at}: outside the gap`).toBeGreaterThanOrEqual(side * mine.gap + m.gapL / 2 - NEAR);
+          // NO JUMP: where it stood a tick ago, and that it had not gone.
+          const key = `${side}:${at}`;
+          expect(gone.has(key), `tick ${now}: side ${side}, place ${at}: a figure that had gone beyond the wall is back`).toBe(false);
+          const was = stood.get(key);
+          if (was) {
+            const step = Math.hypot(g.x - was.x, g.y - was.y);
+            expect(step, `tick ${now}: side ${side}, place ${at}: a step of ${step} L in one tick, its body's radius ${place.radius} L`).toBeLessThan(place.radius * NO_JUMP);
+            seen.steps += 1;
+            seen.farthestStep = Math.max(seen.farthestStep, step / place.radius);
+            if (live && !was.live) seen.joins += 1;
+          }
+          standing.set(key, { x: g.x, y: g.y, live });
+        }
+        // In the tell a side's guards stand the same space apart (two or more of them).
+        if (!live) {
+          const outs = figures.map((g) => side * ((g.x - ring.x) * u.y - (g.y - ring.y) * u.x));
+          for (let i = 2; i < outs.length; i++) {
+            expect(Math.abs(outs[i]! - outs[i - 1]! - (outs[1]! - outs[0]!)), `tick ${now}: side ${side}: evenly on the chord (${outs.join(', ')})`).toBeLessThanOrEqual(NEAR);
+          }
+          if (outs.length > 1) seen.tightest = Math.min(seen.tightest, outs[1]! - outs[0]!);
         }
         shown += figures.length;
         // Each place that is not listed lies beyond the round wall, its body with it: on the line the row
         // stands on, or, where no figure says the line, anywhere within the hair of the reading.
         const farthest = Math.abs(stands) + (alongs.length > 0 ? NEAR : hair);
         mineOf.forEach((place, at) => {
-          const out = place.out;
+          const out = outOf(place);
           if (figures.some((g) => Math.abs(side * ((g.x - ring.x) * u.y - (g.y - ring.y) * u.x) - out) <= NEAR)) return;
           seen.hidden += 1;
+          gone.add(`${side}:${at}`);
           expect(Math.hypot(farthest, out) + place.radius, `tick ${now}: side ${side}, place ${at} (${out} out) shows no figure: beyond the round wall`).toBeGreaterThanOrEqual(ring.r - NEAR);
         });
       }
+      stood = standing;
       seen.figures += shown;
       if (!live) seen.tellFigures += shown;
       if (shown === 0) seen.none += 1;
@@ -210,12 +305,17 @@ describe('W4 Muster Line: the figures of the row, each side\'s hazard its own gu
     expect(seen.musters).toBeGreaterThan(PLACES.length);
     expect(seen.tellTicks).toBeGreaterThan(0);
     expect(seen.liveTicks).toBeGreaterThan(0);
-    expect(seen.tellFigures).toBeGreaterThan(0);
+    // In the tell the six, on every tick of it.
+    expect(seen.tellFigures).toBe(six * seen.tellTicks);
     expect(seen.figures).toBeGreaterThan(seen.tellFigures);
     expect(seen.most).toBe(six);
     expect(seen.all).toBeGreaterThan(0);
     expect(seen.hidden).toBeGreaterThan(0);
     expect(seen.bare).toBeGreaterThan(0);
     expect(seen.quiet).toBeGreaterThan(0);
+    // The spread was met between its ends, steps were measured, and the tell's last tick to the strike's first.
+    expect(seen.spread).toBeGreaterThan(0);
+    expect(seen.steps).toBeGreaterThan(0);
+    expect(seen.joins).toBeGreaterThan(0);
   });
 });
