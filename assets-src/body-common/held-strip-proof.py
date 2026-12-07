@@ -16,7 +16,7 @@ one. It stops, and writes nothing, where the measure is not of a clean tree or a
 
 Writes assets-src/body-common/proof/held-strip-<part>.json and the sheets.
 
-  python3 assets-src/body-common/held-strip-proof.py --part body-la1-warhorn-herald [--fault "<line>"]
+  python3 assets-src/body-common/held-strip-proof.py --part body-la1-warhorn-herald [--fault-on "<line>"] [--fault-reduced "<line>"]
 """
 import hashlib, json, os, sys
 import numpy as np
@@ -238,15 +238,15 @@ def write(said, cases, blocks, lines, per, lines_of, hold, fault=None):
         words = [
             f"THE REAL LEVEL: land 1, {said['level']}, as the game draws it in the bodies' page (the game's painted floor, marks, knight and weapons), seed {said['seed']}, the starter that chills ({said['starter']}), the page's rider ({said['rider']}), the knight kept alive; {WINDOWS.get(window, window)}. The rules were ridden to their first hit on a regular {WHO} the ice holds that the scene hands with the flag of a hit; from that tick on the page noted, A TICK AT A TIME, what the scene hands of that one body and whether the rules hold it, and cut his box ({said['boxL']} L a side) on each tick of the first second. The page changes no rule and writes no state.",
             "MEASURED (this sheet): " + line,
-            "MEASURED (the other three): " + ' '.join(l for l in lines if l != line),
+            f"The other three sheets' figures stand on those sheets and in proof/held-strip-{PART}.json.",
             f"THE PLAN: the scene lets one body begin at most {per['on']} flashes a second with Flashing on and {per['reduced']} with Flashing reduced (src/data/views.json, hitFlashMostPerS; {lines_of['on']} and {lines_of['reduced']}); game-plan/GAME-PLAN-settings.md l.96, \"0.05 s local warm-white hit pulse\"; l.97, \"enemy HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse\". Near white: a pixel whose darkest channel is at least {NEAR_WHITE}; mean L* and near white are of the inner half of the box.",
             f"THE MOST THE PLAN LETS IN ONE HOLD (reckoned from the plan's names, not seen in this ride): a hold of the status lasts status_freeze_s = {hold['status_freeze_s']} s and he cannot be held again for status_freeze_immunity_s = {hold['status_freeze_immunity_s']} s; a Phial's lasts phial_freeze_s = {hold['phial_freeze_s']} s (src/data/settings.json). So at most {most_in(hold['status_freeze_s'], per['on'])} flashes can begin in one hold of the status with Flashing on and {most_in(hold['status_freeze_s'], per['reduced'])} with reduced; {most_in(hold['phial_freeze_s'], per['on'])} and {most_in(hold['phial_freeze_s'], per['reduced'])} in a Phial's.",
             "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): not yet said: the sheet is looked at whole first.",
             "THE SHEET'S FLOOR is land 1's painted floor as the game draws it.",
             STATUS,
         ]
-        if fault:
-            words = [w if not w.startswith('WHAT A FRESH EYE') else fault for w in words]
+        if fault and fault.get(word):
+            words = [w if not w.startswith('WHAT A FRESH EYE') else fault[word] for w in words]
         name = WINDOWS.get(window, window)
         out = S.legend(body, f"A {WHO.upper()} THE ICE HOLDS UNDER MANY HITS: every tick of one second and one hit enlarged; Flashing {word}; {name}", words)
         file = f"{STEM}, Flashing {word}, {name}, {S.main_of()} - {out.width}x{out.height}.jpg"
@@ -267,5 +267,7 @@ def write(said, cases, blocks, lines, per, lines_of, hold, fault=None):
 
 
 if __name__ == '__main__':
-    fault = sys.argv[sys.argv.index('--fault') + 1] if '--fault' in sys.argv else None
+    # --fault-on "<line>", --fault-reduced "<line>": the painter's word of the sheets of that word of Flashing, written
+    # after each was looked at whole
+    fault = {w: sys.argv[sys.argv.index(f'--fault-{w}') + 1] for w in ('on', 'reduced') if f'--fault-{w}' in sys.argv}
     write(*main(), fault=fault)
