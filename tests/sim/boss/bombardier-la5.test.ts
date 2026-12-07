@@ -118,6 +118,20 @@ function park(f: F): void {
   rideTo(f, middle(f));
 }
 
+/**
+ * He stands where a Powder Ring may be told from, on his own line from the ring's middle: a hair nearer it
+ * than the ring's radius less the card's length to its kegs (the fixture's ring and kit, none typed), so that
+ * the middle of every keg of the plus lies inside the wall and he walks in before no ring (bombardier.ts,
+ * `walksIn` and `tooFarOut`, where the ruling is worded). A test that holds the signature against the plain
+ * kit stands him here in both runs: on a walk in, a cluster on his way is a solid he rides round, so the
+ * plus is laid a little later from another place, and that is the role's walk (held in
+ * tests/sim/boss/bombardier-ring-wall.test.ts), no change the signature makes to a ring or a phase.
+ */
+function drawnIn(f: F): void {
+  const mid = middle(f);
+  f.body.pos = at(mid, bearing(mid, f.body.pos), Math.max(0, f.fight.ring!.r - f.kit.ring.awayL - NEAR));
+}
+
 /** Through the role: the rider at a place before him at each throw, then off to the ring's middle; gives the lob's rings. */
 function circled(f: F, away: number) {
   const places = round(f, away);
@@ -217,6 +231,7 @@ describe('Sees (l.80): every blast of Bo1, Bo2 and Bo3 leaves a solid cluster at
     const p = plain();
     const seen = (f: F) => {
       park(f);
+      drawnIn(f);
       const rings: Record<number, unknown> = {};
       const log = phaseLog(f, () => {
         for (const b of own(f).blasts) rings[b.id] = { attack: b.attack, nth: b.nth, x: b.x, y: b.y, r: b.r, liveAt: b.liveAt, endAt: b.endAt };
@@ -612,6 +627,7 @@ describe('The stronger form (l.84): Bo4 keeps its slot, and its blast leaves no 
     const p = plain(true);
     const seen = (f: F) => {
       park(f);
+      drawnIn(f);
       untilPhase(f, 'tell', 'barrel');
       return { tick: f.state.clock.tick, rings: ringsOf(f, 'barrel').map((r) => r.shape) };
     };

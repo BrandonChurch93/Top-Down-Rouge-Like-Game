@@ -13,15 +13,17 @@
 // plan's record in the data (the lists of a first run, the plan's tables, the composed screens), or by no file.
 // Each name that no file names is listed with the plan's file and line and the value as the plan writes it.
 //
-// WHAT THE LIST IS AND IS NOT. It is a reading of letters. "Named" is not "used rightly": a name may stand in a
-// comment, and three common words quoted in one long file make a chance reading by pieces (the list tells the
-// three words). "Not named" is not always "not used": the same value may reach the game through a view of the
-// data under another name (a card read by place), and the list cannot see that; where only a file of the data
-// names a setting, the file is told. No test stands on the list. It types no name and no number of the game.
+// WHAT THE LIST IS AND IS NOT. It is a reading of letters. "Named" is not "used rightly": three common words quoted
+// in one long file make a chance reading by pieces (the list tells the three words). A COMMENT IS NO READER: the
+// code is read without its comments (pipeline/lib/nocomment.mjs), a name that only a comment of the code names takes
+// the next way that holds, and the list tells each such name with the file of the comment. "Not named" is not always
+// "not used": the same value may reach the game through a view of the data under another name (a card read by
+// place), and the list cannot see that; where only a file of the data names a setting, the file is told. No test
+// stands on the list. It types no name and no number of the game.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HOW, howNamed, readTree, standsAsName } from './lib/wordsunread.mjs';
+import { HOW, howNamed, notTold, readTree, standsAsName } from './lib/wordsunread.mjs';
 import { KINDS, STANDS, checkReadings, readReadings } from './lib/readings.mjs';
 
 const argv = process.argv.slice(2);
@@ -47,6 +49,9 @@ const RECORD = ['src/data/first-run.json'], RECORD_UNDER = ['src/data/plan-table
 const record = (p) => RECORD.includes(p) || RECORD_UNDER.some((d) => p.startsWith(d));
 const how = howNamed(names, files, { record });
 const of = (h) => names.filter((n) => how[n].how === h);
+// A comment is no reader: the names that a comment of the code names and no line of it, and the files of the
+// code whose comments the reader could not tell (each read whole).
+const saidOnly = names.filter((n) => how[n].comment), whole = notTold(files);
 // A limit of the plan is often held by a tool or a test and by no file of the game: for the names no file of
 // the game's code and no view names, the code outside src/ is read too (with its tests), and each such file told.
 const OUTSIDE = ['tools', 'tests', 'bots', 'pipeline'].filter((d) => fs.existsSync(path.join(ROOT, d)));
@@ -60,9 +65,9 @@ const byFile = (list, file) => { const m = new Map(); for (const n of list) { co
 const out = [];
 out.push('# The settings of the plan that no file of the game names');
 out.push('');
-out.push(`Made by \`node pipeline/settings-unread.mjs\`${arg('--at') ? ` at ${arg('--at')}` : ''}. A reading of letters: a name may stand in a comment, and a value may reach the game through a view of the data under another name, which this list cannot see. A list to order from; no test stands on it.`);
+out.push(`Made by \`node pipeline/settings-unread.mjs\`${arg('--at') ? ` at ${arg('--at')}` : ''}. A reading of letters: a value may reach the game through a view of the data under another name, which this list cannot see. A comment is no reader: the code is read without its comments, and a name that only a comment names is told. A list to order from; no test stands on it.`);
 out.push('');
-out.push(`Read: ${names.length} settings of \`${SETTINGS}\`; ${files.length} files under \`src/\` (${files.filter((f) => f.kind === 'code').length} of the game's code, ${files.filter((f) => f.kind === 'carried').length} carried, ${files.filter((f) => f.kind === 'data').length} of the data beside the settings).${left.length ? ` Left unread: ${left.join('; ')}.` : ''}`);
+out.push(`Read: ${names.length} settings of \`${SETTINGS}\`; ${files.length} files under \`src/\` (${files.filter((f) => f.kind === 'code').length} of the game's code, ${files.filter((f) => f.kind === 'carried').length} carried, ${files.filter((f) => f.kind === 'data').length} of the data beside the settings).${whole.length ? ` Read with their comments, the marks of the file not closing for the reader: ${whole.join(', ')}.` : ''}${left.length ? ` Left unread: ${left.join('; ')}.` : ''}`);
 out.push('');
 out.push('| How a setting is named | Settings |');
 out.push('|---|---|');
@@ -74,6 +79,7 @@ out.push(`| by its three pieces quoted in one file of the game's code (a start, 
 out.push(`| only in a view of the data (a weapon's row, a card, a view) | ${of(HOW.data).length} |`);
 out.push(`| only in the plan's record in the data (${[...RECORD, ...RECORD_UNDER].map((x) => x.replace('src/data/', '')).join(', ')}) | ${of(HOW.record).length} |`);
 out.push(`| BY NO FILE of the game | ${of(HOW.none).length} |`);
+out.push(`| of the rows above but the first: named besides by a comment of the code, and by no line of it | ${saidOnly.length} |`);
 out.push('');
 out.push(`No code of the game and no view names ${of(HOW.none).length + of(HOW.record).length} (the last two rows); of them ${[...of(HOW.none), ...of(HOW.record)].filter((n) => outside[n].length).length} are named by code outside \`src/\` (a tool, a test, a script of the data), which leaves ${[...of(HOW.none), ...of(HOW.record)].filter((n) => !outside[n].length).length} that no code anywhere names.`);
 out.push('');
@@ -119,6 +125,14 @@ for (const [h, title] of [[HOW.parts, 'Named by its two parts in one file of the
   out.push(`## ${title}: ${of(h).length}`);
   out.push('');
   for (const [f, ns] of byFile(of(h), (n) => how[n].where[0])) out.push(`- ${f} (${ns.length}): ${ns.map((n) => `\`${n}\``).join(', ')}`);
+}
+out.push('');
+out.push(`## Named by a comment of the code and by no line of it: ${saidOnly.length}`);
+out.push('');
+out.push(saidOnly.length ? 'A comment reads nothing: each of these stands above by the way that holds without the comment. By that way, with the file whose comment names it.' : 'None.');
+for (const [h, title] of [[HOW.none, 'by no file of the game'], [HOW.record, "only in the plan's record"], [HOW.data, 'only in a view of the data'], [HOW.carried, 'in a carried file'], [HOW.parts, 'by its two parts'], [HOW.template, 'by a template with a hole'], [HOW.pieces, 'by its pieces quoted in one file']]) {
+  const list = saidOnly.filter((n) => how[n].how === h);
+  if (list.length) out.push(`- ${title} (${list.length}): ${list.map((n) => `\`${n}\` (${how[n].comment[0]})`).join(', ')}`);
 }
 // THE HAND READINGS (pipeline/settings-unread.read.tsv, the script's own file whatever tree is read): what the
 // letters cannot tell of the names above was read by hand, a row a name with the file, the line and the words of

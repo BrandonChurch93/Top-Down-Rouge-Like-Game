@@ -295,6 +295,28 @@ export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; 
  * stand-in field is left out (`overScene`), these with it.
  */
 const SAMPLE_HIT = 'damage number';
+/**
+ * A SMALLER PIECE MARKED `bleed` THAT GOES WITH ITS BLOCK (game-plan/rulings/LR515.md (e), by P2C-170 (b): "(1) A
+ * ground is a top-level piece marked `bleed` or `dim` that covers the whole design window ... (2) A smaller piece
+ * marked `bleed`: in a layout that lies over the field it is the field's and takes the ground's transform; in a
+ * layout of blocks it goes with its block"). A head's crest is one: its sprigs, its seal and the star rise over
+ * the top edge of the plate of the head's words (the files' own note: "goes with the head's block"). Taken for
+ * ground it was left out over a ride with the stand-in of the field, the plate drawn bare and its words low in
+ * it (reader 6's table 27: "LEVEL UP's words stand 14.0 px LOW in their plate"), and stood off its plate in a
+ * window of another shape than the family's own.
+ * PICK (the same lines; they name every smaller piece of a layout of blocks): ONLY a piece made wholly of the
+ * kit's parts goes with its block here. A placeholder of a painting or of an effect (a filled box with its
+ * words, a picture's layer) keeps the ground's transform and is left out over a ride as built: what stands in
+ * its place is the paintings' and the effects' row, not this one. Easiest to undo: this one test.
+ */
+function withBlock(el: LayoutElement, file: LayoutFile, ref: { width: number; height: number }): boolean {
+  if (file.over_field === true || el.dim !== undefined || el.box === undefined || el.children === undefined || el.children.length === 0) return false;
+  const [, , width, height] = el.box as [number, number, number, number];
+  if (width >= ref.width && height >= ref.height) return false;
+  if (el.part !== undefined || el.fill !== undefined || el.picture !== undefined) return false;
+  const ofKit = (kid: LayoutElement): boolean => kid.part !== undefined && kid.box !== undefined && (kid.children ?? []).every(ofKit);
+  return el.children.every(ofKit);
+}
 const PER_CENT = 100;
 const COLOUR = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})(?:\s+([\d.]+)%)?$/;
 const OWN_ELLIPSE = /^ellipse\s+([\d.]+)px\s+([\d.]+)px\s+at\s+([\d.]+)px\s+([\d.]+)px$/;
@@ -1188,7 +1210,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     let rect: Rect;
     let scale = k;
     if (top) {
-      if (el.bleed === true) {
+      if (el.bleed === true && !withBlock(el, carried, ref)) {
         // A ground fills the whole window: scaled to cover, centred (LR515 (e)); no black bar shows.
         scale = cover;
         rect = { x: (lay.widthPx - ref.width * cover) / 2 + bx * cover, y: (lay.heightPx - ref.height * cover) / 2 + by * cover, width: bw * cover, height: bh * cover };

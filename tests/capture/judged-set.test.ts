@@ -38,14 +38,25 @@ const level = sim.firstRideStart(data).level;
 const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown> }>; apartSaid?: string; level?: Record<string, string>; ruled?: Record<string, { said: string; moved: string }> }>;
 
 /** The units the command sets whole: every view of the config, the one clip among them. */
-const WHOLE = ['sample', 'game', 'arsenal', 'screens-run', 'screens-menus', 'land-1'];
+const WHOLE = ['sample', 'game', 'arsenal', 'screens-menus', 'land-1'];
 /**
  * The units it sets in part, each with the views it does not plan: those wait on another agent's part or on a
  * ruling, and the config says of each on what (`waitsOn`).
  */
 const WAITS: Record<string, string[]> = {
   rider: ['still4'],
+  // The Defeat inside a ring, one a window and once more on each phone with its list turned (IN_RING_WAITS below).
+  'screens-run': ['still5', 'still6', 'still7', 'still8', 'still9', 'still10'],
 };
+/**
+ * The views of the Defeat inside a boss's ring that wait (the lead's word of Dec 7, 2026, 2:54 AM MT: "Seed
+ * 20261202 stays in every window; the four views of Defeat in a ring (screens-run still5 to still8) WAIT this
+ * round, waitsOn written back in the config ... made by your way A in the round after"): on the movers' join the
+ * seed's rider passes the Powder-Badger's fight and dies later outside a ring. While they wait the plan holds no
+ * view of the rule; the config still holds each with its window and its turn, and the tests below read them
+ * there. When they ride again (apart): empty this list, and the tests read the plan as before.
+ */
+const IN_RING_WAITS: { unit: string; views: string[] } = { unit: 'screens-run', views: WAITS['screens-run']! };
 
 describe('the plan of the units this command sets', () => {
   it('plans the units set whole and the units set in part, and no other', () => {
@@ -225,11 +236,20 @@ describe('the level a planned view rides', () => {
 
   it('plans the Defeat inside a ring once a window, in every window of the config, as it first stands; and once more in a window only with its list turned', () => {
     const cfg = real();
-    const inRing = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'defeatInRing').map(([view]) => ({ unit, view, window: (windowsOfUnit(unit, cfg) as Record<string, string>)[view]!, scroll: (cfg.units[unit]!.views[view] as { scroll?: unknown }).scroll })));
+    const planned = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'defeatInRing').map(([view]) => ({ unit, view, window: (windowsOfUnit(unit, cfg) as Record<string, string>)[view]!, scroll: (cfg.units[unit]!.views[view] as { scroll?: unknown }).scroll })));
+    // The views of the rule that wait (IN_RING_WAITS): read from the config, where each keeps its window and its turn.
+    const waiting = IN_RING_WAITS.views.map((view) => {
+      const held = cfg.units[IN_RING_WAITS.unit]!.views[view] as { window: string; scroll?: unknown; waitsOn?: unknown };
+      expect(held.waitsOn, `${IN_RING_WAITS.unit}.${view}`).toEqual(expect.stringMatching(/ring/));
+      return { unit: IN_RING_WAITS.unit, view, window: held.window, scroll: held.scroll };
+    });
+    // They wait together or ride together: a seed whose ride lacks one is passed over in every window.
+    if (waiting.length > 0) expect(planned).toEqual([]);
+    const inRing = [...planned, ...waiting];
     const plain = inRing.filter((v) => v.scroll === undefined);
     expect(plain.map((v) => v.window).sort()).toEqual([...windowNames].sort());
     // Each rides the level the word names, so that all are rides of one level.
-    for (const { unit, view } of inRing) expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
+    for (const { unit, view } of planned) expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
     // A still with its list turned (the lead's row for T53, Dec 6, 2026, 8:51 AM MT) stands beside the still of the
     // same window as it first stands, in the same unit; its word is one of the list's, and no window holds two.
     const turned = inRing.filter((v) => v.scroll !== undefined);
