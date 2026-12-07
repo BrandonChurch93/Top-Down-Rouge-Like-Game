@@ -22,6 +22,7 @@ import { backOf, beamLine, headAt, layLord, laySweep, sweepCardOf } from './swee
 import type { SweepWhich } from './sweep-lay';
 import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
+import { layBolt } from './bolt-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -93,7 +94,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'bolt';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -103,6 +104,14 @@ export interface Asked {
    */
   spent?: number;
   word?: boolean;
+  /**
+   * Of the lay `bolt` alone (dev/bolt-lay.ts: a bent bolt of three round-ended pieces by the rider, each a
+   * hazard of its own in its tell; no body): how many of its first pieces are flown and so not on the
+   * ground (0 where left out). `share` is the share of the first piece's tell that is run; `word` false:
+   * no list is handed to the painter: each piece whole, as the game draws them today (the page reads it,
+   * not the state: dev/bolt-hand.ts). Marks `none`: the floor and the rider alone.
+   */
+  flown?: number;
   /**
    * Of the lay `lane` alone: the look of the chevrons the page hands each lane in its tell (dev/chevron-hand.ts,
    * chevronWordOf: `two`, `two.open`, `two.filled`, `train`, `train.open`, `train.filled`, `train.threes`,
@@ -320,6 +329,13 @@ const ROAR = {
   guards: [[0.02, 0.3], [0.2, 0.5], [0.36, 0.22], [0.55, 0.42], [0.72, 0.34], [0.88, 0.62]],
 } as const;
 
+/**
+ * The lay `bolt`, the page's own and no number of the game: where the middle of the bolt's second piece
+ * lies from the rider, and where it lies in the window from the window's middle, both in the window's
+ * shorter side.
+ */
+const BOLT_AT = { fromRider: { x: 0.02, y: -0.24 }, middle: { x: 0, y: -0.1 } } as const;
+
 /** What `packState` builds: the state, the tick of the still, and the middle of each pack on the ground. */
 export interface PackState { state: State; tick: number; at: { x: number; y: number }[] }
 
@@ -526,6 +542,15 @@ export function packState(asked: Asked, aspect: number): PackState {
     }
     // The lane's middle, its first end, the rider's place, then every body on it: the sheet reads the picture there.
     return { state, tick, at: [mid, from, rider, ...bodies] };
+  } else if (asked.lay === 'bolt') {
+    const short = Math.min(v.w, v.h);
+    const rider = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const mid = { x: rider.x + BOLT_AT.fromRider.x * short, y: rider.y + BOLT_AT.fromRider.y * short };
+    state.view.x = mid.x - BOLT_AT.middle.x * short;
+    state.view.y = mid.y - BOLT_AT.middle.y * short;
+    const laid = layBolt(state, { mid, short, wide: v.w >= v.h, tick, share: asked.share ?? 0, flown: asked.flown ?? 0, lay: asked.marks !== 'none' });
+    // The bolt's list (the mouth, each joint, the tip), then the rider's place: the page hands the list and the sheet reads the picture there.
+    return { state, tick, at: [...laid.places, rider] };
   } else if (asked.lay === 'sweep') {
     const card = sweepCardOf(asked.sweep ?? 'V1');
     const aim = sweepAim(card.wide, v.w < v.h, card.disk);

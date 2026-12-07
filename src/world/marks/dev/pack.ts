@@ -34,6 +34,8 @@ import { chevronsHanded, chevronsOver } from './chevron-hand';
 import { laneCardOf } from './lane-lay';
 import type { LaneWhich } from './lane-lay';
 import { sweepsHanded, sweepsOver } from './sweep-hand';
+import { boltsHanded, boltsOver } from './bolt-hand';
+import { BOLT_PLACES } from './bolt-lay';
 import { backOf, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
@@ -92,6 +94,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // `wired`: the word stands in the state and nothing is handed by hand; Reduce Motion is then the scene's own.
   teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
+  // A bolt's list by hand (dev/bolt-hand.ts): asked of the lay `bolt` alone, and not with `word` false.
+  boltsOver(asked.lay === 'bolt' && asked.word !== false ? at.slice(0, BOLT_PLACES).flatMap((p) => [p.x, p.y]) : null);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // `still`: the picture held still (dev/cut.ts, MARKS 60): the player's Screen shake handed as none; a dev
@@ -179,6 +183,7 @@ const packDev = {
   },
   /** How many cones the page handed the painter with the word of the sweep since it began (dev/sweep-hand.ts). */
   sweepsHanded,
+  boltsHanded,
   /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, the rules' ticks in a second, how many its tell and its strike last, and its near edge as a share of its reach (0: no hole). */
   sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number; hole: number; wide: number; back: number; reach: number; disk: number; wedge: number; diskOff: number; headOn: number } {
     const hz = settingNumber('sim_step_hz');
