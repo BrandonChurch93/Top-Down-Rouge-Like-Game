@@ -255,6 +255,8 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     for (const tool of CHARGED) spent.charges[tool] = NONE;
     const bare = structuredClone(state);
     for (const card of overlay(bare).cards) card.item = null;
+    // A reserve going out with Hold's charge unspent: a state the plan's one charge never reaches (the door's own
+    // test says so); set by this test's hand so that the door tells held and the line of it is read.
     const going = structuredClone(state);
     going.xp.held = hand.find((card) => card.item !== null)!.item;
     const met = new Set<ToolWord>();

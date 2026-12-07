@@ -11,9 +11,9 @@
 // `cardTold`), a card's lines from the plan's (src/ui/card-lines.ts), every word by its key. It types no size:
 // each line of a sheet is set as the bound card sets its own line of that kind (the card's own pieces are the
 // patterns), and takes the room its words need by the face's own widths (src/ui/own-words.ts, `needOf`).
-import { cardTold } from '../../sim/cards/told';
-import type { CardTold } from '../../sim/cards/told';
-import type { HandCard, State } from '../../sim/contract/index';
+import { cardTold, toolTold } from '../../sim/cards/told';
+import type { CardTold, ToolTold, ToolWord } from '../../sim/cards/told';
+import type { HandCard, HandOverlay, State } from '../../sim/contract/index';
 import { factsOf } from '../../sim/weapons/recipes';
 import { kids } from '../bind';
 import type { BindContext, Binder } from '../bind';
@@ -45,9 +45,26 @@ const stageLine = (id: string): string => `card.mutation.${id}.line`;
 const RANK_NEW = 'run.card.rank_new';
 const RANK_CHANGE = 'run.card.rank_change';
 const ELEMENT_KEY = 'card.element.';
-/** What a tool does, and why a tool with no charge left is dimmed (game-plan/GAME-PLAN-text.md, the hand's tools). */
+/** What a tool does (game-plan/GAME-PLAN-text.md, the hand's tools). */
 const helpOf = (tool: string): string => `run.card.help_${tool}`;
+/**
+ * WHY A TOOL STANDS DIM, IN THE PLAN'S WORDS. The reason is the rules' (src/sim/cards/told.ts, `toolTold`); the
+ * line of each is the lead's mapping of Dec 6, 2026, 1:47 PM MT: "used to run.card.tool_dim_used; noItem to
+ * run.card.tool_dim_hold, _banish or _skip by the tool; fixed to run.card.tool_dim_reroll; held to the words of
+ * _used". A tool that is ready has no line.
+ * PICK D23 (the mapping names no line of Reroll's on a hand of fallbacks alone; game-plan/GAME-PLAN-text.md gives
+ * Reroll the one dim line run.card.tool_dim_reroll, and the door's own word of it, told.ts: "both words take the
+ * same line of the screen"): Reroll's noItem takes the line of its own name, as the other three tools' does.
+ */
+const dimOf = (tool: string): string => `run.card.tool_dim_${tool}`;
 const USED = 'run.card.tool_dim_used';
+const REASON: Record<ToolWord, (tool: string) => string | null> = {
+  ready: () => null,
+  used: () => USED,
+  noItem: dimOf,
+  fixed: () => dimOf('reroll'),
+  held: () => USED,
+};
 /** The kit's plate of a caption on demand, set as the menus' own are (src/ui/layouts/main_menu, `tooltip words`: `small`, two lines). */
 const CAPTION = { part: 'tooltip', style: 'small', lines: 2 } as const;
 /** A sheet stands to be read: it is no control, so a long press "never chooses". */
@@ -247,8 +264,8 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
   return sheet;
 }
 
-/** The plate over a tool: what the tool does and, where it has no charge left, why it is dimmed. */
-function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindContext['file']): LayoutElement | null {
+/** The plate over a tool: what the tool does and, where the rules' door tells a reason, why it stands dim. */
+function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindContext['file'], told: ToolTold): LayoutElement | null {
   if (tool.box === undefined) return null;
   const word = tool.name.startsWith(TOOL) ? tool.name.slice(TOOL.length) : tool.name;
   if (!hasWords(helpOf(word))) return null;
@@ -264,11 +281,13 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
     if (text.scales !== undefined) made.scales = text.scales;
     return made;
   };
-  // PICK D5 (rule 5, "A tool with no charge left and a tool that cannot act keep today's dimmed states, their
-  // reason on demand"; src/ui/binders/level_up.ts, bindHand: a tool is `off` where its charges are spent, and
-  // "the binder works out NO rule"): the reason said is the spent charge's. Why a tool with charges cannot act
-  // is the rules' to say; no fact gives it yet, and none is guessed here.
-  const groups = (): LayoutElement[][] => [[line('help', helpOf(word))], tool.off === true ? [line('reason', USED)] : []];
+  // Rule 5 of 037: "A tool with no charge left and a tool that cannot act keep today's dimmed states, their
+  // reason on demand". The reason is read, not worked out: what the door tells of this tool, in the plan's line
+  // of it (`REASON`). A name the door does not know has no reason. (PICK D5, the spent charge's reason read off
+  // the tool's own dim, ends here: the door says it.)
+  const why: ToolWord | undefined = Object.hasOwn(told, word) ? told[word as keyof ToolTold] : undefined;
+  const reason = why === undefined ? null : REASON[why](word);
+  const groups = (): LayoutElement[][] => [[line('help', helpOf(word))], reason === null || !hasWords(reason) ? [] : [line('reason', reason)]];
   // PICK D6 (point 20 of the planning's mail, "Phone: a long press shows the caption"): the caption stands over
   // the tool's top edge, clear of the finger, about the tool's middle; as wide as the tool where its words hold
   // in a caption's two lines, else wider by the card's air at a time, never wider than the page.
@@ -289,7 +308,7 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
  * not said, no hand is open, or the file lays no such card or tool: then nothing is changed.
  * One line calls it from the hand's binder, after the hand is bound: `handDetail(elements, ctx, ui.handDetail)`.
  */
-export function handDetail(elements: LayoutElement[], ctx: Pick<BindContext, 'state' | 'file'>, detail: HandDetail | undefined, tell: (state: State, card: HandCard) => CardTold = cardTold): LayoutElement | null {
+export function handDetail(elements: LayoutElement[], ctx: Pick<BindContext, 'state' | 'file'>, detail: HandDetail | undefined, tell: (state: State, card: HandCard) => CardTold = cardTold, tools: (state: State, hand: HandOverlay) => ToolTold = toolTold): LayoutElement | null {
   const { state, file } = ctx;
   const overlay = state?.run.overlay ?? null;
   if (detail === null || detail === undefined || state === null || overlay === null || overlay.kind !== 'hand') return null;
@@ -300,7 +319,7 @@ export function handDetail(elements: LayoutElement[], ctx: Pick<BindContext, 'st
     if (card !== undefined && c !== undefined) made = cardSheet(elements, card, c, tell(state, c), state.meta.level.land, file);
   } else {
     const tool = elements.filter(isTool).find((el) => el.name === detail.tool || el.name === `${TOOL}${detail.tool}` || el.control === detail.tool);
-    if (tool !== undefined) made = toolPlate(elements, tool, file);
+    if (tool !== undefined) made = toolPlate(elements, tool, file, tools(state, overlay));
   }
   if (made !== null) elements.push(made);
   return made;
