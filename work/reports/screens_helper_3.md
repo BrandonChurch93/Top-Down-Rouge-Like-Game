@@ -2,6 +2,19 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 12:00 AM MT: THE PLATES OF THE STATS of Victory and of Defeat (TIME, KILLS, LEVEL over their figures on a phone), over H2
+
+HEAD: see the mail. Branch agent/screens-3-banner over the pushed 56b75f4e (whole run alone on 56b75f4e, 11:29:09 to 11:47:06 PM MT Dec 6: tsc 0, build 0, tests/ui + tests/app 333 files: 332 passed, 0 failed, 1 skipped; 4,334 tests passed, 6 expected fail, 7 skipped, 1 todo; 3,474 MB free; beside it nothing but one mail read; pushed 11:47 PM). Red 3fa0f49aa, cure 9871dd96f.
+
+WHY NOW: a player who dies in the first ten minutes on a phone sees it. Found by a scratch census of the words stacked on pieces the table of H2 left as laid (`left`), then LOOKED AT on a still.
+MEASURED on my own still of the head's src (defeat/defeat_standard, upright phone, Text 100; rows by light): the plate's gold lines at rows 829 and 950; the capitals of TIME from row 835, the figure's last row 926: 6 rows under the upper line, 24 over the lower. After: capitals from 844, the figure to 935: 15 and 15.
+THE CURE is one word of the table: src/ui/tail-plates.json `stacks`, plate.stat from `left` to `parts`; no code moves (H2's rule reads the table). THE TEST (tests/ui/stacked-words.test.ts, one clause more, 7 in all): the walk reads plate.stat whatever the table says; the block within 2 px of the middle of the lit flat face; the plates of one row of a file on the same two lines. MEASURED by it: 24 blocks (Victory and Defeat on the upright phone at Text 100, 18; two files of Defeat on the sideways phone at Text 150, 6); farther than 2 px off 24 before, 0 after; the farthest 8.0 px before, 1.4 after; 8 rows of three plates, each on the same lines. At the other sizes the files lay label and figure on one row (my rule of Dec 5, `statWords`), untouched.
+NARROW, MEASURED 11:55 to 11:56 PM MT Dec 6, nothing beside: tsc 0; 26 files of tests/ui: 25 passed, 1 skipped, 0 failed; 247 tests passed.
+THE SHEET (not committed; /tmp/b/st-sheet.py PROVES each pair differs): stat-plates_main-6315bbcc_56b75f4e-to-9871dd96.png, 2,131,080 B, three pairs: Defeat upright 17,510 px differ, Victory upright 15,150, Defeat sideways at Text 150 24,306. LOOKED AT by me: the three blocks stand in the middle between the gold lines, the icons unmoved.
+PICK: the plate of a stat is of the block's rule (the rule of a word in its box, Dec 6, 1:50 AM MT, names a word alone on a plate; the block of a label over its figure beside an icon is laid as the block of a button is).
+
+LOOKED AT AND LEFT (the planner's layout, not words on a plate): Settings on the upright phone at Text 125, a row whose label stands over its control (settings/group_danger, "Highlight enemy attacks" over its switch): the label 16 rows under the row's rim, the switch 25 over it, in a still at half size (STATED, my eye on one still); the row with the stepper stands even (17 and 19). The control is seated in the middle of its room by the file. Not built; listed.
+
 ## Dec 6, 2026, 11:29 PM MT: H2's WHOLE RUN WAS RED BY ONE TEST (a button turned off moved its block a point); cured red first; the kit builder's reading of 425c2dfc; H1 as a question
 
 THE RED, word for word (whole run alone on c2adf712, 11:01:04 to 11:18:55 PM MT: tsc 0, build 0, tests/ui + tests/app 333 files: 331 passed, 1 failed, 1 skipped; 4,332 tests passed, 1 failed; 3,476 MB free; beside it: file reads, two gh api reads of main's sha, two niced python readings of the carried files' JSON): tests/ui/dead-words.test.ts (mine, T-early) "of a control a binder turned off, in every file of Level up: its word children in the dead ink, where they stood and as whole as alive": `hand_held_card_sideways_phone.json tool skip word: expected [ [ { x: 1929, y: 969, …(2) }, 1 ] ] to deeply equal [ [ { x: 1929, y: 966, …(2) }, 1 ] ]`. NOTHING OF c2adf712 WAS PUSHED.
