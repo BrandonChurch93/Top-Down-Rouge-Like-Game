@@ -1810,6 +1810,13 @@ export interface Solid {
  * field.raise alone and kept in state.field.barriers; solidsOf(state) and field.solidsNear give the level's
  * solids and the live barriers alike, so no reader reads twice. Its class is 'barrier'. Its `id` is the
  * field's: no solid of the level and no other barrier of the run has it.
+ * THE SIGN OF THE ID (the lead's ruling of Dec 7, 2026, 1:43 PM MT): a barrier's id is UNDER ZERO, the first
+ * of a level -1 and each later one lower by one; a solid of the level has an id of zero or more
+ * (isBarrierId, state.ts). So no number says "no barrier": a module that keeps an id and may hold none
+ * keeps undefined or null for none, and never reads `id >= 0` as "there is one". The contract's stub field
+ * gives the same ids as the real field (tests/sim/integration/barrier-id-sign.test.ts). THE FAULT this
+ * closes: the stub's ids rose from 1, five signatures of the boss held -1 for none and read the sign,
+ * and on the real field each read "none" of a barrier that stood (the stone of land 7 never hauled).
  *  - `until`: the field takes it off in step 15 of the first tick at or past this one; field.lower ends it early.
  *  - `owner`, `ownerId`: the module that laid it, and the body it belongs to when it has one.
  *  - `passUntilClear`: a body or the knight that overlaps it at the raise passes it until he is once clear
