@@ -41,6 +41,15 @@ export function musterAttack(): string {
   return kitCard('W4').name;
 }
 
+/**
+ * The band as the effects' painter's picture (the scene's answers to him of Dec 6, 2026, 4:16 PM MT): the
+ * kind, the look and the form his painter answers. Where one does, the band is listed for it in place of
+ * the plain capsule (model.ts, musterBands).
+ */
+export const MUSTER_BAND_KIND = 'burst';
+export const MUSTER_BAND_LOOK = 'muster.band';
+export const MUSTER_BAND_FORM = 'live';
+
 /** The row on one side as the rules hold it on this tick: the capsule that hurts. */
 export interface MusterRow { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number; readonly r: number }
 
