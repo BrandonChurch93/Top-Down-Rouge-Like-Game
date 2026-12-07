@@ -4,6 +4,64 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE DETAIL STRIP rev 1 (handStrip: what a card says on demand, in the room the file names, from ui.handFocus), Dec 6, 2026, 6:47 PM MT (clock read)
+
+Branch `agent/screens-2-detail-strip`, over my 96aad900 (the list's line at its middle). For the round after T54.
+The lead's order, 6:12 PM MT: "then the detail strip from ui.handFocus"; his ruling of 6:38 PM MT: "the place of
+the strip is read from an element the file names for it; where a file names none, no strip is drawn; for a tool
+the focus draws the plate over the top edge of the tool. So nothing new shows on the built page until the files
+of the new Level Up layout name the room". The apps builder's word, 6:40 PM MT: "build on `detail strip`; no
+file and no script of mine names that room otherwise".
+
+WHAT IT HOLDS (src/ui/binders/hand-detail.ts, tests/ui/binders/hand-strip.test.ts, new):
+- `handStrip(elements, { state, file }, focus, tell = cardTold, tools = toolTold)`, the fact in the kinds of
+  `handDetail` (`{ card } | { tool } | null`). One line calls it from the hand's binder after the hand is
+  bound: `handStrip(elements, ctx, ui.handFocus)`. That line is the apps builder's (level_up.ts).
+- A file that names no element `detail strip` at its top: nothing drawn, nothing changed, null.
+- A card in focus: the room is drawn, where the file lays it and as wide, with what the card says on demand
+  (rule 4 of 037: `New` or the rank, the element, every stat line, the stage card whole, the evolve line), in
+  columns; a bare line of words the file lays inside the room (the hint line, rule 8) is hidden.
+- A tool in focus: the room is not drawn; the plate over the tool's top edge is laid last, the same as a
+  finger at rest lays it (`handDetail`, with the door's reason).
+- No focus, no hand open, a card or a tool the file does not lay: the room is not drawn; the line in its place
+  stays.
+- The sheet's groups moved into `saysOf`, read by both drawings; the sheet says what it said (its nine tests
+  stand).
+RED FIRST: e0f0e12dc527067307e5464d1c3343b167114d7c (6 failed, 1 passed; tsc 1 fault: no exported member
+handStrip), cure b5370c17b6a42f67c2b984cbdf40284cd8d78ef1.
+
+MEASURED on b5370c17:
+- hand-strip.test.ts 7 passed. No carried file names the room, so the test lays one from each file's own boxes
+  (under its cards, as wide as their row, twice a card's own line high, on the cards' part) and a line of the
+  file's own words inside it: 36 strips on 12 files (the four shapes at the three Text sizes), three columns
+  each; every line whole inside its strip, none over another, each in the lines its words ask; the strip says
+  exactly the owed lines and no word more; the stage card of every stage of `LINES` in one column, word over
+  name over line; a tool's plate deep-equal to the finger's. 32 of the 36 strips are higher than the room the
+  test lays (D28).
+- hand-detail.test.ts 9 passed. tests/ui/binders with tests/tools/git-reads.test.ts: 94 files, 789 passed,
+  0 failed, 2 skipped, 5 expected fail. npx tsc --noEmit -p . 0; node tools/plan-values.mjs --check 0;
+  npm run build 0. The whole npm test NOT run (the disk rule). src/data/MANIFEST.json not moved.
+
+PICKS (hand-detail.ts):
+- D27 (rule 4 names what stands on demand, not how the strip lays it; 038 l.35 gives a room wide and low): the
+  groups stand side by side as columns of one width with the card's own air about each: what it is; every stat
+  line; the stage card and the evolve line. The card's name is not said again (the card stands by its strip).
+- D28 (no line says what a strip does whose lines ask more than its room): it keeps the room's top, left and
+  width and is as high as its tallest column asks, never lower than the room.
+- D29 (037 rule 8, 038 rule 7: the strip "stands where the hint line stands"): where the strip is drawn, a
+  bare line of words the file lays inside its room is hidden; with no focus the line stays.
+- D30 (rule 4 has `New` or the rank and the element on demand; the card's face of 037 holds neither): in the
+  strip they are set as the strip's own line is set where the card lays no piece of theirs. The sheet still
+  leaves them out there, as it stood: a row for the sheet when the new files come.
+
+NOT DONE, each by name:
+- No still: no file names the room and level_up.ts does not call handStrip, so nothing of this shows on the
+  built page (the lead's ruling says so).
+- The measure of the strip's fit in the real room (640 by 42 pt on the computer, 038 l.35) with the letters
+  of the new layout: UNKNOWN until the files stand. With today's letters most strips ask more than two lines.
+- The kit names no part for the strip (rule 17 of 037: the kit builder's form); the strip is drawn on
+  whatever part the file gives the room.
+
 ## THE LIST'S LINE AT ITS MIDDLE rev 1 (chest, both phones: a line's words stand at its middle), Dec 6, 2026, 6:36 PM MT (clock read)
 
 Branch `agent/screens-2-chest-line-room`, over my newest head 38132476 (the tools' reasons). For the round after
