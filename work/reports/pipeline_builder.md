@@ -2,6 +2,46 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:57 PM MT: the 21 settings no file of the game names, read against the second T55 head (code ecdfe39a over 1bda1e49; no data moved)
+
+The lead's order of 11:50 PM: read the 21 against the second T55 head (657fe240, merged under at 12178a7f), give the mapper a row for each a player would meet in the first ten minutes, and count them in one line.
+
+**The count (MEASURED unless said): 21 = 1 met with a fault open + 10 met with no fault found + 10 not met.**
+
+"The first ten minutes" is read as level LA1.1 whole: `level_length_s` 600; its fights (src/data/levels.json, `lands[0].levels[0].fights`) are the Giant Boar Raider at 300 s (First boss) and the Siege-Breaker Ogre at 600 s (Last boss). No Skylord (Battlement Gargoyle: first in LA1.4, at 600 s), no Warlord (Skull-Banner Warchief: first in LA1.6), no runner of LA2 or LA3, no lord (LA1.10 at 900 s).
+
+| # | Setting | Met in LA1.1? | What stands |
+|---|---|---|---|
+| 1 | `HitFlash_rgb` | yes, at the first hit | FAULT OPEN: the pulse is typed plain white (src/world/bodies/plan.ts l.405, src/world/bodies/regular.ts l.28) where addendum 047 says the data's warm white. MEASURED as lines of code, not as a picture. Row to the mapper. |
+| 2 | `sim_max_steps_per_frame` | yes | no fault: 6 = `maxStepsPerFrame()`, held by the new test |
+| 3 | `CURRENT_ACCOUNT_SCHEMA_VERSION` | yes | no fault: 1 = the save's own number, held by the new test |
+| 4 | `CURRENT_RUN_SCHEMA_VERSION` | yes | no fault: 1 = the save's own number, held by the new test |
+| 5 | `edge_ivory_strength` | yes | no fault: 0, held by tests/data/pale-line-strength.test.ts and eight more |
+| 6 | `cone_arc_surround_L` | counted as met; whether a cone is painted in LA1.1 NOT MEASURED | no fault: 0.031 = `front_surround_L`, held by the new test |
+| 7 | `build_total_size_under_MB` | yes, at loading | no fault: dist is 147 MB by du against 200 |
+| 8 | `sprite_sheet_side_max_px` | yes, at loading | no fault: tests and the packer read the setting |
+| 9 | `shipped_picture_side_max_px` | yes, at loading | no fault: tests/app/page-check.mjs l.2232 reads the setting |
+| 10 | `picture_memory_danger_MB` | yes, at loading | no fault: tests/doorways/picture-forecast.test.ts l.23 reads the setting (the typed 300 is gone) |
+| 11 | `RUN_REACH` | yes, on every framed screen | no fault FOUND, and NOT MEASURED: a number of the plan's kit loader; the game takes the slices as the carried files have them (STATED by the second screens helper) |
+| 12–16 | the five `lord_*` | no | read by place on the lords' card (src/sim/boss/lords/numbers.ts l.140–155) |
+| 17 | `warlord.guards_per_kind` | no | two of each of three kinds in all eight lands, held by the new test |
+| 18 | `hart.unreachable_max_s` | no | LA2's runner |
+| 19 | `smuggler.unreachable_max_s` | no | LA3's runner |
+| 20–21 | `mark_preview_dash_L`, `mark_preview_gap_L` | no | still unbuilt; a preview is laid by two makers alone (src/sim/boss/skylord.ts l.1091, src/sim/boss/lords/archon.ts l.433) |
+
+**What changed**
+
+- `tests/data/worked-settings-equal.test.ts`, new, 4 tests. NOT red first: green at its first run (11:52:47 PM). Shown able to fail at 11:53:16 PM on a scratch copy with each expected value plus one: 4 of 4 red; the copy is removed and not committed.
+- `pipeline/settings-unread.read.tsv`: the note (column 7) of ten rows; no kind, file, line or checked word changed. Two notes were stale and are cured: `picture_memory_danger_MB` and `shipped_picture_side_max_px` each said a typed number stood where a test now reads the setting.
+
+**MEASURED on ecdfe39a's tree, alone on this machine, 11:54:43–11:56:03 PM MT:** data:check 0; plan-values 0; tsc 0; build 0; own list 98 files, 467 passed, 0 failed, 0 skipped. `node --test pipeline/tests/`: 288 of 288. Settings list: 139 of 139 hand readings stand. Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**PICKS:** none.
+
+**NOT MEASURED:** the slices `RUN_REACH` rules, in the game; whether an elite or a boss of LA1.1 paints a cone; the pulse's colour as a picture; a ride on this data set (the 16 stored rides are NOT PLAYED, as said at 1f9622ee); the whole `npm test` (by the lead's rule).
+
+**Disk:** 3,717 MB free; nothing fetched (the push gate reads `git ls-remote`).
+
 ## Dec 6, 2026, 11:49 PM MT: MEASURED: `weapon_anim_scale_rule` on 14 of the 18 weapons (the Iron Snares' cast joins). Code de44471dd30a1a103bb5076ee381d72d5b38dc3d (over 1f9622ee8990786b63a1ea473e4367edca5c37ba). The data set is NOT moved by this piece: 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, as 1f9622ee left it.
 
 1. THE ORDER: the lead, 11:45 PM MT ("YOUR NEXT YES: the Iron Snares cast in the swings pace test").
