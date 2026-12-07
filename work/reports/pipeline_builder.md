@@ -2,6 +2,25 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 8:30 PM MT: MAIN 6315bbcc (T54 LANDED) MERGED, the lead's order of 8:19 PM: DV-T55c f1228401 for T55; the mutation pictures over it at 5d756213, waiting for the lead's rows
+
+Free disk read before the fetch: 4,334 MB (over 4 GB); main fetched by its full sha; 4,229 MB after the merge. kit/addenda: no file new to this branch (045 was already here; `git diff --name-only a0937d2d 6315bbcc -- kit/addenda` gives none).
+
+**DV-T55c = f1228401d2192b932e55fc62b4397816c5e020aa** = a0937d2d (DV-T55b 4f9d9b51 and two report commits) merged with main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8, no conflict, no mutation picture in it. Against main it differs in tests/data/blank-fills.test.ts, tests/data/sound-ends.test.ts and this report alone. It is a parent of this branch's head, so it is fetched by its sha. MEASURED on its own tree, alone, 8:20:36 to 8:23:14 PM:
+
+- `npm run data:check` exit 0: 99 files, data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0 (not moved).
+- `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 84 files, 391 passed, 0 failed, 0 skipped.
+- `node --test pipeline/tests/`: 271 tests, 271 pass, 0 fail, 0 skipped. `node src/app/doorways/touch-wordings.mjs --check`: current. The picture ledger `--check`: PASS, peak 281.1 MB of 300 MB.
+- The whole `npm test`: NOT RUN.
+
+**The mutation pictures over this main: 5d756213b4e428e27fbaf8998a8acb16931bc1e9** = e4bfeb86 (MU rev 1) merged with f1228401. One conflict, pipeline/PICTURE-MEMORY.tsv (the sheets builder's, changed on both sides): closed by writing it anew with `node src/app/doorways/picture-memory.mjs`, by no hand. NOT a hand-in yet: the lead lays the 18 rows of ASSETS.md and names a sha; that is merged next and the one sha comes then. MEASURED on its tree, alone, 8:24:19 to 8:28:25 PM:
+
+- `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files. The picture ledger `--check`: PASS, peak 284.0 MB of 300 MB (main alone 281.1), the played row 241.7 MB of 290.
+- data:check 0, plan-values 0, tsc 0, build 0; tests/data + engine-math + no-clock: 85 files, 405 passed, 0 failed, 0 skipped.
+- `npx vitest run tests/doorways tests/world/sheets tests/tools/marks.test.ts tests/tools/parts-rule.test.ts`: 41 files, 40 passed, 1 FAILED (tests/doorways/rights.test.ts M12.13: the 18 originals have no row in ASSETS.md). `npm run marks`: FAIL, 18 faults, the same 18. Both wait for the lead's rows.
+- NOT MEASURED: the peak with the sheets builder's closer props of land 1 (4d93822a, STATED by the lead: 282.4 MB alone, about 285.3 MB with these by a dry sum). That head is not in main 6315bbcc (the ledger of main reads 281.1 MB) and is not mine to merge unless the lead names it.
+
 ## Dec 6, 2026, 7:50 PM MT: THE MUTATION PICTURES (the lead's row of 7:19 PM and yes of 7:27 PM): 36 files, zero takes; the data set NOT moved
 
 What it is: the 18 mutation stages each get two pictures, cut by a script from 18 pictures of the planning's reference round 4 that the planning's index names as passed. Nothing was generated; no model was called.
