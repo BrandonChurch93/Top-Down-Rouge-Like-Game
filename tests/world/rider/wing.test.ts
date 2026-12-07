@@ -120,10 +120,15 @@ describe('the painter with the wing', () => {
     }
   });
 
-  it('lays the stage\'s wing at a higher stage too until that stage is cut, and beside the frost, each in its place', () => {
+  // The lead's ruling of Dec 7, 2026, 6:44 AM MT (`NOW YOU MAY CUT AND WIRE STAGE 3`) turns this clause: the stage
+  // after is cut now (tests/world/rider/holy-three.test.ts holds what is laid of it), so the stage's wing is worn
+  // at a higher stage only where that stage's raised wing is in no pack.
+  it('lays the stage\'s wing at a higher stage too where that stage\'s own wing is in no pack, and beside the frost, each in its place', () => {
     const state = poseAt(item(), 0).state;
     const name = `${MOUNT}/${WING}-${wing.rest}-horse-${state}`;
-    expect(paint({ look: `${HOLY}${STAGE + 1}` }, 0).filter(winged).map((l) => l.frame)).toEqual([name]);
+    const raised = (rig as unknown as { wing: { raised: { near: string } } }).wing.raised.near;
+    expect(paint({ look: `${HOLY}${STAGE + 1}` }, 0, {}, (n) => (n === `${MOUNT}/${raised}` ? null : every(n))).filter(winged).map((l) => l.frame)).toEqual([name]);
+    expect(paint({ look: `${HOLY}${STAGE + 1}` }, 0).filter(winged)).toEqual([]);
     const both = paint({ look: `${FROST}1 ${LOOK}` }, 0).map((l) => l.frame);
     expect(both.indexOf(`${MOUNT}/${FROST}-1-horse-${state}`)).toBeGreaterThan(0);
     expect(both.indexOf(name)).toBeGreaterThan(both.indexOf(`${MOUNT}/${FROST}-1-horse-${state}`));

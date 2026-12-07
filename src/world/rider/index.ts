@@ -89,7 +89,16 @@ const RIG = rigJson as unknown as {
  * look; `fromStage`, the stage whose wing these frames are; `cue`, the name of the sweep's cue and `cueS` its length
  * in the data; `beat`, the states a sweep plays, each with its share of that length; `rest`, the state between sweeps.
  */
-interface Wing { states: string[]; word: string; fromStage: number; cue: string; cueS: number; beat: [string, number][]; rest: string }
+interface Wing { states: string[]; word: string; fromStage: number; cue: string; cueS: number; beat: [string, number][]; rest: string; raised: Raised }
+/**
+ * THE STAGE AFTER THE WING'S (the Holy line's wings and rayed ring; the lead's rulings of Dec 7, 2026, 6:01 AM MT
+ * and 6:44 AM MT): three pictures of the mount, ONE EACH, laid by the rig and never drawn larger than they are
+ * held (assets-src/mount-destrier/holycut.py): `near`, the raised near wing; `far`, the far wing; `ring`, the rayed
+ * ring. `at`, a key of the horse: each picture's place in L from his place on the ground (for a rider looking
+ * right) and its turn in radians, clockwise; `stop`: what is added to it on a key of the gallop by the share of
+ * his riding speed he has lost (`RiderPose.slack`), so that the wing rises as the cape falls.
+ */
+interface Raised { fromStage: number; near: string; far: string; ring: string; at: Record<string, Record<string, number[]>>; stop: Record<string, number[]> }
 const RIG_WING = RIG.wing;
 /**
  * THE NEAR WING AT THE DESTRIER'S SHOULDER (the Holy line's stage of the wings, Wings of Light; the lead's rulings
@@ -342,6 +351,12 @@ export interface RiderPose {
   /** The turn of the tail and of the cape about their roots, for a rider looking right. */
   tailRot: number;
   capeRot: number;
+  /**
+   * The share of his riding speed he has lost on a key of the gallop, from 0 at the whole riding speed toward 1 as
+   * he comes to a stand: by it the cape and the tail fall, and the wings of the Holy line's higher stage turn. 0
+   * at the halt, whose keys are laid as they stand.
+   */
+  slack: number;
   /** From -1 to 1: the facing times the share of the squash flip. */
   width: number;
   /** The throw of a hit, in L. */
@@ -743,7 +758,7 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
   const down = !struck && (item.flags & world.FLAG.down) !== 0;
   const halted = down || fall !== null || m.speed === 0;
   const seconds = now / stepHz();
-  let state: string, mane: string, tail: string, cape: string, tailRot = 0, capeRot = 0;
+  let state: string, mane: string, tail: string, cape: string, tailRot = 0, capeRot = 0, slack = 0;
   if (halted) {
     const still = down || fall !== null;
     const step = still ? 0 : seconds * p.haltRate;
@@ -766,7 +781,7 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
     // stand over `rider_stop_s` and up over `rider_accel_s`): at the whole riding speed they stream level, at
     // none they lie as the hanging ones do. Read off the item alone: the painter keeps nothing.
     if (m.speed !== undefined && p.rideSpeed > 0 && m.speed < p.rideSpeed) {
-      const slack = 1 - m.speed / p.rideSpeed;
+      slack = 1 - m.speed / p.rideSpeed;
       capeRot = RIG.haltTurn.cape * slack;
       tailRot = RIG.haltTurn.tail * slack;
     }
@@ -829,7 +844,7 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
   // any word. To undo: drop `&& now - m.hitAt < p.flashTicks`.
   const lone = struck && flashing === 'off' && m.hitAt !== undefined && now - m.hitAt < p.flashTicks;
   const hurt = down || (struck && !lone) || fall || aura > 0 ? 0 : hurtWidth(m, now, p.hurt);
-  return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy, hurt, aura, fall: fall ? { key: fall.key, at: fall.at, rot: fall.rot } : null, turn: fall ? fall.turn : 0, pivot: fall ? fall.pivot : [0, 0] };
+  return { halted, state, mane, tail, cape, tailRot, capeRot, slack, width, dx, dy, hurt, aura, fall: fall ? { key: fall.key, at: fall.at, rot: fall.rot } : null, turn: fall ? fall.turn : 0, pivot: fall ? fall.pivot : [0, 0] };
 }
 
 /**
@@ -1050,8 +1065,23 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // none or none is cut. Laid as a layer of its own at the horse's place, size and turn, over the mane and under
     // the cape and the knight: its frame holds its own dark line and its shade on the horse, and wears no edge key.
     // PICK, as the frost: the gold light of a rise is not laid on it, which has no `rim-` frame.
+    // THE STAGE AFTER (`Raised`): the raised near wing in the place of the stage's wing, the far wing and the rayed
+    // ring, one picture each, laid by the rig where `at` tells it for the horse's key, moved by `stop` times the
+    // pose's slack, and carried round the hind hoof with the horse in the death moment. Each is laid where its
+    // frame is in the book; where the raised wing is in none, he wears the stage before. PICK: a higher stage wears
+    // this one until it is cut. PICK: a sweep's beat is not played at this stage yet (asked of the lead).
+    const holy = holyStage(item);
+    const high = RIG_WING.raised;
+    const lift = (name: string): [string, number[], number] | null => {
+      if (holy < high.fromStage || !frames(`${MOUNT}/${name}`) || !frames(`${MOUNT}/${high.near}`)) return null;
+      const at = high.at[pose.state], stop = high.stop[name];
+      if (!at || !at[name] || !stop) return null;
+      const [x, y, rot] = at[name] as [number, number, number];
+      return [name, turnedAbout([x + stop[0]! * pose.slack, y + stop[1]! * pose.slack], pose.pivot, pose.turn), rot + stop[2]! * pose.slack + pose.turn];
+    };
+    const farWing = lift(high.far), nearWing = lift(high.near), halo = lift(high.ring);
     let wing = '';
-    if (holyStage(item) >= RIG_WING.fromStage) {
+    if (!nearWing && holy >= RIG_WING.fromStage) {
       const swept = proof.sweepAt ? proof.sweepAt(sink.now ?? 0) : undefined;
       const name = `${WING}-${wingState(swept === undefined ? undefined : (sink.now ?? 0) - swept)}-horse-${pose.state}`;
       if (frames(`${MOUNT}/${name}`)) wing = name;
@@ -1084,11 +1114,14 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
           shape(part, key, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, rot, tint, share, add, whole);
         }
       };
+      if (farWing) lay(MOUNT, farWing[0], farWing[1], farWing[2]);
       lay(MOUNT, pose.tail, dock, pose.tailRot);
       lay(MOUNT, `horse-${pose.state}`, here, pose.turn);
       if (frost !== '') lay(MOUNT, frost, here, pose.turn, false);
       lay(MOUNT, pose.mane, poll, maneRot);
       if (wing !== '') lay(MOUNT, wing, here, pose.turn, false);
+      if (nearWing) lay(MOUNT, nearWing[0], nearWing[1], nearWing[2]);
+      if (halo) lay(MOUNT, halo[0], halo[1], halo[2]);
       lay(KNIGHT, pose.cape, collar, pose.capeRot);
       lay(KNIGHT, 'knight', seat, join.lean);
     };
@@ -1108,13 +1141,20 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
       }
     };
-    const rig: [string, string, readonly number[], number, boolean][] = [
+    const rig: [string, string, readonly number[], number, boolean][] = [];
+    // the far wing lies under the whole horse; the raised wing and the ring over the mane, under the cape and the
+    // knight, so that no ray lies over his helm or his lance. None of the three wears an edge key: the wings'
+    // pictures hold their own dark line
+    if (farWing) rig.push([MOUNT, farWing[0], farWing[1], farWing[2], false]);
+    rig.push(
       [MOUNT, pose.tail, dock, pose.tailRot, true],
       [MOUNT, `horse-${pose.state}`, here, pose.turn, true],
-    ];
+    );
     if (frost !== '') rig.push([MOUNT, frost, here, pose.turn, false]);
     rig.push([MOUNT, pose.mane, poll, maneRot, true]);
     if (wing !== '') rig.push([MOUNT, wing, here, pose.turn, false]);
+    if (nearWing) rig.push([MOUNT, nearWing[0], nearWing[1], nearWing[2], false]);
+    if (halo) rig.push([MOUNT, halo[0], halo[1], halo[2], false]);
     if (pose.fall) {
       // the death moment: the knight out of the saddle, with his cape and his lance in the key
       rig.push([KNIGHT, pose.fall.key, pose.fall.at, pose.fall.rot, true]);
