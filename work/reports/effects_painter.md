@@ -1,5 +1,28 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 12:10 PM MT: THE OGRE'S TRIP, THE FILM of offer B with the anchor cure thrown to the near side (N) beside the game as it is; a scratch, NOTHING BUILT (branch agent/world-effects-trip)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHAT IT HOLDS (ruled by the lead 10:39 AM: offer B with the anchor cure, thrown to the near side, ONE film of the three steps by the game's page before any build)
+- `src/world/effects/ogre.ts`: two scratch offers beside T and the earlier A, B: `N` = offer B, each piece laid by its frame's own anchor (the pack's `ax, ay`), thrown to the near side (PICK: the boot's way with its part up the screen turned over, so the puff always falls down the screen from him; ruled 10:39 AM (b)); `M` = N laid by the frame's middle, kept only to MEASURE the anchor cure alone. Neither is wired: the game draws T.
+- `src/world/effects/dev/trip-film.mjs`: drives the scene builder's dev page (`dustRide` of 38f73fcc) and takes four cuts a tick (the game as it is, its twin with no dust, N, M). His page gives no single step, so every tick is one whole ride: 58 rides a window, about 52 s each, two windows side by side, 11:16 AM to 12:06 PM.
+- `assets-src/fx-ogre/trip_film.py`: proves, then makes the film (1738x598, 7.30 s, 2,794,943 B, true speed twice and a quarter once; mailed, not committed) and the strip (`proof/…2448x728.png`, 2,063,854 B); `proof/trip-film-measures.json`; `faults/trip-film.txt`.
+
+MEASURED (by the script, on the stills, both windows, 58 ticks each, 41 with a puff listed)
+- The steps fall on ticks 44641, 44653, 44664 (computer) and 44809, 44821, 44832 (upright phone): 12 and 11 ticks apart; each step's item is listed 24 ticks; one or two puffs at once, never three.
+- N and T each differ from their twin on every tick a puff is listed, and from tick to tick.
+- THE ANCHOR CURE ALONE (N against M): the puff's middle moves UP the screen 0.9 to 2.7 px (computer), 1.4 to 4.1 px (phone); across under 1 px. It does not end the hip height.
+- THE NEAR SIDE: N's highest px at the most 0.33 radii above his ground point (computer), 0.04 (phone); T's 0.60 and 0.76. N's middle 0.29 to 1.06 radii (computer), 0.59 to 1.55 (phone) down the screen from his ground point.
+- The film against the stills at the puff: 6.1 to 7.3 of 255 on the mean, worst 8.5.
+- The Ogre's radius 38.95 px (computer), 57.87 px (phone). The rider is taken over at tick 44391 (computer), 44357 (phone).
+
+LOOKED AT (12:07 to 12:10 PM, strip at true size in two halves, one picture of the film; NOT in motion): see `assets-src/fx-ogre/faults/trip-film.txt`. In short: N is found on both windows and clear of him; it lies a body's breadth from the boot and can read as a cloud of its own (my pick for the build: the throw cut to about 1.2 radii); with the edge it takes the outline of the floor's own swirl marks; T a faint smear.
+
+ASKED OF THE SCENE (one line for kit/REQUESTS.md, my pick): the dev page gives a single step of the dust's ride, so a film is one ride and not one a tick.
+
+NOT DONE: nothing built (waits on the lead's word on the film); not seen in motion by me.
+
 ## Dec 7, 2026, 10:08 AM MT: THE SHEET OF THE OGRE'S TRIP IN THE GAME (the three quick steps of Wrong Foot): T as it is beside its twin, and two offers; a scratch, nothing built
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

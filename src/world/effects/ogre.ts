@@ -81,6 +81,16 @@ export const SHUFFLE_OFFER = {
   /** B: the pale shape laid this many times over the edge, so that the puff's inside stays pale over the dark under it. */
   paleTimes: 4,
 } as const;
+/**
+ * N, FOR ONE FILM (the lead's ruling of Dec 7, 2026, 10:39 AM MT on the sheet: "(a) YES, offer B (the kick with the dark edge colour under it) with the
+ * anchor cure, and ONE film of the three steps by the games page before any build ... (b) YES, the puff always thrown to the near side"): B, and
+ *   THE ANCHOR CURE: each piece laid by its frame's own anchor as the pack holds it (FrameFacts ax, ay), not by the frame's middle;
+ *   THE NEAR SIDE: the way the puff is thrown is the stepping boot's own way across the screen, and DOWN the screen whichever boot stepped (the
+ *     boot's way with its part up the screen turned over, a PICK of this film: so each step still lies a twelfth of a turn on from the last, and
+ *     none lies behind his body).
+ * M: N with the pieces laid by the frame's middle (no anchor cure), so that the film's script can measure on the drawn pictures what the cure
+ * alone moves. A scratch like A and B: read only where the dev page names it.
+ */
 /** The offer the sheet's script named on the dev page: none in the game. */
 const offerNamed = (): string => String((globalThis as { __shuffleDustOffer?: string }).__shuffleDustOffer ?? '');
 
@@ -100,11 +110,12 @@ export function shuffleDust(book: FrameBook): WorldPainter {
     const boot = shuffleBoot(item.x, item.y, r, item.angle, item.facing);
     const mirror = item.facing < 0;
     const offer = offerNamed();
-    if (offer === 'A' || offer === 'B') {
+    if (offer === 'A' || offer === 'B' || offer === 'N' || offer === 'M') {
+      const edged = offer !== 'A', near = offer === 'N' || offer === 'M', byAnchor = offer === 'N';
       const O = SHUFFLE_OFFER;
       const gone = thrown(clamp01(t / O.by));
       const side = mix(D.side, O.to, gone);
-      const ox = item.x + boot.wx * r * side, oy = item.y + boot.wy * r * side * D.flat;
+      const ox = item.x + boot.wx * r * side, oy = item.y + (near ? Math.abs(boot.wy) : boot.wy) * r * side * D.flat;
       const strength = t < O.hold ? 1 : (1 - t) / (1 - O.hold);
       const thickO = 1 - clamp01(t / D.thickTo);
       const wideO = r * O.wide * mix(O.born, 1, gone);
@@ -115,14 +126,15 @@ export function shuffleDust(book: FrameBook): WorldPainter {
         const f = book(name);
         if (!f || !(share > 0)) continue;
         const w = Math.min(wideO, f.wL), h = (w * f.hL) / f.wL, sx = mirror ? -w : w;
+        const ax = byAnchor ? f.ax : 0.5, ay = byAnchor ? f.ay : 0.5;
         if (sink.shapeOf) {
-          if (offer === 'B') for (let i = 0; i < O.edgeCopies; i++) {
+          if (edged) for (let i = 0; i < O.edgeCopies; i++) {
             const a = (i / O.edgeCopies) * Math.PI * 2;
-            sink.shapeOf(name, ox + Math.cos(a) * out, oy + Math.sin(a) * out, sx, h, 0, edge.darkRgb, O.edgeAlpha * share * strength, 0.5, 0.5);
+            sink.shapeOf(name, ox + Math.cos(a) * out, oy + Math.sin(a) * out, sx, h, 0, edge.darkRgb, O.edgeAlpha * share * strength, ax, ay);
           }
-          for (let i = 0; i < (offer === 'B' ? O.paleTimes : D.times); i++) sink.shapeOf(name, ox, oy, sx, h, 0, D.pale, D.paleAlpha * share * strength, 0.5, 0.5);
+          for (let i = 0; i < (edged ? O.paleTimes : D.times); i++) sink.shapeOf(name, ox, oy, sx, h, 0, D.pale, D.paleAlpha * share * strength, ax, ay);
         }
-        if (pieceInO > 0) sink.picture(name, ox, oy, sx, h, 0, WHITE, D.piece * share * strength * pieceInO, 0.5, 0.5);
+        if (pieceInO > 0) sink.picture(name, ox, oy, sx, h, 0, WHITE, D.piece * share * strength * pieceInO, ax, ay);
       }
       return;
     }
