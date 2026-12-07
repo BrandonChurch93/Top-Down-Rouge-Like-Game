@@ -550,7 +550,11 @@ export interface Build {
  *  - `sinceTurn`: on a shape that says `flight` alone, how far it has flown since its way last turned, in
  *    L: the length of the straight way from the place it last turned (the place it was released, where
  *    it has never turned) to its place on this tick. Nought on a tick it stands on its turn or its
- *    release. (The lead's yes of Dec 6, 2026, 5:41 PM MT; the effects painter's ask through the scene
+ *    release. Who owes it (the lead's ruling of Dec 7, 2026, 10:37 AM MT, on the weapons helper's
+ *    finding): a shape in flight laid as a CIRCLE at its place owes the word on every tick it is
+ *    listed; a shape in flight laid as a CAPSULE (the piece it flew on this tick: an arrow, a hatchet)
+ *    says none: its two ends tell its way on the tick. (The lead's yes of Dec 6, 2026, 5:41 PM MT; the
+ *    effects painter's ask through the scene
  *    builder, 5:46 PM MT.) Why: a Rune Stone turns at a foe and at its box's edge (BALANCE-weapons.md
  *    l.703, "then bounce off foes and off the edges of a fixed 10.0 x 10.0 L box"), and the trace the
  *    scene draws behind a shape in flight must not lie along the new way past the corner. Written on

@@ -1376,6 +1376,7 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - The sentence of `world.ts` is held by `tests/sim/contract/world-stone-ways.test.ts` ((C), 4 tests of its 12). Red first: 3 of 12 (e8c50ab6).
 - PICK (the lead's yes of 6:01 PM MT; the sentence of `src/contracts/world.ts` at `shape`; `BALANCE-weapons.md` l.703): `arc` 0 reads both as not told and as nought, since on the tick of a turn there is no trace to lay. To undo: a second word of the item, which is a key and the lead's.
 - The name stands as `sinceTurn` (the lead, 6:01 PM MT): `Hazard.flown` already means another length.
+- WHO OWES THE WORD (the lead's ruling of Dec 7, 2026, 10:37 AM MT, on the weapons helper's finding of 10:33 AM MT; a sentence, no rule and no hash moved): a shape in flight laid as a circle at its place owes it on every tick it is listed; a shape in flight laid as a capsule (the piece it flew on this tick: an arrow, a hatchet) says none, since its two ends tell its way on the tick. The guard `sinceTurnStrays` stands as it was: it lets a flown circle that says none, and a flown capsule that says the word. That every weapon's flown circle says it is held on the weapons' side, by the weapons' own test of the keep of the word.
 
 
 ### A helper its boss sends, and one it stands still: `Enemy.goTo`, `harmlessUntil`, `pausedUntil` (Dec 6, 2026, 9:02 PM MT; OWED O297, ASKS N5 and N6, the boss roles builder's ask; the lead's yes of 9:00 PM MT)
