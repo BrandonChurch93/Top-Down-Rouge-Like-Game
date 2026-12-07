@@ -1187,15 +1187,22 @@ function layFields(elements: readonly LayoutElement[], rows: readonly LayoutElem
  * a chest it drew smaller on the peaks; at its one size and on its one foot line the chest reaches up under
  * them. Where more than the half of it lies under the cards, the cards go up toward what stands over them (the
  * title's banner), by halves of a unit and no further than it takes, in this order:
- *   1. lifted together, till what stands out over a card (its seal) touches the foot of what stands over it;
+ *   1. lifted together, till what stands out over a card (its seal) stands the gap under the foot of what
+ *      stands over it (the lead's row of Dec 6, 2026, 7:19 PM MT, (1): "every seals top stands a NAMED gap
+ *      under the banners foot in all four windows at one, three and five"; a seal the file itself lays nearer
+ *      than the gap is not lifted at all);
  *   2. the rows closer by one same amount, till a seal touches the foot of the card over it;
- * PICK (the row names the lift alone, and the composed room over a seal is too little for it on four files):
- *   3. both further by one same amount, the seal riding over that foot by the half of what stands out of its
- *      card at the most: no card's own box meets the banner or another card.
+ * PICK (the row names the lift alone, and the composed room over a seal is too little for it on some files):
+ *   3. the rows closer still by one same amount, a seal riding over the foot of the card over it by the half
+ *      of what stands out of its card at the most: no card's own box meets another card, and no seal goes
+ *      nearer the banner.
+ * PICK D31 (neither the plan nor the composed look's rules name the air under the head for a seal:
+ * game-plan/SCREENS-run.md l.525, l.566; research/round7/compose/look/chest/RULES.md l.113, l.115, l.116): the
+ * gap is the family's own, the one the chest's foot keeps (`footGap`), read from the file, none typed.
  * No card changes its size and no word its own. Where even that does not clear the chest, the cards stand as
  * composed and the chest leaves (`goneThisShowing`).
  */
-function clearOfChest(elements: LayoutElement[], chest: LayoutElement, cards: LayoutElement[]): void {
+function clearOfChest(elements: LayoutElement[], chest: LayoutElement, cards: LayoutElement[], gap: number): void {
   if (cards.length === 0 || cards.some((card) => !elements.includes(card)) || !halfHidden(elements, chest)) return;
   const groups = cardRows(cards);
   // What stands out over a card's own box (its seal), and the card's top with it.
@@ -1208,7 +1215,7 @@ function clearOfChest(elements: LayoutElement[], chest: LayoutElement, cards: La
   const over = elements.filter((el) => el !== chest && !cards.includes(el) && el.hidden !== true && el.box !== undefined && boxOf(el)[W]! * boxOf(el)[H]! < window - HAIR
     && bottom(el) <= top + HAIR && boxOf(el)[X]! < to - HAIR && right(el) > from + HAIR);
   if (over.length === 0) return;
-  const room = Math.max(0, top - Math.max(...over.map(bottom)));
+  const room = Math.max(0, top - Math.max(...over.map(bottom)) - gap);
   const between = groups.slice(1).map((row, i) => Math.min(...row.map(tip)) - Math.max(...groups[i]!.map(bottom)));
   const close = between.length > 0 ? Math.max(0, Math.min(...between)) : 0;
   const ride = Math.min(...cards.map(out)) / HALF;
@@ -1221,7 +1228,7 @@ function clearOfChest(elements: LayoutElement[], chest: LayoutElement, cards: La
   const whole = (n: number): number => Math.floor(n * HALF + HAIR) / HALF;
   for (let up = step; up <= room + HAIR; up += step) if (place(up, 0)) return;
   for (let closer = step; closer <= close + HAIR; closer += step) if (place(whole(room), closer)) return;
-  for (let more = step; more <= ride + HAIR; more += step) if (place(whole(room) + more, between.length > 0 ? whole(close) + more : 0)) return;
+  if (between.length > 0) for (let more = step; more <= ride + HAIR; more += step) if (place(whole(room), whole(close) + more)) return;
   place(0, 0);
 }
 
@@ -1356,7 +1363,7 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
     if (dim === null) el.hidden = true; else el.text_key = dim;
   }
   // The peak's cards (a file of the show that holds cards) stand clear of the chest.
-  if (stand !== null && moving) clearOfChest(elements, stand, rows.filter((row) => row.hidden !== true));
+  if (stand !== null && moving) clearOfChest(elements, stand, rows.filter((row) => row.hidden !== true), footGap(sibling?.(PAIR_FILE)?.elements ?? file.elements));
   // The first chest's lesson, over Skip on every moving part of its show (addendum 030, rule 13).
   // PICK L3 (rule 13 names the place, "where Skip is", and no rule lays a plate on a reward): on a part whose
   // cards stand where the plate would (the peak on the phones at the larger Text sizes) the cards stand whole
