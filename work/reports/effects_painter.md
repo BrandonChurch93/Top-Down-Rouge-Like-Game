@@ -1,6 +1,6 @@
 # effects_painter: report (newest on top)
 
-## Dec 7, 2026, 12:10 PM MT: THE OGRE'S TRIP, THE FILM of offer B with the anchor cure thrown to the near side (N) beside the game as it is; a scratch, NOTHING BUILT (branch agent/world-effects-trip)
+## Dec 7, 2026, 12:08 PM MT: THE OGRE'S TRIP, THE FILM of offer B with the anchor cure thrown to the near side (N) beside the game as it is; a scratch, NOTHING BUILT (branch agent/world-effects-trip)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -17,7 +17,7 @@ MEASURED (by the script, on the stills, both windows, 58 ticks each, 41 with a p
 - The film against the stills at the puff: 6.1 to 7.3 of 255 on the mean, worst 8.5.
 - The Ogre's radius 38.95 px (computer), 57.87 px (phone). The rider is taken over at tick 44391 (computer), 44357 (phone).
 
-LOOKED AT (12:07 to 12:10 PM, strip at true size in two halves, one picture of the film; NOT in motion): see `assets-src/fx-ogre/faults/trip-film.txt`. In short: N is found on both windows and clear of him; it lies a body's breadth from the boot and can read as a cloud of its own (my pick for the build: the throw cut to about 1.2 radii); with the edge it takes the outline of the floor's own swirl marks; T a faint smear.
+LOOKED AT (12:07 to 12:08 PM, strip at true size in two halves, one picture of the film; NOT in motion): see `assets-src/fx-ogre/faults/trip-film.txt`. In short: N is found on both windows and clear of him; it lies a body's breadth from the boot and can read as a cloud of its own (my pick for the build: the throw cut to about 1.2 radii); with the edge it takes the outline of the floor's own swirl marks; T a faint smear.
 
 ASKED OF THE SCENE (one line for kit/REQUESTS.md, my pick): the dev page gives a single step of the dust's ride, so a film is one ride and not one a tick.
 
