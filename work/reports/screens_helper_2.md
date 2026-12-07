@@ -4,6 +4,61 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LONGBOW ASLANT rev 1 (wired, by the table of the ink held to the pack's record), Dec 6, 2026, 5:38 PM MT (clock read)
+
+Branch `agent/screens-2-aslant`, over the wells over main efd12d93 (taken for T54). For the round after T54.
+The lead's rulings: 3:56 PM MT ("THE THIRD, aslant and 1.2 times as long [...] Wired only when the data gives the
+shape of the ink [...], red first; no number typed") and 4:12 PM MT ("the shape is read from the record of the
+item pack (public/assets/items/pack.json, or the table your item-shapes.ts holds made from it by a script), NOT
+from src/data; one test holds your table to the pack record, row by row").
+
+WHAT IT HOLDS (paths over efd12d93: src/ui/binders/chest.ts, src/ui/item-shapes.ts, src/ui/item-ink.json NEW,
+tests/ui/binders/item-ink.py NEW, tests/ui/binders/item-ink.test.ts NEW, tests/ui/binders/chest-tile.test.ts):
+- THE TABLE `src/ui/item-ink.json`, made by `tests/ui/binders/item-ink.py` (Pillow) from the pack's 56 files: a
+  row a file with the size and the sha256 the pack's row has, and `aslant`: from the picture's middle to its
+  ink's left, top, right and foot when the picture is turned till its file's diagonal stands at the half of a
+  quarter turn. The pack's record gives a file's size alone; where the ink lies when the file is turned is
+  measured on the file. `--check` says whether the table is the one the script makes (MEASURED: it is).
+- THE TEST of the table, `item-ink.test.ts`: every picture of the pack has a row, every row holds the pack's size
+  and sha256, no row is of no picture; no ink lies further from the middle than the turned file reaches. A
+  picture made anew turns it red till the script is run again (the test does not run Python).
+- THE BINDER, `layFields`: in a room NOT broader than high, a weapon taller than the data's measure is turned by
+  the half of a quarter turn less the lean of its file's diagonal, and is as large as its ink fills the room,
+  the ink's middle on the room's; on a card of the fan the card's turn is added. In a broad room it lies as
+  before. No number of it is typed: the turn is of the file's shape, the size of the table's row.
+RED b6b150cb: item-ink.test.ts 2 failed (56 pictures, 0 rows); chest-tile.test.ts 1 failed, 3 passed (147 faults
+in 49 rooms: the Longbow stands). CURE 747b8cde.
+
+MEASURED on 747b8cde:
+- chest-tile.test.ts 4 passed, item-ink.test.ts 2 passed: the Longbow aslant in 49 rooms not broader than high,
+  1.217 times as long as the room is high (432 of its pixels high, its ink aslant 343 by 355); 56 rows, 0 faults.
+- tests/ui/binders: 91 files, 735 passed, 0 failed, 2 skipped, 5 expected fail. git-reads 39 passed.
+- tsc 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+
+STILLS (scratch, not committed; the Treasure summary, five rewards set by my probe's hand; before efd12d93 built,
+after 747b8cde built). A script proves by pixels what differs:
+- upright phone, Text 100: 1875 px (0.06%), all inside the Longbow's tile (box 90, 678 to 198, 792).
+- sideways phone, Text 100: 1884 px (0.06%), all inside the Longbow's tile (box 218, 161 to 328, 274).
+- computer and iPad, Text 100: the same still, 0 px (the bow lies there, as before).
+LOOKED AT, both phones' sheets: the bow runs from the tile's lower left to its upper right, as the Greatsword
+does, its tips inside the well's rim.
+
+MY FAULTS:
+- the bow is thin: aslant it is longer, not broader; in the small tile it is still a faint thing beside the
+  Greatsword.
+- NOT BUILT, as before: in a window that cuts (the upright phone at Text 125 and 150) the picture stands.
+- NOT SHOT: the peak's fan on the phones (the test holds the card's turn; no still), Text 125 and 150.
+- a row of the table is measured for all 56 pictures; only the one weapon over the data's measure is turned.
+
+PICKS:
+- D14 (the ruling says the ink's shape is read from the pack's record; the record holds no ink): a table made
+  from the pack's own files by a script, each row tied to the pack's row by its sha256.
+- D15 (what is ink): every pixel not wholly clear; of the turned picture, every pixel covered by the half or more.
+- D16 (the ruling says 1.2 times as long and no number typed): as large as the ink fills the room, which the
+  table makes 1.217.
+- D17 (a script in Python under tests/ui/binders, as tests/ui/fit/part-edges.py is): it needs Pillow and is not
+  run by npm test.
+
 ## THE WELLS OVER MAIN (chest tile, ONE child over d76bc4f5), Dec 6, 2026, 5:14 PM MT (clock read)
 
 The lead's word of 5:11 PM MT: the Treasure summary's painted wells ride T54 as one child over main d76bc4f5.
