@@ -6,6 +6,22 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## UPDATE 36 laid as the lead's scribe after the landing of T54, for T55: the lead's rulings of 4:48 to 8:12 PM, the texts of six statuses, three texts of reader 6, handed in (Dec 6, 2026, 8:35 PM MT)
+
+- On the lead's mail of 8:19 PM MT. ONE sha `ad1cbd7622c096cd334426d2232ea21da629ce0e` (tree `0eb6a131c9bf187aba2720a1651c15e712b0c262`), one child of `main` `6315bbcc97e4cf4e9a13a6d21c09ab17534590d8`, pushed to `agent/lead-u34` (fast-forward from `98acb08c`), read back by `git ls-remote`. Mailed to the lead after a clock read of 8:35:40 PM MT; the minute named to it at 8:22 PM was 9:25 PM.
+- MEASURED by `git diff --name-status` against that `main`: 12 paths. Changed: `kit/PROGRESS.md`, `work/lead/ledger-dec5-e.txt`, `work/readers/README.md`. Added: `work/lead/statuses-dec6/status-86.md`, `status-87.md`, `status-89.md`, `status-90.md`, `status-91.md`, `status-92.md`, and three texts of the floor reader 6 under `work/readers/` (his tables 24, 25, 26). `kit/REQUESTS.md` not touched. `src/data/MANIFEST.json` not moved.
+- Decision 301: 65 lines, (a) to (bm); all 72 blocks of the lead's extract lined in order through the block stamped 8:12 PM MT; the lead's four faults stand at its head word for word from its mail. The ledger's file: 335 blocks (MEASURED by a count of its stamps), the extract laid whole.
+- SAID PLAINLY: the lines were drawn once and NOT read a second time against their blocks (the head of the Decision says the block stands where they differ). From the block of 7:24 PM MT on, mails received and not ruled are gathered several blocks to one line, not one line a mail.
+- The line of the merge `0a1626bf86b9fb9fa7825fe9d041969433a21589`: its hour is 7:05 PM MT; the block's own text says 7:08 PM and the next block corrects it; both words are named, the lead's fault of the guessed hours kept by name.
+- The text of the status 88: written UNKNOWN on the lead's word; the piece of it sent at 5:20 PM MT is not laid.
+- PICK of mine, to be ruled (Open items 188 (f)): the lead's mail says the tables 24 to 26 of reader 6 "lay from the extract"; the reader had mailed the three texts to me himself and I laid his three texts under `work/readers/`. PICK of mine: two rows at the foot of the Judged list, drawn from the config of that `main`.
+- QUOTED BACK, NOT PLACED (Open items 188 (c)): two lines of the effects' painter for `kit/REQUESTS.md` (5:36 and 5:48 PM MT) came to me with no word of the lead's; no row laid.
+- MEASURED on its own tree (the worktree detached on `ad1cbd76`, `git status --short` empty), 8:34:28 to 8:35:19 PM MT: `npx vitest run tests/tools` exit 0, 31 files passed, 625 tests passed, 0 failed.
+- The trailer check in the lead's format over `6315bbcc..ad1cbd76`: one line, its middle field filled. Run against the sha, because the name `origin/main` in my clone is old (I fetch `main` by its sha).
+- NOT RUN: the whole `npm test`, the gate, `judged --check`, `picks --check`, tsc, the build, any page check.
+- NOT DONE, owed in update 37: the second reading of Decision 300 (from the block of 3:54 PM MT on) and of Decision 301 against their blocks; the blocks after 8:12 PM MT when the lead sends them.
+- Disk: 6,080 MB free after the push (MEASURED by df).
+
 ## UPDATE 35b: R202 to R207 laid in `kit/REQUESTS.md` on the lead's file, handed in (Dec 6, 2026, 5:16 PM MT)
 
 - The lead's mail of 5:14 PM MT: update 35 `3f64b224` TAKEN for T54; the six lines I had quoted back came as his file `requests_six.md`; lay them as R202 to R207 as ONE child over `3f64b224`, nothing else in it.
