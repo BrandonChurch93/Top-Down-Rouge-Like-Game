@@ -4,6 +4,42 @@ Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/
 
 
 
+## Dec 6, 2026, 7:04 PM MT: a boss's name and its plate (for the round after T54)
+
+HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). Holds 50d319e5 (the mount cue) and main d76bc4f5.
+
+HEARD: the lead's 6:38 PM MT (the mount cue taken, picks (a) and (b) yes; "On with the names of the bosses, red first"; the seventh reader's row 389); his ruling of 5:41 PM MT (the rule itself); the kit builder's two mails of 6:40 PM MT (his reader's row (w) cured; the tall ribbon at Text 150 measured by its ink: answered, below).
+
+### What the fault was (MEASURED, tests/ui/boss-name-wide.test.ts on the red commit 8b29f727)
+The files lay the name's plate for their sample's name and the game writes every boss's name on it. Of 16,068 names laid (every fight's shown name of src/data on every carried file that lays the plate, 132 files: 108 of boss_bar, 24 of hud; the three Text sizes lay the same boxes and the same letters, the name does not grow with Text size), 9,396 stood past an inner rim of the plate, the farthest 203.3 px; 13,680 plates were not their name's width. The seventh reader's row 389 by this sum: "Dread Skull-Banner Warchief" on the computer, ink x725.6 to x1198.3 against the plate's inner rims x768.2 and x1151.5 (his x724 to x1196 against the plate's ends x745 and x1175).
+
+### The rule (src/ui/strip-words.ts `namePlates`, called by src/ui/compose.ts, lent; no carried file touched)
+- THE MARGIN OF THE CARRY, at each end: the plate's own end inside its inner rim (part-edges `flat_ends`, at the plate's height) and the room the carried plates keep clear between their samples' names and that rim. That room is a table by window, src/ui/name-plates.json: computer 11.7, iPad 8.5, both phones 8.5 units of the file. It is held to the carry by the test (the least room of the 126 carried plates of one line, down to a tenth; every carried plate is the rule's width to half a unit). The same room and the same rim give the carry's own two-line box on the upright phone (141 units of a 199-unit plate), which is how the rule was found.
+- A name the bar holds with that margin: ONE line, the plate as wide as the name and the margin (up to the carry's half unit), about the bar's middle, as high as the file's plate of one line.
+- A wider name: TWO lines on a plate as wide as the bar and one line of the name higher, over the bar; the bar and all that hangs under the plate (the floor, the notches, the pills, the gate's clock: pinned as the plate, in the bar's columns, under the plate's foot) one line lower. Up and down the two lines stand by their ink: the middle between the first line's capitals' top and the last line's baseline at the middle of the lit flat face (the lead's yes of 6:38 PM MT to a block's line by its ink's middle).
+- A file the carry lays for two lines (the upright phone's bar_dread and bar_giant) with a short name: back to one line, the bar up a line.
+- Names on two lines (MEASURED, the test's print): computer 1 of 128, iPad 1 of 128, sideways phone 1 of 128 (the one name: Dread Gold-Thief on a Sand Strider), upright phone 63 of 128. Every name at its full size; after the cure the nearest ink stands 9.2 px INSIDE an inner rim.
+
+### PICKS (2)
+1. The table of the clear room (src/ui/name-plates.json) is read from the carried files, not from a line of the plan: the lead's ruling says "the margin of the carry" and the composer cannot see a file's sample once the game has written a name. Held by tests/ui/boss-name-wide.test.ts clause 1. To undo: one number a window.
+2. The plate of two lines is the KEPT plate on the higher box, as the carried files of the upright phone draw it (src/ui/strip-words.ts `namePlates`, the note's PICK). The kit's taller picture plate.boss_name.tall (KIT 53) is "NOT APPROVED" in the register. To change: name the tall part for the plate of two lines.
+
+### THE KIT'S ROW (listed, not patched: the plate's picture is his)
+Two lines on the plate of one line more stand outside the lit flat face (rule (163)), over and under alike (MEASURED by the test's print, the composer's boxes and part-edges `flat`, no pixel read): computer face 44.8 px high, ink 63.9 px high, 9.6 px over and 9.6 under; iPad 59.5 and 82.7, 11.6 and 11.6; both phones 63.6 and 90.2, 13.3 and 13.3. On main the same stands today on the upright phone's two carried files (bar_dread, bar_giant); the rule now draws it for one name on the three wide windows and for 63 names on the upright phone. The letters stay inside the gold line in my stills (LOOKED). By the kit's taller picture on the same box the face would be 54.0, 71.8 and 76.7 px (STATED, my sum from the register's face_inset 42 and 41 of 195 rows): still 5.0, 5.5 and 6.7 px short at each side.
+
+### NOT DONE
+- The got-away notice and the boss warning's banner are other plates: not in this rule.
+- The upright phone's hud files (6 of 132) lay an edge marker of another corner in the bar's columns: it is not moved with the bar (its place is the guide's); the test names those files.
+
+### The stills and the sheets (made over main d76bc4f5, not committed)
+- Four sheets, one a window, the head before (50d319e5) beside the cure (3cac1891), five cases each (bar_dread with Dread Skull-Banner Warchief, with Dread Gold-Thief on a Sand Strider and with Dread Great Roc; bar_runner_escaping with Dread Gold-Thief on a Sand Strider; bar_lord_guarded with Dread Bloodfen Mosquito Queen): `boss-name_<window>_before-50d319e5_beside_after-3cac1891_over-main-d76bc4f5.png`. The script proves each pair differs before it writes the sheet (computer: 23,212, 107,376, 15,508, 121,432 and 21,467 px). LOOKED, all four: every name of one line stands inside its plate; the name of two lines stands on a plate as wide as the bar with the bar, its floor, the pills and the gate's clock one line lower; Dread Great Roc on the upright phone is back on one line.
+- The two lines on the kept plate, by pixel (STATED, my own probe of the upright phone's still of bar_dread with Dread Gold-Thief on a Sand Strider, no test holds it): after the cure the letters' bright rows are y415..444 and y474..501, the dark face between the plate's inner gold lines about y415..501: the ink's middle is the face's middle, and the ink fills the face from gold line to gold line with no clear row. Before (the carried file of two lines) the rows were y409..438 and y468..495: the first line stood about 6 px over the upper gold line. So the cure is not worse than main and the row is still open: the kit's.
+- A TRIAL, NOT IN THE SHA (scratch, thrown away): the kit's plate.boss_name.tall on the same box, upright phone and computer, a sheet of three stills each (main today, the sha, the trial), proved to differ pair by pair: `boss-name-two-lines_<window>_main-d76bc4f5_3cac1891_trial.png`. LOOKED: on the taller picture both lines stand inside the face with clear room over and under; on the kept plate the second line's foot is at the lower gold line.
+
+### Disk
+Free 2,973 MB after the stills (under 3 GB, said here once); my stills of an earlier round (out/work/g3/r5) and an old out/work/dist-review thrown away: 3,386 MB free before the whole run.
+
+
 ## Dec 6, 2026, 6:19 PM MT: for the round after T54: the mount's plate of Evolution and Fusion (the lead's row of 4:12 PM); the tall ribbon 99931a53 and Castellan Vane's still set down
 
 Branch `agent/screens-3-ink`, over 99931a53 (the tall ribbon, taken at 5:56 PM for the round after T54) over main d76bc4f5. The sha is in the mail; this entry is in it. Not built on trial/t54.
