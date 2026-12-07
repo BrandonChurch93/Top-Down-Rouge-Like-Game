@@ -960,7 +960,9 @@ export class TapRider implements BedRider {
  * `lean` is his last steer of the ride, null while he has sent none; `told` counts the steers he sent under
  * the hand. `turnAt`, where it is a tick, is the world's tick from whose asking on he rides a quarter turn
  * off his last steer at the body, until the hand opens: a turn in the last steps before it. `seen`, where
- * it is given, is handed the state at every asking, before anything is answered.
+ * it is given, is handed the state at every asking, before anything is answered. `over` is the reward he
+ * waits for: the run's first hand, or its first chest (a reward of the other kind that opens before it he
+ * answers, and the ride goes on); he seeks no chest: he meets one that drops in his touch.
  */
 export class HandRider implements BedRider {
   private readonly answers = new Answers();
@@ -977,6 +979,7 @@ export class HandRider implements BedRider {
     private readonly held: boolean,
     private readonly turnAt: number = LIFT_NOT_YET,
     private readonly seen: ((state: State) => void) | null = null,
+    private readonly over: 'hand' | 'chest' = 'hand',
   ) {}
 
   inputs(state: State): InputBody[] {
@@ -994,8 +997,8 @@ export class HandRider implements BedRider {
         this.lean = way;
         return [way];
       }
-      // A chest or the prompt before the first hand is answered, and the ride goes on.
-      if (state.run.overlay?.kind !== 'hand') return answer;
+      // A reward of another kind, or the prompt, before the one he waits for is answered, and the ride goes on.
+      if (state.run.overlay?.kind !== this.over) return answer;
       this.openAt = state.clock.tick;
       this.words = this.lean === null ? [] : [...this.under(this.lean)];
       if (this.tells) this.words.push({ type: 'steer', x: 0, y: 0 });

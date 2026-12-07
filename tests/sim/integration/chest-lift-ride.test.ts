@@ -5,13 +5,20 @@
 // hand-lift-ride.test.ts holds the thumb under the first hand and names the chest NOT HELD; it is held
 // here, on the bed's first level, by a knight who rides at the nearest body until the run's first chest
 // opens under him (he fells the level's first elite at his horse's feet and its chest drops in his touch;
-// the hands that come before it he answers and rides on), beside the knight of whose thumb the rules were
-// NEVER TOLD (the same ride, and no word under the chest). What the app tells the rules is the app's own
-// check's (tests/app/page-check.mjs: a steer of nought when the ride stops for a reward, nothing under it,
-// and the lean again when the ride is back where the finger never left). One clause a test:
+// the hands that come before it he answers and rides on; he turns about over the bodies he fights, a new
+// way on most steps: no player's ride, and a hard bed for the kept way), beside the knight of whose thumb
+// the rules were NEVER TOLD (the same ride, and no word under the chest). Where a level earned on the
+// chest's tick opens its hand on the chest's closing (l.79, F1: "Resolve a revive, then an eligible touched
+// chest, then the earned card queue before letting combat proceed"), his thumb is under both, and the
+// ride is back after the last: the rides say which rewards they met.
+// What the app tells the rules under a HAND is held by the app's own check (tests/app/page-check.mjs, "the
+// finger on the stick through a hand: no steer off the ride, the steer again when the ride comes back").
+// That it says the same under a chest no file holds that I know of, and this file does not: here the three
+// thumbs the app could tell of (lifted, rolled and lifted, never left) are ridden, whatever it tells.
+// One clause a test:
 //   game-plan/GAME-PLAN-exact-rules.md l.79, F1, "No new world ticks run while a reward overlay is open":
-//     every asking under the chest, through its reveal and its summary, stands on the world's tick it
-//     opened on, and the ride is back on the tick after;
+//     every asking under the chest, through its reveal and its summary, and under a hand that follows it,
+//     stands on the world's tick the chest opened on, and the ride is back on the tick after;
 //   game-plan/GAME-PLAN-systems.md l.22, "The horse stops when the thumb lifts", and l.91, "With no input he
 //     stands still. HIS (spine): he does not ride on by himself (D2)": the knight whose thumb lifted under
 //     the chest is at rest rider_stop_s after the ride is back, and stands where he halted; THE RED
@@ -22,8 +29,9 @@
 //     rider_stop_s before the chest opened, at every step;
 //   a steer under a chest that is taken back under it is no ride: the knight whose thumb rolled a quarter
 //     turn under the chest before it lifted is the knight whose thumb lifted, to the bit;
-//   the app's "the steer again when the ride comes back": the knight whose thumb never left rides on, his
-//     velocity and his way the never-told knight's from his time to full ride after the ride is back;
+//   the lean again when the ride comes back (the app's word under a hand): the knight whose thumb never
+//     left rides on, his velocity and his way the never-told knight's from his time to full ride after
+//     the ride is back;
 //   AS BUILT, no rule of the plan: what the chest costs the thumb that never left is less than one step of
 //     his ride;
 //   and the bed's guards on every such ride.
@@ -32,7 +40,7 @@
 // NOT HELD HERE: the bed's second seed (a ride to a chest is five times a ride to a hand); a chest with a
 // recipe's choice (the first chest of a first run has none ready); a chest he rides to across the field;
 // a turn in the last steps before the chest (hand-lift-ride holds the look back under a hand); the revive
-// prompt; the app's own words; a real thumb.
+// prompt; what the app says under a chest; a real thumb.
 // No number of the game is typed: the times are settings and the level's row, the ways are the rider's own
 // steers, the seed is the bed's, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
@@ -83,22 +91,22 @@ const ROLL = (lean: Steer): readonly Steer[] => [{ type: 'steer', x: -lean.y, y:
 
 /** What a world's tick of a ride showed, read at the first asking on it, before the step that follows. */
 interface Seen { tick: number; dir: string; vel: string; x: number; y: number }
-/** What a ride of this file met: `kind` the reward that stood open at his first asking under it, `under` the world's ticks of the askings under it, `backStep` the step the ride was back on. */
-interface Met { name: string; openAt: number; backAt: number; backStep: number; kind: string; stages: string[]; under: number[]; lean: Steer | null; told: number; rows: Map<number, Seen>; hash: string; faults: number; firstFault: string; ridden: number }
+/** What a ride of this file met: `kinds` the rewards that stood open under his thumb, in their order, `stages` the chest's, `under` the world's ticks of the askings under them, `backStep` the step the ride was back on. */
+interface Met { name: string; openAt: number; backAt: number; backStep: number; kinds: string[]; stages: string[]; under: number[]; lean: Steer | null; told: number; rows: Map<number, Seen>; hash: string; faults: number; firstFault: string; ridden: number }
 
 /** One ride on the real modules, to so many steps. */
 function rideOf(name: string, st: RunStart, steps: number, tells: boolean, under: (lean: Steer) => readonly Steer[], held: boolean): Met {
   const rows = new Map<number, Seen>();
   const underTicks: number[] = [];
   const stages: string[] = [];
-  let kind = '';
+  const kinds: string[] = [];
   let backStep = NO_TICK;
   const rider: Hand = new HandRider(tells, under, held, NO_TICK, (state) => {
     const r = state.rider;
     const open = state.run.overlay;
     // The asking the reward opens on is his first under it: openAt is still to be set by the rider.
     if (rider.backAt === NO_TICK && open !== null && (rider.openAt !== NO_TICK || open.kind === OVER)) {
-      if (kind === '') kind = open.kind;
+      if (kinds.at(-ONCE) !== open.kind) kinds.push(open.kind);
       underTicks.push(state.clock.tick);
       if (open.kind === OVER && stages.at(-ONCE) !== open.stage) stages.push(open.stage);
     }
@@ -106,7 +114,7 @@ function rideOf(name: string, st: RunStart, steps: number, tells: boolean, under
     if (!rows.has(state.clock.tick)) rows.set(state.clock.tick, { tick: state.clock.tick, dir: `${r.dir.x},${r.dir.y}`, vel: `${r.vel.x},${r.vel.y}`, x: r.pos.x, y: r.pos.y });
   }, OVER);
   const run = bedRun(name, SEED, rider, { start: st, capSteps: steps });
-  return { name, openAt: rider.openAt, backAt: rider.backAt, backStep, kind, stages, under: underTicks, lean: rider.lean, told: rider.told, rows, hash: run.hash, faults: run.faultCount, firstFault: run.faults[NONE] ?? '', ridden: run.steps };
+  return { name, openAt: rider.openAt, backAt: rider.backAt, backStep, kinds, stages, under: underTicks, lean: rider.lean, told: rider.told, rows, hash: run.hash, faults: run.faultCount, firstFault: run.faults[NONE] ?? '', ridden: run.steps };
 }
 
 /** The knights of one bed: the never-told, the lifted, the rolled and the held. */
@@ -120,7 +128,7 @@ function beds(): Bed[] {
       const name = `${view}, seed ${SEED}`;
       const never = rideOf(`${name}, never told`, st, SCOUT_STEPS, false, NO_ROLL, false);
       // The knights after him ride to the end of the watch and no farther: the steps to the ride's coming back, and the watch.
-      if (never.backStep === NO_TICK) throw new Error(`${never.name}: no chest opened and closed under him in ${SCOUT_STEPS} steps (the reward he met: "${never.kind}")`);
+      if (never.backStep === NO_TICK) throw new Error(`${never.name}: no chest opened and closed under him in ${SCOUT_STEPS} steps (the rewards he met: "${never.kinds.join(', ')}")`);
       const steps = never.backStep + WATCH + TWO;
       return {
         name,
@@ -160,8 +168,8 @@ describe('the thumb under the first chest, on the real loop: lifted he halts on 
     for (const b of BEDS) {
       expect(b.never.ridden, b.name).toBe(SCOUT_STEPS);
       for (const m of everyRide(b)) {
-        expect(m.kind, m.name).toBe(OVER);
-        expect([m.openAt, m.backAt, m.backStep, m.under.length, m.stages], m.name).toEqual([b.never.openAt, b.never.backAt, b.never.backStep, b.never.under.length, b.never.stages]);
+        expect(m.kinds[NONE], m.name).toBe(OVER);
+        expect([m.openAt, m.backAt, m.backStep, m.under.length, m.kinds, m.stages], m.name).toEqual([b.never.openAt, b.never.backAt, b.never.backStep, b.never.under.length, b.never.kinds, b.never.stages]);
         expect(m.lean, m.name).toEqual(b.never.lean);
         expect(m.openAt, m.name).not.toBe(NO_TICK);
         expect(m.backAt, m.name).toBeGreaterThan(m.openAt);
@@ -180,10 +188,10 @@ describe('the thumb under the first chest, on the real loop: lifted he halts on 
       // The roll had room under the chest: more askings under it than the roll and its nought.
       expect(b.never.under.length, b.name).toBeGreaterThan(TWO);
     }
-    console.log(`  the thumb under the first chest: ${BEDS.length} beds (${VIEWS.length} views, seed ${SEED}), ${BEDS.reduce((n, b) => n + everyRide(b).length, NONE)} rides; the chest opened on the world's ticks ${BEDS.map((b) => b.never.openAt).join(', ')}, the ride was back on the steps ${BEDS.map((b) => b.never.backStep).join(', ')}, after ${BEDS.map((b) => b.never.under.length).join(', ')} askings under it through ${BEDS.map((b) => b.never.stages.join(' and ')).join('; ')}`);
+    console.log(`  the thumb under the first chest: ${BEDS.length} beds (${VIEWS.length} views, seed ${SEED}), ${BEDS.reduce((n, b) => n + everyRide(b).length, NONE)} rides; the chest opened on the world's ticks ${BEDS.map((b) => b.never.openAt).join(', ')}, the ride was back on the steps ${BEDS.map((b) => b.never.backStep).join(', ')}, after ${BEDS.map((b) => b.never.under.length).join(', ')} askings under ${BEDS.map((b) => `${b.never.kinds.join(' then ')} (the chest's ${b.never.stages.join(' and ')})`).join('; ')}`);
   });
 
-  it('F1: no world tick runs while the chest is open: every asking under it stands on the tick it opened on, and the ride is back on the tick after', () => {
+  it('F1: no world tick runs while a reward is open: every asking under the chest, and under a hand that follows it, stands on the tick the chest opened on, and the ride is back on the tick after', () => {
     for (const b of beds()) {
       for (const m of everyRide(b)) {
         expect(m.under.length, m.name).toBeGreaterThan(ONCE);
@@ -223,7 +231,7 @@ describe('the thumb under the first chest, on the real loop: lifted he halts on 
     }
   });
 
-  it('the app\'s "the steer again when the ride comes back": the knight whose thumb never left rides on, his velocity and his way the never-told knight\'s from his time to full ride after the ride is back', () => {
+  it('the lean again when the ride comes back: the knight whose thumb never left rides on, his velocity and his way the never-told knight\'s from his time to full ride after the ride is back', () => {
     for (const b of beds()) {
       const ticks = ticksFrom(b.held, b.held.backAt + ACCEL);
       expect(ticks.length, b.name).toBeGreaterThan(STOP);
