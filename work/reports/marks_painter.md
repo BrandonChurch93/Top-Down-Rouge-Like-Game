@@ -4,6 +4,180 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 114: A CLAUSE FOR EACH STANDING MUTANT OF MARKS 111; THE HOUND'S WALK ACROSS THE JOIN STEP BY STEP; THE DARK FLOOR PLACE (Dec 7, 2026; written 10:44 AM MT, clock read)
+
+The lead's order of Dec 7, 9:35 AM MT: "Before 113 rides I want two things from you: the dark floor place on a
+sheet, and the walk of the hound across the join as a film or as stills step by step (the pop is UNKNOWN in
+motion). ... YOUR NEXT (a clause for each standing mutant of MARKS 111, each red against its mutant): YES."
+Branch agent/world-marks-edge-clauses, over MARKS 113 7df48c508b94154fb80287b24a6d27f289779b26, which holds the
+landed main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56) under MARKS 111, 112 and 113. Nothing of main was
+merged anew. NO LINE OF THE PAINTER MOVED: this rev is tests, dev tools, proofs and this section.
+
+THE REVS, each with the trailer:
+- cf91cd5226845b16ca4d3365c4bc38561bbbbfd0 five clauses in tests/world/marks/edge-fade.test.ts. The painter
+  already did what they ask, so they were green at once; each is red against its mutant (the table below).
+- 2240252692c0dfcd3ffbe9af3d2f5a0e8f02e7f9 the lap clause on a closed ring back to one box. MY SLIP, OWNED:
+  cf91cd52 held a sweep over two boxes written to catch the mutant F8a; it caught nothing and was removed.
+- f609b2cdb97ab069c96c8f7012667165d6c21da2 the dev lay walks a hound INTO the join: dev/edge-lay.ts (layClosing
+  takes a walk under nothing; the mark is then as long live as at the step 0), dev/pack-state.ts (the clock
+  goes back with such a walk where the word is `closing`), dev/edge-still.mjs (--closing-from F; a still of a
+  step under nothing is named closing-mNN).
+- 3c2ce688b188cab433ce2626ea4516534a687e28 dev/edge-walk-strip.py (--lay closing, --to N, WHAT JUMPS and THE
+  PLACE OF THE GREATEST JUMP) and ten proofs.
+- this commit: this section, and the four dark floor sheets written once more with an exact head. MY SLIP,
+  OWNED: their first head (in 3c2ce688) said "the mark's and the cut's time held"; the mark's own time runs with
+  the clock from the step 0 on. The head now says what is held: the window and the cut's time. The pictures in
+  them are the same to the count (MARKS 111's three stills were drawn once more for it).
+
+THE FIVE CLAUSES (edge-fade.test.ts; the test's own numbers STEP_BOX, STEPS_SEEN, FAR_POINT_L, STRAIGHT_MOST,
+none a number of the game):
+1. "a fade that runs into the mark's own cut: flat parts in the fade's steps, each at the strength of its
+   middle, and no fading box there (law 9)" (a holed disk, a small box on the rim).
+2. "a closed ring cut at one place far from its seam: what is left is ONE stretch, one `sector` a colour".
+3. "a lane, the sink saying a device pixel's length: each whole stretch reaches under the fade beside it by the
+   lap, and nothing else moves" (the widths with and without the pixel's length are asked equal).
+4. "a closed ring, the same: every straight part of its whole stretch is longer by the lap at each end, about
+   the same middle".
+5. "a small ring in a far view, where the lines are broad against it: no straight part stands for more than a
+   sixteenth of a turn" (the far view is the test's own, 1/10 L a point: no view of the game).
+
+THE MUTATION TABLE (a tool of mine outside the tree; MEASURED on the tree of 3c2ce688, each mutant alone and
+niced against tests/world/marks/edge-fade.test.ts alone, 70 tests; the tree read back clean after):
+- F6 "the stretch across a closed ring's seam left two": CAUGHT, 1 failed / 69 passed, by clause 2.
+- F7 "a whole bar stretch not laid out over the fade": CAUGHT, 1 / 69, by clause 3.
+- F7a "a whole bar stretch laid out at its first end alone": CAUGHT, 1 / 69, by clause 3.
+- F8 "a whole straight box on a bend not laid out over its neighbour": CAUGHT, 1 / 69, by clause 4.
+- F8b "no lap of a straight box under the sector": CAUGHT, 1 / 69, by clause 4.
+- F10 "beside the mark's own cut one flat step": CAUGHT, 1 / 69, by clause 1.
+- F10a "each step at the strength of its first end": CAUGHT, 1 / 69, by clause 1.
+- F11 "a fade laid whole through a cutting sink (law 9)": CAUGHT, 1 / 69, by clause 1.
+- F12 "the widest straight run four times as wide": CAUGHT, 1 / 69, by clause 5.
+- F12a "the widest straight run a half wider": CAUGHT, 1 / 69, by clause 5.
+- F8a, F8c, F14: STAND, 70 passed.
+The seven that stood in MARKS 111's run were F6, F7, F8, F10, F11, F12, F14; the lettered ones are mutants I
+added beside them to try the new clauses.
+STAND, each named equal or poor, STATED (read in code, held by no test):
+- F14 (`/ 4` to `/ 4096`, the nearness at which two sides are one): no law of the painter is reached through
+  its door by it; I found no shape on which the parts differ.
+- F8a (no lap between two straight boxes of one chain): the joint is still lapped from one side; equal to an
+  eye, and the clause asks each box's own length, which the other side's lap keeps.
+- F8c (`out0 = a > 0 || closed` to `a > 0`): differs only where a cut ends exactly on a closed ring's seam.
+- of MARKS 113: J11, J18, equal today, as that section says.
+STATED on clause 5: with the pale line at its floor the cap of a sixteenth of a turn binds only on a ring of
+outer radius under about 0.39 L, and the outline alone stands 0.47 L out, so it binds in no view of the game
+where the lines are at their floor. With broader lines (attacks highlighted, far views): UNKNOWN.
+
+TWO WORDING ERRORS OF MINE IN THE SECTION OF MARKS 113 BELOW, OWNED (the section is left as it was written):
+- it lists the seven as "a whole sector on a ring; the lap of a whole stretch, twice; flat steps beside a hole;
+  no `fade` through a cutting sink; two tolerances". The first is wrong: F6 is "the stretch across a closed
+  ring's seam left two".
+- "STATED: that run was on the two edge files' tests alone" is wrong: that run was on the seven edge files
+  (7 files passed, 206 tests).
+
+THE STILLS (dev/edge-still.mjs --windows wide,phoneUpright --closing 16 [--closing-from -16] --steps 4, alone and
+niced; software card, the GPU is UNKNOWN): 32 steps of the game's clock, the hound from above the place to
+under it (his box about 4.3 px a step on the computer, STATED), three stills a step (as built, the listing not
+laid, nobody's box), the dark and the pale place of LA1.1, the computer 1920x1080 and the upright phone
+1179x2556: 384 stills. For the dark floor sheets the same lay was drawn once more with MARKS 111's painter
+(edge-fade.ts, edge-ends.ts, paint.ts of bf6d1606 checked out over the tree, the stills made, the three files
+restored, the tree read back clean). The stills are thrown away; the sheets stay.
+
+THE SHEETS (assets-src/marks/proof/, the same ten mailed; every one HAND-SET and HELD, said in its head):
+Six strips by dev/edge-walk-strip.py, which PROVED before it wrote that no two neighbouring steps are one
+picture and that every step has an edge (MEASURED by the script); each floor two rows, the picture as built
+and under it the edge read from the drawn stills (black stood, red came, blue went):
+- Dusk Knight - closing wedge walk in computer HELD - 2510x1538.png (steps -16 to -1, true size)
+- Dusk Knight - closing wedge walk out computer HELD - 2510x1538.png (steps 0 to 15, true size)
+- Dusk Knight - closing wedge walk in upright phone HELD - 3006x1750.png
+- Dusk Knight - closing wedge walk out upright phone HELD - 3006x1750.png
+- Dusk Knight - closing wedge walk in at 200 percent computer HELD - 2158x2690.png (steps -9 to -3)
+- Dusk Knight - closing wedge walk out at 200 percent computer HELD - 2158x2690.png (steps 7 to 13)
+Four sheets of the dark floor place by dev/edge-pair-sheet.py, which PROVED before it wrote that the two stills
+differ (MEASURED by the script, on the sheet); three stills side by side: this rev, MARKS 111, nobody's box:
+- Dusk Knight - closing wedge dark floor hound on the join computer HELD - 1744x795.png: 443 px differ between
+  this rev and 111 (119 by more than a tenth of the scale).
+- Dusk Knight - closing wedge dark floor join partly faded computer HELD - 1744x795.png: 639 (131).
+- Dusk Knight - closing wedge dark floor hound gone by computer HELD - 1744x795.png: 267 (76); the still with
+  nobody's box IS this rev's, pixel for pixel.
+- Dusk Knight - closing wedge dark floor join partly faded upright phone HELD - 1684x790.png: 926 (186).
+These four counts are the counts of the pale place's sheets of MARKS 113 to the pixel: the listing lays the
+same lines on either floor. STATED (a probe of mine, no test): in the sheets' box the dark place differs from
+the pale one in 11,800 to 12,711 of 14,700 px on the computer, 2,300 to 2,575 of them by more than a tenth of
+the scale; its mean light is 146 to 148 of 255 against 152 to 155. The dark place is the darkest FLOOR of
+LA1.1 (light 111 against 141, tools/mark-floor), but the join lies under the mark's fill and the cut's look,
+so the box is only a little darker. A darker ground under the join than this (land 2): NOT MADE.
+
+WHAT THE STRIPS SAY OF THE POP. Figures of the strip's script, read from the drawn stills; no test holds them,
+so by the rule of Dec 5, 2:20 AM MT they are STATED. A step is one step of the game's clock.
+- THE WALK IN (the hound comes down the notch onto the join): NO POP. The tip of the V (the join and the ends
+  of its two sides, 353 px on the computer, 513 on the phone) dims step by step as his box comes near:
+  1.00 1.00 1.00 0.97 0.90 0.79 0.61 0.42 0.25 0.12 0.03, then nothing from the step -5 on. When his box
+  reaches the join and takes it, it stands at 0.03. No more than 5 px jump in any step of the walk in.
+- THE WALK OUT (his box leaves the tip downward): THE POP IS THERE, twice.
+  From the step 7 to 8 a piece comes at once at a sixth of its strength (98 px jump on the computer, 150 on
+  the phone); the tip stands at 0.17, 0.25, 0.25 for three steps (the join's one flat strength); from the step
+  10 to 11 the whole tip goes from a quarter to full in ONE step: 353 px on the computer, 513 on the phone.
+  His box's upper side stands at the pixel row 554 at the step 10 and 558 at the step 11; the lowest pixel
+  that jumps is in the row 552.
+  WHY (STATED, read in code, not probed further): a fade is laid from where a box cuts a line. When his box
+  touches neither line any more there is no cut and so no fade: the last touch ends in one step. I take it to
+  be the pop the lead ruled LEFT on Dec 7, 4:48 AM MT, at the place where it shows most (two sides and the kite
+  at once); whether it is the same in every part: UNKNOWN.
+- The two floors give the same counts but for 1 px in a few steps. The edge uncut does not change from the
+  step -4 to 15 (0 px a step): the mark's own lines do not move with its time over the walk out.
+- At the data's walking speed the hound crosses the fade's whole length in about seven steps of the clock.
+  Whether an eye catches one step's jump at that speed: UNKNOWN. NO FILM was made; nobody watched it move.
+
+LOOKED AT by me: the six strips whole (made small by my viewer), the dark rows of the two computer strips and
+of the phone's walk out in crops at 100 percent, both 200-percent strips' dark rows at 100 percent of the sheet,
+the four dark floor sheets whole at 100 percent. NOT LOOKED AT: the pale rows closely (the counts say they are
+the dark rows' twins), the phone's walk in closely, any still on a phone, anything in motion.
+WHAT A FRESH EYE WOULD FAULT, by kit/FAULTS.md:
+- flicker or pop: the tip of the V turns from grey-brown to black in one step as the hound steps off it (the
+  walk out, step 10 to 11); plain at 200 percent, slight at true size; in motion UNKNOWN.
+- visible seam or edge: for the three steps before, the tip is one flat dim patch against the two ramped
+  sides (named in MARKS 113; by design, the join has no length).
+- one thing reads as another: the thin pale line runs across the hound while the dark edge stops at his box
+  (the lead's ruling of Dec 7, 4:25 AM MT, (c): LEAVE IT).
+- flicker or pop, slight: single pixels far up the two sides come and go with his step (the dots of the edge
+  rows; 0 to 6 px a step are edge for one step alone). Named in MARKS 113; not counted in a test.
+NOT A FAULT, said so that it is not read as one: in the edge rows a short piece of the right side stands at
+the upper right through the whole walk and the left side is bare there. The edge rows show the listing only
+where it lies over the weapon's look, and the cut's look lies so; in the picture both sides run whole.
+
+MEASURED on the tree of 3c2ce688 (alone on the machine, niced, nothing beside; this section and the four sheets' heads are all that came after):
+- the marks' list (tests/world/marks and the twelve named paths beside it): 192 files, 3,360 passed / 0 failed /
+  0 skipped, 167 s. MARKS 113's tree: 3,355; the five more are the clauses.
+- tsc: 0 errors. Build: exit 0, dist/ 996 files.
+- the whole npm test: NOT RUN (the lead's rule of Dec 6, 3:36 AM MT).
+- src/data/MANIFEST.json: NOT MOVED against c1274b26 (git diff, no line). Stored rides: NOT PLAYED.
+- free space 12 GB, after my own old stills of landed rounds were thrown away (out/ alone, no file of the repo).
+
+A SCARE, OWNED: a probe of mine (/tmp, outside the tree) loaded every still whole and took 7.6 of the 7.9 GB;
+I killed it. Nothing ran beside it and nothing was lost. It now reads a crop about the join.
+
+PICKS (three):
+- the far view of clause 5 is the test's own (1/10 L a point): the cap binds in no view of the game at the
+  lines' floor (kit/03 l.114, "this part is code"; no line of the plan names a view for it).
+- a jump is a change of more than a tenth of the scale in a channel from a step to the next, and the place
+  measured is the place of the greatest jump (dev/edge-walk-strip.py, MUCH; the strip's own, no number of the
+  game; the same tenth as dev/edge-pair-sheet.py).
+- a walk under nothing lays the mark as long live as at the step 0 (dev/edge-lay.ts, layClosing), so that the
+  walk in shows the mark the walk out starts with.
+
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,074 working minutes at this writing.
+
+NOT DONE (new rows; the older rows below stand):
+- a FILM of the walk across the join (stills step by step alone); the pop in motion stays UNKNOWN.
+- the hound coming at the tip from under it, or across one side: the walk here is straight down the notch.
+- a cure of the pop: none is ordered and none is built. If one is wanted, my pick is a fade that also runs from
+  a box standing within the fade's length of the line without touching it; it would move the live painter.
+- clauses for F14, F8a, F8c, J11, J18 (named equal or poor above, STATED).
+- the Toll Returns' own mark in the game itself with the join; elites; the closing ring with an open hole on a
+  sheet; a darker ground under the join; the single pixels along a cut side counted in a test.
+
+
+
 ## MARKS 113: THE FADE ON A CLOSING WEDGE AS ONE PART (Dec 7, 2026; written 9:26 AM MT, clock read)
 
 The lead's order of Dec 7, 8:09 AM MT: "YES, the fade on a closing wedge as ONE part, red first." Branch
