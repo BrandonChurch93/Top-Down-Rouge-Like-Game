@@ -430,6 +430,9 @@ export interface KegFacts {
   readonly laneWideL: number;
 }
 
+/** The form of the scene's second item of a keg in the air, its shadow on the ring's middle (the scene's kegs.ts, KEG_SHADOW_FORM: the same word). */
+export const KEG_SHADOW_FORM = 'shadow';
+
 /** What the scene hands of a keg (src/contracts/world.ts, WorldItem; `flown` from the scene's T48 on). */
 interface KegItem { readonly id: number; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly size: number; readonly angle: number; readonly t: number; readonly flown?: number }
 
