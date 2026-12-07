@@ -30,8 +30,9 @@
 //   a steer under a chest that is taken back under it is no ride: the knight whose thumb rolled a quarter
 //     turn under the chest before it lifted is the knight whose thumb lifted, to the bit;
 //   the lean again when the ride comes back (the app's word under a hand): the knight whose thumb never
-//     left rides on, his velocity and his way the never-told knight's from his time to full ride after
-//     the ride is back;
+//     left rides on: from his time to full ride after the ride is back his velocity and his way are the
+//     never-told knight's on every tick that knight still rides the velocity he rode in on (open ground:
+//     at a solid the rules slide each knight where he meets it), and he is at rest on none;
 //   AS BUILT, no rule of the plan: what the chest costs the thumb that never left is less than one step of
 //     his ride;
 //   and the bed's guards on every such ride.
@@ -237,16 +238,22 @@ describe('the thumb under the first chest, on the real loop: lifted he halts on 
     }
   });
 
-  it('the lean again when the ride comes back: the knight whose thumb never left rides on, his velocity and his way the never-told knight\'s from his time to full ride after the ride is back', () => {
+  it('the lean again when the ride comes back: the knight whose thumb never left rides on: from his time to full ride after the ride is back his velocity and his way are the never-told knight\'s on every tick that knight still rides the velocity he rode in on, and he is at rest on none', () => {
     for (const b of beds()) {
+      // The velocity the never-told knight rode in on, and the ticks of the watch on which he still rides it:
+      // open ground. Where a solid stands in his way the rules slide each knight where he meets it, and the
+      // knight who lost a part of a step meets it elsewhere (seen on the bed's second seed under a chest).
+      const rodeIn = at(b.never, b.never.openAt).vel;
       const ticks = ticksFrom(b.held, b.held.backAt + ACCEL);
-      expect(ticks.length, b.name).toBeGreaterThan(STOP);
-      for (const tick of ticks) {
+      const open = ticks.filter((tick) => at(b.never, tick).vel === rodeIn);
+      expect(open.length, b.name).toBeGreaterThan(STOP);
+      for (const tick of open) {
         const row = at(b.held, tick);
         const twin = at(b.never, tick);
-        expect(row.vel, `${b.name}, tick ${tick}`).not.toBe(AT_REST);
         expect([row.vel, row.dir], `${b.name}, tick ${tick}`).toEqual([twin.vel, twin.dir]);
       }
+      // And he rides on every tick of the watch, on open ground or at a solid.
+      for (const tick of ticks) expect(at(b.held, tick).vel, `${b.name}, tick ${tick}`).not.toBe(AT_REST);
     }
   });
 
