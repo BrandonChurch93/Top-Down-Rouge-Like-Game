@@ -32,7 +32,9 @@
 // two sides of a closing wedge meet, the stroke lays a kite of two `tri` (shapes.ts, stroke), no piece of a
 // line. The band's kite JOINS the two ends of the pieces that lie on its sides: the line runs through it and
 // it has no length. A box that meets the kite takes the join: nothing of it is laid and the line fades from
-// it both ways. Else the join wears ONE strength, the line's at that place: whole, every stroke's own kite
+// it both ways. A box that stands near the kite and does not meet it: the join says how far (its `gap`), and
+// the line fades from that way both ways (edge-ends.ts, the nearest box).
+// Else the join wears ONE strength, the line's at that place: whole, every stroke's own kite
 // as it came; faded, of every stroke its kite BARE of the later strokes (FadeStroke, `bare`), so that no
 // colour lies under a faded line there either (law 8). A stroke narrower than the band reaches further into
 // the join than the band's piece does (the pale line's two sides meet nearer the wedge than the dark one's):
@@ -175,6 +177,16 @@ function offTri(t: readonly Pt[], x: number, y: number): number {
   return inside ? 0 : least;
 }
 
+/** How far a triangle lies from a box: 0 where they meet or touch; no number of a box that is none. */
+function triOff(t: readonly Pt[], b: LaidBox): number {
+  if (!(b.x1 > b.x0) || !(b.y1 > b.y0)) return Infinity;
+  if (triMeets(t, b)) return 0;
+  let least = Infinity;
+  for (const [x, y] of t) least = Math.min(least, Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1)));
+  for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) least = Math.min(least, offTri(t, x, y));
+  return least;
+}
+
 /** The place of a piece's middle at its first end (`end` 0) or its last (1). */
 function endAt(p: EdgePiece, end: 0 | 1): Pt {
   if (p.kind === 'arc') {
@@ -313,7 +325,10 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       }
     });
     if (on.length !== 2 || (on[0]! >> 1) === (on[1]! >> 1)) return false;
-    joint = { a: on[0]!, b: on[1]!, taken: ask.boxes.some((b) => tris.some((t) => triMeets(t, b))) };
+    // The join's gap: how far its triangles lie from the nearest box (nothing where one meets them).
+    let gap = Infinity;
+    for (const b of ask.boxes) for (const t of tris) gap = Math.min(gap, triOff(t, b));
+    joint = { a: on[0]!, b: on[1]!, taken: ask.boxes.some((b) => tris.some((t) => triMeets(t, b))), gap };
   }
   /** Whether an end of a piece lies on the join. */
   const joins = (i: number, end: 0 | 1): boolean => joint !== null && (joint.a === i * 2 + end || joint.b === i * 2 + end);

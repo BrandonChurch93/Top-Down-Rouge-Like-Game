@@ -84,26 +84,26 @@ const count = (boxes: readonly LaidBox[]): { square: number; faded: number } => 
 // The counts of the day (the head), the caps in the order of CAPS.
 const WHOLE = 16;
 const ALONG: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 62, faded: 28 },
-  cap_ipad: { square: 58, faded: 26 },
-  cap_event_phone: { square: 58, faded: 26 },
-  cap_computer: { square: 58, faded: 26 },
-  cap_event_ipad: { square: 58, faded: 26 },
-  cap_event_computer: { square: 62, faded: 26 },
+  cap_phone: { square: 62, faded: 44 },
+  cap_ipad: { square: 58, faded: 44 },
+  cap_event_phone: { square: 58, faded: 44 },
+  cap_computer: { square: 58, faded: 40 },
+  cap_event_ipad: { square: 58, faded: 40 },
+  cap_event_computer: { square: 62, faded: 46 },
 };
 const OVER: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 1020, faded: 156 },
-  cap_ipad: { square: 104, faded: 44 },
-  cap_event_phone: { square: 104, faded: 44 },
-  cap_computer: { square: 128, faded: 42 },
-  cap_event_ipad: { square: 128, faded: 42 },
-  cap_event_computer: { square: 108, faded: 40 },
+  cap_phone: { square: 1020, faded: 160 },
+  cap_ipad: { square: 104, faded: 192 },
+  cap_event_phone: { square: 104, faded: 192 },
+  cap_computer: { square: 128, faded: 182 },
+  cap_event_ipad: { square: 128, faded: 182 },
+  cap_event_computer: { square: 108, faded: 200 },
 };
 // The dearest count of bodies along the outer outline by its faded parts, of every count from one to the
 // largest cap; and the crowd that was the dearest by the steps of before, which the lead's ruling of
 // Dec 7, 2026, 5:20 AM MT was made on ("24 along the rim").
-const DEAREST = { n: 38, square: 1255, faded: 186 } as const;
-const RULED_ON = { n: 24, square: 1030, faded: 152 } as const;
+const DEAREST = { n: 37, square: 1219, faded: 182 } as const;
+const RULED_ON = { n: 24, square: 1030, faded: 166 } as const;
 // THE WORK OF THE LAYING, IN TIME (MEASURED on a page of the day, Dec 7, 2026, software card: with the
 // largest cap of a window over the band the faded laying took 57 ms a picture where the square one took 9:
 // the reading of the boxes grew with the square of the crowd). No law of the game: a guard of the test's
@@ -152,10 +152,14 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
     expect(dear).toEqual(DEAREST);
     for (const cap of CAPS) expect(ALONG[cap]!.faded).toBeLessThanOrEqual(DEAREST.faded);
     expect(count(along(RULED_ON.n, OUTER + N.outsetL))).toEqual({ square: RULED_ON.square, faded: RULED_ON.faded });
-    // The fade is one part an end: every faded part of that crowd is the scene's fading box or whole.
+    // The fade is the scene's fading box, no steps: a part of that crowd that is neither whole nor a fading
+    // box is the flat box UNDER one (a line that rises from a strength above nothing, where a second body
+    // stands beside it: the nearest-box law of Dec 7, 2026, 11:01 AM MT; edge-fade.ts) or a flat run between
+    // two bodies, so there are no more of them than fading boxes. Before that law there was none.
     const parts = lay(along(RULED_ON.n, OUTER + N.outsetL), EDGE_FADE.steps);
-    expect(parts.filter((p) => p.shape !== 'fade' && p.alpha < 1)).toEqual([]);
-    expect(parts.filter((p) => p.shape === 'fade').length).toBeGreaterThan(0);
+    const fades = parts.filter((p) => p.shape === 'fade').length;
+    expect(fades).toBeGreaterThan(0);
+    expect(parts.filter((p) => p.shape !== 'fade' && p.alpha < 1).length).toBeLessThanOrEqual(fades);
   });
 
   it('the largest cap over the band: the faded laying takes no more than TIMES_SQUARE the time of the square one', () => {
