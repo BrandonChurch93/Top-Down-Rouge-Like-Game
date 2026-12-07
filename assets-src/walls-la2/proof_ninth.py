@@ -12,9 +12,9 @@ file of make.py moves, nothing is in a pack or in the game; the rim rides nothin
  - TAKE 8 HELD AND LAPPED (held_foot): the take's two strips read as the eighth sheet reads them (THE LINE: a
    strip's last column solid from end to end). Each strip is PARTED INTO ITS LEAVES (leaves_of: every px goes to
    the lit spot it lies nearest by the way that crosses the least dark), and a leaf is kept whole or dropped
-   whole, so that every edge is a leaf's own. ON THE GROUND'S SIDE the take's own outline, row by row, is made as
-   shallow as today's foot is deep at its deepest (its tongues stay where they are, only shallower) and a leaf
-   that crosses that outline is dropped. ON THE WALL'S SIDE a leaf may go as far as LAP px of the take past the
+   whole, so that every edge is a leaf's own. ON THE GROUND'S SIDE the take's own outline, row by row, is kept
+   where it is shallow and its tongues are cut back to today's deepest foot less half a leaf; a leaf is kept if
+   its middle lies inside that outline and no px of it lies past today's reach. ON THE WALL'S SIDE a leaf may go as far as LAP px of the take past the
    line: one that lies whole within the lap is kept whole, one that goes on past it fades from whole at the line
    to nothing at the lap's end. The foot so made is laid at the eighth sheet's size and lightness, OVER the run
    (the eighth laid it under), so that the wall's picture no longer ends on one straight upright line. The line of
@@ -55,7 +55,8 @@ PROMPT10 = 'prompts/take10_side_right.txt'
 PASSED_IN10 = ('prompts/take3_input_run_top_crop.png', 'LA2', 'prompts/take5_input_left_side_crop.png')
 LAP = 30                        # px of the take: how far past the line, over the wall, a leaf may go ("a few pixels": 13.5 of the cut; the second strip is solid 31 past its line)
 LEAF_SOFT = 1.5                 # px of the take: the lightness is smoothed so much before the leaves are parted
-LEAF_SPOT = 7                   # px of the take: a leaf has one lit spot within so far (a leaf of take 8's ivy is about five times this across, read by eye)
+LEAF_SPOT = 5                   # px of the take: a leaf has one lit spot within so far (a leaf of take 8's ivy is about seven times this across, read by eye)
+LEAF_HALF = 17                  # px of the take: half a leaf; the held outline lies so far short of today's reach, since a leaf is kept by its middle
 CLOSE = (150, 260, 3)           # columns and rows of the left wall's still shown about the line, and how many times its size
 SHOWN_TAKE = 2                  # the takes are shown at one px of so many
 T = "Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, ninth sheet"
@@ -86,14 +87,16 @@ def held_foot(tag, path, want_light, reach_cut):
         cut = a[r0:r1, c0:c1].copy(); s = solid[r0:r1, c0:c1].copy()
         xx = np.broadcast_to(np.arange(c0, c1)[None, :], s.shape)
         lab, n = leaves_of(cut, s); idx = np.arange(1, n + 1)
-        # THE GROUND'S SIDE: the take's own outline, row by row, made as shallow as today's foot is deep at its deepest;
-        # a leaf is kept if it lies whole inside that outline
+        # THE GROUND'S SIDE: the take's own outline, row by row, its tongues cut back to today's deepest less half a leaf;
+        # a leaf is kept if its middle lies inside that outline and no px of it lies past today's reach
         own = np.where(s.any(1), s.shape[1] - np.argmax(s[:, ::-1], 1) + c0 - 1 - line, 0).astype(float)
         soft = ndimage.gaussian_filter1d(own, LEAF_SPOT * 2, mode='nearest')
-        bound = np.minimum(soft * reach / soft.max(), reach)
-        past_g = xx - line - bound[:, None]                      # px past the held outline
+        most = reach - LEAF_HALF
+        bound = np.minimum(soft, most)                           # the take's own outline, its tongues cut back
         over = (line - xx).astype(float)                         # px past the line, into the wall
-        out_g = ndimage.maximum(np.where(over <= 0, past_g, -1e9), lab, idx) > 0     # the leaf crosses the held outline: dropped whole
+        at = np.array(ndimage.center_of_mass(s, lab, idx))       # each leaf's middle: row, column
+        mid_past = at[:, 1] + c0 - line - bound[np.clip(np.rint(at[:, 0]).astype(int), 0, len(bound) - 1)]
+        out_g = (mid_past > 0) | (ndimage.maximum(xx - line, lab, idx) > reach)     # the leaf's middle lies past the held outline, or the leaf goes past today's reach: dropped whole
         out_w = ndimage.maximum(over, lab, idx) >= LAP                               # the leaf goes on past the lap's end: it fades
         on_g = ndimage.maximum(-over, lab, idx) >= 0                                 # the leaf has a px on the ground's side or on the line
         keep = np.isin(lab, idx[~out_g]) & s
@@ -238,7 +241,7 @@ def main():
     takes['10']['its_strips_as_placed_in_scratch_not_cut_into_the_repo'] = {k: v for k, v in right10.items() if k not in ('pieces', 'source')} | {'pieces': [{k: v for k, v in p.items() if k not in ('run', 'foot', 'sha256')} for p in right10['pieces']]}
     numbers = {'made': 'python3 assets-src/walls-la2/proof_ninth.py', 'tree': here, 'main_in_it': MAIN, 'model': MODEL, 'the_takes': takes, 'the_walls_on_the_phone': walls,
                'the_feet_of_the_left_side_as_cut_now_mean_lightness': round(want, 2), 'the_datas_start_of_the_view': sL['now'][2], 'camera_wall_overscan_L': sL['now'][3], 'px_to_one_L_of_the_still': round(pxl, 3),
-               'picks': {'LAP': LAP, 'LEAF_SOFT': LEAF_SOFT, 'LEAF_SPOT': LEAF_SPOT, 'CLOSE': list(CLOSE), 'SHOWN_TAKE': SHOWN_TAKE, 'and_the_eighth_sheets': 'proof_eighth.py: LEAF_SCALE, LEAF_GAP', 'and_the_seventh_sheets': 'proof_seventh.py: HOLD_NEAR',
+               'picks': {'LAP': LAP, 'LEAF_SOFT': LEAF_SOFT, 'LEAF_SPOT': LEAF_SPOT, 'LEAF_HALF': LEAF_HALF, 'CLOSE': list(CLOSE), 'SHOWN_TAKE': SHOWN_TAKE, 'and_the_eighth_sheets': 'proof_eighth.py: LEAF_SCALE, LEAF_GAP', 'and_the_seventh_sheets': 'proof_seventh.py: HOLD_NEAR',
                          'and_make_pys': 'SOLID_FROM, FULL, END_IN; the picks of its make.json', 'and_the_sixth_sheets': 'proof_sixth.py: STILLS_L, STILLS_R, WALL_BOX, WALL_UP_L'}, 'pages': []}
     wl, wr = walls['left'], walls['right']
     reach = lambda w: f"{R(w)['a_twentieth_of_the_rows_reach_no_further_than']} to {R(w)['all_but_a_twentieth']} L (half the rows {R(w)['half_of_them']}, the most {R(w)['most']})"
@@ -250,8 +253,8 @@ def main():
                f"All of it laid BY SCRIPT AS A MOCK on the upright phone, the knight at the line, the view at the data's start {sL['now'][2]}. NOTHING IS CUT INTO A PIECE; no file of make.py moves; nothing is in a pack or in the game; the rim rides nothing."),
               ('TAKE 8 HELD AND LAPPED, WHAT THE SCRIPT DID (the take\'s bytes are untouched)', f"The take's two strips are read as on the eighth sheet (THE LINE: a strip's last column solid from end to end) and laid at the same size ({p8.LEAF_SCALE} px of the cut to one of the take) and lightness (times {facts_h['one_figure_on_every_px']}). "
                f"Each strip is PARTED INTO ITS LEAVES by script (every px to the lit spot it lies nearest by the way that crosses the least dark: {lv[0]['leaves_found']} and {lv[1]['leaves_found']} leaves found), and a leaf is kept whole or dropped whole, so that every edge is a leaf's own and no straight cut. "
-               f"ON THE GROUND'S SIDE the take's own outline, row by row (it reaches {lv[0]['the_takes_own_reach_px'][1]} and {lv[1]['the_takes_own_reach_px'][1]} px of the take at its tongues), is made as shallow as today's foot is deep at its deepest ({reach_cut} px of the cut, {round(reach_cut / cut, 3)} L): its tongues stay where they are, only shallower; "
-               f"a leaf that crosses that outline is dropped ({lv[0]['dropped_whole_past_the_held_outline']} and {lv[1]['dropped_whole_past_the_held_outline']} leaves). "
+               f"ON THE GROUND'S SIDE the take's own outline, row by row (it reaches {lv[0]['the_takes_own_reach_px'][1]} and {lv[1]['the_takes_own_reach_px'][1]} px of the take at its tongues), is kept where it is shallow and its tongues are cut back, leaf by leaf, to today's deepest foot ({reach_cut} px of the cut, {round(reach_cut / cut, 3)} L) less half a leaf: "
+               f"a leaf is kept if its middle lies inside that outline and no px of it lies past today's reach, else dropped ({lv[0]['dropped_whole_past_the_held_outline']} and {lv[1]['dropped_whole_past_the_held_outline']} leaves). "
                f"ON THE WALL'S SIDE a leaf may go as far as {LAP} px of the take past the line ({lap_cut} px of the cut, {facts_h['the_lap_L']} L): {lv[0]['kept_whole_over_the_wall']} and {lv[1]['kept_whole_over_the_wall']} leaves lie whole within that lap and are kept whole; one that goes on past it fades from whole at the line to nothing at the lap's end ({lv[0]['faded_over_the_wall']} and {lv[1]['faded_over_the_wall']}). "
                "The foot is laid OVER the run (the eighth laid it under). Nothing is painted. The line of the rules does not move: the foot is flat, on the ground and on the wall's edge, under every body."),
               ('TAKE 10, HOW IT IS LAID', f"NOT CUT: as the fifth sheet laid take 5. Its soft px (alpha under {mk.SOLID_FROM}: {haze10['px_soft']} px, {haze10['share_of_the_picture']} of the picture) are left out, its two strips are read by make.py's own cut into a scratch folder and laid at the right wall; "
