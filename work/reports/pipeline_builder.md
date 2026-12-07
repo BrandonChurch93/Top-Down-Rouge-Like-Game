@@ -2,6 +2,26 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 12:35 PM MT: HELD, not handed in: the health a boss or a giant enters with, every level; the stronger form in the whole game (58b7f014e797148f95171c88b8e565146cd4df67)
+
+**WHY:** `strong_boss_mult` was named in no test. The boss's own test of health (tests/sim/boss/health.test.ts) asks the two bosses of the first level of the first land, where none is of the stronger form: the stronger form's health and every level past the first were asked nowhere.
+
+**WHAT:** NEW `tests/data/boss-health-in-play.test.ts` (18 tests); game-plan/BALANCE.md l.177, l.232, l.239 to l.242, l.943, l.944.
+- EVERY LEVEL, the boss's own bed (tests/sim/boss/helpers.ts, the real boss module): 216 fights of 80 levels (27 a land: 12 of the stronger form, 3 giants) are warned and run to the tick the body stands in the ring; its health is asked to be the plan's product written out in the test (`hp_boss`, the share `boss_scaling_share` of the level's and the land's growth, the place of `boss_slot_mult`, `last_boss_hp_mult_l12`, `strong_boss_mult`, `giant_hp_share`), whole, of the Boss class, a boss or a giant as its row says.
+- OF THE DATA, by the plan's letter, the two level numbers read from the settings' own rows (a fault when a row no longer reads so, shown): no fight under "from level 5" is of the stronger form; the levels of two fights are "levels 1 and 2" in every land (the build tells a two-boss level by the count of its fights, a PICK of src/sim/boss/kit.ts: the two readings are held to be one).
+- THE WHOLE GAME (real modules, the game's first start laid on the level, kept alive, an EveryTickRider answers what stops the clock): LA1.6 and LA8.6 (first boss plain), LA1.7 and LA8.7 (first boss of the stronger form) each ridden to the tick that boss stands in the ring: the same product; and the stronger beside the plain, each one's share of growth taken out, is `strong_boss_mult`.
+
+**MEASURED (12:29:02 to 12:33:58 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 114 files, 688 passed, 0 failed, 0 skipped (12:29:16 to 12:33:40 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run.
+- The stronger form is first met at level 5 in lands 1 to 3 and at level 6 in lands 4 to 8. In the ring on tick 12,780: LA1.6 Fox Plunder-Rider 2,794; LA1.7 Battlement Gargoyle (stronger) 3,641; LA8.6 Smoke-Chain Bearer 4,803.7; LA8.7 Hierarch of the Host (stronger) 6,309.05.
+- THE FILE'S COST: 84 s alone (four whole rides of 16 to 29 s each); the own list took 4 min 24 s with it (3 min 59 s the run before).
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed; 12:25:20 to 12:28:54 PM), 13 of 13 red: the asked strong factor x1.02 and left out, the giant share left out, the two-boss factor left out, second and last swapped, a lord level's second boss asked as its last, the share of growth x1.02, the whole growth taken, the stronger form asked from one level later (1 test red: the data's), the two-boss levels read wrong, the row's words changed (the named fault); in the whole game the health read 1% high (4 red) and the strong factor left out (2 red). A 14th change of mine was the same reading written another way and stayed green: no perturbation.
+- NOT asked: a lord's health (tests/sim/boss/lords/); the second and the last boss in the whole game (the boss's bed alone); a helper's health; the length of a fight.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves; no file of src/ moves.
+
+**THE LEAD'S NOTICE OF 11:58 AM, ANSWERED 12:19 PM:** YES to the weapons helper and to the lead on the part tests/data/fireball-quiver-in-play.test.ts of his 9de36d5e6c124728fe8282b27bb361adf23fa6cc (read by gh api, not run, not merged): the cap read from the data; lone foe and evolved middle foe at min(extras, cap); the two mirrored foes at max <= cap and the sum = min(extras, cap + cap). I leave that file alone until his commit is on main.
+
 ## Dec 7, 2026, 12:16 PM MT: HELD, not handed in: the speed a tilted stick asks, in play (659b1e3169be0ccc2b1ffc69cb212a732b784edb)
 
 **WHY:** `steer_analog_curve` was named in no test (my list of settings named in src/ and in no test). The rider's own test (tests/sim/rider/motion.test.ts, "a stick") asks the two ends and sets one ridden speed beside the rider's own function, so it holds whatever the exponent is.
