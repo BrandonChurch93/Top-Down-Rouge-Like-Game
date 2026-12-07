@@ -9,7 +9,8 @@
 // where they fell ... Remove off-screen ordinary enemies without loot"; game-plan/BALANCE.md l.407, "Runner
 // that escapes (LR32) | ... the ring breaks into gems worth 0.75 of a level (`runner.escape_payout_levels`";
 // the cost of a level as the plan's model printed it (game-plan/model/balance_model_output.txt l.5, "XP
-// needed for each level-up (level 1 to 30)"; game-plan/BALANCE.md l.354, the curve).
+// needed for each level-up (level 1 to 30)"; game-plan/BALANCE.md l.354, the curve: `curveCost` gives it on
+// the three settings `xp_first`, `xp_step`, `xp_curve`, for a test to ask the model's list against).
 //
 // A body another body called pays nothing (game-plan/ENEMIES-behaviours.md l.343, the children of a split:
 // "They give no experience so the same parent does not pay twice"; l.369, a Summoner's: "give no independent
@@ -35,6 +36,7 @@
 import { readFileSync } from 'node:fs';
 import { expect } from 'vitest';
 import { settings } from '../../src/data/index';
+import settingsProvenance from '../../src/data/provenance/settings.json';
 import type { EnemyForm, RunPhase, SimEvent, State } from '../../src/sim/contract/index';
 
 const S = settings as unknown as Record<string, { value: unknown } | undefined>;
@@ -89,6 +91,28 @@ export function levelCosts(): { from: number; to: number; needs: number[] } {
   const needs = numbers(lines[0]!.slice(colon + 1));
   if (needs.length !== to - from + 1 || needs.length === 0) throw new Error(`${MODEL_OUTPUT}: the line "${NEEDS_LINE}" names the levels ${from} to ${to} and holds ${needs.length} costs`);
   return { from, to, needs };
+}
+
+/** The three settings of the experience curve, and the curve as the plan writes it in code marks (game-plan/BALANCE.md l.354). */
+const CURVE = ['xp_first', 'xp_step', 'xp_curve'] as const;
+export const CURVE_FORMULA = '`xp_first + xp_step x (n - 1) + floor(xp_curve x (n - 1)^2)`';
+
+/**
+ * The cost of the next level from level n by the plan's curve on its three settings: "XP for the next level
+ * from level n: `xp_first + xp_step x (n - 1) + floor(xp_curve x (n - 1)^2)`". It stops by name where the
+ * plan's file of the first of the three (src/data/provenance/settings.json) no longer writes the curve so.
+ */
+export function curveCost(): (n: number) => number {
+  const file = (settingsProvenance as unknown as Record<string, { file: string } | undefined>)[CURVE[0]]?.file;
+  if (!file) throw new Error(`src/data/provenance/settings.json holds no file for \`${CURVE[0]}\``);
+  const at = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n').findIndex((l) => l.includes(CURVE_FORMULA));
+  if (at < 0) throw new Error(`${file} no longer writes the experience curve as ${CURVE_FORMULA}`);
+  const [first, step, curve] = CURVE.map((name) => {
+    const value = S[name]?.value;
+    if (typeof value !== 'number') throw new Error(`${file} l.${at + 1} writes the curve on \`${name}\` and the data holds no number of that name`);
+    return value;
+  }) as [number, number, number];
+  return (n) => first + step * (n - 1) + Math.floor(curve * (n - 1) ** 2);
 }
 
 /** Watches the experience on the ground of one ride: `before` ahead of each step, `after` behind it with the step's events. */

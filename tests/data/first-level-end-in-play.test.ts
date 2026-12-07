@@ -32,6 +32,11 @@
 //     balance_model_output.txt l.5, "XP needed for each level-up (level 1 to 30)"): after every step that
 //     gives experience, all the experience the run has told (the event `xpGained`) is what the levels he
 //     has left cost by that list and what he holds toward the next, and he never holds a level's whole cost;
+//     and that list is, level by level, the curve of l.354 on `xp_first`, `xp_step` and `xp_curve` (no ride);
+//   the health a body comes with (game-plan/BALANCE.md l.236 to l.240, l.939, l.940, l.959;
+//     game-plan/ENEMIES-bosses.md l.70; kept and asked by tests/data/health-asked.ts, which says at its head
+//     what is asked of each kind of body): its class's setting times the clock's, the level's and the land's
+//     factor, an elite `hp_elite` times the share of its body's class, a returned elite what it withdrew with;
 //   the gems (game-plan/BALANCE.md l.947: "`xp_fodder`, `xp_light`, `xp_medium`, `xp_heavy`, `xp_elite` |
 //     1, 2, 4, 8, 30 | Experience per kill"; game-plan/BALANCE-build.md l.126: "One per eligible ordinary,
 //     Plunderer or elite death; boss or lord pays the one ring-break reward ... no helper or no-loot child
@@ -73,8 +78,10 @@ import { GOLD_EVENT } from '../../src/sim/director/index';
 import { goldRunner } from '../../src/sim/director/plan-of-level';
 import { buildModules, createSim } from '../../src/sim/index';
 import { EveryTickRider } from '../sim/integration/bed';
-import { GemWatch, LIVE, askGems, gemsTold, levelCosts } from './gems-asked';
+import { CURVE_FORMULA, GemWatch, LIVE, askGems, curveCost, gemsTold, levelCosts } from './gems-asked';
 import type { GemStep } from './gems-asked';
+import { HealthWatch, askHealth, healthTold } from './health-asked';
+import type { Born } from './health-asked';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
@@ -112,6 +119,8 @@ describe('the first level comes to its end where the data says, in play', () => 
     /** The run level and what he held before the first step. */
     xpFirst: { level: number; current: number };
     gems: GemStep[];
+    /** Every body on the step it first stood on the field (tests/data/health-asked.ts). */
+    born: Born[];
     /** For each close of a hand or a chest that let play go on and was followed by a hit: the world's ticks from the close to the first hit after it. */
     hitAfterClose: number[];
     /** Each such close: its tick, and the tick before which no hit lands as it stood before the closing step and after it. */
@@ -142,6 +151,8 @@ describe('the first level comes to its end where the data says, in play', () => 
     let told = 0;
     // The experience on the ground, watched step by step (tests/data/gems-asked.ts).
     const watch = new GemWatch(state);
+    // The health each body comes with, kept as it comes (tests/data/health-asked.ts).
+    const health = new HealthWatch(state);
     const hitAfterClose: number[] = [];
     const closes: Ride['closes'] = [];
     let closedAt = -1;
@@ -172,11 +183,12 @@ describe('the first level comes to its end where the data says, in play', () => 
       if (open && state.run.overlay === null && state.run.phase === LIVE) { closedAt = tickBefore; closes.push({ tick: tickBefore, safeBefore, safeAfter: state.rider.safetyUntil }); }
       if (gave) xp.push({ tick: state.clock.tick, told, level: state.xp.level, current: state.xp.current });
       watch.after(report.events);
+      health.after(report.events);
       const by = land * state.build.derived.goldMult;
       if (by < least) least = by;
       if (by > most) most = by;
     }
-    kept = { events, end: state.run.end, gold: state.gold, least, most, stored, carried, picked, xp, xpFirst, gems: watch.steps, hitAfterClose, closes };
+    kept = { events, end: state.run.end, gold: state.gold, least, most, stored, carried, picked, xp, xpFirst, gems: watch.steps, born: health.born, hitAfterClose, closes };
     return kept;
   }
 
@@ -449,6 +461,19 @@ describe('the first level comes to its end where the data says, in play', () => 
     console.log(`first level whole, seed ${SEED}: ${last.told.toFixed(1)} experience told in ${xp.length} steps (${[...by].map(([source, sum]) => `${source} ${sum.toFixed(1)}`).join(', ')}); he ends at level ${last.level} holding ${last.current.toFixed(1)}; ${asked} steps asked against the list of levels ${from} to ${to}`);
   }, RUNS_THE_LOOP_MS);
 
+  it('reads the same cost of every level from the model\'s list as the plan\'s curve gives on xp_first, xp_step and xp_curve', () => {
+    // No ride: the list the experience in play is asked against (the test above) is the curve of
+    // game-plan/BALANCE.md l.354 on its three settings, level by level (tests/data/gems-asked.ts, curveCost:
+    // it stops by name where the plan no longer writes the curve so).
+    const { from, to, needs } = levelCosts();
+    const cost = curveCost();
+    expect(needs.length).toBeGreaterThan(1);
+    for (let n = from; n <= to; n += 1) expect(needs[n - from], `level ${n} by ${CURVE_FORMULA}`).toBe(cost(n));
+    // Of use: the list is no flat one and no straight one (the curve's last part bends it).
+    const steps = needs.slice(1).map((need, i) => need - needs[i]!);
+    expect(new Set(steps).size).toBeGreaterThan(1);
+  });
+
   it('lays for each body he kills a gem of its own setting, and makes or loses no experience on the ground', () => {
     const { gems } = ride();
     // Every step is asked by tests/data/gems-asked.ts (askGems), which says at its head what is asked of each kind of step.
@@ -457,6 +482,20 @@ describe('the first level comes to its end where the data says, in play', () => 
     expect(tally.settlingSteps).toBeGreaterThan(0);
     expect(tally.settled).toBeCloseTo(0, 6);
     console.log(`first level whole, seed ${SEED}: the gems: ${gemsTold(tally)}`);
+  }, RUNS_THE_LOOP_MS);
+
+  it('brings each body with its class\'s health times the clock\'s factor, an elite with its share of hp_elite, and a returned elite with what it withdrew with', () => {
+    const { events, born } = ride();
+    // Every body is asked by tests/data/health-asked.ts (askHealth), which says at its head what is asked of each kind.
+    const tally = askHealth(born, level);
+    console.log(`first level whole, seed ${SEED}: the health: ${healthTold(tally)}`);
+    expect([...tally.names.values()].reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+    // Every elite the ride told arrived is asked, and every one it told returned.
+    const shared = [...tally.shared.values()].reduce((a, b) => a + b, 0);
+    expect(shared + tally.unshared).toBe(of(events, 'eliteArrived').length);
+    expect(tally.returns).toBe(of(events, 'eliteReturned').length);
+    // Of use: the clock's factor grew over the level.
+    expect(tally.most).toBeGreaterThan(tally.least);
   }, RUNS_THE_LOOP_MS);
 
   it('lets no hit land on him sooner after a hand or a chest closes than overlay_safety_s, and holds him safe no longer than it', () => {
