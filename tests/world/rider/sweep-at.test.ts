@@ -189,6 +189,43 @@ describe('the sweep\'s beat at the Holy stage after the wing\'s: the ONE picture
   });
 });
 
+describe('another beat tried by a proof page (Proof.sweep): an offer on a film, nothing of the game', () => {
+  // The lead's row of Dec 7, 2026, 8:09 AM MT: `beside it in the same film ONE offer ... no cut, no new picture,
+  // nothing wired beyond a dev page`.
+  const tried = (): { sweep: Raised['sweep']; sweepStop: Raised['sweepStop'] } => ({
+    sweep: Object.fromEntries(KEYS.map((key) => [key, Object.fromEntries(NAMES.map((n, i) => [n, [0.01 * i, -0.02 * i, -0.3 - 0.1 * i] as Place]))])),
+    sweepStop: Object.fromEntries(NAMES.map((n, i) => [n, [0.03, 0.01 * i, 0.2] as Place])),
+  });
+
+  it('lays each picture by the page\'s `sweep` and `sweepStop` in the place of the rig\'s, by the same share of the beat, and the rig\'s where the page tries none', () => {
+    const hand = tried();
+    for (const speed of [RIDE, RIDE * 0.6, 0]) {
+      const key = poseAt(item({ speed }), NOW).state;
+      const slack = rig.gallop.includes(key) ? 1 - speed / RIDE : 0;
+      for (const since of [3, Math.ceil(OPENED()) + 1, Math.ceil(CLOSING()) + 2]) {
+        const over = { look: HIGH, speed, sweepAt: NOW - since };
+        const l = paint(over, NOW, { sweep: hand }), h = of(l, `horse-${key}`)[0]!, open = wingOpen(since);
+        for (const n of NAMES) {
+          const [x, y, rot] = raised.at[key]![n]!, [dx, dy, drot] = raised.stop[n]!, [sx, sy, srot] = hand.sweep[key]![n]!, [tx, ty, trot] = hand.sweepStop[n]!;
+          const g = of(l, n)[0]!;
+          expect(g.x - h.x, `${n} ${key} ${since}`).toBeCloseTo(x + dx * slack + (sx + tx * slack) * open, 9);
+          expect(g.y - h.y, `${n} ${key} ${since}`).toBeCloseTo(y + dy * slack + (sy + ty * slack) * open, 9);
+          expect(g.rot, `${n} ${key} ${since}`).toBeCloseTo(rot + drot * slack + (srot + trot * slack) * open, 9);
+        }
+        expect(paint(over, NOW, {})).toEqual(paint(over, NOW));
+        expect(paint(over, NOW, { sweep: hand })).not.toEqual(paint(over, NOW));
+      }
+    }
+  });
+
+  it('changes nothing where no sweep is told or the item names no stage of the raised wing', () => {
+    const hand = tried();
+    for (const over of [{ look: HIGH }, { look: HIGH, speed: 0 }, { look: WINGED, sweepAt: NOW - 12 }, { look: '', sweepAt: NOW - 12 }] as Partial<WorldItem>[]) {
+      expect(paint(over, NOW, { sweep: hand }), JSON.stringify(over)).toEqual(paint(over, NOW));
+    }
+  });
+});
+
 describe('the sweep\'s beat as the rig tells it (assets-src/mount-destrier/holycut.py)', () => {
   const marks = JSON.parse(readFileSync(join(ROOT, 'assets-src/mount-destrier/holy-three-rig-marks.json'), 'utf8')) as { sweep: { turnDeg: Record<string, Record<string, number>> } };
 

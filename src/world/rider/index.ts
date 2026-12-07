@@ -940,6 +940,11 @@ export interface Proof {
   ring?: boolean;
   /** A plan that is not the data's: the tests' own, and a proof page's where the data holds no width of the aura yet. */
   plan?: RiderPlan;
+  /**
+   * Another beat of the raised wings tried by a proof page in the place of the rig's `sweep` and `sweepStop`: an
+   * offer set beside the beat as built on a film, without the rig being built anew. The game gives none.
+   */
+  sweep?: Pick<Raised, 'sweep' | 'sweepStop'>;
 }
 
 /** A colour moved a share of the way from white to `to`, channel by channel: the gold of the ring and of a fleck, whose pieces are painted pale. */
@@ -1098,7 +1103,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const open = wingOpen(swept);
     const lift = (name: string): [string, number[], number] | null => {
       if (holy < high.fromStage || !frames(`${MOUNT}/${name}`) || !frames(`${MOUNT}/${high.near}`)) return null;
-      const at = high.at[pose.state], stop = high.stop[name], sweep = high.sweep[pose.state], more = high.sweepStop[name];
+      const beat = proof.sweep ?? high;
+      const at = high.at[pose.state], stop = high.stop[name], sweep = beat.sweep[pose.state], more = beat.sweepStop[name];
       if (!at || !at[name] || !stop || !sweep || !sweep[name] || !more) return null;
       const [x, y, rot] = at[name] as [number, number, number];
       const [sx, sy, srot] = sweep[name] as [number, number, number];

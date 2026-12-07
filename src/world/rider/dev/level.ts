@@ -450,6 +450,15 @@ const riderLevel = {
     moment.swept = since;
     moment.hit = hit;
   },
+  /**
+   * ANOTHER BEAT OF THE RAISED WINGS BESIDE THE ONE BUILT, ON A FILM (index.ts, `Proof.sweep`): what the page lays in
+   * the place of the rig's `wing.raised.sweep` and `sweepStop` while a sweep is told (`wing`). null: the rig's own.
+   * An offer's picks are its film's (assets-src/mount-destrier/holy-sweep-film.json); the rig is not touched.
+   */
+  beat(hand: NonNullable<Proof['sweep']> | null): void {
+    delete proof.sweep;
+    if (hand !== null) proof.sweep = hand;
+  },
   /** The offer's sheet of a turn whose cape and tail follow for `ticks` ticks (null: none); see `moment.follow` above. */
   follow(ticks: number | null): void {
     moment.follow = ticks;
