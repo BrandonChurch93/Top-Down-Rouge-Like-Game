@@ -1260,6 +1260,24 @@ export function shuffleDustTicks(): number {
   return ticksOf(Number(soundCues[SHUFFLE_STEP_CUE].length_s));
 }
 /**
+ * THE BADGER'S HOOF DUST (the lead's row of Dec 7, 2026, 12:39 PM MT, on the effects' painter's word of 12:30
+ * PM MT; game-plan/boss-cards/LA1-borderland-keep.md l.93, "Through each throw's tell its nose and whiskers
+ * twitch toward the rider's hoofbeats, and a small ring of hoof-dust puffs under the horse with every stride.
+ * When the horse stops, the puffs stop"):
+ * "a ring of the look hoofDust for each stride of the gallop that falls while a tell of the Keg Lob is on and
+ * the knight is not still; the stride by the exported pair of the effects painter, strideFallsOn(tick) and
+ * strideTicks() of src/world/effects/hoof.ts ..., no formula copied; the still knight read through the reader
+ * of the boss builder, holdStillOwn(fight), never the bag by its key ...; x, y his ground place on that step,
+ * never moved; size his radius; facing that of his item; stateSince the step of the stride; listed under the
+ * danger marks and the bodies, over the floor, as shuffleDust; NONE born from the step he stands."
+ * THE ITEM: kind `ring`, look `hoofDust`, a look of its own on the kind and in no list of the effects' (as
+ * RING_SHUFFLE_DUST is; a painter is named for it by ('ring', RING_HOOF_DUST)): `x`, `y` the knight's place of
+ * the stride's tick; `size` his radius; `facing` the facing his own item says on that tick; `stateSince` the
+ * stride's tick; `t` the share gone of one stride of the gallop (strideTicks(), the item's life); `id` its
+ * own; `flags` 0, under Reduce motion too. What decides a stride is born is hoof-dust.ts, with its PICKS.
+ */
+export const RING_HOOF_DUST = 'hoofDust';
+/**
  * WHETHER `angle` TELLS A WAY, in `size2` of a ring of the look `stoneBounce` (src/contracts/world.ts, the
  * sentence at that look: "`size2` 1 where `angle` is told, `size2` 0 and `angle` 0 where it is not. So a
  * painter reads `size2` before `angle`"): the contract's two words, no number of the game.
