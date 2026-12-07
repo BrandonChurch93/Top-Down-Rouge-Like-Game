@@ -16,7 +16,13 @@ export const SOUND_TEST_LIMIT_MS = 240_000;
 // the report's SOUND 47m): the slowest kept ride of a land's last level 182,751 ms (LA8.10 at, kept alive); the
 // slowest kept ride of another level 92,421 ms. Only the levels the review samples were measured: the kept rides
 // of the other levels (SOUND_REST_KEPT) and the away rider's (SOUND_KEPT_AWAY) have no measure of that run.
-/** The limit of a kept ride of a land's last level. Its slowest measure alone: 182,751 ms. */
+// THE LATER MEASURES (SOUND_KEPT=1 on 68998e4d, over the landed main 6315bbcc, alone on the builder's machine,
+// niced, Dec 6, 2026, 9:51 to 10:38 PM MT; the report's SOUND 49), written beside the earlier by the lead's yes
+// (his mail of Dec 6, 2026, 10:42 PM MT: "the later measure beside the earlier in your next rev, the figures
+// unmoved"): the slowest kept ride of a land's last level 195,875 ms (LA8.10 at, kept alive); the slowest kept
+// ride of another level 101,163 ms (LA8.4 at, kept alive). Whether the landed main or the machine made them
+// slower is not known: one run of each.
+/** The limit of a kept ride of a land's last level. Its slowest measures alone: 182,751 ms, later 195,875 ms. */
 export const SOUND_KEPT_LAST_LIMIT_MS = 600_000;
-/** The limit of a kept ride of any other level. Its slowest measure alone: 92,421 ms. */
+/** The limit of a kept ride of any other level. Its slowest measures alone: 92,421 ms, later 101,163 ms. */
 export const SOUND_KEPT_LIMIT_MS = 300_000;
