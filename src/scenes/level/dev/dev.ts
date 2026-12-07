@@ -10,7 +10,7 @@ import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, W
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { HEAD_OFF_KEY, headOff } from '../../../sim/boss/runner-la1';
 import { holdStill } from '../../../sim/boss/bombardier-la1';
-import { strideFallsOn, strideTicks } from '../../../world/effects/hoof';
+import { HOOF_KICK, strideFallsOn, strideTicks } from '../../../world/effects/hoof';
 import { lobTold, rides, stoodTicks } from '../hoof-dust';
 import { fieldNumbersPt } from '../../../app/field-numbers';
 import { hudTopShareOf } from '../../../ui/hud-top';
@@ -818,9 +818,12 @@ function loadLineWall(row: string): Record<string, number | boolean> {
  * (src/world/index.ts, install: the painters named, the shared pack and the level's land's loaded), from
  * the site's own folder of packs. Gives what stood, the loads that failed, and which ground looks a
  * painter answers for now.
+ * `from`: another folder of packs, for a SCRATCH pack of the page's own (dev/hoof-step.mjs --scratch: this
+ * tree's parts packed anew into out/work/, where the game's committed pack holds no frame of a part yet).
+ * Absent: the game's own folder, as the app enters it.
  */
-async function enterWorld(level: string): Promise<{ shared: boolean; land: boolean; faults: readonly string[]; painted: string[] }> {
-  const door = installWorld('/assets/');
+async function enterWorld(level: string, from = '/assets/'): Promise<{ shared: boolean; land: boolean; faults: readonly string[]; painted: string[] }> {
+  const door = installWorld(from);
   const shared = await door.ready;
   const land = await door.enter(level);
   return { shared, land, faults: door.faults(), painted: GROUND_SHAPE_LOOKS.filter((look) => lookFor('shape', look, 'base') !== null) };
@@ -1706,7 +1709,9 @@ function hoofNow(state: State): Record<string, number | string | boolean> {
     newestSince: newest ? newest.stateSince ?? -1 : -1, newestT: newest ? newest.t : -1, newestFacing: newest ? newest.facing : 0,
     newestX: newest ? width / 2 + (newest.x - state.view.x) * perL : NaN, newestY: newest ? height / 2 + (newest.y - state.view.y) * perL : NaN,
     knightX: width / 2 + (state.rider.pos.x - state.view.x) * perL, knightY: height / 2 + (state.rider.pos.y - state.view.y) * perL,
-    lifeTicks: strideTicks(), zoom: state.view.zoom, pxPerL: perL,
+    // The share of the stride by which the effects' painter has thinned the kick to nothing (his HOOF_KICK.goneBy):
+    // the item is listed for the whole stride, as he asked, and from that share on he lays nothing of it.
+    lifeTicks: strideTicks(), paintGoneBy: HOOF_KICK.goneBy, zoom: state.view.zoom, pxPerL: perL,
   };
 }
 

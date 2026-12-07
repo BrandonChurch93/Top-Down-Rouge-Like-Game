@@ -10,6 +10,13 @@
 //                                              facts said, and the knight and the ground about him cut out of
 //                                              the picture at 300 percent every --every steps
 //   --window wide   --seed 1   --ride 30   --stand 30   --every 6   --main <the main the tree stands on>
+//   --scratch       the packs are A SCRATCH OF THE PAGE'S OWN: this tree's parts packed anew by the packer's
+//                   own script into out/work/scene/hoof-pack/ (git ignores it; nothing of public/assets/ is
+//                   written), as the effects' still.mjs packs its own. For a tree whose committed pack holds
+//                   no frame of the kick yet (the part fx-hoof stands in assets-src/ and the game's pack is
+//                   the sheets builder's to make): without it the kick is listed and the painter lays nothing.
+//                   A still's name says SCRATCH PACK then; every other part of this tree that the game's pack
+//                   lacks is in the scratch pack too.
 // The packs are loaded (the land's and the shared one), so that the effects' painter answers the kick.
 // The ride is this script's own, on the tree it is run from; no committed replay is read.
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
@@ -17,7 +24,7 @@
 // THE STILLS ARE HAND-SET, and their names say so in their first words: the ride is no player's way to the
 // fight (the fights before it marked done, the clock put a tick before it, the knight kept alive).
 // The stills go to out/work/scene/hoof/ (git ignores it), with FACTS.json: each file's sha256 and what it holds.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -42,6 +49,10 @@ const ROOM = 110;
 const TIMES = 3;
 const MOST = 9000;
 const OUT = 'out/work/scene/hoof';
+// --scratch: the folder of the page's own pack, and the word a still's name and its facts carry of the pack.
+const SCRATCH = Boolean(a.scratch);
+const PACKS = 'out/work/scene/hoof-pack/assets';
+const PACK_WORD = SCRATCH ? 'SCRATCH PACK of this tree\'s parts' : 'the game\'s pack';
 // What of the ride is set by hand (dev.ts, hoofRide; its row of tests/sim/cards/outside-rides.list.ts): said
 // with every still in FACTS.json and once aloud; a still's name begins HAND-SET (a name holds no more).
 const HAND_SET = 'the fights before the Badger marked done, the clock a tick before his, the knight kept alive';
@@ -51,6 +62,13 @@ const plan = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'ut
 const main = typeof a.main === 'string' ? a.main : 'unnamed';
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim().slice(0, 8);
 const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+
+if (SCRATCH) {
+  // The sheets' format is named by its word alone (the packer writes PNG with Node alone: pipeline/art/pack.mjs).
+  const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', PACKS, '--format', STILL_KIND], { cwd: ROOT, encoding: 'utf8' });
+  if (packed.status !== 0) { process.stdout.write(packed.stdout); process.stderr.write(packed.stderr); console.error('hoof step: the scratch pack was not made'); process.exit(1); }
+  console.log(`hoof step: SCRATCH PACK: this tree's parts packed anew into ${PACKS} (nothing of public/assets/ written): ${packed.stdout.trim().split('\n').filter((l) => /^pack: la1: /.test(l)).join(' ') || 'land 1 not named by the packer'}`);
+}
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -85,7 +103,7 @@ try {
   const share = await page.evaluate(() => window.sceneDev.composedHudShare());
   // The level is the data's (a ride of no step names it); its packs are loaded before the ride that is drawn.
   const named = await page.evaluate(([s, h]) => window.sceneDev.hoofRide('computer', s, h, 0), [seed, share]);
-  const world = await page.evaluate((lv) => window.sceneDev.enterWorld(lv), named.level);
+  const world = await page.evaluate(([lv, from]) => (from ? window.sceneDev.enterWorld(lv, from) : window.sceneDev.enterWorld(lv)), [named.level, SCRATCH ? `/${PACKS}/` : '']);
   if (!world.shared || world.faults.length) throw new Error(`the packs did not stand (shared ${world.shared}, land ${world.land}; ${world.faults.join(' | ') || 'no fault given'})`);
   const got = await page.evaluate(([s, h, d, m]) => { const r = window.sceneDev.hoofRide('computer', s, h, m); window.sceneDev.pointScale(d); return r; }, [seed, share, plan.windows[name].deviceScale, MOST]);
   console.log(`hoof step: ${name}: the ride ${got.end} after ${got.steps} steps on ${got.level}: tick ${got.tick}, stage ${got.stage}, told ${got.told}, a stride ${got.stride}, the rules' standing count ${got.still}, kicks listed ${got.kicks}, one stride ${got.lifeTicks} ticks`);
@@ -130,7 +148,11 @@ try {
       // and said at the end: the land's pack holds no frame of it (src/world/effects/hoof.ts).
       const lays = now.kicks > 0 && shot.listed.differ > 0;
       const stood = shot.standIn ? shot.standIn.differ : -1;
-      if (now.kicks > 0 && !lays) unpainted++;
+      // The item is listed for a whole stride and the painter's kick is gone by a share of it (dev.ts, hoofNow,
+      // paintGoneBy: his HOOF_KICK.goneBy): a picture drawn at or past that share (alpha 1: the tick's share
+      // and one tick more) rightly holds no paint of it, and its name says so.
+      const gone = now.kicks > 0 && !lays && now.newestT + 1 / now.lifeTicks >= now.paintGoneBy;
+      if (now.kicks > 0 && !lays && !gone) unpainted++;
       // The last picture of a kick's life is of a share gone of 1: the stand-in is faded out there, and that is no fault.
       const spent = now.newestT + 1 / now.lifeTicks >= 1;
       if (now.kicks > 0 && !lays && !spent && !(stood > 0 && !shot.standIn.painted)) { failed = true; console.error(`hoof step: ${name}: step ${n}: a kick is listed and the picture is the same with it held aside, with the painter (${shot.listed.differ}) and with the scene's stand-in (${stood})`); }
@@ -138,15 +160,16 @@ try {
       const bytes = pngBytes(shot.cut);
       const w = (shot.box[2] - shot.box[0]) * TIMES;
       const h = (shot.box[3] - shot.box[1]) * TIMES;
-      const file = `${OUT}/HAND-SET - Dusk Knight - the Badger's hoof dust - step ${String(n).padStart(2, '0')} ${n > RIDE ? 'stood' : 'ridden'} ${lays ? 'dust drawn' : now.kicks > 0 ? 'a kick listed and NOT drawn' : 'no kick listed'} - ${got.level} tick ${now.tick} ${name} cut at ${TIMES * 100} percent - main ${main} ${branch} ${head} - ${w}x${h}.${STILL_KIND}`;
+      const file = `${OUT}/HAND-SET - Dusk Knight - the Badger's hoof dust - step ${String(n).padStart(2, '0')} ${n > RIDE ? 'stood' : 'ridden'} ${lays ? 'dust drawn' : gone ? 'a kick listed, its paint gone by the painter\'s ruled share' : now.kicks > 0 ? 'a kick listed and NOT drawn' : 'no kick listed'} - ${got.level} tick ${now.tick} ${name} cut at ${TIMES * 100} percent - ${PACK_WORD} - main ${main} ${branch} ${head} - ${w}x${h}.${STILL_KIND}`;
       writeFileSync(at(file), bytes);
-      facts.push({ handSet: HAND_SET, file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, seed, percent: TIMES * 100, cutBox: shot.box, proof: shot.listed, proofStandIn: shot.standIn, step: n, hudTopShare: share, ...now, drawing, browser: version, main, branch, head });
+      facts.push({ handSet: HAND_SET, pack: PACK_WORD, file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, seed, percent: TIMES * 100, cutBox: shot.box, proof: shot.listed, proofStandIn: shot.standIn, step: n, hudTopShare: share, ...now, drawing, browser: version, main, branch, head });
     }
     const born = steps.filter((s) => s.bornNow);
     const bornStood = born.filter((s) => s.still > 0 || !s.rides);
     console.log(`hoof step: ${name}: ${steps.length} steps (${RIDE} ridden, ${STAND} stood): kicks born on ${born.length} of them (ticks ${born.map((s) => s.tick).join(', ')}), ${bornStood.length} of those on a tick he stood`);
     if (bornStood.length > 0) { failed = true; console.error(`hoof step: ${name}: a kick was born on a tick he stood`); }
-    if (unpainted > 0) console.log(`hoof step: ${name}: THE PAINTER LAID NOTHING on ${unpainted} of the kept steps that list a kick: the stills of those steps show no dust (their names say so)`);
+    if (unpainted > 0) console.log(`hoof step: ${name}: THE PAINTER LAID NOTHING on ${unpainted} of the kept steps that list a kick still inside the painter's share of the stride (${got.paintGoneBy}): the stills of those steps show no dust (their names say so)${SCRATCH ? '' : '; the game\'s pack holds no frame of the kick on this tree: --scratch packs this tree\'s parts for the page'}`);
+    else console.log(`hoof step: ${name}: the painter laid the kick on every kept step that lists one inside his share of the stride (${got.paintGoneBy}); ${PACK_WORD}`);
   }
   if (errors.length || outside.length) { failed = true; console.error(`hoof step: ${name}: errors ${errors.join(' | ') || 'none'}; outside ${outside.join(' ') || 'none'}`); }
   await context.close();
