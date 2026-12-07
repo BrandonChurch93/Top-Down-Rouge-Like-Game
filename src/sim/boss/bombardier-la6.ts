@@ -54,11 +54,19 @@
 //   in the loop's opening. He is asked before the loop's own step of a tick, so he is open one tick after the
 //   first body and as many ticks as he.
 // - `run` (l.77 "at Run speed"): said on his way out of the Molten Crucible's ring.
+//
+// THE PLUS INSIDE THE WALL (row O1851; the lead's ruling of Dec 6, 2026, 9:00 PM MT: "PICK YES, a row of its
+// own: the Hammer Warden is drawn in before the Slag-Vent Slam by the same rule as O1807, so the plus of four
+// rings stands whole inside the ring wall"; ENEMIES-bosses.md l.127 "No attack lands from outside the ring").
+// The rule of O1807 (the lead, Dec 6, 2026, 4:52 PM MT; the role's own body: bombardier.ts, `walksIn`): "with
+// the ring locked, before the tell he walks toward the rings middle until he stands no farther from it than r
+// less the cards away ..., then tells; the loops order stands". Here it is the Hammer Warden's, round whom
+// the card lays the plus (l.76): `before` holds the Slam back while he stands too far out, `twin` walks him in.
 import { cos, sin } from '../../core/math';
 import { enemyById, leftOf } from '../contract/index';
 import type { BossFight, Enemy, Json, State, Tick, Vec } from '../contract/index';
-import { bombardierOwn } from './bombardier';
-import type { BombardierAttack, BombardierSeams } from './bombardier';
+import { bombardierKit, bombardierOwn } from './bombardier';
+import type { BombardierAttack, BombardierKit, BombardierSeams } from './bombardier';
 import { angleTo, dist, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 
@@ -80,6 +88,12 @@ export type CrossfireOwn = {
   /** The id of the warden last struck so, and the tick; -1 before the first. */
   struck: number;
   at: Tick;
+  /**
+   * The Hammer Warden's walk in before a Slag-Vent Slam (`before`): the ticks of walking the Slam still waits
+   * for him. Left out while it waits for none: the state of a fight in which he never stood too far out is as
+   * it was.
+   */
+  inward?: number;
 };
 
 export function crossfireOwn(fight: BossFight): CrossfireOwn {
@@ -91,6 +105,24 @@ export function hammerOf(state: State, fight: BossFight): Enemy | null {
   const kept = bombardierOwn(fight).twin;
   const part = kept ? enemyById(state, kept.id) : undefined;
   return part && !part.gone ? part : null;
+}
+
+/**
+ * How far outside the place a Slag-Vent Slam may be told from the Hammer Warden stands, in L: nought or less
+ * where it may be told. The place is the role's own of O1807 (bombardier.ts, `tooFarOut`), read for the body
+ * the card lays the plus round (l.76): no farther from the middle of a locked ring than the ring's radius
+ * less the card's length to its rings, so that the middle of every ring of the plus lies inside the wall.
+ */
+function tooFarOut(fight: BossFight, hammer: Enemy, kit: BombardierKit): number {
+  const ring = fight.ring;
+  if (!ring || !ring.locked) return 0;
+  return dist(hammer.pos, ring) - Math.max(0, ring.r - kit.ring.awayL);
+}
+
+/** True while the Cannon Warden stands waiting at the Slam's joint (`before`: a stand of no opening, the Slam next). */
+function waitsForSlam(fight: BossFight): boolean {
+  const loop = bombardierOwn(fight);
+  return loop.phase === 'beat' && loop.inter?.part === 'stand' && loop.inter.next === 'ring';
 }
 
 /**
@@ -158,13 +190,18 @@ export function crossfire(): Signature<BombardierSeams> {
    *   the spot through where he stands, at Run (l.77 "at Run speed"), and he stands once he is clear of
    *   it, and from its burst on.
    *   PICK (l.77 "just outside the 3.5 L ring" names no length): clear of the ring by his own body.
+   * - While a walk in before the Slag-Vent Slam is under way, the Cannon Warden's (the role's, O1807) or his
+   *   own (`before`, O1851), he walks toward the ring's middle where he stands too far out for the plus, and
+   *   stands where he does not: he does not march out again at a knight by the wall while the Slam waits.
+   *   PICK (the ruling names no last stride): whole strides, as the role's; he stops on the first tick he
+   *   stands no farther out than the ruling's length.
    * - Else he walks at the rider (l.64 "plods steadily toward the rider at Walk"; l.74 "while the Hammer
    *   Warden keeps marching").
    *   PICK (l.64 names no place he stops; a part and the mount pass through one another, role.ts addPart):
    *   he walks until his body touches the knight's (`rider_body_radius_L`) and stands there, so that he
    *   never stands on the knight. To undo: the rider's own place.
    */
-  function heads(state: State, fight: BossFight, body: Enemy, hammer: Enemy | null, radius: number, bodyOfRider: number): { at: Vec; word?: 'open' | 'run' } | null {
+  function heads(state: State, fight: BossFight, body: Enemy, hammer: Enemy | null, radius: number, bodyOfRider: number, kit: BombardierKit): { at: Vec; word?: 'open' | 'run' } | null {
     const loop = bombardierOwn(fight);
     const rider = state.rider.pos;
     if (!hammer || loop.phase === 'start') {
@@ -181,6 +218,10 @@ export function crossfire(): Signature<BombardierSeams> {
       if (dist(hammer.pos, barrel) >= clear) return null;
       const u = unitOf(angleTo(barrel, hammer.pos, angleTo(loop.fled, barrel, loop.aim)));
       return { at: { x: barrel.x + u.x * clear, y: barrel.y + u.y * clear }, word: 'run' };
+    }
+    if (loop.inward !== undefined || waitsForSlam(fight)) {
+      const ring = fight.ring;
+      return ring && tooFarOut(fight, hammer, kit) > 0 ? { at: { x: ring.x, y: ring.y } } : null;
     }
     const touch = hammer.radius + bodyOfRider;
     const away = dist(hammer.pos, rider);
@@ -205,7 +246,10 @@ export function crossfire(): Signature<BombardierSeams> {
        */
       twin(state, ctx, fight, body) {
         const hammer = hammerOf(state, fight);
-        const at = heads(state, fight, body, hammer, body.radius, ctx.data.number('rider_body_radius_L'));
+        // A wait the loop left (a Rise again, a stand of another's) is over: its ticks are not kept for a later Slam.
+        const own = crossfireOwn(fight);
+        if (own.inward !== undefined && !waitsForSlam(fight)) delete own.inward;
+        const at = heads(state, fight, body, hammer, body.radius, ctx.data.number('rider_body_radius_L'), bombardierKit(ctx.data, state.meta.level.land));
         if (!at) return null;
         const answer = { name: HAMMER, at: at.at, radiusL: body.radius };
         return at.word === 'open' ? { ...answer, open: true } : at.word === 'run' ? { ...answer, run: true } : answer;
@@ -278,11 +322,41 @@ export function crossfire(): Signature<BombardierSeams> {
        * for 1.5 s"; the role's word: an attack thrown from the second body while it stands open is the
        * signature's to hold back): while he stands open under a blast, no Fuse Roll and no Powder Ring
        * begins; the Cannon Warden stands where he is, not open, and is asked again on the next tick.
+       *
+       * The Slag-Vent Slam waits for his walk in (row O1851, the head of this file): asked while he stands too
+       * far out for the plus (`tooFarOut`), the Cannon Warden stands where he is, not open, and is asked again
+       * on the next tick, while `twin` walks the Hammer Warden toward the ring's middle; the Slam is told on
+       * the first asking he stands no farther out than the ruling's length. The loop's order stands: nothing
+       * takes the Slam's place while it waits.
+       * PICK (the ruling names no end of a walk that does not arrive; the role's own PICK of O1807 is the
+       * ticks of a walk across the whole ring at its Walk, bombardier.ts `walkInTicks`): the Slam waits for
+       * as many ticks of his walking; a tick a Freeze holds him is none of them (LR67).
+       * PICK (the same; ENEMIES-bosses.md l.145 "the plain attack ... in the place of" an attack that cannot
+       * be made fairly, and "If the plain attack itself would fail the check ..., the boss takes its rest
+       * instead"): when the ticks are used and he still stands too far out, the Slam is left out and what
+       * follows it follows (`skip`): no ring is laid outside the wall and the loop does not stop. The role's
+       * own end of O1807 is the Keg Lob in the Powder Ring's place; this seam has no answer that asks the
+       * plain attack. To undo: the plain attack, by an answer of the role's `before` that asks it.
        */
-      before(state, _ctx, fight, _body, attack) {
+      before(state, ctx, fight, _body, attack) {
         if (attack !== 'roll' && attack !== 'ring') return null;
         const kept = bombardierOwn(fight).twin;
-        if (!kept || !hammerOf(state, fight) || state.clock.tick >= kept.openUntil) return null;
+        const hammer = hammerOf(state, fight);
+        if (!kept || !hammer) return null;
+        if (state.clock.tick < kept.openUntil) return { at: null, openS: 0 };
+        if (attack !== 'ring') return null;
+        const own = crossfireOwn(fight);
+        const kit = bombardierKit(ctx.data, state.meta.level.land);
+        if (tooFarOut(fight, hammer, kit) <= 0) {
+          delete own.inward;
+          return null;
+        }
+        own.inward ??= kit.walkLs > 0 ? ctx.ticks((2 * fight.ring!.r) / kit.walkLs) : 0;
+        if (own.inward <= 0) {
+          delete own.inward;
+          return { skip: true };
+        }
+        if (state.clock.tick >= hammer.stunUntil) own.inward -= 1;
         return { at: null, openS: 0 };
       },
     },
