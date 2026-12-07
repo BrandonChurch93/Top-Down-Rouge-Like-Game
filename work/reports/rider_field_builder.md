@@ -1,3 +1,68 @@
+## Dec 7, 2026, 2:51 AM MT: THE BED'S THREE REDS ON THE JOINED HEAD f53f743e (the lead's orders of 2:23, 2:29 and 2:35 AM): all five cases lie inside the warning; the tests are turned by their owner; no code of mine moves
+
+Branch `agent/rider-field-o447`. NO CODE CHANGED: fd2eb7d222b7dc3debe54c289bcab66e5816e452 stands as taken; this
+entry alone is over the entry below. MANIFEST not moved. Never rebased, never forced. Free disk 3266 MB
+(MEASURED, `df -m`, 2:51 AM; under 4 GB). The joined head f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8 was fetched by
+its full sha (406 blobs of my sparse cone) and checked out detached for its runs; my branch is checked out
+again. RULED by the lead at 2:42 AM: "no code of yours moves; the contract builder turns the three files of
+the bed with your pick as the clause."
+
+MEASURED, mine (each file alone, one run at a time, niced; beside them only file reads, a python read of rows
+and, beside the first, the writing of a probe file)
+| file | on fd2eb7d2 (my head 4829e909) | on the joined head f53f743e |
+|---|---|---|
+| tests/sim/integration/run-held.test.ts | GREEN: 23 tests, 19 passed, 4 skipped (2:24:12 to 2:26:13 AM) | RED: 3 failed, 16 passed, 4 skipped (2:28:37 to 2:31:51 AM) |
+| tests/sim/integration/run-wide.test.ts | GREEN: 22 tests, 18 passed, 4 skipped (2:46:22 to 2:48:12 AM) | RED: 1 failed, 17 passed, 4 skipped (2:40:45 to 2:43:36 AM) |
+| tests/sim/integration/run-wide-block.test.ts | GREEN: 22 tests, 18 passed, 4 skipped (2:48:13 to 2:50:55 AM) | RED: 1 failed, 17 passed, 4 skipped (2:43:40 to 2:46:13 AM) |
+The reds of run-held are the lead's to the digit: l.76 "expected 0.012924120768047942 to be +0"; l.82 "tick
+18090 (fight 0, warning, its tick 91): the lower edge lies 0.4130829394938331 L past the ring's lowest point";
+l.96 "expected 1.1499578699767596 to be less than or equal to 0.7368750000007338". The red of each wide file
+is its "from the ease's end to the fight's end the whole outer ring lies inside the HUD-clear rectangle"
+(run-wide l.79, run-wide-block l.78), first at "tick 18090 (fight 0, warning, its tic...".
+MEASURED by git diff --quiet between fd2eb7d2 and f53f743e: src/sim/rider, src/sim/field and their tests are
+the same; tests/sim/integration/ring.ts, suite.ts and the three test files are the same. 38 other files of
+src/sim and src/data differ (git diff --stat), so the ride differs.
+
+THE CAUSE
+The bed's watch (tests/sim/integration/ring.ts, watchRing: cx, cy are the fight's shown spot) holds the
+HUD-clear rectangle on the DRAWN ring from the ease's end, which is the warning's tick 91 of 180. In the
+joined head's ride a prop is in reach through the fight's ticks 91 to 108 and the faint ring stands off the
+aim (the knight) by its slide, up to 0.78 L. That is addendum 048, rules 1 and 2: the cost the ruling takes.
+On my own tree's ride the faint ring never left him in the 90 watched warning ticks, so the same files were
+green there. 657fe240 holds no cure.
+
+THE FIVE CASES (probes of mine on f53f743e, never committed: the bed's own ride played again from its file,
+every world tick of the fight read; STATED, no test holds a figure; copies in /tmp/o-box/bedred)
+1. run-held, rule 1, side to side: 18 ticks, 18090 to 18107, all of the warning; the most 0.01292 L at tick
+   18100. After the lock the side-off is 0 in all 4,292 watched ticks.
+2. run-held, rule 3, the lower edge: 10 ticks, 18090 to 18099, all of the warning; the most 0.4131 L at 18090.
+3. run-held, rule 2 (1.150 against 0.737): the least "above" (-0.510) is a warning tick. Over the locked
+   ticks alone it runs -0.0614 to 0.6400, a span of 0.701 L, under what the frame lacks (0.737).
+4. run-wide l.79: the drawn ring is cut in 18 ticks, 18090 to 18107, all of the warning, by 0.787 L at most;
+   the wall is cut in no tick after the lock; the least slack over the locked ticks is 0 at the zoom 1.1313.
+5. run-wide-block l.78: the same 18 ticks, all of the warning, by 0.783 L at most; no wall cut after the lock;
+   the zoom 1.2323.
+In all three rides the lock is at tick 18180 (the fight's tick 181), the gap between the aim and the locked
+centre on that tick is 0 (the slide had ended before the lock), and aim, drawn ring and wall are one place
+from there on: these rides hold NO glide after the lock. In general (STATED, by glideOf, src/sim/rider/index.ts
+l.201 to 204) the aim rests gap / glide ticks after the lock, 0.13333 L a tick at r 6; a watch begun at the
+lock itself would meet those ticks in a ride that locks with a gap.
+MY PICK FOR THE TURN (taken by the lead as the clause; the bed is the contract builder's): through the warning
+hold the rectangle on the knight (held in the walls) and the drawn ring off it by no more than its slide; from
+the lock hold the old clauses from the tick the gap is spent.
+
+THE 12 LINES OF tests/sim/integration/bed.ts against 657fe240 (STATED, from the diff and the log): the
+contract builder's, four commits: 0e18bf10 (O297, sentStrays), 4b88ec4a (O199, riderHitPosStrays), 6da2950b
+(makerStrays), 7dc78b21 (directorWordsStray). Two import lines turned, eight lines of four guards added. They
+read the state and write nothing into it; none touches the ring's watch or the view.
+
+MY MISS: the 10:35 PM entry of Dec 6 named the scene's ring-spot test alone as the one to turn and said "The
+bed's cut counts (run-wide, run-wide-block, run-held, run-wall) PASS: the drawn ring's cut in a warning did
+not rise there." They passed by that ride, not by the rule: I did not read the bed's watch to see that it
+holds the drawn ring through the second half of every warning. The lead takes it as his too (2:42 AM).
+NOT RUN: tests/sim/integration/run-wall.test.ts on either tree (its watch is the same watchRing; whether it
+reds on the join is UNKNOWN); the whole npm test; any ride of the play proof.
+
 ## Dec 7, 2026, 12:04 AM MT: ADDENDUM 048 READ AGAINST THE CODE AT fd2eb7d2 (the lead's order of Dec 6, 11:58 PM): three places where its words and the code differ, and three figures of mine said wrongly, one by my own slip
 
 Branch `agent/rider-field-o447`. NO CODE CHANGED: fd2eb7d222b7dc3debe54c289bcab66e5816e452 stands as taken; this
