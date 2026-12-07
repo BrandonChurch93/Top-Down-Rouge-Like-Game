@@ -2,6 +2,19 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 8:21 PM MT: the got-away notice over the landed main of T54 (for T55)
+
+HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). The merge e48af04ab joins d477694b (the got-away notice, which holds the boss names fb17d4ff and the mount cue 50d319e5) and main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (round T54 landed); no conflict; fetched by its full sha, free disk 3,088 MB said to the lead before the fetch.
+
+HEARD: the lead's 8:19 PM MT: T54 landed; d477694b taken for T55 in the place of fb17d4ff, one sha over this main by 9:35 PM; the banner, both picks YES, the plan as written (the room between the slots; the iPad's one step; the four fifths of T50 goes), "its own sha after the got-away notice, not inside it"; the hyphen break a line to the mapper; the trailer check before every push.
+
+The whole run of 7:56 to 8:14 PM MT on d477694b (323 of 324 files passed, 1 skipped, 0 failed) was beside file reads and gh api reads only.
+
+DISK: 2,854 MB free after the merge; my old proof stills of landed rounds thrown away (out/work/g3/c0 to c3, e1 to e4, and scratch under /tmp/b), 3,948 MB free after.
+
+THE BANNER, kept off this sha: its red is written (tests/ui/warning-room.test.ts, 4 of 6 red) on a local branch.
+
+
 ## Dec 6, 2026, 7:56 PM MT: the got-away notice by the rule of the names (for the round after T54)
 
 HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). Holds fb17d4ff (a boss's name and its plate) and main d76bc4f5. The red is 621caa0f5, the cure e9e92857b.
