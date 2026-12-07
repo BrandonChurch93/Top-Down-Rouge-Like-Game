@@ -11,7 +11,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | --- | --- | --- |
 | `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid), `groundLaid` (THE DOORS AFTER HOOK 2, below: told of every Ground asked for, its ids and clock, or null) |
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
-| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt; the role writes the contract's `Hazard.pieceOf`, the first piece's id, on every further piece it lays: FOR T54, below) |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
@@ -146,6 +146,919 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: O297, THE WRITER'S PART: the Warlord writes `Enemy.goTo`, `Enemy.harmlessUntil` and `Enemy.pausedUntil` on its guards; a sent guard is held at its next step (the lead's words of Dec 7, 2026, 1:13 and 1:23 AM MT; written written 2:53 AM MT)
+
+Signed J2. ONE sha for the round after the movers round (T56). It stands over the seat's `0c9cf86c93cd319b3c2eae414397e31423ddc764`
+(taken for T56 and not touched by this) with the enemies builder's `2f0fc1dc0790f7fce8cba87a4fd4d74eef52c5df` merged
+under it (`19c34f6c66bba8c0462f52aa5fa450ee94a7c635`). WHICH, as the lead asked: 2f0fc1dc IS under, because the tests of
+this part ride the real loop and hold what the enemies' reader does with the words (the walk to the place,
+the body that stands), and because the contract's words themselves (`src/sim/contract/sent.ts`, the three
+fields of `types.ts`, O297 `0e18bf10e0c47550b29a77eb4f448206a6a2100b`) came with it. When the lead names his
+join it is merged under by its full sha and everything below is measured again.
+
+### What it holds
+
+| Sha | What |
+| --- | --- |
+| `19c34f6c66bba8c0462f52aa5fa450ee94a7c635` | the merge of 2f0fc1dc under; no conflict; nothing of mine in it |
+| `d068c3d4832eb80a5b053bc793f10649c2aa5c05` | RED: tests alone (`tests/sim/boss/beat.test.ts`, new `tests/sim/boss/warlord-sent-ride.test.ts`) |
+| `c58c1da50e131b5e13db9b867f4193758b758d2a` | the cure: `src/sim/boss/warlord.ts` alone |
+| this report's commit | the block you read; no code |
+
+The writer, in `writeGuards` of `src/sim/boss/warlord.ts` (the one place the Warlord writes on a guard):
+
+- A SENDING (`Beat.guardsTo`; LA3-blighted-mire.md l.141 "Already risen guards walk to the indicated bank,
+  harmless while moving"). On every tick the bag holds a place (`own.guardsTo`) each living guard of the
+  Warlord's own carries it as `Enemy.goTo`, a pair of its own (never the bag's pair, never shared between
+  two guards), and `Enemy.harmlessUntil`, the tick after this one. On the tick the sending ends, at a Rise
+  again and at the Warlord's death both are deleted, never nulled.
+- A PAUSE (`Stagger.hold`; LA4-scorched-wastes.md l.158). A guard the bag holds as paused (`own.paused`, an
+  `until` later than this tick) carries that `until` as `Enemy.pausedUntil` from the stagger's tick; on the
+  tick the bag forgets the pause, at a Rise again and at the death it is deleted. The tick's meaning: the
+  body stands where it stood in the states of the ticks from the stagger's to `until` less one, and walks
+  on in the state of `until`: the pause's seconds as the state shows them.
+- Only the Warlord's own guards are written. A helper of another's and a Warlord that sends and pauses
+  nobody carry none of the three words (a test of two whole loops holds it), so a ride with no sent and no
+  paused guard hashes as before.
+- `AHEAD`: a named order of a step, no number of the game (in a tick `enemies.move` runs before `boss.move`
+  and `rider.takeHits` after it, `src/sim/loop/sim.ts`). A word written in `boss.move` is read by the rider's
+  hits on the same tick and by the guard's own step on the tick after.
+
+### A fault that stood before and is cured here (it is why two asserts changed their meaning)
+
+The hold of a sending named the tick after the boss's tick and no further (`guardsHeldUntil = tick + 1`).
+The enemies ask `tick < holdAttackUntil` at their step of the NEXT tick, where that is false: the hold held
+nothing, and a sent guard began its cards on the way to the bank. MEASURED on the real loop by the red
+(below): in land 3 a sent guard's tell begun inside a standing sending. The cure names the tick after the
+guards' next step (`AHEAD` twice). Two older asserts of `tests/sim/boss/beat.test.ts` said the old figure to
+the tick and are worded anew; NO CHECK TAKEN AWAY, each still holds its side and the new tests hold the rest:
+
+| Was | Is | Why |
+| --- | --- | --- |
+| in the beat: `guardsHeldUntil` `toBe(tick + 1)` | `toBeGreaterThan(tick + 1)` | the hold must reach the guards' next step; the new test beside it holds each guard's own `holdAttackUntil` over `now + 1` on every tick of the sending |
+| after the beats: `guardsHeldUntil` `toBe(tick)` | `toBeLessThanOrEqual(tick + 1)` | the hold is written no more on the tick it leaves its beats, so the guards' step after that tick is free; what was written the tick before may name that tick's end |
+
+### The tests (one a card's line; red first)
+
+- `beat.test.ts`: the two todos that waited for the contract's word are tests now, five of them: the pause
+  carried from the stagger's tick to its end and by no other body; a Rise again and the death take it off;
+  the sending on every tick (a pair of its own, harmless a tick ahead, held at the next step) and its end;
+  a Rise again and the death take the sending off; a Warlord that sends and pauses nobody writes nothing.
+- `warlord-sent-ride.test.ts`, the real loop (its limit a named `REAL_RIDE_MS` of 240,000): LAND 3, four
+  rides of two sendings each: on every tick each living guard carries the bank and a harmless touch; the
+  enemies walk it there; no step of its walk leaves the bank farther but where a body presses on it; it
+  begins no attack; the tick the sending ends both words are gone. LAND 4, four rides: an Outrider of the
+  fork felled in its window, the opposite flank's guards carry the tick their pause ends and stand where
+  they stood until it; no other guard is paused; on that tick the word is gone and they walk on.
+- THE HAND OF THE LAND 4 TEST, said plainly: the Outrider is felled by the test (`enemies.kill`), because the
+  bed's rider fells none in its window (STATED from a probe of mine that is not committed: none in 36,000
+  ticks). Everything after the fall is the real loop's.
+- ONE TODO, new, by the lead's standing word (an unnamed thing stays off behind a todo): "a sent guard's
+  touch lands no hit on the knight in the real loop". The word is written and held on every tick; its
+  READER is not there: `harmlessAt` is asked nowhere in `src/sim/rider` (the rider's step that tests a
+  body's touch against the knight), which is not my folder. Until it is, a sent guard that walks through
+  the knight still hits by touch. See QUESTIONS.
+
+### MEASURED (each alone on this machine, niced 15, one after the other; nothing beside a run but reading)
+
+| What | When (MT, Dec 7) | Result |
+| --- | --- | --- |
+| RED, the two files on d068c3d4 | 1:32:28 to 1:32:36 AM | 2 files failed; 13 failed, 114 passed, 1 todo |
+| the two files on the cure | ended 1:34:52 AM (the log's own time) | 2 files passed; 127 passed, 1 todo; exit 0 |
+| `npx tsc --noEmit` on c58c1da5 | 1:35:05 to 1:35:17 AM | exit 0 |
+| `tests/sim/boss` | 1:35:17 to 1:43:20 AM | 288 files (284 passed, 4 skipped); 4,733 passed, 0 failed, 37 skipped, 11 todo; exit 0 |
+| the quick list (contract, integration, loop, sound, engine-math, no-clock, bots/replays, rider/walls-clip) | 1:43:20 to 1:53:59 AM | 174 files passed; 1,687 passed, 0 failed, 37 skipped, 4 todo; exit 0 |
+| `tests/sim/enemies` | 1:53:59 to 1:59:17 AM | 182 files passed; 5,574 passed, 0 failed, 1 skipped, 1 todo; exit 0 |
+| `npm run build` | 1:59:17 to 1:59:50 AM | exit 0; `dist` 987 files, 151,858,378 B |
+| the sixteen rides (`node tools/replay.mjs --twice --all-rates`, no file named: `replays/` and `judged/`) | 1:59:50 to 2:51:50 AM | exit 1, as on 0c9cf86c: 10 of 16 equal at every checkpoint, at the end and at 30, 60 and 120 pictures a second; the same six differ at the same first checkpoints |
+
+Against 0c9cf86c's own measure: the folder is 1 file and 13 tests more and 1 todo less (five tests for two
+todos in `beat.test.ts`; eight tests and one todo in the new file); the quick list is 3 files and 21 tests
+more, all of 2f0fc1dc (`tests/sim/contract/enemy-sent-paused.test.ts`, `rider-hit-pos.test.ts`,
+`tests/sim/integration/enemy-sent-ride.test.ts`); `dist` is 1,011 B more, the same count of files.
+
+THE RIDES, MEASURED: this sha is NO NEW MOVER. The replay's log on it is, line for line, the log of the same
+run on 0c9cf86c's code (12:00:12 to 12:50:29 AM, `diff` of the two logs less their dates: nothing): every
+end hash and every first differing hash is the same. So neither the writer nor 2f0fc1dc under it moves a
+ride; what moves is what 0c9cf86c moves:
+
+| Ride | First difference | Played end hash |
+| --- | --- | --- |
+| `replays/la1-5-all-seed-0` | checkpoint 47 of 140, step 14121, world tick 13800 | `adc1a228901cee9c` |
+| `judged/la1-5-none-seed-20261202-ipad` | checkpoint 37 of 43, step 14728, world tick 14588 | `d2f73f96eda80def` |
+| `judged/la1-5-none-seed-20261202-phone-sideways` | checkpoint 37 of 42, step 14080, world tick 13920 | `d7a8510dc71da29b` |
+| `judged/la1-5-none-seed-20261202-phone-upright` | checkpoint 36 of 43, step 14054, world tick 13914 | `8f13d0872986bbe0` |
+| `judged/la1-5-none-seed-20261202-wide` | checkpoint 36 of 40, step 14052, world tick 13912 | `62c4d06a071b3d9d` |
+| `judged/la1-10-all-seed-20261203-ipad` | checkpoint 66 of 191, step 19297, world tick 18793 | `9972a6f037d51de4` |
+
+Why none: the stored rides are all of land 1, whose Warchief names no `guardsTo` and no `Stagger.hold`; the
+test of two whole loops holds that such a Warlord writes none of the three words.
+
+Beside the runs I polled their logs, read git (names of a diff, a grep; no test, no build, no fetch) and
+wrote mails; no other run stood beside one.
+
+STATED (prints of my probes, in no test): land 3's sendings stand some hundreds of ticks each and the guards
+end on the very place; land 4: felled on tick 338, the pause from 339 to 399.
+
+Free disk: 2,220 MB at 2:52 AM (MEASURED; it was 2,229 MB at 1:33 AM; the lead's floor is 1,200).
+
+### NOT RUN, NOT DONE
+
+- The whole `npm test` and `plan-values --check`: not run (the lead's word, T51: no owner runs the whole).
+- No stored ride recorded (the lead's word of 10:24 PM, Dec 6).
+- The touch's reader (above): not mine.
+- Two comments of SIGNS A's files still say the walk and the pause WAIT for a word of the contract
+  (`src/sim/boss/warlord-la3.ts` near l.44, `src/sim/boss/warlord-la4.ts` near l.38). They are stale since
+  this sha; I did not edit them (not my files) and told SIGNS A.
+
+### PICKS
+
+None new: 15, as on 0c9cf86c (4 `bombardier.ts`, 1 `warlord-la1.ts`, 10 `warlord.ts`).
+
+### QUESTIONS (each with my pick)
+
+1. WHO READS `harmlessAt`? My pick: the rider's builder, in the step that tests an enemy's touch against
+   the knight (`src/sim/rider`), one line and a test of his own; my todo turns into a test on the same day.
+   Until then "harmless while moving" (LA3 l.141) holds for the cards (no attack begun) and not for touch.
+
+### THE GUARDS' ROW IN THE MUSTER LINE'S TELL (J2b's; where it stands; nothing of it is in this sha)
+
+- 1:23 AM: the lead ruled "six on the chord in the tell". 1:33 AM: J2b built it (red `f8733490`, cure
+  `b1667548`, local) and found the ruling's words cannot all hold (one-sided rows on 11 of 12, heaps on 3 of 12).
+- 1:35 AM: the lead WITHDREW that ruling and ruled (B), my pick: in the tell the guards of each side stand
+  evenly on that side's floor of the chord, none in the gap, none through the wall, a side with no floor
+  shows none, no jump. 1:39 AM: J2b showed that "no jump" and "not a figure of the march moved" cannot both
+  hold in the march's first half; as built the guards spread without a jump to the wide places at the
+  ring's middle and from there on every figure is 0c9cf86c's. I agreed (1:44 AM).
+- 1:50 AM: his ONE sheet of (B) on three Muster Lines; 1:53 AM: I sent it to the lead with my pick ((B)
+  with the heap, as built). His shas, local, no chain yet: red `2d2b172971bab3587619d40ba4efd8b418e6dcbd`,
+  cure `063bbbc921d58eb0920d9679eecf6f286c507a94`, a check `34270add3ee625f2753df4d52341a2f5da99b052`.
+- 2:32 AM: the lead RULED "(B) WITH THE HEAP AS BUILT ... YES as a working rule of mine"; the other way of
+  the heap and (C) are not built; the faint guards at the tell's first step are the scene builder's row.
+  STATED by J2b: pushed at 2:38 AM, `origin/agent/boss-2b` = `34270add3ee625f2753df4d52341a2f5da99b052`;
+  his chain on it began at 2:38:22 AM. When the main of the movers round lands he merges it under and
+  hands ONE sha to me, named a MOVER of `judged/la1-10-all-seed-20261203-ipad`; I read and run it before it
+  goes to the lead. Not read and not run by me yet.
+
+### Stamps I got wrong (said, not hidden)
+
+- A note of mine to J said "12:55 AM"; it went near 12:54 AM.
+- A line of mine to the lead was stamped "1:21 AM"; the clock stood at 1:19:14 AM when it went.
+- Two notes of mine (to the scene builder and to J2b) were stamped "2:41 AM"; the clock stood at 2:38:11 AM
+  just after they went.
+
+## J2: THE JOIN: T55's second head 657fe240 merged under the seat's three; the sixteen rides on it; the one field of LA1.10 (the lead's words of Dec 6, 2026, 10:31, 11:33 and 11:39 PM MT; written Dec 7, 2026, 12:53 AM MT)
+
+Signed J2. The lead at 10:31 PM: "merge this head under it (never rebase, never force), run your own list,
+and mail me ONE sha with: whether the merge touched a file of your piece, your measures with their hours,
+and whether a stored ride moves. Make no stored ride anew". At 11:33 PM: the second head in the first's
+place. At 11:39 PM: "probe it once on the join and say the one word or field that differs".
+
+THE HEAD is this report's commit (its sha is in the mail). The code and the tests are those of
+ab36d3d75229154cdec02d4e24529efba704528f, the merge of trial/t55's second head
+657fe2408c68602f7e04ca25c07482bc87446e52 (tree 8af647f6e850fb1dcddfdbb18c733967aac6b264, read back by me)
+into f55903f2705796027abfe94169602a4963a2bf32 (the Powder Ring, the wall and the figures over main
+6315bbcc). The first head 9909ab68 was never merged by me.
+OVER THE LANDED MAIN: T55 landed at 12:50 AM (the lead's notice of 12:53 AM) while the replay ended, as main
+82bb60995024b81c7349015be89c2c66b506280a (tree 385a08ac02cf8e47e0c25911898b6382d3db25c3, read back by me).
+6e28273596d898ae72410fcee0898503f16e7112 merges it into ab36d3d7: the diff of the two trees is
+work/PICKS.md alone (the lead's writing at the landing; git diff --stat, one file), so every figure below,
+measured on ab36d3d7's tree, is of this head's code and tests; nothing was run again after it. None of my
+lists' files, nor the build's or the replay's tool, names work/PICKS.md (rg). This commit adds this file
+alone. Against main 82bb6099 the head differs in the piece's 13 paths and no other.
+
+DID THE MERGE TOUCH A FILE OF THE PIECE: NO. No conflict. The merge brings 865 paths; the piece moves 13
+over main (src/sim/boss/bombardier.ts, warlord.ts, warlord-la1.ts, nine files of tests/sim/boss, this
+report); the two lists share none. In the seat's folder T55 moves others' files: src/sim/boss/breaker-la2.ts,
+grounds.ts, seven of src/sim/boss/lords, and eight of tests/sim/boss (the contract's wholeOf on
+marks-seen.ts, marks-window.ts and beat-travel-mouth.test.ts among them, as he told me at 6:48 PM).
+src/data/MANIFEST.json is not moved by me.
+
+MEASURED on ab36d3d7's tree, each alone on the machine, niced 15, nothing beside it:
+- tsc --noEmit: 0 (Dec 6, 11:40 PM).
+- tests/sim/boss: Dec 6, 11:40:57 to 11:49:19 PM, exit 0. 287 files (283 passed, 4 skipped); 4,720 passed,
+  37 skipped, 12 todo, 0 failed.
+- the quick list (tests/sim/contract, tests/sim/integration, tests/sim/loop, tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts, tests/bots/replays.test.ts,
+  tests/sim/rider/walls-clip.test.ts): Dec 6, 11:49:19 to 11:59:39 PM, exit 0. 171 files; 1,666 passed,
+  37 skipped, 4 todo, 0 failed.
+- npm run build: Dec 6, 11:59:39 PM to Dec 7, 12:00:12 AM, exit 0; dist 987 files, 151,857,367 B.
+- npm run replay, all sixteen: Dec 7, 12:00:12 to 12:50:29 AM, exit 1, 10 of 16 equal. Nothing stored.
+- Free disk: 2,691 MB before the fetch of 657fe240 (said to the lead first), 2,250 MB after the merge,
+  2,235 MB at 12:50 AM. Under 3 GB, said once; no new clone or tree.
+
+WHETHER A STORED RIDE MOVES: SIX, the same six as over main, each twice the same; the ten of la1-1 PASS.
+- The five la1-5 (the Powder Ring's): first unequal world ticks replays/la1-5-all-seed-0 13800; judged
+  la1-5-none-seed-20261202 ipad 14588, phone-sideways 13920, phone-upright 13914, wide 13912. The same ticks
+  and the same recorded and played hashes as on f55903f2's tree: T55's head moves none of the five before
+  the Powder Ring does. Their ends differ.
+- judged/la1-10-all-seed-20261203-ipad (the figures'), as T55's f169399d recorded it anew: checkpoint 66 of
+  191, step 19297, world tick 18793, recorded 698a68b76199b52c, played c92404c10d3af460; two plays give 191
+  equal checkpoints; the end the same (clear at tick 59711, end hash 9972a6f037d51de4) at 30, 60 and 120
+  pictures a second.
+
+THE ONE FIELD (my probe, /tmp, never committed; run once, Dec 7, 12:50:48 to 12:52:40 AM, exit 0; STATED
+until a test holds it): `Hazard.figures`. The probe plays the ride on this tree and at every checkpoint
+whose hash is not the recorded one hashes the state again with `figures` taken off its hazards. Of the 191
+checkpoints ONE differs, the 66th, and it is the one checkpoint of the ride where a hazard says figures:
+land 1, level 10, two hazards in their tell (ids 127 and 128, the two sides of a Muster Line), 127 with one
+figure (`enemy_la1_ogre_knight`), 128 with an empty list. With the key taken off both, the state's hash is
+698a68b76199b52c, the recorded one; put back, c92404c10d3af460, the played one. So nothing else of the
+state differs there, and the ride's course is the same to its end.
+SEEN in the same probe, for the lead's look at the row and not ruled by me: on that tell tick one guard of
+six shows (J2b's pick 5, the whole body inside the wall; his sheet's count of the tell is 2 of 6).
+
+A SLIP OF MINE: my line to the lead before the fetch of main was stamped "12:54 AM MT (clock read)"; the
+clock I had read stood at 12:53:13 AM, and the next read after the mail was 12:53:52 AM. A stamp typed a
+minute ahead of its read.
+
+NOT RUN: the whole npm test (the rule of T51; the lead's readers run it on the trial head in quarters); the
+built page in a browser; the first head 9909ab68. The quick list's files and tests rose by T55's own (171
+files where 167 stood): not looked into file by file.
+
+PICKS: none new in this block; the seat's fifteen stand as said (the Powder Ring 4 in
+src/sim/boss/bombardier.ts; the wall 5, one in src/sim/boss/warlord-la1.ts and four in
+src/sim/boss/warlord.ts; the figures 6 in src/sim/boss/warlord.ts).
+
+## J2: THE FIGURES OF THE MUSTER LINE'S ROW (J2b's 6961e14e) READ AND RUN, joined over the wall's 3be3d85c; the sixteen rides on the seat's three (the lead's words of Dec 6, 2026, 9:00 and 10:24 PM MT; written 11:38 PM MT)
+
+Signed J2. The lead at 10:24 PM: 3be3d85c (the Powder Ring and the wall) "TAKEN for the round after T55";
+"one sha of your seat, the figures over J2, then T55s head merged over it when I name it, measured by you";
+"your replay on your own join says which rides your seat moves and at which first ticks, and stores
+nothing"; "The other ten rides on your tree: run them with the figures sha, YES." This block is the figures
+over main 6315bbcc, before T55's head is merged under; the join is the next block.
+
+THE HEAD is this report's commit (its sha is in the mail). The code and the tests are those of
+5e8eb07b5aa4c623a0670a485f265a9dfb2ca56b, the merge of J2b's 6961e14ed9ee65df558f2913a80dc72ba3c2c3d7 into
+3be3d85c53f5aa110618cc63ba7dd2a400ef3e3d; this commit adds this file alone. The merge moves
+src/sim/boss/warlord.ts, tests/sim/boss/warlord-muster-figures.test.ts (new) and this report (the one
+conflict: blocks added at one place, all kept, newest on top). The contract's 700a5c41 that J2b merged is
+main's since T54: no file of the contract, of src/data or of another seat is moved by this sha.
+
+READ, by the diff of src/sim/boss/warlord.ts against 3be3d85c: `guardLooks` (the land's regular body of each
+of the guards' behaviours and the body radius of its health class, read by name; a cache by data set and
+land, no part of the state) and `figuresOf` (the guards of one side that show on a tick); two callers: the
+tell's first tick (`startMuster`) and each tick of the march, where the list is written anew beside the
+shape and the mark. No rule reads the key, no helper is called, no key of the bag is added, nothing is said
+by hand; of Math the new lines use max and round alone (no sin, cos, atan2, hypot). No number of the game
+is typed: the halves are of a space and of the card's depth.
+
+THE BITE, MEASURED 10:24:58 to 10:25:02 PM: the test of db96a22c9faf93cbc5e26b893af11d54c9215aa7 (1 test) on
+the warlord.ts of 3be3d85c: 1 failed of 1, "tick 367: side 1 says its figures: expected undefined to be
+defined", J2b's words. The file put back from the index; then tsc 0 and the figures' and the wall's files
+2 files, 8 passed.
+
+MEASURED on 5e8eb07b's tree, each alone on the machine, niced 15, nothing beside it:
+- tsc --noEmit: 0 (10:25 PM).
+- tests/sim/boss: 10:25:41 to 10:33:18 PM, exit 0. 284 files (280 passed, 4 skipped); 4,702 passed,
+  37 skipped, 12 todo, 0 failed. Over the wall's folder: one file and one test more, the figures'.
+- the quick list (the eight paths of the block below): 10:33:18 to 10:46:32 PM, exit 0. 167 files;
+  1,444 passed, 37 skipped, 4 todo, 0 failed.
+- npm run build: 10:46:32 to 10:47:00 PM, exit 0; dist 945 files, 145,717,100 B.
+- npm run replay, all sixteen: 10:47:00 to 11:37:13 PM, exit 1, 10 of 16 equal. Nothing stored.
+- Free disk 2,692 MB at 11:37 PM.
+
+WHICH RIDES THE SEAT MOVES over main 6315bbcc (the three pieces together), each twice the same:
+- THE POWDER RING moves the five la1-5, at the same first unequal world ticks on 339a5205, on the wall's
+  ec878c2d and here: replays/la1-5-all-seed-0 13800; judged/la1-5-none-seed-20261202 ipad 14588,
+  phone-sideways 13920, phone-upright 13914, wide 13912. Their ends differ.
+- THE WALL moves none (the six run on ec878c2d; the other ten pass here with the wall in).
+- THE FIGURES move ONE: judged/la1-10-all-seed-20261203-ipad. It PASSED on the wall's ec878c2d (10:07 to
+  10:22 PM) and fails here at checkpoint 66 of 191, step 19297, world tick 18793 (recorded d8fea7c44f806ede,
+  played 332f5b31b809c759); two plays give 191 equal checkpoints; THE END IS THE SAME, clear at tick 59711,
+  end hash ec2eb1d200386294, at 30, 60 and 120 pictures a second. So the ride goes as it went and a
+  checkpoint's hash differs. STATED, not probed: the checkpoint falls where a row of a Muster Line stands
+  and the contract hashes `Hazard.figures` where it is given (J2b's block: "The hash on a tick where a row
+  stands: NOT MEASURED"). UNKNOWN: how many of the 191 checkpoints differ (the tool names the first).
+- The ten of la1-1 (four of replays/, six judged): PASS, every checkpoint, the end, twice, the three rates.
+
+NOT RUN on this tree: the whole npm test (the rule of T51); the built page in a browser. The sheet of the
+row (J2b's, w4-figures-sheet-scene-869a69d7-maker-6961e14e.jpg, 5,732,827 B, sent by him to the lead and to
+me at 7:22 PM) was NOT OPENED by me: 5856 x 4020, over my reader's limit, and nothing is decoded beside a
+run. His counts of it are STATED by him: the tell 2 of 6, the middle 6 of 6, near the far wall 4 of 6; his
+word "the row reads thin at the start wall". The lead's look and ruling are owed (his word of 8:19 PM).
+
+PICKS, 6, J2b's, all in src/sim/boss/warlord.ts over `figuresOf`, each with its undo: six by `perGuard` of
+the three kinds; the six shared between the sides as their floors are long; the kinds in turn along the row
+in the order of GUARDS; on the row's middle line; a figure shows where its whole body lies inside the wall;
+a spent row keeps its last list. The lead ruled five YES at 7:22 PM by J2b's word (3 and 5 working picks):
+STATED by J2b, the lead's mail is his.
+
+MY LINE: the figures are as J2b says them in his block below, and his RED bites as he says. One thing his
+block does not say and this measure does: the figures are a MOVER of a stored ride, the LA1.10 iPad judged
+ride, by a checkpoint's hash and not by its end.
+
+## J2: THE STANDARD AT THE RING'S WALL (J2b's 4f9d19ee) READ AND RUN, joined over the Powder Ring's 339a5205; the eleven of 1d2f9725 (the lead's word of Dec 6, 2026, 9:00 PM MT; written 10:23 PM MT)
+
+Signed J2. The lead's word of 9:00 PM: "NEXT FOR YOU: J2bs wall 4f9d19ee and the figures 6961e14e, each a sha
+of its own, for the round after." This block is the wall; the figures are the next.
+
+THE HEAD is this report's commit (its sha is in the mail). The code and the tests are those of
+ec878c2d6569eb36722474813cbc9086345d61a2, the merge of J2b's 4f9d19eeb4ef2a1a5fac14775d6d1f8024a5329d into
+339a520584c6712b2b314f153e3fba23bb0495c0 (the Powder Ring over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8);
+this commit adds this file alone. The merge moves src/sim/boss/warlord.ts, src/sim/boss/warlord-la1.ts,
+tests/sim/boss/warlord-standard-wall.test.ts (new) and this report (the one conflict: two blocks added at one
+place, both kept). src/data is main's own (git diff of src/data against 6315bbcc: nothing): the data
+builder's 615f86da that J2b merged for the row is in main since T54, so src/data/MANIFEST.json is NOT moved by
+this sha, where J2b's own block below says his merge moved it on the seat's branch then.
+
+READ, by the diff of the two source files against 339a5205:
+- src/sim/boss/warlord.ts: `fallSide` takes the fight and the land's lying pole (`lieOf`: `lieL`, and half its
+  width, the standard's radius). Away from the rider as before; with a ring and a `lieL`, where the far end
+  on that side would lie beyond the wall and the other side has the longer floor, the other side, unless the
+  pole's box lying there touches the rider's body circle (`rider_body_radius_L`, read): then away from him.
+  No ring or no `lieL`: as before, bit for bit. `WarlordSeams.standard` may answer `lieL?` (the seams' list
+  above is set right). Math.sqrt alone of Math's roots; nothing said by hand; no key of the bag added.
+- src/sim/boss/warlord-la1.ts: `lieL` is the body's radius and the row `warchief.standard_lie_reach_L` at
+  the body's size, read by `pickNumber` from src/data/index (other files of src/sim read the data's index
+  too); no number of the game typed.
+
+THE BITES, MEASURED 9:43 PM on this tree, files put back from the index after each:
+- the test of c6d6dc4368298a2dbadf4c79364bb351b1b2a2d1 (6 tests) on the warlord.ts and warlord-la1.ts of
+  339a5205: 3 failed, 3 passed. The three that fail are the wall's three; the three that pass are the data's
+  row and the two "as before". It is J2b's figure on the data's merge (0ee2f37f: 3 failed, 3 passed); his
+  6 failed of 6 was on the older data, with no row to read: STATED by him, not run by me on that tree.
+- the test of 8770c92c56ab1c371d53ff74186790c81922e256 (7 tests) on the warlord.ts of
+  c0b5e10066b40c22300a61230371893af9abd8de: 2 failed, 5 passed, as he said: "never on the rider (l.151) ..."
+  and "where the pole would cross the wall on both sides ... and never on the rider".
+
+MEASURED on ec878c2d's tree, each alone on the machine, niced 15, nothing beside it:
+- tsc --noEmit: 0 (10:06 PM).
+- tests/sim/boss: 9:44:09 to 9:51:46 PM, exit 0. 283 files (279 passed, 4 skipped); 4,701 passed,
+  37 skipped, 12 todo, 0 failed. Over 339a5205's folder: one file and seven tests more, the wall's.
+- the quick list (tests/sim/contract, tests/sim/integration, tests/sim/loop, tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts, tests/bots/replays.test.ts,
+  tests/sim/rider/walls-clip.test.ts): 9:51:46 to 10:05:12 PM, exit 0. 167 files; 1,444 passed, 37 skipped,
+  4 todo, 0 failed.
+- npm run build: 10:05:12 to 10:05:44 PM, exit 0; dist 945 files, 145,716,068 B.
+- the replay, six files (node tools/replay.mjs --twice --all-rates): 10:07:12 to 10:22:16 PM, exit 1, 1 of 6
+  equal. judged/la1-10-all-seed-20261203-ipad (the Warchief's own fight, 60,986 steps, clear at tick 59711):
+  PASS at every checkpoint, twice, and at 30, 60 and 120 pictures a second. The five la1-5 move, as on
+  339a5205 and at the same first unequal world ticks (la1-5-all-seed-0 13800; the judged ipad 14588,
+  phone-sideways 13920, phone-upright 13914, wide 13912): the Powder Ring's move, the wall moves none of them
+  sooner.
+- Free disk 2,689 MB at 10:05 PM.
+
+NOT RUN on this tree: the whole npm test (the rule of T51); the other ten stored rides (replays/la1-1-all-seed-0,
+la1-1-death-revive, la1-1-death, la1-1-none-seed-0 and the six judged la1-1). They ride the figures' head
+over this one, or the join of T55's head, whichever is measured first; UNKNOWN until then whether the wall
+moves one.
+
+THE ELEVEN ON 1d2f9725 (the Powder Ring's tree, owed from the block below): 8:56:44 to 9:41:01 PM, exit 0,
+11 of 11 PASS. Mailed to the lead at 9:42 PM.
+
+PICKS, 5, J2b's, each with its undo in the file: one in src/sim/boss/warlord-la1.ts at `LIE_REACH` (the
+stronger form's reach is the row's at its larger size, the body's radius counted before it), four in
+src/sim/boss/warlord.ts at `fallSide` (the pole's box is as wide as the standard's body; the far end alone
+is asked of the wall; two floors of one length: away from the rider; no side away at the wall: the longer
+floor).
+
+MY LINE: the wall is as J2b says it in his block below; both reds bite as he says. STATED and not measured
+by me: his figure of the reach (2.62 L); it is the data's row, read here by name.
+
+## J2: THE KEGS OF THE POWDER RING LIE INSIDE A LOCKED RING (O1807; ENEMIES-bosses.md l.397, l.127; over main 6315bbcc; written Dec 6, 2026, 8:56 PM MT)
+
+The lead's row of Dec 6, 2026, 4:52 PM MT (found on the judged ride la1-5, seed 20261202, wide, step 13518)
+and his word of 5:56 PM MT ("YOUR PICK YES: the Powder Ring (O1807, red first) on top of bdac28a6").
+The plan: game-plan/ENEMIES-bosses.md l.397 (the plus of Bo3, "The middle is the Bombardier's own"), l.127
+("No attack lands from outside the ring"), l.395 (the loop's order), l.135 (a rest walks at Walk), l.144 and
+l.145 (the plain attack instead). The ruling: the plus stays whole and its middle is drawn in.
+
+THE HEAD is this report's commit (its sha is in the mail: a commit cannot name itself). The code and the
+tests are those of 1d2f97259831c0f0977a8fb0ca8a929477203475, the merge of main
+6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (round T54 landed) into e7070d8e4319249e82bcdaec8db82e1565b33b0a;
+the figures of the hand-in were measured on 1d2f9725's tree and this commit adds this file alone. Over that
+main the branch moves ten files: src/sim/boss/bombardier.ts, src/sim/boss/warlord.ts (J2b's fall c4c9bd0a
+and facing 0626ef28, handed in as bdac28a6), eight of tests/sim/boss and this report. src/data is main's
+own (git diff of src/data against 6315bbcc: nothing); src/data/MANIFEST.json is not moved by me.
+
+THE COMMITS, oldest first:
+- 930619fe8e0faeb1d21791f39c07cc1f095911c3 RED: tests/sim/boss/bombardier-ring-wall.test.ts alone.
+  MEASURED 5:56:16 to 5:56:20 PM: 10 failed, 3 passed of 13.
+- 21d3cbbd2be8972b1ffa388299cc75d0ded70bb0 the cure, src/sim/boss/bombardier.ts (`walksIn`, `tooFarOut`,
+  `walkInTicks`, `ringNow`, the bag's `inward?: { left, asked }`), one count of my new test set right, and six
+  tests of my own tests/sim/boss/bombardier.test.ts re-seated (they play the walk in where they staged a
+  Bombardier by the wall).
+- 33b62900da8661d4d2df9f77f8e65c4f23a0f578 SIGNS B's file alone, tests/sim/boss/bombardier-la6.test.ts, made
+  by me on his leave of 6:09 PM and the lead's of 6:12 PM, within his bounds; his word at 6:34 PM: "YES on
+  33b62900 ... Within my bounds; no expect loosened. NOT RUN by me". The two tests: "Body: the Cannon Warden
+  keeps warden.gunner_keep_L from the knight in a rest ..." (the same rest, read at the last tick of its own
+  time) and "Body: he stands through his own attacks ..." (the knight a touch and a half off the middle to
+  the side, where he stood in the middle).
+- a2e87f10e0592efd6929a0fea3cfa9f01c22ac97 the merge of SIGNS A's
+  c2d193553f0b9d5df639d5f84671b8192b2741c3 (one commit over main d76bc4f5, tests/sim/boss/bombardier-la5.test.ts
+  alone: a helper `drawnIn` stands the Bombardier where a Powder Ring may be told from, in both runs of her
+  two tests; every check kept).
+- e7070d8e4319249e82bcdaec8db82e1565b33b0a my ring-wall test rides five riders in each of the eight lands with
+  every signature on (it rode two) and holds where the body stood when its ring locked; one test marked todo
+  (the Citadel, below).
+- 1d2f97259831c0f0977a8fb0ca8a929477203475 the merge of main 6315bbcc (no conflict).
+
+WHAT THE CURE DOES. With the ring locked, when the rest before a Powder Ring is over and the Bombardier stands
+farther from the ring's middle than the ring's radius less the card's length to its kegs (both read: the
+fight's ring, the kit's `ring.awayL`), the rest goes on: it walks whole strides of Walk toward the middle,
+round the props as every ride of the role goes, and tells on the tick it stands near enough. The phase stays
+`rest`, the loop's place the one before the ring's, no attack is named, nothing is said by hand. A Freeze
+holds it as it holds a rest. Where it stands near enough when the rest ends, nothing is changed, bit for bit.
+A walk that has not arrived after the ticks of a walk across the whole ring ends in the plain attack (the Keg
+Lob) and the loop goes on. A ring that is not locked draws nothing in.
+
+PICKS, 4, all in src/sim/boss/bombardier.ts at `walksIn`, each with its undo:
+1. (l.397, l.127) it walks in before the tell until it stands no farther out than r less the card's length.
+2. (l.135) the walk is the rest going on, at Walk: no band is kept on it and nobody is fled.
+3. (l.397) the last stride is a whole stride: it stops within a stride inside the length, never short of it.
+4. (l.144, l.145) a walk shut in ends in the plain attack after the ticks of a walk across the ring.
+
+MEASURED on 1d2f9725 (over main 6315bbcc), each run alone on the machine, niced 15, one after the other:
+- tsc --noEmit: exit 0 (8:27 PM).
+- tests/sim/boss: 8:27:58 to 8:35:47 PM, exit 0, 282 files (278 passed, 4 skipped), 4,694 passed, 0 failed,
+  37 skipped, 12 todo.
+- the quick list (tests/sim/contract, tests/sim/integration, tests/sim/loop, tests/sound, engine-math,
+  no-clock, tests/bots/replays.test.ts, tests/sim/rider/walls-clip.test.ts): 8:35:47 to 8:49:01 PM, exit 0,
+  167 files, 1,444 passed, 0 failed, 37 skipped, 4 todo.
+- npm run build: 8:49:01 to 8:49:30 PM, exit 0; dist 945 files, 145,715,443 B.
+- the replay, in two calls of node tools/replay.mjs --twice --all-rates (what npm run replay calls), the
+  sixteen stored and judged files split five and eleven so that the rides of level 5 were known first:
+  the five of la1-5, 8:49:30 to 8:55:09 PM, exit 1: 0 of 5 equal, all five MOVE (below), each played twice
+  the same. The eleven others: begun after this commit; their line goes by mail and into the next block.
+The trailer check before the push (the lead's word of 8:19 PM): 17 commits over main, each with the trailer
+once, none with an empty field.
+
+MEASURED before, on the old main d76bc4f5 (no figure of the hand-in):
+- e7070d8e: tests/sim/boss 6:33:12 to 6:40:08 PM, exit 0, 281 files (277 passed, 4 skipped), 4,691 passed,
+  37 skipped, 12 todo; the quick list 6:40:08 to 6:53:23 PM, exit 0, 160 files, 1,400 passed, 37 skipped,
+  4 todo.
+- 21d3cbbd (before the owners' re-seats): tests/sim/boss 6:05:49 to 6:12:46 PM, 281 files, 2 failed, 4,687
+  passed, 4 failed (the four owners' tests named below and no other); the quick list 6:12:46 to 6:26:03 PM,
+  160 files, 1,400 passed, 0 failed.
+- bdac28a6: tests/sim/boss 5:33:05 to 5:40:19 PM, 280 files, 4,678 passed, 0 failed, 37 skipped, 11 todo;
+  the quick list 5:40:19 to 5:53:25 PM, 160 files, 1,400 passed.
+THROWN AWAY, both times named: a replay on bdac28a6 stopped by hand 41 s in at 5:54 PM (the lead's order on
+T54's head); one on 21d3cbbd stopped 8 s in at 6:26 PM (to make SIGNS B's commit in a quiet tree); one on
+e7070d8e begun 6:53:23 PM and stopped at 7:03 PM (the lead's order on T54's landing head); one on e7070d8e
+begun 7:58:10 PM and stopped at 8:26:58 PM (main moved; it had shown 8 PASS and replays/la1-5-all-seed-0
+moved); the eleven's call on 1d2f9725 begun 8:55:09 PM and stopped at 8:55:52 PM (to commit this file in a
+quiet tree; begun anew after the push).
+
+THE OWNERS' FOUR TESTS the cure reddened, and who turned them: bombardier-la5.test.ts, two (SIGNS A, her
+c2d19355); bombardier-la6.test.ts, two (SIGNS B's file, my commit 33b62900 on his leave, his yes).
+
+THE RIDES THAT MOVE, MEASURED on 1d2f9725 against the rides main 6315bbcc stores: the five of level 5 and,
+of the sixteen, UNKNOWN for the other eleven until their call ends. Each moves in the Powder-Badger's fight
+and is the same on two plays:
+- replays/la1-5-all-seed-0: first unequal checkpoint 47 of 140, step 14121 (world tick 13800); no end played.
+- judged/la1-5-none-seed-20261202-ipad: checkpoint 37 of 43, step 14728 (world tick 14588); death at 16372
+  where the record says 18026.
+- judged/la1-5-none-seed-20261202-phone-sideways: checkpoint 37 of 42, step 14080 (world tick 13920); death
+  at 14471 where the record says 16685.
+- judged/la1-5-none-seed-20261202-phone-upright: checkpoint 36 of 43, step 14054 (world tick 13914); death
+  at 15275 where the record says 17844.
+- judged/la1-5-none-seed-20261202-wide: checkpoint 36 of 40, step 14052 (world tick 13912); death at 14742
+  where the record says 15721.
+They are the capture builder's to record anew on the head that carries this piece.
+
+THE CITADEL (land 6), NOT HELD, a question to the lead. The Citadel's card lays the Slam's plus round the
+Hammer Warden (LA6-ashen-citadel.md l.76, the signature's `rings`), who walks at the knight; the Cannon
+Warden's walk in does not draw that plus in. STATED by a probe of mine (not committed): against a knight who
+stands at the wall the farthest keg's middle lay 7.17 and 7.24 L from the middle of a ring of 6 L. Not new
+with the cure. One test marked todo in bombardier-ring-wall.test.ts says it. SIGNS B (6:34 PM): the file is
+his; if the lead makes it a row he takes it red first. My pick: a row of its own, the Hammer Warden drawn in
+the same way before the Slam.
+A CONSEQUENCE ON THAT LAND, STATED by a probe: a knight who stands in the ring's middle through the rest
+before the Slam has the Hammer Warden by him, and the Slam then catches the Cannon Warden, drawn in at 3.48
+L: a Crossfire where there was none before the ruling. SIGNS B judges it the card's own (l.82 baits it).
+
+STATED, held by no test: a walk a land's props shut in (the Fastness's clusters) lasts at most the ticks of a
+walk across the ring and then ends in the Keg Lob; SIGNS A probed no such walk (her word, 6:16 PM: UNKNOWN).
+Contact in a rest is harmless (l.128), so a Bombardier that walks in at a knight in its way hurts nobody.
+
+T54, the replays the lead ordered. On e962ba75c77e4f9792a787d091bdc48c9725fc5b: MEASURED 5:54:47 to 5:54:50
+PM, exit 1, 0 of 16, every ride REFUSED by the data set (ReplayDataSetError) and by nothing else. On the
+landing head aa73b7e9f403b2664d2dfdc6378907be9469f0f1 (tree 76adb56c): MEASURED 7:03:37 to 7:57:52 PM, alone, exit 0, "PASS
+16 of 16 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second" (mailed
+7:58 PM). The 41 minutes I had said for it were a guess of mine and wrong: it took 54.
+
+SLIPS of mine: two mails to SIGNS A and SIGNS B went out about 6:05 PM stamped "6:06 PM (clock read)" with no
+fresh read of the clock; a line to the lead stamped 6:27 PM went out at 6:26 PM. No figure rests on either.
+J2b's wall 4f9d19ee and his figures 6961e14e are NOT in this head: each is read and run by me after it.
+
+NOT RUN: the whole npm test (the lead's word of T51); the built page in a browser; any head over main beyond
+6315bbcc. Free disk: 2,694 MB at 8:55 PM (under 3 GB, said to the lead at 5:57 PM: no new clone, no new tree).
+
+## J2b: W4 MUSTER LINE, EACH SIDE SAYS THE FIGURES OF ITS ROW: `Hazard.figures` written by the rules (O1774; Dec 6, 2026, 6:43 PM MT)
+
+Signed J2b. The mapper's row O1774, the lead's yes of 5:41 and 5:56 PM MT ("Your next row O1774 YES, after J2
+answers on the merge of the contract 700a5c41"), his word of 4:06 PM MT ("merge the contract's 700a5c41 ... not
+72f16450"). THIS BLOCK'S MERGE BRINGS THE CONTRACT'S `700a5c4185c5dd01faf980f7dcf51eff7f3aad3e` ONTO
+`agent/boss-2b`, over the wall's pushed `4f9d19ee`: I told J2 at 5:55 PM MT that I merge it locally and drop
+it at his word. His answer was not with me when this block was written (his head `e7070d8e`, read at 6:43 PM MT, holds
+neither the contract's sha nor the wall): the three commits and this block stand on my clone and are pushed
+only at his yes on that merge. For J2's read and run; not a hand-in until he names it.
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `809ea0c72f23c6c293c89037c3e9f16b9b96c82f` | the merge of the contract's `700a5c4185c5dd01faf980f7dcf51eff7f3aad3e` (`Hazard.figures`, `HazardFigure`, `figureStrays`; none of the seat's paths) |
+| `db96a22c9faf93cbc5e26b893af11d54c9215aa7` | RED: `tests/sim/boss/warlord-muster-figures.test.ts` (new, 1 test) |
+| `56af7027cabd681a432071acaa0f975346d8d45b` | the cure: `src/sim/boss/warlord.ts` (`figuresOf`, `guardLooks`; two lines of callers) |
+
+- **What the rules say now.** Each of the two hazards of a Muster Line carries `figures` from the first tick
+  of its tell (`startMuster`) and has it written anew on each tick of the march (beside its shape and its
+  mark): the guards of ITS side that show on that tick, in their order from the aisle outward. A figure is
+  `{ body, x, y }`: the catalogue's id of the land's regular body of the guard's behaviour (found as a helper
+  of that behaviour is found, `index.ts` `helperOn`), and its ground point. An empty list where none of a
+  side shows. No other hazard says the key.
+- **For the picture alone** (l.524 "They are a formation effect, not helpers, and they do not count toward
+  the cap"): no rule reads the key, no helper is called, nothing is spawned, what hurts is the hazard's shape
+  (`rowOf`) as before. `rowOf`'s order is unchanged (x0, y0 the gap's end): the scene builder's band reads it.
+- **No new key of the role's bag.** The looks are read once for a data set and a land (`guardLooks`, a cache
+  beside the kit's, no part of the state); the places are reckoned on each tick from the bag's `aim` and `gap`.
+
+### PICKS (each said in the code over `figuresOf` with its undo)
+
+1. **Six.** l.522 and l.524 say "six"; the data's view of card W4 holds `Tell.gap_L` and `Tell.step_L` and
+   no count. The count is `perGuard` of each of the Warlord's three kinds, six at the helper cap of six
+   (l.105, l.477). To undo: a datum of the card's Tell (a row for the data builder), read in `figuresOf`.
+2. **How the six are shared between the two sides** (l.524 "evenly spaced outside the gap" names no share).
+   The row's line is the ring's whole width less the gap. Each side's floor across the march runs from the
+   aisle's edge to its wall; the six are shared as the two floors are long, to the nearest whole guard (the
+   left side's count rounded, the right side the rest), and each side's guards stand evenly over their own
+   floor, half a space of theirs from the aisle's edge and half a space from the wall. So all six show where
+   the row is widest and no guard stands in the aisle; the space differs between the two sides (with the
+   aisle 2.5 L left of the ring's middle: one guard on 2.45 L, five on 7.45 L, 1.49 L apart). To undo: one
+   space for both sides (the line's length by six) counted outward from each edge of the aisle; then a
+   side's last guard may stand in the wall at every place of the march and five show at most.
+3. **The kinds in turn along the whole row from the march's left end to its right**, in the order of the
+   role's `GUARDS` (Swarmer, Pack Flanker, Heavy Shieldbearer; land 1: Boar Raider, Gargoyle Hound,
+   Ogre-Knight), so each stands twice among six (l.524 "in the land's guard looks" names no order).
+4. **Where they stand within the row's depth**: on its middle line. Through the tell, and in the strike
+   until the row's front has gone the card's depth from the start wall, on the middle line of the row as it
+   stands whole at that wall, 0.6 L inside it (l.522 "along the wall behind the Warlord", "1.2 L deep from
+   front to back"); the hazard's own shape grows from the wall on those first ticks, the figures do not jump.
+5. **Beyond the wall** (l.524 "those beyond the wall do not show" names no measure): a figure shows where
+   its WHOLE BODY lies inside the round wall, by the data's body radius of its look's health class
+   (`enemy_<class>_body_radius_L`, as `src/sim/enemies/bodies.ts` reads a regular's). So at the start wall
+   in the tell only the two or three nearest the march's middle line show, and the row fills as it comes to
+   the ring's middle. To undo: the radius is nothing (its ground point inside the wall).
+6. **A spent row keeps its last list** until the frame sweeps it (MEASURED by the test's first run: a spent
+   hazard of the row with an empty list). The scene builder reads none on a spent hazard (his 869a69d7).
+
+### MEASURED
+
+All on my clone, two cores, `nice -n 15`; clocks by `TZ=America/Boise date`.
+
+| What | Command | Clock (MT) | Result |
+|---|---|---|---|
+| RED on `db96a22c` (the test, warlord.ts without the cure) | `npx vitest run tests/sim/boss/warlord-muster-figures.test.ts` | 6:05:33 to 6:05:35 PM | exit 1; 1 failed of 1: "tick 367: side 1 says its figures: expected undefined to be defined" |
+| The cure, its test and the mark's | the same with `tests/sim/boss/warlord-muster-mark.test.ts` | 6:06:16 to 6:06:52 PM | exit 0; 2 files of 2, 2 tests of 2 |
+| Types | `npx tsc --noEmit -p .` | before each commit | exit 0 |
+| The boss folder on `56af7027` | `npx vitest run tests/sim/boss` | 6:22:56 to 6:29:35 PM | exit 0; 278 files passed, 4 skipped (282); 4,680 tests passed, 41 skipped, 12 todo (4,733). Beside the wall's `3153611e` (277 files, 4,679 passed): one file and one test more, this block's |
+| The quick list on `56af7027` | `work/INTEGRATION.md` l.1059's eight paths | 6:29:35 to 6:42:56 PM | exit 0; 163 files passed (163); 1,413 tests passed, 38 skipped, 4 todo (1,455). Beside the wall's (160 files, 1,394 passed): 3 files and 19 tests more, the contract's merge |
+| The build on `56af7027` | `npm run build` | 6:42:56 to 6:43:10 PM | exit 0; 942 files in dist/ |
+
+- **The test's own ride** (the stronger Warchief of land 1, 9,000 ticks, the rider put at nine places of the
+  ring loop by loop): 12 Muster Lines, 855 tell ticks and 2,475 live ticks; 12,687 figures listed, 1,587 of
+  them in the tell; all six show on 956 ticks; 7,293 places of a tick shown by no figure, each beyond the
+  wall with its body; 594 side-ticks with no place of the row; 3,858 ticks of the card with no helper
+  called and nothing spawned; `figureStrays` none on every tick.
+- **THE SIX RIDES, before and after** (the lead's word of 4:06 PM MT; temp tests of mine, never committed;
+  F = `db96a22c` with the contract merged and warlord.ts without the cure, 6:07:20 to 6:15:07 PM MT;
+  G = `56af7027`, 6:15:08 to 6:22:55 PM MT; E = the wall's `3153611e`). EVERY RIDE IS THE SAME ON E, F AND G:
+  its end, its last tick, its counts and its hash at the last tick.
+
+| Ride | End (E = F = G) | Hash at the last tick (E = F = G) |
+|---|---|---|
+| still recorder LA1.9 seed 20261202, wide | 56,022 steps, 3 Muster Lines, last tick 55,396 | `877b80aa4849d096` |
+| still recorder LA1.9 seed 20261202, phone upright | 55,514 steps, 3 Muster Lines, last tick 54,908 | `2346fd9f356f05e8` |
+| warlord-ride short plain LA1.6 seed 20261202 | the knight fell, 625 ticks of fight, last tick 805 | `1df4ccc2f41a78f2` |
+| warlord-ride short strong LA1.9 seed 20261202 | the knight fell, 1,165 ticks of fight, last tick 1,345 | `3adfadddfd008bd0` |
+| toppling, plain LA1.6 seed 20261202 | the Warchief died, 5,579 ticks of fight, 8 topples, last tick 54,298 | `72860edf617012db` |
+| toppling, strong LA1.9 seed 20261202 | the knight fell, 2,374 ticks of fight, 2 topples, last tick 51,905 | `18957e81485983c5` |
+
+- Free disk 7,123 MB at 6:43 PM MT; status clean after the chain; no fetch but the contract's sha by its
+  full name (5:55 PM MT, 7,125 MB free before it).
+
+### NOT RUN
+
+- The whole `npm test`, `npm run replay`, the built page: not run. No picture was read: what the scene draws
+  of the figures is the scene builder's (his reader `agent/scene-t55` 869a69d7, land 1 alone today).
+- The hash on a tick where a row stands: NOT MEASURED (STATED by the contract: hashed where given). The six
+  rides end with no row standing.
+- The lands 2 to 8: the looks are read by the land's roster; MEASURED for land 1 alone (the test's fixture).
+- The stored rides: quiet by skips on this data set (as in the wall's block); none recorded.
+
+## J2b: THE STILL SHEET OF W4 ON MAIN d76bc4f5 (the lead's order of 4:55 PM MT; sent to him 5:54 PM MT; nothing committed)
+
+Signed J2b. Two sheets, the tell and the march, each before (main `d76bc4f5`) and after (main with the
+warlord.ts of `9793012e`, the mark's cure), wide and phone upright, sent to the lead as attachments; no file of
+the repo moved. MEASURED: the ride recorded anew on main, LA1.9 seed 20261202, before 5:40:31 to 5:44:20 PM MT
+and after 5:47:03 to 5:50:47 PM MT, 2 of 2 each, the same ride (hashes wide `86c80ae2e9b55fcf`, phone
+`d18a78444e996300`); the stills at ticks 53,716 (tell) and 53,870 (march) wide, 51,920 and 52,074 on the phone;
+the ring locked from 53,248 and 51,452. The tell before and after differs in 4,249 of 2,073,600 px (wide) and
+149 of 3,013,524 (phone); the march differs plainly (after: the floor ahead marked, clear behind). SEEN: on
+the phone about a third of the ring lies beyond the window's right edge. The lead's look is owed (his word of
+5:56 PM MT).
+
+## J2: THE STANDARD'S FALL AND THE HEAVE'S FACING (J2b's c4c9bd0a, 0626ef28) READ AND RUN, joined over main d76bc4f5; the measure of e386b3a3 (the lead's words of Dec 6, 2026, 4:46 and 5:29 PM MT; written 5:32 PM MT)
+
+Signed J2. The code head of this block is the merge `93d4835824a91ee97cfadd68ba528937b9d40a79`: the seat's
+e386b3a3 (TAKEN for T54, the lead's mail of 5:29 PM MT), J2b's `0626ef2842c6723a30203663c457a277d3886a29`
+(merge 79d1f9df; it holds his fall `c4c9bd0a70755682852c63a7fd51c753e99bbccc` and, by his merge 7dbe84ee, the
+contract's `3cc9457d85d8375e78762102d192d64d1bea0043`, PartStand.fall), and main
+`d76bc4f5fa369c3bba11f42389b0def180772ee1` (round T53 landed). The commit that carries this block differs
+from that merge by this file alone. src/data/MANIFEST.json: NOT MOVED against main (MEASURED, `git diff
+--stat d76bc4f5 HEAD -- src/data/MANIFEST.json` prints nothing). One conflict in the two merges, this file:
+every block kept, newest on top.
+
+### The measure of e386b3a3 (W4's mark with my line), as mailed 5:25 PM MT: MEASURED
+
+Each run alone, nice -n 15; beside them reads of files, gh api reads and mails, nothing run.
+- the quick list, 4:31:02 to 4:44:38 PM MT: 158 files, 1,370 passed, 0 failed, 37 skipped, 4 todo; exit 0.
+- `npm run replay`, 4:44:38 to 5:24:48 PM MT: PASS 14 of 14, equal at every checkpoint and at the end, at
+  30, 60 and 120 pictures a second; exit 0.
+- `npm run build`, 5:24:48 to 5:25:15 PM MT: exit 0; dist 3,785 files, 145,967,797 B.
+- A SLIP OF MINE in the W4 mail, set right in the mail of 5:25 PM MT: J2b's pick is that l.524 says the
+  mark clears behind the row and NOT who clears it.
+
+### My line on J2b's fall c4c9bd0a and facing 0626ef28: READ AND RUN
+
+- READ, by gh api and in the tree: the red c2af13b7 (tests/sim/boss/warlord-standard-fall.test.ts) and the
+  cure ce3745f0 (`fallSide`: 1, -1 or no side, counted from the pole's foot on the topple tick; `sayStand`
+  writes it once, on the tick `how` becomes 'lie'); the red bc8fc0e9
+  (tests/sim/boss/warlord-heave-facing.test.ts) and the cure 10296502 (`sayFacing`: through the phase
+  `raise` his body's `facing` is the level way to `stand.fall`, untold again the tick the heave is over).
+  tests/sim/boss/warlord-standard-stand.test.ts: four expects WIDENED by the key `fall`, none taken away.
+  warlord.ts alone of src/ is written by the two cures; role.ts, roles.ts, beats.ts are not. No number of the
+  game typed (the signs 1 and -1 are the contract's sides).
+- THE REDS, by me, 5:27:35 to 5:28:14 PM MT, on the merge 79d1f9df: warlord.ts of c2af13b7 (before the
+  fall's cure): the fall's file 3 failed, 1 passed ("expected undefined to be -1"). warlord.ts of bc8fc0e9
+  (before the facing's cure, the fall's in): the facing's file 4 failed, 1 passed ("expected undefined to
+  deeply equal { x: -1, y: +0 }"). The file set back: both files and the stand's, 3 files, 15 passed.
+- THREE BITES, by me, 5:28 PM MT, each set back after: the fall's side turned (`from < foot ? -1 : 1`): 7
+  failed of 9 in the two files; the heave faces the other side (`x: -fall`): 3 failed of 5; the way kept
+  after the heave (the `delete` taken out): 4 failed of 5.
+- tsc --noEmit on 93d48358: exit 0 (5:29 PM MT).
+- PICKS: 4, all src/sim/boss/warlord.ts, J2b's: two in `fallSide` (the rider on the pole's own line: away
+  from the Warlord's body; both on the line: no side named), two in `sayFacing` (no side named: the bag's
+  `aim`, his back to the rider; the run to the pole is not told).
+- NOT RUN when this block was written: the folder, the quick list, `npm run replay` and `npm run build` on
+  this head: they follow, alone, on the commit that carries this block, and their figures go into the mail
+  and into the next block. The whole `npm test` is not run (T51).
+- NOT IN THIS HEAD: the wall cure of the standard (J2b builds it on the data builder's 615f86da; it moves
+  MANIFEST.json and the rides will be REFUSED until they are recorded anew: it comes as a sha of its own).
+
+### The Powder Ring row (O1807, the lead's mail of 4:52 PM MT): where it stands, STATED
+
+Not in this head. A red test and a cure are drafted and were tried once in the tree, 5:29 to 5:31 PM MT, then
+taken out again (nothing of them is committed): the test red on the head as it is (the rider who stands
+still in the ring's middle: the Bombardier tells 4.00 L from the middle and its farthest keg's middle lies
+6.50 L out, ring 6 L), green with the cure (farthest 5.98 L, both forms, the eight lands signed). THE
+COST, seen in that one try: 25 tests of 4 of the Bombardier's files turn red with the cure (bombardier.test.ts 20,
+bombardier-la5 2, bombardier-la6 2 (one of them the Cannon Warden's band), bombardier-la8 1): their
+fixtures lay the Bombardier by the wall, so it now walks in before the ring. Each is to be seated anew with
+its check kept; the signature files' tests are their owners' and are asked of them. All of it STATED until
+the red and the cure are committed and run.
+
+
+## J2b: THE STANDARD AT THE RING'S WALL: the other side for the wall, but never onto the rider (LA1 l.151 first; O1810; Dec 6, 2026, 5:37 PM MT)
+
+Signed J2b. THIS BLOCK'S MERGE MOVES `src/data/MANIFEST.json` ON THE SEAT'S BRANCH (and `src/data/views.json`
+with it; the data set is `a5efab54` where it was `de035cc1`): the data builder's `615f86da`, merged by J2's
+yes of 4:12 PM MT, on top of the facing's pushed `0626ef28`, for the one row the wall reads. The lead's ruling
+of 3:56 PM MT, (2) and (3): the side of the fall \"away from the rider first; where the reach of the lying pole
+on that side would cross the wall of the ring, the other side; where both cross, the side that keeps more of
+it inside\", the reach \"ONE DATUM of the data\". Then his ruling of 4:55 PM MT on my measure (a standard at the
+wall, the knight 2.61 L from it on its inner side: it fell to his side and lay over him): \"THE PLAN GOES FIRST
+(boss-cards/LA1-borderland-keep.md l.151: a toppled standard never falls on the rider) ... the other side, BUT
+ONLY where the lying pole does not cover the rider (your measure: the lying pole's box against his body
+circle); where it would cover him, it falls away from the rider and the pole lies out through the wall, which
+is the lesser fault and a fault of look alone, listed for the giants painter\". For J2's read and run; not a
+hand-in until he names it.
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `c6d6dc4368298a2dbadf4c79364bb351b1b2a2d1` | RED: `tests/sim/boss/warlord-standard-wall.test.ts` (new, 6 tests) |
+| `0ee2f37f3f7bff1c6197f722ccfd21c67ecba3d8` | the merge of the data builder's `615f86da5be76e2cf76dbdf4f6f6c3dcef32fb7f` (54 files: `src/data/` 9, `pipeline/` 28, `tests/data/` 11, `kit/addenda/` 5, his report; none of the seat's) |
+| `c0b5e10066b40c22300a61230371893af9abd8de` | the wall's cure: `src/sim/boss/warlord.ts` (`fallSide`, `WarlordSeams.standard` may answer `lieL`), `src/sim/boss/warlord-la1.ts` (`LIE_REACH`) |
+| `8770c92c56ab1c371d53ff74186790c81922e256` | RED, the plan first: the same test file, 7 tests, two expects of mine turned (below) |
+| `3153611e33652cc10848588b6877d7e2de3fc090` | the cure, the plan first: `src/sim/boss/warlord.ts` (`fallSide`, `lieOf`) |
+
+- **The rule as it stands** (`fallSide`, asked on the tick the standard comes to lie): away from the rider.
+  Where the far end of the pole lying on that side would come beyond the ring's wall and the other side has
+  the longer floor, the other side, but only where the pole lying THERE would not touch the rider's body
+  circle; where it would, away from him as first, and the pole lies out through the wall. With floor enough
+  on the side away from him the wall is not asked.
+- **The reach is the data's**: `warchief.standard_lie_reach_L`, a pick of the data (2.62 L, the giants
+  painter's measure of his picture at the size `warchief.standard_radius_L`), read by `pickNumber` in
+  `warlord-la1.ts`; no number of it is typed. The land answers `lieL`, the far end's length from the
+  standard's place: the body's radius and the reach at the body's size. Plain 3.12 L, stronger form 3.744 L
+  (the giants painter's word of 5:01 PM MT: this count IS what his picture draws; the stronger form is drawn
+  with the plain lying key at its scale, its own key in no pack, its reach UNKNOWN if ever packed).
+- **A land that names no `lieL`, a fight with no ring**: the wall is not asked; the side is the fall's as it
+  was in `ce3745f0`.
+- **TWO EXPECTS OF MINE TURNED**, both in `warlord-standard-wall.test.ts`, both written in `c6d6dc43` under
+  the ruling of 3:56 PM MT and turned in `8770c92c` under the ruling of 4:55 PM MT: (1) \"where the pole fallen
+  away from the rider would cross the wall, it falls to the other side\" had the knight on the line where it
+  comes to lie; it now puts him clear of it, and a new test beside it holds him under it and expects the fall
+  away from him; (2) \"where the pole would cross the wall on both sides, the side that keeps more of it
+  inside\" the same, with a case added for the knight under the pole. No other expect turned, none loosened,
+  none removed; no test of another file moved.
+
+### PICKS
+
+1. The pole's box (the ruling names no width, the data holds none of the pole): from the standard's place to
+   the pole's far end along the level line, as wide as the standard's body (its radius to either side); a
+   circle of `rider_body_radius_L` about the knight's place on the topple tick that touches the box is
+   covered. It is wider and longer than the painted pole (whose foot stands on the rim of the body's circle,
+   the painter's word): the other side is refused a little sooner than the picture needs. To undo: a width
+   and a foot of the pole from a row of the data.
+2. \"Would cross the wall\": the pole's far end alone is asked, a point on the level line through the
+   standard's place; an end that lies on the wall itself does not cross. To undo: the pole's width counted.
+3. Two floors of one length where both cross: away from the rider, as first. To undo: one side named.
+4. No side away (the rider and the Warchief both on the pole's line) and a side that would cross: the side
+   with the longer floor; floors of one length, or floor enough on both: no side named, as before. To undo:
+   no side named on that line at the wall either.
+5. The stronger form's reach is the row's at its larger size (`warchief.standard_radius_strong_L` over
+   `warchief.standard_radius_L`), the body's radius counted before it. To undo: the row alone, from the
+   standard's place, in both forms.
+
+### MEASURED (this machine, alone on it; clocks Mountain Time)
+
+| What | Command | Result | Clock |
+|---|---|---|---|
+| red on `c6d6dc43` (the facing's data) | `nice -n 15 npx vitest run tests/sim/boss/warlord-standard-wall.test.ts` | 6 failed of 6, each \"the picks hold no value named warchief.standard_lie_reach_L\" | 4:53:08 to 4:53:20 PM |
+| red on the merge `0ee2f37f` | the same | 3 failed, 3 passed of 6 (\"expected 1 to be -1\", \"expected undefined to be -1\") | 4:53:47 to 4:53:59 PM |
+| the wall's cure `c0b5e100` | `npx tsc --noEmit -p .`; the five standard files | exit 0; 27 of 27 passed | 4:54:36 to 4:54:48 PM |
+| red on `8770c92c` (the plan first) | the wall's file | 2 failed, 5 passed of 7 (\"expected -1 to be 1\") | 4:57:42 to 4:57:54 PM |
+| the cure `3153611e` | `npx tsc --noEmit -p .`; the five standard files | exit 0; 28 of 28 passed | 4:58:20 to 4:58:31 PM |
+| the boss folder on `3153611e` | `nice -n 15 npx vitest run tests/sim/boss` | exit 0; 277 files passed, 4 skipped; 4,679 tests passed, 41 skipped, 12 todo | 5:11:13 to 5:17:50 PM |
+| the quick list (`work/INTEGRATION.md` l.1059) | `nice -n 15 npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0; 160 files; 1,394 passed, 38 skipped, 4 todo | 5:17:50 to 5:31:03 PM |
+| the build | `npm run build` | exit 0 | 5:31:03 to 5:31:18 PM |
+
+**THE STORED RIDES ON THE NEW DATA SET** (J2's condition (c) of 4:12 PM MT; by file and test; I cured none
+and recorded none). Against the facing's sha: one test fewer passed and one more skipped in the quick list,
+four more skipped in the boss folder, no red.
+- `tests/sim/integration/stored-rides.test.ts`: \"the shortest stored ride of this tree's data set, played
+  anew, meets every checkpoint of its file ...\" is SKIPPED (`it.skipIf(mine.length === 0)`): no stored ride
+  is of this tree's data set. Its other test passed.
+- `tests/sim/boss/skylord-block-what.test.ts`: 4 of 11 skipped (its test 7, once per stored ride,
+  `it.skipIf(!ofThisDataSet(s.file))`); on the facing's sha the folder's count of skips was four lower.
+- `tests/bots/replays.test.ts`: 10 of 10 PASSED, not red as J2 expected: it reads each file of
+  `replays/` against its line of the README and plays none.
+- By reading, not by a run: the 4 files of `replays/` and the 10 of `judged/` all carry the data hash
+  `de035cc1`; the tree's is `a5efab54`. 0 of 14 are of this data set. `npm run replay` NOT RUN (it would
+  refuse them, STATED by the data builder).
+
+### HOW OFTEN THE LAST CASE COMES (the lead's order of 4:55 PM MT), on my two toppling rides
+
+The two measures of `warlord-ride.test.ts` that run with `WARCHIEF_RIDES=1` (the kiter at the standard, from
+the level's start), played by a test of mine that is in no commit on two states of the two files of mine, the
+rest of the tree `3153611e`: D the merge alone (`0ee2f37f`: the fall away from the rider, no wall), E the wall
+with the plan first (`3153611e`). MEASURED 4:59:39 to 5:07:20 PM MT, 2 of 2 passed on each. The case of each
+topple is counted by that test from the state the topple tick left (the knight's place is that tick's, after
+his step). In both rides the Warchief plants the standard 0.60 to 0.77 L from the wall on the pole's line, so
+EVERY topple of the two rides is a topple at the wall.
+
+| Ride | Topples | The other side taken, the knight clear | THE LAST CASE: away from him, out through the wall | The knight on the standard's own place |
+|---|---|---|---|---|
+| plain, LA1.6, seed 20261202 | 8 | 3 (ticks 49,112; 53,187; 53,950) | **3 of 8** (ticks 50,471; 51,857; 52,622: he 0.51 to 1.71 L along the line on the long side, 0.33 to 0.72 L off it) | 2 (ticks 49,880; 51,254: he within 0.15 L of it; it falls to the long side, floor enough) |
+| strong, LA1.9, seed 20261202 | 2 | 1 (tick 50,343) | **1 of 2** (tick 51,549: he 0.71 L along, 0.10 L off) | 0 |
+
+On D the same topples: plain 6 of 8 lay out through the wall (the 3 and the 3), strong 2 of 2. So the wall's
+rule halves the fault of look on these rides and leaves 4 of 10 for the giants painter: the pole's picture
+cut at the wall. In the 2 topples with the knight on the standard's own place the box of pick 1 touches him
+whichever side it falls to (he stands inside the standard's circle); the painted pole begins at the circle's
+rim, 0.5 L out, and his circle is 0.36 L: by the picture it does not lie on him (my reading of the painter's
+word, no still made).
+
+### THE RIDES, before and after this writing
+
+D and E as above; C is the facing's `10296502` on the old data set (the block below). The four rides on E
+MEASURED 5:07:20 to 5:11:13 PM MT, on D 5:32:01 to 5:35:51 PM MT, 4 of 4 passed on each.
+
+| Ride | End, last tick | Last hash on C | on D (the merge) | on E (the wall) | C to D | D to E |
+|---|---|---|---|---|---|---|
+| my still recorder, LA1.9, seed 20261202, the wide window | as on C: stopped after its third Muster Line, 56,022 steps; 55,396 | `bb12569190808c52` | `877b80aa4849d096` | `877b80aa4849d096` | MOVED | EQUAL |
+| my still recorder, LA1.9, seed 20261202, the upright phone | as on C: 55,514 steps; 54,908 | `c064d7e29eebfa78` | `2346fd9f356f05e8` | `2346fd9f356f05e8` | MOVED | EQUAL |
+| `warlord-ride.test.ts`, the short ride, plain (LA1.6) | as on C: the knight fell after 625 ticks of fight, 66 and 99 hits; 805 | `72ac0832a376194b` | `1df4ccc2f41a78f2` | `1df4ccc2f41a78f2` | MOVED | EQUAL |
+| `warlord-ride.test.ts`, the short ride, strong (LA1.9) | as on C: the knight fell after 1,165 ticks of fight, 73 and 151 hits; 1,345 | `5f7ea71ce5ccb07d` | `3adfadddfd008bd0` | `3adfadddfd008bd0` | MOVED | EQUAL |
+| the toppling ride, plain (LA1.6) | as on C: the Warchief died after 5,579 ticks of fight, 8 topples, 429 and 1,198 hits; 54,298 | `a563572d9ab62547` | `72860edf617012db` | `72860edf617012db` | MOVED | EQUAL |
+| the toppling ride, strong (LA1.9) | as on C: the knight fell after 2,374 ticks of fight, 2 topples; 51,905 | `ff67bb2aa5628632` | `18957e81485983c5` | `18957e81485983c5` | MOVED | EQUAL |
+
+Every end, every count of hits, every bar and every last tick is equal on C, D and E. The last hash MOVED
+from C to D on all six, by the data merge alone (the two files of mine are not in it; which of the merge's
+rows moves the hash is UNKNOWN, not looked for). From D to E, the wall, it is EQUAL on all six. The side
+written moved as the rule says: plain, `fall` on the 1,060 lying ticks, D 1 on 773 and -1 on 287, E 1 on 402
+and -1 on 658; strong, on the 274, D -1 on all, E 1 on 145 and -1 on 129; `facing` through the heave on 960
+and 240 ticks on both. The last hash is equal over the wall because no standard lies on the last tick.
+
+### NOT RUN
+
+`npm run replay`; the whole `npm test` (the lead's order); nothing over main `d76bc4f5` (J2's word of 4:54 PM
+MT: the merge of main is his); no still of a standard lying at the wall; the scene's and the painter's sides
+of `stand.fall` (`agent/scene-t55`, `agent/world-giants`: STATED by them, not read by me on this head).
+
+## J2b: THE WARCHIEF HEAVES THE STANDARD UP FACING THE SIDE IT FELL TO: the rules write his `facing` through the raise (LA1 l.149; Dec 6, 2026, 4:52 PM MT)
+
+Signed J2b. The lead's ruling of 3:56 PM MT, (1), on the giants painter's still of 3:45 PM MT (with the pole
+fallen away from the rider and the Warchief drawn facing the rider, he stood on the pole that lay behind him):
+"YES to your pick: the rules write body.facing through the raise in warlord.ts so that he faces the side the
+standard fell to (the pole before him, never under him), red first." It stands on the fall's sha below
+(`c4c9bd0a`) and needs nothing of the contract beyond that sha's `3cc9457d` (`Enemy.facing` is the contract's
+E4, "its owner writes it"). No data row is under it. For J2's read and run; not a hand-in until he names it.
+The title of the block below read 4:03 PM MT; the clock's read was 4:02 PM MT, and it now says so.
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `bc8fc0e975f2fbdc8ad60a931ee4003049c3113b` | RED: `tests/sim/boss/warlord-heave-facing.test.ts` (new, 5 tests) |
+| `10296502b7a3b6b57d8fdac28e46c38430f7d305` | the cure: `src/sim/boss/warlord.ts` (`sayFacing`; `move`, `rest`) |
+
+- **The cure**: `sayFacing`, asked in `move` after the role's step and before the standard's body is tended,
+  and in `rest` (a Rise again). Through the phase `raise` the Warchief's `body.facing` is the level way to the
+  side the standard's part says it fell to (`{ x: stand.fall, y: 0 }`), wherever the rider rides then. The tick
+  the heave is over (the step began in the heave and left it; a Rise again broke it off) the way is deleted:
+  told no way, as before. On every other tick the role leaves his way as it stands.
+- **Why the way is deleted on one tick and not on every tick outside the heave**: my first cure deleted it on
+  every tick that is not the heave's. MEASURED 4:06:18 to 4:06:32 PM MT: 1 failed of 21 in the four standard
+  files, `warlord-standard-facing.test.ts` l.76 ("where the Warchief is told a way of his own (his `facing`),
+  the standard takes that and not the rider's side"): a way another hand told him was wiped. The cure as
+  committed keeps such a way; that expect stands as it was. No expect turned, none loosened, none removed.
+- **Before the standard is tended**: the standard that stands again on the heave's last tick takes its side as
+  before (`tend`: his own `facing` where one is told, else the rider's side), not the way the heave told.
+- **The red test** (5): the level way to the fall's side on every tick of the heave while the knight rides
+  round the pole, and no way on any tick outside it; the standard standing again takes the rider's side on
+  that tick; no side named: his back to the rider; a Freeze in the heave holds the way and a Rise again in the
+  heave leaves it untold on that tick; a standard a signature's stagger laid down (no run, no heave) tells no
+  way on any tick.
+
+### PICKS
+
+1. The ruling names the side the standard fell to; where NO side is named (the rider and the Warlord both on
+   the pole's line on the topple tick, or no body of the standard left) his way through the heave is the bag's
+   `aim`, the way from the rider to him on the tick he came to the pole: LA1 l.149 "it stands with its back to
+   the rider". To undo: untold there.
+2. "Through the raise" (the ruling) and the giants painter's word of 3:48 PM MT ("`toBanner`: leave it
+   untold"): the run to the pole is not told. To undo: the run's last ticks told too.
+3. A Warlord that dies in the heave keeps the way it faced on its last tick (`died` has no step after it). To
+   undo: deleted in `died`.
+4. The way is level, of length one: `x` is the fall's side and `y` nothing, whatever the rider's height on the
+   floor (the painted pole lies to the left or to the right alone). To undo: the way to the pole's far end.
+
+### MEASURED (this machine, alone on it; clocks Mountain Time)
+
+| What | Command | Result | Clock |
+|---|---|---|---|
+| red, on `ce3745f0`'s rules | `nice -n 15 npx vitest run tests/sim/boss/warlord-heave-facing.test.ts` | 4 failed, 1 passed of 5 ("expected undefined to deeply equal { x: -1, y: +0 }") | 4:05:41 to 4:05:44 PM |
+| types, the cure | `npx tsc --noEmit -p .` | exit 0 | 4:07:04 PM |
+| the four standard files, the cure | `nice -n 15 npx vitest run` heave-facing, standard-fall, standard-stand, standard-facing | 21 of 21 passed | 4:07:04 to 4:07:16 PM |
+| the boss folder on `10296502` | `nice -n 15 npx vitest run tests/sim/boss` | exit 0; 276 files passed, 4 skipped; 4,676 tests passed, 37 skipped, 12 todo | 4:07:55 to 4:14:50 PM |
+| the quick list (`work/INTEGRATION.md` l.1059) | `nice -n 15 npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0; 160 files; 1,395 passed, 37 skipped, 4 todo | 4:14:50 to 4:28:23 PM |
+| the build | `npm run build` | exit 0; dist/ 942 files | 4:28:23 to 4:28:38 PM |
+
+### THE FOUR RIDES, before and after each writing (the lead's order of 3:56 PM MT and his word of 4:06 PM MT)
+
+Played by a test of mine that is in no commit, on three states of `src/sim/boss/warlord.ts` alone, the rest
+of the tree `10296502`: A before the fall (`7dbe84ee`), B after the fall (`ce3745f0`), C after the facing
+(`10296502`). The figures are not written yet (O1774); they are measured the same way when they are. Each
+line: how the ride ended, its last tick, the hash of its last state (`sim.hash()`). MEASURED 4:28:45 to
+4:40:10 PM MT, 4 of 4 passed on each state.
+
+| Ride | End | Last tick | Last hash | A to B | B to C |
+|---|---|---|---|---|---|
+| my still recorder, LA1.9, seed 20261202, the wide window (1920 by 1080, row computer) | stopped after its third Muster Line, 56,022 steps, the run not ended | 55,396 | `bb12569190808c52` | EQUAL | EQUAL |
+| my still recorder, LA1.9, seed 20261202, the upright phone (1179 by 2556, row phone) | stopped after its third Muster Line, 55,514 steps, the run not ended | 54,908 | `c064d7e29eebfa78` | EQUAL | EQUAL |
+| `warlord-ride.test.ts`, the short ride, plain (LA1.6, seed 20261202) | the knight fell (death) after 625 ticks of fight; 66 hits on the standard, 99 on the Warchief | 805 | `72ac0832a376194b` | EQUAL | EQUAL |
+| `warlord-ride.test.ts`, the short ride, strong (LA1.9, seed 20261202) | the knight fell (death) after 1,165 ticks of fight; 73 hits on the standard, 151 on the Warchief | 1,345 | `5f7ea71ce5ccb07d` | EQUAL | EQUAL |
+
+**What those four do not say**: in NONE of the four does the standard topple (MEASURED on each state: 0 ticks
+lying, 0 ticks of the heave). They are equal because neither writing is reached in them. So I played two rides
+more in which it is struck down, the same way, on the same three states (the measures of
+`warlord-ride.test.ts` that run with `WARCHIEF_RIDES=1`: the kiter at the standard while it is a target, from
+the level's start, the knight's health kept until the Warchief's warning). MEASURED 4:40:16 to 4:51:25 PM MT,
+2 of 2 passed on each state.
+
+| Ride | End | Last tick | Last hash | Ticks lying / of the heave | A | B | C |
+|---|---|---|---|---|---|---|---|
+| plain, LA1.6, seed 20261202 | the Warchief died after 5,579 ticks of fight; 8 topples | 54,298 | `a563572d9ab62547` EQUAL on A, B, C | 1,060 / 960 | no `fall` on any of the 1,060; `facing` told on 0 ticks | `fall` on all 1,060 (1 on 773, -1 on 287); `facing` on 0 | `fall` as B; `facing` told on 960 ticks, the heave's 960 |
+| strong, LA1.9, seed 20261202 | the knight fell (death) after 2,374 ticks of fight; 2 topples | 51,905 | `ff67bb2aa5628632` EQUAL on A, B, C | 274 / 240 | no `fall` on any of the 274; `facing` on 0 | `fall` on all 274 (-1); `facing` on 0 | `fall` as B; `facing` told on 240 ticks, the heave's 240 |
+
+So in a ride that topples it the two writings are made (B, C) and the ride plays the same to its end: same
+end, same hits, same bars, same last hash. The last hash is equal there because the standard stands and no
+heave is under way on the last tick; a state caught while it lies or is heaved holds the new keys, and whether
+its hash moves is the contract's hash (STATED by the contract builder: `fall` is hashed where given), which I
+did NOT measure tick by tick.
+
+### NOT RUN
+
+`npm run replay`; the whole `npm test` (the lead's order); nothing over T53's heads or over main `d76bc4f5`
+(J2's word of 3:42 PM MT: the join is his); no still or picture of the heave (the painter's side is
+`agent/world-giants b231d15a`, STATED by him, not read by me).
+
 ## J2: W4's MARK (J2b's 6964392f) READ AND RUN; the join's measure on 4047cadb; the rides of T53's two heads (the lead's words of Dec 6, 2026, 2:41, 3:35 PM MT; written 4:30 PM MT)
 
 Signed J2. The code head of this block is J2b's `6964392f8e6243328f2afc178dc87531d77f4204`, joined to the
@@ -223,6 +1136,80 @@ build, the whole npm test. Free disk after the two fetches (1,034 and 98 blobs):
   c2af13b7; cure ce3745f0): the two diffs READ by me through gh api; NOT RUN by me yet. On top of it, by the
   lead's ruling of 3:56 PM MT, his facing through the raise and the side at the ring's wall are coming.
 - A correction of mine: a mail to the lead stamped 2:25 PM MT went out between 2:23 and 2:24 by the clock.
+## J2b: A TOPPLED STANDARD FALLS AWAY FROM THE RIDER: the rules write the side, `stand.fall` (LA1 l.151; Dec 6, 2026, 4:02 PM MT)
+
+Signed J2b. The lead's row of 2:16 PM MT (by J2's mail of 2:25 PM MT): "THE TOPPLED STANDARD FALLS TOWARD THE
+RIDER AND LIES UNDER HIM", against `game-plan/boss-cards/LA1-borderland-keep.md` l.151 "a toppled standard
+never falls on the rider". The lead's ruling of 3:05 PM MT, the sentence the sign stands on: "I rule YES, that
+the side the standard falls to is A SIGN OF ITS OWN written by the rules on the topple tick, NOT the facing of
+the part turned on that tick". The word is the contract builder's `PartStand.fall?: 1 | -1` (and the same key
+on `WorldItem.stand`), his `3cc9457d85d8375e78762102d192d64d1bea0043` on `agent/contract-t55`, HANDED to the
+lead by his mail of 3:38 PM MT (STATED) and named standing by the lead at 3:38 PM MT. For J2's read and run;
+not a hand-in until he names it.
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `7dbe84ee19e661d6d87d16cea0b0199acc4997d5` | my merge of the contract's `3cc9457d` (198 commits of his chain, 775 files; it holds main `7e5612b0`, not T53's heads) |
+| `c2af13b724d5317703fdfdb035a7c875ccc4e629` | RED: `tests/sim/boss/warlord-standard-fall.test.ts` (new, 4 tests); 4 expects of `tests/sim/boss/warlord-standard-stand.test.ts` TURNED |
+| `ce3745f032b654534a98bc5e65951982c5e23fa7` | the cure: `src/sim/boss/warlord.ts` (`sayStand`, `fallSide`) |
+
+- **The cure**: `sayStand` writes `part.stand.fall` on the tick the word becomes `lie`, by either door (`topple`
+  through a signature's `struck`; a signature's stagger with `toppled`): `fallSide`, 1 where the rider stands
+  to the left of the pole's foot (the banner's place) on that tick, -1 where he stands to its right. The lying
+  stand is kept as it is, so the side holds through the lie and the heave wherever he rides; it goes with the
+  stand when the standard is planted again (the contract's guard `partStandStrays`). The part's `facing` is not
+  turned. No length of the pole is read or typed.
+- **The red test**: struck down with the knight at six places by the foot (right, left, off its level line on
+  either side, nearer its line than the foot is wide): `fall` is the side away from him on the topple tick and
+  on every tick it lies while he rides round the pole, through the heave (`until` set), the `facing` as it was;
+  planted again, no `fall`. The rider on the pole's line: away from the Warchief. Both on the line: `lie` and
+  no `fall`. The stagger's door (a signature of the test's own over the Keep's): the same.
+- **EXPECTS TURNED by this row** (said as the house's rule asks): `warlord-standard-stand.test.ts` (my T51
+  file) held the whole lying word, `{ how: 'lie', since }` at l.146, l.151 and l.248 and `{ how, since, until }`
+  at l.166. Each now holds `fall` too, the side counted by the test from the knight's place (`away`): exact as
+  before, one key more. None loosened, none removed.
+
+### PICKS
+
+1. J2's (2:25 PM MT; l.151 names no side for a rider on the pole's own line): there it falls away from the
+   Warlord's own body. To undo: one side named for the line.
+2. The rider and the Warlord both on the pole's line: NO side is named (the contract's sentence "absent ... on
+   a lying part whose maker names no side"), the painter draws it as it stood. J2's word was "the side it
+   had", which was the facing's; with a sign of its own that is the absent key. To undo: a side named there.
+3. The side is counted from the pole's foot (`own.banner`), not from the Warchief's body.
+
+### MEASURED (Dec 6, 2026, Mountain Time; one machine, each run alone)
+
+| What | Clock | Result |
+|---|---|---|
+| RED on `7dbe84ee` + the tests, the three standard files | 3:39:46 to 3:39:50 PM | 5 failed, 11 passed of 16 (fall 3 of 4 red: "expected undefined to be -1"; stand 2 of 6 red; facing 6 of 6 green); tsc exit 0 |
+| the cure, tsc and the three standard files | 3:40:21 to 3:40:35 PM | tsc exit 0; 16 of 16 passed |
+| `nice -n 15 npx vitest run tests/sim/boss` on `ce3745f0` | 3:41:02 to 3:47:59 PM | exit 0; 275 files passed, 4 skipped; 4,671 tests passed, 37 skipped, 12 todo |
+| the quick list (work/INTEGRATION.md l.1059) on `ce3745f0` | 3:47:59 to 4:01:19 PM | exit 0; 160 files passed; 1,395 tests passed, 37 skipped, 4 todo |
+| `npm run build` on `ce3745f0` | 4:01:19 to 4:01:39 PM | exit 0 |
+
+- **The stored rides, by READING** (the contract builder's word: the key is hashed where given, so a ride whose
+  standard topples moves its hash from the cure): on this tree `replays/` holds 4 files, all LA1.1, and
+  `judged/` 10 files, LA1.1 and LA1.5; the Warchief fights on LA1.6, LA1.8, LA1.9 and LA1.10 alone
+  (`src/data/levels.json`). None meets him. T53's second head records the stored rides anew: NOT READ there.
+- Before the contract's sha, on `6964392f` with the draft: the boss folder 3:13:30 to 3:20:25 PM, 1 file failed
+  (the T51 file's two whole-word expects, turned since), 274 passed.
+
+### NOT RUN
+
+- `npm run replay`; the whole `npm test` (the lead's order); anything over T53's heads (J2's word of 3:42 PM
+  MT: the join over `bb603347` is his, once, for the seat; I do not merge it).
+
+### OPEN, RULED BY THE LEAD AT 3:56 PM MT, built on top of this sha
+
+1. `body.facing` of the Warchief through the heave (`raise`): he faces the side the standard fell to. Today
+   the role writes no `facing` on his body on any tick (MEASURED by rg); red first.
+2. The side at the ring's wall: away from the rider first; where the lying pole's reach on that side would
+   cross the wall, the other side; where both cross, the side that keeps more of it inside. The reach is one
+   row of the data (the giants painter measures it, the data builder writes it; the name agreed first); the
+   red test against the row's name, the cure when the row is in.
 
 ## J2b: W4 MUSTER LINE, EACH SIDE CARRIES ITS MARK: the floor ahead of the row stays marked, behind it it clears (O790 (C), the cure; Dec 6, 2026, 2:56 PM MT)
 

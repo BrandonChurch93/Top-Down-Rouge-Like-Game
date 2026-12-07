@@ -9,8 +9,8 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
-  figureStrays, frontStrays, gatePassStrays, groundStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
+  figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -329,6 +329,10 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const fault of gatePassStrays(state.enemies)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   // O297, Enemy.goTo, harmlessUntil, pausedUntil: a helper its boss sends or stands still says a place of two finite numbers and whole ticks, or nothing (sent.ts, sentStrays).
   for (const fault of sentStrays(state.enemies)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
+  // The marks' edges, Hazard.ownerId: a mark's maker is a body the state has made, or NO_MAKER (maker.ts, makerStrays).
+  for (const fault of makerStrays(state.hazards, state.nextId.enemy)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
+  // O433, O43, O44: the words of the director's bag that the enemies read have their form (director-words.ts, directorWordsStray).
+  for (const fault of directorWordsStray(state)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   // T50, Rider.dir: the last direction ridden is a pair of length 1 in every state (GAME-PLAN-systems.md l.92).
   if (riderDirStrays(state)) faults.push(`the rider's last direction ridden is no pair of length 1: ${JSON.stringify(state.rider.dir)}`);
   // T51, Rider.faceToldDir: a told direction stands only beside a told side and is of length 1.

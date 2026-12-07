@@ -56,3 +56,13 @@ The three sheets above showed, on land 1, a flat olive ground and a horse withou
 - The stills, 3:55 AM on the branch holding main 06f459f6: `node src/world/effects/dev/still.mjs --windows wide --level 1.5 --zoom 0.75 --out out/work/stonek_w --keys "900:stones1t20" --after 0 --packed out/work/pyrek_w/assets`, and the same with `--level 2.1` into `stonek_dw`.
 - `DK_MAIN=06f459f6 python3 -u assets-src/fx-stone/knight_still.py`: `proof/Dusk Knight - Rune Stones the built stone beside the knight on the game's own ground, beside the stills of the sheets before, computer at the closer view - main 06f459f6 - 1378x1610.png` (864,510 B), `proof/stone-knight-measures.json`, my faults and pick `faults/knight.txt`.
 - MEASURED: land 1's ground patch holds 1 colour on the third sheet's still and 8260 on the new one; land 2's holds 2 on both.
+
+## The fourth sheet: the bounce as built (Dec 6, 2026, 5:35 PM to 5:43 PM MT, on the branch holding main d76bc4f5)
+
+- `sheet_bounce.py`: two pages under `proof/`, numbers in `proof/stone-bounce-measures.json`, my faults in `faults/bounce.txt` (written after the rows were looked at). No take, no new frame: the painters of `src/world/effects/stones.ts` lay the Thunder Bell's two kept pieces (`fx-bell/strike`, `fx-bell/bolt`).
+- The stills (never committed; thrown away once measured), each `node src/world/effects/dev/still.mjs --windows wide --level 1.5 --zoom 0.75 --after 0 --packed out/work/pack_t53/assets --out out/work/<folder> --keys "<keys>"`:
+  `sb_game` the keys `stoneCornerA<age>T`, `stoneCornerA<age>N`, `stoneCornerA<age>` at one tick for each age (ticks 900, 960, 1020, 1140, 1200, 1260 for the ages 0, 2, 4, 6, 8, 9); `sb_w` the keys `stoneCornerA<age>W` at the same ticks; `sb_bare` the `T` keys with `--bare`;
+  `sb_red`, `sb_off`, `sb_sr` the keys `stoneCornerA<age>N` with `stoneCornerA<age>` (ticks 900, 1020, 1200) and `stoneCornerA<age>N` with `stoneCornerA<age>W` (ticks 960, 1140, 1260) for the ages 0, 4, 8, with `--flashing reduced`, `--flashing off`, `--scenereduce`.
+- Then `DK_MAIN=d76bc4f5fa369c3bba11f42389b0def180772ee1 python3 assets-src/fx-stone/sheet_bounce.py` (`DK_LOOK=1` the rows alone to `/tmp/lvl/stone_look4`).
+- The script dies where two stills of a row are equal pixel for pixel, where two stills of a tick differ further than 2.2 L from the corner, where a flash is laid under Flashing off, and where a measured place stands further from the wanted than its own allowance.
+- Tick 1080 of this ride is not used: MEASURED, two stills of that tick differ over the whole picture by a little (1,719,521 pixels, the middle one by 1 of 255): something of the page's own, not looked into (UNKNOWN what).

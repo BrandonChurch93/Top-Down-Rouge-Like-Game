@@ -1152,6 +1152,52 @@
         "chest.front.closed": {}
       }
     },
+    "kit/chest.front.half.not_approved.png": {
+      "of": "assets-src/ui-kit/pieces/chest.front.half.not_approved.png",
+      "of_sha256": "63a0ef361e5b11e891177600889eb239f7e4326442c2775a2cc317ff5592b0d0",
+      "from": [
+        1098,
+        906
+      ],
+      "scale": 0.7428256070640177,
+      "to": {
+        "as": "chest.front.open",
+        "across": 1
+      },
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_burst_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          1098,
+          816
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          906,
+          674
+        ]
+      ],
+      "size": [
+        816,
+        674
+      ],
+      "rows": {
+        "chest.front.half.not_approved": {}
+      }
+    },
     "kit/chest.front.open.png": {
       "of": "assets-src/ui-kit/pieces/chest.front.open.png",
       "of_sha256": "c3ec68cc6718c31ce5652df15ae3ef0bd5fb4e8ac2beaf9751834651fa90fe09",
@@ -1192,6 +1238,98 @@
       ],
       "rows": {
         "chest.front.open": {}
+      }
+    },
+    "kit/coin.edge.not_approved.png": {
+      "of": "assets-src/ui-kit/pieces/coin.edge.not_approved.png",
+      "of_sha256": "24f32ce0fe85b20c46ed36a51d8b0bd57604b3ef2cd58f8e8ba9d34272a3715e",
+      "from": [
+        802,
+        806
+      ],
+      "scale": 0.1271232101864544,
+      "to": {
+        "as": "chest.front.open",
+        "across": 0.125
+      },
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_burst_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          802,
+          103
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          806,
+          103
+        ]
+      ],
+      "size": [
+        103,
+        103
+      ],
+      "rows": {
+        "coin.edge.not_approved": {}
+      }
+    },
+    "kit/coin.face.not_approved.png": {
+      "of": "assets-src/ui-kit/pieces/coin.face.not_approved.png",
+      "of_sha256": "c176f759faa2b1be3957b58b9444166771292162ef9dc6b602e7301bc3eba852",
+      "from": [
+        802,
+        806
+      ],
+      "scale": 0.1271232101864544,
+      "to": {
+        "as": "chest.front.open",
+        "across": 0.125
+      },
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_burst_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          802,
+          103
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          806,
+          103
+        ]
+      ],
+      "size": [
+        103,
+        103
+      ],
+      "rows": {
+        "coin.face.not_approved": {}
       }
     },
     "kit/divider.arm.png": {
@@ -1811,6 +1949,49 @@
       ],
       "rows": {
         "knob.round": {}
+      }
+    },
+    "kit/light.ray.not_approved.png": {
+      "of": "assets-src/ui-kit/pieces/light.ray.not_approved.png",
+      "of_sha256": "6e0f99ae16ca6af90665b6c8fd3916d3feedff86919f5d70389e705d61c0d2a4",
+      "from": [
+        208,
+        1451
+      ],
+      "scale": 0.7057201929703653,
+      "to": {
+        "long": 1024
+      },
+      "widest": {
+        "how": "laid by code and stretched: no layout draws it"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          208,
+          147
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          1451,
+          1024
+        ]
+      ],
+      "size": [
+        147,
+        1024
+      ],
+      "rows": {
+        "light.ray.not_approved": {}
       }
     },
     "kit/node.badge.webp": {

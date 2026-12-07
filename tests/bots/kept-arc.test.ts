@@ -7,12 +7,19 @@
 // round T56); a rider who turns at the pack inside the cut turns nothing. Places, counts and the arc laid here
 // are the test's own scene, in multiples of lengths the data holds and of the riders' own weights (OWN); they
 // are not numbers of the game.
+//
+// THE NEW WORDING (the lead's ruling of Dec 7, 2026, 5:20 AM MT: "the rule reads the facing on the step a cuts
+// wind-up begins, so he AIMS FOR THAT STEP. On the steps from K before the next wind-up of his first weapon can
+// begin, to that step, he counts the bodies ahead of the heading he chooses, whether an arc stands or not. On
+// every other step on which an arc stands he counts the bodies inside the kept arc for every heading alike. With
+// no arc standing, as today ... Red first on the policy alone"). The switch is MindOptions.aimArc, off when
+// absent; the second describe below holds it. K is read from the policy (thoughtSteps), never typed.
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { STEER_GRID, ZOOM_NONE, addEnemy, makeFixture } from '../../src/sim/contract/index';
 import type { AnyShape, Enemy, State, Vec, WeaponShape } from '../../src/sim/contract/index';
-import { OWN, goalOf, keptArcs, makeMind, steerOf } from '../../bots/policy';
+import { OWN, RIDES_WITH, decide, goalOf, keptArcs, makeMind, steerOf, thoughtSteps } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
@@ -25,6 +32,10 @@ const starter = data.tables.catalogue['Armoury and build IDs']!.order[0]!;
 
 /** A rider who reacts to all he sees, the switch as asked; absent: not named at all. */
 const mindOf = (keptArc?: boolean): Mind => makeMind({ data, seed: 1, score, recipes, modelWay: true, lord: false, ...(keptArc === undefined ? {} : { keptArc }) });
+
+/** The same rider with the switch of the new wording (MindOptions.aimArc) as asked; absent: not named at all. `keptArc` beside it where a case names both. */
+const aimMind = (aimArc?: boolean, keptArc?: boolean): Mind =>
+  makeMind({ data, seed: 1, score, recipes, modelWay: true, lord: false, ...(aimArc === undefined ? {} : { aimArc }), ...(keptArc === undefined ? {} : { keptArc }) });
 
 /** A body that cannot touch him: it weighs on no place, and only his fight rule and his goal see it. */
 function body(state: State, at: Vec): Enemy {
@@ -144,5 +155,110 @@ describe('the kept arc: while a side cut of his first weapon stands he turns at 
     shown(state, arc, { flight: true });
     shown(state, { kind: 'circle', x: p.x, y: p.y, r: strike });
     expect(keptArcs(state)).toEqual([tell.shape, live.shape]);
+  }, LOOP_MS);
+});
+
+describe('the aimed arc: he aims for the step a cut\'s wind-up begins, and on the other steps an arc stands he counts the kept arc (the switch aimArc)', () => {
+  /** The steps left to a cut's last step for which the next wind-up can begin within K: 0 (this is its last step) to K - 1. */
+  const inside = (mind: Mind): number[] => Array.from({ length: thoughtSteps(mind) }, (_, i) => i);
+
+  it('is off when it is not named, no file of bots/ but the policy names it, and no rider of bots/ rides with it', () => {
+    expect(aimMind().aimArc).toBe(false);
+    const dir = resolve(__dirname, '../../bots');
+    const naming = readdirSync(dir).filter((f) => /\.(ts|mjs)$/.test(f) && readFileSync(resolve(dir, f), 'utf8').includes('aimArc'));
+    expect(naming).toEqual(['policy.ts']);
+    expect(Object.keys(RIDES_WITH)).not.toContain('aimArc');
+  }, LOOP_MS);
+
+  it('K is the steps from one thought of his to the next: of any K steps running he thinks on one, the choice he holds on the step the facing is read', () => {
+    const mind = aimMind(true);
+    const k = thoughtSteps(mind);
+    expect(k).toBe(Math.max(1, Math.round(data.stepHz / OWN.thinksPerS)));
+    // His own `decide`, on the scene, step by step over two thoughts and one step: a fresh mind steers on a thought and on no other step.
+    const thinks: number[] = [];
+    for (let tick = 0; tick <= 2 * k; tick++) {
+      const fresh = aimMind(true);
+      const { state } = scene(fresh);
+      state.clock.tick = tick;
+      if (decide(state, fresh).length > 0) thinks.push(tick);
+    }
+    expect(thinks).toEqual([0, k, 2 * k]);
+  }, LOOP_MS);
+
+  it('off: a live cut on its last steps moves nothing of his steering', () => {
+    for (const named of [undefined, false]) {
+      const probe = aimMind(named);
+      for (const left of [...inside(probe), thoughtSteps(probe)]) {
+        const mind = aimMind(named);
+        const { state, strike } = scene(mind);
+        const before = steerOf(state, mind);
+        cut(state, strike, 'live').until = state.clock.tick + left;
+        expect(steerOf(state, aimMind(named)), `named ${named}, ${left} steps left`).toEqual(before);
+      }
+    }
+  }, LOOP_MS);
+
+  it('on, with no arc standing: as today, he rides to fight the pack', () => {
+    const mind = aimMind(true);
+    const { state, packAt, strike, reach } = scene(mind);
+    expect(state.shapes).toEqual([]);
+    const steer = steerOf(state, mind);
+    expect(fights(state, steer, packAt, strike, reach)).toBe(true);
+    expect(steer).toEqual(steerOf(scene(aimMind()).state, aimMind()));
+  }, LOOP_MS);
+
+  it('on: a live cut with K steps or more to its last is the kept arc: the pack turns him no more, as under the first wording', () => {
+    const k = thoughtSteps(aimMind(true));
+    for (const left of [k, k + 1, data.stepHz]) {
+      const mind = aimMind(true);
+      const { state, packAt, strike, reach } = scene(mind);
+      cut(state, strike, 'live').until = state.clock.tick + left;
+      const steer = steerOf(state, mind);
+      expect(fights(state, steer, packAt, strike, reach), `${left} steps left`).toBe(false);
+      const first = scene(mindOf(true));
+      cut(first.state, first.strike, 'live').until = first.state.clock.tick + left;
+      expect(steer, `${left} steps left`).toEqual(steerOf(first.state, mindOf(true)));
+    }
+  }, LOOP_MS);
+
+  it('on: a tell that stands is a wind-up begun, its facing read: the kept arc on every step of it, the last too', () => {
+    const probe = aimMind(true);
+    for (const left of [...inside(probe), thoughtSteps(probe), data.stepHz]) {
+      const mind = aimMind(true);
+      const { state, packAt, strike, reach } = scene(mind);
+      cut(state, strike, 'tell').until = state.clock.tick + left;
+      expect(fights(state, steerOf(state, mind), packAt, strike, reach), `${left} steps left`).toBe(false);
+    }
+  }, LOOP_MS);
+
+  it('on: on the K steps before the step after a live cut\'s last, the step the next wind-up can begin, he counts the bodies ahead: he steers as with no cut and rides to fight the pack', () => {
+    for (const left of inside(aimMind(true))) {
+      const mind = aimMind(true);
+      const { state, packAt, strike, reach } = scene(mind);
+      const open = steerOf(state, aimMind(true));
+      cut(state, strike, 'live').until = state.clock.tick + left;
+      const steer = steerOf(state, mind);
+      expect(steer, `${left} steps left`).toEqual(open);
+      expect(fights(state, steer, packAt, strike, reach), `${left} steps left`).toBe(true);
+    }
+  }, LOOP_MS);
+
+  it('on: the last arc to end is the one that says it: a second live cut that stands on, or a tell beside the cut, keeps the arc', () => {
+    for (const phase of ['live', 'tell'] as const) {
+      const mind = aimMind(true);
+      const { state, packAt, strike, reach } = scene(mind);
+      cut(state, strike, 'live').until = state.clock.tick;
+      cut(state, strike, phase).until = state.clock.tick + thoughtSteps(mind);
+      expect(fights(state, steerOf(state, mind), packAt, strike, reach), phase).toBe(false);
+    }
+  }, LOOP_MS);
+
+  it('on beside the first wording\'s switch: the new wording is the one he rides by', () => {
+    for (const left of inside(aimMind(true, true))) {
+      const mind = aimMind(true, true);
+      const { state, packAt, strike, reach } = scene(mind);
+      cut(state, strike, 'live').until = state.clock.tick + left;
+      expect(fights(state, steerOf(state, mind), packAt, strike, reach), `${left} steps left`).toBe(true);
+    }
   }, LOOP_MS);
 });

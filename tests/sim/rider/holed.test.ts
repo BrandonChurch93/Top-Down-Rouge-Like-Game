@@ -46,12 +46,10 @@ const TURNS: [number, number][] = [[1, 0], [0, 1], [1, 1], [3, 4], [-2, 1], [1, 
 /** The radii a body is asked with: none, his hurt circle, his hurt circle with its pad, his body, and the strip's half. */
 const RADII = [0, HURT, HURT + PAD, BODY, HALF];
 
-/**
- * A shape with a hole, handed where the contract's field is still an AnyShape (Hazard.shape and
- * LaidShape.shape, until the contract's flip to HazardShape; after it the cast says nothing). Written past
- * the type on purpose: these tests hold what the rider does with the shape, before the flip and after it.
- */
-const past = (s: HazardShape): AnyShape => s as AnyShape;
+// A shape with a hole is handed as it is: Hazard.shape and the way out's list take a HazardShape since the
+// contract's flip (O1300, step two; tests/sim/integration/hazard-holed-ride.test.ts), so no cast stands
+// between a hand of these tests and the rider. Until the flip a cast (`past`) stood here; tsc now holds
+// that none is needed.
 
 /** A rider at tick 1 on open ground, with the field's stub. */
 function bed(): Fixture {
@@ -79,7 +77,7 @@ const hitsOf = (f: Fixture): number => {
   return f.ctx.takeEvents().filter((e) => e.type === 'riderHit').length;
 };
 /** A shape that hurts from so many steps on, for one step. */
-const laid = (f: Fixture, shape: HazardShape, fromSteps: number): Laid => ({ shape: past(shape), from: now(f) + STEP * fromSteps, to: now(f) + STEP * (fromSteps + 1) });
+const laid = (f: Fixture, shape: HazardShape, fromSteps: number): Laid => ({ shape: shape, from: now(f) + STEP * fromSteps, to: now(f) + STEP * (fromSteps + 1) });
 
 /**
  * A band that floods his ground: a pool about a place, wider than any ride of a test, with a strip cut
@@ -222,7 +220,7 @@ describe('the rider\'s hit: he is not hurt in the strip (LA7-gloaming-glade.md l
   it('in the strip of a band that is live he is not hurt; with the hole filled, at the same place, he is', () => {
     const f = bed();
     const { holed } = flooded(f, at(f));
-    hazard(f, past(holed), 'Hit');
+    hazard(f, holed, 'Hit');
     expect(hitsOf(f)).toBe(0);
     expect(f.state.rider.hp).toBe(f.state.rider.maxHp);
 
@@ -235,7 +233,7 @@ describe('the rider\'s hit: he is not hurt in the strip (LA7-gloaming-glade.md l
       for (const [over, hits] of [[0 - WISP, 0], [WISP, 1]] as const) {
         const f = bed();
         const o = at(f);
-        hazard(f, past(flooded(f, o).holed), 'Hit');
+        hazard(f, flooded(f, o).holed, 'Hit');
         stand(f, { x: o.x, y: o.y + side * (HALF - HURT + over) });
         expect(hitsOf(f), `side ${side}, ${over} over`).toBe(hits);
       }
@@ -246,20 +244,20 @@ describe('the rider\'s hit: he is not hurt in the strip (LA7-gloaming-glade.md l
   it('under the band beside the strip he is hurt: the hole spares no place outside it', () => {
     const f = bed();
     const o = at(f);
-    hazard(f, past(flooded(f, o).holed), 'Hit');
+    hazard(f, flooded(f, o).holed, 'Hit');
     stand(f, { x: o.x, y: o.y + HALF + BODY });
     expect(hitsOf(f)).toBe(1);
   });
   it('the hole is asked where he is on this tick: one who rode from under the band into the strip is not hurt; one who rode out of the strip under the band is', () => {
     const inTo = bed();
     const o = at(inTo);
-    hazard(inTo, past(flooded(inTo, o).holed), 'Hit');
+    hazard(inTo, flooded(inTo, o).holed, 'Hit');
     stand(inTo, o, { x: o.x, y: o.y + HALF + BODY });
     expect(hitsOf(inTo)).toBe(0);
 
     const outOf = bed();
     const p = at(outOf);
-    hazard(outOf, past(flooded(outOf, p).holed), 'Hit');
+    hazard(outOf, flooded(outOf, p).holed, 'Hit');
     stand(outOf, { x: p.x, y: p.y + HALF + BODY }, p);
     expect(hitsOf(outOf)).toBe(1);
   });
@@ -267,7 +265,7 @@ describe('the rider\'s hit: he is not hurt in the strip (LA7-gloaming-glade.md l
     const f = bed();
     const o = at(f);
     const share = settingNumber('BriarSpeedShare');
-    hazard(f, past(flooded(f, o).holed), 'Hit', { once: false, effect: 'slow', share });
+    hazard(f, flooded(f, o).holed, 'Hit', { once: false, effect: 'slow', share });
     expect(slowShare(f.state.hazards, o)).toBe(1);
     expect(slowShare(f.state.hazards, { x: o.x, y: o.y + HALF - WISP })).toBe(1);
     expect(slowShare(f.state.hazards, { x: o.x, y: o.y + HALF + WISP })).toBe(share);
@@ -296,7 +294,7 @@ describe('the way out: the strip is a way (the lead\'s ruling of Dec 4, 2026, 1:
     const f = bed();
     const o = at(f);
     const { holed } = flooded(f, o);
-    hazard(f, past(holed), 'Hit', { phase: 'tell', liveAt: now(f) + STEP * N, endAt: now(f) + STEP * (N + 1) });
+    hazard(f, holed, 'Hit', { phase: 'tell', liveAt: now(f) + STEP * N, endAt: now(f) + STEP * (N + 1) });
     const out = wayOut(f.state, f.ctx, [])!;
     expect(out).not.toBeNull();
     expect(out.still).toBe(true);

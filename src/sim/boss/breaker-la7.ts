@@ -27,26 +27,20 @@
 // that runs in its place) to the end of the loop's opening, a solid of the field that blocks and never hurts;
 // a run that its stone clips ends there with no Wall Stun.
 // The strip is answered as the Quake's tell begins (breaker.ts, BreakerSeams.shelter): the frame lays the
-// band in pieces round it, in the tell and through the strike (index.ts, quakePieces: the contract holds no
-// shape that is a band less a straight strip, so the pieces are sectors; what that costs is said there and in
-// the report, work/reports/boss_builder.md). The kit's own gap is set and checked before the strip is asked.
+// band as ONE mark with the strip as its hole, in the tell and through the strike (index.ts, quakeHole: the
+// contract's 3C, HoledShape, the band less a straight box). The hole is the card's strip, straight and its
+// whole width from the stone's far side to the ring's wall (l.53 "never narrower than", l.56), the same box
+// in the tell and on every tick of the strike. The kit's own gap is set and checked before the strip is asked.
 // The tantrum is an opening this signature earns the rider as the Quake's recovery ends.
 //
-// A STAND-IN (the manager's BUILD-30, point 3, Dec 3, 2026; the lead's ruling of 10:41 AM MT): the floor the
-// Quake's pieces leave clear inside the strip is narrower than the card's 2.1 L beside the stone (a sector
-// cannot cut a straight strip), which l.53 ("never narrower than") and l.56 do not allow. It is played in
-// trials under that name and is not land 7's Quake as the card has it, until the contract holds a band less
-// a straight strip (the hole) and the frame lays that. The strip this signature itself holds (`lee`: who is
-// inside it, the tantrum) is the card's full width.
-//
 // The picture reads the contract's lists alone (the lead's ruling of 9:30 AM MT): the stone is the field's
-// barrier, the band is the Quake's hazards. Nothing draws the strip's thin ivory edge lines (l.53) today:
-// this signature's state (fight.own['breaker.la7']) is not the scene's to read, and the lines ride the
-// hole's form. Every number is read by its name from src/data/ or off the kit's own mark. No number of the
+// barrier, the band is the Quake's hazard, and the strip is that hazard's hole (Hazard.shape.hole), there
+// for the scene to draw the strip's thin ivory edge lines from (l.53); this signature's state
+// (fight.own['breaker.la7']) is not the scene's to read. Every number is read by its name from src/data/ or off the kit's own mark. No number of the
 // game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCardNumber } from '../../data/index';
-import { firstHit, placeFree, solidCircle, solidsOf } from '../contract/index';
+import { firstHit, placeFree, solidCircle, solidsOf, wholeOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, State, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
@@ -257,7 +251,7 @@ export function standingStone(): BreakerSignature {
         const place = { x: boss.pos.x + ux * along, y: boss.pos.y + uy * along };
         if (!reaches(place, halfL - ctx.data.number('rider_hurt_radius_L'))) return null;
         own.lee = { x: boss.pos.x, y: boss.pos.y, dir, halfL, fromL, toL };
-        return { dir, halfL, fromL };
+        return { dir, halfL, fromL, toL };
       },
       // "If the knight is inside the strip when the band passes the stone, the Boggart sees its quake break
       // round its own club and flies into a tantrum" (l.54).
@@ -271,8 +265,13 @@ export function standingStone(): BreakerSignature {
         const own = standingStoneOwn(fight);
         const lee = own.lee;
         if (lee === null || own.passed || own.mark < 0) return;
-        // The band is laid in pieces, one cast (index.ts, layPieces): the Quake's own hazard and those of its group.
-        const beyond = state.hazards.some((h) => (h.id === own.mark || h.group === own.mark) && h.phase === 'live' && h.shape.kind === 'sector' && h.shape.rOuter > lee.fromL);
+        // The band is the Quake's one hazard, the strip its hole (index.ts, quakeMark): its reach is asked,
+        // so the hole is filled by name (the contract's 3C, wholeOf).
+        const beyond = state.hazards.some((h) => {
+          if (h.id !== own.mark || h.phase !== 'live') return false;
+          const band = wholeOf(h.shape);
+          return band.kind === 'sector' && band.rOuter > lee.fromL;
+        });
         if (!beyond) return;
         own.passed = true;
         const rx = state.rider.pos.x - lee.x;

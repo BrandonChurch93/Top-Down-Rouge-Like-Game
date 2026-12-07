@@ -17,12 +17,14 @@
 //
 // WHAT THE LIST IS AND IS NOT. It is a reading of letters. "Named" is not "shown": a key a file names may still be
 // shown by no screen. "Not named" is not always "not shown": a key put together in a way the reader's patterns do
-// not see is listed though it is read. No test stands on the list, so no change of another owner's file turns a
+// not see is listed though it is read. A COMMENT IS NO READER: the code is read without its comments
+// (pipeline/lib/nocomment.mjs), a key that only a comment of the code names takes the next way that holds, and
+// the list tells each such key with the file of the comment. No test stands on the list, so no change of another owner's file turns a
 // test of the data red. It types no key and no word of the game.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HOW, howRead, readTree } from './lib/wordsunread.mjs';
+import { HOW, howRead, notTold, readTree } from './lib/wordsunread.mjs';
 import { STANDS, WORD_KINDS, checkReadings, readReadings } from './lib/readings.mjs';
 
 const argv = process.argv.slice(2);
@@ -49,6 +51,9 @@ if (text.rankCards) files.push({ path: `${TEXT} (rankCards)`, text: JSON.stringi
 
 const how = howRead(keys, files, text.strings);
 const count = (h) => keys.filter((k) => how[k].how === h).length;
+// A comment is no reader: the keys that a comment of the code names whole and no line of it, and the files of
+// the code whose comments the reader could not tell (each read whole).
+const saidOnly = keys.filter((k) => how[k].comment), whole = notTold(files);
 const cell = (s) => String(s).replaceAll('|', '\\|');
 const heading = (k) => { const s = prov[k]?.section; return Array.isArray(s) ? s[s.length - 1] : '(no heading in the record)'; };
 const place = (k) => `${prov[k]?.file ?? '?'} l.${prov[k]?.line ?? '?'}`;
@@ -56,9 +61,9 @@ const place = (k) => `${prov[k]?.file ?? '?'} l.${prov[k]?.line ?? '?'}`;
 const out = [];
 out.push('# The words of the plan that no file of the game names');
 out.push('');
-out.push(`Made by \`node pipeline/words-unread.mjs\`${arg('--at') ? ` at ${arg('--at')}` : ''}. A reading of letters: "named" is not "shown", and a key put together in a way the reader's patterns do not see is listed though it is read. A list to order from; no test stands on it.`);
+out.push(`Made by \`node pipeline/words-unread.mjs\`${arg('--at') ? ` at ${arg('--at')}` : ''}. A reading of letters: "named" is not "shown", and a key put together in a way the reader's patterns do not see is listed though it is read. A comment is no reader: the code is read without its comments, and a key that only a comment names is told. A list to order from; no test stands on it.`);
 out.push('');
-out.push(`Read: ${keys.length} keys of \`${TEXT}\`; ${files.length} files under \`src/\` (${files.filter((f) => f.kind === 'code').length} of the game's code, ${files.filter((f) => f.kind === 'carried').length} carried, ${files.filter((f) => f.kind === 'data').length} of the data beside the text).${left.length ? ` Left unread: ${left.join('; ')}.` : ''}`);
+out.push(`Read: ${keys.length} keys of \`${TEXT}\`; ${files.length} files under \`src/\` (${files.filter((f) => f.kind === 'code').length} of the game's code, ${files.filter((f) => f.kind === 'carried').length} carried, ${files.filter((f) => f.kind === 'data').length} of the data beside the text).${whole.length ? ` Read with their comments, the marks of the file not closing for the reader: ${whole.join(', ')}.` : ''}${left.length ? ` Left unread: ${left.join('; ')}.` : ''}`);
 out.push('');
 out.push('| How a key is named | Keys |');
 out.push('|---|---|');
@@ -67,6 +72,7 @@ out.push(`| whole in a file the game carries (a layout, a table), and in no code
 out.push(`| by a pattern of the game's code (a start, or a template with a hole) | ${count(HOW.pattern)} |`);
 out.push(`| only through the data beside the text (a view, a card of the ranks) | ${count(HOW.data)} |`);
 out.push(`| BY NO FILE | ${count(HOW.none)} |`);
+out.push(`| of the rows above but the first: named besides by a comment of the code, and by no line of it | ${saidOnly.length} |`);
 out.push('');
 const none = keys.filter((k) => how[k].how === HOW.none);
 out.push(`## Named by no file: ${none.length}`);
@@ -98,6 +104,14 @@ for (const [h, title] of [[HOW.data, 'Named only through the data beside the tex
   out.push('| Key | Line | Words | Named in |');
   out.push('|---|---|---|---|');
   for (const k of list) if (how[k].by === undefined) out.push(`| \`${k}\` | ${place(k)} | ${cell(text.strings[k])} | ${how[k].where.join(', ')} |`);
+}
+out.push('');
+out.push(`## Named by a comment of the code and by no line of it: ${saidOnly.length}`);
+out.push('');
+out.push(saidOnly.length ? 'A comment reads nothing: each of these stands above by the way that holds without the comment. By that way, with the file whose comment names it.' : 'None.');
+for (const [h, title] of [[HOW.none, 'by no file'], [HOW.data, 'only through the data beside the text'], [HOW.carried, 'whole in a carried file'], [HOW.pattern, 'by a pattern of the code']]) {
+  const list = saidOnly.filter((k) => how[k].how === h);
+  if (list.length) out.push(`- ${title} (${list.length}): ${list.map((k) => `\`${k}\` (${how[k].comment[0]})`).join(', ')}`);
 }
 // THE HAND READINGS (pipeline/words-unread.read.tsv, the script's own file whatever tree is read): what the letters
 // cannot tell of the keys no file of the game names was read by hand, a row a key. Each row is checked against the

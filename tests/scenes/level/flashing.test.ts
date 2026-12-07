@@ -9,10 +9,10 @@ import { proseNumber, settingWord } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, FLASHING, FLASHING_WORDS, riderFlashS, isKnight } from '../../../src/scenes/level/kinds';
+import { FLAG, FLASHING, FLASHING_WORDS, hitFlashColour, riderFlashS, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { ALPHA, COLOUR } from '../../../src/scenes/level/standin-style';
+import { ALPHA } from '../../../src/scenes/level/standin-style';
 import { DRAW_TABLE } from '../../../src/scenes/level/table';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 import type { Part } from './run';
@@ -204,7 +204,8 @@ describe('the word of the player\'s flashing on the list', () => {
       return rec.parts;
     };
     const plain = laid({ ...hitItem, flags: hitItem.flags & ~FLAG.flash });
-    const white = (parts: Part[]): number => parts.filter((p) => p.colour === COLOUR.flash).length;
+    // the pulse's colour is the data's (kit/addenda/047; kinds.ts, hitFlashColour)
+    const white = (parts: Part[]): number => parts.filter((p) => p.colour === hitFlashColour()).length;
     // The body's own colours hold no part in the flash's colour, so the count below is the flash's.
     expect(white(plain)).toBe(0);
     for (const word of [FLASHING.on, undefined]) expect(white(laid(hitItem, word)), String(word)).toBeGreaterThan(0);
