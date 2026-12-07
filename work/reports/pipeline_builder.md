@@ -2,6 +2,22 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 12:16 PM MT: HELD, not handed in: the speed a tilted stick asks, in play (659b1e3169be0ccc2b1ffc69cb212a732b784edb)
+
+**WHY:** `steer_analog_curve` was named in no test (my list of settings named in src/ and in no test). The rider's own test (tests/sim/rider/motion.test.ts, "a stick") asks the two ends and sets one ridden speed beside the rider's own function, so it holds whatever the exponent is.
+
+**WHAT:** NEW `tests/data/stick-curve-in-play.test.ts` (8 tests), the whole game (real modules, the game's first start); game-plan/BALANCE-feel.md l.261 and l.515. For each tilt of a ladder over the grid of `steer` (the least tilt, 50 rungs, the grid's steps beside the full tilt) a new run steered at that tilt for twice `rider_accel_s`; the speed is read from the state and asked to be the step he took on the last tick. Asked by the plan's words: the whole speed at `steer_full_tilt` and past it, less one step of the grid under it; at the least tilt `steer_min_speed_ratio` or over; rising from rung to rung; the exponent over 1 and every speed between the ends under the straight line between them; the direction no part of it (the other axis, both signs, a diagonal). Asked by the rider's PICK of the formula (src/sim/rider/index.ts, speedShareOfTilt): min + (1 - min) x (tilt / full) ^ curve at every tilt, and the exponent measured back.
+
+**SAID PLAINLY:** the plan gives the two ends and the exponent, not the formula between them. The five asks on the plan's words hold ANY exponent over 1; the number 1.2 itself is held only by the ask that stands on the rider's PICK. If the lead reads another formula from l.261, that one ask turns.
+
+**MEASURED (12:10:50 to 12:15:23 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 113 files, 670 passed, 0 failed, 0 skipped (12:11:04 to 12:15:03 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run.
+- 44 tilts between the ends: 0.25 of the mount's speed (1.00 L/s) at the least, the whole (4 L/s) from tilt 0.85; under the straight line by 0.0502 at the most, at tilt 0.34.
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed), 11 of 11 red (12:10:04 to 12:10:40 PM): the asked exponent x1.02 and x0.98 (1 test red each: the PICK's, as said above), the exponent 1 (2), the asked least share x1.02 and x0.98 (2 each), the asked full tilt +0.01 (4) and -0.01 (2), the speed read 1% high (4), a straight line ridden (3), all-or-nothing ridden (6), the other axis 1% less (1).
+- NOT measured: the dead zone and the sensitivity (the app's), the keys, a slow patch under him, a gamepad in a browser.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves; no file of src/ moves.
+
 ## Dec 7, 2026, 12:06 PM MT: HELD, not handed in: the Flail's ball (re-hit gate, Rot timer) and the Lance's couch asked in play (d265ee9a410e25144e019375f323f8a3e7556daa)
 
 **WHY:** four settings a weapon reads were named in no test (a list of mine, made anew between my clock reads of 11:48 AM and 11:54 AM; an earlier line here said 11:50 AM, a time I had read from no clock: 43 settings named in a file of src and in no file of tests/ or bots/): `weapon_rehit_gate_s`, `w_flail_rot_s`, `w_lance_couch_min_speed_share`, `w_lance_couch_turn_deg`. The weapons' own tests hold whatever those numbers are (a still foe under the ball a few ticks a circle; a hit a circle after a hit; a knight dead straight at full speed, or standing). Tests only, on the weapons' own bed (tests/sim/weapons/helper.ts), no stored ride.
