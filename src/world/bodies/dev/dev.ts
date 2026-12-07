@@ -221,8 +221,10 @@ type FlashAs = 'made' | 'stored' | 'none';
 type FlashKind = 'white' | 'wash' | 'other';
 /** The most places of one picture's flashes that are kept for a proof's crops: the page's own, no number of the game. */
 const FLASH_PLACES = 2000;
-/** No tint (the contract's `picture`: 0xffffff for none), which is the hit's white shape's colour. */
+/** No tint (the contract's `picture`: 0xffffff for none): the colour of the hit's shape before addendum 047 gave it a setting. */
 const PLAIN_TINT = 0xffffff;
+/** The colour a painter lays a hit's shape in (../plan.ts, reducedHitTint: the setting HitFlash_rgb, addendum 047): how the page tells a hit's shape from a line round a body. */
+const hitTint = (): number => reducedHitTint().rgb;
 const noFlash = (): { made: number; stored: number; dropped: number; white: number; wash: number; other: number; at: { x: number; y: number; kind: FlashKind }[] } => ({ made: 0, stored: 0, dropped: 0, white: 0, wash: 0, other: 0, at: [] });
 let flashLaid = noFlash();
 const isFlashFrame = (name: string): boolean => name.slice(name.indexOf('/') + 1).startsWith(FLASH.prefix);
@@ -297,7 +299,7 @@ const VEIL_WAYS: readonly (readonly { add: boolean; whole: boolean }[])[] = [
 function darkEdged(name: string, tint: number): { t: Texture; lays: readonly { add: boolean; whole: boolean }[] } | null {
   const from = madeFrom(name);
   if (from === null) return null;
-  const lays = tint === PLAIN_TINT ? Array.from({ length: edgeDark.hit }, () => ({ add: true, whole: false })) : tint === iceVeil().rgb ? VEIL_WAYS[edgeDark.veil]! : [];
+  const lays = tint === hitTint() ? Array.from({ length: edgeDark.hit }, () => ({ add: true, whole: false })) : tint === iceVeil().rgb ? VEIL_WAYS[edgeDark.veil]! : [];
   if (lays.length === 0 || frameInfo(from)?.baked !== true) return null;
   const t = frame(from);
   return t ? { t, lays } : null;
@@ -322,7 +324,7 @@ function laySprite(row: Container, t: Texture, name: string, x: number, y: numbe
 function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
   const { shapeOf, ...wordless } = sink;
   const note = (x: number, y: number, colour: number): void => {
-    const kind: FlashKind = colour === PLAIN_TINT ? 'white' : colour === iceVeil().rgb ? 'wash' : 'other';
+    const kind: FlashKind = colour === hitTint() ? 'white' : colour === iceVeil().rgb ? 'wash' : 'other';
     flashLaid[kind]++;
     if (flashLaid.at.length < FLASH_PLACES) flashLaid.at.push({ x, y, kind });
   };
@@ -2223,8 +2225,8 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     // eliteLines): the page lays the same shape at the same place in the colour the lever names, and counts what it laid so
     const ringLine = name.includes('/flash-') && tint === ringLight;
     if (ringLine) ringLays++;
-    // THE HIT'S LEVER: the hit's own shape is a flash frame laid plain (no tint): the page lays it in the colour the lever names
-    const hitShape = name.includes('/flash-') && tint === PLAIN_TINT;
+    // THE HIT'S LEVER: the hit's own shape is a flash frame laid in the pulse's colour (hitTint): the page lays it in the colour the lever names
+    const hitShape = name.includes('/flash-') && tint === hitTint();
     if (hitShape) hitLays++;
     const s = new Sprite(t);
     s.anchor.set(ax, ay);

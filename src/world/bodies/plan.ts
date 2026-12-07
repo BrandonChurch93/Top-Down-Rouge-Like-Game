@@ -418,8 +418,19 @@ export function hitLookOf(flashing: string | undefined, form: string | undefined
   return flashing === FLASHING_REDUCED || hitCapped(form) ? 'tint' : 'white';
 }
 
-/** The white of the hit's shape as `on` lays it: the shape's own picture, no tint (regular.ts, WHITE). Not a number of the game. */
-const HIT_SHAPE_RGB = 0xffffff;
+/**
+ * THE COLOUR OF A HIT'S PULSE: the setting `HitFlash_rgb` of the data, read by its name and typed nowhere
+ * (kit/addenda/047-a-hits-pulse-is-warm-white.md, rules 1 and 2: "The pulse a foe's body shows at a hit is drawn in
+ * `HitFlash_rgb`: the whole shape of a regular and of an elite, the softer pulse of a boss, a lord and a giant, and
+ * the tint under Flashing reduced. Each keeps the strength and the length it has." and "Every painter that lays
+ * the pulse reads the colour from the data, and none types it"). The hit's shape is the body's own white picture;
+ * this colour is its tint. One place for every painter (tests/world/bodies/hit-colour.test.ts).
+ */
+export function hitPulseRgb(): number {
+  const v: string = settingWord('HitFlash_rgb');
+  if (!/^#[0-9a-f]{6}$/i.test(v)) throw new Error('src/data/settings.json: HitFlash_rgb is no colour');
+  return parseInt(v.slice(1), 16);
+}
 
 /**
  * PICKS of the hit's look: shares, none a number of the plan (as the ice's look values, ice.ts, ICE).
@@ -452,7 +463,7 @@ export const HIT_LOOK = {
  * One place for all painted bodies: the giants' painters read this too.
  */
 export function reducedHitTint(): { rgb: number; alpha: number; ticks: number } {
-  return { rgb: HIT_SHAPE_RGB, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) };
+  return { rgb: hitPulseRgb(), alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) };
 }
 
 /** The class of an elite in the plan's table of classes (BALANCE-feel.md, the row Elite). */
