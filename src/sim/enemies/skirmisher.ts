@@ -4,9 +4,12 @@
 // The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's end (l.537, l.570, l.592)
 // are not built: a body whose card they are plays the plain card of its form.
 // A shot ends at the first wall and at a standing Sand Ridge (shotStops, openLen: l.246, l.257, l.268, l.564).
-// NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39); the ring
-// "clipped against solid terrain" (l.266); "A boss boundary cancels both"
-// (l.269); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
+// Of the pool: its ring is "clipped against solid terrain" (l.266) by the contract's key of the walls, and
+// "Recheck the safe route at that lock" (l.266) is the way out asked for the ring where the glob stopped
+// (poolsFollow); "A boss boundary cancels both" (l.269) is the warning's clearing (shotsCleared). "A regular
+// reveal teaches one pool before mixing it with other announced attacks" (l.272) is held of this hand's own
+// attacks alone: in a lesson the cap is one and a pool holds that place to its last live tick (heldByPools);
+// no rule of this hand holds another role's attack back. The other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard, firstHit, solidsOf, stopsShot } from '../contract/index';
@@ -237,6 +240,11 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
       liveAt: state.clock.tick, endAt: state.clock.tick + ticks, once: true, raw: host.raw(cls),
       // Contract 3 (H9): the shot's place one tick before, for the picture between two ticks.
       prev: { x: e.pos.x, y: e.pos.y },
+      // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the place the shot left its shooter,
+      // a point of its own written here once, and the way behind it, nought at the release (this tick's
+      // piece runs from the mouth).
+      mouth: { x: e.pos.x, y: e.pos.y },
+      flown: 0,
       // "Shooter death does not cancel a warned released glob" (l.269).
       // `by` and `rises` are for the word of its end: its shooter's body (a glob may outlive its Toad) and
       // the rises of the run at its release (a rise clears the shots in flight).
@@ -294,6 +302,12 @@ function poolsFollow(state: State, ctx: Ctx, host: Host): void {
       // of the hazard writes the word"; the contract's DANGER_MARK_KINDS, 'patch'): the pool's own disc,
       // from the tick it is warned. No Hazard.group: it is its cast alone.
       mark: { kind: 'patch', shape: { ...pool }, from: state.clock.tick },
+      // "Clipped against solid terrain" (l.266): the contract's key on a circle; its middle is where the
+      // glob stopped, clear of the wall that stopped it by the glob's own half width (openLen).
+      // PICK (ENEMIES-behaviours.md l.266 says "solid terrain" and names no class of a solid): the solids
+      // the contract's key is cut by, a map's wall and a gate as the wall (clip.ts, clipWalls), as the
+      // Sapper's blast. To undo: this one line, and another word of Hazard.clip when the contract holds one.
+      clip: 'walls',
       own: { hand: POOL, rule: DEPOSIT, stays: true },
     });
     restSite(state, ctx, { id: held.ownerId }, DEPOSIT, undefined, pool, endAt, ring.id);
@@ -422,7 +436,7 @@ export const skirmisher: Hand = {
         h.own[END] = 'cast';
         continue;
       }
-      const { x1, y1, r } = h.shape;
+      const { x0, y0, x1, y1, r } = h.shape;
       const vx = h.own['vx'] as number;
       const vy = h.own['vy'] as number;
       // The share of this tick's step that is open: the whole of it, or as far as the first wall or ridge
@@ -433,6 +447,9 @@ export const skirmisher: Hand = {
       if (hit) h.own[STOPPED] = true;
       h.shape = { kind: 'capsule', x0: x1, y0: y1, x1: x1 + vx * share, y1: y1 + vy * share, r };
       h.prev = { x: x1, y: y1 };
+      // T49, T51 (Hazard.flown): the way from the mouth to the first end of the piece laid on this tick, so
+      // the piece of the tick before is added now. The mouth is never moved.
+      h.flown = (h.flown ?? 0) + hypot(x1 - x0, y1 - y0);
     }
     poolsFollow(state, ctx, host);
   },

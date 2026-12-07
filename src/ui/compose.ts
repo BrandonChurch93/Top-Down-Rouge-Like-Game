@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, tallPlates, wordInk, type Inked, type PlateWords } from './strip-words';
+import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -1020,7 +1020,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A plate whose row of the register names how many times its word's size it stands high is laid so, its top edge kept
   // (the lead's rulings of Dec 6, 2026, 7:21 AM MT on the strip "Escaping"; src/ui/strip-words.ts `tallPlates`): the figure is the row's `words_tall`, read here and typed nowhere.
   const tallOf = (el: LayoutElement): number | null => (rowOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 })?.row as { words_tall?: number } | undefined)?.words_tall ?? null;
-  const tall = tallPlates(slotsClear(carried), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
+  // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, about its own middle
+  // (the lead's order of Dec 6, 2026, 12:03 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
+  const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
+  const tall = tallPlates(tallKinds(slotsClear(carried), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
   const plated = platedWords(
     tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
@@ -1153,7 +1156,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
       const key = el.dim === true ? 'dim_layer' : `dim_layer_${el.dim}`;
       const row = st[key] as { color: string } | undefined;
       if (!row) throw new Error(`The layout asks for the dim layer "${key}", which styles.json does not hold.`);
-      items.push({ kind: 'rect', rect: whole, fill: must(row.color), stroke: null, strokeW: 0, radius: 0, alpha: a });
+      // A layer told the light its ground keeps (`light`, a binder's word on a frame of a moment) is its style's
+      // colour as strong as the light that is gone; told none, it is the style's own.
+      const paint = must(row.color);
+      items.push({ kind: 'rect', rect: whole, fill: el.light === undefined ? paint : { color: paint.color, alpha: 1 - el.light }, stroke: null, strokeW: 0, radius: 0, alpha: a });
       for (const f of found) f.covered = true;
     } else {
       const shape = el.shape === 'ellipse' ? 'ellipse' : el.shape === 'ring' ? 'ring' : 'rect';
