@@ -32,13 +32,15 @@
 //     setting's own name; `price_dye` and `price_finish_dye` for the dyes; `price_starter_weapon` for a
 //     starter that is bought; `price_found_weapon_base` and `price_found_weapon_step` for a found weapon,
 //     by the land the data says it is revealed in.
+//     `price_armour_sets` (game-plan/BALANCE.md l.1026; a setting the game takes by no view): the view
+//     `armourSetPrices` names each gold set's price by its id, and the Store shows that price for that set.
 // A thing owned from the start costs nothing and a thing an achievement or a lord opens has its own rule:
 // neither is asked here.
 //
 // NOT measured here: that a fight brings so many guards (the boss' own test holds it in play for one land,
 // tests/sim/boss/warlord.test.ts, "no more of a kind than its share"). No number of the game is typed.
 import { describe, expect, it } from 'vitest';
-import { levels, proseNumber, rosters, settingNumber, settings, unlockOf, warChestOdds } from '../../src/data/index';
+import { armourSetPrice, levels, proseNumber, rosters, settingNumber, settings, unlockOf, warChestOdds } from '../../src/data/index';
 import views from '../../src/data/views.json';
 import { SAVE_SETTING_NAMES } from '../../src/app/save/numbers';
 import { buildData, maxStepsPerFrame } from '../../src/sim/contract/index';
@@ -160,5 +162,19 @@ describe('a setting that stands only in the plan\'s record equals what the game 
     // More than one land among them, or the step is not asked at all.
     expect(new Set(found.map((w) => w.opens.land)).size).toBeGreaterThan(1);
     console.log(`starters bought: ${starters.map((w) => `${w.i.id} ${w.i.price}`).join(', ')}; found: ${told.join(', ')}`);
+  }, READS_MADE_DATA_MS);
+
+  it('each gold armour set costs in the Store what the view of price_armour_sets names for it', () => {
+    const view = (views as unknown as { armourSetPrices: { order: string[]; prices: number[] } }).armourSetPrices;
+    expect(view.order.length).toBeGreaterThan(1);
+    expect(view.prices.length).toBe(view.order.length);
+    for (const id of view.order) {
+      const item = ITEMS.find((i) => i.id === id);
+      expect(item, `${id}: no thing of the Store`).toBeDefined();
+      expect(item!.price, id).toBe(armourSetPrice(id));
+    }
+    // The view's two readings agree: the list of the plan's words, in its order, and the price by a set's id.
+    expect(view.order.map((id) => armourSetPrice(id)).sort((a, b) => a - b)).toEqual([...view.prices].sort((a, b) => a - b));
+    console.log(`price_armour_sets: ${view.order.length} sets, ${Math.min(...view.prices)} to ${Math.max(...view.prices)}`);
   }, READS_MADE_DATA_MS);
 });
