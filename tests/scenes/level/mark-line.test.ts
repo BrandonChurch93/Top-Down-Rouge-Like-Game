@@ -15,7 +15,7 @@
 // No number of the game is typed: every length is a setting, a body's own size or a count of the test's own.
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { addHazard, shapeBox, shapeHoled } from '../../../src/sim/contract/index';
+import { addHazard, makerOf, shapeBox, shapeHoled } from '../../../src/sim/contract/index';
 import type { Hazard, HazardShape, State } from '../../../src/sim/contract/index';
 import type { LaidBox, WorldItem, WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
@@ -191,7 +191,10 @@ describe('R123, the list: a danger mark is listed a second time as its line', ()
     once(shot, 'shot');
     // A boss's mark is a danger mark all the same: listed as one, once (rule 6).
     expect(isLined(boss)).toBe(false);
-    expect(once(boss, 'hazard').maker).toBeUndefined();
+    // And it says its maker, the boss's body, as the rules' makerOf reads it (src/contracts/world.ts,
+    // WorldItem.maker, turned for the edges: "on an enemy's mark and on a boss's and a lord's mark alike").
+    expect(makerOf(boss)).not.toBeNull();
+    expect(once(boss, 'hazard').maker).toBe(makerOf(boss) ?? undefined);
   }, TEST_MS);
 
   it('the switch off: no mark is listed a second time, and the list is the list with the lines taken out', () => {
@@ -208,7 +211,7 @@ describe('R123, the list: a danger mark is listed a second time as its line', ()
     expect(copy(model.list(state, 0))).toEqual(MARK_LINE_LISTED ? on : off);
   }, TEST_MS);
 
-  it('says the maker on both listings: the body\'s id where a body of the row enemy laid the mark, though the body is gone; none on a boss\'s mark, on the field\'s and on every other kind', () => {
+  it('says the maker on both listings: the body\'s id where a body laid the mark, an enemy\'s or a boss\'s, though the body is gone; none on the field\'s mark and on every other kind', () => {
     const { state, lined, warning, boss, shot } = laid();
     const list = listOf(state);
     for (const { h, maker } of lined) {
@@ -218,8 +221,9 @@ describe('R123, the list: a danger mark is listed a second time as its line', ()
         else expect(list[i]!.maker, h.shape.kind).toBe(maker);
       }
     }
-    // A boss's mark, the notice and the missile name a body in the rules and say no maker.
-    expect(list[placesOf(list, boss.id)[0]!]!.maker).toBeUndefined();
+    // A boss's mark says the boss's body (the rules' makerOf; the contract's word turned for the edges, Dec 6,
+    // 2026); the notice and the missile name a body in the rules and say no maker.
+    expect(list[placesOf(list, boss.id)[0]!]!.maker).toBe(makerOf(boss) ?? undefined);
     expect(list[placesOf(list, warning.id)[0]!]!.maker).toBeUndefined();
     expect(list[placesOf(list, shot.id)[0]!]!.maker).toBeUndefined();
     for (const it of list) if (it.kind !== 'hazard') expect(it.maker, it.kind).toBeUndefined();
