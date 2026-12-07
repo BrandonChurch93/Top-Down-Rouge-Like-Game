@@ -72,7 +72,9 @@ def sha(path):
 def main():
     said = json.load(open(os.path.join(OUT, 'PHIAL.json')))
     M = {'tree': said['tree'], 'into': said['into'], 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'], 'picturesTimed': said['picturesTimed'],
-         'sources': {f: sha(os.path.join(ROOT, f)) for f in SOURCES}, 'cutL': CUT_L, 'cases': {}}
+         'sources': {f: sha(os.path.join(ROOT, f)) for f in SOURCES}, 'cutL': CUT_L, 'cases': {},
+         # the cases the stored rides of this tree do not give (ice-phial.mjs says each: no ride of that window touches a Phial)
+         'notHad': said.get('notHad', {})}
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):
@@ -150,6 +152,7 @@ def main():
             f"MEASURED, THE TIME of one picture ({said['picturesTimed']} pictures a way, the ways in turns of ten, each timed from outside the page; {said['drawing']}, {said['page']}; A SOFTWARE DRAWING: on a phone's own chip UNKNOWN): median / 95th ms: the colour alone {r('tint')}; the fifth way on every held body {r('all')} ({o('all')} of the colour alone); the trial {r('shape')} ({o('shape')}); the game as built {r('built')} ({o('built')}), with no wrap {r('game')}."
             + ('' if cap is None or 'timeMs' not in cap else f" NO STORED RIDE GIVES 139 HELD AT ONCE; A STAND-IN OF THE PAGE (every living body of the judged ride's fullest view shown frozen in a copy of the state: {cap['held']['inView']} held in view, {cap['held']['bakedInView']} of baked parts; computer): draw calls: the colour alone {cap['drawCalls']['tint']['draws']}, the fifth way on every held body {cap['drawCalls']['all']['draws']}, the game as built {cap['drawCalls']['built']['draws']}; median / 95th ms {cap['timeMs']['tint']['median']} / {cap['timeMs']['tint']['ninetyFifth']}, {cap['timeMs']['all']['median']} / {cap['timeMs']['all']['ninetyFifth']} ({cap['timeMs']['allOverTint']['median']:.3f} / {cap['timeMs']['allOverTint']['ninetyFifth']:.3f}) and {cap['timeMs']['built']['median']} / {cap['timeMs']['built']['ninetyFifth']}."),
             f"THE SHEET'S FLOOR is land 1's painted floor as the game draws it. Every two cuts of a row set side by side differ (the script stops where two are one picture). No comparison set holds an approved key of a held crowd: no picture here carries a number of the look.",
+            *[f"NOT MADE on this tree, the case {n}: {w}." for n, w in M['notHad'].items()],
             LP.STATUS,
         ]
         sheet = S.legend(P.under(rows, gap=P.GAP // 2), f"ICE OF A FREEZE BY THE STILLWATER PHIAL IN THE REAL LEVEL: the veil of a held body three ways, {S.WINDOWS[c['window']]}, at 100 and 300 percent", lines)
@@ -159,6 +162,8 @@ def main():
         rec['sheet'] = file
         sheets.append(file)
     json.dump(M, open(os.path.join(PROOF, 'phial-measures.json'), 'w'), indent=1)
+    for name, why in M['notHad'].items():
+        print(f'NOT HAD {name}: {why}')
     for name, c in M['cases'].items():
         t, d = c['timeMs'], c['drawCalls']
         print(f"MEASURED {name}: {c['held']['inView']} held in view ({c['held']['bakedInView']} baked) of {c['inView']}; draws " + ', '.join(f"{w} {d[w]['draws']}" for w in d) + '; ms median/95th ' + ', '.join(f"{w} {t[w]['median']}/{t[w]['ninetyFifth']}" for w in d) + '; over tint ' + ', '.join(f"{w} {t[w + 'OverTint']['median']}/{t[w + 'OverTint']['ninetyFifth']}" for w in ('built', 'all', 'shape')))
