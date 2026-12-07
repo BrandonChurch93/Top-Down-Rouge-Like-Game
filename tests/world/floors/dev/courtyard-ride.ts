@@ -8,6 +8,7 @@ import { STEER_GRID, ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf 
 import type { CapRowName, InputBody, Sim, State } from '../../../../src/sim/index';
 import { levelId } from '../../../../src/sim/contract/data';
 import { planPoint } from '../../../../src/sim/contract/ground';
+import { inShape } from '../../../../src/sim/boss/lords/geometry';
 
 /** The plan's word for the walled square with the pillars (GAME-PLAN-systems.md l.441, l.450; BALANCE-feel.md l.305). */
 export const COURTYARD = 'Walled Courtyard';
@@ -235,4 +236,55 @@ export function partOf(state: State, part: Part, id: number): State {
   if (!p) throw new Error(`the Courtyard has no pillar ${id}`);
   const enemies = part === 'higher' ? state.enemies.filter((e) => e.pos.y <= p.y) : part === 'lower' ? state.enemies.filter((e) => e.pos.y > p.y) : [];
   return { ...state, enemies, field: part === 'bare' ? { ...state.field, solids: [] } : state.field };
+}
+
+/**
+ * A DANGER MARK ACROSS A PILLAR'S SHADOW (the lead's ruling of Dec 7, 2026, 10:39 AM MT: "one still with a danger
+ * mark across the pillar's shadow, the mark's colour MEASURED on the shadow and beside it"). An enemy's hazard of
+ * the rules in its TELL, `share` of the tell run or more, whose shape (read by the rules' own reading of a place
+ * in a shape, src/sim/boss/lords/geometry.ts, inShape) holds, on one side of the pillar `id`, BOTH a place ON the
+ * shadow outside the pillar's own round (midway between the round's edge and the shadow's, `halfL` from the
+ * pillar's middle: the shadow's half width, the caller's, from the look) AND a place BESIDE the shadow (as far
+ * past its edge again), with both places inside the view. `seen` keeps the tick each hazard was first seen at
+ * (the caller's, for one ride). The places are this tool's own way of finding a moment; nothing here is a number
+ * of the game, and the state is read and not changed.
+ */
+export interface MarkAcross { hazard: number; attack: string; kind: string; shape: unknown; liveAt: number; firstSeen: number; tick: number; tellShare: number; side: number; on: { x: number; y: number }; beside: { x: number; y: number } }
+export function markAcross(state: State, id: number, halfL: number, seen: Map<number, number>, share: number): MarkAcross | null {
+  const p = pillarsOf(state).find((q) => q.id === id);
+  if (!p || !p.inField) return null;
+  const tick = state.clock.tick;
+  const v = state.view;
+  const inView = (q: { x: number; y: number }): boolean => Math.abs(q.x - v.x) < v.w / 2 && Math.abs(q.y - v.y) < v.h / 2;
+  let found: MarkAcross | null = null;
+  for (const h of state.hazards) {
+    if (!seen.has(h.id)) seen.set(h.id, tick);
+    if (found !== null || h.owner !== 'enemies' || h.phase !== 'tell') continue;
+    const from = seen.get(h.id)!;
+    if (h.liveAt <= from) continue;
+    const tellShare = (tick - from) / (h.liveAt - from);
+    if (tellShare < share) continue;
+    for (const side of [-1, 1]) {
+      const on = { x: p.x + side * (p.r + halfL) / 2, y: p.y };
+      const beside = { x: p.x + side * (halfL + (halfL - p.r) / 2), y: p.y };
+      if (inView(on) && inView(beside) && inView(p) && inShape(h.shape, on) && inShape(h.shape, beside)) {
+        found = { hazard: h.id, attack: h.attack, kind: h.shape.kind, shape: { ...h.shape }, liveAt: h.liveAt, firstSeen: from, tick, tellShare, side, on, beside };
+        break;
+      }
+    }
+  }
+  return found;
+}
+
+/** The ride to that still: a ring by the pillar `id` (rideRound) until a mark lies across its shadow, or `seconds` of the rules' clock. */
+export function rideToMark(sim: Sim, id: number, ring: Ring, seconds: number, halfL: number, share: number, each: Step = NO_STEP): { round: Ridden; mark: MarkAcross | null } {
+  const seen = new Map<number, number>();
+  let mark: MarkAcross | null = null;
+  const round = rideRound(sim, id, ring, seconds, each, (state) => { mark = markAcross(state, id, halfL, seen, share); return mark !== null; });
+  return { round, mark };
+}
+
+/** A state for ONE drawing with no hazard of the rules in it (so no danger mark is listed): a new object beside the state, as partOf's. */
+export function noMarks(state: State): State {
+  return { ...state, hazards: [] };
 }
