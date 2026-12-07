@@ -104,7 +104,8 @@ console.log(`hand-rest-slow: drawing with ${drawing}`);
 try {
   const win = config().windows[name];
   if (typeof win !== 'object') throw new Error(`No window named ${name} in config/showcase.json.`);
-  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  // The window as its device opens it: the points, the px a point and the touch of its family (tests/app/true-window.mjs).
+  const context = await browser.newContext(trueWindow(name).context);
   await context.addInitScript(WATCH_SCRIPT);
   const page = await context.newPage();
   const faults = [];
