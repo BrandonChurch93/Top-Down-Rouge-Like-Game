@@ -15,6 +15,7 @@
 // data, read by its name there or by its place in the plan's words (THE SEAM OF THE DATA).
 import { cos } from '../../../core/math';
 import { attackCard, proseNumber } from '../../../data/index';
+import { wholeOf } from '../../contract/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
 import { callCard, classOf, nameOf } from './cards';
 import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
@@ -148,7 +149,7 @@ function thornCourtesy(code: string, heading: string): LordCard {
       // contract's of a fan whose front travels inside it (T53, DANGER_MARK_KINDS). What of the fan is shown
       // spent behind the edge (l.567 "Spent ground disappears behind the edge") is the picture's, from the
       // front the scene hands on beside the whole mark (src/contracts/world.ts, WorldItem.part).
-      h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
+      h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
@@ -562,7 +563,7 @@ function lastCourt(code: string, heading: string): LordCard {
         // l.31; l.642 "Two real Cone marks ... both lock immediately"; the lead's ruling of Dec 6, 2026, 10:16
         // AM MT): the front that hurts runs out inside it (the strike below). The word is the contract's of a
         // fan whose front travels inside it.
-        h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
+        h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
       });
       // PICK (l.641 "For each gap use one fake torso outside both true marks if legal" names no place in the
       // gap): on the middle bearing of each of the two seams, at the sectors' own reach from the rosette.
