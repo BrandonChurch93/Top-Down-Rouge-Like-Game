@@ -1,4 +1,4 @@
-// SETTINGS THE GAME TAKES BY WORKING, OR UNDER ANOTHER NAME. Five of the settings the list of
+// SETTINGS THE GAME TAKES BY WORKING, OR UNDER ANOTHER NAME. Six of the settings the list of
 // pipeline/settings-unread.mjs finds "named by no file of the game" are in the game all the same: the game
 // works the value from other settings, or reads the same value by another name of the plan (the rows of kind
 // `other` in pipeline/settings-unread.read.tsv). Nothing held the two to one another: were the plan to change
@@ -12,6 +12,10 @@
 //     marks' painter reads for every front (src/world/marks/numbers.ts, `surroundL`; LR490 (10)).
 //   `warlord.guards_per_kind` (game-plan/ENEMIES-bosses.md l.477) against the Warlord's kit in every land: the
 //     game works it from the helpers' cap over its kinds of guard (src/sim/boss/warlord.ts, `perGuard`).
+//   `snare_root_s` (game-plan/BALANCE-build.md l.108: "`snare_root_s` = 0.80 s at base, with weapon-rank
+//     overrides in `BALANCE-weapons.md`") against the first rank of `w_snares_root_s`, the row the Iron Snares
+//     root by (src/sim/weapons/iron_snares.ts, `root(f, e, row(f, 'root_s'))`; game-plan/BALANCE-weapons.md
+//     l.625: "this row overrides it by rank"): the base is the weapon as it is first taken.
 //
 // SETTINGS THAT STAND ONLY IN THE PLAN'S RECORD (the second block below, Dec 7, 2026): of the 48 settings the
 // same list finds "named only in the plan's record in the data", these are in the game by another road, and
@@ -44,7 +48,7 @@
 // NOT measured here: that a fight brings so many guards (the boss' own test holds it in play for one land,
 // tests/sim/boss/warlord.test.ts, "no more of a kind than its share"). No number of the game is typed.
 import { describe, expect, it } from 'vitest';
-import { armourSetPrice, levels, proseNumber, rosters, settingNumber, settings, unlockOf, warChestOdds } from '../../src/data/index';
+import { armourSetPrice, levels, proseNumber, rosters, settingNumber, settingNumbers, settings, unlockOf, warChestOdds } from '../../src/data/index';
 import views from '../../src/data/views.json';
 import { SAVE_SETTING_NAMES } from '../../src/app/save/numbers';
 import { buildData, levelId, maxStepsPerFrame } from '../../src/sim/contract/index';
@@ -87,6 +91,13 @@ describe('a setting the game works out or reads by another name equals the plan\
     const told = lands.map((land) => ({ land, perGuard: warlordKit(data, land).perGuard, kinds: warlordKit(data, land).guards.length }));
     console.log(`warlord.guards_per_kind ${settingNumber('warlord.guards_per_kind')}: ${told.map((t) => `land ${t.land}: ${t.perGuard} of each of ${t.kinds} kinds`).join('; ')}`);
     for (const t of told) expect(t.perGuard, `land ${t.land}`).toBe(settingNumber('warlord.guards_per_kind'));
+  }, READS_MADE_DATA_MS);
+
+  it('snare_root_s is the root of the Iron Snares at the rank they are first taken at', () => {
+    const byRank = settingNumbers('w_snares_root_s');
+    expect(byRank.length).toBeGreaterThan(1);
+    const [first] = byRank;
+    expect(first).toBe(settingNumber('snare_root_s'));
   }, READS_MADE_DATA_MS);
 });
 
