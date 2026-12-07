@@ -1,0 +1,770 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_pillar_cut.py out/work/floors/cut-beside-b out/work/floors/cut-beside-c out/work/floors/cut-mark out/work/floors/cut-knight-on out/work/floors/cut-foe-on \"main c1274b26\"",
+ "dry": false,
+ "the_tree_of_the_stills": "0c28acd4c553a8348aeef8f0e2df66eb887bbda3",
+ "the_tree_of_this_script": "92f7c380d061b3a32ebedff61ab952e756717993",
+ "main": "main c1274b26",
+ "PACKS_APART_of_255": 0,
+ "GROW_px": 8,
+ "SEEN_of_255": 8,
+ "MARKED_of_255": 8,
+ "NEAR": 2.0,
+ "SAME": 0.06,
+ "CORE": 0.8,
+ "KNIGHT_L": 1.5,
+ "beside": [
+  {
+   "window": "phoneUpright",
+   "folder": "out/work/floors/cut-beside-b",
+   "the_games_still": "out/work/floors/cut-beside-b/courtyard-phoneUpright-at-data-beside-through-the-door.png",
+   "sha256": "ff9f8e8bd31f62eb918402a2984f3f7d7cfe19af3dd666f7dc1d6dce4260ee52",
+   "made": "node tests/world/floors/dev/courtyard-still.mjs --windows phoneUpright,phoneSideways --toward 1 --beside 1.6 --seconds 20 --view data --shadow solids,0 --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 138,
+   "bodies": 8,
+   "view": {
+    "x": 6.450382114583579,
+    "y": -5.854063254236108,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "px_a_L": 128.589,
+   "the_games_width": 1.9,
+   "the_other_solids_width": 1.15,
+   "pillar": 1,
+   "picture": "solid_pillar_b",
+   "pillar_at_px": [
+    724.5,
+    1066.4
+   ],
+   "picture_box_px": [
+    641,
+    915,
+    805,
+    1109
+   ],
+   "knight_at_px": [
+    584.4,
+    1206.4
+   ],
+   "knight_from_the_pillars_middle_L": 1.54,
+   "widths": {
+    "solids": {
+     "wide": 1.15,
+     "file": "out/work/floors/cut-beside-b/courtyard-phoneUpright-at-data-beside-shadow-solids.png",
+     "sha256": "1fb93c9eff4f6739e757c06e87ae0a22509a9eb51aca935bf70826e772806af2",
+     "px_that_differ_from_the_games": 8258,
+     "the_games_is_darker_by_SEEN_or_more_px": 4769,
+     "the_games_is_darker_at_most_by_of_255": 40.2,
+     "the_games_is_darker_in_the_mean_of_those_px_by_of_255": 11.81
+    },
+    "0": {
+     "wide": 0,
+     "file": "out/work/floors/cut-beside-b/courtyard-phoneUpright-at-data-beside-shadow-0.png",
+     "sha256": "3294e6b4364f021399f26e4e70992c159afbc6372c100fb9a396410bf6db5e8b",
+     "px_that_differ_from_the_games": 8260,
+     "the_games_is_darker_by_SEEN_or_more_px": 4769,
+     "the_games_is_darker_at_most_by_of_255": 40.8,
+     "the_games_is_darker_in_the_mean_of_those_px_by_of_255": 11.82
+    }
+   },
+   "ends_px": {
+    "solids": [
+     643.1,
+     805.8
+    ],
+    "games": [
+     590.1,
+     858.8
+    ]
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "folder": "out/work/floors/cut-beside-b",
+   "the_games_still": "out/work/floors/cut-beside-b/courtyard-phoneSideways-at-data-beside-through-the-door.png",
+   "sha256": "a963902a41feceabaa2b96403057f4d91d88801a6b85362df02d25a537989d58",
+   "made": "node tests/world/floors/dev/courtyard-still.mjs --windows phoneUpright,phoneSideways --toward 1 --beside 1.6 --seconds 20 --view data --shadow solids,0 --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 138,
+   "bodies": 8,
+   "view": {
+    "x": 6.450382114583579,
+    "y": -6.817132211792588,
+    "w": 19.87729534491571,
+    "h": 9.168752430225204
+   },
+   "px_a_L": 128.589,
+   "the_games_width": 1.9,
+   "the_other_solids_width": 1.15,
+   "pillar": 1,
+   "picture": "solid_pillar_b",
+   "pillar_at_px": [
+    1413.0,
+    501.7
+   ],
+   "picture_box_px": [
+    1329,
+    350,
+    1494,
+    544
+   ],
+   "knight_at_px": [
+    1272.9,
+    641.7
+   ],
+   "knight_from_the_pillars_middle_L": 1.54,
+   "widths": {
+    "solids": {
+     "wide": 1.15,
+     "file": "out/work/floors/cut-beside-b/courtyard-phoneSideways-at-data-beside-shadow-solids.png",
+     "sha256": "69eba91b52a0250632a891d6531808f4275e5e00892a40af4e46681dde04dfce",
+     "px_that_differ_from_the_games": 8310,
+     "the_games_is_darker_by_SEEN_or_more_px": 4782,
+     "the_games_is_darker_at_most_by_of_255": 40.3,
+     "the_games_is_darker_in_the_mean_of_those_px_by_of_255": 11.76
+    },
+    "0": {
+     "wide": 0,
+     "file": "out/work/floors/cut-beside-b/courtyard-phoneSideways-at-data-beside-shadow-0.png",
+     "sha256": "cbf1309a75aaf5630b7cf5f690586fab18f79429682173e0616e5da398d3958f",
+     "px_that_differ_from_the_games": 8310,
+     "the_games_is_darker_by_SEEN_or_more_px": 4782,
+     "the_games_is_darker_at_most_by_of_255": 40.8,
+     "the_games_is_darker_in_the_mean_of_those_px_by_of_255": 11.77
+    }
+   },
+   "ends_px": {
+    "solids": [
+     1331.6,
+     1494.3
+    ],
+    "games": [
+     1278.6,
+     1547.3
+    ]
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "folder": "out/work/floors/cut-beside-c",
+   "the_games_still": "out/work/floors/cut-beside-c/courtyard-phoneUpright-at-data-beside-through-the-door.png",
+   "sha256": "d44030fdb636ef740f606af378fc54c2a3d6696a4e9014c53deadd0d49598f15",
+   "made": "node tests/world/floors/dev/courtyard-still.mjs --windows phoneUpright,phoneSideways --toward 2 --beside 1.6 --seconds 20 --view data --shadow solids,0 --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 138,
+   "bodies": 8,
+   "view": {
+    "x": 6.450382114583579,
+    "y": 7.046700974931051,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "px_a_L": 128.589,
+   "the_games_width": 1.9,
+   "the_other_solids_width": 1.15,
+   "pillar": 2,
+   "picture": "solid_pillar_c",
+   "pillar_at_px": [
+    724.5,
+    1336.3
+   ],
+   "picture_box_px": [
+    642,
+    1237,
+    804,
+    1378
+   ],
+   "knight_at_px": [
+    584.4,
+    1196.3
+   ],
+   "knight_from_the_pillars_middle_L": 1.54,
+   "widths": {
+    "solids": {
+     "wide": 1.15,
+     "file": "out/work/floors/cut-beside-c/courtyard-phoneUpright-at-data-beside-shadow-solids.png",
+     "sha256": "7efa4139a7aec2e50b821792d9a4a94beb17172a8203deb85496af5baa1871e8",
+     "px_that_differ_from_the_games": 8888,
+     "the_games_is_darker_by_SEEN_or_more_px": 5335,
+     "the_games_is_darker_at_most_by_of_255": 39.7,
+     "the_games_is_darker_in_the_mean_of_those_px_by_of_255": 12.11
+    },
+    "0": {
+     "wide": 0,
+     "file": "out/work/floors/cut-beside-c/courtyard-phoneUpright-at-data-beside-shadow-0.png",
+     "sha256": "a83b121a4453377aa7eb2a873c517d34f300bb32ad7dfd1c88b2d2ef56c5cc86",
+     "px_that_differ_from_the_games": 8889,
+     "the_games_is_darker_by_SEEN_or_more_px": 5337,
+     "the_games_is_darker_at_most_by_of_255": 41.4,
+     "the_games_is_darker_in_the_mean_of_those_px_by_of_255": 12.12
+    }
+   },
+   "ends_px": {
+    "solids": [
+     643.1,
+     805.8
+    ],
+    "games": [
+     590.1,
+     858.8
+    ]
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "folder": "out/work/floors/cut-beside-c",
+   "the_games_still": "out/work/floors/cut-beside-c/courtyard-phoneSideways-at-data-beside-through-the-door.png",
+   "sha256": "ec05030e9f56adddf9be746b1af7d36267cc43825ae9a1477b288cd74f1887b3",
+   "made": "node tests/world/floors/dev/courtyard-still.mjs --windows phoneUpright,phoneSideways --toward 2 --beside 1.6 --seconds 20 --view data --shadow solids,0 --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 138,
+   "bodies": 8,
+   "view": {
+    "x": 6.450382114583579,
+    "y": 6.083632017374571,
+    "w": 19.87729534491571,
+    "h": 9.168752430225204
+   },
+   "px_a_L": 128.589,
+   "the_games_width": 1.9,
+   "the_other_solids_width": 1.15,
+   "pillar": 2,
+   "picture": "solid_pillar_c",
+   "pillar_at_px": [
+    1413.0,
+    771.6
+   ],
+   "picture_box_px": [
+    1330,
+    672,
+    1492,
+    813
+   ],
+   "knight_at_px": [
+    1272.9,
+    631.6
+   ],
+   "knight_from_the_pillars_middle_L": 1.54,
+   "widths": {
+    "solids": {
+     "wide": 1.15,
+     "file": "out/work/floors/cut-beside-c/courtyard-phoneSideways-at-data-beside-shadow-solids.png",
+     "sha256": "39f5cd616aeb492b831a1b5b304ae8de7543e12c045e86ebe45a2614c5e09875",
+     "px_that_differ_from_the_games": 8943,
+     "the_games_is_darker_by_SEEN_or_more_px": 5358,
+     "the_games_is_darker_at_most_by_of_255": 40.1,
+     "the_games_is_darker_in_the_mean_of_those_px_by_of_255": 12.07
+    },
+    "0": {
+     "wide": 0,
+     "file": "out/work/floors/cut-beside-c/courtyard-phoneSideways-at-data-beside-shadow-0.png",
+     "sha256": "b8295849c5ebde6cd067720147c0c5a1e6f56f6d9472172badc39a30bce260dc",
+     "px_that_differ_from_the_games": 8943,
+     "the_games_is_darker_by_SEEN_or_more_px": 5361,
+     "the_games_is_darker_at_most_by_of_255": 42.3,
+     "the_games_is_darker_in_the_mean_of_those_px_by_of_255": 12.09
+    }
+   },
+   "ends_px": {
+    "solids": [
+     1331.6,
+     1494.3
+    ],
+    "games": [
+     1278.6,
+     1547.3
+    ]
+   }
+  }
+ ],
+ "the_mark": {
+  "folder": "out/work/floors/cut-mark",
+  "window": "phoneUpright",
+  "made": "node tests/world/floors/dev/courtyard-still.mjs --windows phoneUpright --toward 0 --share 0.6 --seconds 20 --view data --mark 0.5 --packed",
+  "seed": 20261202,
+  "level": "LA1.3",
+  "tick": 4188,
+  "bodies": 15,
+  "view": {
+   "x": -8.10585672157604,
+   "y": -7.736188588903766,
+   "w": 9.919208456973385,
+   "h": 21.504238181530088
+  },
+  "px_a_L": 118.86,
+  "the_mark_of_the_rules": {
+   "hazard": 25,
+   "attack": "Lit Fuse",
+   "kind": "circle",
+   "shape": {
+    "kind": "circle",
+    "x": -8.70320478516104,
+    "y": -7.272303127122919,
+    "r": 1.35
+   },
+   "liveAt": 4219,
+   "firstSeen": 4156,
+   "tick": 4188,
+   "tellShare": 0.5079365079365079,
+   "side": -1,
+   "on": {
+    "x": -8.2975,
+    "y": -7.5
+   },
+   "beside": {
+    "x": -8.7925,
+    "y": -7.5
+   }
+  },
+  "pillar": 0,
+  "picture": "solid_pillar_a",
+  "the_games_width": 1.9,
+  "shadow_box_px": [
+   529,
+   1258,
+   794,
+   1354
+  ],
+  "stills": {
+   "whole": {
+    "file": "out/work/floors/cut-mark/courtyard-phoneUpright-at-data-mark-whole.png",
+    "sha256": "38c0db6c7a575b93a684e384bafa38a9b630241eb079a3f3dd218dbf157c9e40"
+   },
+   "bare": {
+    "file": "out/work/floors/cut-mark/courtyard-phoneUpright-at-data-mark-bare.png",
+    "sha256": "c75d37dc9a9f3de82a1419ceaac27bc33bab1de4a2ff150e654414910e90477e"
+   },
+   "whole-no-shadow": {
+    "file": "out/work/floors/cut-mark/courtyard-phoneUpright-at-data-mark-whole-no-shadow.png",
+    "sha256": "b81622362a60124bcfddcdb3290ea7cc16c1a3bc534bcdc54361d13b926709af"
+   },
+   "bare-no-shadow": {
+    "file": "out/work/floors/cut-mark/courtyard-phoneUpright-at-data-mark-bare-no-shadow.png",
+    "sha256": "4f939d6e4b930646850fc47edb94f21b6c1bf7a2f4c803b05d915e23296e1d75"
+   }
+  },
+  "px_the_shadow_darkens_by_SEEN_or_more_with_no_mark": 4112,
+  "px_of_the_mark_on_the_shadow": 2530,
+  "px_of_the_mark_beside_the_shadow": 35877,
+  "the_marks_mean_colour_on_the_shadow_rgb": [
+   158.0,
+   77.8,
+   66.7
+  ],
+  "the_marks_mean_colour_beside_the_shadow_rgb": [
+   166.9,
+   87.6,
+   70.9
+  ],
+  "the_same_px_on_the_shadow_with_no_shadow_laid_rgb": [
+   167.8,
+   85.8,
+   68.9
+  ],
+  "the_same_px_with_no_mark_rgb": {
+   "on_the_shadow": [
+    126.1,
+    109.5,
+    48.6
+   ],
+   "beside": [
+    142.4,
+    126.9,
+    57.5
+   ],
+   "on_the_shadow_with_no_shadow_laid": [
+    147.2,
+    126.9,
+    53.2
+   ]
+  },
+  "with_the_mark_over_them_the_shadow_darkens_those_px_by_rgb_of_255": [
+   9.8,
+   8.07,
+   2.19
+  ],
+  "with_no_mark_the_shadow_darkens_the_same_px_by_rgb_of_255": [
+   21.1,
+   17.43,
+   4.61
+  ],
+  "the_share_of_the_bare_grounds_darkening_left_under_the_mark_rgb": [
+   0.464,
+   0.463,
+   0.476
+  ],
+  "px_of_the_mark_on_the_shadow_the_shadow_does_not_move_at_all": 248,
+  "px_of_the_mark_on_the_shadow_darkened_by_more_than_1_of_255_over_the_bare_ground_in_a_channel": 79,
+  "the_shadow_darkens_a_px_of_the_mark_by_of_255": 7.91,
+  "the_shadow_darkens_the_same_px_with_no_mark_by_of_255": 17.07,
+  "the_mark_moves_a_px_on_the_shadow_by_of_255": 48.51,
+  "the_mark_moves_a_px_beside_the_shadow_by_of_255": 54.45,
+  "the_mark_moves_the_same_px_on_the_shadow_with_no_shadow_laid_by_of_255": 50.65
+ },
+ "a_body_on_the_shadow": [
+  {
+   "folder": "out/work/floors/cut-knight-on",
+   "who": "knight",
+   "window": "phoneUpright",
+   "made": "node tests/world/floors/dev/courtyard-still.mjs --windows phoneUpright --toward 1 --share 0.5 --seconds 20 --view data --on-shadow knight --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 225,
+   "bodies": 9,
+   "view": {
+    "x": 8.416649422878976,
+    "y": -6.89794172186239,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "px_a_L": 128.589,
+   "pillar": 1,
+   "picture": "solid_pillar_b",
+   "the_shadows_half_sides_L": [
+    1.045,
+    0.3344
+   ],
+   "the_feet_must_stand_within_of_the_half_sides": 0.93,
+   "the_feet_stand_at_of_the_ovals_half_sides_from_its_middle": 0.925,
+   "the_feet_px": [
+    [
+     595.8,
+     1201.6
+    ]
+   ],
+   "stills": {
+    "whole-shadow": {
+     "file": "out/work/floors/cut-knight-on/courtyard-phoneUpright-at-data-knight-on-shadow-part-whole-shadow.png",
+     "sha256": "acdd4b7eccbf8ee5ce68d3f2df3987a3386064a6e18ad7898d2048ea0c93052e"
+    },
+    "whole-no-shadow": {
+     "file": "out/work/floors/cut-knight-on/courtyard-phoneUpright-at-data-knight-on-shadow-part-whole-no-shadow.png",
+     "sha256": "c4e226f678414d2ba4eb9bc0a319f2ae5555dc5209e63a568510f957c7116fcc"
+    },
+    "pillars-shadow": {
+     "file": "out/work/floors/cut-knight-on/courtyard-phoneUpright-at-data-knight-on-shadow-part-pillars-shadow.png",
+     "sha256": "ba024445414b455046a454c34f9aad786240e6de52e49f444ade4e1a5f9aa73a"
+    },
+    "pillars-no-shadow": {
+     "file": "out/work/floors/cut-knight-on/courtyard-phoneUpright-at-data-knight-on-shadow-part-pillars-no-shadow.png",
+     "sha256": "0b04d77b8c6365f871f957d6c13e7ecfea0107c3952412cc773bfbf0c88bb872"
+    },
+    "bare-shadow": {
+     "file": "out/work/floors/cut-knight-on/courtyard-phoneUpright-at-data-knight-on-shadow-part-bare-shadow.png",
+     "sha256": "ba1c5b5daa0acf7708d9f14426f0ee1edbd3b81a935593c58f5d28224c5a77d6"
+    },
+    "bare-no-shadow": {
+     "file": "out/work/floors/cut-knight-on/courtyard-phoneUpright-at-data-knight-on-shadow-part-bare-no-shadow.png",
+     "sha256": "eaa550e2e9e8be7097228d68452b015ac793aeb36fba1756ccc1a4828e949338"
+    }
+   },
+   "px_of_the_shadows_middle_part": 11601,
+   "of_them_moved_by_the_shadow": {
+    "whole": 2799,
+    "pillars": 2799,
+    "bare": 11486
+   },
+   "px_of_the_shadows_middle_part_the_body_covers_not_moved_by_the_shadow": 115,
+   "px_the_shadow_moves_in_the_whole": 13464
+  },
+  {
+   "folder": "out/work/floors/cut-foe-on",
+   "who": "foe",
+   "window": "phoneUpright",
+   "made": "node tests/world/floors/dev/courtyard-still.mjs --windows phoneUpright --toward 0 --share 0.6 --seconds 20 --view data --on-shadow foe --packed",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 592,
+   "bodies": 14,
+   "view": {
+    "x": -8.451155344862512,
+    "y": -8.682738837215375,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "px_a_L": 128.589,
+   "pillar": 0,
+   "picture": "solid_pillar_a",
+   "the_shadows_half_sides_L": [
+    1.045,
+    0.3344
+   ],
+   "the_feet_must_stand_within_of_the_half_sides": 0.93,
+   "the_feet_stand_at_of_the_ovals_half_sides_from_its_middle": 0.91,
+   "the_feet_px": [
+    [
+     617.0,
+     1454.8
+    ]
+   ],
+   "stills": {
+    "whole-shadow": {
+     "file": "out/work/floors/cut-foe-on/courtyard-phoneUpright-at-data-foe-on-shadow-part-whole-shadow.png",
+     "sha256": "f73d93df73271deda4f70d8d8925cdcdf5533b9696ebea298dab925fb5aa4c77"
+    },
+    "whole-no-shadow": {
+     "file": "out/work/floors/cut-foe-on/courtyard-phoneUpright-at-data-foe-on-shadow-part-whole-no-shadow.png",
+     "sha256": "a1c14296c65017dcb14d656ad4961a49fa5f6183d4a9e35a577fcf269d7043dc"
+    },
+    "pillars-shadow": {
+     "file": "out/work/floors/cut-foe-on/courtyard-phoneUpright-at-data-foe-on-shadow-part-pillars-shadow.png",
+     "sha256": "522e2cc259e04df7717590e53aa8b06d190ea0cb0d80cf61726592de9aa87f64"
+    },
+    "pillars-no-shadow": {
+     "file": "out/work/floors/cut-foe-on/courtyard-phoneUpright-at-data-foe-on-shadow-part-pillars-no-shadow.png",
+     "sha256": "17cf750ab959e15d02914f9335443558427af751c0c0692691a495cd7eb46142"
+    },
+    "bare-shadow": {
+     "file": "out/work/floors/cut-foe-on/courtyard-phoneUpright-at-data-foe-on-shadow-part-bare-shadow.png",
+     "sha256": "f394acf0b04faf566b126bc842189002f6eb3e947e671f300d2e8a6d5f0f89ee"
+    },
+    "bare-no-shadow": {
+     "file": "out/work/floors/cut-foe-on/courtyard-phoneUpright-at-data-foe-on-shadow-part-bare-no-shadow.png",
+     "sha256": "dfd061bd2dc8d57fbfbbb8a3a0950239f047f52eb3c5b45f05ce2e7c3d25d13c"
+    }
+   },
+   "px_of_the_shadows_middle_part": 11625,
+   "of_them_moved_by_the_shadow": {
+    "whole": 2481,
+    "pillars": 3184,
+    "bare": 11625
+   },
+   "px_of_the_shadows_middle_part_the_body_covers_not_moved_by_the_shadow": 703,
+   "px_the_shadow_moves_in_the_whole": 12533
+  }
+ ],
+ "the_blooms_of_solids_json": [
+  {
+   "frame": "floor-la1/solid_pillar_a",
+   "bloom": "yellow",
+   "box": [
+    15,
+    126,
+    30,
+    145
+   ],
+   "px": 115,
+   "kept": true
+  },
+  {
+   "frame": "floor-la1/solid_pillar_a",
+   "bloom": "violet",
+   "box": [
+    95,
+    99,
+    120,
+    121
+   ],
+   "px": 221,
+   "kept": true
+  },
+  {
+   "frame": "floor-la1/solid_pillar_b",
+   "bloom": "yellow",
+   "box": [
+    10,
+    117,
+    32,
+    132
+   ],
+   "px": 126,
+   "kept": false
+  },
+  {
+   "frame": "floor-la1/solid_pillar_b",
+   "bloom": "violet",
+   "box": [
+    95,
+    84,
+    119,
+    107
+   ],
+   "px": 234,
+   "kept": true
+  },
+  {
+   "frame": "floor-la1/solid_pillar_c",
+   "bloom": "yellow",
+   "box": [
+    14,
+    71,
+    31,
+    91
+   ],
+   "px": 123,
+   "kept": true
+  },
+  {
+   "frame": "floor-la1/solid_pillar_c",
+   "bloom": "violet",
+   "box": [
+    94,
+    42,
+    118,
+    67
+   ],
+   "px": 223,
+   "kept": false
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The pillars' repeat and the pillar's own shadow cut in, the knight beside a pillar at both phones, a danger mark across the shadow, LA1.3, page 1 of 4, picture b, main c1274b26 - 1242x5505.jpg",
+   "bytes": 2498335,
+   "quality": 92,
+   "size": [
+    1242,
+    5505
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The pillars' repeat and the pillar's own shadow cut in, the knight beside a pillar at both phones, a danger mark across the shadow, LA1.3, page 2 of 4, picture c, main c1274b26 - 1230x5318.jpg",
+   "bytes": 2376998,
+   "quality": 92,
+   "size": [
+    1230,
+    5318
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The pillars' repeat and the pillar's own shadow cut in, the knight beside a pillar at both phones, a danger mark across the shadow, LA1.3, page 3 of 4, the mark, main c1274b26 - 1202x5022.jpg",
+   "bytes": 2122659,
+   "quality": 92,
+   "size": [
+    1202,
+    5022
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The pillars' repeat and the pillar's own shadow cut in, the knight beside a pillar at both phones, a danger mark across the shadow, LA1.3, page 4 of 4, a foe and the knight on the shadow, main c1274b26 - 1658x5914.jpg",
+   "bytes": 2700075,
+   "quality": 92,
+   "size": [
+    1658,
+    5914
+   ]
+  }
+ ],
+ "the_panels_cuts": [
+  {
+   "window": "phoneUpright",
+   "pillar": 1,
+   "cut_px": [
+    374,
+    891,
+    934,
+    1351
+   ],
+   "close_cut_px": [
+    577,
+    885,
+    869,
+    1139
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "pillar": 1,
+   "cut_px": [
+    1062,
+    327,
+    1622,
+    787
+   ],
+   "close_cut_px": [
+    1265,
+    320,
+    1558,
+    574
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "pillar": 2,
+   "cut_px": [
+    374,
+    1022,
+    934,
+    1482
+   ],
+   "close_cut_px": [
+    578,
+    1207,
+    868,
+    1408
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "pillar": 2,
+   "cut_px": [
+    1062,
+    457,
+    1622,
+    917
+   ],
+   "close_cut_px": [
+    1266,
+    642,
+    1556,
+    843
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "pillar": 0,
+   "the_mark": true,
+   "cut_px": [
+    382,
+    1023,
+    942,
+    1483
+   ],
+   "close_cut_px": [
+    518,
+    1123,
+    801,
+    1376
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "pillar": 1,
+   "who": "knight",
+   "cut_px": [
+    253,
+    944,
+    813,
+    1404
+   ],
+   "close_cut_px": [
+    273,
+    1019,
+    670,
+    1273
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "pillar": 0,
+   "who": "foe",
+   "cut_px": [
+    383,
+    1182,
+    943,
+    1642
+   ],
+   "close_cut_px": [
+    513,
+    1234,
+    910,
+    1503
+   ]
+  }
+ ]
+}
