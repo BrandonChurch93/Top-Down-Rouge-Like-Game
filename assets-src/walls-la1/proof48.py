@@ -45,6 +45,7 @@ from proof import font, wrap, MODEL  # noqa: E402
 
 PAPER, INK, DIM, RED = p7.PAPER, p7.INK, p7.DIM, p7.RED
 MAIN = '6315bbcc97e4cf4e9a13a6d21c09ab17534590d8'
+TRIAL = '9909ab68e4cf39ee658bd6d89d853088275ffc59'     # the trial head of round T55 the stills' tree holds over that main; not main
 WINDOWS = ('wide', 'phoneUpright')
 GATES = ('upper', 'lower')
 STATES = ('now', 'worn')
@@ -118,7 +119,7 @@ def main():
     here = git('rev-parse', 'HEAD').stdout.strip()
     dry = os.environ.get('SHEET_DRY') == '1'       # a dry page of an uncommitted script: it says so in its name and is never mailed
     assert dry or git('status', '--porcelain', '--', 'assets-src/walls-la1', 'tests/world/floors', 'src/world/floors').stdout.strip() == '', 'the tree is not clean'
-    numbers = {'made': 'python3 assets-src/walls-la1/proof48.py', 'tree': here, 'main': MAIN, 'gates': {}, 'fault': fault}
+    numbers = {'made': 'python3 assets-src/walls-la1/proof48.py', 'tree': here, 'main': MAIN, 'trial_head_over_it': TRIAL, 'gates': {}, 'fault': fault}
     panels, trees = {}, set()
     for g in GATES:
         numbers['gates'][g] = {}
@@ -130,6 +131,7 @@ def main():
             assert f0['tree'] == f1['tree'] and f0.get('offer') is None and f1.get('offer') is not None, (f0['tree'], f1['tree'])
             assert f0['feet'] == f1['feet'] and f0['field'] == f1['field'] and f0['quiet'] == f1['quiet'], g
             assert git('merge-base', '--is-ancestor', MAIN, f0['tree']).returncode == 0, 'the stills\' tree does not hold the main'
+            assert git('merge-base', '--is-ancestor', TRIAL, f0['tree']).returncode == 0, 'the stills\' tree does not hold the trial head'
             trees.add(f0['tree'])
             a0, a1 = np.asarray(im0), np.asarray(im1)
             d = p7.differ(im0, im1)
@@ -227,7 +229,7 @@ def main():
     zw, zh = CUT['w'] * ZOOM, CUT['h'] * ZOOM
     W = pad + margin + 2 * BOX['w'] + 2 * zw + 3 * gap + pad
     text_w = W - 2 * pad
-    title = f"Dusk Knight: land 1, FORTY-EIGHTH SHEET: AN OFFER FOR THE THRESHOLD OF THE TWO GATES, WORN (toned toward the wall's own stone, its near edge broken), beside the threshold as it is: the game's own painter, main {MAIN[:8]}"
+    title = f"Dusk Knight: land 1, FORTY-EIGHTH SHEET: AN OFFER FOR THE THRESHOLD OF THE TWO GATES, WORN (toned toward the wall's own stone, its near edge broken), beside the threshold as it is: the game's own painter, main {MAIN[:8]} with the trial head {TRIAL[:8]} of round T55 over it"
     under = "WORKING pictures and an OFFER, not approved: what Brandon has not seen is not approved. No new take: the offer is by script from the kept working take. Nothing of the game is cut before the lead's word."
     ph = max(BOX['h'], zh)
     height = pad + p7.head_height(title, under, text_w) + p7.legend_height(legend, text_w) + 20 + 4 * (40 + 28 + ph + 26) + 80 + 2 * pad
@@ -240,10 +242,10 @@ def main():
         for w in WINDOWS:
             im0, im1, b, c, marks = panels[(g, w)]
             n = numbers['gates'][g][w]
-            dr.text((pad, y), f"{names[g]}, {p7.TITLES[w]} {n['size'][0]}x{n['size'][1]}: tick {n['tick']}; at 100% columns {b[0]} to {b[2]}, rows {b[1]} to {b[3]}; at {ZOOM * 100}% columns {c[0]} to {c[2]}, rows {c[1]} to {c[3]}", font=font(22, True), fill=INK)
+            dr.text((pad, y), f"{names[g]}, {p7.TITLES[w]} {n['size'][0]}x{n['size'][1]}: tick {n['tick']}; at 100% columns {b[0]} to {b[2]}, rows {b[1]} to {b[3]}; at {ZOOM * 100}% (nearest px) columns {c[0]} to {c[2]}, rows {c[1]} to {c[3]}", font=font(22, True), fill=INK)
             y += 40
             x = pad + margin
-            for label, wd in ((TITLE['now'] + ', at 100 percent', BOX['w']), (TITLE['worn'] + ', at 100 percent', BOX['w']), (TITLE['now'] + f', at {ZOOM * 100} percent, nearest px', zw), (TITLE['worn'] + f', at {ZOOM * 100} percent, nearest px', zw)):
+            for label, wd in ((TITLE['now'] + ', at 100 percent', BOX['w']), (TITLE['worn'] + ', at 100 percent', BOX['w']), (TITLE['now'] + f', at {ZOOM * 100} percent', zw), (TITLE['worn'] + f', at {ZOOM * 100} percent', zw)):
                 dr.text((x, y), label, font=font(17, True), fill=INK); x += wd + gap
             y += 28
             x = pad + margin
@@ -256,7 +258,7 @@ def main():
                 sheet.paste(k.resize((zw, zh), Image.NEAREST), (x, y)); x += zw + gap
             y += ph + 26
     for i, line in enumerate(wrap(dr, p7.CLOSING, font(21, True), text_w)): dr.text((pad, y + 8 + i * 28), line, font=font(21, True), fill=INK)
-    name = f"Dusk Knight - Working - An offer for the threshold of land 1's two gates, worn, beside the threshold as it is, the game's own painter, main {MAIN[:8]} - forty-eighth sheet"
+    name = f"Dusk Knight - Working - An offer for the threshold of land 1's two gates, worn, beside the threshold as it is, the game's own painter, main {MAIN[:8]} with T55's trial head {TRIAL[:8]} over it - forty-eighth sheet"
     if dry:
         sheet.save('/tmp/g/forty-eighth-dry.png'); print(json.dumps(numbers['gates'], indent=1)); return
     made = p7.save(sheet, name, numbers, 'forty-eighth-sheet.json')
