@@ -314,6 +314,21 @@ export interface DrawItem {
    */
   line: true | undefined;
   /**
+   * kind hazard: THE EDGES OVER THE WEAPONS' SHAPES (the lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT,
+   * on game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never over the rider"; the fault:
+   * the Greatsword's arc drawn over a lord's mark greyed its two lines). True on the item a danger mark is
+   * listed with ONCE MORE right after the last of the knight's weapons' shapes (model.ts, list;
+   * MARK_EDGES_LISTED), and on it alone. Of it a painter paints the mark's two edge lines, the dark outer
+   * and the pale inner, and nothing else: no wash, no fill, no front; less the maker's laid box and the
+   * knight's, so that no line crosses a painted body that laid it nor the rider. Every other field stands
+   * on it as on the first, and `line` is true on it too: a painter that reads `line` and not this word lays
+   * the pale line alone and never the mark a second time.
+   * A NEED of the contract (src/contracts/world.ts has no such word yet; the lead ordered it of the
+   * contract's builder at 10:03 PM MT): until it stands the word is the scene's own, read by its stand-in
+   * alone. Undefined on every other listing and every other kind; there is no false.
+   */
+  edges: true | undefined;
+  /**
    * kind hazard (R123; src/contracts/world.ts, WorldItem.maker): the id of the body that laid the mark, the
    * `id` of its own item of the kind enemy: the rules' Hazard.ownerId where Hazard.owner is 'enemies' and a
    * body made it (src/sim/contract/types.ts, Hazard.ownerId: "or -1 for one of the field"). On both
@@ -431,6 +446,22 @@ export const MARK_PATCH: string = 'patch';
 export const MARK_LINE_LISTED: boolean = true;
 
 /**
+ * THE ONE SWITCH of the edges over the weapons' shapes (DrawItem.edges; the lead's ruling of Dec 6, 2026,
+ * 10:03 PM MT: "every danger mark that hurts is listed once more right after the last weapon shape with
+ * line true and your word edges true, behind the one switch MARK_EDGES_LISTED, OFF in this sha, so nothing
+ * of the page moves by it ... THE FLIP is a later row").
+ * OFF: the marks' painter of the tree reads `line` and not `edges`, so of such an item it would lay the
+ * pale line alone, whole over a boss's or a lord's own body (their marks carry no `maker` yet) and over the
+ * knight, and game-plan/ENEMIES-lords.md l.31 says "never over the rider". With it off the scene lists no
+ * such item and every picture is as it was.
+ * THE FLIP waits on: the contract's word, `maker` on a boss's and a lord's mark and a way to ask the
+ * knight's laid box (the contract's builder), and the painting of the two lines less both boxes (the
+ * marks' painter). To flip: this one word; tests/scenes/level/mark-edges.test.ts holds the listing with
+ * the switch either way (SceneModel.markEdges, LevelView.markEdges) and the word as it stands.
+ */
+export const MARK_EDGES_LISTED: boolean = false;
+
+/**
  * Whether a mark of the rules is listed a second time as its line (addendum 029, rule 6: "A mark on the
  * ground (the scene's kind `hazard`) whose maker is a body of the enemies' module, and a mark that no body
  * made (a land's own ground effect). A mark made by a giant, a boss or a lord gets no line above the bodies
@@ -466,7 +497,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
