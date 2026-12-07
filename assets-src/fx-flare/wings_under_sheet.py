@@ -178,8 +178,9 @@ def title_of(m, kind, word, key, text):
         g0, g1 = mean_of(rows, 'edgeStandsOff', 'without'), mean_of(rows, 'edgeStandsOff', 'with')
         ch = sum(r.get('edgeChangedPx', 0) for r in rows)
         n = sum(r['edgePx'] for r in rows)
-        t += (f'; where it crosses a mark: the EDGE\'s light {e0} without the sweep, {e1} with it ({ch} of {n} edge px changed), the edge stands {g0} off its ground without, {g1} with; '
-              f'the FILL\'s light {f0} without, {f1} with, the fill stands {s0} off its ground without, {s1} with')
+        edge = (f'the EDGE\'s light {e0} without the sweep, {e1} with it ({ch} of the {n} edge px in the sweep\'s place changed), the edge stands {g0} off its ground without, {g1} with' if n
+                else 'no pixel of a mark\'s EDGE lies where the sweep changes the picture (0 edge px changed)')
+        t += f'; where it crosses a mark: {edge}; the FILL\'s light {f0} without, {f1} with, the fill stands {s0} off its ground without, {s1} with'
     return t
 
 
@@ -216,21 +217,25 @@ def main():
                 f'A STAND-IN: the dev page lays the two boxes the rules would lay and stand-in danger marks ({mk}; copies of marks of a ride, they hurt nobody) across the lower wing; the page\'s rider rode into a crowd and stands from tick 950, seed 20261202, no interface, the main\'s own pack, main {S.MAIN[:8]}. '
                 'Every still is drawn with the marks and without them; the measures are of the DRAWN stills.',
                 f'THE PLAN ({"src/data/tables.json"} l.{plan_at}): "{plan_line}" and game-plan/BALANCE-build.md l.159 (the boxes start at the flank touch point, perpendicular to facing).',
-                f'WHERE IT LIES: today the look is of the ground looks\' capped layer (src/scenes/level/kinds.ts l.{cap_at}), over the marks; on rows 2 to 8 it lies in the scene\'s layer under the marks (kinds.ts l.{under_at}), outside the cap, under the marks, the bodies and the knight. '
+                f'WHERE IT LIES: today the look is of the ground looks\' capped layer (src/scenes/level/kinds.ts l.{cap_at}), over the marks; on every other row of the two sheets it lies in the scene\'s layer under the marks (kinds.ts l.{under_at}), outside the cap, under the marks, the bodies and the knight. '
                 'The row for kit/REQUESTS.md is the lead\'s to write after this look.',
                 'EDGE AND FILL: a mark\'s pixel is of its edge where it is dark and far darker than the ground (the picks of the script are in the measures\' file), else of its fill. "Stands off its ground": the marked picture against the same picture without the marks, mean of the largest channel\'s distance, of 255.',
                 f'OFF: the paint alone as under Reduced. MEASURED: of the {o["sweepPx"]} px the sweep changes under Reduced over the steps, {o["unlikePx"]} px are unlike under Off (0 wanted). Off is therefore not shown.',
+                'NOT THE SWEEP\'S: where the knight stands as a white shape (the steps the crowd hits him) it is the scene\'s white of a hit, and at those steps his own picture covers his bar (said to the lead at 10:34 PM, a row of the scene builder\'s); it is in every row alike.',
                 S.LINE,
             ]
-            stem = f'Dusk Knight - Wing sweep under the marks at three strengths and one offer of a shape, {floor.split(" (")[0]}, {wname}, a trial not built - main {S.MAIN[:8]}'
-            im = S.build_sheet(stem.replace('Dusk Knight - ', ''), head, rows, FAULTS)
-            if S.LOOK:
-                Path('/tmp/gs/sp/look').mkdir(parents=True, exist_ok=True)
-                im.save(f'/tmp/gs/sp/look/wings_{f}_{window}.png')
-                print('look', f, window, im.size)
-            else:
-                name, size = S.save(im, stem)
-                measures['sheets'].append({'file': name, 'bytes': size})
+            # two sheets a case (one of all eight rows passes the proofs' size): the strengths under the marks, and the shape
+            for part, what, some, faults in (('under', 'Wing sweep under the marks at three strengths', rows[:5], FAULTS),
+                                             ('shape', 'Wing sweep, the shape of today and one offer of a shape', rows[5:], FAULTS_SHAPE)):
+                stem = f'Dusk Knight - {what}, {floor.split(" (")[0]}, {wname}, a trial not built - main {S.MAIN[:8]}'
+                im = S.build_sheet(stem.replace('Dusk Knight - ', ''), head, some, faults)
+                if S.LOOK:
+                    Path('/tmp/gs/sp/look').mkdir(parents=True, exist_ok=True)
+                    im.save(f'/tmp/gs/sp/look/wings_{part}_{f}_{window}.png')
+                    print('look', part, f, window, im.size)
+                else:
+                    name, size = S.save(im, stem)
+                    measures['sheets'].append({'file': name, 'bytes': size})
     target = Path('/tmp/gs/sp/wings-measures.json') if S.LOOK else HERE / 'proof' / 'wings-under-measures.json'
     target.write_text(json.dumps(measures, indent=1) + '\n')
     print('measures:', target)
@@ -238,6 +243,8 @@ def main():
 
 FAULTS_FILE = HERE / 'faults' / 'wings-under.txt'
 FAULTS = [l for l in FAULTS_FILE.read_text().split('\n') if l.strip()] if FAULTS_FILE.exists() else ['(the faults are not written yet)']
+FAULTS_SHAPE_FILE = HERE / 'faults' / 'wings-shape.txt'
+FAULTS_SHAPE = [l for l in FAULTS_SHAPE_FILE.read_text().split('\n') if l.strip()] if FAULTS_SHAPE_FILE.exists() else ['(the faults are not written yet)']
 
 if __name__ == '__main__':
     main()
