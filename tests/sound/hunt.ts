@@ -61,13 +61,18 @@ function carrying(): WeaponsModule {
   };
 }
 
-/** The ride: the bed's rider who steers every tick, on the real modules, for the level's own length or to the run's end. */
-export function huntRide(): HuntRide {
+/**
+ * The ride: the bed's rider who steers every tick, on the real modules, for the level's own length or to the run's end.
+ * `endAfter`, where given, ends it by hand after that many steps (the same ride, cut short): for the test of
+ * the dives a ride's end cuts in their rise (tests/sim/weapons/hunt_rise_cut.test.ts). The sound's own tests give none.
+ */
+export function huntRide(endAfter?: number): HuntRide {
   const modules: Modules = { ...buildModules(), weapons: carrying() };
   const seed = BED_SEEDS[0];
   const sim = createSim(start, seed, 'computer', modules);
   const rider = new EveryTickRider(seed);
-  const cap = ticksOf(level.lengthS);
+  const whole = ticksOf(level.lengthS);
+  const cap = endAfter === undefined ? whole : Math.min(whole, endAfter);
   const seen = new Set<number>();
   const out: HuntRide = { events: [], dives: new Map(), arrows: new Map() };
   const one = (into: Map<number, number>, tick: number) => into.set(tick, (into.get(tick) ?? 0) + 1);
