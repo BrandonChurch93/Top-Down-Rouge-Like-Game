@@ -18,7 +18,7 @@ import * as world from '../../../src/world/index';
 import { FLAG } from '../../../src/world/index';
 import { installBodies, plainLines } from '../../../src/world/bodies/index';
 import { BODIES, installBig } from '../../../src/world/bodies/big/index';
-import { FLASHING_REDUCED, HIT_CAPPED_FORM, reducedHitTint } from '../../../src/world/bodies/plan';
+import { FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, hitCapped, reducedHitTint } from '../../../src/world/bodies/plan';
 import { withWord } from './made';
 
 const WHITE = 0xffffff;
@@ -40,7 +40,7 @@ function hitOf(painter: WorldPainter, look: string, form: string, flashing: stri
 const named = new Map<string, WorldPainter>();
 
 describe('THE HIT ON A BOSS BY THE GAME\'S OWN DOOR (src/world/index.ts, install: installBodies, then installBig)', () => {
-  it('every line of the form boss, as the register holds it after both doors in the game\'s order, lays the capped pulse with Flashing on', () => {
+  it('every line of the form boss and of the form giant (the ruling of Dec 6, 2026, 9:13 PM MT), as the register holds it after both doors in the game\'s order, lays the capped pulse with Flashing on', () => {
     // the register's two words, which both doors use: a line is written down as it is named, the last naming stands
     const paint = vi.spyOn(world, 'paint').mockImplementation((_pack, kind, look, form, painter) => { named.set(`${kind} ${look} ${form}`, painter); });
     // the painters read a frame's size and anchor alone (regular.ts, FrameBook), which this book says of every frame
@@ -52,9 +52,12 @@ describe('THE HIT ON A BOSS BY THE GAME\'S OWN DOOR (src/world/index.ts, install
     expect(installBig()).toBe(BODIES.length);
     expect(paint.mock.calls.length - first).toBe(BODIES.length);
     const tint = reducedHitTint();
-    const bosses = plainLines().filter((l) => l.form === HIT_CAPPED_FORM);
+    const bosses = plainLines().filter((l) => hitCapped(l.form));
     // the bodies' own (the lords, the boss that flies) and the great bodies' (the Powder-Badger of land 1 among them)
     expect(bosses.length).toBeGreaterThan(1);
+    // each capped form has lines here: the bosses, and the giants of the great bodies' door
+    expect(HIT_CAPPED_FORMS).toContain(HIT_CAPPED_FORM);
+    for (const form of HIT_CAPPED_FORMS) expect(bosses.filter((l) => l.form === form).length, form).toBeGreaterThan(0);
     const whole: string[] = [];
     for (const line of bosses) {
       const painter = named.get(`enemy ${line.look} ${line.form}`);
@@ -67,12 +70,12 @@ describe('THE HIT ON A BOSS BY THE GAME\'S OWN DOOR (src/world/index.ts, install
         else expect(laid, line.look).toEqual(reduced);
       }
     }
-    expect(whole, 'bosses whose line in the register lays the whole white with Flashing on').toEqual([]);
+    expect(whole, 'bosses and giants whose line in the register lays the whole white with Flashing on').toEqual([]);
   });
 
   it('a line of another form is the same painter by both doors: whole white with Flashing on', () => {
     const tint = reducedHitTint();
-    for (const line of plainLines().filter((l) => l.form !== HIT_CAPPED_FORM)) {
+    for (const line of plainLines().filter((l) => !hitCapped(l.form))) {
       const painter = named.get(`enemy ${line.look} ${line.form}`)!;
       const on = hitOf(painter, line.look, line.form, ON), reduced = hitOf(painter, line.look, line.form, FLASHING_REDUCED);
       expect(on.length, line.look).toBeGreaterThan(0);
