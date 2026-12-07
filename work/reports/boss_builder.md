@@ -82,8 +82,8 @@ tree (1:49 AM, /tmp/m6.log; 2 passed, 1 skipped: the third giant of land 1 has n
   (5.00, 25.00), the giant set at (2.00, 22.00) and standing at (2.24, 21.61) after the rest, the ring's
   middle at (6.59, 24.82).
 - THE ANSWER IN ONE LINE: of 124,043 pairs of knight and giant on the two fields, 380 (all of the Charger's
-  giant, 0.31 in a hundred) leave him no room to back off, and 29 more are laid by the last resort a second
-  or more before sliding would have opened them.
+  giant, 0.31 in a hundred) leave him no room to back off, and 29 more are laid by the last resort before
+  sliding on would have opened them (3 to 473 ticks before).
 
 MEASURED ON 18a0ae8f (hours MT, Dec 7; one run, alone, niced; /tmp/g198.log).
 - `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
