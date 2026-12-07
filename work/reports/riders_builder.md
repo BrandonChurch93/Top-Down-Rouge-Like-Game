@@ -114,6 +114,25 @@ cure 6:55:37 to 6:59:39 AM, aimArc 6:21:57 to 6:27:41 AM; LA1.1 in RIDERS-BC bel
 None new in this sha. On `agent/riders-t56-way` one: bots/policy.ts, `wayAsRidden` (the shares a mark is read at
 on a slid way are the ones of a straight way, each slid by itself).
 
+### 8. Over the landed main (added 7:26 AM MT, Dec 7)
+
+The lead's mail of 7:18 AM: round T56 is landed on main, c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9; "ONE sha over
+c1274b26 with the landed main merged under your work (merge, never rebase, never force), measured anew on the
+merged tree, src/data/MANIFEST.json said moved or not, every stored ride that moves named".
+
+- The merge is 6f8e31c8 (fetched by its full sha, 4,432 MB free before, 4,197 MB after the merge). Two conflicts
+  closed by hand: work/OWED.md (the landed table H taken whole, my one row RIDERS-BD-ii after it: one line differs
+  from the landed file) and this file (RIDERS-AY, written on the join, set between AZ and AX).
+- MEASURED on 6f8e31c8, alone, 7:19:49 to 7:26:23 AM: `npx tsc --noEmit -p .` exit 0; `NO_COLOR=1 npx vitest run
+  tests/bots` 35 files of 35, 415 tests of 415 passed, exit 0; `npm run build` exit 0 ("built in 10.55s").
+- src/data/MANIFEST.json: NOT MOVED by me. MEASURED: `git diff --quiet c1274b26 -- work/PICKS.md src/data` on the
+  merged tree, exit 0. Against the landed main the merged tree differs in bots/ (eight files and the campaign's
+  record of RIDERS-AX), tests/bots/ (five files), work/OWED.md and this file, and in nothing else.
+- Stored rides: none named as moving by this sha. MEASURED only so far: the stored rides' tests of tests/bots are
+  green on the merged tree (the Lantern Courtier's among them). The rides were not ridden anew by me, and
+  bots/out/LA1.1.md is not made anew or checked on this tree (it waits for the head the lead names).
+- NOT RUN: the whole `npm test`; the tables; the campaign.
+
 ## RIDERS-BC: THE NEW WORDING OF THE KEPT ARC (HE AIMS FOR THE STEP A WIND-UP BEGINS), A SWITCH OF ITS OWN, OFF; AND A FINDING: ON THE JOIN'S RULES THE BOSS'S BODY ON MAKES LA1.5 FALL FROM 13 TO 5 (Dec 7, 2026, 6:36 AM MT)
 
 The lead's ruling of 5:20 AM ("THE NEW WORDING OF (1), a switch of its own or in place of the first, your pick: the
