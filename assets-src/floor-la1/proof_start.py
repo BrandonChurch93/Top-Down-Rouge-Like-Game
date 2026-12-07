@@ -59,6 +59,7 @@ MODELS = {'the flowers (decals, take 1)': 'made with no model named, before the 
           'the small stones (decals, take 2) and the paving (take 6), the worn earth and the pillar': 'gpt_image_2_6_flare', 'the base tile of the grass': 'gpt_image_2_6_sunburst'}
 TAKES = 'floor reference 2 made, 1 in use; base 10, 1; decals 6, 3; earth 7, 1; drifts 2, 0; pillar reference 1, 1; pillar sheet 2, 1; none approved'
 FAULTS = os.path.join(HERE, 'proof', 'start-sheet-faults.txt')
+NO_STILL_READS = ('assets-src/floor-la1/proof_start.py', 'assets-src/floor-la1/proof/start-sheet-faults.txt')   # between the stills' tree and this one, these alone may differ
 # The script's own frames and bounds, in px: none a number of the game.
 PANEL = {'ipad': (1000, 760), 'phoneUpright': (1000, 760)}   # the part of a still shown at true size (the whole stills side by side pass the limit of a page's bytes)
 PART = (212, 140)        # an enlarged part, in px of the still
@@ -208,8 +209,16 @@ def main():
     trees = {w: open(os.path.join(ROOT, d, 'TREE.txt')).read().strip() for w, d in dirs.items()}
     assert trees['today'] == trees['offer'], 'the two rides are not of one tree'
     tree = trees['today']
+    moved = []
     if not dry:
-        assert tree == here, ('the stills are of another tree than this script runs on', tree, here)
+        # the stills' tree is this one, or one from which nothing differs but what no still reads: this script and its faults
+        moved = []
+        if tree != here:
+            told = p25.git('diff', '--name-only', tree, here)
+            assert told.returncode == 0, ('git could not set the two trees side by side', told.stderr)
+            moved = told.stdout.split('\n')
+        moved = [m for m in moved if m.strip()]
+        assert all(m in NO_STILL_READS for m in moved), ('the stills are of another tree than this script runs on', tree, here, moved)
         assert p25.git('status', '--porcelain', '--', 'src', 'tests', 'assets-src', 'pipeline', 'public').stdout.strip() == '', 'the tree is not as committed'
     offer = json.load(open(os.path.join(ROOT, dir_offer, 'FACTS.json')))['offer']
     cut = json.load(open(os.path.join(ROOT, offer['folder'], 'offer.json')))
@@ -272,7 +281,7 @@ def main():
          f"THE FIT, AND WHAT IT COSTS THIS SHEET: the lay draws each frame at the sides in L that src/world/floors/frames.json names for the game's cut; the offer's own box lies up to {fit['a side of a frame, in px of the offer']} px of the offer from that "
          f"({fit['a side, in parts of 100']} in 100 at the most), and one piece of a lot up to {fit['one piece of a lot from another, in px of the offer']} px from another ({fit['pairs_of_pieces_in_one_lot_read']} pairs read). So on the iPad the offer is drawn within that of its own px and not px for px: "
          "a cut-in, which makes frames.json anew with the frames, would be a little sharper than this sheet shows."),
-        ('THE TREE AND THE RIDE', f"THE STILLS WERE MADE ON THE TREE {tree} ({main_said}); the data's start of the view there: {start}. This script ran on the tree {here}{', DRY: not as committed' if dry else ', as committed'}. ONE RIDE, twice: the dev page's own ride of the real rules by inputs alone, seed {f0['seed']} "
+        ('THE TREE AND THE RIDE', f"THE STILLS WERE MADE ON THE TREE {tree} ({main_said}); the data's start of the view there: {start}. This script ran on the tree {here}{', DRY: not as committed' if dry else ', as committed'}{'' if tree == here or dry else '; between the two trees nothing differs but this script and its list of faults, which no still reads (asserted)'}. ONE RIDE, twice: the dev page's own ride of the real rules by inputs alone, seed {f0['seed']} "
          "(no committed replay; no stored ride was recorded), started at the data's start of the view; once entered with the pack of this tree's files (TODAY), once with the offer's pack (THE OFFER); both stills are of one tick, one view and one place of the rider (asserted). "
          f"A dev page on the build's own scene and painters, the packs through the app's door, no interface; each still is drawn at the whole tick by the page's own scene, not window.game.draw(). No enemy has come at that tick. Chrome {f0['browser']}, drawing {f0['drawing']}."),
         ('PROVED AND MEASURED BY THIS SCRIPT ON THE STILLS (PNG), READ FROM THE DRAWN PICTURE', "For each window: every still is the picture its FACTS name; TODAY and THE OFFER are not equal px for px, as the whole still and as the bare field (no body but the knight, no solid). A CHANGE is a px that differs by more than 1 of 255: the offer's larger frames make the packer lay the land's sheets anew, and a px of a picture that is today's byte for byte (the grass, the wear, a pillar) is then read from another place of a sheet and can come out that one step off. Every px in which the whole stills change is one in which the bare fields change (one state); "
