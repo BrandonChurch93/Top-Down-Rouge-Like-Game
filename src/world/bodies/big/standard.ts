@@ -58,7 +58,7 @@ import { STRONGER_PICTURE, deathShares, deathStrength } from './big';
 import type { FrameBook, FrameFacts } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { PartName } from './plan';
-import { bigTimes, landOf, partKeys } from './plan';
+import { bigTimes, hitPulseRgb, landOf, partKeys } from './plan';
 import { layShape } from './shape';
 import { WARCHIEF_PART } from './warchief';
 
@@ -583,7 +583,7 @@ const WHITE = 0xffffff;
  * change of key at the ground, as before. To undo: `to` = `side` below.
  */
 export function standardPainter(body: StandardBody, frames: FrameBook): WorldPainter {
-  const look = edgeAndShadow(), tint = reducedHitTint();
+  const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
   return (item: WorldItem, sink: WorldSink): void => {
     const now = sink.now ?? 0;
     // in his fist: the Warchief's painter has laid it behind his body in this picture (./carried.ts)
@@ -622,7 +622,7 @@ export function standardPainter(body: StandardBody, frames: FrameBook): WorldPai
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
-      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * grow * mirror, p.hL * grow], x, item.y, rot, hit === 'tint' ? tint.rgb : WHITE, (hit === 'tint' ? tint.alpha : 1) * pose.alpha);
+      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * grow * mirror, p.hL * grow], x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, (hit === 'tint' ? tint.alpha : 1) * pose.alpha);
     }
   };
 }

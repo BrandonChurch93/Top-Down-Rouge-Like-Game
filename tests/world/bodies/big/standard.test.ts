@@ -18,7 +18,7 @@ import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { BODIES, FURTHER, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
-import { partKeys } from '../../../../src/world/bodies/big/plan';
+import { hitPulseRgb, partKeys } from '../../../../src/world/bodies/big/plan';
 import { RING_WALL } from '../../../../src/world/floors/look';
 import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardLieInside, standardLieScale, standardMomentOf, standardPainter, standardRestTurn, standardRoom, standardTipsL, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { partPaintedTopL, partReach } from '../../../../src/world/bodies/big/top';
@@ -163,7 +163,7 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     const run = (flashing: string | undefined, over: Record<string, unknown>, now = 0, word = true): Call[] => { const s = sinkOf(now, flashing, word); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...over }), s.sink); return s.calls; };
     const on = run(undefined, {});
     expect(on).toHaveLength(4);
-    expect(on[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, 0xffffff, 1, 0.5, 0.875] });
+    expect(on[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, hitPulseRgb(), 1, 0.5, 0.875] });
     const reduced = run('reduced', { hitAt: 0 });
     expect(reduced[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, tint.rgb, tint.alpha, 0.5, 0.875] });
     expect(run('reduced', { hitAt: 0 }, tint.ticks)).toHaveLength(3);
@@ -441,11 +441,13 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     const T0 = body.hold, run = (over: Record<string, unknown>, now: number): Call[] => { const s = sinkOf(now); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...worded(over) }), s.sink); return s.calls; };
     const falling = run({ state: 'lie', stateSince: T0 }, T0 + 2);
     expect(falling).toHaveLength(4);
-    expect(falling[3]).toEqual({ ...falling[1]!, by: 'shapeOf' });
+    // the picture's own numbers, but for its colour: the pulse's (addendum 047, `HitFlash_rgb`)
+    const pulsed = (c: Call): Call => ({ ...c, by: 'shapeOf', numbers: c.numbers.map((n, i) => (i === 5 ? hitPulseRgb() : n)) });
+    expect(falling[3]).toEqual(pulsed(falling[1]!));
     expect(rot(falling[3]!)).toBeGreaterThan(0);
     const lying = run({ state: 'lie' }, 0);
     expect(lying).toHaveLength(3);
-    expect(lying[2]).toEqual({ ...lying[0]!, by: 'shapeOf' });
+    expect(lying[2]).toEqual(pulsed(lying[0]!));
   });
 
   // THE SIDE IT FALLS TO (the contract's word WorldItem.stand.fall, 1 to the right and -1 to the left as `facing`
