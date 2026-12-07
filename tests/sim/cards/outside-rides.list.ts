@@ -93,6 +93,10 @@ export const ROWS: readonly Row[] = [
     reason: 'The lay of the sheet of the Rallying Roar\'s gust (card W2): it lays the Warlord\'s fight with the Roar in the role\'s bag by hand and places the rider in the ring.',
   },
   {
+    file: 'src/world/marks/dev/lord-beam-still.mjs', owner: 'the marks\' painter (Q6)', sets: ['fights'],
+    reason: 'The stills of the beam of a lord in the built game (the lead\'s row R-MARKS-RIDE of Dec 6, 2026, 3:04 PM MT): the level entered at its start by the app\'s own door with the rules\' test switch (the hero cannot die), the fights before the last written as done and the warning of the lord set due; from the warning on every tick is the rules\' own. No player rides it.',
+  },
+  {
     file: 'src/world/marks/dev/pack-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare'],
     reason: 'The state of the dev page of a pack under ice: two packs and two marks beside the rider, from the rules\' own fixture.',
   },
