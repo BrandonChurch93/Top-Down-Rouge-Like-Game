@@ -1,5 +1,74 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 11:29 PM MT (clock read). D T56, third rev: the rest of O297, the hands' own walks
+
+On agent/enemies-t56, two children of c0d625e0 (handed 11:15 PM MT, taken by the lead at 11:17 PM MT, his
+Q1 YES: "the hands own walks ask goTo and pausedUntil through ONE line of the module before the hand is
+asked, red first per hand; the two Fliers (Roc-Chick, Plague Mosquito) among them"). src/data/MANIFEST.json
+does not move. No file outside my folders is touched. No new skip, todo or expected fail.
+
+WHAT IT HOLDS
+- src/sim/enemies/frame.ts: `Hand.walks?: true`, the word of a hand whose body goes by a walk of the hand's
+  own between two cards (it answers `busy` while its stage is `move`).
+- src/sim/enemies/index.ts, thinkHand: ONE line before the hand is asked keeps the place of a body of such
+  a hand that its boss stands still or sends (`pausedAt`, `sentTo` of the contract's sent.ts, the one
+  reading). The hand is then asked as on any tick. Where it holds no card after its answer, the step it
+  took by its own walk is put back and the module's pursuit walks the body: that walk heard the two words
+  already (c0d625e0), so a paused body takes no step, a sent one a stride at its own gait to the place, and
+  none on the place. A body with neither word goes through the same lines as before: `led` is null.
+- The word is said by five hands: the Skirmisher (retreat and strafe), the Summoner (retreat and the walk
+  round its band), the War Banner (the seeking and the way out of the rider's circle), the Flier (the orbit)
+  and the Plunderer (the flight and the way to a gate).
+- Not given the word, and why: the Charger, the Sapper, the Splitter and the Burrower above the soil answer
+  `free` and are walked by the pursuit, bound since c0d625e0. The Burrower under the soil travels its dig
+  (a card's travel). The Crow Sweep's flock is a lane of an event. The second hand (the elites) is the
+  elites builder's; formation.ts and glamour.ts are the sample mapper's.
+
+PICK (1 new; 195 in 24 files of mine, STATED by count)
+- src/sim/enemies/index.ts, thinkHand (types.ts, Enemy.goTo "holds back no attack", Enemy.pausedUntil "the
+  feet alone, by its own walk"; LA3-blighted-mire.md l.141 and LA4-scorched-wastes.md l.158 name guards and
+  no hand): a hand's walk between two cards is the body's walk and the words take it; a card is not. The
+  hand is asked on every tick: a card under way runs out with its travel (a dive's descent), and a card
+  that may begin begins (that it begins none is Enemy.holdAttackUntil, which the boss writes beside). A
+  Flier walked so stays aloft, its touch off (ENEMIES-behaviours.md l.436). To undo: `walks` off the hand.
+  The other reading, not taken: the hand is not asked at all while the word stands. It would hold back a
+  card the contract says the word does not hold back, and a Rally's refresh would wait for the pause's end.
+
+THE TESTS (tests/sim/enemies/sent-hands.test.ts, 34 tests, on the real module, a view of 1 by name)
+- Per hand, five tests each, for the LA4 Skirmisher, the LA4 Summoner, the LA3 War Banner, the LA4 Flier
+  (Desert Roc-Chick), the LA3 Flier (Plague Mosquito) and the LA3 Plunderer, each set where its hand takes
+  its own walk: with no word it goes from its first tick; paused it stands until the tick and goes on that
+  tick; sent it walks straight to the place, a stride a tick, the last step onto it; sent it stands there
+  while the rider rides off; with a pause that has passed it goes tick for tick as its twin.
+- The two Fliers keep their touch off on every tick paused, on the way and on the place.
+- A Flier paused in its dive flies the dive out as its twin, to the tick its card ends, and stands there.
+- A paused Skirmisher that is not held back begins its tell on the tick its twin does.
+- MEASURED red first (0ad54a08, the tests alone): 22 failed, 12 passed. The 12 green before the mend are
+  the six "no word" tests and the six twins: they are the ground and the guard, not the mend's own.
+- MEASURED teeth, each by a probe taken out again: the module's line off, 22 failed; `walks` off the
+  Skirmisher 4 failed, the Summoner 3, the War Banner 3, the Flier 9, the Plunderer 3, each the hand's own
+  tests; the check of the stage off (the step put back in a card), 1 failed, the dive.
+- STATED, not held by a red of its own: the Fliers' touch stays off (that test is red without the mend by
+  the place it ends on, never by the touch); the Skirmisher's tell (red without the mend by its place).
+- Two changes of the tests after their red commit, both the tests' own reckoning, said plainly: (1) a place
+  one stride off, where the stride as the test reckons it (speed / stepHz) is a last bit longer than the
+  walk's (speed x the tick's time), is reached on the second tick, so the test gives the walk the ticks of
+  the arrival grace to come onto it (MEASURED by probe on the War Banner: tick 1 at -0.03, tick 2 on the
+  very place, speed nought from tick 3); (2) the twin of the dive takes its first orbit step on the tick
+  its recovery ends, so the two are compared to the tick before and on that tick the paused one stands.
+
+WHETHER A STORED RIDE MOVES: in the mail, measured on the handed sha (tests/capture/players-ride.test.ts).
+STATED by read: a body that says neither word passes the same lines as before, and no stored ride moved
+when the walk first heard the words (0aaa5f09, 28 passed).
+
+NOT DONE
+- No boss's list names a Skirmisher, a Summoner, a War Banner or a Plunderer below LA7 (STATED by read of
+  src/sim/boss/warlord.ts l.90 for the Warlord: Swarmer, Pack Flanker, Heavy Shieldbearer); the Flier is
+  in the lists of LA1 to LA4. No ride with a boss that writes the words on a hand's body was run here.
+- The Plunderer between walls writes its place by its own gate step; that step is put back like any other.
+  No test of mine pauses a Plunderer at a gate.
+- The whole npm test was not run; the list at a view of 1.00 was not run.
+
 ## Dec 6, 2026, 10:22 PM MT (clock read). D T56, second rev (in place of 4d221598 when the lead calls): the data's two swaps, and O297 in the walk
 
 On agent/enemies-t56, children of 4d221598 (handed 10:10 PM MT, taken by the lead at 10:11 PM MT). The
