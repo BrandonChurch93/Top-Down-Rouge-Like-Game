@@ -106,27 +106,39 @@ const real = (b: LaidBox): boolean => Number.isFinite(b.x0) && Number.isFinite(b
 /**
  * The stretches of a piece that boxes COVER: the ways along its middle where the line's breadth across it,
  * `pad` more on either side, meets the inside of a box. In order, apart, within the piece.
- * Worked by the ways where that can change (a side of the breadth crosses a box's side; the breadth passes
- * a box's corner), and one asking between each two of them.
+ * Worked box by box: of each box that reaches the piece at all, the ways where its covering can change (a
+ * side of the breadth crosses a side of the box; the breadth passes a corner of it), one asking of that box
+ * between each two of them, and the stretches of all the boxes made one. So the work grows with the crowd
+ * and not with its square (tests/world/marks/edge-fade-worst.test.ts, the largest cap over the band).
  */
 export function covered(p: EdgePiece, boxes: readonly LaidBox[], pad: number): Span[] {
   const len = lengthOf(p);
   const g = pad > 0 && Number.isFinite(pad) ? pad : 0;
   const near = boxes.filter(real);
   if (!(len > 0) || near.length === 0) return [];
-  const marks: number[] = [0, len];
   let across: (s: number) => [number, number, number, number];
+  // Of one box: the ways along the piece where its covering can change.
+  let marksOf: (b: LaidBox) => number[];
+  // Whether a box reaches the piece's breadth at all: one that does not changes nothing.
+  let reaches: (b: LaidBox) => boolean;
   if (p.kind === 'arc') {
     const mid = midOf(p);
     const lo = Math.max(0, p.inner - g);
     const hi = p.outer + g;
-    // A way round as a way along this part: every turn of it that falls between the part's two ends.
-    const mark = (a: number): void => {
-      for (let t = a + TURN * Math.ceil((p.from - a) / TURN); t <= p.to; t += TURN) marks.push((t - p.from) * mid);
+    reaches = (b) => {
+      // The ring's middle to the nearest place of the box and to its farthest corner.
+      const nx = Math.max(b.x0 - p.x, 0, p.x - b.x1);
+      const ny = Math.max(b.y0 - p.y, 0, p.y - b.y1);
+      const fx = Math.max(Math.abs(b.x0 - p.x), Math.abs(b.x1 - p.x));
+      const fy = Math.max(Math.abs(b.y0 - p.y), Math.abs(b.y1 - p.y));
+      return Math.hypot(nx, ny) < hi && Math.hypot(fx, fy) > lo;
     };
-    for (const b of near) {
-      // A box the whole ring's square does not reach changes nothing.
-      if (b.x0 >= p.x + hi || b.x1 <= p.x - hi || b.y0 >= p.y + hi || b.y1 <= p.y - hi) continue;
+    marksOf = (b) => {
+      const marks: number[] = [0, len];
+      // A way round as a way along this part: every turn of it that falls between the part's two ends.
+      const mark = (a: number): void => {
+        for (let t = a + TURN * Math.ceil((p.from - a) / TURN); t <= p.to; t += TURN) marks.push((t - p.from) * mid);
+      };
       for (const r of [lo, hi]) {
         if (!(r > 0)) continue;
         for (const x of [b.x0, b.x1]) {
@@ -139,7 +151,8 @@ export function covered(p: EdgePiece, boxes: readonly LaidBox[], pad: number): S
         }
       }
       for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) mark(Math.atan2(y - p.y, x - p.x));
-    }
+      return marks;
+    };
     across = (s) => {
       const a = p.from + s / mid;
       const c = Math.cos(a);
@@ -152,29 +165,35 @@ export function covered(p: EdgePiece, boxes: readonly LaidBox[], pad: number): S
     const ax = p.x - ux * (p.len / 2);
     const ay = p.y - uy * (p.len / 2);
     const h = p.wide / 2 + g;
-    for (const b of near) {
+    // Half the breadth and the height of the upright box about the bar and its breadth.
+    const ex = Math.abs(ux) * (p.len / 2) + Math.abs(uy) * h;
+    const ey = Math.abs(uy) * (p.len / 2) + Math.abs(ux) * h;
+    reaches = (b) => b.x0 < p.x + ex && b.x1 > p.x - ex && b.y0 < p.y + ey && b.y1 > p.y - ey;
+    marksOf = (b) => {
+      const marks: number[] = [0, len];
       for (const t of [-h, h]) {
         // The place at the way s and t across: ax + ux * s - uy * t, ay + uy * s + ux * t.
         if (ux !== 0) for (const x of [b.x0, b.x1]) marks.push((x - ax + uy * t) / ux);
         if (uy !== 0) for (const y of [b.y0, b.y1]) marks.push((y - ay - ux * t) / uy);
       }
       for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) marks.push((x - ax) * ux + (y - ay) * uy);
-    }
+      return marks;
+    };
     across = (s) => [ax + ux * s + uy * h, ay + uy * s - ux * h, ax + ux * s - uy * h, ay + uy * s + ux * h];
   }
-  const ways = marks.filter((s) => s >= 0 && s <= len).sort((a, b) => a - b);
-  const out: Span[] = [];
-  for (let i = 0; i + 1 < ways.length; i++) {
-    const a = ways[i]!;
-    const b = ways[i + 1]!;
-    if (!(b - a > len * SAME)) continue;
-    const [x0, y0, x1, y1] = across((a + b) / 2);
-    if (!near.some((box) => through(box, x0, y0, x1, y1))) continue;
-    const last = out[out.length - 1];
-    if (last && a - last[1] <= len * SAME) last[1] = b;
-    else out.push([a, b]);
+  const spans: Span[] = [];
+  for (const box of near) {
+    if (!reaches(box)) continue;
+    const ways = marksOf(box).filter((s) => s >= 0 && s <= len).sort((a, b) => a - b);
+    for (let i = 0; i + 1 < ways.length; i++) {
+      const a = ways[i]!;
+      const b = ways[i + 1]!;
+      if (!(b - a > len * SAME)) continue;
+      const [x0, y0, x1, y1] = across((a + b) / 2);
+      if (through(box, x0, y0, x1, y1)) spans.push([a, b]);
+    }
   }
-  return out;
+  return merged(spans, len * SAME);
 }
 
 /** One piece in a line: which, and whether the line runs it from its last end to its first. */
