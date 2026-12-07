@@ -7,6 +7,8 @@
 // for each"), written by the role alone (src/sim/boss/warlord.ts, `writeGuards`, `keepPlace`) on every tick
 // of a tell of its own, with `Enemy.harmlessUntil` a tick ahead, and read by the body's owner in its walk,
 // one tick later (src/sim/enemies/).
+// The harmless touch is read by the rider's step where a body's touch is tested against him (`harmlessAt` in
+// takeHits of src/sim/rider/index.ts, since the main of round T56): THE STILL KNIGHT below is held whole.
 //
 // The real loop (src/sim/loop/) with every real module of the registry: no role and no signature is handed
 // in by the test and the guards are walked by their owner. Land 1, both forms of its Warlord (the Warchief
@@ -45,6 +47,8 @@ const KEEPS = 8;
 
 /** How far the guards keep off the knight in the Warlord's own tells: the data's, by name. */
 const keepL = data.number('warlord.guard_keep_L');
+/** The knight's hurt circle, in L: the circle a body's touch is tested against (src/sim/rider/index.ts, takeHits). */
+const hurtR = data.number('rider_hurt_radius_L');
 
 /** True for a body that plays no card now: it walks (Enemy.act, E15: absent = 'move'). */
 const walks = (e: Enemy) => e.act === undefined || e.act.state === 'move';
@@ -146,6 +150,15 @@ interface Keep {
   /** After it, before the Warlord's next tell: the cards its guards began, and the guards that came nearer the knight than they stood at its last tick. */
   cardsAfter: number;
   cameOn: number[];
+  /**
+   * Guard by tick of the tell on which the guard's body stood over the knight's hurt circle, where the
+   * rider's step tests a body's touch (src/sim/rider/index.ts, takeHits: the two radii): a touch that would
+   * have been tested had its boss not held it harmless.
+   */
+  inReach: number;
+  /** After it, before the Warlord's next tell: the knight's hits by its guards' touch and by their cards. */
+  touchesAfter: number;
+  strikesAfter: number;
 }
 
 /** The tells of a ride with living guards, as the state stood after each tick. */
@@ -168,6 +181,15 @@ function keepsOf(strong: boolean, seed: number, still: boolean): Keep[] {
     if (!telling) {
       before = new Map();
       stood = new Map();
+      // The knight's hits by the guards after a tell (the tick it ended is the first after it).
+      const open = now ?? last;
+      if (open !== null) {
+        for (const ev of events) {
+          if (ev.type !== 'riderHit' || !guards.some((e) => e.id === ev.from)) continue;
+          if (ev.attack === 'contact') open.touchesAfter += 1;
+          else open.strikesAfter += 1;
+        }
+      }
       if (now !== null) {
         // The tick the tell ended: the hold stood to this tick and no longer, so a card a guard begins at
         // its own step of this tick is the first after the tell, none of it.
@@ -195,7 +217,7 @@ function keepsOf(strong: boolean, seed: number, still: boolean): Keep[] {
       if (guards.length === 0) return false;
       if (out.length >= KEEPS) return true;
       last = null;
-      now = { attack: own.attack, from: tick, to: tick, guards: [], guardTicks: 0, unsaid: 0, offPlace: 0, touching: 0, begun: [], nearer: 0, stood: 0, farther: 0, crowded: 0, touches: [], strikes: [], strays: [], kept: 0, freed: 0, turn: 0, cardsAfter: 0, cameOn: [] };
+      now = { attack: own.attack, from: tick, to: tick, guards: [], guardTicks: 0, unsaid: 0, offPlace: 0, touching: 0, begun: [], nearer: 0, stood: 0, farther: 0, crowded: 0, touches: [], strikes: [], strays: [], kept: 0, freed: 0, turn: 0, cardsAfter: 0, cameOn: [], inReach: 0, touchesAfter: 0, strikesAfter: 0 };
     }
     now.to = tick;
     const after = new Map<number, { at: Vec; to: Vec; walked: boolean }>();
@@ -227,6 +249,7 @@ function keepsOf(strong: boolean, seed: number, still: boolean): Keep[] {
       if (place === undefined) now.unsaid += 1;
       else if (Math.abs(far(place, knight) - keepL) > HAIR && Math.abs(far(place, ring) - (ring.r - e.radius)) > HAIR) now.offPlace += 1;
       if (!harmlessAt(e, tick)) now.touching += 1;
+      if (e.contact && d <= e.radius + hurtR) now.inReach += 1;
       // The first tick's own step ran before the hold was written: a tell of that tick is no tell of the Warlord's tell.
       if (e.act?.state === 'tell' && e.act.since > now.from && !now.begun.some((b) => b.id === e.id && b.since === e.act!.since)) now.begun.push({ id: e.id, since: e.act.since });
       // The walk: its step of this tick read the place it carried after the tick before.
@@ -279,6 +302,8 @@ describe('the guards keep their distance in the Warlord\'s own tells, in a ridde
         expect(k.unsaid, what).toBe(0);
         expect(k.offPlace, what).toBe(0);
         expect(k.touching, what).toBe(0);
+        // The reader (harmlessAt in the rider's takeHits): no guard's touch landed a hit on him in the tell.
+        expect(k.touches, what).toEqual([]);
         expect(k.kept, what).toBe(0);
         // The turn after the tell: one guard is free at its next step, none where a card is under way.
         expect(k.freed, what).toBe(k.turn);
@@ -327,9 +352,37 @@ describe('THE STILL KNIGHT and the guards of land 1\'s Warlord (ENEMIES-bosses.m
     }, REAL_RIDE_MS);
   }
 
-  // The lead's case 1, its middle: "no guard hurts him to the last step of the tell". The word is written
-  // and held above on every tick (harmlessAt); the hit by touch is the rider's to hold back.
-  it.todo('THE STILL KNIGHT: no guard that walked when the tell began hurts him by touch to the tell\'s last step: the word is written (Enemy.harmlessUntil, held above on every tick), and waits for its reader where a body\'s touch is tested against the rider (harmlessAt, src/sim/rider; the lead\'s ruling of Dec 7, 2026, 3:02 AM MT: the rider and field builder\'s)');
+  // The lead's case 1, whole (his order of Dec 7, 2026, 3:11 AM MT): THE STILL KNIGHT. The word was written
+  // and held above on every tick; since the main of round T56 (c1274b26) the rider's step reads it where a
+  // body's touch is tested against him (harmlessAt, src/sim/rider/index.ts, takeHits), so the hit by touch
+  // is held back too. Before the reader the same rides counted 8, 9, 8 and 9 such hits (the print of the
+  // case 2 below, on 3fb54f8e).
+  for (const r of RIDES.filter((x) => x.still)) {
+    it(`THE STILL KNIGHT, ${r.name}: the guards that walked when a tell began and stood nearer than warlord.guard_keep_L walk out; no guard hurts him by touch from the tell's first tick to its last, though guards stand over him in it; and after the tell they come on, touch him and strike him again`, () => {
+      const got = rideOf(r);
+      expect(got).toHaveLength(KEEPS);
+      let out = 0;
+      for (const k of got) {
+        const what = `the ${k.attack}'s tell from tick ${k.from} to ${k.to}`;
+        // No hurt by touch to the last step of the tell.
+        expect(k.touches, what).toEqual([]);
+        expect(k.touching, what).toBe(0);
+        for (const g of k.guards) if (g.walked && g.first < keepL - HAIR && g.last > g.first) out += 1;
+      }
+      const sum = (of: (k: Keep) => number) => got.reduce((n, k) => n + of(k), 0);
+      // They walked out.
+      expect(out).toBeGreaterThan(0);
+      // The check is no empty one: on ticks of the tells a guard's body stood over his hurt circle, where
+      // a touch is tested, and dealt nothing.
+      expect(sum((k) => k.inReach)).toBeGreaterThan(0);
+      // After the tell: they come on again, and can hurt him again, by touch and by a card.
+      expect(got.filter((k) => k.cameOn.length > 0).length).toBeGreaterThan(0);
+      expect(sum((k) => k.cardsAfter)).toBeGreaterThan(0);
+      expect(sum((k) => k.touchesAfter)).toBeGreaterThan(0);
+      expect(sum((k) => k.strikesAfter)).toBeGreaterThan(0);
+      console.log(`THE STILL KNIGHT, ${r.name}: ${got.length} tells; ${out} guards walked out from nearer than the keep; a guard stood over his hurt circle on ${sum((k) => k.inReach)} guard-ticks of the tells and ${sum((k) => k.touches.length)} touches hurt him there; after the tells ${sum((k) => k.cameOn.length)} guards came on, ${sum((k) => k.cardsAfter)} cards begun, ${sum((k) => k.touchesAfter)} hits by touch and ${sum((k) => k.strikesAfter)} by a card`);
+    }, REAL_RIDE_MS);
+  }
 });
 
 describe('a guard whose own card is under way when the Warlord\'s tell begins (the lead\'s case 2 of Dec 7, 2026, 3:08 AM MT: measured and stated, nothing changed for it)', () => {
