@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
-## Dec 6, 2026, 11:05 PM MT: THE T55 TRIAL HEAD 9909ab68 MERGED UNDER THE REPORT; THE PLAYED ROW MADE AGAIN (it was stale by 3 tenths in two windows); the hand-paint check on main and on the head
+## Dec 6, 2026, 11:04 PM MT: THE T55 TRIAL HEAD 9909ab68 MERGED UNDER THE REPORT; THE PLAYED ROW MADE AGAIN (it was stale by 3 tenths in two windows); the hand-paint check on main and on the head
 
 THE LEAD'S ORDER of 10:31 PM: "fetch the head by its full sha ... where a piece of yours for the round after
 stands over main 6315bbcc, merge this head under it (never rebase, never force), run your own list, and mail me
@@ -21,7 +21,8 @@ THE SHAS, in their order on `agent/packs-t53`:
   measure on it is a measure of the head's code, tests and data.
 - `7d4ddefddde5f60db9d1858db293af10a7bdacd3`: a commit of its own after the merge: the played row written by
   the played ride and the ledger made again (pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv).
-- this commit: the report.
+- `259e6f20452481c5af8de95947169b758a6c426e` and the commit over it: the report (the second mends this entry's
+  stamp, written 11:05 PM off a clock that read 11:04:29 PM).
 
 MEASURED on 91732da9's tree, alone, one at a time, niced (Chromium 159.0.8154.6, SwiftShader):
 
