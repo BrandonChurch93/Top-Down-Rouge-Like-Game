@@ -4,6 +4,49 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 96: THE READ OF THE RIM PX, CLOSED: THE FAR ARC OF A FAN OF THE GAME IS A POLYGON OF 7.5-DEGREE CHORDS AT MOST; THE CURE IS THE SCENE'S, ONE LINE (Dec 6, 2026; written 10:46 PM MT, clock read)
+
+My own row (named in MARKS 95's mail, none given). Branch `agent/world-marks-rim-px`, over MARKS 95's ONE
+sha ef5cc1fc (not rewritten): a dev probe and this report, NO CODE OF THE GAME, no test.
+
+BY READING (STATED), src/scenes/level/shapes.ts, makeDynamicShape (l.165 to l.184):
+- an annulus is laid as 8 bands of 12 steps (l.170, ringOf): 96 chords, 3.75 degrees each; a disk as 64;
+- a sector as steps of 7.5 degrees AT MOST (l.173, `Math.PI / 24`), from its own start, in bands of a right
+  angle at most (l.175, l.176): twice as coarse as the annulus, and at another phase;
+- so the chord's middle lies inside the true circle by r x (1 - cos(3.75 deg)) = r x 0.00214 for a sector,
+  against r x 0.000535 for an annulus: 0.9 px against 0.2 px at r = 420 px; 1.6 px against 0.4 px at 755 px.
+- src/world/marks/hole.ts, `round` (l.353; l.411 "A run of slices the cutter does not meet: one true
+  sector"): the rim of a CUT ring far from the cutter is a sector's, the rim of the uncut ring an annulus's,
+  so the far rim steps by up to the difference of the two sags when a cutter first meets a ring (flicker or
+  pop, under a px at the sizes of the wide window).
+
+ON A STILL OF THE GAME (STATED: `src/world/marks/dev/rim-facet.py`, a probe; SwiftShader, the wide window,
+the merged tree of MARKS 95, NOT HELD): F1 Boreal Sweep's shell (two lines, bare ground: the cleanest rim
+there is), the middle of the dark line along 2,401 rays, a cubic taken out:
+- strike-19: the line at r = 450.1 px; the strongest wave comes every 7.10 degrees, 0.34 px high; a polygon
+  of such chords sags 0.86 px there, which would show as a wave of about 0.35 px.
+- strike-31: r = 441.0 px (the camera's shake moves the line between stills); every 7.30 degrees, 0.34 px.
+- So the rim IS a polygon of chords of about 7.2 degrees, as read. V1 NOT READ: the grass of LA1 is as dark
+  as the line and the probe loses it (what is left of the cubic is 16 px).
+- What a fresh eye would fault: at this size nothing I can see at 100% (the facets are 56 px long and bend
+  by 7 degrees; the sag is under a px). On a window where the fan stands at 755 px (the upright phone,
+  STATED earlier, not filmed here) the sag is 1.6 px over chords of 95 px: a rim that is faintly cornered
+  (stretched or smeared surface is not it; "visible seam or edge" is the nearest kind).
+
+THE CURE IS NOT MINE: the polygon is the scene's shape. A cure in hole.ts (many narrow sectors on the
+annulus's grid) would lay translucent pieces side by side, the T-join the lead ruled LISTED (MARKS 92, (b)).
+THE ASK, one line for kit/REQUESTS.md (my pick; no hurry, a row of the lone px kind): in
+src/scenes/level/shapes.ts l.173 the sector's step `Math.PI / 24` becomes `Math.PI / 48`, the annulus's own
+fineness (l.170: 8 bands of 12). Then a fan's rim sags a quarter of today's (0.2 px at 420 px, 0.4 px at
+755 px) and a cut ring's far rim lies within the annulus's own sag of the uncut ring's. The cost: twice the
+corners of every sector made (UNKNOWN in ms; a made shape is kept by its numbers).
+NOT DONE: a test that holds the rim's fineness (it would read the scene's polygon; it is red today and its
+cure is not mine, so it is written when the scene's line is); a still of the cut ring's far rim beside the
+uncut ring's; a real GPU (UNKNOWN).
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 5,356 working minutes at 10:46 PM MT.
+
+
 ## MARKS 95: THE SPENT LOOK OVER THE T55 TRIAL HEAD, ONE SHA; THE THREE STRIPS OF THE GAME ON IT; NO SHELL IS LAID IN A CHAIN (Dec 6, 2026; written 10:42 PM MT, clock read)
 
 The lead's mails of 10:12 PM MT (a dry merge of 7241521b over the cut 83d12456 and the two strips on it; a
