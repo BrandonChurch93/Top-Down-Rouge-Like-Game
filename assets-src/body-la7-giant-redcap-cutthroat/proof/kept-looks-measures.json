@@ -1,0 +1,338 @@
+{
+ "tree": "TREE: 08f4402d2b13fe1df92654fe5bd11263ac998963, with 16 uncommitted file(s) of src/ or assets-src/",
+ "approved": "references/approved/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+ "approvedSha256": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b",
+ "pxPerL": 64.91815476190476,
+ "drawnLengthL": 1.85,
+ "looks": [
+  {
+   "name": "Redcap Cutthroat: the plan's EN32-3",
+   "model": null,
+   "file": "assets-src/body-la7-giant-redcap-cutthroat/passed-in/EN32-3-redcap-cutthroat-cut.png",
+   "canvas": [
+    1187,
+    1162
+   ],
+   "outline": [
+    1187,
+    1162
+   ],
+   "paintOnEdge": {
+    "left": 18,
+    "right": 24,
+    "top": 14,
+    "bottom": 10
+   }
+  },
+  {
+   "name": "Redcap Cutthroat: KEPT, take 1 of 1",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la7-giant-redcap-cutthroat/original/t1_look.png",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    1181,
+    1207
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Gloam Hound: the plan's EN32-4",
+   "model": null,
+   "file": "assets-src/body-la7-giant-gloam-hound/passed-in/EN32-4-gloam-hound-cut.png",
+   "canvas": [
+    1449,
+    1003
+   ],
+   "outline": [
+    1449,
+    1003
+   ],
+   "paintOnEdge": {
+    "left": 4,
+    "right": 9,
+    "top": 5,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "Gloam Hound: KEPT, take 3 of 3",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la7-giant-gloam-hound/original/t3_look.png",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    1087,
+    963
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Blackthorn Knight: the plan's EN32-5",
+   "model": null,
+   "file": "assets-src/body-la7-giant-blackthorn-knight/passed-in/EN32-5-blackthorn-knight-cut.png",
+   "canvas": [
+    1200,
+    1254
+   ],
+   "outline": [
+    1200,
+    1254
+   ],
+   "paintOnEdge": {
+    "left": 2,
+    "right": 4,
+    "top": 4,
+    "bottom": 8
+   }
+  },
+  {
+   "name": "Blackthorn Knight: KEPT, take 2 of 2",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la7-giant-blackthorn-knight/original/t2_look.png",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    965,
+    1216
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  }
+ ],
+ "grounds": [
+  {
+   "ground": "the moss",
+   "patch": [
+    260,
+    380,
+    1280,
+    600
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Redcap Cutthroat: the plan's EN32-3",
+     "asTaken": {
+      "p10": 1.39,
+      "middle": 2.29,
+      "contourPx": 635,
+      "differPx": 7134
+     },
+     "darkEdge": {
+      "p10": 1.79,
+      "middle": 2.58,
+      "contourPx": 582,
+      "differPx": 7610
+     }
+    },
+    {
+     "name": "Redcap Cutthroat: KEPT, take 1 of 1",
+     "asTaken": {
+      "p10": 1.73,
+      "middle": 2.57,
+      "contourPx": 616,
+      "differPx": 7131
+     },
+     "darkEdge": {
+      "p10": 1.94,
+      "middle": 2.81,
+      "contourPx": 554,
+      "differPx": 7445
+     }
+    },
+    {
+     "name": "Gloam Hound: the plan's EN32-4",
+     "asTaken": {
+      "p10": 1.3,
+      "middle": 2.24,
+      "contourPx": 660,
+      "differPx": 3809
+     },
+     "darkEdge": {
+      "p10": 1.99,
+      "middle": 2.8,
+      "contourPx": 642,
+      "differPx": 4353
+     }
+    },
+    {
+     "name": "Gloam Hound: KEPT, take 3 of 3",
+     "asTaken": {
+      "p10": 1.81,
+      "middle": 2.78,
+      "contourPx": 731,
+      "differPx": 5676
+     },
+     "darkEdge": {
+      "p10": 1.95,
+      "middle": 2.78,
+      "contourPx": 688,
+      "differPx": 6117
+     }
+    },
+    {
+     "name": "Blackthorn Knight: the plan's EN32-5",
+     "asTaken": {
+      "p10": 1.26,
+      "middle": 2.05,
+      "contourPx": 719,
+      "differPx": 6275
+     },
+     "darkEdge": {
+      "p10": 1.97,
+      "middle": 2.78,
+      "contourPx": 620,
+      "differPx": 6824
+     }
+    },
+    {
+     "name": "Blackthorn Knight: KEPT, take 2 of 2",
+     "asTaken": {
+      "p10": 1.34,
+      "middle": 2.27,
+      "contourPx": 620,
+      "differPx": 5183
+     },
+     "darkEdge": {
+      "p10": 1.99,
+      "middle": 3.04,
+      "contourPx": 543,
+      "differPx": 5520
+     }
+    }
+   ]
+  },
+  {
+   "ground": "the moss with the path of stones",
+   "patch": [
+    300,
+    540,
+    1320,
+    760
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Redcap Cutthroat: the plan's EN32-3",
+     "asTaken": {
+      "p10": 1.25,
+      "middle": 1.95,
+      "contourPx": 635,
+      "differPx": 7104
+     },
+     "darkEdge": {
+      "p10": 1.41,
+      "middle": 2.22,
+      "contourPx": 582,
+      "differPx": 7567
+     }
+    },
+    {
+     "name": "Redcap Cutthroat: KEPT, take 1 of 1",
+     "asTaken": {
+      "p10": 1.47,
+      "middle": 2.3,
+      "contourPx": 616,
+      "differPx": 7111
+     },
+     "darkEdge": {
+      "p10": 1.73,
+      "middle": 2.6,
+      "contourPx": 554,
+      "differPx": 7421
+     }
+    },
+    {
+     "name": "Gloam Hound: the plan's EN32-4",
+     "asTaken": {
+      "p10": 1.29,
+      "middle": 2.29,
+      "contourPx": 660,
+      "differPx": 3815
+     },
+     "darkEdge": {
+      "p10": 2.03,
+      "middle": 2.88,
+      "contourPx": 642,
+      "differPx": 4365
+     }
+    },
+    {
+     "name": "Gloam Hound: KEPT, take 3 of 3",
+     "asTaken": {
+      "p10": 1.66,
+      "middle": 2.68,
+      "contourPx": 731,
+      "differPx": 5664
+     },
+     "darkEdge": {
+      "p10": 1.81,
+      "middle": 2.63,
+      "contourPx": 688,
+      "differPx": 6114
+     }
+    },
+    {
+     "name": "Blackthorn Knight: the plan's EN32-5",
+     "asTaken": {
+      "p10": 1.22,
+      "middle": 2.23,
+      "contourPx": 719,
+      "differPx": 6281
+     },
+     "darkEdge": {
+      "p10": 1.84,
+      "middle": 3.07,
+      "contourPx": 620,
+      "differPx": 6817
+     }
+    },
+    {
+     "name": "Blackthorn Knight: KEPT, take 2 of 2",
+     "asTaken": {
+      "p10": 1.31,
+      "middle": 2.16,
+      "contourPx": 620,
+      "differPx": 5175
+     },
+     "darkEdge": {
+      "p10": 1.91,
+      "middle": 2.8,
+      "contourPx": 543,
+      "differPx": 5512
+     }
+    }
+   ]
+  }
+ ],
+ "faults": [
+  "ALL SIX are laid by the page with no rim and no shadow, so they lie flat on the ground: a fault of how a look is laid, not of the paint. The ground is a painting's, not the game's floor: how they read on the game's floor of land 7 is UNKNOWN. The plan's three are WORKING pictures too: not one of the six is approved.",
+  "GIANT REDCAP CUTTHROAT, take 1 of 1, as on the first sheet: the plan's painting again, standing where the plan's lunges, the sickle off the front knee; the cap soft (kept by the lead's ruling). The rust-brown body sits nearer the ground on the path of stones than on the moss.",
+  "GIANT GLOAM HOUND, take 3 of 3 (take 1's nose touched the canvas's edge; take 2 came from the tool EMPTY, no paint at all): the whole hound stands inside its canvas now, the nose clear. It is laid a little longer and lower than take 1 was, and still far larger than the plan's, whose longer side is its streaming tail. TO THE EYE it reads best of the three on both grounds. The collar's leaves are a few green pixels at 100 percent.",
+  "GIANT BLACKTHORN KNIGHT, take 2 of 2: AT REST now, the glaive on the near shoulder sloping back behind the helm, clear of both legs; the shaft crosses the chest. The blade behind the head makes the top of the outline wide to the left. TO THE EYE still the nearest to the ground of the three, dark bronze-brown and green on green moss, carried by the pale slab; on the path of stones the slab itself sits near the grey stones. The take is narrow, so it is laid tall and thin beside the plan's.",
+  "The plan's Knight carries about three spirals on its slab and its glaive across both legs; the take the card's ONE spiral."
+ ],
+ "sheet": "Dusk Knight - Work In Progress - Land 7 giants, the plan's painting and the kept look of each, on the approved Gloaming Glade, a reference ground, 100 percent and 200 - 2070x3280.jpg",
+ "bytes": 2617838
+}

@@ -2021,7 +2021,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     else if (own.speedUnits > target) own.speedUnits = Math.max(target, own.speedUnits - accelTicks);
     // BALANCE-build.md l.39: the mount's speed after its cap, then the input's share.
     // Contract 3 (H5): a slow patch over his centre leaves him its share of that speed (./words.ts).
-    const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) * slowShare(state.hazards, r.pos) : 0;
+    const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) * slowShare(state.hazards, r.pos, (h) => clippedAt(state, h, r.pos.x, r.pos.y)) : 0;
     r.vel.x = own.dirX * speed;
     r.vel.y = own.dirY * speed;
     // In the post-hit grace no enemy body slows or turns him (BALANCE-feel.md l.251).
