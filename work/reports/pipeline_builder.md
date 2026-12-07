@@ -2,6 +2,33 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 11:06 PM MT: MEASURED: `weapon_anim_scale_rule` on every weapon it can be seen on, apart from the hand. Code 8e71dd83176ada7bf5a834ee96bcd52f404bb48b (over 0e70a031f9882c601ae332a8a264785a32a773bd); the data set NOT moved (d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889)
+
+1. THE RULE (game-plan/BALANCE-weapons.md l.79: "the attack animation (wind-up, hit span, end) keeps its authored length unless the period is shorter than the end time; then every timing of that attack is multiplied by period divided by the end time"). Words; the hand builds it (src/sim/weapons/frame.ts l.158, `animScale`), and the weapons' own test asks that same function for what it expects. The Longbow alone was measured apart from it till now (tests/data/anim-scale-in-play.test.ts, 10:24 PM).
+
+2. THE MEASURE: tests/data/anim-scale-all-weapons.test.ts, 15 tests. It writes the plan's sentence out for itself and asks the game the tick the first hit lands on a still foe, at four attack speeds that make the period 3/2, 3/4, 1/2 and 1/4 of the end time, on every row of each weapon's check (ranks 1 to 5 and Evolved).
+- WHICH WEAPONS, read and not typed: each weapon of src/data/weapons.json whose settings hold a `<key>_cooldown_s` and whose key has a `<key>_windup_s` and a `<key>_anim_s`, the wind-up shorter than the end: 12 of 18.
+- TWO KINDS OF HIT, told apart by measure. The wind-up kind (the hit comes as the wind-up ends, or a flight later): it lands earlier by exactly the ticks the wind-up lost. The span kind (a `<key>_hit_s`, and the hit later on a farther foe): the whole time to the hit is multiplied, within a tick each side, and the test asks that the wind-up's share alone would NOT have brought it so early.
+- The Greatsword's Evolved form is measured against its own end (the third cut, "end 1.05 s", BALANCE-weapons.md l.124, the data's `w_greatsword_cut3_end_s`), as src/sim/weapons/greatsword.ts l.41 reads it; against the table's 0.65 s it does not fit (8, 5, 4 ticks where 9, 7, 5 were asked), which is right.
+
+3. WHAT IT FOUND, MEASURED 11:02 PM MT.
+
+| | Weapons |
+|---|---|
+| Measured, the wind-up kind, every row fits to the tick | blight_curse, cinder_hatchets, fireball, frost_horn, greatsword, knight_lance, longbow, rime_glaive, rune_stones, thunder_bell (10) |
+| Measured, the span kind (the hit span itself scales) | pyre_nova (its ring) |
+| Left out: no cooldown with a wind-up and an end | censer, iron_bulwark (a pulse), saints_ray (a sweep), spiked_flail (a circle), storm_falcons (a dive) |
+| Left out: the wind-up (0.3 s) is not shorter than the end (0.25 s) | plague_mire. The game does not scale its bubbling (src/sim/weapons/plague_mire.ts l.62), and the plan says so: "Attack speed shortens the cast cooldown only" (BALANCE-weapons.md l.968). No fault. |
+| Left out: no hit lands on a still foe | iron_snares (a foe must walk into a snare) |
+
+THE RULE IN PLAY (the test's 14th, MEASURED): at the greatest attack speed the plan sells, 1.45 (the permanent's full worth, BALANCE.md l.105, +15 in 100, and the Hourglass at its last rank, +30 in 100, added as src/sim/weapons/stats.ts l.82 adds them), the period is shorter than the end time for ONE weapon of the 12: the Greatsword at Rank 4, Rank 5 and Evolved. For the 11 others no build reaches the rule; their scaling is right and never seen. A reading, no fault: the Evolved Greatsword (cooldown 1.15 s, end 1.05 s) is the one attack a player sees quicken, from an attack speed of about 1.10 on.
+
+NOT RED FIRST: green at its first run, 11:02:39 PM MT (15 passed). Shown able to fail at 11:02:56 PM MT on three copies with one line changed each, the copies removed after: the plan's sentence written wrong (12 of 15 failed); the Greatsword's other end left out (2 failed: the Greatsword and the count); the span kind asked as the wind-up kind (2 failed: the Pyre Nova and the count).
+
+4. MEASURED on 8e71dd83's own tree (staged whole, committed after with no change), alone, 11:03:48 to 11:05:14 PM MT: data:check 0; plan-values 0; tsc 0; build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 95 files, 447 passed, 0 failed, 0 skipped. `node --test pipeline/tests/` 288 of 288 (11:05:57 PM). The settings' list: 139 of 139 hand readings stand (11:03 PM). The whole `npm test` NOT run (the lead's rule).
+
+5. NOT DONE: the five weapons whose period is no cooldown (the Bulwark's pulse and the Falcons' dive have a wind-up and an end and could be measured by a wider key); the Iron Snares (needs a foe that walks); the end of the attack itself (nothing in play lands on it). No stored ride moves: no file of the game changed.
+
 ## Dec 6, 2026, 10:57 PM MT: MEASURED: `weapon_mark_colour_rule` on the weapons' own pictures; a finding under the two other palettes. Code b46ae149b588bfced9d1ca4faa559479c0166393 (over 65f097d575894c844f5bee030007e53bec5e1a40). The data set is not moved: d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889.
 
 1. THE RULE (game-plan/BALANCE-weapons.md l.1212: "`weapon_mark_colour_rule` = never the danger colour (rule): no weapon effect uses the enemy danger mark colour or its dark outer border"). Words, so no line of the game reads it; my row said "not measured for every weapon's effect". No test of the tree held the weapons' pictures against the danger palettes (MEASURED by a search of tests/ for the palette's reader and the rule's line: the marks' tests hold the marks, the trail, the gust and the cues, none a weapon's picture).
