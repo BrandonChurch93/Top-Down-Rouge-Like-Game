@@ -1,3 +1,30 @@
+## Dec 6, 2026, LAND 7: THE KNIGHT'S SHEETS OF KEYS TAKEN, ITS 33 KEYS CUT BY THE SAME BUILD, ONE SHEET OF EVERY CUT KEY. THIS SHA ADDS FILES UNDER ONE `edge/` FOLDER (branch agent/world-giants, over 355e0a47)
+
+Start: 2:32 AM MT of Dec 3. Written at 5:52 PM MT of Dec 6 (5,240 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THIS SHA ADDS FILES UNDER ONE `edge/` FOLDER: 33 under `assets-src/body-la7-giant-blackthorn-knight/edge/`. It changes no file under an `edge/` that stood. src/data/MANIFEST.json does not move by a file of mine. NOTHING IS PACKED AND NOTHING IS IN THE GAME. No code and no test changed.
+- IT ADDS A THIRD PART OF THE PACK `la7` (`assets-src/body-la7-giant-blackthorn-knight/part.json`): a pack of la7 made from 355e0a47 does not hold it.
+- WHY: the lead, Dec 6, 2026, 5:44 PM MT: "all 71 keys STAND AS WORKING PICTURES ... Then the keys of the Knight of land 7 by the same build, one sheet to me." PICK (the lead's word of 5:41 PM MT on the Redcap and the Hound, "commit the keys, part.json, edge, flash and marks.json ... as they are, ONE sha that says in its first lines that it adds files under two edge folders"): the Knight's keys are committed in the sha that carries their sheet, by the same rule; to undo, a child that takes `keys/`, `edge/`, `flash/`, `part.json` and `marks.json` of the folder out.
+- TAKES, all `gpt_image_2_6_flare` named in the call, 16:9 asked, transparent, passed the kept look cut by script and the approved sheet EN3 for the style alone; 5:45 to 5:48 PM MT; each booked by `src/world/bodies/big/dev/book.py` with its measure and my eye's word (the folder's `takes.json` and `RECIPE.md`): 14 pictures made, 12 kept.
+  - Kept, take 1 of 1: move, entry, rest, flinch, shove-tell, shove-strike, shove-recovery, slam-tell, slam-strike, slam-recovery, death.
+  - The opening, 3 takes: take 1 NOT kept (21 pixels of the glaive's blade on the picture's right edge); take 2 KEPT with its fault named (the seam of pale wood in both keys; the blade's tip of its third figure touches the right edge: 4 pixels of the last column by my count, 5 by `book.py`'s); take 3 NOT kept (edges clear, but its first key shows no seam: two keys of one breath with the seam in one alone would blink at play).
+  - The Knight stands at 16 pictures made (2 looks, 14 sheets).
+- CUT, MEASURED by `build.py` (unchanged): 33 keys of 33 from the 12 kept sheets; the reference pose 652 px high; one factor a sheet, the 12 factors from 0.75289 (slam-strike) to 1.03328 (entry); anchor: the feet.
+  - `cut.json`: `{"measure": "height", "canvas": {"width": 1024, "height": 896, "footX": 512, "footY": 836}}`. PICK: on the build's own canvas (1024x800, the foot at 740) two keys did not fit, by `build.py`'s own word: "entry-3: does not fit the canvas (320,-33,384,773)" (the glaive upright) and "slam-tell-3: does not fit the canvas (340,-1,347,741)" (the slab over the head); the canvas is 96 px taller, the foot 96 px lower, nothing else. To undo: take the `canvas` row out and paint those two keys lower.
+- THE SHEET, by `src/world/bodies/big/dev/keys-sheet.py` (unchanged) at 50 percent: `assets-src/body-la7-giant-blackthorn-knight/proof/Dusk Knight - Work In Progress - Giant Blackthorn Knight every cut key beside the kept look, a working picture, at 50 percent of the painting's size, keys cut on 355e0a47 with main d76bc4f5 in it - 1344x4824.jpg` (1,339,829 B, sha256 `93f047544ea8c653a254948400c5a6ba601e0da4d0f03bb21a56eecac06ae4c0`).
+- FAULTS I SEE ON THE SHEET (STATED, my eye, the sheet seen whole in three parts at 72 percent of its size):
+  - slam-tell-3 stands on the points of its boots: at play it will read as hanging in the air.
+  - entry-2, entry-3, slam-recovery-1 and -2: the slab reads larger against the body than in the kept look.
+  - death-1 a slimmer body than the kept look; death-3 a bare, darker armour (the vines fallen, as the card has it).
+  - open-2: the blade's tip is the one that touched the sheet's edge; I see no cut on the key at this size.
+  - entry-1 carries the glaive high behind the head in the near hand, a strike's pose more than a push through the ring.
+- WHAT THE SHA ADDS, MEASURED on the staged list: 118 files, 44,529,662 B together, the largest 2,666,869 B (`original/t1_flinch.png`): 14 originals, 33 keys and `keys/index.json`, 33 under `edge/`, 33 under `flash/`, `part.json`, `marks.json`, `cut.json`, the sheet. Changed, 6 files: the folder's `make-prompts.py` (the words added to the opening's second and third take), `original/prompts.json`, `prepared.json`, `RECIPE.md`, `takes.json`; `ASSETS.md` (12 rows at the end, one a kept sheet, by `rows.py`).
+- MEASURED in my worktree before the commit, 5:50 to 5:51 PM MT: `npx vitest run tests/world/bodies/big`: 35 files, 731 passed, 18 skipped. The measure of the sha itself is in the mail that hands it in.
+- RULED by the lead at 5:50 PM MT, carried here for the rows that follow: "a part may name the keys of another clip for a clip it lacks (the Hound: pounce-strike reads the three cutin-strike keys), red first, no new picture"; the Hound's three step keys are "laid when a painter of the step exists; a line in your report, nothing built now": THE THREE `step` KEYS OF THE GIANT GLOAM HOUND STAND IN ITS part.json AND NO PAINTER LAYS THEM YET.
+- NOT DONE: no code names any of the three parts of land 7. Nothing packed. No sheet by the game. No key of land 8.
+
 ## Dec 6, 2026, LAND 7: THE KEYS OF THE REDCAP AND THE HOUND COMMITTED. THIS SHA ADDS FILES UNDER TWO `edge/` FOLDERS (branch agent/world-giants, over c1524eef)
 
 Start: 2:32 AM MT of Dec 3. Written at 5:42 PM MT of Dec 6 (5,230 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.

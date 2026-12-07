@@ -154,7 +154,16 @@ BODY = {
             ('opening-2', "Winded, breath out: the same pose with the shoulders dropped and the helm hung lower, "
                           "the body sagged against the back of the slab, the same seam of pale wood open down the "
                           "back, a little wider.")),
-          pick='two keys of the card\'s one held pose: the breath in and the breath out ("Held and breathing"). "From behind only" is the rule of the fight; the picture shows the open seam on the back, to the left, in the side view the game draws.'),
+          pick='two keys of the card\'s one held pose: the breath in and the breath out ("Held and breathing"). "From behind only" is the rule of the fight; the picture shows the open seam on the back, to the left, in the side view the game draws.',
+          again={2: "Mind this above all, since the last try got it wrong: the glaive laid across the thighs in figures 2 "
+                    "and 3 stands whole inside the picture, its blade's tip and its butt, with clear empty space between "
+                    "it and the picture's right edge and its left edge; set the three figures a little closer together "
+                    "if that is what it takes.",
+                 3: "Mind this above all, since the last two tries got it wrong: the blade's tip of the glaive in figure 3 "
+                    "touched the picture's right edge. Draw all three figures a little smaller and set them closer "
+                    "together, so that an empty band at least as wide as the slab shield stays clear between the "
+                    "blade's tip in figure 3 and the picture's right edge, and the same between figure 1 and the "
+                    "picture's left edge."}),
         P('flinch', 'the flinch', [(238, FLINCH)],
           B("These three are a flinch from a heavy blow.",
             ('flinch-1', "Flinch one, the shield jolts: the slab knocked back and tilted against the far shoulder, "
