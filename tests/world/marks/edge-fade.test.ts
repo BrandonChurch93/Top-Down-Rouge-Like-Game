@@ -381,6 +381,16 @@ describe('the list of boxes: every body laid in the picture and every health mar
     expect(cut).toEqual(edges(mark, LATER, cover(boxes)));
   });
 
+  it('a door that never says null: the walk stops at the named most (numbers.ts, EDGE_FADE.mostBoxes) and NOTHING is laid', () => {
+    const mark = SHAPES['a ring']!;
+    const box = boxesOn(mark)[1]!;
+    let asked = 0;
+    const sink = { riderBox: () => null, coverBox: () => { asked += 1; return box; } } as Partial<WorldSink>;
+    expect(edges(mark, LATER, sink)).toEqual([]);
+    expect(asked).toBeGreaterThan(0);
+    expect(asked).toBeLessThanOrEqual(EDGE_FADE.mostBoxes + 1);
+  });
+
   it('with the knight\'s box and the maker\'s grown box too: the law of them all', () => {
     const mark = SHAPES['a disk']!;
     const [a, b, c] = boxesOn(mark) as [LaidBox, LaidBox, LaidBox];
