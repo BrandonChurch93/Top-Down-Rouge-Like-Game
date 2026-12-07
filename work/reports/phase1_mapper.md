@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## LAND1, the eleventh cut, on the landed main of T54 (8:47 PM MT, Dec 6, 2026): HANDED IN by its full sha at 8:47 PM MT
+
+- THE SHA: `agent/phase2-map` f8fc7bd380723a0f0c0ade670f35ca9ae4470840, pushed 8:47 PM MT, Dec 6. One commit (`work/LAND1.md` alone, MEASURED by `git diff --name-only HEAD^ HEAD`) over OWED rev 154 8b05eed1. Against main 6315bbcc the branch differs in `work/LAND1.md` and `work/OWED.md` alone (MEASURED). `src/data/MANIFEST.json`: NOT MOVED.
+- WHY IT IS: row O1215, the table kept at each landing; my pick of the hand-in of rev 154 (a sha of its own), which the lead let stand at 8:46 PM MT (STATED, his mail: for the round after if it is not with him by 9:35 PM MT).
+- WHAT IT HOLDS, each line MEASURED by the script that wrote it, on main 6315bbcc by `git show`, with no ride and no still: the eleven bodies of section 0a are all painted in the pack `la1` and out of the list `WAITING` of `src/world/bodies/big/index.ts`, each as on main d76bc4f5; `WAITING` holds 0 looks on both mains; the pack holds 45 looks on both, look for look and frame count for frame count; `parts/PARTS.json` is the same blob on both mains (built 241, stand-in 2,068, fallback 1).
+- NOT READ: what else moved in `public/assets/la1/pack.json` and `src/world/bodies/big/index.ts`, which are other blobs than on main d76bc4f5; what the fifth cut read beside the bodies. Whether a body is seen painted in a ride is not measured.
+- MEASURED: nothing is run on f8fc7bd3 itself. The whole npm test, tsc and the build: NOT RUN.
+- THE LEAD'S WORD OF 8:46 PM MT (STATED, his mail): OWED rev 154 8b05eed1 is TAKEN FOR T55; my six picks stand as working picks; O1701 stays closed and marked a pick until its test is run; his answers to rev 152 and rev 153 are owed by him.
+- DISK, by the lead's order of 8:46 PM MT: `node_modules/.vitest-cache` of my clone measured 541 MB (`du -sm`) and was dropped at 8:46 PM MT with no test of mine running; free 2,397 MB after, from 1,856 MB (MEASURED by `df`).
+- NOT DONE: OWED rev 154 still says the eleventh cut is owed; the next rev of the list lays it, with the lead's word of 8:46 PM MT and the marks' painter's line of 8:46 PM MT on O1841.
+
 ## OWED rev 154, THE LANDING REV OF T54 (8:45 PM MT, Dec 6, 2026): HANDED IN by its full sha at 8:44 PM MT
 
 - THE SHA: `agent/phase2-map` 8b05eed13251d764e426c43b5bb087da6a7a4815, pushed 8:43 PM MT, Dec 6. One commit (`work/OWED.md` alone, MEASURED by `git diff --name-only HEAD^ HEAD`) over my merge cde6da4cb089e76783629e8f1d5f785b80c972f8 of main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 into rev 153 871574eb (made and pushed 8:20 PM MT). One whole fetch, ended 8:20 PM MT. `git ls-remote origin main` read 6315bbcc before the push (MEASURED). The trailer check of the lead's mail of 8:19 PM MT was run before each push: no line with an empty middle field (MEASURED).
