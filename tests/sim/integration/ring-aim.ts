@@ -40,7 +40,7 @@ export function aimClauses(run: () => BedRun): void {
     expect(ring.coming.drawnOffMost).toBeLessThanOrEqual(slide + ring.roundingMost);
   });
 
-  it('addendum 048, rule 3: from the lock the view comes to the locked centre side to side by no more than the glide\'s length a tick, never away from it, and rests on it from the tick its gap is spent', () => {
+  it('addendum 048, rule 3: from the lock the view comes to the locked centre side to side by no more than the glide\'s length a tick, never away from it, moves no farther than that in a tick in any direction, and rests on it from the tick its gap is spent', () => {
     const ring = run().facts.ring;
     const glide = glideLength(ring.ringR);
     console.log(`  the way: ${ring.coming.gapLocks} locks with a gap to spend (${ring.coming.aimGapAtLock} L at the most, ${ring.coming.dueMost} ticks), ${ring.coming.wayTicks} ticks from a lock's own to the rest, the most the view came nearer the locked centre in a tick ${ring.coming.aimStepMost} L (the glide ${glide} L), faster than it in ${ring.coming.aimFastTicks} ticks, away from it in ${ring.coming.aimGrewTicks}; the rest: ${ring.rest.ticks} ticks, off the centre side to side in ${ring.rest.sideOffTicks}`);
@@ -49,6 +49,12 @@ export function aimClauses(run: () => BedRun): void {
     expect(ring.coming.aimStepMost).toBeLessThanOrEqual(glide + ring.roundingMost);
     expect(ring.coming.firstAimGrew).toBe('');
     expect(ring.coming.aimGrewTicks).toBe(NONE);
+    // The view's whole step, up and down as well: no farther than the glide's length in a tick of the way.
+    const whole = ring.coming as unknown as { moveMost: number; moveFastTicks: number; firstMoveFast: string };
+    console.log(`  the view's middle moved ${whole.moveMost} L in a tick of the way at the most, in any direction; farther than the glide's length in ${whole.moveFastTicks}`);
+    expect(whole.firstMoveFast).toBe('');
+    expect(whole.moveFastTicks).toBe(NONE);
+    expect(whole.moveMost).toBeLessThanOrEqual(glide + ring.roundingMost);
     expect(ring.rest.ticks).toBeGreaterThan(NONE);
     expect(ring.rest.firstSideOff).toBe('');
     expect(ring.rest.sideOffTicks).toBe(NONE);
