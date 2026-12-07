@@ -35,8 +35,9 @@
 // ring locks on where no prop is in reach; so at a wall the view stands on the locked centre, as the edge
 // holds it, before the lock, and the watch's count of a way (the ticks its sum gives a gap measured from the
 // knight's own place, "the same or later") passes with no step. A way on which the view moves is a prop's
-// slide, on a walled map as on an open one: held on the first level by ring-pocket-ride.test.ts, whose
-// stander's view is asked to have moved. No rider of the bed stands by a prop on this level.
+// slide, on a walled map as on an open one: held on the first level by ring-pocket-ride.test.ts and on this
+// level by ring-pillar-ride.test.ts (a knight who stands in a pillar's pocket), whose standers' views are
+// asked to have moved. The kiter of this file stands by no prop.
 // THE VIEW: a test about the view. It reads the start from the data (./bed's `start`, whatever
 // field_zoom_start the data holds) and types no figure of a view.
 // NOT HELD HERE: rule 2 on a walled map (how far the drawn ring stands off the knight: the walls' hold of
