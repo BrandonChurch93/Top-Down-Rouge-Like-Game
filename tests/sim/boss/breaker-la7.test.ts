@@ -518,10 +518,22 @@ function wholeBand(f: BossFixture): void {
   expect(shape.rInner).toBe(BAND.fromL);
   expect(shape.rOuter).toBe(BAND.toL);
   expect(shape.halfAngle).toBeCloseTo(Math.PI - radians(f.data.number('breaker.quake.gap_deg')) / 2, 9);
+  const told = { dir: shape.dir, halfAngle: shape.halfAngle };
+  let struck = 0;
   until(f, () => {
-    if (own(f).phase === 'strike') expect(marks(f, 'live')).toHaveLength(1);
+    if (own(f).phase === 'strike') {
+      const live = marks(f, 'live');
+      expect(live).toHaveLength(1);
+      // The band of a Quake with no strip has no hole, and its two sides are the tell's own, to the bit: the
+      // kit's edge in both (index.ts, quakeBand: only the strike of a Quake with a strip ends a rounding short).
+      const band = live[0]!.shape;
+      if (band.kind !== 'sector') throw new Error(`the band of a Quake with no strip is a ${band.kind} in its strike`);
+      expect({ dir: band.dir, halfAngle: band.halfAngle }).toEqual(told);
+      struck += 1;
+    }
     return own(f).phase === 'recovery';
   }, 'the Quake\'s recovery');
+  expect(struck).toBeGreaterThan(0);
   expect(s(f).tantrum).toBe(false);
 }
 

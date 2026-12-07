@@ -262,6 +262,8 @@ export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly
     const cls = classOf(h);
     mem.last = { attack: h.attack, class: cls };
     ctx.emit({
+      // The mark's place, for the sound: the shape is read WHOLE, by name (the contract's 3C, wholeOf; row
+      // O1849). A place is asked, not whether a spot of it hurts: a band with a hole sounds from its middle.
       type: 'attackBeat', id: who.id, hazard: h.id, body: who.body, attack: h.attack, class: cls, beat, pos: placeOf(wholeOf(h.shape)),
       // "On a 'tell' whose sender knows it" (events.ts): the hazard holds the tick its strike goes live.
       ...(beat === 'tell' || beat === 'preview' ? { liveAt: h.liveAt } : {}),
