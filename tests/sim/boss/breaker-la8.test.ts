@@ -959,6 +959,44 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     expect(f.state.clock.tick).toBeGreaterThanOrEqual(dr.until);
   });
 
+  it('a Charge whose run ends on a lying drum ends where its lane ends: the Titan is not set out of the drum, and stands to the bit where it stands with no drum there', () => {
+    // The run's end on the rim of the solid that stopped it (index.ts, endOnRim) is over the solids the run
+    // was asked by: the drum is low, the run goes over it, and it sets the Titan out of nothing.
+    const end = (withDrum: boolean): { at: Vec; gap: number; lying: number } => {
+      const f = titan();
+      smashed(f);
+      const dr = { ...drum(f) };
+      if (withDrum) {
+        // The drum's time is the test's own here, so that it still lies as the run ends: the bag's and the barrier's.
+        const longer = f.ctx.ticks(f.data.number('level_length_s'));
+        drum(f).until += longer;
+        barriers(f).find((x) => x.id === dr.solid)!.until += longer;
+      } else {
+        f.state.field.barriers = [];
+        tick(f);
+        expect(d(f).drums).toHaveLength(0);
+      }
+      until(f, () => own(f).phase === 'opening' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the opening');
+      const b = bossBody(f);
+      // The Titan west of the drum, its body a hair off the drum's side; the rider east, past the drum.
+      b.pos = { x: dr.x - half(f) - b.radius - NEAR, y: dr.y };
+      b.prev = { ...b.pos };
+      rideTo(f, { x: dr.x + half(f) + knight(f) * 2, y: dr.y });
+      tick(f);
+      expect(own(f).attack).toBe('charge');
+      untilPhase(f, 'strike', 'charge');
+      until(f, () => own(f).phase !== 'strike', 'the run\'s end');
+      return { at: { ...b.pos }, gap: solidGap(drumShape(f.ctx, dr), b.pos.x, b.pos.y, b.radius), lying: d(f).drums.filter((x) => x.way === 0).length };
+    };
+    const over = end(true);
+    const clear = end(false);
+    // The case meant: the drum still lies, and the Titan's body stands on it, deeper than a hair.
+    expect(over.lying).toBe(1);
+    expect(over.gap).toBeLessThan(-NEAR);
+    expect(over.at.x).toBe(clear.at.x);
+    expect(over.at.y).toBe(clear.at.y);
+  });
+
   it('a second drum on a Titan already staggered: one stagger, open to the later end, the times not added, and the next attack is told as it ends', () => {
     const f = titan();
     smashed(f);

@@ -23,6 +23,7 @@ import { describe, expect, it } from 'vitest';
 import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { deathBurstTicks } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
@@ -52,7 +53,7 @@ const PAUSES: Pause['stage'][] = ['menu', 'leave', 'endRun', 'restart'];
 
 /** The marks of the scene's own, each with the ticks it lives. */
 const LIFE: Record<string, number> = {
-  trace: ticksOf(LIFE_S.trace), spark: ticksOf(LIFE_S.spark), burst: ticksOf(LIFE_S.burst), ring: ticksOf(LIFE_S.ring), number: ticksOf(LIFE_S.number),
+  trace: ticksOf(LIFE_S.trace), spark: ticksOf(LIFE_S.spark), burst: deathBurstTicks(), ring: ticksOf(LIFE_S.ring), number: ticksOf(LIFE_S.number),
 };
 const KINDS = Object.keys(LIFE);
 const OTHERS = KINDS.filter((k) => k !== 'number');

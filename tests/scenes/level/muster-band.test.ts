@@ -26,6 +26,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../../../src/scenes/level/muster-band';
 import { ANY, lookFor, register, unregister } from '../../../src/world/index';
+import { modelLessEdges } from './less-edges';
 import { PHASE_1_WINDOWS, aspectOf } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (a named number of its own). */
@@ -95,7 +96,7 @@ function made(phase: Phase, attack: string = MUSTER): Made {
       mark: markOf(state, side, live ? AT.front[0] - AT.deep : -1, tick - AT.span),
     }),
   );
-  const model = new SceneModel();
+  const model = modelLessEdges();
   model.tick(state, []);
   return { state, model, sides };
 }

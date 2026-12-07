@@ -80,6 +80,20 @@ export class LaidBoxes {
   }
 
   /**
+   * The box of the row at the place `i`, counted from 0 in the order the rows were first written, or null
+   * where `i` is no place of a row (past the last, under 0, no whole number): the store's own object,
+   * written again at the next asking (WorldSink.coverBox: "read it, do not keep it").
+   */
+  row(i: number): LaidBox | null {
+    if (!(i >= 0 && i < this.count) || !Number.isInteger(i)) return null;
+    const at = this.at;
+    const out = this.answer;
+    const k = i * 4;
+    out.x0 = at[k]!; out.y0 = at[k + 1]!; out.x1 = at[k + 2]!; out.y1 = at[k + 3]!;
+    return out;
+  }
+
+  /**
    * The box about every picture laid so far for the body `id`, or null where none was: the store's own
    * object, written again at the next asking (WorldSink.laidBox: "read it, do not keep it"). A body laid by
    * more than one item of its kind before the asking has the box about them all.

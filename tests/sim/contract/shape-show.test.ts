@@ -6,6 +6,13 @@
 // its own clock. A show of ONE step (`from` and `until` both the tick it was made: a burst, a thread, a
 // beam's flash) cannot be told from a standing thing's first step by its ticks alone, so it hung through
 // the stand. The word is `show`.
+// TURNED (the lead's order of Dec 7, 2026, 2:23 AM MT, built by the scene builder, his SHOW 1: "a look of a
+// shape stands by the WORLD's ticks while the world stands under a hand, a pause or a chest, and goes on
+// from where it stood"; the lead's mail of 3:10 AM MT: the contract's places "say what is built, comments
+// alone, no type and no rule moved"): the show the scene runs out is the one ON ITS LAST TICK when the world
+// stops, and every show after a run's end; a show with life left stands with the world. A show of one step
+// is on its last tick on the tick it is made, so the word tells what it told. The two sentences are held
+// below as they are turned.
 // Held here: the key and its sentence, the scene's one sentence in src/contracts/world.ts (lent by the lead
 // at 2:34 AM MT for it), the guard the bed asks of every state of every ride (shapeShowStrays of shapes.ts),
 // and what the word does to the hash. Which shapes carry it is the weapons'
@@ -71,11 +78,23 @@ describe('WeaponShape.show: a show, or a thing that stands', () => {
     expect(words).toMatch(/hash\.ts, rule 9/);
   });
 
-  it('the scene\'s contract says what the scene gives of a show while the world stands: its four ticks earlier by what the world stood, a standing thing as the rules say it', () => {
+  it('the contract says why the word is over WeaponShape, as built since the order of Dec 7: the scene runs out a short show on its last tick, one with life left stands with the world', () => {
+    const words = sentenceOfWeaponShape();
+    expect(words).toMatch(/the scene runs a short show ON ITS LAST TICK out on its own clock/);
+    expect(words).toMatch(/one with life left stands with the world and goes on from where it stood/);
+    expect(words).not.toMatch(/the scene runs a short show out on its own clock/);
+  });
+
+  it('the scene\'s contract says what the scene gives of a show while the world stands: with life left as the rules say it; on its last tick, after a run\'s end and kept, its four ticks earlier by what the world stood; a standing thing as the rules say it', () => {
     const words = sentenceOfItemShape();
     expect(words).toMatch(/WHILE THE WORLD STANDS/);
+    expect(words).toMatch(/a show of the rules WITH LIFE LEFT \(its until ahead of the world's tick\) stands with the world/);
+    expect(words).toMatch(/goes on from where it stood/);
+    expect(words).toMatch(/a show ON ITS LAST TICK when the world stops, every show after a run's end and every kept shape/);
+    expect(words).toMatch(/SHOW_RUNS_OUT_WHEN/);
     expect(words).toMatch(/stateSince, until, endAt and keptUntil are then EARLIER than the rules' ticks/);
-    expect(words).toMatch(/by the gate's ticks the world has stood since the scene first saw the show/);
+    expect(words).toMatch(/by the gate's ticks the world has stood since the show began to run/);
+    expect(words).not.toMatch(/since the scene first saw the show/);
     expect(words).toMatch(/WeaponShape\.show/);
     expect(words).toMatch(/A thing that stands in the world .* is given as the rules say it/);
   });
