@@ -11,13 +11,14 @@
 // the rules) against the model's share (dodge_contact, dodge_tell, dodge_boss, dodge_lord) decides whether the
 // rider reacts in time. An attack he did not react to is not in his steering while it lasts.
 import { Stream } from '../src/core/rng';
-import { STEER_GRID, solidsOf } from '../src/sim/contract/index';
+import { STEER_GRID, solidCircle, solidGap, solidsOf } from '../src/sim/contract/index';
 import { thingOf, wholeOf } from '../src/sim/contract/index';
-import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, HazardShape, InputBody, SimData, State, Vec } from '../src/sim/contract/index';
+import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, HazardShape, InputBody, SimData, Solid, State, Vec } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 import { atan2, cos, hypot, sin } from '../src/core/math';
 import { slideTo, solidsWithin, wayRound } from './solids';
+import type { Stop } from './solids';
 
 /** The name of the rider's own stream. It is no stream of the rules (RULE_STREAMS) and no draw of the plan. */
 export const SKILL_STREAM = 'bots.skill';
@@ -156,6 +157,10 @@ export interface Mind {
   laneClock: boolean;
   /** Whether a place he would be at while a read mark hurts is charged more than where it lies alone asks (MindOptions.laneDread); false: the rider of every stored ride. */
   laneDread: boolean;
+  /** Whether the bodies he fights are counted inside a side cut that stands, for every heading alike (MindOptions.keptArc); false: ahead of each heading on every step, the rider of every stored ride. */
+  keptArc: boolean;
+  /** Whether the body of the fight's boss stops him in his own sums of where a heading takes him (MindOptions.bossBody); false: he reckons through it, the rider of every stored ride. */
+  bossBody: boolean;
 }
 
 export interface MindOptions {
@@ -190,6 +195,26 @@ export interface MindOptions {
    * his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
    */
   laneDread?: boolean;
+  /**
+   * A named switch, off when absent (the lead's ruling of Dec 7, 2026, 4:11 AM MT: "(1) THE KEPT ARC: while a
+   * side cut of his first weapon stands in state.shapes (tell or live) he counts the bodies inside that kept arc
+   * for every heading alike, and counts bodies ahead of a heading only on the steps no cut stands ... each
+   * behind a switch of its own, OFF as the default, so that no stored ride and no table moves until my word").
+   * Off, he counts the bodies ahead of each heading on every step, and turns at a pack through a cut whose
+   * facing the weapon has read and keeps: the turn takes him to the pack's bodies and turns no cut
+   * (work/reports/riders_builder.md, RIDERS-BA). It is his mind's alone: nothing of the rules moves. No command
+   * of bots/ turns it on.
+   */
+  keptArc?: boolean;
+  /**
+   * A named switch, off when absent (the same ruling: "(2) THE BOSS BODY: where a heading takes him is where a
+   * boss body leaves him, as bots/solids.ts does for the field solids"). Off, the place a heading takes him to
+   * is reckoned through the boss's body, which the rules hold him at the rim of: a way out of a mark that leads
+   * through the body is no way, and he was held inside the mark (work/reports/riders_builder.md, RIDERS-AZ:
+   * the Powder Ring of LA1.5). It is his mind's alone: nothing of the rules moves. No command of bots/ turns
+   * it on.
+   */
+  bossBody?: boolean;
 }
 
 export function makeMind(options: MindOptions): Mind {
@@ -210,6 +235,8 @@ export function makeMind(options: MindOptions): Mind {
     holds: options.holds ?? null,
     laneClock: options.laneClock ?? false,
     laneDread: options.laneDread ?? false,
+    keptArc: options.keptArc ?? false,
+    bossBody: options.bossBody ?? false,
   };
 }
 
@@ -772,6 +799,66 @@ export function facedOn(state: State, sx: number, sy: number): Vec {
   return { x: state.rider.dir.x, y: state.rider.dir.y };
 }
 
+/**
+ * The side cuts of his first weapon that stand on this tick, as their shapes in the state's order: the arcs
+ * (sectors) the weapon of his first slot shows as a tell or live. Not a show of one step, not a shot in flight,
+ * not a round shape, no other slot's.
+ */
+export function keptArcs(state: State): AnyShape[] {
+  const first = state.build.weapons[0];
+  if (!first) return [];
+  const arcs: AnyShape[] = [];
+  for (const w of state.shapes) {
+    if (w.slot !== 0 || w.weapon !== first.item || w.show || w.flight) continue;
+    if (w.phase !== 'tell' && w.phase !== 'live') continue;
+    if (w.shape.kind === 'sector') arcs.push(w.shape);
+  }
+  return arcs;
+}
+
+/**
+ * What stops his body within one look ahead of him: the solids of the field (bots/solids.ts) that are near,
+ * and, with the switch Mind.bossBody on, the body of the fight's boss after them.
+ * PICK (game-plan/BALANCE-feel.md l.250 makes a giant's, a boss's and a lord's body solid to the mount, and
+ * game-plan/ENEMIES-bosses.md l.128 gives the soft shove; neither gives a rider a way to reckon with one): the
+ * body he takes is the ONE the fight names (state.boss.enemyId), not gone, as a round solid of its own radius:
+ * of a step that would end inside it the part at its middle is lost and the part along its flank is kept, as
+ * the rules take his step at its rim (src/sim/rider/index.ts, throughBodies). The rules' fuller word (which
+ * bodies stand solid: a giant, a lord, no part, not the Herald of LA7 on its wide stilts; none while the
+ * safety after a hit runs) is the rider module's own (src/sim/rider/stand.ts) and no word of the contract: he
+ * reckons a body he could ride under on those steps as one that stops him, which costs him a way and walks him
+ * into nothing. It bends where a heading takes him alone: the way to his goal (wayRound) is as it was.
+ * To undo: drop the lines under `mind.bossBody` (the switch is off in every stored, judged and table ride).
+ */
+function stops(state: State, mind: Mind, solids: readonly Solid[], reach: number): Stop[] {
+  const p = state.rider.pos;
+  const near = reach + mind.senses.bodyR;
+  const about: Stop[] = solids.length > 0 ? solidsWithin(solids, p.x, p.y, near) : [];
+  if (mind.bossBody) {
+    const fight = state.boss;
+    const boss = fight && fight.enemyId >= 0 ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+    if (boss) {
+      const shape = solidCircle(boss.pos.x, boss.pos.y, boss.radius);
+      if (solidGap(shape, p.x, p.y) < near) about.push({ shape });
+    }
+  }
+  return about;
+}
+
+/** Where a heading takes him among what stops him: one look ahead on, slid along each solid in his way (bots/solids.ts, slideTo). */
+function landsAt(about: readonly Stop[], p: Vec, bodyR: number, reach: number, sx: number, sy: number): Vec {
+  const x = p.x + (sx / STEER_GRID) * reach;
+  const y = p.y + (sy / STEER_GRID) * reach;
+  return about.length > 0 ? slideTo(about, p.x, p.y, bodyR, x - p.x, y - p.y) : { x, y };
+}
+
+/** The place he judges a heading by (steerOf): where the steering (sx, sy) of the grid takes him in one look ahead, by his own sums. */
+export function ridesTo(state: State, mind: Mind, sx: number, sy: number): Vec {
+  const reach = state.build.derived.mountSpeed * mind.senses.lookS;
+  const solids = OWN.roundSolids > 0 ? solidsOf(state) : [];
+  return landsAt(stops(state, mind, solids, reach), state.rider.pos, mind.senses.bodyR, reach, sx, sy);
+}
+
 /** The steering of this tick, on the grid of STEER_GRID. */
 export function steerOf(state: State, mind: Mind): Vec {
   const senses = mind.senses;
@@ -791,7 +878,7 @@ export function steerOf(state: State, mind: Mind): Vec {
   // heading into one takes him where the slide along it leaves him. With no solid in the state's list both
   // are what they were: the goal itself and the straight place.
   const solids = OWN.roundSolids > 0 ? solidsOf(state) : [];
-  const about = solids.length > 0 ? solidsWithin(solids, p.x, p.y, reach + senses.bodyR) : [];
+  const about = stops(state, mind, solids, reach);
   const wanted = goalOf(state, mind, strike);
   let goal = wanted;
   if (wanted && solids.length > 0) {
@@ -832,23 +919,33 @@ export function steerOf(state: State, mind: Mind): Vec {
     }
     for (const t of state.field.pickups) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + pile && pulls(t.pos, senses.touchR)) far.push(t.pos);
   }
+  // THE KEPT ARC (the switch Mind.keptArc, off in every stored, judged and table ride; the lead's ruling of
+  // Dec 7, 2026, 4:11 AM MT): while a side cut of his first weapon stands, the bodies he fights are the ones
+  // inside it, whichever way he rides, and they are counted once for every heading alike; the bodies ahead of
+  // a heading are counted only on the steps no cut stands.
+  // PICK (game-plan/GAME-PLAN-systems.md l.92, "Forward weapons use it", says whose facing a forward weapon
+  // takes and not when a cut reads it; the state says of no shape whether its facing is kept): every arc his
+  // first weapon shows as a tell or live is taken for a cut whose facing is read and kept (keptArcs). On rules
+  // whose cut turns with him on every step this counts a pack he could still turn at as out of his cut. A
+  // body is inside an arc where the arc reaches its rim, at the place he looks ahead to (Seen.foes).
+  // To undo: `kept` always empty.
+  const kept = mind.keptArc && strike > 0 ? keptArcs(state) : [];
+  let inKept = 0;
+  for (const f of kept.length > 0 ? seen.foes : []) {
+    if (kept.some((arc) => shapeDistance(arc, f.x, f.y) < f.r)) inKept += OWN.fightPull * (f.elite ? OWN.eliteWeight : 1);
+  }
   let best: Vec = { x: 0, y: 0 };
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
-    let x = p.x + (sx / STEER_GRID) * reach;
-    let y = p.y + (sy / STEER_GRID) * reach;
-    if (about.length > 0) {
-      const at = slideTo(about, p.x, p.y, senses.bodyR, x - p.x, y - p.y);
-      x = at.x;
-      y = at.y;
-    }
+    const { x, y } = landsAt(about, p, senses.bodyR, reach, sx, sy);
     let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread);
     for (const t of loose) if (dist(x, y, t.x, t.y) < t.at) cost -= OWN.gatherPull;
     for (const t of far) {
       const d = dist(x, y, t.x, t.y);
       if (d < pile) cost -= OWN.pilePull * (1 - d / pile);
     }
-    if (strike > 0) {
+    if (kept.length > 0) cost -= inKept;
+    else if (strike > 0) {
       const faced = facedOn(state, sx, sy);
       for (const f of seen.foes) {
         const ahead = (f.x - x) * faced.x + (f.y - y) * faced.y;
