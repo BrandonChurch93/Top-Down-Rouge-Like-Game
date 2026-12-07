@@ -2,6 +2,39 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 12:39 AM MT: the tables and the wordings no file of the game names, read for the first ten minutes (code 78cdf0db over 72225742; no data moved)
+
+The lead's word of 12:31 AM: "YOUR NEXT: yes (the tables and wordings no file of the game names, rows to the mapper, one counting line to me)." Read on this tree (the second head of T55, 657fe240, under it) against work/OWED.md rev 164 (agent/phase2-map, by the API; no fetch). The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
+
+**THE COUNT: no new row. Of the 24 offers of the data and the 128 wordings that no file of the game names, none is a fault a player meets in the first ten minutes that has no row.**
+
+**The data's offers (`node pipeline/data-unread.mjs`: 24, all 24 hand readings stand): 24 = 0 with a fault open and no row + 3 with a row already + 6 met, no fault found + 2 not met in the first ten minutes + 13 never a player's.**
+
+- With a row already (3): `views.regularMovePoseRate` (O1448: read out of the plan's words by a pattern; the same rates), `views.composeDefaults` (O654: the typed 1.2 of src/ui/own-words.ts l.52; the same number), `views.landRuleNames` (O1858 and O1867: the Land view's binder; levels 2 and 3 of lands 2 to 8, so not in the first ten minutes).
+- Met, no fault found (6): `views.armourSetPrices` (NEWLY HELD, below), `views.quarterBonusMarks` (the contract reads the setting's own words; tests/sim/contract/state.test.ts takes the view beside it), `bossAttackCards`, `soundCueIsLoop`, `soundEndLines`, `soundTriggerLines` (each the same list read whole by another door; where the sound itself ends a loop was not read).
+- Not met in the first ten minutes (2): `views.landRuleAttacks` (a land's rule begins in land 2), `views.rosterRaises` (no Summoner in land 1).
+- Never a player's (13): the eleven that are the model's, a test's or a tool's alone; `packsPlanTable` and `packsPlaceholders` (the build setting packs is off in the showcase build).
+
+**The wordings (`node pipeline/words-unread.mjs`: 128 keys no file names, all 128 hand readings stand): 128 = 100 shown by a way the list does not see + 2 shown under another key + 9 not shown by the plan's own line + 17 open, and each of the 17 has its row.**
+
+The 17 by their rows: O1786 (4: `run.card.hint_read_all`, `run.card.tool_dim_hold`, `_banish`, `_skip`), O1788 (6: `menu.common.close`, `menu.land.found_named`, `menu.land.longest`, `menu.land.best_lord`, `menu.codex.hint_evolve`, `menu.codex.lands`), O1789 (5: `run.defeat.ring_heading_lord`, `run.result.achievement_moved`, `run.result.look_won`, `run.result.land_open`, `run.result.mount_won`), O1857 (1: `menu.abandon.receipt`), O1858 with O1867 (1: `menu.land.event_rule`).
+
+Which of the 17 a player can meet in the first ten minutes, by where the plan's own row puts each (read, not seen on a screen):
+
+- Yes (4): `run.card.hint_read_all` (the first Level Up of a player whose last input was a finger: addendum 037, rule 15; routed "after the letter of Brandon"), `menu.common.close` (the name of a panel's X for the key legend and a screen reader), `menu.codex.lands` and `menu.codex.hint_evolve` (the Codex opens from the menu).
+- Yes, if he abandons a ride (2): `menu.abandon.receipt`, `menu.land.longest`.
+- Not found in play (3): `run.card.tool_dim_hold`, `_banish`, `_skip` ("no item card is on the hand", game-plan/GAME-PLAN-text.md l.169 to l.171; a card that is no item is the fallback "of a full build", src/sim/contract/types.ts l.234). MEASURED by a scratch ride, NOT committed: the first level of land 1, seeds 1 to 3, the bed's `EveryTickRider(seed, true)`, 600 s of the world's clock each: 12 hands, 0 with no item card (12:33 to 12:35 AM).
+- NOT MEASURED (1): `menu.land.found_named` (after a level's weapon is revealed; which level of land 1 reveals one was not read).
+- No (7): the five of O1789 (a lord's ring, a Victory, a lord's first defeat), `menu.land.best_lord` (a lord's level), `menu.land.event_rule` (lands 2 to 8).
+
+**The test (tests/data/worked-settings-equal.test.ts, +1; the file holds 12).** Each of the 12 gold armour sets costs in the Store (`ITEMS` of src/ui/binders/store.ts) what `armourSetPrice(id)` names for it, 600 to 1,500; the view's list and its prices by id agree. It closes the words "not measured that each set's cell equals the view's row" of the row `price_armour_sets`. NOT RED FIRST (the game agrees already); shown able to fail on a scratch copy (the price moved by 1: 1 failed, 11 passed), the copy removed and never committed. Notes: one row of pipeline/data-unread.read.tsv, one of pipeline/settings-unread.read.tsv (139 of 139 stand).
+
+**Seen in the scratch ride and NOT JUDGED (the rider is the test bed's, which keeps away from every body, and no player):** his first hand came at 301.7 s, 262.0 s and 301.2 s of the world's clock, and no chest opened in 600 s on any of the three seeds; the wave clock stood at 300.0 s on seeds 1 and 2 at the end (the first fight held it). The plan has the first chest at about two minutes (game-plan/BALANCE.md l.60). Whether a player who rides into the bodies levels up and meets his chest when the plan says is the bots' to say, not this ride's.
+
+**MEASURED on the staged tree of this code, alone on this machine, 12:37:14 to 12:38:31 AM:** data:check 0; plan-values 0; tsc 0; build 0; my list 98 files, 475 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole npm test was not run, by the standing order.
+
+**PICKS: none new. NOT DONE / NOT MEASURED:** nothing here was seen on a screen; the 16 stored rides stay NOT PLAYED on my tree. Disk 3,711 MB free; nothing fetched.
+
 ## Dec 7, 2026, 12:28 AM MT: the 48 settings that stand only in the plan's record, read for the first ten minutes (code 8e2ed722 over cd9ee1f5; no data moved)
 
 My own next pick of the 12:15 AM mail, built on with no word against it: "the same first-ten-minutes reading of the 48 settings that stand only in the plan's record in the data (no code, no view), rows to the mapper, one counting line to you; no mover." Read on this tree, which holds the second head of T55 (657fe240) under it. The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
