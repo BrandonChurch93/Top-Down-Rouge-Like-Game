@@ -1,5 +1,81 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 77: THE SECOND T55 TRIAL HEAD 657fe240 MERGED UNDER J 76; MY LISTS ON THE MERGED TREE; THE WALL'S CASE SEEN (a still, the Wall Stun); THE LUNGE COUNT FOR O1885 (Dec 7, 2026, 12:20 AM MT)
+
+THE HEAD: agent/boss-39. Over J 76 (8d2515b3) one merge commit, 7d91591c2ddda5ae02f8230571a4129026aecb96
+(parents 8d2515b3 and trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52, the trailer on it), and this report.
+Never rebased, never forced. The lead's mail of 11:33 PM MT Dec 6.
+
+THE MERGE.
+- Clean: no conflict. DID IT TOUCH A FILE OF MY PIECE: NO. MEASURED: `git diff --no-renames --raw 9909ab68
+  657fe240` names six paths (judged/README.md, judged/la1-10-all-seed-20261203-ipad.json,
+  pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv, tests/sim/cards/outside-rides.list.ts,
+  work/reports/sandbox_prober.md), the six the lead named; `git diff --stat <the merge> 657fe240` names five,
+  the files of my piece and nothing else (src/sim/boss/index.ts, tests/sim/boss/breaker-sign-held.test.ts,
+  tests/sim/boss/charge-short-lane.test.ts, tests/sim/boss/lanes.test.ts, work/reports/boss_builder.md).
+- The fetch: the head by its full sha with 6,440 MB free, then its six blobs by their names; no branch name
+  fetched.
+
+MEASURED ON THE MERGED TREE 7d91591c (hours MT, Dec 7; each run alone, niced).
+- `nice npx tsc --noEmit`: exit 0 (12:06 AM).
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts` (12:06 to 12:19 AM): 287 files: 282 passed, 1 failed, 4 skipped;
+  4,865 tests passed, 1 failed, 37 skipped, 11 todo; 768.52 s.
+- THE ONE RED, MINE AND KNOWN (J 75, J 76): tests/capture/players-ride.test.ts,
+  judged/la1-1-none-seed-20261202-wide.json: 118 of 121 checkpoints equal (checkpoint 119, step 44579). It is
+  the stored ride the short-lane rule of J 75 moves; by the lead's word of 10:24 PM Dec 6 it is made anew ONCE
+  on his join of the round's movers, not by me.
+- THE TRIAL'S OWN RED OF J 76 IS GONE: judged/la1-10-all-seed-20261203-ipad.json passes in this run (the ride
+  recorded anew in the second head).
+- `nice npm run build`: exit 0, dist/ holds 987 files (12:20 AM).
+- NOT RUN: the whole `npm test` (the lead's order of Dec 6, 3:36 AM).
+- DOES A STORED RIDE MOVE: by my piece one, the wide ride above, as in J 75 and J 76; by the merge none.
+- Free disk 6,438 MB.
+
+THE WALL'S CASE SEEN (the lead's rulings of 11:07 PM and 11:09 PM Dec 6). No file of the repo moved for it;
+everything below is STATED: read by a scratch pilot of mine out of the fight's own bag, held by no test.
+- THE RIDE: the start and seed of judged/la1-1-none-seed-20261203-wide.json with keptAlive, the knight sending
+  no steering until the Ogre's fight (step 37937), then keeping on the ring wall behind the Ogre; hands answered
+  with the first card. No player's ride, no judged view; a scratch file under out/work/rides (git ignores it).
+- THE CHARGES TOLD IN IT: 8.000 L (uncut); 1.960 L (the wall alone; Wall Stun, then the Smash's tell at once,
+  no rest); 0.798 L (the wall alone, under the front of 1 L), told at step 39541 (tick 38781), the Ogre's
+  middle 0.800 L from the wall, the knight's 0.36 L, 0.960 L between them.
+- THE 0.798 L CHARGE TO ITS END: strike step 39607 (tick 38847), 6 ticks; WALL STUN step 39613 (tick 38853)
+  to tick 38961, 108 ticks, the card's 1.8 s, the Ogre open from its first tick; then the loop's opening at
+  step 39721 (this Charge was the loop's last step). The knight standing in the lane took the hit. The Ogre's
+  middle stood 0.443 L from the wall through the stun.
+- THE STILLS (`npm run view --replay ... --tick N --window wide`, each PASS; 640 x 480 cuts at true size
+  mailed to the lead): step 39573, the warning: a pink plate wider than long under the knight, between him and
+  the wall's curve; it reads as a plate at his feet, not as a lane from the Ogre. Step 39622, the stun: the
+  Ogre at the wall's line with the club up, no mark; the stun cannot be told from his standing.
+- RULED by the lead (11:09 PM, 11:15 PM): told and run as before, no change of the mark; the Ogre's stunned
+  picture is a row for the mapper, not mine.
+
+THE LUNGE COUNT FOR O1885 (the lead's ruling of 11:07 PM, Q2). STATED: a scratch probe of mine (the head's
+index.ts with a line pushed where a lunge is laid and where lungeFrom refuses one; put back and compared equal
+after) over 12 scratch rides; none stored, none handed in.
+- THE RIDES: `node tools/judged.mjs --ride LA1.2,LA1.4 --rider all|none --window wide --seed N` for the seeds
+  20261202, 20261203, 20261204 (LA1.2 holds the Pack Flanker's giant, LA1.4 the Charger's): 10 clear, 2 deaths
+  (LA1.4 none 20261202, no lunge laid in it; LA1.2 none 20261203). Each played again equal to its own checkpoints
+  under the probe.
+- LAID: 59 lunges: 36 Giant Cut-in, 18 Giant Ram, 5 Pounce Chain. No Wall Breaker came.
+- CUT SHORT OF THE CARD'S LENGTH: 6. By the ring wall alone 1 (a Ram, 3.939 L of 4.8, over its width of
+  1.9). By a long solid 5.
+- UNDER THE MARK'S WIDTH: 4 of the 59, every one by a long solid: Cut-in 0.483 L (LA1.2 all 20261204, step
+  19161; width 1.3), Ram 0.274 L (LA1.4 all 20261204, step 27841; width 1.9), Pounce Chain 1.180 L and
+  0.270 L (LA1.2 none 20261204, steps 18992 and 19560; width 1.3). One more by a long solid stood over the
+  width (Cut-in 1.343 L).
+- REFUSED ALREADY (a travel under one tick's stride, lungeFrom): 9, all at 0.000 L against a long solid, all
+  in LA1.2 none 20261204 (2 Pounce Chain, 7 Giant Cut-in on seven ticks running, steps 19248 to 19254).
+- The stored rides showed 0 and 0 (J 76); these show the case is met.
+
+PICKS: none new. Standing: 1 (index.ts, runLane: the ring wall alone told as before; RULED YES 10:24 PM Dec 6).
+
+NOT DONE.
+- O1885 (the giants' lunge under its mark's width): nothing built; my pick mailed 12:06 AM (the Charge's
+  rule: a lunge a SOLID cuts under its mark's width is not laid; the ring wall alone left); the lead's word.
+- O1300, O1849: on the lead's word after the landing. O1827, O1826, O1512: open.
+
 ## J 76: THE T55 TRIAL HEAD 9909ab68 MERGED UNDER J 75; MY LISTS ON THE MERGED TREE; A STORED RIDE THE TRIAL ITSELF MOVES; THE COUNTS OWED (the wall alone, the lunges) (Dec 6, 2026, 11:02 PM MT)
 
 THE HEAD: agent/boss-39. Over J 75 (66f778b6) one merge commit, a1b9c060dd0b474d62025eed23dc91db438d9f7e
