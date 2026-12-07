@@ -4,6 +4,107 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 109: THE WORST RIM ON THE PAGE: THE INDICES AND THE TIME OF THE VIEW'S DRAWING, SQUARE AND FADED; THE PIECE BEHIND A WALKING HOUND (Dec 7, 2026; written 5:11 AM MT, clock read)
+
+The lead's mail of 4:48 AM MT (MARKS 108 000507c8 RECEIVED): "(b) THE COST: YES, count the indices on a dev lay of
+the Quakes band with its square view, as you pick. AND WITH IT, WANTED IN THE SAME ROW: the time of one step of
+the views drawing of that mark, square and faded, at 6 bodies and at 24 along the rim (your machine, software
+card, said so) ... Build no cure. ... say in one line what that shape would make of the 3,926 ... THE FRESH EYE
+LINE, the piece that grows behind a hound at steps 9 to 11 and reads as a dark bar he drags: tell me in your next
+mail whether it is the box of the body alone or the box of his health mark too, and how long the bar is at its
+longest in px on the computer".
+
+Branch `agent/world-marks-edge-walk`, over MARKS 108 000507c8 (not rewritten). No code of the game is changed:
+dev files, one proof, this report. No cure is built.
+
+WHAT IT HOLDS, a rev a thing.
+- 7bc544e85 dev: `dev/edge-lay.ts`, the word `worst` (the Quake Stomp's band, kit card B3 by name, laid live about
+  the place; the knight in its gap; plain hounds along its outer outline, or over its band in six rows);
+  `dev/edges-game.ts`, the views `square` and `faded`; `dev/edge-cost.mjs`, the tool; `dev/edge-still.mjs
+  --worst`; `dev/edge-walk-strip.py --from --zoom` and the longest piece a step.
+- this rev: one sheet under assets-src/marks/proof/, and this report.
+
+THE ROW (MEASURED by dev/edge-cost.mjs, one run alone and niced, 30 pictures a view with the first left out; a
+tool's run on this machine, no test holds a time). HAND-SET lay, HELD window. Drawn in software (SwiftShader,
+Chromium 159): the GPU is UNKNOWN. ONE mark in the picture. The time is the median of the VIEW'S DRAWING ALONE
+(the scene's draw: the list made and laid, the parts handed; nothing asked of the card), by the tool's clock on
+its own side; each time holds one call into the page (median 0.64 ms computer, 0.82 ms phone), not taken off. A
+step of the game is 16.7 ms (`sim_step_hz`).
+PROVED by the tool in every case: the page's read of the boxes is the painter's (the picture `faded` is the
+picture as built, pixel for pixel); and the pictures `square` and built differ.
+
+| window | bodies asked (drawn in the window) | indices: no edges / whole / square / faded | the view's drawing, ms: no edges / whole / square / faded |
+|---|---|---|---|
+| computer 1920x1080 | nobody | 9,450 / 12,546 / 12,636 / 13,080 | 2.50 / 2.95 / 2.75 / 4.37 |
+| computer | 6 along the rim (4) | 9,498 / 12,594 / 12,990 / 15,084 | 2.46 / 3.04 / 3.45 / 5.15 |
+| computer | 24 along the rim (14) | 9,618 / 12,714 / 14,097 / 19,836 | 2.88 / 2.68 / 4.26 / 8.16 |
+| computer | 150, cap_phone, over the band (132) | 11,034 / 14,130 / 14,910 / 19,551 | 4.22 / 6.62 / 7.23 / 17.42 |
+| computer | 300, cap_computer, over the band (266) | 12,642 / 15,738 / 14,391 / 18,942 | 3.73 / 3.31 / 10.04 / 27.70 |
+| upright phone 1179x2556 | nobody | 9,342 / 12,438 / 12,540 / 12,984 | 1.86 / 1.90 / 2.26 / 3.41 |
+| upright phone | 6 along the rim (4) | 9,390 / 12,486 / 12,921 / 15,042 | 1.94 / 1.87 / 2.29 / 3.62 |
+| upright phone | 24 along the rim (18) | 9,558 / 12,654 / 14,433 / 21,561 | 1.96 / 1.91 / 3.28 / 7.06 |
+| upright phone | 150, cap_phone, over the band (138) | 10,998 / 14,094 / 14,304 / 18,120 | 1.94 / 2.23 / 5.24 / 18.74 |
+| upright phone | 300, cap_computer, over the band (278) | 12,678 / 15,774 / 14,208 / 18,369 | 2.48 / 2.79 / 8.52 / 27.89 |
+
+- Draws: 4 in every case and every view. The fade adds no draw.
+- THE BAND IS LARGER THAN THE WINDOW: of 24 bodies along the rim 14 stand in the computer's window and 18 in the
+  phone's (of 6, 4 in both); a body outside the window is not drawn and cuts nothing. So the row is what a window
+  can show of this mark, and the test's 3,926 parts (24 bodies, all cutting) is not reached in either window.
+- THE 95TH AND THE WORST of the view's drawing, faded: 24 along the rim, computer 32.09 and 44.74 ms, phone 25.09
+  and 26.61; cap_computer over the band, computer 47.60 and 62.34, phone 70.13 and 84.04. Square: 24 along,
+  computer 9.85 and 28.47, phone 4.44 and 4.48; cap_computer over the band, computer 19.58 and 26.37, phone 14.81
+  and 18.92. The spread of these on a machine that draws in software beside the page is wide (the view with no
+  edges has a worst of 7 to 43 ms): the medians are the figure, the worsts are said and not leaned on.
+- THE WHOLE PICTURE to the card's end is 292 to 352 ms a picture on the computer and 415 to 498 ms on the phone
+  in every view (the software card's work): the fade cannot be told in it (24 along the rim, computer: square
+  296.2 ms, faded 291.9).
+- WHAT THE ROW SAYS. On this machine the faded cut of ONE such mark costs, over the picture with no edges'
+  listing: 2.7 ms at 6 along the rim, 5.3 ms at 24, 13 ms under cap_phone and 24 ms under cap_computer (computer
+  window); the square cut 1.0, 1.4, 3.0 and 6.3 ms. Under cap_computer on this band the faded edges alone are
+  longer than a step of the game on this machine. How a player's machine stands to this one is UNKNOWN.
+- NOT IN THE ROW: more than one mark at once; health marks on the bodies (plain hounds wear none); a real GPU; a
+  phone; the game itself (the lay is HAND-SET).
+
+THE ONE LINE ON WHAT THE NEW SHAPE WOULD MAKE OF THE 3,926 (STATED: a probe of mine, since removed, with the
+test's own boxes; no test holds it). Of the 3,926 parts at 24 bodies, 502 are at full strength (the lines beyond
+the fade's length) and 3,424 are the three steps (1,713 with one step, 2,600 with two). With one fading box a
+cut end a line the three steps become 96 parts (24 bodies, two ends, two lines): about 600 parts, UNDER the
+square cut's 1,030, because the full line then stops farther from each box where the arc is laid as short
+pieces. At 6 bodies: 272 and 24, about 300, against 256 square and 1,200 faded.
+
+THE PIECE BEHIND A WALKING HOUND (steps 9 to 11 of the strip of MARKS 108).
+- It is the box of THE BODY ALONE. The walkers are plain hounds and wear no health mark; the view's list at those
+  steps holds four boxes of bodies and one health mark, the knight's, which touches neither piece (STATED, read
+  from the stills' facts: at step 11 the upper piece's left side is the right side of the middle hound's box,
+  x 894 px, and its top is the foot of the upper hound's box, y 618 px).
+- HOW LONG (MEASURED by dev/edge-walk-strip.py, corner to corner of the piece's box, computer): 34 px at step 9,
+  39 px at step 10, 40 px at step 11 (0.37 L). The lower piece is 34 and 39 px at steps 9 and 10 and has joined
+  the line at step 11; the upper is 29, 34 and 40 px.
+- THE SHEET, HAND-SET and HELD, for the lead's look: `Dusk Knight - the piece of edge that grows behind a walking
+  hound steps 8 to 11 at 300 percent computer HELD - 3738x3242.png` (the same stills as MARKS 108, each pixel
+  three by three, nothing smoothed; made by the same script, which proved before it wrote that the steps differ
+  and each has an edge). Looked at by me at 100 percent of the sheet, that is 300 percent of the game.
+- WHAT A FRESH EYE WOULD FAULT ON IT (kit/FAULTS.md). visible seam or edge: each piece begins on a straight
+  side of a box, a step of the dark line's full breadth in the white of the cut, a tail's length behind the
+  hound. one thing reads as another: at 300 percent I read the pieces as the rim coming back behind the body,
+  not as a bar; at true size, in the strip of MARKS 108, the lower one reads for two steps as a short dark bar
+  under the hound's tail. flicker or pop: none in these steps (px that are edge for one step alone at steps 8, 9, 10: 2, 3, 1; the last
+  step has no step after it).
+
+MEASURED on this tree (the rev before this report; one proof and this report since).
+- The quick LIST of the marks, alone and niced, nothing beside it: 189 files, 3295 passed / 0 failed / 0 skipped,
+  214.2 s. tsc 0, alone. Build 0, alone.
+- The whole `npm test` is NOT RUN. Stored rides NOT PLAYED. No film. No real GPU. Free space 8.3 GB.
+
+TAKES: 0 made, 0 kept.
+
+NOT DONE (new rows; the lists of MARKS 108 and 107 stand under it).
+- The same row with every one of 24 bodies in the window (no window of the game holds the band).
+- The row with health marks on the bodies, with two marks at once, on a real GPU.
+- A test that holds the count with one fading box an end (the shape is not built).
+
+
+
 ## MARKS 108: A CROWD WALKING ACROSS A RIM, STEP BY STEP (THE STRIP OWED), THE ONE LINE ON THE MESH, AND THE WORST RIM IN PARTS (Dec 7, 2026; written 4:46 AM MT, clock read)
 
 The lead's mail of 4:25 AM MT (MARKS 107 08dbfbb7 TAKEN): "OWED WITH YOUR NEXT SHA, for my look, because a still
