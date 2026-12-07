@@ -6,6 +6,65 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### G2 T54: THE DAMAGE'S WINDOW RESTS ON WHOLE ROWS WHERE THE HINT MADE IT SHORTER (Dec 6, 2026, 3:44 PM MT)
+
+The lead's yes of 2:41 PM MT: "by my rule of 8:50 AM (what scrolls rests on whole rows): the window of the damage
+rests on whole rows where the hint made it shorter, red first, a child of bf9cd81f". Branch
+`agent/screens-2-t54-damage-rows`, four commits over bf9cd81f: 0c7fd001 RED, 1837b989 the cure, b5601552 RED of a
+fault I saw on my own still, 9313d589 its cure. Files of mine: `src/ui/binders/results.ts`,
+`tests/ui/binders/results-first-buy.test.ts`, this report. MANIFEST.json not moved; no layout file touched.
+
+WHAT IT DOES.
+- `lineOfTheForm` tells the damage's rows it made shorter (their composed window, or the box that `layRing` makes
+  a window of where the rows pass it); `listsAtRest` rests that window on whole rows on every shape
+  (`restWhole`: the rows over the one its foot would cut grow alike, in halves of a unit, till the foot is a whole
+  row's foot; at its end the list is longer by what brings the window's top to a row's top). It keeps its height:
+  no row is given up for a bare band. Before, the damage's own window kept `layRing`'s rule alone (a third of the
+  last row may show, LR494 (2)(h)), and with the hint its foot cut a row through its words.
+- `tallerRow` (the growing of a row at rest, used by `restWhole` on every shape): the words that stand over or
+  under the row's middle (the name over its figures) go down together by half of what the row grew, so they stay
+  as near as they stood, in the row's middle. Before, the name stayed at the row's top and the figures went to its
+  foot. Grounds and rules as before.
+
+RED FIRST, MEASURED, each test alone. 0c7fd001: 22 windows of the damage made shorter by the hint over the builds
+of one weapon to as many as a file has rows (computer and iPad at the three Text sizes; the phones' rings hold no
+such window), 19 faults. After 1837b989: 0. The second red: 2 faults (defeat_boss_ring_ipad_t125, six weapons: the
+words of the two rows in view 23.5 and 23 apart, those of a row not grown 0). After 9313d589: 0.
+
+MEASURED on 9313d589: results-first-buy 8 passed; `npx vitest run tests/ui/binders` 90 files passed, 736 passed,
+5 expected fail, 2 skipped, exit 0 (3:32 to 3:34 PM MT by clock reads); tsc 0; plan-values --check 0; npm run
+build 0. OVER THE SECOND HEAD OF T53 (bb603347, the lead's word of 3:35 PM MT), by a merge of my own clone that is
+not pushed: tests/ui/binders 90 files passed, 737 passed, 5 expected fail, 2 skipped, exit 0 (3:41 to 3:43 PM);
+tsc 0; plan-values 0; `git merge-tree` of the chest tile and of the hand's sheet with that head: no conflict.
+NOT RUN: the whole npm test. No file of the row calls git.
+
+STILLS (scratch, mailed, not committed): the built game, a real ride into the first ring ended by End the run;
+SET BY THE PROBE'S HAND: six weapons with six damages, and the fact of the first buy. Before = the build of
+e94942f1. Four sheets: computer and iPad at Text 100 and 125, the hint shown, before | after, with what differs at
+its own pixels. The script proves that the hint changes each still, that with no hint the two builds draw the
+same (0 px in all), and says how far after differs from before with the hint: 3.57, 4.01, 3.56, 2.16 percent of
+the pixels. The two phones at Text 125: 0 px differ, with the hint and without (their rings hold no window of the
+damage that the hint makes shorter; shot, no sheet). STATED figures of a probe, not held by a test.
+
+MY OWN LIST OF FAULTS, from the look at the four sheets:
+a. iPad, Text 125, six weapons: TWO rows in view where three stood cut; each grew by 23, so they stand in much
+   air. Whole, and loose. With five weapons at that size my probe gave rows of uneven heights (71.5, 45, 71.5,
+   38.5, 38.5; STATED, not looked into: I take it for names of one line and of two).
+b. The same still: the picture of a row that grew is drawn larger than the pictures of the rows under it (its
+   box grows with the row).
+c. Where the window now ends on a row's foot, the soft band lies over that row's own air: only the bar says
+   that more rows are under it (computer and iPad, Text 100).
+d. Computer, Text 150, four to six weapons: the rows stand at thirds of a unit (75.33): `layRing`'s own rest
+   divides by the rows; it was so before this row, with the hint and without. Not cured here.
+e. NOT SHOT: Text 150; builds of fewer than six weapons; a ring with a weapon revealed.
+f. The kit builder's child 9e27ec1e (KIT 84) writes results.ts too (the knight's place, FIELD_DIM): other lines
+   than mine: `git merge-tree` of 9313d589 with it gives no conflict (MEASURED); the tests on the two together
+   NOT RUN.
+
+PICKS (2, marked in the code): (1) the damage's window keeps its height and its rows grow, rather than the window
+ending on a bare band as the other windows the hint made shorter do where they cannot rest; (2) the words of a row
+that grew go to the row's middle together, on every shape (the sideways phone's rest uses the same growing).
+
 ### G2 T54 rev 2: THE HINT IN A RING ON THE SIDEWAYS PHONE AT TEXT 125 AND 150 (Dec 6, 2026, 2:28 PM MT)
 
 The lead's yes of 2:14 PM MT: "the sideways phone at Text 125 and 150 in a ring keeps its own buttons and the

@@ -566,14 +566,23 @@ function thingsOf(pane: LayoutElement, apart = false): Thing[] {
   return out.sort((a, b) => a.top - b.top);
 }
 
-/** A row of the damage taller by `more`: as `layRing` grows one (what spans its middle grows, what stands under it goes down). */
+/**
+ * A row of the damage taller by `more`: as `layRing` grows one. What spans its middle grows; a ground or a rule
+ * under its middle goes down by it, one over it stays. The WORDS that stand over or under the middle (the name
+ * over its figures) go down together by half of it, to the half unit, so the name and its figures stay as near
+ * as they stood and the room the row gained is shared over and under them (seen on the iPad at Text 125 with
+ * six weapons, Dec 6, 2026: the name at the row's top, the figures at its foot, 23 apart).
+ */
 function tallerRow(row: LayoutElement, more: number): void {
   const was = row.box![H]!;
+  const lift = toHalf(more / HALF);
   row.box = [row.box![X]!, row.box![Y]!, row.box![W]!, was + more];
   for (const k of kids(row)) {
     if (k.box === undefined) continue;
-    if (k.box[Y]! >= was / HALF) k.box = [k.box[X]!, k.box[Y]! + more, k.box[W]!, k.box[H]!];
-    else if (footOf(k) > was / HALF) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + more];
+    const spans = k.box[Y]! < was / HALF && footOf(k) > was / HALF;
+    if (spans) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + more];
+    else if (saysWords(k)) k.box = [k.box[X]!, k.box[Y]! + lift, k.box[W]!, k.box[H]!];
+    else if (k.box[Y]! >= was / HALF) k.box = [k.box[X]!, k.box[Y]! + more, k.box[W]!, k.box[H]!];
   }
 }
 
@@ -787,12 +796,20 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   if (gave.length > 0) growOwnWords(elements, file, (el) => gave.includes(el));
 }
 
+/** The window of the damage's rows that the hint of the first buy made shorter: the composed one, or the one layRing made of a box made shorter. */
+const ofTheDamage = (pane: LayoutElement, shorter: ReadonlySet<LayoutElement>): boolean => pane.name === ROWS_WINDOW && (shorter.has(pane) || kids(pane).some((k) => shorter.has(k)));
+
 /** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest on the sideways phone and in a window made `shorter` (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
 function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
   sumOutside(elements, file, shorter);
   const homes = [elements, ...[...each(elements)].map(kids)];
   for (const pane of [...each(elements)].filter((el) => isWindow(el) && el.box !== undefined)) {
-    if (file.shape === SIDEWAYS) restWhole(pane);
+    // THE DAMAGE'S OWN WINDOW the hint made shorter (the lead's yes of Dec 6, 2026, 2:41 PM MT: "by my rule of
+    // 8:50 AM (what scrolls rests on whole rows): the window of the damage rests on whole rows where the hint made
+    // it shorter"): whole rows at its start and its end on every shape, where layRing alone lets its foot show a
+    // third of a row (LR494 (2)(h)). It keeps its height: no row of it is given up for a bare band.
+    const damage = ofTheDamage(pane, shorter);
+    if (file.shape === SIDEWAYS || damage) restWhole(pane);
     // A window the hint of the first buy made shorter than the composer laid it (lineOfTheForm) rests on whole
     // things on every shape (the lead's row (2) of Dec 6, 2026, 8:51 AM MT: "NO ROW CUT THROUGH ITS WORDS at
     // rest"), the plate of the gold's sum and its note each a thing: the plate stands whole where its note is cut.
@@ -800,7 +817,7 @@ function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' |
     // Where it cannot rest so (two lists side by side: the sideways phone's larger Text sizes, where the sum has
     // no room outside the list), it ends on the top of the highest thing its foot would cut. PICK (no line rules
     // a window of two lists that the hint made shorter): a bare band over the buttons rather than a line cut.
-    if (shorter.has(pane)) {
+    if (shorter.has(pane) && !damage) {
       const cut = thingsOf(pane, true).filter((t) => t.top < pane.box![H]! - HAIR && t.foot > pane.box![H]! + HAIR);
       if (cut.length > 0) pane.box = [pane.box![X]!, pane.box![Y]!, pane.box![W]!, Math.min(...cut.map((t) => t.top))];
     }
@@ -903,8 +920,9 @@ function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null, file:
     const band = over.filter((el) => footOf(el) > top - room + HAIR);
     for (const el of band) {
       const shrinks = el.box![H]! > give && (isWindow(el) || kids(el).length === 0 || kids(el).some(isRow));
-      // The damage's own window rests by its own rule (layRing: a third of its last row, or nothing).
-      if (shrinks) { el.box![H] = el.box![H]! - give; if (isWindow(el) && el.name !== ROWS_WINDOW) shorter.push(el); continue; }
+      // The damage's rows are told too, by their window or by the box that holds them (layRing makes that box a
+      // window where the rows pass it): their window rests on whole rows (listsAtRest).
+      if (shrinks) { el.box![H] = el.box![H]! - give; if (isWindow(el) || kids(el).some(isRow)) shorter.push(el); continue; }
       const was = el.box![Y]!;
       el.box![Y] = was - give;
       for (const o of over) {
