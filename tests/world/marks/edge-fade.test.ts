@@ -93,6 +93,16 @@ const END_SHARE = 0.4;
 const EDGE_SHARE = 0.85;
 // The closing wedge's trials: the places asked on a join, so many to the pale line's breadth.
 const JOIN_GRID = 5;
+// The half side of the box beside a mark's own cut (L) and how many of the fade's steps lie between the two;
+// the length of a point in a view so far that the lines are broad against a small ring (L: the test's own,
+// no view of the game); the widest way round a straight part of a ring's line stands for (edge-fade.ts,
+// BEND_MOST: a sixteenth of a turn); how far apart two small boxes on a rim stand, in turns of the rim: the
+// first, the step and the count.
+const STEP_BOX = 0.05;
+const STEPS_SEEN = 2.5;
+const FAR_POINT_L = 1 / 10;
+const STRAIGHT_MOST = Math.PI / 8;
+const APART = { first: 0.5, step: 0.02, count: 26 } as const;
 const N = paintNumbers();
 const W = widths(N, POINT_L, true);
 const IVORY = parseInt(settingWord('edge_ivory_rgb').slice(1), 16);
@@ -647,6 +657,33 @@ describe('all that the edges\' listing lays fades alike', () => {
     }
   });
 
+  it('a fade that runs into the mark\'s own cut: flat parts in the fade\'s steps, each at the strength of its middle, and no fading box there (law 9)', () => {
+    const bare = SHAPES['a disk']!;
+    const hole = holeAt(bare);
+    const mark = { ...bare, hole } as WorldItem;
+    const c = cardOf(bare);
+    const rim = c.r + N.outsetL;
+    // A small box on the rim, beyond where the strip's side crosses it: between the two lie two steps and
+    // a half of the fade toward the strip (a square box reaches along a rim as its side stands to it).
+    const at = [0, 1, 2].reduce((turn) => hole.angle! + Math.asin(hole.size / rim) + (STEP_BOX / Math.max(Math.abs(Math.cos(turn)), Math.abs(Math.sin(turn))) + (LENGTH * STEPS_SEEN) / STEPS) / rim, hole.angle!);
+    const box = boxAbout(c.x + (rim - (W.dark + W.pale) / 2) * Math.cos(at), c.y + (rim - (W.dark + W.pale) / 2) * Math.sin(at), STEP_BOX, STEP_BOX);
+    const whole = edges(mark, LATER, NO_RIDER);
+    const cut = edges(mark, LATER, rider(box));
+    expect(fadedIn(held(mark, whole, cut, [box], { ...PLAIN, near: NEAR + 1 / (2 * STEPS) }))).toBeGreaterThan(0);
+    const turnOf = (p: Part): number => Math.atan2(p.y - c.y, p.x - c.x);
+    for (const colour of [N.edge, N.palette.bright]) {
+      // The steps the strip leaves, by the strength each wears: the middle of its share of the fall.
+      const flat = cut.filter((p) => p.colour === colour && p.shape !== 'fade' && p.alpha < 1 - SAME);
+      expect(new Set(flat.map((p) => Math.round(p.alpha * 2 * STEPS)))).toEqual(new Set(Array.from({ length: Math.ceil(STEPS_SEEN) }, (_, k) => 2 * k + 1)));
+      for (const p of flat) expect(Math.abs(p.alpha * 2 * STEPS - Math.round(p.alpha * 2 * STEPS))).toBeLessThan(SAME * STEPS);
+      // The one fading box of the colour lies on the box's other side, away from the strip.
+      const fades = cut.filter((p) => p.colour === colour && p.shape === 'fade');
+      expect(fades.length).toBe(1);
+      expect(turnOf(fades[0]!)).toBeGreaterThan(at);
+      for (const p of flat) expect(turnOf(p)).toBeLessThan(at);
+    }
+  });
+
   it('the first tick of a strike: the faded dark edge wears the accent as the whole one', () => {
     for (const mark of Object.values(SHAPES)) {
       const whole = edges(mark, LIVE_AT, NO_RIDER);
@@ -811,5 +848,131 @@ describe('the list of boxes: every body laid in the picture and every health mar
     const card = cardOf(mark);
     const far = Array.from({ length: 24 }, (_, i) => boxAbout(card.x + card.r + N.outsetL + LENGTH + 1 + i, card.y, 0.3, 0.4));
     expect(edges(mark, LATER, cover(far))).toEqual(whole);
+  });
+});
+
+// THE WHOLE STRETCHES BESIDE A FADE (the clauses the mutation run of MARKS 111 asked for; the lead's YES of
+// Dec 7, 2026, 9:35 AM MT: "a clause for each standing mutant of MARKS 111, each red against its mutant").
+// What a box leaves of a piece is laid whole: on a ring a `sector` between the ways of a ladder and straight
+// parts from there to the fades (edge-fade.ts, fadedLine). Of these: across a closed ring's seam the stretch
+// is ONE (two parts that end on the seam are a seam for the eye to find); where the sink says the length of
+// a device pixel, each straight part lies over the part beside it by a share of that pixel (numbers.ts,
+// STRIP.lap: two parts that end on one way are each half strong along it, a hairline); and no straight part
+// stands for more of the way round than a sixteenth of a turn.
+describe('the whole stretches beside a fade: one across a ring\'s seam, laid over their neighbours by the lap, never straight for more than a sixteenth of a turn', () => {
+  const LAP = POINT_L * STRIP.lap;
+  const lapped = (mark: WorldItem, box: LaidBox): Part[] => edges(mark, LATER, { ...rider(box), pixelL: POINT_L } as Partial<WorldSink>);
+  const wholeBox = (p: Part): boolean => p.shape === 'box' && p.alpha === 1;
+  /** A part is another's, all but its place and its length. */
+  const butPlace = (p: Part, b: Part): void => expect({ ...p, x: 0, y: 0, sx: 0 }).toEqual({ ...b, x: 0, y: 0, sx: 0 });
+
+  it('a closed ring cut at one place far from its seam: what is left is ONE stretch, one `sector` a colour', () => {
+    const mark = SHAPES['a ring']!;
+    const card = cardOf(mark);
+    // The leftmost place of the outer rim: the ring's seam lies at its rightmost, the way 0 (shapes.ts).
+    const box = boxAbout(card.x - (card.r + N.outsetL - (W.dark + W.pale) / 2), card.y, 0.2, 0.15);
+    const cut = edges(mark, LATER, rider(box));
+    expect(fadedIn(held(mark, edges(mark, LATER, NO_RIDER), cut, [box]))).toBeGreaterThan(0);
+    for (const colour of [N.edge, N.palette.bright]) expect(cut.filter((p) => p.shape === 'sector' && p.colour === colour).length).toBe(1);
+  });
+
+  it('a lane, the sink saying a device pixel\'s length: each whole stretch reaches under the fade beside it by the lap, and nothing else moves', () => {
+    // The lines are as broad with the pixel said as without: the two listings differ by the lap alone.
+    expect(widths(N, POINT_L, true, POINT_L)).toEqual(W);
+    const mark = SHAPES['a lane with square ends']!;
+    const card = cardOf(mark);
+    if (card.kind !== 'lane') throw new Error('a lane');
+    const turn = Math.atan2(card.y2 - card.y, card.x2 - card.x);
+    const off = card.r + N.outsetL - (W.dark + W.pale) / 2;
+    const box = boxAbout((card.x + card.x2) / 2 + off * Math.sin(turn), (card.y + card.y2) / 2 - off * Math.cos(turn), 0.2, 0.2);
+    const bare = edges(mark, LATER, rider(box));
+    const over = lapped(mark, box);
+    expect(over.length).toBe(bare.length);
+    let grown = 0;
+    over.forEach((p, i) => {
+      const b = bare[i]!;
+      if (Math.abs(p.sx - b.sx) <= SAME) {
+        expect(p).toEqual(b);
+        return;
+      }
+      grown++;
+      expect(wholeBox(p)).toBe(true);
+      butPlace(p, b);
+      expect(p.sx - b.sx).toBeCloseTo(LAP, 9);
+      // The end that moved: the place half the lap beyond the stretch's end lies in a fading box of its colour.
+      const moved = Math.hypot(p.x - b.x, p.y - b.y);
+      expect(moved).toBeCloseTo(LAP / 2, 9);
+      const far = (b.sx / 2 + LAP / 2) / moved;
+      const x = b.x + (p.x - b.x) * far;
+      const y = b.y + (p.y - b.y) * far;
+      expect(inPart(p, x, y)).toBe(true);
+      expect(inPart(b, x, y)).toBe(false);
+      expect(over.some((f) => f.shape === 'fade' && f.colour === p.colour && inPart(f, x, y))).toBe(true);
+    });
+    // Two stretches a line, two lines.
+    expect(grown).toBe(4);
+  });
+
+  it('a closed ring, the same: every straight part of a whole stretch is longer by the lap at each end, about the same middle; so two straight parts of one stretch that meet', () => {
+    const mark = SHAPES['a disk']!;
+    const card = cardOf(mark);
+    const rim = card.r + N.outsetL - (W.dark + W.pale) / 2;
+    const onRim = (turn: number): LaidBox => boxAbout(card.x + rim * Math.cos(turn), card.y + rim * Math.sin(turn), STEP_BOX, STEP_BOX);
+    /** The straight parts of the listing with the pixel said, each held against the same with none; gives how many there are of the dark line and how many of its `sector`. */
+    const grownOf = (boxes: LaidBox[]): { straight: number; sectors: number } => {
+      const sets = { riderBox: () => null, coverBox: (i: number) => boxes[i] ?? null } as Partial<WorldSink>;
+      const bare = edges(mark, LATER, sets);
+      const over = edges(mark, LATER, { ...sets, pixelL: POINT_L } as Partial<WorldSink>);
+      expect(over.length).toBe(bare.length);
+      let straight = 0;
+      over.forEach((p, i) => {
+        const b = bare[i]!;
+        if (!wholeBox(b)) {
+          expect(p).toEqual(b);
+          return;
+        }
+        if (b.colour === N.edge) straight++;
+        butPlace(p, b);
+        expect(p.sx - b.sx).toBeCloseTo(2 * LAP, 9);
+        expect(Math.hypot(p.x - b.x, p.y - b.y)).toBeLessThan(SAME);
+      });
+      return { straight, sectors: bare.filter((p) => p.shape === 'sector' && p.colour === N.edge).length };
+    };
+    expect(grownOf([boxesOn(mark)[1]!]).straight).toBeGreaterThan(0);
+    // Two small boxes on the rim, ever farther apart: among the stretches between them is one that holds no
+    // way of the ladder whole and is laid as two straight parts that meet (four straight parts, one sector).
+    let met = 0;
+    for (let k = 0; k < APART.count; k++) {
+      const { straight, sectors } = grownOf([onRim(SKEW), onRim(SKEW + APART.first + APART.step * k)]);
+      if (straight === 4 && sectors === 1) met++;
+    }
+    expect(met).toBeGreaterThan(0);
+  });
+
+  it('a small ring in a far view, where the lines are broad against it: no straight part stands for more than a sixteenth of a turn', () => {
+    const mark = item('hazard', { look: 'circle.Hit', ...AT, size: 0.3, ...LIVE });
+    const card = cardOf(mark);
+    const rim = card.r + N.outsetL;
+    const far = { pointL: FAR_POINT_L } as Partial<WorldSink>;
+    let straight = 0;
+    for (const turn of [0, 0.7, 2.9, 4.4]) {
+      const box = boxAbout(card.x + rim * Math.cos(turn), card.y + rim * Math.sin(turn), 0.05, 0.05);
+      const cut = edges(mark, LATER, { ...rider(box), ...far });
+      expect(cut.some((p) => p.shape === 'fade')).toBe(true);
+      for (const p of cut) {
+        if (p.colour !== N.edge || (p.shape !== 'box' && p.shape !== 'fade')) continue;
+        straight++;
+        // The outer corner at each end, seen from the ring's middle: the way round the part stands for.
+        const ways = [-1, 1].map((end) => {
+          const corners = [-1, 1].map((side) => [p.x + (end * p.sx * Math.cos(p.rot) - side * p.sy * Math.sin(p.rot)) / 2 - card.x, p.y + (end * p.sx * Math.sin(p.rot) + side * p.sy * Math.cos(p.rot)) / 2 - card.y] as const);
+          const outer = corners.reduce((a, b) => (Math.hypot(b[0], b[1]) > Math.hypot(a[0], a[1]) ? b : a));
+          return Math.atan2(outer[1], outer[0]);
+        });
+        let round = Math.abs(ways[1]! - ways[0]!);
+        if (round > Math.PI) round = 2 * Math.PI - round;
+        expect(round).toBeLessThanOrEqual(STRAIGHT_MOST + BESIDE);
+      }
+    }
+    expect(straight).toBeGreaterThan(0);
   });
 });
