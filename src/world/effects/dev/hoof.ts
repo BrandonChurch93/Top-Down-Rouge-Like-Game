@@ -20,6 +20,9 @@
 // ground line, so the near half of a ring about his hooves lies on open ground whichever way he rides. Everything else is O's.
 // U, Q HELD (the second stills: Q is at its strongest while the horse still stands over it and is all but gone when he has ridden off it): Q's ring, the pale
 // shape laid once more, the whole held at its full strength for the first half of the life and thinned evenly to nothing over the second. Everything else is Q's.
+// K, U IN A FIRMER SHAPE (the third stills: the kept dust piece is a soft haze, and small under the horse on a Keg Lob's fill it is a paleness and no shape): U's
+// ring and U's holding, each piece the SHAPE of the Badger's own keg puff (`fx-keg/puff-1`, a kept piece of land 1's pack, which is loaded wherever he fights)
+// laid in the pale colour alone, once; the painted puff itself, which is smoke, is not laid. No take.
 // R, THE SAME CURE OF THE PUFF: P of the breadth of the horse's own length at its end in place of `ruledWide` of the knight's radius. Everything else is P's.
 //
 // What a stride would say as an item of the scene (the page hands the same): where the stride fell (his place on the ground), his radius, the way he rode, and
@@ -35,7 +38,7 @@ import RIG from '../../rider/rig.json';
 /** A stride as an item would say it: the tick it fell, his place on the ground on that tick, his radius, the unit way he rode. */
 export type HoofStride = { tick: number; x: number; y: number; r: number; hx: number; hy: number };
 /** The sheet's two offers. P: the ruled puff by the knight's radius. O: one small ring of hoof-dust. */
-export type HoofDustWay = 'P' | 'O' | 'Q' | 'R' | 'U';
+export type HoofDustWay = 'P' | 'O' | 'Q' | 'R' | 'U' | 'K';
 
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
@@ -44,6 +47,7 @@ const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
 const shareOf = (n: number, salt: number): number => { const v = (n * 0.6180339887498949 * (salt * 2 + 1) + salt * 0.137) % 1; return v < 0 ? v + 1 : v; };
 const thrown = (t: number): number => 1 - (1 - t) * (1 - t);
 const THICK = 'fx-steel/dust-1', THIN = 'fx-steel/dust-2';
+const FIRM = 'fx-keg/puff-1';
 
 /** THE LOOK of the ring, each a PICK of the sheet (none a number of the game): shares of his radius or of the ring. What the ring shares with the puff is read from OGRE_DUST. */
 export const HOOF_DUST = {
@@ -53,6 +57,8 @@ export const HOOF_DUST = {
   longPieces: 9,
   /** U: the pale shape is laid so many times more than the ruled puff lays it; the whole holds its full strength until this share of the life. */
   heldTimes: 1, heldTo: 0.5,
+  /** K: the firm piece's shape is laid this strong. */
+  firm: 0.8,
 } as const;
 
 /**
@@ -89,13 +95,23 @@ export function hoofDust(book: FrameBook, way: HoofDustWay, s: HoofStride, t0: n
   // R: the ruled puff of the breadth of the horse's own length at its end (the radius that gives it by the puff's own share)
   if (way === 'R') { ogreDust(book, 'T', hoofStep({ ...s, r: horseLong() / OGRE_DUST.ruledWide }), t, sink); return; }
   // O: the pieces stand round a flat ring about the place the stride fell and go outward with it; the strengths and the coming-in of the piece are the ruled puff's own
-  const D = OGRE_DUST, H = HOOF_DUST, out = thrown(t), long = way === 'Q' || way === 'U';
-  const left = way === 'U' ? (t <= H.heldTo ? 1 : (1 - t) / (1 - H.heldTo)) : 1 - t;
+  const D = OGRE_DUST, H = HOOF_DUST, out = thrown(t), long = way === 'Q' || way === 'U' || way === 'K';
+  const left = way === 'U' || way === 'K' ? (t <= H.heldTo ? 1 : (1 - t) / (1 - H.heldTo)) : 1 - t;
   const wide = long ? hoofRingLong(t) : hoofRingWide(s.r, t), w0 = wide * H.ringPiece, ring = (wide - w0) / 2;
   const thick = 1 - clamp01(t / D.thickTo);
   const pieceIn = clamp01((t - D.ruledPieceFrom) / (D.ruledPieceBy - D.ruledPieceFrom));
   const cy = s.y - s.r * D.rise * out;
   const turn0 = shareOf(s.tick, 7) * TURN;
+  if (way === 'K') {
+    const f = book(FIRM);
+    if (!f || !sink.shapeOf) return;
+    const w = Math.min(w0, f.wL), h = (w * f.hL) / f.wL;
+    for (let i = 0; i < H.longPieces; i++) {
+      const a = turn0 + (i / H.longPieces) * TURN;
+      sink.shapeOf(FIRM, s.x + Math.cos(a) * ring, cy + Math.sin(a) * ring * D.flat, shareOf(s.tick + i * 7, 13) < 0.5 ? -w : w, h, 0, D.pale, H.firm * left, 0.5, 0.5);
+    }
+    return;
+  }
   for (const [name, share] of [[THICK, thick], [THIN, 1 - thick]] as const) {
     const f = book(name);
     if (!f || !(share > 0)) continue;

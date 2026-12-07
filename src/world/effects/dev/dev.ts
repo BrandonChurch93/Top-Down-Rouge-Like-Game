@@ -2566,7 +2566,7 @@ const effectsDev = {
     if (way) register('shape', layer === 'ground' ? HOOF_GROUND_LOOK : PYRE_LOOK, ANY, (item, sink) => { const s = hoofDustOf.get(item.id); if (s) hoofDust(frameInfo, hoofDustWay ?? 'P', s, ((sink.now ?? need().state.clock.tick) - s.tick) / strideTicks(), sink); });
     const v = st.view, k = Math.max(width / v.w, height / v.h), life = strideTicks(), now = st.clock.tick;
     const r2 = (n: number): number => Math.round(n * 100) / 100;
-    const live = stridesSeen.filter((s) => s.told && s.rode && now - s.tick >= 0 && now - s.tick < life).map((s) => ({ tick: s.tick, age: now - s.tick, t: (now - s.tick) / life, px: r2(width / 2 + (s.x - v.x) * k), py: r2(height / 2 + (s.y - v.y) * k), rPx: r2(s.r * k), widePx: r2((way === 'Q' || way === 'R' || way === 'U' ? hoofRingLong((now - s.tick) / life) : hoofRingWide(s.r, (now - s.tick) / life)) * k), hx: s.hx, hy: s.hy }));
+    const live = stridesSeen.filter((s) => s.told && s.rode && now - s.tick >= 0 && now - s.tick < life).map((s) => ({ tick: s.tick, age: now - s.tick, t: (now - s.tick) / life, px: r2(width / 2 + (s.x - v.x) * k), py: r2(height / 2 + (s.y - v.y) * k), rPx: r2(s.r * k), widePx: r2((way === 'Q' || way === 'R' || way === 'U' || way === 'K' ? hoofRingLong((now - s.tick) / life) : hoofRingWide(s.r, (now - s.tick) / life)) * k), hx: s.hx, hy: s.hy }));
     return { way, layer: hoofDustLayer, lifeTicks: life, live };
   },
   /** THE STRIDES the page saw in the Badger's fight so far (see `watchStrides`), the Keg Lob's rings with the ticks of each throw's tell, and what the rules say on this tick: the ticks he has stood, whether a throw's tell is on. */
