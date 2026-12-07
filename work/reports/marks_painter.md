@@ -4,6 +4,60 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 102: THE SCRIPT THAT COUNTS THE PX OF A DANGER MARK'S TWO EDGE LINES A WEAPON HIDES, RED ON THE STILLS OF MARKS 97; ONE SHEET, THE GAME ITSELF; NO CODE OF THE GAME (Dec 6, 2026; written 11:53 PM MT, clock read)
+
+The lead's row of 11:41 PM MT: "the script that counts the differing px of the two lines, red on the stills of
+MARKS 97, none outside the two boxes on his flip". This sha is the first half: the script and its red. Branch
+`agent/world-marks-upright-strip` over MARKS 99 f9b863a1 (a sheet: it rides in no round; MARKS 101 6fd18d0c
+and A 41deb661, taken for the round after T55, are not touched). The sha adds one script of dev/, one
+picture and this report: NO CODE OF THE GAME, NO TEST, so the list, tsc and the build were NOT RUN for it.
+The whole npm test: NOT RUN. Stored rides: NOT PLAYED. Takes: 0 made, 0 kept.
+
+THE SCRIPT, `src/world/marks/dev/edges-game-sheet.py` (MEASURED that it ran, 11:45 to 11:52 PM MT, alone,
+niced; its figures are STATED: the script's own read, no test holds them):
+- it reads the stills of a filming probe and the JSON beside them; no number of the game is typed in it;
+- the lines' two colours are read from the DRAWN picture: the two colours most px wear about the mark in the
+  first still named without a weapon (found: dark #240812, pale #ff9eb5); the lines are the largest joined
+  patch of those two colours: one loop of 11,310 px (7,595 dark, 3,715 pale) about V1's fan on the upright
+  phone, x 342..854, y 1198..1539 of the still;
+- FOUND ON THE WAY (STATED): the picture of the game shifts AND LEANS from tick to tick through the strike:
+  up to 26 px and up to 0.98 degrees against strike-02 in this ride (the game's own shake). So no two stills
+  are equal px for px on the lines, and a shift alone leaves 376 and 496 px of the lines off at the fan's two
+  corners on two stills no weapon lies over (strike-05, strike-04). The script therefore lays the lines on each still turned about
+  their own middle and shifted by whole px, at the turn and the shift where most px meet their own colour;
+- a px of a line is GONE where no px within 2 px of its place wears its colour (the line's edge falls a part
+  of a px otherwise from still to still); a still named without a weapon must count none, or the script
+  refuses: that proves the reach and the laying on lines nothing hides;
+- where a still's JSON carries `boxes` (px of the still), a gone px inside one is counted apart and
+  `--expect none` asks for none outside. MEASURED on boxes WRITTEN BY HAND into a copy of the JSON (in /tmp,
+  in no sha): a box about the whole hidden flank gives NONE and exit 0; a box about half of it gives 1,025
+  of 1,505 px outside and the fault. No still of the game carries boxes yet: that waits for the flip;
+- the sheet's tiles are proved to differ before it is written (10 pairs, 185,900 to 193,195 of 200,170 px).
+
+THE RED (STATED figures; V1 Gate Sweep, LA1.10's last fight, upright phone 1179x2556, the stills of MARKS 97:
+the game code of MARKS 95 over the first T55 trial head, where no edges item is listed):
+- without a weapon over the lines: strike-02 (hurting) 0 px gone, strike-03 to strike-07 0 each, strike-08
+  (the hit, spent) 0;
+- with the Greatsword's cut over the fan's right flank: strike-09 788, strike-10 1,578, strike-11 1,593,
+  strike-12 1,505, strike-13 1,508, strike-14 1,493, strike-15 1,418, strike-16 1,274, strike-17 1,261,
+  strike-18 1,078, strike-19 952, strike-20 398 px of 11,310 gone: 12 ticks, all on the right flank from
+  the fan's point outward (x 559..780, y 1204..1337 of the stills).
+
+THE SHEET (looked at by me at 100 percent, both halves), committed under assets-src/marks/proof/:
+- `Dusk Knight - edge lines of V1 under a Greatsword cut counted RED - 2765x960.png` (1,822,450 B): strike-02
+  and strike-08 without, strike-10, -12, -16 with; upper row the stills at true size, lower row the lines
+  alone, yellow where gone. NOT HELD, said on it: the game itself.
+- What a fresh eye would fault in the stills, by kit/FAULTS.md: PARTS PASS THROUGH EACH OTHER: the white arc
+  of the cut lies over the dark and the pale line of a mark that still stands, for 12 ticks, about a seventh
+  of the outline at its worst. That is the fault the order of 10:03 PM cures; nothing else is faulted here.
+
+NOT RUN: the list, tsc, the build, the whole npm test (no code of the game in this sha); the wide window; any
+card but V1; a boss's mark; the script on a still with boxes of the game.
+NOT DONE: the same script with `--expect none` on the scene builder's flip sha, the acceptance strip and the
+lead's sheet (one boss mark and one lord's mark after the hit, computer and upright phone): they wait for his
+full sha. The rest of the NOT DONE list stands as in MARKS 101.
+Start 2:32 AM MT Dec 3; 5,423 working minutes at 11:53 PM MT Dec 6. Free space 14 GB.
+
 ## MARKS 99: THE BIGGEST ROUND RIMS READ BY THE SAME PROBE: F1'S FAN ON THREE WINDOWS AND THE GREAT BARREL'S WHOLE CIRCLE; ONE SHEET, HELD; NO CODE OF THE GAME (Dec 6, 2026; written 11:20 PM MT, clock read)
 
 My own row (MARKS 98's list), said YES by the lead at 11:08 PM MT: "the fan at 755 px and the 64 chords of
