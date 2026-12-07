@@ -1,0 +1,121 @@
+{
+ "note": "Marks of THE WING CUT (assets-src/mount-destrier/wingcut.py, called by assets-src/rider/build-rig.py): the near wing of the Holy line's stage 2 (Wings of Light) as one frame a state and a horse key. Ruled by the lead on the second look (wing-edge-look.py, 9aa0714d), Dec 7, 2026, 12:28 AM MT: the dark line and the shade cut into the wing's pictures; at the gallop the wing lies down the forearm, one mark from the withers; the far wing dropped at stage 2; the beat a quarter, a half, a quarter of the cue's length. Every value here is a PICK of the painter, taken over from that look (wing-marks.json, wing-edge-marks.json) and told by eye on the cut's own grid (STATED); the plan's own names (`edge_dark_rgb`, `edge_dark_L`, `edge_dark_inside_L`, the cue's length) are read by name and are not here.",
+ "take": "original/t1_wing.png",
+ "takePxPerL": 950,
+ "pieces": [
+  "folded",
+  "opening",
+  "spread"
+ ],
+ "root": {
+  "folded": [
+   66,
+   385
+  ],
+  "opening": [
+   530,
+   386
+  ],
+  "spread": [
+   1032,
+   380
+  ]
+ },
+ "share": {
+  "folded": 1,
+  "opening": 1,
+  "spread": 0.85
+ },
+ "turnDeg": {
+  "folded": 0,
+  "opening": 4,
+  "spread": 7
+ },
+ "piecePadPx": 16,
+ "glowCutPx": 1.5,
+ "form": {
+  "share": 0.55,
+  "curve": 1.4,
+  "rgb": [
+   0.62,
+   0.47,
+   0.36
+  ]
+ },
+ "cast": {
+  "underL": [
+   -0.01,
+   0.035
+  ],
+  "share": 0.45,
+  "softL": 0.012
+ },
+ "gait": {
+  "halt": {
+   "fromWithersL": [
+    0.075,
+    0.164
+   ],
+   "turnDeg": 0
+  },
+  "gallop": {
+   "fromWithersL": [
+    0.045,
+    0.19
+   ],
+   "turnDeg": 20
+  },
+  "rear": {
+   "as": "halt"
+  }
+ },
+ "nudgeL": {
+  "halt-2": [
+   -0.03,
+   0.06
+  ]
+ },
+ "head": {
+  "halfWideL": 0.1
+ },
+ "canvasPadPx": 80,
+ "frameRoomPx": 2,
+ "game": {
+  "word": "holy",
+  "fromStage": 2,
+  "cue": "X023",
+  "beat": [
+   [
+    "opening",
+    0.25
+   ],
+   [
+    "spread",
+    0.5
+   ],
+   [
+    "opening",
+    0.25
+   ]
+  ],
+  "rest": "folded"
+ },
+ "proof": {
+  "note": "THE SHEET OF THE GAME'S OWN STILLS (wing-game.sh, wing-game-proof.py): a sheet's picks, no number of the game. `step`: the step of the ride the stills begin at (no foe on the field yet). `boxL`: the cut round him, in L from his place on the ground. `closeBoxL`: the cut of the enlarged row. `times`: how much the enlarged row is enlarged. `reachL`: no pixel may differ from the still without the wing further than this from his place.",
+  "step": 2,
+  "boxL": [
+   -1.45,
+   -1.75,
+   1.55,
+   0.55
+  ],
+  "closeBoxL": [
+   -0.55,
+   -1.2,
+   0.95,
+   0.2
+  ],
+  "times": 3,
+  "reachL": 1.5
+ }
+}

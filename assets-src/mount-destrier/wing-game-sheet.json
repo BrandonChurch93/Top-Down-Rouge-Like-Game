@@ -1,0 +1,74 @@
+{
+ "title": "The true wing CUT, drawn by the game: {window} ({px} px a L), {which} floor of land 1",
+ "pageIntro": [
+  "Every still is the game's own picture of one tick, cut round him at the window's own pixels: TRUE SIZE, nothing scaled but the last row. Holy stage {stage}, the sweep's tick, the pose, the hit and the fall are said by the proof page. The words, what was measured and my list of faults are on the page of words."
+ ],
+ "wordsTitle": "The true wing CUT, drawn by the game: the words of the four pages, what was measured, and the faults",
+ "rows": {
+  "none": "WITHOUT THE WING (no Holy stage in his item): each key of the gallop, each key of the halt",
+  "folded": "THE WING AT REST, FOLDED: what the game lays today at Holy stage {stage}, on every tick",
+  "opening": "OPENING: the first and the last quarter of the beat (the sweep's tick said by the proof page)",
+  "spread": "SPREAD: the middle half of the beat",
+  "left": "LOOKING LEFT (the rig mirrored whole): the gallop, then the halt",
+  "hit": "IN A HIT (the white shape), IN THE HURT'S OUTLINE two ticks after a hit, AND THROUGH THE FALL (the horse's two rearing keys)",
+  "big": "THE SAME STILLS ENLARGED TO {times} PERCENT (each pixel made larger, nothing smoothed): for the eye on the line and the shade, not the size of the game"
+ },
+ "keys": {
+  "gallop-1": "gallop, key 1",
+  "gallop-2": "gallop, key 2",
+  "gallop-3": "gallop, key 3",
+  "gallop-4": "gallop, key 4",
+  "gallop-5": "gallop, key 5",
+  "gallop-6": "gallop, key 6",
+  "halt-1": "halt, key 1",
+  "halt-2": "halt, key 2"
+ },
+ "more": {
+  "gallop": "gallop",
+  "halt": "halt",
+  "flash": "hit",
+  "hurt": "outline",
+  "fall": "fall,"
+ },
+ "short": {
+  "none": "no wing",
+  "folded": "folded",
+  "opening": "opening",
+  "spread": "spread"
+ },
+ "intro": [
+  "WORKING PICTURES of a thing that is CUT AND WIRED on the branch, not approved, bound in no row. The order: the lead's of Dec 7, 2026, 12:53 AM MT, on his rulings of 12:28 AM: the near wing alone at stage 2, the far wing kept for stage 3; its dark line and its shade cut into its pictures; at the gallop it lies along the foreleg; its beat a quarter, a half and a quarter. NO NEW TAKE: the take of the two looks serves (original/t1_wing.png).",
+  "WHAT IS CUT: {frames} frames of the wing and as many white shapes, one a state of the wing ({states}: folded, opening, spread) and a key of the horse ({keys}: the gallop, the halt, the rear of the fall), by assets-src/mount-destrier/wingcut.py in the run of assets-src/rider/build-rig.py. A frame holds the wing with the rig's dark line and, under it, its shade on the horse's own paint alone; the horse's keys and edges and the frost's frames stand byte for byte. WHAT THE PAINTER LAYS: where the item's look says the Holy line's stage {stage} or a higher one, the frame of the horse's key of that tick, over the mane and under the cape and the knight. WHAT IS NOT WIRED: the tick of the sweep. The rider's item has no field for it, so IN THE GAME THE WING RESTS FOLDED on every tick (the second row); the rows OPENING and SPREAD are what it will play once the scene says that tick, shown here by the proof page's hand.",
+  "THE STILLS: my own ride on the inputs of the replay of land 1, steps {steps}, {foes} foes on the field, the stick let go so that he and the view stand; his picture laid by the page on the palest and on the darkest piece of that field, found by measure. The two windows: the computer ({widePx} px a L) and the upright phone ({phonePx} px a L)."
+ ],
+ "foot": [
+  [
+   "MEASURED by the cut on its frames (proof/wing-cut.json; tests/world/rider/wing.test.ts holds each line)",
+   [
+    "CLEAR OF THE HORSE'S HEAD: on all {keys} keys and in all {states} states {onHead} pixels of the wing or of its dark line lie on the head (the horse's own paint about the line from its poll to its muzzle; that width is told by eye, STATED). The least room is {gapLeast} L, the most {gapMost} L.",
+    "THE SHADE LIES ON THE HORSE ALONE: {shadeOff} pixels of it off the horse's paint, on every frame.",
+    "THE BEAT: the cue {cue} is {cueS} s in the data, {cueTicks} ticks: opening from the sweep's tick, spread from tick {t1}, opening again from tick {t2}, folded from tick {t3}. The painter reads the cue's length by its name; no number of it is typed."
+   ]
+  ],
+  [
+   "PROVEN AND MEASURED by the sheet's script on these stills, both windows, both floors (proof/wing-game.json)",
+   [
+    "Every still with the wing differs from the still of the same tick without it, and folded, opening and spread differ from each other, on every key; so do the stills looking left, in the hit, in the outline and through the fall. The still of the last quarter of the beat is the still of the first, pixel for pixel, and the first tick after the cue is the folded wing again.",
+    "The wing changes between {least} and {most} pixels of a still (the computer, the palest floor, the halt's first key: folded {foldedWide}, spread {spreadWide}); no changed pixel lies further than {far} L from his place on the ground (the script stops over {reach} L).",
+    "The wing's box steps {haltStep} L at most between the halt's two keys ({haltStepPx} px on the computer): MEASURED, and a fault below."
+   ]
+  ],
+  [
+   "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (my own list; no picture is given a number)",
+   [
+    "PARTS PASS THROUGH EACH OTHER, a KNOWN fault the lead ruled to stand: at the gallop the wing lies down the near foreleg and covers it on every key; the leg's stride is read only below the wing's tip.",
+    "ONE THING READS AS ANOTHER: folded, at the size of the game, the wing is a pale feathered flap at the shoulder and can be taken for a cloth of the tack; it reads as a wing first when it opens. In the fall it lies across the raised forelegs.",
+    "FLICKER OR POP: the beat is three pictures with nothing between them, so the wing snaps open and shut; and at the halt the wing steps with the horse's second key (the measure above), a small jump on every breath of the halt.",
+    "VISIBLE SEAM OR EDGE: in the hit's white shape the wing's own dark line is not whitened where it stands off the horse, a thin dark fringe at the wing's tip for the flash's ticks (the enlarged row). The dark line is {edgePx} px wide on the computer: on the darkest floor the wing's lower edge and the line run together.",
+    "FLAT OR PLASTIC MATERIAL: the shade under the wing is faint at true size, so on the bay hide the wing lies flat on the shoulder more than it stands off it.",
+    "DOES NOT MATCH THE APPROVED PICTURE: the far wing and the ring over the head are not cut (the far wing is kept for stage 3 by ruling; the ring was in no order), and a higher stage wears this wing until its own is cut. The gold light after a rise is not laid on the wing.",
+    "PICTURE AND SOUND OUT OF STEP: until the scene says the sweep's tick the wing rests folded while the sweep's arcs and its cue play; the beat is in the painter and proven, not in the game."
+   ]
+  ]
+ ]
+}
