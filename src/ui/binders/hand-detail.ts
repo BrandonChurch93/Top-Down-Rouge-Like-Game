@@ -21,6 +21,7 @@ import { bodyLines, partnerLine } from '../card-lines';
 import type { Line } from '../card-lines';
 import type { LayoutElement } from '../layouts';
 import { LINE_HEIGHT, needOf } from '../own-words';
+import { inkAir, kitInset } from '../sheet-inset';
 import { hasWords } from '../words';
 
 /**
@@ -251,21 +252,24 @@ function lineOf(pattern: LayoutElement, name: string, line: Line | null): Layout
 
 /**
  * Stack lines in a sheet `wide` across with `pad` of air about them: each takes the lines its words need in
- * that width, groups stand half the air apart. Returns the sheet's height, and whether a line took more lines
- * than its pattern is set for.
+ * that width, groups stand half the air apart (`gap`, where it is told: a sheet whose `pad` is the kit's inset
+ * keeps its card's own air between its groups). Returns the sheet's height, and whether a line took more lines
+ * than its pattern is set for. `as` (the sheet over a card): every line is set so, and a plate about a word
+ * stands so in the room; where it is not told a line set in the middle is set from the left, as before.
  */
-function stack(groups: LayoutElement[][], wide: number, pad: number, file: BindContext['file']): { height: number; over: boolean } {
+function stack(groups: LayoutElement[][], wide: number, pad: number, file: BindContext['file'], gap: number = pad / HALVES, as?: 'left' | 'center'): { height: number; over: boolean } {
   const inner = wide - pad * HALVES;
   let y = pad;
   let over = false;
   groups.filter((group) => group.length > 0).forEach((group, n) => {
-    if (n > 0) y += pad / HALVES;
+    if (n > 0) y += gap;
     for (const el of group) {
       const own = el.box as Box;
       // A piece that says nothing (a rule) and a plate about its word (the element's) keep their own height; a plate its width too.
       const wordless = el.text === undefined && el.text_key === undefined && el.name_id === undefined;
       const plated = el.part !== undefined;
       el.box = [pad, y, plated ? Math.min(own[W], inner) : inner, own[H]];
+      if (plated && as === 'center') el.box[X] = pad + (inner - el.box[W]) / HALVES;
       if (!wordless && !plated) {
         const may = el.lines ?? 1;
         const need = needOf(el, file);
@@ -275,7 +279,8 @@ function stack(groups: LayoutElement[][], wide: number, pad: number, file: BindC
         if (lines > may) over = true;
         el.lines = lines;
         el.box[H] = need?.height ?? own[H] * lines;
-        if (el.align === undefined || el.align === 'center') el.align = 'left';
+        if (as !== undefined) el.align = as;
+        else if (el.align === undefined || el.align === 'center') el.align = 'left';
       }
       y += el.box[H];
     }
@@ -341,16 +346,36 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
   // card does with its tags (so no half of a tag shows over it) and is as tall as its lines, never shorter than
   // the card (so no line of the card shows under it); it stays on the page, its top and its foot on borders
   // of what the hand lays (`rest`).
+  // THE SHEET IS SET AS THE CARD IT EXPLAINS (the lead's ruling of Dec 7, 2026, 3:22 AM MT on the sixth reader's
+  // table 28, row 3g: "its lines in the middle side to side, the inset of the kit on all four sides, and the face
+  // hugs its words top to bottom (where the face is fixed, the block stands in the middle top to bottom). If you
+  // hold that a sheet set from the left reads better on the phone, say why in one line and build that: then the
+  // inset of the kit stands on the left and the top alike").
+  // PICK D8 (the same ruling): "as the card" is read off the card's own name. Where the card sets its name in
+  // the middle (the computer, the iPad) every line of the sheet stands in the middle; where the card sets it
+  // from the left (the phones, the iPad's rows at the largest Text size: the card's words stand right of its
+  // picture and begin on one edge) the sheet's lines begin on one edge too: a stat line broken over two lines
+  // reads down one edge, and the sheet stands over a card whose words the eye has just read from that edge.
   const wide = card.box[W]!;
   const lines = groups();
-  const laid = stack(lines, wide, p.pad, file);
+  const inset = kitInset(card, file);
+  const laid = stack(lines, wide, inset, file, p.pad / HALVES, p.name?.align === 'left' ? 'left' : 'center');
+  // BY INK, as a reader measures: the capitals of the first line and the baseline of the last stand at the inset,
+  // so the air a line's box holds over its capitals and under its baseline is no part of the sheet's height.
+  const flat = lines.flat();
+  const air = flat.length === 0 ? { over: 0, under: 0 } : { over: inkAir(flat[0]!, file).over, under: inkAir(flat[flat.length - 1]!, file).under };
+  const need = Math.ceil((laid.height - air.over - air.under) * HALVES - HAIR) / HALVES;
   const page = pageOf(elements);
   const x = kept(card.box[X]!, wide, page[X], page[W]);
   const top = card.box[Y]! + Math.min(0, ...kids(card).filter((el) => el.hidden !== true && el.box !== undefined).map((el) => el.box![Y]!));
   // Never shorter than its card (no line of the card shows under the sheet), and at rest on borders (`rest`).
   const about = thingsAbout(elements, card, page).filter((t) => t.left < x + wide - HAIR && x < t.right - HAIR);
-  const { y, tall } = rest(top, card.box[Y]! + card.box[H]!, laid.height, page, about);
-  const sheet: LayoutElement = { name, box: [x, y, wide, tall], role: READ, children: lines.flat() };
+  const { y, tall } = rest(top, card.box[Y]! + card.box[H]!, need, page, about);
+  // Where the face is fixed taller than its words ask (never shorter than its card; at rest on a border), the
+  // block stands in the middle top to bottom: as much face over the first capitals as under the last baseline.
+  const down = (tall - laid.height + air.under - air.over) / HALVES;
+  for (const el of flat) el.box![Y]! += down;
+  const sheet: LayoutElement = { name, box: [x, y, wide, tall], role: READ, children: flat };
   if (card.part !== undefined) sheet.part = card.part;
   if (card.slice_pt !== undefined) sheet.slice_pt = card.slice_pt;
   return sheet;

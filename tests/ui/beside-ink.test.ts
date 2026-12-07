@@ -22,19 +22,35 @@
  * middle on the middle of the room from the plate's lit flat face's inner rim (src/ui/part-edges.json
  * `flat_ends`, read from the plate's own picture, as the register lays the plate) to that piece's near edge,
  * within a whole pixel, on a lit plate and on a plate painted dead alike.
+ * A WORD AND THE PICTURE BESIDE IT SHARE ONE MIDDLE (the lead's order of Dec 7, 2026, 2:26 AM MT: "capitals in
+ * their own box, one middle for a figure and its picture", and his yes of 2:29 AM to G3's pick: "the word holds,
+ * the picture comes to it (the composer tells the painter how far up the picture stands so its middle is on the
+ * middle of the capitals); no word moves [...] the census as a test that holds it"). The painter stands a picture
+ * at the middle of its word's box and a word that is not set by its capitals on its line's box, so the capitals'
+ * middle stood over the picture's (the arrows of Skip on the hand, upright phone: 8 px; the coins of Gold kept on
+ * Defeat, the horseshoe of a mutation's line). Held here on every carried file: of a word on one line, in the
+ * middle of its box up and down, that is not set by its capitals and carries a picture at its left or its right
+ * that is no icon of a plate's seat, the picture's middle (the box's, less what the composer tells: `iconRise`)
+ * stands on the middle of the word's capitals within a whole pixel. The capitals are reckoned by the painter's own
+ * sums (src/ui/paint.ts `lineBox`, the line's box in the middle of the room, on a whole pixel) and the widths of
+ * the game's table, not by the composer's. A word that is no such word is told no rise, and no picture is raised
+ * onto the letters of a word it did not meet (a one-line word's line box as wide as the table tells it; else its room).
  * No number of the game and no word of it stands here.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { iconWidth } from '../../src/ui/beside';
+import styles from '../../src/data/ui/styles.json';
+import { groupOf, iconWidth, wordsRoom } from '../../src/ui/beside';
 import { PAINTED_DEAD } from '../../src/ui/compose';
 import { COMMITTED, lay, rowOf } from '../../src/ui/kit-register';
 import type { LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
 import { seatOf } from '../../src/ui/seat';
-import { wordInk } from '../../src/ui/strip-words';
+import ink from '../../src/ui/face-ink.json';
+import { lineMeasure } from '../../src/ui/own-words';
+import { capsOf, wordInk } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
-import { composed, ready } from './warning-walk';
+import { composed, meetsBy, ready } from './warning-walk';
 
 /** This test's own time limit, in milliseconds: it composes every carried file (the lead's rule of the named limit). */
 const BESIDE_MS = 240_000;
@@ -48,7 +64,38 @@ const SEAT = seatOf(COMMITTED)?.seat.icons ?? [];
 const CAPS = (tailPlates as unknown as { caps: string[] }).caps;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 type Thing = ReturnType<typeof composed>[number];
-type Told = Thing & { kind: 'text'; caps?: true; fit?: number; across?: number };
+type Told = Thing & { kind: 'text'; caps?: true; fit?: number; across?: number; iconRise?: number };
+type Paint = typeof import('../../src/ui/paint');
+let paint: Paint;
+/** The face's rise and fall, in em (src/ui/face-ink.json). */
+const FACE = ink as unknown as { rise: number; fall: number };
+/** The styles of the game's words, by name: every one of the one family, so any of them tells a word's width at its own weight. */
+const STYLES = (styles as unknown as { styles: Record<string, { font: string }> }).styles;
+const ANY_STYLE = Object.keys(STYLES)[0];
+
+/**
+ * A word beside its picture as the painter draws the two, by the painter's own sums: the capitals' middle of the
+ * word on its one line, and the picture's box. Null where the word is not on one line or no table measures it.
+ */
+function drawnBeside(word: Told): { caps: number; icon: { x: number; y: number; width: number; height: number } } | null {
+  const beside = word.icon!;
+  const measure = lineMeasure(ANY_STYLE, word.weight, word.tracking);
+  const caps = capsOf(word.sizePx, word.weight);
+  if (measure === null || caps === null || word.unit === undefined) return null;
+  const set = { width: iconWidth(COMMITTED, beside.piece, beside.h), height: beside.h, gap: beside.gap, side: beside.side };
+  const room = wordsRoom(word.rect, set);
+  const letters = measure(word.text, word.sizePx);
+  // The lines: as they are told; where the page breaks them itself, one where the word has the room for it; a word of one line is made smaller, never broken.
+  const one = word.told !== undefined ? word.told.length === 1 : word.lines === 1 || letters <= room.width;
+  if (!one) return null;
+  const fit = Math.min(1, room.width > 0 ? room.width / Math.max(1, letters) : 1);
+  const line = Math.max(1, word.sizePx * Math.max(word.lineHeight, 1));
+  const points = word.sizePx / word.unit;
+  const box = paint.lineBox(line, 1, { ascent: 0, content: line }, { rise: Math.round(FACE.rise * points), fall: Math.round(FACE.fall * points), unit: word.unit });
+  const y = Math.round(word.rect.y + (word.rect.height - box.height * fit) / HALF - box.top * fit);
+  const base = y + Math.round(box.top + (box.base ?? 0)) * fit;
+  return { caps: base - (caps * fit) / HALF, icon: groupOf(word.rect, set, { width: letters * fit, height: box.height * fit }, word.align, word.valign).icon };
+}
 
 /** Where a thing is drawn across: its picture as the register lays it in its box, or its box. */
 function drawnAcross(it: Thing): { x: number; width: number; scale: number | null } {
@@ -97,9 +144,33 @@ const offCap: string[] = [];
 const shapes = new Set<string>();
 const off: string[] = [];
 const stray: string[] = [];
+/** Where a word's letters can stand: the box of its one line, as wide as the table tells it, laid in its room as it is told; its whole room where it may stand on more lines or no table measures it. */
+function lettersOf(word: Told): { x: number; y: number; width: number; height: number } {
+  const measure = lineMeasure(ANY_STYLE, word.weight, word.tracking);
+  const one = word.told !== undefined ? word.told.length === 1 : word.lines === 1;
+  if (measure === null || !one) return word.rect;
+  const width = Math.min(word.rect.width, measure(word.text, word.sizePx));
+  const height = Math.min(word.rect.height, word.sizePx * Math.max(word.lineHeight, 1));
+  return {
+    x: word.align === 'left' ? word.rect.x : word.align === 'right' ? word.rect.x + word.rect.width - width : word.rect.x + (word.rect.width - width) / HALF,
+    y: word.valign === 'top' ? word.rect.y : word.valign === 'bottom' ? word.rect.y + word.rect.height - height : word.rect.y + (word.rect.height - height) / HALF,
+    width, height,
+  };
+}
+
+let pictured = 0;
+let raised = 0;
+let farthest = 0;
+const picturedScreens = new Set<string>();
+const picturedShapes = new Set<string>();
+const offCaps: string[] = [];
+const strayRise: string[] = [];
+const onto: string[] = [];
+const passed = { caps: 0, lines: 0, top: 0, seat: 0, edge: 0, unseen: 0 };
 
 beforeAll(async () => {
   await ready();
+  paint = await import('../../src/ui/paint');
   for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
     const dir = new URL(`${screen}/`, LAYOUTS);
     for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
@@ -127,6 +198,28 @@ beforeAll(async () => {
             cappedParts.add(`${file.shape} ${screen}`);
             const by = word.rect.x + word.rect.width / HALF + lean + (word.across ?? 0) - (room.left + room.right) / HALF;
             if (Math.abs(by) > WHOLE_PX) offCap.push(`${said}: the ink stands ${Math.abs(by).toFixed(1)} px ${by < 0 ? 'left' : 'right'} of the middle between the face's inner rim and the cap`);
+          }
+        }
+        // A WORD AND THE PICTURE BESIDE IT SHARE ONE MIDDLE: a word on one line in the middle of its box that is not set by its capitals.
+        if (word.icon !== undefined) {
+          const why = word.alpha <= 0 ? 'unseen' : word.icon.side === 'top' ? 'top' : word.valign !== 'middle' ? 'edge' : SEAT.includes(word.icon.piece.part) ? 'seat' : word.caps === true ? 'caps' : null;
+          const drawn = why === null ? drawnBeside(word) : null;
+          if (drawn === null) {
+            passed[why ?? 'lines'] += 1;
+            if (word.iconRise !== undefined) strayRise.push(`${said} (${why ?? 'lines'})`);
+          } else {
+            pictured += 1;
+            picturedScreens.add(screen);
+            picturedShapes.add(file.shape);
+            const rise = word.iconRise ?? 0;
+            if (rise !== 0) raised += 1;
+            const by = drawn.icon.y + drawn.icon.height / HALF - rise - drawn.caps;
+            farthest = Math.max(farthest, Math.abs(by));
+            if (Math.abs(by) > WHOLE_PX) offCaps.push(`${said} with ${word.icon.piece.part}: the picture's middle stands ${Math.abs(by).toFixed(1)} px ${by < 0 ? 'over' : 'under'} the middle of the word's capitals`);
+            // Nothing rides that makes a thing worse than main: the raised picture meets the letters of no word it did not meet where the box's middle had it.
+            const up = { ...drawn.icon, y: drawn.icon.y - rise };
+            const met = rise === 0 ? undefined : items.find((other) => other !== item && other.kind === 'text' && other.alpha > 0 && meetsBy(up, lettersOf(other as Told)) && !meetsBy(drawn.icon, lettersOf(other as Told)));
+            if (met !== undefined && met.kind === 'text') onto.push(`${said} with ${word.icon.piece.part}: raised ${rise} px onto "${met.text}"`);
           }
         }
         const icon = word.icon;
@@ -171,5 +264,27 @@ describe('an icon and its word, alone in the middle of a plate, are one group by
 
   it('no other word is told a move across', () => {
     expect(told(stray)).toEqual(told([]));
+  }, BESIDE_MS);
+});
+
+describe('a word and the picture beside it share one middle', () => {
+  it('is read on carried files of more than one window and more than one screen, and the game\'s words are of one family', () => {
+    expect(new Set(Object.values(STYLES).map((style) => style.font)).size).toBe(1);
+    expect(picturedShapes.size).toBeGreaterThan(1);
+    expect(picturedScreens.size).toBeGreaterThan(1);
+    expect(pictured).toBeGreaterThan(picturedScreens.size);
+  }, BESIDE_MS);
+
+  it('the picture\'s middle stands on the middle of the capitals of its one-line word, within a whole pixel', () => {
+    console.log(`beside-ink: one-line words not set by their capitals with a picture at their side: ${pictured} on ${picturedScreens.size} screens; told a rise: ${raised}; farthest ${farthest.toFixed(1)} px; off: ${offCaps.length}; not judged: ${Object.entries(passed).map(([k, n]) => `${k} ${n}`).join(', ')}`);
+    expect(told(offCaps)).toEqual(told([]));
+  }, BESIDE_MS);
+
+  it('no other word is told a rise: a word set by its capitals, a word of more lines, a picture over its word, a seat\'s icon, a word at an edge of its box, a word not seen', () => {
+    expect(told(strayRise)).toEqual(told([]));
+  }, BESIDE_MS);
+
+  it('no picture is raised onto the letters of a word it did not meet', () => {
+    expect(told(onto)).toEqual(told([]));
   }, BESIDE_MS);
 });

@@ -10,7 +10,7 @@ import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { RunUiFacts } from '../run-moments';
-import { needOf } from '../own-words';
+import { needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
@@ -91,7 +91,7 @@ export interface CardFit { card: string; share: number; /** `risen`: with the fo
 /** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
 interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined }
 
-interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
+interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
 
 /** The foot rule lies under the body (the upright forms), not beside it (the sideways phone's row). */
 function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
@@ -145,6 +145,7 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
     pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths, tags, mountFoot, footGap: Number.isFinite(footGap) ? Math.max(0, footGap) : 0,
     drawn: (el, size) => sizeAt(el, file, size),
     need: (el) => needOf(el, file),
+    told: (el) => wordWidth(el, file),
   };
 }
 
@@ -236,7 +237,10 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
   const gap = form.picStep !== undefined && form.picStep > picW ? form.picStep - picW : sampleGap ?? size * GLYPH_SHARE;
   const lead = count === 0 ? 0 : count * picW + count * gap;
   const room = areaW - lead;
-  const width = wide(partner, form.drawn(foot, size));
+  // The words as wide as the face draws them where its widths have come, else the stand-in face's share: the group
+  // of the picture and the words stands in the middle by what the page draws (reader 6's table 27, C2: the line
+  // stood 3.5 to 14.5 px right on the computer, the stand-in the narrower).
+  const width = form.told({ ...foot, size, text: undefined, text_key: partner.key, vars: partner.vars }) ?? wide(partner, form.drawn(foot, size));
   const takes = linesIn(width, room, foot.lines ?? 1);
   const wordsH = (form.footLine ?? footBox[HEIGHT]) * share * takes;
   const rowH = Math.max(wordsH, picH);

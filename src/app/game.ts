@@ -30,6 +30,8 @@ import { layoutWindow } from '../ui/window-rule';
 import { ringAt } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
 import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import type { Handed } from '../ui/paint';
+import { comingPictures } from '../ui/coming-pictures';
 import { iconWidth } from '../ui/beside';
 import { kinOf, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
@@ -41,8 +43,9 @@ import { parsePaint } from '../ui/compose';
 import { BACK, createCore, SETTINGS } from './core';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
-import { PadReader } from './inputs/gamepad';
+import { PAD, PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
+import { LiftChoice } from './lift-choice';
 import { frameClock, onePicture } from './frame-clock';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
@@ -50,7 +53,7 @@ import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
 import { withPaintings } from './title-art';
 import { DisplayDoors, valuesOf } from './display-doors';
-import type { DoorTold, TakesDisplay } from './display-doors';
+import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
@@ -96,6 +99,8 @@ export interface AppGame extends Game {
    * (src/ui/paint.ts `Kit.late`): none where the ride's list (src/app/ride-list.ts) was true. For the page's check.
    */
   lateAsks(): string[];
+  /** What the kit did of the item pictures at the hands (src/ui/paint.ts `Kit.handed`): null where the kit tells none. For the page's measure. */
+  handed(): Handed | null;
   /**
    * THE KIT IN TWO PARTS, for the page check: whether the page's kit is made in two parts, whether it is whole,
    * the pictures of the window's family and how many have come or failed, whether the first screen has stood, and
@@ -119,7 +124,7 @@ export interface AppGame extends Game {
   guideArrows(): boolean;
   setGuideArrows(on: boolean): void;
   /**
-   * The five display doors (src/app/display-doors.ts), for a check on the built page: each setting with the
+   * The five display doors and the two of the danger marks (src/app/display-doors.ts), for a check on the built page: each setting with the
    * member of the scene that takes it, what the scene took last (null where it has no such part), what the
    * Settings hold now, and the values its row can take. A setting is set through `core.store.setSetting`; the
    * scene is told at the next drawing.
@@ -179,6 +184,10 @@ const S_PER_MIN = 60;
 const BYTES_A_DOT = 4;
 const LIVE = LIVE_SCREENS;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
+/** The control of a card of the hand, by its place: the id a number key sends (src/app/inputs/intents.ts, `quick`). */
+const cardOf = (position: number): string => `card:${position}`;
+/** The controller's Confirm button among the presses that wait for their lift (`lifts`): no key's code is this word. */
+const PAD_CONFIRM = 'pad.confirm';
 
 /** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
 function readInsets(): Insets {
@@ -219,7 +228,7 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * `dev.review`: the review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026,
  * 12:07 AM MT), given by the page only where the build was made with its word (src/app/main.ts).
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor } = {}): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -269,9 +278,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const tellArrows = (): void => world.guideArrows(scene as TakesGuideArrows, core.store.guideArrows());
   // The five display doors (src/app/display-doors.ts): Damage numbers, Screen shake, Effect brightness, Blood
   // and the Health bar under the mount, as the Settings store them; at boot before the first drawing and at
-  // each change, as the three above (the lead's order of Dec 5, 2026, 11:56 PM MT).
+  // each change, as the three above (the lead's order of Dec 5, 2026, 11:56 PM MT). With them, by the same
+  // teller, the two of the danger marks: the Danger mark palette and Highlight enemy attacks (the lead's row
+  // of Dec 7, 2026, 12:28 AM MT: "you hand the two to the scene as you hand the five").
   const display = new DisplayDoors();
-  const tellDisplay = (): void => display.tell(scene as TakesDisplay, (name) => core.store.setting(name));
+  const tellDisplay = (): void => display.tell(scene as TakesDoors, (name) => core.store.setting(name));
   tellQuality();
   tellFlashing();
   tellArrows();
@@ -286,7 +297,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // it. PICK (the ruling names the two parts and not which page): a driven page (a still's, a film's) keeps the
   // kit whole before its `ready`, so "a still taken after it shows the kit as it will stay" holds as before.
   const twoParts = !driven;
-  const kit = committedKit(() => core.layout().family, twoParts);
+  // `dev.itemsAtHand` (src/app/mode.ts `GameAsk.itemsAtHand`): the switch of the item pictures; unsaid, paint's own word.
+  const kit = dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true) : committedKit(() => core.layout().family, twoParts);
   /** True while the rest of a kit in two parts comes: a menu is laid on its own pictures, ahead of the rest. */
   const early = (): boolean => twoParts && kit.whole?.() === false;
   // THE SHARED PACK (src/app/world.ts `WorldDoor.common`): a driven page asks for it at boot, as before the word;
@@ -351,11 +363,26 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   let rest: number | null = null;
   /**
+   * When that finger landed, by the page's clock (the lead's order of Dec 7, 2026, 3:22 AM MT: "the hold is
+   * counted by the clock of the page"), in the milliseconds the browser stamps its events and its pictures
+   * with (`restLanded`).
+   */
+  let restAt = 0;
+  /** The stamp of the newest picture of the loop (`loop`), in the same milliseconds. */
+  let pictureAt = 0;
+  /**
    * The mouse pressed on a card of the open hand and not yet released (kit/addenda/037-level-up-is-a-moment.md
    * l.112, rule 10: "A choice needs a press and a release on the same card"): its pointer, the card, the screen
    * that stood. Null: none is.
    */
   let pick: { pointer: number; id: string; screen: string; along: number | undefined } | null = null;
+  // THE KEYS AND THE CONTROLLER'S BUTTON ON A CARD OF THE OPEN HAND choose at their lift, as the mouse does
+  // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
+  // card"; the lead's ruling of Dec 7, 2026, 3:33 AM MT: "A key chooses at its lift, on the card that had the
+  // focus at its press; a repeat chooses nothing; a key already down when the gate opens is no press until it
+  // has lifted and is pressed anew ... The same for a controller button"). The presses that wait: `liftCard`,
+  // `liftOf`, under.
+  const lifts = new LiftChoice();
   /**
    * The finger pressed on a button of the Banish prompt and not yet lifted (the lead's ruling of Dec 6, 2026,
    * 9:25 PM MT: CANCEL and BANISH answer at the lift, not at the finger down): its pointer. Null: none is.
@@ -1058,6 +1085,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
     const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
+    // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
+    { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
     painter.show(composed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
@@ -1106,6 +1135,43 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     refresh();
     takeIntent(core, focus, controlsNow(), i);
   }
+  /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
+  function handKey(): string {
+    const overlay = core.state()?.run.overlay ?? null;
+    return `${screenKey()}/${overlay !== null && overlay.kind === 'hand' ? overlay.handNo : ''}`;
+  }
+  /**
+   * The card a Confirm or a number key lands on, where it is a card of a hand that takes a press (`onHandCard`,
+   * the mouse's own asking); else null, and the press is taken at once as it was: a tool, a button of a menu,
+   * and a card before the hand takes presses, which the rules refuse (037 l.110). So a key that went down
+   * before the gate opened is kept nowhere, and its lift chooses nothing.
+   * PICK (the ruling names "the card that had the focus at its press"; a number key names its card itself,
+   * game-plan/GAME-PLAN-settings.md l.276 to l.295): a number key held waits on the card of its number, and
+   * the focus stays where it was.
+   */
+  function liftCard(i: Intent): { id: string; name: string } | null {
+    if (i.kind !== 'confirm' && i.kind !== 'quick') return null;
+    refresh();
+    const all = controlsNow();
+    const id = i.kind === 'confirm' ? focus.peek(core.screen(), all) : cardOf(i.position);
+    const on = all.find((c) => c.id === id && c.enabled && !c.unseen);
+    return on !== undefined && onHandCard(on) ? on : null;
+  }
+  /**
+   * The key or the button lifted: the card it was pressed on is chosen, where the same hand still stands and
+   * still takes a press on that card. Every other press that waited is dropped: one choice a hand.
+   */
+  function liftOf(source: string): void {
+    if (!lifts.holds(source)) return;
+    refresh();
+    const id = lifts.lift(source, handKey());
+    if (id === null || !core.pressed()) return;
+    const on = controlsNow().find((c) => c.id === id && c.enabled && !c.unseen);
+    if (on === undefined || !onHandCard(on)) return;
+    lifts.clear();
+    focus.press(core.screen(), on.id);
+    core.act(on.id);
+  }
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
@@ -1115,6 +1181,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
     if (!found) {
       padAim = null;
+      lifts.drop(PAD_CONFIRM);
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
     }
@@ -1124,7 +1191,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
-    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) intent(i);
+    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) {
+      // The Confirm button on a card of the open hand waits for its lift (`lifts`, above).
+      const card = liftCard(i);
+      if (card !== null) lifts.press(PAD_CONFIRM, card.id, handKey()); else intent(i);
+    }
+    if (lifts.holds(PAD_CONFIRM) && found.buttons[PAD.a]?.pressed !== true) liftOf(PAD_CONFIRM);
   }
 
   function steerFromKeys(): void {
@@ -1237,11 +1309,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const held = keys.press(e.code);
     const steers = g === 'ride' && held;
     const i = keyIntent(e.code, g, e.shiftKey);
-    if (i !== null) intent(i);
+    // Enter, Space or a number key on a card of the open hand waits for its lift (`lifts`, above).
+    const card = i === null ? null : liftCard(i);
+    if (card !== null) lifts.press(e.code, card.id, handKey());
+    else if (i !== null) intent(i);
     if (steers || i !== null) e.preventDefault();
     steerFromKeys();
   };
-  const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); };
+  const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); };
   const toCanvas = (e: MouseEvent): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
@@ -1319,6 +1394,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (under !== null && core.handRest({ id: under.id, name: under.name })) {
       taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
       rest = e.pointerId;
+      restAt = restLanded(e.timeStamp);
       e.preventDefault();
       return;
     }
@@ -1369,6 +1445,24 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stick.begin(e.pointerId, p.x, p.y, stickRest(core.window(), core.layout()));
       core.steer(0, 0);
     }
+  };
+  /**
+   * THE FINGER'S REST BY THE PAGE'S CLOCK. The browser stamps an event and a picture of the loop with the same
+   * clock (milliseconds since the page began), so the rest is the picture's stamp less the landing's.
+   * PICK (the order names "the clock of the page" and no stamp; no clock of the machine is read in
+   * src/): a landing whose stamp is older than the newest picture's (a browser that stamps events otherwise, a
+   * made-up event with none) is taken as landed at that picture, so its rest is counted at most one picture
+   * long; a stamp from another clock altogether (far ahead) gives a rest under nothing, and the count in steps
+   * stands as before (src/app/core.ts `restStep`). Easiest to undo: these three words.
+   */
+  /** The milliseconds of a second: a unit, no number of the game. */
+  const MS_A_SECOND = 1000;
+  const restLanded = (stamp: number): number => Math.max(stamp, pictureAt);
+  const restedS = (stamp: number): number | undefined => (stamp >= restAt ? (stamp - restAt) / MS_A_SECOND : undefined);
+  const tellRest = (stamp: number): void => {
+    if (rest === null) return;
+    const rested = restedS(stamp);
+    if (rested !== undefined) core.handRested(rested);
   };
   const onPointerMove = (e: PointerEvent): void => {
     if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
@@ -1430,7 +1524,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The finger of the open hand lifted: a tap acts now, on the control under the landing if it is still the
       // one pressed on the screen that stood then; a rest that showed the detail chooses nothing, and neither
       // does a finger that left its landing or a touch the browser took away (pointercancel).
-      const how = core.handLift();
+      const how = core.handLift(restedS(e.timeStamp));
       const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
       taps.drop();
       if (how === 'tap' && tap !== null && core.pressed() && tap.screen === screenKey()) {
@@ -1472,6 +1566,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     drag = null;
     taps.drop();
     pick = null;
+    lifts.clear();
     answer = null;
     if (rest !== null) { rest = null; core.handLift(); }
     mouse.held = false;
@@ -1502,6 +1597,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   function loop(t: number): void {
     if (dead) return;
+    pictureAt = t;
     // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
     // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
     // After a lost context nothing steps until a press (core.holding); the pictures laid again are a first drawing too.
@@ -1515,7 +1611,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const ran = underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
       if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !formsOwed && !core.holding(), {
         // The controller is read once per step; the accumulator says how many steps this picture runs.
-        step: (frameS) => { steerAll(); tellHandFocus(); return core.frame(frameS); },
+        // (The finger's rest on the open hand is told by the clock before the steps: `core.handRested`.)
+        step: (frameS) => { steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
         idle: pollPad,
         paint,
         wait: () => { if (stage) finish(stage); },
@@ -1690,6 +1787,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
     lateAsks: () => [...(kit.late?.() ?? [])],
+    handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
     moments: () => layoutMoments(core.layout().family),
