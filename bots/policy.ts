@@ -12,7 +12,7 @@
 // rider reacts in time. An attack he did not react to is not in his steering while it lasts.
 import { Stream } from '../src/core/rng';
 import { STEER_GRID, solidsOf } from '../src/sim/contract/index';
-import { wholeOf } from '../src/sim/contract/index';
+import { thingOf, wholeOf } from '../src/sim/contract/index';
 import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, HazardShape, InputBody, SimData, State, Vec } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
@@ -76,6 +76,11 @@ export const OWN = {
   graceUse: 1,
   /** 1: he reckons with the solids of the field (he slides along them, and rides round one that lies before his goal); 0: he does not see them. */
   roundSolids: 1,
+  /**
+   * The share of a mark's cost a place keeps where the mark he has read will not be live yet when he is there
+   * (the switch Mind.laneClock; row RIDERS-P3-2). It weighs nothing while the switch is off.
+   */
+  earlyShare: 0.25,
   /** How far off a solid's edge the place lies that he rides round it over, beyond his own body, as a multiple of his body's radius. */
   solidClear: 0.5,
   /** How many times a second he chooses a heading anew; between them he holds the one he chose. */
@@ -131,7 +136,7 @@ export interface Mind {
   ownDraws: boolean;
   /** Whether the level's last fight is a lord (dodge_lord). */
   lord: boolean;
-  /** Each mark or shot met: whether he reacted. By the hazard's id. */
+  /** Each mark or shot met: whether he reacted. By the id of the drawn thing (thingOf): the hazard's own id, or the id of the first piece of a thing laid as several hazards. */
   marks: Map<number, boolean>;
   /** Each mark he was shown: the shape it held when he last saw it in its tell. By the hazard's id. */
   shown: Map<number, AnyShape>;
@@ -146,6 +151,8 @@ export interface Mind {
   strikeOf: (weapon: string) => readonly number[];
   /** The weapon he takes whenever a hand offers it (MindOptions.holds); null: he takes cards by the model's score alone. */
   holds: string | null;
+  /** Whether a mark he has read is charged by when it is live (MindOptions.laneClock); false: by where it lies alone, the rider of every stored ride. */
+  laneClock: boolean;
 }
 
 export interface MindOptions {
@@ -163,6 +170,15 @@ export interface MindOptions {
    * (bots/held.ts) rides with it, one ride for each weapon that lays a status.
    */
   holds?: string | null;
+  /**
+   * A named switch, off when absent (the lead's ruling of Dec 6, 2026, 5:29 PM MT, on the row RIDERS-P3-2:
+   * "YES TO BUILD, red first, BEHIND A SWITCH of the rider that is OFF (off = the rider of today, so no stored,
+   * judged or table ride moves) ... The switch goes ON only by my word"): a mark he has read is charged by
+   * WHEN it is live as well as by where it lies (placeCost). Off, a lane about to fly costs what a lane just
+   * shown costs, and he rides back over a lane he has read and left as it flies (work/reports/riders_builder.md,
+   * RIDERS-AT). It is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
+   */
+  laneClock?: boolean;
 }
 
 export function makeMind(options: MindOptions): Mind {
@@ -181,6 +197,7 @@ export function makeMind(options: MindOptions): Mind {
     round: 1,
     strikeOf: strikes(options.data),
     holds: options.holds ?? null,
+    laneClock: options.laneClock ?? false,
   };
 }
 
@@ -385,6 +402,8 @@ function gapTo(e: Enemy, px: number, py: number, senses: Senses): number {
 interface Seen {
   /** The marks and shots he steers by, as the shapes they threaten. */
   shapes: AnyShape[];
+  /** For each of `shapes`, in its order: the ticks its hazard hurts between, as the rules tell them (Hazard.liveAt, Hazard.endAt; a live one from this tick). */
+  clocks: { from: number; to: number }[];
   /** The bodies he steers by: where each is, and how far it moves in a second. */
   bodies: { x: number; y: number; vx: number; vy: number; r: number }[];
   /** Every body in sight that can be struck, where it will be after the look ahead: what he rides to fight. */
@@ -400,6 +419,9 @@ export function see(state: State, mind: Mind): Seen {
   const shapes: AnyShape[] = [];
   const margin = senses.hurtR + senses.bodyR;
   const live = new Set<number>();
+  const things = new Set<number>();
+  const clocks: Seen['clocks'] = [];
+  const met: { thing: number; shape: AnyShape; lane: AnyShape | undefined; clock: Seen['clocks'][number] }[] = [];
   for (const h of state.hazards) {
     if (h.phase === 'spent') continue;
     // A hazard that carries an effect never hurts (src/sim/contract/types.ts, Hazard.effect: "step 10 skips
@@ -413,10 +435,21 @@ export function see(state: State, mind: Mind): Seen {
     // hazard's shape to the solids he steers round, here.
     if (h.effect !== undefined) continue;
     live.add(h.id);
+    // One drawn thing is one attack met (ruling O10: one draw for each attack met). A thing the rules lay as
+    // several hazards (src/sim/contract/types.ts, Hazard.pieceOf: a bolt bent into pieces) gets ONE draw, kept
+    // under the thing (thingOf: the id of its first piece, which may be over and out of the list while the
+    // rest stand), when he first comes within his own width of any piece of it; then every piece of it is
+    // steered by, or none is. A hazard that says no thing is a thing of one piece: its draw is kept under its
+    // own id, as it was. PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.76, "Three curved Bolt lines",
+    // counts the bolts and does not say how a rider meets one laid in pieces): the pieces of a thing he did
+    // not come near stay unread until he nears one; a drawn thing is never half read. To undo: keep the draw
+    // under `h.id` here and steer by `h` alone below.
+    const thing = thingOf(h);
+    things.add(thing);
     const shape = threatShape(h, senses);
     const lane = laneOf(h, mind);
-    let reacted = mind.marks.get(h.id);
-    if (reacted === undefined) {
+    met.push({ thing, shape, lane, clock: { from: h.phase === 'tell' ? h.liveAt : tick, to: h.endAt } });
+    if (mind.marks.get(thing) === undefined) {
       // PICK (ruling O10, "an attack that would land", gives no test): the attack would land when the rider
       // stands in it, or within his own width of it.
       // PICK (the lead's ruling of Dec 4, 2026, 5:24 AM MT, on the lane he was shown, does not say when a
@@ -424,14 +457,20 @@ export function see(state: State, mind: Mind): Seen {
       // it when he comes within his own width of the lane. To undo: measure `shape` alone here.
       const near = lane === undefined ? shapeDistance(shape, rider.x, rider.y) : Math.min(shapeDistance(shape, rider.x, rider.y), shapeDistance(lane, rider.x, rider.y));
       if (near >= margin) continue;
-      reacted = draw(mind, h.owner === 'boss' ? (mind.lord && state.boss?.last ? 'lord' : 'boss') : 'tell');
-      mind.marks.set(h.id, reacted);
+      mind.marks.set(thing, draw(mind, h.owner === 'boss' ? (mind.lord && state.boss?.last ? 'lord' : 'boss') : 'tell'));
     }
-    if (!reacted) continue;
-    shapes.push(shape);
-    if (lane !== undefined) shapes.push(lane);
   }
-  for (const id of mind.marks.keys()) if (!live.has(id)) mind.marks.delete(id);
+  // What he steers by, in the list's order: every piece of a thing he reacted to, whichever piece he drew at.
+  for (const piece of met) {
+    if (!mind.marks.get(piece.thing)) continue;
+    shapes.push(piece.shape);
+    clocks.push(piece.clock);
+    if (piece.lane !== undefined) {
+      shapes.push(piece.lane);
+      clocks.push(piece.clock);
+    }
+  }
+  for (const id of mind.marks.keys()) if (!things.has(id)) mind.marks.delete(id);
   for (const id of mind.shown.keys()) if (!live.has(id)) mind.shown.delete(id);
 
   const bodies: Seen['bodies'] = [];
@@ -469,7 +508,7 @@ export function see(state: State, mind: Mind): Seen {
     bodies.push({ x: e.pos.x, y: e.pos.y, vx, vy, r: e.radius });
   }
   for (const id of mind.bodies.keys()) if (!alive.has(id)) mind.bodies.delete(id);
-  return { shapes, bodies, foes };
+  return { shapes, clocks, bodies, foes };
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -647,15 +686,34 @@ export function bodyGap(from: Vec, to: Vec, b: Seen['bodies'][number], senses: S
  * The cost of riding from where he is to a place after the look ahead: the marks on the way there (so that of
  * two ways out of a mark the shorter one costs less), the bodies and the locked ring at the place itself.
  */
-function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses): number {
+function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean): number {
   let cost = 0;
   const margin = senses.hurtR + senses.bodyR;
   const p = state.rider.pos;
-  for (const shape of seen.shapes) {
+  // The ticks of the whole way, and of the stretch between two places a mark is judged at: he may be inside a
+  // mark for that long before and after the moment he is judged in it.
+  const way = senses.lookS * senses.hz;
+  const between = way / OWN.pathSamples;
+  for (let s = 0; s < seen.shapes.length; s++) {
+    const shape = seen.shapes[s]!;
+    const clock = seen.clocks[s]!;
     for (let i = 1; i <= OWN.pathSamples; i++) {
       const t = i / OWN.pathSamples;
       const d = shapeDistance(shape, p.x + (x - p.x) * t, p.y + (y - p.y) * t);
-      if (d < margin) cost += (OWN.markCost * (1 + (margin - d))) / OWN.pathSamples;
+      if (d >= margin) continue;
+      const whole = (OWN.markCost * (1 + (margin - d))) / OWN.pathSamples;
+      // THE CLOCK (the switch Mind.laneClock, off in every stored, judged and table ride; the lead's ruling of
+      // Dec 6, 2026, 5:29 PM MT, row RIDERS-P3-2). The rules tell when a mark hurts (Hazard.liveAt, endAt): a
+      // place he would be at while it hurts, or within one stretch of the way of it, costs what it costs with
+      // the switch off; a place he would be at and out of before it hurts, or after it is over, keeps a share
+      // of that (OWN.earlyShare). So of two read lanes he must cross one of, he crosses the one that flies
+      // later, and he does not ride back over a lane as it flies. PICK (the plan gives the rider no rule of
+      // steering; game-plan/ENEMIES-bosses.md l.330, "keep riding in one direction; each line lands where he
+      // was, not where he is", is the card's answer to the burst): no place costs more than it did, so the
+      // switch makes him no shyer of any mark, only less shy of one that cannot hurt him yet. To undo: the
+      // switch off.
+      const at = state.clock.tick + t * way;
+      cost += laneClock && (at < clock.from - between || at > clock.to + between) ? whole * OWN.earlyShare : whole;
     }
   }
   // A body is judged along the way too, where it will be at each moment if it holds its course: the nearest the
@@ -764,7 +822,7 @@ export function steerOf(state: State, mind: Mind): Vec {
       x = at.x;
       y = at.y;
     }
-    let cost = placeCost(x, y, seen, state, senses);
+    let cost = placeCost(x, y, seen, state, senses, mind.laneClock);
     for (const t of loose) if (dist(x, y, t.x, t.y) < t.at) cost -= OWN.gatherPull;
     for (const t of far) {
       const d = dist(x, y, t.x, t.y);
