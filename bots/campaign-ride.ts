@@ -22,7 +22,7 @@ import type { CampaignRule, CardScore, Cited, LevelFacts, ModelCampaign, TargetR
 import { readTargetsMore } from './bands';
 import { playRun } from './play';
 import type { SimLike } from './play';
-import { makeMind } from './policy';
+import { RIDES_WITH, makeMind } from './policy';
 import { campaign, ownsRevive, ranksBought, riderStart } from './riders';
 import type { Campaign, CampaignRide } from './riders';
 import { median, rateInterval, readLr93 } from './stats';
@@ -31,7 +31,19 @@ import { harmNotes, show } from './table';
 /** Where the campaign's record and the shares of an attempt are written: under out/, never committed. */
 export const CAMPAIGN_FOLDER = `${REPLAY_FOLDER}/campaign`;
 export const CAMPAIGN_RECORD = `${CAMPAIGN_FOLDER}/campaign.json`;
-export const CAMPAIGN_USAGE = 'Usage: node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE]';
+export const CAMPAIGN_USAGE = 'Usage: node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE] [--keep YYYY-MM-DD]';
+/** The folder of the records that are kept in the repo (the lead's ruling of Dec 7, 2026, 1:23 AM MT): records, not fixtures; no test and no code reads one. */
+export const KEPT_FOLDER = 'bots/records';
+/** How many letters of a hash a name or a head prints (git's own short form of a commit in this repo's tables). */
+const SHORT = 8;
+/**
+ * The name of a campaign's record kept in the repo: the land, the first letters of the data set (as many as
+ * the tables' heads print of a commit) and the day, which is a word of the command and is never read from the
+ * machine.
+ */
+export function keptRecordOf(land: number, dataHash: string, day: string): string {
+  return `${KEPT_FOLDER}/campaign-la${land}-${dataHash.slice(0, SHORT)}-${day}.json`;
+}
 
 /** One attempt asked of a command that plays a share of its rides (the command starts such commands itself). */
 export interface AttemptAsk {
@@ -50,6 +62,8 @@ export interface CampaignArgs {
   seeds: number;
   out: string | null;
   jobs: number | null;
+  /** `--keep YYYY-MM-DD`: the record is written under bots/records/ as well, by the name of keptRecordOf with this day; null: under out/ alone. */
+  keep: string | null;
   /** `--play LEVEL --attempt K --banked G [--rode-before] --part I/N`: one share of one attempt, to a file. */
   play: AttemptAsk | null;
   part: { index: number; of: number } | null;
@@ -59,7 +73,7 @@ export function parseCampaignArgs(argv: readonly string[]): CampaignArgs {
   // PICK (the plan names no count of seeds for a ride of the riders; the model's campaign rides 40 an attempt,
   // balance_model.py, `def campaign`): an attempt rides the gate's count (bots/command.ts, GATE_SEEDS) unless
   // --seeds names another; the table's head says the count. To undo: the default here.
-  const args: CampaignArgs = { land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, play: null, part: null };
+  const args: CampaignArgs = { land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, keep: null, play: null, part: null };
   let attempt: number | null = null;
   let banked: number | null = null;
   let rodeBefore = false;
@@ -86,6 +100,11 @@ export function parseCampaignArgs(argv: readonly string[]): CampaignArgs {
     else if (word === '--seeds') args.seeds = whole(1);
     else if (word === '--jobs') args.jobs = whole(1);
     else if (word === '--out') args.out = value();
+    else if (word === '--keep') {
+      const v = value();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`--keep takes a day such as 2026-12-07, not "${v}". ${CAMPAIGN_USAGE}`);
+      args.keep = v;
+    }
     else if (word === '--play') level = levelWord();
     else if (word === '--attempt') attempt = whole(0);
     else if (word === '--banked') {
@@ -224,7 +243,7 @@ export function playAttempt(setup: CampaignSetup, ask: AttemptAsk, part: { index
     if (part !== null && i % part.of !== part.index) return;
     try {
       const run: SimLike = setup.sim.createSim!(structuredClone(start), seed, CAP_ROW, setup.sim.buildModules(), { data: setup.data, buildCommit: setup.buildCommit });
-      const mind = makeMind({ data: setup.data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord });
+      const mind = makeMind({ ...RIDES_WITH, data: setup.data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord });
       const tell = teller();
       const fights: FightSight[] = [];
       const record = playRun(run, mind, {
