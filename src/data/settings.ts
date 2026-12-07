@@ -185,6 +185,7 @@ export type SettingName =
   | "chest_overflow_gold"
   | "chest_redraw_charges"
   | "chest_reduce_motion_fade_s"
+  | "chest_show_ground_black"
   | "clear_bonus"
   | "coin"
   | "colossus.sinkhole.life_s"

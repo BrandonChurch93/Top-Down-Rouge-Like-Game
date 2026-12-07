@@ -182,6 +182,8 @@ export function traceOf(rules, replay, measures = {}) {
   // For the dying (dyingOf): the radius each body had while it lived, by its id; a dead body is in no state.
   const radii = new Map();
   let dying = [];
+  // For the white of a hit on the fight's own body (fightStruck): the world tick of its last hit.
+  let struck = null;
   for (let step = 0; step < replay.steps; step++) {
     if (measures.picture) for (const e of run.state.enemies) radii.set(e.id, e.radius);
     const told = run.step(inputs.get(step) ?? []);
@@ -189,7 +191,8 @@ export function traceOf(rules, replay, measures = {}) {
       dying = dyingOf(dying, told.events, run.state.clock.tick, radii, measures.picture);
       for (const e of told.events) if (e.type === ENEMY_KILLED) radii.delete(e.id);
     }
-    trace.push(factsOf(run.state, step + 1, measures, told.events, dying));
+    struck = fightStruck(struck, told.events, run.state);
+    trace.push(factsOf(run.state, step + 1, measures, told.events, dying, struck));
   }
   return { trace, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state };
 }
@@ -276,6 +279,55 @@ export async function dropMeasures(rules) {
   const lives = (await rules.load(SCENE_LIVES))?.LIFE_S;
   if (typeof lives?.burst !== 'number' || typeof lives?.ring !== 'number') throw new Error(`${SCENE_LIVES} gives no length of a burst and of a ring (LIFE_S.burst, LIFE_S.ring): the show of a chest's drop has no length`);
   return { dropSteps: rules.sim.ticksOf(lives.burst) + rules.sim.ticksOf(lives.ring) };
+}
+
+/** The event of an enemy that is hit, the contract's name (src/sim/contract/events.ts). */
+export const ENEMY_HIT = 'enemyHit';
+
+/**
+ * How long the scene lays the white of a hit on a struck body, in steps: the scene's own length
+ * (src/scenes/level/kinds.ts, hitFlashS) turned to steps as the scene turns it (src/scenes/level/model.ts,
+ * `flash: ticksOf(hitFlashS())`), so that it is not typed.
+ * @param {{ sim: { ticksOf: (seconds: number) => number }, load: (file: string) => Promise<object> }} rules
+ */
+export async function flashMeasures(rules) {
+  const kinds = await rules.load(SCENE_KINDS);
+  if (typeof kinds?.hitFlashS !== 'function') throw new Error(`${SCENE_KINDS} gives no length of a hit's flash (hitFlashS).`);
+  return { flashSteps: rules.sim.ticksOf(kinds.hitFlashS()) };
+}
+
+/**
+ * The last hit the fight's own body took, for the white the scene lays on it: `{ id, tick }`, the body's id
+ * and the WORLD tick the step of the hit left (state.clock.tick), or null where it took none. `before` is the
+ * stamp of the step before, `events` what this step sent. A hit a guard halved lays no white
+ * (src/scenes/level/model.ts, the event enemyHit: "a shield spark and no flash of the body"). Where no fight
+ * stands, no body of it stands yet (BossFight.enemyId -1) or the fight's body is another, the stamp is dropped.
+ * The scene begins a body's next flash only after a rest (kinds.ts, hitFlashMostPerS), so not every hit lays a
+ * white: this keeps EVERY hit, and so says a white where there may be none and never none where there is one.
+ * @param {{ id: number, tick: number } | null} before
+ * @param {{ type: string, id?: number, guarded?: boolean }[]} events
+ * @param {any} state
+ * @returns {{ id: number, tick: number } | null}
+ */
+export function fightStruck(before, events, state) {
+  const id = state.boss?.enemyId;
+  if (typeof id !== 'number' || id < 0) return null;
+  const kept = before !== null && before.id === id ? before : null;
+  return events.some((e) => e.type === ENEMY_HIT && e.id === id && e.guarded !== true) ? { id, tick: state.clock.tick } : kept;
+}
+
+/**
+ * Whether the fight's own body may show the white of a hit in the picture of this state: it took a hit
+ * (`struck` of fightStruck) fewer world ticks ago than the flash is long (`flashSteps` of flashMeasures). The
+ * scene counts the flash on the world's ticks and those the world stood (model.ts, flashNow), never fewer
+ * than the world's own: a flash this says is over is over. False where no length is handed.
+ * @param {any} state
+ * @param {{ id: number, tick: number } | null | undefined} struck
+ * @param {number | undefined} flashSteps
+ */
+export function fightFlash(state, struck, flashSteps) {
+  if (!(flashSteps > 0) || struck === null || struck === undefined || struck.id !== state.boss?.enemyId) return false;
+  return state.clock.tick - struck.tick < flashSteps;
 }
 
 /**
@@ -401,6 +453,21 @@ export function namedWhole(state, picture) {
   return names;
 }
 
+/**
+ * Whether the body of a state's fight stands WHOLE in the view: the fight's own enemy (BossFight.enemyId; -1
+ * in a boss's warning, before it stands), its picture under the top strip, inside the view's sides and foot
+ * and under no part of the interface. False where no fight stands or its body is not in the field.
+ */
+export function fightWhole(state, picture) {
+  const fight = state.boss;
+  if (fight === null || fight === undefined) return false;
+  const own = state.enemies.find((e) => e.id === fight.enemyId);
+  if (!own) return false;
+  const { parts, bodyBox, whole, under } = pictureBoxes(state, picture, []);
+  const box = bodyBox(own.pos, own.radius);
+  return whole(box) && !under(box, parts);
+}
+
 /** The places the knight's pace is kept to: a share of the mount's speed, so that a last bit lost in a sum is no slower ride. A measure of this tool. */
 const PACE_PLACES = 6;
 
@@ -434,12 +501,16 @@ export async function traceMeasures(rules) {
  * `bare`, the ids of the chests that lie bare in the picture (bareChests), and `namedWhole`, the named elites
  * whose picture stands whole in the view (namedWhole): none of either where `measures.picture`, the scene's
  * sizes of pictureMeasures(), is not handed. `dying` is the bodies that die where they stood (dyingOf).
+ * `boss.flash` says whether the fight's body may show the white of a hit (fightFlash; `struck` of fightStruck,
+ * `measures.flashSteps` of flashMeasures(): false where either is not handed).
  * @param {object} state
  * @param {number} step
  * @param {{ finalStage?: number, picture?: object }} [measures] traceMeasures(), and `picture` of pictureMeasures()
  * @param {{ type: string, id?: number, pos?: { x: number, y: number } }[]} [events] what the step sent (StepReport.events)
+ * @param {object[]} [dying] dyingOf()
+ * @param {{ id: number, tick: number } | null} [struck] fightStruck()
  */
-export function factsOf(state, step, measures = {}, events = [], dying = []) {
+export function factsOf(state, step, measures = {}, events = [], dying = [], struck = null) {
   const { view } = state;
   const halfW = view.w / 2;
   const halfH = view.h / 2;
@@ -466,7 +537,7 @@ export function factsOf(state, step, measures = {}, events = [], dying = []) {
   const standing = barriersOf(state);
   return {
     step, inView, overlay: overlay === null ? null : overlay.kind, stage: overlay !== null && typeof overlay.stage === 'string' ? overlay.stage : null,
-    paused: state.run.pause !== null, boss: boss === null ? null : { fight: boss.fight, last: boss.last, stage: boss.stage }, bossMarks, ended: state.run.end !== null,
+    paused: state.run.pause !== null, boss: boss === null ? null : { fight: boss.fight, last: boss.last, stage: boss.stage, phase: boss.phase ?? 1, phases: boss.phases ?? 1, whole: measures.picture ? fightWhole(state, measures.picture) : false, flash: fightFlash(state, struck, measures.flashSteps) }, bossMarks, ended: state.run.end !== null,
     pace: mountSpeed > 0 ? Number((Math.hypot(state.rider.vel.x, state.rider.vel.y) / mountSpeed).toFixed(PACE_PLACES)) : 0,
     held: state.build.weapons.map((w) => `${w.item}:${w.rank}:${w.form}`).join(','),
     mutation: stages.map(([element, stage]) => `${element}:${stage}`).join(','),

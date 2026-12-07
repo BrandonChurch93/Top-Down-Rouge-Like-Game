@@ -2381,6 +2381,17 @@
       "line": 6
     }
   },
+  "chest_show_ground_black": {
+    "file": "kit/addenda/045-the-chests-show-on-a-darker-ground.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 18
+    }
+  },
   "clear_bonus": {
     "also": [
       {

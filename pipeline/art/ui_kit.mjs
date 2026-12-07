@@ -373,6 +373,13 @@ export const LAID_BY_CODE = {
   // where a chest's names stand on it. NOT WIRED: the kept ribbon stays until the third screens helper has wired every place,
   // and nothing is wired before the lead has looked (his word of Dec 6, 2026, 10:42 AM MT).
   'section.strip.iron.tall': { screens: ['chest'], what: 'part', by: 'src/ui/compose.ts, where a chest\'s names stand on the ribbon (the layouts of chest); the lead\'s row of Dec 6, 2026, 10:17 AM MT, and his word of 10:42 AM MT' },
+  // KIT 85: the close mark in a light ink, the dark mark `icon.close`'s own picture drawn by code in the ink of the kit's other
+  // light copies (kit.json, `copy_of`, `ink`): for the kit's dark icon box, where the dark mark is 1.26 to 1 on the face and is
+  // nearly lost (KIT 82, fault 5; the lead's word of Dec 6, 2026, 2:32 PM MT: "icon.close.light, a copy by code in the light ink
+  // of icon.hold.light ...; the apps builder binds it on dark boxes"). The screens are the two whose carried layouts lay the dark
+  // mark on that box; tests/world/kit/ui_kit.close_light.test.ts holds this list to the layouts. NOT WIRED: the layouts name the
+  // dark mark and stay byte for byte; the apps builder's binding lays this row in its place.
+  'icon.close.light': { screens: ['abandon_confirm', 'resume_panel'], by: 'the apps builder\'s binding, where a carried layout lays icon.close on the kit\'s dark icon box; the lead\'s word of Dec 6, 2026, 2:32 PM MT' },
   // KIT 64: the elements' marks, laid by the results' binder in the picture's place of a mutation line's row of the
   // list "Damage by weapon" (the lead's row of Dec 6, 2026, 7:25 AM MT: "A carry row so that icon.element.<line> ...
   // is also held where the results list draws"; the second screens helper's mail of 7:34 AM MT: the screens are the
@@ -1252,6 +1259,20 @@ export function take(root = ROOT, rev = 'origin/main') {
     // A bind stands for a name the screens ask. Or, where it says so (IN_PLACE), in the place of a row of the
     // record that the screens ask as a state of a part (`badge.iron`, KIT 36): the record's row and its file
     // stay in the kit, untouched under original/, and the bound row says what the record's row held (`record_row`).
+    // KIT 88. A LIGHT COPY (`copy_of`, `ink_of`): no picture of its own and no take; the picture of another row of the
+    // kit, drawn by code in the ink of a light copy the record holds (KIT 85's icon.close.light, which that rev wrote
+    // into kit.json by hand: the next take dropped it, since this file writes kit.json whole). The row is the
+    // record's own form of a light copy: `copy_of`, `ink`, `by_code`.
+    if (b.copy_of !== undefined || b.ink_of !== undefined) {
+      if (!asks.has(bound)) throw new Error(`${BINDS}: ${bound} is a name no screen of the order asks`);
+      if (rows[bound] !== undefined) throw new Error(`${BINDS}: ${bound} is a light copy, and the kit holds a row of that name already`);
+      if (rows[b.copy_of]?.original === undefined) throw new Error(`${BINDS}: ${bound} is a copy of ${JSON.stringify(b.copy_of)}, no row of the kit with a picture (a row bound before it, or one of the record)`);
+      const ink = rows[b.ink_of]?.ink;
+      if (typeof ink !== 'string' || typeof rows[b.ink_of]?.copy_of !== 'string') throw new Error(`${BINDS}: ${bound} takes the ink of ${JSON.stringify(b.ink_of)}, no light copy of the kit`);
+      if (typeof b.why !== 'string' || b.why === '') throw new Error(`${BINDS}: ${bound} says no why`);
+      rows[bound] = { copy_of: b.copy_of, ink, by_code: true };
+      continue;
+    }
     const inPlace = b[IN_PLACE] === true;
     if (inPlace ? !want.has(bound) || asks.has(bound) || !rows[bound]?.original : !asks.has(bound)) throw new Error(inPlace ? `${BINDS}: ${bound} says ${IN_PLACE}, and is no picture of the record that the screens ask as a state of a part` : `${BINDS}: ${bound} is a name no screen of the order asks`);
     if (!inPlace && rows[bound]?.original !== undefined) throw new Error(`${BINDS}: ${bound} is a picture of the record (${rows[bound].original}); a bind that stands in its place says ${IN_PLACE}`);

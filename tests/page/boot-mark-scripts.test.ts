@@ -131,6 +131,12 @@ describe('the game\'s own build', () => {
     for (const f of files.filter(runtime)) expect(asks(f), `${f} (the bundler's own) asks for a script`).toEqual([]);
     for (const f of world) expect(asks(f).filter((a) => game.includes(a)), `${f} (the world) asks for the game's script`).toEqual([]);
     for (const f of library) expect(asks(f).filter((a) => !library.includes(a) && !runtime(a)), `${f} asks outside the library`).toEqual([]);
+    // the contract (src/sim/contract; pipeline/art/boot-list.mjs `scripts`): ONE script, whoever reads its files, and it asks
+    // nothing of the game's or the world's. MEASURED without the group on the head of T54 (e962ba75): pieces.ts, which no
+    // rule reads, lay inside the game's script, and the world's script asked the game's for three of its functions.
+    const contract = named('contract');
+    expect(contract).toHaveLength(1);
+    for (const f of contract) expect(asks(f).filter((a) => game.includes(a) || world.includes(a)), `${f} (the contract) asks for the game's or the world's script`).toEqual([]);
     // the map of every layout to its script: one script, asked for by the game's, asking for none of the game's or the world's
     const map = files.filter((f) => bare(f) === 'layouts');
     expect(map).toHaveLength(1);

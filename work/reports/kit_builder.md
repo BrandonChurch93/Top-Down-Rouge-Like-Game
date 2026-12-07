@@ -5,6 +5,113 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 90: THE GROOVE'S WELL ENDS ON A ROW: ITS SHORT LAST ROW CUT, THE RIM MADE ANEW; RED FIRST (written 4:40 PM MT by the clock, Dec 6, 2026); branch `agent/world-kit-e3`, over KIT 87 18b3105a (so over KIT 83 9a564e74 of the first head of T53 1d699623)
+
+FIRST: no test of `npm test` holds the base's table; its `--check` is in the checks run here (below).
+
+- ASKED of the lead at 4:28 PM with my pick (one more row of SHORT_ROW, red first); built on the pick; no answer yet.
+- RED FIRST (68b929d8f): tests/world/kit/ui_kit.redrawn_well.test.ts names the groove's last row and gains its red control: 2 failed, 3 passed ("bar.groove.track: the last row of its well: expected 1156 to be less than or equal to 2"). Output: `assets-src/ui-kit/red/KIT 90 the groove's well ends on a piece of a row, its last row steps in 1156 px, before the cure.txt`.
+- THE CURE (0d9804e88): redrawn/make.py `SHORT_ROW` gains `'bar.groove.track': 'last'`; the well's shape, redrawn.json (cut_px 16; the well's foot one row higher), the rim and the shape under the well, rims.json. THE PACK, a commit of its own (d1d9dafbc): bar.groove.track.rim.png, bar.groove.track.well.under.png, register.json (the well's foot 15 becomes 16), pack.json.
+- MEASURED, working (not alone, not a hand-in): the test 5 passed; with ui_kit.wells, ui_kit.test, ui_kit.rims, ui_kit.redrawn, ui_kit.trim and tests/ui/paint-rims: 7 files, 101 passed, 1 expected fail. The checks: 20 exit 0 (kit, trim, base table, no run, dead, rows, plan values, the make.py of every folder, tsc); faces/inset.py is not of this base.
+- THE SHEET (commit 173575ac5, whose message names the recipe and this report: they are in the commit after it): `assets-src/ui-kit/proof/Dusk Knight - the bar of a task on Codex Achievements on the iPad, the piece of a row at the foot of its well before and after the cure, 100 and 800 percent, not approved, KIT 90 d1d9dafb over the first head of T53 1d699623 - 1628x1170.webp`. MEASURED by its script before it wrote: the two stills differ in 18,225 px, in x 346 to 1882, y 680 to 712; the most 46 levels of 255, on row y711 over 14 px (x 1846 to 1860); every other row by 6 or less (the fill, laid in a well one row shorter).
+- SEEN at 800 percent: before, the dark row at the fill's foot has a gap of 14 px near the right end; after, it runs whole. At 100 percent I cannot tell the two apart.
+- NOT RUN: the ride (ui_kit.lay.test.ts), marks, the build, the whole `npm test`. It is handed in with the one child that holds T53's head.
+
+
+## KIT 89: A SHEET, NO REV. THE LARGER ESCAPE STRIP ON THE COMPUTER AND THE TWO PHONES, THREE STILLS OF THE SECOND HEAD OF T53 bb6033471442e706363891b0ad43d649b8ea8364 (written 4:31 PM MT by the clock, Dec 6, 2026)
+
+Owed since KIT 86 ("The other three windows stay your UNKNOWN: one still of each when your hands are free, low"; 3:35 PM: "made on this head"). The sheet: `assets-src/ui-kit/proof/Dusk Knight - the larger escape strip on the computer, the upright phone and the sideways phone, px for px, not approved, the second head of T53 bb603347 - 1056x1170.png`. Script: assets-src/ui-kit/proof_escape_windows.py. Recipe: RECIPE.md, KIT 89.
+
+- LOOKED (mine, px for px, no measure): in the three windows the name stands in its plate, the bar under it, the gate's icon and the strip in one row; "Escaping" and its two pairs of chevrons stand inside the strip's face, the studs clear of them; no edge of the strip is cut and none reads soft.
+- NOT MEASURED: how far over its cut the track is drawn in these three windows on that head (the trim's check there was KIT 86's measure, on its own sha, not run again on bb603347 by me).
+- It rides in no round. The commit lies on agent/world-kit-defeat, a child of the handed 94e44b44, because that tree was on hand; nothing of that head's files is here but the sheet.
+
+
+## KIT 88: THE LOOK OF DEFEAT BUILT (KIT 84's ruling): THE STYLES' dim_layer OVER ITS FIELD IN THE FOUR WINDOWS, THE UPRIGHT PHONE'S KNIGHT CUT FREE WITH HIS FOOT ON THE PANEL'S FRAME; RED FIRST; A FAULT OF MY KIT 85 FOUND AND CURED (written 3:57 PM MT by the clock, Dec 6, 2026); HOLDS MAIN 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee, the second helper's bf9cd81f4ecd313bb42a1e6c697038fe8843ec9c, KIT 78 2327b1e4 and KIT 85 2a0f5ba3; branch `agent/world-kit-defeat`
+
+FIRST: no test of `npm test` holds the base's table; its `--check` is in the 21 checks, run before the hand-in (the measure follows in the block over this one, or in this one's last lines).
+
+- RULED (the lead, 2:58 PM, 3:14 PM, 3:25 PM): "black of 0.60 over the field for DEFEAT ALONE, all four windows, a working value; Victory keeps 0.50"; "Defeat takes dim_layer of the styles (black 60 percent), no new key; said and taken: if dim_layer is tuned later, Defeat follows it"; "the upright phone takes the knight cut free ... so the four windows wear one look"; the place "BY MY LEAVE BY NAME for that one rule in bind of src/ui/binders/results.ts (the box of the knight on the upright phone moved down until its foot stands on the frame of the panel; no number typed)"; "nothing else of results.ts moves by your hand".
+- RED FIRST (commit c4f44ad61): tests/world/kit/ui_kit.defeat_look.test.ts (new) and the record of the free cuts in tests/world/kit/ui_kit.test.ts: 3 failed, 1 passed; the output written before the cure: `assets-src/ui-kit/red/KIT 88 the look of Defeat, the black of Victory over its field and the upright phone's knight a patch on its own ground in the file's box, before the cure.txt`.
+- A FAULT OF MY KIT 85, FOUND BY THE TAKE (red file, commit b27ad5b84: `assets-src/ui-kit/red/KIT 88 a take of the kit drops the row icon.close.light that KIT 85 wrote into kit.json by hand, before the cure.txt`): `node pipeline/art/ui_kit.mjs --take` writes kit.json whole and dropped the row I had written by hand. CURED in deefe9e4b: a bind of binds.json (`copy_of` icon.close, `ink_of` icon.hold.light) that pipeline/art/ui_kit.mjs reads; the row of kit.json is byte for byte what it was; tests/world/kit/ui_kit.close_light.test.ts green.
+- THE CURE (commit deefe9e4b). src/ui/binders/results.ts, two things and no third: `FIELD_DIM = true` (the styles' `dim_layer`; it was 'victory'); and in `bind`, one rule: a lying knight who is not the edge's piece, and whose foot stands above the top of the top-level panel.frame, is moved down until his foot stands on it; breadth, height and x stay the file's (60 becomes 91.0 in the nine upright files, MEASURED by the test). assets-src/ui-kit/pieces/make.py: `art.defeat.knight.png` cut free in the box (50, 421, 460, 574), 410 x 153 (was 410 x 141, a matte). binds.json, kit.json by the take, ASSETS.md's row. THE PACK, a commit of its own (9e27ec1e7): public/assets/ui/kit/art.defeat.knight.png, register.json, pack.json.
+- THE MEGABYTES: the piece loads 410 x 153 x 4 = 250,920 B, 19,680 B more than before (STATED, by the product; no test holds it); on disk 79,582 B, 49,872 B less (MEASURED, `wc -c`).
+- THE SECOND EYE: the second helper read the rule ("I see no harm in the rule as written", 3:39 PM) and turned his own test in fc23268a0234f8d189270bdaa1d9dabb2b9c1347, one commit over 9e27ec1e, tests/ui/binders/results-knight-edge.test.ts alone; it is in this child by a fast-forward (his commit, not my hand).
+- KNOWN RED BY THIS CHANGE, the apps builder's two, told to him at 3:38 PM, his word at 3:45 PM that he turns both in a child over 9e27ec1e after his tree is free (about 5:15 PM): tests/app/results.test.ts l.139 to l.148 ("the one dim Victory lays": Defeat's black is the prompts' now); tests/app/defeat-art.test.ts l.63 to l.66 (the upright phone's box: y is the panel's top less the piece's height).
+- THE SHEET, BY THE GAME (rides in no round): `assets-src/ui-kit/proof/Dusk Knight - the look of Defeat in the four windows by the game, in a ring and in the open field, before and after, not approved, main 7e5612b0 - 1832x7076.webp` (2,329,892 B). Script: assets-src/ui-kit/proof_defeat_look.py. Recipe: RECIPE.md, KIT 88. The stored replays are of the data set de035cc18080 and are refused on this tree's 133022e5c3c7 (bf9cd81f holds main's newer data): both rides were ridden anew into out/work, nothing of replays/ or config/ written. MEASURED by the script before it wrote:
+  - ring wide: 778,494 px of 2,073,600 differ, in x 0 to 1920, y 0 to 1080 (the most 26 levels)
+  - ring ipad: 1,042,461 px of 3,145,728 differ, in x 0 to 2048, y 0 to 1536 (the most 26 levels)
+  - ring phoneUpright: 990,033 px of 3,013,524 differ, in x 0 to 1179, y 0 to 2556 (the most 232 levels)
+  - ring phoneUpright, the knight: the px that differ by more than the black alone (27 levels) lie in x 212 to 966, y 189 to 533
+  - ring phoneSideways: 1,114,497 px of 3,013,524 differ, in x 0 to 2556, y 0 to 1179 (the most 26 levels)
+  - field wide: 778,261 px of 2,073,600 differ, in x 0 to 1920, y 0 to 1080 (the most 26 levels)
+  - field ipad: 1,041,938 px of 3,145,728 differ, in x 0 to 2048, y 0 to 1536 (the most 26 levels)
+  - field phoneUpright: 989,542 px of 3,013,524 differ, in x 0 to 1179, y 0 to 2556 (the most 237 levels)
+  - field phoneUpright, the knight: the px that differ by more than the black alone (27 levels) lie in x 212 to 966, y 190 to 530
+  - field phoneSideways: 1,113,885 px of 3,013,524 differ, in x 0 to 2556, y 0 to 1179 (the most 26 levels)
+- SEEN ON THE SHEET (mine, at 100 percent): on the upright phone the knight lies free on the paving and on the grass, no patch of his own ground; the seal of the panel stands over his knee and the hem of his cloak, as on the hand sheet of KIT 84 (the cut at 91.0). The step from 0.50 to 0.60 is small to the eye: 26 levels at the most on a white.
+- NOT TOUCHED: Victory; the other three windows' piece and place; src/data (the MANIFEST and every ride's hash stay); the layouts.
+- HANDED IN at 4:28 PM: 94e44b44a9cecb6a4d704c437548756c2310b8e4 (this block's first commit d4fabd98b and the base's table made again, 94e44b44a). Lines written 4:29 PM MT by the clock.
+- MEASURED ALONE on exactly 94e44b44, 4:10:53 to 4:26:58 PM, nothing beside it, 0 files dirty: tsc exit 0; the list of 61 files (tests/world/kit whole with the ride, tests/ui/paint-kit, kit_lacking, paint-rims, part-edges-size, the results files of tests/ui/binders, tests/engine-math, tests/no-clock, tests/app/defeat-art, defeat-fresh, results, view-victory, tests/tools/marks, tests/ui/binders/codex_bestiary): 58 passed, 3 failed; 539 tests passed, 3 failed, 18 expected fail; 636.91 s. Build exit 0. `npm run marks` exit 0, its last line: "marks: PASS  1015 pictures read of this tree (1006 named by a row of ASSETS.md, 9 with no row); 1 typeface named by a row; 1 licence text beside a font held by sha256; 837 with a block, 178 with none, 0 not read; the refused model: `seedream_5` ...". The 21 checks: 20 exit 0 (kit --check "236 parts on 234 pictures, 7 by code, 0 lacking, 239 files, 30453676 bytes, whole"; base table "122 files, 57255948 bytes loaded, whole"; pieces 17 checked, 0 faults; inset 35 checked), 1 exit 1 (trim, below).
+- A RUN THROWN AWAY: 3:57:48 to about 4:06 PM on d4fabd98b, stopped by me when its checks showed two reds (trim and the base's table); nothing of it is counted.
+- THE THREE RED TESTS, word for word: (a) tests/app/defeat-art.test.ts > the Defeat art > "in every window the placeholder of the art is the kit's piece in the placeholder's box, once, over the dimmed field and under the panel, with nothing of the placeholder (its fill, its border, its words)" (l.66); (b) tests/app/results.test.ts > the Defeat > "lays no placeholder over the ended run: the stilled field shows under the one dim Victory lays, and nothing else covers the whole window" (l.148): the apps builder's two, as foreseen. (c) NOT FORESEEN, by my picture: tests/ui/part-edges-size.test.ts, "art.defeat.knight: the table says 410 x 141, the register 410 x 153". src/ui/part-edges.json is the third helper's, made by tests/ui/fit/part-edges.py; asked of him at 4:27 PM. PROBED and set back: his script on this tree writes 215 parts and moves four rows (art.defeat.knight; art.defeat.knight.sword, still the matte's row of before KIT 78; icon.close.light, new; section.strip.iron.tall, new). The red's output: `assets-src/ui-kit/red/KIT 88 the table of the parts' edges holds the knight's old size, G3's file, on 94e44b44, not cured by me.txt`.
+- THE RED CHECK, NOT BY KIT 88: `node pipeline/art/ui_kit.trim.mjs --check` exit 1, "kit/bar.escape.track.png is drawn at 1.3000 times its cut in a judged window (2048 x 1536; boss_bar/bar_runner_escaping_ipad)" and "the measure asks it painted again at 1651 x 104, and assets-src/ui-kit/trim/asked.json holds 1271 x 80". MEASURED the same at 0a1626bf8, the bare merge of bf9cd81f into KIT 85, before any commit of KIT 88 (there the base table's check was red too, by the same row alone: made again in 94e44b44a). READ: bf9cd81f stands 123 commits over main 7e5612b0 and carries T53's larger escape strip; the kit's cure of it is KIT 83 (9a564e74), in T53's head and not in this line. It goes when the landed main is merged; until then this sha does not ride (my pick, asked of the lead).
+- NOT RUN: the whole `npm test`; tests/ui/binders but its results files; any replay or judged check.
+- OPEN, the lead's: the groove's last row (KIT 87's block); the three stills of the larger escape track on the second head.
+
+
+## KIT 87: THE PIECE OF RIM AT THE LEFT END OF THE LARGER ESCAPE TRACK'S FILL (the sixth reader's E3) (written 3:27 PM MT by the clock, Dec 6, 2026); BUILT, NOT HANDED IN; branch `agent/world-kit-e3`, cut from KIT 83 9a564e741446002ce10632a7aeecd7e40c142184 (in the first head of T53, 1d69962390fcda9e4e4d4a4ccc46800800ee3726)
+
+FIRST: no test of `npm test` holds the base's table; its `--check` is in the checks, run on this rev (below). This is not a hand-in: it has no measure alone, and it goes into the one child that holds the landed main.
+
+- RULED (the lead, 3:14 PM): "E3 YOURS: PICK YES, the round after T53, a picture, red first"; 3:25 PM: "taken as built, not handed in; its sheet and figures with the child that holds the landed main".
+- THE CAUSE, MEASURED on the kit's own files: the shape of the well read on the larger painting (assets-src/ui-kit/redrawn/bar.escape.track.well.png, 1651 x 104) began on row 15 from column 93 on and on row 16 over the 35 columns before it (the measure reads a few px of a soft row as well, and the closing of holes one row deep makes a run of them); the rim's picture is the track with that shape cut clear, so it kept row 15 over those 35 columns alone, and the fill covered the row beside them. It is the fault KIT 21 and KIT 22 cured on the record's tracks, met again on a picture painted again.
+- THE RED, saved before the cure (commit 7c133d65b): `assets-src/ui-kit/red/KIT 87 the well of the larger escape track begins on a piece of a row, 35 columns short at the left end, before the cure.txt` ("the first row of its well: expected 39 to be less than or equal to 4"). The test: tests/world/kit/ui_kit.redrawn_well.test.ts (4 tests, a red control among them).
+- THE CURE (commit 40a4c1155), by scripts alone, no take, no call of a model: `assets-src/ui-kit/wells/make.py` read_well takes the short row to cut; `assets-src/ui-kit/redrawn/make.py` names it (`SHORT_ROW`, bar.escape.track: first; 1,495 px cut, the whole of row 15); the rim made anew by `rims/make.py`. THE PACK (commit f449725b0): the track's rim, the shape its fill is kept in, and the register's well [30, 15, 27, 16] becomes [30, 16, 27, 16].
+- WHAT IT COSTS, MEASURED: the fill is one row of the picture shorter at the top (0.46 px of the iPad's screen); the rows of its gloss move by 7 levels or less.
+- THE SHEET (commit a710dc555), by `assets-src/ui-kit/proof_escape_well.py`: `proof/Dusk Knight - the gate clock's bar on the iPad, the piece of rim at the left end of its fill before and after the cure, 100 and 800 percent, not approved, KIT 83 9a564e74 of the first head of T53 1d699623 - 1644x1743.webp` (240,236 B). MEASURED by the script, which stops if the stills do not differ: the running clock 11,498 px differ, the most 42 levels on row y347, every other row 7 or less; paused 8,721 px, the most 43 on y347, every other 2 or less; the Escaping strip 0 px (it draws no fill).
+- MEASURED, NOT ALONE (a working run, the checks beside the stills): the checks on a710dc555, 20 of 21 exit 0 (kit --check "234 parts on 233 pictures, 7 by code, 0 lacking, 238 files, 30248997 bytes, whole"; trim --check whole; base table --check "121 files, 58893900 bytes loaded, whole", the table unmoved); the 21st, `faces/inset.py --check`, is of a file this base does not hold (it came with KIT 85). The kit's quick list on the cure: 37 files, 36 passed, 1 failed, 340 tests passed, 73.65 s; the one red is tests/ui/part-edges-size.test.ts, the known red of this base (the screens' table, cured by the second helper's 46e626d4 in the second head).
+- NOT RUN: tsc, the ride (tests/world/kit/ui_kit.lay.test.ts), `npm run marks`, the build, the whole `npm test`; the other three windows.
+- A SECOND TRACK OF THE SAME FAULT, FOUND BY THE SAME TEST'S PRINT, NOT BUILT: bar.groove.track (the bar of a task on Codex: Achievements; 1254 x 73): the last row of its well (row 57) is 16 px long (x1190 to 1205) under a row of 1,172 px; it steps in 1,156 px, the first row 2. SEEN at 800 percent on the iPad's full bar (out/work/e3/groove, a working still): a dark line one row high under the gold with a gap near the right end; I do not call it a fault a player meets. MY PICK, asked of the lead: one row more of `SHORT_ROW` (bar.groove.track: last), red first in commits of its own, in the same child.
+- KIT 86's follow-up (mailed 3:15 PM, written here): with the screens' table made anew (46e626d4, in the second head) the Escaping strip's word moved 0 px. The word is laid by `tallPlates` of src/ui/strip-words.ts on the middle row of the plate's BOX; neither my inset nor the table moves it (capitals y358 to y393, tail to y406, lit face y346 to y411: 12 above, 18 below, 3.0 high on the iPad). My pick, said to the lead and the third helper: a rule of the composer for T54 (the word to the middle of the table's flat rows); the picture stays as drawn.
+- Files outside my folders: public/assets/ui (the pack). src/data/MANIFEST.json and the rides' hashes: not touched.
+
+
+## KIT 85: icon.close.light, THE CLOSE MARK IN A LIGHT INK FOR THE KIT'S DARK ICON BOX; RED FIRST; NOT WIRED (written 2:47 PM MT by the clock, Dec 6, 2026); HOLDS MAIN 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee; a child of KIT 84 1cf5ac05 (and so of KIT 78 2327b1e4, taken for T54)
+
+FIRST: no test of `npm test` holds the base's table; its `--check` is in the 21 checks, run on this rev (below).
+
+- ORDERED (the lead, 2:32 PM): "icon.close.light, a copy by code in the light ink of icon.hold.light, red first: YES, build it for the round after T53; the apps builder binds it on dark boxes."
+- RED FIRST (commit 876ce3a49): tests/world/kit/ui_kit.close_light.test.ts, 3 tests, 2 failed, 1 passed; the output written before the cure: `assets-src/ui-kit/red/KIT 85 the close mark in a light ink, the register holds no such row, before the cure.txt`.
+- THE FAULT IN NUMBERS (MEASURED by the test's own reading, WCAG's ratio, the floor `contrast.large` of src/data/ui/rules.json, 3): the dark mark (the middle of its picture, 63 33 8) on the face of `button.iconbox` (23 19 15) is 1.26 to 1; the light ink (#f4ecd8) on it is 15.69 to 1. On `button.small.gold` the dark mark is 8.48 to 1 and stays.
+- THE CURE (commit 1206f2711, kit.json and pipeline/art/ui_kit.mjs): a row `icon.close.light` of kit.json (`copy_of` icon.close, `ink` as icon.hold.light, `by_code`), and its row of LAID_BY_CODE: awaited by `abandon_confirm` and `resume_panel`, the two screens whose carried layouts lay the dark mark on the dark box; the test holds that list to the layouts. THE PACK, a commit of its own (10d59aebf): register.json gains the one row (file kit/icon.close.png, 86 x 86, ink true, ink_colour #f4ecd8, asked_by none, awaited_by those two, hold run), pack.json's two hashes; NO PICTURE MOVES. 236 parts on 234 pictures.
+- NOT WIRED: no layout names it and none is changed; the apps builder's binding lays it where a layout lays icon.close on `button.iconbox` (90 carried layouts: 66 of resume_panel, 24 of abandon_confirm, counted by my probe, STATED).
+- MEASURED ALONE on 10d59aebf6bada636b6d26e660161a4428881dca, 2:42 to 2:47 PM, nothing beside it, 0 files dirty: the 21 checks all exit 0 (kit --check "236 parts on 234 pictures, 7 by code, 0 lacking, 239 files, 30502332 bytes, whole"; trim, redrawn, rims, tall, faces, inset, base table whole; tsc exit 0). Tests: 37 files (the 32 of tests/world/kit without ui_kit.lay.test.ts, tests/ui/paint-kit, kit_lacking, paint-rims, tests/engine-math, tests/no-clock), 347 passed, 0 failed, 1 expected fail, 81.53 s.
+- NOT RUN: tests/world/kit/ui_kit.lay.test.ts (the ride), `npm run marks`, the build, the whole `npm test`. OWED before it rides a round: a child with the landed main merged, measured whole.
+- Files outside my folders: public/assets/ui (register.json, pack.json). src/data/MANIFEST.json and the rides' hashes: not touched.
+
+
+## KIT 84: A SHEET, NO REV. DEFEAT IN A RING, THE FIELD ALONE UNDER MORE OR LESS BLACK; AND A FAULT OF MY KIT 79 FOUND: DEFEAT ALREADY DIMS ITS FIELD (written 2:36 PM MT by the clock, Dec 6, 2026); stills from the build of 0d1d3de1 (no code over KIT 78 2327b1e4) over main 7e5612b0
+
+By the lead's ruling of 2:11 PM MT ("a second hand sheet, the field dimmed under the whole Defeat screen at 0.35 and at 0.50 ...; the knight, the seal and the panel not dimmed; the cut at 91.0; upright phone and computer; nothing built before my look"). A sheet rides in no round. Nothing built, no layout moved.
+
+FOUND BEFORE IT WAS DRAWN: DEFEAT ALREADY LAYS VICTORY'S BLACK OF 0.50 OVER ITS FIELD. READ: src/ui/binders/results.ts (`FIELD_DIM = 'victory'`, laid on Defeat's owed ground; the knight's piece is laid over the dimmed field) and src/data/ui/styles.json `dim_layer_victory`. MEASURED on the stills with no knight: of 984,201 px of field on the upright phone 12 are brighter than a white under that black could be, of 819,369 on the computer 10. KIT 79 said the field was not darkened ("the field darkened under the whole Defeat screen ... is not drawn here"): THAT WAS WRONG, AND MINE; my own block of KIT 68 had the figure. So of the two ruled cells 0.50 is today's field and 0.35 is LIGHTER than today. I added two darker cells, MINE, each a black styles.json names already: 0.60 (`dim_layer`) and 0.75 (`dim_layer_play`).
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - Defeat in a ring, the field alone under black of 0.35, 0.50 as today, 0.60 and 0.75, the knight, the seal and the panel not dimmed, upright phone and computer, by hand, not approved, nothing built, main 7e5612b0 - 4820x3695.webp (2333476 B). Script: assets-src/ui-kit/proof_defeat_dim.py. Recipe: RECIPE.md, KIT 84.
+
+MEASURED by the script before it wrote: the computer's cell at 0.50 against the game's own still of today differs in 73,227 px (the most 23 levels; 2,072 px by more than 8), all where the knight is laid (how true the hand is); every cell differs from the cell at its left (the upright phone 904,581, 904,274 and 904,567 px; the computer 777,427, 777,307 and 777,365 px).
+
+WHAT I SEE:
+- 0.35: the wall, the gate and the palisade stand as bright as the knight; the panel loses its hold; worse than today on both windows.
+- 0.50, today: as KIT 79's cell at 91.0 on the upright phone; the computer as the game draws it.
+- 0.60: the field falls back a step, the knight and the panel stand forward; the wall under him is still read as a wall. The knight still lies ON the ground: his shadow reads.
+- 0.75: the field is near night; the knight, painted in daylight, reads as a picture laid on the screen and his shadow is lost in the dark; on the computer the paving's drawing is nearly gone.
+
+MY PICK: 0.60 for Defeat alone, as a row of its own beside `dim_layer_victory` (the data builder's row, the apps builder's reading; nothing built by me), with the cut at 91.0 on the upright phone. If one black for Victory and Defeat is wanted: stay at 0.50, and the upright phone gains by the place alone.
+
+NOT DONE / UNKNOWN: nothing built; the iPad and the sideways phone; the grass of LA1.1; Text 125 and 150; Victory under 0.60. NOT RUN: any test (a script and a picture only).
+
+
 ## KIT 83: THE TRIM CHECK MADE GREEN ON THE CUT OF T53 (written 2:24 PM MT by the clock, Dec 6, 2026); HOLDS THE CUT trial/t53-cut fe7c362f4a9d12272744e780a427185e1958f40b (main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee and 21 hand-ins); branch `agent/world-kit-t53`, cut from fe7c362f
 
 FIRST: no test of `npm test` holds the base's table; its `--check` is in the checks, run on this rev (below). This tree is the cut's: it holds my blocks to KIT 64 only; KIT 65 to 82 are on `agent/world-kit` (0d1d3de15068dc400d42ab484e4d5685930d857f) and are not in this child.
@@ -18,6 +125,279 @@ FIRST: no test of `npm test` holds the base's table; its `--check` is in the che
 - NOT RUN: tests/world/kit/ui_kit.lay.test.ts (the ride), `npm run marks`, the build, the whole `npm test`.
 - NOT IN IT, my call: KIT 73 3e3a19f6 (it rides with the third helper's child in the second head; a second child of mine runs the same scripts there if plates grow again).
 - Files outside my folders: ASSETS.md (the kit's two rows), public/assets/ui (the pack). src/data/MANIFEST.json and the rides' hashes: not touched.
+
+## KIT 82: A SHEET, NO REV. THE SEVEN ROWS THE KIT DRAWS BY CODE AS THE GAME DRAWS THEM TODAY, THE LOOK O1712 OWES (written 2:11 PM MT by the clock, Dec 6, 2026); stills from the source of db2060de over main 7e5612b0
+
+WHY NOW: no rev in hand; KIT 79, 80 and 81 wait on the lead's word; work/OWED.md O1712 (l.2384) owes "one sheet from the kit's builder" of the rows by code that are not judged, and the mapper's pick sets the three with no status on the same sheet. Nothing is built, nothing changed: no row of the register, no file of the pack, no line of `pipeline/art/ui_kit.mjs`.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the seven rows the kit draws by code as the game draws them today, computer and upright phone, not approved, nothing built, main 7e5612b0 - 4444x6648.webp (1,264,260 B). Script: assets-src/ui-kit/proof_by_code.py (its head holds the commands). The four the register calls a proposal (`bar.fill.cyan`, `bar.fill.gold`, `bar.fill.steel`, `button.tool.spent`), then the three with no status (`bar.fill.red`, `icon.arrow`, `icon.plus`); beside them, not of the seven, `icon.close` on the dark box.
+
+MEASURED by the script (its own lines; none of it held by a test):
+- Pieces in src/ui/layouts: cyan 842 in 842 files; gold 402 in 54; steel 12 in 12; spent tool 48 in 36; red 1,061 in 917; arrow 102 in 90; plus 78 in 66.
+- The fills on the stills against the register: cyan #AAFFFF (the gloss band) and #06A5EF, as the register; red #E00C08 over #B00806, two flat bands with a hard step at half height, as the register (`flat`); gold on the gate clock #EA9F2C and #D98A1F, inside the register's ramp #F6AD35 to #D18019; steel with the hatch left out #8D959D on the computer, inside its ramp #AEB6BD to #6F7880.
+- The paused clock with the hatch left out differs from the game's still in 7,878 px (the computer) and 8,118 px (the upright phone) of the bar: the pair on the sheet is proven unlike.
+- The two glyphs: 150 and 144 px of ink on the computer, 583 and 572 on the upright phone, and 0 px between ink and ground in each of the four boxes.
+
+MEASURED by hand at 2:11 PM MT (my probe, no test holds it): along row 236 of the computer's paused clock, x 770 to 1065, the game's still holds ONE colour, (209, 201, 183), and the still without the hatch one, (141, 149, 157); 0.4 of the second plus 0.6 of (255, 236, 200) is (209, 201, 183). The layout's element "gate clock hatch (paused, light slanted lines)" asks `repeating-linear-gradient(120deg, rgba(255,236,200,.6) 0 2px, rgba(0,0,0,0) 2px 8.5px)`; what is drawn is its first colour over the whole box.
+
+MY LIST OF FAULTS (SEEN by eye unless a figure stands):
+
+| # | What a fresh eye would say | Category | Whose |
+|---|---|---|---|
+| 1 | The paused clock shows no steel and no hatch: a flat pale bar, the steel at its left 24 px alone. The steel itself, seen with the hatch left out, reads as cold iron and fits the frame | effect drawn wrong | the screens' painter (the hatch); the steel row is the kit's |
+| 2 | The arrow's slants step and the plus has square ends at the computer's size: no soft px at any edge (0 of 150 and of 144), though the register says round caps | soft or stepped edges | the game's painter draws the glyph; UNKNOWN whether the game's own window steps alike (the stills tool's browser) |
+| 3 | On the upright phone the recipe's plus and arrow are cut by the foot of the scrolling detail in every carried moment of the Armoury (their box ends 5 units under the detail's) | cut off | the screens' layouts (a scroll; listed, not asked) |
+| 4 | The Resume panel's arrow (24 pieces) lies under the pop-up and its dim layer in both moments that hold it: this sheet cannot judge it there | not shown | the sheet's limit |
+| 5 | BESIDE: the Resume panel's pop-up has a Close whose cross is dark brown on a dark box and is hard to find (66 layouts of resume_panel hold `icon.close`); on Level up and Banish the same mark lies on gold and reads | unreadable mark | the kit lacks a light close mark (my list of faults under the Level Up forms said so: "a light cross is a row the kit lacks"); the binding is the screens' |
+| 6 | The gold fill is plain orange beside the frame's richer gold and shows no gloss band (the register's gloss is called a guess there) | flat beside its frame | the kit's row |
+| 7 | The Codex bar's carried moment is filled 0.04: a sliver, the gold cannot be judged there | not shown | the sheet's limit |
+| 8 | The spent tool's dashed line is 1 px and its corners step on the computer; it reads as spent | soft or stepped edges | as fault 2 |
+
+WHAT READS WELL AS IT IS (my look): cyan, red and the spent tool. NOT RUN: tsc, any test, marks, build (a sheet, no code of the game or the kit moved). NOT LOOKED AT: the iPad and the sideways phone; Text 150; the gold of the Codex bar at a fuller amount.
+
+QUESTIONS, each with my pick:
+1. The seven's status: cyan, red and the spent tool KEPT as drawn; gold and steel KEPT as working rows until Brandon sees them on a screen; the two glyphs wait on fault 2. PICK: so.
+2. Fault 5: the kit adds `icon.close.light`, a copy by code of `icon.close` in the ink of its three fellows (`assets-src/ui-kit/kit.json`: `icon.hold.light`, `icon.banish.light`, `icon.reroll.light`, "ink": "#f4ecd8"), red first; the screens lay it on the dark box. PICK: YES, on the lead's word (a new row of the kit; nothing built before it).
+3. Fault 2: the two glyphs as pictures of the kit with soft edges, made by script from the register's own strokes in the ink they are drawn in today. PICK: NO for now: one ink in a picture loses "the label's colour"; first the screens' painter is asked why its strokes have no soft px.
+
+## KIT 81: A SHEET, NO REV. THE TALL CHEST RIBBON ON A TURNED CARD AT 300 PERCENT, THE LOOK KIT 71 LEFT OWING (written 1:57 PM MT by the clock, Dec 6, 2026); stills from the source of 5c7f158e over main 7e5612b0
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the tall chest ribbon on a turned card at 300 percent beside the kept ribbon, computer and iPad, not approved, nothing built, main 7e5612b0 - 2856x1818.webp (780,580 B). Script: assets-src/ui-kit/proof_tall_turned.py. Recipe: RECIPE.md, KIT 81. The stills tool's trial (`--lay`), NOT a moment of the game.
+
+MEASURED by the script before it wrote: the kept and the tall still differ in each of the four cuts (the computer 28,447 and 28,332 px; the iPad 34,936 and 35,010).
+
+LOOKED, my eye, the four cuts at 300 percent, the kept beside the tall:
+- THE TALL RIBBON'S FIELD ON A TURNED CARD: no seam, no mirror line, no step of light where the rows were laid in; the two gold lines and the studs read as on the kept one. The look KIT 71 owed is made: nothing found against the picture.
+- SEEN IN BOTH, the kept and the tall alike, NOT the picture's: the outer edge of a turned ribbon, of the turned picture tile and of the parchment is STEPPED (stairs of 1 px of the still every 10 to 20 px, 3 px on the sheet), not smoothed. It is how a turned part's edge is drawn (the painter's; UNKNOWN whether the game's own window steps it alike: the stills tool's draw is all I looked at). At 100 percent I see it only on the ribbon's long upper edge.
+
+| # | Where | What | Category | Grade | Seen on | Status |
+|---|---|---|---|---|---|---|
+| 1 | chest_peak_three, computer and iPad, the two turned cards | the edges of turned parts are stepped, the kept ribbon's as the tall one's | edges jagged | not graded | the sheet, both columns | open; the painter's, told to the lead |
+
+NOT DONE: nothing built; the phones (their cards stand upright).
+
+## KIT 80: A SHEET, NO REV. THE CHEST'S SHOW ON THE UPRIGHT PHONE, ITS GROUND DARKER AT TWO STRENGTHS BESIDE TODAY (written 1:54 PM MT by the clock, Dec 6, 2026); stills from the build of 2327b1e4 over main 7e5612b0
+
+By the lead's row of 12:00 PM MT. A sheet rides in no round. Nothing built; no file of the source, the data or a layout touched.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the chest show on the upright phone, its ground darker at two strengths beside today, the chest lands and the summary, not approved, nothing built, main 7e5612b0 - 3625x2972.webp (1,626,548 B). Script: assets-src/ui-kit/proof_show_ground.py. Recipe: RECIPE.md, KIT 80.
+
+WHAT THE GROUND IS (READ in the files): the chest's moments lay `dim layer`, `"dim": "play"`, over the field and the HUD; src/data/ui/styles.json `dim_layer_play` is black at 75 of 100, and its note names Level up, Chest, Evolve and Pause as its users. The two darker strengths, 85 and 92, are MINE.
+
+HOW: the game's own stills of the judged ride of LA1.1 on the upright phone at its first chest (the chest lands; the summary), today and with the one row of the BUILT bundle reading the other strength for the time of the stills, set back byte for byte. A trial, not a state of the game.
+
+MEASURED by the script before it wrote: every darker still differs from today's and from the one before it; the mean light of the whole still, of 255, at 75, 85, 92: the chest lands 33.5, 24.6, 18.2; the summary 64.6, 59.7, 56.2.
+
+WHAT I SEE:
+- TODAY (75): the field reads green under the show; the knight, two enemies with their red health marks, the gems, a ruin and the paving stand between the title and the chest, and in the summary show beside and between the cards.
+- AT 85: the field falls back a clear step and still reads as the field the chest was found on; the chest and the cards stand out more. The HUD under the ground (level, health, time, gold) is fainter and still read.
+- AT 92: the field is nearly gone: the show stands on a black page. The HUD's time and gold are hard to read.
+
+MY LIST OF FAULTS (the trial's categories):
+
+| # | Where | What | Category | Grade | Seen on | Status |
+|---|---|---|---|---|---|---|
+| 1 | today, both moments | the field's things (the knight, enemies and their health marks, gems) read through the ground beside the show's parts | effect too weak | not graded | column 1 | open |
+| 2 | at 92, both moments | the HUD under the ground: the time and the gold count are hard to read | text hard to read | not graded | column 3 | open |
+| 3 | at 92 | the field is gone: the show no longer reads as laid over the ride | does not match the approved picture | not graded | column 3 | open (the approved paintings stand on a lit field: KIT 47) |
+| 4 | the sheet | no still of the burst or of a peak, where the light meets the ground: the replay's ride skips the show | not drawn | not graded | the foot | open |
+
+MY PICK: 85 for the chest's show, AS A ROW OF ITS OWN in the data (the screens' and the data's, not mine: `dim_layer_play` is Level up's, Evolve's and Pause's too, and I judged none of them darker). Not 92.
+
+NOT DONE: nothing built; the other three windows; Text 125 and 150 (the ground is the same); the burst and the peaks.
+
+## KIT 79: A SHEET, NO REV. THE UPRIGHT PHONE'S DEFEAT IN A RING, THE WHOLE WINDOW: TODAY, THE CUT FREE BY HAND AT TWO LOWER PLACES, AND SMALLER (written 1:46 PM MT by the clock, Dec 6, 2026); stills from the build of 2327b1e4 over main 7e5612b0
+
+By the lead's ruling of 1:15 PM MT. A sheet rides in no round. Nothing built, no layout moved or read by the script.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the fallen knight on Defeat in a ring, the upright phone whole, today and the cut free laid by hand at two lower places and smaller, not approved, nothing built, main 7e5612b0 - 4820x2216.webp (1,517,626 B). Script: assets-src/ui-kit/proof_defeat_upright.py. Recipe: RECIPE.md, KIT 79.
+
+THE ROOM, the second helper's (STATED by him, 1:20 PM MT, read in src/ui/layouts/defeat/defeat_boss_ring_upright_phone{,_t125,_t150}.json): the picture's box [16, 60, 361, 88.5] of 393 x 852 units; lowest top 68.0 without meeting the crest; 91.0 without meeting the panel's frame, across the crest's upper 23 units; lower it is inside the panel; no free band of that height in the panel or under MAIN MENU at any Text size.
+
+MEASURED by the script before it wrote: each way differs from today (210,820 px; 251,672; 198,025) and from the cell at its left.
+
+WHAT I SEE (the field under his place in this view: an outer wall with a gate across rows 195 to 300, then a strip of ground, then the ring's palisade rising from the lower left to the upper right, a banner on it):
+- TODAY: the patch covers the wall and the gate; a green field with a soft rim over stone.
+- (i) AT 68.0: 24 px lower. He still lies across the wall's foot and over the palisade. Little gained.
+- (i) AT 91.0: he lies clear of the wall and of the dark above it, on the ground before it; his cloak and body lie over the palisade and one banner; the seal stands over his cloak's lower hem, which reads as the crest before him, not as a fault to my eye.
+- (ii) SMALLER, 390 px wide (today 772): clear of the wall, but under the wall at the box's middle stands the palisade, so he lies across it all the same, and at half his size he reads as a thing of the field, not as the screen's picture.
+
+MY LIST OF FAULTS (the trial's categories):
+
+| # | Where | What | Category | Grade | Seen on | Status |
+|---|---|---|---|---|---|---|
+| 1 | today | the patch of grass with its soft rim over the wall, the gate and the paving | does not match the approved picture | not graded | cell 1 | open |
+| 2 | (i) at 68.0 | he lies across the outer wall's foot and the palisade | parts pass through each other | not graded | cell 2 | open |
+| 3 | (i) at 91.0 | his cloak and body lie over the ring's palisade and a banner | parts pass through each other | not graded | cell 3 | open |
+| 4 | (i) at 91.0 | the seal covers the lower hem of his cloak | parts pass through each other | not graded | cell 3 | open; to my eye it reads as meant |
+| 5 | (ii) smaller | he lies across the palisade, and is half his size | parts pass through each other | not graded | cell 4 | open |
+| 6 | every way by hand | he is 8 percent smaller than today in the same box (his cut is 153 px high against 141) | does not match the approved picture | not graded | cells 2 to 4 | open |
+
+MY PICK: (i) AT 91.0 with the cut free, as the best of the three, and SAID PLAINLY: NO PLACE CURES IT. The field under his place is whatever the ride left there; in another ring or at another place of death another wall or fence lies under any box. What would carry it on every ground is not a place: the field darkened under the whole Defeat screen (a dusk over the scene, so that he and the panel stand out and a wall under him falls back), which is the scene's or the app's and is not drawn here because I cannot tell the field from the panel on a still by hand without a second trial.
+
+NOT DONE: nothing built; Text 125 and 150 not drawn (the helper: the box is the same at all three); the other windows not drawn (wired by KIT 78).
+
+KIT 78's MEASURES, written here as promised (on exactly 2327b1e4b0e5136cca410f5c25b663ddb5b0d489, 1:27:28 to 1:42:41 PM MT, alone but for my polling reads and one 1-second crop of an old still at 1:28 PM): 21 checks, 0 faults; tsc 0; my list 42 files, 479 passed, 0 failed, 17 expected fail, 600.59 s; npm run marks PASS, 0 faults; build 0. NOT RUN: the whole npm test. Handed in by mail at 1:43 PM MT.
+
+## KIT 78: THE FALLEN KNIGHT WITH HIS SWORD CUT FREE OF HIS OWN GROUND, WIRED FOR THE COMPUTER, THE IPAD AND THE SIDEWAYS PHONE; RED FIRST; THE UPRIGHT PHONE'S PICTURE UNTOUCHED (written 1:27 PM MT by the clock, Dec 6, 2026); holds main 7e5612b0
+
+By the lead's rulings of 12:56 PM, 1:00 PM and 1:15 PM MT. For the round after T53. The measures of the handed sha are in the hand-in's mail (they are run on the sha this section is committed in, so they cannot stand in it); they are written here in the next commit.
+
+THE COMMITS: 2ed45875 the red (the test, and its output kept); 465a8800 the piece and its sources; fb77e8ff the pack (public/assets/ui alone: kit/art.defeat.knight.sword.png, kit/register.json, pack.json); then this one (the sheet, the script, the recipe, this section).
+
+1. THE RED, its output written before the cure: assets-src/ui-kit/red/KIT 78 the fallen knight with his sword, the cut still on its own ground, before the cure.txt. On the matte: 22,532 px of ground whole outside the outline, 435 px not whole deep inside it. SAID PLAINLY: "clear pixels at its border on all four sides" was already true of the matte (its outermost px are nothing), so that line alone was never red; the red is the ground.
+2. THE TEST (tests/world/kit/ui_kit.test.ts, in the test of the Defeat art; FREE, OUTLINE, SOFT_SHARE): the cut with the sword lies at one place of the picked picture (its whole px are the picture's); every point of the hand-set outline lies in the box, deeper than the cleared rim from each side (THE BOX HOLDS HIM WHOLE); the border is clear on all four sides and one px in holds at most a thirty-second of whole (no straight edge of his shadow shows where the box ends); deep inside the outline every px is whole and the picture's colour; outside it by more than a px nothing is whole and what is not clear is ONE ink; more px are clear than the border holds. The other cut keeps its matte's test.
+3. THE CURE: pieces/make.py `free` (free/cut.py, POOL_DARK 0.45); binds.json's row says it; kit.json by --take; ASSETS.md's row says it. The piece's size is as it was (410 x 194, 318,160 B loaded: STATED, width times height times four), so no box of a layout and no megabyte moves.
+4. THE SHADOW AT THE BOX'S FOOT, a figure of my own probe (STATED): under the sword's point the shadow would meet the foot of the box at 33 of 255 and its right side at 18 of 255 if nothing eased it; the piece takes it to nothing over its outermost 6 px (cut.EDGE). So the shadow is whole to the eye, not to the last px. A box 4 px higher would hold it to the last px and would change the picture's size: not done.
+5. THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the fallen knight on Defeat cut free of his own ground and wired, computer, iPad and sideways phone on paving and on grass, beside the matte, not approved, main 7e5612b0 - 2240x3916.webp (1,310,674 B). MEASURED by its script before it wrote: the build before and the wired build differ in all six rows (paving: computer 75,429 px, iPad 31,166, sideways phone 24,942; grass: 75,281, 31,030, 24,816); on the upright phone 0 px differ on both grounds.
+6. NOT MINE, SEEN: `python3 tests/ui/fit/part-edges.py --check` says src/ui/part-edges.json is not what the pictures give. It said so BEFORE this piece was made (read on the tree of 2ed45875's pack), so it is not this rev's; and its row of art.defeat.knight.sword will read other edges after this rev (the size is the same). The table is the screens': it is made again by its owner at the join.
+7. LISTED, no cure now (the lead, 1:15 PM MT): a pickup of the field under him shows through a clear gap of his outline (the gem at his elbow on the grass rows of the sheet).
+
+MY LIST OF FAULTS on this sheet (the trial's categories):
+
+| # | Where | What | Category | Grade | Seen on | Status |
+|---|---|---|---|---|---|---|
+| 1 | Defeat on LA1.1, computer, iPad and sideways phone | a gem of the field shows between his cloak and his elbow, and coins at the sword's hilt | parts pass through each other | not graded | the sheet, rows 4 to 6 | open, listed by the lead, no cure now |
+| 2 | Defeat, upright phone | the picture is still the patch on its own ground, and in a ring it lies across the wall | does not match the approved picture | not graded | KIT 77's sheet, row 2 | open: the upright phone's sheet is owed |
+| 3 | Defeat, the three windows | the pool reads a little darker on the pale paving of the ring than on grass | effect too weak | not graded | the sheet, rows 1 to 3 | open, the working look ruled at 0.45 |
+
+NOT DONE: the upright phone (ruled: kept until its sheet is ruled); the sheet of the whole upright window three ways beside today (owed next; the second helper's room is read: the box [16, 60, 361, 88.5] of 393 x 852 units, lowest top 68.0 without meeting the crest, 91.0 without meeting the panel's frame; STATED by him, 1:20 PM MT).
+
+## KIT 77: A SHEET, NO REV. THE FALLEN KNIGHT'S OUTLINE MADE AGAIN WITH NO NET (THE LICENCE READ, THE NET DROPPED), A DARKER SHADOW, A POOL OF DUSK AT TWO STRENGTHS (written 1:12 PM MT by the clock, Dec 6, 2026); stills from the build of agent/world-kit over main 7e5612b0
+
+By the lead's mails of 12:56 PM and 1:00 PM MT. A sheet rides in no round. Nothing wired; the pack untouched.
+
+THE SHEET, MADE AGAIN 1:17 PM MT with no px of the net's: assets-src/ui-kit/proof/Dusk Knight - the fallen knight on Defeat cut free with no net, a darker shadow and a pool of dusk at two strengths, computer and upright phone, not approved, nothing wired, main 7e5612b0 - 2614x2482.webp (1,063,832 B). The first make (commit 8736c5c1, 3472 x 2430, the one the lead looked at and ruled on at 1:15 PM MT) and the sheet of KIT 75 (2635 x 4686) left the tree by the lead's rule of 1:14 PM MT ("no file made with the alpha of the net lies in the TREE of any hand-in of yours"); history holds both. What is said below of the two outlines side by side was seen on the first make.
+RULED 1:15 PM MT: the hand outline YES; the shadow at 0.80 and the pool at 0.45 as the working look; no pool carries the upright phone in a ring, which KEEPS TODAY'S PICTURE; the wiring is for the computer, the iPad and the sideways phone alone; a pickup under him showing through a gap of his outline is a small fault, LISTED, no cure now. OWED behind the wiring: a sheet of the whole upright window of Defeat in a ring, three ways beside today (a lower place named by the second helper; the cut drawn smaller at today's place; today).
+
+1. THE LICENCE: rembg MIT; IS-Net's code Apache 2.0; the weights carry no licence of their own that I could read, and the dataset whose name they bear is for non-commercial use (all STATED, quoted in the recipe). The net is dropped: its two grey answers are out of the tree, its command and name out of the script, its file off this machine.
+2. THE OUTLINE BY HAND: 163 points for the knight, 36 for the sword (free/outline.json), and thresholds of colour for the grass in the 2 px rim. GrabCut was tried as I said I would and is not used: it frayed the hands and the blade (988 px off the hand-set outline on that trial, MEASURED). WHAT I SEE beside the looked-at one at 300 percent: the same knight; the hand-set rim is a little harder; under the cloak's lower hem a thin dark line of the picture's own shade stays, which the net had cleared; the far hand's fingers are as clear. Not less clean to my eye; both stand on the sheet.
+3. THE SHADOW: 0.55 then, 0.80 now. On the computer's paving it is found under the hem and the hand; on grass it still reads as shade.
+4. THE POOL at 0.45 and 0.65. On open ground (paving, grass) 0.45 reads as dusk about him and seats him; 0.65 begins to read as a dark plate with a soft rim. ON THE UPRIGHT PHONE IN THE RING NO POOL CARRIES IT: the wall, its palisade and the banner fall back a step at 0.45 and two at 0.65, but he still lies ACROSS a wall, his cloak over its top and over the dark beyond it; the pool cannot be broader than the cut, and the cut is as broad as he is. WHAT WOULD: a lower place on the upright phone (the layout's, the second helper's), so that he lies on the ring's floor; or the picture left out where the field under its place is a wall, which is a rule of the scene and not mine.
+5. THE LEAD'S (5), MEASURED by reading src/app/game.ts l.273: `root.addChild(scene.root, stickFace, painter.root)`: the field (pickups, bodies, the field's damage numbers, all the scene's) is drawn under every screen; the edge markers are laid only on the live screens (l.734; src/ui/flow.ts l.60 LIVE_SCREENS, which does not name defeat), and the Defeat layout I read (defeat_boss_ring_computer) has no HUD element in it. So nothing of the field is drawn OVER him. A pickup UNDER him shows through a clear gap of his outline (a gem between his cloak and his elbow on the grass row): the truth of the field, said so that it is known.
+
+MY PICKS: the hand-set outline; the shadow at 0.80; THE POOL AT 0.45 in the one picture for every window (it seats him on every ground and costs no px: the pieces are the same size); and the upright phone's wall put to you as a question of place.
+
+MEGABYTES (STATED, width times height times four): art.defeat.knight.sword 410 x 194 = 318,160 B, as today; art.defeat.knight 410 x 153 = 250,920 B, 19,680 B more than today's 410 x 141. The pool adds none.
+
+NOT DONE: nothing wired, no test written, the pack untouched. The iPad and the sideways phone are not drawn on this sheet. The first column is KIT 75's still, not made again (the net is gone).
+
+## KIT 76: A SHEET, NO REV. THE REWARD CARD'S PICTURE TILE, TODAY AND TWO WAYS, THE LONGBOW AND A BROAD PICTURE, COMPUTER AND UPRIGHT PHONE (written 12:58 PM MT by the clock, Dec 6, 2026); stills from the source of agent/world-kit over main 7e5612b0
+
+By the lead's row of 12:00 PM MT. A sheet rides in no round. Nothing built, nothing wired, no layout written.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the reward card picture tile today and two ways, the Longbow and a broad picture, computer and upright phone, not approved, nothing built, main 7e5612b0 - 2420x3836.webp (1,305,860 B). Script: assets-src/ui-kit/proof_chest_tile.py. Recipe: RECIPE.md, KIT 76.
+
+MEASURED (the script, before it wrote): every way's still differs from today's of the same item and window: the computer, the Longbow: well 58,371 px, tall 170,070, side 6,776, both 58,915; the Gilded Spurs: well 53,852, tall 189,694. The upright phone, the Longbow: well 210,430, tall 358,897, side 17,765, both 211,873; the Gilded Spurs: well 199,000, tall 404,773.
+
+STATED (the script's arithmetic, held by no test): the share of the tile the picture fills: the Longbow 17 percent today on the computer (72 x 137 px in 383 x 153), 27 in the taller tile, 61 laid on its side; on the upright phone 12, 20, 44. The Gilded Spurs 44 today, 71 taller; on the upright phone 32, 53.
+
+WHAT I SEE ON THE SHEET:
+1. WAY 1 (the redrawn well.art) gives the bare field a lit middle and a rim of its own; the Longbow is no larger, but it no longer stands in a flat brown. On the upright phone the well's corners are round where the stroke's are cut: it reads as a set-in window.
+2. WAY 2a (taller) makes every picture half again as large, and costs the card's height: on the computer the chest moves down 76.5 design px and its foot stands at y 1019 of 1080; on the upright phone there is room. The Longbow is still a thin thing in a wide field (27 percent).
+3. WAY 2b (on its side) is the one that fills the field with a long picture (61 percent) and moves nothing else. A bow on its side reads as a bow. It needs a rule of the composer (a picture more than a named share higher than wide is laid turned), or a `rotate` in the moment: the app's, not mine.
+4. Of the 56 pictures under public/assets/items, 3 are more than 1.5 times as high as wide by their own px: longbow (228 x 432), relic_reliquary (186 x 432), relic_hourglass (245 x 429). MEASURED by a listing of mine, held by no test.
+
+MY PICK: WAYS 1 AND 2b TOGETHER (the fifth cell of the Longbow rows): no size of the card changes, no chest moves, the well is a part the pack already carries. The taller tile is not taken: it buys the Longbow little and spends the computer's height.
+
+NOT DONE: no test, no layout, no pack change. The three lines under the name are the carried Greatsword's in every cell. The sideways phone and the iPad are not drawn (you ordered the computer and the upright phone).
+
+## KIT 75: A SHEET, NO REV. THE FALLEN KNIGHT ON DEFEAT CUT FREE OF HIS OWN GROUND, WITH A SHADOW OF HIS OWN, BESIDE TODAY'S MATTE; FOUR WINDOWS ON PAVING AND ON GRASS (written 12:50 PM MT by the clock, Dec 6, 2026); stills from the build of agent/world-kit a5a07c9c, which holds main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee. NOTHING WIRED, NOTHING OF THE PACK MOVED
+
+By the lead's row of 11:42 AM MT. A sheet rides in no round.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the fallen knight on Defeat today and cut free of his own ground with a shadow of his own, the four windows on paving and on grass, not approved, main 7e5612b0 - 2635x4686.webp (1,816,008 B). Script: assets-src/ui-kit/proof_defeat_free.py. RECIPE.md, KIT 75. (LEFT THE TREE at KIT 77 by the lead's rule of 1:14 PM MT: its cut was a net's; commit 94aac9a3 holds it.)
+
+- THE CUT. Every colour is a px of the picture Brandon picked, not scaled, not painted. The alpha alone is new: whole where the knight (cloak, armour, plume, both hands) and his sword stand, nothing where the picture's grass, the horse and the fallen foe stand. NO PICTURE WAS GENERATED AND NO TAKE WAS MADE: the outline is the answer of a net that tells a thing from its ground (IS-Net, isnet-general-use.onnx, sha256 60920e99..., run on this machine; not in the repo). The two answers are committed (assets-src/ui-kit/free/knight.matte.png, sword.matte.png), so the pieces are made again with no net.
+- THE SHADOW is no px of the picture: the knight's own outline blurred by 5 px, dropped 2 px right and 4 down, dark 0.55 at its darkest; it goes to nothing 6 px before a piece's side. All four measures are MINE.
+- THE MEGABYTES (MEASURED by `pieces`): the cut with the sword stays 410 x 194: 318,160 B loaded, as today (the same box of the picked picture, so the layouts lay it where they lay it today). The upright phone's cut: today 410 x 141 (231,240 B), and its box ends 4 px over the foot of the knight's hand (the knight stands in the picked picture from y 425 to 563, the box ends at 559); cut free 410 x 153 (250,920 B, 19,680 B more), which holds the hand and the shadow whole. THIS IS HOW I READ "a larger cut for the upright phone".
+- MEASURED by the script before the sheet was written (today's still against the cut-free one, a row a floor and a window; the two differ in each of the 8):
+  paving, LA1.5's ring: the computer 74,112 px in x 2 to 502, y 422 to 658; the iPad 30,611 in x 21 to 343, y 699 to 851; the upright phone 197,920 in x 205 to 974, y 182 to 444; the sideways phone 24,495 in x 178 to 465, y 504 to 639.
+  grass, LA1.1: the computer 73,956; the iPad 30,484; the upright phone 198,234; the sideways phone 24,371; in the same boxes.
+- THE STILLS: `node tools/views.mjs screens-run --only still5,still6,still7,still8` and `npm run view -- --replay replays/la1-1-death.json --tick 13039 --window all` (the replay's last step on this main; the page said the screen defeat/defeat_standard in the four windows). A FIRST SET at tick 9458 (KIT 68's tick) showed the ride's HUD and no Defeat: my script refused the sheet ("do not differ"), and the set was made again. Exits 0.
+- LOOKED (my eye, the sheet at its own px): on the paving no green patch and no straight edge is left; on the grass the knight reads as lying in it. No green rim on his outline at 200 percent.
+- MY FAULT LIST, in the rows of kit/FAULTS.md (I grade nothing and close nothing):
+
+| # | View | Place | Kind | Grave | Crop | Seen on | State | Note |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Defeat in LA1.5's ring, upright phone, cut free | the knight whole | parts pass through each other | not graded | the sheet, row 3 | a5a07c9c with the trial pieces | open | with no ground of his own the knight lies over the ring's wall, its palisade and a banner of the field: a man as long as a wall. The place is the layout's; the green patch hid it |
+| 2 | Defeat on LA1.1, computer and iPad, cut free | under the sword's hilt and at the cloak's foot | parts pass through each other | not graded | the sheet, rows 5 and 6 | the same | open | pickups of the stilled field (blue gems) show where the picture's grass covered them |
+| 3 | Defeat, upright phone, cut free | the knight whole | does not match the approved picture | not graded | the sheet, rows 3 and 7 | the same | open | the higher cut is laid whole in the same place, so the knight is drawn about a twelfth smaller than today (141 of 153); with the sword about a quarter smaller (141 of 194) |
+| 4 | Defeat in LA1.5's ring, every window, cut free | under the knight | effect too weak | not graded | the sheet, rows 1 to 4 | the same | open | the shadow is faint on the dimmed dark paving; on the grass it reads |
+| 5 | Defeat, every window, cut free | about the knight | empty or unfinished area | not graded | the sheet, every row | the same | open | the horse and the fallen foe of the picked picture are gone with its ground: he lies alone with his sword |
+
+  Looked for and NOT FOUND: a px of the picture's ground left on the outline; a hard side of the piece's box; a change of the panel, a word or the seal.
+- QUESTIONS, each with my pick (I build nothing on them before the lead's look): (a) the upright phone's cut: the knight alone, 410 x 153 (my pick), or the cut with the sword (drawn a quarter smaller in today's place); (b) the shadow as drawn (my pick) or darker for the paving.
+- WIRING, WHEN RULED: the two pieces made by a kind of assets-src/ui-kit/pieces/make.py from the two committed answers, red first in tests/world/kit/ui_kit.test.ts, the pack a commit of its own; the upright phone's cut changes its size, so its row of the register and the fit's record move (250,920 B against 231,240).
+- NOT RUN for this commit: any test, tsc, the build, the 21 checks. RUN: npm run marks, exit 0, last line "marks: PASS  1015 pictures read of this tree (1006 named by a row of ASSETS.md, 9 with no row) ..." (the two grey answers and the sheet are not among the pictures it reads). PICK: no row of ASSETS.md for the two answers until a piece made of them is in the pack (they ship nowhere).
+
+
+## KIT 74: A SHEET, NO REV. THE TALL NAME PLATE OF A BOSS WHOLE AND WITH A SHORT RUN, BESIDE TODAY, FOUR WINDOWS (written 12:33 PM MT by the clock, Dec 6, 2026); stills made on agent/world-kit aef01078, which holds main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee. NOTHING MADE, NOTHING WIRED, NOTHING OF THE PACK MOVED
+
+By the lead's order of 11:42 AM MT ("NEXT: YES, the short cut of the tall name plate (megabytes), a sheet beside today first") under the ruling of 5:18 AM MT (THE BOUND) and of 5:47 AM MT.
+
+THE SHEET: assets-src/ui-kit/proof/Dusk Knight - the tall name plate whole and with a run of 512 px beside today, the four windows and the run at 300 percent, not approved, main 7e5612b0 - 2938x2870.webp (878,412 B). Script: assets-src/ui-kit/proof_tall_short.py (RECIPE.md, KIT 74).
+
+WHAT STANDS TODAY (MEASURED by `node pipeline/art/ui_kit.trim.mjs --where plate.boss_name.tall`: 0 places): no carried moment draws the tall plate, so today it costs the picture memory nothing and a short cut gives nothing back until the plate is wired. The megabytes below are what the wiring will cost.
+- whole: 1809 x 195 px, ends 75 and 75, a run of 1659: 1,411,020 B loaded.
+- a run of 512: 662 x 195: 516,360 B loaded, 894,660 B fewer.
+- a run of 256: 406 x 195: 316,680 B loaded, 1,094,340 B fewer.
+
+MEASURED by the script before the sheet was written (five moments of the boss bar, four windows, Text 100: 20 cells):
+- today's still and the tall plate's differ in every one of the 20 cells (2,271,627 px together).
+- THE WHOLE AGAINST A RUN OF 512: 322,297 px differ at all, 106 by more than 8 levels, 0 by more than 64, the largest 17; 4,303 lie on a word (the rim of a letter and its shadow, where the plate shows through), 0 of those by more than 8 levels, the largest 2; 0 lie outside the plate's box. The run is drawn at 0.50 to 1.19 times its made px (the most: the sideways phone, bar_giant).
+- THE WHOLE AGAINST A RUN OF 256: 408,801 px differ at all, 232 by more than 8 levels, 0 by more than 64, the largest 31; 5,216 on a word, 0 of those by more than 8, the largest 2; 0 outside the plate's box. Drawn at 1.00 to 2.38 times its made px.
+- bar_giant by window, the run of 512: the computer 9,671 px at all, 3 by more than 8, the largest 17; the iPad 17,377, 11, 14; the upright phone 36,411, 7, 10; the sideways phone 21,237, 8, 16.
+- The trial file out/work/tallp/lay_tall.json was made again on this head (proof_tall.py lay, stills at Text 150) and is byte for byte KIT 69's.
+- After the trial: `unpack` said "the pack is the committed one again (3 files, by sha256)" twice; git status showed no path of public/.
+
+LOOKED (my eye, the sheet at 100 percent and its cuts at 300 percent): I see no difference between the whole and either short run in any window; the field's fine grain and the two gold lines read the same.
+
+MY PICK: a run of 512 (it is squeezed or stretched least over the four windows: 0.82 on the computer, 1.07 on the iPad, 0.87 on the upright phone, 1.19 on the sideways phone for the widest name). By the bound of 5:47 AM MT it does not ride of itself: no px differs by more than 64, but px on a word's rim differ (by 2 levels at most), so it waits for the lead's look. HOW IT WOULD BE MADE: `SHORT` of pipeline/art/ui_kit.trim.mjs names a part only when a page draws it (its line 265 throws for a file no page draws), so the cut is made in the commit AFTER the third helper's wiring lands, red first, one picture a commit, the pack a commit of its own.
+
+NOT RUN for this sheet: any test, tsc, the build, the checks. NOT DONE: the same at Text 150 (the boss bar's layouts are one at every Text size; the name is larger there and the plate higher: STATED, not drawn here).
+
+
+## KIT 73: ROW (h) READ BY THE RULING OF 3:23 AM AND CURED BY THE MEASURE; ROW (w) WITH THE SUMMARY'S AND THE OVERFLOW'S NAMES, RED FIRST (written 12:25 PM MT by the clock, Dec 6, 2026). Handed: 3e3a19f6f142df97fcfae270f22a34b9947dfff9 on agent/world-kit, a child of KIT 72 eb582fea through 1adf5a5a; HOLDS MAIN 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee
+
+No test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` was in my list before this hand-in (exit 0, among the 21 checks).
+
+WHAT IT HOLDS over eb582fea, a line a thing (4 paths of my folders and this report; no picture, no pack, nothing of src/):
+- ROW (h), the level plate (the lead's ruling of 3:23 AM MT: the plate's edge is read over the rows of the capitals, not at the root of its point). A new measure `acrossCapitals` in tests/world/kit/lay_measure.mjs; the row's words in ui_kit.lay.test.ts say what is read. MEASURED on eb582fea's stills: the 8 cells hold (left and right apart by 0 to 2 px). 'h' is in CURED in this commit (1adf5a5a), with a comment that it is held by THE MEASURE and by no rule of the composer.
+  THE RED, written before: assets-src/ui-kit/red/KIT 73 row h, the level plate read to the root of the point, before the measure of the ruling.txt
+- ROW (w), the chest's name plate high enough for its name: the names of chest/chest_summary_no_redraw (Knight's Lance, Greatsword) and chest/chest_overflow (Gilded Spurs, Greatsword) added (the lead, 12:03 PM MT; the sixth reader's C25, P25, P26). A cell whose layout holds no ribbon of that name is left out by name (the sideways phone at Text 150 lays lines with no ribbon). MEASURED 12:07 PM MT: 28 new cells, 4 hold (the upright phone at Text 100), 24 do not: the computer 6 to 7 rows too low at Text 100 and 9 to 10 at 150; the iPad 3 to 5 and 8 to 10; the upright phone at Text 150 3 to 4; the sideways phone at Text 100 has a face high enough and the word off its line. The row whole: 48 cells, 5 hold. NO CURE IS IN IT: the cure is the tall ribbon `section.strip.iron.tall` (KIT 71, TAKEN by the lead 12:03 PM MT), wired by the third helper.
+  THE RED, written before: assets-src/ui-kit/red/KIT 73 row w, the names of the Treasure summary and of the chest that overflows, before any cure.txt
+
+MEASURED ALONE on exactly 3e3a19f6 (12:09:02 to 12:24:34 PM MT; beside it I read files and mail and wrote nothing in the clone):
+- the 21 checks of my list: 21 of 21 exit 0 (12:09:02 to 12:12:09 PM).
+- tsc --noEmit: exit 0.
+- vitest, my list as in KIT 72: 42 files passed, 0 failed; 479 tests passed, 17 expected fail, 0 failed, 0 skipped (610.87 s; ended 12:22:32 PM).
+- npm run marks: exit 0; its last line begins "marks: PASS  1015 pictures read of this tree (1006 named by a row of ASSETS.md, 9 with no row)".
+- npm run build: exit 0 (ended 12:24:34 PM).
+The same list on 1adf5a5a alone, 11:41:10 to 11:55:28 AM MT: 21 of 21, tsc 0, 42 files, 479 passed, 17 expected fail, 0 failed (539.64 s), marks PASS, build 0.
+
+NOT RUN: the whole npm test; the page check; the fit check and the picture ledger; the gate; judged; the programs' check.
+KNOWN RED: none of my list. The 17 expected fails: the 16 open rows of the lay table (its 19 rows less the cured (c), (e), (h)) and 1 older one (STATED from KIT 72's count, not counted again on this sha).
+src/data/MANIFEST.json and the rides' hashes: NOT MOVED.
+LANDS TOGETHER WITH: the third helper's child over f957cb44 (told 12:25 PM MT to merge this head in place of 1adf5a5a). ONE CONFLICT with his f957cb44: the line CURED of tests/world/kit/ui_kit.lay.test.ts; joined it reads ['c', 'e', 'h', 'r'].
+JOIN alone: git fetch origin agent/world-kit && git merge --no-ff 3e3a19f6f142df97fcfae270f22a34b9947dfff9
+
+THE EIGHT MARKS OF THE SIXTH READER'S TABLE THAT THE APPS BUILDER NAMES AS THE KIT'S (the lead, 11:59 AM MT; the reader's rows by his mail of 12:02 PM MT, measured by him on ccf2bd12; given here in my words, STATED, his mail is the record):
+- C11, P11: the tag "Escaping" on boss_bar/bar_runner_escaping. NOT closed by eb582fea; closed by the third helper's f957cb44 with the kit's `words_tall` (STATED by the reader: his strip is twice its word high there).
+- C21: the pale pill "Holy" on level_up/hand_held_card. Open: row (v); the cure is the pill's box, ordered of the third helper by the lead (12:03 PM MT).
+- C25, P25: chest_summary_no_redraw, "Knight's Lance" and the middle name. Open: row (w), now measured (above); the tall ribbon.
+- C30, P30: chest_peak_one, "Greatsword". Open: row (w); the tall ribbon.
+- P26: chest_overflow, "Greatsword" and "Gilded Spurs". Open: row (w), now measured; the tall ribbon.
+KIT 72 eb582fea closes none of the eight (answered to the lead in two mails before noon and at 12:01 PM MT; TAKEN 12:03 PM MT).
+
+ROW 367 OF THE SEVENTH READER (the lead, 12:06 PM MT; TAKEN 12:09 PM MT): the evolution's mount cue (art/cache/mutation_holy_radiant_glory.webp) is painted and approved (MU6-6) and was never cut into the pack: owed as O1718 (the sheets builder) and O1719 (the apps builder); no new row.
+
+LEVEL UP, WHERE THE WAYS STAND (the lead, 12:20 PM MT; said to the cards and chests builder 12:21 PM MT): assets-src/ui-kit/proof_levelup_options.py sets the ways A to F (E the wide card, F the open card) and their four sheets "Dusk Knight - Level Up options of the card on <window> ..." under assets-src/ui-kit/proof/; all on main 7e5612b0. NOT RUN by me on that main.
+
+A FAULT OF MINE: the mails stamped 12:04, 12:07 and 12:11 PM MT were typed without a clock read and stand 2 to 4 minutes ahead of the clock. Said to the lead 12:21 PM MT. The clock is read before every time since.
+
+NEXT, by the lead's order of 11:42 AM MT: the short cut of the tall name plate, a sheet beside today (script assets-src/ui-kit/proof_tall_short.py, not yet run); then the fallen knight cut free of his ground, a sheet first. After T53, sheets first: the reward card's picture tile two ways; the show's darker ground at two strengths.
+
 
 
 ## KIT 72: THE ONE SHA FOR T53 WITH THE LANDED MAIN MERGED, MEASURED ALONE; RED FIRST, ROW (x), THE PILL UNDER A BOSS'S BAR (written 11:36 AM MT by the clock, Dec 6, 2026). Handed: eb582feabc0a54aa31e3a315e1fb9e525acef80c on agent/world-kit, a merge of 48036801 (KIT 72's red row over KIT 71) with main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (round T52 landed); it holds KIT 68 to 72, which main does not

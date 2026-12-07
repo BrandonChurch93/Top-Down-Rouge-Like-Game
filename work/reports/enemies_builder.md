@@ -1,5 +1,20 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 2:37 PM MT (clock read). WRITTEN BY /root/elites_builder from D's mail of 1:45 PM MT to the lead (the lead's order of 1:47 PM; D's machine was away): THE PICK OF ROW (5); and D's row of the briar snag at a map's wall, taken on agent/elites-briar
+
+THE PICK OF ROW (5) (STATED: the lead's words of 1:47 PM from D's mail of 1:45 PM; the writer did not read
+that mail): +1 PICK at src/sim/enemies/index.ts, spawnChild: game-plan/ENEMIES-elites.md l.77 and l.78,
+"Fodder" read as the health class alone. It stands on agent/enemies-t54
+94feaed4b30308eae21a96834d7a2389113e72db as `Host.spawnChild(body, pos, parent, small?, hpClass?)` (STATED: D's
+mail to the elites builder, 11:58 AM). The elites builder's measure of that sha is in
+work/reports/elites_builder.md of agent/elites (the block of 1:28 PM).
+
+THE BRIAR SNAG AT THE WALL OF A MAP (D's row; by the lead's orders of 1:29 and 1:47 PM the elites builder
+took it while D's machine was away, and "the row stays yours once you have a red"): branch
+agent/elites-briar over 94feaed4, red 98efdf4c, mend b8b07608 (src/sim/enemies/landrule.ts, leaveSnag
+alone, and one line of words at onFloor). What it holds, what was measured and the one new PICK are in
+work/reports/elites_builder.md of that branch, the top block. For T54 (the lead, 2:11 PM).
+
 ## Dec 6, 2026, 11:47 AM MT (clock read). D T53: the shots' mouth and way flown; the Sprint bodies of lands 2 to 8; a map's wall cuts a blast, a strip and a ring (O32); the veteran's word; a test of mine made whole for addendum 042 (agent/enemies-t53)
 
 THE HAND-IN is this report alone over the code sha 1ed1a89150e58f476df51c68b452f1dd11fc4f40 (main 7e5612b0, T52 as landed, merged in by ca4eb757, a merge and no rebase). No rebase, no force. src/data/MANIFEST.json does

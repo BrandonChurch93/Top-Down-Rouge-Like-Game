@@ -3,7 +3,7 @@
 // its last hit; and the bodies that died, for as long as a painted death may take. A painter keeps no memory:
 // what it needs of a body's past, the scene hands it on the item. Everything here counts in ticks of the
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
-import { planTable, settingNumber } from '../../data/index';
+import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Departure, Enemy, EnemyAct, EnemyForm, EnemyPose, PartStand, State } from '../../sim/contract/index';
 import { STATUS_FROZEN } from './kinds';
@@ -370,6 +370,36 @@ export interface BlastBody {
 }
 
 /** The words of a living body's act that a body kept at its blast says (EnemyAct.state). */
+/**
+ * How long a body the field's clearing took stays on the scene's list, in ticks of the rules: the plan's
+ * "each crumples and fades to grey ash in 0.4 s" (game-plan/ENEMIES-bosses.md l.67), read from the data
+ * (`field_clearing_ash_fade_s`, a number read from the plan's prose).
+ */
+export function ashListedTicks(): number {
+  return ticksOf(proseNumber('field_clearing_ash_fade_s'));
+}
+
+/**
+ * A body the field's clearing took at a boss's warning (src/sim/boss/index.ts, clearField; the lead's row of
+ * Dec 6, 2026, 2:14 PM MT), as the scene lists it for the ash's time: itself, where it left, as it stood.
+ */
+export interface AshBody {
+  id: number;
+  /** The tick of the clearing, and the tick it leaves the list. */
+  at: number;
+  until: number;
+  x: number;
+  y: number;
+  radius: number;
+  body: string;
+  form: Enemy['form'];
+  facing: 1 | -1;
+  since: number | undefined;
+  hitAt: number | undefined;
+  /** Whether it was aloft at the last tick the scene saw it alive: a flier is drawn over every solid (DeadBody.air). */
+  air: boolean;
+}
+
 export const BLAST_STRIKE: EnemyAct['state'] = 'strike';
 export const BLAST_RECOVER: EnemyAct['state'] = 'recover';
 
@@ -381,11 +411,14 @@ export class BodyMoments {
   readonly dead: DeadBody[] = [];
   /** The bodies that perished at their own live blast and are still listed, the oldest first. */
   readonly blasts: BlastBody[] = [];
+  /** The bodies the field's clearing took and that are still listed, the oldest first. */
+  readonly ashes: AshBody[] = [];
 
   reset(): void {
     this.memo.clear();
     this.dead.length = 0;
     this.blasts.length = 0;
+    this.ashes.length = 0;
   }
 
   /**
@@ -401,6 +434,26 @@ export class BodyMoments {
     const kept: BlastBody = { id, at: tick, strikeUntil, recoverUntil, x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, card: m.card, aim: m.aim, air: m.air };
     this.blasts.push(kept);
     return kept;
+  }
+
+  /**
+   * The body `id` was taken by the field's clearing at `tick`, at `x`, `y`: kept for the ash's time. Called
+   * before this tick's look (tick, below), while the body's memo still stands. Nothing is kept of a body the
+   * scene never saw alive, and a record read a second time keeps nothing more.
+   */
+  cleared(id: number, tick: number, x: number, y: number): AshBody | null {
+    const m = this.memo.get(id);
+    if (!m || m.body === '' || m.facing === 0) return null;
+    for (const a of this.ashes) if (a.id === id) return null;
+    const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
+    this.ashes.push(kept);
+    return kept;
+  }
+
+  /** The radius of the body `id` at the last tick the scene saw it alive; undefined where it never did. */
+  radiusOf(id: number): number | undefined {
+    const m = this.memo.get(id);
+    return m && m.body !== '' ? m.radius : undefined;
   }
 
   /** A hit of the body that no guard halved, at `tick`. */
@@ -521,7 +574,14 @@ export class BodyMoments {
       // A part's word of how it stands, copied (the state's object is its maker's to write), and its holder.
       if (e.form === PART_FORM) {
         const stand = e.stand;
-        m.stand = stand === undefined ? undefined : stand.until === undefined ? { how: stand.how, since: stand.since } : { how: stand.how, since: stand.since, until: stand.until };
+        if (stand === undefined) m.stand = undefined;
+        else {
+          // Each key the maker wrote and no other (`until`, and `fall`, the side a lying part fell to: T55).
+          const kept: PartStand = { how: stand.how, since: stand.since };
+          if (stand.until !== undefined) kept.until = stand.until;
+          if (stand.fall !== undefined) kept.fall = stand.fall;
+          m.stand = kept;
+        }
         m.holder = e.parent ?? (state.boss ? state.boss.enemyId : undefined);
         if (m.holder === e.id) m.holder = undefined;
       }
@@ -580,6 +640,9 @@ export class BodyMoments {
     kept = 0;
     for (const b of this.blasts) if (now < b.recoverUntil) this.blasts[kept++] = b;
     this.blasts.length = kept;
+    kept = 0;
+    for (const a of this.ashes) if (now < a.until) this.ashes[kept++] = a;
+    this.ashes.length = kept;
   }
 
   /** The side the body looks to at the state's tick; 0 where this tick was not shown to the scene. */

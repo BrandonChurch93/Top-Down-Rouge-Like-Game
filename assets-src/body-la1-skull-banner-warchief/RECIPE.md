@@ -22,7 +22,7 @@ STATE, Dec 5, 2026, 11:23 AM MT: 42 WHOLE KEYS cut from 11 kept sheets, their da
 - `passed-in/EN5-2-crop-alpha.png`: the same cut on nothing, for the proof.
 - The prompts, whole: `original/prompts.json`, written by `make-prompts.py`; and under "The prompts, whole" below. The prompt of the standard's sheet (`t1_standard.png`) is in the same file; its picture lies in the standard's folder.
 
-## Takes: 19 calls, 19 pictures here, and 3 in the standard's folder: 22 calls, 22 pictures for this boss (the plain form: each piece 1; HIS STRONGER FORM: the arrival 2, the Muster Line's first two keys 1, its swing down 1, its levelled keys 2, its strike's key alone 2, and in the standard's folder the three-tier standard 2); 25 for this boss is the lead's line (one line to the lead first), 12 a piece a tripwire, not a cap
+## Takes: 19 calls, 19 pictures here, and 4 in the standard's folder: 23 calls, 23 pictures for this boss (the plain form: each piece 1; HIS STRONGER FORM: the arrival 2, the Muster Line's first two keys 1, its swing down 1, its levelled keys 2, its strike's key alone 2, and in the standard's folder the three-tier standard 2; and there, on Dec 6, 2026, the plain standard a second time, its toppled figure at the length it stands); 25 for this boss is the lead's line (one line to the lead first), 12 a piece a tripwire, not a cap
 
 | File as asked | Piece | Take | Made | Model | sha256 of the tool's file | Kept, and why |
 |---|---|---|---|---|---|---|

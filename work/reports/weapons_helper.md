@@ -2,6 +2,86 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T54 HAND-IN: THE SNARES AT A LOCKED RING'S WALL (Dec 6, 2026, 5:31 PM MT)
+
+THE ONE SHA: the head of agent/helper-ring, this report's commit, whose one parent is the measured
+f8a06617c91c79de891ecb5084688afbe039e1ca. Under it: e1d6b1bed3 (the tests, red first) on main
+d76bc4f5fa369c3bba11f42389b0def180772ee1 (T53 landed; taken by a fast-forward, no rebase, no force). The
+trailer once on every commit. The head differs from f8a06617 by this file alone.
+
+THE RULING (the lead, 4:55 PM MT, on my pick of 4:52 PM; the plan silent at game-plan/BALANCE-weapons.md
+l.134): "a jaw whose trigger circle would pass a LOCKED rings wall is laid at the walls inner face, the rim on
+it, toward the rings middle; an unlocked or absent ring changes nothing; shots and stones at a ring stay as
+they are." The mapper's row: O1806 (OWED rev 150).
+
+WHAT IT HOLDS, a row a line:
+- src/sim/weapons/iron_snares.ts, `laid` (read by `drop`, so by the Iron Snares and the Stormward Snares):
+  after the map's wall, the new `inRing`: in a locked ring of a fight that is not dead a place farther from
+  the ring's middle than the wall less w_snares_trigger_radius_L is moved along its own line to the middle
+  to that distance. Nothing else of src moved; no shot, no stone, no other weapon.
+- tests/sim/weapons/ring_bed.ts (the bed and the cases, `snareRingCases`), iron_snares_ring.test.ts (Rank 1,
+  Rank 5, Evolved: 16 tests), stormward_snares_ring.test.ts (the fusion's row: 6 tests). Per row: against the
+  ring's wall on each of the eight ways and facing each of the eight ways every snare lies at the plan's
+  place held in, and snares were held in at every place; a foe between the first snare held in and the wall
+  springs it and is hit (out of its reach at the plan's place); THE KEEPS: at the ring's middle every snare
+  is at the plan's place; an unlocked ring and a dead fight's ring are no wall (the case named: a snare of
+  the plan's lies past where the wall would stand). The last row of each file also in THE REAL LOOP: the
+  first fight of the first level, the boss module's own ring, the knight rides to the wall, turns his back
+  and stands. The beds lie at a view of 1 BY NAME (helper.ts BED_VIEW; made_loop.ts); every loop is bounded;
+  no number of the game is typed.
+
+RED FIRST, MEASURED (e1d6b1bed3, the tests on main's src; `npx vitest run tests/sim/weapons/iron_snares_ring.test.ts
+tests/sim/weapons/stormward_snares_ring.test.ts`, 4:55 PM): 2 files, 22 tests: 10 failed, 12 passed (the
+twelve keeps). The real loop's red, word for word: Evolved "expected 1.7618721723434838 to be less than 0.2"
+(a jaw's trigger rim 1.76 L past the ring's wall), Stormward Snares "expected 0.8155531568388357 to be less
+than 0.2". On f8a06617 (the cure): 22 passed, 0 failed.
+
+MEASURED ON EXACTLY f8a06617 (clean tree; two cores):
+- `npx tsc --noEmit -p .`: exit 0 (5:16 PM).
+- `npm run build`: exit 0 (5:16 to 5:17 PM).
+- My ten files (the six *_wall, foe_at_wall, rune_stones_box, the two *_ring), `npx vitest run <the ten>`:
+  at field_zoom_start 0.75 (the data's): 10 files, 335 tests, 335 passed, 0 failed, 0 skipped; at 1.00
+  (settings.json laid in the working tree only, put back after): 10 files, 335 passed, 0 failed (5:17 PM).
+- The weapons folder at 0.75, `nice npx vitest run tests/sim/weapons` (4:57:44 to 5:16:05 PM): 104 files,
+  3,171 tests: 3,170 passed, 0 failed, 1 skipped (blight_curse.real.test.ts, "OWED: the real enemies note no
+  departure yet", not mine). NOT ALONE: the replay tool below ran beside it from 4:58 to 5:08 PM.
+- THE STORED AND JUDGED RIDES, `nice node tools/replay.mjs replays/*.json judged/*.json` (4:58:29 to
+  5:08:30 PM, beside the folder): "15 of 15 replays equal at every checkpoint and at the end" (the five of
+  replays/, the ten of judged/, all of data set 133022e5…38de). THIS ROW MOVES NO STORED AND NO JUDGED RIDE.
+- The lead's quick list (`nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts`): begun 5:17:58 PM on f8a06617, STILL RUNNING when this report was committed at the round's hour: NO FIGURE HERE; it comes by mail when it ends. This report's commit came into the tree under it (this file alone).
+
+NOT RUN, by name: the whole `npm test`; the weapons folder at 1.00 (my ten files were, above); `node
+tools/replay.mjs --twice --all-rates` and `tools/determinism.mjs` (the plain play of each ride once was run);
+the bots' tables; no page, no film, no picture.
+
+KNOWN RED: none of mine. The one skip of the folder is the OWED row named above.
+
+THE FOLDER ON MAIN d76bc4f5 ALONE: NO FIGURE. I started it at 4:48:32 PM and promised its figure; my edits
+for this row came into the tree under it, so I stopped it myself at 4:57 PM, unfinished, and its count is
+not a measure of main. What stands of main alone, MEASURED: tsc exit 0 (4:47 PM) and my eight files 313 of
+313 (4:48 PM). The folder's figure above is of main plus this row.
+
+PICKS (each marked PICK in iron_snares.ts above `laid`; the plan gives none of them):
+1. The wall is the one a push reads (frame.ts ringLeaves; enemies/hand.ts ringWall): a ring that is locked,
+   of a fight whose stage is not 'dead'. The ruling says locked; "not dead" is my read of those two. To undo:
+   drop the stage from `inRing`.
+2. The trigger circle's rim on the wall (as at a map's wall), the place moved on its own line to the ring's
+   middle. Two places of one drop that pass the wall on one line through the middle come to one place and are
+   laid there together (the map wall's second pick).
+3. A map's wall is held first, then the ring's (a ring that reaches past a map's face: the ring wins).
+4. A gate of a ring (the Runner's) lies on the wall and is the wall here: a snare is held in at a gate too.
+5. A snare that lay before the ring locked stays where it lies; only a drop reads the ring.
+
+THE PROBE OF 4:51 PM (STATED, a scratch file not committed; a figure of my own probe, held by no test but
+where named): first fight of LA1.1, ring r 6 L, the knight at the wall about 3,476 of 4,320 steps: Iron
+Snares Evolved 100 jaws, 43 wholly past the wall and none of those sprung, the farthest 1.79 L past; Rank 5:
+66 jaws, 2 wholly past; Ranks 1 to 4: none wholly past; Stormward Snares: 96 jaws, 1 wholly past. HELD BY A
+TEST: that the real loop lays a jaw past the wall on main's src (the two reds above) and none on the cure.
+
+MANIFEST.json: does not move. A ride's hash: none moves (15 of 15 equal, above). Lands together with:
+nothing. Files outside my folders: none (src/sim/weapons/ and tests/sim/weapons/ by the weapons builder's
+lend; this report).
+
 ## T53 HAND-IN ON THE LANDED MAIN: THE WALL ROWS AND THE RUNE STONES, MEASURED AGAIN (Dec 6, 2026, 11:58 AM MT)
 
 THE ONE SHA: the head of agent/helper-ring, this report's commit, whose one parent is the measured merge
