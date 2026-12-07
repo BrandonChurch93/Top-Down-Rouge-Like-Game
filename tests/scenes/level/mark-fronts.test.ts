@@ -28,6 +28,7 @@ import { frontStrays, markFamilyOf, markFrontOf } from '../../../src/sim/contrac
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { modelLessEdges } from './less-edges';
 import { PHASE_1_WINDOWS, aspectOf } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (a named number of its own). */
@@ -88,7 +89,7 @@ function made(lays: readonly Lay[]): Made {
   const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]), undefined, ZOOM_NONE);
   const state = dev.state;
   const marks = lay(state, lays);
-  const model = new SceneModel();
+  const model = modelLessEdges();
   model.tick(state, []);
   return { state, model, marks };
 }
