@@ -2056,6 +2056,25 @@ export function isKnight(it: { readonly kind: string; readonly form: string }): 
 }
 
 /**
+ * The ticks the burst at a death lives, and the kept circle of a mutation line's one tick beside it a tick
+ * less (R91): the plan's Steel fall, "`steel_blood_fade_s` 0.50 s; no pools, stains or limbs"
+ * (game-plan/ENEMIES-behaviours.md l.63, the table of the falls, the row Steel, the column Remnant), read by
+ * the data's name (the lead's ruling of Dec 7, 2026, 12:31 AM MT: "the sprays life is read from the datas name
+ * and not typed"; before it the stand-in's own LIFE_S.burst stood here, which stays the stand-in's figure in
+ * the chest ring's sum). The effects' painter imports it (his word of 1:02 AM: the item's `t` alone times his
+ * picture, and he reckons the shares of the cut, the fan and the spray inside it himself).
+ * ONE LIFE FOR EVERY DEATH: a regular's, an elite's, a giant's, a part's, a child's, a helper's, a lord's and a
+ * boss's burst live the same ticks; the scene lays one burst a record `enemyKilled` and reads no form for it.
+ * PICK (game-plan/ENEMIES-behaviours.md l.59, "Use the killing hit's element", and l.64 to l.68, the other
+ * five elements' remnants of 1.00 s to 2.00 s): the record of a death names no element (src/sim/contract/
+ * events.ts, enemyKilled), so every burst lives the Steel row's figure, the one the tree's painter draws. To
+ * undo: this function.
+ */
+export function deathBurstTicks(): number {
+  return ticksOf(settingNumber('steel_blood_fade_s'));
+}
+
+/**
  * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md
  * l.97; the same in game-plan/ENEMIES-animation.md l.112, which the data build holds equal to it).
  */

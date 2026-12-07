@@ -7,9 +7,8 @@
 import { describe, expect, it } from 'vitest';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, WeaponShape } from '../../../src/sim/contract/index';
-import { riderRadius, shapeCases, SHAPE_KEPT_S } from '../../../src/scenes/level/kinds';
+import { deathBurstTicks, riderRadius, shapeCases, SHAPE_KEPT_S } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { LIFE_S } from '../../../src/scenes/level/standin-style';
 import { copy, madeRun } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number of its own). */
@@ -25,7 +24,7 @@ const OTHER_LINE = lines.find((look) => look !== BLIGHT)!;
 const NO_LINE = shapeCases().map(([look]) => look).find((look) => !look.startsWith('mutation_'))!;
 
 /** The ticks a burst is listed, its first among them, and the ticks a shape is kept after its last. */
-const BURST = ticksOf(LIFE_S.burst);
+const BURST = deathBurstTicks();
 const KEPT = ticksOf(SHAPE_KEPT_S);
 
 type Kill = Extract<SimEvent, { type: 'enemyKilled' }>;
