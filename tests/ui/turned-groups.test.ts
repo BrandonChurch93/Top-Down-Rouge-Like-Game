@@ -28,6 +28,19 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
 const GROUPS = 146;
 const aboutOf = (item: Item): Point | undefined => (item as { about?: Point }).about;
 const turnOf = (item: Item): number | undefined => (item as { turn?: number }).turn;
+/**
+ * An item less the marks of its line (`caps`, `lift`). They are the ROW's, not the piece's: a tilted plate stands on
+ * no row with an upright one (the lead's yes of Dec 6, 2026, 6:44 PM MT on the kit builder's pick 1: "the middle card
+ * of the fan is no row with its tilted neighbours, its name by its middle"), so a piece that is turned alone leaves the
+ * row it would stand in upright, and its mark and its neighbours' may differ from the plain file's. What a mark may
+ * be is held by tests/ui/caps-on-plates.test.ts and tests/ui/like-plates-line.test.ts.
+ */
+const unmarked = (item: Item): Item => {
+  const bare = { ...item } as Record<string, unknown>;
+  delete bare.caps;
+  delete bare.lift;
+  return bare as unknown as Item;
+};
 
 describe('the composer tells the turn of a piece on all it holds', () => {
   let groups = 0;
@@ -43,10 +56,10 @@ describe('the composer tells the turn of a piece on all it holds', () => {
       const centre = middle(t.boxed());
       t.alone.forEach((item, i) => {
         const was = t.plain[i]!;
-        if (!t.mine.includes(i)) { if (JSON.stringify(item) !== JSON.stringify(was)) counts['others moved'] += 1; return; }
+        if (!t.mine.includes(i)) { if (JSON.stringify(unmarked(item)) !== JSON.stringify(unmarked(was))) counts['others moved'] += 1; return; }
         counts.items += 1;
         if (item.kind === 'text') counts.words += 1;
-        expect(upright(item), where).toEqual(was);
+        expect(unmarked(upright(item)), where).toEqual(unmarked(was));
         const told = turnOf(item);
         if (told === t.turn && at(aboutOf(item) ?? middle(item.rect), centre)) counts['told the turn'] += 1;
         else if (told === undefined && roundAt(item, centre)) counts['round on the middle'] += 1;

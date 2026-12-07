@@ -1,0 +1,1531 @@
+{
+ "head": "657fe2408c68602f7e04ca25c07482bc87446e52",
+ "picksOfTheScript": {
+  "strong": 24,
+  "bin": 16,
+  "shown": 12,
+  "edgeDark": 70,
+  "edgeDrop": 50,
+  "cutL": [
+   -1.6,
+   4.6,
+   -2.55,
+   2.55
+  ]
+ },
+ "palettes": {
+  "default": {
+   "rim": "#240812",
+   "core": "#CD2449",
+   "fill": "#E63962",
+   "bright": "#FF9EB5"
+  },
+  "red_green": {
+   "rim": "#0A1633",
+   "core": "#1A75FF",
+   "fill": "#2E86FF",
+   "bright": "#A6E9FF"
+  },
+  "blue_yellow": {
+   "rim": "#260904",
+   "core": "#E03A14",
+   "fill": "#F05024",
+   "bright": "#FFD6C2"
+  }
+ },
+ "cases": {
+  "thunder_bell 1.5": {
+   "default": {
+    "tick": 916,
+    "markOffsetPx": [
+     0.38,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.41,
+     "bottom": -0.34
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 22369,
+    "lookPxBesideTheMark": 17860,
+    "lookPxInTheMark": 4509,
+    "coloursTheMarkAloneShows": 78,
+    "besideOfAColourTheMarkShows": 89,
+    "insideOfAColourTheMarkShows": 443,
+    "besideNearCoreOrFill": 195,
+    "insideNearCoreOrFill": 2,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 9.0,
+     "tenthOfThePixelsWithin": 90.2,
+     "halfWithin": 122.0
+    },
+    "insideToThePalette": {
+     "least": 8.6,
+     "tenthOfThePixelsWithin": 57.8,
+     "halfWithin": 92.9
+    },
+    "meanColourOfTheLookBeside": [
+     142,
+     156,
+     176
+    ],
+    "meanColourOfTheMarkAlone": [
+     180,
+     98,
+     81
+    ],
+    "edgePx": 15003,
+    "edgePxTheLookChanges": 239,
+    "edgeMeanChange": 27.8,
+    "edgeLightWithTheLook": 36.1,
+    "edgeLightWithout": 35.9,
+    "ride": null,
+    "cut": [
+     787,
+     387,
+     1448,
+     931
+    ]
+   },
+   "red_green": {
+    "tick": 916,
+    "markOffsetPx": [
+     0.38,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.41,
+     "bottom": -0.34
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 22089,
+    "lookPxBesideTheMark": 17755,
+    "lookPxInTheMark": 4334,
+    "coloursTheMarkAloneShows": 98,
+    "besideOfAColourTheMarkShows": 2175,
+    "insideOfAColourTheMarkShows": 2318,
+    "besideNearCoreOrFill": 143,
+    "insideNearCoreOrFill": 1,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 0.0,
+     "tenthOfThePixelsWithin": 39.6,
+     "halfWithin": 102.5
+    },
+    "insideToThePalette": {
+     "least": 19.1,
+     "tenthOfThePixelsWithin": 79.9,
+     "halfWithin": 110.8
+    },
+    "meanColourOfTheLookBeside": [
+     143,
+     157,
+     176
+    ],
+    "meanColourOfTheMarkAlone": [
+     115,
+     127,
+     138
+    ],
+    "edgePx": 14915,
+    "edgePxTheLookChanges": 234,
+    "edgeMeanChange": 26.1,
+    "edgeLightWithTheLook": 51.1,
+    "edgeLightWithout": 50.7,
+    "ride": null,
+    "cut": [
+     787,
+     387,
+     1448,
+     931
+    ]
+   },
+   "blue_yellow": {
+    "tick": 916,
+    "markOffsetPx": [
+     0.38,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.41,
+     "bottom": -0.34
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 22430,
+    "lookPxBesideTheMark": 17847,
+    "lookPxInTheMark": 4583,
+    "coloursTheMarkAloneShows": 54,
+    "besideOfAColourTheMarkShows": 9,
+    "insideOfAColourTheMarkShows": 15,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 17.0,
+     "tenthOfThePixelsWithin": 69.4,
+     "halfWithin": 131.3
+    },
+    "insideToThePalette": {
+     "least": 8.1,
+     "tenthOfThePixelsWithin": 67.0,
+     "halfWithin": 115.2
+    },
+    "meanColourOfTheLookBeside": [
+     142,
+     156,
+     176
+    ],
+    "meanColourOfTheMarkAlone": [
+     184,
+     108,
+     62
+    ],
+    "edgePx": 14990,
+    "edgePxTheLookChanges": 240,
+    "edgeMeanChange": 28.5,
+    "edgeLightWithTheLook": 38.0,
+    "edgeLightWithout": 37.8,
+    "ride": null,
+    "cut": [
+     787,
+     387,
+     1448,
+     931
+    ]
+   }
+  },
+  "rune_stones 1.5": {
+   "default": {
+    "tick": 947,
+    "markOffsetPx": [
+     -0.05,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.42,
+     "right": -0.52,
+     "top": -0.41,
+     "bottom": -0.35
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 694,
+    "lookPxBesideTheMark": 661,
+    "lookPxInTheMark": 33,
+    "coloursTheMarkAloneShows": 154,
+    "besideOfAColourTheMarkShows": 51,
+    "insideOfAColourTheMarkShows": 1,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 21.0,
+     "tenthOfThePixelsWithin": 68.0,
+     "halfWithin": 95.4
+    },
+    "insideToThePalette": {
+     "least": 33.5,
+     "tenthOfThePixelsWithin": 48.8,
+     "halfWithin": 96.4
+    },
+    "meanColourOfTheLookBeside": [
+     183,
+     142,
+     118
+    ],
+    "meanColourOfTheMarkAlone": [
+     176,
+     100,
+     85
+    ],
+    "edgePx": 13366,
+    "edgePxTheLookChanges": 0,
+    "edgeMeanChange": 0,
+    "edgeLightWithTheLook": 36.7,
+    "edgeLightWithout": 36.7,
+    "ride": null,
+    "cut": [
+     776,
+     363,
+     1437,
+     907
+    ]
+   },
+   "red_green": {
+    "tick": 947,
+    "markOffsetPx": [
+     -0.05,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.42,
+     "right": -0.52,
+     "top": -0.41,
+     "bottom": -0.35
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 688,
+    "lookPxBesideTheMark": 653,
+    "lookPxInTheMark": 35,
+    "coloursTheMarkAloneShows": 127,
+    "besideOfAColourTheMarkShows": 5,
+    "insideOfAColourTheMarkShows": 0,
+    "besideNearCoreOrFill": 3,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 17.1,
+     "tenthOfThePixelsWithin": 101.4,
+     "halfWithin": 177.1
+    },
+    "insideToThePalette": {
+     "least": 139.7,
+     "tenthOfThePixelsWithin": 161.5,
+     "halfWithin": 179.6
+    },
+    "meanColourOfTheLookBeside": [
+     183,
+     142,
+     118
+    ],
+    "meanColourOfTheMarkAlone": [
+     118,
+     127,
+     138
+    ],
+    "edgePx": 13239,
+    "edgePxTheLookChanges": 0,
+    "edgeMeanChange": 0,
+    "edgeLightWithTheLook": 51.2,
+    "edgeLightWithout": 51.2,
+    "ride": null,
+    "cut": [
+     776,
+     363,
+     1437,
+     907
+    ]
+   },
+   "blue_yellow": {
+    "tick": 947,
+    "markOffsetPx": [
+     -0.05,
+     -0.38
+    ],
+    "markEdgesOffPx": {
+     "left": 0.42,
+     "right": -0.52,
+     "top": -0.41,
+     "bottom": -0.35
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 693,
+    "lookPxBesideTheMark": 659,
+    "lookPxInTheMark": 34,
+    "coloursTheMarkAloneShows": 119,
+    "besideOfAColourTheMarkShows": 31,
+    "insideOfAColourTheMarkShows": 1,
+    "besideNearCoreOrFill": 1,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 7.0,
+     "tenthOfThePixelsWithin": 64.0,
+     "halfWithin": 102.3
+    },
+    "insideToThePalette": {
+     "least": 36.4,
+     "tenthOfThePixelsWithin": 70.3,
+     "halfWithin": 108.4
+    },
+    "meanColourOfTheLookBeside": [
+     183,
+     142,
+     118
+    ],
+    "meanColourOfTheMarkAlone": [
+     180,
+     109,
+     67
+    ],
+    "edgePx": 13400,
+    "edgePxTheLookChanges": 0,
+    "edgeMeanChange": 0,
+    "edgeLightWithTheLook": 38.6,
+    "edgeLightWithout": 38.6,
+    "ride": null,
+    "cut": [
+     776,
+     363,
+     1437,
+     907
+    ]
+   }
+  },
+  "frost_horn 1.5": {
+   "default": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.38,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.46,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 36712,
+    "lookPxBesideTheMark": 18679,
+    "lookPxInTheMark": 18033,
+    "coloursTheMarkAloneShows": 41,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 2380,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 53.0,
+     "tenthOfThePixelsWithin": 76.6,
+     "halfWithin": 96.1
+    },
+    "insideToThePalette": {
+     "least": 11.2,
+     "tenthOfThePixelsWithin": 61.1,
+     "halfWithin": 84.5
+    },
+    "meanColourOfTheLookBeside": [
+     169,
+     178,
+     152
+    ],
+    "meanColourOfTheMarkAlone": [
+     186,
+     101,
+     84
+    ],
+    "edgePx": 16179,
+    "edgePxTheLookChanges": 2283,
+    "edgeMeanChange": 36.5,
+    "edgeLightWithTheLook": 38.8,
+    "edgeLightWithout": 36.0,
+    "ride": null,
+    "cut": [
+     911,
+     150,
+     1572,
+     694
+    ]
+   },
+   "red_green": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.38,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.46,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 33066,
+    "lookPxBesideTheMark": 18679,
+    "lookPxInTheMark": 14387,
+    "coloursTheMarkAloneShows": 67,
+    "besideOfAColourTheMarkShows": 1181,
+    "insideOfAColourTheMarkShows": 7419,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 15.7,
+     "tenthOfThePixelsWithin": 74.2,
+     "halfWithin": 120.4
+    },
+    "insideToThePalette": {
+     "least": 19.8,
+     "tenthOfThePixelsWithin": 90.1,
+     "halfWithin": 120.4
+    },
+    "meanColourOfTheLookBeside": [
+     169,
+     178,
+     152
+    ],
+    "meanColourOfTheMarkAlone": [
+     121,
+     132,
+     143
+    ],
+    "edgePx": 16164,
+    "edgePxTheLookChanges": 2275,
+    "edgeMeanChange": 33.6,
+    "edgeLightWithTheLook": 55.7,
+    "edgeLightWithout": 51.0,
+    "ride": null,
+    "cut": [
+     911,
+     150,
+     1572,
+     694
+    ]
+   },
+   "blue_yellow": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.38,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.34,
+     "right": 0.41,
+     "top": -0.46,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 37516,
+    "lookPxBesideTheMark": 18679,
+    "lookPxInTheMark": 18837,
+    "coloursTheMarkAloneShows": 34,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 771,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 13.9,
+     "tenthOfThePixelsWithin": 66.1,
+     "halfWithin": 104.6
+    },
+    "insideToThePalette": {
+     "least": 28.8,
+     "tenthOfThePixelsWithin": 84.1,
+     "halfWithin": 100.8
+    },
+    "meanColourOfTheLookBeside": [
+     169,
+     178,
+     152
+    ],
+    "meanColourOfTheMarkAlone": [
+     190,
+     112,
+     64
+    ],
+    "edgePx": 16178,
+    "edgePxTheLookChanges": 2286,
+    "edgeMeanChange": 37.8,
+    "edgeLightWithTheLook": 39.5,
+    "edgeLightWithout": 38.0,
+    "ride": null,
+    "cut": [
+     911,
+     150,
+     1572,
+     694
+    ]
+   }
+  },
+  "fireball 1.5": {
+   "default": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.04,
+     0.38
+    ],
+    "markEdgesOffPx": {
+     "left": -0.0,
+     "right": 0.07,
+     "top": 0.34,
+     "bottom": 0.41
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 58678,
+    "lookPxBesideTheMark": 25684,
+    "lookPxInTheMark": 32994,
+    "coloursTheMarkAloneShows": 57,
+    "besideOfAColourTheMarkShows": 317,
+    "insideOfAColourTheMarkShows": 803,
+    "besideNearCoreOrFill": 103,
+    "insideNearCoreOrFill": 2185,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 14.9,
+     "tenthOfThePixelsWithin": 58.6,
+     "halfWithin": 81.9
+    },
+    "insideToThePalette": {
+     "least": 27.0,
+     "tenthOfThePixelsWithin": 41.9,
+     "halfWithin": 67.8
+    },
+    "meanColourOfTheLookBeside": [
+     218,
+     105,
+     43
+    ],
+    "meanColourOfTheMarkAlone": [
+     183,
+     100,
+     81
+    ],
+    "edgePx": 13589,
+    "edgePxTheLookChanges": 2894,
+    "edgeMeanChange": 63.8,
+    "edgeLightWithTheLook": 49.5,
+    "edgeLightWithout": 35.9,
+    "ride": null,
+    "cut": [
+     873,
+     379,
+     1535,
+     923
+    ]
+   },
+   "red_green": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.04,
+     0.38
+    ],
+    "markEdgesOffPx": {
+     "left": -0.0,
+     "right": 0.07,
+     "top": 0.34,
+     "bottom": 0.41
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 60670,
+    "lookPxBesideTheMark": 25536,
+    "lookPxInTheMark": 35134,
+    "coloursTheMarkAloneShows": 88,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 204,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 81.0,
+     "tenthOfThePixelsWithin": 208.5,
+     "halfWithin": 258.6
+    },
+    "insideToThePalette": {
+     "least": 30.3,
+     "tenthOfThePixelsWithin": 106.4,
+     "halfWithin": 166.0
+    },
+    "meanColourOfTheLookBeside": [
+     219,
+     105,
+     43
+    ],
+    "meanColourOfTheMarkAlone": [
+     118,
+     129,
+     140
+    ],
+    "edgePx": 13562,
+    "edgePxTheLookChanges": 2899,
+    "edgeMeanChange": 67.7,
+    "edgeLightWithTheLook": 58.0,
+    "edgeLightWithout": 50.8,
+    "ride": null,
+    "cut": [
+     873,
+     379,
+     1535,
+     923
+    ]
+   },
+   "blue_yellow": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.04,
+     0.38
+    ],
+    "markEdgesOffPx": {
+     "left": -0.0,
+     "right": 0.07,
+     "top": 0.34,
+     "bottom": 0.41
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 58492,
+    "lookPxBesideTheMark": 25677,
+    "lookPxInTheMark": 32815,
+    "coloursTheMarkAloneShows": 26,
+    "besideOfAColourTheMarkShows": 1111,
+    "insideOfAColourTheMarkShows": 2087,
+    "besideNearCoreOrFill": 6993,
+    "insideNearCoreOrFill": 6374,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 2.2,
+     "tenthOfThePixelsWithin": 19.0,
+     "halfWithin": 54.1
+    },
+    "insideToThePalette": {
+     "least": 1.0,
+     "tenthOfThePixelsWithin": 21.2,
+     "halfWithin": 60.8
+    },
+    "meanColourOfTheLookBeside": [
+     219,
+     105,
+     43
+    ],
+    "meanColourOfTheMarkAlone": [
+     187,
+     110,
+     61
+    ],
+    "edgePx": 13586,
+    "edgePxTheLookChanges": 2892,
+    "edgeMeanChange": 63.5,
+    "edgeLightWithTheLook": 51.4,
+    "edgeLightWithout": 37.9,
+    "ride": null,
+    "cut": [
+     873,
+     379,
+     1535,
+     923
+    ]
+   }
+  },
+  "thunder_bell 1.1": {
+   "default": {
+    "tick": 916,
+    "markOffsetPx": [
+     -0.25,
+     -0.02
+    ],
+    "markEdgesOffPx": {
+     "left": -0.28,
+     "right": -0.22,
+     "top": 0.44,
+     "bottom": -0.49
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 20177,
+    "lookPxBesideTheMark": 13847,
+    "lookPxInTheMark": 6330,
+    "coloursTheMarkAloneShows": 176,
+    "besideOfAColourTheMarkShows": 925,
+    "insideOfAColourTheMarkShows": 1395,
+    "besideNearCoreOrFill": 41,
+    "insideNearCoreOrFill": 13,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 14.2,
+     "tenthOfThePixelsWithin": 97.1,
+     "halfWithin": 129.5
+    },
+    "insideToThePalette": {
+     "least": 9.3,
+     "tenthOfThePixelsWithin": 65.2,
+     "halfWithin": 101.5
+    },
+    "meanColourOfTheLookBeside": [
+     143,
+     175,
+     193
+    ],
+    "meanColourOfTheMarkAlone": [
+     161,
+     94,
+     68
+    ],
+    "edgePx": 14672,
+    "edgePxTheLookChanges": 1042,
+    "edgeMeanChange": 68.8,
+    "edgeLightWithTheLook": 40.8,
+    "edgeLightWithout": 36.7,
+    "ride": null,
+    "cut": [
+     760,
+     188,
+     1421,
+     732
+    ]
+   },
+   "red_green": {
+    "tick": 916,
+    "markOffsetPx": [
+     -0.25,
+     -0.02
+    ],
+    "markEdgesOffPx": {
+     "left": -0.28,
+     "right": -0.22,
+     "top": 0.44,
+     "bottom": -0.49
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 19754,
+    "lookPxBesideTheMark": 13813,
+    "lookPxInTheMark": 5941,
+    "coloursTheMarkAloneShows": 185,
+    "besideOfAColourTheMarkShows": 1377,
+    "insideOfAColourTheMarkShows": 1610,
+    "besideNearCoreOrFill": 116,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 1.7,
+     "tenthOfThePixelsWithin": 37.1,
+     "halfWithin": 91.7
+    },
+    "insideToThePalette": {
+     "least": 5.0,
+     "tenthOfThePixelsWithin": 65.9,
+     "halfWithin": 115.9
+    },
+    "meanColourOfTheLookBeside": [
+     143,
+     175,
+     193
+    ],
+    "meanColourOfTheMarkAlone": [
+     100,
+     122,
+     123
+    ],
+    "edgePx": 14126,
+    "edgePxTheLookChanges": 903,
+    "edgeMeanChange": 69.0,
+    "edgeLightWithTheLook": 55.4,
+    "edgeLightWithout": 51.1,
+    "ride": null,
+    "cut": [
+     760,
+     188,
+     1421,
+     732
+    ]
+   },
+   "blue_yellow": {
+    "tick": 916,
+    "markOffsetPx": [
+     -0.25,
+     -0.02
+    ],
+    "markEdgesOffPx": {
+     "left": -0.28,
+     "right": -0.22,
+     "top": 0.44,
+     "bottom": -0.49
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 20246,
+    "lookPxBesideTheMark": 13896,
+    "lookPxInTheMark": 6350,
+    "coloursTheMarkAloneShows": 162,
+    "besideOfAColourTheMarkShows": 766,
+    "insideOfAColourTheMarkShows": 883,
+    "besideNearCoreOrFill": 3,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 5.0,
+     "tenthOfThePixelsWithin": 73.5,
+     "halfWithin": 136.8
+    },
+    "insideToThePalette": {
+     "least": 10.6,
+     "tenthOfThePixelsWithin": 69.4,
+     "halfWithin": 119.1
+    },
+    "meanColourOfTheLookBeside": [
+     143,
+     176,
+     194
+    ],
+    "meanColourOfTheMarkAlone": [
+     165,
+     104,
+     50
+    ],
+    "edgePx": 14722,
+    "edgePxTheLookChanges": 1105,
+    "edgeMeanChange": 69.4,
+    "edgeLightWithTheLook": 42.4,
+    "edgeLightWithout": 38.6,
+    "ride": null,
+    "cut": [
+     760,
+     188,
+     1421,
+     732
+    ]
+   }
+  },
+  "rune_stones 1.1": {
+   "default": {
+    "tick": 963,
+    "markOffsetPx": [
+     0.11,
+     -0.46
+    ],
+    "markEdgesOffPx": {
+     "left": 0.08,
+     "right": 0.15,
+     "top": -0.46
+    },
+    "markEdgesCutByTheWindow": [
+     "bottom"
+    ],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 4079,
+    "lookPxBesideTheMark": 2100,
+    "lookPxInTheMark": 1979,
+    "coloursTheMarkAloneShows": 37,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 0,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 62.9,
+     "tenthOfThePixelsWithin": 122.3,
+     "halfWithin": 139.1
+    },
+    "insideToThePalette": {
+     "least": 61.0,
+     "tenthOfThePixelsWithin": 107.6,
+     "halfWithin": 121.9
+    },
+    "meanColourOfTheLookBeside": [
+     87,
+     94,
+     83
+    ],
+    "meanColourOfTheMarkAlone": [
+     161,
+     94,
+     64
+    ],
+    "edgePx": 15466,
+    "edgePxTheLookChanges": 6,
+    "edgeMeanChange": 67.2,
+    "edgeLightWithTheLook": 36.0,
+    "edgeLightWithout": 36.0,
+    "ride": null,
+    "cut": [
+     904,
+     551,
+     1566,
+     1080
+    ]
+   },
+   "red_green": {
+    "tick": 963,
+    "markOffsetPx": [
+     0.11,
+     -0.46
+    ],
+    "markEdgesOffPx": {
+     "left": 0.08,
+     "right": 0.15,
+     "top": -0.46
+    },
+    "markEdgesCutByTheWindow": [
+     "bottom"
+    ],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 3905,
+    "lookPxBesideTheMark": 2100,
+    "lookPxInTheMark": 1805,
+    "coloursTheMarkAloneShows": 93,
+    "besideOfAColourTheMarkShows": 353,
+    "insideOfAColourTheMarkShows": 791,
+    "besideNearCoreOrFill": 8,
+    "insideNearCoreOrFill": 8,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 8.6,
+     "tenthOfThePixelsWithin": 82.9,
+     "halfWithin": 204.8
+    },
+    "insideToThePalette": {
+     "least": 6.3,
+     "tenthOfThePixelsWithin": 79.4,
+     "halfWithin": 194.7
+    },
+    "meanColourOfTheLookBeside": [
+     87,
+     94,
+     83
+    ],
+    "meanColourOfTheMarkAlone": [
+     96,
+     124,
+     123
+    ],
+    "edgePx": 15155,
+    "edgePxTheLookChanges": 6,
+    "edgeMeanChange": 60.8,
+    "edgeLightWithTheLook": 51.0,
+    "edgeLightWithout": 51.0,
+    "ride": null,
+    "cut": [
+     904,
+     551,
+     1566,
+     1080
+    ]
+   },
+   "blue_yellow": {
+    "tick": 963,
+    "markOffsetPx": [
+     0.11,
+     -0.46
+    ],
+    "markEdgesOffPx": {
+     "left": 0.08,
+     "right": 0.15,
+     "top": -0.46
+    },
+    "markEdgesCutByTheWindow": [
+     "bottom"
+    ],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 4093,
+    "lookPxBesideTheMark": 2100,
+    "lookPxInTheMark": 1993,
+    "coloursTheMarkAloneShows": 36,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 1,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 60.1,
+     "tenthOfThePixelsWithin": 132.1,
+     "halfWithin": 153.3
+    },
+    "insideToThePalette": {
+     "least": 61.3,
+     "tenthOfThePixelsWithin": 107.4,
+     "halfWithin": 132.5
+    },
+    "meanColourOfTheLookBeside": [
+     87,
+     94,
+     83
+    ],
+    "meanColourOfTheMarkAlone": [
+     165,
+     104,
+     45
+    ],
+    "edgePx": 15447,
+    "edgePxTheLookChanges": 6,
+    "edgeMeanChange": 69.7,
+    "edgeLightWithTheLook": 38.0,
+    "edgeLightWithout": 38.0,
+    "ride": null,
+    "cut": [
+     904,
+     551,
+     1566,
+     1080
+    ]
+   }
+  },
+  "frost_horn 1.1": {
+   "default": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.42,
+     -0.17
+    ],
+    "markEdgesOffPx": {
+     "left": 0.38,
+     "right": 0.45,
+     "top": -0.21,
+     "bottom": -0.14
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 38410,
+    "lookPxBesideTheMark": 19442,
+    "lookPxInTheMark": 18968,
+    "coloursTheMarkAloneShows": 42,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 1707,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 57.3,
+     "tenthOfThePixelsWithin": 83.0,
+     "halfWithin": 114.2
+    },
+    "insideToThePalette": {
+     "least": 10.7,
+     "tenthOfThePixelsWithin": 64.1,
+     "halfWithin": 89.8
+    },
+    "meanColourOfTheLookBeside": [
+     154,
+     173,
+     137
+    ],
+    "meanColourOfTheMarkAlone": [
+     168,
+     96,
+     68
+    ],
+    "edgePx": 16184,
+    "edgePxTheLookChanges": 2337,
+    "edgeMeanChange": 35.8,
+    "edgeLightWithTheLook": 38.8,
+    "edgeLightWithout": 36.0,
+    "ride": null,
+    "cut": [
+     906,
+     149,
+     1567,
+     693
+    ]
+   },
+   "red_green": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.42,
+     -0.17
+    ],
+    "markEdgesOffPx": {
+     "left": 0.38,
+     "right": 0.45,
+     "top": -0.21,
+     "bottom": -0.14
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 34738,
+    "lookPxBesideTheMark": 19442,
+    "lookPxInTheMark": 15296,
+    "coloursTheMarkAloneShows": 97,
+    "besideOfAColourTheMarkShows": 3934,
+    "insideOfAColourTheMarkShows": 6905,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 8.8,
+     "tenthOfThePixelsWithin": 87.3,
+     "halfWithin": 133.1
+    },
+    "insideToThePalette": {
+     "least": 15.7,
+     "tenthOfThePixelsWithin": 86.6,
+     "halfWithin": 128.2
+    },
+    "meanColourOfTheLookBeside": [
+     154,
+     173,
+     137
+    ],
+    "meanColourOfTheMarkAlone": [
+     103,
+     126,
+     127
+    ],
+    "edgePx": 15840,
+    "edgePxTheLookChanges": 2265,
+    "edgeMeanChange": 33.1,
+    "edgeLightWithTheLook": 55.7,
+    "edgeLightWithout": 51.0,
+    "ride": null,
+    "cut": [
+     906,
+     149,
+     1567,
+     693
+    ]
+   },
+   "blue_yellow": {
+    "tick": 986,
+    "markOffsetPx": [
+     0.42,
+     -0.17
+    ],
+    "markEdgesOffPx": {
+     "left": 0.38,
+     "right": 0.45,
+     "top": -0.21,
+     "bottom": -0.14
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.5,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 39175,
+    "lookPxBesideTheMark": 19442,
+    "lookPxInTheMark": 19733,
+    "coloursTheMarkAloneShows": 36,
+    "besideOfAColourTheMarkShows": 0,
+    "insideOfAColourTheMarkShows": 274,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 17.7,
+     "tenthOfThePixelsWithin": 76.7,
+     "halfWithin": 123.0
+    },
+    "insideToThePalette": {
+     "least": 24.6,
+     "tenthOfThePixelsWithin": 83.3,
+     "halfWithin": 101.1
+    },
+    "meanColourOfTheLookBeside": [
+     154,
+     173,
+     137
+    ],
+    "meanColourOfTheMarkAlone": [
+     172,
+     106,
+     48
+    ],
+    "edgePx": 16166,
+    "edgePxTheLookChanges": 2336,
+    "edgeMeanChange": 37.1,
+    "edgeLightWithTheLook": 39.5,
+    "edgeLightWithout": 38.0,
+    "ride": null,
+    "cut": [
+     906,
+     149,
+     1567,
+     693
+    ]
+   }
+  },
+  "fireball 1.1": {
+   "default": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.07,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.53,
+     "right": -0.4,
+     "top": -0.47,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 60100,
+    "lookPxBesideTheMark": 39365,
+    "lookPxInTheMark": 20735,
+    "coloursTheMarkAloneShows": 55,
+    "besideOfAColourTheMarkShows": 2108,
+    "insideOfAColourTheMarkShows": 4404,
+    "besideNearCoreOrFill": 5,
+    "insideNearCoreOrFill": 473,
+    "yardCoreToFill": 41.1,
+    "besideToThePalette": {
+     "least": 19.1,
+     "tenthOfThePixelsWithin": 64.7,
+     "halfWithin": 89.8
+    },
+    "insideToThePalette": {
+     "least": 25.3,
+     "tenthOfThePixelsWithin": 51.6,
+     "halfWithin": 81.0
+    },
+    "meanColourOfTheLookBeside": [
+     206,
+     109,
+     44
+    ],
+    "meanColourOfTheMarkAlone": [
+     164,
+     95,
+     65
+    ],
+    "edgePx": 14909,
+    "edgePxTheLookChanges": 2443,
+    "edgeMeanChange": 65.9,
+    "edgeLightWithTheLook": 46.9,
+    "edgeLightWithout": 36.1,
+    "ride": null,
+    "cut": [
+     713,
+     268,
+     1374,
+     812
+    ]
+   },
+   "red_green": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.07,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.53,
+     "right": -0.4,
+     "top": -0.47,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 61080,
+    "lookPxBesideTheMark": 39098,
+    "lookPxInTheMark": 21982,
+    "coloursTheMarkAloneShows": 104,
+    "besideOfAColourTheMarkShows": 99,
+    "insideOfAColourTheMarkShows": 846,
+    "besideNearCoreOrFill": 0,
+    "insideNearCoreOrFill": 0,
+    "yardCoreToFill": 26.2,
+    "besideToThePalette": {
+     "least": 71.9,
+     "tenthOfThePixelsWithin": 183.0,
+     "halfWithin": 259.3
+    },
+    "insideToThePalette": {
+     "least": 34.2,
+     "tenthOfThePixelsWithin": 132.4,
+     "halfWithin": 193.1
+    },
+    "meanColourOfTheLookBeside": [
+     206,
+     109,
+     44
+    ],
+    "meanColourOfTheMarkAlone": [
+     100,
+     124,
+     123
+    ],
+    "edgePx": 14544,
+    "edgePxTheLookChanges": 2347,
+    "edgeMeanChange": 69.4,
+    "edgeLightWithTheLook": 56.7,
+    "edgeLightWithout": 50.9,
+    "ride": null,
+    "cut": [
+     713,
+     268,
+     1374,
+     812
+    ]
+   },
+   "blue_yellow": {
+    "tick": 972,
+    "markOffsetPx": [
+     0.07,
+     -0.43
+    ],
+    "markEdgesOffPx": {
+     "left": 0.53,
+     "right": -0.4,
+     "top": -0.47,
+     "bottom": -0.4
+    },
+    "markEdgesCutByTheWindow": [],
+    "markOuterEdgePx": 263.0,
+    "markRadiusPx": 213.33,
+    "markOuterEdgeWantedPx": 263.47,
+    "pxPerL": 106.66666666666667,
+    "mark": "Fuse Roll Heavy",
+    "markTellSpentAtTheStill": 0.51,
+    "lookPx": 60082,
+    "lookPxBesideTheMark": 39492,
+    "lookPxInTheMark": 20590,
+    "coloursTheMarkAloneShows": 38,
+    "besideOfAColourTheMarkShows": 2263,
+    "insideOfAColourTheMarkShows": 3274,
+    "besideNearCoreOrFill": 9217,
+    "insideNearCoreOrFill": 2572,
+    "yardCoreToFill": 31.6,
+    "besideToThePalette": {
+     "least": 1.4,
+     "tenthOfThePixelsWithin": 19.8,
+     "halfWithin": 63.7
+    },
+    "insideToThePalette": {
+     "least": 4.7,
+     "tenthOfThePixelsWithin": 28.8,
+     "halfWithin": 64.4
+    },
+    "meanColourOfTheLookBeside": [
+     205,
+     109,
+     44
+    ],
+    "meanColourOfTheMarkAlone": [
+     169,
+     105,
+     46
+    ],
+    "edgePx": 14889,
+    "edgePxTheLookChanges": 2441,
+    "edgeMeanChange": 65.5,
+    "edgeLightWithTheLook": 48.8,
+    "edgeLightWithout": 38.1,
+    "ride": null,
+    "cut": [
+     713,
+     268,
+     1374,
+     812
+    ]
+   }
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The Bell, the Rune Stones, the Horn and the Fireball beside a danger mark in the three palettes, the palest paving, wide, nothing built - T55 trial 657fe240 - 2058x3373.jpg",
+   "bytes": 2117231
+  },
+  {
+   "file": "Dusk Knight - The Bell, the Rune Stones, the Horn and the Fireball beside a danger mark in the three palettes, the darkest floor, wide, nothing built - T55 trial 657fe240 - 2058x3396.jpg",
+   "bytes": 2892109
+  }
+ ]
+}

@@ -307,6 +307,33 @@ export function against(b: Bounds): { name: string; at: Vec }[] {
   ];
 }
 
+/** The let-go's own count beside rider_stop_s: his last sample, the one step it looks back from. A count of the rule, not a number of the game. */
+const LAST_SAMPLE = 1;
+
+/**
+ * HE TURNS HIS BACK to a wall he rode against, and lets the reins go: `way` is the way he rode to it.
+ *
+ * THE LET-GO (src/sim/rider/index.ts, letGo; the lead's ruling of Dec 6, 2026, 9:19 PM MT, read against
+ * game-plan/GAME-PLAN-systems.md l.92: "At a let-go the way kept is the one he had rider_stop_s before his
+ * last sample; a tap from a standstill is kept as built"). A step steered off the wall straight out of the
+ * ride INTO it is a let-go of that ride: his heading goes back to the way into the wall and his back is to
+ * the open field (FOUND on the joined round aaae4d6a, Dec 7, 2026, 2:43 AM MT: the three rides of the
+ * Stormward Snares laid no snare at a face, the rule whole and the ride no longer the one named). So he
+ * first lets the reins go against the wall and rests for as long as the let-go looks back (rider_stop_s of
+ * his steps and his last sample, read from the data): the tap that turns him is then a tap from a
+ * standstill, which the ruling keeps. `turn` is the ride's own bound, called once a step.
+ */
+export function turnsHisBack(m: Made, way: Vec, turn: () => void): void {
+  const rest = m.sim.ctx.ticks(settingNumber('rider_stop_s')) + LAST_SAMPLE;
+  step(m, steer(0, 0));
+  for (let i = 0; i < rest; i++) {
+    turn();
+    step(m);
+  }
+  step(m, steer(-way.x, -way.y));
+  step(m, steer(0, 0));
+}
+
 /**
  * THE REAL LOOP: the real rider rides from the level's start straight to the wall of a side and against it,
  * then turns his back to it and stands; the weapon drops for the span. What every snare the weapon kept on
@@ -320,11 +347,14 @@ export function dropsAtWall(level: LevelId, side: Side, weapon: { id: DataId; ra
   const face = side.face(bounds)!;
   const most = levelTicks(level);
   let turns = 0;
+  const turn = (): void => {
+    if (turns >= most) throw new Error(`a wait of the ride outlasted the ${most} ticks of the level ${level}`);
+    turns += 1;
+  };
   const stands = (): void => {
     let stood = 0;
     while (stood < 1) {
-      if (turns >= most) throw new Error(`a wait of the ride outlasted the ${most} ticks of the level ${level}`);
-      turns += 1;
+      turn();
       const was = { ...state.rider.pos };
       step(m);
       stood = state.rider.pos.x === was.x && state.rider.pos.y === was.y ? stood + 1 : 0;
@@ -332,9 +362,8 @@ export function dropsAtWall(level: LevelId, side: Side, weapon: { id: DataId; ra
   };
   step(m, steer(side.way.x, side.way.y));
   stands();
-  // He turns his back to the wall and lets the reins go.
-  step(m, steer(-side.way.x, -side.way.y));
-  step(m, steer(0, 0));
+  // He turns his back to the wall and lets the reins go (turnsHisBack: a tap from a standstill).
+  turnsHisBack(m, side.way, turn);
   stands();
   const off = (face - (side.way.x !== 0 ? state.rider.pos.x : state.rider.pos.y)) * (side.way.x + side.way.y);
   const seen = new Map<number, Vec>();

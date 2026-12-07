@@ -1,5 +1,5 @@
 {
- "tree": "7ee7ca4363574bbe724ea42f9cec8212d246df6a, no uncommitted file of src/ or assets-src/",
+ "tree": "8d92b4960774b37b81f33b91523ff60b945ee965, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
@@ -12,7 +12,8 @@
  "within": 600,
  "tries": 40,
  "boxL": 1.6,
- "nearWhiteFrom": 230,
+ "hitColour": "#FFF4DE",
+ "blownFromL": 90,
  "seenOver": 15,
  "cases": [
   {
@@ -35,7 +36,7 @@
    "stills": {
     "free": {
      "file": "heldhit-body-la1-warhorn-herald-wide-on-free.png",
-     "sha256": "940b0b807136c8ef9812c743a41fdfb6395afdf7eab0f0c32dbf03b87e11a325",
+     "sha256": "34caef493df84123a84c599b39bb0cdcd18df5c18a550db0afb64fb17ddd8d89",
      "tick": 6767,
      "box": [
       1145,
@@ -44,11 +45,11 @@
       161
      ],
      "meanL": 39.1,
-     "nearWhitePct": 0.0
+     "blownPct": 0.0
     },
     "held": {
      "file": "heldhit-body-la1-warhorn-herald-wide-on-held.png",
-     "sha256": "afa272641275dc00aa3d5b5bcd1babd64f48f312536007ea8d8ed5caba80facc",
+     "sha256": "4875cdd42ce10368bc954b59bb246346e6d00afa21a0f92c34173fa8b3eb74c2",
      "tick": 6761,
      "box": [
       1106,
@@ -57,11 +58,11 @@
       161
      ],
      "meanL": 51.0,
-     "nearWhitePct": 1.8
+     "blownPct": 5.6
     },
     "hit": {
      "file": "heldhit-body-la1-warhorn-herald-wide-on-hit.png",
-     "sha256": "1da2f30b3f55380f31864d0e87d14eedcd3ec000403bc242a612bb1bcf4998d6",
+     "sha256": "96890998c70f3658ac0c84e81257daf33b50b720a288e233603f24b8f0f4a479",
      "tick": 6758,
      "box": [
       1086,
@@ -69,12 +70,12 @@
       161,
       161
      ],
-     "meanL": 74.4,
-     "nearWhitePct": 34.1
+     "meanL": 73.2,
+     "blownPct": 35.8
     },
     "withheld": {
      "file": "heldhit-body-la1-warhorn-herald-wide-on-withheld.png",
-     "sha256": "a0e7dad9ad87be24e06adf17c0799bbd4590f4ec83e4f593c426b3978937eaa2",
+     "sha256": "e0eaa14197ee36f053eaeee17d2a157b610e2125af2ebff2a19fa88ec0013805",
      "tick": 6758,
      "box": [
       1086,
@@ -83,16 +84,16 @@
       161
      ],
      "meanL": 48.5,
-     "nearWhitePct": 1.1
+     "blownPct": 3.3
     }
    },
    "flashLaidPx": {
-    "differ": 3721,
-    "seen": 3300
+    "differ": 3693,
+    "seen": 3285
    },
    "hitBesideHeldPx": {
-    "differ": 25879,
-    "seen": 14060
+    "differ": 25881,
+    "seen": 14117
    }
   },
   {
@@ -115,7 +116,7 @@
    "stills": {
     "free": {
      "file": "heldhit-body-la1-warhorn-herald-wide-reduced-free.png",
-     "sha256": "55f226d0eedadf2404880176d98b8d5ca18893f79e92ef7de2ddf0dd7ae39963",
+     "sha256": "43d016a6d72bc348e2cad73b0ad970e1f7bed58c253d745a904278d2b841ad94",
      "tick": 6767,
      "box": [
       1145,
@@ -124,11 +125,11 @@
       161
      ],
      "meanL": 39.1,
-     "nearWhitePct": 0.0
+     "blownPct": 0.0
     },
     "held": {
      "file": "heldhit-body-la1-warhorn-herald-wide-reduced-held.png",
-     "sha256": "fdacc3fcdd8636a7c2bae7032398159569667abbeef7de00c3bab3b17bdcb2aa",
+     "sha256": "2b292a238f2d9f42cc4016d6aefc88152ef4e71c256a0a368b4928843f81f3b2",
      "tick": 6761,
      "box": [
       1106,
@@ -137,11 +138,11 @@
       161
      ],
      "meanL": 46.9,
-     "nearWhitePct": 0.0
+     "blownPct": 0.4
     },
     "hit": {
      "file": "heldhit-body-la1-warhorn-herald-wide-reduced-hit.png",
-     "sha256": "9d6e40b4711f9c8c8634f3ca06be02724d52d3b5385d83fd7f726eb9a698ec76",
+     "sha256": "87b88ba3c7eaa832e041a05e65e9e441b2a28c5220599b782582c5f1c00ab2bc",
      "tick": 6758,
      "box": [
       1086,
@@ -149,12 +150,12 @@
       161,
       161
      ],
-     "meanL": 56.0,
-     "nearWhitePct": 0.0
+     "meanL": 55.5,
+     "blownPct": 0.0
     },
     "withheld": {
      "file": "heldhit-body-la1-warhorn-herald-wide-reduced-withheld.png",
-     "sha256": "75975fa05b5acc347082f4796ada271e0edcbed03cc76906c6a80e4b1da84be3",
+     "sha256": "5d33a06274bb0b606bcde4ac31905c385493b90f8dd02be98f36b18038fe7711",
      "tick": 6758,
      "box": [
       1086,
@@ -163,16 +164,16 @@
       161
      ],
      "meanL": 45.7,
-     "nearWhitePct": 0.0
+     "blownPct": 0.0
     }
    },
    "flashLaidPx": {
-    "differ": 3548,
-    "seen": 3225
+    "differ": 3536,
+    "seen": 3208
    },
    "hitBesideHeldPx": {
-    "differ": 25914,
-    "seen": 14088
+    "differ": 25912,
+    "seen": 14146
    }
   },
   {
@@ -195,7 +196,7 @@
    "stills": {
     "free": {
      "file": "heldhit-body-la1-warhorn-herald-phoneUpright-on-free.png",
-     "sha256": "5ff84c3684d30273deb8b452a72cc8608c2b5bb17bbdb07ebedcc2ce4af6f974",
+     "sha256": "4035564469f55a5824f46d1e083159dd5bb6af46677066540605bcbb62abf679",
      "tick": 4146,
      "box": [
       821,
@@ -204,11 +205,11 @@
       202
      ],
      "meanL": 46.3,
-     "nearWhitePct": 2.0
+     "blownPct": 6.6
     },
     "held": {
      "file": "heldhit-body-la1-warhorn-herald-phoneUpright-on-held.png",
-     "sha256": "67d1cf0189ccd0f2a402943fac4198850f904b468564672ae0749f3623deae24",
+     "sha256": "45c19f03af3fd65858777c49eed5ecb974374ff7c20a25586c660fcb0bf06a09",
      "tick": 4116,
      "box": [
       665,
@@ -217,11 +218,11 @@
       202
      ],
      "meanL": 53.6,
-     "nearWhitePct": 2.0
+     "blownPct": 6.8
     },
     "hit": {
      "file": "heldhit-body-la1-warhorn-herald-phoneUpright-on-hit.png",
-     "sha256": "d5f042dfe05caa65c2d098e4b18e54f18c7d27a3cf498257969b14fdb909e984",
+     "sha256": "1f7438190dc33e92832b4a1c018ab7e6d55cc4f0cebba8c4634f9cac06da515d",
      "tick": 4113,
      "box": [
       647,
@@ -229,12 +230,12 @@
       202,
       202
      ],
-     "meanL": 75.0,
-     "nearWhitePct": 33.2
+     "meanL": 73.9,
+     "blownPct": 35.2
     },
     "withheld": {
      "file": "heldhit-body-la1-warhorn-herald-phoneUpright-on-withheld.png",
-     "sha256": "ab9b153cd09563b240fc85dda09191749f5f702e56def0ce021e942577fd59ea",
+     "sha256": "befadc1bdc2127e1c339142b075a1ccaed9c124aa802f52bfd2c3511f7813a11",
      "tick": 4113,
      "box": [
       647,
@@ -243,16 +244,16 @@
       202
      ],
      "meanL": 49.0,
-     "nearWhitePct": 0.7
+     "blownPct": 2.2
     }
    },
    "flashLaidPx": {
-    "differ": 5895,
-    "seen": 5209
+    "differ": 5832,
+    "seen": 5188
    },
    "hitBesideHeldPx": {
-    "differ": 40650,
-    "seen": 22294
+    "differ": 40676,
+    "seen": 22466
    }
   },
   {
@@ -275,7 +276,7 @@
    "stills": {
     "free": {
      "file": "heldhit-body-la1-warhorn-herald-phoneUpright-reduced-free.png",
-     "sha256": "72a72d156ba53a87a34af41d360e25db93447408e1c9db8732a0d73fafa126c9",
+     "sha256": "35754f63e1e389003abe77cd6e8e88c4ec4e64effed646d3251872255b6adaf3",
      "tick": 4144,
      "box": [
       808,
@@ -284,11 +285,11 @@
       202
      ],
      "meanL": 40.3,
-     "nearWhitePct": 0.0
+     "blownPct": 0.0
     },
     "held": {
      "file": "heldhit-body-la1-warhorn-herald-phoneUpright-reduced-held.png",
-     "sha256": "e1d200d4cc9589ddf9b12cb5d6640db3c7d171b580f609b6528040274d9e75f0",
+     "sha256": "7ea49976c8b7eec39f954e7299a6d4237785853ed8f04d09a1f42a1821ac4eee",
      "tick": 4121,
      "box": [
       695,
@@ -296,12 +297,12 @@
       202,
       202
      ],
-     "meanL": 52.0,
-     "nearWhitePct": 0.2
+     "meanL": 52.1,
+     "blownPct": 1.2
     },
     "hit": {
      "file": "heldhit-body-la1-warhorn-herald-phoneUpright-reduced-hit.png",
-     "sha256": "b57ac7a761e26151f970e1eb7f2523fc51bb3c3a5fa1d63a827209d44619f1de",
+     "sha256": "17a705b2a9535e048dd60be8930053e648a728aa0c56d17b5f4dc4e9ffcd26d0",
      "tick": 4118,
      "box": [
       677,
@@ -309,12 +310,12 @@
       202,
       202
      ],
-     "meanL": 59.2,
-     "nearWhitePct": 0.6
+     "meanL": 58.8,
+     "blownPct": 2.1
     },
     "withheld": {
      "file": "heldhit-body-la1-warhorn-herald-phoneUpright-reduced-withheld.png",
-     "sha256": "71bd7f204605a8f79b60cbda28708c1ce13ebe8cbfac6ffa9141deecd1803337",
+     "sha256": "f13ca3bb66d959664ee89f43e29c9f7bfcf0a980ade557c938ecd01f077c16ba",
      "tick": 4118,
      "box": [
       677,
@@ -322,19 +323,19 @@
       202,
       202
      ],
-     "meanL": 51.0,
-     "nearWhitePct": 0.2
+     "meanL": 51.1,
+     "blownPct": 1.5
     }
    },
    "flashLaidPx": {
-    "differ": 5588,
-    "seen": 4627
+    "differ": 5562,
+    "seen": 4574
    },
    "hitBesideHeldPx": {
     "differ": 40584,
-    "seen": 16408
+    "seen": 16448
    }
   }
  ],
- "sheet": "Dusk Knight - A hit on a Warhorn Herald the ice holds, the body free, held, hit, and the hit with its flash held back by the page, Flashing on and reduced, computer and upright phone, main d76bc4f5 - 3085x3297.jpg"
+ "sheet": "Dusk Knight - A hit on a Warhorn Herald the ice holds, the body free, held, hit, and the hit with its flash held back by the page, Flashing on and reduced, computer and upright phone, main 6315bbcc - 3085x3335.jpg"
 }
