@@ -24,7 +24,7 @@ import { proseNumber, settingNumber, settingNumbers } from '../../../data/index'
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
-import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, deathBurstTicks, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
+import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, SHAPE_KEPT_S, deathBurstTicks, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
 import { isGround, isShot } from '../../../scenes/level/footprint';
 import { hazardsOf, inMark, markOver } from '../../../scenes/level/in-mark';
 import type { DrawItem } from '../../../scenes/level/kinds';
@@ -41,7 +41,8 @@ import { bodyBoxOf, deathClipShare, deathPainter, greatFacts, kegFacts, pennantF
 import { QUARREL as GAME_QUARREL } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
-import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, flashOf, rotBurst, trailFire } from '../mutations';
+import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
+import { SWING, greatswordCut, lightAt } from '../greatsword';
 import { flareLaid } from '../flare';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
@@ -91,11 +92,12 @@ import { BELL_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
 import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
 import { planWord } from '../../../sim/weapons/plan_words';
-import { DEG, LEFT, TURN, facingAngle } from '../../../sim/weapons/frame';
+import { DEG, LEFT, TURN, facingAngle, wayForward } from '../../../sim/weapons/frame';
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
 import { DEAD_FUSE_CARD, deadFusePainter } from '../deadfuse';
 import { deadFuseFacts, deadFuseLifeTicks } from '../index';
+import { swingPaintedForL, wingArcDeg } from '../index';
 import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
 import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
@@ -764,8 +766,69 @@ function withReachTwins(st: State): State {
   return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
 }
 
+/**
+ * THE WING SWEEP'S LIGHT LASTING TOWARD THE WING'S SPREAD, A SHEET'S STAND-IN, NOTHING OF THE GAME (the lead's order of Dec 7, 2026, 2:32 AM MT: "ONE SHEET,
+ * nothing built: the light as built beside one or two offers that let it last toward the wings spread (a longer fade of the crescents, or a second fainter
+ * pass), at the gallop and standing"). No ride of the page reaches the holy line, so the page lists the wings' two boxes as the rules lay them (src/sim/
+ * weapons/mutation.ts, `holy`: out from his place across his way forward, the data's reach and width, no growth of the mount's power) at the tick `at`:
+ *   `built`: on that one tick, as the rules; the scene keeps them its own short time and THE GAME'S OWN PAINTER paints them (nothing of this page in it);
+ *   `fade`:  listed until the step before `out` and painted by the page: the sweep as built for the scene's kept steps, then the whole crescent stands and
+ *            thins from what the built light ends at (greatsword.ts, SWING.fadeTo) to nothing at `out`;
+ *   `second`: the sweep as built, then dark, then from the step `spread` a second pass of the same sweep at `WING_LAST.second` of its strength, run over
+ *            the steps to `out` and thinned to nothing at its end.
+ * `spread` and `out` are steps since `at`, handed in by the sheet's script (the knight's wing's beat, read from the knight painter's own files): never typed here.
+ * The boxes are listed in the copy of the state the scene is TOLD at each tick and in the one it DRAWS (an offer's anew at his place every tick; the built one's
+ * kept steps are the scene's own). Nothing of the rules' state is written.
+ */
+/**
+ * PICK of the sheet: the second pass's strength as a share of the first's. A quarter and not a half: the look lies in the ground looks' one capped layer
+ * (src/scenes/level/kinds.ts, GROUND_SHAPE_LOOKS; game-plan/BALANCE-weapons.md l.1211), and under that cap a pass at a half stood, MEASURED on the stills of
+ * this sheet's first run, 0.79 to 0.93 of the first pass (summed over its px): not fainter to an eye.
+ */
+const WING_LAST = { second: 0.25 } as const;
+const WING_LAST_BASE = Number.MAX_SAFE_INTEGER - 7000;
+let wingLast: { way: 'built' | 'fade' | 'second'; at: number; spread: number; out: number } | null = null;
+let wingLastGame: WorldPainter | null | undefined;
+let riderBoxLast: { x0: number; y0: number; x1: number; y1: number } | null = null;
+let wingLastKey = 0;
+const wingLastCut = greatswordCut(frameInfo, effects, [wingArcDeg()], swingPaintedForL(), WINGS.tint, WINGS);
+const wingLastWings = wingsOf((item, sink) => wingLastCut({ ...item, t: wingLastKey }, sink), { flashLifeTicks: 1, wingArcDeg: wingArcDeg(), riderBodyL: settingNumber('rider_body_radius_L') });
+function isWingLast(id: number): boolean { return id <= WING_LAST_BASE && id > WING_LAST_BASE - 2; }
+function paintWingLast(item: WorldItem, sink: WorldSink): void {
+  const w = wingLast;
+  if (!w) return;
+  const age = (sink.now ?? need().state.clock.tick) - w.at;
+  if (age < 0 || age >= w.out) return;
+  const kept = ticksOf(SHAPE_KEPT_S);
+  // one pass: the key's share of the sweep, and its light as a share of the whole
+  let key = -1, light = 0;
+  if (age <= kept) { key = kept > 0 ? age / kept : 1; light = lightAt(key); }
+  else if (w.way === 'fade') { key = 1; light = SWING.fadeTo * (1 - (age - kept) / (w.out - kept)); }
+  else if (age >= w.spread && w.out > w.spread) {
+    key = (age - w.spread) / (w.out - w.spread);
+    light = WING_LAST.second * (key <= SWING.fadeFrom ? 1 : 1 - (key - SWING.fadeFrom) / (1 - SWING.fadeFrom));
+  }
+  if (key < 0 || !(light > 0)) return;
+  // the game's cut lays the key at lightAt(key) of its strength: the sink between lays it at `light` in its place
+  wingLastKey = key;
+  const share = light / lightAt(key);
+  wingLastWings({ ...item, endAt: 0, keptUntil: 1 } as WorldItem, new Proxy(wingSink(sink, share, share), { get(target, k) { if (k === 'now') return 0; const v = Reflect.get(target, k) as unknown; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v; } }));
+}
+function withWingLast(st: State): State {
+  const w = wingLast;
+  if (!w) return st;
+  const now = st.clock.tick, until = w.way === 'built' ? w.at : w.at + w.out - 1;
+  if (now < w.at || now > until) return st;
+  const [, reach, wide] = settingNumbers('mutation_holy_wings_of_light');
+  const way = wayForward(st), across = { x: -way.y, y: way.x };
+  const long = settingNumber('rider_body_radius_L') + (reach ?? 0);
+  const r = st.rider.pos;
+  const twins = [1, -1].map((side, i) => ({ id: WING_LAST_BASE - i, slot: -1, weapon: MUTATION_HOLY, form: 'base', from: w.at, until, phase: 'live', shape: { kind: 'box', x: r.x + (across.x * side * long) / 2, y: r.y + (across.y * side * long) / 2, hx: (across.x * side * long) / 2, hy: (across.y * side * long) / 2, w: (wide ?? 0) / 2 } }));
+  return { ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State;
+}
+
 function shownState0(): State {
-  const real = withTellAhead(withReachTwins(need().state));
+  const real = withWingLast(withTellAhead(withReachTwins(need().state)));
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   // `markStand`: the stand-in mark stands where it was laid from its tell's first tick to the tick before its end, live from its own `liveAt` (a film's)
   const markNow = marked && marked.on && (marked.tick === real.clock.tick || (marked.until !== undefined && real.clock.tick > marked.tick && real.clock.tick < marked.until));
@@ -1098,7 +1161,9 @@ const effectsDev = {
   /**
    * The ride played on by exactly `n` steps of the rules, wherever the world's tick stands after them: a step is a
    * tick of the gate, and while a hand of cards is open the world's tick stands still and the scene's own clock
-   * runs on (src/scenes/level/model.ts, stoodFor), so a short show of a weapon plays out over a world that stands.
+   * runs on (src/scenes/level/model.ts, stoodFor), so on this tree (main 82bb6099) a short show of a weapon plays
+   * out over a world that stands. NOT SO from the scene builder's e7bda9f3 on (STATED by him, Dec 7, 2026, 3:05 AM
+   * MT; not on this tree): there a show with life left STANDS under a hand and goes on after it.
    * For a still a step after a blow began (still.mjs, --reach).
    */
   rideOn(n: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
@@ -1188,7 +1253,7 @@ const effectsDev = {
       const shown = spreads.length
         ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
-      scene.tick(withReachTwins(shown), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
+      scene.tick(withWingLast(withReachTwins(shown)), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, step: played, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
@@ -2931,6 +2996,19 @@ const effectsDev = {
     return { alpha: REACH.alpha, line: reachLine, lineOf: REACH_LINE };
   },
   blowHidden(look: string): void { register('shape', look, ANY, () => { /* nothing */ }); },
+  /**
+   * For a measure alone (the scene builder's ask of Dec 7, 2026, 3:05 AM MT: how wide the knight's box is against his body): from here on, where a danger mark's
+   * `edges` are painted, the box the scene answers a painter for the knight (WorldSink.riderBox) is read and kept; the marks' painter paints as before.
+   */
+  riderBoxWatch(): void {
+    const game = lookFor('hazard', '', '');
+    register('hazard', ANY, ANY, (item, sink) => {
+      if (item.edges) { const b = sink.riderBox?.(); riderBoxLast = b ? { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 } : null; }
+      if (game) game(item, sink);
+    });
+  },
+  /** The box last read by `riderBoxWatch`, on the ground in L, or null. */
+  riderBoxSeen(): { x0: number; y0: number; x1: number; y1: number } | null { return riderBoxLast; },
   /** For a sheet's measure alone: the knight's picture painted by nothing from here on, so that a still with him and a still without tell which pixels are his. */
   riderHidden(): void { register('rider', ANY, ANY, () => { /* nothing */ }); },
   /**
@@ -2953,6 +3031,18 @@ const effectsDev = {
   },
   /** THE WINGS' TWINS OF A SHEET (see `wingTwins`): the paint's and the added light's share of what the painter lays, the shape (`game`, or the sheet's `offer`), and the paint's further share where the light is not laid. */
   wingsAs(paint: number, light: number, shape: 'game' | 'offer' = 'game', paintAlone = 1): typeof wingWay { wingWay = { paint, light, shape, paintAlone }; return wingWay; },
+  /** THE WING SWEEP'S LIGHT, AS BUILT OR ONE OF A SHEET'S TWO OFFERS (see `wingLast`): laid at the tick `at`; `spread` and `out` in steps since it. Answers what it holds and the scene's kept steps. */
+  wingsLast(way: 'built' | 'fade' | 'second', at: number, spread: number, out: number): { way: string; at: number; spread: number; out: number; keptSteps: number; second: number; wayForward: { x: number; y: number } } {
+    wingLast = { way, at, spread, out };
+    if (wingLastGame === undefined) wingLastGame = lookFor('shape', MUTATION_HOLY, '');
+    const game = wingLastGame;
+    register('shape', MUTATION_HOLY, ANY, (item, sink) => {
+      if (wingLast && wingLast.way !== 'built' && isWingLast(item.id)) paintWingLast(item, sink);
+      else if (game) game(item, sink);
+    });
+    const f = wayForward(need().state);
+    return { way, at, spread, out, keptSteps: ticksOf(SHAPE_KEPT_S), second: WING_LAST.second, wayForward: { x: f.x, y: f.y } };
+  },
   /**
    * A SHEET'S STAND-IN MARKS, SEVERAL AT ONCE, nothing of them in the game: each a copy of the last danger mark of the shape `kind` the ride's own enemies
    * laid (or one given by `markGive`), its middle `dxL`, `dyL` from the knight's place (a mark that carries a lane: the LANE's middle), `share` of its tell
