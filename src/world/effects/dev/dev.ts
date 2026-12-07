@@ -1508,6 +1508,17 @@ const effectsDev = {
     const k = Math.max(width / v.w, height / v.h);
     return { x: st.rider.pos.x, y: st.rider.pos.y, px: width / 2 + (st.rider.pos.x - v.x) * k, py: height / 2 + (st.rider.pos.y - v.y) * k, facing: st.rider.facing, pxPerL: k };
   },
+  /**
+   * For a sheet's measure on the drawn still: where points of the world (in L) fall in THIS picture, by the scene's own camera and
+   * its shake of that picture, as `shapesListed` places an item (`riderNow` reads the rules' view and knows no shake). Read only.
+   */
+  pointsDrawn(points: { x: number; y: number }[]): { px: number; py: number }[] {
+    const cam = (scene as unknown as { model: { camera: { x: number; y: number; w: number; h: number } } }).model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const shake = (scene as LevelView).shake();
+    const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
+    return points.map((p) => { const dx = (p.x - cam.x - shake.x) * k, dy = (p.y - cam.y - shake.y) * k; return { px: width / 2 + dx * cos - dy * sin, py: height / 2 + dx * sin + dy * cos }; });
+  },
   /** The bodies the last `pulseHere` laid a capsule by: id, place and radius in L (for a sheet's measure on the drawn still). */
   pulsed(): { id: number; x: number; y: number; r: number }[] { return pulsedBodies; },
   /**

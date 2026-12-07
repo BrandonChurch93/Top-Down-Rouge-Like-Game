@@ -49,7 +49,7 @@ BIN = 16        # PICK of this script: two drawn colours are "one colour" where 
 SHOWN = 12      # PICK of this script: a colour is one "the mark shows" where at least this many of the mark's drawn pixels have it
 EDGE_DARK = 70  # PICK (as assets-src/fx-flare/wings_under_sheet.py): a mark's pixel is of its EDGE where the marked picture's light is under this ...
 EDGE_DROP = 50  # ... and at least this much darker than the picture without the mark
-CUT = (-1.9, 4.1, -2.2, 2.2)  # PICK of this script: the cell, in L from the effect's point: left, right, up, down (the whole stand-in mark is in it)
+CUT = (-1.6, 4.6, -2.55, 2.55)  # PICK of this script: the cell, in L from the effect's point: left, right, up, down (the whole stand-in mark is in it)
 
 WEAPONS = [('thunder_bell', 'THE THUNDER BELL'), ('rune_stones', 'THE RUNE STONES'), ('frost_horn', 'THE FROST HORN'), ('fireball', 'THE FIREBALL')]
 FLOORS = [('1.5', 'the palest paving (level 1.5)'), ('1.1', 'the darkest floor (level 1.1)')]
@@ -121,14 +121,25 @@ def case(weapon, level, pal, place):
         mark = np.abs(b - bn).max(axis=2) > 0
         ys, xs = np.nonzero(mark)
         shape = s['marks']['laid'][0]['shape']
-        want = (s['riderAt']['px'] + (shape['x'] - s['riderAt']['x']) * k, s['riderAt']['py'] + (shape['y'] - s['riderAt']['y']) * k)
-        got = ((xs.min() + xs.max() + 1) / 2, (ys.min() + ys.max() + 1) / 2)
-        wide = (xs.max() + 1 - xs.min()) / 2
-        off = (round(float(got[0] - want[0]), 2), round(float(got[1] - want[1]), 2))
-        if max(abs(off[0]), abs(off[1])) > 1.0:
-            S.die(f'{weapon} {level} {name}: the drawn mark stands {off} px off the place it was laid at')
-        if not (shape['r'] * k <= wide <= shape['r'] * k * 1.08):
-            S.die(f'{weapon} {level} {name}: the drawn mark is {wide} px to its outer edge, the copy says {shape["r"] * k}')
+        want = (t['marksPx'][0]['px'], t['marksPx'][0]['py'])  # the mark's middle in this picture by the scene's own camera and shake (dev.ts, pointsDrawn)
+        outer = (shape['r'] + S.setting('mark_paint_outset_L')) * k  # the marks' painter lays a mark out by `mark_paint_outset_L` (src/world/marks/numbers.ts, outsetL)
+        # each edge of the drawn mark against the edge the copy, the outset and the scene's camera say; an edge the window cuts is not measured and is said
+        H, W = mark.shape
+        edges = {'left': (int(xs.min()), want[0] - outer, 0), 'right': (int(xs.max()) + 1, want[0] + outer, W),
+                 'top': (int(ys.min()), want[1] - outer, 0), 'bottom': (int(ys.max()) + 1, want[1] + outer, H)}
+        cutBy = sorted(e for e, (g, w, lim) in edges.items() if g == lim)
+        offs = {e: round(float(g - w), 2) for e, (g, w, lim) in edges.items() if g != lim}
+        if not ({'left', 'right'} & set(offs)) or not ({'top', 'bottom'} & set(offs)):
+            S.die(f'{weapon} {level} {name}: the window cuts the drawn mark on both edges of one way: its place cannot be measured')
+        if max(abs(v) for v in offs.values()) > 1.0:
+            S.die(f'{weapon} {level} {name}: an edge of the drawn mark stands off the place it was laid at: {offs} px')
+        mean = lambda es: round(sum(offs[e] for e in es if e in offs) / len([e for e in es if e in offs]), 2)
+        off = (mean(('left', 'right')), mean(('top', 'bottom')))
+        wide = (xs.max() + 1 - xs.min()) / 2 if not ({'left', 'right'} & set(cutBy)) else (ys.max() + 1 - ys.min()) / 2
+        if {'left', 'right'} & set(cutBy) and {'top', 'bottom'} & set(cutBy):
+            S.die(f'{weapon} {level} {name}: the window cuts the drawn mark both ways: its width cannot be measured')
+        if abs(wide - outer) > 1.0:
+            S.die(f'{weapon} {level} {name}: the drawn mark is {wide} px to its outer edge, the copy and the outset say {outer}')
         # THE WEAPON'S LOOK: the pixels it changes, with the mark laid
         far = np.abs(a - b).max(axis=2)
         look = far > STRONG
@@ -160,7 +171,7 @@ def case(weapon, level, pal, place):
         edge = mark & (light < EDGE_DARK) & (bn.max(axis=2) - light >= EDGE_DROP)
         edge_changed = edge & (far > 0)
         out[name] = {
-            'tick': s['tick'], 'markOffsetPx': off, 'markOuterEdgePx': float(wide), 'markRadiusPx': round(shape['r'] * k, 2), 'mark': f'{s["marks"]["laid"][0]["attack"]} {s["marks"]["laid"][0]["class"]}',
+            'tick': s['tick'], 'markOffsetPx': off, 'markEdgesOffPx': offs, 'markEdgesCutByTheWindow': cutBy, 'markOuterEdgePx': float(wide), 'markRadiusPx': round(shape['r'] * k, 2), 'markOuterEdgeWantedPx': round(outer, 2), 'pxPerL': k, 'mark': f'{s["marks"]["laid"][0]["attack"]} {s["marks"]["laid"][0]["class"]}',
             'markTellSpentAtTheStill': round((s['tick'] - s['marks']['laid'][0]['tellAt']) / (s['marks']['laid'][0]['liveAt'] - s['marks']['laid'][0]['tellAt']), 2),
             'lookPx': int(look.sum()), 'lookPxBesideTheMark': int(beside.sum()), 'lookPxInTheMark': int(inside.sum()),
             'coloursTheMarkAloneShows': len(own),
@@ -174,8 +185,7 @@ def case(weapon, level, pal, place):
             'edgeLightWithTheLook': round(float(a.max(axis=2)[edge].mean()), 1), 'edgeLightWithout': round(float(light[edge].mean()), 1),
             'ride': ride,
         }
-        ex = s['riderAt']['px'] + (shape['x'] - shape['r'] - s['riderAt']['x']) * k
-        ey = s['riderAt']['py'] + (shape['y'] - s['riderAt']['y']) * k
+        ex, ey = want[0] - shape['r'] * k, want[1]  # the effect's point: the stills' script laid the mark's middle its radius to the right of it
         h, w = a.shape[:2]
         x0, x1 = max(int(round(ex + CUT[0] * k)), 0), min(int(round(ex + CUT[1] * k)), w)
         y0, y1 = max(int(round(ey + CUT[2] * k)), 0), min(int(round(ey + CUT[3] * k)), h)
@@ -207,11 +217,11 @@ def main():
             for name in pal:
                 r = m[name]
                 cells.append((f'{pal[name]["words"]}{" (the setting\'s start)" if name == set_word else ""}: of the look\'s {r["lookPxBesideTheMark"]} px BESIDE the mark {r["besideOfAColourTheMarkShows"]} are of a colour the mark shows ({pct(r["besideOfAColourTheMarkShows"], r["lookPxBesideTheMark"])} in 100), {r["besideNearCoreOrFill"]} near its core or fill; '
-                              f'of its {r["lookPxInTheMark"]} px IN the mark {r["insideOfAColourTheMarkShows"]} ({pct(r["insideOfAColourTheMarkShows"], r["lookPxInTheMark"])} in 100) and {r["insideNearCoreOrFill"]}; the mark\'s dark edge: {r["edgePxTheLookChanges"]} of {r["edgePx"]} px changed, its light {r["edgeLightWithout"]} without the look, {r["edgeLightWithTheLook"]} with it. Mark\'s offset {r["markOffsetPx"][0]}, {r["markOffsetPx"][1]} px.', pics[name]))
+                              f'of its {r["lookPxInTheMark"]} px IN the mark {r["insideOfAColourTheMarkShows"]} ({pct(r["insideOfAColourTheMarkShows"], r["lookPxInTheMark"])} in 100) and {r["insideNearCoreOrFill"]}; the mark\'s dark edge: {r["edgePxTheLookChanges"]} of {r["edgePx"]} px changed, its light {r["edgeLightWithout"]} without the look, {r["edgeLightWithTheLook"]} with it. Mark\'s offset {r["markOffsetPx"][0]}, {r["markOffsetPx"][1]} px (0 wanted){("; the window cuts its " + " and ".join(r["markEdgesCutByTheWindow"]) + " edge, which is not measured") if r["markEdgesCutByTheWindow"] else ""}.', pics[name]))
             r0 = m[set_word]
-            rows.append((f'{title}, tick {r0["tick"]}: {(r0["ride"] or "").split(", cap row")[0].replace("NOT a stored ride: ", "")}{", steered at the bodies nearest him from tick 900" if places[f"{weapon}_{level}"]["meet"] else ", no steering"}; the stand-in mark a copy of {r0["mark"]}, {r0["markTellSpentAtTheStill"]} of its tell spent', cells))
+            rows.append((f'{title}, tick {r0["tick"]} of a ride of the dev page (not a stored ride){", steered at the bodies nearest him from tick 900" if places[f"{weapon}_{level}"]["meet"] else ", no steering"}; the stand-in mark a copy of {r0["mark"]}, {r0["markTellSpentAtTheStill"]} of its tell spent', cells))
         head = [
-            f'A SHEET FIRST, NOTHING BUILT (row O1895 of work/OWED.md; the lead\'s ruling of Dec 6, 2026, 10:58 PM MT, as the data\'s builder has it). {floor}, the computer\'s window, every cell at 100 percent of the still ({r0["markRadiusPx"] / 2:.2f} px a L). Seed 20261202, no interface, the tree\'s own committed pack. THE TREE: the T55 trial head {S.MAIN[:8]} (not main yet) under the effects\' branch.',
+            f'A SHEET FIRST, NOTHING BUILT (row O1895 of work/OWED.md; the lead\'s ruling of Dec 6, 2026, 10:58 PM MT, as the data\'s builder has it). {floor}, the computer\'s window, every cell at 100 percent of the still ({r0["pxPerL"]:.2f} px a L). Seed 20261202, no interface, the tree\'s own committed pack. THE TREE: the T55 trial head {S.MAIN[:8]} (not main yet) under the effects\' branch.',
             f'THE RULE ({RULE[0]} l.{rule_at}): "never the danger colour (rule): no weapon effect uses the enemy danger mark colour or its dark outer border". THE PLAN LEAVES THE LAYERING OPEN ({OPEN[0]} l.{open_at}): "UNKNOWN until drawn and verified in the running build".',
             'WHAT IS SHOWN: the weapon\'s own picture as the game paints it, at the tick of one blow at which it paints most, and ONE stand-in danger mark of the palette (a copy of a mark of a ride; it hurts nobody) with its rim through the middle of the picture: the left half of the picture lies on the bare floor beside the mark, the right half inside it, where the game holds the listed weapons\' light down. '
             'The first column is the control, the palette a player starts with; the other two are the safe palettes. THE PALETTE IS HANDED TO THE SCENE BY THE DEV PAGE: no line of the app hands it on this tree (said to the lead Dec 7).',
@@ -221,7 +231,7 @@ def main():
             'NOT SHOWN, NOT MEASURED: the other three windows; the evolved forms; the fusions; a colour-blind eye\'s own view (no simulation is made: the two palettes are read as a full-colour eye sees them); the mark\'s live flash; more than one moment a blow.',
             S.LINE,
         ]
-        stem = f'Dusk Knight - The Bell, the Rune Stones, the Horn and the Fireball beside a danger mark, the default palette beside the two safe ones, {floor.split(" (")[0]}, computer, nothing built - T55 trial {S.MAIN[:8]}'
+        stem = f'Dusk Knight - The Bell, the Rune Stones, the Horn and the Fireball beside a danger mark in the three palettes, {floor.split(" (")[0]}, wide, nothing built - T55 trial {S.MAIN[:8]}'
         im = S.build_sheet(stem.replace('Dusk Knight - ', ''), head, rows, FAULTS)
         if S.LOOK:
             Path('/tmp/gs/wm/look').mkdir(parents=True, exist_ok=True)
