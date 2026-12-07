@@ -58,7 +58,7 @@ const CASES = {
   phoneUpright: { window: 'phoneUpright', rides: ['judged/la1-1-none-seed-20261202-phone-upright.json', 'judged/la1-1-none-seed-20261203-phone-upright.json'], standIn: false },
   // the heaviest Freeze by a Phial any stored ride gives (the scan of every ride, alone, Dec 6, 2026, 1:13 PM MT): the
   // lead's row of 1:10 PM MT, what the game's way of today costs at its worst
-  phoneSideways: { window: 'phoneSideways', rides: ['judged/la1-1-none-seed-20261202-phone-sideways.json'], standIn: false },
+  phoneSideways: { window: 'phoneSideways', rides: ['judged/la1-1-none-seed-20261202-phone-sideways.json', 'judged/la1-5-none-seed-20261202-phone-sideways.json'], standIn: false },
   cap: { window: 'wide', rides: ['judged/la1-1-none-seed-20261202-wide.json'], standIn: true },
 };
 const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CASES);
@@ -87,7 +87,14 @@ for (const name of NAMES) if (!CASES[name]) throw new Error(`there is no case "$
         console.log(`bodies ice phial: ${name}: ${ride}: ${f === null ? 'touches no Stillwater Phial' : `its fullest Freeze by a Phial at step ${f.step}, ${f.heldInView} held in view of ${f.inView}`}`);
         if (f !== null && (best === null || f.heldInView > best.f.heldInView)) best = { ride, f };
       }
-      if (best === null) throw new Error(`no ride of the case "${name}" touches a Stillwater Phial (${c.rides.join(', ')}): it needs another ride (node src/world/bodies/dev/phial-scan.mjs)`);
+      // A CASE NOT HAD (Dec 7, 2026, 4:53 AM MT; MEASURED on the joined head 86ef8dca, whose two rides of the sideways
+      // phone bear no Phial at all): the builder records no ride, so the case is left out of the stills and the times
+      // and SAID in the facts (`notHad`), which the record and its test carry by name.
+      if (best === null) {
+        c.notHad = `no stored ride of this window touches a Stillwater Phial (played with the rules alone: ${c.rides.join(', ')})`;
+        console.log(`bodies ice phial: ${name}: NOT HAD: ${c.notHad}`);
+        continue;
+      }
       c.ride = best.ride;
       c.step = best.f.step;
       // a Freeze cut short (the level ends on it) is drawn at its last step with a body held in view
@@ -96,6 +103,8 @@ for (const name of NAMES) if (!CASES[name]) throw new Error(`there is no case "$
     }
   } finally { await rules.close(); }
 }
+const HAD = NAMES.filter((name) => CASES[name].notHad === undefined);
+if (!HAD.some((name) => !CASES[name].standIn)) throw new Error(`no case of ${NAMES.join(', ')} touches a Stillwater Phial: there is nothing to measure (node src/world/bodies/dev/phial-scan.mjs)`);
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
@@ -112,13 +121,13 @@ const mid = (list) => sorted(list)[Math.floor(list.length / 2)];
 const round = (n) => Math.round(n * 1000) / 1000;
 const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
 const dirty = spawnSync('git', ['status', '--porcelain', '--', 'src', 'assets-src', 'pipeline/art/pack.mjs'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-const facts = { tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, into: INTO, browser: version, drawing, page: 'Vite\'s dev server, not the built site', picturesTimed: PICTURES, cases: {} };
+const facts = { tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`, into: INTO, browser: version, drawing, page: 'Vite\'s dev server, not the built site', picturesTimed: PICTURES, cases: {}, notHad: Object.fromEntries(NAMES.filter((name) => CASES[name].notHad !== undefined).map((name) => [name, CASES[name].notHad])) };
 let failed = false;
 try {
   mkdirSync(at(OUT), { recursive: true });
   await server.listen();
   const base = `http://127.0.0.1:${server.httpServer.address().port}`;
-  for (const name of NAMES) {
+  for (const name of HAD) {
     const c = CASES[name];
     if (!c) throw new Error(`there is no case "${name}" (${Object.keys(CASES).join(', ')})`);
     const { width, height } = cfg.windows[c.window];
