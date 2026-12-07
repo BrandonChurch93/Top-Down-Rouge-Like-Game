@@ -54,6 +54,20 @@ BODY = {
     'counts': [(245, 'Tell 3', 'ram-tell'), (245, 'Strike 3', 'ram-strike'), (245, 'Recovery 3', 'ram-recovery'),
                (248, 'Tell 4', 'wall-tell'), (248, 'Strike 2', 'wall-strike'), (248, 'Recovery 3', 'wall-recovery')],
     'maxFigures': 4,
+    # The lead, Dec 6, 2026, 5:21 PM MT: "ONE second take each ... of the Lancer (by the card LA8-dawnreach-terrace.md:
+    # a squared bronze lance whose head is a squared spike, ONE gold sun on the tabard, the helms wings swept back
+    # past the shoulders, the lance braced across the chest)".
+    'lookAgain': {2: "Mind this above all, since the last try got three things wrong. First: the weapon is NOT a spear "
+                     "and its shaft is NOT round. It is a jousting lance of bronze made of one thick four-sided beam, "
+                     "square in section, with flat faces and long sharp edges, as thick as the lancer's forearm and "
+                     "banded with gold; and its head is no leaf-shaped spearhead but a long plain four-sided spike, "
+                     "a squared pyramid of bronze that tapers to a point, of one piece with the shaft. Second: the "
+                     "tabard carries exactly ONE gold sun, large, on the chest, and nothing below it: no second sun "
+                     "and no other emblem. Third: the helm's two bronze wings are long and lie swept back and a "
+                     "little down, like a bird's folded wings, their tips reaching behind the head and past the "
+                     "shoulders; they do not stand up above the helm. The lance stays braced across the chest in "
+                     "both hands as described, its butt clear of the legs, and the whole figure with its lance and "
+                     "its wings stands inside the picture with a clear empty margin on every side."},
     'words': {
         'who': ("a tall, broad foot lancer in heavy armour of black obsidian plate trimmed and riveted with bronze and "
                 "tarnished gold, a closed helm with a narrow dark eye-slit and two bronze wings that sweep back from its "

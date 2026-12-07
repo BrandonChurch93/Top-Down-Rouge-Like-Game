@@ -150,19 +150,26 @@ BODY = {
             ('hook-tell-3', "Wind-up three, held: sunk low over the bent back leg with the front leg stretched out "
                             "ahead, the far hand still reaching forward, the sickle drawn back as far as it goes "
                             "behind the body, the head low and the eyes fixed ahead.")),
-          pick='three keys, the card\'s three poses.'),
+          pick='three keys, the card\'s three poses.',
+          again={2: "Mind this above all, since the last try got it wrong: the hand that reaches forward in figures 3 "
+                    "and 4 stands whole inside the picture, every fingertip, with clear empty space between it and "
+                    "the picture's right edge; set the four figures a little closer together if that is what it takes."}),
         P('hook-strike', 'the strike of the inherited Hook', [(213, HOOK_STRIKE)],
-          B("These three are the hooking cut itself, a low sweep from behind the body round to the front, toward the "
-            "right; no trail of the blade is painted.",
-            ('hook-strike-1', "The snap: the sickle whipped forward beside the near hip, its blade level and pointing "
-                              "forward toward the right, the body uncoiling and the weight coming onto the front "
-                              "leg."),
-            ('hook-strike-2', "The cut: the near arm stretched out straight ahead at the height of the knees, the "
-                              "sickle's blade hooked round in front of the body with its point curving back toward "
-                              "the goblin, the body leaning far forward over the front knee."),
-            ('hook-strike-3', "The draw: the sickle pulled through and across in front of the body to the far side, "
-                              "its blade now beyond the far hip, the near arm crossed over the chest, the shoulders "
-                              "twisted.")),
+          # The first words of this block ("the hooking cut itself", "The snap", "The cut", "The draw") were refused
+          # by the tool on Dec 6, 2026, 5:19 PM MT ("Content blocked by OpenAI moderation"): no picture was made and
+          # no take is booked for it. The same three poses are asked below as a sweep of the tool.
+          B("These three are the sweep of the sickle itself, one low sweep from behind the body round to the front, "
+            "toward the right; no trail of the blade is painted.",
+            ('hook-strike-1', "The start of the sweep: the sickle swung forward beside the near hip, its blade level "
+                              "and pointing forward toward the right, the body unwinding and the weight coming onto "
+                              "the front leg."),
+            ('hook-strike-2', "The middle of the sweep: the near arm stretched out straight ahead and low, at the "
+                              "height of its own knees, the sickle's blade curved round in front of the body with its "
+                              "point curving back toward the goblin, the body leaning far forward over the front "
+                              "knee."),
+            ('hook-strike-3', "The end of the sweep: the sickle carried through and across in front of the body to "
+                              "the far side, its blade now beyond the far hip, the near arm crossed over the chest, "
+                              "the shoulders twisted.")),
           pick='three keys, the card\'s three poses ("the behaviours file\'s 3/3/3 set"); the fan is the mark\'s and the swing trail the effects\'.'),
         P('hook-recovery', 'the recovery of the inherited Hook', [(213, HOOK_RECOVERY)],
           B("These three are the recovery after the cut; it is open, and none of the three looks like a wind-up.",

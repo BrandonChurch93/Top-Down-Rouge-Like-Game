@@ -33,8 +33,13 @@ for m in plan['made']:
         passed = (f"the {plan['name']} cut off the approved sheet `{sheet_key}` by script (`assets-src/{name}/{plan['parent']['crop']['file']}`) "
                   f"and `{sheet_key}` (approved sheet, whole)")
     else:
+        # a giant of a land with no approved sheet of its bodies is passed the approved sheet its recipe names for
+        # the style alone (prepared.json, parent.working.style), not a sheet of its own land
+        working = plan['parent'].get('working')
+        style = (f"`{os.path.basename(working['style']).split(' - ')[2]}` (approved sheet, whole, for the style alone: {working['styleIs']})"
+                 if working else f"`{sheet_key}` (approved sheet, whole)")
         passed = (f"the kept look `assets-src/{name}/{plan['look']['of']}` (a working picture, kept by the lead as a working look) cut by its alpha and "
-                  f"laid on white by script (`assets-src/{name}/{plan['look']['file']}`) and `{sheet_key}` (approved sheet, whole)")
+                  f"laid on white by script (`assets-src/{name}/{plan['look']['file']}`) and {style}")
     row = (f"| `{file}` (the tool's file, untouched; sha256 `{m['sha256']}`): the sheet of the {plan['name']}'s {m['piece']}, take {m['take']} of {of} made of the piece, "
            f"KEPT: {t['figures']} figures, {first}, {cut}. WORKING PICTURES, not approved: what Brandon has not seen is not approved. "
            f"In no committed pack yet (`public/assets/` is /root/sheets_builder's): NOT in the game | {passed} | `assets-src/{name}/RECIPE.md`, The prompts, whole: "

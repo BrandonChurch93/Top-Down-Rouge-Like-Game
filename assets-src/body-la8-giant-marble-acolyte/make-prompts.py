@@ -50,6 +50,15 @@ BODY = {
     'counts': [(218, 'Tell 3', 'hook-tell'), (218, 'Strike 3', 'hook-strike'), (218, 'Recovery 3', 'hook-recovery'),
                (219, 'Tell 3', 'cry-tell'), (219, 'Strike 1', 'cry-strike'), (219, 'Recovery 3', 'cry-recovery')],
     'maxFigures': 4,
+    # The lead, Dec 6, 2026, 5:21 PM MT: "ONE second take each of the Acolyte (the hood clear of the canvas edge, the
+    # blank face of the card)".
+    'lookAgain': {2: "Mind this above all, since the last try got it wrong. First: the peak of the hood touched the top "
+                     "edge of the picture. Paint the whole figure a little smaller, so that a clear empty margin "
+                     "stands above the peak of the hood, under both boots and on both sides. Second: the last try "
+                     "painted a visor inside the hood, a plate with one upright slit. There is no visor, no helmet "
+                     "and no plate. Inside the hood is the BLANK face of an unfinished statue: one smooth, rounded "
+                     "oval of plain dark slate with nothing on it at all, no slit, no eyes, no nose, no mouth and no "
+                     "gold (leave out the two narrow slits asked above); the hood's shadow lies across its brow."},
     'words': {
         'who': ("a tall, heavy votive statue come to life, carved of dark slate and wrapped in a deep-hooded robe of dark "
                 "navy stone cloth trimmed with bands of gilded bronze and veined with thin gold cracks, with a blank dark "

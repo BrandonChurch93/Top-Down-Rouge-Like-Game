@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 2 made, of look; no key is cut and no part.json stands",
  "id": "enemy_la8_giant_dawn_lancer",
  "name": "Giant Dawn Lancer",
  "land": 8,
@@ -67,18 +67,18 @@
  "drawn": false,
  "look": {
   "file": "passed-in/look-giant-dawn-lancer-crop.png",
-  "of": "original/t1_look.png",
-  "ofSha256": "50c005eed2a9a836922baa81542888c9542c878c089a970334bd68a9a89dcfe6",
+  "of": "original/t2_look.png",
+  "ofSha256": "ab30862eb4b487878db6b502d64a0c6a03c92052cb995a2c95db9fdc110e7026",
   "box": [
-   191,
-   11,
-   1224,
-   1222
+   186,
+   22,
+   1239,
+   1235
   ],
-  "w": 1081,
-  "h": 1259,
-  "bytes": 1097219,
-  "sha256": "1336029bdf3c258a4ae9c0178b28ebdb0c81dc27b6b4591fc1505ff9d8068e95",
+  "w": 1101,
+  "h": 1261,
+  "bytes": 1124242,
+  "sha256": "55e203f4169032631a934d5c43acaf56e39d3154907540fb38ec02d2f7705a88",
   "margin": 24,
   "paintOnEdge": {
    "left": 0,
@@ -579,6 +579,14 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got three things wrong. First: the weapon is NOT a spear and its shaft is NOT round. It is a jousting lance of bronze made of one thick four-sided beam, square in section, with flat faces and long sharp edges, as thick as the lancer's forearm and banded with gold; and its head is no leaf-shaped spearhead but a long plain four-sided spike, a squared pyramid of bronze that tapers to a point, of one piece with the shaft. Second: the tabard carries exactly ONE gold sun, large, on the chest, and nothing below it: no second sun and no other emblem. Third: the helm's two bronze wings are long and lie swept back and a little down, like a bird's folded wings, their tips reaching behind the head and past the shoulders; they do not stand up above the helm. The lance stays braced across the chest in both hands as described, its butt clear of the legs, and the whole figure with its lance and its wings stands inside the picture with a clear empty margin on every side."
+  }
+ ],
  "made": [
   {
    "file": "t1_look",
@@ -601,8 +609,32 @@
    "h": 1254,
    "bytes": 1331520,
    "sha256": "50c005eed2a9a836922baa81542888c9542c878c089a970334bd68a9a89dcfe6",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 6, 2026, 5:23 PM MT (it was kept as the first look and stands so on the sheet of 5:15 PM MT, beside the plan's painting EN38-5): its lance has a round shaft and a leaf-shaped spearhead, not the card's squared lance, two suns stand on the tabard, and the helm's wings stand up and do not sweep back past the shoulders. Take 2 is the look. As it was booked: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-5 of Round 5: the same lancer in black plate trimmed with bronze and gold, the winged helm and the navy tabard. STATED, my eye: the lance is braced across the chest in both hands at a slant, as the card says, where EN38-5 holds a spear upright; its head rises up and forward to the right past the helm and its butt ends out to the left at the height of the thigh, clear of both legs and boots; it stands on both boots, turned to the right. NOT as asked: the shaft is round and its head a leaf-shaped spearhead, not the squared lance with a four-sided spike; the tabard carries TWO gold suns, one on the chest and one on the skirt, not one; the helm's wings stand up and back and do not sweep past the shoulders. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 6, 2026, 5:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN38-5-dawn-lancer-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1356869,
+   "sha256": "ab30862eb4b487878db6b502d64a0c6a03c92052cb995a2c95db9fdc110e7026",
    "kept": true,
-   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-5 of Round 5: the same lancer in black plate trimmed with bronze and gold, the winged helm and the navy tabard. STATED, my eye: the lance is braced across the chest in both hands at a slant, as the card says, where EN38-5 holds a spear upright; its head rises up and forward to the right past the helm and its butt ends out to the left at the height of the thigh, clear of both legs and boots; it stands on both boots, turned to the right. NOT as asked: the shaft is round and its head a leaf-shaped spearhead, not the squared lance with a four-sided spike; the tabard carries TWO gold suns, one on the chest and one on the skirt, not one; the helm's wings stand up and back and do not sweep past the shoulders. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, the second take the lead ruled on Dec 6, 2026, 5:21 PM MT (\"a squared bronze lance whose head is a squared spike, ONE gold sun on the tabard, the helms wings swept back past the shoulders, the lance braced across the chest\"): the same lancer in black obsidian plate trimmed with bronze and gold, the closed helm, the navy tabard. STATED, my eye: the lance is a thick four-sided bronze beam with a four-sided spike for a head, braced across the chest in both hands at a slant, the spike up and to the right past the helm, the butt out to the left at the height of the hip, clear of the legs; the helm's wings sweep back past the near shoulder. A FAULT THAT REMAINS: TWO gold suns on the tabard, one on the chest and one below the belt, where ONE was asked twice. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

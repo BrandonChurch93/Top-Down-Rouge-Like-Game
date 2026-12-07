@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 2 made, of look; no key is cut and no part.json stands",
  "id": "enemy_la8_giant_marble_acolyte",
  "name": "Giant Marble Acolyte",
  "land": 8,
@@ -67,23 +67,23 @@
  "drawn": false,
  "look": {
   "file": "passed-in/look-giant-marble-acolyte-crop.png",
-  "of": "original/t1_look.png",
-  "ofSha256": "8958d238dbefc493f163fc93f7cbef5b77d80e00b6e7542f828c1c0d8cc4b4c5",
+  "of": "original/t2_look.png",
+  "ofSha256": "12013a33de973828b0babad7d0110896d2e0cd25171a4a68bf1731501e134db7",
   "box": [
-   340,
-   0,
-   935,
-   1209
+   355,
+   39,
+   934,
+   1191
   ],
-  "w": 643,
-  "h": 1257,
-  "bytes": 912166,
-  "sha256": "3879f306e1cf7b3af1d24f98e7f6c6ebcf63c09514a645ae2560c300a792c3cd",
+  "w": 627,
+  "h": 1200,
+  "bytes": 880402,
+  "sha256": "fb2744985e7c858956549f9337819b29ef90d390e6d58faa545da09ce78cf414",
   "margin": 24,
   "paintOnEdge": {
    "left": 0,
    "right": 0,
-   "top": 9,
+   "top": 0,
    "bottom": 0
   }
  },
@@ -551,6 +551,14 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong. First: the peak of the hood touched the top edge of the picture. Paint the whole figure a little smaller, so that a clear empty margin stands above the peak of the hood, under both boots and on both sides. Second: the last try painted a visor inside the hood, a plate with one upright slit. There is no visor, no helmet and no plate. Inside the hood is the BLANK face of an unfinished statue: one smooth, rounded oval of plain dark slate with nothing on it at all, no slit, no eyes, no nose, no mouth and no gold (leave out the two narrow slits asked above); the hood's shadow lies across its brow."
+  }
+ ],
  "made": [
   {
    "file": "t1_look",
@@ -573,8 +581,32 @@
    "h": 1254,
    "bytes": 1100693,
    "sha256": "8958d238dbefc493f163fc93f7cbef5b77d80e00b6e7542f828c1c0d8cc4b4c5",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 6, 2026, 5:23 PM MT (it was kept as the first look and stands so on the sheet of 5:15 PM MT, beside the plan's painting EN38-3): the peak of its hood touches the top edge of the canvas (MEASURED: 9 px of paint on the top row) and the face inside the hood is a plate with one upright slit, like a visor, not the card's blank slate face. Take 2 is the look. As it was booked: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-3 of Round 5: the same hooded statue of dark slate in the navy stone robe with gilded bands and thin gold cracks. STATED, my eye: it stands on both boots, turned to the right in three-quarter view where EN38-3 is nearer full front; the notched bronze short-sword is upright at the chest in both hands and crosses neither leg; both boots show whole under a stiff hem; the face in the hood is a dark slate plate with one upright slit, like a helm's visor, not the smooth blank face with two slits asked. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; 9 solid pixels on the canvas's TOP edge (the hood's peak touches it), none on the other three."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 6, 2026, 5:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN38-3-marble-acolyte-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1068986,
+   "sha256": "12013a33de973828b0babad7d0110896d2e0cd25171a4a68bf1731501e134db7",
    "kept": true,
-   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-3 of Round 5: the same hooded statue of dark slate in the navy stone robe with gilded bands and thin gold cracks. STATED, my eye: it stands on both boots, turned to the right in three-quarter view where EN38-3 is nearer full front; the notched bronze short-sword is upright at the chest in both hands and crosses neither leg; both boots show whole under a stiff hem; the face in the hood is a dark slate plate with one upright slit, like a helm's visor, not the smooth blank face with two slits asked. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; 9 solid pixels on the canvas's TOP edge (the hood's peak touches it), none on the other three."
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, the second take the lead ruled on Dec 6, 2026, 5:21 PM MT (\"the hood clear of the canvas edge, the blank face of the card\"): the same hooded statue of dark slate in the navy stone robe banded with gilded bronze, the notched bronze short-sword upright at its chest in both hands. STATED, my eye: the face inside the hood is one smooth blank oval of dark slate with nothing on it; the hood's peak stands clear of the canvas; it is turned a little to the right, both boots whole under the hem; it is broader at the hem than take 1 and its robe spreads like a bell. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

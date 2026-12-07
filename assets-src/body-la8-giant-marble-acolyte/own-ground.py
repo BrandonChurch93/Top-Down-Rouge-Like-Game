@@ -200,7 +200,12 @@ FAULTS = [
 
 # The later sheet's (the kept looks): written after it is looked at.
 FAULTS_KEPT = [
-    'NOT YET MADE.',
+    "ALL SIX are laid by the page with no rim and no shadow, so they lie flat on the ground: a fault of how a look is laid, not of the paint. The ground is a painting's, not the game's floor: how they read on the game's floor of land 8 is UNKNOWN. The plan's three are WORKING pictures too: not one of the six is approved.",
+    'TO THE EYE all six stand clear of the pale marble, dark on light, on both cuts of the ground.',
+    "GIANT MARBLE ACOLYTE, take 2 (the lead's ruling of Dec 6, 2026, 5:21 PM MT: the hood clear of the canvas edge, the blank face of the card): THE FACE IS BLANK, one smooth oval of dark slate with nothing on it, and no paint stands on a canvas edge. It is broader at the hem than the plan's and than take 1, the robe spread like a bell, both boots whole under it. At 100 percent the blank face is a small dark oval in the hood: it reads as a hooded figure with no face, which is the card's.",
+    "GIANT BRAZEN EYE-WHEEL, take 1, ruled to stand as the working look (the lead, the same mail): six spokes and six blades by the card; turned less than the card's three-quarter view.",
+    "GIANT DAWN LANCER, take 2 (the same ruling: a squared bronze lance whose head is a squared spike, ONE gold sun, the wings swept back past the shoulders, the lance braced across the chest): THE LANCE IS SQUARED, a thick four-sided beam with a four-sided spike, braced across the chest at a slant, and THE WINGS SWEEP BACK past the near shoulder. A FAULT THAT REMAINS: TWO gold suns stand on the tabard, one on the chest and one below the belt, where ONE was asked in both takes. The lance's butt stands out to the left at the hip, clear of the legs; with the lance at its slant the figure is as broad as it is tall, so it is laid shorter in the body than the plan's upright one.",
+    'The tool gave 1254x1254 for every take where 1:1 was asked.',
 ]
 
 if __name__ == '__main__':
