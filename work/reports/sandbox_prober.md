@@ -2,6 +2,88 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 8:43 PM MT: THE RIDE-FIRST MEASURE ON THE HANDED TREE cb0ebfaa, THE FRAMES WITH AND WITHOUT, AND THE DRAW-COST ROW ON MAIN 6315bbcc
+
+THE LEAD'S MAIL of 8:19 PM: "K1 rev 2 cb0ebfaa9b89b572a28ab619e5cc8ff6803f4a39 RECEIVED; it rides through the apps
+builder one sha. YOUR QUESTION: YES, your pick stands: the bytes are asked when the land is entered (the loop own
+condition for a step) or at the ride end; my 12:29 PM word meant once the ride goes; a race with a Pause is a fault
+and the mend is right. OWED before the apps builder hands in: the ride-first measure on its tree once (the wait
+after RIDE on the slow line, the four windows) and, if it is not handed in yet, the measure asked 12:29 PM (the
+frames of the first 15 s of a ride with and without). THE DRAW-COST ROW on this main as begun."
+THE TRAILER CHECK of that mail, run on 6315bbcc..cb0ebfaa: 5 commits, no empty middle field (MEASURED).
+
+THE RIDE-FIRST MEASURE, MEASURED on cb0ebfaa's own tree, alone on my machine (build exit 0, 945 files, 145,715,337
+B, 8:30:09 to 8:30:27 PM): `node tests/doorways/ride-first-measure.mjs dist=dist rate=1500000 ridden=16000`,
+8:30:27 to 8:34:25 PM, exit 0. The line 1,500,000 B a second, RIDE pressed as the Title stood, a ride of 16 s left
+by Pause, Leave, End the run twice, the Defeat screen's Main menu pressed the moment it could be. Windows wide,
+ipad, phoneUpright, phoneSideways; beside it the row of 250d7f9c (round T53, the entry of 3:11 PM below).
+
+| | cb0ebfaa (over main 6315bbcc) | 250d7f9c (over main 7e5612b0) | main 7e5612b0 |
+|---|---|---|---|
+| wait after RIDE, s | 30.1, 30.3, 30.2, 30.0 | 29.9, 30.1, 29.9, 30.2 | 37.5, 37.9, 36.8, 37.5 |
+| the Title stood after, s | 7.2, 7.1, 7.1, 7.0 | | |
+| menus' files come in that wait | 2, 3, 3, 3 (14,929 B; 190,894 B three times) | 0 | 67 |
+| menus' files asked in the ride / from its end | 61, 58, 58, 58 / 0 | 67 / 0 | 0 / 0 |
+| Main menu laid after the press on the way back, s | 1.7, 2.4, 2.0, 2.2 | 2.4, 3.3, 2.3, 3.2 | 2.3, 3.0, 2.3, 3.2 |
+| frames of the way back laid on the menu with fewer pictures than it holds | 0 | 0 | 0 |
+| frames holding the menus' and a land's pictures together | 0 | 0 | 0 |
+| the card's most, MB | 173.6, 174.4, 169.6, 175.2 (end_run_confirm, on the result screen) | 175.9, 177.1, 172.8, 178.3 (of 175,853,736; 177,115,304; 172,771,496; 178,262,184 B) | the same |
+| the kit's pictures unpacked at most, MB | 124.7 each (defeat/defeat_standard, on the way back) | | |
+| the two in one frame at most, MB | 277.0, 277.6, 274.0, 278.3 | | |
+| page faults | 0 | 0 | 0 |
+
+The ledger holds 74 files of the menus on this main. NEW AGAINST T53: 2 to 3 files of the menus come in the wait
+(up to 190,894 B, an eighth of a second of the slow line); UNKNOWN which (the measure prints their count and
+bytes, not their names) and by which row of T54; the wait is the same within the spread of two runs (0.4 s). The
+two in one frame (the card and the unpacked bitmaps of the kit, 274.0 to 278.3 MB) is the row "bitmaps beside the
+card", known and not this row's.
+
+THE FRAMES OF A RIDE'S FIRST 15 SECONDS (the 12:29 PM order): handed in for 86743bcb in round T53 (below). MEASURED
+ONCE MORE on the new main, since the mend moved the moment of the asking: a window of 320x180 (in the judged
+windows the software card paints no frame within 33 ms, as said then), the slow line, three runs each, alone, 8:35:03
+to 8:41:42 PM. "With" is cb0ebfaa's build; "without" is main 6315bbcc's own build (it asks nothing in the ride:
+the menus come in the wait). A frame is over when it came more than 33 ms after the one before.
+
+| | with (cb0ebfaa) | without (main 6315bbcc) |
+|---|---|---|
+| frames on a screen of the ride itself | 451, 450, 447 | 447, 449, 448 |
+| of them over 33 ms | 10, 8, 8 | 11, 9, 6 |
+| the longest of them, ms | 84.9, 119.6, 144.6 | 87.5, 86.1, 124.4 |
+| all frames of the 15 s | 814, 825, 824 | 828, 828, 836 |
+| of them over 33 ms | 22, 17, 16 | 20, 20, 17 |
+| the longest, ms | 92.6, 127.2, 144.6 | 126.8, 149.2, 124.4 |
+| the rules' steps taken | 469, 470, 470 | 469, 470, 469 |
+| menus' files asked in the 15 s | 59, 61, 59 (8,928,136 to 9,333,963 B; the last byte 11.2 s after the first step) | 0 |
+| wait after RIDE at this window, s | 29.6, 29.4, 29.4 | 37.2, 37.3, 37.2 |
+
+No more of the ride's frames are over with the asking than without (8 to 10 against 6 to 11); the wait after RIDE
+is 7.6 to 7.9 s shorter. Both sides hold more frames over than the T53 rows did (3 to 6 and 5 to 9 then): the
+main's, not the asking's, or the machine's evening; UNKNOWN which. NOT MEASURED: the fast line (T53's row stands
+for 86743bcb, STATED for this tree), a real card.
+A SLIP, said: the first try of "without" ran the measure with main checked out, where the measure's file is not
+(exit 1 three times, 8:38 PM, no figure); run again from my branch against main's built dist.
+
+THE DRAW-COST ROW ON MAIN 6315bbcc (T54 landed: packs and the judged set moved), MEASURED, alone on my machine,
+main checked out and built (build exit 0, 8:12:37 to 8:12:56 PM), `node tests/doorways/draw-cost-check.mjs`
+8:12:56 to 8:29:42 PM, exit 0, PASS "the cost of the drawing is measured" (no second site named: nothing judged
+beside it). The densest stored ride of 16 that are the ipad window's own (3; on d76bc4f5: of 15, 2):
+judged/la1-1-none-seed-20261202-ipad.json, 154 bodies at step 39385, the 100 pictures steps 39335 to 39434 (the
+same ride, step and bodies as on d76bc4f5); ipad 2048 by 1536 px; Chromium 159.0.8154.6, SwiftShader.
+
+| | main 6315bbcc (T54) | main d76bc4f5 (T53) |
+|---|---|---|
+| draw calls a frame | 31.73 (the same in each of 3 runs) | 31.73 |
+| the frame's time at the 95th of 100, ms | 525.10, the middle of 550.30, 518.30, 525.10 | 508.50, of 520.30, 508.50, 485.90 |
+| by the body, ms | 4.02 (mean of the 3: 4.07) | 3.90 (3.87) |
+| the step of the rules, mean ms (the runs) | 3.24 (3.05, 3.22, 3.47) | 3.00 (2.95, 3.06, 2.99) |
+| the step: median, 95th, worst, ms | 2.80, 4.90, 21.80 | 2.70, 4.70, 13.10 |
+| steps over the time a step has at play (sim_step_hz) | 1 of 300 (the runs: 0, 1, 0) | 0 of 300 |
+
+The draw calls are the same; the 95th is 3.3% over the row of d76bc4f5 (16.60 ms), inside the spread of one
+build's own three runs (32.00 ms here, 34.40 there) and inside the rule's tenth. ONE step of 300 went over (21.80
+ms, run 2); the state was equal at step 39434 in all three runs. UNKNOWN whether that step is the machine's or the
+code's: one reading; the next row will say if it comes again.
+
 ## Dec 6, 2026, 8:12 PM MT: THE PEAK ROW OVER THE NEW MAIN 6315bbcc (T54 landed): merged, a red of the merge found and mended, handed to the apps builder
 
 THE APPS BUILDER'S ASK of 5:26 PM: "YOUR 86743bcb51ad44029379611e1614965eea782810 DOES NOT MERGE OVER THE NEW MAIN
