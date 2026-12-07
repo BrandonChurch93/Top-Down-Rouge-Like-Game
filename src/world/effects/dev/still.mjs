@@ -1620,6 +1620,10 @@ try {
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       // --pyre band|embers|rule: whose painter lays the Pyre Nova's ring (dev.ts, pyreAs; dev/pyre.ts, drafts); --pyrewords '{"stamps":32}': picks of the look to try
       if (typeof a.pyre === 'string') await w.page.evaluate(([by, words]) => window.effectsDev.pyreAs(by, words), [a.pyre, typeof a.pyrewords === 'string' ? JSON.parse(a.pyrewords) : {}]);
+      // --scenereduce: the scene's own Reduce Motion on; --flashing reduced|off: the word of the player's flashing handed to the scene (dev.ts, sceneMotion)
+      const keysReduce = a.scenereduce === true || a.scenereduce === 'true';
+      const keysFlashing = typeof a.flashing === 'string' ? a.flashing : null;
+      if (keysReduce || keysFlashing) await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [keysReduce, keysFlashing]);
       const said = [];
       for (const l of lays) {
         const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick]);

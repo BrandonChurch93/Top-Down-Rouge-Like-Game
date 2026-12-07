@@ -199,11 +199,13 @@ function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | un
 
 /**
  * THE FLASH OF A BOUNCE AND THE TICK OF THE NEW WAY: the painter of the scene's ring of the look
- * `stoneBounce`. It reads: x, y = the bounce's place on the ground; stateSince = the bounce's tick; `size2`
+ * `stoneBounce`. It reads: x, y = the bounce's place on the ground; stateSince = the bounce's tick, and where
+ * the ring tells none `t`, the share of its own life (MEASURED Dec 6, 2026 on the dev page's stills over main
+ * d76bc4f5: the scene's ring carries no `stateSince`, src/scenes/level/model.ts l.4709 to l.4726, though the
+ * contract words one, l.160; the flash then lives the scene's life of a spark, not STONE_FLASH.ticks); `size2`
  * first, whether `angle` tells the stone's new way (src/contracts/world.ts l.106 to l.118; NOT told on main
  * d76bc4f5, src/scenes/level/model.ts l.1648 to l.1652, and then no tick is laid); the bit REDUCE_MOTION of
- * `flags`. NOT read: `size` (the scene's loose length, a spark's, kinds.ts l.1041) and `t` (the share of a
- * spark's life). The ring names no stone, so the flash is laid for the stone's hit radius of the data
+ * `flags`. NOT read: `size` (the scene's loose length, a spark's, kinds.ts l.1041). The ring names no stone, so the flash is laid for the stone's hit radius of the data
  * (`stoneRadiusL`), with no Area: PICK, a knight with Area has a flash a little small for his stone.
  * `lightRadiusL`: the radius the bell's strike is cut for (its part.json's setting).
  *
@@ -218,19 +220,22 @@ function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | un
  */
 export function stoneBounce(book: FrameBook, stoneRadiusL: number, lightRadiusL: number, brightness: BrightnessOf = WHOLE): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
-    if (!(stoneRadiusL > 0) || !(lightRadiusL > 0) || item.stateSince === undefined || sink.now === undefined) return;
+    if (!(stoneRadiusL > 0) || !(lightRadiusL > 0)) return;
     const strike = book(STONE_LIGHT_FRAMES.strike), bolt = book(STONE_LIGHT_FRAMES.bolt);
     if (!strike || !bolt) return;
-    const age = sink.now - item.stateSince;
-    if (age < 0 || age >= STONE_FLASH.ticks) return;
-    const left = 1 - age / STONE_FLASH.ticks;
+    // how much of the flash is spent: by the rules' ticks from the bounce's tick where the ring tells one; where it tells none, by the share of its own life the scene tells
+    const told = item.stateSince !== undefined && sink.now !== undefined;
+    const spent = told ? (sink.now! - item.stateSince!) / STONE_FLASH.ticks : item.t;
+    if (!(spent >= 0) || spent >= 1) return;
+    const left = 1 - spent;
     const bright = brightness(sink);
     const y = item.y - settingNumber('shot_flight_height_L') * STONES.low;
     const word = sink.flashing;
     if (word !== FLASHING_OFF) {
       const still = ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
       const k = ((stoneRadiusL * STONES.share * STONE_FLASH.ofStone) / lightRadiusL) * (still ? 1 : 1 - STONE_FLASH.drawsIn * (1 - left));
-      const rot = STONE_FLASH.turn * (Math.abs(Math.trunc(item.stateSince)) % STONE_FLASH.turns);
+      // the stand is the bounce's own: of its tick where one is told, else of its place (the numbers are a hash's, not the game's)
+      const rot = STONE_FLASH.turn * (Math.abs(Math.trunc(told ? item.stateSince! : item.x * 97 + item.y * 61)) % STONE_FLASH.turns);
       const paint = clamp01(STONE_FLASH.body * (STONE_FLASH.bodyLast + (1 - STONE_FLASH.bodyLast) * left) * bright);
       if (word === FLASHING_REDUCED) {
         sink.picture(STONE_LIGHT_FRAMES.strike, item.x, y, strike.wL * k, strike.hL * k, rot, WHITE, Math.min(paint, LOOK.reducedCap), strike.ax, strike.ay, false);

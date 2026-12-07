@@ -82,9 +82,9 @@ import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../gl
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach } from '../reach';
 import { lightLeft } from '../weapons';
-import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
+import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
 import { pyreRing } from '../pyre';
-import { FIREBALL_PART_SETTING } from '../open';
+import { BELL_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
 import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
 import { planWord } from '../../../sim/weapons/plan_words';
@@ -306,6 +306,13 @@ const FROZEN_LOOK = 'frozen';
 /** The strength of the round disc a sheet sets beside the plan's shadow (assets-src/fx-stone/sheet_take.py, RIM_FILL: what the lead looked at). */
 const STONE_ROUND_DISC = 0.2;
 const STONE_PLACES: readonly (readonly [number, number])[] = [[1.5, -0.55], [1.95, 0.1], [-1.35, 0.9], [0.35, -1.6]];
+/**
+ * THE RUNE STONES' CORNER, A SHEET'S STAND-IN (the keys `stoneCornerA<age>`, flashHere): where the page's one stone bounced, in L from the knight, and the way it
+ * left by, in radians. Places of the page, not of a ride. The ways the page tells of its stone, by the shape's id, as `glaiveWays` below.
+ */
+const STONE_CORNER: readonly [number, number] = [1.7, -0.5];
+const STONE_CORNER_NEW_WAY = -2.2;
+const stoneWays = new Map<number, number>();
 /**
  * The ways the page tells of its stand-in glaives, by the id of the shape (the keys `glaiveOt<age>` and `glaiveBt<age>`): the scene of this main tells a flown circle no way
  * (the contract's line (B) is T52's), so the page's own line of the Rime Glaive writes `size2` (the data's step, the length of its last move) and `angle` into the item it hands the GAME'S painter, as the scene will.
@@ -1341,6 +1348,8 @@ const effectsDev = {
     const at = st.rider.pos;
     const near = [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0).sort((a, b) => Math.hypot(a.pos.x - at.x, a.pos.y - at.y) - Math.hypot(b.pos.x - at.x, b.pos.y - at.y))[0]?.pos ?? { x: at.x + 1, y: at.y };
     glaiveWays.clear();
+    stoneWays.clear();
+    const events: unknown[] = [];
     const laid: { what: string; weapon: string; shape: unknown; life?: { from: number; until: number }; form?: string }[] = [];
     const lay = (what: string, weapon: string, shape: unknown, life?: { from: number; until: number }, form?: string): void => { laid.push({ what, weapon, shape, ...(life ? { life } : {}), ...(form ? { form } : {}) }); };
     for (const what of whats) {
@@ -1378,6 +1387,28 @@ const effectsDev = {
           const into = Number(stones[2]) + i * STONE_PLACES.length;
           lay(what, STONE_LOOK, { kind: 'circle', x: at.x + dx, y: at.y + dy, r }, { from: now - into, until: now - into + span - 1 });
         });
+      }
+      // THE RUNE STONES' BOUNCE (../stones.ts, the game's painters; a sheet's stand-in): `stoneCornerA<age>` ONE stone `age` ticks after it bounced at STONE_CORNER, flown
+      // there from the knight at the first rank's speed of the data and away along STONE_CORNER_NEW_WAY; no Area. The stone is the rules' circle in a copy of the list of
+      // shapes, and it stands still there, so the scene tells it no way: the page writes `angle` and `size2` (the data's step) into the item it hands the GAME'S painter, as
+      // the scene tells a flown circle that moved (src/scenes/level/model.ts l.4098). THE BOUNCE is the rules' own event (weaponFired, beat bounce, at the corner, `age`
+      // ticks ago) handed to the scene, which lists its ring of the look stoneBounce itself and, on main d76bc4f5, tells it no way. A last letter: `W` the page writes the
+      // new way into the ring's item too (`size2` 1, as the contract words it; a STAND-IN for the scene's line, which reads no `way` of the event yet); `N` no event: the
+      // stone and its trace alone; `T` no event and no way told to the stone: the stone alone, as before this build.
+      const corner = /^stoneCornerA(\d+)([WNT]?)$/.exec(what);
+      if (corner) {
+        const age = Number(corner[1]);
+        const step = (settingNumbers('w_runestones_speed_L_s')[0] ?? 0) / ticksOf(1);
+        const flownIn = step > 0 ? Math.round(Math.hypot(STONE_CORNER[0], STONE_CORNER[1]) / step) : 0;
+        const span = ticksOf(settingNumber('w_runestones_life_s'));
+        const gameStone = runeStone(frameInfo, settingNumber(STONE_PART_SETTING), ticksOf(1), planShadow, (sink) => effects(sink).brightness);
+        const gameBounce = stoneBounce(frameInfo, settingNumber(STONE_PART_SETTING), settingNumber(BELL_PART_SETTING), (sink) => effects(sink).brightness);
+        if (corner[2] !== 'T') stoneWays.set(Number.MAX_SAFE_INTEGER - 1 - laid.length, STONE_CORNER_NEW_WAY);
+        register('shape', STONE_LOOK, ANY, (item, sink) => { const way = stoneWays.get(item.id); if (item.shape === 'circle') gameStone(way === undefined ? item : { ...item, size2: step, angle: way }, sink); });
+        register('ring', STONE_BOUNCE_LOOK, ANY, corner[2] === 'W' ? (item, sink) => gameBounce({ ...item, size2: 1, angle: STONE_CORNER_NEW_WAY }, sink) : gameBounce);
+        const cx = at.x + STONE_CORNER[0], cy = at.y + STONE_CORNER[1];
+        lay(what, STONE_LOOK, { kind: 'circle', x: cx + Math.cos(STONE_CORNER_NEW_WAY) * age * step, y: cy + Math.sin(STONE_CORNER_NEW_WAY) * age * step, r: settingNumber(STONE_PART_SETTING) }, { from: now - age - flownIn, until: now - age - flownIn + span - 1 });
+        if (corner[2] !== 'N' && corner[2] !== 'T') events.push({ type: 'weaponFired', tick: now - age, slot: 0, weapon: STONE_LOOK, form: 'base', beat: 'bounce', pos: { x: cx, y: cy } });
       }
       // THE CINDER HATCHETS' FAN (../hatchets.ts, the game's painter): `hatchets1t12R` the fan of rank 1 (the data's count over the data's angle) 12 ticks after it was loosed,
       // thrown to the knight's right (`L`: his left), each hatchet the rules' capsule from where it was a tick ago to where it is (src/sim/weapons/cinder_hatchets.ts), at the
@@ -1442,7 +1473,7 @@ const effectsDev = {
     // `censerNone`: the ride's own circle is taken out and none is laid: the still WITHOUT the smoke, against which a sheet's script measures where the smoke lies on the still with it
     const mine = laid.some((l) => l.weapon === 'censer') || whats.includes('censerNone');
     const kept = (st.shapes ?? []).filter((sh) => !(mine && (sh as unknown as { weapon: string }).weapon === 'censer'));
-    scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, []);
+    scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, events as never);
     // the Pyre Nova's ring stands for the picture as the Censer's circle does: the scene reads the list of shapes anew at every draw
     stood = mine || laid.some((l) => l.weapon === PYRE_LOOK || l.weapon === STONE_LOOK || l.weapon === HATCHET_LOOK || l.weapon === GLAIVE_LOOK) ? { tick: now, shapes: [...kept, ...shapes] } : null;
     return laid;
