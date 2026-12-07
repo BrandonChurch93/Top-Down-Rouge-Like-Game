@@ -17,7 +17,7 @@ import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
 import { inkAslantOf, sizeOf, tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
 import type { LayoutElement, LayoutFile } from '../layouts';
-import { lineCount, wordWidth } from '../own-words';
+import { lineCount, needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { designBox, ownMargin } from '../window-rule';
 import { nameOf, words as said } from '../words';
@@ -208,7 +208,14 @@ interface RowForm {
   top: number;
   least: number;
   mark: { el: LayoutElement; before: number; after: number; down: number } | null;
+  /** A list's line by the lines its name takes, as the file lays one: the name's room, the pill's top, the tags' top. */
+  names: Map<number, NameRoom>;
 }
+interface NameRoom { top: number; high: number; pill: number | null; tags: number | null }
+/** The name of a row, and the plate its rank change stands on in a list's line. */
+const nameIn = (row: LayoutElement): LayoutElement | undefined => kids(row).find((k) => k.name_id !== undefined);
+const pillOf = (row: LayoutElement): LayoutElement | undefined => { const words = rankWords(row); return words === null ? undefined : kids(row).find((k) => k !== words && holds(k, words)); };
+const tagTop = (row: LayoutElement): number | null => { const own = kids(row).filter((k) => k.text_key !== undefined); return own.length === 0 ? null : Math.min(...own.map((k) => boxOf(k)[Y]!)); };
 function formOf(rows: LayoutElement[]): RowForm | null {
   const stats = rows.flatMap(statsOf);
   if (stats.length === 0) return null;
@@ -229,8 +236,14 @@ function formOf(rows: LayoutElement[]): RowForm | null {
     const after = statsOf(row).filter((k) => boxOf(k)[X]! >= right(el) - HAIR && boxOf(k)[Y]! <= boxOf(el)[Y]! && bottom(k) >= bottom(el)).sort((a, b) => boxOf(a)[X]! - boxOf(b)[X]!)[0];
     if (before !== undefined && after !== undefined) mark = { el, before: boxOf(el)[X]! - right(before), after: boxOf(after)[X]! - right(el), down: boxOf(el)[Y]! - boxOf(before)[Y]! };
   }
+  const names = new Map<number, NameRoom>();
+  for (const row of rows) {
+    const name = nameIn(row);
+    const pill = pillOf(row);
+    if (name !== undefined && !names.has(name.lines ?? 1)) names.set(name.lines ?? 1, { top: boxOf(name)[Y]!, high: boxOf(name)[H]!, pill: pill === undefined ? null : boxOf(pill)[Y]!, tags: tagTop(row) });
+  }
   return {
-    list, pattern, mark,
+    list, pattern, mark, names,
     pad: Number.isFinite(pad) ? Math.max(0, pad) : 0,
     left: Math.min(...stats.map((el) => boxOf(el)[X]!)),
     top: Math.min(...stats.map((el) => boxOf(el)[Y]!)),
@@ -348,6 +361,32 @@ function layCard(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
 }
 
 /**
+ * THE NAME OF A LIST'S LINE TAKES THE LINES ITS WORDS ASK (research/round7/compose/look/chest/RULES.md l.100,
+ * rule 11: the name "is never shrunk to its cell; it takes two lines first"; the lead's row of Dec 6, 2026,
+ * 3:56 PM MT: "the figures of the Reliquary a bare line"). A file's line is composed for its sample's name: a
+ * line whose sample took two lines kept two lines' room for a name of one, the tags a bare line under it, and
+ * a line whose sample took one squeezed a name of two. The room is of the lines the name in hand asks in the
+ * cell's width: as the file lays a line of that many (the name's room, the pill's top, the tags' top), and
+ * the tags of this line's sample go with it.
+ * PICK (a file that composed no line of that many): the name keeps its top and is as high as its lines ask
+ * (`needOf`, the composer's own height of a box of words); the tags go down, or up, by what it changed; the
+ * pill stays.
+ */
+function nameRoom(row: LayoutElement, name: LayoutElement, form: RowForm, file: LayoutFile): void {
+  const need = needOf(name, file);
+  if (need === null || need.lines === (name.lines ?? 1)) return;
+  const as = form.names.get(need.lines);
+  const tags = kids(row).filter((k) => k.text_key !== undefined || TAG_MARK.test(k.name));
+  const stood = tagTop(row);
+  const down = as !== undefined && as.tags !== null && stood !== null ? as.tags - stood : as !== undefined ? as.top + as.high - bottom(name) : need.height - boxOf(name)[H]!;
+  name.box = [boxOf(name)[X]!, as?.top ?? boxOf(name)[Y]!, boxOf(name)[W]!, as?.high ?? need.height];
+  if (need.lines > 1) name.lines = need.lines; else delete name.lines;
+  const pill = pillOf(row);
+  if (pill !== undefined && as !== undefined && as.pill !== null) pill.box = [boxOf(pill)[X]!, as.pill, boxOf(pill)[W]!, boxOf(pill)[H]!];
+  for (const tag of tags) lowered(tag, down);
+}
+
+/**
  * The tags of a list's line: side by side from the file's place, the file's hairline between two, a new row
  * where the next does not hold in the line's width (the tags stand under the pill of the rank change, so the
  * whole line is their room; beside the pill, the room left of it). The line is as high as its rows of tags ask,
@@ -380,7 +419,7 @@ function layLine(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
     x += wide;
     made.push(copy);
   });
-  const high = Math.max(form.least, lines.length === 0 ? 0 : y + tall);
+  const high = Math.max(form.least, lines.length === 0 ? 0 : y + tall, ...rest.filter((k) => k === pill || k.text !== undefined).map(bottom));
   const grew = high - boxOf(row)[H]!;
   if (Math.abs(grew) >= HAIR) lineHigh(row, high);
   row.children = [...rest, ...made];
@@ -422,6 +461,63 @@ function restList(pane: LayoutElement, rows: LayoutElement[]): void {
   }
 }
 
+/** The highest thing shown of an element, on its holder's page: itself where it is drawn, else the highest of what it holds that is shown. */
+function shownTop(el: LayoutElement): number {
+  const under = kids(el).filter((k) => k.hidden !== true);
+  return under.length === 0 || el.part !== undefined || el.fill !== undefined || el.picture !== undefined ? boxOf(el)[Y]! : boxOf(el)[Y]! + Math.min(...under.map(shownTop));
+}
+
+/**
+ * THE LIST'S FRAME STANDS CENTRED IN ITS ROOM, on a file that holds no chest (research/round7/compose/look/
+ * chest/RULES.md l.105, rule 16: "The panel is as high as its lines ask and stands centred in its room. The
+ * opened chest is not drawn"; the lead's row of Dec 6, 2026, 3:56 PM MT, on the upright phone at Text 125 and
+ * 150, where the ranks of the game ask fewer lines than the composed sample and the frame kept its top: all the
+ * bare room lay under it, where the chest stands at Text 100).
+ * The room is between what stands over the frame as composed and what is SHOWN under it, across it, at the
+ * file's top (the gold block without the war chest's pill begins at its plate). The frame, with the note that
+ * stands under its last line (`notes`, `noteRoom`), has as much over it as under it, to the half of a unit;
+ * it never rises nearer to what stands over it than it keeps of its own lines (`inset`), and never ends lower
+ * than `lowest`, the foot the caller lets it have. Where its lines ask more than that it begins as high as it
+ * may, and the caller makes it a window that scrolls.
+ * PICK (the sideways phone: the rail stands beside the frame and nothing over it, and the file does not name
+ * its room): the frame's middle stays where the file has it, and the frame does not rise over the file's top.
+ * `stood` is the frame's top and foot as composed; `rides` goes with the frame (its window).
+ */
+function centred(elements: LayoutElement[], frame: LayoutElement, stood: readonly [number, number], inset: number, lowest: number, notes: LayoutElement[] = [], noteRoom = 0, rides: LayoutElement[] = []): void {
+  const across = elements.filter((el) => el !== frame && !rides.includes(el) && !notes.includes(el) && el.hidden !== true && el.pin === undefined && el.box !== undefined && boxOf(el)[X]! < right(frame) - HAIR && boxOf(frame)[X]! < right(el) - HAIR);
+  const over = across.filter((el) => bottom(el) <= stood[0] + HAIR).map(bottom);
+  const under = across.filter((el) => boxOf(el)[Y]! >= stood[1] - HAIR).map(shownTop);
+  const roof = over.length > 0 ? Math.max(...over) : null;
+  const floor = under.length > 0 ? Math.min(...under) : null;
+  const highest = roof === null ? stood[0] : roof + inset;
+  const high = boxOf(frame)[H]!;
+  const middle = roof !== null && floor !== null ? (roof + floor) / HALF : (stood[0] + stood[1] + noteRoom) / HALF;
+  const top = Math.max(highest, Math.min(Math.round((middle - (high + noteRoom) / HALF) * HALF) / HALF, lowest - high));
+  const by = top - boxOf(frame)[Y]!;
+  for (const el of [frame, ...rides]) lowered(el, by);
+}
+
+/**
+ * A list in the file's own window (the upright phone's chest of five at the largest Text size: the frame, and
+ * over it a window that holds the lines). Where the ranks of the game ask fewer lines than the window is high,
+ * every line stands whole and a bare band lay under the last (RULES.md l.126, rule 37: "never a bare band
+ * under the last whole row"; the lead's row of Dec 6, 2026, 3:56 PM MT: "the bare band under the last row"):
+ * the window ends on the foot of the last thing it shows and its frame is lower by as much, centred where the
+ * file holds no chest. A window whose lines ask more than it has stays as the file lays it.
+ */
+function ownWindow(elements: LayoutElement[], pane: LayoutElement, centre: boolean): void {
+  const frame = elements[elements.indexOf(pane) - 1];
+  const seen = kids(pane).filter((k) => k.hidden !== true);
+  if (seen.length === 0 || frame === undefined || frame.box === undefined || boxOf(frame)[Y]! > boxOf(pane)[Y]! + HAIR || bottom(frame) < bottom(pane) - HAIR) return;
+  const bare = boxOf(pane)[H]! - Math.max(...seen.map(bottom));
+  if (bare <= HAIR) return;
+  const stood: [number, number] = [boxOf(frame)[Y]!, bottom(frame)];
+  const inset = boxOf(pane)[Y]! - boxOf(frame)[Y]!;
+  pane.box = [boxOf(pane)[X]!, boxOf(pane)[Y]!, boxOf(pane)[W]!, boxOf(pane)[H]! - bare];
+  frame.box = [boxOf(frame)[X]!, boxOf(frame)[Y]!, boxOf(frame)[W]!, boxOf(frame)[H]! - bare];
+  if (centre) centred(elements, frame, stood, inset, stood[1], [], 0, [pane]);
+}
+
 /**
  * The rows that grew or closed, taken up by what holds them: what stands under a row in its frame moves by what
  * the row changed, from the frame's foot up, and a frame that is no window ends with its rows as it did. A
@@ -430,12 +526,13 @@ function restList(pane: LayoutElement, rows: LayoutElement[]): void {
  * "then the chest is not drawn ... what the player won comes first"). Returns what a frame still asks beyond
  * that (a list of the phone's largest Text sizes and a chest of five).
  */
-function restack(elements: LayoutElement[], rows: LayoutElement[], grew: Map<LayoutElement, number>, stood: Map<LayoutElement, number>): number {
+function restack(elements: LayoutElement[], rows: LayoutElement[], grew: Map<LayoutElement, number>, stood: Map<LayoutElement, number>, list: { centred: boolean } | null = null): number {
   let asks = 0;
-  const holders = new Set<LayoutElement | undefined>([...grew.keys()].map((row) => [...each(elements)].find((el) => kids(el).includes(row))));
+  const holders = new Set<LayoutElement | undefined>((list === null ? [...grew.keys()] : rows).map((row) => [...each(elements)].find((el) => kids(el).includes(row))));
   for (const holder of holders) {
     if (holder === undefined) continue;
     const was = bottom(holder);
+    const stoodAt = boxOf(holder)[Y]!;
     let all = 0;
     for (const row of [...grew.keys()].filter((r) => kids(holder).includes(r)).sort((a, b) => stood.get(b)! - stood.get(a)!)) {
       const by = grew.get(row)!;
@@ -443,8 +540,13 @@ function restack(elements: LayoutElement[], rows: LayoutElement[], grew: Map<Lay
       for (const k of kids(holder)) if (k !== row && boxOf(k)[Y]! >= at - HAIR) k.box = [boxOf(k)[X]!, boxOf(k)[Y]! + by, boxOf(k)[W]!, boxOf(k)[H]!];
       all += by;
     }
-    if (isPane(holder)) restList(holder, rows);
-    if (isPane(holder) || Math.abs(all) < HAIR || !elements.includes(holder)) continue;
+    if (isPane(holder)) {
+      restList(holder, rows);
+      if (list !== null) ownWindow(elements, holder, list.centred);
+      continue;
+    }
+    // A frame that is centred is centred though its lines ask what the file gave them: what is shown under it may be less than composed.
+    if ((Math.abs(all) < HAIR && list?.centred !== true) || !elements.includes(holder)) continue;
     holder.box = [boxOf(holder)[X]!, boxOf(holder)[Y]!, boxOf(holder)[W]!, boxOf(holder)[H]! + all];
     const under = elements.filter((el) => el !== holder && el.hidden !== true && boxOf(el)[Y]! >= was - HAIR && boxOf(el)[X]! < right(holder) && right(el) > boxOf(holder)[X]!);
     // The overflow's note stands under the last row (RULES.md, P2C-60 (e): "the overflow note stands S.gap under
@@ -455,6 +557,7 @@ function restack(elements: LayoutElement[], rows: LayoutElement[], grew: Map<Lay
     const noteRoom = notes.reduce((sum, n) => sum + boxOf(n)[H]! + (boxOf(n)[Y]! - was), 0);
     const page = Math.max(was, ...elements.filter((el) => el.hidden !== true && !(boxOf(el)[Y]! <= boxOf(holder)[Y]! && bottom(el) >= was && boxOf(el)[X]! <= boxOf(holder)[X]! && right(el) >= right(holder))).map(bottom));
     const limit = Math.max(Math.min(was, bottom(holder)), (worded.length > 0 ? Math.min(...worded.map((el) => boxOf(el)[Y]!)) - inset : page) - noteRoom);
+    if (list?.centred === true) centred(elements, holder, [stoodAt, was], inset, limit, notes, noteRoom);
     const over = bottom(holder) - limit;
     if (over > HAIR) {
       // The list asks more than the page has under it: it is a window that scrolls, as the composer lays the
@@ -621,6 +724,7 @@ function bindRow(row: LayoutElement, reward: Reward, lines: Line[], form: RowFor
   else { words.text_key = `run.chest.choice_badge_${reward.kind}`; delete words.vars; }
   // A file whose rows hold no stat line (a peak's small card: "the foot one line, the rank change", RULES.md l.113) shows none.
   if (form === null) return 0;
+  if (form.list) nameRoom(row, name, form, file);
   return form.list ? layLine(row, words, lines, form, file) : layCard(row, words, lines, form, file, grows, gave);
 }
 
@@ -1204,12 +1308,13 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
     if (Math.abs(by) >= HAIR) grew.set(row, by);
   });
   // A list's lines are taken up in their frame; a file's cards by their rows.
-  if (form !== null && !form.list) stackCards(elements, rows, grew, gave, stood, file); else restack(elements, rows, grew, stood);
   // The hairline under a row that is not shown goes with it.
   for (const el of each(elements)) {
     const m = /^hairline (\d+)$/.exec(el.name);
     if (m && Number(m[1]) >= Math.min(rows.length, rewards.length)) el.hidden = true;
   }
+  // A list's own window ends on the last thing it shows; on a file that holds no chest its frame stands centred in its room.
+  if (form !== null && !form.list) stackCards(elements, rows, grew, gave, stood, file); else restack(elements, rows, grew, stood, form?.list === true ? { centred: chestOn(file.elements) === null } : null);
 
   // Redraw: absent when not bought (LR21); its count is the charges left; dim with the reason's line (exact-rules D6).
   const owned = state.meta.start.purchases.chestRedraw;
