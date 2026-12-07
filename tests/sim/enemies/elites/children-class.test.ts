@@ -63,8 +63,7 @@ describe('the health class of an elite\'s summoned child is the one its card\'s 
     for (const c of summons) {
       const named = classesOfLine(c.heading);
       expect(named.length, `${c.heading}: one class word in its Strike line`).toBe(1);
-      // Read so that the file compiles before the hand's card has the word (the red commit): plain after it.
-      expect((c.summon as typeof c.summon & { childClass?: string | null }).childClass, c.heading).toBe(named[0]);
+      expect(c.summon!.childClass, c.heading).toBe(named[0]);
     }
   });
 

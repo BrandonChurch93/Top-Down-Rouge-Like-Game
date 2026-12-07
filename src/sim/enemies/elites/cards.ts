@@ -13,6 +13,7 @@ import { shapeBox } from '../../contract/index';
 import type { AnyShape, BoxShape, DamageClass, DangerMarkKind, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
+import { eliteChildClass } from './words';
 import { eliteLaneChevrons } from './way';
 
 /** The form of a card or of a mark, as this folder names it to the data agent (DATA2). */
@@ -173,6 +174,11 @@ export interface Clear {
 export interface Summon {
   /** The child's name in the catalogue, in the elite's own land. */
   child: string;
+  /**
+   * The health class the card's Strike line names of its child (./words.ts, eliteChildClass; l.21, l.77): the
+   * word the births hand to Host.spawnChild. Null: the line names none, and the roster's class stands.
+   */
+  childClass: string | null;
   spots(l: Lock): Vec[];
   clear: number;
   batch: number;
@@ -701,7 +707,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   const summonOf = (h: string, child: string, turns: readonly number[]): Summon => {
     const n = (k: string): number => eliteNumber(h, k);
     return {
-      child, clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      child, childClass: eliteChildClass(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
       spots: (l) => turns.map((a) => { const u = turn(l.ux, l.uy, a); return { x: l.ox + u.x * n('spot_L'), y: l.oy + u.y * n('spot_L') }; }),
     };
   };
@@ -720,8 +726,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     });
   };
   // The child's grace and its no pay (l.21) are built since Dec 6, 2026 (../play, the births: the Summoner's
-  // key on each child). What still waits: the child's class and gait where the roster's are not the card's.
-  const CHILD_WAITS = ['a child form (Fodder, Walk; l.21): CONTRACT 3, the births go through host.spawnChild and take the roster\'s class'];
+  // key on each child), and so is its health class (Summon.childClass, the word of the card's Strike line,
+  // handed to host.spawnChild). What still waits: the child's gait where the roster's is not the card's.
+  const CHILD_WAITS = ['a child\'s gait (Walk; l.21): CONTRACT 3, the births go through host.spawnChild and take the roster\'s gait'];
 
   // 1. Ironclad Captain (l.32). Both cards are read by name from the view.
   {
@@ -1289,7 +1296,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // PICK (l.472 "containing the clamped count (1 to 3) of neutral inner spawn spots": the plan names no places): the
     // disk's centre and, to each side of it, the place where a spawn circle touches the disk's rim from inside.
     const summon: Summon = {
-      child: 'Redcap Cutthroat', clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      child: 'Redcap Cutthroat', childClass: eliteChildClass(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
       spots: (l) => [AHEAD, LEFT, RIGHT].map((a, i) => {
         const u = turn(l.ux, l.uy, a);
         const off = i === 0 ? 0 : n('reach_L') - n('mark_L');
