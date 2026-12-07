@@ -8,6 +8,33 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 6, 2026, 10:47 PM MT, POINT 8: THE BODY'S OWN KEY ADDED OVER ITSELF FOR A HIT. ONE SHEET, NOTHING WIRED (the lead's line of 10:30 PM MT). Branch agent/world-bodies-added-hit, cut from the one sha 3a4f96ac. Working minutes 5103. No take made.
+
+THE ONE SHA BEFORE IT, 10:36 PM MT: 3a4f96acb6183931d007c70a313f271f707ecffa (agent/world-bodies-held-strip) = 87d8355c with the T55 trial head 9909ab68 merged under it; the merge touched no file of the bodies' folders (ASSETS.md took 19 rows of others). MEASURED alone 10:33:32 to 10:36:09 PM: tsc 0; quick list 104 files, 1733 passed, 0 failed, 53 skipped; build 0. Taken by the lead at 10:39 PM MT for the round after T55. boss-flash.json is made anew on the lead's word alone, if his join moves judged/la1-5-none-seed-20261202-phone-upright.json.
+
+WHAT IS BUILT (a lever of the dev page and its proof, nothing of the game):
+- `src/world/bodies/dev/dev.ts`, outlineStill, `hit.added` (a whole count): in the place of the hit's flat shape the page lays the frame the shape was made from, the body's own key, in the hit's colour by the blend add, so many times, each at the opacity the painter handed; it counts them (`addedLays`). The way of the trial `edgeDarkOn` of Dec 6, 1:27 AM MT, here for any body and in the ruled colour.
+- `src/world/bodies/dev/added-hit-still.mjs --seed 20261202 --out out/work/bodies/added-hit --leave body-la1-carrion-crow-swarm` (about 2 minutes): ranks every regular of land 1 by the mean L* of its own pixels (11 bodies; the Crow-Swarm left out, a flock), takes the darkest and the palest, and lays each with no hit, the flat shape plain, the flat shape in the ruled colour, and the key added 1, 2 and 4 times, under Flashing on and reduced, computer and upright phone, on the darkest place of land 1's painted floor.
+- `assets-src/body-common/added-hit-proof.py [--fault ..] [--pick ..]`: proves every pair of cells set side by side differs (108 measures), writes the record `assets-src/body-common/proof/added-hit.json` and the one sheet; `tests/world/bodies/added-hit.test.ts` (8 tests) holds the record's order.
+
+THE BODIES, MEASURED (mean L* alone on flat black, computer): the tougher Crossbowman 17.2 (the darkest; the knight painter's part, read only), the tougher Herald 19.2, Crossbowman 20.6, Herald 20.6, Boar Raider 22.7, Battering Rammer 22.9, Siege Sapper 23.3, Camp Looter 24.1, Rookery Gargoyle 26.6, Ogre-Knight 28.3, Gargoyle Hound 29.0 (the palest).
+
+MEASURED on the stills (the same in both windows within 0.3), held by the test as an order, the figures the record's:
+| body, word | flat plain: lift, lines kept | flat ruled | key x1 | key x2 | key x4 |
+|---|---|---|---|---|---|
+| dark, on | +78.0, -15 % | +74.7, -14 % | +16.4, 168 % | +28.7, 207 % | +45.7, 233 % |
+| dark, reduced | +30.0, 52 % | +28.7, 53 % | +6.2, 128 % | +11.9, 152 % | +21.6, 186 % |
+| pale, on | +66.1, -1 % | +62.8, -1 % | +22.6, 156 % | +34.4, 164 % | +47.0, 136 % |
+| pale, reduced | +25.1, 57 % | +23.8, 58 % | +9.5, 127 % | +17.4, 147 % | +28.1, 163 % |
+LIFT: the rise of the mean L* of the body's own pixels over no hit. LINES KEPT: the gap of L* between the darkest tenth of the body's pixels and its paler half, as a share of that gap with no hit. Blown out (L* 90 and over): flat plain 89 %, key x4 on the pale body 54 %, on the dark 30 %.
+A FAULT OF THE OTHER SHEETS' MEASURE, found here: "near white" (the darkest channel at 230 or over) calls the ruled warm white's own flat shape 0 % near white, its blue being 222. A record that counts near white is made anew with the wiring and must say the colour it reads (the lead's addendum 047); this sheet's words use the lightness instead and the record keeps both.
+
+WHAT A FRESH EYE WOULD FAULT (on the sheet, word for word): the flat shape is a paper cutout; the key added once on the dark body reads as the same body in a little more light; the added key's pulse grows with the body's own paleness, so a mixed crowd would flash unevenly; added four times a pale ring stands round the body, the warm parts burn orange and the red bolt tip turns pink, and the pale body is blown out over half of itself; under Flashing reduced the key added once is not seen, and the flat veil of today keeps about half of the lines.
+
+MY PICK (a pick, the lead rules): DO NOT BUILD THE ADDED KEY. Keep the flat shape in the ruled colour for Flashing on and the veil of today for reduced and the capped pulse. If it is built against this pick: added twice. My fault 1 of the colour's sheets (the flat cutout) stands for the pulse's 3 ticks and is not mended.
+
+STATED, not measured: the cost (n pictures for one); how any of it reads in motion (stills alone; no film made). NOT DONE: the iPad and the sideways phone; an elite, a giant or a boss; the palest floor (land 1's palest and darkest places are 5 L* apart: warm-hit.json).
+
 ## Dec 6, 2026, 10:25 PM MT, ROWS (a) AND (c): A HELD BODY UNDER MANY HITS, A TICK AT A TIME. FOUR SHEETS, NOTHING WIRED (the lead's order of 10:02 PM MT). Branch agent/world-bodies-held-strip, cut from the giant's cap c06eb5f7. Working minutes 5081. No take made.
 
 THE ROWS (my report of 8:24 PM MT): (a) "flicker or pop: a Medium body held under several weapons turns white as often as the scene lets a flash begin"; (c) "reduced: the veil is not told from the held body under the ice's wash and the hit's spark at 100 percent".

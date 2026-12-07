@@ -1,0 +1,662 @@
+{
+ "tree": "a59acc42996f46ba33a80efff556fd19f5f2e119, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "seed": 20261202,
+ "colours": [
+  {
+   "name": "plain",
+   "rgb": 16777215,
+   "key": "the shape as the painters lay it today (src/world/bodies/regular.ts, WHITE; plan.ts, HIT_SHAPE_RGB)"
+  },
+  {
+   "name": "ruled",
+   "rgb": 16774366,
+   "key": "DEAD_FUSE.warmWhite (src/world/effects/deadfuse.ts), the hit's colour by the lead's ruling of Dec 6, 2026, 10:02 PM MT; not wired"
+  }
+ ],
+ "ruled": 16774366,
+ "adds": [
+  1,
+  2,
+  4
+ ],
+ "capped": {
+  "rgb": 16777215,
+  "alpha": 0.35,
+  "ticks": 3
+ },
+ "floor": "darkest",
+ "nearWhiteFrom": 230,
+ "blownFromL": 90,
+ "bodyFrom": 0.5,
+ "linesShare": 0.1,
+ "fillShare": 0.5,
+ "seenOver": 15,
+ "picked": {
+  "window": "wide",
+  "land": "body-la1-",
+  "dark": {
+   "look": "body-la1-brigand-crossbowman-tougher",
+   "form": "regular",
+   "bodyPx": 3035,
+   "meanL": 17.2
+  },
+  "pale": {
+   "look": "body-la1-gargoyle-hound",
+   "form": "regular",
+   "bodyPx": 1516,
+   "meanL": 29.0
+  },
+  "rank": [
+   {
+    "look": "body-la1-brigand-crossbowman-tougher",
+    "form": "regular",
+    "bodyPx": 3035,
+    "meanL": 17.2
+   },
+   {
+    "look": "body-la1-warhorn-herald-tougher",
+    "form": "regular",
+    "bodyPx": 4092,
+    "meanL": 19.2
+   },
+   {
+    "look": "body-la1-brigand-crossbowman",
+    "form": "regular",
+    "bodyPx": 2974,
+    "meanL": 20.6
+   },
+   {
+    "look": "body-la1-warhorn-herald",
+    "form": "regular",
+    "bodyPx": 3933,
+    "meanL": 20.6
+   },
+   {
+    "look": "body-la1-boar-raider",
+    "form": "regular",
+    "bodyPx": 1950,
+    "meanL": 22.7
+   },
+   {
+    "look": "body-la1-battering-rammer",
+    "form": "regular",
+    "bodyPx": 6310,
+    "meanL": 22.9
+   },
+   {
+    "look": "body-la1-siege-sapper",
+    "form": "regular",
+    "bodyPx": 3072,
+    "meanL": 23.3
+   },
+   {
+    "look": "body-la1-camp-looter",
+    "form": "regular",
+    "bodyPx": 2863,
+    "meanL": 24.1
+   },
+   {
+    "look": "body-la1-rookery-gargoyle",
+    "form": "regular",
+    "bodyPx": 2733,
+    "meanL": 26.6
+   },
+   {
+    "look": "body-la1-ogre-knight",
+    "form": "regular",
+    "bodyPx": 8605,
+    "meanL": 28.3
+   },
+   {
+    "look": "body-la1-gargoyle-hound",
+    "form": "regular",
+    "bodyPx": 1516,
+    "meanL": 29.0
+   }
+  ],
+  "left": [
+   {
+    "look": "body-la1-carrion-crow-swarm",
+    "why": "a flock of small birds, not one body with lines of its own"
+   }
+  ]
+ },
+ "windows": {
+  "wide": {
+   "dark": {
+    "look": "body-la1-brigand-crossbowman-tougher",
+    "form": "regular",
+    "pxPerL": 106.66666666666667,
+    "bodyPx": 3035,
+    "linesPx": 304,
+    "fillPx": 1518,
+    "floorMeanL": 49.9,
+    "none": {
+     "nearWhitePct": 0.0,
+     "blownPct": 0.0,
+     "meanL": 19.2,
+     "linesL": 3.2,
+     "fillL": 30.2,
+     "linesKeptPct": 100
+    },
+    "on": {
+     "flat-plain": {
+      "nearWhitePct": 88.6,
+      "blownPct": 89.5,
+      "meanL": 97.2,
+      "linesL": 99.9,
+      "fillL": 95.8,
+      "linesKeptPct": -15,
+      "liftL": 78.0,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "flat-ruled": {
+      "nearWhitePct": 0.0,
+      "blownPct": 87.3,
+      "meanL": 93.9,
+      "linesL": 96.4,
+      "fillL": 92.5,
+      "linesKeptPct": -14,
+      "liftL": 74.7,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "added-1": {
+      "nearWhitePct": 4.4,
+      "blownPct": 6.5,
+      "meanL": 35.6,
+      "linesL": 7.6,
+      "fillL": 53.1,
+      "linesKeptPct": 168,
+      "liftL": 16.4,
+      "hitLays": 1,
+      "addedLays": 1
+     },
+     "added-2": {
+      "nearWhitePct": 9.6,
+      "blownPct": 13.9,
+      "meanL": 47.9,
+      "linesL": 12.6,
+      "fillL": 68.5,
+      "linesKeptPct": 207,
+      "liftL": 28.7,
+      "hitLays": 1,
+      "addedLays": 2
+     },
+     "added-4": {
+      "nearWhitePct": 22.0,
+      "blownPct": 30.8,
+      "meanL": 64.9,
+      "linesL": 22.2,
+      "fillL": 85.2,
+      "linesKeptPct": 233,
+      "liftL": 45.7,
+      "hitLays": 1,
+      "addedLays": 4
+     }
+    },
+    "reduced": {
+     "flat-plain": {
+      "nearWhitePct": 0.0,
+      "blownPct": 0.3,
+      "meanL": 49.2,
+      "linesL": 40.8,
+      "fillL": 54.9,
+      "linesKeptPct": 52,
+      "liftL": 30.0,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "flat-ruled": {
+      "nearWhitePct": 0.0,
+      "blownPct": 0.2,
+      "meanL": 47.9,
+      "linesL": 39.3,
+      "fillL": 53.6,
+      "linesKeptPct": 53,
+      "liftL": 28.7,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "added-1": {
+      "nearWhitePct": 0.9,
+      "blownPct": 1.6,
+      "meanL": 25.4,
+      "linesL": 4.5,
+      "fillL": 39.1,
+      "linesKeptPct": 128,
+      "liftL": 6.2,
+      "hitLays": 1,
+      "addedLays": 1
+     },
+     "added-2": {
+      "nearWhitePct": 2.3,
+      "blownPct": 4.3,
+      "meanL": 31.1,
+      "linesL": 6.1,
+      "fillL": 47.1,
+      "linesKeptPct": 152,
+      "liftL": 11.9,
+      "hitLays": 1,
+      "addedLays": 2
+     },
+     "added-4": {
+      "nearWhitePct": 6.4,
+      "blownPct": 9.5,
+      "meanL": 40.8,
+      "linesL": 9.6,
+      "fillL": 59.9,
+      "linesKeptPct": 186,
+      "liftL": 21.6,
+      "hitLays": 1,
+      "addedLays": 4
+     }
+    }
+   },
+   "pale": {
+    "look": "body-la1-gargoyle-hound",
+    "form": "regular",
+    "pxPerL": 106.66666666666667,
+    "bodyPx": 1516,
+    "linesPx": 159,
+    "fillPx": 758,
+    "floorMeanL": 49.9,
+    "none": {
+     "nearWhitePct": 0.0,
+     "blownPct": 0.0,
+     "meanL": 31.1,
+     "linesL": 6.7,
+     "fillL": 48.6,
+     "linesKeptPct": 100
+    },
+    "on": {
+     "flat-plain": {
+      "nearWhitePct": 88.1,
+      "blownPct": 89.3,
+      "meanL": 97.2,
+      "linesL": 99.3,
+      "fillL": 98.9,
+      "linesKeptPct": -1,
+      "liftL": 66.1,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "flat-ruled": {
+      "nearWhitePct": 0.0,
+      "blownPct": 86.7,
+      "meanL": 93.9,
+      "linesL": 95.8,
+      "fillL": 95.4,
+      "linesKeptPct": -1,
+      "liftL": 62.8,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "added-1": {
+      "nearWhitePct": 19.1,
+      "blownPct": 23.3,
+      "meanL": 53.7,
+      "linesL": 16.0,
+      "fillL": 81.5,
+      "linesKeptPct": 156,
+      "liftL": 22.6,
+      "hitLays": 1,
+      "addedLays": 1
+     },
+     "added-2": {
+      "nearWhitePct": 35.5,
+      "blownPct": 39.1,
+      "meanL": 65.5,
+      "linesL": 24.7,
+      "fillL": 93.5,
+      "linesKeptPct": 164,
+      "liftL": 34.4,
+      "hitLays": 1,
+      "addedLays": 2
+     },
+     "added-4": {
+      "nearWhitePct": 51.7,
+      "blownPct": 54.7,
+      "meanL": 78.1,
+      "linesL": 41.0,
+      "fillL": 98.1,
+      "linesKeptPct": 136,
+      "liftL": 47.0,
+      "hitLays": 1,
+      "addedLays": 4
+     }
+    },
+    "reduced": {
+     "flat-plain": {
+      "nearWhitePct": 0.0,
+      "blownPct": 0.0,
+      "meanL": 56.2,
+      "linesL": 43.1,
+      "fillL": 67.1,
+      "linesKeptPct": 57,
+      "liftL": 25.1,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "flat-ruled": {
+      "nearWhitePct": 0.0,
+      "blownPct": 0.0,
+      "meanL": 54.9,
+      "linesL": 41.7,
+      "fillL": 65.8,
+      "linesKeptPct": 58,
+      "liftL": 23.8,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "added-1": {
+      "nearWhitePct": 1.7,
+      "blownPct": 6.1,
+      "meanL": 40.6,
+      "linesL": 10.0,
+      "fillL": 63.2,
+      "linesKeptPct": 127,
+      "liftL": 9.5,
+      "hitLays": 1,
+      "addedLays": 1
+     },
+     "added-2": {
+      "nearWhitePct": 11.7,
+      "blownPct": 17.3,
+      "meanL": 48.5,
+      "linesL": 13.2,
+      "fillL": 74.7,
+      "linesKeptPct": 147,
+      "liftL": 17.4,
+      "hitLays": 1,
+      "addedLays": 2
+     },
+     "added-4": {
+      "nearWhitePct": 26.3,
+      "blownPct": 31.1,
+      "meanL": 59.2,
+      "linesL": 19.4,
+      "fillL": 87.8,
+      "linesKeptPct": 163,
+      "liftL": 28.1,
+      "hitLays": 1,
+      "addedLays": 4
+     }
+    }
+   }
+  },
+  "phoneUpright": {
+   "dark": {
+    "look": "body-la1-brigand-crossbowman-tougher",
+    "form": "regular",
+    "pxPerL": 128.5889229720473,
+    "bodyPx": 4406,
+    "linesPx": 441,
+    "fillPx": 2203,
+    "floorMeanL": 49.8,
+    "none": {
+     "nearWhitePct": 0.0,
+     "blownPct": 0.0,
+     "meanL": 19.3,
+     "linesL": 3.2,
+     "fillL": 30.3,
+     "linesKeptPct": 100
+    },
+    "on": {
+     "flat-plain": {
+      "nearWhitePct": 88.8,
+      "blownPct": 89.7,
+      "meanL": 97.3,
+      "linesL": 99.9,
+      "fillL": 96.0,
+      "linesKeptPct": -14,
+      "liftL": 78.0,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "flat-ruled": {
+      "nearWhitePct": 0.0,
+      "blownPct": 87.3,
+      "meanL": 93.9,
+      "linesL": 96.4,
+      "fillL": 92.7,
+      "linesKeptPct": -14,
+      "liftL": 74.6,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "added-1": {
+      "nearWhitePct": 4.3,
+      "blownPct": 6.7,
+      "meanL": 35.6,
+      "linesL": 7.7,
+      "fillL": 53.2,
+      "linesKeptPct": 168,
+      "liftL": 16.3,
+      "hitLays": 1,
+      "addedLays": 1
+     },
+     "added-2": {
+      "nearWhitePct": 9.8,
+      "blownPct": 13.7,
+      "meanL": 47.8,
+      "linesL": 12.7,
+      "fillL": 68.4,
+      "linesKeptPct": 206,
+      "liftL": 28.5,
+      "hitLays": 1,
+      "addedLays": 2
+     },
+     "added-4": {
+      "nearWhitePct": 21.9,
+      "blownPct": 30.1,
+      "meanL": 64.9,
+      "linesL": 22.5,
+      "fillL": 85.3,
+      "linesKeptPct": 232,
+      "liftL": 45.6,
+      "hitLays": 1,
+      "addedLays": 4
+     }
+    },
+    "reduced": {
+     "flat-plain": {
+      "nearWhitePct": 0.0,
+      "blownPct": 0.2,
+      "meanL": 49.3,
+      "linesL": 40.8,
+      "fillL": 55.0,
+      "linesKeptPct": 52,
+      "liftL": 30.0,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "flat-ruled": {
+      "nearWhitePct": 0.0,
+      "blownPct": 0.1,
+      "meanL": 47.9,
+      "linesL": 39.4,
+      "fillL": 53.7,
+      "linesKeptPct": 53,
+      "liftL": 28.6,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "added-1": {
+      "nearWhitePct": 0.8,
+      "blownPct": 1.8,
+      "meanL": 25.5,
+      "linesL": 4.6,
+      "fillL": 39.2,
+      "linesKeptPct": 128,
+      "liftL": 6.2,
+      "hitLays": 1,
+      "addedLays": 1
+     },
+     "added-2": {
+      "nearWhitePct": 2.6,
+      "blownPct": 4.3,
+      "meanL": 31.1,
+      "linesL": 6.2,
+      "fillL": 47.2,
+      "linesKeptPct": 151,
+      "liftL": 11.8,
+      "hitLays": 1,
+      "addedLays": 2
+     },
+     "added-4": {
+      "nearWhitePct": 6.8,
+      "blownPct": 9.4,
+      "meanL": 40.8,
+      "linesL": 9.7,
+      "fillL": 59.9,
+      "linesKeptPct": 186,
+      "liftL": 21.5,
+      "hitLays": 1,
+      "addedLays": 4
+     }
+    }
+   },
+   "pale": {
+    "look": "body-la1-gargoyle-hound",
+    "form": "regular",
+    "pxPerL": 128.5889229720473,
+    "bodyPx": 2211,
+    "linesPx": 225,
+    "fillPx": 1106,
+    "floorMeanL": 49.8,
+    "none": {
+     "nearWhitePct": 0.0,
+     "blownPct": 0.0,
+     "meanL": 31.0,
+     "linesL": 6.6,
+     "fillL": 48.6,
+     "linesKeptPct": 100
+    },
+    "on": {
+     "flat-plain": {
+      "nearWhitePct": 88.1,
+      "blownPct": 88.9,
+      "meanL": 97.1,
+      "linesL": 99.3,
+      "fillL": 98.7,
+      "linesKeptPct": -1,
+      "liftL": 66.1,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "flat-ruled": {
+      "nearWhitePct": 0.0,
+      "blownPct": 86.9,
+      "meanL": 93.8,
+      "linesL": 95.9,
+      "fillL": 95.3,
+      "linesKeptPct": -1,
+      "liftL": 62.8,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "added-1": {
+      "nearWhitePct": 19.2,
+      "blownPct": 23.7,
+      "meanL": 53.5,
+      "linesL": 15.7,
+      "fillL": 81.3,
+      "linesKeptPct": 156,
+      "liftL": 22.5,
+      "hitLays": 1,
+      "addedLays": 1
+     },
+     "added-2": {
+      "nearWhitePct": 35.2,
+      "blownPct": 39.1,
+      "meanL": 65.2,
+      "linesL": 24.4,
+      "fillL": 93.3,
+      "linesKeptPct": 164,
+      "liftL": 34.2,
+      "hitLays": 1,
+      "addedLays": 2
+     },
+     "added-4": {
+      "nearWhitePct": 51.4,
+      "blownPct": 54.2,
+      "meanL": 77.8,
+      "linesL": 40.5,
+      "fillL": 97.8,
+      "linesKeptPct": 136,
+      "liftL": 46.8,
+      "hitLays": 1,
+      "addedLays": 4
+     }
+    },
+    "reduced": {
+     "flat-plain": {
+      "nearWhitePct": 0.0,
+      "blownPct": 0.0,
+      "meanL": 56.1,
+      "linesL": 43.1,
+      "fillL": 67.0,
+      "linesKeptPct": 57,
+      "liftL": 25.1,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "flat-ruled": {
+      "nearWhitePct": 0.0,
+      "blownPct": 0.0,
+      "meanL": 54.8,
+      "linesL": 41.6,
+      "fillL": 65.8,
+      "linesKeptPct": 58,
+      "liftL": 23.8,
+      "hitLays": 1,
+      "addedLays": 0
+     },
+     "added-1": {
+      "nearWhitePct": 1.8,
+      "blownPct": 6.0,
+      "meanL": 40.5,
+      "linesL": 9.8,
+      "fillL": 63.2,
+      "linesKeptPct": 127,
+      "liftL": 9.5,
+      "hitLays": 1,
+      "addedLays": 1
+     },
+     "added-2": {
+      "nearWhitePct": 11.7,
+      "blownPct": 17.3,
+      "meanL": 48.3,
+      "linesL": 13.0,
+      "fillL": 74.6,
+      "linesKeptPct": 147,
+      "liftL": 17.3,
+      "hitLays": 1,
+      "addedLays": 2
+     },
+     "added-4": {
+      "nearWhitePct": 26.1,
+      "blownPct": 30.8,
+      "meanL": 58.9,
+      "linesL": 19.2,
+      "fillL": 87.6,
+      "linesKeptPct": 163,
+      "liftL": 27.9,
+      "hitLays": 1,
+      "addedLays": 4
+     }
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The hit as the body's own key added over itself beside the flat shape of today, the darkest and the palest regular of land 1, Flashing on and reduced, computer and upright phone, at 100 percent and enlarged, main 6315bbcc - 1458x3190.jpg",
+  "bytes": 1939918,
+  "width": 1458,
+  "height": 3190
+ }
+}
