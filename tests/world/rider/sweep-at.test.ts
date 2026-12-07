@@ -227,7 +227,9 @@ describe('another beat tried by a proof page (Proof.sweep): an offer on a film, 
 });
 
 describe('the sweep\'s beat as the rig tells it (assets-src/mount-destrier/holycut.py)', () => {
-  const marks = JSON.parse(readFileSync(join(ROOT, 'assets-src/mount-destrier/holy-three-rig-marks.json'), 'utf8')) as { sweep: { turnDeg: Record<string, Record<string, number>> } };
+  type Beat = Record<'near' | 'far', Record<'gallop' | 'halt', [number, number, number]>>;
+  const marks = JSON.parse(readFileSync(join(ROOT, 'assets-src/mount-destrier/holy-three-rig-marks.json'), 'utf8')) as { sweep: { beat: Beat } };
+  const film = JSON.parse(readFileSync(join(ROOT, 'assets-src/mount-destrier/holy-sweep-film.json'), 'utf8')) as { offer: Beat };
 
   it('is told for every key of the horse and for each of the three pictures, the rearing keys as the halt\'s', () => {
     expect(Object.keys(raised.sweep).sort()).toEqual([...KEYS].sort());
@@ -238,17 +240,31 @@ describe('the sweep\'s beat as the rig tells it (assets-src/mount-destrier/holyc
     for (const key of rig.gallop) expect(raised.sweep[key]).toEqual(raised.sweep[rig.gallop[0]!]);
   });
 
-  it('turns both wings FURTHER the way the stop turns the near one (they rise), by the marks\' own turns, and moves no picture from its place: no new picture, the rig alone', () => {
+  it('lays each wing, where the beat is whole, by the marks\' own beat of its gait: moved by the marks\' L and turned by the marks\' degrees about its root: no new picture, the rig alone', () => {
     const rad = (deg: number): number => (deg * Math.PI) / 180;
     for (const [gait, key] of [['gallop', rig.gallop[0]!], ['halt', rig.halt[0]!]] as const) {
       for (const [word, n] of [['near', raised.near], ['far', raised.far]] as const) {
-        const [x, y, rot] = raised.sweep[key]![n]!;
-        expect([x, y], `${n} ${key}`).toEqual([0, 0]);
-        expect(rot, `${n} ${key}`).toBeCloseTo(rad(marks.sweep.turnDeg[word]![gait]!), 4);
-        expect(Math.sign(rot), `${n} ${key}`).toBe(Math.sign(raised.stop[raised.near]![2]));
+        const [x, y, rot] = raised.sweep[key]![n]!, [mx, my, deg] = marks.sweep.beat[word][gait];
+        expect(x, `${n} ${key}`).toBeCloseTo(mx, 4);
+        expect(y, `${n} ${key}`).toBeCloseTo(my, 4);
+        expect(rot, `${n} ${key}`).toBeCloseTo(rad(deg), 4);
       }
     }
     for (const n of NAMES) for (let i = 0; i < 3; i++) expect(raised.sweepStop[n]![i], n).toBeCloseTo(raised.sweep[rig.halt[0]!]![n]![i]! - raised.sweep[rig.gallop[0]!]![n]![i]!, 4);
+  });
+
+  it('is the offer of the film as ruled (the lead, Dec 7, 2026, 8:50 AM MT: `THE OFFER GOES INTO THE RIG AT BOTH GAITS AS MARKED (assets-src/mount-destrier/holy-sweep-film.json l.10)`)', () => {
+    expect(marks.sweep.beat).toEqual(film.offer);
+  });
+
+  it('turns the near wing the OTHER way than the stop turns it, at both gaits (down and out from him, clear of the cape), and leaves the far wing where it is at the gallop', () => {
+    for (const key of [rig.gallop[0]!, rig.halt[0]!]) {
+      const rot = raised.sweep[key]![raised.near]![2]!;
+      expect(rot, key).not.toBe(0);
+      expect(Math.sign(rot), key).toBe(-Math.sign(raised.stop[raised.near]![2]!));
+    }
+    for (const key of rig.gallop) expect(raised.sweep[key]![raised.far], key).toEqual([0, 0, 0]);
+    expect(raised.sweep[rig.halt[0]!]![raised.far]![2]).toBeLessThan(0);
   });
 
   it('leaves the ring where it is: the ring is moved by no sweep', () => {

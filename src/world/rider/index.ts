@@ -98,7 +98,7 @@ interface Wing { states: string[]; word: string; fromStage: number; cue: string;
  * right) and its turn in radians, clockwise; `stop`: what is added to it on a key of the gallop by the share of
  * his riding speed he has lost (`RiderPose.slack`), so that the wing rises as the cape falls. THE SWEEP'S BEAT AT
  * THIS STAGE (the lead's ruling of Dec 7, 2026, 7:25 AM MT: `the ONE picture turned further by the rig through the
- * beat, no new picture`): `sweep`, a key of the horse: what is added to each picture's place and turn where the wing
+ * beat, no new picture`; which way and how far: his ruling of 8:50 AM MT on the film): `sweep`, a key of the horse: what is added to each picture's place and turn where the wing
  * is whole in its beat (`wingOpen`), and `sweepStop`, what is added to that on a key of the gallop by the speed lost.
  */
 interface Raised { fromStage: number; near: string; far: string; ring: string; at: Record<string, Record<string, number[]>>; stop: Record<string, number[]>; sweep: Record<string, Record<string, number[]>>; sweepStop: Record<string, number[]> }
@@ -1095,8 +1095,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // THE SWEEP (src/contracts/world.ts, WorldItem.sweepAt: the tick of his last sweep of the Wings of Light, earlier
     // by the gate's ticks the world has stood since, so that the sink's tick less it is the sweep's age): the wing
     // plays its beat by that age. At the stage of the wing, the state's frame (`wingState`); at the stage after, the
-    // ONE picture turned further by the rig's `sweep` times the share the wing is in its beat (`wingOpen`), both
-    // wings alike and the ring not at all. PICK: under every word of Flashing alike (his picture moving, no light).
+    // ONE picture moved and turned by the rig's `sweep` times the share the wing is in its beat (`wingOpen`), each
+    // wing by its own figures and the ring not at all. RULED: under every word of Flashing alike (his picture moving, no light).
     const holy = holyStage(item);
     const high = RIG_WING.raised;
     const swept = item.sweepAt === undefined ? undefined : (sink.now ?? 0) - item.sweepAt;
