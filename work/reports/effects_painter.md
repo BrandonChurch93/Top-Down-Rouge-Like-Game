@@ -1,5 +1,17 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 1:20 AM MT: THE RUNE STONES JOIN DIM_IN_MARK (the lead's ruling of 1:13 AM on the sheet of O1895), red first, in the ONE sha of the sparks over main 82bb6099
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 1:20 AM MT Dec 7 (clock read 1:20 AM). Takes: 36 made in all (STATED), none new. Working minutes since the start (Dec 3, 2:32 AM MT): 5688.
+
+- THE LEAD'S RULINGS OF 1:13 AM on the sheet: (1) no weapon recoloured by palette; (2) the mark's dark edge and pale line OVER the listed weapons' looks, the fill under: his row in kit/REQUESTS.md, the scene's builder with the marks' painter, and I make the same 24 cases anew as the after sheet when it stands on a head; (3) the Rune Stones join DIM_IN_MARK, a working pick of the lead beyond the plan's list; (4) the Fireball under the second safe palette goes to Brandon as one picture; (5) the Horn's gust and the hand at step 974: a row, the weapons' builder measures it.
+- RED 145d8902 (tests/world/effects/stones.test.ts: the list holds the Stones' look and the line's painter says `dimInMark`; tests/world/effects/weapons.test.ts: the list by name, the Stones last). MEASURED red on those two files: 37 tests, 35 passed, 2 failed, each by its clause. GREEN 159d9a48 (src/world/effects/weapons.ts: the name in DIM_IN_MARK, its comment says whose pick it is and how to undo it).
+- OF THE PLAN'S LIST (game-plan/BALANCE-weapons.md l.1208 on this tree) NOT IN THE CODE'S LIST TODAY: the Storm Falcons, the Saint's Ray, the Plague Mire and five of the six fusions (Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn, Comet Flail). Why: this folder names no line of the register for their looks yet (MEASURED: none of those eight ids is named in src/world/effects/index.ts or weapons.ts), and the list holds only looks it paints.
+- MEASURED on 159d9a48, 1:14 to 1:19 AM: tsc 0; vitest tests/app tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts: 144 files, 2,438 passed, 0 failed, 0 skipped, 5 expected fail, 1 todo; build 0. Beside it, five files of others that read the dimming (tests/sim/contract/world-dim-in-mark.test.ts, tests/scenes/level/dim-view.test.ts, rune-stones.test.ts, whole-over-foes.test.ts, tests/sim/contract/world-whole-over-foes.test.ts): 23 passed, 0 failed. The whole npm test was not run.
+- NOT MEASURED: a still of the Stones inside a mark after the change (it rides in the after sheet).
+
 ## Dec 7, 2026, 1:13 AM MT: THE SHEET OF ROW O1895 (four weapons beside a danger mark in the three palettes; nothing built), THE SPARKS' 0.7 UNDER REDUCED AND OFF (red first, over the landed main 82bb6099), a fault of the first ten minutes said (the palette reaches no door of the app), F's question on steel_blood_fade_s answered
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
