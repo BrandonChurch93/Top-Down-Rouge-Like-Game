@@ -2,6 +2,329 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 10:48 PM MT: MEASURED: `HitFlash_rgb` is in the data (addendum 047's row, red first). Code ec0ffc103e1fd3aaee0095f05338f63a5a6aa6e1 (over merge c52355f77880912b275eff277491ca61d019363e of 8fb771138ae855a7863cf72ca9156dcb4b2b7378 under e8b2d59bb9230ae1a522a28ccded22860d09c0ff). THE DATA SET IS MOVED: d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889 (was a79c99d3).
+
+1. THE MERGE (c52355f7, 10:43 PM MT, automatic; the head the lead's mail of 10:42 PM names): three paths, kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md, kit/addenda/047-a-hits-pulse-is-warm-white.md and kit/addenda/README.md; no file of my piece. Under it stand the T55 trial head 9909ab68 (merge 6af18ca2) and my piece.
+
+2. THE TWO NEW FILES OF kit/addenda/ READ FOR A SETTING.
+- 046 (at a let-go he keeps the way he rode): "## The settings: None new"; it reads `rider_stop_s` (game-plan/BALANCE-feel.md l.262), which the data holds from the plan. NO ROW.
+- 047 (a hit's pulse is warm white): "## The setting", one list line at l.11, `HitFlash_rgb` = #FFF4DE. ONE ROW, below.
+
+3. THE ROW, RED FIRST. tests/data/hit-flash-colour.test.ts (2 tests; no name and no value typed in it: the name and the writing are the list line's, the kind is the one the data gives the plan's other names of that ending). RED at 10:43:18 PM MT, 2 failed ("the one row of pipeline/addenda.where.tsv that names addendum 047: expected [] to have a length of 1"). Then the row of `pipeline/addenda.where.tsv` (l.19: 047-a-hits-pulse-is-warm-white.md, `## The setting`, why) and `npm run data`: 1,357 settings read (1,356 before; 76 from the kit's addenda, 75 before), 0 settings differ from the plan plus the overrides, 0 differ between two places of the plan. GREEN at 10:44:26 PM MT, 2 passed.
+
+What the data holds now (ADDITIVE ONLY: the diff of src/data/settings.json is six lines added and none changed; src/data/settings.ts one name more in `SettingName`; no export renamed):
+- src/data/settings.json: `"HitFlash_rgb": { "kind": "colour", "parsed": true, "raw": "#FFF4DE", "value": "#FFF4DE" }`, the kind of the plan's 12 other colours (`edge_ivory_rgb`, `contact_shadow_rgb`, ...).
+- src/data/provenance/settings.json: file kit/addenda/047-a-hits-pulse-is-warm-white.md, line 11, heading `## The setting`, source addendum, where pipeline/addenda.where.tsv line 19.
+- HOW A PAINTER READS IT: `settingWord('HitFlash_rgb')` of src/data (the string "#FFF4DE"), as src/world/marks/facing.ts l.76 reads `contact_shadow_rgb` (`rgb(settingWord(...))`) and src/scenes/level/kinds.ts l.1357 reads it by its own pattern. The test asks that door too.
+
+4. THE LIST OF THE UNREAD SETTINGS: a row of the kind `unbuilt` for `HitFlash_rgb` in `pipeline/settings-unread.read.tsv` (MEASURED 10:45 PM MT: no file under src/ but the data's own names it; drawn today by typed values, src/world/bodies/plan.ts l.405 `const HIT_SHAPE_RGB = 0xffffff;` and src/world/bodies/regular.ts l.28 `const WHITE = 0xffffff;`). 139 of 139 rows stand; offers 24 of 24. The row goes when the painters' wiring is merged under my piece.
+
+5. MEASURED on ec0ffc103e1fd3aaee0095f05338f63a5a6aa6e1's own tree (staged whole, committed after with no change), alone, 10:45:33 to 10:47:00 PM MT: data:check 0 (data set d4e5fbe5...); plan-values 0; tsc 0; build 0; tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts: 93 files, 430 passed, 0 failed, 0 skipped (10:45:56 to 10:46:29 PM). `node --test pipeline/tests/`: 288 of 288 (10:47:15 to 10:48 PM, on the staged tree). `node src/app/doorways/touch-wordings.mjs --check`: current (text.json not changed). `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files (10:48 PM).
+
+A STORED RIDE: no file of src/sim, bots/, replays/ or judged/ is changed, and the rule is paint alone (the addendum's rule 6, STATED). But the data set's hash moves, and MEASURED at 10:48 PM MT by `git grep` over this head: all 16 stored rides (the files of replays/ and judged/ that hold a `dataHash`) name 0d23a57c, the trial head's; my head's is d4e5fbe5 (and was a79c99d3 since d4d6a887). So the line of the data set of tools/pre-push.mjs (l.246 to l.275: MOVED where a stored ride names another data set than the head's) reads MOVED for 16 of 16 on this head. Not run by me: that tool, and any replay. I made no ride anew (the lead's word: once, on his join of the movers).
+
+DISK: 3,730 MB free at the fetch of 8fb77113 (under 4 GB; said to the lead at 10:43 PM, after the fetch and not before it: my slip). No gc, no repack.
+
+NOT DONE: the whole `npm test` (the lead's rule); the painters' wiring and its test (theirs); the dead fuse's own value as a setting (the addendum's rule 5: a row of the open list); `weapon_mark_colour_rule`, `dreadlie-1`, addendum 022's row (ruled no).
+
+## Dec 6, 2026, 10:41 PM MT: MEASURED: the five checks on trial/t55 9909ab68, that head merged under my piece, the swing's pace measured apart from the hand, LA1's gold read. Code a1624646a0943e730c64312634611a2a57aa06d6 (over merge 6af18ca2bd1b4d99e5c76f36ee6cd12a420d86e7 of 9909ab68e4cf39ee658bd6d89d853088275ffc59 under 66f75e69835177f84879895c30c46dc91a900906). The data set is not moved: a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722.
+
+1. THE FIVE CHECKS ON trial/t55 9909ab68e4cf39ee658bd6d89d853088275ffc59 (tree af3f8ad4ca556c909c8a5f8a1e9bdcb4c039b688, read back from my fetch by full sha at 10:32:04 PM MT; a detached checkout of a clean tree, nothing beside it on my machine, GIT_NO_LAZY_FETCH=1). MEASURED, 10:32:52 to 10:34:12 PM MT:
+
+| Check | Result | Ended |
+|---|---|---|
+| `npm run data:check` | exit 0; "src/data/ equals a fresh build, 99 files"; data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0 (the same as d2c9fdb1's MANIFEST, l.367) | 10:32:56 PM |
+| `node tools/plan-values.mjs --check` | exit 0; 13 settings, 4 windows, 5 enemy classes; the 12 named settings equal settings.json; the plan commit equals the MANIFEST (540d55cd) | 10:32:56 PM |
+| `node --test pipeline/tests/` | exit 0; 271 tests, 271 passed, 0 failed, 0 skipped | 10:33:29 PM |
+| `npx vitest run tests/data` | exit 0; 83 files, 390 passed, 0 failed, 0 skipped | 10:34:00 PM |
+| `node pipeline/mutation-pictures.mjs --check` | exit 0; PASS, 37 files of public/assets/mutations are the recipe's (37,557,308 B loaded, 1,799,554 B as files) | 10:34:12 PM |
+
+The tree was clean after the five. The trial head's data set is the one of the pieces taken for T55 (0d23a57c); my piece for the round after moves it to a79c99d3 (the view `landRuleNames`, d4d6a887), as mailed then.
+
+2. THE MERGE (6af18ca2, 10:34:34 PM MT, automatic, no hand in it; never rebased, never forced). The merge base is d2c9fdb1 (MU rev 2). 797 files differ from my head before it; of pipeline/ it moves `pipeline/PICTURE-MEMORY.tsv` and `pipeline/art/` (LEVELS.tsv, held.json, ui_kit.mjs, three proofs) alone, none mine; of src/data/, tests/data/, assets-src/mutations/, public/assets/mutations/ and my report: NO FILE. No new file of kit/addenda/ came with it (047 is not on this head). WHETHER A STORED RIDE MOVES: my piece changes no file of src/sim, bots/, replays/ or judged/ and the merge left the data set of my piece as it was (a79c99d3, `npm run data` on the merged tree: 0 settings differ; the tree unchanged by it). The data set of my piece DIFFERS from the trial head's (a79c99d3 against 0d23a57c) by the view `landRuleNames` and the notes of d4d6a887; a ride stored with the data set's hash in it moves by that, as I said at d4d6a887; UNKNOWN which stored rides carry the hash: I made none anew and read none.
+
+After the merge my hand readings were checked against the merged tree, and one commit over the merge (a1624646a0943e730c64312634611a2a57aa06d6) puts them right in `pipeline/settings-unread.read.tsv`: `tier2_hp`, `tier2_dmg`, `tier2_xp` (src/sim/enemies/index.ts l.1090 to l.1099) and `breakable_avg_gold` (src/sim/field/index.ts l.450 to l.451) read again by hand at their new lines; the row of `level_up_long_press_s` goes, since the game reads it now (src/app/hand-moment/data.ts l.36 `restData`, asked by src/app/core.ts l.1792; commit fc864060 on the trial head). MEASURED after: settings 138 of 138 stand (139 before; "Readings of a name the list now places (0)"); offers 24 of 24; words 128 of 128.
+
+3. `weapon_anim_scale_rule` APART FROM THE HAND (66f75e69, before the merge). tests/data/anim-scale-in-play.test.ts, 7 tests: the test writes the plan's sentence itself (game-plan/BALANCE-weapons.md l.79: the scale is the period over the swing's end when the period is the shorter, else 1; the period the greater of `cooldown_min_s` and the cooldown over the rate) and asks nothing of the hand's `animScale`. With the Longbow at each of the 6 rows of its check and the attack rate set so the period is 3/2, 3/4, 1/2 and 1/4 of `w_longbow_anim_s`, the tick of the first hit is the plain one less ticks(windup) plus ticks(windup x scale). NOT RED FIRST: green at its first run, 10:24:58 PM MT; shown able to fail at 10:25:28 PM with the scale forced to 1 (6 failed, "expected 14 to be 16"), then restored (7 passed). NOT MEASURED: the hit span, the swing's end, and any weapon but the Longbow.
+
+4. THE GOLD OF LA1 (14,497 in the ride against the model's 15,584; a gap of 1,087, 7.0 percent). READ, no file changed.
+MEASURED from the model (research/round8/model/balance_model_corrected.py, read by `git show`, run in /tmp with its own `cell` and the campaign of its `def campaign` for land 1, n=40, 10:27:31 to 10:27:37 PM MT; it ends at 15,584 and 12.2 attempts, the figures of research/round8/model/balance_model_corrected_output.txt l.11):
+
+| Level | Model: gold on arrival | Ride: gold on arrival (STATED) | Model: attempts | Model: banked here |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 1.00 | 1,178 |
+| 2 | 1,178 | 1,205 | 1.00 | 1,172 |
+| 3 | 2,350 | 2,380 | 1.00 | 1,344 |
+| 4 | 3,694 | 3,858 | 1.00 | 1,332 |
+| 5 | 5,026 | 5,231 | 1.12 | 1,447 |
+| 6 | 6,473 | 6,803 | 1.18 | 1,508 |
+| 7 | 7,981 | 8,139 | 1.07 | 1,420 |
+| 8 | 9,401 | 9,467 | 1.31 | 1,588 |
+| 9 | 10,989 | 11,040 | 1.24 | 1,495 |
+| 10 (the lord) | 12,484 | 12,582 | 2.32 | 3,101 |
+| after | 15,584 | 14,497 | 12.2 in all | |
+
+STATED: the ride's column, work/reports/riders_builder.md l.100 to l.137 (the campaign ride on b61a879d, 20 rides an attempt; its record under out/work/bots/campaign/ was never committed, so I could not read the ride's gold of each attempt: UNKNOWN).
+THE READING: on arrival at the lord the ride holds 12,582 and the model 12,484 (the ride 98 ahead, 0.8 percent): levels 1 to 9 bank the same. The whole gap arises at the lord's level, where the model banks 3,101 and the ride 1,915 (14,497 less 12,582). The model clears the lord 42 in 100 at each attempt (45 at the eighth) and so stands 2.32 attempts there, each banking about 1,335 on average (1,959 on a clear, about 870 on a defeat); the ride cleared it 15 of 20 at each of three attempts (STATED), which by the same weighting is 1.31 attempts. 1.31 attempts at about 1,460 an attempt is the ride's 1,915. So: the ride's lord is easier than the model's (75 in 100 against 42), fewer lost attempts are ridden there, and their defeat gold (about 870 each) is not banked. It is no fault of the gold's rules: a clear banks 1,959 in the model, and the ride's mean of about 1,460 at 75 in 100 fits a clear near 1,660 to 1,960 with a defeat of 870 to 0 (an ESTIMATE from two STATED figures, not a measure). The question it leaves is the lord's clear rate (75 against the model's 42), which is the riders' and the lord's builders' row, not the data's: a row for the mapper, low.
+
+5. MEASURED on a1624646a0943e730c64312634611a2a57aa06d6's own tree (staged whole, committed after with no change), alone, 10:39:14 to 10:41:03 PM MT: data:check 0 (data set a79c99d3...); plan-values 0; tsc 0; build 0; tests/data + tests/engine-math.test.ts + tests/no-clock.test.ts: 92 files, 428 passed, 0 failed, 0 skipped (10:39:56 to 10:40:29 PM). Before staging, on the same tree but for nothing: `node --test pipeline/tests/` 288 of 288 (10:37:16 to 10:38:27 PM); `npm run data` 0 settings differ, the tree unchanged. `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files (10:41 PM). `node src/app/doorways/touch-wordings.mjs --check`: "app-wordings.json is current" (10:41 PM) (text.json not changed by me).
+
+DISK: 4,155 MB free before the fetch, 4,127 after it, 3,737 after the checkout of the trial head (under 4 GB, over the 3 GB I must leave); no gc, no repack.
+
+NOT DONE: the whole `npm test` (the lead's rule); no stored ride made anew (the lead's word); the row of 047 (not on main); `weapon_mark_colour_rule` by a measure; the hit span and end of the swing's pace and the other weapons; `dreadlie-1`; addendum 022's row (ruled no).
+
+## Dec 6, 2026, 10:22 PM MT: MEASURED: the rules of words looked up in play, and the tenth number of the land rules' view; c7ea13e5850166284d7358dda488925afa01067c (over 2af8926b). The data set is not moved
+
+1. THE SNAG'S FADE (the tenth number of `views.landRuleAttacks`, `recovery_s` 0.30; game-plan/ENEMIES-behaviours.md l.543: "0.30 s harmless fade; tips unhook, fold and become flat leaf scraps"). MEASURED by reading: the hand reads the snag's card for its Tell and its Strike alone (src/sim/enemies/landrule.ts l.263, l.270) and lays the patch to end at `liveAt` plus the live time (l.310); no line of code of src/world, src/scenes or src/app asks a card for its 'Recovery' but the Dead Fuse's (src/world/effects/index.ts l.437). So no line of the game reads the 0.30 s. UNKNOWN: what a player sees at the snag's end (not run; a patch's painter stands in src/world/marks/paint.ts). A row for the mapper, the enemies' builder's or the marks' painter's; a fade of 0.3 s in land 2, not a fault of the first ten minutes.
+
+2. THE RULES OF WORDS (the rows of the kind `rule` of pipeline/settings-unread.read.tsv; my list said "not measured by a run"). A rule is no number: the hand builds it as words. I looked for the owner's test that holds each in play, by the test's own NAME (I did not read the tests' bodies), and ran those files alone, 10:17:37 to 10:17:54 PM MT: 11 files, 591 passed, 0 failed.
+
+| The rule | In play by | |
+|---|---|---|
+| `aim_hold_when_empty` | tests/sim/weapons/longbow.test.ts l.42; storm_falcons.test.ts l.94 | named |
+| `aim_strongest_rule` | part_aim.test.ts l.90, l.161 (the file's head l.4 names the rule) | named |
+| `rider_turn_instant` | tests/sim/rider/dir.test.ts l.88, "(c) it turns at once with his steering" | named |
+| `w_bulwark_block_rule` | iron_bulwark.test.ts l.224, l.241 | named |
+| `w_glaive_pierce` | rime_glaive.test.ts l.114, "every foe it passes is hit once a leg" | named |
+| `w_lance_couch_pierce` | knight_lance.test.ts l.61, "a couched thrust that hits every foe in its lane" | named |
+| `w_mire_place_rule` | plague_mire.test.ts l.124, l.158, l.172 | named |
+| `w_runestones_bounce_rule` | rune_stones.test.ts l.133, "each on a foe it has not hit" | named |
+| `w_fireball_quiver_rule` | fusions.test.ts l.193 (the fusion's ball); the Fireball's own test of it not looked for | in part |
+| `weapon_anim_scale_rule` | contract3.test.ts l.951 asks the hand's own `animScale` for what it expects | NOT measured apart from the hand |
+| `w_longbow_spare_rule` | no test of the weapon's names the spare arrows; MEASURED by a test of mine (below) | measured |
+| `weapon_mark_colour_rule` | as its row said before; not looked at again | not done |
+
+`w_longbow_spare_rule` ("with fewer foes than arrows, spare arrows go to the nearest foe again", game-plan/BALANCE-weapons.md l.300): tests/data/longbow-spare-in-play.test.ts, 3 tests, with the weapons' own fixture (tests/sim/weapons/helper.ts, read and not changed). One row of the plan's check looses more than one arrow a shot (the evolved row, 3). On it a lone foe takes all 3; of two foes at a right angle the nearer takes 2 and the farther 1. Not red first (a measure, green at its first run, 10:19:03 PM MT); shown able to fail at 10:19:32 PM by a wrong expectation ("expected [ 2, 1 ] to deeply equal [ 1, 2 ]"), restored.
+
+MEASURED on c7ea13e5's own tree (staged whole, committed after with no change), alone, 10:21:06 to 10:22:31 PM MT: data:check 0 (data set a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722); plan-values 0; tsc 0; build 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 91 files, 421 passed, 0 failed, 0 skipped. Before the staging, on the same files: `node --test pipeline/tests/` 288 of 288; `node pipeline/settings-unread.mjs`: 139 of 139 rows stand; `node pipeline/data-unread.mjs`: 24 of 24 stand.
+
+NOT DONE: the whole `npm test` (the lead's rule); `weapon_anim_scale_rule` and `weapon_mark_colour_rule` by a measure of their own; addendum 022's row (ruled no), LA1's gold, `dreadlie-1` as before.
+
+## Dec 6, 2026, 10:13 PM MT: MEASURED: the 16 second doors of the third list, in a table and read by hand; one finding; 2af8926b47c2ea474b2ac17066486f0fae6418f4 (over 19acec44). The data set is not moved
+
+WHAT. The third list counted 16 exports "another door to a view the game takes otherwise" and named them on one line. It now tells each in a table: the export, the view, by which other export and in which file by its name after `views` the game takes that view, and the code outside the game that takes the export (`secondDoors` of pipeline/lib/dataunread.mjs; pipeline/data-unread.mjs stops if the table's exports are not the ones it counted). No row by hand is asked of a second door: the view is read.
+
+RED FIRST: test 8 of pipeline/tests/dataunread.test.mjs, red at 10:09:28 PM MT by the missing export, green with the function. Its third case (a view the game takes by another export names that export) was written with the function and was not red alone.
+
+READ BY HAND, 16 of 16 (each: what the game takes in the door's place, MEASURED by reading the lines named):
+
+| The door | The game takes | Fault |
+|---|---|---|
+| `bossTimeMarks` | the lord's time from the level's own fights (`levels`, `at_s` where `lord`; src/sim/contract/data.ts l.154 to l.161); tests/data/views.test.ts l.54 to l.56 holds the view equal to them | none |
+| `hitFlashMostPerS` | `views.hitFlashMostPerS.order` in three files for the WORDS; the COUNT by a reader of the scene's own (below) | THE FINDING |
+| `bossHelperCaps` | `bossHelperCap(role)` in the boss's role files | none |
+| `bestiaryHealthCaps`, `lordClassCaps` | `bestiaryClasses(id)` (src/ui/binders/codex_bestiary.ts l.167); tests/data/bestiary-classes.test.ts l.26 and l.29 hold them equal | none |
+| `eliteTrimClasses` | `eliteTrimOfCard`, `eliteTrimClass` (src/sim/enemies/elites/reads.ts) | none |
+| `lordFight` | `lordFightOfLand` (tests/data/lord-fights.test.ts l.20: the same object) | none |
+| `courtyardPillarRing` | `courtyardPillars` | none |
+| `eliteAttack`, `eliteAttackHas` | `eliteAttackNumber` and `views.eliteAttacks.cards` (src/sim/enemies/elites/reads.ts l.23) | none |
+| `inheritedAttack` | `inheritedAttackNumber` | none |
+| `behaviourAttack`, `behaviourAttackHas` | `behaviourAttackNumber` and `views.behaviourAttacks.cards` (src/sim/enemies/reads.ts l.16, src/world/bodies/plan.ts l.603) | none |
+| `kitNumberHas` | `kitNumber` | none |
+| `eliteMoveSoundLines` | `eliteMoveDeathLines` and `views.eliteMoveSounds` (src/sound/elite.ts l.16, l.19; src/sound/low.ts l.23) | none |
+| `fieldNumberUnit` | `fieldNumberSize` (src/app/field-numbers.ts l.19, under a marked PICK on the unit) | none |
+
+THE FINDING (a row for the mapper, the scene's owner's; no fault a player meets). src/scenes/level/kinds.ts l.1976 to l.1984 (`planFlashesMostPerS`) finds the cell of the plan's table that holds "flashes/s" and takes the number by a pattern; its comment says "the number has no name of its own there yet, which is asked of the lead". The data names it since: `hitFlashMostPerS(word)` of src/data (view `hitFlashMostPerS`, game-plan/GAME-PLAN-settings.md l.353 and l.96). MEASURED by tests/data/hit-flash-most-in-play.test.ts (1 test): the scene's reader and the data's give the same count for each word of the setting, on 3 and 3, reduced 1 and 1, off 0 and 0. So the scene may ask the data on a measured line and drop the pattern. Not red first (a measure, green at its first run, 10:05:43 PM MT); shown able to fail by a wrong expectation right after (1 failed: "expected 3 to be 4"; no stamp read), restored.
+
+ALSO, for addendum 047 (the lead's question of 10:05 PM): the hit's warm white #FFF4DE stands nowhere in the plan or the data, only typed as 0xfff4de at src/world/effects/deadfuse.ts l.82. My pick of the name, taken by the lead at 10:08 PM: `HitFlash_rgb`, under one heading "The setting". Its row of pipeline/addenda.where.tsv is written red first when 047 is on main.
+
+ALSO, by the lead's order of 10:08 PM (T55's trial stopped at tests/tools/git-reads.test.ts): the tools' builder has the paths my two readers of the mutation pictures can ask of the commit. pipeline/mutation-pictures.mjs l.82: research/round7/compose/art/art_index.json, research/round7/compose/dk/art.py, research/round7/compose/art/artlib.py; tests/data/mutation-pictures.test.ts l.48: the index alone; both only where the tree has not written the file out. MEASURED on my clone: none of the three is written out, all three objects are in the store. UNKNOWN: whether a fresh clone of the gate holds them.
+
+MEASURED on 2af8926b's own tree (staged whole, committed after with no change), alone, 10:11:36 to 10:13:03 PM MT: data:check 0 (data set a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722); plan-values 0; tsc 0; build 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 90 files, 418 passed, 0 failed, 0 skipped. `node --test pipeline/tests/`: 288 of 288 (run before the staging, on the same files). `node pipeline/data-unread.mjs`: 24 of 24 rows stand.
+
+NOT DONE: the whole `npm test` (the lead's rule); the scene's reader is not changed (not my folder); the eight rules of words, addendum 022's row, LA1's gold, `dreadlie-1` as before.
+
+## Dec 6, 2026, 10:03 PM MT: MEASURED: the land rules' own cards and three rows of the table of attacks, beside what the game reads; 19acec449a8856f3d9c981a6dfa536a9431573ff (over c4a0808df020e4d8be06933ecff0a46bd4685caa; the lead's yes of 9:57 PM; tests/data and two rows of the third list; THE DATA SET IS NOT MOVED)
+
+Two rows of the third list said "not measured". Each has a test now, written to call the game's own readers.
+
+1. `views.landRuleAttacks` (c4a0808d, `tests/data/land-rule-attacks-in-play.test.ts`, 4 tests). The three cards of the view are the cards of the three rules the hands name (`SNAG_RULE`, `GLAMOUR_RULE`, `FORMATION_RULE`). 9 of the view's 10 numbers are the hands' own:
+
+| The rule's card | the hand reads | the view names | same |
+|---|---|---|---|
+| Briar Snags | `snagRadius()` × 2; `snagTimes().tell`; `.live` | `diameter_L` 0.9; `tell_s` 0.6; `live_s` 2 | 3 of 3 |
+| Fae Glamour | `glamourMeasures()`: offset, clearance, appear, step, dissolve | `offset_L` 0.75, `clearance_L` 0.1, `appear_s` 0.25, `step_s` 0.22, `dissolve_s` 0.2 | 5 of 5 |
+| Geometric Formation | `fileRelease()` | `release_L` 2 | 1 of 1 |
+
+The tenth, the snag's `recovery_s` 0.30 ("0.30 s harmless fade", game-plan/ENEMIES-behaviours.md l.543), is read by no line of src/sim/enemies/landrule.ts (MEASURED: the card's name stands on l.263, l.270 and l.311 alone); it is a picture's time, and which file of the scene plays the fade I did NOT read.
+
+THE FINDING (a row for the mapper, the enemies' builder's; no fault a player meets): two of the three hands read BY PLACE under marked PICKs that name their own end: src/sim/enemies/glamour.ts, over `glamourMeasures`: "To undo: the four places below, when the data names them"; src/sim/enemies/formation.ts, over `fileRelease`: "To undo: this place, when the data names it". The data names them: `landRuleAttackNumber(card, key)`, on main: views.json of main 6315bbcc holds the ten numbers of the three cards (MEASURED by git show); the view itself came with DV23 7b122c42 (STATED by work/OWED.md l.514). A swap changes no play on this plan.
+
+2. `views.attackSpeeds` (this sha, `tests/data/attack-speeds-in-play.test.ts`, 2 tests). 3 of the 11 rows are what the game reads, found with no name typed in the test: the gaits' four speeds are `gaitSpeed(data, i)` of src/sim/enemies/bodies.ts (1.8, 2.4, 3.2, 4.4 L/s); the speed and the tell of Breaker Charge (8 L/s, 1.1 s) and of Skylord Swoop (10 L/s, 1.2 s) are the settings `<row>.pace_L_per_s` and `<row>.tell_s` a boss's kit reads. NOT MEASURED, the other 8 rows: four of their speeds (5.82, 6.86, 6.96, 7.69) stand as a number in no other file of the data (MEASURED by a walk of views.json, enemy-card-measures.json, kit-cards.json, settings.json, attack-cards.json): they are the model's quotient of a card's length by its time; to set them beside the game would need a hand map of row to card, names typed. MY PICK: not built. The Stampede's row is held by tests/sim/director/stampede-ring.test.ts (STATED by its lines 14 and 32 to 33; not mine, not run by me).
+
+RED: neither test was red first: each is a measure whose answer I did not know, green at its first run. That each can fail was shown once by a wrong expectation: land rules 9:57:20 PM MT (3 failed, 1 passed; "expected 0.9 to be 1.9"); attack speeds 10:01:13 PM (2 failed; "Slow: expected 1.8 to be close to 2.8"); each put back.
+
+MEASURED on each sha's own tree (staged whole, committed after with no change), alone:
+
+- c4a0808d, 9:57:57 to 9:59:36 PM: data:check 0; plan-values 0; tsc 0; build 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 88 files, 415 passed, 0 failed, 0 skipped.
+- this sha, 10:01:31 to 10:03:02 PM: data:check 0; plan-values 0; tsc 0; build 0; the same list: 89 files, 417 passed, 0 failed, 0 skipped. `node pipeline/data-unread.mjs`: 24 of 24 rows stand.
+- NOT RUN on these two: `node --test pipeline/tests/` (no file it reads moved but the rows' notes of the TSV; 287 of 287 on 00194364); the whole `npm test` (the lead's rule).
+
+## Dec 6, 2026, 9:55 PM MT: MEASURED: the hand's count of a Summoner's cast is the data's `rosterRaise` for the five Summoners; 00194364ba9190d84d895dfcad20df8f5dd14b52 (the lead's yes of 9:51 PM; tests/data and one row of the third list; THE DATA SET IS NOT MOVED)
+
+Finding 1 of the block below said NOT MEASURED. Now MEASURED by `tests/data/roster-raises-in-play.test.ts` (2 tests), which calls the game's own `castCount`, `summonerCard` and `swarmBody` (src/sim/enemies/summoner.ts) on the game's own data (`buildData()`), for every body of `views.rosterRaises.order`:
+
+| Summoner | the hand's count (`castCount`) | the view's (`rosterRaise(body).count`) |
+|---|---|---|
+| Coven Hexer | 2 | 2 |
+| Mirage Priest | 3 | 3 |
+| Dread Herald | 3 | 3 |
+| Ring-Weaver | 2 | 2 |
+| Gate Prelate | 3 | 3 |
+
+and the body the hand adds (`swarmBody`) is the body the view names as raised, for all five. So the stand-in may be swapped for `rosterRaise(body).count` with no change of play on this plan; the swap is the enemies' builder's (src/sim/ is not mine).
+
+RED: the test was NOT red first: it is a measure whose answer I did not know. It was green at its first run (9:51 PM). That it can fail: run once with the view's count of the first body raised by one, 9:51:58 PM MT: "Coven Hexer: ... expected 2 to be 3", 1 failed, 1 passed; the line put back, 2 passed. One mend after: the type `Ctx` is imported from src/sim/contract/index (tsc said so; vitest does not check types).
+
+MEASURED on this sha's own tree (staged whole, committed after with no change), alone, 9:52:49 to 9:54:20 PM MT: `npm run data:check` 0; `node tools/plan-values.mjs --check` 0; `npx tsc --noEmit` 0; `npm run build` 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 87 files, 411 passed, 0 failed, 0 skipped (86 and 409 before); `node --test pipeline/tests/` (9:55 PM): 287 of 287; `node pipeline/data-unread.mjs`: 24 of 24 rows stand. The whole `npm test`: NOT RUN (the lead's rule).
+
+## Dec 6, 2026, 9:50 PM MT: THE THIRD LIST: what the data offers that no file of the game takes; cf8a61dd325d5d1c3df08b684a4b43939cbd37c4 (my own row, told to the lead at 9:37 PM; a list and no gate; pipeline/ alone; THE DATA SET IS NOT MOVED: a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722)
+
+Why: the two older lists ask whether the game NAMES a setting or a key of the words. Neither asks whether the game TAKES what the data built for it: 56 views and 298 exports, many of them made on an agent's asking. A view nobody reads is either the model's, or a number the game still gets by a way of its own (a pattern over the plan's words, a stand-in, a typed number).
+
+What it is:
+
+- `node pipeline/data-unread.mjs` (`--write <file>`, `--root`, `--at`): the list. Reader `pipeline/lib/dataunread.mjs` (`importsOf`, `offersOf`, `viewsReached`, `howTaken`). A file of the game takes an export when it imports it by name from a module of the data; a view when its lines hold `views.<name>` or `views['<name>']`, or when it takes an export whose lines reach the view. Every file is read without its comments (`pipeline/lib/nocomment.mjs`).
+- `pipeline/data-unread.read.tsv`: 24 rows read by hand, one for each view no file of the game takes (11) and each such export that stands for no view (13); kinds `OFFER_KINDS` of `pipeline/lib/readings.mjs` (an added export; nothing there changed). Each row's line was found by its words by a script; no number of a line was typed. The list checks each row against the tree at every run.
+- One paragraph of `pipeline/README.md`.
+
+RED FIRST: `pipeline/tests/dataunread.test.mjs`, its first four tests at 9:37:41 PM MT (the module missing); the fifth (the readings' kinds) at 9:40:10 PM; the seventh (`export ... from`, a running `import(...)`) at 9:46:58 PM. The sixth (three dots, a part's name in a type, a word of a sentence) was written AFTER the mend it holds and was NOT run red: it holds three faults I met on the first run of the list on the real tree (12 views and 37 exports then; 11 and 43 after the mend).
+
+MEASURED on cf8a61dd's own tree (staged whole before the runs, committed after with no change), alone, 9:47:57 to 9:49:23 PM MT:
+
+- `node --test pipeline/tests/` (before the staging, the same tree): 287 tests, 287 pass, 0 fail (280 before).
+- `npm run data:check` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 86 files, 409 passed, 0 failed, 0 skipped.
+- `node pipeline/data-unread.mjs`: 23 typed modules, 298 exports (146 that hold a value, 152 types), 56 views; 748 files of the game's code, 2,364 files of code outside it. Views: 45 taken by the game, 11 by code outside it alone, 0 by no file. Exports that hold a value: 99 by the game, 4 through another export, 41 by code outside alone, 2 by no file. Types: 21, 131, 0, 0. Read by hand: 24 of 24; 24 stand; 0 without a reading.
+- What the list cannot see, as it says itself: 0 files hand the views on whole; 0 take a module whole under one name; 0 hand the data on by `export ... from` or ask for it while they run; 6 JSON files of the data are imported past the typed modules (ui/styles.json by 16 files, ui/rules.json 9, settings.json 2, catalogue.json, ui/kit_parts.json, ui/icons.json 1 each).
+- NOT RUN: `npm run data` (no reader of the data changed; data:check is green), the two older lists (their code is not touched; `readings.mjs` gained one export), the whole `npm test` (the lead's rule).
+
+THE 24 READINGS, by kind:
+
+- read by the game by a way of its own (10): `views.armourSetPrices` (the Store reads each set's own price cell; MEASURED 12 of 12 cells are the view's prices), `views.landRuleAttacks` (the rule's own card among the behaviours' cards), `views.quarterBonusMarks` (the contract splits the setting's words under a marked PICK, src/sim/contract/data.ts), `views.regularMovePoseRate` (a pattern over the plan's table: row O1448), `views.rosterRaises` (A STAND-IN, see below), `bossAttackCards`, `soundEndLines`, `soundTriggerLines` (the same lists whole), `soundCueIsLoop` (the sound reads the cue's own word; MEASURED the two name the same 83 cues), `packsPlanTable` (the packs' check reads the same JSON by its path).
+- the model's, a test's or a tool's alone (11): `views.attackSpeeds` (the plan's own check of its tells, a scenario), `views.landRuleDamageShare`, `views.testUpgradeSet`, `views.weaponKindBudgets`, `groundMarkCounts`, `planTableNames`, `dataTableNames`, `dataTableNumbers`, `soundTrigger`, `soundCueIsLoose`, `placeholders`.
+- typed in the game's code, where the data gives it (1): `views.composeDefaults`: `export const LINE_HEIGHT = 1.2;` (src/ui/own-words.ts l.52). Row O654 of work/OWED.md asks "keep it so, or a row ... laid by the data"; the view answers it since fb7d5dcb (Dec 3, on main) and no file asks `composeDefault('line_height')`.
+- not read, by a marked pick (1): `views.landRuleNames` (the binder's PICK (2); its owner binds after the view lands, his line of 9:36 PM, STATED).
+- not built (1): `packsPlaceholders` (the build setting packs is off).
+
+TWO FINDINGS for the mapper (mailed to him; neither is a fault a player meets: the numbers shown are the plan's today):
+
+1. src/sim/enemies/summoner.ts, `castCount`: "A stand-in until the data names the count on the body": it searches the roster's line for the other count's word before the swarm body's name. The data names the count on the body since 00015a85 (DV48, Dec 5, on main): `rosterRaise(body)`. NOT MEASURED that the two give the same count for each of the five bodies.
+2. Row O654: `composeDefault('line_height')` is on main since Dec 3; src/ui/own-words.ts l.52 and (STATED by the row) tests/ui/fit/measure.ts still type 1.2.
+
+NOT DONE / NOT MEASURED: the 16 exports that are "another door to a view the game takes otherwise" (`bossTimeMarks`, `lordFight`, `eliteAttack` and the rest) have no hand reading: the view is taken, the door is one of several. Whether each card's speed and tell equals its row of `views.attackSpeeds`. Whether the game's land rules read every number of the three cards of `views.landRuleAttacks`. No export was removed: the rule is additive only, and a test or a tool reads each of them but two.
+
+## Dec 6, 2026, 9:34 PM MT: THE VIEW landRuleNames: the text key of the name of a land's rule, by land; d4d6a887c91188a3a933cdff99026a46e81c9ed6 (the lead's yes of 9:25 PM; for the round after T55; THE DATA SET MOVES: a79c99d34c2f02cc6512d4d6097dac9b9d817769a2f018916bb500105c6b1722, from 0d23a57c…)
+
+Why: finding 3 of the block below. `menu.land.event_rule` = "Land rule: {rule}" (game-plan/GAME-PLAN-text.md l.440, "Levels 2 and 3 in LA2 to LA8"). src/ui/binders/land_view.ts l.60 shows no featured event on those levels by its marked PICK (2): "needs the rule's name, which no view of the data gives". The plan gives the fill in the row of the blank, l.82: "Land rule name (`menu.codex.rule_la2` to `_la8`)".
+
+What it is (additive: one view more; no entry of a file already there and no export changed; `git diff --numstat` of src/data: views.json +53 −0, provenance/views.json +36 −0, views.ts +12 −0, MANIFEST.json 6 lines):
+
+- `views.landRuleNames` = `{ blank, run, order, byLand: { <land code>: { land, number, key } }, without }`. On this plan: blank `rule`; run "`menu.codex.rule_la2` to `_la8`"; LA2 to LA8, a key each; without: LA1.
+- `landRuleNameKey(land: string): TextKey | null` of src/data: the key; null for a land the run leaves out; a throw for a code that is no land.
+- THE THREE RULES: it names its file, its line and how it was read (provenance/views.json, `landRuleNames`: game-plan/GAME-PLAN-text.md l.82, the words of the run, and each key's own line, l.614 to l.620); it stops by name (no row that gives a run of keys ending in a land's code, two such rows, a row of two blanks, a first key that does not end as the last, a run that goes down, a code that is no land, a land whose number is not its code's, a key the text does not hold) and falls back to nothing; it keeps the plan's own names (the blank's, the keys').
+- The row is found by what it says, not by the blank's name: no name of the game is typed in the reader. The codes of the lands are the rosters' own (levels.json).
+- Reader `pipeline/lib/landrulenames.mjs`; wired in `pipeline/lib/build.mjs` and `pipeline/lib/indexts.mjs`; one paragraph of `pipeline/README.md`; the note of the row of `menu.land.event_rule` in `pipeline/words-unread.read.tsv`.
+
+RED FIRST: `pipeline/tests/landrulenames.test.mjs` at 9:26:26 PM MT (the module missing). `tests/data/land-rule-names.test.ts` was written before the reader and NOT run red. One line of the node test was wrong at its first green run (it asked for the fault of a first key by changing the last key's letters, which reads as "no row"); the line was mended, the reader was not.
+
+MEASURED on d4d6a887's own tree (staged whole before the runs, committed after with no change), alone, 9:31 to 9:33:55 PM MT:
+
+- `npm run data` (9:28:35 PM): 0 settings that differ from the plan plus the overrides; a second run leaves the tree as it is.
+- `node --test pipeline/tests/`: 280 tests, 280 pass, 0 fail, 0 skipped (277 before).
+- `npm run data:check` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 86 files, 409 passed, 0 failed, 0 skipped (85 and 406 before).
+- `node src/app/doorways/touch-wordings.mjs --check`: current (text.json is not moved).
+- `node pipeline/words-unread.mjs`: 128 of 128 read by hand, 0 that no longer stand, 0 without a reading.
+- The whole `npm test`: NOT RUN (the lead's rule).
+
+What the tests hold beside the reader: every land of the data has a key or stands in `without`; each key ends in its land's code, is a string of the text and stands in code marks on the line its record names; the plan's named longest value of the blank ("Geometric Formation") is one of the seven names; the lands the row of a string that holds the blank names ("LA2 to LA8") are the first and the last of the view.
+
+NOT DONE: the binder's line (its owner's: `words('menu.land.event_rule', { rule: words(landRuleNameKey(code)) })` in the place of pick (2)); not seen on a built page. PICKS: none.
+
+## Dec 6, 2026, 9:23 PM MT: A COMMENT IS NO READER: the two unread lists read the code without its comments; 582e0f98414e2c0d4ec1e35fc954fa82a8a71d92 (my own row, for the round after T55; the data set is NOT moved)
+
+What was wrong: `node pipeline/settings-unread.mjs` and `node pipeline/words-unread.mjs` read each file of the code with its comments. A name that a line of prose spoke of counted as "named in the game's code", so a setting whose reader was never built, or was taken out, stood as read. Found on `level_up_long_press_s`: the list said its hand reading "may go" because a file of the code named it, and the file named it in a comment alone.
+
+What is new (pipeline/ only):
+
+- `pipeline/lib/nocomment.mjs`: `withoutComments(text)` gives the text with each comment as spaces (every line keeps its number and its length) and `told`, false where the marks of the file do not close (then the whole text is read and the list names the file). It knows a quote, a template with its holes, a pattern between strokes, `x!` and `n++` before a stroke, a first line `#!`. No parser.
+- `pipeline/nocomment-check.mjs`: the measure of that reader against the parser the build uses (`parseSync` of `rolldown/experimental`). A measure, no gate, no test stands on it.
+- `pipeline/tests/nocomment.test.mjs`, 6 tests. RED FIRST at 9:05:23 PM MT on the missing module. NOT red first: the lines for `side! /` and `n++ /`; they were written after the measure showed a file whose marks did not close for the first reader (tests/sim/boss/lords/archon-cards.test.ts).
+- `pipeline/lib/wordsunread.mjs`: `howNamed` and `howRead` read the code without comments and give `comment: [files]` for a name no line names; `notTold(files)`.
+- Both lists: one row more in the table, one section more ("Named by a comment of the code and by no line of it"), the files not told under "Read".
+- `pipeline/settings-unread.read.tsv`: 35 rows more (139), 3 rows of the snares follow their lines (l.113 to l.134, l.106 to l.127), the note of `level_up_long_press_s` says what stands now. `pipeline/words-unread.read.tsv`: 2 rows more, the 19 rows of `card.mutation.stage` and the 18 `card.mutation.mutation_*.line` go (128): lines of code of src/ui/binders/hand-detail.ts name them now. Each line number was found by the words of the line with a script, none typed.
+- `pipeline/README.md`: one paragraph.
+
+MEASURED on 582e0f98's own tree (staged whole before the runs, committed after with no change), alone, 9:19:43 to 9:22:25 PM MT:
+
+- `node --test pipeline/tests/`: 277 tests, 277 pass, 0 fail, 0 skipped (271 before).
+- `node pipeline/nocomment-check.mjs src tools tests bots pipeline`: 3,129 files; the same comments as the build's parser in 3,129; 0 differ; 0 not told; 0 the parser reads with a fault.
+- `npm run data:check` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 85 files, 406 passed, 0 failed, 0 skipped.
+- The data set: 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0, as before; no file of src/data/ is in the commit.
+- The whole `npm test`: NOT RUN (the lead's rule).
+
+WHAT THE LISTS SAY NOW (MEASURED, both made on the same tree at 9:16 to 9:18 PM MT):
+
+| | before | now |
+|---|---|---|
+| settings named in a file of the game's code | 983 | 936 |
+| in a carried file and no code | 22 | 25 |
+| by its two parts | 9 | 1 |
+| by a template with a hole | 124 | 127 |
+| by its three pieces | 115 | 128 |
+| only in a view of the data | 44 | 70 |
+| only in the plan's record | 41 | 48 |
+| by no file of the game | 18 | 21 |
+| keys whole in the game's code | 260 | 255 |
+| keys by no file | 7 | 7 |
+
+47 settings and 5 keys were named in the code by a comment alone. (My line of 9:04 PM said 55 settings: that was the first count, made before the reader knew a pattern between strokes; 47 is the measured one.) Hand readings: settings 139 of 139, 0 no longer stand, 0 without a reading; words 128 of 128, 0 and 0.
+
+WHAT THE 35 SETTINGS ARE, by what the hand reading found (each row names its file, its line and the words of the line):
+
+- read by the game in a way the letters do not show (22): the 4 `<runner>.unreachable_max_s`, the 6 `<runner>.spill.coins|pouches`, `fox.cart_thump.coins`, `owl.drop.obstacle_length_L`, `giant.pounce.travel_s`, `column_release_L` (by place on a card, a marked PICK of its builder), `card_weights`, `elite_times_s`, `ev_gold_runner_times_s`, `gamblers_bones_chest_shift`, `splitter_children`, `war_chest_odds`, `f_stormward_count`, `language`.
+- read under another name (2): `lord_arrival_s` (the same 900 s as `lord_level_length_s`; at what time the lord's fight starts I did not read), `w_curse_pest_window_s` (its value is the words "the Rot timer": the row's `rot_s`).
+- the model's alone (3): `land_rule_damage_share` (BALANCE.md l.267, "the model's scope, not a rule of play"; no line of the game calls its view), `weapon_rank_mult`, `weapon_evolved_mult` (BALANCE-build.md l.30, "those are the model's budgets").
+- a rule of words, built as words under a comment and read by no line (8): `aim_hold_when_empty`, `aim_strongest_rule`, `weapon_anim_scale_rule`, `rider_turn_instant`, `w_bulwark_block_rule`, `w_glaive_pierce`, `w_lance_couch_pierce`, `w_mire_place_rule`. NOT MEASURED by a run that each is built rightly: the reading is of the lines.
+- not built (the row that stood before): `level_up_long_press_s`.
+
+THREE FINDINGS FOR OTHER HANDS (none of the first ten minutes of a first ride, by my reading):
+
+1. `level_up_long_press_s` (addendum 037 rule 4, the sheet over a card a finger rests on). On main 6315bbcc a comment of src/ui/binders/hand-detail.ts names it and no line reads it; `handDetail()` is called by its test alone; no file under src/ gives the fact `ui.handDetail`. MEASURED by the list and by `rg` over the code without comments. The branches agent/screens-2-detail-strip and agent/screens-2-hand-sheet stand on origin (STATED by their names; not read).
+2. `menu.abandon.receipt` ("Run abandoned. {amount} gold kept.", GAME-PLAN-text.md l.370, "Main menu after Confirm from Resume"). The plan's composed moment `after_abandon` of the Main menu holds it (src/data/ui/screens_menus.json); src/ui/layouts/CARRY.json holds no `"after_abandon"`; a comment of src/ui/binders/abandon_confirm.ts says the receipt is the Main menu's to show, and no line of the code names the key. No row of work/OWED.md rev 151 names it (MEASURED by `rg`).
+3. `menu.land.event_rule` ("Land rule: {rule}", l.440, levels 2 and 3 in LA2 to LA8). src/ui/binders/land_view.ts shows no featured event on those levels by a marked PICK: "needs the rule's name, which no view of the data gives". The plan gives the fill (GAME-PLAN-text.md l.82: "Land rule name (`menu.codex.rule_la2` to `_la8`)") and text.json holds the seven keys. No view of the data gives a land's rule name yet: MY ROW, next (a view that names its file and line; it moves the data set, so for the round after T55).
+
+A KNOWN LIMIT, unchanged: a reading by pieces can be chance. `boss_helper_cap` is placed "by its pieces" in src/scenes/level/dev/dev.ts and is really read by `bossHelperCap('Bombardier')` (src/sim/boss/bombardier.ts): the list says "named", never "used rightly".
+
+PICKS: none new in code. NOT DONE: the view of the land rule's name; the eight rules of words are not measured by a run; addendum 022's row (ruled no for now); the gold of LA1; `dreadlie-1`.
+
+## Dec 6, 2026, 8:52 PM MT: MU rev 2, ONE SHA FOR T55 (the lead's order of 8:42 PM): d2c9fdb174c76b533f4c1b88fa1c22ef6498ad4e, the mutation pictures over main 6315bbcc with the lead's 18 rows; rights and marks green
+
+What it is: d2c9fdb1 = MU rev 1 (e4bfeb86) + main 6315bbcc (by f1228401, merge 5d756213) + the lead's rows 77e532e6d17f0fcf1cc0b670abc00e87177d07ba (merge 2879010c, no conflict; ASSETS.md alone) + one commit of mine. The closer props (4d93822a) are NOT in it, by the lead's word. src/data is not moved: data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0, 99 files. This report commit sits over it and changes this file alone.
+
+New in the one commit over rev 1 (all in my four paths):
+
+- `assets-src/mutations/recipe.json` gains `stand_in`: on whom each stage is shown (read from the index's note of each piece: "the knight and Destrier", 18 of 18; the script stops by name if a note no longer says so), the data's count of mounts (9), the register's file, kind and state.
+- `tests/data/mutation-pictures.test.ts`, one test more (15): each stage's part of kind `mutation_stage` in `parts/PARTS.json` is `stand-in`. RED FIRST at 8:45:16 PM MT against the recipe as it stood ("Cannot read properties of undefined (reading 'shown_on')").
+- The proof sheet made again with one line more (2086 by 2304 px, 1,886,428 B): the dark brown boxes are the sheet's own ground. MEASURED on the 18 files of the stall: the four corners of each are clear and at least 68 in 100 of its pixels are wholly clear; no file holds a ground. No picture moved (the 36 WebP are byte for byte those of rev 1; pack.json moved by the recipe's sum alone).
+- `assets-src/mutations/RECIPE.md`: the register, the lead's look, the sheet's ground.
+
+WHERE THE STAND-IN STANDS (asked by the lead): (1) the register, `parts/PARTS.json`: the 18 parts of kind `mutation_stage` (the ids of the 18 stages), each `"state":"stand-in"`, `"file":null`; MEASURED 18 of 18, `node pipeline/parts.mjs --check` PASS; I moved no state and my test holds the 18. (2) `assets-src/mutations/recipe.json`, `stand_in` and each stage's `shown_on`. (3) `assets-src/mutations/RECIPE.md`, "What the plan wants where another mount is picked" and "A stand-in in the register". (4) The proof sheet's third line.
+
+MEASURED on d2c9fdb1's own tree, alone, 8:46:17 to 8:52:03 PM (the tree was staged whole before the run and committed after it with no change):
+
+- `npm run data:check` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 85 files, 406 passed, 0 failed, 0 skipped.
+- `npx vitest run tests/doorways tests/world/sheets tests/tools/marks.test.ts tests/tools/parts-rule.test.ts`: 41 files, 411 passed, 0 failed, 3 expected fail. `tests/doorways/rights.test.ts` (M12.13 in it): 5 of 5.
+- `npm run marks` (`node tools/marks.mjs`): PASS, 0 faults; 1,042 pictures read, 1,032 named by a row of ASSETS.md.
+- The picture ledger `--check`: PASS, peak 284.0 MB of 300 MB on LA1.10 (129.4 MB); the played row 241.7 MB of 290 (ipad 112.3 MB at chest/chest_open, the played check's own file, not measured again with these pictures). With the closer props joined the forecast is 285.3 MB (MEASURED on a trial line at 8:33:47 PM, the block below).
+- `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files. The 18 lines of ASSETS-ROWS.md stand whole in ASSETS.md at l.1006 to l.1023 (MEASURED line by line).
+- The whole `npm test`: NOT RUN (the readers' on the cut, by the lead's word).
+
+PICKS: 3 as in rev 1, in assets-src/mutations/RECIPE.md; the cue at the computer's size stands as a working pick by the lead's word. NOT DONE: a stage on another mount's art; the binders (rows of the round after T55, not mine).
+
 ## Dec 6, 2026, 8:34 PM MT: THE PEAK OF THE MUTATION PICTURES AND THE CLOSER PROPS TOGETHER (the lead's order of 8:33 PM): 285.3 MB of 300, PASS
 
 A trial line of my own, not committed and not pushed: be019363 (this branch's head, the mutation pictures over main 6315bbcc) merged with the sheets builder's 4d93822a8b3c8896ceac3b980549c462d1301b43 (fetched by its full sha; 4,177 MB free before, 4,165 MB after). One conflict, pipeline/PICTURE-MEMORY.tsv, written anew by `node src/app/doorways/picture-memory.mjs`. The merge was then given up (`git merge --abort`); this branch is as it was.
