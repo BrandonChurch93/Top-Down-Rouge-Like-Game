@@ -2,6 +2,23 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 1:22 PM MT: HELD, not handed in: the Bell's bolt, the Ray's beam, every body's two radii (7f95d8e90f51d53fa9e1c8c5b848ee3a3591f18f)
+
+**WHY:** `w_bell_hit_s`, `w_ray_width_L`, `enemy_lord_hurt_radius_L` and the hurt radii of Fodder, Light, Medium, Heavy and Elite were named in no test (the game reads the radii by a name it builds from the class's word, so a search for the names finds no reader either).
+
+**WHAT (three new files, no file of src/ moved):**
+- `tests/data/bell-bolt-live-time.test.ts` (13 tests; game-plan/BALANCE-weapons.md l.1364, l.1365, l.658, l.669), the weapons' own bed, every row of the Bell's check, its first two peals: a second foe kept out of reach and laid on the bolts' place for ONE tick is hit once by each bolt on every tick sooner than the setting's time after the landing, and by none on every tick later than it (to twice the time); the foe under the bolts for all their time is hit once by each, on the tick they land. The tick exactly the time after the landing is printed (0 hits, every row) and NOT asked: it is the weapon's reading of "how long".
+- `tests/data/ray-beam-width.test.ts` (16 tests; BALANCE-weapons.md l.858, l.1320, l.846; BALANCE-feel.md l.488 to l.502). A beam that turns a full circle meets every foe in its length whatever its width, so the width shows beside the beam where it appears, on the side it turns away from: a foe one part in 1,024 of half the width inside the edge is hit on the tick the beam appears; one that much outside it only when a beam has come round (later than half the way to the next beam's coming, within the circle). Every row of the check; then the first row with the foes given each size's `enemy_<size>_hurt_radius_L` in turn: the edge lies half the width and that radius from the line.
+- `tests/data/body-sizes-every-level.test.ts` (17 tests; BALANCE-feel.md l.487 to l.502, BALANCE.md l.231): every ordinary body of every level's roster laid by the enemies' own module (1,010 bodies: a regular body carries its class's two radii, an elite form and a named elite the Elite's); every boss and giant of every level in the bosses' bed (192 and 24); every land's lord in the lords' bed (8).
+
+**MEASURED (1:16:09 to 1:21:27 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 119 files, 775 passed, 0 failed, 0 skipped (1:16:22 to 1:21:09 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run. The three files alone: under two seconds each.
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed): the Bell 12 of 12 red (1:06:37 to 1:07:09 PM); the Ray 15 of 15 and the sizes 10 of 10 (1:14:52 to 1:16:01 PM). The Ray's width asked x1.02 and x0.98 are both red.
+- SAID PLAINLY: the Giant's and the Boss's rows hold the same pair (0.6 and 0.8), so the sizes' test cannot tell a giant given the Boss's rows from one given its own. Two of the Bell's twelve perturbations (the "sooner" ask stretched to the edge tick; the foe laid a tick late) are red through the edge tick the file itself leaves open.
+- NOT asked: the Bell's time scaled by a period shorter than its animation, its windup, the Doom Bell's jump, Quiver's bolts; Area on the Ray's width, the width drawn; the Splitter's children and a boss's parts and helpers; any fusion.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves.
+
 ## Dec 7, 2026, 1:03 PM MT: HELD, not handed in: what a run banks at its end, at every level of every land (c088aed33954950c6d83a7f33501a1ce29890755)
 
 **WHY:** `lord_clear_bonus` was named in no test, and `lord_first_clear_bonus` in none of the game's own (a screen's test asks the reward shown). The field's test of the settlement asks the first level of the first land, where the land's factor is one and no lord stands: a lord's level and a later land were settled in no test.
