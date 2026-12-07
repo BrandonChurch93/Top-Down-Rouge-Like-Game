@@ -22,7 +22,7 @@ import type { PackJson } from './pack';
  * A body a level shows: the look's id (the catalogue's), the form (`null`: every form the pack holds of it)
  * and the picture of its Bestiary entry (src/contracts/world.ts, an item's `picture`; `null`: every picture
  * the pack holds). A regular's tougher form is the form `regular` in the picture TOUGHER, as the scene hands
- * it to a painter.
+ * it to a painter; a level of the tougher tier names a regular twice, in the picture FIRST and in TOUGHER.
  */
 export interface Need { readonly look: string; readonly form: string | null; readonly picture: number | null }
 
@@ -106,13 +106,18 @@ export function needsOf(level: string): Need[] | null {
     const look = name === undefined ? null : idOf(at.code, name);
     if (look !== null && !out.some((n) => n.look === look && n.form === form && n.picture === picture)) out.push({ look, form, picture });
   };
-  // game-plan/GAME-PLAN-systems.md l.453: "the tougher tier from level 6"; the rules give the tier by the level's number alone
-  const regular = at.level >= settingNumber(TOUGHER_FROM) ? TOUGHER : FIRST;
+  // game-plan/GAME-PLAN-systems.md l.453: "the tougher tier from level 6". From that level on a regular is listed
+  // in BOTH pictures, the first before the tougher (the lead's ruling of Dec 7, 2026, 9:40 AM MT): the tougher
+  // forms arrive one role at a time beside plain ones (game-plan/ENEMIES-behaviours.md l.717 to l.719), and a
+  // body keeps the tier of its spawn (l.643, l.645), so a level of the tier draws both. The level's new regular
+  // too: the list does not know which roles turn.
+  const tougher = at.level >= settingNumber(TOUGHER_FROM);
   for (const body of roster.bodies) {
     const met = body.fields['First met']?.level;
     if (met === undefined || met > at.level) continue;
     if (body.fields['Stats']?.classes?.['health']?.class === NAMED_CLASS) continue;
-    add(body.name, REGULAR, regular);
+    add(body.name, REGULAR, FIRST);
+    if (tougher) add(body.name, REGULAR, TOUGHER);
   }
   for (const slot of slotBodies(at.code, at.level)) add(slot.name, slot.named ? null : ELITE);
   for (const fight of row.fights) add(fight.lord === true ? land.lord?.name : fight.cardName ?? fight.body, null);

@@ -404,7 +404,7 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	3 files	22.0 MB
 # sum	LA8	3 files	22.5 MB
-# level	LA1	LA1.10	130.8 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 194.8 MB whole
+# level	LA1	LA1.10	131.3 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 194.8 MB whole
 # level	LA4	LA4.4	9.9 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 22.8 MB whole
 # level	LA5	LA5.1	8.9 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 21.5 MB whole
 # level	LA7	LA7.1	8.0 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 22.0 MB whole
@@ -413,9 +413,9 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # kept	the files marked over, as fetched	40 files	3.1 MB
 # kept	the files marked asked, as fetched	74 files	3.7 MB
 # page	the textures the page makes itself, as the played check measured them (pipeline/PICTURE-MEMORY.page.json)	with the menus shown 27.8 MB (ipad)	in a ride 2.2 MB (phoneSideways)
-# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	289.1 MB	of 300 MB
+# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	289.7 MB	of 300 MB
 # played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 109.9 MB at pause/pause_build, ipad 115.9 MB at end_run_confirm/end_run_confirm, phoneUpright 120.9 MB at leave_prompt/leave_prompt, phoneSideways 118.0 MB at end_run_confirm/end_run_confirm	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
-# played	judged: ipad 115.9 MB beside its land, with the heaviest land (LA1, its heaviest level LA1.10, 130.8 MB)	246.7 MB	of the tripwire of 290 MB
+# played	judged: ipad 115.9 MB beside its land, with the heaviest land (LA1, its heaviest level LA1.10, 131.3 MB)	247.2 MB	of the tripwire of 290 MB
 # forecast	LA1	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.842 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA1	MEASURED	ground	body-la1-castellan-vane-pikes, floor-la1, fx-keg, props-la1, walls-la1	192 frames	27.0 MB
 # forecast	LA1	MEASURED	bodies of the pack the plan's list does not name	body-la1-warchief-standard	8 frames	0.7 MB
