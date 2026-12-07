@@ -1443,6 +1443,44 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     const ink = item.rect.y + (item.rect.height - high) / HALF + under - caps / HALF + (high - line) / HALF;
     item.rect = { ...item.rect, y: item.rect.y + (face.top + face.foot) / HALF - ink };
   });
+  // A BOSS'S NAME ON TWO LINES STANDS INSIDE THE LIT FLAT FACE OF ITS PLATE (`NAME_BARS`; the lead's ruling R1 of Dec 7, 2026, 3:22 AM MT: "a name on that plate
+  // stands inside the LIT FLAT FACE with its tails 2 clear rows off the rim"; his order of 10:39 AM MT: the two-line lay "so that the first line stands in the lit
+  // face", on the kit's plate with the larger lit face, KIT 105). `namePlates` lays the block's ink, its first line's capitals' top to its last line's baseline, about
+  // the middle of the face; the deepest tail of the name's size under its last line then stood past the face's last row (6 rows on the upright phone). Here, in the
+  // window's own rows: the block rises by whole pixels until that tail keeps `TAIL_CLEAR_PX` clear rows over the face's last row, never so far that its first
+  // capitals begin over the face's first row; and where the face is too low for both at the file's leading, the lines stand nearer each other by whole pixels, as
+  // few as hold both, never nearer than the size of the letters (PICK: the leading gives way before the size: the order sets a name of two lines at its full
+  // size, and nothing of the plate's height may move, LR515). A name no leading holds is left as laid (a row of the kit's: the plate is too low).
+  items.forEach((item, n) => {
+    if (item.kind !== 'text' || item.alpha <= 0 || item.told === undefined || item.told.length < HALF) return;
+    const plate = stands[n]! >= 0 ? items[stands[n]!]! : null;
+    if (plate === null || plate.kind === 'text' || plate.piece === undefined || NAME_BARS[plate.piece.part] === undefined || count.get(stands[n]!) !== 1) return;
+    const face = kit.face(plate);
+    const caps = capsOf(item.sizePx, item.weight);
+    const deep = deepTail(item.sizePx, item.weight);
+    if (face === null || caps === null || deep === null) return;
+    const unit = item.unit ?? 1;
+    const lit = litRows(face);
+    const more = item.told.length - 1;
+    // The lowest row the last baseline may stand on (the row under the capitals' last): the tail's rows and the clear rows over the face's last row.
+    const lowest = lit.last + 1 - Math.round(deep) - TAIL_CLEAR_PX;
+    const full = item.sizePx * Math.max(item.lineHeight, 1);
+    // The ink's top at a leading: about the face's middle, raised by whole pixels as far as the tail asks; null where the capitals would begin over the face.
+    const topAt = (line: number): number | null => {
+      const high = caps + line * more;
+      const foot = (face.top + face.foot) / HALF + high / HALF;
+      const top = foot - Math.max(0, Math.round(foot) - lowest) - high;
+      return Math.round(top) >= lit.first ? top : null;
+    };
+    let line = full;
+    let top = topAt(line);
+    for (let tight = Math.ceil(full) - 1; top === null && tight >= item.sizePx; tight -= 1) { line = tight; top = topAt(line); }
+    if (top === null) return;
+    // The painter lays the block of the lines in the middle of the word's box, each baseline under its line's top by what the face keeps (`baseUnder`).
+    const under = baseUnder(line, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit });
+    if (line !== full) item.lineHeight = line / item.sizePx;
+    item.rect = { ...item.rect, y: top - under + caps + (line * item.told.length) / HALF - item.rect.height / HALF };
+  });
   // TWO WORDS, ONE OVER THE OTHER, ALONE ON ONE BUTTON ARE ONE BLOCK IN THE MIDDLE OF ITS LIT FLAT FACE (`STACK_PLATES`; the lead's rule of a word in its box, Dec 6, 2026,
   // 1:50 AM MT; the eighth of his nine crops, the hand's Skip with "+18 XP" under it: 6 rows over, 16 under on the upright phone). The files lay the two boxes in the plate's
   // middle; the upper line holds its leading and its tail's room and the lower ends on its baseline, so the ink stood up to 5.5 px over the middle, and on the menu's button

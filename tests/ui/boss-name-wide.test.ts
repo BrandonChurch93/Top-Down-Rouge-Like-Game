@@ -302,12 +302,15 @@ describe('a boss\'s name and its plate: the plate runs with the name; a name too
     expect(few(off)).toEqual(few([]));
   }, WIDE_MS);
 
-  it('a name on two lines stands by its ink up and down: the middle between its first line\'s capitals\' top and its last line\'s baseline within a pixel of the middle of the plate\'s lit flat face', () => {
+  // MOVED by the lead's order of Dec 7, 2026, 10:39 AM MT and his ruling R1 of 3:22 AM MT (my own clause; it said: "within a pixel of the middle of the plate's lit flat face"
+  // and no more): the block rises as far as its last line's deepest tail asks, so the middle holds only where the tail has its rows.
+  it('a name on two lines stands by its ink up and down: the middle between its first line\'s capitals\' top and its last line\'s baseline within a pixel of the middle of the plate\'s lit flat face, or higher by no more than its last line\'s deepest tail needs to keep 2 clear rows', () => {
     const two = laid.filter((l) => l.lines === HALF);
     expect(two.length).toBeGreaterThan(0);
     // THE KIT'S ROW: how far the two lines stand outside the lit flat face of the plate of one line more, by window (the plate's picture is the kit builder's).
     console.log(`boss-name-wide: THE KIT'S ROW, two lines on the plate of one line more: ${[...new Set(two.map((l) => l.shape))].map((s) => { const l = two.find((t) => t.shape === s)!; return `${s} face ${px(l.faceFoot - l.faceTop)} px high, ink ${px(l.inkFoot - l.inkTop)} px high, ${px(l.faceTop - l.inkTop)} over and ${px(l.inkFoot - l.faceFoot)} under it`; }).join('; ')}`);
-    const off = two.filter((l) => Math.abs((l.inkTop + l.inkFoot) / HALF - (l.faceTop + l.faceFoot) / HALF) > WHOLE_PX).map((l) => `${l.file} ${l.name}: ink's middle ${px((l.inkTop + l.inkFoot) / HALF - (l.faceTop + l.faceFoot) / HALF)} px under the face's`);
+    const under = (l: Laid): number => (l.inkTop + l.inkFoot) / HALF - (l.faceTop + l.faceFoot) / HALF;
+    const off = two.filter((l) => !(Math.abs(under(l)) <= WHOLE_PX || (under(l) < 0 && rowsOf(l).clear === TAIL_CLEAR))).map((l) => `${l.file} ${l.name}: ink's middle ${px((l.inkTop + l.inkFoot) / HALF - (l.faceTop + l.faceFoot) / HALF)} px under the face's`);
     expect(few(off)).toEqual(few([]));
   }, WIDE_MS);
 
