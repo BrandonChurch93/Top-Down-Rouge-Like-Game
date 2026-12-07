@@ -196,21 +196,38 @@ export function covered(p: EdgePiece, boxes: readonly LaidBox[], pad: number): S
   return merged(spans, len * SAME);
 }
 
+/**
+ * Two ends of two pieces that lie apart and are one place of the line all the same: a shape that is no piece
+ * of a line joins them (the kite where the two sides of a closing wedge meet: shapes.ts, stroke). The ends
+ * by number (the piece's number twice; its first end even, its last odd). `taken`: a box takes the join
+ * itself, so the line is covered at that place though no box covers either piece there.
+ */
+export interface Joint { readonly a: number; readonly b: number; readonly taken: boolean }
+
 /** One piece in a line: which, and whether the line runs it from its last end to its first. */
 interface Link { readonly piece: number; readonly back: boolean; readonly at: number; readonly len: number }
-/** A line: its pieces end to end, how long it is, and whether its last piece ends on its first. */
-interface Line { readonly links: Link[]; readonly len: number; readonly closed: boolean }
+/** A line: its pieces end to end, how long it is, whether its last piece ends on its first, and the ways of its taken joints. */
+interface Line { readonly links: Link[]; readonly len: number; readonly closed: boolean; readonly taken: number[] }
 
 /**
  * The pieces as lines: two ends of two pieces that lie on one another (nearer than a quarter of the
  * narrower one's breadth) are a joint, and a line runs through its joints from an end that joins nothing,
- * or round. A whole ring is a line by itself.
+ * or round. A whole ring is a line by itself. `joints`: the joints said by name, made before any other.
  */
-function linesOf(pieces: readonly EdgePiece[]): Line[] {
+function linesOf(pieces: readonly EdgePiece[], joints: readonly Joint[]): Line[] {
   const n = pieces.length;
   // The end joined to each end: the piece's number twice, the first end even, the last odd; -1 none.
   const joined: number[] = Array.from({ length: n * 2 }, () => -1);
   const ends = pieces.map((p) => (closedOf(p) ? null : ([endOf(p, 0), endOf(p, 1)] as const)));
+  // The ends of a taken joint.
+  const takenAt: boolean[] = Array.from({ length: n * 2 }, () => false);
+  for (const j of joints) {
+    if (!Number.isInteger(j.a) || !Number.isInteger(j.b) || j.a < 0 || j.b < 0 || j.a >= n * 2 || j.b >= n * 2) continue;
+    if ((j.a >> 1) === (j.b >> 1) || !ends[j.a >> 1] || !ends[j.b >> 1] || joined[j.a]! >= 0 || joined[j.b]! >= 0) continue;
+    joined[j.a] = j.b;
+    joined[j.b] = j.a;
+    takenAt[j.a] = takenAt[j.b] = j.taken;
+  }
   for (let a = 0; a < n * 2; a++) {
     const pa = ends[a >> 1];
     if (!pa || joined[a] >= 0) continue;
@@ -231,7 +248,7 @@ function linesOf(pieces: readonly EdgePiece[]): Line[] {
     if (!ends[i]) {
       done[i] = true;
       const len = lengthOf(pieces[i]!);
-      lines.push({ links: [{ piece: i, back: false, at: 0, len }], len, closed: true });
+      lines.push({ links: [{ piece: i, back: false, at: 0, len }], len, closed: true, taken: [] });
       continue;
     }
     // Back from this piece's first end to an end that joins nothing, or round to this piece again.
@@ -242,6 +259,7 @@ function linesOf(pieces: readonly EdgePiece[]): Line[] {
       enter = before ^ 1;
     }
     const links: Link[] = [];
+    const taken: number[] = [];
     let at = 0;
     let closed = false;
     for (let e = enter; ; ) {
@@ -253,9 +271,10 @@ function linesOf(pieces: readonly EdgePiece[]): Line[] {
       at += len;
       const next = joined[e ^ 1]!;
       if (next < 0) break;
+      if (takenAt[next]) taken.push(at);
       e = next;
     }
-    lines.push({ links, len: at, closed });
+    lines.push({ links, len: at, closed, taken });
   }
   return lines;
 }
@@ -286,17 +305,19 @@ function strengthAt(r: Ramp, s: number): number {
  * for a fade `length` long (law of the file's head). `pad`: how much broader than the piece the line is
  * taken to be on either side when a box is asked (what is laid in a fade's place may lie that far off the
  * piece). Pieces that join end to end are one line: a fade runs on round a joint. No box near a line:
- * nothing taken of its pieces, no ramp. No length: the covered stretches alone, square.
+ * nothing taken of its pieces, no ramp. No length: the covered stretches alone, square. `joints`: ends that
+ * lie apart and are joined all the same (Joint); a taken one is a covered place of the line with no length,
+ * and the fades run from it both ways.
  */
-export function edgeEnds(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], length: number, pad: number): PieceEnds[] {
+export function edgeEnds(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], length: number, pad: number, joints: readonly Joint[] = []): PieceEnds[] {
   const out: PieceEnds[] = pieces.map(() => ({ cut: [], ramps: [] }));
   const local = pieces.map((p) => covered(p, boxes, pad));
-  if (local.every((c) => c.length === 0)) return out;
+  if (local.every((c) => c.length === 0) && !joints.some((j) => j.taken)) return out;
   const fade = length > 0 && Number.isFinite(length) ? length : 0;
-  for (const line of linesOf(pieces)) {
+  for (const line of linesOf(pieces, joints)) {
     const same = line.len * SAME;
-    // The covered stretches in the line's own ways.
-    const taken = merged(line.links.flatMap((k) => local[k.piece]!.map(([a, b]): Span => (k.back ? [k.at + k.len - b, k.at + k.len - a] : [k.at + a, k.at + b]))), same);
+    // The covered stretches in the line's own ways, and its taken joints, each a stretch with no length.
+    const taken = merged([...line.links.flatMap((k) => local[k.piece]!.map(([a, b]): Span => (k.back ? [k.at + k.len - b, k.at + k.len - a] : [k.at + a, k.at + b]))), ...line.taken.map((t): Span => [t, t])], same);
     if (taken.length === 0) continue;
     // The ramps in the line's own ways: in each stretch between two covered ones (round the line's seam on
     // a closed line), up from the one and down to the other, each no longer than the fade and no further
