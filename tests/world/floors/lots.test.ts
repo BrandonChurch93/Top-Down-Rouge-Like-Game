@@ -29,10 +29,13 @@ function viewOf(name: string): { w: number; h: number } {
   return { w: v.widthL, h: v.heightL };
 }
 const FOUR = ['wide', 'ipad', 'phoneUpright', 'phoneSideways'];
-/** The lots wholly in a view about (cx, cy), and how many of them have a twin there: the same lot of the row, mirrored or not. */
-function twins(cx: number, cy: number, w: number, h: number, feet?: ReturnType<typeof feetOf>): { whole: LaidLot[]; twin: number } {
+/** Which lots of the row are of one outline with a lot, though they are other lots: measured on the pieces' paint by assets-src/floor-la1/pieces.py (outlines), the sheets' own measure. */
+const LIKE: readonly (readonly number[])[] = meta.lots.row.map((l) => l.like);
+/** The lots wholly in a view about (cx, cy); how many of them have a twin there by the row (the same lot, mirrored or not); and how many BY THE OUTLINE (the same lot, or another of one outline with it). */
+function twins(cx: number, cy: number, w: number, h: number, feet?: ReturnType<typeof feetOf>): { whole: LaidLot[]; twin: number; alike: number } {
   const whole = lotsIn(cx, cy, w, h, 'high', undefined, feet).filter((l) => Math.abs(l.x - cx) + l.wide / 2 <= w / 2 && Math.abs(l.y - cy) + l.high / 2 <= h / 2);
-  return { whole, twin: whole.filter((l, i) => whole.some((o, j) => j !== i && o.lot === l.lot)).length };
+  const twin = whole.filter((l, i) => whole.some((o, j) => j !== i && o.lot === l.lot)).length;
+  return { whole, twin, alike: whole.filter((l, i) => whole.some((o, j) => j !== i && (o.lot === l.lot || LIKE[l.lot]!.includes(o.lot)))).length };
 }
 /** The places looked at: the views' middles at even steps over a square of open field many windows wide (none a size of the game). */
 const PLACES: { x: number; y: number }[] = [];
@@ -108,6 +111,8 @@ describe('the paving lies as lots of its groups\' pieces', () => {
       let worst = 0;
       let lots = 0;
       let twin = 0;
+      let alike = 0;
+      let worstAlike = 0;
       let least = Infinity;
       for (const at of PLACES) {
         const got = twins(at.x, at.y, w, h);
@@ -116,6 +121,8 @@ describe('the paving lies as lots of its groups\' pieces', () => {
         worst = Math.max(worst, got.twin / got.whole.length);
         lots += got.whole.length;
         twin += got.twin;
+        alike += got.alike;
+        worstAlike = Math.max(worstAlike, got.alike / got.whole.length);
         for (const l of got.whole) least = Math.min(least, LOTS[l.lot]!.slabs);
       }
       // the Courtyard about its middle, the pillars' feet kept off
@@ -123,6 +130,7 @@ describe('the paving lies as lots of its groups\' pieces', () => {
       expect(court.twin).toBeLessThanOrEqual(LOT_BOUNDS.twins * court.whole.length);
       said[name] = { the_view_L: [Number(w.toFixed(3)), Number(h.toFixed(3))], places_looked_at: PLACES.length, lots_wholly_in_view_mean: Number((lots / PLACES.length).toFixed(2)),
         the_least_slabs_of_a_lot_laid: least, with_a_twin_of_all: Number((twin / lots).toFixed(4)), the_worst_place_share_with_a_twin: Number(worst.toFixed(4)),
+        by_the_outline: { with_a_twin_of_all: Number((alike / lots).toFixed(4)), the_worst_place_share_with_a_twin: Number(worstAlike.toFixed(4)), the_courtyard_about_its_middle_with_a_twin: court.alike },
         the_courtyard_about_its_middle: { lots_wholly_in_view: court.whole.length, with_a_twin: court.twin, the_least_slabs: Math.min(...court.whole.map((l) => LOTS[l.lot]!.slabs)) } };
     }
     // every lot of the Courtyard's own ground, for the proof that finds each on the drawn stills (assets-src/floor-la1/proof_lots.py)
@@ -130,9 +138,29 @@ describe('the paving lies as lots of its groups\' pieces', () => {
     const all = lotsIn(COURT_MID.x, COURT_MID.y, COURT_BOUNDS.x1 - COURT_BOUNDS.x0 + 2 * LOTS.reduce((m, l) => Math.max(m, l.wL), 0), COURT_BOUNDS.y1 - COURT_BOUNDS.y0 + 2 * LOTS.reduce((m, l) => Math.max(m, l.hL), 0), 'high', undefined, feetOf(COURT_BOUNDS))
       .map((l) => ({ lot: l.lot, group: LOTS[l.lot]!.group, slabs: LOTS[l.lot]!.slabs, paintL2: LOTS[l.lot]!.paintL2, x: r6(l.x), y: r6(l.y), wide: r6(l.wide), high: r6(l.high), mirrored: l.mirrored }));
     const path = resolve(ROOT, 'tests/world/floors/lots.json');
-    const text = `${JSON.stringify({ made_by: 'FLOORS_WRITE=1 npx vitest run tests/world/floors/lots.test.ts', the_bounds: LOT_BOUNDS, lots_in_the_row: LOTS.length, windows: said, the_courtyards_ground: COURT_BOUNDS, the_courtyards_lots: all }, null, 1)}\n`;
+    const text = `${JSON.stringify({ made_by: 'FLOORS_WRITE=1 npx vitest run tests/world/floors/lots.test.ts', the_bounds: LOT_BOUNDS, lots_in_the_row: LOTS.length, pairs_of_one_outline_in_the_row: meta.lots.outline.pairs, windows: said, the_courtyards_ground: COURT_BOUNDS, the_courtyards_lots: all }, null, 1)}\n`;
     if (process.env.FLOORS_WRITE === '1') writeFileSync(path, text);
     expect(readFileSync(path, 'utf8')).toBe(text);
+  });
+
+  // The lead's word of Dec 6, 2026, 11:59 AM MT on the sheet of the lots: "The upright phone's pair by outline: a NAMED LIMIT for T53; the test
+  // that counts a twin by outline is your row after it, red first." Two different lots of the row can be of one outline to the eye.
+  it('BOUND 2 BY THE OUTLINE: the count takes two different lots of one outline for twins, and still no more than the bound\'s share of the lots wholly in view have a twin', { timeout: 120000 }, () => {
+    // the cut's list is one list read from both sides, and no lot is alike to itself
+    LIKE.forEach((like, i) => { expect(like).not.toContain(i); for (const j of like) expect(LIKE[j], `${i} and ${j}`).toContain(i); });
+    expect(meta.lots.outline.pairs.length).toBe(LIKE.reduce((s, l) => s + l.length, 0) / 2);
+    let seen = 0;
+    for (const name of FOUR) {
+      const { w, h } = viewOf(name);
+      for (const at of PLACES) {
+        const got = twins(at.x, at.y, w, h);
+        expect(got.alike).toBeGreaterThanOrEqual(got.twin);
+        expect(got.alike, `${name} at ${at.x}, ${at.y}: ${got.alike} of ${got.whole.length} have a twin by the outline`).toBeLessThanOrEqual(LOT_BOUNDS.twins * got.whole.length);
+        if (got.alike > got.twin) seen++;
+      }
+    }
+    // where the cut names a pair of one outline, the count has met it: a place where the row's count says no twin and the outline's says two
+    if (meta.lots.outline.pairs.length > 0) expect(seen, 'places where two different lots of one outline lie wholly in a view').toBeGreaterThan(0);
   });
 
   it('keeps two lots apart, box to box, as far as the kind asks, though a lot may be wider than its cell', () => {

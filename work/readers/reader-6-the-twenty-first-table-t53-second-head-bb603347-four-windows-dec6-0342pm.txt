@@ -1,0 +1,33 @@
+READER 6, TABLE 21: the second head of T53, four windows, one line a row
+Head measured: trial/t53 bb6033471442e706363891b0ad43d649b8ea8364 (tree 4b9d53e4bfbeec79f16ad2867fa94b7484c1cf8c). 1d699623, b00cdd7e and 239bda98 are its ancestors.
+Walk: /home/user/t53b, four windows, 12 screens, PASS 249, built and walked by me 3:38 PM MT Dec 6. Written 3:42 PM MT (clock read).
+Compared with my walks of the first head 1d699623 (computer, iPad) and of the put-back b00cdd7e (four windows).
+I changed nothing, committed nothing, pushed nothing. The tests: NOT RUN by me. All MEASURED on the stills unless marked.
+
+WHAT THIS HEAD IS, BY THE PIXELS
+- Against the put-back b00cdd7e: computer 60 of 63 stills exact, iPad 52 of 62, upright 59 of 62, sideways 59 of 62. The only stills that differ are the three of the escape track (escaping, paused, running) in each window, and seven iPad Title stills by about 200 px each within 1 level a channel (not to be seen).
+- Against the first head 1d699623 (computer, iPad): the escape track band is exact (0 px differ, computer rows y165..300, iPad rows y260..450, three stills each); what differs is N1, N2 and the kit's rim strips, as table 20 item 6.
+
+ROWS
+E1  "Escaping" iPad: UNCHANGED, exact as the first head. Capitals y358..393, tail to y406, lit face y346..411: T12 B18 = 3.0 high, tail 5 clear. OPEN (third helper, the round after T53).
+E2  "Escaping" computer: UNCHANGED, exact as the first head. Capitals y234..255 on the face y227..266: T7 B11 = 2.0 high, tail 3 clear. Listed, no fault.
+E3  1-row rim step at the left end of the fill, computer: exact as the first head. No fault. The phones' new track LOOKED at only (2 times upright, 1 time sideways; running, paused, escaping): nothing lies on anything; no figure taken.
+R6  "Escaping" phones: the track is the new painting here too, and the word did NOT move: the letters stand on the same pixel rows as on b00cdd7e (upright y559..603, sideways y327..371; 0 and 1 px of the letter mask differ). Face rows the same: sideways y316..375, T10 B16 = 3.0 high, tail 4 clear, exact as table 19; upright 3.0 to 4.5 high, tail 4 clear (the face's first row reads y549 on today's clear columns, y551 in table 19: within 2). OPEN, the helper's for the round after.
+R1  tags: stills exact as b00cdd7e, four windows. PUT BACK holds.
+R2, R3  pale pills: exact as b00cdd7e. "Holy" on the phones on the line, tail exactly 2.
+R4  chest ribbons: exact as b00cdd7e.
+R5  ribbon over the diamond rule: exact as b00cdd7e, 3 clear rows.
+N1  boss name: exact as b00cdd7e. CURED holds.
+N2  key caps: exact as b00cdd7e. CURED holds.
+G1  no-tail word under the tailed word's line on the pale pill: exact as b00cdd7e. Phones 2 low, listed; iPad 4 low and "Holy" 1.0 high, your row for the round after.
+G2  sideways chest overflow and peak of three, 2.0 and 2.5 low: exact as b00cdd7e. Listed.
+C21 pale pill "Holy" computer, tail 0 clear: exact as b00cdd7e. OPEN, kit row (v).
+C24 Skip of two lines: exact as b00cdd7e. OPEN as carried.
+P29 "+550" iPad 2.5 low: exact as b00cdd7e. OPEN as carried.
+Wax seal over the dimmed strip (Settings, Credits from Pause): UNKNOWN on this head; those screens are not among the 12 I walked.
+
+NO NEW FAULT on this head in the four windows, on the 12 screens walked.
+
+UNKNOWN: Text size 125 and 150; a live ride; a tailed name on a ride's bar (no still shows one); the tests; the 35 composed screens I did not walk.
+
+DISK: dropped before the fetch (3:35 PM) my walks of 239bda98 and f957cb44: 4,023 MB free then; 3,250 MB free now, after the checkout (about 260 MB) and this walk (about 510 MB).

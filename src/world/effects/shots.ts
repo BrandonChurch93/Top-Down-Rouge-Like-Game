@@ -52,6 +52,63 @@ export interface QuarrelFacts {
    * over the bowman's ground point, so the quarrel is born `forward` along its OWN way and never beside it.
    */
   muzzle?: { forward: number; up: number };
+  /**
+   * A bolt of several pieces: the line it flies, where the item carries one and the head stands on it
+   * (`boltLine`). `travelled` is then the length from the mouth ALONG that line. Absent: a thing of one piece.
+   */
+  line?: BoltLine;
+}
+
+/**
+ * THE LINE OF A BOLT OF SEVERAL PIECES as this painter reads it (src/contracts/world.ts of the contract's
+ * 1a9e8d12, WorldItem.boltPath: "the middle line of the one drawn thing as places on the ground in L ... x
+ * then y, in the order the bolt flies it: the bow's mouth ..., then each joint once, then the bolt's far
+ * tip ... the way flown ALONG the path from its first place to the head of the picture stays `flown`"; the
+ * scene's 2533cafe: ONE shot for the whole bolt). Piece `k` runs from the place `k` to the place `k + 1`:
+ * its way, its length, and `from[k]` the length of the line before it.
+ */
+export interface BoltLine {
+  readonly x: readonly number[];
+  readonly y: readonly number[];
+  readonly way: readonly number[];
+  readonly long: readonly number[];
+  readonly from: readonly number[];
+}
+
+/** The places of a list, x then y: how many numbers a place is (the contract's word, no number of the game). */
+const PLACE = 2;
+
+/**
+ * The line of a shot's item, or null: an item with no list, a list that is no list of places (no array, an
+ * odd count, a thing that is no number), a line of ONE piece (it is drawn as today: world.ts, "Absent: a
+ * thing of one piece, as today"), a piece of no length. It reads the item, keeps nothing and never throws.
+ * The field is read by the contract's own type (src/contracts/world.ts, WorldItem.boltPath), with no cast and no
+ * key of this file's: tests/sim/contract/world-bolt-path.test.ts holds that no painter reads it off the type.
+ * What it finds there it still takes as it comes (a scene may hand anything): a list that is no list lays nothing.
+ */
+export function boltLine(item: WorldItem): BoltLine | null {
+  const list: unknown = item.boltPath;
+  if (!Array.isArray(list) || list.length < PLACE * 3 || list.length % PLACE !== 0) return null;
+  for (const v of list as unknown[]) if (typeof v !== 'number' || !Number.isFinite(v)) return null;
+  const path = list as readonly number[];
+  const x: number[] = [], y: number[] = [], way: number[] = [], long: number[] = [], from: number[] = [];
+  let before = 0;
+  for (let k = 0; k * PLACE < path.length; k++) { x.push(path[k * PLACE]!); y.push(path[k * PLACE + 1]!); }
+  for (let k = 0; k + 1 < x.length; k++) {
+    const dx = x[k + 1]! - x[k]!, dy = y[k + 1]! - y[k]!, l = Math.hypot(dx, dy);
+    if (!(l > 0)) return null;
+    way.push(Math.atan2(dy, dx)); long.push(l); from.push(before);
+    before += l;
+  }
+  return { x, y, way, long, from };
+}
+
+/** The place on a bolt's line `s` L from its mouth; before the mouth and past the tip the outer pieces run on straight. */
+export function lineAt(line: BoltLine, s: number): { x: number; y: number; piece: number } {
+  let k = 0;
+  while (k + 1 < line.long.length && s >= line.from[k + 1]!) k++;
+  const d = s - line.from[k]!;
+  return { x: line.x[k]! + Math.cos(line.way[k]!) * d, y: line.y[k]! + Math.sin(line.way[k]!) * d, piece: k };
 }
 
 // PICKS Q1 to Q7 of the sheet, each with the plan's line above:
@@ -86,6 +143,17 @@ export const QUARREL = {
   /** Q4 (l.201 "as wide as the missile at its start and a third of that at its end ... falling to nothing"): the tail in this many pieces, each narrower and fainter than the one before it. */
   tailPieces: 9,
   tailEndWide: 1 / 3,
+  /**
+   * Q4b, THE TAIL OF A BOLT OF SEVERAL PIECES AT A JOINT (PICK; BALANCE-feel.md l.201 says "the tail ... behind it"
+   * and nothing of a line that bends; the lead's ruling of Dec 6, 2026, 1:00 PM MT, point 5: one thing along the
+   * list). The tail lies ON the line and turns each joint ABOUT THE BEND'S INNER CORNER with one round part (a
+   * `sector` whose two sides are the end edges of the straight parts it joins: no place painted twice, no hole
+   * between them). A bend is turned so up to this angle: at it the round's reach from the inner corner is just the
+   * line's own corner; past it the round would cut inside the line. A sharper bend, and a joint whose two pieces
+   * are not each twice as long as the turn takes of them, is left as straight parts that meet at the joint.
+   * To undo: 0 (no joint is turned).
+   */
+  tailTurnMost: (2 * Math.PI) / 3,
   /** Q5 (l.199 "soft edge `shot_shadow_feather_L`"): the shadow as this many discs over each other across the soft edge, whose paint together is `shot_shadow_alpha` in the middle. */
   shadowDiscs: 3,
 } as const;
@@ -191,6 +259,60 @@ function lineWidths(sink: WorldSink, highlight: boolean): { bright: number; dark
 }
 
 /**
+ * THE TAIL ALONG A BOLT'S LINE (QUARREL.tailTurnMost). The same pieces as the straight tail, each as broad and
+ * as faint as there, laid on the line back from where the tail begins: the nock's place on the line, `len / 2`
+ * behind the head; or, while the missile stands across a joint (the scene turns it to its new piece's way at
+ * once, about its middle: its nock is then off the line it flew), that joint, which lies on the missile's own
+ * axis. `ox`, `oy`: from a place of the line on the ground to where it is drawn (the missile's lift).
+ * A joint the tail lies across is turned by one `sector` about the bend's inner corner, of the breadth and the
+ * paint of the tail's piece that holds the joint; the straight parts each side end on its two sides. While the
+ * tail's FIRST stretch is shorter than the turn takes, the round part stands whole and the straight part before
+ * it is not laid: the round then reaches past the tail's beginning by less than the turn takes, under the
+ * missile's back half. At the tail's far end a joint is turned only while the whole turn lies inside the reach.
+ */
+function bentTail(sink: WorldSink, line: BoltLine, flown: number, ox: number, oy: number, len: number, wide: number, tailLen: number, tailA: number, colour: number): void {
+  const pieces = QUARREL.tailPieces, each = tailLen / pieces, last = line.long.length - 1;
+  let start = flown - len / 2;
+  for (let k = 1; k <= last; k++) if (line.from[k]! < flown && line.from[k]! > start) start = line.from[k]!;
+  const end = start - tailLen;
+  const wideOf = (i: number): number => wide * (1 - (1 - QUARREL.tailEndWide) * ((i + 0.5) / pieces));
+  const paintOf = (i: number): number => tailA * (1 - (i + 0.5) / pieces);
+  // the joints the tail lies across: the bend, the tail's piece that holds the joint, and what the turn takes of each side
+  const bend: number[] = [], holds: number[] = [], pull: number[] = [];
+  for (let k = 0; k <= last; k++) {
+    bend.push(0); holds.push(-1); pull.push(0);
+    if (k === 0 || !(line.from[k]! <= start && line.from[k]! > end)) continue;
+    const b = Math.atan2(Math.sin(line.way[k]! - line.way[k - 1]!), Math.cos(line.way[k]! - line.way[k - 1]!));
+    if (b === 0 || Math.abs(b) > QUARREL.tailTurnMost) continue;
+    const most = wide * Math.tan(Math.abs(b) / 2);
+    if (line.long[k - 1]! < most || line.long[k]! < most) continue;
+    const i = Math.min(pieces - 1, Math.floor((start - line.from[k]!) / each));
+    const takes = (wideOf(i) / 2) * Math.tan(Math.abs(b) / 2);
+    // a joint so near the tail's far end that the turn would reach past it is not turned: no paint beyond the plan's length
+    if (line.from[k]! - takes < end) continue;
+    bend[k] = b; holds[k] = i; pull[k] = takes;
+  }
+  for (let i = 0; i < pieces; i++) {
+    const hi = start - each * i, lo = hi - each;
+    for (let k = last; k >= 0; k--) {
+      const a = Math.max(lo, k === 0 ? Number.NEGATIVE_INFINITY : line.from[k]! + pull[k]!);
+      const b = Math.min(hi, k === last ? Number.POSITIVE_INFINITY : line.from[k + 1]! - pull[k + 1]!);
+      if (!(b > a)) continue;
+      const d = (a + b) / 2 - line.from[k]!;
+      sink.add('box', line.x[k]! + Math.cos(line.way[k]!) * d + ox, line.y[k]! + Math.sin(line.way[k]!) * d + oy, b - a, wideOf(i), line.way[k]!, colour, paintOf(i));
+    }
+    for (let k = 1; k <= last; k++) {
+      if (holds[k] !== i) continue;
+      // the inner corner: beside the joint toward the inside of the bend, on the line that halves it
+      const side = Math.sign(bend[k]!), w = wideOf(i);
+      const nx = -side * (Math.sin(line.way[k - 1]!) + Math.sin(line.way[k]!)), ny = side * (Math.cos(line.way[k - 1]!) + Math.cos(line.way[k]!));
+      const reach = w / 2 / (2 * Math.cos(bend[k]! / 2) ** 2);
+      sink.add('sector', line.x[k]! + nx * reach + ox, line.y[k]! + ny * reach + oy, w, w, Math.atan2(-ny, -nx), colour, paintOf(i), Math.abs(bend[k]!) / 2, 0);
+    }
+  }
+}
+
+/**
  * The quarrel in flight over a shot's item (the kind `shot`: x, y the head's ground point, size the disk's
  * radius). `facts`: what the item does not say; null for an item: nothing is laid for it.
  */
@@ -221,7 +343,9 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     // the tail first, under the lines: from the nock back, never behind the bow it left
     const tailLen = Math.min(settingNumber('shot_tail_len_L'), Math.max(0, f.travelled));
     const tailA = clamp01(settingNumber('shot_tail_alpha'));
-    if (tailLen > 0 && tailA > 0) {
+    if (tailLen > 0 && tailA > 0 && f.line) {
+      bentTail(sink, f.line, f.travelled, at.x - item.x, at.y - item.y, len, wide, tailLen, tailA, n.palette.core);
+    } else if (tailLen > 0 && tailA > 0) {
       const piece = tailLen / QUARREL.tailPieces;
       for (let i = 0; i < QUARREL.tailPieces; i++) {
         const mid = (i + 0.5) / QUARREL.tailPieces;
@@ -309,7 +433,14 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
  * as the arrow (the Toad's Acid Glob too: kit/FAULTS.md "one thing reads as another", said in the hand-in).
  */
 export function shotFacts(item: WorldItem): QuarrelFacts | null {
-  if (item.from !== undefined && item.flown !== undefined) return { travelled: item.flown, way: item.angle };
+  if (item.from !== undefined && item.flown !== undefined) {
+    // PICK S4: the list is this shot's line only where the head stands on it at the length the scene says, within
+    // the collision disk's own radius; else (a list of another thing, a length counted otherwise) the tail is straight.
+    const line = boltLine(item);
+    const head = line ? lineAt(line, item.flown) : null;
+    if (line && head && Math.hypot(head.x - item.x, head.y - item.y) <= item.size) return { travelled: item.flown, way: item.angle, line };
+    return { travelled: item.flown, way: item.angle };
+  }
   const dx = item.x - item.x2, dy = item.y - item.y2;
   if (dx === 0 && dy === 0) return null;
   return { travelled: Number.POSITIVE_INFINITY, way: Math.atan2(dy, dx) };
