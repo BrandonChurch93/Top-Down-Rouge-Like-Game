@@ -3,6 +3,30 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 67: the T55 trial head merged under my piece for the round after (the lead's order of 10:31 PM MT)
+
+Written 10:48 PM MT, Dec 6 (clock read). NO CODE OF MINE MOVED. The merge: c331768997ea59d53bb4aef110515e8cab87663b,
+parents 557c9139 (my report-only head over LORD 66 7351bd89) and trial/t55
+9909ab68e4cf39ee658bd6d89d853088275ffc59 (fetched by its full sha; tree af3f8ad4 read back equal). A merge
+commit, no conflict, never rebased, never forced.
+
+DID THE MERGE TOUCH A FILE OF MY PIECE: NO. MEASURED by git diff: the merged tree differs from the T55 head
+in ONE file, work/reports/lords_builder.md; src/sim/boss/lords and tests/sim/boss/lords are equal to LORD
+66 7351bd89 (an empty diff). My piece for the round after is that report file alone (the look and its row).
+
+MEASURED on c3317689, each alone, niced, GIT_NO_LAZY_FETCH=1
+- tsc --noEmit: exit 0 (10:32:25 to 10:32:42 PM MT).
+- my list (tests/sim/boss/lords, ridges, shards, sand-ridges, sweep-beam-wired, writers-named), 10:32:48
+  to 10:35:01 PM MT: 99 files passed, 1 skipped; 1500 passed, 0 failed, 19 skipped; 130.56 s.
+- the four whole rides (LORD_RIDE=all, lord-ride-by-play.test.ts), ALONE, 10:35:11 to 10:48:25 PM MT: 63
+  passed, 0 failed, 14 skipped, 791.72 s. NO RIDE MOVES: the 84 LORD RIDE lines are equal, line for line,
+  to those of trial/t54 (and so to LORD 65's and 66's).
+  SAID: at 10:47:56 PM I typed one read of the clock and of the ride's log while it ran, against "type
+  nothing while it runs"; it wrote nothing and the ride ended green 29 s later.
+NOT RUN: the build, the readers, plan-values, the whole npm test. No stored ride made anew.
+DISK: the merge's checkout took about 440 MB: 1701 MB free now (2,152 before the fetch). Under 3 GB,
+said; I stop under 1 GB.
+
 ## THE LOOK, the lead's row of 9:50 PM MT: what draws the pale streak and the lord's pale body
 
 Written 9:57 PM MT, Dec 6 (clock read). No code; a report alone. Every figure is of my own probe
