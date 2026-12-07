@@ -25,7 +25,8 @@ export function inPart(p: Part, x: number, y: number): boolean {
   const v = (dx * s + dy * c) / p.sy;
   const d = Math.hypot(u, v);
   switch (p.shape) {
-    case 'box': return Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5;
+    // The fading box lies as `box` does (src/contracts/world.ts, WorldShape).
+    case 'box': case 'fade': return Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5;
     case 'disc': case 'discBig': return d <= 1;
     case 'half': return u >= 0 && d <= 1;
     case 'tri': return u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u);
@@ -33,6 +34,20 @@ export function inPart(p: Part, x: number, y: number): boolean {
     case 'sector': return d <= 1 && d >= p.p1 && Math.abs(Math.atan2(v, u)) <= p.p0;
     default: throw new Error(`the test reads no shape "${p.shape}"`);
   }
+}
+
+/**
+ * How strong a part is at a place in it: its `alpha`, but for the fading box (src/contracts/world.ts,
+ * WorldShape, `fade`): "strength falls evenly from the part's `alpha` at its NEAR end (x = -1/2) to nothing
+ * at its FAR end (x = +1/2) ... a negative `sx` turns the fall about". 0 outside the part.
+ */
+export function strengthAt(p: Part, x: number, y: number): number {
+  if (!inPart(p, x, y)) return 0;
+  if (p.shape !== 'fade') return p.alpha;
+  const dx = x - p.x;
+  const dy = y - p.y;
+  const u = (dx * Math.cos(-p.rot) - dy * Math.sin(-p.rot)) / p.sx;
+  return p.alpha * Math.min(1, Math.max(0, 0.5 - u));
 }
 
 /**
@@ -51,7 +66,7 @@ export function reader(parts: readonly Part[]): (x: number, y: number) => number
       const d2 = u * u + v * v;
       let inside: boolean;
       switch (p.shape) {
-        case 'box': inside = Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5; break;
+        case 'box': case 'fade': inside = Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5; break;
         case 'disc': case 'discBig': inside = d2 <= 1; break;
         case 'half': inside = u >= 0 && d2 <= 1; break;
         case 'tri': inside = u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u); break;

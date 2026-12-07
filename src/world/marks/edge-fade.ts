@@ -1,0 +1,319 @@
+// THE FADING BOX AT A CUT END OF A MARK'S EDGE LINES (the lead's ruling of Dec 7, 2026, 5:20 AM MT: "THE CURE
+// IS THE FADING BOX ... ONE new unit shape at the sinks door, a box that fades along its length, one colour,
+// full strength at its near end and nothing at its far end, one part an end in place of the three steps";
+// of 5:44 AM: "the dark box as broad as the dark line alone, the pale box beside it, one shared straight
+// side"; src/contracts/world.ts, WorldShape, `fade`; tests/world/marks/edge-fade.test.ts holds the law).
+//
+// The steps of before (box-fade.ts) laid a mark's lines once a step, each a cut of every line by every box:
+// some hundred parts a body. Here the lines are laid ONCE: where the boxes take nothing of a piece it is
+// laid as it came; of a piece they reach (edge-ends.ts) the stretches left whole are laid as shorter pieces
+// of the same kind, and each fade is one `fade` along the line.
+//
+// THE LINES: `band` is the line as ONE stroke (the two edge lines together, or a hole's side line) and says
+// where the line runs, where a box covers it and how strong each place is; `strokes` are the same line as
+// it is painted, in the order it is laid (the dark edge, then the pale one over it), each piece for piece
+// the band's (the same centre and ways, another breadth). A later stroke lies OVER an earlier one at full
+// strength and hides it; in a fade it would not, so a fade of a stroke is as broad as the part of it that
+// no later stroke covers (law 8): the dark box beside the pale one, one side shared.
+//
+// ROUND A BEND a fade is straight boxes: a run of a ring's part no longer than keeps its middle within the
+// allowed way off the ring (`pad`), one box a run; on a rim of the game a fade is one run. A run that does
+// not end in nothing (a fade round a corner, in more runs than one) is a flat box of its lower strength and
+// a `fade` of the rest over it. Two straight boxes that meet on a bend lie over one another, or apart, by a
+// sliver beside their ends and are nowhere apart (arcRun): KNOWN, named in the report.
+// WHOLE STRETCHES OF A RING'S PART are laid as a true sector between the lines of a ladder of ways (so the
+// sectors made for a crowd that moves are few made shapes: src/scenes/level/view.ts keeps a made shape by
+// its numbers) and straight boxes for what is left to either side; a stretch that holds no step of the
+// ladder is straight boxes alone. At full strength a part may lie over its neighbour: a straight stretch
+// reaches the part beside it on its whole breadth and the lap more, so no hairline stands open.
+// BESIDE THE MARK'S OWN CUT (a hole, a wall: the sink given cuts) a `fade` would be laid whole (hole.ts,
+// cut), so there a run is laid in `steps` flat boxes, which the cut cuts (law 9).
+//
+// Every number here is geometry's own: no size of the game is typed.
+import type { LaidBox, WorldShape, WorldSink } from '../../contracts/world';
+import { edgeEnds, lengthOf, pieceOf, type EdgePiece, type Span } from './edge-ends';
+import { cutting } from './hole';
+import type { Lay } from './shapes';
+
+/** A shape as a stroke laid it, and the piece of a line it is (null: none). */
+export interface Laid {
+  readonly shape: WorldShape; readonly x: number; readonly y: number; readonly sx: number; readonly sy: number;
+  readonly rot: number; readonly p0: number | undefined; readonly p1: number | undefined; readonly piece: EdgePiece | null;
+}
+/** One painted line: its colour and its shapes in the order they are laid. */
+export interface FadeStroke { readonly colour: number; readonly laid: readonly Laid[] }
+/**
+ * How a line is cut and faded: the boxes; the fade's length; how far a straight part may lie off a ring
+ * (and how much broader a line is taken to be where a box is asked); how far a straight whole part is laid
+ * out over its neighbour more (0: no device pixel said); into how many flat steps a fade beside the mark's
+ * own cut is laid.
+ */
+export interface FadeAsk { readonly boxes: readonly LaidBox[]; readonly length: number; readonly pad: number; readonly lap: number; readonly steps: number }
+
+const TURN = Math.PI * 2;
+// How near two numbers are one, as a share of the size they are numbers of.
+const SAME = 1e-9;
+// The widest run of a ring's part one straight box stands for, whatever the way off allows: so a box never
+// turns far from the line it lies on. Geometry's own.
+const BEND_MOST = Math.PI / 8;
+// How near two breadths, places or ways of two strokes are the same, as a share of the piece's size: the
+// shares of a made shape are kept in steps (shapes.ts, share), so two strokes' sides differ by a step.
+const NEAR = 1 / 1024;
+
+/** The shapes a stroke lays, each with the piece of a line it is. */
+export function recorded(lays: (lay: Lay) => void): Laid[] {
+  const out: Laid[] = [];
+  lays((shape, x, y, sx, sy, rot, p0, p1) => {
+    out.push({ shape, x, y, sx, sy, rot, p0, p1, piece: pieceOf(shape, x, y, sx, sy, rot, p0, p1) });
+  });
+  return out;
+}
+
+/** A breadth across a piece: on a ring's part two radii, on a bar two ways across from its middle line. */
+type Across = readonly [number, number];
+
+/** `a` less `b`: what of the one the other does not cover. Null: nothing; false: two parts, which no one box is. */
+function less(a: Across, b: Across, near: number): Across | null | false {
+  if (b[1] <= a[0] + near || b[0] >= a[1] - near) return a;
+  const low = b[0] <= a[0] + near;
+  const high = b[1] >= a[1] - near;
+  if (low && high) return null;
+  if (low) return [b[1], a[1]];
+  if (high) return [a[0], b[0]];
+  return false;
+}
+
+/** The breadth of a stroke's piece in the frame of the band's piece it lies on, or null where it is no piece of that one. */
+function acrossOf(band: EdgePiece, p: EdgePiece | null): Across | null {
+  if (!p || p.kind !== band.kind) return null;
+  if (band.kind === 'arc' && p.kind === 'arc') {
+    const near = band.outer * NEAR;
+    if (Math.hypot(p.x - band.x, p.y - band.y) > near || Math.abs(p.from - band.from) > NEAR || Math.abs(p.to - band.to) > NEAR) return null;
+    return [p.inner, p.outer];
+  }
+  if (band.kind === 'bar' && p.kind === 'bar') {
+    const near = band.len * NEAR;
+    const ux = Math.cos(band.rot);
+    const uy = Math.sin(band.rot);
+    const along = (p.x - band.x) * ux + (p.y - band.y) * uy;
+    // The same way or the way back: a bar has no first end of its own.
+    const turned = Math.abs(Math.cos(p.rot) * uy - Math.sin(p.rot) * ux);
+    if (turned > NEAR || Math.abs(p.len - band.len) > near || Math.abs(along) > near) return null;
+    const off = -(p.x - band.x) * uy + (p.y - band.y) * ux;
+    return [off - p.wide / 2, off + p.wide / 2];
+  }
+  return null;
+}
+
+/**
+ * A straight run of a line: where its ways are counted from (`ox`, `oy`), the way along it (`tx`, `ty`) and
+ * across it (`ex`, `ey`), the share `c` its breadths are laid at, and its two ends along.
+ */
+interface Run { readonly ox: number; readonly oy: number; readonly tx: number; readonly ty: number; readonly ex: number; readonly ey: number; readonly c: number; readonly t0: number; readonly t1: number; readonly rot: number }
+
+/** The run of a bar from the way `a` to the way `b` along it. */
+function barRun(p: Extract<EdgePiece, { kind: 'bar' }>, a: number, b: number): Run {
+  const tx = Math.cos(p.rot);
+  const ty = Math.sin(p.rot);
+  return { ox: p.x - tx * (p.len / 2), oy: p.y - ty * (p.len / 2), tx, ty, ex: -ty, ey: tx, c: 1, t0: a, t1: b, rot: p.rot };
+}
+
+/**
+ * The straight run that stands for a ring's part from the way round `a` to `b`: a box about the middle way,
+ * its sides as far inside the ring in the middle as outside it at the two ends, its ends where the two ways
+ * meet the band's outer radius: so a run reaches the way at its end on the band's whole breadth and lies
+ * over the part beside it by a sliver, never apart from it (a sliver laid twice is a little stronger; a
+ * sliver left bare is a break in the line). `in0`, `in1`: that end is drawn in to where the way meets the
+ * least radius, so no corner of the box lies beyond the way (a fade's end at a box).
+ */
+function arcRun(p: Extract<EdgePiece, { kind: 'arc' }>, a: number, b: number, in0: boolean, in1: boolean): Run {
+  const am = (a + b) / 2;
+  const h = (b - a) / 2;
+  const c = (1 + Math.cos(h)) / 2;
+  const th = Math.tan(h);
+  const ex = Math.cos(am);
+  const ey = Math.sin(am);
+  return { ox: p.x, oy: p.y, tx: -ey, ty: ex, ex, ey, c, t0: -c * (in0 ? p.inner : p.outer) * th, t1: c * (in1 ? p.inner : p.outer) * th, rot: am + Math.PI / 2 };
+}
+
+/** A box on a run, from the way `t0` to `t1` along it and over the breadth `over` across it. */
+function boxOn(sink: WorldSink, shape: 'box' | 'fade', run: Run, t0: number, t1: number, over: Across, colour: number, alpha: number, back = false): void {
+  const long = t1 - t0;
+  const wide = (over[1] - over[0]) * run.c;
+  if (!(long > 0) || !(wide > 0) || !(alpha > 0)) return;
+  const t = (t0 + t1) / 2;
+  const e = ((over[0] + over[1]) / 2) * run.c;
+  sink.add(shape, run.ox + run.tx * t + run.ex * e, run.oy + run.ty * t + run.ey * e, back ? -long : long, wide, run.rot, colour, alpha);
+}
+
+/**
+ * One run of a fade: the strength `s0` at its first end and `s1` at its last, even between. Through a sink
+ * that cuts so near, flat steps; else one `fade`, over a flat box where its weaker end is not nothing.
+ */
+function fadeOn(sink: WorldSink, run: Run, over: Across, colour: number, s0: number, s1: number, steps: number): void {
+  const lo = Math.min(s0, s1);
+  const hi = Math.max(s0, s1);
+  if (!(hi > SAME)) return;
+  const long = run.t1 - run.t0;
+  const t = (run.t0 + run.t1) / 2;
+  const e = ((over[0] + over[1]) / 2) * run.c;
+  const reach = Math.max(long, (over[1] - over[0]) * run.c) / 2;
+  if (cutting(sink, run.ox + run.tx * t + run.ex * e, run.oy + run.ty * t + run.ey * e, reach)) {
+    const n = Math.max(1, Math.floor(steps));
+    for (let k = 0; k < n; k++) boxOn(sink, 'box', run, run.t0 + (long * k) / n, run.t0 + (long * (k + 1)) / n, over, colour, s0 + ((s1 - s0) * (k + 0.5)) / n);
+    return;
+  }
+  if (hi - lo <= SAME) {
+    boxOn(sink, 'box', run, run.t0, run.t1, over, colour, hi);
+    return;
+  }
+  // The near end of a `fade` is its strong one: a fade that rises along the run is laid turned about.
+  if (lo > SAME) {
+    boxOn(sink, 'box', run, run.t0, run.t1, over, colour, lo);
+    boxOn(sink, 'fade', run, run.t0, run.t1, over, colour, (hi - lo) / (1 - lo), s1 > s0);
+    return;
+  }
+  boxOn(sink, 'fade', run, run.t0, run.t1, over, colour, hi, s1 > s0);
+}
+
+/** The widest run of a ring's part of the outer radius `r` that a straight box stands for, its middle no farther than `off` from the ring. */
+function bendOf(r: number, off: number): number {
+  if (!(off > 0) || !(r > off)) return BEND_MOST;
+  return Math.min(BEND_MOST, 2 * Math.acos(1 - off / r));
+}
+
+/** What of a piece `len` long is left by what is taken, in order; on a closed ring the stretch across its seam is one. */
+function leftOf(cut: readonly Span[], len: number, closed: boolean): Span[] {
+  const out: Span[] = [];
+  let at = 0;
+  for (const [a, b] of cut) {
+    if (a - at > len * SAME) out.push([at, a]);
+    at = Math.max(at, b);
+  }
+  if (len - at > len * SAME) out.push([at, len]);
+  if (closed && out.length > 1 && out[0]![0] === 0 && out[out.length - 1]![1] === len) {
+    const first = out.shift()!;
+    out[out.length - 1]![1] = len + first[1];
+  }
+  return out;
+}
+
+/**
+ * Lay a line left out of boxes, each cut end one fading box (the file's head). `band`: the line as one
+ * stroke; `strokes`: the line as it is painted, each shape for shape the band's. Through `sink`, which may
+ * cut (the mark's own cut). Gives false, and has laid NOTHING, where it cannot: a shape of the band is no
+ * piece of a line, or a stroke is not the band's shape for shape; the caller lays the line another way.
+ * Where the boxes take nothing of the line, every stroke is laid as it came, number for number.
+ */
+export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: readonly FadeStroke[], ask: FadeAsk): boolean {
+  const pieces: EdgePiece[] = [];
+  for (const b of band) {
+    if (!b.piece) return false;
+    pieces.push(b.piece);
+  }
+  // Of every stroke and every piece: its breadth where it is whole, and where it fades (less the later strokes).
+  const whole: (Across | null)[][] = [];
+  const faded: (Across | null)[][] = [];
+  for (const s of strokes) {
+    if (s.laid.length !== pieces.length) return false;
+    const mine: (Across | null)[] = [];
+    for (let i = 0; i < pieces.length; i++) {
+      const over = acrossOf(pieces[i]!, s.laid[i]!.piece);
+      if (!over) return false;
+      mine.push(over);
+    }
+    whole.push(mine);
+  }
+  for (let k = 0; k < strokes.length; k++) {
+    const mine: (Across | null)[] = [];
+    for (let i = 0; i < pieces.length; i++) {
+      // Two sides are one where they lie nearer than a quarter of the narrowest stroke here.
+      const near = Math.min(...whole.map((w) => w[i]![1] - w[i]![0])) / 4;
+      let left: Across | null | false = whole[k]![i]!;
+      for (let later = k + 1; later < strokes.length && left; later++) left = less(left, whole[later]![i]!, near);
+      if (left === false) return false;
+      mine.push(left);
+    }
+    faded.push(mine);
+  }
+  const ends = edgeEnds(pieces, ask.boxes, ask.length, ask.pad);
+  const raw = (s: FadeStroke, l: Laid): void => sink.add(l.shape, l.x, l.y, l.sx, l.sy, l.rot, s.colour, 1, l.p0, l.p1);
+  if (ends.every((e) => e.cut.length === 0)) {
+    for (const s of strokes) for (const l of s.laid) raw(s, l);
+    return true;
+  }
+  // The fades first, so that a whole stretch laid out over a fade's strong end lies as the whole line lies.
+  for (let i = 0; i < pieces.length; i++) {
+    const p = pieces[i]!;
+    for (const r of ends[i]!.ramps) {
+      const runs: { run: Run; s0: number; s1: number }[] = [];
+      if (p.kind === 'bar') runs.push({ run: barRun(p, r.from, r.to), s0: r.at, s1: r.end });
+      else {
+        const mid = (p.outer + p.inner) / 2;
+        const a0 = p.from + r.from / mid;
+        const a1 = p.from + r.to / mid;
+        const n = Math.max(1, Math.ceil((a1 - a0) / bendOf(p.outer, ask.pad) - SAME));
+        for (let j = 0; j < n; j++) {
+          const s0 = r.at + ((r.end - r.at) * j) / n;
+          const s1 = r.at + ((r.end - r.at) * (j + 1)) / n;
+          runs.push({ run: arcRun(p, a0 + ((a1 - a0) * j) / n, a0 + ((a1 - a0) * (j + 1)) / n, !(s0 > SAME), !(s1 > SAME)), s0, s1 });
+        }
+      }
+      for (const { run, s0, s1 } of runs) {
+        for (let k = 0; k < strokes.length; k++) {
+          const over = faded[k]![i];
+          if (over) fadeOn(sink, run, over, strokes[k]!.colour, s0, s1, ask.steps);
+        }
+      }
+    }
+  }
+  // Then every stroke in its order: a piece the boxes leave whole as it came, of another its whole stretches.
+  for (let k = 0; k < strokes.length; k++) {
+    const s = strokes[k]!;
+    for (let i = 0; i < pieces.length; i++) {
+      const p = pieces[i]!;
+      const l = s.laid[i]!;
+      if (ends[i]!.cut.length === 0) {
+        raw(s, l);
+        continue;
+      }
+      const over = whole[k]![i]!;
+      const len = lengthOf(p);
+      const closed = p.kind === 'arc' && p.to - p.from >= TURN - SAME;
+      for (const [a, b] of leftOf(ends[i]!.cut, len, closed)) {
+        // An end of the stretch that is no end of the piece lies at a fade's strong end.
+        const out0 = a > 0 || closed;
+        const out1 = b < len || closed;
+        if (p.kind === 'bar') {
+          boxOn(sink, 'box', barRun(p, a, b), a - (out0 ? ask.lap : 0), b + (out1 ? ask.lap : 0), over, s.colour, 1);
+          continue;
+        }
+        const mid = (p.outer + p.inner) / 2;
+        const bend = bendOf(p.outer, ask.pad);
+        const A = p.from + a / mid;
+        const B = p.from + b / mid;
+        /** Straight boxes from the way round `u` to `v`, laid out over what lies beside at the ends that say so. */
+        const straight = (u: number, v: number, at0: boolean, at1: boolean): void => {
+          if (!(v - u > SAME)) return;
+          const n = Math.max(1, Math.ceil((v - u) / bend - SAME));
+          for (let j = 0; j < n; j++) {
+            const run = arcRun(p, u + ((v - u) * j) / n, u + ((v - u) * (j + 1)) / n, false, false);
+            boxOn(sink, 'box', run, run.t0 - (j > 0 || at0 ? ask.lap : 0), run.t1 + (j < n - 1 || at1 ? ask.lap : 0), over, s.colour, 1);
+          }
+        };
+        // The ladder of ways: equal steps of the piece's own span, none wider than a straight box stands for.
+        const count = Math.max(1, Math.ceil((p.to - p.from) / bend - SAME));
+        const step = (p.to - p.from) / count;
+        const i0 = Math.ceil((A - p.from) / step - SAME);
+        const i1 = Math.floor((B - p.from) / step + SAME);
+        if (i1 > i0) {
+          const half = ((i1 - i0) * step) / 2;
+          sink.add('sector', l.x, l.y, l.sx, l.sy, p.from + i0 * step + half, s.colour, 1, half, l.shape === 'annulus' ? l.p0 : l.p1);
+          straight(A, p.from + i0 * step, out0, true);
+          straight(p.from + i1 * step, B, true, out1);
+        } else straight(A, B, out0, out1);
+      }
+    }
+  }
+  return true;
+}

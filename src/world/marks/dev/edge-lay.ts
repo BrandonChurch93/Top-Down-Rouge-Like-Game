@@ -1,0 +1,160 @@
+// THE CUT ENDS OF A MARK'S EDGE LINES, for the marks' dev page of a pack (dev/pack-state.ts, `lay: 'edge'`):
+// the sheet of the fade at a box (the lead's order of Dec 7, 2026, 3:12 AM MT: "one sheet: the knight and a
+// maker before and after, palest and darkest floor, computer and upright phone at true size"; numbers.ts,
+// EDGE_FADE; box-fade.ts).
+//
+// HAND-SET, every part: the knight at `place`; a danger disk of a body of the enemies (the pack's hound,
+// who stands on its outline: its `maker`) whose outline runs through the knight's picture and through the
+// hound's; and ONE cut of the Greatsword over both, laid as the weapon says it (src/sim/weapons/
+// greatsword.ts: a sector about the knight, the row's radius, a side cut's arc), turned so that its
+// middle looks at the hound. The edges of a mark show over a weapon's look alone: without the cut the two
+// lines lie on themselves and no end is seen. Nothing is hit, nothing bleeds: the page shows the picture.
+//
+// THE WALK (the lead's order of Dec 7, 2026, 4:25 AM MT: "one strip of 12 steps of the clock of the game ...
+// of a crowd WALKING across a rim"): with `walk`, plain hounds stand below the knight on the outline, under
+// the cut's look (the cut's middle looks at the middle one), and walk straight toward the disk's middle at
+// the data's walking speed, so that each crosses the outline at the middle of `walkOver` steps; `walk` is
+// the step asked, and the clock of the state is so many ticks on. The cut's own time does NOT run with the
+// walk (its look is held at `since`), so that what changes from a step to the next is the bodies and the
+// edges alone: HAND-SET, and the strip says so.
+//
+// A dev tool: no file of the game reads it. It types no number of the game: the lay's own are named here.
+import { kitCardNumber, proseNumber, settingNumber, settingNumbers } from '../../../data/index';
+import { addHazard } from '../../../sim/contract/index';
+import type { Enemy, State, Vec } from '../../../sim/contract/index';
+import { paintNumbers } from '../numbers';
+
+/**
+ * The lay's own, no number of the game: the disk's radius in L; how far up the knight's picture the outline
+ * runs through it (L above his feet); where the hound stands on the outline, in turns from the knight's
+ * place, up the screen; the tick the disk went live before the still, in ticks (past the first tick's
+ * accent); how long the cut and the disk stand on, in ticks.
+ */
+export const EDGE_LAY = { radius: 1.3, up: 0.3, makerTurn: 0.16, liveFor: 12, on: 60, crowdFrom: 0.14, crowdStep: 0.1, crowdMost: 6, walkTurns: [0.1, 0.17, 0.24], walkOver: 12 } as const;
+// `walkTurns`: where the walkers cross the outline, in turns from the disk's right, down the screen (the
+// knight stands a little under the right); `walkOver`: how many steps the walk is laid over. The lay's own.
+// THE CROWD (the lead's order of Dec 7, 2026, 3:12 AM MT, row (2): "both lines are to be left out of the box
+// of EVERY body laid in the picture and of every health mark"): `crowd` more hounds, elite ones (an elite
+// wears a health mark), stand on the same outline, the first `crowdFrom` of a turn beyond the maker and each
+// `crowdStep` on, at most `crowdMost` (the outline holds no more beside the knight). The lay's own.
+
+const DEG = Math.PI / 180;
+const TURN = Math.PI * 2;
+
+// THE WORST RIM (the lead's order of Dec 7, 2026, 4:25 AM MT: "on the worst rim of the game (name it: the
+// largest mark with the cap of bodies standing on it) count the parts and the indices with and without the
+// fade"): with `worst`, no disk, no hound and no cut: the band of the Quake Stomp's tell (kit card B3: from
+// its inner radius to the ring wall, with its gap), laid LIVE about `place`, where the window looks; the
+// knight stands in the gap, clear of every line; and so many plain hounds stand along the outer outline,
+// evenly, or with `over` in `worstRows` rows from the inner outline to the outer (as tests/world/marks/
+// edge-fade-worst.test.ts lays its boxes). HAND-SET, every part; a body outside the window is not drawn and
+// cuts nothing. `worstTurn`: where the band's middle looks, in turns (its gap to the right). The lay's own.
+// With `elite` the hounds are elite ones, each with his health mark (the row of MARKS 109 held plain hounds
+// alone, who wear none): the view's list then holds a box more a body.
+export const WORST_LAY = { card: 'B3', worstTurn: 0.5, worstRows: 6 } as const;
+
+/** Lay the worst rim about `place` (see WORST_LAY). */
+function layWorst(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, bodies: number, over: boolean, elite: boolean): EdgeLaid {
+  const inner = kitCardNumber(WORST_LAY.card, 'Tell', 'inside_L');
+  const outer = kitCardNumber(WORST_LAY.card, 'Strike', 'to_L');
+  const half = ((360 - kitCardNumber(WORST_LAY.card, 'Tell', 'wide_deg')) / 2) * DEG;
+  const dir = WORST_LAY.worstTurn * TURN;
+  const outset = paintNumbers().outsetL;
+  // The knight in the middle of the gap, halfway out along the band.
+  const stand = { x: place.x - Math.cos(dir) * (inner + outer) / 2, y: place.y - Math.sin(dir) * (inner + outer) / 2 };
+  state.rider.pos = { ...stand };
+  state.rider.prev = { ...stand };
+  addHazard(state, {
+    ownerId: -1, owner: 'enemies', attack: 'edge lay worst rim', class: 'Hit', phase: 'live',
+    shape: { kind: 'sector', x: place.x, y: place.y, rInner: inner, rOuter: outer, dir, halfAngle: half }, liveAt: tick - EDGE_LAY.liveFor, endAt: tick + EDGE_LAY.on, once: false, own: {},
+  });
+  const crowd: Vec[] = [];
+  const along = (n: number, r: number): void => {
+    for (let i = 0; i < n; i++) {
+      const t = dir - half + ((i + 0.5) / n) * 2 * half;
+      const at = { x: place.x + Math.cos(t) * r, y: place.y + Math.sin(t) * r };
+      body(at.x, at.y, elite);
+      crowd.push(at);
+    }
+  };
+  if (!over) along(bodies, outer + outset);
+  else {
+    const radii = Array.from({ length: WORST_LAY.worstRows }, (_, k) => inner - outset + ((outer + outset - (inner - outset)) * k) / (WORST_LAY.worstRows - 1));
+    const whole = radii.reduce((s, r) => s + r, 0);
+    let left = bodies;
+    radii.forEach((r, k) => {
+      const share = k === WORST_LAY.worstRows - 1 ? left : Math.min(left, Math.round((bodies * r) / whole));
+      left -= share;
+      along(share, r);
+    });
+  }
+  return { middle: place, maker: stand, outline: outer + outset, cut: { radius: 0, dir, half }, crowd };
+}
+
+/** How many ticks the Greatsword's first cut is live, as the weapon reads its window (greatsword.ts, cutWindow) with no haste. */
+export function cutTicks(): number {
+  const hz = settingNumber('sim_step_hz');
+  return Math.max(1, Math.round((proseNumber('w_greatsword_cut1_hit_to_s') - proseNumber('w_greatsword_cut1_hit_from_s')) * hz));
+}
+
+export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { radius: number; dir: number; half: number }; crowd: Vec[] }
+
+/**
+ * Lay the disk, the hound's mark, and the cut on the tick `tick`. `place`: the knight's feet. `body` lays
+ * the hound at a place and gives him back. `cut` false: no weapon's look (the lines lie on themselves).
+ * `since`: how many ticks of the cut's own time are run at the still.
+ */
+export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean; elite?: boolean }): EdgeLaid {
+  if (ask.worst !== undefined) return layWorst(state, place, tick, body, Math.max(0, Math.round(ask.worst)), ask.over === true, ask.elite === true);
+  state.rider.pos = { ...place };
+  state.rider.prev = { ...place };
+  const outline = EDGE_LAY.radius + paintNumbers().outsetL;
+  // The disk's middle: left of the knight by the outline's radius, the outline through his picture.
+  const middle = { x: place.x - outline, y: place.y - EDGE_LAY.up };
+  const a = -EDGE_LAY.makerTurn * TURN;
+  const maker = { x: middle.x + Math.cos(a) * outline, y: middle.y + Math.sin(a) * outline };
+  const hound = body(maker.x, maker.y);
+  const crowd: Vec[] = [];
+  for (let k = 0; k < Math.min(EDGE_LAY.crowdMost, Math.max(0, Math.round(ask.crowd ?? 0))); k++) {
+    const t = -(EDGE_LAY.makerTurn + EDGE_LAY.crowdFrom + k * EDGE_LAY.crowdStep) * TURN;
+    const at = { x: middle.x + Math.cos(t) * outline, y: middle.y + Math.sin(t) * outline };
+    body(at.x, at.y, true);
+    crowd.push(at);
+  }
+  if (ask.marks) {
+    addHazard(state, {
+      ownerId: hound.id, owner: 'enemies', attack: 'edge lay disk', class: 'Hit', phase: 'live',
+      shape: { kind: 'circle', x: middle.x, y: middle.y, r: EDGE_LAY.radius }, liveAt: tick - EDGE_LAY.liveFor, endAt: tick + EDGE_LAY.on, once: false, own: {},
+    });
+  }
+  // The walkers: each on his own radius of the disk, inward, crossing the outline at the middle of the walk.
+  const walk = ask.walk === undefined ? undefined : Math.max(0, Math.round(ask.walk));
+  let aim = maker;
+  if (walk !== undefined) {
+    const hz = settingNumber('sim_step_hz');
+    const step = (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')) / hz;
+    EDGE_LAY.walkTurns.forEach((turn, k) => {
+      const t = turn * TURN;
+      const out = { x: Math.cos(t), y: Math.sin(t) };
+      const r = outline + step * ((EDGE_LAY.walkOver - 1) / 2 - walk);
+      const walker = body(middle.x + out.x * r, middle.y + out.y * r);
+      walker.prev = { x: middle.x + out.x * (r + step), y: middle.y + out.y * (r + step) };
+      walker.vel = { x: -out.x * step * hz, y: -out.y * step * hz };
+      crowd.push({ x: middle.x + out.x * outline, y: middle.y + out.y * outline });
+      if (k === Math.floor(EDGE_LAY.walkTurns.length / 2)) aim = { x: middle.x + out.x * outline, y: middle.y + out.y * outline };
+    });
+  }
+  // One side cut of the Greatsword's first rank, as the weapon says it (greatsword.ts, show): its middle at
+  // the hound, or at the middle walker. With a walk the state's clock is `walk` ticks on and the cut's time is held.
+  const now = tick + (walk ?? 0);
+  const radius = settingNumbers('w_greatsword_radius_L')[0]!;
+  const half = (settingNumbers('w_greatsword_arc_deg')[0]! * DEG) / 2;
+  const dir = Math.atan2(aim.y - place.y, aim.x - place.x);
+  if (ask.cut) {
+    state.shapes.push({
+      id: 1, slot: 0, weapon: 'greatsword', form: 'base', from: now - ask.since, until: now - ask.since + cutTicks() - 1, phase: 'live',
+      shape: { kind: 'sector', x: place.x, y: place.y, rInner: 0, rOuter: radius, dir, halfAngle: half },
+    });
+  }
+  return { middle, maker, outline, cut: { radius, dir, half }, crowd };
+}
