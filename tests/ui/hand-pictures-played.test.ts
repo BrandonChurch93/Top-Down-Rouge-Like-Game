@@ -29,7 +29,7 @@ import type { Kit, KitIo } from '../../src/ui/paint';
 import type { Texture } from 'pixi.js';
 import showcase from '../../config/showcase.json';
 import { WINDOW_NAMES, composed, windowOf } from '../app/helpers';
-import { RIDES_LOOP_MS } from './fit/patience';
+import { ridePatience } from './fit/patience';
 
 const RUN = 'run' satisfies Hold;
 /** The window played: the iPad's, as the played check of the ride's list; `DK_HAND_PICTURES_WINDOWS=all` plays the four. */
@@ -55,8 +55,12 @@ const RIDES = ASKED === undefined
   : STORED_RIDES.filter((name) => ASKED === EVERY || name.includes(ASKED));
 /** The ms of a second, for the line that says how long a ride took. */
 const MS_A_SECOND = 1000;
-/** The time limit of a ride's cases: they all wait for its one playing. */
-const rideMs = (_file: string): number => RIDES_LOOP_MS;
+/**
+ * The time limit of a ride's cases: they all wait for its one playing, so each has the limit of its ride, sized
+ * by the ride's steps (tests/ui/fit/patience.ts `ridePatience`: the one number a step and the one function of
+ * the steps; never under the least of a test that rides the real loop).
+ */
+const rideMs = (file: string): number => ridePatience(stepsOf(file));
 
 describe('the item pictures of a stored ride go to the card at the hand that shows them (the played check)', () => {
   type Pixi = typeof import('pixi.js');
