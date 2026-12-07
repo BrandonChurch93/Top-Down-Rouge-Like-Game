@@ -22,9 +22,12 @@
 // The numbers here are the build's own, not numbers of the game.
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { iconWidth } from '../../src/ui/beside';
 import { DEAD_PLATE } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
+import { COMMITTED } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { lineMeasure } from '../../src/ui/own-words';
 import edges from '../../src/ui/part-edges.json';
 import { count } from '../../src/ui/bind';
 import { capsOf, deepTail, hangOf, lineBase, litRows, STAT_PLATE, TAIL_CLEAR_PX, tailOf, tailRow, TOO_HIGH_ROWS } from '../../src/ui/strip-words';
@@ -39,7 +42,7 @@ const HALF = 2;
 /** A hair for the sums of halves. */
 const HAIR = 1e-6;
 
-const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number]; flat?: [number, number] }> }).parts;
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: [number, number, number, number]; flat?: [number, number]; flat_ends?: [number, number] }> }).parts;
 const STACKS = (tailPlates as unknown as { stacks: { parts: string[]; left: string[]; figures: Record<string, string> } }).stacks;
 /** A letter or a figure of a word: what is no mark. */
 const NO_MARK = /[\p{L}\p{N}]/u;
@@ -65,8 +68,40 @@ interface Stack {
   unit: number;
   /** The row of like plates the block stands in (its file, its piece, its plate's top), and the baselines of its two words. */
   row: string; lines: [number, number];
+  /** The block's ink down the still: the head of the upper word's capitals and the lower word's line; and the middle of the plate's lit flat face. */
+  ink: [number, number]; middle: number;
+  /** Both words are marked to stand by their capitals in the middle of their boxes; and the lower word carries a picture beside it. */
+  byCaps: boolean; anyCaps: boolean; pictured: boolean;
+  /** In a cell: how far the figure with its picture and their gap stands outside the plate's lit flat face across, by the breaker's measure (0 or less: inside); null on a button. */
+  outside: number | null;
+  /** The last row the mark a figure may carry would ink under the lower word's line, or null on a plate that tells no mark. */
+  markRow: number | null;
 }
 const stacks: Stack[] = [];
+/** The blocks of the cells of a stat's plate: a plate with more words than two, each a label over its figure in a box of its own. */
+const celled: Stack[] = [];
+/**
+ * How far a figure of a cell stands outside its plate's lit flat face across: the letters by the breaker's measure of the figure's own element (its style, weight and
+ * spacing), the picture beside it as the kit's register draws it and their gap, in the middle of the figure's box; the face's ends from the table of the parts' edges.
+ */
+function outsideOf(file: LayoutFile, plate: Item['rect'], edge: { size: [number, number]; face?: [number, number, number, number]; flat_ends?: [number, number] }, figure: Word): number {
+  const el = [...shownOf(file.elements)].find((e) => e.text === figure.text && e.style !== undefined && (e.icon !== undefined) === (figure.icon !== undefined));
+  const wideOf = el === undefined ? null : lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+  const sides = edge.flat_ends ?? (edge.face === undefined ? undefined : [edge.face[0], edge.face[2]]);
+  if (wideOf === null || sides === undefined) throw new Error(`the measure of the figure "${figure.text}" or the ends of its plate's face are not told`);
+  const scale = plate.height / edge.size[1];
+  const wide = wideOf(figure.text, figure.sizePx) + (figure.icon === undefined || figure.icon.side === 'top' ? 0 : iconWidth(COMMITTED, figure.icon.piece, figure.icon.h) + figure.icon.gap);
+  const middle = figure.rect.x + figure.rect.width / HALF;
+  return Math.max(plate.x + sides[0] * scale - (middle - wide / HALF), middle + wide / HALF - (plate.x + plate.width - sides[1] * scale));
+}
+/** The words of a plate as cells, a label over its figure in each: every box across holds two words, one over the other, each told on one line; null where they are no such cells. */
+function cellsOf(words: readonly Word[]): [Word, Word][] | null {
+  const boxes = new Map<string, Word[]>();
+  for (const word of words) boxes.set(`${word.rect.x} ${word.rect.width}`, [...(boxes.get(`${word.rect.x} ${word.rect.width}`) ?? []), word]);
+  const cells = [...boxes.values()].map((pair) => [...pair].sort((p, q) => p.rect.y - q.rect.y));
+  if (cells.length < HALF || cells.some((pair) => pair.length !== HALF || pair.some((word) => (word.told?.length ?? 1) > 1 || word.valign !== 'middle'))) return null;
+  return cells as [Word, Word][];
+}
 /** The pieces with a face on which a carried file stacks two words, each with a file that does. */
 const seen = new Map<string, string>();
 let files = 0;
@@ -107,10 +142,13 @@ beforeAll(async () => {
       const dying = new Set<string>();
       for (const [i, words] of on) {
         const plate = items[i]!;
-        if (plate.kind === 'text' || plate.piece === undefined || words.length !== HALF) continue;
+        if (plate.kind === 'text' || plate.piece === undefined) continue;
+        // THE CELLS OF A STAT'S PLATE: more words than two on a plate whose figure may carry a mark (`figures`), every one a label over its figure in a box of its own.
+        const cells = words.length > HALF && STACKS.figures[plate.piece.part] !== undefined ? cellsOf(words) : null;
+        if (words.length !== HALF && cells === null) continue;
         const edge = EDGES[plate.piece.part];
-        const [upper, lower] = [...words].sort((p, q) => p.rect.y - q.rect.y) as [Word, Word];
-        if (edge?.flat === undefined || upper.lines !== 1 || lower.lines !== 1 || (upper.told?.length ?? 1) > 1 || (lower.told?.length ?? 1) > 1) continue;
+        for (const [upper, lower] of cells ?? [[...words].sort((p, q) => p.rect.y - q.rect.y) as [Word, Word]]) {
+        if (edge?.flat === undefined || (cells === null && (upper.lines !== 1 || lower.lines !== 1)) || (upper.told?.length ?? 1) > 1 || (lower.told?.length ?? 1) > 1) continue;
         // One over the other: the lower word's box under the upper's; on a plate whose block closes for its figure's mark (`figures`) the two boxes may lap, and the lower's middle is under the upper's foot.
         const lap = upper.rect.y + upper.rect.height - lower.rect.y;
         const closes = STACKS.figures[plate.piece.part] !== undefined;
@@ -121,7 +159,12 @@ beforeAll(async () => {
         const scale = plate.rect.height / edge.size[1];
         const face = { top: plate.rect.y + edge.flat[0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat[1] * scale };
         const rows = litRows(face);
-        const [first, last] = [lineBase(upper, 1), lineBase(lower, 1)];
+        // The line of a word as the painter draws it: a word the composer marks to stand by its capitals (`caps`) has them in the middle of its box, any other is on main's line.
+        const lineOf = (word: Word): number | null => {
+          const high = capsOf(word.sizePx, word.weight);
+          return word.caps === true && high !== null ? Math.round(word.rect.y + word.rect.height / HALF + high / HALF) : lineBase(word, 1);
+        };
+        const [first, last] = [lineOf(upper), lineOf(lower)];
         const caps = capsOf(upper.sizePx, upper.weight);
         // On a plate whose figure may carry a mark (`figures`) the deepest ink under the lower word's line is that mark's, whatever the figure reads, and its room is the plate's ground.
         const marks = STACKS.figures[plate.piece.part];
@@ -130,14 +173,16 @@ beforeAll(async () => {
         if (marks !== undefined && (hang === null || figure === null || deep === null || edge.face === undefined)) throw new Error(`${screen}/${name}: the mark of "${lower.text}" or its plate's ground is not told`);
         const ground = edge.face === undefined ? null : litRows({ top: plate.rect.y + edge.face[1] * scale, foot: plate.rect.y + plate.rect.height - edge.face[3] * scale });
         if (first === null || last === null || caps === null || upper.unit === undefined) throw new Error(`${screen}/${name}: the line of "${upper.text}" or of "${lower.text}" is not told`);
-        stacks.push({
+        (cells === null ? stacks : celled).push({
           file: `${screen}/${name}`, part: plate.piece.part, words: [upper.text, lower.text], unit: upper.unit,
           over: first - Math.round(caps) - rows.first, under: rows.last - (last - 1),
           off: (first - caps + last) / HALF - (face.top + face.foot) / HALF,
           clear: tail === null ? null : rows.last - tailRow(last, tail),
           mark: marks === undefined || last === null || first === null ? null : { clear: ground!.last - tailRow(last, hang!), gap: last - figure! - first, least: deep! + TAIL_CLEAR_PX, lap },
-          row: `${screen}/${name} ${plate.piece.part} y${plate.rect.y}`, lines: [first, last],
+          row: `${screen}/${name} ${plate.piece.part} y${plate.rect.y}`, lines: [first, last], ink: [first - caps, last], middle: (face.top + face.foot) / HALF,
+          byCaps: upper.caps === true && lower.caps === true, anyCaps: upper.caps === true || lower.caps === true, pictured: lower.icon !== undefined, outside: cells === null ? null : outsideOf(file, plate.rect, edge, lower), markRow: hang === null || last === null ? null : tailRow(last, hang),
         });
+        }
       }
       if (dying.size === 0) continue;
       const ys = (list: readonly Item[], word: string): number[] => list.filter((item) => item.kind === 'text' && item.text === word).map((item) => item.rect.y);
@@ -242,6 +287,53 @@ describe('two words, one over the other, alone on one button', () => {
     expect(near.slice(0, 6).map(said), `${near.length}`).toEqual([]);
     expect(tight.slice(0, 6).map(said), `${tight.length}`).toEqual([]);
     expect(wide.slice(0, 6).map(said), `${wide.length}`).toEqual([]);
+  }, STACKS_MS);
+
+  it('THE CELLS OF A STAT\'S PLATE (the pause\'s four: Time, Gold so far, Hits taken, Kills): the labels over their figures are one block in the middle of the plate\'s lit flat face, the cells of one row on the same two lines, the mark\'s room kept', () => {
+    const plates = new Map<string, Stack[]>();
+    for (const s of celled) plates.set(s.row, [...(plates.get(s.row) ?? []), s]);
+    // The block of a plate is all its cells: from the head of the capitals of its first row of labels to the line of its last row of figures.
+    // A PLATE TOO NARROW FOR ITS FIGURES is left as main lays it and listed (the clause after this one): a figure with its picture stands outside the face across.
+    const blocks = [...plates.entries()].filter(([, cells]) => !cells.some((s) => (s.outside ?? 0) > 0)).map(([row, cells]) => {
+      const lines = [...new Set(cells.map((s) => s.lines[0]))].sort((p, q) => p - q);
+      return { row, rows: lines.length, off: (Math.min(...cells.map((s) => s.ink[0])) + Math.max(...cells.map((s) => s.ink[1]))) / HALF - cells[0]!.middle, uneven: lines.some((line) => new Set(cells.filter((s) => s.lines[0] === line).map((s) => s.lines[1])).size !== 1), cells };
+    });
+    const off = blocks.filter((b) => Math.abs(b.off) > MIDDLE_PX + HAIR);
+    const uneven = blocks.filter((b) => b.uneven || b.cells.length % b.rows !== 0);
+    const near = blocks.flatMap((b) => b.cells).filter((s) => s.mark === null || s.mark.clear < TAIL_CLEAR_PX * s.unit || s.mark.gap < s.mark.least - HAIR);
+    // Between two rows of cells: the mark of a figure of the upper row keeps its rows from the head of the capitals of the labels under it.
+    const between = blocks.flatMap((b) => b.cells.flatMap((s) => b.cells.filter((t) => t.ink[0] > s.ink[1]).map((t) => ({ row: b.row, clear: t.ink[0] - 1 - (s.markRow ?? s.ink[1]) }))));
+    const tight = between.filter((g) => g.clear < TAIL_CLEAR_PX);
+    console.log(`stacked-words: the cells of a stat's plate: between two rows of cells, the least clear rows under the upper figure's mark ${Math.min(Infinity, ...between.map((g) => g.clear)).toFixed(1)} (${between.length} pairs)`);
+    expect(tight.slice(0, 6)).toEqual([]);
+    const screens = [...new Set(celled.map((s) => s.file.split('/')[0]!))].sort();
+    const byRows = [...new Set(blocks.map((b) => b.rows))].sort().map((n) => `${n}: ${blocks.filter((b) => b.rows === n).length}`).join(', ');
+    console.log(`stacked-words: the cells of a stat's plate: ${celled.length} cells on ${plates.size} plates, ${blocks.length} of them wide enough for their figures, of ${screens.join(', ')}; plates by their rows of cells: ${byRows}; farther than ${MIDDLE_PX} px off the middle: ${off.length}, the farthest ${Math.max(0, ...blocks.map((b) => Math.abs(b.off))).toFixed(1)} px; plates whose cells of a row are not on the same lines: ${uneven.length}; the least clear rows of the ground under the mark ${Math.min(Infinity, ...celled.map((s) => s.mark?.clear ?? Infinity))}`);
+    if (off.length > 0) console.log(`stacked-words: the cells off: ${off.map((b) => `${b.row} ${b.rows} rows ${b.off.toFixed(1)}`).join(' | ')}`);
+    expect(celled.length).toBeGreaterThan(0);
+    expect(off.slice(0, 6).map((b) => `${b.row}: ${b.rows} rows of cells, the ink ${Math.abs(b.off).toFixed(1)} px ${b.off < 0 ? 'over' : 'under'} the middle`)).toEqual([]);
+    expect(uneven.slice(0, 6).map((b) => b.row)).toEqual([]);
+    expect(near, few(near)).toEqual([]);
+  }, STACKS_MS);
+
+  it('A FIGURE AND THE PICTURE BESIDE IT SHARE ONE MIDDLE in a cell of a stat\'s plate (the coins by 624, the skull by 2,504): every word of a cell stands by its capitals in the middle of its own box, where the painter stands the picture', () => {
+    const narrow = new Set(celled.filter((s) => (s.outside ?? 0) > 0).map((s) => s.row));
+    const not = celled.filter((s) => !narrow.has(s.row) && !s.byCaps);
+    console.log(`stacked-words: the cells of a stat's plate: ${celled.filter((s) => s.pictured).length} of ${celled.length} figures carry a picture; cells with a word not set by its capitals: ${not.length}`);
+    expect(celled.some((s) => s.pictured)).toBe(true);
+    expect(not, few(not)).toEqual([]);
+  }, STACKS_MS);
+
+  it('A STAT\'S PLATE TOO NARROW FOR ITS FIGURES IS LEFT AS MAIN LAYS IT AND LISTED: where a figure with its picture stands outside the plate\'s lit flat face across, no word of its cells is moved or marked', () => {
+    const narrow = new Map<string, Stack[]>();
+    for (const s of celled) if ((s.outside ?? 0) > 0) narrow.set(s.row, [...(narrow.get(s.row) ?? []), s]);
+    const moved = celled.filter((s) => narrow.has(s.row) && s.anyCaps);
+    const list = [...narrow.entries()].map(([row, cells]) => `${row}: ${cells.map((s) => `"${s.words[1]}" ${s.outside!.toFixed(1)} px`).join(', ')}`);
+    console.log(`stacked-words: a stat's plates too narrow for their figures, listed for the kit builder (no ink on a border): ${narrow.size} of ${new Set(celled.map((s) => s.row)).size}`);
+    for (const line of list) console.log(`stacked-words: too narrow: ${line}`);
+    expect(moved, few(moved)).toEqual([]);
+    // Not the first size of the letters in any window: a plate as the plan lays it at Text 100 holds its figures.
+    expect(list.filter((line) => !/_t\d+\.json /.test(line))).toEqual([]);
   }, STACKS_MS);
 
   it('A BUTTON A BINDER TURNS OFF KEEPS ITS BLOCK WHERE IT STOOD: on the dead plate each of the two words stands on the rows it stood on alive', () => {
