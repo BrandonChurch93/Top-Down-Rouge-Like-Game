@@ -16,7 +16,15 @@
 //   (5) both lines fade, and a hole's side line with them; the accent of a strike's first tick is worn by the
 //       faded dark edge as by the whole one;
 //   (6) no place of a faded line holds two parts of one colour: a translucent part twice is darker;
-//   (7) a box farther from the lines than the length changes nothing: the whole lines, part for part.
+//   (7) a box farther from the lines than the length changes nothing: the whole lines, part for part;
+//   (8) a faded part of the dark edge never lies on the pale line. The whole dark edge runs under the pale
+//       one to its middle (paint.ts, darkWide) and the pale one covers it at full strength; a FADED dark part
+//       there is covered by a faded pale one alone and shows through it: laid on the mark's own lines, with
+//       no weapon's look between, the listing then darkens the outer half of the mark's pale line along
+//       every fade (found on the dev lay of the worst rim, MARKS 110: 809 pixels of the pale line darker by
+//       a fifth to a quarter at 14 bodies, computer, STATED), and on a strike's first tick, when both lines
+//       are pale, lays that half twice. So: where the whole pale line lies, a faded stretch holds ONE part,
+//       the pale line's.
 // THE RED: laid BEFORE the painter (red first). No picture is read: the parts are asked place by place
 // (raster.ts). The sizes and places here are the test's own and reach no picture of the game.
 import { describe, expect, it, vi } from 'vitest';
@@ -329,6 +337,37 @@ describe('all that the edges\' listing lays fades alike', () => {
 // each end with the fade"; src/contracts/world.ts, WorldSink.coverBox: "A painter walks i from 0 until
 // null"; "Absent: the one who lays cannot say, and the marks' painter then lays NOTHING of an item with
 // `edges`"; "The box is the sink's own, used again at the next asking: read it, do not keep it").
+describe('a faded part of the dark edge never lies on the pale line (law 8)', () => {
+  for (const [shape, mark] of Object.entries(SHAPES)) {
+    it(`${shape}: where the whole pale line lies, a faded stretch holds one part, the pale line's; on a strike's first tick too`, () => {
+      const d = W.pale * DEEP_SHARE;
+      const about: readonly (readonly [number, number])[] = [[0, 0], [d, 0], [-d, 0], [0, d], [0, -d]];
+      for (const now of [LATER, LIVE_AT]) {
+        // The whole pale line: the parts the listing lays second, in the pale colour, with nobody's box.
+        const whole = edges(mark, LATER, NO_RIDER);
+        const paleAt = reader(whole.filter((p) => p.colour === N.palette.bright));
+        let asked = 0;
+        const faults: string[] = [];
+        for (const box of boxesOn(mark)) {
+          const listed = lister(edges(mark, now, rider(box)).filter((p) => p.alpha < 1));
+          for (const [x, y] of grid(cardOf(mark), REACH, W.pale * STEP_SHARE)) {
+            if (faults.length > 8) break;
+            // Deep in the pale line's breadth alone: a place beside its sides is not judged.
+            if (!about.every(([dx, dy]) => paleAt(x + dx, y + dy) > 0)) continue;
+            const on = listed(x, y);
+            if (on.length === 0) continue;
+            asked++;
+            if (on.length !== 1) faults.push(`${on.length} faded parts on the pale line at (${x}, ${y})`);
+            else if (now === LATER && on[0]!.colour !== N.palette.bright) faults.push(`a faded part of another colour on the pale line at (${x}, ${y})`);
+          }
+        }
+        expect(asked, 'places of a faded stretch of the pale line were asked').toBeGreaterThan(0);
+        expect(faults).toEqual([]);
+      }
+    });
+  }
+});
+
 describe('the list of boxes: every body laid in the picture and every health mark (WorldSink.coverBox)', () => {
   /** A sink's words: no knight, and these boxes by the door, each answer an object of its own. */
   const cover = (boxes: readonly LaidBox[]): Partial<WorldSink> => ({ riderBox: () => null, coverBox: (i: number) => boxes[i] ?? null }) as Partial<WorldSink>;
