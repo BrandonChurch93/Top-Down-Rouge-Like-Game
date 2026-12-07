@@ -239,8 +239,16 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * brackets name the Crimson Oath circle alone: a painter is named a look, in every form (index.ts), and a cut's
  * arc across a mark is as bright a shape as the round. To undo: name the Greatsword's evolved form a painter of
  * its own in index.ts and say the word on that one alone.
+ * AND THE RUNE STONES, which the plan's line does NOT name (it names eleven weapons and the six fusions): A WORKING
+ * PICK OF THE LEAD BEYOND THE PLAN'S LIST (his ruling of Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895, the
+ * Bell, the Stones, the Horn and the Fireball beside a danger mark in the three palettes; the same line of the plan
+ * opens with the aim: "Enemy danger marks must stay readable over every weapon effect"). To undo: take the name out.
+ * OF THE PLAN'S LIST NOT HERE TODAY: the Storm Falcons, the Saint's Ray, the Plague Mire and five of the six fusions
+ * (Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn, Comet Flail): this folder names no line
+ * of the register for their looks yet (shapeLines, below), and the list holds only looks it paints; each joins on
+ * the day its painter is named.
  */
-export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge'];
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones'];
 
 /** The Unbroken Charge's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1206, so it is listed above). */
 export const UNBROKEN_CHARGE = 'unbroken_charge';
