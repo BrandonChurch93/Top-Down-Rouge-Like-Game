@@ -2,6 +2,27 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 3:44 AM MT: the Roast Haunch in play on the first level (code a58c7a9b4 on b55559af; no data moved by this rev)
+
+**`tests/data/food-in-play.test.ts`, a new file, 3 tests, one ride (64.6 s alone):** the food of the whole game against BALANCE.md l.69 (`knight_health`), l.76 (`food_every_s`), l.77 (`food_heal`) and BALANCE-build.md l.122 ("`food_heal` = 30 HP of missing health, not a percent ... One opportunity every `food_every_s` = 70 wave s ... `food_field_cap` = 3 reserved+loose"). The bed is the plan's rider with no upgrade, by the riders' own start and mind (bots/riders.ts, bots/policy.ts, read and not changed), kept alive, the first level ridden to its end: he is the rider who is hit, so he misses health when he takes food. Held:
+
+- he starts whole, his health and his most at `knight_health`;
+- the first Roast Haunch he takes comes no sooner than the first opportunity of `food_every_s` on the wave clock, the second no sooner than the second, and so on;
+- never more than `food_field_cap` of them lie (the field's pickups) or stand (its food breakables) at once;
+- each one taken names `food_heal`; what it gives back is no more than that and never over his most; on a step with no hit and no other heal it is the lesser of `food_heal` and what he missed before the step, and his health after is his health before and that.
+
+The words `food` of a pickup, a breakable and a heal's source are read from the field's own lists (PICKUP, PROP of src/sim/field/index.ts), not typed.
+
+**MEASURED (the test's own print), seed 1:** 4 taken at 214.6, 228.9, 289.7 and 440.5 s of the wave clock; at most 3 lying or standing at once; he had 40.0 of 100 and got 30.0; 70.0 of 100 and got 30.0; 110.0 of 110.0 and got 0.0; 115.8 of 120.0 and got 4.2. **Scratch copies on seeds 2 and 3 (not committed, removed): 6 passed.** Seed 2: 2 taken (270.3, 299.3 s), 66.3 of 100 got 30.0, 97.0 of 100 got 3.0. Seed 3: 6 taken (145.0, 239.6, 297.0, 300.0, 370.1, 592.6 s), four of them the whole 30.0, then 81.0 of 100 got 19.0, and one at full health got 0.0. At most 3 on the ground on all three seeds.
+
+**SEEN, not a fault of the food:** on seed 3 the rider of no upgrades stood at 1.0 of 100 at 239.6 s: he is kept alive by the bed (RunStart.keptAlive), so a real ride of his would have ended before. The plan's own measures name level 1 for that rider (BALANCE.md l.882); I judge nothing from one seed.
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): asked for the whole `food_heal` whatever he misses, it fails with "the Roast Haunch of 289.7 s: expected +0 to be close to 30".
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:40:15 to 3:43:57 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 106 files, 543 passed, 0 failed, 0 skipped (the list ran 3:40:32 to 3:43:28 AM); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE, said plainly:** which opportunity places a breakable and which marks a carrier; `food_carrier_fallback_s`; the reserved places of the cap (a marked carrier is not seen from outside the field); a step where a hit and a food meet (bounded only; none met on seeds 1 to 3: every one taken was on a step of its own); the horn, the keg and the phial; stored rides not played.
+
 ## Dec 7, 2026, 3:32 AM MT: the hands of the first level ridden whole, in play (code 3720e0c87 on 913c9669; no data moved by this rev)
 
 **`tests/data/first-level-end-in-play.test.ts`, 11 tests (one new, on the ride already kept: no ride more):** exact rules B1 (l.21), B2 (l.23), B3 (l.25) and F4 (l.85), in the whole game. Before this my tests asked of a hand only that the first one opens before the first elite. Now:
