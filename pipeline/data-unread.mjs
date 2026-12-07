@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TAKEN, howTaken } from './lib/dataunread.mjs';
+import { TAKEN, howTaken, secondDoors } from './lib/dataunread.mjs';
 import { readTree } from './lib/wordsunread.mjs';
 import { OFFER_KINDS, STANDS, checkReadings, readReadings } from './lib/readings.mjs';
 
@@ -92,7 +92,7 @@ const noView = untaken.filter((n) => givesOf(n).length === 0);
 out.push(`## Exports that hold a value and that no file of the game takes: ${untaken.length}`);
 out.push('');
 out.push(`- of a view above (${ofUntakenView.length}): the view's row speaks for them.`);
-out.push(`- another door to a view the game takes otherwise (${otherDoor.length}): ${otherDoor.map((n) => `\`${n}\` (${givesOf(n).join(', ')})`).join(', ') || 'none'}`);
+out.push(`- another door to a view the game takes otherwise (${otherDoor.length}), listed under the next heading.`);
 out.push(`- of no view (${noView.length}), listed below.`);
 if (noView.length) {
   out.push('');
@@ -100,6 +100,22 @@ if (noView.length) {
   out.push('|---|---|---|');
   for (const n of noView) out.push(`| \`${n}\` | ${r.exports[n].module} | ${some(r.exports[n].outside)} |`);
 }
+out.push('');
+// a second door: the view is taken, by another export or by its name after `views`; the door itself by no file of the game
+const doors = secondDoors(r, values);
+if (new Set(doors.map((d) => d.name)).size !== otherDoor.length) throw new Error(`data-unread: the second doors (${new Set(doors.map((d) => d.name)).size}) are not the exports counted above (${otherDoor.length})`);
+out.push(`## Another door to a view the game takes otherwise: ${otherDoor.length}`);
+out.push('');
+out.push('The view is read by the game; this export of it is not. A door of several: no row by hand is asked of it.');
+out.push('');
+if (doors.length) {
+  out.push('| Export | The view | How the game takes the view | Code outside the game that takes the export |');
+  out.push('|---|---|---|---|');
+  for (const d of doors) {
+    const how = [...d.by.map((e) => `\`${e}\``), ...(d.whole.length ? [`\`${VIEWS_NAME}.${d.view}\` in ${some(d.whole, 2)}`] : [])];
+    out.push(`| \`${d.name}\` | \`${d.view}\` | ${how.join(', ')} | ${some(d.outside)} |`);
+  }
+} else out.push('None.');
 out.push('');
 out.push(`## Taken only through another export: ${of(values, TAKEN.through).length}`);
 out.push('');

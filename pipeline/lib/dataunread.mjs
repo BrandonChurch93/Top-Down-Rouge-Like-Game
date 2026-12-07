@@ -171,3 +171,26 @@ export function howTaken({ modules, game, outside, views, dataDir, viewsName }) 
   const otherDoors = gameRead.filter((f) => [...f.text.matchAll(OTHER_DOOR)].some((m) => inData(f, m[2] ?? m[4]))).map((f) => f.path);
   return { exports, views: outViews, files, wholeViews, everything, otherDoors };
 }
+
+/**
+ * The second doors: an export that holds a value, that no file of the game takes (a file outside alone, or none),
+ * and whose views the game all takes otherwise, by another export or by the view's name after the views. One row
+ * for each view of each such export, in the order of the names given: by which exports the game takes the view,
+ * in which files it reads it by name, and the code outside the game that takes the export. An export that gives
+ * a view no file of the game takes is no second door (the view's own row speaks for it), nor one of no view.
+ * @param {ReturnType<typeof howTaken>} r
+ * @param {string[]} names the exports that hold a value
+ */
+export function secondDoors(r, names) {
+  const viewNames = Object.keys(r.views);
+  const takenByGame = (v) => r.views[v].how === TAKEN.game;
+  const rows = [];
+  for (const name of names) {
+    const e = r.exports[name];
+    if (e === undefined || (e.how !== TAKEN.outside && e.how !== TAKEN.none)) continue;
+    const gives = viewNames.filter((v) => r.views[v].offers.includes(name));
+    if (gives.length === 0 || !gives.every(takenByGame)) continue;
+    for (const view of gives) rows.push({ name, view, by: [...r.views[view].by], whole: [...r.views[view].whole], outside: [...e.outside] });
+  }
+  return rows;
+}

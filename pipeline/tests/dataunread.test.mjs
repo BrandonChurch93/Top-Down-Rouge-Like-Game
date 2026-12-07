@@ -3,7 +3,7 @@
 // red. The names are made up too; no name of the game is typed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TAKEN, importsOf, offersOf, viewsReached, howTaken } from '../lib/dataunread.mjs';
+import { TAKEN, importsOf, offersOf, viewsReached, howTaken, secondDoors } from '../lib/dataunread.mjs';
 
 const MODULE = `import viewsJson from './views.json';
 import type { Other } from './other';
@@ -140,4 +140,28 @@ test('data unread: a file of the game that hands the data on by "export ... from
   ];
   const r = howTaken({ modules: [{ path: 'src/data/index.ts', text: module }], game, outside: [], views: [], dataDir: 'src/data', viewsName: 'views' });
   assert.deepEqual(r.otherDoors, ['src/a.ts', 'src/b.ts', 'src/c.ts']);
+});
+
+test('data unread: a second door is an export the game does not take to a view the game takes otherwise; its row says by which export and in which file the view is taken', () => {
+  const modules = [{ path: 'src/data/views.ts', text: MODULE }];
+  const game = [
+    { path: 'src/sim/a.ts', text: "import { betaTwice } from '../data/index';\nexport const x = betaTwice(1);" },
+    { path: 'src/ui/b.ts', text: "import { views as v } from '../data/index';\nexport const y = v.gamma + v.alpha;" },
+  ];
+  const outside = [{ path: 'tests/data/c.test.ts', text: "import { alphaOf, gammaWord } from '../../src/data/index';\nexpect(alphaOf()).toBe(1);\nexpect(gammaWord()).toBe('');" }];
+  const r = howTaken({ modules, game, outside, views: ['alpha', 'beta', 'gamma', 'delta'], dataDir: 'src/data', viewsName: 'views' });
+  // alphaOf and gammaWord: a test alone takes them, and the game reads their views by the name after the views;
+  // deltaWord is the one door of a view no file takes, so it is no second door; betaAt is taken through betaTwice
+  assert.deepEqual(secondDoors(r, ['alphaOf', 'betaAt', 'betaTwice', 'gammaWord', 'deltaWord']), [
+    { name: 'alphaOf', view: 'alpha', by: [], whole: ['src/ui/b.ts'], outside: ['tests/data/c.test.ts'] },
+    { name: 'gammaWord', view: 'gamma', by: [], whole: ['src/ui/b.ts'], outside: ['tests/data/c.test.ts'] },
+  ]);
+  // a view the game takes by another export names that export
+  const byExport = howTaken({ modules, game: [game[0]], outside: [{ path: 'tests/data/d.test.ts', text: "import { betaAt } from '../../src/data/index';\nexpect(betaAt(0)).toBe(0);" }], views: ['beta'], dataDir: 'src/data', viewsName: 'views' });
+  assert.deepEqual(secondDoors(byExport, ['betaAt', 'betaTwice']), [], 'an export the game takes through another is no second door');
+  const more = { path: 'src/data/more.ts', text: "import { views } from './views';\nexport function betaFirst(): number { return views.beta.rows[0]!; }\n" };
+  const two = howTaken({ modules: [...modules, more], game: [game[0]], outside: [], views: ['beta'], dataDir: 'src/data', viewsName: 'views' });
+  assert.deepEqual(secondDoors(two, ['betaAt', 'betaFirst', 'betaTwice']), [{ name: 'betaFirst', view: 'beta', by: ['betaTwice'], whole: [], outside: [] }]);
+  // an export of no view is no door at all
+  assert.deepEqual(secondDoors(r, ['views']), []);
 });
