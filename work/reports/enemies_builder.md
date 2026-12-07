@@ -1,5 +1,42 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 5:46 PM MT (clock read). D T55, second row: "three from LA6 when the safe gap remains" (ENEMIES-behaviours.md l.242)
+
+On agent/enemies-t55 over 37def257 (the it.todo of the entry below). The lead's YES of 5:44 PM MT ("the safe
+gap asked of the wayOut of the rider with the bolt of the third added, one test red first if red, else green
+with its teeth shown; the PICK noted"). src/data/MANIFEST.json does not move. One file of src moves, mine,
+by a comment alone (skirmisher.ts): no rule moves, so no ride's hash moves and no stored ride is made anew.
+No file outside my folders is touched. The figures of the whole measure are in the hand-in mail.
+
+- THE READING, a PICK (skirmisher.ts, at skirmisherCap; it stood there as NOT BUILT): l.242 names no measure
+  of "the safe gap"; it is Keep a way out (l.39, "This rule applies even when a difficulty cap would allow
+  another attack"), asked of the rider's way out with the bolt's own shapes when the start takes its place,
+  never a second measure of mine (the lead's rule SAFE). Every Skirmisher's start asks so already (takePlace
+  with shotLaid, index.ts wayKept), so the clause was held by the standing rule and no rule is built.
+- THE TEST, new: tests/sim/enemies/skirmisher-safe-gap.test.ts, 4 tests, in the real module, a view of 1 by
+  name, the way out a double the test answers for (as wayout.test.ts): one Skirmisher more than the later cap
+  on a land of the later cap, each in its band. (1) the card names the later cap over the usual one and the
+  scene stands on it; (2) with a way out at every asking the later cap attack at once and never one more,
+  each start asked of a shape of its own and told begun; (3) with no way out for one more than the usual cap,
+  the usual cap attack at once, the next is held and shows nothing (no act, no stage, no hazard), is told
+  delayed and asked again, and each refused asking came under the later cap; (4) the gap come again, the held
+  one begins beside the usual cap within one tell.
+- GREEN AS BUILT (no rule was broken, so no red-first commit). ITS TEETH: a probe edit of skirmisher.ts put
+  back (the start takes its place with no shape, so nothing is asked): 3 of 4 red (MEASURED, the file alone).
+- STATED by a scratch probe (deleted; the test holds the counts, not these ticks): with the way shut at two
+  attacking, the third and the fourth were held from tick 55 and asked again every 6 ticks.
+- PICKS: +1 (skirmisher.ts, the reading above; the NOT BUILT note is gone). 189 marks in 24 files of src
+  under my folders (STATED by count).
+- THE GIANTS (the lead's question of 5:41 PM): answered by the boss's builder at 5:43 PM and the bodies'
+  builder at 5:45 PM; no giant comes through bodyDef (the boss's addEnemy, owner 'boss'; MEASURED by the
+  boss's tests giant-heavy.test.ts l.512 to l.520 and l.196 to l.215, his run; STATED for my director: it
+  names the forms regular, event, elite and namedElite alone). The bodies' builder: MEASURED by him on the
+  riders' tape LA1.10 seed 9, the Ogre-Knight beside the Warchief (enemy 743) is of the form helper with the
+  card "Shield Shove, Heavy Shieldbearer"; the giants' lines are /root/giants_painter's. No row for me.
+
+NOT DONE: as in the entries below (O34, O42, O430's rest, O481's rest, O1380, O706, O1164, O1035, O878, the
+pipeline's stand-ins, a still of the spark; the tier's first showing by the planner's word).
+
 ## Dec 6, 2026, 4:58 PM MT (clock read). D T55 (for the round after T54): THE SHIELD SHOVE READ; a helper's and an event body's act held by a test
 
 THE HAND-IN is one commit over main d76bc4f5fa369c3bba11f42389b0def180772ee1 (T53 as landed; the branch
