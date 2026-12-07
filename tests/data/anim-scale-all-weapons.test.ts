@@ -11,7 +11,10 @@
 // plan's table of what attack speed shortens names so: BALANCE-weapons.md l.1229 "pulse and recharge", l.1233
 // "dive cooldown") and whose key has a `<key>_windup_s` and a `<key>_anim_s` (the plan's table "Attack
 // timing, all weapons", BALANCE-weapons.md l.120 on), and whose wind-up is shorter than its end time, and
-// whose first hit on a still foe comes within the window. What that leaves out is told by the last test.
+// whose first hit on a still foe comes within the window. The still foe stands ahead of the knight; for a
+// weapon whose hit waits on a place of its own (the Iron Snares: a snare lies behind the knight, BALANCE-
+// weapons.md l.134, and snaps when a foe is on it) the foe stands on that place, asked of the game on a bed
+// with no foe. What that leaves out is told by the last test.
 //
 // TWO KINDS OF HIT, told apart by measure:
 //   the wind-up kind: the first hit comes as the wind-up ends, or a flight later that attack speed does not
@@ -95,15 +98,42 @@ const ratesOf = (w: Swing, r: CheckRow) => PERIOD_SHARES_OF_END.map((share) => c
  * within three cooldowns. The first attack starts on the first tick run (src/sim/weapons/frame.ts, the PICK
  * over `cycle`), so a hit that comes k ticks after the start is counted k + 1.
  */
-function firstHit(w: Swing, r: CheckRow, rate: number, dist: number): number {
+function firstHit(w: Swing, r: CheckRow, rate: number, spot: Spot): number {
   const fx = weaponFixture(w.id, r.rank, r.form);
   weapons.rebuild(fx.state, fx.ctx);
   fx.state.build.derived.attackRateMult = rate;
-  still(fx, dist, 0);
+  still(fx, spot.dx, spot.dy);
   const most = fx.ctx.ticks(cooldownOf(w, r)) * 3;
   let n = 0;
   while (fx.hits.length === 0 && n < most) { run(fx, 1); n++; }
   return fx.hits.length > 0 ? n : 0;
+}
+
+/**
+ * A weapon whose hit waits on a place of its own (a snare lies behind the knight until a foe is on it): the
+ * list of the slot that holds its places, as the owner's test reads it (tests/sim/weapons/iron_snares.test.ts,
+ * `snares`). The place is ASKED OF THE GAME and not measured here; what is measured is the tick.
+ */
+const OWN_PLACES: Record<string, string> = { iron_snares: 'snares' };
+interface Spot { dx: number; dy: number }
+/** Where the weapon lays its first thing, from the knight, on a bed with no foe; null when it lays none in three cooldowns. */
+function ownPlace(w: Swing, r: CheckRow): Spot | null {
+  const list = OWN_PLACES[w.id];
+  if (!list) return null;
+  const fx = weaponFixture(w.id, r.rank, r.form);
+  const from = { ...fx.state.rider.pos };
+  const most = fx.ctx.ticks(cooldownOf(w, r)) * 3;
+  for (let n = 0; n < most; n++) {
+    run(fx, 1);
+    const first = ((fx.slot.own[list] ?? []) as unknown as { x: number; y: number }[])[0];
+    if (first) return { dx: first.x - from.x, dy: first.y - from.y };
+  }
+  return null;
+}
+/** The two spots a still foe is tried on: ahead of the knight, far and near; or the weapon's own place, twice. */
+function spotsOf(w: Swing, r: CheckRow): { far: Spot; near: Spot } {
+  const own = ownPlace(w, r);
+  return own ? { far: own, near: own } : { far: { dx: FAR, dy: 0 }, near: { dx: NEAR, dy: 0 } };
 }
 
 const measured: string[] = [];
@@ -119,7 +149,7 @@ describe('every weapon\'s attack scales only when its period is shorter than its
   for (const w of swings) {
     it(`${w.id}: on every row of its check the first hit comes earlier by what the plan's scale takes, and no earlier while the period is no shorter than the end time`, () => {
       const rows = checkRows(w.id);
-      if (rows.some((r) => firstHit(w, r, 1, FAR) === 0 || firstHit(w, r, 1, NEAR) === 0)) {
+      if (rows.some((r) => firstHit(w, r, 1, spotsOf(w, r).far) === 0 || firstHit(w, r, 1, spotsOf(w, r).near) === 0)) {
         leftOut.push(`${w.id}: no hit lands on a still foe within three cooldowns`);
         return;
       }
@@ -127,15 +157,16 @@ describe('every weapon\'s attack scales only when its period is shorter than its
       let sawSpan = false;
       for (const r of rows) {
         const ticks = (s: number) => weaponFixture(w.id, r.rank, r.form).ctx.ticks(s);
-        const plainFar = firstHit(w, r, 1, FAR);
-        const plainNear = firstHit(w, r, 1, NEAR);
+        const spots = spotsOf(w, r);
+        const plainFar = firstHit(w, r, 1, spots.far);
+        const plainNear = firstHit(w, r, 1, spots.near);
         // the span kind: a hit span, and the hit later on the farther foe
         const span = w.span && plainFar > plainNear;
         sawSpan ||= span;
         const rates = ratesOf(w, r);
         const row = rates.map((rate) => {
           const scale = planScale(w, r, rate);
-          const got = firstHit(w, r, rate, FAR);
+          const got = firstHit(w, r, rate, spots.far);
           // the wind-up's share alone: what the hit would count were only the wind-up multiplied
           const windupOnly = plainFar - ticks(w.windup) + ticks(w.windup * scale);
           // the whole time multiplied: the plain hit came in the tick that ends plainFar - 1 ticks after the
