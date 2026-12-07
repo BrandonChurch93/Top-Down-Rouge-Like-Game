@@ -944,8 +944,9 @@ WAY_READ = {'stripe': 0.06}     # how a stripe of shade is read back (way_throug
 # of the gates cut: toned toward the walls own stone and its near edge broken"). None: the kept pieces, as `--check`
 # proves. An offer for a sheet sets it (offer_threshold.py, which writes under out/ alone). PICK, none a number of
 # the game, the values in offer_threshold.py:
-#  - 'toward': the share of the way from the threshold's own middle hue, saturation and light to those of the
-#    wall's stone beside the way (the two piers' faces), on every px of the threshold;
+#  - 'hue', 'sat', 'light': the share of the way from the threshold's own middle hue, saturation and light to
+#    those of the wall's stone beside the way (the two piers' faces), on every px of the threshold; each its own,
+#    for the shade that lies on the threshold greys and darkens it again on the way to the screen;
 #  - 'grain': what a px darker than the threshold's middle light keeps of that, times this (the walk's top keeps
 #    LOWER['top']['dark_kept'] of the face's; over 1 gives the flags their stains back);
 #  - 'bite_px', 'bite_wide_px', 'wide_part', 'bite_share', 'inset_px', 'salt': the near edge broken, where it is
@@ -966,11 +967,11 @@ def toned_to(flags, wall, pick):
     assert mine.sum() > 100 and theirs.sum() > 100, (int(mine.sum()), int(theirs.sum()))
     fm = [float(np.median(a[mine])) for a in (h, s_, v)]
     wm = [float(np.median(a[theirs])) for a in (wh, ws_, wv)]
-    t = pick['toward']
+    th, ts, tv = pick['hue'], pick['sat'], pick['light']     # how far toward the wall's stone, each of 0 (as it is) to 1 (the wall's middle); past 1 is past it
     d = v - fm[2]
-    vv = (fm[2] + d * np.where(d < 0, pick['grain'], 1.0)) * (wm[2] / fm[2]) ** t
+    vv = (fm[2] + d * np.where(d < 0, pick['grain'], 1.0)) * (wm[2] / fm[2]) ** tv
     out = f.copy()
-    out[:, :3] = np.clip(rgb_of((h + (wm[0] - fm[0]) * t) % 360.0, np.clip(s_ * (wm[1] / max(fm[1], 1e-3)) ** t, 0, 1), np.clip(vv, 0, 1)) + 0.5, 0, 255).astype(np.uint8)
+    out[:, :3] = np.clip(rgb_of((h + (wm[0] - fm[0]) * th) % 360.0, np.clip(s_ * (wm[1] / max(fm[1], 1e-3)) ** ts, 0, 1), np.clip(vv, 0, 1)) + 0.5, 0, 255).astype(np.uint8)
     return out.reshape(flags.shape), {'the_thresholds_middle_hue_sat_light': [round(x, 3) for x in fm], 'the_walls_stone_beside_the_way': [round(x, 3) for x in wm], 'stone_px': [int(mine.sum()), int(theirs.sum())]}
 
 

@@ -6,9 +6,10 @@ NOTHING OF THE GAME IS CUT: make.py makes the kept pieces as before (`make.py --
 (None in make.py) to PICK below, makes the pieces again and writes ONLY the files that differ from the kept ones,
 with offer.json, into the folder it is given. No take: every px is the kept take's own (original/wall_run_top_t1.png)
 or drawn by script.
-WHAT MOVES: (1) BOTH GATES: every px of the threshold goes PICK['toward'] of the way from the threshold's own middle
-hue, saturation and light to those of the wall's stone on the two piers' faces beside the way, and a px darker than
-the threshold's middle keeps PICK['grain'] times its dark (the stains the walk's top lost). (2) THE UPPER GATE ALONE
+WHAT MOVES: (1) BOTH GATES: every px of the threshold goes PICK['hue'], PICK['sat'] and PICK['light'] of the way from
+the threshold's own middle hue, saturation and light to those of the wall's stone on the two piers' faces beside the
+way (past 1: past the wall's, for the shade that lies on the threshold greys it again), and a px darker than the
+threshold's middle keeps PICK['grain'] times its dark (the stains the walk's top lost). (2) THE UPPER GATE ALONE
 (the lower gate's iron stands on its near edge): the near edge is broken; in a bite lies the ground in the wall's
 own shade, and the step's dark follows the bites.
 THE PICKS of this offer stand in PICK below and nowhere else; none is a number of the game."""
@@ -21,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import make  # noqa: E402
 
-PICK = {'toward': 0.8, 'grain': 2.0, 'bite_px': 13, 'bite_wide_px': (9, 46), 'wide_part': 0.65, 'bite_share': 0.5, 'inset_px': 5, 'salt': 'walls-la1 threshold worn'}
+PICK = {'hue': 1.0, 'sat': 1.6, 'light': 0.45, 'grain': 2.0, 'bite_px': 16, 'bite_wide_px': (9, 46), 'wide_part': 0.65, 'bite_share': 0.55, 'inset_px': 5, 'salt': 'walls-la1 threshold worn'}
 
 # What may differ from the kept pieces: the upper and the lower run, whole and in pieces, and the two json files.
 MAY = ('run_top', 'run_low', 'make.json', 'part.json')
