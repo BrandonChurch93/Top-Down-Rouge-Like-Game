@@ -1905,6 +1905,9 @@ const effectsDev = {
         const [, reach, wide] = settingNumbers('mutation_holy_wings_of_light');
         const long = settingNumber('rider_body_radius_L') + (reach ?? 0);
         for (const side of [1, -1]) lay(what, 'mutation_holy', { kind: 'box', x: at.x, y: at.y + (side * long) / 2, hx: 0, hy: (side * long) / 2, w: (wide ?? 0) / 2 });
+        // the line's own event of the sweep's tick, as the rules tell it (src/sim/weapons/mutation.ts, holy): by it the scene lists the wing's light to the step the
+        // knight's wing begins to close (src/contracts/world.ts at `shape`, THE LIGHT OF THE WING SWEEP), with Flashing on; a scene that reads no such event is told nothing more
+        events.push({ type: 'weaponFired', tick: now, slot: -1, weapon: 'mutation_holy', form: 'base' });
       }
       // the frost line's breath at a stage of the data (frost1, frost2, frost3): the rules' sector at the knight (src/sim/weapons/mutation.ts l.439), its length and its
       // whole angle the data's with no growth of the mount's power; no ride of the page reaches the line, so it is AIMED BY THE PAGE where the most living bodies stand in the cone

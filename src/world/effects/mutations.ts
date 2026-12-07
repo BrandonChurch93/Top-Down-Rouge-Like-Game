@@ -329,8 +329,11 @@ export function wingsOf(cut: WorldPainter, facts: MutationFacts): WorldPainter {
     if (item.shape !== 'box') return;
     const half = ((facts.wingArcDeg ?? 0) * DEG) / 2;
     if (!(half > 0) || !(half < Math.PI / 2)) return;
-    const t = flashT(item, sink, facts);
+    // THE SWEEP LISTED TO THE STEP THE KNIGHT'S WING BEGINS TO CLOSE (sweepListed, below): the sweep, then the whole crescent thinning to nothing
+    const listed = sweepListed(item, facts);
+    const t = listed ? listed.t : flashT(item, sink, facts);
     if (t < 0) return;
+    const to = listed && listed.left < 1 ? thinned(sink, listed.left) : sink;
     const hx = item.x2 - item.x, hy = item.y2 - item.y;
     const halfLong = Math.hypot(hx, hy);
     if (!(halfLong > 0)) return;
@@ -343,9 +346,50 @@ export function wingsOf(cut: WorldPainter, facts: MutationFacts): WorldPainter {
     // the side one crescent bulges to: the long way turned a quarter against the clock (y down)
     const nx = uy, ny = -ux;
     const turn = Math.atan2(ny, nx);
-    cut({ ...item, shape: 'sector', x: mx - nx * back, y: my - ny * back, size: radius, arc: half, angle: turn, facing: 1, t }, sink);
-    cut({ ...item, shape: 'sector', x: mx + nx * back, y: my + ny * back, size: radius, arc: half, angle: turn + Math.PI, facing: -1, t }, sink);
+    cut({ ...item, shape: 'sector', x: mx - nx * back, y: my - ny * back, size: radius, arc: half, angle: turn, facing: 1, t }, to);
+    cut({ ...item, shape: 'sector', x: mx + nx * back, y: my + ny * back, size: radius, arc: half, angle: turn + Math.PI, facing: -1, t }, to);
   };
+}
+
+/**
+ * THE WING SWEEP'S LIGHT LISTED TO THE STEP THE KNIGHT'S WING BEGINS TO CLOSE (the lead's rows of Dec 7, 2026, 5:29 AM MT; row (3), the fade, is this
+ * painter's: assets-src/fx-flare/faults/wing-film.txt l.37). With Flashing on the scene lists a wing's box from the sweep's tick on every step before
+ * the closing step, anew at the knight's place: `state` live, `stateSince` the sweep's tick, `until` the closing step, `t` the share of that life gone,
+ * no `endAt` and no `keptUntil` (src/contracts/world.ts at `shape`, THE LIGHT OF THE WING SWEEP). Such an item is told from a box of one tick by its
+ * own words: it names no end, and its life (`until` less `stateSince`) is longer than a flash's.
+ * WHAT IS LAID, by the item's `t` and never by the clock (where the world stands the scene moves the item's ticks and `t` goes on):
+ *   the SWEEP over the first `flashLifeTicks`, as a box of one tick is swept (the key by the age; the cut ends it at SWING.fadeTo, greatsword.ts);
+ *   then THE WHOLE CRESCENT stands at that strength and thins evenly to nothing at `t` 1, the closing step, on which the scene lists it no more
+ *   (the film of offer A, looked at by the lead: "OFFER A goes on, riding with him, ended at the step the wing begins to close", 3:45 AM MT).
+ * PICK (the row says "over the first SHAPE_KEPT_S, as today"; that is a constant of the scene's drawing, src/scenes/level/kinds.ts, which no painter
+ * reads and the item does not say): the sweep runs the life the data names for a flash of one tick (`flashLifeTicks`: index.ts, sunderLifeTicks, the
+ * same life a box that names no kept time is swept over today). No number of the game is typed here.
+ * Answers null for every other item; `left` is the share of the crescent's strength still laid.
+ */
+function sweepListed(item: WorldItem, facts: MutationFacts): { t: number; left: number } | null {
+  if (item.endAt !== undefined || item.keptUntil !== undefined || item.stateSince === undefined || item.until === undefined) return null;
+  const life = item.until - item.stateSince;
+  const sweep = facts.flashLifeTicks;
+  if (!(sweep > 0) || !(life > sweep)) return null;
+  const age = clamp01(item.t) * life;
+  if (age < sweep) return { t: age / sweep, left: 1 };
+  const left = 1 - (age - sweep) / (life - sweep);
+  return left > 0 ? { t: 1, left } : { t: -1, left: 0 };
+}
+
+/** A sink that lays every picture at `share` of its strength, paint and light alike, and is the sink itself in every other word. */
+function thinned(sink: WorldSink, share: number): WorldSink {
+  return new Proxy(sink, {
+    get(target, key) {
+      if (key === 'picture') {
+        return (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean, cutFoot?: number): void => {
+          target.picture(frame, x, y, sx, sy, rot, tint, alpha * share, ax, ay, add, cutFoot);
+        };
+      }
+      const v = Reflect.get(target, key) as unknown;
+      return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
+    },
+  });
 }
 
 // PICKS of the blight line's puff: shares and a colour.
