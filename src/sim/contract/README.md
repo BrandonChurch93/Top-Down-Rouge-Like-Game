@@ -37,6 +37,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `pieces.ts` | A piece of one drawn thing: `thingOf`, `piecesOf` (the one reading of `Hazard.pieceOf`), `pieceEndsOf` (a piece's two ends), `piecePathOf` (the raw middle line of a thing, each joint once), `pieceStrays` (the guard, which the bed asks of every ride). |
 | `gate-pass.ts` | A body that passes a gate: `passerOf` (the one reading of `Enemy.passesGates`), `gatePassStrays` (the guard) |
 | `sent.ts` | A helper its boss sends or stands still: `sentTo`, `harmlessAt`, `pausedAt` (the one readings of `Enemy.goTo`, `harmlessUntil`, `pausedUntil`), `sentStrays` (the guard) |
+| `maker.ts` | The maker of a mark: `NO_MAKER`, `makerOf` (the one reading of `Hazard.ownerId`), `makerStrays` (the guard) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 | `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded`. O199: `hitPlace` (where a mark's or a shot's hit on the knight comes from), `riderHitPosStrays` (the guard of `riderHit.pos`) |
 
@@ -1399,3 +1400,14 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - PICK (`events.ts`, at `riderHit`; `BALANCE-feel.md` l.252): the place is where the hurt came from on the ground, not the body that owns it. To undo: the sender hands the owner's place where one stands; no reader changes.
 - Who: the rider field's builder sends (`src/sim/rider/index.ts`, `land` and its two callers); the scene's builder reads (`src/scenes/level/model.ts`, `riderHit`); the sound may. No line of theirs is moved here.
 - Held by `tests/sim/contract/rider-hit-pos.test.ts` (8 tests). Red first: 6 of 8 and tsc 4 lines (9763ecd8).
+
+### The marks' edges over the weapons' effects: `WorldItem.edges`, the maker of a boss's mark, `WorldSink.riderBox` (Dec 6, 2026, 10:16 PM MT; the lead's order of 10:03 PM MT)
+
+- WHY: "draw marks above weapon effects, never over the rider" (`game-plan/ENEMIES-lords.md` l.31, Danger marks). A weapon's shape is laid over a mark, so under a build's spells a mark's rim is lost. The scene lists every hurting mark once more after the last weapon's shape, behind a switch of its own; the painter of marks lays its two edges there.
+- THE WORD ON THE ITEM (`src/contracts/world.ts`, after `maker`): `edges?: true`, on that last listing alone. The item says `line` too, so a painter of before the word lays the pale line of it and never the whole mark (the scene's builder's caution, "it fails soft"). Painted: the dark outer edge and the pale inner edge (`GAME-PLAN-settings.md` l.118); no wash, no fill and no front.
+- THE MAKER (`world.ts`, `maker`; `types.ts`, `Hazard.ownerId`): the sentence is turned, no sender is: a boss's and a lord's mark name their body already (STATED from a search of the writers of `ownerId` in `src/sim`, not proven writer by writer; the guard asks it of every ride of the bed). THE ONE READING (`maker.ts`): `makerOf(hazard)`, the body's id whichever module owns the mark, null for `NO_MAKER`. THE GUARD (`maker.ts`, `makerStrays(hazards, nextEnemy)`): a whole number, `NO_MAKER` or an id the state has given. A row of the bed.
+- THE KNIGHT'S BOX (`world.ts`, on the sink beside `laidBox`): `riderBox?(): LaidBox | null`, the box about his painted body in this picture; no asking of `laidBox`, since his item's id 0 may be an enemy's too. Absent: the painter lays nothing of an item with `edges`.
+- Additive, and no hash moves by it: no key of the state is added. What moves is a picture, from the commits of the scene (the listing, its switch on) and of the marks' painter.
+- PICK (`world.ts`, at `edges`; the order: "WorldItem.edges, or line as edges; your pick, say which"): a word of its own beside `line`. To undo: take the field out; the listing is then a second `line`.
+- Who: the scene's builder lists the item, drops `h.owner === 'enemies'` at his `maker` and fills `riderBox` in his view; the marks' painter paints the two edges and asks the two boxes. No line of theirs is moved here.
+- Held by `tests/sim/contract/world-mark-edges.test.ts` (15 tests). Red first: 9 of 15 and tsc 12 lines (51c365fd).
