@@ -2,6 +2,47 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 12:28 AM MT: the 48 settings that stand only in the plan's record, read for the first ten minutes (code 8e2ed722 over cd9ee1f5; no data moved)
+
+My own next pick of the 12:15 AM mail, built on with no word against it: "the same first-ten-minutes reading of the 48 settings that stand only in the plan's record in the data (no code, no view), rows to the mapper, one counting line to you; no mover." Read on this tree, which holds the second head of T55 (657fe240) under it. The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
+
+**THE COUNT: 48 = 2 met with a fault open and no row + 1 with its row already + 18 met or reachable with no fault found + 7 not met in the first ten minutes + 20 the model's alone.**
+
+**Met with a fault open and no row of work/OWED.md rev 164 (read from agent/phase2-map by the API, no fetch), 2. Each MEASURED as lines of code, neither as a picture.**
+
+- `steel_blood_fade_s` (game-plan/ENEMIES-behaviours.md l.63: the Steel fall's remnant, "`steel_blood_fade_s` 0.50 s"; l.59: "Use the element's fade below"). No file of src/ reads it. The burst of every death lives `this.life.burst` (src/scenes/level/model.ts l.755 and l.1643), which is the typed `burst: 0.3` of src/scenes/level/standin-style.ts l.125; the effects' painter answers for every burst (src/world/effects/index.ts l.507) and fades its spray by the share of that life (src/world/effects/steel.ts, `item.t`). So the Steel spray is gone at 0.3 s where the plan has 0.50 s. Met at the first kill: the weapon a player starts with is the Greatsword. STATED earlier by the scene builder as the sixth of his T53 list; no row names it.
+- `chest_show_ground_black` (addendum 045, rule 6: "the page and the test of rule 5 (the apps builder)"). The data's half stands (the setting, the style `dim_layer_chest` by pipeline/styles-added.where.tsv, tests/data/chest-show-ground.test.ts). No file of src/ or tests/ outside the data names the setting or the style, so the chest's show still stands on `dim_layer_play`. Met in the first level: the plan has the first chest at about two minutes, after the first elite at 1:30 (game-plan/BALANCE.md l.60, l.732: STATED by the plan, not played by me).
+
+**With its row already, 1:** `hud_status_chip_pt` (O1771, ruled to the third screens' helper). Whether a status reaches the rider in the first ten minutes: NOT MEASURED.
+
+**Met or reachable, no fault found, 18.**
+
+- Newly held by a test of mine as of this rev (10): `w_greatsword_windup_s`, `breakable_avg_gold`, and the eight prices of the store that the list holds (`price_banner`, `price_card_frame`, `price_dye`, `price_finish_dye`, `price_horse_cloth`, `price_starter_weapon`, `price_found_weapon_base`, `price_found_weapon_step`: the store opens from the menu). The same test holds two more that are not met so early, `runner_chest_min` and `summoner_raise_every_s`: they are counted among the 7 below, not here.
+- Held by a test already (6): `gem_edge_px` (tests/world/floors/props.test.ts l.127 on the painted gem; read again: the painted gem is what a player sees wherever its pack stands, src/world/floors/things.ts l.110, and the stand-in "ends with the painted gems", src/scenes/level/standins.ts l.28), `aim_hold_when_empty`, `aim_strongest_rule` (the owner's tests; whether a player meets the rule in the first ten minutes is NOT MEASURED: the Storm Falcons and one mutation read it), `rider_turn_instant`, `weapon_anim_scale_rule`, `weapon_mark_colour_rule` (its palettes' row went to the mapper at 10:59 PM).
+- No test (2): `key_remap_enabled` (a mirror of `key_bindings`, game-plan/BALANCE-feel.md l.527), `rider_hit_push_L` (the plan's 0; read now: the function a hit on the rider lands in, src/sim/rider/index.ts l.1560 to l.1623, writes no place; what it calls was not read).
+
+**Not met in the first ten minutes, 7:** `column_release_L` (the formation is land 8's), `runner_chest_min` (land 1's runner comes first in its third level), `summoner_raise_every_s` (MEASURED by the new test's own line: five Summoners in the rosters, Coven Hexer of LA2 the first, none in LA1), `w_mire_anim_s` (the Plague Mire is revealed in land 3), `tier2_dmg`, `tier2_hp`, `tier2_xp` (the tougher tier begins at level `tier2_from_level`, 6, of a land: src/sim/enemies/reads.ts l.68, game-plan/BALANCE.md l.230).
+
+**The model's alone, 20** (the plan's own words: "Model only", game-plan/BALANCE.md l.964 to l.1039, BALANCE-weapons.md l.990, BALANCE-build.md l.30 "those are the model's budgets"): `boss_attack_every_s`, `boss_eff`, `contact_rate`, `crowd_eff`, `crowd_ref`, `density_per_enemy`, `elite_eff`, `fusion_budget_share`, `loot_catch_share`, `lord_attack_every_s`, `lord_attack_every_s_land8`, `lord_kill_target_s`, `lord_no_damage_s`, `open_time_share_boss`, `open_time_share_lord`, `reach_share_per_s`, `special_rate`, `upgrade_spend_share`, `weapon_evolved_mult`, `weapon_rank_mult`.
+
+**The test (tests/data/worked-settings-equal.test.ts, a second block of 7; the file now holds 11).** Each holds a setting no code reads to the road the game goes by:
+
+- `w_greatsword_windup_s` = `proseNumber('w_greatsword_cut1_hit_from_s')`, which the Greatsword's first cut reads.
+- `breakable_avg_gold` = `breakable_gold_pouch_chance` × `pouch` + the rest × `coin`.
+- `runner_chest_min` = the least count of `warChestOdds()`.
+- `summoner_raise_every_s` = the `cooldown_s` of the card each Summoner of `views.rosterRaises` casts as a regular body (`summonerCard` of src/sim/enemies/summoner.ts, `num` of reads.ts): 6 s on five of five.
+- The prices against `ITEMS` of src/ui/binders/store.ts, which is what the Store shows and takes: 12 banners at 200, 6 card frames at 400, 5 horse cloths at 300; 10 dyes at 250 and 10 at 400; 3 starters bought at 200; 8 found weapons of 7 lands at base + step × (land − 1), 400 to 1,300.
+- NOT RED FIRST: the game already agrees with the plan on every one. Shown able to fail on a scratch copy (each expectation moved by 1): 7 of 7 failed, 12:20 AM; the copy is removed and was never committed.
+- What it does not ask: a thing owned from the start, or one an achievement or a lord opens; that the Store takes the gold it shows.
+
+**Notes.** Nineteen rows of pipeline/settings-unread.read.tsv carry what is above in their seventh column; no kind and no line moved. `node pipeline/settings-unread.mjs`: 139 of 139 hand readings stand.
+
+**Seen beside it and not judged:** the scene's colour of a gem's edge is asked with a typed number to fall back on (src/scenes/level/standin-style.ts l.51 `gemEdgeFallback: 0x141018`, src/scenes/level/kinds.ts l.1330); it equals the plan's `gem_edge_rgb` today and no player meets a fault of it.
+
+**MEASURED on the staged tree of 8e2ed722, alone on this machine, 12:25:37 to 12:26:59 AM:** data:check 0; plan-values 0; tsc 0; build 0; my list (tests/data, engine-math, no-clock) 98 files, 474 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole npm test was not run, by the standing order.
+
+**PICKS: none new. NOT DONE / NOT MEASURED:** nothing here was seen as a picture or played; the 16 stored rides stay NOT PLAYED on my tree; whether a status reaches the rider, or the strongest-first aim is met, in the first ten minutes. Disk 3,716 MB free; nothing fetched.
+
 ## Dec 7, 2026, 12:15 AM MT: the two doubts of the 21 measured (code a3a03652 over 599556af; no data moved)
 
 The lead's order of 11:58 PM, Dec 6: "the two doubts measured (a cone in level 1 of land 1 by play; RUN_REACH against the carried frames)". Both are measured; the count of the 21 does not move (1 met with a fault open + 10 met with no fault found + 10 not met). Both settings stay "met, no fault found", now on a measure and not on a doubt.
