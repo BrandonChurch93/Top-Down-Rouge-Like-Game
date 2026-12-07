@@ -48,7 +48,7 @@ import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
-import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
+import { BARRIER_FOOT_FORM, BARRIER_PASSING, STONE_FOOT_CLASSES, STONE_FOOT_FORM, WALL_FOOT_FORM } from './wall-foot';
 import { crankSpinOf } from './crank-wind';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterSide, musterWay } from './muster-band';
@@ -707,6 +707,8 @@ export class SceneModel {
   private readonly barBodies = new Map<number, DrawItem>();
   /** The parts laid by their bosses in the picture being listed (list, partsUnder): by a part's id, the body that holds it. */
   private readonly heldParts = new Map<number, Enemy>();
+  /** Whether a painter of its own answers for the foot of each class of STONE_FOOT_CLASSES, in its order: asked at each picture (list). */
+  private readonly stoneFeet: boolean[] = STONE_FOOT_CLASSES.map(() => false);
   /** The solids that stand in the picture being listed (kinds.ts, STANDING_SOLIDS): laid among the bodies, by their anchors. */
   private readonly standing: Standing[] = [];
   /** The records `standing` is filled from, kept from picture to picture: none is made anew. */
@@ -3157,6 +3159,47 @@ export class SceneModel {
     // the ground, as the floor's paint: under a solid that lies flat, a prop, a boss's ring, a lord's props
     // and every splash. To undo: move this one line down.
     if (state.field.bounds !== undefined) this.mapWalls(state.field.bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach, WALL_FOOT_FORM);
+    // The feet of the standing stones (wall-foot.ts, STONE_FOOT_FORM; the lead's order of Dec 7, 2026, 3:47
+    // PM MT: "each standing solid of the classes small, medium, long that the picture reaches is listed once
+    // more with the form foot, after the ground and before the danger marks, where a painter of its own
+    // answers for (solid, class, foot); its cleared share handed as on the standing item"): the same habit,
+    // class by class. With no painter of a class's foot the list holds no foot of that class, and the picture
+    // is as it was. The stone above stays where it is: among the bodies by its ground anchor, or, cleared,
+    // flat among the solids below.
+    // PICK (the order names the two ends and no place among the feet): after the feet of the map's walls and
+    // before the feet of the raised barriers, in the order of the field's list. To undo: move this block.
+    // PICK ("its cleared share handed as on the standing item"; a stone a lord's ring cleared stands no more
+    // and is listed flat for its show, with `clearedAt` and `t`, below): the foot is listed as long as the
+    // stone's own item is, standing or leaving, and through the show it says the same `clearedAt` and the
+    // same `t`, so that its painter can let the foot go with the stone. To undo: `cleared !== undefined`
+    // skips the stone here.
+    const stones = state.field.solids;
+    if (stones !== undefined && stones.length > 0) {
+      let feet = 0;
+      for (let k = 0; k < STONE_FOOT_CLASSES.length; k++) {
+        const cls = STONE_FOOT_CLASSES[k]!;
+        const footPainter = lookFor('solid', cls, STONE_FOOT_FORM);
+        this.stoneFeet[k] = footPainter !== null && footPainter !== lookFor('solid', cls, '');
+        if (this.stoneFeet[k]) feet++;
+      }
+      if (feet > 0) {
+        for (const so of stones) {
+          const k = (STONE_FOOT_CLASSES as readonly string[]).indexOf(so.class);
+          if (k < 0 || !this.stoneFeet[k]) continue;
+          const sh = so.shape;
+          const cleared = clearedAtOf(so);
+          if (cleared !== undefined && now + a - cleared >= CLEARED_SHOW_TICKS) continue;
+          const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
+          if (!seen(sh.x, sh.y, half + sh.r)) continue;
+          const it = this.solidItem(so, undefined);
+          it.form = STONE_FOOT_FORM;
+          if (cleared !== undefined) {
+            it.clearedAt = cleared;
+            it.t = clamp01((now + a - cleared) / CLEARED_SHOW_TICKS);
+          }
+        }
+      }
+    }
     // The feet of the raised barriers (wall-foot.ts, BARRIER_FOOT_FORM; the lead's mail of Dec 5, 2026, 9:03
     // AM MT, (4): the band under a pike row "lies flat under every body"): the same habit, each live barrier
     // the picture reaches listed once more with the foot's form, here, where a painter of its own answers for
