@@ -491,6 +491,59 @@ DREAD_PROMPTS = {
 PLAIN = len(PROMPTS)
 PROMPTS.update(DREAD_PROMPTS)
 
+# ---------------------------------------------------------------------------------------------------------------
+# THE TOPPLED STANDARD PAINTED AT THE LENGTH IT STANDS (the lead's word of Dec 6, 2026, 2:47 PM MT). On the sheet
+# `t1_standard.png` the tool painted the toppled standard shorter than the planted one stands (454 px from its foot
+# to its far end against 621 px tall, MEASURED), so the key cut of it at the planted length has a thicker shaft and
+# a larger cloth. This take asks for two figures only, the planted one for the size and the toppled one with the
+# width of the sheet to lie in. Its pictures passed in are cuts of the WORKING sheet `t1_standard.png` (the planted
+# figure and the toppled one, `assets-src/body-la1-warchief-standard/cut-working.py`) and the approved sheet EN5:
+# the standard to match is the one the game already draws planted.
+
+STANDARD_ALONE = STANDARD.replace(', taller than he is,', ',')
+assert STANDARD_ALONE != STANDARD
+
+WHO_LYING = ("Image 1 is the object to draw, the standard of the Skull-Banner Warchief, standing planted in the "
+             f"ground: {STANDARD_ALONE}; the pole has a gold cap at its foot and the crossbar has gold ends. Image 2 is the "
+             "approved style sheet it comes from (the middle figure of it carries this standard): match its "
+             "hand-painted medieval fantasy game-sprite style exactly, the same dark outline, the same chunky "
+             "painterly brush texture, the same colours and the same soft top-left light. Image 3 shows the same "
+             "standard toppled and lying on the ground: use image 3 only for HOW it lies (the pole level, its foot "
+             "to the left, the skull at the right end resting on one horn, the crossbar standing across the pole "
+             "just before the skull, the banner spread flat on the ground along the pole). In image 3 it is drawn "
+             "too small and too short: do not copy its size.")
+
+SHEET_LYING = ("Draw one wide landscape sprite sheet (16:9) holding exactly 2 figures of this one standard and "
+               "nothing else: at the far left the standard planted, and to the right of it the same standard "
+               "toppled, with clear empty space between them so that they do not touch or overlap and nothing "
+               "touches the edge of the sheet. There is no character, no hand and no arm anywhere. Both figures rest "
+               "on the same invisible horizontal ground line near the bottom of the sheet. Fully transparent "
+               "background. No ground, no floor, no cast shadow, no dust, no smoke, no motion lines, no speed lines, "
+               "no sound lines, no glow, no sparks, no blood, no text, no letters, no numbers, no labels, no frames, "
+               "no borders, no extra objects.")
+
+THE_LYING = ("The figures, left to right:\n"
+             "1. Planted (the reference): image 1 copied unchanged at the far left of the sheet. The standard stands "
+             "alone, exactly upright, the foot of its pole on the ground line, the banner hanging straight down and "
+             "still, the skull's jaw shut. It stands about two thirds of the sheet's height tall.\n"
+             "2. Toppled: THE SAME standard at THE SAME size, fallen over to the right and lying flat along the same "
+             "ground line, its foot to the left and its skull to the right, the pole level on the ground from end to "
+             "end, the skull resting on one horn, the crossbar standing across the pole just before the skull, the "
+             "banner spread flat on the ground along the pole from the crossbar toward the foot. It is low and very "
+             "long: it takes up most of the width of the sheet to the right of figure 1.")
+
+SCALE_LYING = ("One size, and this matters most: figure 2 is figure 1 laid down, not a smaller copy of it. From the "
+               "foot of the pole to the far tip of the skull, figure 2 is exactly as long as figure 1 is tall. The "
+               "pole is exactly as thick, the gold cap at its foot exactly as large, the skull and its horns exactly "
+               "as large, the crossbar exactly as long and the banner exactly as long and as wide in figure 2 as in "
+               "figure 1. If figure 1 were turned a quarter turn clockwise about its foot, its pole would lie exactly "
+               "on the pole of figure 2 from end to end.")
+
+LYING_PROMPTS = {
+    't2_standard.png': '\n\n'.join([WHO_LYING, SHEET_LYING, THE_LYING, GEAR_PIECE, SCALE_LYING]),
+}
+PROMPTS.update(LYING_PROMPTS)
+
 if __name__ == '__main__':
     os.makedirs(os.path.join(HERE, 'original'), exist_ok=True)
     with open(os.path.join(HERE, 'original', 'prompts.json'), 'w', encoding='utf8') as f:

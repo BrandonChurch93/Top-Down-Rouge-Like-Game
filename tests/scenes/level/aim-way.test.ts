@@ -177,13 +177,13 @@ describe('(a) the Lance\'s beam is listed under the knight, whichever way it lie
         laid(state, ID.charge, CHARGE_LOOK, lane);
         laid(state, ID.other, state.meta.start.loadout.starter === LANCE ? 'longbow' : state.meta.start.loadout.starter, lane);
         model.tick(state, events);
-        for (const alpha of ALPHAS) held(copy(model.list(state, alpha)), `${name}, riding ${wayName}, live, alpha ${alpha}`);
+        for (const alpha of ALPHAS) held(firsts(copy(model.list(state, alpha))), `${name}, riding ${wayName}, live, alpha ${alpha}`);
         state.shapes = [];
         state.clock.tick++;
         state.run.gateTick++;
         model.tick(state, []);
         for (const alpha of ALPHAS) {
-          const list = copy(model.list(state, alpha));
+          const list = firsts(copy(model.list(state, alpha)));
           const where = `${name}, riding ${wayName}, kept, alpha ${alpha}`;
           // The Charge's armed capsule is not kept (kinds.ts, CHARGE_ARMED); every shape here is live or kept as its look has it.
           for (const id of [ID.lance, ID.charge] as const) {
