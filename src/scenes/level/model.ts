@@ -5238,6 +5238,12 @@ function shapeInto(it: DrawItem, sh: WeaponShape): void {
   switch (s.kind) {
     case 'circle':
       it.x = s.x; it.y = s.y; it.x2 = s.x; it.y2 = s.y; it.size = s.r;
+      // A FLOWN CIRCLE SAYS HOW FAR IT HAS FLOWN SINCE ITS TURN (T55; src/contracts/world.ts, at `shape`: "on a
+      // flown circle `arc` how far it has flown since its way last turned, in L, to its place on this tick
+      // (WeaponShape.sinceTurn ..., handed on as the rules say it) ...; `arc` 0: not told or nought, as on a
+      // circle of no flight"): the rules' own word, the same at every picture of the tick; 0 where the shape
+      // says none, and on a circle of no flight.
+      if (sh.flight === true && sh.sinceTurn !== undefined) it.arc = sh.sinceTurn;
       break;
     case 'capsule':
       it.x = s.x0; it.y = s.y0; it.x2 = s.x1; it.y2 = s.y1; it.size = s.r;
