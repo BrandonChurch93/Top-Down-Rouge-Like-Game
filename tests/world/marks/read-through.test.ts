@@ -232,7 +232,8 @@ describe("the judge's second count: the tools, over the judge's own pairs", () =
     const { out, code } = node('read-through-measure.mjs', []);
     expect(code, out).toBe(0);
     const rows = out.split('\n').filter((l) => l.startsWith('C '));
-    expect(rows.map((l) => /^C (\S+):/.exec(l)?.[1])).toEqual(screens.map((s) => s.land));
+    // The name of a land may hold spaces (a row of a thing over a mark says where and on which window).
+    expect(rows.map((l) => /^C (.+?): nothing over it:/.exec(l)?.[1])).toEqual(screens.map((s) => s.land));
     for (const row of rows) {
       const m = /nothing over it: (\d+) of (\d+) pairs, share 100\.0;/.exec(row);
       expect(m, row).not.toBeNull();

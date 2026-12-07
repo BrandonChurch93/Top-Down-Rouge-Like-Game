@@ -1,21 +1,23 @@
-// The measure of O447's last limit (work/OWED.md, O447: "a door narrower than about a step may be missed
-// (errs to no way out)"; the lead's yes of Dec 5, 2026, 5:46 AM MT: "O447's last limit as a MEASURE held by
-// a test, no change to the probe before the closing gate"). What the two tests of the measure share:
-// the same way out asked with squares of half the size, and a made door.
+// The measure of O447's limit and of its cure (work/OWED.md, O447: "a door narrower than about a step may be
+// missed (errs to no way out)"; the lead's yes of Dec 5, 2026, 5:46 AM MT: "O447's last limit as a MEASURE
+// held by a test"; and the lead's ruling of Dec 6, 2026, 11:54 AM MT: "a second, closer look at a third of
+// the step ONLY where the squares answer none"). What the two tests of the measure share: the closer look's
+// squares asked alone, and a made door.
 //
-// THE HALF-SIZE SQUARES. The probe's square is one step of his mount (src/sim/rider/way-out.ts, wayOut:
-// `cell = g.pace * stepTicks`, with stepTicks the ticks of `route_probe_step_s`). Nothing of the probe is
-// changed for the measure: it is handed a ctx whose `ticks` answers half as many for that one length of
-// time, and every other word of the ctx is the real one's. So the second asking rides half as far a step,
-// twice as often, over squares half as wide: the same rule, looked at twice as closely. It is no rule of
-// the game and no hand of the game asks it.
+// THE CLOSER LOOK'S SQUARES. The probe's square is one step of his mount (src/sim/rider/way-out.ts, look:
+// `cell = g.pace * stepTicks`, with stepTicks the ticks of `route_probe_step_s` at the first look and that
+// many over closerParts() at the closer one). To ask the closer look alone nothing of the probe is changed:
+// the first look alone (wayOutFirstLook) is handed a ctx whose `ticks` answers as many times fewer for that
+// one length of time as the closer look's parts, and every other word of the ctx is the real one's. So that
+// asking rides a third as far a step, three times as often, over squares a third as wide: the closer look,
+// from a ground gathered anew. It is no rule of the game and no hand of the game asks it.
 //
 // No number of the game is typed here: every size is a setting or is reckoned from settings.
 import { settingNumber } from '../../../src/data/index';
 import { makeFixture, shapeBox, solidCapsule, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Ctx, Fixture, Solid } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
-import { probeBearings, probeStepS } from '../../../src/sim/rider/way-out';
+import { closerParts, probeBearings, probeStepS } from '../../../src/sim/rider/way-out';
 import type { Laid } from '../../../src/sim/rider/way-out';
 
 export const TWO = 1 + 1;
@@ -31,11 +33,11 @@ const QUARTER = Math.PI / TWO;
 /** The angle between two bearings of the probe that lie side by side. */
 export const PART = (Math.PI + Math.PI) / N;
 
-/** The same ctx, but for the ticks of one step of the probe: half as many (one at the least). */
-export function halfSquares(ctx: Ctx): Ctx {
-  const half = Object.create(ctx) as Ctx;
-  half.ticks = (seconds: number): number => (seconds === probeStepS() ? Math.max(1, Math.round(ctx.ticks(seconds) / TWO)) : ctx.ticks(seconds));
-  return half;
+/** The same ctx, but for the ticks of one step of the probe: as many times fewer as the closer look's parts (one at the least). */
+export function closerSquares(ctx: Ctx): Ctx {
+  const closer = Object.create(ctx) as Ctx;
+  closer.ticks = (seconds: number): number => (seconds === probeStepS() ? Math.max(1, Math.round(ctx.ticks(seconds) / closerParts())) : ctx.ticks(seconds));
+  return closer;
 }
 
 /** How far he rides in one step of the probe with nothing on him: the side of a square. */

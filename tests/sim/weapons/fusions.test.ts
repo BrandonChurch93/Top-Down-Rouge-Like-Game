@@ -215,10 +215,30 @@ describe('Comet Flail against the plan\'s check (check_weapons.py)', () => {
     }, CASE_MS);
 
     it('an extra\'s ball is hurled within the fusion\'s own reach and no further', () => {
+      // Rev 2 (the lead's word of Dec 6, 2026, 1:01 PM MT: "if you find a cut that hurls beyond the reach,
+      // show it red"). The search goes over the grid's square about the knight and passes by every spot
+      // further than the reach (frame.ts, densestSpot). So the beds are laid where that one line decides:
+      //   - the first foe past the reach on the knight's axis, where ONE spot of the search holds it and no
+      //     other: the spot at the reach itself (the spots beside that one are past the reach, and the foe is
+      //     outside the blast of every spot nearer the knight);
+      //   - the far foe on the corner spot of the square, which no spot within the reach holds.
+      // The circle's own ball goes to the first foe; the next densest spot of an extra would be the far
+      // foe's, and it is past the reach: the extra is not hurled. Without that line it is (shown red by its cut).
+      const radius = settingNumber('f_comet_blast_radius_L');
+      // The last spot of the search on the knight's axis, and the corner spot of its square.
+      const edge = Math.floor(reach / grid) * grid;
+      // How far past a spot a foe is held by it and by neither spot beside it: between these two bounds.
+      const beside = Math.sqrt(radius * radius - grid * grid);
+      const past = (radius + beside) / 2;
+      // The beds are what the lines above say, as the data stands: read, not taken on trust.
+      expect(past).toBeLessThanOrEqual(radius);
+      expect(Math.hypot(grid, past)).toBeGreaterThan(radius);
+      expect(grid + past).toBeGreaterThan(radius);
+      expect(Math.hypot(edge, edge) - reach).toBeGreaterThan(radius);
       const fx = weaponFixture(ID, r.rank, r.form);
       quiver(fx, 1);
-      const first = still(fx, 0, reach - grid);
-      const far = still(fx, 0, -(reach + reach));
+      const first = still(fx, 0, edge + past);
+      const far = still(fx, -edge, -edge);
       ride(fx);
       expect(blasts(fx, first.id, WHOLE).length).toBeGreaterThan(0);
       expect(of(fx, far.id)).toEqual([]);

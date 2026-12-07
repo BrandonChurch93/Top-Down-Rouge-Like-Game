@@ -68,3 +68,77 @@ No take and no new picture: every pixel of mine on it is drawn by `share_sheet.p
 The shares: in a folder of /tmp, `src/run.ts` (a copy of `shares_run.ts`), `src/app/hand-moment/{index,parts,stage,data}.ts` (by `git show origin/agent/signs-a-moment-parts:src/app/hand-moment/<file>` at 4094569e3f815cdc7f0ed3e6d222948f531a8407), and `src/sim`, `src/data` as links to this tree's; then `<tree>/node_modules/.bin/rolldown src/run.ts --platform node --format esm --file run.mjs` and `node run.mjs > shares.json`.
 The fields: two stills of the reach sheet's ride (`out/work/reach_w_pale/` and `out/work/reach_p_dark/`, state `none`, step 4; made on main fe55e8f6 by `src/world/effects/dev/still.mjs --reach cinder_hatchets`, the lines in `assets-src/fx-greatsword/reach_sheet.py`), dimmed by the schedule's `field` share.
 The sheet: `DK_SHARES=<shares.json> DK_MAIN=fe55e8f6 DK_PARTS=4094569e python3 assets-src/fx-levelup/share_sheet.py` (`DK_LOOK=1`: to /tmp/lu/pages, for a look before the faults are written). It dies if a moving cell equals its Reduce Motion cell, if any paint of mine is brighter than the stand-in words, or if the ring or the sparks gain as much light in one step under Flashing off as moving. The faults: `faults/shares.txt`, written after looking.
+
+## The show's page and the sweep's sheet (Dec 6, 2026)
+
+Nothing here is a take: no picture was generated. The paint is drawn by the game's own drawer (`levelUpShow` of
+`src/app/level-up-show.ts`, Pixi) on a dev page, over a still of the game and stand-ins cut from one.
+
+1. The field: two stills of the game made on main 7e5612b0 (the reach page's `reach-<window>-knight_lance-none-a3.png`,
+   tick 994; the computer on the palest paving, the upright phone on the darkest ground).
+2. The stand-ins and the places: `DK_MAIN=7e5612b0 DK_FIELD_wide=<dir> DK_FIELD_phoneUpright=<dir> DK_STILL=knight_lance,none,3
+   python3 assets-src/fx-levelup/standins.py out/work/lu_page` (the words, the plate, the pill, the cards and pips as
+   pictures; `places.json`; the knight's box read from the still's own pale outline; `mask.png` is the words' own
+   picture, as the apps builder lays the mask).
+3. The schedule's rows: `assets-src/fx-levelup/show_run.ts`, bundled with the hand-moment files of the cards and chests
+   builder at bf1a49a1 (read file by file, no fetch of his branch), writes `shares.json` (60 steps a second).
+4. The asks: `DK_STEP=asks python3 assets-src/fx-levelup/sweep_sheet.py` (84 stills a window, each a box of the window
+   round the words: with and without the sweep on every step from one before the strike to one after the rest; the
+   calm forms).
+5. The stills, one window at a time: `node src/world/effects/dev/levelup-still.mjs --window <wide|phoneUpright> --page
+   out/work/lu_page --shares out/work/lu_page/shares.json --out out/work/lu_sweep/<window> --asks
+   out/work/lu_sweep/<window>.asks.json`.
+6. The sheet: `DK_MAIN=7e5612b0 DK_PARTS=bf1a49a1 DK_OUT=assets-src/fx-levelup/proof python3
+   assets-src/fx-levelup/sweep_sheet.py`. It dies before a page is written if a moment's still with the sweep equals
+   its still without it, if any of the sweep's light lies farther than one pixel from a letter, if on one of the
+   three moments the band's middle read on the still lies farther from the told place than a tenth of its breadth, if the steady highlight is missing or moves by more than a rounding, or if Reduce
+   Motion draws either. MEASURED and written into `proof/sweep-measures.json`, with no gate on them: the
+   stills one step before the strike, at the strike and from one step after the last lit one are equal with and without. The faults
+   (`faults/sweep.txt`) were written after the pages were looked at.
+
+The bottom row of each page is the FIRST BUILD (the same asks, made before the sweep had a colour of its own and with a
+white cut of the letters as the mask); its stills are not kept in the repo.
+
+## The films of the built show and their page (Dec 6, 2026; the lead's ruling of 11:42 AM MT: "then the film")
+
+Films are not committed (the lead's rule). What is committed is `film_check.py`, the two pages of `proof/` named
+"Level Up moment, eight steps of each film", `proof/film-measures.json` and `faults/film.txt`.
+
+1. The page's folder and the schedule's shares as for the sweep's sheet (steps 1 to 4 above).
+2. The asks: `DK_STEP=asks python3 assets-src/fx-levelup/film_check.py` writes `out/work/lu_film/<window>.asks.json`:
+   the stills the measures are read from (the whole show with and without the paint, the ring alone, the sparks alone,
+   each cut to a box) and three films a window (moving; Flashing off; Reduce Motion), each the entrance at true speed
+   and then every step four times.
+3. A window: `node src/world/effects/dev/levelup-still.mjs --window <window> --page out/work/lu_page --shares
+   out/work/lu_page/shares.json --out out/work/lu_film/<window> --asks out/work/lu_film/<window>.asks.json`. The
+   film's pictures go straight to ffmpeg (libx264, 60 a second); a window of an odd side gets one black column or row
+   more (the upright phone's films are 1180 wide), said in `facts.json`.
+4. The measures: `DK_STEP=measure DK_WIN=<window> python3 assets-src/fx-levelup/film_check.py`. It dies if a still
+   without the paint differs between Flashing on and off, if a tile that claims paint equals its still without it, if
+   the moving tile equals a calm one on the ring's step, or if on a measured step the paint adds more brightness to a
+   pixel off the words than the words' brightest pixel has, or if a pixel a spark lit stands brighter than that pixel or
+   darker than without the sparks. Everything else it writes is MEASURED and gated by nothing.
+5. The page: `DK_MAIN=7e5612b0 DK_PARTS=bf1a49a1 DK_OUT=assets-src/fx-levelup/proof python3
+   assets-src/fx-levelup/film_check.py`. The faults were written after the pages and cuts of the stills at 100 percent
+   were looked at; no film was watched at speed by its maker.
+
+Two runs of the films came before these and none of their films was sent. In the first (the sparks added light, their
+strongest corner 0.9) step 4 died on the computer: the paint added 212 of 255 where sparks cross, the words' brightest
+pixel being 181. In the second (the corner 0.6) it died on the upright phone at 189, and on the computer the picture
+where sparks cross stood at 255, 235, 125. The cure was not the corner: the sparks are drawn as the lighter of the two
+(`blendMode` `max` in `src/app/level-up-show.ts`), red first, the corner back at 0.9; step 4 now also dies if a pixel a
+spark lit is brighter than the words' brightest pixel or darker than without the sparks.
+
+In step 4 the pixel "the paint adds most to" is read with every part drawn; the sparks' own gate is read on the stills of
+the sparks alone.
+
+## The films made again for the sparks' longer light (Dec 6, 2026, 2:10 to 2:23 PM MT; the lead's working pick of 1:47 PM)
+
+`LEVEL_UP.sparks.hold` 3 (src/world/effects/levelup.ts, commit 3c1171bf). Steps 3 and 4 above for the computer and the
+upright phone, one window at a time, then the page under a NEW name and with its own faults and numbers:
+`DK_WORD=", the sparks keeping their light longer" DK_TAG=longer-light DK_FAULTS=film-longer-light.txt DK_MAIN=7e5612b0
+DK_PARTS=bf1a49a1 DK_OUT=assets-src/fx-levelup/proof python3 assets-src/fx-levelup/film_check.py`. The pages of
+1:44 PM, `proof/film-measures.json` and `faults/film.txt` stand untouched. (As run, the DK_OUT word was left out: the
+two pages and their numbers were written into assets-src/fx-greatsword/proof/ and moved here by `mv`, bytes untouched.) The cuts looked at were taken from the films
+(`ffmpeg -i moving.mp4 -vf "select='eq(n,24)+eq(n,30)+eq(n,34)+eq(n,38)+eq(n,42)'" -vsync 0`): the stills were thrown
+away once measured. The Reduce Motion films came out byte for byte the films of 1:44 PM (`cmp`), both windows.

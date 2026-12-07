@@ -11,6 +11,8 @@
 //                              world: the rules' world tick; wave: the wave clock's tick)
 //   --window wide|ipad|phoneUpright|phoneSideways|all     the window (default wide; comma separated for several)
 //   --clip <seconds>           also a clip of that many seconds from the tick, an MP4 beside the still
+//                              (a Level Up hand in it is held 2.5 s by the recorder and the clip plays longer
+//                              by the held pictures: tools/views.mjs, HAND_HELD; the line and the record say so)
 //   --no-still                 the clip alone
 //   --scroll end               the still with the list under the window's middle turned to its end, as a
 //                              player's mouse wheel turns it; the list is turned back after the still
@@ -52,7 +54,7 @@ import { committedReplayFiles, configWindows, isCommitted, CONFIG } from './lib/
 import { countLine, judgedRows, judgedText } from './lib/judged-list.mjs';
 import { JUDGED_DIR, isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { rideReadings } from './lib/judged-ride.mjs';
-import { WORDS as VIEWS_WORDS, encoderFound, headlessHashes, main as unitViews, writeWindow } from './views.mjs';
+import { WORDS as VIEWS_WORDS, clipLength, encoderFound, headlessHashes, heldWords, main as unitViews, writeWindow } from './views.mjs';
 
 export const OUT = 'out/work/view';
 export const CLOCKS = ['step', 'world', 'wave'];
@@ -255,7 +257,7 @@ async function write(a, cfg, ask, rules, hz, found, since) {
     if (r.fault) { console.log(`view:   FAIL  ${r.name} (${r.window}): ${r.fault}`); continue; }
     const own = `; Flashing ${r.flashing}${r.flashingTold === null ? ' (asked; the page does not say what the scene was told)' : ' (the scene was told so)'}${r.ownWindow ? '' : `; NOT this window's own replay: the field's edges are the recording window's`}`;
     if (r.kind === 'still') console.log(`view:   still ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; step ${r.step} (world tick ${r.run.tick}, second ${r.second.toFixed(2)}), the screen ${r.screen.id}/${r.screen.moment}, ${proofWords(r)}${turnedWords(r)}${afterEndSaid(r)}; cost ${seconds(r.seconds)}${own}`);
-    else console.log(`view:   clip  ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${r.pictures} pictures at ${r.fps} a second (${r.lengthSeconds} s), steps ${r.firstStep} to ${r.lastStep} (world ticks ${r.firstTick} to ${r.lastTick}), ${proofWords(r)}; cost ${seconds(r.seconds)} (${seconds(r.picturesSeconds / r.pictures)} a picture)${own}`);
+    else console.log(`view:   clip  ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${clipLength(r)}${heldWords(r.held, r.fps)}, steps ${r.firstStep} to ${r.lastStep} (world ticks ${r.firstTick} to ${r.lastTick}), ${proofWords(r)}; cost ${seconds(r.seconds)} (${seconds(r.picturesSeconds / (r.ridePictures ?? r.pictures))} a picture)${own}`);
   }
   writeJson(`${ask.out}/view.json`, record({
     made: mt(), replay: found.path, replayCommitted: committed, seed: found.replay.seed, level: found.replay.start.level, capRow: found.replay.capRow,
