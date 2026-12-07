@@ -11,6 +11,7 @@
 //                 loads nothing.
 // Each line hangs on its pack, so a body whose sheet is not loaded keeps the scene's stand-in.
 import { frameInfo, paint } from '../../index';
+import { paintedAs } from '../plan';
 import type { BodyLine } from '../index';
 import type { FrameBook } from '../regular';
 import { deathTicks } from './big';
@@ -334,7 +335,8 @@ export function bigDeathBoxL(look: string, form: string, size?: number, frames: 
 
 /** Name the big bodies' painters in the register. Answers how many lines were named. */
 export function installBig(): number {
-  for (const line of BODIES) paint(line.pack, 'enemy', line.look, line.form, line.painter(frameInfo));
+  // each line draws as a body of its form (../plan.ts, paintedAs: the hit of a boss is the capped pulse with Flashing on too)
+  for (const line of BODIES) paint(line.pack, 'enemy', line.look, line.form, paintedAs(line.form, line.painter(frameInfo)));
   return BODIES.length;
 }
 
