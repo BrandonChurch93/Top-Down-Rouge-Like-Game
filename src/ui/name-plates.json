@@ -1,0 +1,4 @@
+{
+ "note": "THE ROOM THE CARRY KEEPS CLEAR BESIDE A NAME ON ITS PLATE, by plate (src/ui/tail-plates.json `names`), then window, at each end, in the file's units: from the name's end to the plate's inner rim (src/ui/part-edges.json `flat_ends`, at the plate's height). The least such room of the carried plates of one line about their samples' names, down to a tenth: the sum of tests/ui/boss-name-wide.test.ts, which holds this table to the carried files and prints it. Do not edit by hand. Read by src/ui/strip-words.ts `namePlates`.",
+ "clear": {"plate.boss_name": {"computer": 11.7, "ipad": 8.5, "sideways_phone": 8.5, "upright_phone": 8.5}}
+}
