@@ -3,6 +3,91 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AW: THE CAMPAIGN OF LAND 1 ON MAIN 6315bbcc (T54) WITH MY TWO PIECES, THE SWITCH OFF; THE LORD'S ROW O1888 (Dec 7, 2026, 1:14 AM MT)
+
+The lead's order (5:11 PM and 9:47 PM, Dec 6). `GIT_NO_LAZY_FETCH=1 node bots/campaign.mjs --out
+out/work/bots/campaign/land1.md`, ALONE (nothing else ran on the machine from its start to its end; a waiting loop
+alone), on 814a07d48e2aed1cd5250e73f5a8a3e27c7b5263 (main 6315bbcc + the mend of the draw + the switch laneClock,
+off), data 0d23a57c1cc6: 9:47:15 PM Dec 6 to 1:07:34 AM Dec 7, 12,019 s, exit 0. Its record (the table and
+campaign.json, 674,673 characters, every ride) lies under out/work/bots/campaign/ and is NOT committed (out/ is
+never committed); the table whole is below, so this file holds it. The table's own head says the main it stands on.
+
+This branch (agent/riders-t56) is 814a07d4 with main 82bb6099 (T55 landed) merged; the campaign was NOT ridden on
+T55. MEASURED on the merge ff9ea3563c7570289e9ac962507dc25c6806e69b, alone, 1:08:42 to 1:13:54 AM: tests/bots 32
+files, 384 tests, all green (tests/bots/table-data.test.ts among them: the data set of T55's main is the table's);
+tsc exit 0; build exit 0. The merge moves no file of bots/, tests/bots/ or replays/.
+
+### MEASURED (the campaign's own record)
+
+| Level | First attempt, clears of 20 | The campaign before (T52 join b61a879d, data de035cc1, Dec 6 9:37 AM) | Attempts | Where the rides of the first attempt died (fights begun: rides) |
+|---|---|---|---|---|
+| LA1.1 | 19 | 19 | 2 | |
+| LA1.2 | 20 | 20 | 1 | |
+| LA1.3 | 19 | 19 | 2 | |
+| LA1.4 | 20 | 20 | 1 | |
+| LA1.5 | 7 | 7 | 5 | none: 1; one: 12 |
+| LA1.6 | 11 | 14 | 3 | none: 4; one: 3; two: 2 |
+| LA1.7 | 18 | 17 | 2 | |
+| LA1.8 | 9 | 12 | 4 | one: 10; two: 1 |
+| LA1.9 | 8 | 9 | 6 | none: 4; one: 8 |
+| LA1.10 | 15 | 15 | 3 | one: 5 |
+
+- Levels 5 to 9, first attempts together: 53 of 100 (95% 43.3 to 62.5); the campaign before 59 of 100; the plan's
+  line 55 to 85% (game-plan/BALANCE.md l.47): the table's word "at the edge". Twenty rides a level: LA1.6 (14 to 11)
+  and LA1.8 (12 to 9) lie inside each other's 95% interval; no lever is named.
+- Gold banked after LA1.10: 14515.1 (before 14497.2); the model's corrected copy 15584, the plan's file 16029.
+- A FINDING, not mended: LA1.5 clears 7 of 20 at the first attempt, as before (the model's corrected copy 88%); 12
+  of its 13 deaths fall after its first fight began and before its second. LA1.5's first boss is not a Marksman.
+
+### ROW O1888 (the mapper's, 11:04 PM): THE LORD OF LAND 1 IS CLEARED MORE OFTEN THAN THE MODEL HOLDS
+
+- MEASURED: LA1.10, first attempt 15 of 20 (75%, 95% 53.1 to 88.8) against the model's 42% and the plan's 25 to 50%
+  (BALANCE.md l.48): the table's word "not met". The second and third attempts: 15 of 20 each.
+- MEASURED from campaign.json: in each of the three attempts all five deaths fell after the first fight began and
+  before the second; NO rider who began the second fight died, and all 45 who came to the lord's fight cleared it.
+  So on these sixty rides the lord kills no one; what LA1.10 costs the rider is its first fight.
+- Too soft or too sure, STATED (read from my own earlier entries RIDERS-AP and RIDERS-AQ, probes, no test): the
+  rider draws for the lord's marks at the plan's share, and the strikes that landed on him there were those with
+  no draw. THE TEST RIDER IS BLIND TO A WIND-UP WITH NO MARK, which makes him LESS sure than a player, not more; so
+  on what I hold the lord's fight is the softer side. One table of twenty rides is no ground for a lever.
+
+### NOT DONE, NOT RUN
+
+- The campaign on T55's main 82bb6099: NOT RUN. The whole `npm test`: NOT RUN. Lands 2 to 8: NOT RUN.
+- The record campaign.json is not committed: where a record of every ride may lie in the repo is the lead's to say.
+- The other reading of the clock (a mark about to hurt charged more, none less): the row in hand next.
+
+### The table whole (out/work/bots/campaign/land1.md, as the command wrote it)
+
+# Dusk Knight, the campaign of the expected rider: land 1, LA1.1 to LA1.10
+
+The levels ridden in order through the loop of the rules by the rider of bots/policy.ts in the wide window, 20 rides an attempt (attempt k rides the k-th run of 20 seeds from seed 0). Before every attempt 75% of all gold banked so far buys ranks in the model's buy order (game-plan/model/balance_model.py l.139: damage, health, pickup, xp, armour, healing, attack_speed, area, gold, mount_speed), the rest is kept, and the Revive is owned from the attempt at which the kept gold reaches its price (game-plan/BALANCE.md l.39). A level is ridden again by the share of the riders still stuck on it while that share is over 0.02, at most 12 times (game-plan/model/balance_model.py l.895); an attempt adds its share times the mean gold its rides banked.
+
+Data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0, build 814a07d48. The tree holds main 6315bbcc; the last commit of each module: rider 001ad62ce, field 832499f90, weapons f8a06617c, enemies 45c48b942, director 24155e83a, boss d46b78fa0, cards 8560a1988, chests c1b13b5fe.
+
+The harm these rows count is that of a test rider who is blind to a wind-up with no mark: he steers by a mark on the ground and by a shot alone, so a strike whose only warning is the body's wind-up (game-plan/ENEMIES-behaviours.md l.168, "No ground mark for a regular") lands on him where a player who reads the wind-up rides clear (the lead's ruling of Dec 6, 2026, 3:56 PM MT; a rider that draws for such a tell is a row of the balance pass of Phase 3).
+
+These rows count harm of the rider's own steering in the fight of a Marksman: LA1.2 at 10:00 (Brigand Quarrelmaster), LA1.4 at 3:30 (Brigand Quarrelmaster), LA1.6 at 7:00 (Brigand Quarrelmaster), LA1.8 at 10:00 (Brigand Quarrelmaster). He leaves the lane of a bolt he read and rides back across it before it flies, since his cost of a place counts a read mark with no clock (the riders' finding RIDERS-AT, work/reports/riders_builder.md; the lead's ruling of Dec 6, 2026, 5:29 PM MT). A clock in that cost is a row of its own, not in the rider of these rows.
+
+The model's campaign row of the land, the corrected copy (research/round8/model/balance_model_corrected_output.txt l.11, 40 seeds an attempt): 0 ranks on arrival, 15584 gold banked by the land's end; the plan's file (game-plan/model/balance_model_output.txt l.11): 0 ranks, 16029 gold. The word of a row is LR93's, by the share itself; the 95% interval beside a share says how much 20 rides can show. No lever is named here.
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck | At each fight of the first attempt: level, weapons held, kills (medians of the rides that came to it) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA1.1 | 0 | 0 (none); 0 spent | no | 95% (19 of 20 rides, 95% 76.4 to 99.1) | 100% | 90% or more (l.45) | met | 1: share 100%, 95% (19 of 20 rides, 95% 76.4 to 99.1), mean banked 1148.5; 2: share 5.0%, 95% (19 of 20 rides, 95% 76.4 to 99.1), mean banked 1121.4 | 0.3% | fight 1 (19 rides): level 15, 4 weapons, 1379 kills; fight 2 (19 rides): level 26, 6 weapons, 5133 kills |
+| LA1.2 | 1204.6 | 4 (damage 1, health 1, pickup 1, xp 1); 880 spent | no | 100% (20 of 20 rides, 95% 83.9 to 100) | 100% | 80 to 100% (l.46) | met | 1: share 100%, 100% (20 of 20 rides, 95% 83.9 to 100), mean banked 1105.7 | 0% | fight 1 (20 rides): level 16, 4 weapons, 1118 kills; fight 2 (20 rides): level 27, 5.5 weapons, 3865 kills |
+| LA1.3 | 2310.3 | 7 (damage 1, health 1, pickup 1, xp 1, armour 1, healing 1, attack_speed 1); 1660 spent | no | 95% (19 of 20 rides, 95% 76.4 to 99.1) | 100%; the plan's file: 98% | 80 to 100% (l.46) | met | 1: share 100%, 95% (19 of 20 rides, 95% 76.4 to 99.1), mean banked 1367.3; 2: share 5.0%, 100% (20 of 20 rides, 95% 83.9 to 100), mean banked 1610.0 | 0% | fight 1 (20 rides): level 14, 4 weapons, 761.5 kills; fight 2 (19 rides): level 23, 5 weapons, 2180 kills; fight 3 (19 rides): level 30, 6 weapons, 4693 kills |
+| LA1.4 | 3758.1 | 10 (damage 1, health 1, pickup 1, xp 1, armour 1, healing 1, attack_speed 1, area 1, gold 1, mount_speed 1); 2260 spent | no | 100% (20 of 20 rides, 95% 83.9 to 100) | 100% | 80 to 100% (l.46) | met | 1: share 100%, 100% (20 of 20 rides, 95% 83.9 to 100), mean banked 1371.4 | 0% | fight 1 (20 rides): level 13, 4 weapons, 726 kills; fight 2 (20 rides): level 21, 5 weapons, 1999 kills; fight 3 (20 rides): level 29, 6 weapons, 4303.5 kills |
+| LA1.5 | 5129.5 | 10 (damage 1, health 1, pickup 1, xp 1, armour 1, healing 1, attack_speed 1, area 1, gold 1, mount_speed 1); 2260 spent | no | 35% (7 of 20 rides, 95% 18.1 to 56.7) | 88% | 55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it, and level 9 of lands 6 to 8 is a play-test item (l.47) | reported beside the land mean | 1: share 100%, 35% (7 of 20 rides, 95% 18.1 to 56.7), mean banked 607.6; 2: share 65%, 70% (14 of 20 rides, 95% 48.1 to 85.5), mean banked 1005.9; 3: share 19.5%, 65% (13 of 20 rides, 95% 43.3 to 81.9), mean banked 979; 4: share 6.8%, 55.0% (11 of 20 rides, 95% 34.2 to 74.2), mean banked 843.4; 5: share 3.1%, 65% (13 of 20 rides, 95% 43.3 to 81.9), mean banked 1006.1 | 1.1% | fight 1 (19 rides): level 11, 3 weapons, 587 kills; fight 2 (7 rides): level 22, 5 weapons, 2647 kills; fight 3 (7 rides): level 32, 6 weapons, 5530 kills |
+| LA1.6 | 6670.3 | 10 (damage 1, health 1, pickup 1, xp 1, armour 1, healing 1, attack_speed 1, area 1, gold 1, mount_speed 1); 2260 spent | no | 55.0% (11 of 20 rides, 95% 34.2 to 74.2) | 82%; the plan's file: 95% | 55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it, and level 9 of lands 6 to 8 is a play-test item (l.47) | reported beside the land mean | 1: share 100%, 55.0% (11 of 20 rides, 95% 34.2 to 74.2), mean banked 821.5; 2: share 45.0%, 80% (16 of 20 rides, 95% 58.4 to 91.9), mean banked 1088.7; 3: share 9.0%, 80% (16 of 20 rides, 95% 58.4 to 91.9), mean banked 1184.8 | 1.8% | fight 1 (16 rides): level 12, 3.5 weapons, 714.5 kills; fight 2 (13 rides): level 19, 5 weapons, 1589 kills; fight 3 (11 rides): level 27, 6 weapons, 3714 kills |
+| LA1.7 | 8088.3 | 11 (damage 2, health 1, pickup 1, xp 1, armour 1, healing 1, attack_speed 1, area 1, gold 1, mount_speed 1); 5060 spent | no | 90% (18 of 20 rides, 95% 69.9 to 97.2) | 92% | 55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it, and level 9 of lands 6 to 8 is a play-test item (l.47) | reported beside the land mean | 1: share 100%, 90% (18 of 20 rides, 95% 69.9 to 97.2), mean banked 1184.9; 2: share 10.0%, 95% (19 of 20 rides, 95% 76.4 to 99.1), mean banked 1251.0 | 0.5% | fight 1 (20 rides): level 12, 4 weapons, 716.5 kills; fight 2 (18 rides): level 20, 5 weapons, 1955.5 kills; fight 3 (18 rides): level 27, 6 weapons, 3900 kills |
+| LA1.8 | 9398.3 | 11 (damage 2, health 1, pickup 1, xp 1, armour 1, healing 1, attack_speed 1, area 1, gold 1, mount_speed 1); 5060 spent | no | 45% (9 of 20 rides, 95% 25.8 to 65.8) | 75% | 55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it, and level 9 of lands 6 to 8 is a play-test item (l.47) | reported beside the land mean | 1: share 100%, 45% (9 of 20 rides, 95% 25.8 to 65.8), mean banked 785.6; 2: share 55.0%, 50% (10 of 20 rides, 95% 29.9 to 70.1), mean banked 769; 3: share 27.5%, 80% (16 of 20 rides, 95% 58.4 to 91.9), mean banked 1137; 4: share 5.5%, 70% (14 of 20 rides, 95% 48.1 to 85.5), mean banked 1022.5 | 1.7% | fight 1 (20 rides): level 10, 3 weapons, 540.5 kills; fight 2 (10 rides): level 20, 4 weapons, 1842.5 kills; fight 3 (9 rides): level 28, 6 weapons, 4207 kills |
+| LA1.9 | 10975.8 | 12 (damage 2, health 2, pickup 1, xp 1, armour 1, healing 1, attack_speed 1, area 1, gold 1, mount_speed 1); 7460 spent | no | 40% (8 of 20 rides, 95% 21.9 to 61.3) | 80% | 55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it, and level 9 of lands 6 to 8 is a play-test item (l.47) | reported beside the land mean | 1: share 100%, 40% (8 of 20 rides, 95% 21.9 to 61.3), mean banked 693.8; 2: share 60%, 40% (8 of 20 rides, 95% 21.9 to 61.3), mean banked 654.4; 3: share 36%, 60% (12 of 20 rides, 95% 38.7 to 78.1), mean banked 921.3; 4: share 14.4%, 45% (9 of 20 rides, 95% 25.8 to 65.8), mean banked 721.0; 5: share 7.9%, 45% (9 of 20 rides, 95% 25.8 to 65.8), mean banked 687.2; 6: share 4.4%, 65% (13 of 20 rides, 95% 43.3 to 81.9), mean banked 1006.9 | 1.5% | fight 1 (16 rides): level 11.5, 3 weapons, 643.5 kills; fight 2 (8 rides): level 22, 5 weapons, 2236 kills; fight 3 (8 rides): level 31.5, 6 weapons, 5103 kills |
+| LA1.10 | 12595.9 | 13 (damage 2, health 2, pickup 2, xp 1, armour 1, healing 1, attack_speed 1, area 1, gold 1, mount_speed 1); 9060 spent | no | 75% (15 of 20 rides, 95% 53.1 to 88.8) | 42% | 25 to 50%, with the Revive owned from land 4 (LR47); lands 4 to 8 are tuned for its owner (LR87) (l.48) | not met | 1: share 100%, 75% (15 of 20 rides, 95% 53.1 to 88.8), mean banked 1483.2; 2: share 25%, 75% (15 of 20 rides, 95% 53.1 to 88.8), mean banked 1379.3; 3: share 6.3%, 75% (15 of 20 rides, 95% 53.1 to 88.8), mean banked 1459.3 | 1.6% | fight 1 (20 rides): level 15, 4 weapons, 905 kills; fight 2 (15 rides): level 26, 6 weapons, 3731 kills; fight 3 (15 rides): level 36, 6 weapons, 8176 kills |
+
+Gold banked after LA1.10: 14515.1.
+
+Clear rate, levels 5 to 9 (game-plan/BALANCE.md l.47), the levels ridden of them (LA1.5, LA1.6, LA1.7, LA1.8, LA1.9), first attempts together: 53% (53 of 100 rides, 95% 43.3 to 62.5); the plan: 55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it, and level 9 of lands 6 to 8 is a play-test item: at the edge.
+
 ## RIDERS-AV: THE CLOCK IN HIS COST OF A READ MARK, BEHIND THE SWITCH laneClock THAT IS OFF (ROW RIDERS-P3-2, THE MAPPER'S O1823); THE PROBE WITH IT ON (Dec 6, 2026, 9:46 PM MT)
 
 The lead's ruling of 5:29 PM. Branch agent/riders-p3-2, built over d25f9448 (RIDERS-AU: it needs the mended `see()`);
