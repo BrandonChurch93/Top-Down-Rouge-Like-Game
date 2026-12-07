@@ -65,7 +65,9 @@ export const WORST_LAY = { card: 'B3', worstTurn: 0.5, worstRows: 6 } as const;
 // walks straight down the screen across the place at the data's walking speed, his feet `feetUnder` under
 // it at the middle of `closingOver` steps; `walk` is the step. It is NOT the lord's own mark (his is
 // printed with a front that moves: baron.ts) and no lord stands in it: HAND-SET, every part. `notchTurn`:
-// where the notch looks, in turns. The lay's own.
+// where the notch looks, in turns. The lay's own. `walk` may be under nothing: the hound is then still
+// above the place and walks toward it (the walk INTO the join), and the mark is as long live at each such
+// step as at the step 0 (from the step 0 on its time runs with the clock, as it did).
 export const CLOSING_LAY = { heading: 'B5. The Toll Returns, The Drowned Baron', notchTurn: -0.25, knightOver: 0.7, closingOver: 16, feetUnder: 0.42 } as const;
 
 /** Lay the disk with a notch, the meeting of its grown sides at `place` (see CLOSING_LAY). */
@@ -84,7 +86,7 @@ function layClosing(state: State, place: Vec, tick: number, body: (x: number, y:
   state.rider.prev = { ...stand };
   addHazard(state, {
     ownerId: -1, owner: 'enemies', attack: 'edge lay disk with a notch', class: 'Hit', phase: 'live',
-    shape: { kind: 'sector', x: middle.x, y: middle.y, rInner: 0, rOuter: reach, dir: dir + TURN / 2, halfAngle: TURN / 2 - notch / 2 }, liveAt: tick - EDGE_LAY.liveFor, endAt: tick + EDGE_LAY.on, once: false, own: {},
+    shape: { kind: 'sector', x: middle.x, y: middle.y, rInner: 0, rOuter: reach, dir: dir + TURN / 2, halfAngle: TURN / 2 - notch / 2 }, liveAt: Math.min(tick, tick + walk) - EDGE_LAY.liveFor, endAt: tick + EDGE_LAY.on, once: false, own: {},
   });
   const hz = settingNumber('sim_step_hz');
   const step = (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')) / hz;
@@ -155,7 +157,7 @@ export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { rad
  * `since`: how many ticks of the cut's own time are run at the still.
  */
 export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean; elite?: boolean; closing?: boolean }): EdgeLaid {
-  if (ask.closing === true) return layClosing(state, place, tick, body, Math.max(0, Math.round(ask.walk ?? 0)), ask.cut, ask.since);
+  if (ask.closing === true) return layClosing(state, place, tick, body, Math.round(ask.walk ?? 0), ask.cut, ask.since);
   if (ask.worst !== undefined) return layWorst(state, place, tick, body, Math.max(0, Math.round(ask.worst)), ask.over === true, ask.elite === true);
   state.rider.pos = { ...place };
   state.rider.prev = { ...place };

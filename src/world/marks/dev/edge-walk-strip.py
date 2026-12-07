@@ -32,10 +32,22 @@ BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 MARGIN_L = 0.3
 BAR_PX = 20
 SHORT_PX = 40
+# What share of the scale a pixel of the listing changes by, from a step to the next, to be counted as a jump.
+MUCH = 0.1
 # A piece of so many pixels or fewer is a piece between two boxes and no stretch of the line (the measure's own).
 BAR_AREA = 400
 GAP = 6
 EDGE = 18
+# The word of each lay (dev/edge-lay.ts; the closing one: CLOSING_LAY).
+WALK_WORD = (
+    "HELD: the window does not move (the Screen shake handed as none). HAND-SET (dev/edge-lay.ts): the knight on the outline of a hound's live disk, "
+    "three plain hounds walking across the outline at the data's walking speed, one cut of the Greatsword over them, its look held at one step of its own time."
+)
+CLOSING_WORD = (
+    "HELD: the window does not move (the Screen shake handed as none). HAND-SET (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch by the numbers of "
+    "the Toll Returns' card, NOT the lord's own mark and no lord in it; the knight in the notch; one cut of the Greatsword over the place where the "
+    "two grown sides meet (the join), its time held; one plain hound walking down across the join at the data's walking speed."
+)
 INK = (20, 20, 24)
 PAPER = (244, 242, 236)
 STAYS = (20, 20, 24)
@@ -63,6 +75,12 @@ def wrap(draw, text, f, width):
     return out
 
 
+def steps_word(a):
+    if a.first is not None and a.last is not None:
+        return f"from {a.first} to {a.last}"
+    return f"from {a.first} on" if a.first is not None else f"up to {a.last}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True)
@@ -71,8 +89,13 @@ def main():
     ap.add_argument("--word", default="")
     # --from N: the strip shows the steps from N on (every count is still of all the steps). --zoom Z: each
     # pixel of a cell is laid Z by Z, nothing smoothed, and the strip says so in place of TRUE SIZE.
-    ap.add_argument("--from", dest="first", type=int, default=0)
+    ap.add_argument("--from", dest="first", type=int, default=None)
+    # --to N: the strip shows the steps up to N (every count is still of all the steps).
+    ap.add_argument("--to", dest="last", type=int, default=None)
     ap.add_argument("--zoom", type=int, default=1)
+    # --lay closing: the stills are of dev/edge-still.mjs --closing N (the disk with a notch and one hound
+    # walking across the place where its two sides meet): the strip's title and its word of the lay say so.
+    ap.add_argument("--lay", default="walk", choices=["walk", "closing"])
     a = ap.parse_args()
     facts = json.load(open(a.dir + "/FACTS.json"))
     stills = [s for s in facts["stills"] if s["window"] == a.window and s.get("walk") is not None]
@@ -105,12 +128,16 @@ def main():
         box = (int(x0 - m), int(y0 - m), int(x1 + m) + 1, int(y1 + m) + 1)
         cut = lambda im: im[box[1]:box[3], box[0]:box[2]]
         built, edge, whole = [], [], []
+        laid, uncut_laid = [], []
         for t in steps:
             for show in (None, "off", "whole"):
                 if (t, show) not in by:
                     sys.exit(f"walk strip: {name}: the step {t} has no still '{show}'")
             b, off, wh = cut(load(by[(t, None)])), cut(load(by[(t, "off")])), cut(load(by[(t, "whole")]))
             built.append(b)
+            # What the edges' listing adds to the picture, as built and with no box (each a difference of two stills).
+            laid.append(b - off)
+            uncut_laid.append(wh - off)
             edge.append(np.any(b != off, axis=2))
             whole.append(np.any(wh != off, axis=2))
             if not edge[-1].any():
@@ -141,22 +168,45 @@ def main():
             f"the whole picture changes {min(moved)} to {max(moved)} px a step in the cell; "
             f"pieces a step: {' '.join(map(str, pieces))}, of them {SHORT_PX} px or fewer: {' '.join(map(str, short))}; "
             f"px that are edge for ONE step alone: {' '.join(map(str, blink))}; px bare for one step alone: {' '.join(map(str, gap))}; the longest piece of {BAR_AREA} px or fewer, corner to corner of its box, a step: {' '.join(map(str, longest))} px")
+        if a.lay == "closing":
+            # WHAT JUMPS: the pixels in which what the listing lays changes by more than a tenth of the scale
+            # from a step to the next, however the edge's outline stays. THE JOIN, read from the drawn
+            # pictures: the pixels of the edge that come in the one step of the greatest jump (the join's
+            # return). Its strength a step: how far the picture as built stands there on the way from the
+            # picture with no edges' listing to the picture with the lines uncut.
+            jump = [int((np.abs(laid[i] - laid[i - 1]).max(axis=2) > MUCH * 255).sum()) for i in range(1, len(steps))]
+            at = 1 + int(np.argmax(jump))
+            join = edge[at] & ~edge[at - 1]
+            if not join.any():
+                sys.exit(f"walk strip: {name}: no pixel of the edge comes at the step of the greatest jump ({steps[at]}): the join is not found, no strip is written")
+            strength = []
+            for i in range(len(steps)):
+                way = uncut_laid[i][join].astype(np.float64)
+                span = float((way * way).sum())
+                strength.append("none" if span == 0 else f"{float((laid[i][join] * way).sum()) / span:.2f}")
+            measured.append(
+                f"{name} floor, WHAT JUMPS: px in which what the listing lays changes by more than a tenth of the scale from a step to the next: {' '.join(map(str, jump))}. "
+                f"THE JOIN: the {int(join.sum())} px of the edge that come in the step of the greatest jump, from the step {steps[at - 1]} to {steps[at]}. Its strength a step, from the step {steps[0]} on, "
+                f"as the share of the way from the picture with no edges' listing to the picture with the lines uncut: {' '.join(strength)}.")
         rows.append((name, floor, px, steps, built, edge, by[(steps[0], None)]))
     f_title, f_text, f_small, f_head = font(22, True), font(15), font(12), font(15, True)
     # What is shown: the steps from --from on, each pixel --zoom by --zoom.
     big = lambda im: np.repeat(np.repeat(im, a.zoom, axis=0), a.zoom, axis=1)
     cell_w = max(r[4][0].shape[1] for r in rows) * a.zoom
-    n_steps = max(len([t for t in r[3] if t >= a.first]) for r in rows)
+    shown = lambda t: (a.first is None or t >= a.first) and (a.last is None or t <= a.last)
+    n_steps = max(len([t for t in r[3] if shown(t)]) for r in rows)
     width = EDGE * 2 + n_steps * cell_w + (n_steps - 1) * GAP
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     s0 = rows[0][6]
     notes = [
-        f"HELD: the window does not move (the Screen shake handed as none). HAND-SET (dev/edge-lay.ts): the knight on the outline of a hound's live disk, three plain hounds walking across the outline at the data's walking speed, one cut of the Greatsword over them, its look held at one step of its own time. {WINDOWS.get(a.window, a.window)} {s0['width']}x{s0['height']}, {s0['pxPerL']:.1f} px to one L, {'TRUE SIZE' if a.zoom == 1 else f'AT {a.zoom}00 PERCENT (each pixel {a.zoom} by {a.zoom}, nothing smoothed)'}{'' if a.first == 0 else f', the steps from {a.first} on (the counts are of all the steps)'}. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
+        f"{CLOSING_WORD if a.lay == 'closing' else WALK_WORD} {WINDOWS.get(a.window, a.window)} {s0['width']}x{s0['height']}, {s0['pxPerL']:.1f} px to one L, {'TRUE SIZE' if a.zoom == 1 else f'AT {a.zoom}00 PERCENT (each pixel {a.zoom} by {a.zoom}, nothing smoothed)'}{'' if a.first is None and a.last is None else f', the steps {steps_word(a)} (the counts are of all the steps)'}. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
         "Each floor, two rows, a column a step of the game's clock: ABOVE the picture as built; UNDER it THE EDGE read from the drawn pictures (every pixel in which the picture differs from the same with the edges' listing not laid): black where it stood at the step before too, red where it came, blue where it went.",
         "MEASURED by this script before it wrote the strip (two steps that are one picture, or a step with no edge, stop it):",
     ] + measured + ([a.word] if a.word else [])
     wrapped = [wrap(probe, n, f_text, width - EDGE * 2) for n in notes]
     title = "Dusk Knight - a mark's edge lines as a crowd walks across the rim, step by step, HELD"
+    if a.lay == "closing":
+        title = "Dusk Knight - a closing wedge's edge lines as a hound walks across the join, step by step, HELD"
     while probe.textlength(title, font=f_title) > width - EDGE * 2:
         f_title = font(f_title.size - 1, True)
     head_h = 46 + sum(len(w) * 20 + 6 for w in wrapped) + 8
@@ -177,9 +227,9 @@ def main():
         y += 26
         h = built[0].shape[0] * a.zoom
         for i, t in enumerate(steps):
-            if t < a.first:
+            if not shown(t):
                 continue
-            x = EDGE + (i - sum(1 for u in steps if u < a.first)) * (cell_w + GAP)
+            x = EDGE + sum(1 for u in steps[:i] if shown(u)) * (cell_w + GAP)
             d.text((x, y), f"step {t}", font=f_small, fill=INK)
             sheet.paste(Image.fromarray(big(built[i].astype(np.uint8))), (x, y + 18))
             m = np.full(built[i].shape, 255, dtype=np.uint8)

@@ -254,7 +254,8 @@ export interface Asked {
   elite?: boolean;
   /**
    * Of the lay `edge` alone (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch in place of the disk, the
-   * meeting of its two grown sides at `place`, and one plain hound who walks across it; `walk` is the step.
+   * meeting of its two grown sides at `place`, and one plain hound who walks across it; `walk` is the step,
+   * and here it may be under nothing (the steps before the hound reaches the place).
    */
   closing?: boolean;
   /**
@@ -609,7 +610,7 @@ export function packState(asked: Asked, aspect: number): PackState {
     state.view.y = mid.y;
     const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.closing === true ? { closing: true } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true, elite: asked.elite === true } : {}) });
     // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
-    return { state, tick: tick + Math.max(0, Math.round(asked.walk ?? 0)), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
+    return { state, tick: tick + (asked.closing === true ? Math.round(asked.walk ?? 0) : Math.max(0, Math.round(asked.walk ?? 0))), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
   } else if (asked.lay === 'snag') {
     const card = snagCard();
     const mid = asked.place ?? { x: 0, y: 0 };

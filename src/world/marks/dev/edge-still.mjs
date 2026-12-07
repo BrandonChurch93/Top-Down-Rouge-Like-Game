@@ -82,7 +82,9 @@ try {
       // where its two sides meet, N steps, each step three stills: as built, `off`, `whole`. One cut of the Greatsword over the place, its time held.
       const closing = a.closing === undefined ? 0 : Math.max(0, Math.round(Number(a.closing)));
       const closings = [];
-      for (let w = 0; w < closing; w++) for (const show of [null, 'off', 'whole']) closings.push([`closing-${String(w).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], closing: true, walk: w }, show]);
+      // --closing-from F: the first step of the N (0 where it is left out); under nothing, the hound is still above the place: such a still is named with an m before its step.
+      const closingFrom = a['closing-from'] === undefined ? 0 : Math.round(Number(a['closing-from']));
+      for (let w = closingFrom; w < closingFrom + closing; w++) for (const show of [null, 'off', 'whole']) closings.push([`closing-${w < 0 ? 'm' : ''}${String(Math.abs(w)).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], closing: true, walk: w }, show]);
       const shots = closing > 0 ? closings : worst >= 0 ? worsts : walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
       const bodies = closing > 0 ? 1 : 1 + (walk > 0 ? 3 : crowd);
       for (const [shot, ask, show = null] of shots) {
