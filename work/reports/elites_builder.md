@@ -2,6 +2,54 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 52: ELITES 50 and 51 as ONE sha over the T55 trial head; the stored rides that move on that tree; a judged ride that moves on the trial head itself (Dec 6, 2026, 11:05 PM MT, clock read)
+
+THE CODE SHA 848e1b8bd72df07f7e8d5509b12a552a8f9b2e04 on agent/elites: the merge of trial/t55
+9909ab68e4cf39ee658bd6d89d853088275ffc59 (lead's mail of 10:31 PM; fetched by its full sha at 4.1 GB free)
+into ea13063c (ELITES 51 over ELITES 50). This block is a report-only commit over it. src/data/MANIFEST.json
+not moved by me. No stored file changed, no stored ride made anew.
+
+THE MERGE, MEASURED by git: automatic, no conflict. The paths my piece moves against main 6315bbcc (8) and
+the paths the trial head moves against main (861) have no path in common: the merge touched NO file of my
+piece. The trial head moves nothing under src/sim/enemies/elites/, tests/sim/enemies/elites/ or this file.
+It does move files my hand calls and does not own (src/sim/enemies/index.ts, skirmisher.ts, files of
+src/sim/contract/). Against 9909ab68 the sha moves 8 paths: src/sim/enemies/elites/cards.ts, play.ts,
+reads.ts, words.ts (new); tests/sim/enemies/elites/children-class.test.ts (new), children-gait.test.ts
+(new), children-loop.test.ts; this file.
+
+MEASURED on 848e1b8b, alone on my machine, niced, one at a time, the chain 10:32:41-10:49:11 PM
+- tsc --noEmit: exit 0 (10:32:58 PM).
+- my list at field_zoom_start 0.75 (tests/sim/enemies, tests/sim/contract, rider/walls-clip, boss/elites-t0,
+  engine-math, no-clock): 275 files, 6,257 passed, 0 failed, 1 skipped, 1 todo (10:37:11 PM).
+- tests/sim/enemies/elites at 1.00 (overlay on src/data/settings.json, committed nowhere, put back, the tree
+  read clean after): 56 files, 2,741 passed, 0 failed, 1 skipped (10:37:59 PM).
+- npm run build: exit 0 (10:38:36 PM).
+- tests/capture/players-ride.test.ts: 2 failed, 26 passed (10:49:11 PM, 632 s).
+
+THE STORED RIDES THAT MOVE ON THIS TREE (the same two as over main 6315bbcc, the same hashes)
+1. replays/la1-5-all-seed-0.json: 85 of 140 checkpoints equal; checkpoint 86: recorded beforeHand at step
+   25903 (world tick 25256) hash 773b859fd07a931e, played beforeHand at step 25867 (world tick 25220) hash
+   ab926983d65c17b3.
+2. judged/la1-10-all-seed-20261203-ipad.json: 149 of 191 equal; checkpoint 150: recorded livePlay at step
+   46465 (world tick 45413) hash c9e9130b7451ef47, played 58b55d4836f90810.
+The other four replays and ten judged rides play equal.
+
+A JUDGED RIDE MOVES ON THE TRIAL HEAD ITSELF, nothing of mine in the tree (mailed to the lead at 11:05 PM)
+- MEASURED on 9909ab68 detached, alone, niced, players-ride whole, 10:49:13-11:00:39 PM: 1 failed, 27
+  passed. judged/la1-10-all-seed-20261203-ipad.json: 187 of 191 checkpoints equal; checkpoint 188: recorded
+  livePlay at step 59822 (world tick 58547) hash 68bdb23c8bbf1de1, played 406cd118862ef5a1.
+- MEASURED again, that ride alone by -t, on 9909ab68, 11:01:11-11:03:08 PM: the same red, the same played
+  hash. On main 6315bbcc alone, 11:03:11-11:05:09 PM: passed.
+- So this ride moves twice on my sha: by my piece at checkpoint 150 and by a piece of the T55 join at 188;
+  on my sha the later turn is hidden behind mine. UNKNOWN which piece of the join turns it: I did not bisect.
+
+NOT RUN: the whole npm test (ruled Dec 6); the rides of integration, loop and boss and the rest of
+tests/capture on this tree; the list on 9909ab68 alone; a browser. Free disk 3.6 GB after the runs.
+
+A SNAG OF THE SANDBOX, said once: the clone's git identity was gone at 10:32 PM (no ~/.gitconfig; git merge
+died with "unable to auto-detect email address"). I pass the identity every earlier commit of mine carries
+on the command line (-c user.name, -c user.email) and write no config.
+
 ## ELITES 51: the gait and the pursuit of a summoned child held to its card's words, no rule of play moved; the trace of the 36 steps (Dec 6, 2026, 9:40 PM MT, clock read)
 
 THE CODE SHA 0b817bd5bb101b859b352c421768df3c4f416399 on agent/elites, over ELITES 50 (46224afd; main
