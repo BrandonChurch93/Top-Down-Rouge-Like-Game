@@ -1105,19 +1105,27 @@ export const FADE = {
 //   `inLines`: the fade's length, in breadths of the mark's two edge lines together (the dark edge and the
 //     pale one as this picture lays them: paint.ts, widths), so it grows with every setting and every window
 //     that widens the lines and holds no length of its own.
-//   `steps`: how many strengths the line wears on that length, each on an equal share of it. A seam's shapes
-//     are flat (src/contracts/world.ts, WorldSink.add: one colour, one strength), so a fade is steps; each
-//     step is one more laying of the lines, and so few.
-//   The strengths fall by equal steps from the whole line to nothing at the box: step k of `steps`, counted
-//     from the box, is worn at k parts of `steps` + 1. Both lines, and a hole's side line, fade alike.
-//   WHERE: outside the box alone. Inside it nothing is laid, as ruled; the fade is the last `inLines` of
-//     the line before the box, measured straight out from the box's sides (its corners stay square).
+//   `steps`: how many strengths the line wears on that length WHERE A FADE IS LAID FLAT, each on an equal
+//     share of it. SINCE THE CURE (the lead's ruling of Dec 7, 2026, 5:20 AM MT: "THE CURE IS THE FADING
+//     BOX ... one part an end in place of the three steps"; src/world/marks/edge-fade.ts) an end is ONE part,
+//     the scene's shape `fade` (src/contracts/world.ts, WorldShape), full at its far end and nothing at the
+//     box. Flat steps are left in two places alone: beside the mark's OWN cut (a hole's or a wall's: a
+//     `fade` through the cutting sink of hole.ts is laid whole, so there the fade is `steps` flat boxes),
+//     and on a mark whose line holds a shape that is no piece of a line (the kite of a closing wedge), which
+//     keeps the laying of before (box-fade.ts). There step k of `steps`, counted from the box, is worn at
+//     k parts of `steps` + 1. Both lines, and a hole's side line, fade alike.
+//   WHERE: outside the box alone. Inside it nothing is laid, as ruled. SINCE THE CURE the fade is the last
+//     `inLines` of the line before the place where the line's breadth first meets a box, measured ALONG THE
+//     LINE (edge-ends.ts): a line ends square to itself, and a box that covers no place of a line fades
+//     nothing of it however near it lies. On the laying of before the length is measured straight out from
+//     the box's sides.
 //   `mostBoxes`: the most boxes read of the sink's list of bodies and health marks for one mark
 //     (src/contracts/world.ts, WorldSink.coverBox: "A painter walks i from 0 until null"). No number of the
 //     game: a guard, so that a door that never says null cannot hold the picture; the walk that reaches it
 //     lays NOTHING of the item, as a sink that cannot say its boxes. Far above any crowd of the plan with a
 //     bar each. To undo: this field and its one reading in paint.ts, edgesOf.
-// To undo: `steps` 0 lays the cut as it was, square at the box.
+// To undo: `steps` 0 lays the cut as it was, square at the box; the fading box alone: the block of
+// paint.ts, edgesLess, that calls `fadedLine`.
 export const EDGE_FADE = { inLines: 3, steps: 3, mostBoxes: 4096 } as const;
 
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
