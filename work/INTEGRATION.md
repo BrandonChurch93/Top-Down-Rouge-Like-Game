@@ -1671,4 +1671,23 @@ THE PRICE, for Brandon once in a status (the lead's): Save and leave, then Resum
 - THE RIDER (`tests/sim/integration/bed.ts`, `FightRider`): at every asking with no reward open he says one thing, the steer at the nearest body at full tilt on the steer's grid, to the ride's end; with no body on the field he says nothing; a hand, a chest and the prompt he answers as the bed's riders do. He seeks no gem, turns from no body and round no solid. A rider of the bed and no rule of the game.
 - HELD (`tests/sim/integration/fight-rider.test.ts`, 5 tests, one clause a test; one ride under a `beforeAll` of the bed's own limit: the bed's first seed on the bed's level, kept alive, at a view of 1 BY NAME, to the time of the level's first elite; what he should say is reckoned in the file anew from the state he was asked on): the ride is whole; the steer at the nearest body at every asking with a body and no reward open, before the first reward and after every one; no steer under an open reward; nothing with no body and no reward; no fault of the bed's guards.
 - MEASURED (the file alone, niced): red first, `eb94bd06`, 7:57:52 to 7:57:56 AM MT, exit 1 ("FightRider is not a constructor": the bed had no such rider); green on the rider, 8:02:47 to 8:02:58 AM MT, exit 0, 5 passed of 5: 5,400 steps, 5,400 askings, 7 hands, 302 kills; 5,193 askings with a body and no reward open, 4,716 of them after the first reward closed.
-- NOT HELD: his ride of a whole level; a ride of his that is not kept alive; any level but the bed's.
+- NOT HELD in that file: his ride of a whole level (the section below holds it on four levels); a ride of his that is not kept alive.
+
+### The fighter's rides of the four levels after the first (`agent/door-cover`)
+
+- WHY: the bed's whole rides stand on the first level alone; the four levels after it were ridden by no test of the bed, and a player who clears the first level meets them in his first sitting. By the lead's word of Dec 7, 2026, 8:09 AM MT: the files only after the probe's line, and only for a level whose ride meets its bosses and ends by a Clear; the cost in the whole `npm test` is taken.
+- THE PROBE (STATED, one run alone and niced, 8:04:42 to 8:13:17 AM MT, exit 0; the bed's start with the level's id, so a save's first run; mailed to the lead 8:13 AM MT): the fighter, kept alive, a view of 1, the bed's first seed, a cap of twice the level's length: the five levels LA1.1 to LA1.5 each ended by a Clear before the cap with 0 faults of the bed's guards and every boss of the level's own row begun and killed (2, 2, 3, 3, 3).
+- THE FILES (`tests/sim/integration/level-ride.ts`, the one helper, and `level-2-ride.test.ts` to `level-5-ride.test.ts`, 3 tests each, one clause a test; ONE ride a file under a `beforeAll` of the bed's own limit): the bed's first seed; the bed's start with the level's id in its place; no save's first run BY NAME (my pick, mailed with the probe's line: a level after the first is ridden by a save that cleared the first; easy to undo, one word of the start); kept alive; a view of 1 BY NAME; the cap twice the level's length, as the bed's own.
+- HELD: the ride ends by a Clear before the cap; every fight of the level's own row began and its boss was killed, each kill after its start and each start after the kill before it; the bed's guards find no fault at any tick.
+- THE CONTROL (red by hand, put back after: the cap set to the time of the level's first elite; `level-2-ride.test.ts` alone, 8:13:51 to 8:14:01 AM MT, exit 1, 2 failed of 3: no Clear, no fight begun).
+- MEASURED (the four files alone, niced, 8:14:23 to 8:18:02 AM MT, exit 0, 4 files, 12 passed of 12; the files took 106.0, 99.2, 119.7 and 113.5 s, two at a time):
+
+| Level | Steps | Clear on the world's tick | Fights of the row | Begun on | Killed on | Kills | Hands | Faults |
+|---|---|---|---|---|---|---|---|---|
+| LA1.2 | 39,917 | 39,129 | 2 | 18,180; 37,409 | 19,229; 39,057 | 6,206 | 26 | 0 |
+| LA1.3 | 41,883 | 40,893 | 3 | 12,780; 27,186; 39,913 | 14,406; 28,933; 40,821 | 6,602 | 33 | 0 |
+| LA1.4 | 42,638 | 41,828 | 3 | 12,780; 27,382; 39,797 | 14,602; 28,817; 41,756 | 6,029 | 26 | 0 |
+| LA1.5 | 42,763 | 41,852 | 3 | 12,780; 26,918; 39,874 | 14,138; 28,894; 41,780 | 6,373 | 32 | 0 |
+
+- NO FAULT FOUND: every clause is green as built.
+- NOT HELD: the replay's check and the resume on these levels (the bed's whole rides of the first level hold them there); a ride that is not kept alive; the second seed; the data's own start of the view; levels six to ten and any land but the first; any rider but the fighter.
