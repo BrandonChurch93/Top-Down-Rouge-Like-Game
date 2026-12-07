@@ -104,3 +104,33 @@ AssertionError: expected 1 to be 4 // Object.is equality
    Start at  18:08:53
    Duration  82.29s (tests 84%, transform 8%, import 7%)
 
+
+=== 5. MY OWN NEW TEST AGAINST MY OWN RULE, in the run alone on 364a5ab2 (npx vitest run tests/world/kit: 39 files, 1 failed, 38 passed; 309 tests: 1 failed, 292 passed, 16 expected fail; 663.91 s): the test of KEPT_UNDRAWN composed every layout (98.6 s beside the folder's files) under a limit of its own; cured by making it a test that reads files, the measure held by the trim's --check ===
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > every suite of the kit's other test files names the same limit, and no test of them one of its own
+AssertionError: ui_kit.lit.test.ts: describe('a trimmed picture that no layout draws and another picture of the kit is made of keeps its row (KEPT_UNDRAWN, KIT 105)', { timeout: MEASURES_MS }, () => {: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.test.ts:862:103
+    860|       const suites = text.split('\n').filter((l) => /^\s*describe(\.\w…
+    861|       expect(suites.length, name).toBeGreaterThan(0);
+    862|       for (const l of suites) expect(l.endsWith(', { timeout: READS_MS…
+       |                                                                                                       ^
+    863|       // a test outside every suite would stand on the runner's limit
+    864|       expect(text.split('\n').filter((l) => /^(it|test)(\.\w+)?\(/.tes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 38 passed (39)
+      Tests  1 failed | 292 passed | 16 expected fail (309)
+   Start at  18:49:15
+   Duration  663.91s (tests 81%, import 19%)
+
+exit 1

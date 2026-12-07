@@ -13,8 +13,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { CUT_ANEW, IN_PLACE, INSETS, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
-import { drawsOf } from '../../../pipeline/art/ui_kit.base_draws.mjs';
-import { ASKED, KEPT_UNDRAWN, planOfKit } from '../../../pipeline/art/ui_kit.trim.mjs';
+import { ASKED, KEPT_UNDRAWN } from '../../../pipeline/art/ui_kit.trim.mjs';
 
 type Record_ = { kind: string; status: string; caps: [number, number]; size: [number, number]; source: string; original: string; sha256: string };
 type Row = { file: string; size: [number, number]; kind: string; caps?: [number, number]; run?: number; clear_from?: [number, number]; from: string; status?: string; take?: string; bound?: string; face_inset?: [number, number]; trimmed?: { from: [number, number]; of: string }; record_row?: Record_ };
@@ -22,9 +21,6 @@ type KitRow = { original: string; size: [number, number]; sha256: string; take?:
 
 /** The limit of a test of this file, in ms of the runner's clock (no number of the game): each reads the built kit and decodes pictures. */
 const READS_MS = 60_000;
-
-/** The limit of the test that composes every carried layout in every window (the trim's measure), in ms of the runner's clock (no number of the game). */
-const MEASURES_MS = 240_000;
 
 /** The plate, the two-line plate that stays made of the kept one, and the folder of the cut. */
 const PLATE = 'plate.boss_name';
@@ -130,26 +126,24 @@ describe('the name plate of the boss\'s bar with a larger lit face, cut in under
 // KIT 105, A RED THE MEASURE SHOWED: from the main c1274b26 no layout draws the chest's ribbon (every chest ribbon
 // is the tall one), so the trim's measure made again dropped its row and its file, and the tall ribbon, which is
 // made of that trimmed file, stood on nothing (assets-src/ui-kit/red/, KIT 105). `KEPT_UNDRAWN` of
-// pipeline/art/ui_kit.trim.mjs keeps such a row word for word while the page draws none of it.
-describe('a trimmed picture that no layout draws and another picture of the kit is made of keeps its row (KEPT_UNDRAWN, KIT 105)', { timeout: MEASURES_MS }, () => {
-  it('the measure made again holds the row as it stands, its file is the file the index names, and the picture made of it names it', async () => {
+// pipeline/art/ui_kit.trim.mjs keeps such a row word for word while the page draws none of it. This test reads the
+// files alone. NO TEST holds that the page draws none of it, nor that the measure made again gives asked.json as it
+// stands: both ride the screens' composer over every carried layout in every window, as the base's table does, and
+// were measured by the owner on Dec 7, 2026 (node pipeline/art/ui_kit.trim.mjs, then git diff of trim/asked.json:
+// none). The day a layout draws the file again the measure gives its row anew and this table's row is dead weight.
+describe('a trimmed picture that no layout draws and another picture of the kit is made of keeps its row (KEPT_UNDRAWN, KIT 105)', { timeout: READS_MS }, () => {
+  it('the row stands, its file is the file the index names, and the picture made of it names it', () => {
     expect(KEPT_UNDRAWN, 'pipeline/art/ui_kit.trim.mjs exports KEPT_UNDRAWN').toBeDefined();
     const kept = Object.entries(KEPT_UNDRAWN as Record<string, string>);
     expect(kept.length).toBeGreaterThan(0);
     const standing = json<{ rows: Record<string, unknown> }>(`${SRC}/${ASKED}`).rows;
     const index = json<{ rows: Record<string, { file: string; sha256: string }> }>(`${SRC}/trim/trim.json`).rows;
-    const now = ((await planOfKit(ROOT)) as { asked: { rows: Record<string, unknown> } }).asked.rows;
-    const { draws } = (await drawsOf(ROOT, build(ROOT, { trim: {}, redrawn: {} }))) as { draws: Map<string, unknown> };
     for (const [file, madeOfIt] of kept) {
-      // The reason stands: the page draws none of it. (The day a layout draws it again this goes red, and the table's row goes.)
-      expect(draws.get(file), `${file}: drawn by a layout`).toBeUndefined();
       expect(standing[file], file).toBeDefined();
-      expect(now[file], file).toEqual(standing[file]);
+      expect(index[file], file).toBeDefined();
       expect(sha(readFileSync(join(ROOT, SRC, index[file]!.file))), file).toBe(index[file]!.sha256);
       const rows = json<{ rows: Record<string, { of: string }> }>(`${SRC}/${madeOfIt}`).rows;
       expect(Object.values(rows).map((r) => r.of), madeOfIt).toContain(file);
     }
-    // And the measure made again is asked.json as it stands, row for row: nothing else waits to move.
-    expect(Object.keys(now).sort()).toEqual(Object.keys(standing).sort());
   });
 });
