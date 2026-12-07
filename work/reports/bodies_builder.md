@@ -8,6 +8,50 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 7, 2026, 3:58 PM MT, THE TOUGHER ROW OVER THE JOIN: a tougher body is drawn with its further picture in the game, on the computer and the upright phone (the lead's order of 3:28 PM MT). Branch agent/world-bodies-t57-tougher, over main d84a114e. A PROOF BED, no round.
+
+THE TREE: main d84a114ef638213131950148c2f37b699f84ab89 with three heads merged under the bodies' commits, each by a merge commit with the trailer and no conflict: the scene's read of Enemy.tougher 4b84428389a2ec9f8698e2c6b78b9c16b8f2a562, the enemies a9d9574763b61bb3e3b80c41c866fc8142669262, the pipeline 01ab572d1dda892994527b02fb9ab4728b16295c (join head 0a40e204). The Phial's hand-in 26a09c3d6d174210ca8a760c91a6bab4d8bab89e is merged under the last commit too (the lead's word of 3:58 PM MT: "it rides under the ONE sha of your proof of a tougher foe drawn"), by a merge commit with the trailer and no conflict; its record is of the tree 3f3bec28 (main d84a114e), NOT of the join, and was not made anew here.
+
+WHAT THE BRANCH HOLDS over the join, each commit with the trailer:
+- 440d2e3e, RED FIRST: `tests/world/bodies/tougher-level.test.ts` asks the record body by body, in the two windows. MEASURED on 440d2e3e: 1 file, 7 failed, 0 passed.
+- f15ee9c2: `src/world/bodies/dev/dev.ts` (`partsOf` notes each draw by the word of the body its item names and counts the draws whose picture is not the word's and those whose item names no body; `rideToWords`; `wordsNow`; `rideToSeen` is gone), `src/world/bodies/dev/tougher-level.mjs` (a run a window, one ride a level), `assets-src/body-common/tougher-level-proof.py`.
+- d462b0fa, e46ef11e: the proof script alone (the sheet's cells; the two box sizes, below).
+- f4e101a7: the record `assets-src/body-common/proof/tougher-level.json` and the sheet.
+- the merge of the Phial 26a09c3d, then the last commit: this entry.
+The painter did not move: `src/world/bodies/further.ts`, `regular.ts`, `index.ts` are as on main (the record holds the sum of `index.ts`).
+
+THE RUNS (the full tree /tmp/wt-x on f15ee9c2, no uncommitted file; one job at a time, niced, alone; 2,107 MB free before): `node src/world/bodies/dev/tougher-level.mjs --window wide --within 700` 0 (3:41:55 to 3:48:35 PM), then `--window phoneUpright --within 700` 0 (3:48:35 to 3:55:17 PM); then `python3 assets-src/body-common/tougher-level-proof.py --bed "<the join>" --fault "<the line below>"` in the builder's checkout on e46ef11e. An exploring run of 3:36 PM on a dirty tree was killed at its first still and nothing of it is kept.
+
+MEASURED (the record; seed 20261202, the page's meeting rider, the knight kept alive, 700 s of the rules' clock a level, LA1.5 and LA1.6 in each window; `disagreements` 0):
+- THE GATE, both windows: every draw of a Crossbowman or a Herald whose body carried the word carried picture 2 and laid frames of its `-tougher` part and none of the first; every draw of one without the word carried no picture and laid the first part alone; draws whose picture is not the word's 0; draws whose item names no body 0.
+- THE COMPUTER 1920x1080, LA1.6: Crossbowman with the word 30 draws, without it 15; his first with the word well inside the view at tick 10965 (the wave's clock at 182.8 s), regulars in the view then 90 without the word and 1 with it (in the level 90 and 4); his first without it at tick 38199. Herald with the word 416 draws, without it 0; first at tick 36611 (481.0 s), in the view 107 without and 32 with.
+- THE UPRIGHT PHONE 1179x2556, LA1.6: Crossbowman with the word 15 draws, without it 15; first with the word at tick 10860 (181.0 s), in the view 64 and 1; first without it at tick 38486. Herald with the word 181 draws, without it 0; first at tick 36717 (481.7 s), in the view 113 and 19.
+- LA1.5, both windows, ridden to tick 42000: no body carried the word; Crossbowman 45 draws (computer) and 15 (phone), Herald 19 and 30, no picture, the first part alone.
+- THE LEVEL IS NOT TOUGHER FROM ITS FIRST STEP: in LA1.6 the first living body with the word stood at tick 7200 (the wave's clock at 120.0 s) in both windows, with 30 (computer) and 29 (phone) living regulars without it. WHICH BODY that was is UNKNOWN (the note counts, it names no look); the director's plan of LA1.6 gives its first tougher block of a role at minute 3 (src/sim/director/tier.ts l.111, tierPlan, read by a scratch test, STATED), and its pick 10 (l.195) makes a body of no slot's role tougher from the tier's first level on.
+- THE STILLS DIFFER (differ.py, pixels that part by more than 15 of 255): computer Crossbowman 17600 of 154x154, Herald 22406; phone Crossbowman 27249 of 185x185, Herald 33385.
+- THE VIEW'S SCALE: 80.0 px a L on the computer; 96.4 and 96.6 on the phone at the two ticks of the Crossbowman, so his two boxes of four radii are 185 and 186 pixels a side. The first run of the proof STOPPED there (as written then); the script now sets the middle both hold against each other and shows each still whole.
+
+THE SHEET: `assets-src/body-common/proof/Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the computer and the upright phone, main d84a114e with the join - 1954x3123.jpg`. Looked at whole and at its full size, row by row.
+WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word, no measure; no picture gets a number):
+- FLAT OR PLASTIC MATERIAL: at 100 percent the two tougher forms are near-black masses with a pale edge; the Crossbowman's hood and chest close into one dark shape in both windows. (The two `-tougher` parts are the knight's painter's.)
+- ONE THING READS AS ANOTHER: the plain Herald's cells are cut in a crowd (the knight is kept alive and kills little): on the upright phone he is hard to find among the Boar Raiders and a lane's mark crosses his cell; on the computer a Crossbowman stands before him.
+- A small red point stands at the tip of the crossbow in both forms. UNKNOWN whose it is (the part's picture or a mark of the game): not measured.
+- On the tougher bodies no seam, no stretch and no part through another was seen.
+
+PICKS (each to undo in one place):
+1. THE HERALD'S PLAIN STILL IS OF LA1.5 (the record's `plainElsewhere`; the test asks one look of each window from one level, and the reason where a look is not): in LA1.6 his one row is the wave's minute 8 and that block's tougher role is his (tier.ts l.90, the pick 3: every arrival of the block's role is tougher), so no Herald without the word comes there. MEASURED: none stood well inside the view in 700 s, the level held 0 such at tick 42000. The Crossbowman's two stills are both of LA1.6.
+2. THE RIDE is the page's meeting rider by default (tougher-level.mjs l.49; `--ride round` for the slow round of the first measure): a role turns by the minute of the wave's clock, and on the slow round a level may stand in its first fight's ring.
+3. `--within 700` (tougher-level.mjs l.43, the page's own, no number of the game): the Herald's row comes at 481 s of the wave's clock, which a fight holds back (tick 36611 is 610 s of the rules' clock).
+4. `wordFirstHeld` counts a body of ANY form that carries the word (dev.ts l.1342, l.1388); `beside` and `heldThen` count the form regular alone (dev.ts l.1412).
+5. THE SHEET: the enlarged cell at 3 times, the field cell 8 radii each way of the probe's wider cut (tougher-level-proof.py l.44, l.45), for the 3 MB of a proof.
+6. The two sheets of before (`... a regular Crossbowman in the level before the tougher tier and in the first level of it ...`, the Herald's alike, main 6315bbcc) and `proof/tougher-level-herald.json` stay as they are: they are of the reading of that main (a level tougher by its number), which the join no longer has. No test holds them.
+
+NOT DONE, NOT RUN:
+- A BODY WITH THE WORD AND NO FURTHER PICTURE DRAWS ITS FIRST PICTURE. The bodies give a further picture to the Crossbowman and the Herald alone (index.ts l.66, l.68). STATED from the director's plan of LA1.6 (scratch test): the Swarmer turns at minute 4, the Heavy Shieldbearer at 5, the Telegraphed Charger at 6, the Pack Flanker at 7. MEASURED: 32 regulars with the word in the computer's view at tick 36611; which looks UNKNOWN. Their tougher parts are not painted; no take was made (no take without the lead's word).
+- The iPad and the sideways phone; levels after LA1.6 (`--upto`); another seed.
+- The stills are a body's first tick well inside the view: no still was chosen for a clear ground, and none of a tougher body under a hit, frozen or dying.
+- The whole `npm test`: NOT RUN. What was run on the hand-in's own tree stands in the hand-in's mail.
+
 ## Dec 7, 2026, 2:49 PM MT, THE PHIAL'S RECORD MADE ANEW OVER THE LANDED MAIN OF ROUND T57; THE RIDE PLAYS WHOLE ON IT (the lead's mails of 12:39 PM and 2:13 PM MT). Branch agent/world-bodies-t57-phial; main d84a114ef638213131950148c2f37b699f84ab89 merged under it as 3f3bec28c9ee0d2cc8d640a841630e7ad128f9f4. Working minutes 6065. No take made. No ride recorded by me.
 
 THE CHECK IS STILL WEAKER THAN IT WAS, in one plain line: the heaviest real Freeze by a Stillwater Phial this record holds is 41 bodies held in view (the computer); the heaviest ever measured was 94 held in view on the sideways phone on an older data set, and no ride of this tree gives it.
