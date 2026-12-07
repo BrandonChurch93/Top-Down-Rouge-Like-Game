@@ -23,7 +23,7 @@
 import type { WorldItem, WorldSink } from '../../../contracts/world';
 import { holeOf, holedSink, type Hole } from '../hole';
 import { STRIP, flashes, paintNumbers } from '../numbers';
-import { cardOf, strikesNow, widths } from '../paint';
+import { cardOf, darkWide, strikesNow, widths } from '../paint';
 import { stroke, type Card, type Lay } from '../shapes';
 
 export const RIM_LINES = ['pale', 'whole'] as const;
@@ -68,7 +68,7 @@ export function rim(it: WorldItem, sink: WorldSink, line: RimLine, box: Box | nu
       if (!hole) laid = true;
       into.add(shape, x, y, sx, sy, rot, colour, 1, p0, p1);
     };
-    if (line === 'whole') stroke(lay(strikesNow(it, sink) && flashes(sink.flashing) ? n.palette.bright : n.edge), card, n.outsetL, w.dark);
+    if (line === 'whole') stroke(lay(strikesNow(it, sink) && flashes(sink.flashing) ? n.palette.bright : n.edge), card, n.outsetL, darkWide(w));
     stroke(lay(n.palette.bright), card, n.outsetL - w.dark, w.pale);
   } catch {
     // A throw must never stop the picture: what was laid before it stays.

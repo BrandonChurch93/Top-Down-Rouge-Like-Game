@@ -159,6 +159,8 @@ HELD BY `tests/world/rider/bodies-baked.test.ts` (the part says the word; a fram
 
 The proof sheets of the bake of all four folders lie in `assets-src/body-la1-brigand-crossbowman/proof/` (its RECIPE.md, the bake).
 
+THE CLOSER CUT SEEN IN THE GAME (Dec 6, 2026, the lead's order of 6:54 PM MT): `proof/Dusk Knight - Warhorn Herald, today beside the closer cut, the game's own stills at true size on the iPad at 100 and 300 percent - 2076x2645.jpg` and `proof/closer-sheet.json`. Made by the Crossbowman's folder's tools (`assets-src/body-la1-brigand-crossbowman/RECIPE.md`, The closer cut seen in the game: `closer-pack.mjs`, `closer-stills.mjs`, `closer-sheet.py`); nothing generated.
+
 ## The prompts, whole
 
 ### `original/t1_move.png`

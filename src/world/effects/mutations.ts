@@ -23,6 +23,7 @@
 // "never draw above this opacity anywhere, so a ground danger mark under them reads"), and two stamps that
 // lie on each other must hold that cap together, as one.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { flareLaid } from './flare';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
 import { shareOf } from './steel';
 import { listed } from './weapons';
@@ -225,7 +226,8 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
       const at = st.from + (over ? 1 - f.ax : f.ax) * len;
       const x = item.x + line.dx * at, y = item.y + line.dy * at;
       sink.picture(`${TRAIL_PART}/trail`, x, y, over ? -len : len, high, rot, WHITE, st.alpha * TRAIL.body, f.ax, f.ay, false);
-      sink.picture(`${TRAIL_PART}/trail`, x, y, over ? -len : len, high, rot, WHITE, st.alpha * TRAIL.glow, f.ax, f.ay, true);
+      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+      if (flareLaid(sink)) sink.picture(`${TRAIL_PART}/trail`, x, y, over ? -len : len, high, rot, WHITE, st.alpha * TRAIL.glow, f.ax, f.ay, true);
       if (pass) {
         const along = (st.from + st.to) / 2, across = (line.lo + line.hi) / 2;
         pass.laid.push({ cx: item.x + line.dx * along - line.dy * across, cy: item.y + line.dy * along + line.dx * across, dx: line.dx, dy: line.dy, halfLong: len / 2, halfHigh: high / 2, alpha: st.alpha });
@@ -283,7 +285,8 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
       const rot = shareOf(id, i + 1) * TURN;
       const sx = f.wL * grow * (i % 2 === 0 ? 1 : -1), sy = f.hL * grow;
       sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.body, f.ax, f.ay, false);
-      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
+      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+      if (flareLaid(sink)) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
     }
   };
 }

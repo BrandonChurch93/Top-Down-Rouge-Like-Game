@@ -28,9 +28,15 @@ sys.path.insert(0, HERE)
 import sheet as S
 import differ as D
 
-OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'tougher-level')
+# --name <word>: another measure than the first (the Crossbowman's, whose record a test holds): it reads
+# out/work/bodies/tougher-level-<word>/ and writes proof/tougher-level-<word>.json and a sheet of its own.
+NAME = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv else None
+WHO = {None: 'Crossbowman', 'herald': 'Warhorn Herald'}[NAME]
+ROWS = {None: "the mapper's rows O1438 and O1426", 'herald': "the mapper's row O1816; the lead's word of Dec 6, 2026, 5:20 PM MT: \"The Herald by another seed or a longer ride\""}[NAME]
+OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'tougher-level' + ('' if NAME is None else '-' + NAME))
+RECORD = 'tougher-level' + ('' if NAME is None else '-' + NAME) + '.json'
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - The tougher form in the real level, a regular Crossbowman in the level before the tougher tier and in the first level of it, at 100 percent and enlarged"
+STEM = f"Dusk Knight - The tougher form in the real level, a regular {WHO} in the level before the tougher tier and in the first level of it, at 100 percent and enlarged"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # what the measure stands on of the bodies' own: a change of it after the measure makes its test red
 SOURCES = ['src/world/bodies/index.ts']
@@ -104,9 +110,13 @@ def main():
     window = WINDOWS.get(said['window'], said['window'])
     counts = '; '.join(f"{look}: {first['level']} {f['first']['draws']} draws, frames by part {f['first']['parts']}; {tougher['level']} {f['tougher']['draws']} draws, picture {list(f['tougher']['pictures'])[0]}, frames by part {f['tougher']['parts']}" for look, f in facts.items())
     words = [
-        f"THE REAL LEVEL (the mapper's rows O1438 and O1426): land 1 as the game draws it, two levels started by the rules themselves in the bodies' page with the game's own lines, seed {said['seed']}, the page's rider, the knight kept alive, {window} {said['width']}x{said['height']}. No judged ride of a level of the tougher tier stands in judged/: the ride is the page's own.",
+        f"THE REAL LEVEL ({ROWS}): land 1 as the game draws it, two levels started by the rules themselves in the bodies' page with the game's own lines, seed {said['seed']}, the page's rider, the knight kept alive, {window} {said['width']}x{said['height']}. No judged ride of a level of the tougher tier stands in judged/: the ride is the page's own.",
         f"The setting tier2_from_level is {said['tier2FromLevel']}: {first['level']} is the last level before it, {tougher['level']} the first of the tougher tier. Each level was ridden from its start to the first tick such a regular stands well inside the view; that tick and the {said['after']} steps after it were drawn, and a note round the register's own painter wrote down the part of every frame it laid for him.",
         f"MEASURED: {counts}.",
+        *([f"THE RIDE: the page's rider goes at the giant or boss of a fight's ring, so that the fight is won and the wave's clock goes on (--ride meet): on the slow round of the first measure a level stands in its first fight's ring and the {WHO}, who rides one late row of the minute pattern alone in these two levels, never comes (the first try of this measure, on the slow round, seeds 20261203 to 20261206, 600 s each of the tougher level: no form of him in the level at the ride's end; that try was stopped and wrote no record: STATED from its log)."] if said.get('ride') == 'meet' else []),
+        *([f"THE SEED: the first seed tried did not show a living regular of him well inside the view in both levels; the seeds tried, in this order, each for {said['within']} s of the rules' clock, the tougher level first: "
+           + '; '.join(f"{t['seed']}: " + ', '.join(f"{lv} " + (f"met at tick {m['tick']}" if m['tick'] is not None else f"NOT met (forms of him then: {m['formsThen'] or 'none'})") for lv, m in t['met'].items()) for t in said['seedsTried'])
+           + f". The first seed on which both levels show him is {said['seed']}: the sheet is of that seed and of no other."] if len(said.get('seedsTried') or []) > 1 else []),
         *([f"NOT MET, NOT MEASURED: {'; '.join(f'{look}: ' + ', '.join(f'''in {u['level']} no living regular of him stood well inside the view in {u['withinS']} s of the rules' clock (the level then held {u['heldThen']} of him)''' for u in us) for look, us in not_met.items())}. His tougher part in the real level stays owed: another seed or a longer ride."] if not_met else []),
         "Each still is that first tick, cut at 100 percent, four of his radii to each side: the two of a row are not the same pose and not the same place of the level. The script stops where a frame of the wrong part is laid in either level, and where the two stills of a row are one picture.",
         "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word, no measure): see the bodies' report of this sheet.",
@@ -119,7 +129,9 @@ def main():
 def write(said, first, tougher, facts, differ, not_met, body, words, window, fault=None):
     if fault:
         words = [w if not w.startswith('WHAT A FRESH EYE') else fault for w in words]
-    out = S.legend(body, f"THE TOUGHER FORM IN THE REAL LEVEL: a regular Crossbowman in {first['level']} and in {tougher['level']}, {window}", words)
+    if said['tree'] != S.tree().removeprefix('TREE: '):
+        words = [*words[:-1], f"THE STILLS are of the tree {said['tree']}; the sheet is laid from them by the tree named below.", words[-1]]
+    out = S.legend(body, f"THE TOUGHER FORM IN THE REAL LEVEL: a regular {WHO} in {first['level']} and in {tougher['level']}, {window}", words)
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):
@@ -134,9 +146,13 @@ def write(said, first, tougher, facts, differ, not_met, body, words, window, fau
         'seed': said['seed'], 'stepHz': said['stepHz'], 'tier2FromLevel': said['tier2FromLevel'], 'window': said['window'], 'width': said['width'], 'height': said['height'],
         'capRow': said['capRow'], 'within': said['within'], 'after': said['after'], 'levels': {'first': level(first), 'tougher': level(tougher)}, 'stillsDiffer': differ, 'notMet': not_met, 'sheet': file,
     }
-    json.dump(record, open(os.path.join(PROOF, 'tougher-level.json'), 'w'), indent=1)
-    open(os.path.join(PROOF, 'tougher-level.json'), 'a').write('\n')
-    print(f'WROTE {file} ({size} bytes) and tougher-level.json')
+    if said.get('seedsTried'):
+        record['seedsTried'], record['only'] = said['seedsTried'], said.get('only')
+    if said.get('ride'):
+        record['ride'] = said['ride']
+    json.dump(record, open(os.path.join(PROOF, RECORD), 'w'), indent=1)
+    open(os.path.join(PROOF, RECORD), 'a').write('\n')
+    print(f'WROTE {file} ({size} bytes) and {RECORD}')
 
 
 if __name__ == '__main__':

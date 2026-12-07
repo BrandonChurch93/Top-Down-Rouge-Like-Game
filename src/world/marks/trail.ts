@@ -114,7 +114,7 @@ function lobesOf(path: readonly Place[], i: number, m: number, gap: number, scal
 
 /** The row `warning`, the look `trail`. */
 export function trail(it: WorldItem, sink: WorldSink): void {
-  const path = placesOf((it as { path?: unknown }).path);
+  const path = placesOf(it.path);
   const n = path.length;
   if (n < 2) return;
   // How far apart the places lie: the whole way over its steps. A path that stands still shows nothing.

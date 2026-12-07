@@ -35,6 +35,7 @@
  * place and with no chevron of their own (the marker's steps), and those within it with one. The hidden
  * share is read of the window the caller gives (marks-window.ts, hiddenShare).
  */
+import { wholeOf } from '../../../src/sim/index';
 import type { AnyShape, Hazard, SimEvent, State } from '../../../src/sim/index';
 import { gapTo, hiddenShare, partIn, warningMark } from './marks-window';
 import type { Rect } from './marks-window';
@@ -179,11 +180,11 @@ export class Seen {
       here.add(h.id);
       let t = this.open.get(h.id);
       if (t === undefined) {
-        t = { attack: h.attack, tellAt: h.tellAt ?? tick, liveAt: h.liveAt, seenAt: -1, markSteps: 0, nearAt: -1, reached: false, live: false, gap: Infinity, last: null, near: null, shape: h.shape };
+        t = { attack: h.attack, tellAt: h.tellAt ?? tick, liveAt: h.liveAt, seenAt: -1, markSteps: 0, nearAt: -1, reached: false, live: false, gap: Infinity, last: null, near: null, shape: wholeOf(h.shape) };
         this.open.set(h.id, t);
       }
       const a = this.of(h.attack);
-      t.shape = h.shape;
+      t.shape = wholeOf(h.shape);
       if (h.phase === 'tell') {
         telling.add(h.id);
         t.liveAt = h.liveAt;
@@ -224,7 +225,7 @@ export class Seen {
       // Spent in its tell: no strike of its own. From its live step on: where its shape stands against his
       // body (a shot spent by its hit is given the hit by the rules' word below, not by where it lies).
       if (h.phase !== 'live' && tick < t.liveAt) continue;
-      t.gap = gapTo(h.shape, knight.x, knight.y) - this.bodyR;
+      t.gap = gapTo(wholeOf(h.shape), knight.x, knight.y) - this.bodyR;
       if (h.phase !== 'live') continue;
       t.live = true;
       if (t.gap <= 0) t.reached = true;

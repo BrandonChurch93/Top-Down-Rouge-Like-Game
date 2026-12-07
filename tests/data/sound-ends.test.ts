@@ -103,6 +103,21 @@ describe('the sound ends', () => {
     }
   }, READS_MADE_DATA_MS);
 
+  it('ends no loop on a line that starts it', () => {
+    // The kind of fault the Mosquito Queen's wing buzz was (the sound owner's line of Dec 6, 2026, 4:36 PM MT): a
+    // loop whose start and whose cut fall together is never heard or never stops. Read here for every loop: no
+    // line of its ends is a line of its starts.
+    const loops = Object.keys(soundEnds.ends);
+    expect(loops.length).toBeGreaterThan(0);
+    const both: string[] = [];
+    for (const cue of loops) {
+      const starts = new Set(soundTriggerLines(cue).map((l) => `${l.trigger} ${l.key}`));
+      expect(starts.size, `${cue}: the loop has a start`).toBeGreaterThan(0);
+      for (const e of soundEndLines(cue)) if (starts.has(`${e.trigger} ${e.key}`)) both.push(`${cue}: ${e.trigger} ${e.key}`);
+    }
+    expect(both, 'lines that start a loop and end it').toEqual([]);
+  }, READS_MADE_DATA_MS);
+
   it('throws on a cue that is no loop', () => {
     expect(() => soundEndLines('no such cue of the plan')).toThrow(/hold no loop/);
     const plain = Object.keys(soundCues).find((id) => !soundCueIsLoop(id));

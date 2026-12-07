@@ -26,6 +26,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cleanAlpha } from '../../../../pipeline/art/lib/image.mjs';
 import { decodePng } from '../../../../tools/lib/png.mjs';
 import { PARTS } from './keys.mjs';
 import { wholePart } from './whole-part.mjs';
@@ -94,6 +95,24 @@ export function reachOfFile(root, part, file, anchor) {
 }
 
 /**
+ * How far a picture reaches as THE PACK KEEPS IT. The pack clears the faintest alpha of a frame before it trims
+ * it (pipeline/art/lib/image.mjs, cleanAlpha; pipeline/art/pack.mjs, every part that does not say "alpha":
+ * "asis", and no part of the big bodies says it), so a pixel that faint is in no sheet and a number that counts
+ * it stands a pixel past what a player sees. FOUND by the sheets builder on Dec 6, 2026, 7:27 PM MT, packing land
+ * 7: the outline of two giants ended in a ring one pixel wide of alpha 3 to 4 of 255 (dev/build.py, derive, a
+ * band's width that falls a hair past a whole pixel), and tops.json stood a pixel higher and wider than the sheet.
+ * The cure is in the files (build.py lays no pixel the pack clears); `read` below stops on a frame that parts.
+ */
+export function reachKept(picture, anchor) {
+  return reach(cleanAlpha(picture), anchor);
+}
+
+/** The reach of one frame file of a part as the pack keeps it. */
+export function reachKeptOfFile(root, part, file, anchor) {
+  return reachKept(decodePng(readFileSync(join(root, 'assets-src', part, file))), anchor);
+}
+
+/**
  * The mark of what a part's reading stands on: its anchor, its size and every frame, by name and by the sha256
  * of its file, in the part's order.
  * @param {{ anchor: readonly number[], size: { px: number, L: number } }} part
@@ -126,28 +145,36 @@ export function mark(name, root = ROOT) {
 }
 
 export function read(root = ROOT) {
-  const parts = {};
+  const parts = {}, faint = [];
   for (const name of PARTS) {
     const file = join(root, 'assets-src', name, 'part.json');
     if (!existsSync(file)) continue;
     const part = wholePart(name, root);   // with the frames of a further picture, which stand beside part.json (whole-part.mjs)
     if (part.looks.length !== 1) throw new Error(`tops: ${name} holds ${part.looks.length} looks; one is read`);
     let topPx = 0, topFrame = '', sidePx = 0, sideFrame = '';
-    const byKey = new Map();
+    const byKey = new Map(), keptByKey = new Map();
     for (const f of part.frames) {
-      const r = reachOfFile(root, name, f.file, groundOf(part, f));
+      const picture = decodePng(readFileSync(join(root, 'assets-src', name, f.file)));
+      const r = reach(picture, groundOf(part, f));
       if (r === null) throw new Error(`tops: ${name}: the frame ${f.name} is clear all over`);
+      const kept = reachKept(picture, groundOf(part, f));
       if (r.topPx > topPx) { topPx = r.topPx; topFrame = f.name; }
       if (r.sidePx > sidePx) { sidePx = r.sidePx; sideFrame = f.name; }
       const key = keyOf(f.name);
       if (!byKey.has(key)) byKey.set(key, []);
       byKey.get(key).push([r.topPx, r.sidePx]);
+      if (!keptByKey.has(key)) keptByKey.set(key, []);
+      if (kept !== null) keptByKey.get(key).push([kept.topPx, kept.sidePx]);
     }
     const perPx = part.size.L / part.size.px;
     const keys = {};
     for (const [key, pairs] of byKey) keys[key] = corners(pairs).map(([up, out]) => [round(up * perPx), round(out * perPx)]);
+    // a number that counts a pixel the pack clears stands past the sheet (reachKept): a key whose corners part is named.
+    // A frame with such a pixel that reaches no corner (another frame of its key reaches farther) is in no number and is let be.
+    for (const [key, pairs] of byKey) if (JSON.stringify(corners(pairs)) !== JSON.stringify(corners(keptByKey.get(key)))) faint.push(`${name}: ${key}`);
     parts[name] = { look: part.looks[0].look, form: part.looks[0].form, frames: part.frames.length, topPx, topFrame, sidePx, sideFrame, topL: round(topPx * perPx), sideL: round(sidePx * perPx), keys, framesSha256: mark(name, root) };
   }
+  if (faint.length > 0) throw new Error(`tops: ${faint.length} key(s) reach farther than the pack keeps of their frames (an outer row or column of alpha the pack clears, cleanAlpha): ${faint.join('; ')}. Cure the files (the part's own maker lays no pixel the pack clears), then run this again`);
   return { note: 'MADE BY src/world/bodies/big/tops.mjs from every frame of assets-src/<part>/. Never edit by hand. In L above the ground point and to a side of it, the frames as painted: src/world/bodies/big/top.ts adds the stretch and the lean of the code, key by key (`keys`: each key\'s corners, `[up, out]` in L).', parts };
 }
 
