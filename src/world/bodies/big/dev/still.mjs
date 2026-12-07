@@ -62,6 +62,13 @@
 //                                      look of such a pack that no code names is drawn beside by `--beside id:dx:dy:look`:
 //                                      by the plain painter the game's door stands for a packed look (src/world/index.ts,
 //                                      `stand`; src/world/sheets/pack.ts, `lookPainter`), one frame, no rim, no shadow
+//   --after 0,9,16,29               in place of the one moment's stills and the strips: a still of each of these
+//                                      ticks of the rules after the first tick of the moment's phase (`--moment
+//                                      recovery:M1:0 --nth 2`: the third recovery of the attack `--probe` names M1,
+//                                      on whose first tick the rules begin the Crank Wind's window), the painter told by
+//                                      the scene's item alone (`item`: the game as it is) and by the rules (`rules`:
+//                                      the page hands the item the rules' aim and the Crank Wind's count, dev.ts,
+//                                      spinFromRules); the facts say the count handed and the fight's word at each
 // The page is served by the pinned Vite from the source, with the repo's own config and no build: nothing here
 // is in dist/. The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs
 // has it. Everything goes to out/work/giants/ (git ignores it), with FACTS.json: each file's sha256 and what it holds.
@@ -133,6 +140,9 @@ const WALL = a.wall === 'on';
 const clipBox = typeof a['clip-box'] === 'string' ? (([size, left, above]) => { const [w, h] = size.split('x').map(Number); return { w, h, left: Number(left), above: Number(above) }; })(a['clip-box'].split(':')) : null;
 if (clipBox && !(clipBox.w > 0 && clipBox.h > 0 && clipBox.left >= 0 && clipBox.above >= 0)) { console.error(`big still: --clip-box takes WxH:left:above in px, not "${a['clip-box']}"`); process.exit(1); }
 const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
+/** `--after 0,9,16`: the ticks after the moment's first at which a still is made, in place of the one moment's. */
+const AFTER = typeof a.after === 'string' ? a.after.split(',').map(Number) : null;
+if (AFTER && !AFTER.every((k, i) => Number.isInteger(k) && k >= 0 && (i === 0 || k > AFTER[i - 1]))) { console.error(`big still: --after takes ticks from 0 in rising order, not "${a.after}"`); process.exit(1); }
 /** `--keys whole` or `--keys 30`: no still; every step of the fight (or that many seconds of it) from its warning, with the key the body's code named. */
 const keysS = a.keys === 'whole' ? -1 : typeof a.keys === 'string' ? Number(a.keys) : 0;
 const ELITE = typeof a.elite === 'string' ? a.elite : '';
@@ -326,6 +336,29 @@ try {
     if (ELITE && M_PHASE === 'move' && begun.onScreenTick < 0) begun = (await until(page, info.steps, (f) => f === null || f.onScreenTick >= 0)) ?? begun;
     const from0 = ELITE && M_PHASE === 'move' && begun.onScreenTick >= 0 ? Math.max(begun.tick, begun.onScreenTick) : begun.tick;
     const on = from0 + Math.floor(span * Number(M_SHARE ?? 0.5));
+    if (AFTER) {
+      // a still a tick asked, the game as it is (`item`) and the painter told by the rules (`rules`), the same step
+      let asked = 0;
+      for (const k of AFTER) {
+        const g = await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${from0 + k}`));
+        if (g === null) { failed = true; console.error(`big still: ${name}: the fight is over before the tick ${k} after the moment`); break; }
+        const run = await page.evaluate(() => window.showcase.run());
+        for (const mode of ['item', 'rules']) {
+          const shot = await page.evaluate(async ([m]) => { window.bigDev.says(m); const url = await window.showcase.gamePng({ alpha: 1 }); return { url, painted: window.bigDev.painted() }; }, [mode]);
+          const out = `${OUT}/${TAG}-${name}-after${String(k).padStart(3, '0')}-${mode}.png`;
+          const sha256 = save(out, shot.url);
+          facts.push({ file: out, window: name, width, height, replay: REPLAY, after: k, step: run.step, tick: g.tick, fight: FIGHT, phase: g.phase, attack: g.attack, until: g.until, body: g.body, view: g.view, pxPerL: Math.max(width / g.view.w, height / g.view.h), painter: mode, spin: shot.painted?.spin ?? null, key: shot.painted?.key ?? null, word: shot.painted?.word ?? null, speed: shot.painted?.speed ?? null, sha256 });
+          console.log(`big still: ${out}  ${width}x${height}  step ${run.step}, tick ${g.tick} (${g.tick - from0} after): ${g.phase} ${g.attack}; painter ${mode}, count handed ${shot.painted?.spin ?? 'none'}, key ${shot.painted?.key ?? 'not said'}`);
+        }
+        asked += 1;
+      }
+      const got = await page.evaluate(([says]) => ({ ...window.bigDev[says](), run: window.showcase.run() }), [SAYS]);
+      if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
+      console.log(`big still: ${name}: ${asked} of ${AFTER.length} ticks drawn from tick ${from0} of ${giant.id}; installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the painter was asked ${got.asked} times; requests to another site: ${outside.length}`);
+      if (loaded.big < 1 || loaded.entered.length < 2 || outside.length) failed = true;
+      await context.close();
+      continue;
+    }
     await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${on}`));
     const got = await page.evaluate(([says]) => ({ ...window.bigDev[says](), run: window.showcase.run() }), [SAYS]);
     const pxPerL = Math.max(width / got.view.w, height / got.view.h);

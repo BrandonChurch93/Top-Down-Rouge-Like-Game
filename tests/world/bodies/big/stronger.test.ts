@@ -1,5 +1,6 @@
-// The Brigand Quarrelmaster's stronger form (game-plan/boss-cards/LA1-borderland-keep.md l.48: "Dread Brigand
-// Quarrelmaster, EN9-2. The doubled crossbow is the cue"; l.70, its pictures): an item that says the stronger
+// The Brigand Quarrelmaster's stronger form (game-plan/boss-cards/LA1-borderland-keep.md l.48: "Stronger form
+// EN9-2, drawn: a deeper crossbow bank with a second row of bolts and a wheel at its side"; l.70: "the doubled
+// ten-bolt crossbow (EN9-2, drawn)"): an item that says the stronger
 // form's picture (src/contracts/world.ts, WorldItem.picture) is drawn with the doubled bow, in the same poses,
 // on the same ticks; an item that says none is drawn as before. Every number here is read by name from the
 // part, the layers' file or the body's clips.
