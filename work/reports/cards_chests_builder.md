@@ -2,6 +2,13 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 8:55 AM MT: NEXT, my pick said to the lead: a free hand; no row of mine is free to build
+
+- READ on main c1274b26 and on OWED rev 167 (agent/phase2-map 86ca4995e0be781dc9b6b8c046f80d69a1795f44, by gh api, no fetch): each open thing of mine waits on another's sha. O1758 (my red-first test of the chest's lock) on the second helper's and the sheets' builder's sha; O1856 (one line) on the apps' builder's fact; the two stale WAITS comments (warlord-la3.ts, warlord-la4.ts) on the boss roles' builder's a001a4c3, MEASURED not a commit of my clone of main (git merge-base: not a valid commit name); O1865 on the lead's look at the five sheets.
+- READ, the todo of my folders (rg over tests/sim/boss, sim/cards, sim/chests, app/chest-show, app/hand-moment): each still names a thing not built; the three that waited on data names (tithe_rider.greed_coins, tithe_rider.greed_window_s, horsethief.shadow_head_L) are in src/data/settings.json now (l.7050, l.7062, l.3448, READ) and stand as tests, no todo.
+- READ: no file of src or tests on main names `sinceFlash`: the apps' builder's new keys of ui.chestShow (his ask of 12:28 AM) are not on main yet.
+- MAILED 8:55 AM (low) to the lead: my pick (nothing new without a row; the one row of work/OWED.md in the first sha one of the four frees, or alone if he says so; the row's form with no number, the mapper numbers it), and my hand offered for a row of another seat.
+
 ## Dec 7, 2026, 8:52 AM MT: 06eda607 TAKEN; one row of the outside-rides list lent to the knight's painter; one row owed to work/OWED.md
 
 - THE LEAD (8:23 AM, STATED): 06eda607d2d5c788eb44ed9491fce1216f2acf84 is TAKEN for the round after T56 in place of 2b9d2321 (checked by him: main c1274b26 under it, 3 commits over main, each with the trailer, one path against main). The bound (b) stays as built, a WORKING bound; no tighter number now. Telling the open from a wall by the places alone: YES. The layout of the round moves to about 10:20 AM; the line for a hand-in to ride it is 10:00 AM.
