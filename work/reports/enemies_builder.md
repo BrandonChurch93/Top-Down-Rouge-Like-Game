@@ -1,5 +1,44 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 6, 2026, 9:24 PM MT (clock read). D T56 (for the round after T55): Backlog Brood's second cue says its moment (O1380)
+
+On agent/enemies-t56, a child of 6aa52b42 (the hand-in of T55, taken by the lead at 9:18 PM MT). The row named
+to the lead in one line and not refused ("read against ENEMIES-behaviours.md l.349 to l.351 ... build on as
+you picked"). src/data/MANIFEST.json does not move. No file outside my folders is touched. The figures of the
+whole measure are in the hand-in mail.
+
+- RED FIRST: the commit before the mend holds the tests alone. tests/sim/enemies/brood-second-cue.test.ts,
+  4 tests, the hand's bed at a view of 1 by name: (1) one attackBeat of 'Backlog Brood' on the tick the
+  second group's circles are laid and on no other tick, before or after: the beat 'tell', the class 'none',
+  the dead elite's number and data id, the corpse's place, the group's wait as its hazard, the tick the child
+  rises as liveAt; (2) "if capped or blocked, skip the second group": with no place clear at the cue no
+  circle is laid and nothing is said; (3) a regular Splitter says no such beat; (4) a second group cleared
+  by the warning before its cue says nothing.
+- MEASURED, the file alone: without the mend 1 failed (1), 3 passed; with it 4 passed. TEETH of (2), a probe
+  edit put back (the beat sent though no circle is laid): 2 failed (1 and 2). (3) and (4) are green without
+  a sender and have no probe of their own: a regular lays no wait, a cleared wait is spent.
+- THE MEND, one place: src/sim/enemies/splitter.ts, tick(), the SEED branch: after the circles are laid, one
+  ctx.emit of the attackBeat where at least one was laid.
+- PICK (splitter.ts, at the emit; l.352 names the cue and the contract no event for it; the list of
+  enemyBeat's beats is the contract's): an attackBeat of the attack's own name, as the Dead Fuse says its
+  pop. To undo: take the emit away.
+- A CHANGE FROM MY ONE LINE to the lead: I wrote "hazard the first birth circle laid". Built otherwise: the
+  hazard is the group's own wait at the corpse (the mark of no size the elite's death lays, spent on this
+  tick). The circles are laid under Split's name and the contract says of attackBeat "`attack` the name
+  Hazard.attack holds"; the wait is the one mark that holds 'Backlog Brood'. Where the group is skipped no
+  beat is sent at all (not a beat with -1).
+- THE RIDES: an event more on the tick an elite Splitter's second group is laid; no state moves, so no
+  hash. NOT MEASURED on the stored rides with this mend (the list's stored-rides test plays the shortest).
+- THE SOUND AND THE DATA follow it (the row's order of work): the data's line in
+  views.eliteMoveSounds.onDeath, then the sound; tests/sound/deaf.json names the card today and is the
+  sound's to move by its own tool. MEASURED with the mend: tests/sound/elite, owed and pairing green
+  (with five files of mine, 8 files, 113 passed); tests/sound/owed.json untouched.
+- NOT DONE: no test on a whole level with an elite Splitter's death; the scene's and the sound's reading
+  of the beat is theirs.
+- PICKS: +1 (splitter.ts). 191 marks in 24 files of src under my folders (STATED by count).
+- A SLIP OF MINE, named: my one line to the lead was stamped 9:22 PM MT with no clock read before it; the
+  clock read 9:17 PM (the lead's note of 9:18 PM, and my own read at 9:17:27 after the sending).
+
 ## Dec 6, 2026, 8:19 PM MT (clock read). D T55: main 6315bbcc (T54 landed) merged into agent/enemies-t55
 
 The lead's order of 8:19 PM MT. A merge commit over 9cd185f4, never rebased; one conflict, this file, closed
