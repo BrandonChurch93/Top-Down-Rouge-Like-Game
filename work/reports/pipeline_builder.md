@@ -2,6 +2,20 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 1:03 PM MT: HELD, not handed in: what a run banks at its end, at every level of every land (c088aed33954950c6d83a7f33501a1ce29890755)
+
+**WHY:** `lord_clear_bonus` was named in no test, and `lord_first_clear_bonus` in none of the game's own (a screen's test asks the reward shown). The field's test of the settlement asks the first level of the first land, where the land's factor is one and no lord stands: a lord's level and a later land were settled in no test.
+
+**WHAT:** NEW `tests/data/settlement-every-level.test.ts` (33 tests), the field's own bed (tests/sim/field/helpers.ts) laid on each of the 80 levels; game-plan/BALANCE.md l.401 to l.403, l.412, l.1011; game-plan/GAME-PLAN-exact-rules.md l.97 (G3) and l.107 to l.115. Every quarter reached, an odd raw sum credited as coins (the test's own, so that parts of a gold are left to round), the run ended four ways. Asked of the receipt, the bank and the run's end: a first Clear banks the gold whole, the quarters, the clear's bonus and the first clear's, the lord's kind in the level whose row names a lord and the plain kind elsewhere, each times the land's factor and rounded down apart; a Clear of a level cleared before, no first clear's bonus and all the rest; a death, the death's share, the quarters and the floor; End the run, the share alone; each land has one lord's level, its last, and it pays more than a plain one.
+
+**MEASURED (12:57:00 to 1:02:16 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 116 files, 729 passed, 0 failed, 0 skipped (12:57:13 to 1:01:58 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run. The file alone: under a second.
+- A first Clear with 77 raw gold and three quarters: LA1.1 banks 502 (77, 75, 150, 200); LA1.10, the lord's, 852 (77, 75, 300, 400); LA8.1 (factor 2.75) 1,379 (211, 206, 412, 550); LA8.10 2,342 (211, 206, 825, 1,100).
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed; 12:56:24 to 12:56:54 PM), 11 of 11 red: no level told a lord's, every level told a lord's, the land's factor left out, the land's step x1.02, the lord's clear asked 1 more, the lord's first clear asked as the plain one, a line rounded up, the sum rounded once and not each line, the floor without the land, the death's share x1.02, one quarter less reached.
+- NOT asked: the Gold gain on these lines (the bed's build is the stand-in's); a chest left closed; a WHOLE GAME ridden to a lord's Clear: no ride of tests/data reaches one, a lord's level is settled in this bed alone.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves; no file of src/ moves.
+
 ## Dec 7, 2026, 12:54 PM MT: HELD, not handed in: the Gold gain and its cap, in play (d05f8fc98c20c062702ee4f4a8abea904efc0087)
 
 **WHY:** `gold_gain_mult_cap` was named in no test. The field's own tests set the build's gain by hand (`derived.goldMult = 1 + rank * up_gold`), so no test asked what the game itself makes of a rank of `up_gold`, and none the cap.
