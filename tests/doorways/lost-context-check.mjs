@@ -38,6 +38,16 @@
 // fresh press the run rides on and no sheet's bitmap that was sent to the card is alive and not closed (a sheet
 // sent a second time is closed a second time), nor one more of the page's own making of a sheet's size.
 //
+// THE RIDE GOES BEFORE THE CHECK ACTS ON IT (the lead's finding of Dec 7, 2026, 4:47 AM MT: in a trial the
+// page had paused the ride itself at its first tick, by its rule of the stalled picture, before this check
+// pressed `pause`; the press was not taken and the line read as a failed pause of the player). On the two
+// played pages the check waits until the ride goes, some pictures of rising ticks and a second of the rules
+// past the first tick (tests/doorways/ride-goes.mjs), and makes the loss, or the player's press on `pause`, in
+// the same call of the page, with no picture between. A Pause the page laid by itself in that wait is told in
+// a line of its own (`lost-context: NOTE`, which judges nothing), taken down by the Pause's own row, and the
+// ride waited for again; where the ride goes on no try, one FAIL line says that by name (no failed pause, no
+// fault of the lost context: the machine's pictures are too long now) and the part's other lines are not judged.
+//
 // It reads the game through window.game (src/contracts/game.ts) and the canvas, nothing inner. Last line:
 // `lost-context: PASS` or `lost-context: FAIL`; exit code 0 only on PASS. With `stills` the pictures are kept
 // under out/work/lost-context/.
@@ -48,6 +58,7 @@ import { at, config } from '../../tools/lib.mjs';
 import { checkFile, differenceWords, openRules } from '../../tools/lib/replay-run.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT } from '../../src/app/doorways/picture-memory.mjs';
 import { liveScreens } from './live-screens.mjs';
+import { rideGoesScript, selfPauseWords, stallSeconds } from './ride-goes.mjs';
 
 const stills = process.argv.includes('stills');
 ensureBuilt();
@@ -55,6 +66,8 @@ const site = await serveDist();
 const { browser } = await launch({});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`lost-context: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
+// A line that judges nothing: what the check met on the way and names.
+const note = (text) => console.log(`lost-context: NOTE  ${text}`);
 const name = Object.entries(config().windows).find(([, w]) => typeof w === 'object')[0];
 // The check's own patience (no number of the game): the far limit of the wait for the browser's word that the
 // context is back. The wait ends at that word; the limit is reached only where the word never comes.
@@ -63,6 +76,14 @@ const PATIENCE_MS = 120000;
 // that begins a ride while the rest of a kit in two parts comes begins the ride when the kit is whole, not in
 // the press's own call (src/app/game.ts, the door into a ride; the lead's order of Dec 6, 2026, 6:40 AM MT).
 const RUN_STANDS_MS = 120000;
+// THE RIDE GOES (tests/doorways/ride-goes.mjs; the check's own, no number of the game): the pictures of the
+// browser that must each show a higher tick than the one before, the Pauses of the page's own laying that are
+// taken down and waited past before the check gives up, and the far limit of that whole wait. The ticks past
+// the first are a second of the rules, read by name below (STEPS); the page's stall is read by name too.
+const GOES_PICTURES = 5;
+const GOES_TRIES = 12;
+const RIDE_GOES_MS = 120000;
+const STALL_S = stallSeconds();
 // The screens' own names (none of the game's numbers): the screens of the live ride (the game's own list,
 // read by name: the HUD and each screen that is the HUD with a thing of its own over it), and the row of Pause
 // a player presses to ride on.
@@ -148,6 +169,19 @@ const colours = (page, dataUrl) => page.evaluate(async (url) => {
     for (let i = 0; i < d.length; i += 4) seen.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
     return seen.size;
 }, dataUrl);
+
+/**
+ * The lines of the wait for a ride that goes (tests/doorways/ride-goes.mjs), for one part: a NOTE of each Pause
+ * the page laid by itself, then the judged line: the ride goes, or by name why not. True where it went.
+ */
+const wentWords = (part, went, then) => {
+  if (went.pauses.length > 0) note(`${part}: ${selfPauseWords(went.pauses, STALL_S)}${went.goes ? `. Each was taken down by ${RESUME} and the ride waited for again` : ''}`);
+  const asked = `${GOES_PICTURES} pictures of the browser each with a higher tick than the one before and ${went.goes ? went.tick - went.from : 'a second of the rules,'} ticks past the first seen`;
+  if (went.goes) say(true, `${part}: the ride goes before ${then}: ${asked} (tick ${went.from} to ${went.tick} over ${went.pictures} pictures, ${went.rises} of them risen; ${went.pauses.length} Pauses of the page's own laying on the way), and ${then} is made in the same call of the page, no picture between`);
+  else if (went.why === 'paused') say(false, `${part}: NO RIDE GOES ON THIS MACHINE NOW, so ${then} is not made and the part's other lines are not judged: the page paused the ride itself ${went.pauses.length} times, more than the ${GOES_TRIES} the check takes down and waits past (the NOTE above names each). No failed pause of the player and no fault of the lost context: run the check again alone`);
+  else say(false, `${part}: NO RIDE GOES, so ${then} is not made and the part's other lines are not judged: ${went.why === 'no run' ? 'the page holds no run' : `under the check's own patience of ${RIDE_GOES_MS} ms the ride did not show ${asked}`} (${went.pictures} pictures waited, the tick at ${went.tick}, ${went.rises} risen, ${went.pauses.length} Pauses of the page's own laying)`);
+  return went.goes === true;
+};
 
 const png = (dataUrl) => Buffer.from(dataUrl.split(',')[1], 'base64');
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -249,28 +283,37 @@ try {
     clearTimeout(limit);
     return { run: g.state() !== null, atOnce, waited };
   }, RUN_STANDS_MS);
-  const p0 = begun.fault ? null : await pictures(STEPS);
+  const p0 = begun.fault ? null : await told();
   const stood = begun.fault ? '' : begun.run
     ? `the run stood ${begun.atOnce ? 'in the press\'s own call' : `${begun.waited} pictures of the browser after the press`}, waited for under the check's own patience of ${RUN_STANDS_MS} ms`
     : `THE RUN NEVER STOOD: ${begun.waited} pictures of the browser and ${RUN_STANDS_MS} ms after the press on menu.title.ride the page holds no run`;
   say(!begun.fault && begun.run === true && p0.drive === 'clock', `played: a run rides by the clock; ${stood} (${JSON.stringify(begun.fault ?? p0)})`);
-  // The loss. The page's own listeners have run when `held` is read: from here on nothing may step.
-  const goneLive = await page.evaluate(async () => {
+  // THE RIDE GOES, and the loss is made in the same call of the page, with no picture between: what stands
+  // before the loss is a live ride, read there (`before`). The page's own listeners have run when `held` is
+  // read: from here on nothing may step.
+  const goes = rideGoesScript({ resume: RESUME, need: GOES_PICTURES, past: STEPS, tries: GOES_TRIES, patienceMs: RIDE_GOES_MS });
+  const lose = async () => {
     const canvas = document.getElementById('stage');
     const gl = canvas.getContext('webgl2');
     const ext = gl?.getExtension('WEBGL_lose_context');
     if (!ext) return { fault: 'The browser gives no WEBGL_lose_context.' };
+    const before = { screen: window.game.screen().id, paused: window.game.state()?.run.pause !== null };
     window.__lostProof = { ext, answered: null };
     const told = new Promise((done) => canvas.addEventListener('webglcontextlost', (e) => setTimeout(() => { window.__lostProof.answered = e.defaultPrevented; done(); }, 0), { once: true }));
     ext.loseContext();
     await told;
     const g = window.game;
     const r = g.replay();
-    return { lost: gl.isContextLost(), answered: window.__lostProof.answered, held: { hash: g.stateHash(), screen: g.screen().id, steps: r ? r.steps : null, inputs: r ? r.inputs.length : null, last: r && r.inputs.length ? r.inputs[r.inputs.length - 1].type : null } };
-  });
+    return { before, lost: gl.isContextLost(), answered: window.__lostProof.answered, held: { hash: g.stateHash(), screen: g.screen().id, steps: r ? r.steps : null, inputs: r ? r.inputs.length : null, last: r && r.inputs.length ? r.inputs[r.inputs.length - 1].type : null } };
+  };
+  const goneLive = begun.fault || !begun.run ? { went: { goes: false, why: 'no run', pauses: [], pictures: 0, rises: 0, tick: null } } : await page.evaluate(`(async () => { const went = await ${goes}; if (!went.goes) return { went }; return { went, ...(await (${lose.toString()})()) }; })()`);
+  // The part's other lines are judged only where a ride went (the block's name is the part's).
+  played: {
+  if (!wentWords('played', goneLive.went, 'the loss')) break played;
   const held = goneLive.held ?? { steps: null, inputs: null, hash: null, screen: null, last: null };
+  const before = goneLive.before ?? { screen: null, paused: null };
   say(!goneLive.fault && goneLive.lost === true && goneLive.answered === true, `played: the context is lost in the middle of the run and the page answers it (${JSON.stringify({ lost: goneLive.lost, answered: goneLive.answered, fault: goneLive.fault })})`);
-  say(held.screen !== null && !RIDE.includes(held.screen), `played: at the loss the game pauses: the screen is ${held.screen}, none of the live ride's (${RIDE.join(', ')}); the rules' last input is \`${held.last}\`, at step ${held.steps}`);
+  say(held.screen !== null && !RIDE.includes(held.screen) && RIDE.includes(before.screen) && before.paused === false, `played: at the loss the game pauses: before it, in the same call, the screen was ${before.screen}, the live ride's, with ${before.paused === false ? 'no Pause standing' : 'A PAUSE STANDING'}; at the loss the screen is ${held.screen}, none of the live ride's (${RIDE.join(', ')}); the rules' last input is \`${held.last}\`, at step ${held.steps}`);
   const p1 = await pictures(STEPS);
   say(faults.length === 0 && still(held, p1) && p1.drawn > p0.drawn, `played: no step while the context is gone: over ${p1.drawn - p0.drawn} pictures asked the steps stand at ${held.steps} (${p1.steps}), the inputs at ${held.inputs} (${p1.inputs}) and the hash at ${held.hash} (${p1.hash})${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
   // A press made while the context is gone is no fresh press after the pictures have loaded again.
@@ -320,6 +363,7 @@ try {
   if (stills) writeFileSync(at('out', 'work', 'lost-context', 'played-after-the-loss.png'), shot);
   const seen = await colours(page, `data:image/png;base64,${shot.toString('base64')}`);
   say(seen > 1, `played: the picture the player sees after the press is not one flat colour (${seen} colours)`);
+  }
   await context.close();
 
   // THE LAND COMES BACK (the lead's ruling of Dec 6, 2026, 9:00 PM MT on the bitmaps beside the card: "each
@@ -335,7 +379,7 @@ try {
   // The sheets are told by the ledger's rows (every land's group and the common sheet: SHEETS above); the card's
   // textures by the ledger's own count (TALLY_SCRIPT); the bitmaps by SENT_SCRIPT, after the browser's own
   // collecting. The waits are pictures of the browser under the check's own patience, no time of the game.
-  {
+  pausedPart: {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     await context.addInitScript(TALLY_SCRIPT);
     await context.addInitScript(SENT_SCRIPT);
@@ -382,12 +426,16 @@ try {
       g.pressControl('menu.title.ride');
       let late = false;
       const limit = setTimeout(() => { late = true; }, patienceMs);
-      while ((g.state() === null || !(g.state().clock.tick > 0)) && !late) await new Promise((done) => requestAnimationFrame(done));
+      while (g.state() === null && !late) await new Promise((done) => requestAnimationFrame(done));
       clearTimeout(limit);
-      return { run: g.state() !== null && g.state().clock.tick > 0 };
+      return { run: g.state() !== null };
     }, RUN_STANDS_MS);
-    if (!begun.fault && begun.run) await frames(STEPS);
-    const paused = begun.fault || !begun.run ? { taken: false } : await page.evaluate((id) => { try { return { taken: window.game.pressControl(id) }; } catch (e) { return { taken: false, fault: String(e.message ?? e) }; } }, PAUSE);
+    // THE RIDE GOES, and the player's press on `pause` is made in the same call of the page, with no picture
+    // between: a Pause that stands after it is the player's, not one the page laid by itself before the press.
+    const goes = rideGoesScript({ resume: RESUME, need: GOES_PICTURES, past: STEPS, tries: GOES_TRIES, patienceMs: RIDE_GOES_MS });
+    const paused = begun.fault || !begun.run ? { went: { goes: false, why: 'no run', pauses: [], pictures: 0, rises: 0, tick: null }, taken: false, fault: begun.fault } : await page.evaluate(`(async () => { const went = await ${goes}; if (!went.goes) return { went, taken: false }; try { return { went, taken: window.game.pressControl(${JSON.stringify(PAUSE)}) }; } catch (e) { return { went, taken: false, fault: String(e.message ?? e) }; } })()`);
+    // The part's other lines are judged only where a ride went.
+    if (!wentWords('paused', paused.went, `the player's press on ${PAUSE}`)) { await context.close(); break pausedPart; }
     const before = await settled();
     const heldBefore = await told();
     const cardBefore = await card();
@@ -451,7 +499,7 @@ try {
     const rides = await told();
     const openAfter = await bitmaps();
     const named = (list) => list.map((e) => `${SHEET_NAMES[e.key] ?? e.key} x${e.n} ${e.bytes} B`).join(', ');
-    say(fresh.taken === true && rides.steps !== null && rides.steps > heldGone.steps + 1 && rides.tick > heldBefore.tick && openAfter.sheetsSum.n === 0 && openAfter.pagesSum.n <= openBefore.pagesSum.n, `paused: after one fresh press (${RESUME}, ${fresh.taken ? 'taken' : 'not taken'}) the run rides on (tick ${heldBefore.tick} to ${rides.tick}) and no sheet's bitmap that was sent to the card is alive and not closed: ${openAfter.sheetsSum.n} are, ${openAfter.sheetsSum.bytes} B (at the pause before the loss ${openBefore.sheetsSum.n}, ${openBefore.sheetsSum.bytes} B; ${openAfter.ever} bitmaps ever sent); and of the page's own making, of a sheet's size, no more are than at the pause (${openAfter.pagesSum.n}, ${openAfter.pagesSum.bytes} B; at the pause ${openBefore.pagesSum.n}, ${openBefore.pagesSum.bytes} B)${openAfter.sheetsSum.n ? ': ' + named(openAfter.sheets) : ''}`);
+    say(fresh.taken === true && rides.steps !== null && rides.steps > heldGone.steps + 1 && rides.tick > heldBefore.tick && openAfter.sheetsSum.n === 0 && openAfter.pagesSum.n <= openBefore.pagesSum.n, `paused: after one fresh press (${RESUME}, ${fresh.taken ? 'taken' : 'not taken'}) the run rides on (tick ${heldBefore.tick} to ${rides.tick}) and no sheet's bitmap that was sent to the card is alive and not closed: ${openAfter.sheetsSum.n} are, ${openAfter.sheetsSum.bytes} B (at the pause before the loss ${openBefore.sheetsSum.n}, ${openBefore.sheetsSum.bytes} B; ${openAfter.ever} bitmaps ever sent); and of the page's own making, of a sheet's size, no more are than at the pause (${openAfter.pagesSum.n}, ${openAfter.pagesSum.bytes} B; at the pause ${openBefore.pagesSum.n}, ${openBefore.pagesSum.bytes} B)${openAfter.sheetsSum.n ? ': ' + named(openAfter.sheets) : ''}${fresh.taken === true && !RIDE.includes(rides.screen) ? `; AFTER THE FRESH PRESS A PAUSE STANDS AGAIN (screen ${rides.screen}, the rules' last input \`${rides.last}\`): where that input is the page's own \`focusLost\` the page paused the ride itself by its rule of the stalled picture (${STALL_S} s), which is no fault of the land's return: run the check again alone` : ''}`);
     await context.close();
   }
 } finally {

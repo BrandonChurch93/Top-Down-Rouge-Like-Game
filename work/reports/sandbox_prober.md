@@ -2,6 +2,325 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 12:30 PM MT: the played row of picture memory written on the last cut of T57 (d7f73127)
+
+WHAT IT IS. One commit over the lead's last cut of round T57, head d7f73127aa89c53648ba55b6aedf68e8c096bfc0, tree
+5be938a68bc9ff02fb9cbe61288438c057549111 (both read back before a run; fetched by its full sha, free disk 3.22 GB
+said before). My branch was moved to the cut by a fast forward (e0e33de6 lies inside it). The commit holds three
+paths: pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv and this report. src/data/MANIFEST.json not
+moved. No stored ride moved and none was stored. Ordered by the lead 11:53 AM and 12:02 PM: ledger, ride, ledger.
+
+MEASURED, each alone and niced, nothing beside:
+- ledger (node src/app/doorways/picture-memory.mjs) exit 0, tree clean after it; --check exit 0: base 75.1 MB, the
+  peak 289.1 MB of the ledger's 300 MB.
+- npm run build exit 0: 996 files, 158,165,684 B.
+- the played check with --write, 12:04:17 to 12:28:20 PM: exit 0, 110 clauses PASS, 0 FAIL. The stored ride
+  judged/la1-1-none-seed-20261202-ipad.json (48,197 steps, the capture builder's one recording) ends LA1.1 on
+  victory again: the three reds of the stored kind of the first cut are green.
+- ledger again exit 0, --check exit 0.
+- the quick list, 12:28:49 to 12:29:26 PM: 35 files, 239 passed, 0 failed, 3 expected fail. tsc exit 0.
+
+THE ROW, `played` (what a ride holds beside its land at the highest count of its heavy moments), before and now:
+- wide 108,957,620 to 109,875,124 B (109.0 to 109.9 MB) at pause/pause_build, 917,504 B more.
+- ipad 115,474,356 B at chest/chest_open to 115,896,248 B at end_run_confirm/end_run_confirm (115.5 to 115.9 MB),
+  421,892 B more.
+- phoneUpright 119,984,036 to 120,901,548 B (120.0 to 120.9 MB) at leave_prompt/leave_prompt, 917,512 B more.
+- phoneSideways 117,067,684 to 117,985,188 B (117.1 to 118.0 MB) at end_run_confirm/end_run_confirm, 917,504 B more.
+The `shown` and `ride` lines of the four windows did not move. The cause in three windows is the knight's common
+sheet, 14,843,904 to 15,761,408 B (917,504 B, the 60 wing frames). Why the iPad moved by less and changed its
+moment: UNKNOWN, not looked into. Every figure equals to the byte what the first cut d95c206c measured at
+10:39 AM to 11:02 AM without --write: no row moved between the two cuts.
+
+THE THREE LINES. The danger line of the plan, about 300 MB (game-plan/STORES.md l.175): the ledger's peak 289.1 MB.
+The tripwire 290 for a played ride on the iPad: the highest played figure 245.1 MB (245,093,556 B, the lord's
+Victory on LA1.10, the result's first picture), 44.9 MB under; by the row's own sum (115.9 beside + LA1.10 130.8)
+246.7 MB. The 297 of Dec 6 for painted packs: the LA1 forecast 297.4 to 298.3 MB, as the tsv of the cut already said.
+
+THE PAGE WORD items=hand, on the first cut d95c206c alone (11:02:47 to 11:25:46 AM, a scratch copy of the check,
+in no commit, deleted): the iPad's highest played figure 237.8 MB (237,805,632 B) against 245.1 MB with it off;
+beside the land wide 86.2, ipad 92.0, phoneUpright 95.9, phoneSideways 93.0 MB. STATED: one ride each way, no
+test holds it. Not measured on the last cut.
+
+NOT RUN on this head: npm test whole, draw cost, stand-in, hand-paint, lost-context, the page check.
+Free disk 3.03 GB.
+
+## Dec 7, 2026, 7:46 AM MT: the hand-in for the round after T56: the lost-context check made firm, over the landed main c1274b26; the played row stands
+
+WHAT IT IS. The landed main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (tree 8119653c) merged under my work (the
+merge 1c5c78af5; fetched by its full sha, free disk 3.38 GB said before). Over the landed main the tree differs by
+five paths, all mine: tests/doorways/lost-context-check.mjs, tests/doorways/ride-goes.mjs, its `.d.mts`, its
+test, and this report. No path under src/, public/, pipeline/, replays/ or judged/. src/data/MANIFEST.json not
+moved. No stored ride moves and none was stored. What the work is and why: the entry of 5:26 AM below.
+
+MEASURED on the merged tree, each run alone and niced, nothing beside it:
+- the ledger first, 7:19:19 AM: `node src/app/doorways/picture-memory.mjs` exit 0, the tree clean after it;
+  `--check` exit 0.
+- `npm run build` exit 0: 996 files, 157,867,961 B, every file's sha256 the same as in the build of the joined
+  head 9834f734 (one list of names and sums, cmp equal), which was the same as 86ef8dca's.
+- the played ride, `node tests/doorways/picture-memory-check.mjs --write`, 7:19:57 to 7:43:55 AM: exit 0, 111
+  PASS, 0 FAIL. The ledger again exit 0, `--check` exit 0. The two files came out byte for byte as they stand on
+  the landed main (PICTURE-MEMORY.page.json 1,953 B, sha256 017535f763f3aa12...; PICTURE-MEMORY.tsv 65,446 B,
+  sha256 d08f059feb0dfda1...): the tree clean, so no commit of the row.
+- the played row's line: "ipad held 115.5 MB beside its land at chest/chest_open; with the heaviest land (LA1, its
+  heaviest level LA1.10, 130.8 MB) 246.2 MB of the tripwire of 290 MB". The ledger's sum 288.2 MB of the plan's
+  about 300.
+- `node tests/doorways/lost-context-check.mjs`, 7:44:10 to 7:45:23 AM: exit 0, 29 PASS, 0 NOTE, 0 FAIL.
+- the quick list, 7:45:29 AM: 35 files, 239 passed, 0 failed, 3 expected fail. tsc 0.
+- NOT RUN on the merged tree: the whole `npm test`, the draw cost, the stand-in check, the hand-paint check, the
+  page check; the lost-context check beside busy loops (those runs are of 5:11 to 5:24 AM, on c6e70afeb's tree,
+  whose check and wait are the same files). Free disk 3,337,437,184 B.
+
+THE KNIGHT PAINTER'S MAILS (5:58, 6:15 and 7:22 AM), kept here, nothing built: his cut of Holy stage 3 is not on
+main; by his packer's measure (STATED, his scratch) the knight's shared sheet after it is 301 frames, one sheet
+2048 by 1924, 15,761,408 B, 0 B more than his 298 frames. The ledger on the landed main still counts the sheet
+under public/: 238 frames, 2048 by 1812, 14,843,904 B. So my figures of 5:26 AM for the wing's frames stand as
+they were said: with his sheet in, LA1's forecast 297.4 to 298.3 MB and today's peak 289.1 MB (STATED, my sum).
+
+## Dec 7, 2026, 5:26 AM MT: the lost-context check failed once in the lead's trial: the cause, and the check made firm (M12.7); the wing's 60 frames against the forecast of LA1
+
+THE ORDER (the lead, 4:47 AM): in the rehearsal on 20350da9 `node tests/doorways/lost-context-check.mjs` failed
+once on one line, "paused: a run rides by the clock and the player pauses it (pause, not taken) ... at step 386",
+the lines after it saying tick 1; run again alone it passed (taken, step 490, tick 334). WANTED: (1) the cause by
+the code and the log, and whether a player on a slow phone meets the same thing at a ride's first step; (2) the
+check made firm: it waits until the ride goes before it presses pause, and a Pause of the page's own is a line of
+its own and does not read as a failed pause. And (5:20 AM) ONE QUESTION on the wing's 60 frames; it is at the end.
+
+(1) THE CAUSE: the page's rule of the stalled picture. No other rule was found.
+- READ in the code. `src/sim/loop/accumulator.ts` `frame`: one frame longer than the stall, with the player's
+  switch `pause_on_focus_loss` on, gives no tick and is told as stalled. The stall is `src/data/views.json`
+  `frameStallPause` (game-plan/BALANCE-feel.md l.412). `src/app/core.ts` `frame`: a stalled frame, where no
+  overlay of the rules stands, sends the page's own input `focusLost` and takes one step so that the Pause shows,
+  and keeps the frame's length and tick for the Pause that says why. `src/app/game.ts` `loop`: only the land's
+  first picture, drawn with no step before the clock begins, is free of the rule. The switch is `on` from the
+  start (`src/data/settings.json`).
+- READ in the lead's two logs. In the failing run the PLAYED part stood at `{"screen":"pause","steps":80,
+  "inputs":36,"last":"focusLost"}` before its own loss (the good run: teach_captions, 0 inputs): about 36 stalled
+  pictures. Its line "at the loss the game pauses" therefore passed with a Pause already standing: it proved
+  nothing there. In the paused part the Pause stood at tick 1 (the rules' steps count on under a Pause, hence
+  386), and the press on `pause` was not taken because a Pause stood.
+- MEASURED, the fault made again on my machine (four cores, no graphics card). The check as it was (the file of
+  4428b46f, copied beside the others for the run and deleted after it, in no commit), beside four busy loops, ON
+  PURPOSE NOT ALONE, 5:11:47 to 5:15:34 AM: exit 1; the same line FAIL (pause, not taken); the played part at
+  screen pause with 23 inputs, the last `focusLost`, before its loss, and its line of the loss PASS.
+- MEASURED, a scratch probe of the ride's start (`/tmp/t56c/probe.mjs`, in no commit; 1280 by 720). Alone, niced,
+  4:54:11 to 4:54:37 AM, three rides: the longest picture after the first tick 216.6, 216.7 and 249.9 ms, none
+  over the stall, no Pause of the page's own. Beside four busy loops, 5:02:17 to 5:02:36 AM, two rides: a picture
+  of 766.6 ms and one of 616.7 ms straight after the first tick, and the Pause laid at tick 1 and at tick 2, the
+  rules' last input `focusLost`.
+- MEASURED, whose time the long pictures are (`/tmp/t56c/js.mjs`, in no commit; alone, niced, 5:03:50 to 5:04:12
+  AM, three rides): of the pictures after the first tick, 117 to 267 ms long, the page's own script ran 6 to 34 ms
+  (one of 136.8 ms at the first tick). The rest is the browser's drawing on this machine's software card. The
+  land's first picture, which the rule leaves out, held 233 to 278 ms of script.
+
+DOES A PLAYER MEET IT (said apart, as asked). By the code, yes, wherever one picture after the land's first lasts
+longer than the stall while the field runs and the switch is on: the ride pauses at that step, and the Pause says
+why. It is the plan's own rule, not a fault of the build. Whether a slow phone's pictures at a ride's start are
+that long is UNKNOWN: no phone was measured. What is MEASURED is this machine alone: a ride's first pictures take
+about half the stall, with no graphics card. One thing READ and not chased, the apps builder's: `focusLost` is
+sent again at every later stalled picture while the Pause already stands (36 in the lead's log, 23 in mine); they
+stand in the ride's record as inputs.
+
+(2) THE CHECK MADE FIRM. RED 8ccb2e81c (11 clauses red on the old wait, the first tick alone), built 7d5415e37,
+the tries c6e70afeb.
+- `tests/doorways/ride-goes.mjs` (new, with its `.d.mts`): the wait, run in the page through window.game alone.
+  The ride GOES when five pictures have each shown a higher tick than the one before and the tick stands a
+  second of the rules past the first seen. A Pause that stands with no press of the check's is written down
+  (tick, step, the rules' last input, the screen, the length of the picture before, focus and sight), the Pause's
+  own row is pressed once, and the ride is waited for again. After twelve of them the next ends the wait. The
+  counts are the check's own; the stall and the rate are read by name.
+- `tests/doorways/lost-context-check.mjs`: both played pages wait by it and make the loss, or the press on
+  `pause`, in the same call of the page, with no picture between. A Pause of the page's own is a line
+  `lost-context: NOTE`, which judges nothing. Where no ride goes, one FAIL line says so by name ("NO RIDE GOES ON
+  THIS MACHINE NOW ... No failed pause of the player and no fault of the lost context: run the check again alone")
+  and the part's other lines are not judged.
+- PICK (the order's (2), "does not read as a failed pause"; STORES.md section 4, the seventh line): the played
+  part got the same wait and one new clause, since its line passed with a Pause standing: before the loss, read in
+  the loss's own call, the screen is a live ride's and no Pause stands. No older clause is loosened.
+- PICK (same line): a ride that goes on no try is a FAIL, not a pass with a note: the proof was not made.
+- The last line of the paused part says, where a Pause stands again after the fresh press, that it may be the
+  page's own. Words only; its judgement is as it was.
+
+MEASURED on the tree of c6e70afeb (4428b46f and these three commits; `dist/` built 5:09:53 to 5:10:18 AM, exit 0):
+- the check alone, niced, 5:24:21 to 5:25:33 AM: exit 0, 29 PASS (27 before, and the two lines of the wait), 0
+  NOTE, 0 FAIL. Nothing ran beside it.
+- the check beside busy loops, ON PURPOSE NOT ALONE (these runs judge the wait, not the game):
+
+| beside | tries | time (AM) | exit | what it said |
+| --- | --- | --- | --- | --- |
+| 2 loops | 5 | 5:16:48 to 5:18:34 | 0 | 29 PASS, 0 NOTE |
+| 3 loops | 5 | 5:18:42 to 5:20:30 | 1 | played went; paused: NOTE of six Pauses, then NO RIDE GOES |
+| 3 loops | 12 | 5:21:01 to 5:23:46 | 0 | 29 PASS, 2 NOTE (four Pauses in each part, each taken down, the ride then went) |
+| 4 loops | 5 | 5:15:44 to 5:16:36 | 1 | both parts: NOTE of six Pauses (pictures of 516.6 to 1,016.6 ms), then NO RIDE GOES |
+
+- the quick list, alone, niced, 5:25:37 AM: 35 files, 239 passed, 0 failed, 3 expected fail; tsc 0.
+- NOT RUN: the whole `npm test`, the played ride of 24 minutes, the draw cost, the stand-in check, the hand-paint
+  check, the page check. Four busy loops with twelve tries was not run. Free disk 3,378,118,656 B.
+- NOT YET the hand-in: this stands over 4428b46f. The ONE sha for the round after is made over the landed main
+  and measured on that tree.
+
+THE WING'S 60 FRAMES (the lead, 5:20 AM): NO, the forecast row does not count them. The ledger counts the common
+sheet as it lies under public/: `assets/common/common-0.webp`, 238 frames, 2048 by 1812, 14,843,904 B. The
+painter's cut as the lead gave it (STATED, his scratch): 298 frames, 2048 by 1924, 15,761,408 B, which is 917,504
+B more. With them, by my sum over the ledger's own bytes (STATED until the ledger is made on a tree that holds the
+sheet):
+
+| line | today | with the 60 frames |
+| --- | --- | --- |
+| LA1 forecast, the sum, against the lead's 297 for painted packs and the plan's about 300 | 296.5 to 297.4 MB | 297.4 to 298.3 MB (297,367,863 to 298,295,766 B) |
+| the same with the flash made at the draw | 291.0 to 291.9 MB | 291.9 to 292.8 MB |
+| LA1 forecast, played on the iPad, against the lead's 290 | 254.5 to 255.4 MB | 255.4 to 256.3 MB |
+| today's peak of the ledger (LA1.10) | 288.2 MB | 289.1 MB |
+
+## Dec 7, 2026, 4:03 AM MT: LA1's forecast of 296.5 to 297.4 MB: whose cap it is, what is held at the played peak and what is drawn there (a measure and a list, nothing built)
+
+THE ORDER (the lead, 3:41 AM): the forecast of LA1 at 296.5 to 297.4 MB of 300: (1) whose number the cap is, (2)
+the twelve largest pictures held at LA1's peak, each drawn at that moment or only held, (3) which pictures are held
+through a whole ride and drawn in one show or one screen only, (4) my pick: what frees the most with the least
+risk, and its cost to the player, (5) the same peak line for the land with the highest forecast after LA1.
+
+HOW IT WAS MEASURED. Tree fc6d1c90 (the handed sha), `dist/` the build of that tree (996 files, 157,878,418 B),
+the ipad's window alone (2048 by 1536), the software card, alone on my machine, niced, 3:45:51 to 3:57:38 AM. A
+scratch copy of tests/doorways/picture-memory-check.mjs (never `--write`, the ipad alone) with one script more in
+the page; both are scratch and in no commit: /tmp/t56/zz-drawn-scratch.mjs (71,113 B, sha256 62abc1fc69b0b42c...)
+and /tmp/t56/drawn-script.js (3,390 B, sha256 2dadbb8f5512ddb6...); what the page told: /tmp/t56/drawn.json
+(2,059,334 B). The scratch stood in tests/doorways/ for the run (its imports are of that folder) and was taken out
+at 4:02 AM: `git status` empty. Its exit was 1 by design (42 PASS; the two FAIL lines are "measured in 1 of the 4
+windows"); nothing was written to the tree, no row, no ledger.
+The script: the library (pixi.js 8.23.0) writes `_gcLastUsed` on a picture's source each time it binds it for the
+card (READ: GlTextureSystem.bindSource); the script notes that write and, after each `g.draw()` of the check,
+marks every source that holds a texture on the card (`_gpuData`) as DRAWN in that picture or ONLY HELD.
+THE INSTRUMENT AGREES WITH THE PAGE'S OWN COUNT at the peak: the sum of width times height times 4 over the
+sources it holds is 244,176,052 B, and `window.__pictureMemory.liveBytes` there is 244,176,052 B. At three of
+the fifteen highest moments it kept (one a page and a level) it is UNDER the page's count: by 2,260,992 B at the
+chest of LA1.1, by 65,536 B at the start of LA1.10's ride, by 49,152 B on the World Map; which textures those
+are is UNKNOWN (the page counts them, the library never bound them through the road the script watches).
+WHAT IT CANNOT SEE (named): (a) a picture is told only where the check draws one: the heavy ride is 34 pictures (hud
+10, level_up 10, chest 2, pause 2, settings 7, leave_prompt 1, end_run_confirm 1, defeat 1), not every frame of a
+ride, so "drawn in none of them" is no proof of "never drawn in a ride"; (b) a ride's telling SENDS its pictures
+to the card (`Kit.card`, src/ui/paint.ts), which binds each once: 2 pictures at the ride's start and 1 at
+leave_prompt bind all 122 base pictures, and are taken off as sends, so leave_prompt's own drawings are UNKNOWN;
+(c) a picture the page loads with no address is named by its size against the ledger's rows: where two rows share
+a size the pair is named, not the one.
+
+(1) WHOSE NUMBER THE 300 IS: THE PLAN'S. game-plan/STORES.md l.175, quoted: "Sprite sheets are 4096 px a side at
+most, loaded per land and released. A written ledger of picture memory, with a danger line at about 300 MB. Why:
+one developer measured iOS ending the graphics process at about 300 MB (STATED, [Anderson
+Mancini](https://andersonmancini.dev/blog/endurance-racing-iphone-gpu-memory)). Proved by: the ledger file, and
+the peak shown on the measurement's results screen." It is typed nowhere: `planLine()` of
+src/app/doorways/picture-memory.mjs (l.224 to 232) reads the number out of that sentence, and the ledger prints it
+(pipeline/PICTURE-MEMORY.tsv line 4, "# danger line 300 MB"). The data holds no setting for it (the PICK there
+cites kit/PROGRESS.md l.609). The 290 is not the plan's: it is the lead's tripwire of Dec 4 for the iPad's PLAYED
+peak (`TRIPWIRE`, l.152 of the same file).
+
+WHAT THE 296.5 TO 297.4 IS (STATED, the ledger's own lines 416 and 470): a SUM, not a moment. It is "the 157.5 MB
+this ledger counts beside a land" (the base 74.2, the kept bytes of the let-go files 21.4, the pictures marked
+over 22.2, the pictures marked asked 37.4, the page's own 2.2) and the forecast of LA1.10 as sheets, 139.0 to
+139.9 MB (today's pack 130.8). Its played twin is line 471: 254.5 to 255.4 MB of the tripwire of 290.
+MEASURED beside it: at the played peak the card holds 113.4 MB beside the land, not 157.5: of the pictures marked
+over 1,064,064 B (four, all drawn there), not 22.2 MB (a ride's telling frees them from the card,
+`CARD_FREED_AT_RIDE`); of the pictures marked asked 26,452,864 B (the ride's list of 42), not the 74 files' 37.4
+MB; the kept 21.4 MB are fetched files and no textures (the ledger's own word); the page's own 10,698,760 B (70
+textures, 69 drawn: the words of the Victory), not 2.2 MB.
+
+(2) THE PLAYED PEAK OF LA1 AND ITS TWELVE LARGEST (MEASURED). The highest moment the check rides is the lord's
+Victory on LA1.10 (victory/victory_first_clear, reached by the riders' own ride of 70,411 steps): 244,176,052 B,
+244.2 MB, 264 textures; DRAWN in that picture 65,802,828 B (94 textures), ONLY HELD 178,373,224 B (170).
+(The ride of LA1.10 itself holds 234.0 MB at its start and 239.2 MB at its peak, the check's own line.)
+
+| # | picture | what it is | bytes | at the Victory |
+|---|---|---|---|---|
+| 1 | assets/la1/la1-0.webp | the land's ground: floor, walls, props | 16,646,144 | drawn |
+| 2 | assets/la1/la1-14.webp | Castellan Vane, the lord | 16,220,160 | only held |
+| 3 | assets/la1/la1-13.webp | Castellan Vane, the lord | 15,859,712 | only held |
+| 4 | assets/common/common-0.webp | the common pack | 14,843,904 | drawn |
+| 5 | assets/la1/la1-30.webp | Skull-Banner Warchief | 11,501,568 | only held |
+| 6 | assets/la1/la1-22.webp | Houndmaster | 10,158,080 | only held |
+| 7 | assets/la1/la1-1.webp | the land's outer wall runs (low, right, top) | 10,092,544 | only held |
+| 8 | assets/la1/la1-28.webp | Siege-Breaker Ogre | 9,895,936 | only held |
+| 9 | assets/la1/la1-23.webp | Ironclad Captain | 8,273,920 | only held |
+| 10 | assets/la1/la1-25.webp | Ogre-Knight, elite form | 7,012,352 | only held |
+| 11 | assets/ui/kit/floor.iron.webp (by its size) | the kit's iron floor | 6,291,456 | drawn |
+| 12 | assets/ui/kit/floor.parchment.webp (by its size) | the kit's parchment floor | 5,930,280 | only held |
+
+The twelve: 132,726,056 B, of them drawn 37,781,504 B. By group at that picture:
+
+| group | held | drawn | only held |
+|---|---|---|---|
+| LA1, the level's 25 sheets | 130,754,704 B | 21,433,488 B (2: la1-0, la1-2) | 109,321,216 B |
+| base (119 and 3 named by a shared size) | 74,157,084 B | 28,438,828 B (13) | 45,718,256 B |
+| asked, the ride's list (42) | 26,452,864 B | 3,119,116 B (5) | 23,333,748 B |
+| the page's own (70) | 10,698,760 B | 10,698,756 B (69) | 4 B |
+| over (4) and menus (1) | 2,112,640 B | 2,112,640 B | 0 B |
+
+The bodies' sheets are only held there because the ride is over: the lord and his fight are gone from the field.
+la1-1 was drawn in none of the pictures of any ride: its frames are the field's outer walls, drawn where the
+camera reaches an edge (READ in the pack's listing; the rides stayed inside).
+For the chest's moment of LA1.1 (chest/chest_open, 185,093,188 B by the page's count, the row's own highest
+beside the land): the script holds 248 textures, 182,832,196 B, of them drawn 61,525,116 B (55), only held
+121,307,080 B.
+
+(3) HELD THROUGH A WHOLE RIDE, DRAWN IN ONE SHOW OR ONE SCREEN (MEASURED on the heavy ride of LA1.1, 34 pictures;
+177 textures, 170,228,800 B, are held at every one of them).
+THE LEAD'S GUESS HOLDS AND IS NOT THE LARGEST. The Treasure show's four (chest.front.half, light.ray, coin.edge,
+coin.face: 2,886,920 B, the base) are held at all 34 pictures; the ray and the two coins are drawn in none of
+them, and of the two fronts of 816 by 674 px (the half-open and the open one share a size) one is drawn at the
+chest and one in none: by the moments' names (chest_open, chest_summary_one: after the show) the half-open one
+is the one not drawn. That the four are drawn in the show's middle is STATED by their names, no picture of mine
+saw it. The chest's whole family is 6,934,136 B (the three
+fronts 6,247,152 B, the ray 602,112 B, the two coins 84,872 B): one front of 2,199,936 B is drawn at the chest
+(2 pictures), the other five pictures in none.
+Larger families of the same kind:
+- THE RIDE'S LIST OF ITEM PICTURES (asked, 42 pictures, 26,452,864 B): 25 of them (16,889,576 B) drawn in none of
+  the 34 pictures, 11 (6,354,392 B) at Level Up alone, 2 (1,100,736 B) at Settings alone (the Pause's build
+  behind it), 4 (2,108,160 B) on two screens or more.
+- THE BASE: 53 pictures (22,490,092 B) drawn in none of the 34: among them the boss bar's family (the two dread
+  bars, the track and its rim, the two name plates and four small parts: 6,581,500 B, drawn where a boss
+  stands: STATED by name, the heavy ride of LA1.1 took no picture with one), banner.save 1,524,180 B,
+  section.strip.iron 1,501,632 B, button.disabled.run970 1,241,280 B, plate.notice 773,396 B, the escape bar's
+  track and rim 1,373,632 B. On ONE screen only: 6 pictures at the chest (4,710,748 B), 14 at Settings
+  (3,633,888 B), 8 at Level Up (1,180,200 B), 1 at Defeat (384,000 B). On two screens or more: 40 pictures,
+  41,758,156 B.
+- THE LAND: 5 sheets of LA1.1's ten (38,846,464 B) drawn in none of the 34: la1-1 (the outer walls), la1-28
+  (Siege-Breaker Ogre), la1-20 (Giant Boar Raider), la1-6 (Boar Raider, elite), la1-18 (Gargoyle Hound, elite).
+  That is no finding of waste: 34 pictures of a ride do not show every body of its level.
+WHY THEY ARE ON THE CARD (READ, src/ui/paint.ts `Kit.card`): a ride's telling sends every picture the ride can
+show to the card before it settles and holds it there through the ride, so that no first use waits for it:
+"at the first Level up seven pictures of the kit went to the card in that frame, 33 ms of it in the wide window
+and 56.5 ms on the iPad" (STATED there, measured before the send was built, software card).
+
+(4) MY PICK. First the plain fact: by the played line nothing need be freed: 254.5 to 255.4 MB of 290 leaves
+34.6 MB, and the 296.5 to 297.4 counts 43.6 MB (over 22.2, kept 21.4) that are not on the card with a land
+(MEASURED: 1.1 MB of over at the peak; the kept bytes are no textures).
+If bytes must leave the card, PICK: THE RIDE'S ITEM PICTURES GO TO THE CARD AT THE HAND THAT SHOWS THEM, not all
+at the ride's telling; the knight's own build stays. At the played peak 23,333,748 B of the 26,452,864 B were
+only held (37 of 42); with every item unlocked the ledger's row is 37.4 MB for 74. No wait: the kit keeps the
+pictures, nothing is fetched. THE COST: the hitch the send was built to take away, at the opening of a Level Up
+or a chest (the ride stands still there): 56.5 ms on the iPad's window for seven pictures (STATED in
+src/ui/paint.ts, software card); a phone's time UNKNOWN. It falls on the same first Level Up whose one-time work
+O1902 weighs (171.6 ms on the iPad, my split of 12:52 AM), so it is against that row's grain: say which weighs
+more. It touches the Level Up's cards, so by the order of Dec 5 it waits for the new Level Up in any case.
+NOT PICKED: (a) the lord's three sheets (la1-13, la1-14, la1-15: 33,120,256 B) loaded at his coming, or the two
+bosses' sheets (Warchief and its standard, Siege-Breaker Ogre: 22,470,656 B) let go at their death: more bytes,
+but a load or a decode inside a live fight, the fault the level's list was built against; (b) the bodies let go
+at the Victory's first picture (109,321,216 B only held there): it lowers the Victory, 244.2 MB, to under the
+ride's own peak of 239.2 MB, so the peak falls by 5.0 MB only, and Retry would load them again; (c) the Treasure
+show's four: 2,886,920 B, a hitch at the chest's opening for 1% of the peak; (d) the boss bar's family,
+6,581,500 B: its first use is a boss's coming, inside a live ride.
+Nothing of this is built.
+
+(5) THE LAND WITH THE HIGHEST FORECAST AFTER LA1: LA4 (STATED, the ledger's lines 522 and 523): its heaviest level
+4, 167.2 MB of 300 MB beside the ledger's 157.5, and 125.2 MB of the tripwire of 290 beside the played 115.5.
+Then LA5 166.0 and 124.1 (level 1), LA8 165.8 and 123.8 (level 2), LA7 165.6 and 123.6 (level 1); LA2, LA3 and
+LA6 hold no pack. THE LINE IS HOLLOW: LA4's pack holds three giants alone (22.8 MB as sheets; LA4.4 loads 9.9
+MB), its ground is 0 frames and 33 of its bodies are "UNKNOWN and in no sum", the lord and every boss among them.
+What LA4 will weigh with its bodies made is UNKNOWN; were it made as LA1 is, its lord's level would stand where
+LA1's does.
+
+NOT RUN: the three other windows (the iPad alone, the window the tripwire judges); a ride of LA1.10 drawn at
+heavy moments (the riders' ride is drawn at its start and its end: what LA1.10's fight draws of its sheets is
+not measured); no phone, no real card; tsc, the quick list and the build were not run again (the tree is
+fc6d1c90 as handed, and this commit moves this report alone). Free disk 3,389,534,208 B (3.39 GB).
+
 ## Dec 7, 2026, 3:37 AM MT: T56, THE PLAYED ROW WRITTEN on the interim joined head c65c0860 from a GREEN ride; my 291.1 MB of the red ride was a double count
 
 THE ORDERS (the lead). 2:36 AM: (A), no row of a red ride; the capture builder records the stored iPad ride anew.

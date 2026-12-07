@@ -13,10 +13,10 @@ import type { LevelId } from '../../../src/sim/contract/index';
 import { laneOf } from '../../../src/scenes/level/footprint';
 import { hazardLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
-import { SceneModel } from '../../../src/scenes/level/model';
 import { NEAR, at, bossBody, bossFixture, enter, own, rideTo, until } from '../../sim/boss/helpers';
 import type { BossFixture } from '../../sim/boss/helpers';
 import { across, along, backOf, edgesOf, expectKept } from './lane-read';
+import { modelLessEdges } from './less-edges';
 import { copy } from './run';
 
 interface Seen { attack: string; once: boolean; box: boolean; tell: number; live: number; cut: number; start: number; len: number }
@@ -26,7 +26,7 @@ interface Seen { attack: string; once: boolean; box: boolean; tell: number; live
  * lays against the rule. Gives what was seen, a lane a row.
  */
 function walk(f: BossFixture, each: () => void): Seen[] {
-  const model = new SceneModel();
+  const model = modelLessEdges();
   const seen = new Map<number, Seen>();
   until(f, () => {
     if (own(f).loop >= 1) return true;

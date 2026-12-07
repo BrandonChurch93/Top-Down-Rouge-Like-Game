@@ -11,8 +11,8 @@
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { BETWEEN_THE_STILTS_KEY, stiltsOwn } from '../../../src/sim/boss/warlord-la7';
-import { ticksOf } from '../../../src/sim/contract/index';
-import type { State } from '../../../src/sim/contract/index';
+import { placeFree, solidsOf, stopsGround, ticksOf } from '../../../src/sim/contract/index';
+import type { Enemy, State } from '../../../src/sim/contract/index';
 import { STEER_GRID, buildModules, createSim } from '../../../src/sim/index';
 import { phasing } from '../../../src/sim/rider/index';
 import type { InputBody } from '../../../src/sim/index';
@@ -103,6 +103,14 @@ interface Ride {
    * or clear again (or the stilts were planted, or a grace ran).
    */
   stood: { times: number; deepestL: number; longestTicks: number };
+  /**
+   * THE CARRY (the lead's bound of Dec 7, 2026, 7:55 AM MT; `beyondStride`): on the strides of the body at
+   * him after which he stood inside its rim, stilts not planted wide and no grace running: how many stood in
+   * the open and were asked the bound; how many stood at the ring's wall or at a solid (`inTheOpen`), where
+   * kit/addenda/008-a-boss-over-the-knight.md answers and the bound is not asked; the most he stood deeper
+   * inside the rim than the body moved on that same step, in L, over the strides asked (0 where never deeper).
+   */
+  carry: { asked: number; atWall: number; beyondL: number };
   /** The ticks he stood on its rim (his circle touching its), stilts not planted and no grace running. */
   onRim: number;
   /** The Herald's body circle, in L. */
@@ -128,6 +136,52 @@ function stepOf(riderWas: Place, riderNow: Place, bodyWas: Place, bodyNow: Place
   };
 }
 
+/**
+ * How much deeper inside the body's rim he stands after a step than the body moved on that same step, in L
+ * (under 0 where he stands less deep than the stride).
+ * PICK (the lead's, his ruling of Dec 7, 2026, 7:55 AM MT, a working bound; the plan gives the case no
+ * number): in the open, on a step where the body strides at him, he stands inside the body's circle after
+ * that step by no more than the length the body moved on that same step, plus this file's HAIR. It follows
+ * from the built rule and from no guess: game-plan/ENEMIES-bosses.md l.128 "Walking into a resting boss
+ * gives a soft shove, no damage"; game-plan/BALANCE-feel.md l.250 "Giant, Boss, and Lord bodies are
+ * solid-slide (tangent slide at full tangent speed, zero hard pin)"; src/sim/rider/index.ts, shoveOff's
+ * PICK of Dec 2, 2026, 9:45 PM MT: "a body that walks onto him carries him at its front and never stands
+ * over him". The shove of a tick brings him to the rim after his own step; the body's step of that tick is
+ * all that can lie over him at its end. To undo: take the check on `carry.beyondL` out; the print stays.
+ */
+function beyondStride(riderNow: Place, bodyWas: Place, bodyNow: Place, rim: number): number {
+  return rim - far(riderNow, bodyNow) - far(bodyNow, bodyWas);
+}
+
+/**
+ * IN THE OPEN, or at a wall or a solid: told by the places alone, and not by the shove (a test of the shove
+ * may not ask the shove where it is free). The place the shove straight out would bring him to, on the
+ * body's rim on the line from the body's middle through him, is free for his circle: inside the fight's
+ * locked ring by his radius (the rider's holdInRing), inside the level's ground by his radius where it has
+ * a bound (holdInWalls), and clear of every solid near it that stops a body on the ground (the field's
+ * solidsNear, or the state's list where the field has none; solids.ts, placeFree). Where it is not, a wall
+ * or a solid stops the shove: there kit/addenda/008-a-boss-over-the-knight.md answers (rule 1: the part it
+ * cannot push goes sideways round the body) and the lead's bound is not asked.
+ */
+function inTheOpen(sim: ReturnType<typeof createSim>, body: Enemy, rim: number, riderR: number): boolean {
+  const state = sim.state;
+  const him = state.rider.pos;
+  const away = far(him, body.pos);
+  if (away <= HAIR) return false;
+  const out = { x: body.pos.x + ((him.x - body.pos.x) / away) * rim, y: body.pos.y + ((him.y - body.pos.y) / away) * rim };
+  const ring = state.boss === null ? null : state.boss.ring;
+  if (ring !== null && ring.locked && far(out, ring) > ring.r - riderR + HAIR) return false;
+  const ground = state.field.bounds;
+  if (ground !== undefined) {
+    if (ground.x0 !== null && out.x < ground.x0 + riderR - HAIR) return false;
+    if (ground.x1 !== null && out.x > ground.x1 - riderR + HAIR) return false;
+    if (ground.y0 !== null && out.y < ground.y0 + riderR - HAIR) return false;
+    if (ground.y1 !== null && out.y > ground.y1 - riderR + HAIR) return false;
+  }
+  const near = sim.modules.field.solidsNear?.(state, sim.ctx, out, riderR) ?? solidsOf(state);
+  return placeFree(near.filter((solid) => stopsGround(solid)), out.x, out.y, riderR, -HAIR);
+}
+
 /** The topples a ride is ridden to: a count of the test, no number of the game. */
 const TOPPLES = 3;
 
@@ -141,7 +195,7 @@ function ride(strong: boolean, seed: number, under: boolean, plantings?: number)
   state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < who);
   state.clock.wave = ticksOf(row.fights[who]!.atS) - 1;
   const rider = new UnderTheHerald(new EveryTickRider(seed), under);
-  const out: Ride = { level: where.level, planted: 0, topples: [], into: { wide: 0, grace: 0, neither: 0 }, strides: 0, stood: { times: 0, deepestL: 0, longestTicks: 0 }, onRim: 0, bodyR: 0 };
+  const out: Ride = { level: where.level, planted: 0, topples: [], into: { wide: 0, grace: 0, neither: 0 }, strides: 0, stood: { times: 0, deepestL: 0, longestTicks: 0 }, carry: { asked: 0, atWall: 0, beyondL: 0 }, onRim: 0, bodyR: 0 };
   // The guard of the ride: as long as the level's waves last, a length of the data.
   const cap = ticksOf(row.lengthS);
   const riderR = data.number('rider_body_radius_L');
@@ -181,6 +235,13 @@ function ride(strong: boolean, seed: number, under: boolean, plantings?: number)
     }
     const bare = !own.wide && !wasWide && !grace;
     if (step.bodys && bare) out.strides += 1;
+    // The carry: asked of a stride after which he stands inside the rim, where he stands in the open.
+    if (step.bodys && bare && bodyWas !== null && away < rim - HAIR) {
+      if (inTheOpen(sim, body, rim, riderR)) {
+        out.carry.asked += 1;
+        out.carry.beyondL = Math.max(out.carry.beyondL, beyondStride(state.rider.pos, bodyWas, body.pos, rim));
+      } else out.carry.atWall += 1;
+    }
     // The standing knight: begun by a stride over him from the rim or from clear of it; it runs while he stands inside the rim.
     if (!bare || away >= rim - HAIR) standing = 0;
     else if (standing > 0) standing += 1;
@@ -217,17 +278,20 @@ describe('Between the Stilts in a ridden game of land 7 (l.166, l.167; OWED O263
       // its body with no grace running, and a topple earned so.
       expect(got.into.wide).toBeGreaterThan(0);
       expect(got.topples.some((t) => !t.grace)).toBe(true);
+      expect(got.carry.beyondL).toBeLessThanOrEqual(HAIR);
     }, LONG);
 
     it(`${r.name}: while the stilts are not planted wide its body stands solid against him: with no grace running he rides onto its rim and no step of his goes deeper`, () => {
       const under = ride(r.strong, r.seed, true);
       expect(under.into.neither).toBe(0);
       expect(under.onRim).toBeGreaterThan(0);
+      expect(under.carry.beyondL).toBeLessThanOrEqual(HAIR);
       // The other rider, who rides at it all the same and away while the stilts are planted, through as many plantings.
       const other = ride(r.strong, r.seed, false, under.planted);
       expect(other.planted).toBeGreaterThan(under.planted);
       expect(other.into.neither).toBe(0);
       expect(other.onRim).toBeGreaterThan(0);
+      expect(other.carry.beyondL).toBeLessThanOrEqual(HAIR);
     }, LONG);
   }
 });
@@ -241,7 +305,7 @@ const STRIDE_SEEDS = [20261207, 20261252] as const;
 /** The parts of the knight's radius a step of the pure cases is: a count of the test, no number of the game. */
 const PARTS = 4;
 /** A ride's count of the body's strides and its measure of the standing knight, in words. */
-const said = (r: Ride): string => `the body's strides at him ${r.strides}; laid over him ${r.stood.times} times; deepest inside the rim ${r.stood.deepestL} L; most ticks running ${r.stood.longestTicks}`;
+const said = (r: Ride): string => `the body's strides at him ${r.strides}; laid over him ${r.stood.times} times; deepest inside the rim ${r.stood.deepestL} L; most ticks running ${r.stood.longestTicks}; strides asked the carry's bound in the open ${r.carry.asked}, at a wall or a solid ${r.carry.atWall}; deepest beyond the body's own stride ${r.carry.beyondL} L`;
 
 describe('Between the Stilts: a stride of the Herald\'s body at a standing knight is no step of his (the lead\'s ruling of Dec 7, 2026, 5:49 AM MT)', () => {
   for (const seed of STRIDE_SEEDS) {
@@ -251,6 +315,9 @@ describe('Between the Stilts: a stride of the Herald\'s body at a standing knigh
       expect(other.planted).toBeGreaterThan(under.planted);
       expect(other.into.neither).toBe(0);
       expect(other.onRim).toBeGreaterThan(0);
+      // The lead's bound (beyondStride): in the open the body's stride lies over him by no more than the stride.
+      expect(under.carry.beyondL).toBeLessThanOrEqual(HAIR);
+      expect(other.carry.beyondL).toBeLessThanOrEqual(HAIR);
       // Printed, not held: the rides are the rules' own and another turn of the guards makes another ride.
       console.info(`READING the standing knight, the plain form, seed ${seed}, the other rider: ${said(other)}`);
     }, LONG);
@@ -272,6 +339,14 @@ describe('Between the Stilts: a stride of the Herald\'s body at a standing knigh
     expect(stepOf(onRim, { x: RIM - STRIDE, y: 0 }, bodyAt, { x: STRIDE, y: 0 }, RIM)).toEqual({ his: true, bodys: true });
     expect(stepOf(onRim, onRim, bodyAt, bodyAt, RIM)).toEqual({ his: false, bodys: false });
     expect(stepOf(onRim, { x: RIM + STRIDE, y: 0 }, bodyAt, { x: -STRIDE, y: 0 }, RIM)).toEqual({ his: false, bodys: false });
+  });
+  it('the carry: a body that strides once at a knight on its rim lies over him by its stride and no more; one that strides again with no shove between lies deeper than its stride', () => {
+    const once = { x: STRIDE, y: 0 };
+    const twice = { x: STRIDE + STRIDE, y: 0 };
+    expect(Math.abs(beyondStride(onRim, bodyAt, once, RIM))).toBeLessThanOrEqual(HAIR);
+    expect(beyondStride(onRim, once, twice, RIM)).toBeGreaterThan(HAIR);
+    // Carried at its front: he is on the rim again before the next stride, and that stride is all that lies over him.
+    expect(Math.abs(beyondStride({ x: RIM + STRIDE, y: 0 }, once, twice, RIM))).toBeLessThanOrEqual(HAIR);
   });
   it('a knight who rides at a body from clear of it and stops short of the circle it stood on, while the body strides over him: the body\'s stride alone', () => {
     const clear = { x: RIM + STRIDE + STRIDE, y: 0 };

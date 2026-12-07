@@ -55,10 +55,24 @@ const DEEP_SHARE = 0.3;
 const REACH = 0.25;
 const TELL_T = 0.4;
 const MAKER = 31;
+// How far beside a place a line is asked again where none lies on the place itself, in L, and how much of
+// that the second way moves: a place of the lattice may lie on the very side two pieces of a cut share.
+const SIDE = 1e-7;
+const SKEW = 0.37;
+// A line of the edges' listing is laid whole, or in a fade at a box at a strength above nothing (the lead's
+// order of Dec 7, 2026, 3:12 AM MT; numbers.ts, EDGE_FADE; edge-fade.test.ts holds the fade's own law).
+// HOW NEAR A BOX A PLACE OF A LINE MAY BE BARE, in breadths of the two lines together: since the cure of
+// Dec 7, 2026, 5:20 AM MT (the fading box) a line ends SQUARE TO ITSELF where its breadth first meets a box
+// (src/world/marks/edge-ends.ts, covered), no longer along the box's own side, so where a line meets a box
+// aslant, or passes its corner, the places of that stretch beside the box are bare: none farther from the
+// box than the line is broad, the way off a ring a straight part may lie and the sliver a fade's end is
+// drawn in by. Farther than this from every box a place of the whole lines wears a line.
+const BARE_BREADTHS = 2;
 
 const N = paintNumbers();
 const W = widths(N, POINT_L, true);
 const TOL = W.pale * STRIP.rimOff;
+const BARE = BARE_BREADTHS * (W.dark + W.pale);
 /** The plan's ivory, the line of a hole's sides (hole.test.ts), by its name of the data. */
 const IVORY = parseInt(settingWord('edge_ivory_rgb').slice(1), 16);
 
@@ -104,7 +118,7 @@ const shell = (it: WorldItem): WorldItem => ({ ...it, seen: SPENT.word }) as Wor
 const boxAbout = (x: number, y: number, half: number, wide: number): LaidBox => ({ x0: x - half, y0: y - wide, x1: x + half, y1: y + wide });
 const inBox = (b: LaidBox, x: number, y: number, by: number): boolean => x > b.x0 + by && x < b.x1 - by && y > b.y0 + by && y < b.y1 - by;
 /** A sink that says the knight's box, and counts the askings. */
-const rider = (box: LaidBox | null, asked: { n: number } = { n: 0 }): Partial<WorldSink> => ({ riderBox: () => { asked.n++; return box; } }) as Partial<WorldSink>;
+const rider = (box: LaidBox | null, asked: { n: number } = { n: 0 }): Partial<WorldSink> => ({ riderBox: () => { asked.n++; return box; }, coverBox: () => null }) as Partial<WorldSink>;
 /** A sink that says the knight's box and a maker's. */
 const both = (riderBox: LaidBox | null, makerBox: LaidBox | null, asked: number[] = []): Partial<WorldSink> => ({ ...rider(riderBox), laidBox: (id: number) => { asked.push(id); return makerBox; } });
 /** No picture of the knight is laid: the edges whole (the PICK above). */
@@ -115,7 +129,7 @@ const edgesOf = (it: WorldItem, now: number, more: Partial<WorldSink> = NO_RIDER
 /** The last parts of a list, as many as another has. */
 const tail = (parts: readonly Part[], n: number): Part[] => parts.slice(parts.length - n);
 
-/** Hold lines cut by boxes against the same lines whole, place by place: nothing in a box, the same lines outside them. */
+/** Hold lines cut by boxes against the same lines whole, place by place: nothing in a box, the same lines outside them (farther than BARE). */
 function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], boxes: readonly LaidBox[]): { inside: number; deep: number; clear: number; taken: number } {
   const wholeAt = reader(whole);
   const cutAt = reader(cut);
@@ -133,12 +147,12 @@ function held(mark: WorldItem, whole: readonly Part[], cut: readonly Part[], box
       if (cutAt(x, y) !== 0) faults.push(`a line inside a box at (${x}, ${y})`);
       continue;
     }
-    if (boxes.some((b) => inBox(b, x, y, -(TOL + d)))) continue;
+    if (boxes.some((b) => inBox(b, x, y, -(Math.max(TOL, BARE) + d)))) continue;
     const here = wholeAt(x, y) > 0;
     const near = about.map(([dx, dy]) => wholeAt(x + dx, y + dy) > 0);
     if (here && near.every(Boolean)) {
       deep++;
-      if (!(cutAt(x, y) > 0)) faults.push(`no line outside the boxes at (${x}, ${y})`);
+      if (!(cutAt(x, y) > 0) && !(cutAt(x + SIDE, y + SIDE * SKEW) > 0 && cutAt(x - SIDE, y - SIDE * SKEW) > 0)) faults.push(`no line outside the boxes at (${x}, ${y})`);
     } else if (!here && !near.some(Boolean)) {
       clear++;
       if (cutAt(x, y) !== 0) faults.push(`a line off the whole lines at (${x}, ${y})`);
@@ -311,7 +325,8 @@ describe('never over the rider (ENEMIES-lords.md l.31; WorldSink.riderBox)', () 
         const cut = edgesOf(mark, LATER, rider(box));
         for (const p of cut) {
           expect([N.edge, N.palette.bright]).toContain(p.colour);
-          expect(p.alpha).toBe(1);
+          expect(p.alpha).toBeGreaterThan(0);
+          expect(p.alpha).toBeLessThanOrEqual(1);
         }
         const seen = held(mark, whole, cut, [box]);
         expect(seen.deep, 'places of the lines outside the box were asked').toBeGreaterThan(0);
@@ -337,7 +352,7 @@ describe('never over the rider (ENEMIES-lords.md l.31; WorldSink.riderBox)', () 
   it('the sink\'s box is read and not kept: the same object with other numbers at the next asking cuts by the new numbers', () => {
     const mark = { ...SHAPES['a disk']!, ...LIVE } as WorldItem;
     const own = { x0: 0, y0: 0, x1: 0, y1: 0 };
-    const sinkOf = (b: LaidBox): Partial<WorldSink> => ({ riderBox: () => Object.assign(own, b) }) as Partial<WorldSink>;
+    const sinkOf = (b: LaidBox): Partial<WorldSink> => ({ riderBox: () => Object.assign(own, b), coverBox: () => null }) as Partial<WorldSink>;
     const a = boxAbout(AT.x - 0.9, AT.y, 0.5, 0.5);
     const b = boxAbout(AT.x + 0.9, AT.y, 0.5, 0.5);
     const first = edgesOf(mark, LATER, sinkOf(a));
@@ -347,7 +362,7 @@ describe('never over the rider (ENEMIES-lords.md l.31; WorldSink.riderBox)', () 
     expect(first).not.toEqual(then);
     // One object for both words (the contract: "the sink's own, used again at the next asking"): each box cuts by the numbers of its own asking.
     const made = { ...mark, maker: MAKER } as WorldItem;
-    const oneObject: Partial<WorldSink> = { riderBox: () => Object.assign(own, a), laidBox: () => Object.assign(own, b) } as Partial<WorldSink>;
+    const oneObject: Partial<WorldSink> = { riderBox: () => Object.assign(own, a), laidBox: () => Object.assign(own, b), coverBox: () => null } as Partial<WorldSink>;
     const got = edgesOf(made, LATER, oneObject);
     expect(got).toEqual(edgesOf(made, LATER, both(a, b)));
     expect(got).not.toEqual(first);
@@ -477,7 +492,7 @@ describe('the edges are never more than the edges', () => {
 
   it('a throw of either word of the sink never stops the picture and lays nothing above the weapons', () => {
     const throwing: Partial<WorldSink>[] = [
-      { riderBox: () => { throw new Error('the test\'s sink cannot say the knight'); } } as Partial<WorldSink>,
+      { riderBox: () => { throw new Error('the test\'s sink cannot say the knight'); }, coverBox: () => null } as Partial<WorldSink>,
       { ...NO_RIDER, laidBox: () => { throw new Error('the test\'s sink cannot say the maker'); } },
     ];
     for (const more of throwing) {

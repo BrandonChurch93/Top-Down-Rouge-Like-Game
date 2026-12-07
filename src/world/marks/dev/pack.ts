@@ -25,6 +25,8 @@ import { rimOver, rimsLaid } from './rim-over';
 import type { RimShow } from './rim-over';
 import type { RimLine } from './rim';
 import { lineGame, linesSeen } from './line-game';
+import { edgesGame, edgesSeen } from './edges-game';
+import type { EdgesShow } from './edges-game';
 import type { LineShow } from './line-game';
 import { castOver, stripesOffered } from './patch-cast';
 import { trailOver, trailsHanded } from './trail-hand';
@@ -40,6 +42,8 @@ import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
 import { sparkCard } from './spark-lay';
+import { fadeKeyLaid, fadeOver, fadesHanded } from './snag-hand';
+import { snagCard } from './snag-lay';
 import { gustSettleReachL, gustSettleStepOf } from '../gust';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -94,6 +98,10 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
+  // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
+  // `wired`: nothing is handed; the scene lists the fade itself (below, after the state was shown).
+  const snagWired = asked.lay === 'snag' && asked.wired === true && asked.fade !== undefined;
+  fadeOver(asked.lay === 'snag' && asked.fade !== undefined && !snagWired ? { tick: asked.fade, ticks: snagCard().fadeTicks } : null);
   // `still`: the picture held still (dev/cut.ts, MARKS 60): the player's Screen shake handed as none; a dev
   // page's own setting, the game's is the player's (game-plan/GAME-PLAN-settings.md l.35).
   (scene as { setScreenShake?: (pct: number | null) => void }).setScreenShake?.(asked.still === true ? STILL : null);
@@ -105,6 +113,24 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   state.clock.wave = tick;
   state.run.gateTick = tick;
   scene.tick(state, []);
+  if (snagWired) {
+    // THE SCENE'S OWN FADE (its row O1898, src/scenes/level/patch-fades.ts): the scene has now seen the snag
+    // on its last live tick. The rules take a snag out in the clean-up of the tick its live time ends, so
+    // the state of that tick is the first without it: the page takes it off the same way and shows the
+    // state `fade` ticks after that end. Nothing is handed to the painter: the scene lists the patch on
+    // with `endAt` and `keptUntil`, and the game's own row lays it.
+    const name = snagCard().name;
+    const snags = state.hazards.filter((h) => h.attack === name);
+    if (snags.length === 0) throw new Error('The lay snag, wired: no snag stands in the state');
+    const end = Math.max(...snags.map((h) => h.endAt));
+    if (end !== tick + 1) throw new Error(`The lay snag, wired: the state must be the snag's last live tick (its live time ends on the tick ${end}, the state's is ${tick}): ask the step of its live ticks less one`);
+    for (let i = state.hazards.length - 1; i >= 0; i--) if (state.hazards[i]!.attack === name) state.hazards.splice(i, 1);
+    const later = end + (asked.fade ?? 0);
+    state.clock.tick = later;
+    state.clock.wave = later;
+    state.run.gateTick = later;
+    scene.tick(state, []);
+  }
   shown = state;
   const px = Math.max(width / v.w, height / v.h);
   return {
@@ -153,6 +179,12 @@ const packDev = {
     const state = shown;
     lineGame(show, (mark) => makerIn(state, mark));
   },
+  /** The game's own edges' listing shown the page's way from now on (dev/edges-game.ts), or as the game lays it (null). */
+  setEdges(show: EdgesShow | null): void {
+    edgesGame(show);
+  },
+  /** How many items with `edges` reached the page so far (dev/edges-game.ts). */
+  edgesSeen,
   /** How many dust trails the page handed the painter since it began (dev/trail-hand.ts). */
   trailsHanded,
   /** How many entry marks the page handed the painter since it began (dev/entry-hand.ts). */
@@ -199,6 +231,14 @@ const packDev = {
   sparkCard(): { name: string; radius: number; hz: number; delay: number; strike: number } {
     const card = sparkCard();
     return { name: card.name, radius: card.radiusL, hz: card.hz, delay: card.delayTicks, strike: card.strikeTicks };
+  },
+  /** How many patches the page laid in a fade since it began, and the key the last one wore (dev/snag-hand.ts). */
+  fadesHanded,
+  fadeKeyLaid,
+  /** Of the lay `snag` (dev/snag-lay.ts): the snag's radius in L, the rules' ticks in a second, how many its tell, its live time and its fade last. */
+  snagCard(): { name: string; radius: number; hz: number; tell: number; live: number; fade: number } {
+    const card = snagCard();
+    return { name: card.name, radius: card.radiusL, hz: card.hz, tell: card.tellTicks, live: card.liveTicks, fade: card.fadeTicks };
   },
   /** How many second items of a danger mark (R123) reached the page while a view was set. */
   linesSeen,
@@ -255,6 +295,28 @@ const packDev = {
   rideCard(): void {
     stage.renderer.render(top);
     finish(stage);
+  },
+  /**
+   * The boxes the view says of the picture last drawn (src/scenes/level/view.ts, riderBox and laidBox: the
+   * sink's two words the edges of a mark are cut by), in L of the world, and each enemy's by his id; null
+   * where the view says none.
+   */
+  boxes(): { rider: { x0: number; y0: number; x1: number; y1: number } | null; laid: { id: number; x0: number; y0: number; x1: number; y1: number }[]; cover: { x0: number; y0: number; x1: number; y1: number }[] | null } {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    const view = scene as unknown as { riderBox(): { x0: number; y0: number; x1: number; y1: number } | null; laidBox(id: number): { x0: number; y0: number; x1: number; y1: number } | null; coverBox?(i: number): { x0: number; y0: number; x1: number; y1: number } | null };
+    const r = view.riderBox();
+    const laid: { id: number; x0: number; y0: number; x1: number; y1: number }[] = [];
+    for (const e of shown.enemies) {
+      const b = view.laidBox(e.id);
+      if (b) laid.push({ id: e.id, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 });
+    }
+    // The list of the bodies' and the health marks' boxes (WorldSink.coverBox, as the view says it after the picture); null: this view has no such door.
+    let cover: { x0: number; y0: number; x1: number; y1: number }[] | null = null;
+    if (typeof view.coverBox === 'function') {
+      cover = [];
+      for (let i = 0, b = view.coverBox(i); b; i += 1, b = view.coverBox(i)) cover.push({ x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 });
+    }
+    return { rider: r ? { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 } : null, laid, cover };
   },
   /** Nothing: what a call into the page costs by itself. */
   nothing(): number { return 0; },
