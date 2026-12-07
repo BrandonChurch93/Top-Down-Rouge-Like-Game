@@ -1,3 +1,56 @@
+## Dec 6, 2026, 5:38 PM MT: A SLOW PATCH THE WALLS CUT AT HIS PIVOT DOES NOT SLOW HIM (slowShare and the way out); O1770 IS BUILT ALREADY
+
+Branch `agent/rider-field-o447`. The measured head is a037789de8838ec2b0b8a9e8dbbb87233aa36d88, two commits
+over the hand-in for T54 (33f9e0c9): 0c52e001 (the red: 3 of 11, tsc 0) and a037789d (the cure). This report
+is the one commit after it, no code and no test in it. MANIFEST not moved.
+
+THE ROW (the lead, 2:41 PM MT, found by the elites builder on BRIAR 1; my yes taken at 3:19 PM): "slowShare
+reads the whole disk of a snag and no key, so behind a gate the rider is slowed by a snag the picture cuts;
+his pick: slowShare skips a hazard that clippedAt cuts at the pivot of the rider". The plan:
+game-plan/GAME-PLAN-settings.md l.138 ("act when the ground pivot is inside the painted shape");
+ENEMIES-behaviours.md l.540 ("clipped to dry playable floor at lock"), l.542, l.39.
+
+AS BUILT
+- Step 5 (src/sim/rider/words.ts, slowShare(hazards, centre, cut)): a live slow patch that carries the walls'
+  clip and that the contract's clippedAt cuts at his pivot is skipped; the caller (src/sim/rider/index.ts)
+  gives that one reading. The data's fault (a share that is no share) throws before the cut is asked.
+  Nothing is kept: the wall gone, he is slowed from that tick.
+- The way out (src/sim/rider/way-out.ts): a patch carries its hazard where it has the key; the probe's pace
+  skips it at a place a wall cuts it from; it bears on no disk about a pivot so cut, as a damage shape so
+  cut; and a clipped patch no wall can cut at any place he can come to is read as one with no key, by the
+  reckoning that stands for damage.
+PICK (1): src/sim/rider/way-out.ts, gather: the row names slowShare alone; I read ENEMIES-behaviours.md l.39
+("at the rider's actual speed after any crowd yield or Briar Snags slow") as asking the probe to read the
+cut as his step does. To undo: no `cut` on a patch.
+THE TEST: tests/sim/rider/slow-clip.test.ts, 12 tests. ONE CLAUSE OF THE RED AMENDED IN THE CURE, its scene
+was wrong: a wall that stands out of the line between the patch's centre and him casts a shadow of its own,
+so with the key the way out lies in that shadow (later than on open ground), where the red said none; with no
+key none, as before. The other ten of the red stand as written.
+STATED: no snag carries `clip: 'walls'` on this head (the elites' BRIAR 1 mend adds it), so no ride reads
+the cut yet.
+
+MEASURED on a037789d, one run alone and niced, 5:17:56 to 5:38:17 PM MT:
+- tsc --noEmit: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field`: 93 files passed, 0 failed; 2,017 tests passed, 5 expected
+  fail, 0 failed, 0 skipped (638.97 s). 92 files and 2,005 on 54f196ff; the one file and twelve tests more
+  are slow-clip.
+- `node tools/replay.mjs replays/*.json judged/*.json`: 12 of 15 equal at every checkpoint and at the end;
+  the 3 that move are the upright-phone judged rides the lever on moves (the capture builder stores them anew
+  on the joined head), at the same checkpoints (46 of 117, 62 of 127, 33 of 43) and with THE SAME END HASHES
+  as on 54f196ff: 753e3d03d8e83a73, 18af2c00e449df02, cfdc0b9466a44c63. So this cure moves none of the 15.
+- `npm run build`: exit 0.
+NOT RUN on it: the whole `npm test` (begun on this report's head after the mail, alone); `npm run bots`;
+the play proof.
+
+NOT BEGUN: the lead's row of 5:29 PM (the named limit of O1300: the way out types its list by HazardShape,
+red first, before the first holed hazard rides). It is next after the whole run of O447 (c) is started.
+
+O1770 (the mapper's row of 3:27 PM: "no hurt at a level's start until the knight first steers or 5.0 s is
+not built"): IT IS BUILT. Addendum 042 was built red first in 6b45a333 and f99c5577, handed in as 71575c19
+(taken for T53 at 11:54 AM) and is on main d76bc4f5 (MEASURED: `git merge-base --is-ancestor 71575c19
+d76bc4f5`). The row's word was STATED from a mail of 8:33 AM, before the build. Its test:
+tests/sim/rider/start-safe.test.ts, green in the 92 files above. Nothing to build.
+
 # Agent B, the rider and the field: reports, newest on top
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
