@@ -10,6 +10,7 @@
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, read by its place in the plan's words (THE SEAM OF THE DATA: the data names none of them).
 import { sin } from '../../../core/math';
+import { wholeOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf } from './cards';
 import { followedBy, frontFoot, heldMarks, hold, holdInRing, holdMend, laid, lay, layLane, printLane, seenToItsEnd, shield, spend } from './frame';
@@ -408,7 +409,7 @@ function avalancheGate(code: string, heading: string): LordCard {
       // fan whose front travels inside it (T53, DANGER_MARK_KINDS).
       for (const s of placements[firstLegal(c, strikeAt, placements)]!) {
         const h = lay(c, this, s, strikeAt, of);
-        h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
+        h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
       }
       return of;
     },
