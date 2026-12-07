@@ -19,7 +19,7 @@ import type { HandDetail } from '../../../src/ui/binders/hand-detail';
 import { bind } from '../../../src/ui/binders/level_up';
 import { LINES } from '../../../src/ui/binders/stable';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { widths } from '../../../src/ui/own-words';
+import { LINE_HEIGHT, needOf, widths } from '../../../src/ui/own-words';
 import { nameOf, words } from '../../../src/ui/words';
 import { makeCore, toHand } from '../../app/helpers';
 import { carried, FAMILIES, G2_READS_FILES_MS, importsOf, laps, said } from './g2-kit';
@@ -294,6 +294,90 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     // The door told, of these four hands, a tool that is ready, one that is spent and one with no item to work on.
     expect((['ready', 'used', 'noItem'] as const).filter((word) => !met.has(word))).toEqual([]);
     console.info(`[hand-detail] the door told of four hands on ${hands.length} files: ${[...met].sort().join(', ')}`);
+  }, G2_READS_FILES_MS);
+
+  it('A TOOL\'S PLATE RESTS AS THE SHEET DOES, as far as it may give (its foot up by a line of its words, its top up by their height or down by half the air of a side): its top and its foot cut through no row of letters, no small picture and no other tool of the hand under it where such a rest lies within that, and through the fewest where none does; its foot rests as near over its tool as that lets it, then its top as near its lines; its words stand together in its middle', () => {
+    // The lead's ruling of Dec 6, 2026, 2:16 PM MT on the fault "the tool's caption lies over the last line of
+    // the card above it": "it rests as the sheet does, its top on a border of a line of the card above; red first".
+    interface Span { name: string; x: number; right: number; top: number; foot: number }
+    const spanOf = (el: LayoutElement, x = NONE, y = NONE): Span => ({ name: el.name, x: x + el.box![X]!, right: x + el.box![X]! + el.box![W]!, top: y + el.box![Y]!, foot: y + el.box![Y]! + el.box![H]! });
+    const shownKids = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => k.hidden !== true && k.box !== undefined);
+    /**
+     * What a thing shows that an edge may not cut. Its rows of words: as many as its words need in its width, set
+     * in its box as the composer sets them, each as high as its letters (the leading between two rows is air, and
+     * an edge may stand in it). A small picture (a pip, a picture beside a line: no taller than `tall`, a tool), whole.
+     */
+    const rowsOf = (el: LayoutElement, x: number, y: number, file: Carried['file'], tall: number): Span[] => {
+      const own: Span[] = [];
+      const whole = spanOf(el, x, y);
+      if (said(el) !== '' || el.name_id !== undefined) {
+        // Where the rows are not sure (words beside an icon, words that ask more than their box), the whole box stands for them.
+        const need = el.icon === undefined ? needOf(el, file) : null;
+        if (need === null || need.lines < ONE || need.height > whole.foot - whole.top + DUST) own.push(whole);
+        else {
+          const air = whole.foot - whole.top - need.height;
+          const first = whole.top + (el.valign === 'top' ? NONE : el.valign === 'bottom' ? air : air / (ONE + ONE));
+          const high = need.height / need.lines;
+          const lead = Math.max(NONE, high - high / (el.line_height ?? LINE_HEIGHT)) / (ONE + ONE);
+          for (let n = NONE; n < need.lines; n++) own.push({ ...whole, name: `${el.name} row ${n + ONE}`, top: first + n * high + lead, foot: first + (n + ONE) * high - lead });
+        }
+      } else if (shownKids(el).length === NONE && (el.picture !== undefined || el.part !== undefined) && whole.foot - whole.top <= tall + DUST) own.push(whole);
+      return [...own, ...shownKids(el).flatMap((k) => rowsOf(k, x + el.box![X]!, y + el.box![Y]!, file, tall))];
+    };
+    const faults: string[] = [];
+    let moved = NONE;
+    let stood = NONE;
+    let clear = NONE;
+    let cutting = NONE;
+    for (const h of hands) {
+      const over = h.elements.slice(h.elements.findIndex((el) => el.name === PAGE) + ONE).filter((el) => el.hidden !== true && el.box !== undefined);
+      for (const tool of h.tools) {
+        // What the hand lays under a tool's plate: every other tool, whole, every row of words and every small picture.
+        const things: Span[] = over.filter((el) => el.name !== tool.name).flatMap((el) => (isTool(el) ? [spanOf(el)] : rowsOf(el, NONE, NONE, h.of.file, tool.box![H]!)));
+        for (const off of [false, true]) {
+          const dimmed: Laid = { ...h, elements: structuredClone(h.elements) };
+          const mine = dimmed.elements.find((el) => el.name === tool.name)!;
+          if (off) mine.off = true; else delete mine.off;
+          const { sheet } = sheetOf(dimmed, { tool: tool.name });
+          const at = `${h.at} ${tool.name} ${off ? 'off' : 'on'}`;
+          const [left, right, top, foot] = [sheet!.box![X]!, sheet!.box![X]! + sheet!.box![W]!, sheet!.box![Y]!, sheet!.box![Y]! + sheet!.box![H]!];
+          const under = things.filter((t) => t.x < right - DUST && left < t.right - DUST);
+          const cuts = (edge: number): string[] => under.filter((t) => t.top + DUST < edge && edge < t.foot - DUST).map((t) => t.name);
+          // Its words together in its middle: the air over the first line is the air under the last.
+          const lines = shownKids(sheet!);
+          const [first, last] = [Math.min(...lines.map((el) => el.box![Y]!)), Math.max(...lines.map((el) => el.box![Y]! + el.box![H]!))];
+          if (Math.abs(first - (sheet!.box![H]! - last)) > DUST) faults.push(`${at}: the air over its words is ${first}, under them ${sheet!.box![H]! - last}`);
+          // As tall as its lines with the air of its sides about them, it was laid with its foot half that
+          // air over its tool: from `laidTop` to `laidFoot`. A line of its own words is `line` high.
+          const air = Math.min(...lines.map((el) => el.box![X]!));
+          const need = last - first + air * (ONE + ONE);
+          const line = lines[NONE]!.box![H]! / (lines[NONE]!.lines ?? ONE);
+          const laidFoot = tool.box![Y]! - air / (ONE + ONE);
+          const laidTop = laidFoot - need;
+          // Every place it may take: its foot up to a line over where it was laid; its top up to the height of
+          // its words over what its lines ask, or under that by half the air of a side (the plate a little
+          // tighter about its words); each where it was laid or on a border of a thing under it; on the page.
+          const edges = [h.page[Y]!, ...under.flatMap((t) => [t.top, t.foot])];
+          const places = [laidFoot, ...edges].filter((f) => f <= laidFoot + DUST && f >= laidFoot - line - DUST)
+            .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + air / (ONE + ONE) + DUST && t >= f - need - (last - first) - DUST && t >= h.page[Y]! - DUST).map((t): [number, number] => [t, f]));
+          const cutBy = (t: number, f: number): number => cuts(t).length + cuts(f).length;
+          const mine2 = cutBy(top, foot);
+          if (!places.some(([t, f]) => Math.abs(t - top) < DUST && Math.abs(f - foot) < DUST)) { faults.push(`${at}: it stands from ${top} to ${foot}, which is none of its places (laid from ${laidTop} to ${laidFoot}, a line is ${line}, its words ${last - first})`); continue; }
+          const least = Math.min(...places.map(([t, f]) => cutBy(t, f)));
+          if (mine2 > least) faults.push(`${at}: it cuts ${[...cuts(top), ...cuts(foot)].join(', ')}; a place within a line cuts ${least}`);
+          // Of the places that cut as little: the foot nearest its tool, then the top nearest where its lines ask it.
+          const off2 = ([t, f]: [number, number]): number => Math.abs(t - (f - need));
+          const best = places.filter(([t, f]) => cutBy(t, f) === least).sort((a, b) => b[ONE] - a[ONE] || off2(a) - off2(b) || a[NONE] - b[NONE])[NONE]!;
+          if (mine2 === least && (Math.abs(best[NONE] - top) > DUST || Math.abs(best[ONE] - foot) > DUST)) faults.push(`${at}: it stands from ${top} to ${foot}; from ${best[NONE]} to ${best[ONE]} cuts as little and is nearer`);
+          if (Math.abs(top - laidTop) < DUST && Math.abs(foot - laidFoot) < DUST) stood += ONE; else moved += ONE;
+          if (mine2 === NONE) clear += ONE; else cutting += ONE;
+        }
+      }
+    }
+    expect(faults).toEqual([]);
+    // The test meets both: plates that stand as they were laid, and plates that had to give; and more plates
+    // cut nothing than cut something.
+    expect([stood > NONE, moved > NONE, clear > cutting]).toEqual([true, true, true]);
   }, G2_READS_FILES_MS);
 
   it('reads the rules by their own door and the plan by its lines: no rule is worked out in the drawing', () => {
