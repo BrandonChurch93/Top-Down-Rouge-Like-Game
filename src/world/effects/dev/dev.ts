@@ -2610,6 +2610,11 @@ const effectsDev = {
    * the app hands them (src/scenes/level/view.ts, setReduceMotion, setFlashing; null: the setting's start).
    */
   sceneMotion(reduce: boolean, flashing: string | null): { reduce: boolean; flashing: string | null } { scene.setReduceMotion(reduce); if (!scene.setFlashing) throw new Error('This scene takes no word of flashing'); scene.setFlashing(flashing); return { reduce, flashing }; },
+  /**
+   * For a sheet alone: the word of the player's `danger_mark_palette` handed to the scene as the app would hand it
+   * (src/scenes/level/view.ts, setMarkPalette; null: the setting's start). Nothing of the state changes.
+   */
+  markPalette(word: string | null): string | null { (scene as LevelView).setMarkPalette(word); return word; },
   smites(mode: 'off' | 'event' | 'big' | 'all'): string { smiteMode = mode; if (mode === 'off') installEffects(); reRing(); return smiteMode; },
   /**
    * MEASURED off the rules' state at this tick: the living bodies whose own act is in `strike`, all of them
