@@ -1,3 +1,180 @@
+## THE ROUND AFTER T55, ONE SHA: the shake cure, a status's tick is no blow, the marks' edges behind a switch that is off, the knight's bar over his own picture; O1700 is already inside; the T55 trial head merged under (Dec 6, 2026, 11:21 PM MT by my clock)
+
+**3b36797ca87432893972ee45016e8c13ff7aab20**, agent/scene-t55: the T55 trial head
+9909ab68e4cf39ee658bd6d89d853088275ffc59 merged under the piece (merge commit 8e58d023cd4abe84543e2b8d376cd6c12213f062,
+never rebased), which stood over the T55 hand-in ae9e1bda00fde911d0548aedab0b79ff3b5014cd. THE MERGE TOUCHED NO FILE OF
+THE PIECE (MEASURED: `git diff --cached --name-status` of the merge named nothing under src/scenes/level or
+tests/scenes/level; 647 added, 181 changed, 1 deleted, all of others). The piece itself moves nothing of src/data and
+nothing outside src/scenes/level and tests/scenes/level.
+
+### (1) The shake cure (the lead's ruling of 9:55 PM; the mapper's O1877)
+
+- RED 1980983451ce7969c37c7ede3a0d016bf8bcf541 (new tests/scenes/level/strike-shake.test.ts; model.test.ts and
+  neutral-hazard.test.ts turned): MEASURED 4 tests red on it.
+- CURE 735912ab23eccd7493b9cca90c89b19b336f8bcb: the jolt of a boss's hazard of class Heavy or Crushing at the step it
+  turns live is gone from model.ts (and its memory `hazardLive`); `slamShakeL` and its PICK are gone from kinds.ts.
+  The hit on the knight shakes by its class as before (Graze or Hit 0.14 L, Heavy 0.20, Crushing 0.28: every figure
+  read from the data by riderHitShakeL). No list of named slams.
+- Held by strike-shake.test.ts: (a) a boss's strike that hits nobody shakes nothing of its own, of any class, from
+  its tell's first step to its strike's last; (b) the hit on the knight shakes by its class once, at the step it
+  lands and not at the strike's first.
+
+### (2) Row B: a tick of a status is no blow (the lead's ruling of 10:03 PM; the mapper's O1879)
+
+- RED 1814df1c5725a138b1b8efffe093fdad2d34f4ab (tests/scenes/level/status-tick-flash.test.ts): MEASURED 3 of 4 red.
+- CURE 487916b20becc74a5d1ff81167ac3255f8f1ab73, model.ts l.1585 on (case enemyHit): where `e.kind === 'status'` the
+  scene begins no flash and stamps nothing on the cap (hitFlashMostPerS), lists no trace from the knight and no
+  spark, does not throw the body (no moments.hit), and jolts nothing. ITS NUMBER STAYS, by the ruling.
+- Held: ticks alone flash a body at no step; a blow inside the cap's rest after a tick flashes as if the tick had
+  not been, at every step of the rest; a tick lists no trace, no spark and does not throw the body, its number
+  stays (each with a red control of a blow that does all of it).
+- SEEN, NOT CHANGED, named again: (i) a GUARDED tick of a status now lists no guard spark either (it went with
+  "its spark"); (ii) a tick's number is `Math.max(1, Math.round(amount))` (model.ts l.1617), so a Bleed tick of
+  0.09 reads "1" wherever the setting Damage numbers shows it; (iii) the jolt skipped for a tick is STATED only:
+  the light hits' amounts are 0 in the data (pipeline/OVERRIDES.tsv l.2 and l.3), so no test can tell it by its
+  size.
+
+### (3) Row A: the edges of a danger mark over the weapons' shapes, the switch OFF (rulings of 9:57 and 10:03 PM; O1878)
+
+- RED 4df921b939b309e182813f08ab1ee5d373c5825f (the word, the switch, its doors and the test; nothing lists the
+  item): MEASURED 2 of 3 red. CURE 52d1a74c4036e7e34f4a8d63458992af439d3b99.
+- THE WORD (my stand-in of the contract's): src/scenes/level/kinds.ts l.330 `edges: true | undefined` on DrawItem.
+  THE SWITCH: kinds.ts l.462 `export const MARK_EDGES_LISTED: boolean = false`. THE DOORS: SceneModel.markEdges
+  (model.ts l.574) and LevelView.markEdges (view.ts l.613), each starting as the switch says.
+- THE LISTING (model.ts l.3315 notes, l.4177 lists): with the switch on, every item of the kind `hazard` of the
+  picture (an enemy's mark, the field's, a boss's and a lord's, tell and strike, holed or whole; never a shot nor a
+  `warning`) is listed once more right after the last of the weapons' over-shapes, with `line: true` AND
+  `edges: true` and every other field of its first listing. So the order is: ... [knight] ... [shots] [the weapons'
+  over-shapes, the cut's arc among them] [EDGES] [gold cues] [the keg] [traces, sparks, bursts] [numbers].
+- THE STAND-IN (table.ts l.618, hazardLine): for `edges` a dark line on the mark's edge and the pale line right
+  inside it, no fill; a sector and a lane with round ends lay none (the stand-in has no part for them, as for the
+  029 line).
+- Held by tests/scenes/level/mark-edges.test.ts, in the four windows of Phase 1 and at three parts of a picture:
+  the switch stands off and the list with it off says the word nowhere; with it on every mark that hurts is listed
+  once more right after the last weapon's shape (the Greatsword's live sector laid over all of them), with both
+  words and every other field of its first, a shot and a warning not, the first listings still under every body,
+  the arc still over the bodies and the knight, the rest of the list equal item for item to the list with the
+  switch off, and the readers of marks (hazardsOf) counting each once; the stand-in's parts of the edges are the
+  same with and without the arc over the mark and come after the arc's own.
+- WHAT THIS IS NOT: the ruling's red ("the pixels of a mark's lines are equal with and without a weapon effect over
+  them") is held of the LIST and of the stand-in's PARTS in their order, not of pixels of a page: with the switch
+  off nothing is painted, and the painted marks do not know the word yet.
+- DOES THE MARKS' PAINTER LIST THE LINES A SECOND TIME? No: the scene lists the item a second time; the painter
+  paints, for an item with `edges`, the dark outer and the pale inner line and nothing else (no fill, no front), as
+  the ruling orders it of him. Until he does, an item with `edges` AND `line` paints as the 029 line (the pale edge
+  alone) in a painter that reads `line` only: that is why the item carries both.
+- NEEDS for the flip (told to the contract builder at 10:07 and 10:11 PM): the word `edges?: true` on WorldItem;
+  the maker of a boss's and a lord's mark (today set for owner `enemies` alone); the knight's laid box by a word of
+  the sink (the view notes laid boxes for items of kind enemy only).
+
+### (4) O1700 (the lead's row of 10:23 PM): the ring wall's solids are ALREADY filled, inside ae9e1bda
+
+- The scene fills `solids` on the item of kind arenaWall since RED d58cdf7ec6dd63c6e786fafc811bf1ab0f492db0 and CURE
+  e7dcb318e1ff4121e36ed84a5f38c7a8df44dcd2, both inside the T55 hand-in ae9e1bda (it is the mapper's O1846, answered
+  to him at 9:55 PM): src/scenes/level/wall-solids.ts (reachesBand) and model.ts wallOf (l.4647 on). The floors'
+  builder's rg ran on a tree over main 6315bbcc, which holds neither: his measure is right of main and not of T55.
+- What is filled: every solid of state.field.solids that the ring did not clear (clearedAt) and whose body reaches
+  the band (from the ring's radius to that and boss_arena_band_L), in the field's order, each the five numbers of
+  its own item (x, y, size = radius, x2, y2 = half spine, 0 0 for a round one): the contract's form at
+  src/contracts/world.ts l.736. Absent where none reaches. PICKS as marked in wall-solids.ts (every class of the
+  map's solids; only those that reach; whether the solid is in the window is not asked).
+- Held by tests/scenes/level/wall-solids.test.ts (3 tests, red first at d58cdf7e).
+- THE JOIN WITH HIS 9874b2af, MEASURED at 10:52 PM on the merged tree: his src/world/floors/ring-wall.ts and his
+  tests/world/floors/ring-wall.test.ts of 9874b2afb1623e418b6c1b802045ca279ab8ca64 laid over my tree (committed nowhere,
+  put back): tsc clean; `npx vitest run tests/world/floors/ring-wall.test.ts tests/scenes/level/wall-solids.test.ts
+  tests/scenes/level/arena-wall.test.ts`: 3 files, 25 passed, 0 failed (his "it keeps off the foot of a solid of the
+  map that stands in the band" among them). So: his painter gives way to the list, in the form the scene fills, and
+  the scene fills it. NOT measured: one picture of the game with a pillar on a ring's line.
+- No stored ride moves by it: a picture's word alone (STATED: the scene reaches no rule; MEASURED only that the
+  diff touches nothing of src/sim and src/data).
+
+### (4b) The knight's own picture never covers the bar under his mount (the lead's row of 10:34 PM, his yes of 10:46 PM)
+
+- WHAT LAID THE 12 PX: his painter, src/world/rider/index.ts l.757 to l.768 (poseAt): the plan's flinch,
+  game-plan/BALANCE-feel.md l.252, "a crisp visual flinch offset rider_hit_recoil_L = 0.18 L over rider_hit_recoil_s
+  = 0.12 s away from the attacker". A dealer over him throws his picture 0.18 L down; the bar's top stands half
+  contact_shadow_h_L (0.12 L) under his place (mount-bar.ts). The scene listed the bar right before his item, so his
+  picture and the white of his flash lay over it. On the phone an L is fewer pixels and the throw is the same share
+  of the bar's room, so by this reading the phone is covered too where the dealer stands over him: the effects
+  painter's "on the phone the bar stayed" is then of that hit's direction (STATED, not measured by me).
+- THE PLAN names no layer of the bar against his picture (game-plan/GAME-PLAN-settings.md l.32: "Shows or hides the
+  thin health bar under the mount during a run"); the ruling of Dec 5, 4:23 PM spoke of the foes' bodies.
+- RED cc7fcc98fa95b33bb604b82c84c2eb133ceb5845 (new tests/scenes/level/bar-over-knight.test.ts; mount-bar-door.test.ts
+  and mount-bar-sheet.test.ts turned from "before the knight's own item" to "right after it"): MEASURED 3 tests red
+  ("expected 76 to be 78": the bar one place before him). CURE 3b36797ca87432893972ee45016e8c13ff7aab20: model.ts, the
+  one call of mountBarItem moved to right after his item is whole.
+- Held, in the four windows: (a) RED CONTROL by his painter's own rule (poseAt at the hit's step): a hit dealt from
+  straight over him throws his picture down farther than the bar's top stands under his place; one dealt from under
+  him throws it up; (b) at the step before a hit, the hit's and every step of the throw, at two parts of a picture:
+  one bar, listed right after his own item, after every enemy's body and health mark, before every number.
+- WHAT THIS IS NOT: a measure of pixels on a page. The effects painter holds that measure; I made no still.
+- STORED PICTURES: none made anew by me, none drawn. BY RULE a picture moves only where his painted picture reaches
+  the bar: the 0.12 s after a hit that throws him downward (the bar now stands over his legs and his white there),
+  and a rise's golden aura where it reaches under his shadow. Which judged view that is: UNKNOWN.
+
+### (5) What moves of the stored stills and the judged views
+
+- NO STORED RIDE MOVES (judged/*.json, replays/*.json): the diff is of src/scenes/level alone. STATED for the rides'
+  hashes: no ride was ridden (rides only where an order asks).
+- THE JUDGED VIEWS, by rule and NOT measured (no ride, no still made): named to the capture builder at 11:20 PM.
+  - By Row B: every judged view of play can move. Every judged ride starts with the Greatsword
+    (start.loadout.starter), each cut that lands adds Bleed (src/sim/weapons/greatsword.ts l.77) and a tick of it is
+    dealt as an EnemyHit of kind status at each step (src/sim/weapons/frame.ts l.1373): before this sha each such
+    tick could flash the body (white), list a spark and a trace from the knight and throw the body back; now none.
+    So: sample still1 to still4 and clip; land-1 still1 to still4 and clip; rider still1, still3 and clip; arsenal
+    still1 to still4 and clip; screens-run still1 to still14 and clip (the field under the screens); game still2 to
+    still4 and clip; screens-menus clip (its ride).
+  - By the shake cure: only a view taken inside the 0.22 s after a boss's or a lord's Heavy or Crushing strike
+    turned live without hitting the knight. Candidates, the views in a fight: sample still2, land-1 still2 and
+    still3, rider still1, screens-run still1 and still5 to still14, game still3, and the clips that cross a fight.
+  - Not moved: the menus' stills (screens-menus still1 to still4, game still1, rider still2).
+- Row A moves nothing: the switch is off (MEASURED: mark-edges.test.ts, the list with the switch off).
+
+### (6) MEASURED on 52d1a74c, nothing beside the runs but reading and this file's draft
+
+All on 3b36797ca87432893972ee45016e8c13ff7aab20, one run at a time, each alone (nothing beside it but reading files
+and writing this draft outside the tree; said plainly: light work, no test, no build, no git that writes):
+- THE QUICK LIST (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract
+  tests/app), as the data stands (field_zoom_start 0.75): 497 files, 6,247 passed, 0 failed, 3 skipped (5 expected
+  fail, 1 todo), 10:52:23 to 11:06:13 PM. With 1.00 laid over src/data/settings.json (committed nowhere, put back):
+  497 files, 6,246 passed, 0 failed, 3 skipped, 11:06:13 to 11:19:22 PM.
+- `npx tsc --noEmit -p .`: no line, 11:19 PM.
+- `nice -n 15 npm run build`: exit 0, "build: dist/ holds 987 files, 151854773 bytes (144.82 MiB)", 11:20 PM.
+- Before the merge, on 52d1a74c4036e7e34f4a8d63458992af439d3b99 (the piece without the bar's row, over ae9e1bda): the
+  quick list 0.75: 486 files, 6,083 passed, 0 failed, 3 skipped (10:15:36 to 10:29:02 PM); 1.00: 486 files, 6,082
+  passed, 0 failed, 3 skipped (10:29:03 to 10:41:23 PM).
+- The trailer check `git log 9909ab68..HEAD --format="%h|%(trailers:...)|%s"`: no line with an empty middle field,
+  the merge commit included.
+- NOT RUN: the whole npm test (not ordered); no ride, no bots, no play proof; no still and no sheet.
+- Free disk: 2,808 MB after the build (df). Under 3 GB, said once: the trial head's fetch and checkout took about
+  450 MB (3,264 MB before it).
+
+### (7) PICKS
+
+`node tools/picks.mjs` (work/PICKS.md put back after the count): 247 rows under src/scenes/level and
+tests/scenes/level (246 at the T55 hand-in). Gone: slamShakeL's (kinds.ts). New, two:
+- src/scenes/level/model.ts, the edges' place: right after the last weapon's shape, under the gold cues, the keg and
+  the numbers (the ruling orders them against the weapons' shapes and the sparks, traces and bursts only).
+- src/scenes/level/table.ts, hazardLine: the stand-in's dark line of a mark (COLOUR.rim at the warning edge's
+  strength; the stand-in had none).
+Named again, working picks that stand: the tell's layer (not pinned by a test, waits on the lead's ruling);
+FORMS_OF_KIND.
+
+### (8) NOT DONE
+
+- The flip of MARK_EDGES_LISTED (a later row, not mine alone); no pixel proof on a page; no still, no sheet.
+- The reader of riderHit.pos (the contract's 4b88ec4a is not on main; the mapper's O1881 waits on the lead).
+- planFlashesMostPerS (kinds.ts) still reads the plan's table by a pattern; the data names hitFlashMostPerS since
+  main 6315bbcc (the data builder's mail of 10:14 PM; the mapper's rev 160). Mine, a later row, nothing a player
+  meets.
+- The 047 wiring (the stand-ins' white of a hit reads HitFlash_rgb): a SECOND sha over this one, over the data
+  builder's 65f097d5. The one part of ring-spot.test.ts that the camera cure ac9ae0c7 turns: in that second sha. The
+  sector's step in shapes.ts (the marks painter's ask): after them, measured first.
+- The contract's words of 6da2950b (edges, makerOf, riderBox): read when they are on main; my stand-in word goes then.
+- The stale comment of model.ts about the holed shape and the cast of holed.test.ts (the contract's 12d5bc7b);
+  FightGround; the tell's layer (waits on the lead's ruling); Giant Boar Raider's white (after the capture
+  builder's figure); no reader turned before the Quake.
+
 ## THE SHAKE AT A LORD'S STRIKE: read and measured, no code (the lead's row of 9:50 PM; Dec 6, 2026, 9:54 PM MT by my clock)
 
 On my own tree, agent/scene-t55 ae9e1bda (main 6315bbcc's Castellan Vane; NOT the join with LORD 65 0899d962). By a
