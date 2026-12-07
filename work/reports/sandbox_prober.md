@@ -40,7 +40,7 @@ runs of either (35.2 ms there, 20.1 ms here); under the rule's tenth, which judg
 No fault of the first ten minutes seen. The record out/work/draw-cost/draw-cost.json is not in the tree.
 NOT RUN on this main: npm test, tsc, my quick list, the ledger, the played ride, the hand-paint check, the page
 check (the lead's third trial of its tested head 657fe240 ended with no red, STATED by him). Free disk after:
-3.87 GB. Nothing built; src/data/MANIFEST.json not moved by me.
+3.85 GB (3,852,058,624 B, read 1:11 AM). Nothing built; src/data/MANIFEST.json not moved by me.
 
 ## Dec 7, 2026, 12:52 AM MT: O1902, THE SPLIT of the one-time work at the first Level Up hand's opening on main 6315bbcc, four windows (a scratch measure, nothing built)
 
