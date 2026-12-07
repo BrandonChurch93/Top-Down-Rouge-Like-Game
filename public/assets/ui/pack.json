@@ -809,7 +809,7 @@
       "file": "kit/icon.chevrons.danger.png",
       "bytes": 11729,
       "sha256": "7a485ce4a2f54037638030e04fc24d7a031953d8dc6bd28848b2432d8a59c0e2",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/icon.chevrons.png",
@@ -899,7 +899,7 @@
       "file": "kit/icon.guide_arrow.elite.png",
       "bytes": 10207,
       "sha256": "4057ab00d6d5c54e2433a1dfcea2b126f8769f898deb05572e4be9289f56d6db",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/icon.guide_arrow.png",
@@ -1145,7 +1145,7 @@
       "file": "kit/light.ray.not_approved.png",
       "bytes": 153042,
       "sha256": "adcced88f3f2664d6c2a675d5a082025079c457bcef4f5b15a934bbae07b894b",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/marker.chest.png",
@@ -1367,7 +1367,7 @@
       "file": "kit/plate.boss_name.tall.png",
       "bytes": 268115,
       "sha256": "40bc7239e94411fbbbd132644ba536fbeccbf8154be098db8b759d1c671dacca",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/plate.lesson.png",
@@ -1491,8 +1491,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 301309,
-      "sha256": "157351d01533e00757f1dae4de45b435ac24eafe2eed9dab3c1570d3c9441435"
+      "bytes": 301321,
+      "sha256": "c2ad779f6db9d79b71ae0569f6cb2e0bf084e36835e78dcfcbb6d0c2ed251dfb"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1570,7 +1570,7 @@
       "file": "kit/section.strip.iron.webp",
       "bytes": 425648,
       "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/slot.hud.final.png",
