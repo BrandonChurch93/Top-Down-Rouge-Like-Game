@@ -1,3 +1,116 @@
+## T55, THIRD REV: agent/scene-t55 at 869a69d7c8326be03becfc8e7f1b0bc43be6a4a2 (Dec 6, 2026, 5:33 PM MT by my clock)
+
+For the round after T54 (the lead's order of 4:46 PM and his yes of 4:48 PM). Over rev 2 (1e5da35b, taken for T54).
+Under it besides: MAIN d76bc4f5fa369c3bba11f42389b0def180772ee1 (round T53 landed), merged by its full sha (6b7a773f),
+and the CONTRACT'S e05eb983321d6e60023539381fbac23a90cc1f27 (WorldItem.seen, WorldItem.solids, Hazard.seen, seenSpent),
+merged by its full sha (5d6819e3). Both merges were automatic, no conflict. src/data/MANIFEST.json is not moved by me.
+
+### What it holds, a line a thing
+
+1. THE SIX GUARDS FROM Hazard.figures (the lead's 3:19 PM (1) and his yes of 4:46 PM). Red 6ad5da99 (5 of 6), cure
+   b86ec727; the gate by the body's own line: red 0bd66532, cure 52e2e7ad. New: src/scenes/level/row-figures.ts; model.ts
+   (in the bodies' order, beside the kegs); table.ts (paleBy); kinds.ts (DrawItem.pale, the scene's own word, not a word
+   of src/contracts/world.ts). Test: tests/scenes/level/row-figures.test.ts (7 tests).
+   - For each figure of a hazard in its tell or live: ONE item of the kind `enemy`: the look of its body, the form
+     `regular`, its place, the radius a regular of that body has in the rules, facing the march's way; no speed and no
+     first tick (the bodies' painter then plays the walk and no arrival), no act, flags 0, no bar, no status mark, no
+     number. Among the bodies by its foot (over a body higher up, under one lower down, over every mark and the band).
+   - LAID: every part the painter lays for it is thinned to the strength; each picture is laid again as its own shape
+     in the plan's pale neutral, so that what is seen of both is the strength and the pale's part of it the rest.
+   - PICKS (6, in the file's header): ONLY WHERE A PAINTER ANSWERS THE REGULAR LOOK BY ITS OWN LINE (a painter named for
+     every look is none: so today land 1 alone shows guards; else no figure and the band alone); HOW STRONG:
+     `effect_in_mark_alpha` (the plan's one number for an effect inside a danger mark; the plan says "see-through" and no
+     share); HOW PALE: `neutral_cue_inner_rgb`; THE ID IS 0 (the contract: "a figure has no id"); A SPENT HAZARD shows
+     none; THE WAY IT FACES is the printed box's way along x (right where it says none).
+2. THE RING WALL SAYS THE SOLIDS THAT KEEP THEIR PLACE (WorldItem.solids, kind arenaWall alone; the contract's words of
+   4:20 PM). Red d58cdf7e, cure e7dcb318. New: src/scenes/level/wall-solids.ts (reachesBand); model.ts (wallOf);
+   kinds.ts (DrawItem.solids). Test: tests/scenes/level/wall-solids.test.ts (3 tests).
+   - The map's solids (state.field.solids) the ring did not clear (Solid.clearedAt) whose body on the ground reaches the
+     band (from the ring's radius to that and boss_arena_band_L, from the wall item's own x, y, size), in the field's
+     order, each the five numbers of its own item (x, y, size, x2, y2); never a raised barrier (a list of its own, not
+     read); none reaches: the word is absent. The dead fight's wall says them still. The list is the scene's own, used
+     again from picture to picture.
+   - The band's reading is the contract's pick and the field's own (`d + radius > ring.r && d - radius < outer`): a
+     solid that touches a reach and no more does not reach.
+   - PICKS (3, in wall-solids.ts): every class of the map's solids, a gate too; only those that reach (the least the
+     word asks); whether the solid stands in the window is not asked (more is said, never less).
+3. A STRIKE SEEN AND HURTING NO MORE SAYS SO ON ITS ITEM (WorldItem.seen 'spent'). Same red and cure. model.ts (hazard,
+   musterBands; the mark's line copies it); kinds.ts (DrawItem.seen). Test: tests/scenes/level/seen-spent.test.ts (5).
+   - On every item of the rows `hazard` and `warning` listed for a hazard whose word is 'spent' (seenSpent, the ONE
+     reading): its mark, the mark's line, a neutral notice, the Muster Line's plain band; in its tell and in its strike.
+     Nothing on a hazard with no word or with 'hurting'; never 'hurting' on an item; nothing on a shot or another kind.
+   - The scene's own stand-in reads nothing of it: it lays the strike as one that hurts (the word: "more is warned of,
+     never less"). The marks' painter is the reader.
+4. THE MUSTER LINE'S BAND FOR THE EFFECTS' PAINTER (my five answers of 4:16 PM; his ask of 4:50 PM and his finding of
+   5:04 PM). Red f9f61430, cure f1c6a1d7; the gate: red 0bd66532, cure 52e2e7ad. muster-band.ts (MUSTER_BAND_KIND,
+   _LOOK, _FORM, musterWay, musterSide); model.ts (musterBands). Test: muster-band.test.ts (11 tests, 5 new).
+   - Where a painter answers kind `burst`, look 'muster.band', form 'live' BY ITS OWN LINE, the band is listed for it IN
+     PLACE OF the plain capsule, same place of the order, id the hazard's: the two ends (the first the gap's), the
+     radius, `angle` the march's way, `t` the share of the march, `value` the side (1 or -1; the way out from the gap is
+     (-sin(angle), cos(angle)) * value), liveAt, endAt; the ring's fence cut where it reaches over the wall.
+   - HIS FINDING, CURED BEFORE IT RODE: the effects name the death's painter for every look of the kind `burst`, so
+     lookFor answered 'muster.band' with the death's painter on every tree with the effects, and my first gate (f1c6a1d7)
+     would have handed the band to it: no band at all. The gate now asks that the painter is not the line of a look no
+     one names (as the facing mark's is asked). On this tree no own line stands: THE PLAIN CAPSULE STANDS (a stand-in).
+   - PICKS (2): with no box the march's way is a quarter turn back from the capsule's way out; a disc's side is read
+     from the printed mark (the side of the march's line through the ring's middle on which the box's middle lies),
+     since the hazard says no side and the fight's bag is not read; 0 where neither says it.
+5. THE DEV LOOK (869a69d7): dev.ts loadMuster(row, share, guards), guardsProof(); dev/muster-still.mjs --guards.
+
+### SEEN (out/work/scene/muster/, 6 stills, FACTS.json; hand-laid row on the demo state, packs entered, wide; made on
+869a69d7 over main d76bc4f5 by name; NOT a ride of the rules, NOT a still of the game; the band is a stand-in)
+
+MEASURED by the script, read back from the drawn picture: with the six figures held aside 9,849 px differ in the tell
+(x 340 to 420), 19,463 at a third of the march (x 671 to 785), 21,384 at two thirds (x 1098 to 1212); the band's own
+proof as in rev 2 (140,249 and 142,779 px).
+What I see, faults included:
+- Tell: at the start wall, each side of the aisle, pale grey-white ghosts of the Boar Raider and the Gargoyle Hound on
+  the Stampede's wash, facing the march's way, no rim, no bar. One stands half on the ring's stakes (my bed lays them a
+  row's depth inside the wall: the bed's doing, not the rules').
+- Live: inside the darker band three ghosts a side: the Boar Raider, the Hound, the Ogre-Knight with his shield, each
+  whole, in a walk pose.
+- FAULT: THEY ARE FAINT. On the red band they read as figures at 200 percent and weakly at 100. By my pick only 0.40 of
+  a figure is seen and of that 0.60 is the pale: the body's own colours are 16 in 100 of what is seen.
+- FAULT of the bed: the demo's own crowd stands on the row and hides two of the six; the wide window cuts the row's ends
+  (the ring is taller than the window), so the guards nearest the wall are off it.
+- The contact shadow of a figure is thinned with it; I see none under the ghosts.
+
+### MEASURED on 869a69d7c8326be03becfc8e7f1b0bc43be6a4a2 (alone on my machine but for this report's writing; free disk 1,637 MB)
+
+- The four files of the row, `npx vitest run tests/scenes/level/muster-band.test.ts tests/scenes/level/row-figures.test.ts
+  tests/scenes/level/seen-spent.test.ts tests/scenes/level/wall-solids.test.ts` (on 52e2e7ad, before the dev page's
+  commit, which moves no rule): 4 files, 26 passed, 0 failed.
+- THE QUICK LIST (tests/scenes, tests/no-clock.test.ts, tests/world/marks, tests/world/effects, tests/sim/contract,
+  tests/app), the data as it stands (view 0.75), 5:07:16 to 5:20:05 PM: 472 files passed, 0 failed; 5,936 passed,
+  0 failed, 3 skipped, 5 expected fail, 1 todo. Beside it: git reads and one mail (light work, said plainly).
+- THE QUICK LIST with the view of 1.00 laid over src/data/settings.json (committed nowhere, put back; git status
+  clean after), 5:20:05 to 5:32:03 PM: 472 files passed, 0 failed; 5,935 passed, 0 failed, 3 skipped, 5 expected fail,
+  1 todo. Beside it: reading my own report file and one mail.
+- `npx tsc --noEmit -p .`: exit 0 (5:32 PM).
+- `nice -n 15 npm run build`: exit 0 (5:32 PM); dist 944 files, 145,796,184 B; 0 paths not relative; 0 outside
+  addresses that could be loaded.
+- PICKS: `node tools/picks.mjs` (work/PICKS.md put back after): 242 rows under src/scenes/level and
+  tests/scenes/level; new with this rev 11 in three files' headers (row-figures.ts 6, wall-solids.ts 3,
+  muster-band.ts 2 more).
+- NOT RUN: the whole npm test, bots, the play proof, the gate.
+
+### NOT DONE
+
+- The whole npm test: NOT RUN (the standing rule: no owner runs it before handing in).
+- A STILL OF THE GAME with the Muster Line: none. No maker writes Hazard.figures on this tree (J2b: his next row after
+  the wall, over the contract's 700a5c41); the effects' own band (bec39778 on agent/world-effects) is not on it either.
+- No case of 'muster.band' in the table's casesOf('burst') (STATED): the look is listed only where the effects' own
+  line stands, and its sheet is the effects' painter's.
+- The Lance's band near-end look, a look at the bolt tail 0e00abdb: as before.
+- A reader of `seen` in the scene's stand-in marks: none, by the word ("more is warned of, never less").
+
+### QUESTIONS, each with my pick (I build on it unless the lead says no)
+
+1. THE GUARDS ARE FAINT (above). My pick: leave the strength at `effect_in_mark_alpha` and the pale's part as built
+   until a still of the game shows them on the effects' band; if they must read stronger it is one function
+   (figureStrength) or the pale's part in paleBy. The plan gives no number.
+2. THE PENNANT (MARKS 79), answered 4:47 PM and ruled 4:48 PM: it keeps its place in the depth order; closed.
+
 ## THE GUARDS' WALKS, READ FIRST (the lead's 3:19 PM (1); Dec 6, 2026, 4:41 PM MT by my clock)
 
 "You read first whether every land with a stronger Warlord holds a walk of all three." NO: ONE LAND OF EIGHT DOES.
