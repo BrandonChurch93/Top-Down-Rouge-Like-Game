@@ -2,6 +2,45 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 2:21 AM MT: the joined head of the movers round checked; seeds 2 and 3; each chest's stored gold in play (code f446950b6 on 6615d12b; no data moved by this rev)
+
+**The lead's order of 2:10 AM, on the joined head f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8** (tree eb853338, fetched by its full name, checked out detached; my f0350a49 is an ancestor of it). MEASURED, the five lists alone on my machine, 2:11:20 to 2:13:47 AM MT, the tree clean after:
+
+| List | Exit | Counts |
+|---|---|---|
+| `npm run data:check` | 0 | src/data/ equals a fresh build, 99 files; 1,357 settings |
+| `node tools/plan-values.mjs --check` | 0 | 13 settings, 4 windows, 5 enemy classes; the 12 named settings equal settings.json; the plan commit equals MANIFEST |
+| `node --test pipeline/tests/` | 0 | 288 tests, 288 passed, 0 failed, 0 skipped |
+| `npx vitest run tests/data` | 0 | 102 files, 500 passed, 0 failed, 0 skipped |
+| `node pipeline/mutation-pictures.mjs --check` | 0 | PASS, 37 files (1,799,554 B as files) |
+
+The data set on that head: 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7. NOT run on it: tsc, build, the whole npm test, the stored rides. Mailed 2:14 AM. Disk fell from 3,695 MB to 3,389 MB by the fetch and the checkout.
+
+**Addendum 048** (the camera keeps the knight through a warning; on the joined head, not on main yet): read whole. No setting, no new number, in its own words; MEASURED that what it quotes of BALANCE-feel.md l.176 is already carried (`camera_ring_follow_weight` in settings.json, the ring share and the 3.0 L in views.json). No row. Mailed 2:15 AM.
+
+**Seeds 2 and 3** (my pick of 2:07 AM, YES by the lead at 2:10 AM): scratch copies, removed, nothing committed. MEASURED on 6615d12b: `first-level-end`, `three-fight-level`, `gold-runner` on seeds 2 and 3: 6 files, 30 passed, 0 failed; `first-level-beats` on seeds 3 and 4: 11 passed. No test stood on seed 1's luck; nothing mended. What the other seeds showed:
+
+| Ride | Seed 1 | Seed 2 | Seed 3 |
+|---|---|---|---|
+| Level 1: clear at | 718.4 s | 697.2 s | 718.2 s |
+| Level 1: banked | 1,056 | 1,157 | 1,326 |
+| Level 1: chests dropped / opened | 6 / 3 | 6 / 3 | 6 / 3 |
+| Level 1: closed chests paid at the clear | 180 | 270 | 360 |
+| Level 3: clear at | 851.3 s | 798.2 s | 830.6 s |
+| Level 3: banked | 916 | 1,041 | 1,252 |
+| Level 3: the Runner | escaped 36.5 s after his warning | the same | the same |
+| Level 6: the gold runner's first event | 140.0 s | 140.0 s | 140.0 s |
+
+The events of level 1 fall on the same wave times on all three seeds (stampede 120, 210, 300, 390, 480; ring 240, 410, 540; ambush 320, 430, 560).
+
+**What the seeds showed that no test of mine held:** three closed chests paid 180, 270 and 360, so a chest's gold is not one number, and my test asked only "no less than the least". Now held, `tests/data/first-level-end-in-play.test.ts`, 8 tests (one new): the gold each chest stores is read on the step it drops (exact rules D1, l.47); it is one of `chest_gold` (BALANCE.md l.400 and l.1007: 60 for 1 item, 150 for 3, 250 for 5; no Runner is fought on this level, so none is a war chest); the first chest opened in the first run holds `first_chest_rank_count` (D2, l.49) and every other chest opened holds the count its stored gold is the gold of; a collected chest pays no less than it stored; the line `chest_gold` is the stored sum of the opened and `chest_gold_at_end` the stored sum of the closed (D9, l.63), each by the gold's multiplier.
+
+MEASURED: seed 1 stores 60 six times; seed 2 stores 60, 60, 150, 60, 60, 60; seed 3 stores 150, 60, 150, 150, 60, 60. NOT RED FIRST: the game agrees. Shown able to fail on a scratch copy (seed 3, the closed sum taken as the count times the least gold): "expected 360 to be less than or equal to 180"; the copy removed. The committed test rides seed 1 alone, where every chest stores 60: it holds the rule, and the 150s were seen only on the scratch seeds.
+
+SEEN, not judged: 4 of 18 chests stored 150 on three seeds (`chest_odds` gives 20% to a chest of 3 or 5); too few to say anything of the odds.
+
+**MEASURED on this tree, alone, 2:18:04 to 2:20:40 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; own list 104 files, 522 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole npm test NOT run (the lead's rule). The data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved by this rev.
+
 ## Dec 7, 2026, 2:07 AM MT: OWED rev 165 read for the data's rows; a defeat in the last land (code 7c5b9dcc3 on 2c45cb57; no data moved by this rev)
 
 My pick of the 2:01 AM mail. **OWED rev 165** (the mapper's, written 1:25 AM MT, read by the API from `agent/phase2-map` e85d5845, no fetch): the section "DATA pipeline_builder (7)" holds O143 (not owed, by its own words), O445 and O819 (the sound side's and the lead's after my answers), O1074 (not built by my decision, which stands by the lead), O1254 (built and handed in), O1448 (my pick stands, the name is no setting) and O1858 (the view `views.landRuleNames` is built and rides the movers round; the binder's line is G2's after it lands). **No row of the seven is open for me to build.** STATED by that file; the rows' own state is the mapper's reading, not measured again by me.
