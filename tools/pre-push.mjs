@@ -18,6 +18,7 @@
 // (src/data/MANIFEST.json, dataSetHash) against the one each stored ride of replays/ and judged/ names.
 //
 //   node tools/pre-push.mjs                      rides tests/tools, then tests/sim/contract, then the guards
+//                                                (tests/tools without the files of PRE_PUSH.left, below)
 //   node tools/pre-push.mjs <folder> [<folder>]  rides the folders of tests named, from the repo's root,
 //                                                and not the guards
 //   node tools/pre-push.mjs --data-moves         the same, for a round that means to move the data set: a
@@ -33,6 +34,12 @@
 // refused and why; the host (free disk, what rode beside); and PASS or REFUSED as its last line, a REFUSED
 // of several folders naming each folder that refused. Before the host's line it says the data set, EQUAL or
 // MOVED, and a guard that rode over a minute is named as no guard (said, not refused).
+//
+// WHAT IT LEAVES (the lead's yes by mail, Dec 7, 2026, 5:23 AM MT: "build-same out of the quick check into
+// the step after a push: YES if the whole npm test still rides it"): the files of PRE_PUSH.left are not
+// ridden here on any call; the line of their folder names each, and tools/after-push.mjs rides them. They
+// stay where they stand, so `npm test` rides them as before. MEASURED on b83a273d: tests/tools alone 73 s,
+// of which tests/tools/build-same.test.ts 40.9 s.
 //
 // EXIT CODE 0: the push may go. EXIT CODE 1: no push. It is 1 where
 //   - a test or a file of any folder is red, or a runner ended red;
@@ -68,6 +75,13 @@ export const PRE_PUSH = {
    * is named as no guard". A working value of this tool; no number of the game.
    */
   guardMostMs: 60 * 1000,
+  /**
+   * The files of tests the quick check leaves to the step after a push, a row a file: `reads` one of READS,
+   * `why` the case. A row is a file under tests/ still: the whole run of the tests rides it.
+   */
+  left: [
+    { file: 'tests/tools/build-same.test.ts', reads: 'build', why: 'one test that bundles the site twice, 40.9 s of the 73 s of tests/tools (MEASURED on b83a273d); only what the bundle takes in can move it' },
+  ],
   /** Where the head names its data set, the folders of the stored rides, and the word that lets a move by. */
   manifest: 'src/data/MANIFEST.json',
   stored: ['replays', 'judged'],
@@ -82,16 +96,27 @@ const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 /**
  * The line the step rides: the runner of the tests over one folder, niced, with its own print and a report
  * by name written to `reportPath`. `words` is the line as a builder would type it. Where `files` are given
- * (the guards) the run is over those files and `folder` is only the name the run is said by.
- * @param {string} folder @param {string} reportPath @param {string[]} [files]
+ * (the guards) the run is over those files and `folder` is only the name the run is said by. Where `left`
+ * are given the run is without those files, each by the runner's own word `--exclude`.
+ * @param {string} folder @param {string} reportPath @param {string[]} [files] @param {string[]} [left]
  */
-export function commandOf(folder, reportPath, files) {
+export function commandOf(folder, reportPath, files, left) {
   const over = files && files.length > 0 ? files : [folder];
+  const without = (left ?? []).flatMap((file) => ['--exclude', file]);
   return {
     program: 'nice',
-    args: ['npx', 'vitest', 'run', ...over, '--reporter=default', '--reporter=json', `--outputFile.json=${reportPath}`],
-    words: `nice npx vitest run ${over.join(' ')}`,
+    args: ['npx', 'vitest', 'run', ...over, ...without, '--reporter=default', '--reporter=json', `--outputFile.json=${reportPath}`],
+    words: `nice npx vitest run ${[...over, ...without].join(' ')}`,
   };
+}
+
+/**
+ * The files of PRE_PUSH.left that stand under a folder, from the repo's root, in the list's order.
+ * @param {string} folder from the root @returns {string[]}
+ */
+export function leftOf(folder) {
+  const under = `${folder.replace(/\/+$/, '')}/`;
+  return PRE_PUSH.left.map((row) => row.file).filter((file) => file.startsWith(under));
 }
 
 /**
@@ -120,13 +145,15 @@ export function testFilesOf(root, folder) {
  * step also refuses where the report was not read, holds no test, or lacks a test file that stands under
  * the folder, so that a green line is never said of tests that did not ride. Easy to undo: the three
  * refusals so marked below.
- * @param {{ folder: string, files?: string[], code: number | null, report: any, root: string, onDisk: string[], fault?: string | null }} m
+ * @param {{ folder: string, files?: string[], left?: string[], code: number | null, report: any, root: string, onDisk: string[], fault?: string | null }} m
+ *   `left` the files of the folder the run was without (leftOf): named in a line, and not held against it;
  *   `files` the files the run was over where it was not a folder's (the guards); `code` the runner's exit code (null: it did not start or was killed); `report` its parsed JSON report or
  *   null; `onDisk` the test files under the folder; `fault` what kept the run or its report from being read
  * @returns {{ ok: boolean, counts: { files: number, filesFailed: number, tests: number, passed: number, failed: number, skipped: number, todo: number } | null, lines: string[] }}
  */
 export function verdictOf(m) {
-  const line = commandOf(m.folder, '', m.files).words;
+  const left = m.left ?? [];
+  const line = commandOf(m.folder, '', m.files, left).words;
   const head = `${line}: exit code ${m.code ?? 'none'}`;
   if (!m.report || !Array.isArray(m.report.testResults)) {
     // (a refusal of the reading marked above this function)
@@ -149,6 +176,10 @@ export function verdictOf(m) {
     `${head}; ${plural(counts.files, 'file')} (${counts.files - counts.filesFailed} passed, ${counts.filesFailed} failed); ` +
       `${plural(counts.tests, 'test')}: ${counts.passed} passed, ${counts.failed} failed, ${counts.skipped} skipped, ${counts.todo} todo`,
   ];
+  if (left.length > 0) {
+    lines.push(`${m.folder}: ${plural(left.length, 'test file')} left to the step after a push, not ridden here (${left.join(', ')}): ` +
+      `node tools/after-push.mjs <main> --ride rides ${left.length === 1 ? 'it' : 'them'}`);
+  }
   const reds = redsOf(m.report, m.root);
   reds.forEach((r, i) => {
     const name = r.titles.length ? `${r.file} > ${r.titles.join(' > ')}` : `${r.file}, the file itself`;
@@ -161,7 +192,7 @@ export function verdictOf(m) {
   lines.push(bound.words);
   const front = m.root.endsWith('/') ? m.root : `${m.root}/`;
   const rode = new Set(files.map((f) => (String(f.name).startsWith(front) ? String(f.name).slice(front.length) : String(f.name))));
-  const lacking = (m.onDisk ?? []).filter((f) => !rode.has(f));
+  const lacking = (m.onDisk ?? []).filter((f) => !rode.has(f) && !left.includes(f));
   const refuse = (words) => { lines.push(`REFUSED: ${words}`); return { ok: false, counts, lines }; };
   if (reds.length > 0) return refuse(`${plural(reds.length, 'red')} in ${line}, exit code ${m.code ?? 'none'}: no push`);
   if (m.code !== 0) return refuse(`the run ended with exit code ${m.code ?? 'none'} and its report names no red${m.fault ? ` (${m.fault})` : ''}: read its print; no push`);
@@ -394,8 +425,8 @@ export async function main(argv) {
     }
     guards = list.rows.map((row) => row.file);
   }
-  const asks = folders.map((folder) => ({ folder, files: undefined, onDisk: onDiskOf.get(folder) }));
-  if (guards.length > 0) asks.push({ folder: PRE_PUSH.guardsName, files: guards, onDisk: guards });
+  const asks = folders.map((folder) => ({ folder, files: undefined, left: leftOf(folder), onDisk: onDiskOf.get(folder) }));
+  if (guards.length > 0) asks.push({ folder: PRE_PUSH.guardsName, files: guards, left: [], onDisk: guards });
   const host = hostOf(root);
   const git = (args) => { const r = spawnSync('git', args, { cwd: root, encoding: 'utf8' }); return r.status === 0 ? r.stdout : null; };
   const sha = git(['rev-parse', 'HEAD'])?.trim() ?? 'a head NOT READ';
@@ -409,9 +440,9 @@ export async function main(argv) {
   // red second folder ends REFUSED naming it; it does not say whether a red first folder stops the step):
   // every folder is ridden though one before it was red, so that one call names every red of the head.
   // Easy to undo: stop the map at the first verdict that is not ok.
-  const rides = asks.map(({ folder, files, onDisk }, i) => {
+  const rides = asks.map(({ folder, files, left, onDisk }, i) => {
     const reportPath = join(dir, `report-${i}.json`);
-    const cmd = commandOf(folder, reportPath, files);
+    const cmd = commandOf(folder, reportPath, files, left);
     const from = Date.now();
     const r = spawnSync(cmd.program, cmd.args, { cwd: root, env, stdio: ['ignore', 'inherit', 'inherit'] });
     const seconds = Math.round((Date.now() - from) / 1000);
@@ -422,7 +453,7 @@ export async function main(argv) {
     } catch (e) {
       fault ??= `the report ${reportPath}: ${e instanceof Error ? e.message : String(e)}`;
     }
-    return { folder, seconds, verdict: (files ? guardsVerdictOf : verdictOf)({ folder, files, code: r.status, report, root, onDisk, fault }) };
+    return { folder, seconds, verdict: (files ? guardsVerdictOf : verdictOf)({ folder, files, left, code: r.status, report, root, onDisk, fault }) };
   });
   const ended = new Date();
   rmSync(dir, { recursive: true, force: true });

@@ -150,6 +150,12 @@ describe('the step after a push: the tests the quick check leaves', () => {
     expect(leftRides(none, [])).toEqual([]);
   });
 
+  it('says on the line of a folder the quick check rode that it left a file of it', () => {
+    const r = foldersOf(['tests/tools/after-push.test.ts', 'src/sim/contract/types.ts'], filesOf, QUICK);
+    expect(linesOf(r)).toContain('tests/tools: 34 test files; moved: 0 of src, 1 of tests; ridden by the quick check before the push but for 1 file it leaves, not again here');
+    expect(linesOf(r)).toContain('tests/sim/contract: 89 test files; moved: 1 of src, 0 of tests; ridden by the quick check before the push, not again here');
+  });
+
   it('rides one alone by its own path after the word of the ride, and none where other things are named without it', () => {
     expect(leftRides(none, [LEFT])).toEqual([LEFT]);
     expect(leftRides(moved, ['tests/sim/weapons', LEFT])).toEqual([LEFT]);
