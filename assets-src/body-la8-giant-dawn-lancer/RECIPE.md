@@ -68,15 +68,15 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 | `t1_ramtell` | ram-tell | 4 | ram-tell-1, ram-tell-2, ram-tell-3 | l.245 "Tell 3: the lance swung down and couched under the arm; the head lowered behind the helm's wings; a foot scuffed on the marble (held)" |
 | `t1_ramstrike` | ram-strike | 4 | ram-strike-1, ram-strike-2, ram-strike-3 | l.245 "Strike 3 (the behaviours file's 3/3/3 set): the drive off the lead foot; travel, the run with the lance levelled; the brake at the lane's end" |
 | `t1_ramrecovery` | ram-recovery | 4 | ram-recovery-1, ram-recovery-2, ram-recovery-3 | l.245 "Recovery 3: planted skid; head drop; stand" |
-| `t1_walltella` | wall-tell-a | 3 | wall-tell-1, wall-tell-2 | l.248 "Tell 4: it lifts the lance high over its head, point down; levels it along the lane; stamps once; stamps again (held)" |
-| `t1_walltellb` | wall-tell-b | 3 | wall-tell-3, wall-tell-4 | l.248 "Tell 4: it lifts the lance high over its head, point down; levels it along the lane; stamps once; stamps again (held)" |
-| `t1_wallstrike` | wall-strike | 3 | wall-strike-1, wall-strike-2 | l.248 "Strike 2: travel, the run with the lance high; impact pose, the lance driven point down into the floor at the lane's end as the end ring's damage starts" |
-| `t1_wallrecovery` | wall-recovery | 4 | wall-recovery-1, wall-recovery-2, wall-recovery-3 | l.248 "Recovery 3: the lance stuck upright in the marble; it heaves at it; it pulls it free, open (`open_bonus_giant`)" |
+| `t1_walltella` | wall-tell-a | 3 | breaker-tell-1, breaker-tell-2 | l.248 "Tell 4: it lifts the lance high over its head, point down; levels it along the lane; stamps once; stamps again (held)" |
+| `t1_walltellb` | wall-tell-b | 3 | breaker-tell-3, breaker-tell-4 | l.248 "Tell 4: it lifts the lance high over its head, point down; levels it along the lane; stamps once; stamps again (held)" |
+| `t1_wallstrike` | wall-strike | 3 | breaker-strike-1, breaker-strike-2 | l.248 "Strike 2: travel, the run with the lance high; impact pose, the lance driven point down into the floor at the lane's end as the end ring's damage starts" |
+| `t1_wallrecovery` | wall-recovery | 4 | breaker-recovery-1, breaker-recovery-2, breaker-recovery-3 | l.248 "Recovery 3: the lance stuck upright in the marble; it heaves at it; it pulls it free, open (`open_bonus_giant`)" |
 | `t1_death` | death | 4 | death-1, death-2, death-3 | l.244 "Death: 1, drops the lance; 2, staggers; 3, falls across it; 4, bronze dust and gold flakes, fading" |
 
-14 takes if each holds at the first try; 35 keys: move 3, entry 3, rest 3, opening 2, flinch 3, ram-tell 3, ram-strike 3, ram-recovery 3, wall-tell 4, wall-strike 2, wall-recovery 3, death 3. A piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes).
+14 takes if each holds at the first try; 35 keys: move 3, entry 3, rest 3, opening 2, flinch 3, ram-tell 3, ram-strike 3, ram-recovery 3, breaker-tell 4, breaker-strike 2, breaker-recovery 3, death 3. A piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes).
 
-Counts the card gives by a number, and the keys that answer them: ram-tell 3 (l.245 "Tell 3"); ram-strike 3 (l.245 "Strike 3"); ram-recovery 3 (l.245 "Recovery 3"); wall-tell 4 (l.248 "Tell 4"); wall-strike 2 (l.248 "Strike 2"); wall-recovery 3 (l.248 "Recovery 3"). Where the card gives a clip by its phrases and no number, the count is a PICK below.
+Counts the card gives by a number, and the keys that answer them: ram-tell 3 (l.245 "Tell 3"); ram-strike 3 (l.245 "Strike 3"); ram-recovery 3 (l.245 "Recovery 3"); breaker-tell 4 (l.248 "Tell 4"); breaker-strike 2 (l.248 "Strike 2"); breaker-recovery 3 (l.248 "Recovery 3"). Where the card gives a clip by its phrases and no number, the count is a PICK below.
 
 ## Tool, model, pictures passed in (the call as it will be made)
 
@@ -107,7 +107,7 @@ Counts the card gives by a number, and the keys that answer them: ram-tell 3 (l.
 
 ## NOT DONE
 
-- No key is missing: every key of the plan is cut. Brandon has seen none of these keys: WORKING PICTURES. The part is in no pack until the sheets' owner (Q1) packs it; `public/assets/` is not the painter's to commit.
+- Keys not yet cut: breaker-recovery-1, breaker-recovery-2, breaker-recovery-3, breaker-strike-1, breaker-strike-2, breaker-tell-1, breaker-tell-2, breaker-tell-3, breaker-tell-4. Brandon has seen none of these keys: WORKING PICTURES. The part is in no pack until the sheets' owner (Q1) packs it; `public/assets/` is not the painter's to commit.
 - The layers the card names as painted apart (above).
 
 ## The prompts, whole

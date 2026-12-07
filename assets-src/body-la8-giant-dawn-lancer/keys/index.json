@@ -211,7 +211,7 @@
    ],
    "stance": 189.5
   },
-  "wall-tell-1": {
+  "breaker-tell-1": {
    "sheet": "original/t1_walltella.png",
    "sheetSha256": "259c3750263511d8a5ef72d93ca2aa3d4449b88c0c294215deac93264e7086d0",
    "sheetBox": [
@@ -229,7 +229,7 @@
    ],
    "stance": 204.5
   },
-  "wall-tell-2": {
+  "breaker-tell-2": {
    "sheet": "original/t1_walltella.png",
    "sheetSha256": "259c3750263511d8a5ef72d93ca2aa3d4449b88c0c294215deac93264e7086d0",
    "sheetBox": [
@@ -247,7 +247,7 @@
    ],
    "stance": 233.0
   },
-  "wall-tell-3": {
+  "breaker-tell-3": {
    "sheet": "original/t1_walltellb.png",
    "sheetSha256": "e775aa91f8174784722e2c65ec31bed76fa23d5375bb7a3ea33e2351b5d1a543",
    "sheetBox": [
@@ -265,7 +265,7 @@
    ],
    "stance": 114.5
   },
-  "wall-tell-4": {
+  "breaker-tell-4": {
    "sheet": "original/t1_walltellb.png",
    "sheetSha256": "e775aa91f8174784722e2c65ec31bed76fa23d5375bb7a3ea33e2351b5d1a543",
    "sheetBox": [
@@ -283,7 +283,7 @@
    ],
    "stance": 87.0
   },
-  "wall-strike-1": {
+  "breaker-strike-1": {
    "sheet": "original/t1_wallstrike.png",
    "sheetSha256": "c95e9f9b7da2f92f6bedb5620ec95eeb773d8b1350aa45384cbb7e7c3b316626",
    "sheetBox": [
@@ -301,7 +301,7 @@
    ],
    "stance": 392.0
   },
-  "wall-strike-2": {
+  "breaker-strike-2": {
    "sheet": "original/t1_wallstrike.png",
    "sheetSha256": "c95e9f9b7da2f92f6bedb5620ec95eeb773d8b1350aa45384cbb7e7c3b316626",
    "sheetBox": [
@@ -319,7 +319,7 @@
    ],
    "stance": 239.5
   },
-  "wall-recovery-1": {
+  "breaker-recovery-1": {
    "sheet": "original/t1_wallrecovery.png",
    "sheetSha256": "257c7b3d9b790b1d77e6d653c1c7dc5545ed7b9eeacec596c21d9dbab5a79d0a",
    "sheetBox": [
@@ -337,7 +337,7 @@
    ],
    "stance": 147.0
   },
-  "wall-recovery-2": {
+  "breaker-recovery-2": {
    "sheet": "original/t1_wallrecovery.png",
    "sheetSha256": "257c7b3d9b790b1d77e6d653c1c7dc5545ed7b9eeacec596c21d9dbab5a79d0a",
    "sheetBox": [
@@ -355,7 +355,7 @@
    ],
    "stance": 258.0
   },
-  "wall-recovery-3": {
+  "breaker-recovery-3": {
    "sheet": "original/t1_wallrecovery.png",
    "sheetSha256": "257c7b3d9b790b1d77e6d653c1c7dc5545ed7b9eeacec596c21d9dbab5a79d0a",
    "sheetBox": [

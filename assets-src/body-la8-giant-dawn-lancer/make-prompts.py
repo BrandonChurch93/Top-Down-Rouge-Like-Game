@@ -52,7 +52,9 @@ BODY = {
                 'ideaLine': 620, 'ideaQuote': 'the ram dropped across its feet, hands on its knees, head hung'},
     'apart': {'line': 239, 'quote': 'Painted apart: the lance (its own pivot at the hands); the helm wings; the tabard'},
     'counts': [(245, 'Tell 3', 'ram-tell'), (245, 'Strike 3', 'ram-strike'), (245, 'Recovery 3', 'ram-recovery'),
-               (248, 'Tell 4', 'wall-tell'), (248, 'Strike 2', 'wall-strike'), (248, 'Recovery 3', 'wall-recovery')],
+               # the clips of Wall Breaker are named `breaker-` as the code reads them of every giant Charger
+               # (src/world/bodies/big/charger.ts); the pieces and the takes keep the names they were booked under
+               (248, 'Tell 4', 'breaker-tell'), (248, 'Strike 2', 'breaker-strike'), (248, 'Recovery 3', 'breaker-recovery')],
     'maxFigures': 4,
     # The lead, Dec 6, 2026, 5:21 PM MT: "ONE second take each ... of the Lancer (by the card LA8-dawnreach-terrace.md:
     # a squared bronze lance whose head is a squared spike, ONE gold sun on the tabard, the helms wings swept back
@@ -221,28 +223,28 @@ BODY = {
           B("These two are the first half of the wind-up of a great charge that ends in a downward stab; it stays in "
             "one place, and each is a clearly different silhouette from the other and from the wind-up of its plain "
             "charge: the lance is never couched under the arm.",
-            ('wall-tell-1', "Wind-up one: the lance lifted high over the head in both hands at full stretch and "
+            ('breaker-tell-1', "Wind-up one: the lance lifted high over the head in both hands at full stretch and "
                             "turned over, so that it hangs at a slant above the helm with its spike pointing down "
                             "and forward to the right, the body drawn up tall."),
-            ('wall-tell-2', "Wind-up two: the lance held level high above the helm in both raised hands, its spike "
+            ('breaker-tell-2', "Wind-up two: the lance held level high above the helm in both raised hands, its spike "
                             "pointing straight ahead to the right, the body upright.")),
           pick='the card\'s four poses on two sheets of two keys (a sheet holds at most four figures with the reference pose; the lance is long).'),
         P('wall-tell-b', 'the wind-up of Wall Breaker, its last two keys', [(248, WALL_TELL)],
           B("These two are the second half of the wind-up of its great charge; it stays in one place, and the lance "
             "is held level high above the helm in both raised hands in both, its spike pointing straight ahead to the "
             "right.",
-            ('wall-tell-3', "Wind-up three, the first stamp: the near knee lifted high and the near boot raised well "
+            ('breaker-tell-3', "Wind-up three, the first stamp: the near knee lifted high and the near boot raised well "
                             "off the ground line, about to stamp."),
-            ('wall-tell-4', "Wind-up four, held, the second stamp: the near boot planted and the far knee lifted "
+            ('breaker-tell-4', "Wind-up four, held, the second stamp: the near boot planted and the far knee lifted "
                             "high with the far boot raised, the body leaning forward to the right.")),
           pick='the last two of the card\'s four poses, the two stamps.'),
         P('wall-strike', 'the strike of Wall Breaker', [(248, WALL_STRIKE)],
           B("These two are the great charge and its end, toward the right; no trail, no ring, no cracks and no dust "
             "are painted.",
-            ('wall-strike-1', "The travel: at a full run, one boot on the ground line and the other kicked up "
+            ('breaker-strike-1', "The travel: at a full run, one boot on the ground line and the other kicked up "
                               "behind, the lance carried level high above the helm in both raised hands, the "
                               "helm's wings and the tabard streaming back."),
-            ('wall-strike-2', "The impact: stopped with both boots wide on the ground line and the knees bent deep, "
+            ('breaker-strike-2', "The impact: stopped with both boots wide on the ground line and the knees bent deep, "
                               "the lance driven straight down in front of the body in both hands, upright with "
                               "its spike down and its point on the ground line, the body's whole weight bent over "
                               "it.")),
@@ -250,12 +252,12 @@ BODY = {
         P('wall-recovery', 'the recovery of Wall Breaker', [(248, WALL_RECOVERY)],
           B("These three are the recovery after the stab; it is open, and the lance stands upright in the same place "
             "in all three, its spike down and its point on the ground line.",
-            ('wall-recovery-1', "Recovery one, stuck: standing upright behind the upright lance, both hands on the "
+            ('breaker-recovery-1', "Recovery one, stuck: standing upright behind the upright lance, both hands on the "
                                 "shaft at the height of the chest, the helm tipped down to look at where it "
                                 "stands."),
-            ('wall-recovery-2', "Recovery two, the heave: leaning far back away from the lance on straight arms, "
+            ('breaker-recovery-2', "Recovery two, the heave: leaning far back away from the lance on straight arms, "
                                 "both boots braced close to its foot, pulling, the helm thrown back."),
-            ('wall-recovery-3', "Recovery three, pulled free: staggered one step back toward the left with the "
+            ('breaker-recovery-3', "Recovery three, pulled free: staggered one step back toward the left with the "
                                 "lance come away in both hands, held at a slant in front of the body with its "
                                 "spike low and just off the ground line, the body off balance and open.")),
           pick='three keys, the card\'s three poses.'),

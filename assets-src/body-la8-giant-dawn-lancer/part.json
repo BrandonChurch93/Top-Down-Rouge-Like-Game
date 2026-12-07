@@ -67,48 +67,48 @@
       "from": "original/t1_ramtell.png"
     },
     {
-      "name": "wall-tell-1",
-      "file": "keys/wall-tell-1.png",
+      "name": "breaker-tell-1",
+      "file": "keys/breaker-tell-1.png",
       "from": "original/t1_walltella.png"
     },
     {
-      "name": "wall-tell-2",
-      "file": "keys/wall-tell-2.png",
+      "name": "breaker-tell-2",
+      "file": "keys/breaker-tell-2.png",
       "from": "original/t1_walltella.png"
     },
     {
-      "name": "wall-tell-3",
-      "file": "keys/wall-tell-3.png",
+      "name": "breaker-tell-3",
+      "file": "keys/breaker-tell-3.png",
       "from": "original/t1_walltellb.png"
     },
     {
-      "name": "wall-tell-4",
-      "file": "keys/wall-tell-4.png",
+      "name": "breaker-tell-4",
+      "file": "keys/breaker-tell-4.png",
       "from": "original/t1_walltellb.png"
     },
     {
-      "name": "wall-strike-1",
-      "file": "keys/wall-strike-1.png",
+      "name": "breaker-strike-1",
+      "file": "keys/breaker-strike-1.png",
       "from": "original/t1_wallstrike.png"
     },
     {
-      "name": "wall-strike-2",
-      "file": "keys/wall-strike-2.png",
+      "name": "breaker-strike-2",
+      "file": "keys/breaker-strike-2.png",
       "from": "original/t1_wallstrike.png"
     },
     {
-      "name": "wall-recovery-1",
-      "file": "keys/wall-recovery-1.png",
+      "name": "breaker-recovery-1",
+      "file": "keys/breaker-recovery-1.png",
       "from": "original/t1_wallrecovery.png"
     },
     {
-      "name": "wall-recovery-2",
-      "file": "keys/wall-recovery-2.png",
+      "name": "breaker-recovery-2",
+      "file": "keys/breaker-recovery-2.png",
       "from": "original/t1_wallrecovery.png"
     },
     {
-      "name": "wall-recovery-3",
-      "file": "keys/wall-recovery-3.png",
+      "name": "breaker-recovery-3",
+      "file": "keys/breaker-recovery-3.png",
       "from": "original/t1_wallrecovery.png"
     },
     {
@@ -242,48 +242,48 @@
       "from": "original/t1_ramtell.png"
     },
     {
-      "name": "edge-wall-tell-1",
-      "file": "edge/wall-tell-1.png",
+      "name": "edge-breaker-tell-1",
+      "file": "edge/breaker-tell-1.png",
       "from": "original/t1_walltella.png"
     },
     {
-      "name": "edge-wall-tell-2",
-      "file": "edge/wall-tell-2.png",
+      "name": "edge-breaker-tell-2",
+      "file": "edge/breaker-tell-2.png",
       "from": "original/t1_walltella.png"
     },
     {
-      "name": "edge-wall-tell-3",
-      "file": "edge/wall-tell-3.png",
+      "name": "edge-breaker-tell-3",
+      "file": "edge/breaker-tell-3.png",
       "from": "original/t1_walltellb.png"
     },
     {
-      "name": "edge-wall-tell-4",
-      "file": "edge/wall-tell-4.png",
+      "name": "edge-breaker-tell-4",
+      "file": "edge/breaker-tell-4.png",
       "from": "original/t1_walltellb.png"
     },
     {
-      "name": "edge-wall-strike-1",
-      "file": "edge/wall-strike-1.png",
+      "name": "edge-breaker-strike-1",
+      "file": "edge/breaker-strike-1.png",
       "from": "original/t1_wallstrike.png"
     },
     {
-      "name": "edge-wall-strike-2",
-      "file": "edge/wall-strike-2.png",
+      "name": "edge-breaker-strike-2",
+      "file": "edge/breaker-strike-2.png",
       "from": "original/t1_wallstrike.png"
     },
     {
-      "name": "edge-wall-recovery-1",
-      "file": "edge/wall-recovery-1.png",
+      "name": "edge-breaker-recovery-1",
+      "file": "edge/breaker-recovery-1.png",
       "from": "original/t1_wallrecovery.png"
     },
     {
-      "name": "edge-wall-recovery-2",
-      "file": "edge/wall-recovery-2.png",
+      "name": "edge-breaker-recovery-2",
+      "file": "edge/breaker-recovery-2.png",
       "from": "original/t1_wallrecovery.png"
     },
     {
-      "name": "edge-wall-recovery-3",
-      "file": "edge/wall-recovery-3.png",
+      "name": "edge-breaker-recovery-3",
+      "file": "edge/breaker-recovery-3.png",
       "from": "original/t1_wallrecovery.png"
     },
     {
@@ -387,20 +387,20 @@
           "ram-tell-2",
           "ram-tell-3"
         ],
-        "wall-tell": [
-          "wall-tell-1",
-          "wall-tell-2",
-          "wall-tell-3",
-          "wall-tell-4"
+        "breaker-tell": [
+          "breaker-tell-1",
+          "breaker-tell-2",
+          "breaker-tell-3",
+          "breaker-tell-4"
         ],
-        "wall-strike": [
-          "wall-strike-1",
-          "wall-strike-2"
+        "breaker-strike": [
+          "breaker-strike-1",
+          "breaker-strike-2"
         ],
-        "wall-recovery": [
-          "wall-recovery-1",
-          "wall-recovery-2",
-          "wall-recovery-3"
+        "breaker-recovery": [
+          "breaker-recovery-1",
+          "breaker-recovery-2",
+          "breaker-recovery-3"
         ],
         "death": [
           "death-1",

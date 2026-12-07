@@ -174,12 +174,12 @@
    }
   },
   {
-   "clip": "wall-tell",
+   "clip": "breaker-tell",
    "keys": [
-    "wall-tell-1",
-    "wall-tell-2",
-    "wall-tell-3",
-    "wall-tell-4"
+    "breaker-tell-1",
+    "breaker-tell-2",
+    "breaker-tell-3",
+    "breaker-tell-4"
    ],
    "from": {
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
@@ -188,10 +188,10 @@
    }
   },
   {
-   "clip": "wall-strike",
+   "clip": "breaker-strike",
    "keys": [
-    "wall-strike-1",
-    "wall-strike-2"
+    "breaker-strike-1",
+    "breaker-strike-2"
    ],
    "from": {
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
@@ -200,11 +200,11 @@
    }
   },
   {
-   "clip": "wall-recovery",
+   "clip": "breaker-recovery",
    "keys": [
-    "wall-recovery-1",
-    "wall-recovery-2",
-    "wall-recovery-3"
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
    ],
    "from": {
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
@@ -451,8 +451,8 @@
    "piece": "wall-tell-a",
    "figures": 3,
    "keys": [
-    "wall-tell-1",
-    "wall-tell-2"
+    "breaker-tell-1",
+    "breaker-tell-2"
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
@@ -477,8 +477,8 @@
    "piece": "wall-tell-b",
    "figures": 3,
    "keys": [
-    "wall-tell-3",
-    "wall-tell-4"
+    "breaker-tell-3",
+    "breaker-tell-4"
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
@@ -503,8 +503,8 @@
    "piece": "wall-strike",
    "figures": 3,
    "keys": [
-    "wall-strike-1",
-    "wall-strike-2"
+    "breaker-strike-1",
+    "breaker-strike-2"
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
@@ -529,9 +529,9 @@
    "piece": "wall-recovery",
    "figures": 4,
    "keys": [
-    "wall-recovery-1",
-    "wall-recovery-2",
-    "wall-recovery-3"
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
@@ -1158,6 +1158,15 @@
   }
  ],
  "keys": [
+  "breaker-recovery-1",
+  "breaker-recovery-2",
+  "breaker-recovery-3",
+  "breaker-strike-1",
+  "breaker-strike-2",
+  "breaker-tell-1",
+  "breaker-tell-2",
+  "breaker-tell-3",
+  "breaker-tell-4",
   "death-1",
   "death-2",
   "death-3",
@@ -1183,16 +1192,7 @@
   "ram-tell-3",
   "rest-1",
   "rest-2",
-  "rest-3",
-  "wall-recovery-1",
-  "wall-recovery-2",
-  "wall-recovery-3",
-  "wall-strike-1",
-  "wall-strike-2",
-  "wall-tell-1",
-  "wall-tell-2",
-  "wall-tell-3",
-  "wall-tell-4"
+  "rest-3"
  ],
  "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
  "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."

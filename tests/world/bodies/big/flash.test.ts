@@ -23,7 +23,7 @@ import { FLAG } from '../../../../src/world/index';
 import { FLASHING_OFF, FLASHING_REDUCED } from '../../../../src/world/bodies/plan';
 import { veteranBit } from '../../../../src/world/bodies/regular';
 import type { FrameBook, FrameFacts } from '../../../../src/world/bodies/regular';
-import { CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, bigPainter, captainBody, chargerGiantBody, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, ogreBody } from '../../../../src/world/bodies/big/index';
+import { CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, bigPainter, captainBody, chargerGiantBody, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, ogreBody } from '../../../../src/world/bodies/big/index';
 import { STORED_SHAPE, layShape } from '../../../../src/world/bodies/big/shape';
 import { readPng } from '../png';
 
@@ -91,6 +91,7 @@ const drowned = giantBody(GIANT_DROWNED_PART), leech = flankerGiantBody(GIANT_LE
 const skitterer = giantBody(GIANT_SKITTERER_PART), jackal = flankerGiantBody(GIANT_JACKAL_PART), golem = heavyGiantBody(GIANT_GOLEM_PART);
 const draugr = giantBody(GIANT_DRAUGR_PART), stalker = flankerGiantBody(GIANT_STALKER_PART), ram = chargerGiantBody(GIANT_RAM_PART);
 const redcap = giantBody(GIANT_REDCAP_PART), gloam = flankerGiantBody(GIANT_GLOAM_PART), knight = heavyGiantBody(GIANT_KNIGHT_PART);
+const acolyte = giantBody(GIANT_ACOLYTE_PART), wheel = flankerGiantBody(GIANT_WHEEL_PART), lancer = chargerGiantBody(GIANT_LANCER_PART);
 const houndmaster = houndmasterBody();
 /** The moments of a fight's body and of a named elite, as tests/world/bodies/big/top.test.ts walks them: every key of the part is shown by one. */
 const fight = (body: typeof giant): Record<string, unknown>[] => {
@@ -127,6 +128,9 @@ const BIG: readonly { name: string; part: string; form: string; elite: boolean; 
   { name: 'Giant Redcap Cutthroat', part: GIANT_REDCAP_PART, form: 'giant', elite: false, painter: (book) => bigPainter(redcap, book), moments: fight(redcap) },
   { name: 'Giant Gloam Hound', part: GIANT_GLOAM_PART, form: 'giant', elite: false, painter: (book) => bigPainter(gloam, book), moments: fight(gloam) },
   { name: 'Giant Blackthorn Knight', part: GIANT_KNIGHT_PART, form: 'giant', elite: false, painter: (book) => bigPainter(knight, book), moments: fight(knight) },
+  { name: 'Giant Marble Acolyte', part: GIANT_ACOLYTE_PART, form: 'giant', elite: false, painter: (book) => bigPainter(acolyte, book), moments: fight(acolyte) },
+  { name: 'Giant Brazen Eye-Wheel', part: GIANT_WHEEL_PART, form: 'giant', elite: false, painter: (book) => bigPainter(wheel, book), moments: fight(wheel) },
+  { name: 'Giant Dawn Lancer', part: GIANT_LANCER_PART, form: 'giant', elite: false, painter: (book) => bigPainter(lancer, book), moments: fight(lancer) },
 ];
 
 /** One call of a sink: by `picture` or by `shapeOf`, the frame and the numbers in the contract's own order. */
