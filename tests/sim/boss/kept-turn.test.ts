@@ -41,63 +41,110 @@ function ringOf(f: BossFixture): { x: number; y: number; r: number } {
   return f.state.boss!.ring!;
 }
 
+/**
+ * A fight whose boss keeps a turn round a Medium solid that stands between it and the knight, the solid's
+ * middle off the straight way by `off` bodies of the boss; then the boss is put back along the way it came,
+ * as one that gave ground, to the first place of the test's grid at which the clear ground between its rim
+ * and the solid's passes `gap` (`beyond`), or to the last place before it.
+ */
+function keptThenBack(fight: number, off: number, gap: (feelers: number) => number, beyond: boolean): { f: BossFixture; s: Solid; feelers: number } {
+  const f = bossFixture();
+  enter(f, fight);
+  const b = bossBody(f);
+  const ring = ringOf(f);
+  const feelers = kitOf(f.data, f.state.meta.level.land).feelerAheadL;
+  const s: Solid = { id: 1, class: 'medium', shape: solidCircle(ring.x, ring.y + off * b.radius, f.data.number('prop_medium_radius_L')) };
+  f.state.field.solids = [s];
+  // The boss walked straight at the knight until its body meets the solid; the knight beyond the solid.
+  const from = at(ring, Math.PI, ring.r / 2);
+  let x = from.x;
+  while (solidGap(s.shape, x + GRID_L, from.y, b.radius) > 0) x += GRID_L;
+  b.pos = { x, y: from.y };
+  b.prev = { ...b.pos };
+  rideTo(f, at(ring, 0, ring.r / 2));
+  // It walks until it keeps a turn round the solid.
+  const limit = f.ctx.ticks(f.data.number('level_length_s'));
+  let kept = false;
+  for (let i = 0; i < limit && !kept; i++) {
+    tick(f);
+    kept = own(f).round !== 0 && own(f).roundOf === s.id;
+  }
+  expect(kept, `fight ${fight}, off ${off}: it keeps a turn`).toBe(true);
+  let back = x;
+  while (solidGap(s.shape, back, from.y, b.radius) <= gap(feelers)) back -= GRID_L;
+  if (!beyond) back += GRID_L;
+  b.pos = { x: back, y: from.y };
+  b.prev = { ...b.pos };
+  return { f, s, feelers };
+}
+
+/** The next tick on which the boss walks (a rest, or a giant's approach): where it stood before it. */
+function walkingTick(f: BossFixture, what: string): Vec {
+  const b = bossBody(f);
+  const limit = f.ctx.ticks(f.data.number('level_length_s'));
+  for (let i = 0; i < limit; i++) {
+    const before = { ...b.pos };
+    tick(f);
+    const phase = own(f).phase;
+    const stride = away(before, b.pos);
+    if ((phase === 'rest' || phase === 'approach') && stride > 0) return before;
+    // A tick on which it does not walk leaves it where it was put.
+    expect(stride, `${what}, ${phase}`).toBe(0);
+  }
+  throw new Error(`${what}: it never walked`);
+}
+
 describe('J KEPT TURN: the turn kept round a solid is dropped where the solid lies beyond the feelers', () => {
-  it('a boss that keeps a turn round a solid and is then farther from it than the feelers reach walks straight at the knight, the solid still between them', () => {
+  it('a boss that keeps a turn round a solid and is then farther from it than the feelers reach, by a step of the grid, walks straight at the knight, the solid still between them', () => {
     let cases = 0;
     for (const fight of [0, 1]) {
       // The solid's middle on the straight way and off it by the boss's body, to either side.
       for (const off of [-1, 0, 1]) {
         const what = `fight ${fight}, off ${off}`;
-        const f = bossFixture();
-        enter(f, fight);
+        const { f, s, feelers } = keptThenBack(fight, off, (l) => l, true);
         const b = bossBody(f);
-        const ring = ringOf(f);
-        const feelers = kitOf(f.data, f.state.meta.level.land).feelerAheadL;
-        const s: Solid = { id: 1, class: 'medium', shape: solidCircle(ring.x, ring.y + off * b.radius, f.data.number('prop_medium_radius_L')) };
-        f.state.field.solids = [s];
-        // The boss walked straight at the knight until its body meets the solid; the knight beyond the solid.
-        const from = at(ring, Math.PI, ring.r / 2);
-        let x = from.x;
-        while (solidGap(s.shape, x + GRID_L, from.y, b.radius) > 0) x += GRID_L;
-        b.pos = { x, y: from.y };
-        b.prev = { ...b.pos };
-        rideTo(f, at(ring, 0, ring.r / 2));
-        // It walks until it keeps a turn round the solid.
-        const limit = f.ctx.ticks(f.data.number('level_length_s'));
-        let kept = false;
-        for (let i = 0; i < limit && !kept; i++) {
-          tick(f);
-          kept = own(f).round !== 0 && own(f).roundOf === s.id;
-        }
-        expect(kept, what).toBe(true);
-        // Put back along the way it came, as a boss that gave ground: farther from the solid than the feelers
-        // reach, the solid still between it and the knight.
-        const back = b.pos.x - 2 * feelers;
-        b.pos = { x: back, y: from.y };
-        b.prev = { ...b.pos };
         expect(solidGap(s.shape, b.pos.x, b.pos.y, b.radius), what).toBeGreaterThan(feelers);
-        // The next tick on which it walks (a rest, or a giant's approach).
-        let walked = false;
-        for (let i = 0; i < limit && !walked; i++) {
-          const before = { ...b.pos };
-          tick(f);
-          const phase = own(f).phase;
-          const stride = away(before, b.pos);
-          if ((phase !== 'rest' && phase !== 'approach') || stride === 0) {
-            // A tick on which it does not walk leaves it where it was put.
-            expect(stride, `${what}, ${phase}`).toBe(0);
-            continue;
-          }
-          walked = true;
-          cases += 1;
-          const k = f.state.rider.pos;
-          const ux = (k.x - before.x) / away(k, before);
-          const uy = (k.y - before.y) / away(k, before);
-          // Straight at him: all of the step along the way at him, none of it beside.
-          expect(((b.pos.x - before.x) * ux + (b.pos.y - before.y) * uy) / stride, what).toBeGreaterThan(1 - NEAR);
-          expect(Math.abs((b.pos.x - before.x) * uy - (b.pos.y - before.y) * ux) / stride, what).toBeLessThan(NEAR);
-        }
-        expect(walked, what).toBe(true);
+        expect(solidGap(s.shape, b.pos.x, b.pos.y, b.radius), what).toBeLessThanOrEqual(feelers + GRID_L);
+        const before = walkingTick(f, what);
+        cases += 1;
+        const stride = away(before, b.pos);
+        const k = f.state.rider.pos;
+        const ux = (k.x - before.x) / away(k, before);
+        const uy = (k.y - before.y) / away(k, before);
+        // Straight at him: all of the step along the way at him, none of it beside.
+        expect(((b.pos.x - before.x) * ux + (b.pos.y - before.y) * uy) / stride, what).toBeGreaterThan(1 - NEAR);
+        expect(Math.abs((b.pos.x - before.x) * uy - (b.pos.y - before.y) * ux) / stride, what).toBeLessThan(NEAR);
+      }
+    }
+    expect(cases).toBeGreaterThan(0);
+  });
+
+  it('within the feelers\' reach, by a step of the grid, the turn is kept: a boss that the ring\'s wall turned to the solid\'s other side goes on along that side', () => {
+    let cases = 0;
+    for (const fight of [0, 1]) {
+      for (const off of [-1, 0, 1]) {
+        const what = `fight ${fight}, off ${off}`;
+        const { f, s, feelers } = keptThenBack(fight, off, (l) => l, false);
+        const b = bossBody(f);
+        expect(solidGap(s.shape, b.pos.x, b.pos.y, b.radius), what).toBeLessThanOrEqual(feelers);
+        expect(solidGap(s.shape, b.pos.x, b.pos.y, b.radius), what).toBeGreaterThan(feelers - GRID_L);
+        // The side it would take anew is the one it keeps now. It is turned to the other, as where the ring's
+        // wall shut the kept side (the bag's own words: the turn, and that it was turned once).
+        const turned = -own(f).round;
+        own(f).round = turned;
+        own(f).roundTurned = true;
+        const before = walkingTick(f, what);
+        cases += 1;
+        expect(own(f).roundOf, what).toBe(s.id);
+        expect(own(f).round, what).toBe(turned);
+        expect(own(f).roundTurned, what).toBe(true);
+        // Along the solid's edge on the turned side: square to the way out of the solid, by the turn.
+        const out = { x: before.x - s.shape.x, y: before.y - s.shape.y };
+        const far = Math.hypot(out.x, out.y);
+        const tx = ((0 - out.y) / far) * turned;
+        const ty = (out.x / far) * turned;
+        const stride = away(before, b.pos);
+        expect(((b.pos.x - before.x) * tx + (b.pos.y - before.y) * ty) / stride, what).toBeGreaterThan(1 - NEAR);
       }
     }
     expect(cases).toBeGreaterThan(0);

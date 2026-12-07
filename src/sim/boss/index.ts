@@ -2863,13 +2863,25 @@ function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
  * as the turn round that solid until the goal opens: until the body, swept straight to where it would stop
  * by the rider, no longer meets that solid. Where the ring's wall shuts the kept side the boss turns to the
  * other side, once for that solid (walk). To undo: answer (ux, uy).
+ * THE KEPT TURN IS LOCAL (the lead's ruling of Dec 7, 2026, 5:23 AM MT: "the kept turn is dropped where the
+ * kept solid lies beyond the feelers length, the number read by name"; l.331 "lightweight local avoidance").
+ * FOUND by my trace of J 84 and held by tests/sim/boss/kept-turn.test.ts: the Titan of land 8 kept its turn
+ * round the drum that lay by the knight (his stop lies in the drum: that goal cannot open while the drum
+ * lies), gave ground to the ring's middle, and in the rests after it walked along the drum's edge from five L
+ * away, square to the way at him and into a pillar, where it stood.
+ * PICK (the ruling and l.331 name the feelers' length and not from where the solid's distance is taken): the
+ * clear ground between the body's rim and the solid's, as every gap of a ground body and a solid is taken
+ * (solidGap); farther than `ground_enemy_feeler_ahead_L` the turn is dropped and the way is felt for anew
+ * on the same tick. To undo: drop `near`.
  */
 function wayRound(solids: readonly Solid[], kit: Kit, own: BossOwn, boss: Enemy, ux: number, uy: number, room: number): Vec {
   if (solids.length === 0) return { x: ux, y: uy };
   const stop = { x: boss.pos.x + ux * room, y: boss.pos.y + uy * room };
   if (own.round !== 0) {
     const kept = solids.find((s) => s.id === own.roundOf);
-    if (kept !== undefined) {
+    // The kept turn is local: a solid beyond the feelers' length is kept no turn round.
+    const near = kept !== undefined && solidGap(kept.shape, boss.pos.x, boss.pos.y, boss.radius) <= kit.feelerAheadL;
+    if (kept !== undefined && near) {
       const n = solidNormal(kept.shape, boss.pos.x, boss.pos.y);
       // The goal is open when the body, swept straight to where it would stop by the rider, no longer meets
       // the solid: a stop that lies in the solid is not open either.
