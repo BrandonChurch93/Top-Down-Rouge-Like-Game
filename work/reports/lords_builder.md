@@ -3,6 +3,33 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 69: the second T55 head merged under my piece; the stored rides played (the lead's order of 11:33 PM MT)
+
+Written 11:45 PM MT, Dec 6 (clock read). NO CODE OF MINE MOVED. The merge: 66e0ebc15be07594a0f42d5a8b6c6f425b6831a1,
+parents cf5ae44b (my report-only head) and trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52 (fetched by its
+full sha; tree 8af647f6 read back equal; the first head 9909ab68 is in it; the six paths the lead named
+differ from the first head and no other). A merge commit, no conflict, never rebased, never forced.
+MEASURED by git diff: the merged tree differs from the second head in work/reports/lords_builder.md alone;
+src/sim/boss/lords and tests/sim/boss/lords are equal to LORD 66 7351bd89.
+
+MEASURED, tests/capture/players-ride.test.ts whole, alone, niced, GIT_NO_LAZY_FETCH=1
+- BEFORE the ride was recorded anew, on cf5ae44b (the first head under it), 10:58:38 to 11:09:36 PM MT: 1
+  file; 28 tests: 27 passed, 1 FAILED; 656.05 s. The one red: judged/la1-10-all-seed-20261203-ipad.json,
+  "187 of 191 checkpoints equal; checkpoint 188 of 191 ... step 59822 (world tick 58547)", the played hash
+  406cd118862ef5a1, my probe's. The other 15 stored rides passed.
+- ON 66e0ebc1 (the second head under it), 11:33:29 to 11:44:34 PM MT: 1 file passed; 28 tests: 28 PASSED,
+  0 failed, 0 skipped; 663.49 s. judged/la1-10-all-seed-20261203-ipad.json passes the guard, played whole.
+SO, said by the lead's rule of 10:58 PM: on 66e0ebc1 NO STORED RIDE MOVES by my piece: PLAYED.
+
+A WORD OF MINE MENDED. I told the capture builder at 10:56 PM that a recording anew "should move those two
+checkpoint hashes and nothing else (my expectation, NOT RUN)". Read now (the old file of 9909ab68 against
+the new): the start, the inputs, the steps, the end and every checkpoint's step, tick and reason are equal;
+ALL 191 hashes are new, since the ride's buildCommit is new (c562da046 to 9909ab68e) and stands in the
+hashed state. The expectation was wrong in that; nothing rests on it.
+NOT RUN on 66e0ebc1: tsc, my list, the four rides, the build, the readers, plan-values, the whole npm test
+(the order names players-ride; of the six paths that moved none is read by my list).
+DISK: 1,699 MB free.
+
 ## A FAULT OF MINE: the stored ride judged/la1-10-all-seed-20261203-ipad.json is moved by LORD 64
 
 Written 10:57 PM MT, Dec 6 (clock read). No code; a report alone, a child of LORD 67 7b785bda.
