@@ -3,6 +3,50 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## THE LOOK, the lead's row of 9:50 PM MT: what draws the pale streak and the lord's pale body
+
+Written 9:57 PM MT, Dec 6 (clock read). No code; a report alone. Every figure is of my own probe
+(/tmp/scratch/v1_trace.mjs: the probe of the look with the weapons' shapes, the lord's hp and his statuses
+written a step, and a switch that empties build.weapons before the lord's fight): STATED, no test holds it.
+The tree: the same scratch join 57ba40dd (LORD 65 with the scene's ae9e1bda), never pushed.
+
+THE ONE RIDE WITH NO WEAPON IN HAND (V1, LA1.10, the computer): the lord's steps are the same (tell 86
+ridden, strike 21 steps, the hit on step 8, hp 100 to 72.568). The pictures of the two rides are EQUAL under
+the top strip on the tell's last step and the strike's steps 0, 1 and 2; from step 3 they differ only at
+the lord (his hit's show) and, on steps 9 to 19, where the streak is. Sheet: "V1 with and without the
+Greatsword - computer - true size" (steps 2, 3, 4, 9, 13, 17, 19, the two rides one above the other).
+
+(4) THE PALE STREAK IS THE GREATSWORD'S CUT. The rules' list of weapon shapes holds one shape on those
+steps: id 13, weapon greatsword, slot 0, a sector, live from tick 405 to 413, which is V1's strike steps
+9 to 17; the scene keeps it for two steps more (18 and 19). With no weapon no shape is listed and no streak
+is drawn. F1 (LA5.10): the same shape, live 405 to 413, there the strike's steps 33 to 41 (my "34 to 42"
+of the look was one step late).
+IT IS DRAWN OVER THE LORD'S MARK. The pixels at the seam, V1 strike step 13, the same pixel in the two
+rides: the mark's dark line stands at (36,8,18) with no weapon and reads (48,21,32) to (61,38,52) under
+the cut, on 226 pixels of it (step 10: 184; step 16: 73); the swept fill stands at (198,48,71) and reads
+up to (246,140,156) under the cut. WHY, read in the scene on the join: the sword's sector is listed twice
+(src/scenes/level/kinds.ts l.1620 to l.1643, SHAPES_REACH_UNDER_THE_MARKS: its reach on the ground under
+the marks; "The first listing stays where it is, over the bodies" by the lead's word quoted there, "the
+cut's arc stays over the bodies"), and that first listing is laid in the pass of model.ts l.4136, after
+the marks, the bodies and the knight. ENEMIES-lords.md l.31 says "draw marks above weapon ef[fects]". So
+by the lead's word of 9:50 PM it is a fault to list for the scene builder; it rests on the lead's own
+earlier word, so which of the two words stands is the lead's. NOT MINE TO CURE.
+
+(5) THE LORD'S PALE BODY ON STEPS 3 AND 4 IS THE HIT FLASH OF A BLEED'S TICK, not of a blow. The lord
+carries a Bleed of the Greatsword (status bleed: born tick 339, next 399, basis 9); at tick 399, the
+strike's step 3, his hp falls by 0.09 with no weapon shape listed, and he is pale on steps 3 and 4 (pale
+pixels in his box: 278 and 248 against 32 to 101 on the other steps). With no weapon there is no Bleed,
+his hp does not move and he is not pale (his box is equal in the two rides on steps 0 to 2 and differs on
+4515 pixels on step 3).
+SEEN WITH IT, the scene's, not asked: the sword's own blow of 9 at tick 405 (step 9) and the Bleed's next
+tick at 414 (step 18) show NO flash on him. My reading, read in the code and not ridden: the scene's cap
+on a body's flashes (model.ts l.1581 with kinds.ts l.2008, hitFlashMostPerS) holds back a flash that
+would begin too soon after the last, so a Bleed's small tick can take the flash a real blow would have had.
+Whether that is wanted is the lead's; no row asked.
+
+NOT RUN: F1 with no weapon in hand (its shape is read from the rules' list alone); the phones; any test.
+DISK: 2,156 MB free at 9:56 PM MT; the no-weapon ride's stills hold about 140 MB in /tmp/scratch.
+
 ## THE LOOK of a lord's strike that stays after its hit: V1 and F1 filmed through a hit (the lead's order of 9:00 PM MT)
 
 Written 9:44 PM MT, Dec 6 (clock read). No code in this block; a report alone. EVERY FIGURE OF THE FILM IS OF MY
