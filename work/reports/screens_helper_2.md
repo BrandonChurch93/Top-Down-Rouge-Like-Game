@@ -4,6 +4,58 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LIST'S LINE AT ITS MIDDLE rev 1 (chest, both phones: a line's words stand at its middle), Dec 6, 2026, 6:36 PM MT (clock read)
+
+Branch `agent/screens-2-chest-line-room`, over my newest head 38132476 (the tools' reasons). For the round after
+T54. The lead's row, 6:12 PM MT: "The fault you saw on the sideways phone at Text 100 (the second line of the
+list some 4 units higher than the others): a row of yours after those, red first."
+
+THE CAUSE (STATED from the file and the code, then MEASURED by the test): a file's line is composed for its
+sample's rows of tags. In chest_war_chest_sideways_phone.json and chest_war_chest_upright_phone.json line 2 is
+composed for two rows (56 high, its words from its top to its foot), the other lines for one (48 high, their
+words 3.5 or 4 under the top). `layLine` kept each line's words where its sample had them and made the line
+as high as the tags' foot counted from the line's top: a line 2 with one row of tags kept its words at the top
+of a line of 48 (0 over them, 7.5 under); a line 1, 3, 4 or 5 with two rows kept the air over its words and
+stood 59.5 or 60 high where line 2 of the same file, composed for two rows, is 56.
+
+WHAT IT HOLDS (src/ui/binders/chest.ts, tests/ui/binders/chest-list.test.ts):
+- A line is as high as its words ask, from the highest of its name, its pill and its tags to the lowest foot of
+  them, never lower than the file's lowest line (`layLine`).
+- The block of its words stands at the line's middle (`wordsMid`), as `lineHigh` sets its picture; a block
+  less than a half of a unit off the middle stays where the file has it, so a line bound as its sample was does
+  not move.
+- A line the window's rest makes higher (`restList`, LR494 (2)(h)) holds its words at its middle too: they
+  stood at its top with all the room it grew by under them.
+RED FIRST: 3d69f9a7fcf11bd8c3a9aa9a603c87321576c8eb (1 failed, 4 passed: 54 composed lines of the 16 lists all
+stand so; of 2760 bound lines 150 faults: sideways 60, upright Text 100 84, upright Text 150 6), cure
+87024920b74d391e990f6c7dcd197968d993a41f.
+
+MEASURED on 87024920:
+- npx vitest run tests/ui/binders/chest-list.test.ts: 5 passed. Lines: 54 composed, 2760 bound (1854 not as
+  their sample was, 64 lists in a window), 0 faults. The three tests of f4a0b5a0 stand with the same counts:
+  names 1620 on 16 lists, 75 that ask two lines, 0 faults; frames 859 whole, 41 scroll, 0 faults; rooms 74
+  centred, 7 as low as the box lets, 39 scroll, 89 nothing over, 120 with the note, 0 faults.
+- tests/ui/binders with tests/tools/git-reads.test.ts: 93 files, 782 passed, 0 failed, 2 skipped, 5 expected
+  fail. npx tsc --noEmit -p . 0; node tools/plan-values.mjs --check 0; npm run build 0. The whole npm test NOT
+  run (the disk rule). src/data/MANIFEST.json not moved.
+- Stills of the built page (the probe sets the five items by hand on the open chest; the figures of a rank
+  change are the probe's, e.g. "Rank 3 to 2"), before c40d5d48 | after 87024920, proven by pixels:
+  sideways Text 100 30562 px differ, box (368, 329, 1750, 461): line 2 alone; upright Text 100 31667 px, box
+  (239, 834, 1107, 968): line 2 alone; upright Text 100 with Fireball and Rime Glaive first (two rows of tags
+  on lines 1 and 2) 310667 px. Text 125 and 150 on both phones with the five items of the lead's row: 0 px
+  (those files compose every line for the rows it gets). LOOKED at: Plague Mire's name and tag stand in their
+  line as Longbow's and Hourglass's do; nothing lies on a hairline.
+
+PICKS:
+- D25 (no line of the plan names the place; the carried files do: every composed line holds its words' block at
+  its middle to the half of a unit, some 3.5 over and 4 under, some 4 and 3.5): a block the binder moves stands
+  the lower half of a unit higher where the room is odd, as `lineHigh` already sets the picture.
+- D26 (game-plan/LEAD-RULINGS.md l.653, LR494 (2)(h), says the rows grow and not where their words go; no
+  carried file composes a grown line): the words of a grown line stand at its middle with its picture.
+
+NOT DONE: no still of a grown line in a window (the items of the lead's row do not make one; the test holds
+it on rime_glaive at upright Text 150). The look is the lead's.
+
 ## THE TOOLS' REASONS BY THE RULES' DOOR rev 1 (toolTold bound; the stage card's id read from the door), Dec 6, 2026, 6:21 PM MT (clock read)
 
 Branch `agent/screens-2-tool-told`, over my newest head f4a0b5a0 (the chest's list on the phone) with the cards
