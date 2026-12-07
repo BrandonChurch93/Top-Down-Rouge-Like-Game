@@ -4,6 +4,88 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 104: THE EDGES ON THE FLIP, COUNTED IN THE GAME: V1'S FAN KEEPS EVERY PX UNDER THE CUT; A GIANT'S LANE LOSES 16 TO 32 IN 100 OF ITS LINES TO THE CUT, ALL INSIDE THE TWO BOXES (Dec 7, 2026; written 1:47 AM MT, clock read)
+
+Sheets, tools and looks: this branch rides in no round. The stills are of tree ce606db3 (MARKS 103
+44a8176c215c9383444f1bab72d811fa31d1e765, one commit over the scene builder's flip 6f15268c), built by
+`npm run build`, the switch MARK_EDGES_LISTED on. Every figure below is of my own probes (/tmp/v1_hit.mjs,
+/tmp/g2_hit.mjs, in no sha): STATED until a test holds it. Every count: a reach of 2 px, a tone of the picture.
+
+THE ACCEPTANCE (the lead, Dec 6, 10:03 PM MT: "a strip of the game through a Greatsword cut over V1s fan with
+the switch on, the lines equal with and without the weapon"; 11:41 PM: "none outside the two boxes on his
+flip"). Two ways, both by script:
+ 1. ACROSS TICKS, the game itself (edges-game-sheet.py --expect none): the lines as drawn in strike-02 laid on
+    every later still at its own shift and turn. V1 Gate Sweep, LA1.10: upright phone, loop 11,345 px:
+    strike-02 to -08 without the weapon 0 px gone; strike-09 to -20 under the Greatsword's cut 0 px gone (on
+    MARKS 97's stills, before the flip: 398 to 1,593). Computer (wide), loop 4,816 px: the same 19 stills, 0.
+ 2. AT THE SAME TICK (new: edges-pair.py). The same ride filmed a second time with the weapon taken out of
+    the knight's hand by the probe shortly before (that second ride is HELD: no player gets it). The script
+    proves, step by step, that both rides stand on the same tick, view, place of the rider and of the maker,
+    health of the rider and marks; then each step of the game is counted against the SAME step with no weapon.
+    V1, 12 steps (strike-09 to -20), both windows: 0 px gone, and every px of the lines at its very place.
+
+A BOSS'S MARK: G2 Pounce Chain, LA1.2, the third lane (live from tick 686; the knight rides into the first
+lane and stands; hit at ticks 637 and 667, 100 to 79.4). A lane is cut shorter behind the giant as it leaps,
+so no two ticks hold the same lines: way 1 cannot count it (it counted 34 to 515 px that are the lane's own
+change); way 2 can. Ten steps (c-056 to c-065, ticks 687 to 696), the same tick with and without the weapon:
+ - computer: 402 to 824 px of the lines gone, of 2,320 to 2,736 (16 to 32 in 100);
+ - upright phone: 959 to 1,906 px gone, of 5,320 to 6,268 (16 to 32 in 100).
+WHERE: the cut begins at the knight and crosses the lane's edge beside the giant. THE TWO BOXES, READ FROM THE
+VIEW: no door of window.game hands them, so for this one read `createLevelScene` (src/scenes/level/index.ts,
+the scene's) was changed BY HAND IN MY CLONE to hang the view on the page, built, filmed, and restored with
+`git checkout --` before anything else was done (it is in no sha; dist was built again from the clean tree).
+The ten stills of each window of that build are the unchanged build's, byte for byte (sha256, 10 of 10
+twice), so the boxes are those of the same pictures. The maker's box is the one the sink answers a painter
+(the grown one: view.ts, boxOf), the knight's `riderBox()`. At tick 693 on the computer: the maker's 142 x
+115 px, the knight's 114 x 99 px (his lance is in it). With them: of all gone px, NONE lies outside the two
+boxes on 8 of the 10 steps on the computer and 9 of the 10 on the upright phone; the others count 5 and 9 px
+(computer) and 8 px (upright phone), each one row of px on a box's own border.
+So the painter does what the order says ("less the makers box and the knights box") and the count is as the
+lead's word has it, none outside the boxes; and inside them the cut veils the mark's own line as before the
+flip. WHAT A FRESH EYE WOULD FAULT on the right tiles of the boss's mark (kit/FAULTS.md): a visible seam or
+edge (the lane's dark outer line turns pale along its top and its upper right side and comes back dark at the
+box's side, a step in one line); one thing reads as another (the washed piece reads as a weaker edge than the
+rest of the same mark). No regression: before the flip the cut veiled the lines wherever it lay.
+MY PICK: it rides as ruled. A cure would need the lines laid inside a box where no px of the body is drawn,
+which the sink cannot say today (it hands a box, not a shape); the last picture's box in place of the grown
+one is 6 px narrower and 15 px lower at its top here: it would free a part of the lane's top edge and
+nothing of the piece beside the giant's head. The lead's to rule.
+
+THE TOOLS (src/world/marks/dev/, python, in no build):
+ - edges-game-sheet.py: the two colours are now the two of the flat colours about the mark whose largest
+   joined patch holds both (the knight's white outline wore more px about a small lane than the pale line and
+   was taken for it: REFUSED before, read rightly now); `--pieces`: a loop that bodies break into pieces is
+   every joined patch that holds both colours (24 px and more), not the largest alone.
+ - edges-pair.py (new): the join of the two rides, with its proof.
+ - stack-sheets.py (new): sheets laid beside and under each other whole, nothing scaled; refuses two equal
+   parts and 3,000,000 B or more.
+A fault of my probe found on the way, not of the game: the giant's film on the upright phone ended the page
+("Execution context was destroyed") because the probe held 77 stills of 1179 x 2556 in the page; they now
+leave the page one by one. I read it first as a fault of the game on the first boss; it is not.
+
+THE SHEETS (assets-src/marks/proof/; each looked at whole, at 55 to 57 in 100 of its width, and the boss's
+upright part at 100):
+ - `Dusk Knight - edge lines of V1 under a Greatsword cut on the flip NONE - 2765x958.png` (1,803,826 B): the
+   strip of the acceptance, THE GAME ITSELF, upright phone, true size: strike-02 and strike-08 (the hit)
+   without, strike-10, -12, -16 with; under each the lines alone. The script proved every two tiles to differ.
+ - `Dusk Knight - edge lines of a lords and a boss mark with and without the weapon - 2218x1702.png`
+   (1,253,188 B): the lead's sheet of Dec 6, 11:22 PM MT (a boss's mark and a lord's after the hit, computer
+   and upright phone, true size): four parts, each the same tick twice: left HELD (no weapon), right THE GAME
+   ITSELF; blue the two boxes on the boss's parts. Each part's script proved its two tiles to differ; the
+   stack proved the four parts to differ.
+
+MEASURED on this branch after the three python files: tests/no-clock.test.ts, tests/engine-math.test.ts,
+tests/tools/mark-floor.test.ts: 3 files; 43 passed, 0 failed, 0 skipped. NOT RUN: every other test (no
+TypeScript is touched), tsc, build, the whole npm test. Stored rides: NOT PLAYED. Takes: 0 made, 0 kept.
+
+NOT DONE: a reader of the two boxes in capture mode (asked of the lead for kit/REQUESTS.md in the mail); a
+test that holds any figure above; the same count on a ring's or a bolt's mark, on F1, and where the knight's
+box crosses a thin lane; the strip on the joined sha of the round (these stills are of MARKS 103's tree; if
+the scene builder's ONE sha has another tree, the two sheets are made again on it).
+
+Start 2:32 AM MT Dec 3. Working minutes: 5,537 at 1:47 AM MT Dec 7.
+
+
 ## MARKS 102: THE SCRIPT THAT COUNTS THE PX OF A DANGER MARK'S TWO EDGE LINES A WEAPON HIDES, RED ON THE STILLS OF MARKS 97; ONE SHEET, THE GAME ITSELF; NO CODE OF THE GAME (Dec 6, 2026; written 11:53 PM MT, clock read)
 
 The lead's row of 11:41 PM MT: "the script that counts the differing px of the two lines, red on the stills of

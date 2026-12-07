@@ -3,7 +3,7 @@
 
     python3 -B src/world/marks/dev/edges-game-sheet.py --dir <stills> --stem <window>-<steer>
         --without <label> [<label> ...] --with <label> [<label> ...] [--expect red|none]
-        [--bare <label>] [--about <x0>,<y0>,<x1>,<y1>] [--title <words> --out <sheet.png> [--note <words>] ...]
+        [--bare <label>] [--about <x0>,<y0>,<x1>,<y1>] [--pieces] [--title <words> --out <sheet.png> [--note <words>] ...]
 
 The lead's order of Dec 6, 2026, 10:03 PM MT: "the two edge lines of every danger mark are drawn above every
 weapon shape"; its acceptance: "a strip of the game through a Greatsword cut over V1s fan with the switch on,
@@ -19,7 +19,8 @@ mark's whereabouts in px of the first still, by hand). Everything else is read f
                            prop of flat colour stands by (an arena's wall), --bare names a still of the
                            same ride with no mark: a colour that still wears there is not the mark's;
   the lines                the largest joined patch of those two colours: the dark outer line and the pale
-                           inner one, a loop about the mark;
+                           inner one, a loop about the mark; with --pieces every joined patch that holds
+                           both colours (a loop that bodies break into pieces: a giant in its own lane);
   a still's shift and turn the picture of the game moves and leans from tick to tick (the shake at a strike
                            and a hit), so the lines are laid on each other still turned about their own
                            middle and shifted by whole px, at the turn and the shift at which most of their
@@ -58,6 +59,7 @@ ap.add_argument('--title')
 ap.add_argument('--out')
 ap.add_argument('--note', action='append', default=[])
 ap.add_argument('--bare', help='a still of the same ride with no mark: its flat colours are not the lines\'')
+ap.add_argument('--pieces', action='store_true', help='the lines are every joined patch that holds both colours, not the largest alone: a loop that bodies break')
 ap.add_argument('--about', help='x0,y0,x1,y1 in px of the first still: where the mark lies, where the JSON holds no places')
 # Reaches of the PICTURE, none of the game.
 ap.add_argument('--reach', type=int, default=2, help='how near a px of the same colour must lie, in px')
@@ -72,6 +74,7 @@ TURN_STEP, TURN_STEPS, TURN_FINE = 0.1, 20, 5
 # the two holds at least this share of their patch (a line beside a line, not a speck beside a slab); with
 # --bare a colour is the mark's own where the still with no mark wears at most this share of its px.
 FLAT, LESSER, BARE = 8, 0.15, 0.1
+PIECE = 24               # the fewest px of a piece of a broken loop (--pieces): less is a speck
 PAD = 14                 # the px of picture left about the lines' box in a tile
 MARKER = (255, 226, 0)   # a gone px on the lower tiles: a colour of the sheet, not of the game
 GREY = {0: (96, 96, 104), 1: (222, 222, 226)}  # the dark line and the pale one where they stand
@@ -117,20 +120,36 @@ if a.bare:
 if len(flat) < 2:
     raise SystemExit(f'{WHO}: REFUSED: fewer than two flat colours about the mark are the mark\'s own: no two lines are read')
 lum = lambda c: (c >> 16) + ((c >> 8) & 255) + (c & 255)
-DARK, PALE = sorted((c for c, _ in flat[-2:]), key=lum)
-labels, n = ndimage.label(np.isin(near, (DARK, PALE)), structure=np.ones((3, 3)))
-sizes = ndimage.sum(np.ones_like(labels), labels, range(1, n + 1))
-loop = labels == 1 + int(np.argmax(sizes))
-both = [int(np.count_nonzero(loop & (near == c))) for c in (DARK, PALE)]
-if min(both) < LESSER * sum(both):
-    raise SystemExit(f'{WHO}: REFUSED: the largest patch of the two colours most px wear about the mark (#{DARK:06x}, #{PALE:06x}) is of one of them alone '
-                     f'({both[0]} and {both[1]} px): no two lines are read' + ('' if a.bare else '; a prop of flat colour may stand by: name a still of the same ride with no mark by --bare'))
+# The two lines: of every two of those colours, the two whose largest joined patch is the largest that holds
+# both (a body's flat outline may wear more px about a small mark than a line of it: the knight's white one
+# about a giant's lane; it joins no second flat colour into a loop).
+best = None
+for i in range(len(flat)):
+    for j in range(i + 1, len(flat)):
+        pair = sorted((flat[i][0], flat[j][0]), key=lum)
+        labels_, n_ = ndimage.label(np.isin(near, pair), structure=np.ones((3, 3)))
+        sizes_ = ndimage.sum(np.ones_like(labels_), labels_, range(1, n_ + 1))
+        loop_ = labels_ == 1 + int(np.argmax(sizes_))
+        if a.pieces:
+            # A loop that bodies break: every joined patch that holds both colours, a line beside a line.
+            for k in range(1, n_ + 1):
+                piece = labels_ == k
+                two = [int(np.count_nonzero(piece & (near == c))) for c in pair]
+                if k != 1 + int(np.argmax(sizes_)) and min(two) >= LESSER * sum(two) and sum(two) >= PIECE:
+                    loop_ = loop_ | piece
+        both_ = [int(np.count_nonzero(loop_ & (near == c))) for c in pair]
+        if min(both_) >= LESSER * sum(both_) and (best is None or sum(both_) > best[0]):
+            best = (sum(both_), pair, loop_, n_)
+if best is None:
+    raise SystemExit(f'{WHO}: REFUSED: no two of the {len(flat)} flat colours about the mark join into one patch that holds both: no two lines are read'
+                     + ('' if a.bare else '; a prop of flat colour may stand by: name a still of the same ride with no mark by --bare'))
+(DARK, PALE), loop, n = best[1], best[2], best[3]
 LY, LX = np.nonzero(loop)
 LY, LX = LY + by0, LX + bx0
 REF = first_key[LY, LX]
 CLASS = (REF == PALE).astype(int)  # 0 the dark line, 1 the pale
 print(f'{WHO}: the lines as drawn in "{a.without[0]}": dark #{DARK:06x} {int((CLASS == 0).sum())} px, pale #{PALE:06x} {int((CLASS == 1).sum())} px, '
-      f'one patch of {len(REF)} px in x {LX.min()}..{LX.max()}, y {LY.min()}..{LY.max()} ({n} patches of the two colours about the mark)')
+      f'{"the pieces that hold both colours," if a.pieces else "one patch of"} {len(REF)} px in x {LX.min()}..{LX.max()}, y {LY.min()}..{LY.max()} ({n} patches of the two colours about the mark)')
 if LX.min() - a.shift - PAD < 0 or LX.max() + a.shift + PAD >= W or LY.min() - a.shift - PAD < 0 or LY.max() + a.shift + PAD >= H:
     raise SystemExit(f'{WHO}: REFUSED: the lines lie nearer the still\'s edge than the shift tried ({a.shift} px) and the tile\'s pad')
 
