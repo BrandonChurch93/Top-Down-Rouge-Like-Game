@@ -362,6 +362,19 @@ Fully transparent background. No ground, no floor, no cast shadow, no dust, no m
 - LOOKED AT at 100 percent, what a fresh eye would fault: on the iPad and both phones the helm, the lance and the caparison's trim are plainly crisper with the closer cut and the dark outline thinner and even; in the wide window the two are hard to tell apart. `blurry where it should be sharp` stays for what is NOT his: the floor and the health bar under him are as soft as before, so he now stands sharper than the ground he rides on. No picture gets a number.
 - THE PICTURE MEMORY is the packs checker's ledger (`pipeline/PICTURE-MEMORY.tsv`), made anew by him on the packed tree; this folder does not write it. STATED until he says it: 1.61 megabytes more by the sheet's rows.
 
+## The white of the felling hit and the first pictures of the death moment (the lead's row O1801 of Dec 6, 2026, 5:56 PM and 6:08 PM MT; a READING and a SHEET, nothing built, nothing in the pack, no take)
+
+- THE TOOLS: `death-white.mjs` (rides of the rules and the built page's own pictures) and `death-white-sheet.py` with its words `death-white-sheet.json` (the pick of the floor, the measures, the sheet). Scratch lies in `out/work/rider/death-white/` and is never committed.
+- THE ORDER, from the repo's root (each a line; the built page is `dist/`, built by the tool where it is older than its sources):
+  1. `node assets-src/rider/death-white.mjs ride --place "<dx>,<dy>" --out out/work/rider/death-white/palest.json` (any place that makes him go: the first ride is for the floor's pictures alone)
+  2. `node assets-src/rider/death-white.mjs floor --replay out/work/rider/death-white/palest.json --out out/work/rider/death-white/pictures` and the same with `--step <the ride's letGoStep, palest.ride.json>`
+  3. `python3 -B assets-src/rider/death-white-sheet.py pick` (prints the pixels of an L as measured and the two places)
+  4. step 1 again with the two places printed, as `palest.json` and `darkest.json`; step 2 again for `palest`
+  5. for each of the two: `node assets-src/rider/death-white.mjs pictures --replay out/work/rider/death-white/<name>.json --out out/work/rider/death-white/pictures` and the same with `defeat`
+  6. `python3 -B assets-src/rider/death-white-sheet.py sheet` (measures, STOPS where the setting is not followed, writes the sheet and `proof/death-white-sheet.json`)
+- AS RUN on main d76bc4f5 (Dec 6, 2026): the places `-4.33,0.66` (palest) and `-6.02,-1.79` (darkest); the rides' sha256 stand in `proof/death-white-sheet.json`.
+- WHY THE STILLS ARE DRAWN AT THE LOOP'S SHARE ZERO (`SHARE`, death-white.mjs): the page's still is drawn at the share of one whole call (`src/capture/game-interface.ts`, gamePng) and the scene adds the share to its count since the end (`src/scenes/level/view.ts`), so a plain still of the ending step is already one call into the white: two white pictures and the fall on the third. At share zero the ending step counts nought and the white stands on three.
+
 ## What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
 - THE GOLD AFTER A RISE AS RULED AND BUILT (RIDER 21; the sheet `proof/Dusk Knight - Gold after a rise, the look of BUILD-43 ... - 2708x2291.jpg`, looked at whole and in quarters at its own size):
   - one thing reads as another: at 100 percent and at 300 his lit edge reads as a pale gold OUTLINE some 2 px wide round the whole of knight and horse, at every one of the four ticks and not only at the breath's most. It lies inside his own contour, breathes and ends with the safety, where the elite's rim is steady with a dark line outside it; but the manager's word is `never a line`, and a fresh eye calls this one. Made wider and softer it eats his thin legs; made weaker it is cream again. Brandon's eye.
