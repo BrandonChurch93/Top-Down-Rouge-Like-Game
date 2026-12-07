@@ -26,7 +26,12 @@
 //     reads at every step and which stood at one from end to end on Dec 7, 2026;
 //   the chests left closed (game-plan/GAME-PLAN-exact-rules.md l.63, D9: "At final clear a chest that never
 //     opened pays its stored base chest gold"): the line of it is what the run's gold says was so paid, and
-//     no less than the least gold of a chest (`chest_gold`) for each chest dropped and never opened.
+//     no less than the least gold of a chest (`chest_gold`) for each chest dropped and never opened;
+//   the experience (game-plan/BALANCE.md l.354: "Experience curve (`experience_curve`) | XP for the next
+//     level from level n"; the numbers of it as the plan's model printed them, game-plan/model/
+//     balance_model_output.txt l.5, "XP needed for each level-up (level 1 to 30)"): after every step that
+//     gives experience, all the experience the run has told (the event `xpGained`) is what the levels he
+//     has left cost by that list and what he holds toward the next, and he never holds a level's whole cost.
 //
 // THE BED: the game's own first start (`firstRideStart`), kept alive (CONTRACT 3, RunStart.keptAlive: a test
 // rider's start: this knight would have fallen many times over, and the beats are what is asked, not his
@@ -40,6 +45,8 @@
 // was due on the first fight's own time starts on the tick the boss dies, inside the breath after a boss
 // (`post_boss_dip_s`, which the plan lays on the minimum and the flow, not on events).
 // No number of the game is typed.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { eliteTimesS, quarterBonusMarksS, settingNumber, settingNumbers, settings } from '../../src/data/index';
 import { buildData, firstRideStart } from '../../src/sim/contract/index';
@@ -54,6 +61,9 @@ import { EveryTickRider } from '../sim/integration/bed';
 const RUNS_THE_LOOP_MS = 240_000;
 /** The seed ridden: the test's own, no number of the game. */
 const SEED = 1;
+/** The plan's model as it printed its results, and how the line of the levels' costs starts: the test stops by name where the line no longer reads so. */
+const MODEL_OUTPUT = 'game-plan/model/balance_model_output.txt';
+const NEEDS_LINE = 'XP needed for each level-up';
 /** The contract's word for a level won (src/sim/contract/types.ts, EndRoute): tsc holds it to that list. */
 const WON: EndRoute = 'clear';
 /** The contract's words for whose chest it is (src/sim/contract/types.ts, ChestSource): tsc holds them to that list. */
@@ -81,6 +91,10 @@ describe('the first level comes to its end where the data says, in play', () => 
     /** The rank of each carried item, by hand: as the build stood on the step the hand opened, and on the step it was picked from. */
     carried: Map<number, Map<string, number>>;
     picked: Map<number, Map<string, number>>;
+    /** After each step that gave experience: all the experience told so far, the run level, what he holds toward the next. */
+    xp: { tick: number; told: number; level: number; current: number }[];
+    /** The run level and what he held before the first step. */
+    xpFirst: { level: number; current: number };
   }
   let kept: Ride | null = null;
   function ride(): Ride {
@@ -102,10 +116,15 @@ describe('the first level comes to its end where the data says, in play', () => 
     const land = 1 + settingNumber('land_gold_step') * (state.meta.level.land - 1);
     let least = land * state.build.derived.goldMult;
     let most = least;
+    const xp: Ride['xp'] = [];
+    const xpFirst = { level: state.xp.level, current: state.xp.current };
+    let told = 0;
     for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
       const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
+      let gave = false;
       for (const e of report.events) {
         events.push({ e, wave: state.clock.wave });
+        if (e.type === 'xpGained') { told += e.amount; gave = true; }
         if (e.type === 'chestDropped') {
           const chest = state.field.chests.find((c) => c.id === e.id);
           if (chest) stored.set(e.id, chest.baseGold);
@@ -113,11 +132,12 @@ describe('the first level comes to its end where the data says, in play', () => 
         if (e.type === 'handOpened') carried.set(e.handNo, ranks());
         if (e.type === 'handPicked') picked.set(e.handNo, ranks());
       }
+      if (gave) xp.push({ tick: state.clock.tick, told, level: state.xp.level, current: state.xp.current });
       const by = land * state.build.derived.goldMult;
       if (by < least) least = by;
       if (by > most) most = by;
     }
-    kept = { events, end: state.run.end, gold: state.gold, least, most, stored, carried, picked };
+    kept = { events, end: state.run.end, gold: state.gold, least, most, stored, carried, picked, xp, xpFirst };
     return kept;
   }
 
@@ -359,5 +379,39 @@ describe('the first level comes to its end where the data says, in play', () => 
       const next = warnings.find((w) => w.e.tick > s.e.tick);
       if (next) expect(next.wave - s.wave, `${s.e.kind} at ${seconds(s.wave)} s`).toBeGreaterThanOrEqual(clear);
     }
+  }, RUNS_THE_LOOP_MS);
+
+  it('charges each level what the plan\'s experience curve asks, at every step that gives experience', () => {
+    const { events, xp, xpFirst } = ride();
+    const lines = readFileSync(join(__dirname, '..', '..', MODEL_OUTPUT), 'utf8').split('\n').filter((l) => l.startsWith(NEEDS_LINE));
+    if (lines.length !== 1) throw new Error(`${MODEL_OUTPUT} holds ${lines.length} lines that start "${NEEDS_LINE}"`);
+    const numbers = (text: string): number[] => (text.match(/\d[\d,]*/g) ?? []).map((n) => Number(n.replace(/,/g, '')));
+    const colon = lines[0]!.indexOf(':');
+    const [from, to] = numbers(lines[0]!.slice(0, colon)) as [number, number];
+    const needs = numbers(lines[0]!.slice(colon + 1));
+    expect(needs.length).toBe(to - from + 1);
+    expect(needs.length).toBeGreaterThan(0);
+    // He starts at the list's first level with nothing held.
+    expect(xpFirst.level).toBe(from);
+    expect(xpFirst.current).toBe(0);
+    /** What the levels before `level` cost, by the list. */
+    const paid = (level: number): number => needs.slice(0, level - from).reduce((sum, n) => sum + n, 0);
+    let asked = 0;
+    for (const row of xp) {
+      // A level past the list's end has no cost in it: such a step is not asked.
+      if (row.level > to + 1) continue;
+      const at = `tick ${row.tick}, level ${row.level}`;
+      expect(row.told, at).toBeCloseTo(paid(row.level) + row.current, 6);
+      expect(row.current, at).toBeGreaterThanOrEqual(0);
+      if (row.level <= to) expect(row.current, at).toBeLessThan(needs[row.level - from]!);
+      asked += 1;
+    }
+    expect(asked).toBeGreaterThan(0);
+    // Every level he earned is one more than the one before, from the first.
+    expect(of(events, 'levelEarned').map((l) => l.e.level)).toEqual(of(events, 'levelEarned').map((_, i) => from + 1 + i));
+    const last = xp[xp.length - 1]!;
+    const by = new Map<string, number>();
+    for (const g of of(events, 'xpGained')) by.set(g.e.source, (by.get(g.e.source) ?? 0) + g.e.amount);
+    console.log(`first level whole, seed ${SEED}: ${last.told.toFixed(1)} experience told in ${xp.length} steps (${[...by].map(([source, sum]) => `${source} ${sum.toFixed(1)}`).join(', ')}); he ends at level ${last.level} holding ${last.current.toFixed(1)}; ${asked} steps asked against the list of levels ${from} to ${to}`);
   }, RUNS_THE_LOOP_MS);
 });
