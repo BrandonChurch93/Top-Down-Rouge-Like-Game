@@ -12,7 +12,7 @@ import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entr
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -501,8 +501,6 @@ export class SceneModel {
   private readonly breaths: DrawItem[] = [];
   /** The direction of the breath being aimed (list): one pair, written anew for each. */
   private readonly breathWay = { x: 1, y: 0 };
-  /** The hazards seen live: one that turns live is new to it. */
-  private readonly hazardLive = new Set<number>();
 
   /**
    * The shake (game-plan/BALANCE-feel.md l.177). Its strength is the trauma, a share of the ceiling, at the
@@ -558,6 +556,8 @@ export class SceneModel {
   private ringDiedAt = -1;
   /** Where in the list of the picture being made the marks stand that are listed once more as their line (list; R123). */
   private readonly lined: number[] = [];
+  /** Where in the list of the picture being made the marks stand that are listed once more as their edges (list; kinds.ts, DrawItem.edges). */
+  private readonly edged: number[] = [];
   /** The casts of this picture's patches, by the cast's number (castsOf), and the patches they are made of. */
   private readonly casts = new Map<number, CastDisc[]>();
   private readonly castMembers: Hazard[] = [];
@@ -567,6 +567,11 @@ export class SceneModel {
    * same without the line").
    */
   markLine: boolean = MARK_LINE_LISTED;
+  /**
+   * The switch of the edges over the weapons' shapes as this model reads it (kinds.ts, MARK_EDGES_LISTED):
+   * the game never turns it. A dev page and a test do, to set the two pictures side by side.
+   */
+  markEdges: boolean = MARK_EDGES_LISTED;
   /**
    * Whether a mark's line is handed the map's walls that cut it (lineCutOf; the lead's ruling of Dec 6, 2026,
    * 12:02 AM MT): the game never turns it. A dev page and a test do, for the picture as it was before the
@@ -974,7 +979,6 @@ export class SceneModel {
     this.clipTick = -1;
     this.clipSolids = undefined;
     this.shapesSeen.clear();
-    this.hazardLive.clear();
     this.traumaNow = 0;
     this.traumaBefore = 0;
     this.ringSeen = null;
@@ -1507,13 +1511,9 @@ export class SceneModel {
     const hazards = state.hazards;
     for (const [id] of this.hazardSeen) if (!hazardPresent(hazards, id)) this.hazardSeen.delete(id);
     for (const h of hazards) if (!this.hazardSeen.has(h.id)) this.hazardSeen.set(h.id, now);
-    // A boss's slam or crush: his hazard that turns live at this tick. A warning hurts nothing and shakes nothing.
-    for (const id of this.hazardLive) if (!hazardPresent(hazards, id)) this.hazardLive.delete(id);
-    for (const h of hazards) {
-      if (h.phase !== 'live' || this.hazardLive.has(h.id)) continue;
-      this.hazardLive.add(h.id);
-      if (h.owner === 'boss' && !isNeutralHazard(h)) this.jolt(slamShakeL(this.shakeBy, h.class));
-    }
+    // A hazard that turns live shakes nothing of its own, a boss's of any class too (the lead's ruling of Dec
+    // 6, 2026, 9:55 PM MT: game-plan/SOUND.md l.259, row M012, ties the amounts to a HIT, and a strike that
+    // hits nobody must not move the mark the rider is reading while it is live). The hit shakes: onEvent.
     // What each standing solid gives way to at this tick (give-way.ts): by ticks, so that every picture
     // rate and a replay draw the same.
     this.decideGives(state, false);
@@ -1576,33 +1576,43 @@ export class SceneModel {
         // A hit a guard halved shows a shield spark and no flash of the body (game-plan/ENEMIES-behaviours.md
         // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
         const guarded = e.guarded === true;
-        if (!guarded) this.moments.hit(e.id, e.tick);
+        // A TICK OF A STATUS IS NO BLOW (src/sim/contract/events.ts, the event enemyHit, `kind`: "A reader
+        // that gives a cue for a blow gives none where the key stands"; the manager's BUILD-55, point 5, and
+        // BUILD-57, point 3; the lead's ruling of Dec 6, 2026, 10:03 PM MT, on a Bleed's tick that flashed a
+        // lord and held back the flash of the sword's blow): it begins no flash and takes no start of the cap,
+        // it does not throw the body, and it lists no trace, no spark and no jolt; THE NUMBER STAYS, it is the
+        // damage. To undo: `false` here.
+        const tickOfStatus = e.kind === 'status';
+        const blow = !guarded && !tickOfStatus;
+        if (blow) this.moments.hit(e.id, e.tick);
         const flashEvery = this.flashing === FLASHING.on ? this.flashEveryOn : this.flashEveryReduced;
-        if (!guarded && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
+        if (blow && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
         // A hit no weapon of the rider dealt (kinds.ts, HIT_BY_ENEMY; kit/REQUESTS.md R109): no trace from the
         // knight, who dealt nothing, no jolt of a weapon's hit, and it is credited to no slot, whatever
         // `weapon` holds; the flash above and the spark stay.
         const byEnemy = e.source === HIT_BY_ENEMY;
         const slot = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
-        if (!byEnemy) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
+        if (!byEnemy && !tickOfStatus) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below); of a blast no
         // way from the knight (kinds.ts, NO_BLOW_ANGLE).
-        const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
-        spark.angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
-        // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
-        // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
-        // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the
-        // body's id (a spark can outlive its body by a step)"; on a giant the painter lays the glint at the
-        // body's mid height and not a ring about its feet). Its place and its size stay the hit's place and a
-        // loose thing's size. A hit on a body the state no longer holds: no form, no radius, as it was.
-        const struck = enemyById(state, e.id);
-        if (struck) {
-          spark.form = struck.form;
-          spark.overR = struck.radius;
+        if (!tickOfStatus) {
+          const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+          spark.angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+          // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
+          // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
+          // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the
+          // body's id (a spark can outlive its body by a step)"; on a giant the painter lays the glint at the
+          // body's mid height and not a ring about its feet). Its place and its size stay the hit's place and a
+          // loose thing's size. A hit on a body the state no longer holds: no form, no radius, as it was.
+          const struck = enemyById(state, e.id);
+          if (struck) {
+            spark.form = struck.form;
+            spark.overR = struck.radius;
+          }
         }
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
-        if (!byEnemy) this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
+        if (!byEnemy && !tickOfStatus) this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
         const big = this.bigHit(state, e.id, slot, e.crit, e.smite === true);
         if (hitNumbered(this.numbers, big, byEnemy)) this.number(state, e.id, e.tick + this.stoodBefore, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
@@ -2717,6 +2727,26 @@ export class SceneModel {
   }
 
   /**
+   * A mark's item listed ONCE MORE as its line (kinds.ts, DrawItem.line; R123): the one at `i` of the list
+   * being made, with every field of the first and the word `line`, and the map's walls that cut a line
+   * where the ground is walled (`walled`; lineCutOf). The listing as the mark's edges (DrawItem.edges) is
+   * the same item with one word more, set by the caller.
+   */
+  private lineOf(i: number, walled: boolean): DrawItem {
+    const first = this.out[i]!;
+    const it = this.item('hazard', first.id, first.x, first.y, first.size);
+    Object.assign(it, first);
+    it.line = true;
+    // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
+    // The locked ring's fence stands on it as on the first (hazard), beside the boxes where both cut.
+    if (walled && this.lineWallCut) {
+      const walls = this.lineCutOf(first);
+      if (walls !== undefined) it.paintCut = first.paintCut === undefined ? walls : this.fencedOf(walls);
+    }
+    return it;
+  }
+
+  /**
    * WHAT CUTS A MARK'S LINE AT A MAP'S WALL (kinds.ts, DrawItem.paintCut; the lead's ruling of Dec 6, 2026,
    * 12:02 AM MT: "the pale line is cut at a maps wall as the paint is"; its word of 12:04 AM MT: "the boxes
    * go on the LINES item alone"). `first` is the mark's first listing as it stands; the walls are the
@@ -2842,7 +2872,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
+    it.line = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -3270,14 +3300,19 @@ export class SceneModel {
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underMarks, true);
     // Each mark of rule 6 is listed once more as its line, after the bodies (below; R123, addendum 029): where
     // its items stand in the list is kept.
+    // And every mark that hurts once more as its edges, after the last of the weapons' shapes (below;
+    // kinds.ts, DrawItem.edges, MARK_EDGES_LISTED).
     const lined = this.lined;
     lined.length = 0;
+    const edged = this.edged;
+    edged.length = 0;
     this.castsOf(marks);
     this.fenceOf(state);
     for (const h of marks) {
       const from = this.out.length;
       this.hazard(h, now, a, false, state.enemies);
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
+      if (this.markEdges) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') edged.push(i);
     }
     if (fight) this.wallMarks(state, fight, now, a);
     if (fight) this.gust(state, fight, now, a);
@@ -3880,18 +3915,7 @@ export class SceneModel {
     // every body, which is laid right above; kit/02-SUBJECT.md l.82 orders what stands and not a mark's
     // line): after those solids too, so the line is the last thing before the health marks, as it is over
     // every solid that stands among the bodies. To undo: move this block above the `layUpTo(true, 0)` over it.
-    for (const i of this.lined) {
-      const first = this.out[i]!;
-      const it = this.item('hazard', first.id, first.x, first.y, first.size);
-      Object.assign(it, first);
-      it.line = true;
-      // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
-      // The locked ring's fence stands on it as on the first (hazard), beside the boxes where both cut.
-      if (bounds !== undefined && this.lineWallCut) {
-        const walls = this.lineCutOf(first);
-        if (walls !== undefined) it.paintCut = first.paintCut === undefined ? walls : this.fencedOf(walls);
-      }
-    }
+    for (const i of this.lined) this.lineOf(i, bounds !== undefined);
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
     // every body and under the rider. Its place is the bar's middle: clear of the body as drawn where a
@@ -3965,10 +3989,6 @@ export class SceneModel {
     // To undo: the two lines change places.
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underKnight);
     for (const fx of this.effects) if (isTakeRing(fx)) this.effect(fx, flashNow, a, rx, ry);
-    // THE HEALTH BAR UNDER THE MOUNT (mount-bar.ts; the lead's ruling of Dec 5, 2026, 4:23 PM MT: "listed above
-    // the bodies and under the damage numbers"): after every enemy's body and health mark, the shapes under
-    // the knight and the rings of a take, and before the knight's own item; the numbers are listed last.
-    if (this.mountBarDev === null || mountBarWay(this.mountBarDev) === 'over') this.mountBarItem(state, rx, ry);
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
     r.size2 = MOUNT_HALF_LENGTH_L;
@@ -4032,6 +4052,19 @@ export class SceneModel {
       safetyRing.facing = r.facing; safetyRing.flags = r.flags;
       safetyRing.state = r.state; safetyRing.stateSince = r.stateSince; safetyRing.until = r.until;
     }
+
+    // THE HEALTH BAR UNDER THE MOUNT (mount-bar.ts; the lead's ruling of Dec 5, 2026, 4:23 PM MT: "listed above
+    // the bodies and under the damage numbers"): after every enemy's body and health mark, the shapes under
+    // the knight and the rings of a take, and RIGHT AFTER THE KNIGHT'S OWN ITEM, over his picture; the numbers
+    // are listed last.
+    // OVER HIS PICTURE (the lead's ruling of Dec 6, 2026, 10:46 PM MT, on the effects painter's finding: at
+    // the picture of a hit dealt from over him his painter throws his picture `rider_hit_recoil_L` down,
+    // game-plan/BALANCE-feel.md l.252, farther than the bar's top stands under his place, and his white
+    // shape covered his own bar: "the knight's own health bar is listed right AFTER his own item, over his
+    // picture, still over the bodies and under the damage numbers ... the plan, settings l.32, names no
+    // layer against his picture; the flinch ... is the plan's and stays"). His item is whole before the
+    // bar's is made: what follows reads it and writes nothing on it.
+    if (this.mountBarDev === null || mountBarWay(this.mountBarDev) === 'over') this.mountBarItem(state, rx, ry);
 
     // The breath's second place is the mount's muzzle (kit/REQUESTS.md R112 and R122; BUILD-56, point 4: "the
     // frost breath is the mount's and leaves the muzzle"; the lead's order of Dec 4, 2026, 4:00 PM MT: "the
@@ -4134,6 +4167,23 @@ export class SceneModel {
     // a solid never blocks "player weapons"): over the bodies, the knight and the shots, so that none hides
     // where a weapon hits; under the scene's own marks of a hit.
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
+
+    // THE EDGES of every danger mark that hurts, over the weapons' shapes (kinds.ts, DrawItem.edges; the
+    // lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT, on game-plan/ENEMIES-lords.md l.31, "draw marks
+    // above weapon effects, never over the rider": "the cut's arc stays over the bodies, and the two edge
+    // lines of every danger mark (the dark outer and the pale inner) are drawn above every weapon effect, the
+    // cut's arc included; the fill stays on the floor"): every item of the kind `hazard` of this picture (an
+    // enemy's, the field's, a boss's and a lord's mark, its tell and its strike, holed or whole; never a shot
+    // nor a `warning`, which hurt nobody where they lie), once more, in the order the marks were laid in (the
+    // soonest last, on top), with every field of the first, the word `edges` and the word `line` (a painter
+    // that knows `line` alone lays the pale line and never the mark again), and the map's walls that cut a
+    // line. With the switch off (markEdges; kinds.ts, MARK_EDGES_LISTED) none is listed and the list is as it
+    // was.
+    // PICK (the ruling of 10:03 PM MT: "the sparks, traces and bursts of a hit stay over the lines, only the
+    // weapons' shapes go under"; no plan line orders the edges against the gold cues, the keg in the air and
+    // the numbers): right after the last weapon's shape, under all that is listed after it. To undo: move
+    // this one line.
+    for (const i of this.edged) this.lineOf(i, bounds !== undefined).edges = true;
 
     // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
     // on the kind `ring`, the look `going`, at his shown place, with his way, his radius and his form; `t`

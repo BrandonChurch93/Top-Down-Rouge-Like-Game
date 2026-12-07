@@ -37,6 +37,8 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `pieces.ts` | A piece of one drawn thing: `thingOf`, `piecesOf` (the one reading of `Hazard.pieceOf`), `pieceEndsOf` (a piece's two ends), `piecePathOf` (the raw middle line of a thing, each joint once), `pieceStrays` (the guard, which the bed asks of every ride). |
 | `gate-pass.ts` | A body that passes a gate: `passerOf` (the one reading of `Enemy.passesGates`), `gatePassStrays` (the guard) |
 | `sent.ts` | A helper its boss sends or stands still: `sentTo`, `harmlessAt`, `pausedAt` (the one readings of `Enemy.goTo`, `harmlessUntil`, `pausedUntil`), `sentStrays` (the guard) |
+| `maker.ts` | The maker of a mark: `NO_MAKER`, `makerOf` (the one reading of `Hazard.ownerId`), `makerStrays` (the guard) |
+| `director-words.ts` | The words two modules share in a bag: `DIRECTOR_WORDS`, `lessonOf`, `ringGapAt`, `crossingAt`, `promisedBodies`; `CARRY_WORDS`, `carryOf`, `carryBack`; `directorWordsStray` (the guard) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 | `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded`. O199: `hitPlace` (where a mark's or a shot's hit on the knight comes from), `riderHitPosStrays` (the guard of `riderHit.pos`) |
 
@@ -1399,3 +1401,25 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - PICK (`events.ts`, at `riderHit`; `BALANCE-feel.md` l.252): the place is where the hurt came from on the ground, not the body that owns it. To undo: the sender hands the owner's place where one stands; no reader changes.
 - Who: the rider field's builder sends (`src/sim/rider/index.ts`, `land` and its two callers); the scene's builder reads (`src/scenes/level/model.ts`, `riderHit`); the sound may. No line of theirs is moved here.
 - Held by `tests/sim/contract/rider-hit-pos.test.ts` (8 tests). Red first: 6 of 8 and tsc 4 lines (9763ecd8).
+
+### The marks' edges over the weapons' effects: `WorldItem.edges`, the maker of a boss's mark, `WorldSink.riderBox` (Dec 6, 2026, 10:16 PM MT; the lead's order of 10:03 PM MT)
+
+- WHY: "draw marks above weapon effects, never over the rider" (`game-plan/ENEMIES-lords.md` l.31, Danger marks). A weapon's shape is laid over a mark, so under a build's spells a mark's rim is lost. The scene lists every hurting mark once more after the last weapon's shape, behind a switch of its own; the painter of marks lays its two edges there.
+- THE WORD ON THE ITEM (`src/contracts/world.ts`, after `maker`): `edges?: true`, on that last listing alone. The item says `line` too, so a painter of before the word lays the pale line of it and never the whole mark (the scene's builder's caution, "it fails soft"). Painted: the dark outer edge and the pale inner edge (`GAME-PLAN-settings.md` l.118); no wash, no fill and no front.
+- THE MAKER (`world.ts`, `maker`; `types.ts`, `Hazard.ownerId`): the sentence is turned, no sender is: a boss's and a lord's mark name their body already (STATED from a search of the writers of `ownerId` in `src/sim`, not proven writer by writer; the guard asks it of every ride of the bed). THE ONE READING (`maker.ts`): `makerOf(hazard)`, the body's id whichever module owns the mark, null for `NO_MAKER`. THE GUARD (`maker.ts`, `makerStrays(hazards, nextEnemy)`): a whole number, `NO_MAKER` or an id the state has given. A row of the bed.
+- THE KNIGHT'S BOX (`world.ts`, on the sink beside `laidBox`): `riderBox?(): LaidBox | null`, the box about his painted body in this picture; no asking of `laidBox`, since his item's id 0 may be an enemy's too. Absent: the painter lays nothing of an item with `edges`.
+- Additive, and no hash moves by it: no key of the state is added. What moves is a picture, from the commits of the scene (the listing, its switch on) and of the marks' painter.
+- PICK (`world.ts`, at `edges`; the order: "WorldItem.edges, or line as edges; your pick, say which"): a word of its own beside `line`. To undo: take the field out; the listing is then a second `line`.
+- Who: the scene's builder lists the item, drops `h.owner === 'enemies'` at his `maker` and fills `riderBox` in his view; the marks' painter paints the two edges and asks the two boxes. No line of theirs is moved here.
+- Held by `tests/sim/contract/world-mark-edges.test.ts` (15 tests). Red first: 9 of 15 and tsc 12 lines (51c365fd).
+
+### The words two modules share in a bag: `director-words.ts` (Dec 7, 2026, 12:26 AM MT; OWED O433, O43, O44 and O1884, the row of `pending` and `crossing`; the lead's yes of Dec 6, 10:05 PM MT)
+
+- WHY: the enemies read six words of the director's own bag by a typed string (`lessonUntil`, `lessonRole`, `lessonTold`, `gap`, `crossing`, `pending`), and the director carries two words of a withdrawn elite's bag (`left`, `note`): stand-ins that named themselves, each waiting on a word of the contract. No player meets any of it.
+- THE NAMES: `DIRECTOR_WORDS` (the director writes, the enemies read) and `CARRY_WORDS` (the enemies write, the director carries).
+- THE ONE READINGS: `lessonOf(state)` (the beat that runs: its end, its role, whether its first tell was seen; `ENEMIES-behaviours.md` l.38, l.646), `ringGapAt(state, tick)` (`BALANCE.md` l.326), `crossingAt(state, tick)`, `promisedBodies(state)`, `carryOf(enemy)` and `carryBack(enemy, carry)` (`ENEMIES-bosses.md` l.71).
+- THE GUARD (`directorWordsStray(state)`): each of the six, where the bag holds it, has its form. A row of the bed.
+- NO HASH MOVES, by this or by the owner's turning: the words lie where they lay, in the form they had. Held on the real loop by `tests/sim/integration/director-words-ride.test.ts`: at every call of the enemies in the bed's kiter's ride to the first ring (it meets a lesson's beat with its role and its tell, a warning's promise and a ring's gap) each reading says what the enemies' line of today says, and a ride that asks the readings is the ride that asks none.
+- PICK (`director-words.ts`, its head; `work/OWED.md` O433: "A field of the contract (A's) would replace three reads"): readers over the bag and not fields of the state, since `lessonUntil` and `gap` lie in the bag from tick 0 and a field would move the hash of every stored ride. To undo: give the state the fields and turn the bodies of these functions alone.
+- Who: the enemies' builder turns his six reads (`src/sim/enemies/index.ts`: `promisedBodies`, `openBook`, `capOf`, the body's first tick twice; `hand.ts`, `inLesson`) and the director's two (`src/sim/director/index.ts`, `withdrawElites` and the return) into calls. No line of his is moved here.
+- Held by `tests/sim/contract/director-words.test.ts` (15 tests) and `tests/sim/integration/director-words-ride.test.ts` (2 tests). Red first: 6584e785 (17 of 17 red, tsc 4 lines) and 96015691 (the ride lengthened to the first ring, the bed's kiter its rider: 17 of 17 red).

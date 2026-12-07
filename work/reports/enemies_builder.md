@@ -1,5 +1,145 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 7, 2026, 12:35 AM MT (clock read). D T56, fourth rev: the Summoner and the screen's edge (O34's rest); the hands' headers; my rows of OWED rev 160 read against the tree
+
+On agent/enemies-t56, three children of 2f0fc1dc0790f7fce8cba87a4fd4d74eef52c5df (rev 3, taken by the lead at
+12:28 AM MT for the round after T55, with the pick of thinkHand: YES). src/data/MANIFEST.json does not move.
+No file outside my folders is touched. No new skip, todo or expected fail. The measures of this rev are in
+the mail, taken alone on the handed sha.
+
+REV 3'S MEASURES, as mailed at 12:20 AM MT (they stood in the mail alone): MEASURED alone on b2af2d05,
+11:30 PM to 12:07 AM: tsc 0; the list 126 files, 1,144 passed, 1 failed (the first T55 head's own red, the
+judged iPad ride of players-ride, cured in the second head); own tests at 0.75: 220 files, 6,100 passed, 0
+failed, 1 skipped, 1 todo; at 1.00: 6,097 passed, 1 failed (the known walls-ride red); build 0. MEASURED
+alone on 2f0fc1dc, 12:08 to 12:19 AM: tsc 0; tests/capture/players-ride.test.ts and
+tests/sim/cards/outside-rides.test.ts, 2 files, 76 passed, 0 failed: all 16 stored rides play equal.
+
+### 1. O34's rest: "Walk along the inner screen edge" (ENEMIES-behaviours.md l.362)
+
+THE LEAD'S ORDER (12:28 AM MT): "NOT BY A READING ... MEASURE the smallest half view in lengths (the upright
+phone and the sideways phone at the closer start value, by the cameras own numbers) against the RitualBands
+5.00 L and say the two figures; if the band can lie outside the view the row stays open with your pick."
+
+THE MEASURE, held by tests/sim/enemies/summoner-edge.test.ts (the first block, 21 tests; the figures stand in
+the tests' names, reckoned from the contract's viewOf by the sides of config/showcase.json and viewAtStart at
+a row of `field_zoom_start_choices`, which is how src/ui/hud-top.ts windowView makes a window's ground).
+MEASURED, the lesser half of the view in L against the band's far edge 5.000 L (its near edge 3.200 L, a
+Summoner's radius 0.240 L):
+
+| window | 0.67 | 0.75 (the start value) | 0.83 | 1 |
+|---|---|---|---|---|
+| upright phone | 4.095 | 4.584 | 5.073 | 6.113 |
+| sideways phone | 4.095 | 4.584 | 5.073 | 6.113 |
+| wide screen | 4.522 | 5.063 | 5.603 | 6.750 |
+| iPad | 5.222 | 5.846 | 6.469 | 7.794 |
+
+So at the start value 0.75 the band's far edge lies OUTSIDE the view on both phones; on the wide screen a
+body on the far edge lies partly outside (5.063 under 5.000 + 0.240); on the iPad the band is inside. At the
+view of 1 the band is inside on every judged window. My reading of 12:26 AM ("inside every view") was wrong.
+
+WHAT IS BUILT (my pick; the lead at 12:34 AM MT: "YOUR PICK IS NOT RULED YET ... Build on as you are")
+- src/sim/enemies/summoner.ts, `stepInView`: the step of the hand's walk (the walk round the band and the
+  retreat) as the view lets it be taken. The body's whole box stays inside the rectangle of state.view. A
+  step that ends inside comes back as it was given, the same two numbers (so a ride where no edge is near
+  moves by no bit). One that would end past an edge ends on the edge's inner line, so the body goes along
+  the edge. A body that stands past the edge (it came into its band from off the screen) walks in, a stride
+  of its Walk a tick at most.
+- PICK (1 new; 196 in 24 files of mine, STATED by count): the edge is the rectangle of state.view, the
+  body's whole box inside it, with nothing taken off for the top HUD strip or a part of the HUD over the
+  field. To undo: give the step to `host.step` as it stands, one line of `think`.
+- Not built, said plainly: the Skirmisher's FireBand and the other hands read no edge of the view (the plan
+  names the screen's edge for the Summoner alone, l.362).
+
+THE TESTS (tests/sim/enemies/summoner-edge.test.ts, 39 tests; the rule's on the real module, the view the
+camera gives a judged window written on the bed's state)
+- at each closer view the data names (0.67, 0.75, 0.83), on each phone: set in its band inside the view, on
+  a whole way round the rider no part of its box leaves the view, it walks, and it is on the edge's inner
+  line for a time;
+- the upright phone, each closer view: a Summoner in its band past the edge walks in, no step longer than
+  its Walk's stride, and is whole inside after;
+- the upright phone, each closer view: on the edge it casts (a tell begins within a whole way round);
+- the upright phone, each closer view: pressed by the rider inside its retreat at the edge it goes along the
+  edge and never out;
+- the view of 1 by name on the upright phone: the walk is place for place the walk of a bed with no edge
+  near, on every tick of a whole way round;
+- the function's own: a step that ends inside comes back the same two numbers; a step past the edge ends on
+  its inner line; from past the edge by more than the reach the step in is the reach long.
+- MEASURED red first (98f769a9, the tests alone): 15 failed, 23 passed (the 21 of the measure, the twin at
+  the view of 1 and the body's own are green before the rule: they are the ground, not the rule's own).
+- MEASURED teeth, each by a probe taken out again: the pass-through of a step that ends inside off, 1 failed
+  (the function's own); the reach off, 4 failed (the three walks in and the function's own).
+- STATED, not held by a red of its own: the cast on the edge (red before the rule by the box past the edge,
+  never by the cast).
+- Two changes of the tests after their red commit, said plainly: (1) "the closer start" of the measure's two
+  named tests is the setting `field_zoom_start` (0.75), not the least choice (0.67), made before the red
+  commit's figures were mailed; (2) the bound of the walk in is twice the gap's own strides and no longer the
+  gap's strides and one: the way in is not straight, the walk round the band goes on beside it (MEASURED:
+  with the first bound the body stood 0.0003 L, 0.00006 L and 0.000003 L past the edge at its end).
+
+WHETHER A STORED RIDE MOVES: in the mail, measured on the handed sha. STATED by reading src/data/rosters.json:
+the Summoners are of LA2, LA4, LA6, LA7 and LA8 (Coven Hexer, Mirage Priest, Dread Herald, Ring-Weaver, Gate
+Prelate); every stored ride of replays/ and judged/ is of LA1.
+
+### 2. The hands' headers (2f34aed3, comments alone, no line of code)
+
+flier.ts, burrower.ts, summoner.ts, splitter.ts and skirmisher.ts said "the way out rule, l.39, is not
+built" and more of the kind. As the tree stands: each asks Keep a way out through the module (takePlace,
+hasRoom; tests/sim/enemies/wayout.test.ts holds the second dive, the second break, the snap and the ring); a
+body aloft is held by the solids that stop a flier (index.ts, fliersSolids) and a locked ring's wall; a summon
+pays nothing (index.ts, paysNothing); the land rules on a Bolt's start and end are asked of the module
+(Host.aim, Host.ruleStart, Host.ended). What each header still names as NOT BUILT is what is not built: the
+second dive's and the second site's "visibility" beyond their own tests; the Splitter's "open route" beyond
+its asking; the Charger's blind corner (charger.ts, not touched).
+
+### 3. My rows of OWED rev 160 read against the tree (STATED by read unless said; for the mapper)
+
+The row I named at 12:20 AM MT as the next (O1527/O1560) was not open; mended by mail at 12:26 AM MT.
+
+BUILT, the row stale:
+- O1527, O1560: tests/sim/enemies/pack-cost.test.ts is on main (381699c4, an ancestor of 6315bbcc, MEASURED by
+  ancestry; green in my own run on b2af2d05); "Heavy weight pushes light" is in pack.ts and index.ts
+  (separate).
+- O1528: the same line, in the tree (pack.ts, "a lighter body turns no stride of a heavier").
+- O32: its open part in the entry of Dec 6, 11:47 AM MT (D T53: a map's wall cuts a blast, a strip, a ring).
+- O642: mark.kind 'none' on a regular's own blows (ENEMIES 18, 8c76bd0e; the entry of Dec 5, 6:26 AM MT, 5).
+- O649: `postOf` (65f97793, the entry of Dec 5, 12:31 AM MT, 4).
+- O1192: control-grid.test.ts names its four readings RULED (the entry of Dec 5, 6:26 AM MT, 4).
+- O1421: `levelBodies` and tests/sim/director/level-bodies.test.ts (9743dda0).
+- O1380: Backlog Brood's second cue (the entry of Dec 6, 9:24 PM MT).
+- O711: the director's budget of the Formation's files (ENEMIES 23, the entry of Dec 3, 4:04 PM MT).
+- O1041: in the enemies' final of Dec 4, 10:43 AM MT.
+- O1155: the grid is tests/sim/enemies/control-grid.test.ts, every land (the entries of Dec 4, 9:13 AM and
+  11:49 AM MT: 1,211 cells).
+- O1164: my list was given (the riders' report, bots/held.ts: "the four levels the enemies' builder names for
+  the Burrower", "the five the enemies' builder named at 9:14 AM MT"); the second table is the riders'.
+- O1863, O1868: c0d625e0 and rev 3 (on the lead's list for the round after T55).
+- O33's "way-out recheck at the lock": skirmisher.ts asks hasRoom for the pool at the lock; wayout.test.ts.
+- O651's "when the safe gap remains": tests/sim/enemies/skirmisher-safe-gap.test.ts; "clipped against solid
+  terrain": the pool is laid with `clip: 'walls'` (the pick of the walls stands, as for the bile).
+- O827: Keep a way out is asked of the rider's `wayOut` alone (index.ts, askWay); no second measure of mine.
+- O481's rest: a start held at a run's end is counted by `wayHeld` (the sum begun + cancelled + held holds
+  at any tick); a death card lays no damage shape of the body's start and asks nothing. Nothing to build.
+
+ANSWERED, no build:
+- O1825: a body of the form giant is owner 'boss' (ruleland.ts l.46); its inherited moves are played in
+  src/sim/boss/index.ts (inheritedOf); `tierOf` of hand.ts is null for the form giant, so no hand of mine
+  plays it, and the director names no giant.
+- O575: RULED by the lead at 12:28 AM MT: "the riders own gate of hits is the rule, the row closed".
+- O1514: names src/sim/enemies/ridges.ts, the lords' builder's file.
+- O969 (does anything but the chase keep the elite Boar Raider's larger body off the knight): by the row
+  itself the lead holds the reason as the chase; UNKNOWN whether a line of mine on it was ever mailed, I
+  hold none. Since then the pack's rule (pack.ts) keeps a walking body off another body's place; whether it
+  keeps one off the knight's I did not read for this rev. NOT ANSWERED here.
+- O1344 (the horde as one tight block by 40 to 60 s): the pack's rule (pack.ts, the room of the crowd) is
+  what was built for the crowd; UNKNOWN whether the lead's question was answered by a mail of mine.
+
+OPEN, and why they wait:
+- The tougher tier (O35's rest, O1772; tier2_hp, tier2_dmg, tier2_xp, tier_first_beat_s read by no rule):
+  the planner's word (the lead, 12:28 AM MT).
+- O34: the Charger's blind corner (charger.ts l.3: the state holds no sight line; its lane must be passable).
+- O1433: a still of the spark (a picture; not mine to render).
+- O878, O706, O1035: as in the entries below; none is a rule of mine that waits on nothing.
+
 ## Dec 6, 2026, 11:29 PM MT (clock read). D T56, third rev: the rest of O297, the hands' own walks
 
 On agent/enemies-t56, two children of c0d625e0 (handed 11:15 PM MT, taken by the lead at 11:17 PM MT, his

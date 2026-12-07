@@ -1,8 +1,9 @@
 // The Flier (game-plan/ENEMIES-behaviours.md l.434 to l.458): a body aloft that gives its landing away. Its
 // cards: Dive (the regular) and Echo Dive (the elite, two warned landings).
-// NOT BUILT: "cannot leave the playable world or cross an arena wall" of the orbit beyond what the module's
-// step stops (l.436: the locked ring's wall; the rules hold no world edge for a body aloft); "visibility or
-// route" of the second dive (l.451: the way out rule, l.39, is not built).
+// "Cannot leave the playable world or cross an arena wall" (l.436) is the module's step: a body aloft is
+// stopped by the solids that stop a flier (index.ts, fliersSolids: a map's walls) and by a locked ring's
+// wall. The "route" of the second dive (l.451) asks Keep a way out (l.39; Host.room, hasRoom below).
+// NOT BUILT: the second dive's "visibility" (l.451) beyond its landing's own test (landing).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';

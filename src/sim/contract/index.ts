@@ -21,6 +21,8 @@ export * from './seen';
 export * from './grounds';
 export * from './gate-pass';
 export * from './sent';
+export * from './maker';
+export * from './director-words';
 export * from './post';
 export * from './ground';
 export * from './hits';

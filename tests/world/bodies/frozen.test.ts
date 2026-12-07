@@ -43,7 +43,8 @@ function sink(now: number, more: Record<string, unknown> = {}): { pics: Pic[]; s
  * ice of code, which stands wherever the pieces do not; tests/world/bodies/glass.test.ts holds the painted lay.
  */
 const every: FrameBook = (name) => (name.startsWith('body-ice/') ? null : { wL: 1, hL: 2, ax: 0.5, ay: 1 });
-const WHITE = 0xffffff;
+/** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
+const PULSE = parseInt(settingWord('HitFlash_rgb').slice(1), 16);
 
 describe('the veteran ring at the rim\'s own widths in every window (BUILD-46, 12 (b); before it BUILD-31, 8 (a))', () => {
   // The four windows of the proofs, in device px, and the cap row of each (src/core/window.ts l.30): the
@@ -121,7 +122,7 @@ describe('what a hit lays under the player\'s flashing (the scene\'s sink.flashi
     for (const word of [undefined, settingWord('flashing')]) {
       const f = flashOf(word);
       expect(f).toHaveLength(1);
-      expect(f[0]).toMatchObject({ tint: WHITE, alpha: 1 });
+      expect(f[0]).toMatchObject({ tint: PULSE, alpha: 1 });
     }
     expect(flashOf(undefined, 0)).toHaveLength(0);
   });
@@ -134,11 +135,11 @@ describe('what a hit lays under the player\'s flashing (the scene\'s sink.flashi
     const f = flashOf(FLASHING_REDUCED);
     const tint = reducedHitTint();
     expect(f).toHaveLength(1);
-    // on's colour (the white shape's own), not the dark edge that stood before the ruling
-    expect(f[0]!.tint).toBe(WHITE);
+    // on's colour (the pulse's, the setting HitFlash_rgb), not the dark edge that stood before the ruling
+    expect(f[0]!.tint).toBe(PULSE);
     expect(f[0]!.tint).not.toBe(lineColour('edge_dark_rgb'));
     expect(f[0]).toMatchObject({ tint: tint.rgb, alpha: tint.alpha, add: false });
-    expect(tint).toEqual({ rgb: WHITE, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) });
+    expect(tint).toEqual({ rgb: PULSE, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) });
     expect(tint.alpha).toBeGreaterThan(0);
     // capped: never above half of on's (on lays its shape whole)
     expect(tint.alpha).toBeLessThanOrEqual(flashOf(undefined)[0]!.alpha / 2);
@@ -474,7 +475,7 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
     expect([veil.x, veil.y, veil.tint, veil.alpha, veil.add]).toEqual([3, 4, ice.rgb, ICE.fill, false]);
     expect(over.filter((p) => p.tint === ice.rgb)).toHaveLength(1);
     const hit = over[over.length - 2]!;
-    expect([hit.frame.includes('/flash-'), hit.tint]).toEqual([true, WHITE]);
+    expect([hit.frame.includes('/flash-'), hit.tint]).toEqual([true, PULSE]);
     // the rim lies outside the veil: no line of it at the body's own place
     expect([...gold, ...dark].some((p) => p.x === 3 && p.y === 4)).toBe(false);
     expect(icedBox()).toEqual({ id: 0, cx: 3, cy: 4 - every('')!.hL / 2, w: every('')!.wL, h: every('')!.hL, alpha: 1 });

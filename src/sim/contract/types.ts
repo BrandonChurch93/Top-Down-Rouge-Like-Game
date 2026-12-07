@@ -1394,7 +1394,13 @@ export interface HazardFigure {
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
   id: number;
-  /** The enemy that made it (its id), or -1 for one of the field. */
+  /**
+   * The enemy that made it (its id), or -1 for one of the field. The enemy is any body of state.enemies:
+   * an enemy's own, a boss, a lord, or a helper of either; so a boss's and a lord's mark name their body
+   * as an enemy's does (the lead's order of Dec 6, 2026, 10:03 PM MT, for the scene's `maker` and the
+   * marks' edges). -1 is NO_MAKER: no body made it (one of the field, an event's warning of the
+   * director's, a flock's sweep). The ONE reading: makerOf (maker.ts); the guard: makerStrays.
+   */
   ownerId: number;
   owner: 'enemies' | 'boss';
   /** The attack's name on its card, for the mark and the results. */

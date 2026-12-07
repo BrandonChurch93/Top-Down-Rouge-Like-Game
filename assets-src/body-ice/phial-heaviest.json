@@ -1,0 +1,26 @@
+{
+ "what": "THE HEAVIEST FREEZE BY A STILLWATER PHIAL EVER MEASURED IN A STORED RIDE, kept when the rides were recorded anew and gave none as heavy (the lead's ruling of Dec 7, 2026, 4:54 AM MT, clause 2). It is NOT made anew and is NOT a figure of the tree whose record carries it: no reader may take that record's heaviest case for the worst of the game.",
+ "from": "copied by script, no figure typed, out of assets-src/body-ice/proof/phial-measures.json as commit 5ed261c8eddca67fbdce8cb5b681ba3f2667f9d6 held it (Dec 6, 2026), the case phoneSideways",
+ "recordTree": "75824f66fa04203b23180bd3de98ce9b6621f280, no uncommitted file of src/ or assets-src/",
+ "statedByTheLead": "the ledger of Dec 6, 1:27 PM MT, the builder's scan on 2d2148fd: the heaviest Freeze by a Phial 99 held (98 in view), sideways phone, seed 20261202 (STATED; the copy below is the record's own)",
+ "case": {
+  "window": "phoneSideways",
+  "width": 2556,
+  "height": 1179,
+  "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+  "seed": 20261202,
+  "capRow": "phone",
+  "step": 43035,
+  "into": 10,
+  "tick": 42387,
+  "freeze": "the rules' own: the Stillwater Phial touched at step 43025 (held 0 before the step, 99 after; Phials on the field 1 and 0)",
+  "inView": 95,
+  "held": {
+   "all": 94,
+   "inView": 94,
+   "bakedInView": 94
+  }
+ },
+ "allOverTintMedian": 1.069,
+ "builtOverTintMedian": 0.988
+}

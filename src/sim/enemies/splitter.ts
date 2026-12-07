@@ -1,9 +1,9 @@
 // The Splitter (game-plan/ENEMIES-behaviours.md l.311 to l.358): a body that walks at the rider as a Swarmer
 // does, snaps a short box in front of it, and breaks into children when it is killed. Its cards: Shell Snap
 // (the regular), Elite Shell Snap (the elite), Split (either, on death) and Backlog Brood (the elite's second
-// group). NOT BUILT: "It needs the front box to read along an open route" (l.329) and the "safe gap" of the
-// rider's answers (the way out rule, l.39, is not built); the husk's Recovery (l.344, l.355) is a picture
-// with no rule of the game in it.
+// group). The snap's box asks Keep a way out (l.39) with the land's place (takePlace below).
+// NOT BUILT: "It needs the front box to read along an open route" (l.329) beyond that asking; the husk's
+// Recovery (l.344, l.355) is a picture with no rule of the game in it.
 import { atan2, cos, sin } from '../../core/math';
 import { splitterChildren } from '../../data/index';
 import type { SettingName } from '../../data/index';
