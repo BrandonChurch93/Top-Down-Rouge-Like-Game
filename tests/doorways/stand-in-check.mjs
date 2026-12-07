@@ -33,6 +33,9 @@
 //      And the asking does not wait for the ride's end: rows left of which every one is first asked for from
 //      the end on is a fault (the page of the 9:59 AM ruling; red on it, 67 of 67, in this check's run of
 //      12:26 PM MT on the build of e804329f).
+//      A ride LEFT BEFORE ITS FIRST STEP is held by the same words: this check's own ride is one wherever
+//      its Pause is pressed before the rules have stepped (the largest windows on a software card), and the
+//      line prints the steps the ride had taken when it was left.
 //   3. no painted frame whose composition is the menu's holds fewer of the menus' own textures than that menu
 //      holds when it stands (a stand-in a person can see);
 //   4. while the hold is waited for, the composition is the screen before's and no control can be pressed;
@@ -151,6 +154,8 @@ try {
             menus: own.reduce((n, s) => n + (held[s] ?? 0), 0),
             land: ofLands.reduce((n, s) => n + (held[s] ?? 0), 0),
             ride: g.state() !== null,
+            // The rules' steps of the ride so far (line 2 says how many it had taken when it was left).
+            steps: g.state()?.clock?.tick ?? null,
           });
         } catch (e) {
           P.faults.push(`${Math.round(performance.now())} ms: ${String(e?.message ?? e)}`);
@@ -279,7 +284,11 @@ try {
       const made = bare < 0 ? [] : inRide.slice(bare).filter((r) => r.menus > 0 && (!lastPress || r.t < lastPress.t));
       // The asking does not wait for the ride's end: rows left that are first asked for from the end on, with none asked in the ride, is the page of the 9:59 AM ruling.
       const late = fromEnd.length > 0 && first.length === fromEnd.length;
-      say(again.length === 0 && made.length === 0 && !late, `${name}, ride ${ride}: no file of the menus is asked of the server AGAIN from the ride's beginning on (${again.length} asked again${named(again)}; ${first.length} asked for the first time, the bytes of the rows the ride's beginning left: ${first.length - within.length - fromEnd.length} before the ride stood, ${within.length} in the ride, ${fromEnd.length} from its end on; ${asked.length - since.length} before the ride's first press), and no picture of them is made in the ride once they are let go (${made.length} frames of the ride, after the first that held none and before the press on the way back, hold one${made.length ? `, the most ${Math.max(...made.map((r) => r.menus))}, laid ${[...new Set(made.map((r) => r.laid))].slice(0, 3).join(', ')}` : ''})${late ? '; THE BYTES WAITED FOR THE RIDE\'S END: none of the rows left was asked for before it' : ''}`);
+      // A RIDE LEFT BEFORE ITS FIRST STEP is a ride too (MEASURED Dec 6, 2026, 6:39 PM MT, the iPad window on the
+      // peak row merged over main d76bc4f5: Pause was pressed before the rules had stepped, the ride was ended
+      // from the Pause, and all 67 rows left were asked from its end on): the steps it had taken are printed.
+      const steps = inRide.at(-1)?.steps ?? null;
+      say(again.length === 0 && made.length === 0 && !late, `${name}, ride ${ride}: no file of the menus is asked of the server AGAIN from the ride's beginning on (${again.length} asked again${named(again)}; ${first.length} asked for the first time, the bytes of the rows the ride's beginning left: ${first.length - within.length - fromEnd.length} before the ride stood, ${within.length} in the ride, ${fromEnd.length} from its end on; ${asked.length - since.length} before the ride's first press; the ride was left after ${steps} of the rules' steps), and no picture of them is made in the ride once they are let go (${made.length} frames of the ride, after the first that held none and before the press on the way back, hold one${made.length ? `, the most ${Math.max(...made.map((r) => r.menus))}, laid ${[...new Set(made.map((r) => r.laid))].slice(0, 3).join(', ')}` : ''})${late ? '; THE BYTES WAITED FOR THE RIDE\'S END: none of the rows left was asked for before it' : ''}`);
       const last = seen.rows.at(-1);
       const full = back ? last.menus : 0;
       const menuFrames = after.filter((r) => String(r.laid).startsWith(`${MENU}/`));
