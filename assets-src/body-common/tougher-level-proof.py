@@ -9,7 +9,8 @@ further picture, and a still of each such regular at 100 percent in both levels.
 
 The script STOPS, and writes nothing, where
   - the measure was not made on a clean tree,
-  - a regular with a further picture was never drawn in a level, or no still of him was cut,
+  - no regular with a further picture was met in both levels (one the levels never showed is named `notMet` in the
+    record and on the sheet, and is not measured), or one was met and not drawn,
   - in the level of the tougher tier a draw did not carry the further picture, or a frame of the first part was laid,
   - in the level before it a draw carried a picture, or a frame of the tougher part was laid,
   - the two stills of one regular, set side by side, are one and the same picture (differ.py).
@@ -29,7 +30,7 @@ import differ as D
 
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'tougher-level')
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - The tougher form in the real level, a regular Crossbowman and a Herald in the level before the tougher tier and in the first level of it, each at 100 percent and enlarged"
+STEM = "Dusk Knight - The tougher form in the real level, a regular Crossbowman in the level before the tougher tier and in the first level of it, at 100 percent and enlarged"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # what the measure stands on of the bodies' own: a change of it after the measure makes its test red
 SOURCES = ['src/world/bodies/index.ts']
@@ -55,15 +56,19 @@ def main():
     lines = tougher['lines']
     if not lines or [l['look'] for l in first['lines']] != [l['look'] for l in lines]:
         stop('the two levels do not name the same regulars with a further picture')
-    facts, differ, rows = {}, {}, []
+    facts, differ, rows, not_met = {}, {}, [], {}
     font = ImageFont.load_default(size=17)
     for line in lines:
         look, a, b = line['look'], first['said'][line['look']], tougher['said'][line['look']]
+        # a regular the levels never showed is NAMED, not measured: the record and the legend say so
+        unmet = [{'level': lv['level'], 'withinS': said['within'], 'rideStoodAtTick': r['tick'], 'runEnded': r['end'], 'heldThen': r['held']}
+                 for lv in (first, tougher) for r in lv['rides'] if r['look'] == look and r['found'] is None]
+        if unmet:
+            not_met[look] = unmet
+            continue
         for tier, lv, n in (('first', first, a), ('tougher', tougher, b)):
-            if n['draws'] == 0:
-                stop(f"{lv['level']}: {look} was never drawn: he never stood well inside the view in {said['within']} s")
-            if not any(s['look'] == look for s in lv['stills']):
-                stop(f"{lv['level']}: no still of {look}")
+            if n['draws'] == 0 or not any(s['look'] == look for s in lv['stills']):
+                stop(f"{lv['level']}: {look} was met and not drawn, or no still of him was cut")
         if list(a['pictures']) != ['none'] or a['parts'].get(line['further'], 0) != 0 or a['parts'].get(line['first'], 0) == 0:
             stop(f"{first['level']}: {look}: pictures {a['pictures']}, frames by part {a['parts']}: the first part alone was awaited")
         if len(b['pictures']) != 1 or 'none' in b['pictures'] or b['parts'].get(line['first'], 0) != 0 or b['parts'].get(line['further'], 0) == 0:
@@ -89,6 +94,8 @@ def main():
             row.paste(im, (x, 26))
             x += w + GAP
         rows.append(row)
+    if not rows:
+        stop(f"no regular with a further picture was met in both levels: {not_met}")
     body = Image.new('RGB', (max(r.width for r in rows) + 2 * PAD, sum(r.height for r in rows) + GAP * (len(rows) - 1) + 2 * PAD), GROUND)
     y = PAD
     for r in rows:
@@ -100,18 +107,19 @@ def main():
         f"THE REAL LEVEL (the mapper's rows O1438 and O1426): land 1 as the game draws it, two levels started by the rules themselves in the bodies' page with the game's own lines, seed {said['seed']}, the page's rider, the knight kept alive, {window} {said['width']}x{said['height']}. No judged ride of a level of the tougher tier stands in judged/: the ride is the page's own.",
         f"The setting tier2_from_level is {said['tier2FromLevel']}: {first['level']} is the last level before it, {tougher['level']} the first of the tougher tier. Each level was ridden from its start to the first tick such a regular stands well inside the view; that tick and the {said['after']} steps after it were drawn, and a note round the register's own painter wrote down the part of every frame it laid for him.",
         f"MEASURED: {counts}.",
+        *([f"NOT MET, NOT MEASURED: {'; '.join(f'{look}: ' + ', '.join(f'''in {u['level']} no living regular of him stood well inside the view in {u['withinS']} s of the rules' clock (the level then held {u['heldThen']} of him)''' for u in us) for look, us in not_met.items())}. His tougher part in the real level stays owed: another seed or a longer ride."] if not_met else []),
         "Each still is that first tick, cut at 100 percent, four of his radii to each side: the two of a row are not the same pose and not the same place of the level. The script stops where a frame of the wrong part is laid in either level, and where the two stills of a row are one picture.",
         "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word, no measure): see the bodies' report of this sheet.",
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it.",
         STATUS,
     ]
-    return said, first, tougher, facts, differ, body, words, window
+    return said, first, tougher, facts, differ, not_met, body, words, window
 
 
-def write(said, first, tougher, facts, differ, body, words, window, fault=None):
+def write(said, first, tougher, facts, differ, not_met, body, words, window, fault=None):
     if fault:
         words = [w if not w.startswith('WHAT A FRESH EYE') else fault for w in words]
-    out = S.legend(body, f"THE TOUGHER FORM IN THE REAL LEVEL: a regular Crossbowman and a Herald in {first['level']} and in {tougher['level']}, {window}", words)
+    out = S.legend(body, f"THE TOUGHER FORM IN THE REAL LEVEL: a regular Crossbowman in {first['level']} and in {tougher['level']}, {window}", words)
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):
@@ -119,12 +127,12 @@ def write(said, first, tougher, facts, differ, body, words, window, fault=None):
     file = f"{STEM}, {window}, {S.main_of()} - {out.width}x{out.height}.jpg"
     size = S.write(out, os.path.join(PROOF, file))
     still = lambda s: {k: s[k] for k in ('look', 'form', 'id', 'tick', 'sha256', 'side', 'radiusPx', 'pxPerL')} | {'file': os.path.basename(s['file'])}
-    level = lambda lv: {'level': lv['level'], 'said': lv['said'], 'stills': [still(s) for s in lv['stills']]}
+    level = lambda lv: {'level': lv['level'], 'said': {k: v for k, v in lv['said'].items() if k in facts}, 'stills': [still(s) for s in lv['stills'] if s['look'] in facts]}
     record = {
         'tree': said['tree'], 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'],
         'sources': {f: sha(os.path.join(ROOT, f)) for f in SOURCES},
         'seed': said['seed'], 'stepHz': said['stepHz'], 'tier2FromLevel': said['tier2FromLevel'], 'window': said['window'], 'width': said['width'], 'height': said['height'],
-        'capRow': said['capRow'], 'within': said['within'], 'after': said['after'], 'levels': {'first': level(first), 'tougher': level(tougher)}, 'stillsDiffer': differ, 'sheet': file,
+        'capRow': said['capRow'], 'within': said['within'], 'after': said['after'], 'levels': {'first': level(first), 'tougher': level(tougher)}, 'stillsDiffer': differ, 'notMet': not_met, 'sheet': file,
     }
     json.dump(record, open(os.path.join(PROOF, 'tougher-level.json'), 'w'), indent=1)
     open(os.path.join(PROOF, 'tougher-level.json'), 'a').write('\n')

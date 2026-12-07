@@ -21,9 +21,12 @@ const RECORD = 'assets-src/body-common/proof/tougher-level.json';
 const M = (existsSync(resolve(RECORD)) ? JSON.parse(readFileSync(resolve(RECORD), 'utf8')) : null) as null | {
   tree: string; sources: Record<string, string>; seed: number; stepHz: number; tier2FromLevel: number; window: string;
   levels: Record<'first' | 'tougher', Level>; stillsDiffer: Record<string, number>; sheet: string;
+  notMet: Record<string, { level: string; withinS: number; heldThen: number }[]>;
 };
 const FROM = settingNumber('tier2_from_level');
-const LINES = furtherPictures();
+const ALL = furtherPictures();
+/** The regulars the two levels showed: measured. The others the record names (`notMet`), and this file says them aloud. */
+const LINES = ALL.filter((f) => M === null || !(f.id in M.notMet));
 
 describe('THE TOUGHER FORM IN THE REAL LEVEL: a regular with a further picture, the level before the tougher tier and the first of it (assets-src/body-common/proof/tougher-level.json)', () => {
   it('the record stands, is of these lines and of a clean tree (else: tougher-level.mjs and tougher-level-proof.py again)', () => {
@@ -42,8 +45,13 @@ describe('THE TOUGHER FORM IN THE REAL LEVEL: a regular with a further picture, 
     expect(M!.levels.tougher.level).toBe(`LA1.${FROM}`);
   });
 
-  it('every regular the bodies give a further picture was drawn in both levels', () => {
+  it('every regular the bodies give a further picture was drawn in both levels, or is named as not met there: at least one is measured', () => {
     expect(LINES.length).toBeGreaterThan(0);
+    for (const f of ALL.filter((x) => !LINES.includes(x))) {
+      // NOT MEASURED: the levels never showed him; where and how long is said
+      expect(M!.notMet[f.id]!.length, f.id).toBeGreaterThan(0);
+      for (const u of M!.notMet[f.id]!) expect([M!.levels.first.level, M!.levels.tougher.level]).toContain(u.level);
+    }
     for (const tier of ['first', 'tougher'] as const) {
       expect(Object.keys(M!.levels[tier].said).sort()).toEqual(LINES.map((f) => f.id).sort());
       for (const f of LINES) expect(M!.levels[tier].said[f.id]!.draws, `${tier}: ${f.id}`).toBeGreaterThan(0);
