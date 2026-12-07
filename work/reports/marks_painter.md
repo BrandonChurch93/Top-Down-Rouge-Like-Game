@@ -4,10 +4,30 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
-## MARKS 96: THE READ OF THE RIM PX, CLOSED: THE FAR ARC OF A FAN OF THE GAME IS A POLYGON OF 7.5-DEGREE CHORDS AT MOST; THE CURE IS THE SCENE'S, ONE LINE (Dec 6, 2026; written 10:46 PM MT, clock read)
+## MARKS 96: THE READ OF THE RIM PX, CLOSED: THE FAR ARC OF A FAN OF THE GAME IS A POLYGON OF 7.5-DEGREE CHORDS AT MOST; THE RED TEST THAT HOLDS IT; THE CURE IS THE SCENE'S, ONE LINE (Dec 6, 2026; written 10:52 PM MT, clock read)
 
-My own row (named in MARKS 95's mail, none given). Branch `agent/world-marks-rim-px`, over MARKS 95's ONE
-sha ef5cc1fc (not rewritten): a dev probe and this report, NO CODE OF THE GAME, no test.
+My own row, and the lead's word of 10:46 PM MT: "YES, the read of the rim px, the test that holds the fault
+and the one-line ask for the scene". Branch `agent/world-marks-rim-px`, over MARKS 95's ONE sha ef5cc1fc (not
+rewritten): 10a4a89b a dev probe and the report; 78ad97a1750278e3fbb5cd53e7425d993f97321c THE RED, a test
+alone; the sha of this report on top. NO CODE OF THE GAME.
+
+THE RED (tests/world/marks/rim-fine.test.ts; it reads the scene's own polygons by makeDynamicShape and types
+no number): three clauses.
+- GREEN: the ring the scene makes is one fineness all the way round and its chords close the circle.
+- RED: "no sector the scene makes has a chord of its far arc wider than the ring's": 188 of the 192 asked
+  (96 half angles up to a half turn, with and without an inner radius); a chord of 0.1309 rad against the
+  ring's 0.06545.
+- RED: "the far rim of a ring cut by a hole lies no farther inside the true circle than the uncut ring's":
+  the true sectors the painter lays where the hole does not meet the ring sag 0.0129 to 0.0134 L against the
+  ring's 0.0035 L at 6.6 L (0.8 px against 0.2 px at 64 px a length).
+- MEASURED, the marks' list on 78ad97a1, alone, niced, 10:49 to 10:51 PM MT: 176 files; 3,028 passed / 3
+  failed / 0 skipped: these two clauses, and the trial head's own red (outside-rides.test.ts, the walk's
+  list, death-white.mjs; the knight's painter lays the row). tsc 0 (10:48 PM MT). Build NOT RUN (a test
+  alone). Whole npm test NOT RUN. Free 14,104 MB.
+- THE CURE TRIED AND TAKEN BACK (MEASURED on a local trial, nothing of it committed, the scene's file
+  restored and `git status` clean of it): with `Math.PI / 48` in src/scenes/level/shapes.ts l.173 the file
+  is 3 passed / 0 failed.
+- THIS BRANCH IS RED UNTIL THE SCENE'S LINE STANDS: it rides in no round before.
 
 BY READING (STATED), src/scenes/level/shapes.ts, makeDynamicShape (l.165 to l.184):
 - an annulus is laid as 8 bands of 12 steps (l.170, ringOf): 96 chords, 3.75 degrees each; a disk as 64;
@@ -40,11 +60,11 @@ src/scenes/level/shapes.ts l.173 the sector's step `Math.PI / 24` becomes `Math.
 fineness (l.170: 8 bands of 12). Then a fan's rim sags a quarter of today's (0.2 px at 420 px, 0.4 px at
 755 px) and a cut ring's far rim lies within the annulus's own sag of the uncut ring's. The cost: twice the
 corners of every sector made (UNKNOWN in ms; a made shape is kept by its numbers).
-NOT DONE: a test that holds the rim's fineness (it would read the scene's polygon; it is red today and its
-cure is not mine, so it is written when the scene's line is); a still of the cut ring's far rim beside the
-uncut ring's; a real GPU (UNKNOWN).
+NOT DONE: a still of the cut ring's far rim beside the uncut ring's; a still of a fan at 755 px; a real GPU
+(UNKNOWN); the disk (64 chords, coarser than the ring's 96: not asked here, no mark of mine is cut from one
+at a big size that I know of, UNKNOWN).
 
-Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 5,356 working minutes at 10:46 PM MT.
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 5,362 working minutes at 10:52 PM MT.
 
 
 ## MARKS 95: THE SPENT LOOK OVER THE T55 TRIAL HEAD, ONE SHA; THE THREE STRIPS OF THE GAME ON IT; NO SHELL IS LAID IN A CHAIN (Dec 6, 2026; written 10:42 PM MT, clock read)
