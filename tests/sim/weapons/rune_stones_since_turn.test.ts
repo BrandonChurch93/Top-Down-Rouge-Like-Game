@@ -138,13 +138,17 @@ describe('the Rune Stones say how far each stone has flown since its turn', () =
         const thrown = life[0]!;
         expect(thrown.before, `${name(thrown)}: the first tick it is listed is the tick it is thrown`).toBeUndefined();
         const hand = thrown.knight;
-        const straight = life.slice(0, Math.max(0, life.findIndex(turned)));
-        expect(straight.length, `stone ${thrown.n} flew straight for more than its first tick`).toBeGreaterThan(1);
+        // Its ticks before its first turn: all it has, where the ride ends before it turns.
+        const first = life.findIndex(turned);
+        const straight = first < 0 ? life : life.slice(0, first);
+        expect(straight.length, `stone ${thrown.n} is listed on the tick it is thrown`).toBeGreaterThan(0);
         for (const s of straight) expect(word(s), name(s)).toBe(way(s.after, hand));
         // On the tick it is thrown it has flown its first step, and the word is that step.
         expect(word(thrown), name(thrown)).toBeGreaterThan(0);
         expect(Math.abs(word(thrown) - thrown.after.step), name(thrown)).toBeLessThan(fine(fx, thrown.after));
       }
+      // The test's own teeth: a stone was read on ticks after its throw, still on its first straight way.
+      expect(all.some((life) => life.length > 1 && !turned(life[1]!) && word(life[1]!) > word(life[0]!))).toBe(true);
     });
 
     it(`${r.label}: (3) a stone that hits a foe and turns to the next says nought on the tick of the turn, and from then the straight way from that place`, () => {
