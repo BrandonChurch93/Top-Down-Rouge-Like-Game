@@ -16,7 +16,7 @@
 // has not seen it. The six frames are the pieces of `firm/` (the take's cut pieces, their outline grown by code to the breadth of
 // the dark edge the bodies wear at the laid size: firm.py; no second take).
 // WHAT THE PAINTER ASKS OF THE SCENE (a word PROPOSED, not in the scene of this tree: kit/REQUESTS.md; on a tree before it no item
-// carries the look and the line answers nothing): for each stride of the knight's gallop that falls while a throw's tell of the
+// carries the look and the line answers nothing): for each stride of the knight's gallop (`strideFallsOn` below) that falls while a throw's tell of the
 // Badger is on and the rules count no standing tick of the rider (src/sim/boss/bombardier-la1.ts, HoldStillOwn.still: "none while
 // he rides (the hoof-dust puffs)"), one ring of the look `hoofDust`: `x`, `y` his ground place on the stride's tick, never moved
 // after; `size` his radius; `facing` as his own item says it on that tick; `stateSince` the stride's tick; `t` the share gone of
@@ -31,6 +31,8 @@
 // or a random number, and nothing reads the state: two strides differ by their own items alone.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { FrameBook } from './steel';
+import { settingNumber } from '../../data/index';
+import { riderPlan } from '../rider/index';
 import RIG from '../rider/rig.json';
 
 /** The word proposed to the scene for the ring of a stride's kick (kit/REQUESTS.md): typed here, not imported, since the scene builds on this folder. */
@@ -70,6 +72,24 @@ export function hindHoof(): readonly [number, number] {
 export function horseLong(): number {
   const first = RIG.states[RIG.gallop[0] as keyof typeof RIG.states] as unknown as { dock: number[]; muzzle: number[] };
   return first.muzzle[0]! - first.dock[0]!;
+}
+/**
+ * THE STRIDE, said once for the scene and for the dev page (the scene builder's word of Dec 7, 2026, 12:31 PM MT: "ONE exported function of the rider's or of
+ * yours that says a stride falls on this tick, so that the scene copies no formula"). PICK: the plan names a stride and no tick of it (card l.93: "with every
+ * stride"). The knight's painter steps the gallop's painted keys by the world's tick at his plan's rate (../rider/index.ts, poseAt: the key of a tick is
+ * floor(tick / the rules' ticks a second x gallopRate) of the gallop's keys, turning), and his rig says of each key whether a hoof touches the ground
+ * (../rider/rig.json, states.<key>.touch): a stride FALLS on the tick the key turns from one that touches nothing to one that touches, once a turn of the keys.
+ * It says nothing of whether he rides: no stride is BORN where the rules count him standing or his painter draws a halt; that is the scene's to hold.
+ */
+const gallopKeyOn = (tick: number): string => RIG.gallop[Math.floor((tick / settingNumber('sim_step_hz')) * riderPlan().gallopRate) % RIG.gallop.length]!;
+const keyTouches = (key: string): boolean => (RIG.states as unknown as Record<string, { touch?: boolean }>)[key]?.touch === true;
+/** Whether a stride of the gallop falls on `tick` (a whole tick of the rules, 1 or later). */
+export function strideFallsOn(tick: number): boolean {
+  return tick >= 1 && keyTouches(gallopKeyOn(tick)) && !keyTouches(gallopKeyOn(tick - 1));
+}
+/** One stride of the gallop in ticks: a whole turn of its painted keys at the knight's painter's rate. The life of a kick's item; `t` is the share of it gone. */
+export function strideTicks(): number {
+  return Math.max(1, Math.floor((RIG.gallop.length / riderPlan().gallopRate) * settingNumber('sim_step_hz')));
 }
 /** Which of the take's kicks the stride of a tick wears: 1 to `kinds`. */
 export function hoofKind(tick: number): number {

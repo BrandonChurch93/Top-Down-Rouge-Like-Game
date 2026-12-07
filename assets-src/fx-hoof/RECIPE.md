@@ -62,3 +62,10 @@ The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (Op
 - THE MEGABYTES (MEASURED by packing twice to scratch folders, webp): +25,513 B of files, +32,768 B of picture memory once loaded, the la1 pack alone.
 - To read the pack's bytes again: `node pipeline/art/pack.mjs --out <scratch folder>` with and without `part.json` in this folder, and the la1 line of each.
 
+## The film of the built kick (Dec 7, 2026, 12:41 PM MT; the film is committed nowhere)
+
+- THE STILLS: `node src/world/effects/dev/still.mjs --windows wide --level 1.5 --zoom 0.75 --packed /tmp/pk_with --halt 13766 --hooffilm 13676:130 --hoofway B --hoofbox 800,700,600,380 --out out/work/hb_w`; the phone: `--windows phoneUpright --hoofbox 480,1940,400,460 --out out/work/hb_p` (the pack made before by `node pipeline/art/pack.mjs --out /tmp/pk_with`). The way B is the game's own painter (src/world/effects/hoof.ts) handed the item a stride would be.
+- THE FILM AND THE STRIP: `DK_MAIN=<main> DK_HEAD=<head> python3 -u assets-src/fx-hoof/kick_built_film.py` (`DK_PROVE_ONLY=1` proves and makes neither). It is `kick_film.py` with the built way and two proofs more, both read from the drawn px: the growth (the young piece spans more picture by picture, its lowest px kept against the root) and the going (four pictures, each weaker, then the game as it is). It writes `proof/kick-built-film-measures.json`, the strip under `proof/` and, in `out/work/mail`, the film.
+- THE FILM: 1818x458, 60 pictures a second, 10.83 s, 2,710,620 B: the ride once at true speed, then once at a quarter. One make, kept. THE VIEW at the Badger's fight in this ride: 1.00 (MEASURED from the stills' facts: 80.00 px a L on the computer, 96.44 on the upright phone, the rows of pipeline/art/PACK.md l.147 and l.149 at 1.00).
+- WHAT A FRESH EYE WOULD FAULT: `faults/kick-built-film.txt`.
+

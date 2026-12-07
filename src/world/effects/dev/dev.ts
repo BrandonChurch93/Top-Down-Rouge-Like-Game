@@ -44,8 +44,7 @@ import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
 import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
 import { flareLaid } from '../flare';
-import { installRider, riderPlan } from '../../rider/index';
-import RIDER_RIG from '../../rider/rig.json';
+import { installRider } from '../../rider/index';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
 import { wingOffer } from './wings';
@@ -80,6 +79,7 @@ import { ogreBoot, ogreDust, ogreDustPieces } from './ogre';
 import type { OgreDustWay } from './ogre';
 import { hoofDust, hoofKickAt, hoofRingLong, hoofRingWide } from './hoof';
 import type { HoofDustWay, HoofStride } from './hoof';
+import { strideFallsOn, strideTicks } from '../hoof';
 import { crankGlint, crankGlintFacts } from './crank';
 import type { CrankGlintWay, CrankSpin } from './crank';
 import { CRANK_WIND_KEY, crankSpins } from '../../../sim/boss/marksman-la1';
@@ -622,10 +622,8 @@ type StrideSeen = HoofStride & { told: boolean; rode: boolean; still: number };
 const stridesSeen: StrideSeen[] = [];
 let stridesWatchedAt = -1;
 let riderWas: { x: number; y: number } | null = null;
-const gallopKeyAt = (tick: number): string => RIDER_RIG.gallop[Math.floor((tick / settingNumber('sim_step_hz')) * riderPlan().gallopRate) % RIDER_RIG.gallop.length]!;
-const keyTouches = (key: string): boolean => (RIDER_RIG.states as unknown as Record<string, { touch?: boolean }>)[key]?.touch === true;
-/** One stride of the gallop in ticks: a whole turn of its painted keys at the knight's painter's own rate. The puff's life (PICK: gone as the next is born, so the puffs beat with the horse and none is left when he has stood one stride). */
-const strideTicks = (): number => Math.max(1, Math.floor((RIDER_RIG.gallop.length / riderPlan().gallopRate) * settingNumber('sim_step_hz')));
+// The stride's tick and its length are the built painter's own words (../hoof.ts, strideFallsOn, strideTicks: the scene reads the same; Dec 7, 2026, 12:36 PM MT).
+// The puff's life (PICK: gone as the next is born, so the puffs beat with the horse and none is left when he has stood one stride) is one stride.
 const lobTold = (now: number): boolean => { for (const k of kegsSeen.values()) if (k.attack === 'lob' && k.from <= now && now < k.liveAt) return true; return false; };
 function watchStrides(st: State): void {
   const now = st.clock.tick;
@@ -636,7 +634,7 @@ function watchStrides(st: State): void {
   const fight = st.boss;
   const own = fight ? (fight.own[HOLD_STILL_KEY] as unknown as HoldStillOwn | undefined) : undefined;
   if (!own || !was) return;
-  if (!(keyTouches(gallopKeyAt(now)) && !keyTouches(gallopKeyAt(now - 1)))) return;
+  if (!strideFallsOn(now)) return;
   let hx = at.x - was.x, hy = at.y - was.y;
   const long = Math.hypot(hx, hy);
   if (long > 0) { hx /= long; hy /= long; } else { hx = st.rider.facing < 0 ? -1 : 1; hy = 0; }

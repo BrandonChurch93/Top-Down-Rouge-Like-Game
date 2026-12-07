@@ -1,5 +1,42 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 12:42 PM MT: THE HOOF-DUST rev 2 (the stride said once for the scene) AND THE FILM OF THE BUILT KICK (the lead's orders of 11:53 AM and 12:39 PM)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ORDERS. Lead, 11:53 AM: "Then ONE film as before, with the growth and the eased going." Lead, 12:39 PM: "your hand-in 1b6cbeb1 is read; I take it as rev 2 (with the exported pair strideFallsOn(tick) and strideTicks() that the scene builder names) and not before I have seen the film of the built kick. YOUR 5 PICKS: yes, working picks ... each judged on the film. YOUR QUESTION: NO closer word, your pick. Name in the mail of the film the value of the view at the fight of the Badger in the ride you film." Scene builder, 12:31 PM: "`touch` is NOT in src/world/rider/rig.json ... Better: ONE exported function of the rider's or of yours that says a stride falls on this tick, so that the scene copies no formula."
+
+REV 2, WHAT IT ADDS OVER 1b6cbeb1 (the kick's own code is not touched: `git diff 1b6cbeb1 -- src/world/effects/hoof.ts` adds lines and takes none of the painter away)
+- `src/world/effects/hoof.ts`: `strideFallsOn(tick)` and `strideTicks()`. A stride FALLS on the tick the knight's painter's key (rider/index.ts, poseAt: the gallop's keys stepped by the world's tick at his plan's rate) turns from one that touches nothing to one that touches (rider/rig.json, `states.<key>.touch`: gallop-1 and gallop-6 false, gallop-2 to gallop-5 true). PICK: the plan names a stride and no tick of it (card l.93). It says nothing of whether he rides: that no stride is BORN while the rules count him standing or his painter draws a halt is the scene's (the scene builder's picks (2) and (3), agreed: through `holdStillOwn(fight)`; none at speed 0, down or fallen).
+- `tests/world/effects/hoof-dust.test.ts`: four tests more (19 in all), held against the painter's own word of his key (`poseAt(...).state`), no formula copied: the bed is true; a stride falls on that tick and on no other; two strides lie strideTicks or one tick more apart (MEASURED: a turn of the keys is 25.71 ticks, no whole count; strideTicks is 25, the item's life); before the first tick none.
+- CONTROL, MEASURED red: the stride moved to the tick the count comes round to the first key -> "a stride falls on the tick ... touches" red; the file restored (byte for byte, by cmp).
+- `src/world/effects/dev/dev.ts`: the dev page reads the same pair (its own copy of the formula is gone). The film's stills were made before this edit, on 1b6cbeb1: the strides they found (13685, 13710, 13736, 13762) are those of the film of H.
+
+MEASURED on the tree of rev 2
+- `npx tsc --noEmit -p .`: 0 errors. `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/effects/ --testTimeout 240000`: 43 files, 749 passed, 0 failed, 0 skipped, 6 expected fail. `node tools/build.mjs`: exit 0.
+- src/data/MANIFEST.json: NOT moved. No stored ride moves. The megabytes as said for rev 1 (+25,513 B of files, +32,768 B of picture memory, la1 alone).
+
+THE FILM (committed nowhere, sent by mail; no take)
+- `Dusk Knight - The Badgers hoof-dust BUILT, the growth and the eased going, beside the game as it is, through a tell and stopping, computer and upright phone at true size - main c1274b26 - 1818x458.mp4`, 2,710,620 B, 10.83 s, 60 pictures a second: the ride once at true speed, then once at a quarter. Four panes: computer as it is, computer as built, phone as it is, phone as built; each a part of its window's cut at 100 percent. One make, kept.
+- The strip (committed): `assets-src/fx-hoof/proof/Dusk Knight - The Badgers hoof-dust BUILT, the kick with the growth and the eased going picture by picture beside the game as it is, under a fill and on bare earth, computer and upright phone at true size - main c1274b26 - 1664x1020.png`, 1,880,241 B: the stills' own px.
+- `assets-src/fx-hoof/kick_built_film.py`, `proof/kick-built-film-measures.json`, `faults/kick-built-film.txt`, a section of `RECIPE.md`. The film of H and its script stay as they were made.
+- WHAT IS FILMED: the game's own painter (hoof.ts) on the dev page (the way B), handed the item a stride would be; its frames from the pack the packer made of part.json. The real Powder-Badger of level 1.5, seed 20261202, ticks 13676 to 13805, the reins let go at tick 13766 (the dev page's rider alone).
+- THE VIEW AT THE BADGER'S FIGHT IN THIS RIDE: 1.00. MEASURED from the stills' facts: 80.00 px a L on the computer, 96.44 on the upright phone (pipeline/art/PACK.md l.147, l.149: those windows at 1.00). The ride starts at the close view 0.75 and has widened by then.
+
+MEASURED by `kick_built_film.py` on the drawn pictures, both windows (it stops where one fails)
+- The cut is the whole picture's own px in its box; the knight is inside the pane on every tick. On every tick the page lays no kick the built way IS the game as it is, pixel for pixel; on every tick a whole kick is laid it differs, and no px differs further from the root than the piece reaches (0.0 px past it).
+- Kicks on the strides of ticks 13685, 13710, 13736 (under fills) and 13762 (bare earth), each while a tell was on and the rules counted no standing tick. Standing from tick 13770: no new kick; the last is gone from 13774.
+- THE GROWTH, read from the drawn px (what differs from the game as it is), never from what the page laid: the first stride's kick spans 41x30, 45x32, 47x35 px, then the opened piece 51x37 on the computer (the film of H: 37x27 three times, then 50x37); 50x35, 54x38, 58x41, then 62x45 on the phone (H: 44x32 three times, then 60x45). Every kick of both windows grows on each of its three young pictures; the lowest differing px moves 0.0 px against the root.
+- THE GOING, read from the drawn px: five whole pictures of the opened piece, then four of thinning, the sum of what differs 0.78 to 0.82, 0.58 to 0.62, 0.38 to 0.41 and 0.19 to 0.21 of the last whole picture's over the eight kicks; the picture after IS the game as it is.
+- Twelve pictures a kick in this film: 3 young, 5 whole, 4 going. The dev page hands a stride one tick after it falls, so the stride's own tick is not among them (in the game the scene may draw it: one picture more of the young piece at its own size).
+- The film read back against the stills at a whole kick (mean of the three colours, of 255): 13.0 computer, 11.7 phone at true speed; 11.9 and 10.9 at a quarter. It is SOFTER than the game; the strip is right where they disagree.
+
+LOOKED AT by me: the strip whole; its bare earth rows of both windows at 200 percent; one picture of the film (tick 13769). NOT in motion. What a fresh eye would fault is in `faults/kick-built-film.txt`; first among it: the outline still changes at the fourth picture though the size hardly does; under the red fills the kick is faint, so in a fight fought inside the rings the cue is carried by the few kicks on bare earth; it thins in place and does not drift.
+
+NOT DONE: the scene's item (the lead's row); the join with 36397b64 at the round's merge. THEN: the Ogre's trip built (the lead's ruling of 12:39 PM: the throw about 1.2 radii to his near side, the grey edge kept, red first, one sha with one film).
+
+Takes: none new, 37 in all.
+
 ## Dec 7, 2026, 12:29 PM MT: THE BADGER'S HOOF-DUST BUILT, rev 1 (the lead's order of 11:53 AM: the kick H with the growth and the eased going; over 22d5345e)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -21,11 +21,11 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import { settingNumber } from '../../../src/data/index';
-import { HOOF_DUST_FRAMES, HOOF_DUST_LOOK, HOOF_KICK, HOOF_PART, hindHoof, hoofDust, hoofKickAt, hoofKind, horseLong } from '../../../src/world/effects/hoof';
+import { HOOF_DUST_FRAMES, HOOF_DUST_LOOK, HOOF_KICK, HOOF_PART, hindHoof, hoofDust, hoofKickAt, hoofKind, horseLong, strideFallsOn, strideTicks } from '../../../src/world/effects/hoof';
 import { PACK, installEffects } from '../../../src/world/effects/index';
 import { REDUCE_MOTION, RING_LOOKS } from '../../../src/world/effects/rings';
 import type { FrameBook } from '../../../src/world/effects/steel';
-import { riderPlan } from '../../../src/world/rider/index';
+import { poseAt, riderPlan } from '../../../src/world/rider/index';
 import RIG from '../../../src/world/rider/rig.json';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule: a reader of the pack no less than this).
@@ -256,6 +256,45 @@ describe('the kick H, as ruled', () => {
     }
     expect(HOOF_KICK.goneBy).toBeLessThan(1);
     for (const age of AGES.filter((a) => a / STRIDE >= HOOF_KICK.goneBy)) expect(kick(age).pics.length, `age ${age}`).toBe(0);
+  });
+});
+
+describe('THE STRIDE, said once for the scene (strideFallsOn, strideTicks)', () => {
+  // a rider at the gallop as the scene says him: the knight's painter's own word of the key he wears on a tick (poseAt), never a formula copied here
+  const riding = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: AT.x, y: AT.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: riderPlan().rideSpeed, ...over } as WorldItem);
+  const keyOn = (tick: number): string => poseAt(riding(), tick).state;
+  const touches = (key: string): boolean => (RIG.states as unknown as Record<string, { touch?: boolean }>)[key]?.touch === true;
+  const TURNS = 40;
+  const SPAN = Array.from({ length: TURNS * STRIDE }, (_, k) => BORN + k);
+  it('the bed is true: at the gallop his painter wears the gallop\'s keys, some touch the ground and some do not, and standing he wears none of them', () => {
+    const worn = new Set(SPAN.map(keyOn));
+    expect([...worn].sort()).toEqual([...RIG.gallop].sort());
+    expect(RIG.gallop.some(touches)).toBe(true);
+    expect(RIG.gallop.some((k) => !touches(k))).toBe(true);
+    expect((RIG.gallop as readonly string[]).includes(poseAt(riding({ speed: 0 }), BORN).state)).toBe(false);
+  });
+  it('a stride falls on the tick his painter\'s key turns from one that touches nothing to one that touches, and on no other tick', () => {
+    for (const tick of SPAN) expect(strideFallsOn(tick), `tick ${tick}`).toBe(touches(keyOn(tick)) && !touches(keyOn(tick - 1)));
+    expect(SPAN.filter(strideFallsOn).length).toBeGreaterThanOrEqual(TURNS - 1);
+  });
+  it('once a turn of the keys: two strides lie a turn apart (a turn is no whole count of ticks: strideTicks or one tick more, never less), and strideTicks is the life the kick is told by', () => {
+    const falls = SPAN.filter(strideFallsOn);
+    const turn = (RIG.gallop.length / riderPlan().gallopRate) * settingNumber('sim_step_hz');
+    expect(strideTicks()).toBe(STRIDE);
+    expect(strideTicks()).toBe(Math.max(1, Math.floor(turn)));
+    for (let k = 1; k < falls.length; k++) {
+      const gap = falls[k]! - falls[k - 1]!;
+      expect(gap, `stride ${k}`).toBeGreaterThanOrEqual(STRIDE);
+      expect(gap, `stride ${k}`).toBeLessThanOrEqual(STRIDE + 1);
+    }
+    expect(Math.abs(falls.at(-1)! - falls[0]! - (falls.length - 1) * turn)).toBeLessThanOrEqual(1);
+    // so an item of one stride's life is over when the next stride falls, and a kick, gone by its own share, is gone well before it
+    expect(Math.ceil(HOOF_KICK.goneBy * STRIDE)).toBeLessThan(STRIDE - 1);
+  });
+  it('before the first tick none; it reads no clock and no state: the same answer twice', () => {
+    expect(strideFallsOn(0)).toBe(false);
+    expect(strideFallsOn(-STRIDE)).toBe(false);
+    expect(SPAN.map(strideFallsOn)).toEqual(SPAN.map(strideFallsOn));
   });
 });
 
