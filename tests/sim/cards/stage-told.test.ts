@@ -2,7 +2,8 @@
 // mapper's row O1785: "mount also gives the stage's id as the table mutations names it; a test that every stage
 // the door can tell has its three keys in the text"). The plan's words: game-plan/GAME-PLAN-systems.md l.321
 // ("A new stage shows with a short glow on the mount and a line on the card"); game-plan/GAME-PLAN-text.md
-// l.981 (the three keys of a mutation's card: card.mutation.stage, card.mutation.<id>.name and .line).
+// l.981 ("Each stage card shows the stage name and one line ... The stage word sits above the name"), l.985 on
+// (the three keys of a stage's card: card.mutation.stage, card.mutation.<id>.name and .line).
 //
 // The two doors are asked of every stage the rules can reach: the hand's (src/sim/cards/told.ts, cardTold) of
 // a new weapon's card and of the card that takes a weapon to the ranked stage's rank, the chest's
@@ -42,7 +43,7 @@ const WITH_ELEMENT = WEAPON_IDS.filter((id) => factsOf(id) !== undefined);
 /** Every stage of every line of the table `mutations`, by its id. */
 const TABLE = dataTable('mutations');
 const ALL = TABLE.order.flatMap((line) => (TABLE.rows[line].stages ?? []).map((stage) => stage.id));
-/** The key every mutation's card shares, and the two of a stage (GAME-PLAN-text.md l.981). */
+/** The key every stage's card shares, and the two of a stage (GAME-PLAN-text.md l.985 on). */
 const STAGE_KEY = 'card.mutation.stage';
 const keysOf = (id: string) => [STAGE_KEY, `card.mutation.${id}.name`, `card.mutation.${id}.line`];
 
@@ -93,7 +94,7 @@ describe('the stage a door tells is named as the table mutations names it (GAME-
   });
 });
 
-describe('every stage a door can tell has its three keys in the text (GAME-PLAN-text.md l.981)', () => {
+describe('every stage a door can tell has its three keys in the text (GAME-PLAN-text.md l.981, l.985 on)', () => {
   it('the stage word, the name and the one line of each told stage are strings of the text, none empty', () => {
     for (const weapon of WITH_ELEMENT) {
       for (const told of tellings(weapon)) {

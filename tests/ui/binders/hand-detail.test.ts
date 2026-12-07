@@ -132,7 +132,7 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
       stages.forEach((id, n) => {
         const stage = n + ONE;
         for (const h of hands) {
-          const { sheet } = sheetOf(h, { card: NONE }, () => ({ mount: { element, stage }, ready: false }));
+          const { sheet } = sheetOf(h, { card: NONE }, () => ({ mount: { element, stage, id }, ready: false }));
           const at = `${h.at} ${id}`;
           const told = saidIn(sheet!);
           const [word, name, line] = [words(STAGE_WORD, { n: stage }), words(stageName(id)), words(stageLine(id))];
@@ -150,7 +150,7 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     // through the name of the second card [...]: the sheet ends on a border of a card or between two cards,
     // never through a line of words."
     interface Span { name: string; x: number; right: number; top: number; foot: number; line?: boolean }
-    const tells: [string, (state: State, card: HandCard) => CardTold][] = [['plain', plain], ...Object.entries(LINES).flatMap(([element, stages]) => stages.map((id, n): [string, () => CardTold] => [id, () => ({ mount: { element, stage: n + ONE }, ready: false })]))];
+    const tells: [string, (state: State, card: HandCard) => CardTold][] = [['plain', plain], ...Object.entries(LINES).flatMap(([element, stages]) => stages.map((id, n): [string, () => CardTold] => [id, () => ({ mount: { element, stage: n + ONE, id }, ready: false })]))];
     const spanOf = (el: LayoutElement, x = NONE, y = NONE, up = NONE): Span => ({ name: el.name, x: x + el.box![X]!, right: x + el.box![X]! + el.box![W]!, top: y + el.box![Y]! + up, foot: y + el.box![Y]! + el.box![H]! });
     const shownKids = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => k.hidden !== true && k.box !== undefined);
     /** A card with its tags. */

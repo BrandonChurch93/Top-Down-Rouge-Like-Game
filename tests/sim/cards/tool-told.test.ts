@@ -235,23 +235,32 @@ describe('toolTold over walks of hands at the plan\'s settings', () => {
   it('the probe, kept: every tool pressed at every place of every hand of the walks acts exactly when the plain rule of section C says so', () => {
     const met = new Set<string>();
     let presses = NONE;
-    for (const seed of SEEDS) {
-      walk(seed, (r) => {
-        const hand = handOf(r.state);
-        for (const tool of TOOLS) {
-          const places = tool === 'reroll' || tool === 'skip' ? [NONE] : Array.from({ length: hand.cards.length + ONE }, (_, i) => i);
-          for (const position of places) {
-            const rule = plainRule(r.state, hand, tool, position);
-            presses += ONE;
-            met.add(`${tool} ${rule}`);
-            expect(actsAt(r, tool, position), `seed ${seed}, hand ${hand.handNo}: ${tool} at place ${position}`).toBe(rule);
-          }
+    /** Every tool at every place of the standing hand, and one place past its end. */
+    const everyPlace = (r: Rig, where: string): void => {
+      const hand = handOf(r.state);
+      for (const tool of TOOLS) {
+        const places = tool === 'reroll' || tool === 'skip' ? [NONE] : Array.from({ length: hand.cards.length + ONE }, (_, i) => i);
+        for (const position of places) {
+          const rule = plainRule(r.state, hand, tool, position);
+          const fallback = hand.cards[position] !== undefined && hand.cards[position]!.item === null;
+          presses += ONE;
+          met.add(`${tool} ${rule}`);
+          if (fallback && tool !== 'reroll' && tool !== 'skip' && r.state.charges[tool] > NONE) met.add(`${tool} on a fallback, its charge left`);
+          expect(actsAt(r, tool, position), `${where}, hand ${hand.handNo}: ${tool} at place ${position}`).toBe(rule);
         }
-      });
-    }
-    // Every tool was met acting and refused, and Skip was met acting: the walk is not empty.
+      }
+    };
+    for (const seed of SEEDS) walk(seed, (r) => everyPlace(r, `seed ${seed}`));
+    // The made hands of the cases above: every charge and three items, fallbacks alone (J2), two items and Heal (J3).
+    const opened = start();
+    openQueued(opened);
+    everyPlace(opened, 'three items');
+    everyPlace(fallbacksAlone(), 'J2');
+    everyPlace(nothingOutside(), 'J3');
+    // Every tool was met acting and refused, Skip both ways, and Hold and Banish on a fallback with their charge left: the case is not empty.
     for (const tool of CHARGED) for (const rule of [true, false]) expect(met.has(`${tool} ${rule}`), `${tool} ${rule}`).toBe(true);
-    expect(met.has('skip true')).toBe(true);
+    for (const rule of [true, false]) expect(met.has(`skip ${rule}`), `skip ${rule}`).toBe(true);
+    for (const tool of ['hold', 'banish']) expect(met.has(`${tool} on a fallback, its charge left`), `${tool} on a fallback`).toBe(true);
     expect(presses).toBeGreaterThan(SEEDS.length * HANDS * TOOLS.length);
   });
 });

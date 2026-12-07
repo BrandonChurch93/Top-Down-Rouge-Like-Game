@@ -132,6 +132,16 @@ describe('chestTold: the mount\'s stage each place of a chest would show (GAME-P
     expect(chestTold(r.state, chest(r.state, ranks(r.state, [THIRD])))).toEqual([[]]);
   });
 
+  it('a stage the build shows already is never said a place\'s: on a build whose stages the rules have not settled yet, a relic\'s rank tells none and the weapon\'s rank its own alone, the gold after it none', () => {
+    const r = rig();
+    carry(r.state, THIRD, RANKED_AT - ONE);
+    carry(r.state, FOURTH, firstRank());
+    carry(r.state, RELIC_IDS[NONE]!, firstRank());
+    expect(r.state.build.mutation).toEqual({});
+    expect(chestTold(r.state, chest(r.state, [...ranks(r.state, [RELIC_IDS[NONE]!, THIRD]), gold()]))).toEqual([[], [stageTold(elementOf(THIRD), RANKED)], []]);
+    expect(r.state.build.mutation).toEqual({});
+  });
+
   it('a chest with no place yet (a choice standing) tells nothing; a change that is not ready tells none and stops nothing', () => {
     const r = made((s) => { carry(s, A, cap() - ONE); carry(s, THIRD, RANKED_AT - ONE); });
     expect(chestTold(r.state, { ...chest(r.state, []), stage: 'choice', choices: [factsOf(A)!.evolvedId] })).toEqual([]);
