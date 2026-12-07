@@ -4,6 +4,71 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE TREASURE SHOW, A LOOK (nothing wired) and the 36 stills of O1793 (Dec 6, 2026, 10:42 PM MT, clock read); no new rev
+
+Report only: no file of code or test moved since 594c480b.
+
+### The look (the lead's row of 9:35 PM and his ruling of 9:43 PM)
+
+Method, MEASURED: the game's own page under the vite dev server (`?mode=capture&window=<w>&scene=game`), the code
+of 594c480b with `chest_lock_in` carried on a LOCAL scratch branch (CARRY.json and the twelve files by
+`node src/ui/carry-layouts.mjs`; never pushed). The real ride, seed 1, is stepped to its first chest (7,338
+steps on the computer, 7,224 on the upright phone); the chest holds knight_lance, greatsword and
+relic_gilded_spurs; `stats.chests` is set past the lesson. A scratch hook stands on the renderer's draw: it finds
+the painter's root, MOVES the painter's own children (the chest, the items) and lays its own containers of light
+meshes and coin meshes among them (under the heading and items; coins over), and takes all away after the
+draw. The lights are the kit's gold to its palest (`lightBytes` of `src/app/level-up-show.ts`), blend add; the
+coin is one face cut from `icon.coin`. The schedule is read from `chestShow(ask, showData())`: lands 0 to 47,
+lid 48 to 107, rise 108 to 197, locks at 198, 228, 258 (30 each), peak 288 to 359, the summary at 360; flashes
+at 198, 228, 258, 288, 318, 348 with Flashing on, none with it off. The page's moments met the schedule step
+for step (0 misses), both windows. Under Reduce Motion the schedule is one calm moment of 12 steps.
+
+Films (not committed; each true speed, half a second held, then every step four pictures long; 60 a second;
+1,942 pictures, the Reduce Motion ones 202), MEASURED bytes: computer 1280x720 moving 2,472,230, Flashing off
+2,151,989, Reduce Motion 155,294; upright phone 590x1278 moving 2,473,835, Flashing off 2,210,679, Reduce
+Motion 168,124. Strips of 12 steps, as built over the look; the script dies where two stills of the look are
+equal (moving and Flashing off passed); as built 4 neighbours of 11 are one picture in each strip.
+
+What the look shows: lands (a fall of 1.7 chest heights, the strike at step 13, a squash, a ring of dust, a
+glow at the keyhole); lid (the chest springs, the mouth glows, a flare with Flashing on, a steady ring
+otherwise, nine coins leap); rise (a pillar and nine thin rays, the items rise from the mouth one after
+another, a fountain of coins); locks (the composed chest_lock_in: the tile swells and settles in 10 steps, a
+flash and a ring on its first step, a stream of coins on an arc into the counter); peak (a beam a card on the
+schedule's beat; for five a turning wheel is coded, not filmed). Every figure of the look is a PICK of a
+scratch, none a number of the data (D32 to D35 in the mail of 10:41 PM).
+
+Flashing off (GAME-PLAN-settings.md l.36): no flare, no beat, a steady mouth glow, a steady ring on each
+locked tile; the motion stays. Reduce Motion (l.98, quoted in the mail): the calm frame with a steady glow.
+
+Found as built, STATED (one probe, no test holds them):
+- Reduce Motion: the summary comes whole on step 21 where the schedule's calm moment is 12 steps, and no
+  opacity fade is drawn between the calm frame and the summary (a pop). Both windows. The apps builder's.
+- Reduce Motion, computer: between neighbour stills as built something moves in the box 897,427 to 1096,574
+  (over the chest: the field behind the dim layer). UNKNOWN what; not a piece of the show.
+- Upright phone: the three items of chest_burst lie over one another.
+- The locked tile of chest_lock_in is drawn as a plain dark square: its part is `well.art.chosen` (three in
+  the file), not held at that moment; the lead's ruling of 9:43 PM moves the hold.
+
+Faults F1 to F13 by the kinds of kit/FAULTS.md: in the mail of 10:41 PM (grave is my reading; no reviewers).
+
+The wiring, after the lead's look (red first, one sha): a pure drawer under src/ui that takes shares and no
+setting (G3's rule of 9:40 PM), CARRY.json and the twelve files. Needs of others: `ui.chestShow` gives part,
+locked and gold but no step inside the moment; a seam in paint.ts to lay a drawer's children among the
+painter's.
+
+### O1793, the 36 stills (mailed 9:51 PM)
+
+Three peaks (one, three, five) by four windows by three Text sizes on the dist of 594c480b: 36 stills looked
+at, 36 YES by my eye (STATED). PUT RIGHT: the script proved each still of Text 125 and of Text 150 differs
+from its still of Text 100; it did not compare 125 with 150. Also seen (to the mapper, 9:52 PM; now O1869):
+upright phone, Text 125, the peak of one with the first chest's lesson: the lesson's plate touches the
+chest's foot.
+
+### Leave given
+
+tests/ui/turned-groups.test.ts (my K1): YES at 10:29 PM to G3's patch (`unmarked`: `caps` and `lift` left
+out of the two compares, nothing else), read and not run by me; he commits it in his hand-in.
+
 ## G2 FOR T55 rev 1: ONE SHA OVER THE LANDED MAIN 6315bbcc, with the seals' named gap (Dec 6, 2026, 8:42 PM MT, clock read)
 
 The lead's mail of 8:19 PM MT: "A hand-in for the round after is ONE sha over this main"; "THE NAMED-GAP ROW
