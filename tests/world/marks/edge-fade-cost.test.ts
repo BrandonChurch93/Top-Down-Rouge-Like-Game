@@ -17,6 +17,10 @@
 //     ceilings named below, square and faded, and the parts of a fade are counted with them; where the
 //     square cut takes something of the lines the faded one lays a fade, and, laid by the fading box, no
 //     more parts than the square one.
+//   - BESIDE (the lead's order of Dec 7, 2026, 11:01 AM MT: "a ceiling of parts for bodies beside an
+//     outline"): bodies that stand off the outline, nearer than the fade's length and on no line: the square
+//     cut takes nothing, the faded one lays a fade (the lines fade by a box's gap: edge-fade.test.ts, law 7),
+//     and no more parts than the ceilings named below.
 // The ceilings are this test's own, set over what it counted on the day (the report, MARKS 107 for the
 // square cut and the steps, MARKS 111 for the fading box): a cut that grows past one is a red to look at,
 // not a law of the game. The sizes and places are the test's own.
@@ -40,6 +44,10 @@ const LATER = LIVE_AT + ACCENT_TICKS + 7;
 const BODY = { halfWide: 0.25, halfHigh: 0.35 } as const;
 const BAR = { halfWide: 0.3, halfHigh: 0.04, over: 0.5 } as const;
 const FIRST = 0.3;
+// How far off the outline the nearest corner of a body beside it may come (L), and the most parts one
+// mark's two lines may be with so many bodies beside its outline.
+const BESIDE_OFF = 0.06;
+const MOST_BESIDE = { six: 200, twelve: 320 } as const;
 // The most parts one mark's two lines may be, by how many bodies stand across its outline: with the cut
 // square at each box, and with the fade laid by the fading box.
 const MOST = {
@@ -123,6 +131,24 @@ describe('the cost of the fade at a cut end, in parts (edgesLess; numbers.ts, ED
         expect(faded.length, word).toBeLessThanOrEqual(square.length);
       }
       expect(fadedSome, 'crowds that take something of the lines').toBeGreaterThan(0);
+    });
+
+    it(`${name}: six bodies beside the outline and on no line, and twelve: the square cut takes nothing, the faded one lays a fade, under the ceilings`, () => {
+      // About places so far out that the corner of a body nearest the mark's middle stands off the outline.
+      const r = outline(mark) + Math.hypot(BODY.halfWide, BODY.halfHigh) + BESIDE_OFF;
+      const whole = lay(mark, [], 0);
+      for (const [word, n] of [['six', 6], ['twelve', 12]] as const) {
+        const boxes = ring(mark, n, r, BODY.halfWide, BODY.halfHigh);
+        const square = lay(mark, boxes, 0);
+        // A shape that is no disk reaches out to these places with a line of its own (a lane's far end):
+        // there a body is on a line, and the crowd is not one beside the outline.
+        if (name === 'a lane with square ends' || name === 'a lane with round ends') continue;
+        expect(square, word).toEqual(whole);
+        const faded = lay(mark, boxes, EDGE_FADE.steps);
+        expect(faint(faded), word).toBeGreaterThan(0);
+        expect(faded.some((p) => p.shape === 'fade'), word).toBe(true);
+        expect(faded.length, word).toBeLessThanOrEqual(MOST_BESIDE[word]);
+      }
     });
   }
 });

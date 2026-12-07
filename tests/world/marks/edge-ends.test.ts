@@ -6,9 +6,14 @@
 //
 // THE LAW ASKED of the pieces of a line (the unit shapes the stroke lays: a part of a ring, a straight bar):
 //   (1) a place of a piece is COVERED where the line's breadth across it, grown by a pad, meets a box;
-//   (2) along the line, across the joints of its pieces, the strength of a place is its way to the nearest
-//       covered place over the fade's length, and whole beyond that length: so between two boxes nearer than
-//       two lengths the line never comes whole, and a fade runs round a joint as along one piece;
+//   (2) THE NEAREST BOX (the lead's ruling of Dec 7, 2026, 11:01 AM MT: "The strength of a place by the
+//       nearest BOX (the gap from the box to the line, then the way along the line, over the fades length),
+//       the going and the coming alike, on every mark"): the strength of a place is its WAY over the fade's
+//       length, and whole beyond that length. The way of a place is the gap from the nearest box to the
+//       line's breadth there, nothing where it is covered; or, where that is less, the gap at another place
+//       of the line and the way along the line from there (so through a join, law 5). So between two boxes
+//       nearer than two lengths the line never comes whole, a box beside a line and not on it fades it, and
+//       a box that goes off a line a step moves no place by more than that step over the length;
 //   (3) what is taken from a piece's whole laying is the covered places and the fades, and each fade is said
 //       as straight runs with a strength at each end (a ramp), within what is taken;
 //   (4) no box near: nothing taken, no ramp, of any piece;
@@ -16,7 +21,8 @@
 //       ends of two pieces that lie apart are one place of the line where a shape that is no piece joins
 //       them (the kite where the two sides of a closing wedge meet), said by name (edge-ends.ts, Joint): a
 //       fade runs through the join as round any joint; a join that a box takes is a covered place with no
-//       length, and the line fades from it both ways though no box covers a piece there.
+//       length, and the line fades from it both ways though no box covers a piece there; a join that a box
+//       stands near and does not take says its own gap (`gap`), and the line fades from that both ways.
 // The oracle here is its own: every piece walked in small steps, the breadth asked point by point, the ways
 // along the line found over the walked places as a net. The sizes and places are the test's own and reach
 // no picture of the game.
@@ -101,13 +107,14 @@ function held(card: Card, boxes: readonly LaidBox[]): { covered: number; faded: 
   const line = lineOf(card);
   const pieces = line.pieces;
   const places = walk(pieces, boxes, PAD, line.join.length > 0 ? [line.join] : []);
-  // A join is said to the module by name: the two ends on its triangles, and taken where the oracle found a place of it in a box.
+  // A join is said to the module by name: the two ends on its triangles, taken where the oracle found a
+  // place of it in a box, and its gap the least the oracle found of its places.
   const taken = places.some((w) => w.piece < 0 && w.covered);
   const joints: Joint[] = [];
   if (line.join.length > 0) {
     const on = endsOn(line);
     expect(on.length, 'the ends of pieces on a join').toBe(2);
-    joints.push({ a: on[0]!, b: on[1]!, taken });
+    joints.push({ a: on[0]!, b: on[1]!, taken, gap: places.reduce((n, w) => (w.piece < 0 ? Math.min(n, w.gap) : n), Infinity) });
   }
   const ends = edgeEnds(pieces, boxes, LENGTH, PAD, joints);
   expect(ends.length).toBe(pieces.length);
@@ -248,18 +255,37 @@ describe('the strength along a line and across its joints (laws 2 and 3)', () =>
     });
   }
 
-  it('a ring and one box across its rim: two ramps, each the fade\'s length, from nothing at the box to whole', () => {
+  it('a ring and one box across its rim: on either side of the box the ramps run from nothing at the box to whole, each no stronger than the one after it, over no less than the fade\'s length (the rim bends from the box\'s side a little less than it runs)', () => {
     const pieces = piecesOf(CARDS['a ring']!);
     expect(pieces.length).toBe(1);
     const ends = edgeEnds(pieces, [box(AT.x, AT.y - 1.5 - OUT, 0.21, 0.4)], LENGTH, PAD)[0]!;
     expect(ends.cut.length).toBe(1);
-    expect(ends.ramps.length).toBe(2);
-    for (const r of ends.ramps) {
-      expect(r.to - r.from).toBeCloseTo(LENGTH, 9);
-      expect([Math.min(r.at, r.end), Math.max(r.at, r.end)]).toEqual([0, 1]);
-    }
     const [a, b] = ends.cut[0]!;
     expect(b - a).toBeGreaterThan(2 * LENGTH + 0.42);
+    // What is covered: the stretch of the cut that no ramp lies on.
+    const first = ends.ramps[0]!;
+    const last = ends.ramps[ends.ramps.length - 1]!;
+    expect(first.from).toBeCloseTo(a, 9);
+    expect(first.at).toBeCloseTo(1, 9);
+    expect(last.to).toBeCloseTo(b, 9);
+    expect(last.end).toBeCloseTo(1, 9);
+    const down = ends.ramps.filter((r) => r.end < r.at);
+    const up = ends.ramps.filter((r) => r.end > r.at);
+    expect(down.length).toBeGreaterThan(0);
+    expect(up.length).toBeGreaterThan(0);
+    expect(down.length + up.length).toBe(ends.ramps.length);
+    expect(down[down.length - 1]!.end).toBe(0);
+    expect(up[0]!.at).toBe(0);
+    // Down to the box and up from it, each run joined to the next.
+    for (const runs of [down, up]) for (let i = 0; i + 1 < runs.length; i++) {
+      expect(runs[i + 1]!.from).toBeCloseTo(runs[i]!.to, 9);
+      expect(runs[i + 1]!.at).toBeCloseTo(runs[i]!.end, 9);
+    }
+    for (const runs of [down, up]) {
+      const long = runs[runs.length - 1]!.to - runs[0]!.from;
+      expect(long).toBeGreaterThanOrEqual(LENGTH - 1e-9);
+      expect(long).toBeLessThan(LENGTH * 1.25);
+    }
   });
 
   it('two boxes nearer than two lengths: the line between them rises to the middle and falls, and never comes whole', () => {
@@ -281,6 +307,81 @@ describe('the strength along a line and across its joints (laws 2 and 3)', () =>
     expect(ends.ramps[0]!.from).toBeCloseTo(1.8 - LENGTH, 9);
     expect(ends.ramps[0]!.to).toBeCloseTo(1.8, 9);
     expect(ends.cut).toEqual([[ends.ramps[0]!.from, 2]]);
+  });
+});
+
+describe('a box beside a line and not on it: the line fades by its gap (law 2, the lead\'s ruling of Dec 7, 2026, 11:01 AM MT)', () => {
+  // A bar along x from 2 to 8, a tenth of an L broad; a box under it, its upper side along the bar.
+  const bar: EdgePiece = { kind: 'bar', x: 5, y: 2, len: 6, wide: 0.1, rot: 0 };
+  const under = (gap: number, x0 = 4.5, x1 = 5.5): LaidBox => ({ x0, y0: 0.5, x1, y1: 2 - 0.05 - gap });
+  /** The law of a bar along x and one box under it: the strength at the way `s`. */
+  const law = (b: LaidBox, s: number): number => Math.min(1, Math.hypot(Math.max(b.x0 - (2 + s), 0, 2 + s - b.x1), 2 - 0.05 - b.y1) / LENGTH);
+
+  it('a box half the length under a bar: nothing of the bar is covered; along the box\'s side the bar wears half its strength, one flat run; beyond its corners it rises to whole, and is whole where the corner is the length off', () => {
+    const b = under(LENGTH / 2);
+    expect(covered(bar, [b], 0)).toEqual([]);
+    const ends = edgeEnds([bar], [b], LENGTH, 0)[0]!;
+    expect(ends.cut.length).toBe(1);
+    const reach = Math.sqrt(LENGTH * LENGTH - (LENGTH / 2) * (LENGTH / 2));
+    expect(ends.cut[0]![0]).toBeCloseTo(2.5 - reach, 6);
+    expect(ends.cut[0]![1]).toBeCloseTo(3.5 + reach, 6);
+    const flat = ends.ramps.filter((r) => r.at === r.end);
+    expect(flat.length).toBe(1);
+    expect(flat[0]!.from).toBeCloseTo(2.5, 9);
+    expect(flat[0]!.to).toBeCloseTo(3.5, 9);
+    expect(flat[0]!.at).toBeCloseTo(0.5, 9);
+    for (let s = 2; s <= 4; s += STEP) expect(Math.abs(said(ends, s) - law(b, s)), `at ${s.toFixed(3)}`).toBeLessThan((SLACK_STEPS * STEP) / LENGTH);
+    // No more runs than a flat one and three a side.
+    expect(ends.ramps.length).toBeLessThanOrEqual(7);
+  });
+
+  it('a box that goes off a bar step by step, straight and askew: no step moves a place by more than the step over the length, and a hair; at the length off the bar is whole', () => {
+    const step = STEP * 3;
+    const hair = (SLACK_STEPS * STEP) / LENGTH / 2;
+    for (const [dx, dy] of [[0, 1], [Math.SQRT1_2, Math.SQRT1_2], [0.96, 0.28]] as const) {
+      let before: number[] | null = null;
+      let most = 0;
+      let last: PieceEnds = { cut: [], ramps: [] };
+      const n = Math.ceil((0.4 + LENGTH) / (step * dy)) + 2;
+      for (let k = 0; k <= n; k++) {
+        // From across the bar (its upper side 0.35 over the bar's middle) down and away.
+        const b: LaidBox = { x0: 4.5 + dx * step * k, y0: 0.5 - dy * step * k, x1: 5.5 + dx * step * k, y1: 2.35 - dy * step * k };
+        last = edgeEnds([bar], [b], LENGTH, 0)[0]!;
+        const now: number[] = [];
+        for (let s = 1; s <= 5; s += STEP) now.push(said(last, s));
+        if (before) most = Math.max(most, ...now.map((v, i) => Math.abs(v - before![i]!)));
+        before = now;
+      }
+      expect(most, `the way ${dx}, ${dy}`).toBeGreaterThan(0);
+      expect(most, `the way ${dx}, ${dy}`).toBeLessThanOrEqual(step / LENGTH + hair);
+      expect(last).toEqual({ cut: [], ramps: [] });
+    }
+  });
+
+  it('a ring and a box inside it whose corner comes near the rim and goes: no step moves a place by more than the step over the length, and a hair', () => {
+    const pieces = piecesOf(CARDS['a ring']!);
+    const len = lengthOf(pieces[0]!);
+    const step = STEP * 3;
+    const hair = (SLACK_STEPS * STEP) / LENGTH / 2;
+    const rim = 1.5 + OUT - WIDE;
+    let before: number[] | null = null;
+    let most = 0;
+    let faded = 0;
+    // The box's upper right corner a tenth of the length inside the rim's inner side at the first step, on
+    // the way up and to the right from the ring's middle; the box walks to the left, along x.
+    const corner = { x: AT.x + (rim - LENGTH / 10) * Math.SQRT1_2, y: AT.y - (rim - LENGTH / 10) * Math.SQRT1_2 };
+    for (let k = 0; k <= 80; k++) {
+      const b: LaidBox = { x0: corner.x - 0.8 - step * k, y0: corner.y, x1: corner.x - step * k, y1: corner.y + 0.5 };
+      const got = edgeEnds(pieces, [b], LENGTH, PAD)[0]!;
+      const now: number[] = [];
+      for (let s = 0; s <= len; s += STEP) now.push(said(got, s));
+      faded += now.filter((v) => v > 0 && v < 1).length;
+      if (before) most = Math.max(most, ...now.map((v, i) => Math.abs(v - before![i]!)));
+      before = now;
+    }
+    expect(faded).toBeGreaterThan(0);
+    expect(most).toBeGreaterThan(0);
+    expect(most).toBeLessThanOrEqual(step / LENGTH + hair);
   });
 });
 
@@ -325,6 +426,24 @@ describe('a join: two ends that lie apart are one place of the line (law 5; edge
     expect(got[1]!.ramps[0]!.end).toBeCloseTo(1, 9);
     // No length: nothing to fade, and a place with no length takes nothing.
     expect(edgeEnds([first, second], [], 0, 0, [{ a: 1, b: 2, taken: true }])).toEqual([{ cut: [], ramps: [] }, { cut: [], ramps: [] }]);
+  });
+
+  it('a join that a box stands near and does not take: it says its gap, and the line fades from that strength both ways to whole', () => {
+    const got = edgeEnds([first, second], [], LENGTH, 0, [{ a: 1, b: 2, taken: false, gap: LENGTH / 3 }]);
+    expect(got[0]!.ramps.length).toBe(1);
+    expect(got[0]!.ramps[0]!.from).toBeCloseTo(2 - (LENGTH * 2) / 3, 9);
+    expect(got[0]!.ramps[0]!.to).toBeCloseTo(2, 9);
+    expect(got[0]!.ramps[0]!.at).toBeCloseTo(1, 9);
+    expect(got[0]!.ramps[0]!.end).toBeCloseTo(1 / 3, 9);
+    expect(got[1]!.ramps.length).toBe(1);
+    expect(got[1]!.ramps[0]!.from).toBeCloseTo(0, 9);
+    expect(got[1]!.ramps[0]!.to).toBeCloseTo((LENGTH * 2) / 3, 9);
+    expect(got[1]!.ramps[0]!.at).toBeCloseTo(1 / 3, 9);
+    expect(got[1]!.ramps[0]!.end).toBeCloseTo(1, 9);
+    // A gap of the length or more, one that is no number, and a taken join's: as if no gap were said.
+    const none = [{ cut: [], ramps: [] }, { cut: [], ramps: [] }];
+    for (const gap of [LENGTH, LENGTH * 3, NaN, Infinity]) expect(edgeEnds([first, second], [], LENGTH, 0, [{ a: 1, b: 2, taken: false, gap }])).toEqual(none);
+    expect(edgeEnds([first, second], [], LENGTH, 0, [{ a: 1, b: 2, taken: true, gap: LENGTH / 3 }])).toEqual(edgeEnds([first, second], [], LENGTH, 0, [{ a: 1, b: 2, taken: true }]));
   });
 
   it('a join that is not taken and no box: nothing; a join that names no end, one piece twice, or a whole ring: as if not said', () => {

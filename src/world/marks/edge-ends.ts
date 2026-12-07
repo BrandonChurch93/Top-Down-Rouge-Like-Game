@@ -200,9 +200,10 @@ export function covered(p: EdgePiece, boxes: readonly LaidBox[], pad: number): S
  * Two ends of two pieces that lie apart and are one place of the line all the same: a shape that is no piece
  * of a line joins them (the kite where the two sides of a closing wedge meet: shapes.ts, stroke). The ends
  * by number (the piece's number twice; its first end even, its last odd). `taken`: a box takes the join
- * itself, so the line is covered at that place though no box covers either piece there.
+ * itself, so the line is covered at that place though no box covers either piece there. `gap`: how far the
+ * join's own shapes lie from the nearest box (L); none said: no box stands near it.
  */
-export interface Joint { readonly a: number; readonly b: number; readonly taken: boolean }
+export interface Joint { readonly a: number; readonly b: number; readonly taken: boolean; readonly gap?: number }
 
 /** One piece in a line: which, and whether the line runs it from its last end to its first. */
 interface Link { readonly piece: number; readonly back: boolean; readonly at: number; readonly len: number }
