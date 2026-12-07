@@ -31,7 +31,7 @@ const { strings, placeholders } = text;
 type Cell = { raw?: string } | undefined;
 const groups = (catalogueData as unknown as { groups: Record<string, { items: Record<string, Record<string, Cell>> }> }).groups;
 const relics = (relicsData as unknown as { items: Record<string, { name: string }> }).items;
-const lands = (levelsData as unknown as { lands: { name: string }[] }).lands;
+const lands = (levelsData as unknown as { lands: { name: string; levels: { level: number; fights: { raw: string; strongerForm: boolean; cardName?: string }[] }[] }[] }).lands;
 const classWords = (viewsData as unknown as { bestiaryClasses: { entries: Record<string, Record<string, string>> } }).bestiaryClasses.entries;
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file names its own time limit.
 const READS_CARRIED_FILES_MS = 60_000;
@@ -87,6 +87,21 @@ const mounts = (): string[] => column((g) => g === 'Stable', NAME);
 const landNames = (): string[] => lands.map((l) => l.name);
 const baseBosses = (): string[] => uniq(bodiesOf(kindsNamed('base_boss')));
 const lords = (): string[] => uniq(bodiesOf(kindsNamed('lord')));
+/**
+ * The cards a level of the plan fights in its stronger form, by their shown names (src/data/levels.json, a fight
+ * with `strongerForm`): the game shows the Dread name for those fights and for no other (src/ui/binders/boss_warning.ts,
+ * `row.strongerForm ? words('run.boss.dread_name', ...) : fight.card`).
+ */
+const strongerCards = (): string[] => uniq(lands.flatMap((l) => l.levels.flatMap((v) => v.fights.filter((f) => f.strongerForm).map((f) => {
+  if (f.cardName === undefined || f.cardName === '') throw new Error(`${l.name}, level ${v.level}: the fight "${f.raw}" is of a stronger form and names no card`);
+  return f.cardName;
+}))));
+/** The one string of the Dread form: `{base_boss}` filled to its longest reads as the longest `{boss}`. */
+const dreadKey = (): string => {
+  const dread = Object.keys(strings).filter((k) => strings[k]!.split('{base_boss}').length === 2 && strings[k]!.replace('{base_boss}', placeholders['base_boss']!.longest) === placeholders['boss']!.longest);
+  if (dread.length !== 1) throw new Error(`the string of the Dread form ({base_boss} filled to the longest {boss}) stands ${dread.length} times`);
+  return dread[0]!;
+};
 /** A string with one blank, filled. */
 const one = (key: string, blank: string, fill: string): string => {
   const w = strings[key];
@@ -121,10 +136,9 @@ const FAMILY: Record<string, () => string[]> = {
   item: items,
   item_caps: () => caps(items()),
   base_boss: baseBosses,
-  // "... with any Dread form": the bare name, and the name in the string of the Dread form
-  boss: () => { const dread = Object.keys(strings).filter((k) => strings[k]!.split('{base_boss}').length === 2 && strings[k]!.replace('{base_boss}', placeholders['base_boss']!.longest) === placeholders['boss']!.longest);
-    if (dread.length !== 1) throw new Error(`the string of the Dread form ({base_boss} filled to the longest {boss}) stands ${dread.length} times`);
-    return uniq([...baseBosses(), ...baseBosses().map((b) => one(dread[0]!, 'base_boss', b))]); },
+  // "... with any Dread form": the bare name of every body the row names, and the Dread name of each card a level
+  // of the plan fights in its stronger form (the game shows a Dread name for those fights and for no other)
+  boss: () => uniq([...baseBosses(), ...strongerCards().map((b) => one(dreadKey(), 'base_boss', b))]),
   // "A Bestiary class word in capitals, for the capitals lines ...": the three words of every entry of the Bestiary
   class_caps: () => uniq(Object.values(classWords).flatMap((e) => Object.values(e))),
   // "A thing the first defeat's gold can buy: an upgrade kind or a starter" (./first-buy-fills): as the data writes
@@ -190,6 +204,20 @@ describe('what fills a blank, against the value the plan names as its longest', 
       expect(fills.length, `{${blank}}: the family holds fills`).toBeGreaterThan(1);
       expect(fills, `{${blank}}: the plan's longest value "${placeholders[blank]!.longest}" is a fill of the family read here`).toContain(placeholders[blank]!.longest);
     }
+  }, READS_CARRIED_FILES_MS);
+
+  it('fills {boss} with the bare name of every body its row names and with the Dread name of the cards a level fights in its stronger form, and of no other', () => {
+    // The family once held a Dread name for every base name (giants and lords too), names the game never shows:
+    // a fill that fits no box and is never shown was read by hand each time. The Dread names are the levels' own.
+    const bases = baseBosses();
+    const fills = FAMILY['boss']!();
+    for (const b of bases) expect(fills, `the bare name "${b}"`).toContain(b);
+    const stronger = strongerCards();
+    expect(stronger.length, 'cards a level fights in its stronger form').toBeGreaterThan(0);
+    for (const c of stronger) expect(bases, `"${c}", fought in its stronger form, is a body the row of {base_boss} names`).toContain(c);
+    const dreadNames = fills.filter((f) => !bases.includes(f)).sort();
+    expect(dreadNames).toEqual(stronger.map((c) => one(dreadKey(), 'base_boss', c)).sort());
+    expect(stronger.length, 'fewer cards have a stronger form than the row names bodies').toBeLessThan(bases.length);
   }, READS_CARRIED_FILES_MS);
 
   it('holds a family for every blank of the plan\'s table that a string holds, but a number, a clock and the two parents of a fusion', () => {

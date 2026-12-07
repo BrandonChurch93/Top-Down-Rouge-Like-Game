@@ -1,5 +1,344 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T56 (FOR THE CUT OF T55): THE QUICK CHECK HOLDS THE CONTRACT, THE GUARDS AND THE DATA SET; THE STEP AFTER A PUSH; THE LIST OF SKIPS REFILLED (Dec 6, 2026; written 8:26 PM MT)
+
+ONE sha over the landed main of T54, 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8, held by a merge (838ec485, the
+trailer in its message). It carries the kept list of skips too (tools/skips.mjs, tests/tools/skips.test.ts,
+tests/tools/skips.list.ts of 18061cc0 and the owners' entry of d42b35cf), which T54 did not take. No file of
+src; src/data/MANIFEST.json does not move. The line `"skips": "node tools/skips.mjs"` of package.json is the
+lead's to lay. The sha, and the figures on its own tree, stand in the mail; the figures below are of the tree
+one commit before it, 7cb96db3, which this entry and three comments of the tools (the PICKs 2, 3 and 5 below,
+no code) are laid over.
+
+### What it holds
+
+- tools/pre-push.mjs, the quick check before a push. `node tools/pre-push.mjs` now rides THREE runs, each on
+  its own lines: tests/tools, then the whole of tests/sim/contract (the lead's ruling of 6:08 PM MT), then THE
+  GUARDS (6:34 PM, (a) and (b)): the files of the kept list tests/tools/guards.list.ts in one run of the
+  runner. The calling line is as it was. A guard that rode over 60 s is named `NO GUARD` with its seconds,
+  and not refused. The list at fault (not read, a file that does not stand, a file twice, no owner, a word
+  of `reads` that is none of tree, record, register, stored rides, build) refuses before any run.
+- tests/tools/guards.list.ts, seeded as ruled: pikes-what (lords_builder), boot-mark (owner UNKNOWN),
+  boss-flash (bodies_builder), boot-mark-scripts (sheets_builder). The owners are READ from the folders and
+  the reports, confirmed by no owner. A builder names a row by one mail line to the lead or to me.
+- THE DATA SET, on every call (6:34 PM, (c)): the head's (src/data/MANIFEST.json, dataSetHash) against the
+  `dataHash` each stored ride of replays/ and judged/ names. EQUAL is said; MOVED refuses, and is let by only
+  with `--data-moves`, which the last line then prints.
+- tools/after-push.mjs, the step after a push for testing, not in the pre-push. `node tools/after-push.mjs
+  <main>` PRINTS ALONE: the folders of tests the head moved against the landed main, a line a folder with its
+  count of test files and how many paths of src and of tests moved under it, the folders the quick check
+  rode already (said, not ridden again), the paths of src with no folder of tests, and the sum. `--ride`
+  rides each as a run of its own and ends GREEN or RED with the folders that were red; `--ride <folder>`
+  rides those alone, and a folder that is not of the list is refused.
+- tests/tools/skips.list.ts refilled on this main: 135 places, 135 rows (4 new, 6 gone: a todo of
+  marksman-la7-lure and a fails of way-out-door under new titles, a second fails of way-out-door gone, the
+  three fails of sweep-beam-wired lifted, a skipIf of tests/capture/clip-held and the measure
+  tests/sim/boss/role-corners.measure new). The 44 owners that stood UNKNOWN are carried in (the lead's yes
+  of 5:41 PM): no owner is UNKNOWN now; the row that lifts it is UNKNOWN for 127.
+
+### Red first
+
+- 83fe47be: RED, tests/tools/pre-push.test.ts 9 failed, 13 passed of 22 (the second folder). Cure 9ae0d8ac.
+- fd479ee4: RED, 3 files failed (pre-push.test.ts, pre-push-guards.test.ts, after-push.test.ts): 25 failed,
+  15 passed of 40. Cure 9a5d2d75, cbe2d714 (a type of the tool, tsc 0).
+- Before the merge one test stayed red on the branch, as it should: the list's row
+  tests/world/bodies/boss-flash.test.ts named a file that only T54 brings. Green over this main.
+
+### MEASURED on 7cb96db3, alone (ps read first: nothing beside), 8:20 to 8:24 PM MT, /tmp/g/t56/measure3.log
+
+- `nice npx tsc --noEmit -p .`: exit 0, 27 s.
+- `node tools/pre-push.mjs`: exit 0, 163 s, the working tree clean, `PASS: the push may go`.
+  tests/tools 35 files, 675 tests, 675 passed, 0 failed, 0 skipped (111 s);
+  tests/sim/contract 89 files, 652 tests, 652 passed (22 s);
+  the guards 4 files, 42 tests, 42 passed (30 s);
+  the data set: the head says 0d23a57c1cc6, 16 stored rides (replays/ 5, judged/ 11) name it: EQUAL.
+- `node tools/skips.mjs --check`: exit 0; 135 places in 87 files of 2,123 read: 12 skip, 54 skipIf, 32 runIf,
+  19 todo, 18 fails; 135 rows; PASS.
+- `node tools/after-push.mjs d76bc4f5...` (this head against the main before T54): exit 0, nothing ridden;
+  TO RIDE: 18 folders, 1,556 test files.
+- `nice npm run build`: exit 0, 39 s. Free disk 4,008 MB before, 3,978 MB after (df -m /).
+- THE COST, said plainly: the quick check is 163 s here, not the 61 s of 9ae0d8ac on the main before T54.
+  The contract's folder adds 22 s and the guards 30 s; tests/tools itself went from 46 s to 111 s. Why is
+  UNKNOWN until its files are timed one by one (the mail says if that is done).
+
+### MEASURED: the head of T54 as it was pushed, e962ba75, with these tools laid over its tree (6:43 to 6:45 PM MT, alone, /tmp/g/t56/replay2.log)
+
+- `node tools/pre-push.mjs`: exit 1 in 115 s. tests/sim/contract 1 red (world-bolt-path); the guards 4 files,
+  43 tests, 4 failed, each of the four named; `THE DATA SET MOVED: the head says 0d23a57c1cc6; 16 of 16
+  stored rides (replays/ 5, judged/ 11) name another (133022e5c3c7)`; tests/tools 2 reds, both of
+  skips.test.ts (the list was not yet refilled for that tree). Last line: `REFUSED: 3 of 3 folders refused
+  (tests/tools, tests/sim/contract, the guards); the data set moved under 16 stored rides (--data-moves
+  lets by a round that means it): no push`. So five of the six reds found 15 to 29 minutes after that push,
+  and the moved data set, are named before it.
+- `node tools/pre-push.mjs --data-moves tests/tools/pre-push-fixture`: exit 0, `PASS: the push may go
+  (--data-moves: the data set moved, 16 stored rides are to be stored anew)`.
+- `node tools/after-push.mjs d76bc4f5...`: 558 paths moved: 104 of src, 144 of tests, 310 other; TO RIDE: 17
+  folders, 1,553 test files, tests/sim/weapons (104 files; the red of burrower_loop) and tests/sim/enemies
+  (176) among them. A round as wide as T54 names nearly every folder: the print is there so the lead rides
+  the ones he picks.
+
+### PICKS (6 new against this main, each marked in the code)
+
+1. tools/pre-push.mjs `main`: every folder is ridden though one before it was red, so one call names every
+   red of the head.
+2. tools/pre-push.mjs `main`: the guards ride on the call with no folder named (the trial's own); a call
+   with folders named rides those alone and says so.
+3. tools/pre-push.mjs `closingOf`: a data set that was not read refuses whatever the word.
+4. tools/after-push.mjs `foldersOf`: a moved path of tests/ names its folder too, counted apart on the line.
+5. tools/after-push.mjs `main`: the diff is from where the head and the named main part.
+6. tools/skips.mjs `SKIPS` (of 18061cc0, new to main with this sha): `.runIf`, a test that skips itself by
+   its context and one skipped by its settings are places too; a row knows its place by file, how and name.
+Not marked, a reading inside the ruling: the tests of the step's own fixtures call it with `--data-moves`, so
+a round that moves the data set does not turn tests/tools red beside the line that already says it.
+
+### The 15 owners that are STATED (read from another file's word; no owner has said yes)
+
+- contract_builder, 13: tests/sim/integration/fight.ts l.24, l.29, l.42; run-wall.test.ts l.28;
+  stored-rides.test.ts l.97; suite.ts l.69, l.87, l.120, l.123, l.127, l.133, l.137, l.141.
+- cards_chests_builder, 1: tests/app/hand-moment/stage.test.ts l.451.
+- screens_app_builder, 1: tests/ui/carry-screen.test.ts l.57.
+The other 29 of the 44 are MEASURED from the history (the entry below). The 4 new rows: clip-held is the
+capture builder's by its folder and its commit's words; role-corners.measure the roles' builder's, whose
+report alone names it; the two under new titles keep the owner their old rows had. All four STATED.
+
+### NOT DONE, NOT RUN
+
+- The whole `npm test`: NOT RUN (no file of src is touched; the quick check, tsc and the build are run).
+- `node tools/after-push.mjs <main> --ride` on a real folder: NOT RUN by me (a ride of the real loop is the
+  lead's to start); its riding path is held by the tests of nothing moved and of a folder not of the list.
+- `npm run picks -- --check`: NOT RUN (work/PICKS.md is the lead's).
+- No owner was asked for a yes on the guards' rows or the 15 owners.
+
+## T55, THE ROW BEFORE THE CUT: WHO WROTE THE 44 PLACES OF OWNER UNKNOWN, AND WHAT THE 12 SKIPS AND THE 22 EXPECTED FAILS WOULD HOLD (Dec 6, 2026; written 5:38 PM MT)
+
+The lead's order of 5:29 PM MT. No code of src, no mail to an owner, no change of tests/tools/skips.list.ts: this
+entry is the one file of the commit, a child of 18061cc0 (the list is refilled on the landed T54 main, and the
+owners below are carried into it then). src/data/MANIFEST.json does not move. Disk said first: 4,283 MB free
+before, 4,280 MB after (MEASURED, df -m /); no new clone, no fetch of a branch.
+
+### How the writer of a line was found
+
+- GitHub's blame by `gh api graphql` answered HTTP 403: not used.
+- MEASURED: `GIT_NO_LAZY_FETCH=1 git log --format=%H HEAD -- <file>` for the 26 files that hold the 44 places
+  (trees alone, no blob): 129 versions. Each version read with no pack by
+  `gh api -H "Accept: application/vnd.github.raw" repos/.../contents/PATH?ref=SHA` (129 reads, 0 faults, 3 MB
+  under /tmp). `skipsIn` of tools/skips.mjs ran on each, newest first; THE WRITER of a place is the oldest
+  commit of the unbroken run of versions that hold it with the same call and the same title. All 44 have one:
+  27 commits.
+- A LIMIT OF THE METHOD, STATED: the versions of a file are read as one line by date, not by the graph. One of
+  the 27 is a merge (a2fdf53b) and I read both its parents: the words of that todo were written in the roles'
+  builder's 8bc59882 and laid at their place in the boss builder's file by his merge. The other 26 are plain
+  commits; I did not walk the graph of each.
+- Every commit of the repo has one author's name, so THE AGENT is read from the record, in four strengths:
+  A: the writer commit itself writes that agent's work/reports file (MEASURED, git diff-tree, 5 places).
+  B: that agent's report lists the commit as a rev of its own; I read each naming line (MEASURED by rg, 18).
+  C: the nearest first-parent ancestor, 2 to 4 steps down (MEASURED: the commits between are merges or the
+     same line's own), writes that agent's report (6: Signs B on agent/signs-b is the scaffold builder's by
+     his report's l.3 too; CARRY 1 stands 2 steps over 574f60b7, a commit of the screens' and app's report).
+  D: by another file's word, STATED, the weakest (15): see the three notes under the table.
+- NOT DONE: no owner was asked (the order). No place is left UNKNOWN; 15 of 44 rest on D and want the owner's
+  or the lead's yes before the list calls them settled.
+
+### The 44, by owner: contract_builder 13, lords_builder 5, screens_helper_2 5, boss_roles_builder 4, screens_app_builder 4, boss_builder 3, sandbox_prober 3, scaffold_builder 3, cards_chests_builder 1, knight_painter 1, rider_field_builder 1, screens_helper_3 1
+
+| place under tests/ | call | writer | owner | by |
+|---|---|---|---|---|
+| `app/hand-moment/stage.test.ts` l.451 | it.todo | 71c1ef8a | cards_chests_builder | D |
+| `doorways/hand-paint.test.ts` l.173 | it.fails | 6292364d | sandbox_prober | B |
+| `doorways/hand-paint.test.ts` l.177 | it.fails | 6292364d | sandbox_prober | B |
+| `doorways/hand-paint.test.ts` l.181 | it.fails | 6292364d | sandbox_prober | B |
+| `sim/boss/beat.test.ts` l.1467 | it.todo | 397a4299 | boss_roles_builder | A |
+| `sim/boss/beat.test.ts` l.1506 | it.todo | a0503367 | boss_roles_builder | B |
+| `sim/boss/lords/lord-ride-by-play.test.ts` l.366 | it.runIf | 4b5d6eac | lords_builder | B |
+| `sim/boss/lords/lord-ride-by-play.test.ts` l.432 | it.runIf | 4b5d6eac | lords_builder | B |
+| `sim/boss/lords/lord-ride-by-play.test.ts` l.447 | it.runIf | 4b5d6eac | lords_builder | B |
+| `sim/boss/lords/lord-ride-by-play.test.ts` l.458 | it.runIf | 4b5d6eac | lords_builder | B |
+| `sim/boss/lords/ride-suite.ts` l.366 | it.skipIf | 4e4deb45 | lords_builder | A |
+| `sim/boss/marks-in-window.measure.test.ts` l.511 | describe.runIf | 62a1714f | boss_builder | B |
+| `sim/boss/run-stop.test.ts` l.112 | it.todo | 4994c935 | boss_builder | B |
+| `sim/boss/runner-la7.test.ts` l.457 | it.todo | 19d1859d | scaffold_builder | C |
+| `sim/boss/runner-la7.test.ts` l.479 | it.todo | 19d1859d | scaffold_builder | C |
+| `sim/boss/runner-wall-what.test.ts` l.231 | it.skipIf | cd42ec7a | boss_roles_builder | B |
+| `sim/boss/skylord-block-what.test.ts` l.230 | it.skipIf | 5843f180 | boss_roles_builder | B |
+| `sim/boss/skylord-la7.test.ts` l.359 | it.todo | 45430704 | scaffold_builder | C |
+| `sim/boss/still-knight.test.ts` l.602 | it.todo | a2fdf53b (a merge) | boss_builder | B, see below |
+| `sim/integration/fight.ts` l.24 | it.runIf | 8c29cb5f | contract_builder | D |
+| `sim/integration/fight.ts` l.29 | it.runIf | 8c29cb5f | contract_builder | D |
+| `sim/integration/fight.ts` l.42 | it.runIf | 92386de6 | contract_builder | D |
+| `sim/integration/run-wall.test.ts` l.28 | it.runIf | 92386de6 | contract_builder | D |
+| `sim/integration/stored-rides.test.ts` l.97 | it.skipIf | 1d835617 | contract_builder | D |
+| `sim/integration/suite.ts` l.69 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.87 | describe.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.120 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.123 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.127 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.133 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.137 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.141 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/rider/prev-at-rest.test.ts` l.151 | it.fails | 38058250 | rider_field_builder | B |
+| `ui/binders/hud-figures.test.ts` l.127 | it.fails | 0f9b68c6 | screens_helper_2 | B |
+| `ui/binders/results-figures.test.ts` l.216 | it.fails | e1160a23 | screens_helper_2 | B |
+| `ui/binders/results-short-total.test.ts` l.250 | it.fails | 4a2e43dd | screens_helper_2 | A |
+| `ui/binders/wallet-room.test.ts` l.209 | it.fails | a6caed27 | screens_helper_2 | A |
+| `ui/binders/words-with-gold.test.ts` l.93 | it.fails | 7c5021fe | screens_helper_2 | B |
+| `ui/carry-screen.test.ts` l.57 | it.skip | fd5b3ff9 | screens_app_builder | D |
+| `ui/carry.test.ts` l.81 | it.skip | ae02495e | screens_app_builder | C |
+| `ui/carry.test.ts` l.114 | it.skip | ae02495e | screens_app_builder | C |
+| `ui/carry.test.ts` l.124 | it.skip | ae02495e | screens_app_builder | C |
+| `ui/ink-middle.test.ts` l.210 | it.fails | 460ba6cb | screens_helper_3 | B |
+| `world/rider/double-turn.test.ts` l.114 | ctx.skip | 9c0c7d12 | knight_painter | A |
+
+THE THREE NOTES OF D:
+- contract_builder, 13. The bed (tests/sim/integration/): work/INTEGRATION.md l.3 says "Kept by agent A (the
+  contract, the loop, the bed) on the branch agent/integration"; 8c29cb5f writes that file itself; none of the
+  89 commits of the folder writes a file of work/reports (MEASURED), and /root/contract_builder keeps no report
+  there. stored-rides.test.ts l.97 (1d835617): work/reports/capture_replay_builder.md l.648 says the test "was
+  turned by its owner (the contract's builder's 1d835617)", STATED there by the lead. That agent A is
+  /root/contract_builder is my reading of the name.
+- cards_chests_builder, 1 (app/hand-moment/stage.test.ts l.451, 71c1ef8a): no report names the commit. The next
+  commit of the same folder came in by ce058ff6, whose subject reads "Merge the cards and chests builder's
+  bf1a49a1 (agent/signs-a-paint-044)"; work/reports/screens_app_builder.md l.14 calls the moment's list "the
+  cards builder's OWED list"; work/OWED.md l.1035 names the branch agent/signs-a-hand-moment.
+- screens_app_builder, 1 of his 4 (ui/carry-screen.test.ts l.57, fd5b3ff9, "The carry frame"): no report names
+  the commit; work/reports/screens_helper_3.md l.5705 to l.5710 says the holder of origin/agent/screens mended
+  the frame twice (6b372530, 574e4f5c, the next two versions of this file), and agent/screens-tNN are the
+  branches of the screens' and app's report.
+
+### What each of the 12 skips would hold if it ran (STATED: read, not run)
+
+Nine are `it.skip` chosen by the host on the line itself (`(cond ? it : it.skip)`), three are `ctx.skip()`
+inside a test that asks the scene first. None is a test switched off by hand.
+
+- tools/pre-push-fixture/ride.test.ts l.18 (tools_builder): that the fixture was not asked to play an unfit
+  host; skipped only where DUSK_PRE_PUSH_FIXTURE is `host`, which the test of pre-push sets on purpose.
+- ui/binders/chest-lesson.test.ts l.172 (screens_helper_2): `node src/ui/carry-first-chest-lesson.mjs --check`
+  does not throw: the kept plates of the first chest's lesson equal the planning's source. Skipped where the
+  source is not on hand.
+- ui/carried-blanks.test.ts l.142 (screens_app_builder): each copy with a blank filled is its source with the
+  value laid and no other line changed, the source read from the commit. Skipped where there is no .git.
+- ui/carry-screen.test.ts l.57 (screens_app_builder): `node src/ui/carry-screen.mjs <screens> --check` says
+  "0 copies differ" for every screen carried by its folder. Skipped where neither research/ nor .git is there.
+- ui/carry.test.ts l.81 (screens_app_builder): every carried layout is byte for byte its source, the planning's
+  in research/round7/compose/layouts or, where named not approved, the build's in pipeline/compose/layouts.
+  Skipped where research/ is not checked out.
+- ui/carry.test.ts l.114 (screens_app_builder): where both sources hold a file of one name, the copy is the
+  planning's and is not named not approved. Skipped where research/ is not checked out.
+- ui/carry.test.ts l.124 (screens_app_builder): a whole carry into a folder aside leaves pipeline/compose/,
+  research/, references/, game-plan/ and prompts/ as git had them. Skipped where there is no .git.
+- world/kit/ui_kit.lay.test.ts l.181 (kit_builder), once a row of the table: the row is measured in each of
+  its cells on the drawn stills: a finite offset and a sentence for every cell. Skipped where no browser.
+- world/kit/ui_kit.lay.test.ts l.191 (kit_builder), the same line's third arm: the row's rule holds in every
+  cell. Skipped where no browser; with one it is `it` for a cured row and `it.fails` for the others (below).
+- world/rider/double-turn.test.ts l.114 (knight_painter): a third turn taken inside the second, and rows of
+  five turns 1 to 5 ticks apart, show no jump of width and no picture of no width on any tick. Skips itself
+  where the scene's item carries no `turnFrom` (given since SCENE 27, main 2b954df4, by the test's own note).
+- world/rider/hurt.test.ts l.76 (knight_painter): with Reduce Motion on the rider holds one steady width for
+  the whole safety, thrown by reduce_motion_rider_hit_jolt_L alone. Skips itself until the scene sets the bit
+  reduceMotion in the item's flags (R63).
+- world/rider/hurt.test.ts l.96 (knight_painter): the hurt look ends on the tick the scene names (`endAt`):
+  still at least edge_dark_L one tick before, 0 on it. Skips itself until the scene's rider carries endAt.
+
+### What each of the 22 expected fails would hold if it passed (STATED: read, not run)
+
+An `it.fails` is ridden on every run and is green while its body is red; the line says what the body asks.
+Two are controls and are never to be lifted; the other twenty wait for a cure, a ruling or another builder.
+
+- doorways/hand-paint.test.ts l.173 (sandbox_prober): in the kept row of the built page's count, the picture a
+  hand opens in holds no picture worked out in script and laid on a card. Its title: 2 to 4 today.
+- doorways/hand-paint.test.ts l.177 (sandbox_prober): the textures made in that picture are within their line.
+  Its title: 39 to 45 today.
+- doorways/hand-paint.test.ts l.181 (sandbox_prober): the texts written on a canvas in that picture are within
+  their line. Its title: 186 to 218 today.
+- sim/rider/prev-at-rest.test.ts l.151 (rider_field_builder), once a hold: after the settling steps with the
+  gate closed, the rider's prev equals his pos. Its title: wanted by the lead's word, not so today.
+- sim/rider/way-out-door.test.ts l.113 (rider_field_builder): every door wider than his padded body is found
+  by the way out's squares at every place of the sweep (today those narrower than half a step are missed).
+- sim/rider/way-out-door.test.ts l.134 (rider_field_builder): a door as wide as the plan's least open route
+  between two solids is found at every place, at both speeds.
+- ui/binders/hud-figures.test.ts l.127 (screens_helper_2): a level of three digits and gold and kills of six,
+  at the size of their row, are never wider than their boxes of the HUD.
+- ui/binders/results-figures.test.ts l.216 (screens_helper_2): KILLS of five digits is never wider than its
+  box at the largest Text size (passes when the files lay the value under its label, by its own note).
+- ui/binders/results-short-total.test.ts l.250 (screens_helper_2): at Text 100 in the iPad's window with a
+  total of seven digits the list of six does not scroll. RULED by the lead Dec 6, 8:25 AM MT: left as it is.
+- ui/binders/wallet-room.test.ts l.209 (screens_helper_2): the wallet's pill grown to the most a wallet keeps
+  meets no word and no control on any carried file (today it meets two owed places: the header's title on the
+  upright phone, Main's lettering on the sideways phone).
+- ui/binders/words-with-gold.test.ts l.93 (screens_helper_2): with a figure as long as the most a wallet
+  keeps, no words that wrap and hold a gold figure are drawn smaller than composed (the cure is a line more
+  in the box, by its own note).
+- ui/ink-middle.test.ts l.210 (screens_helper_3): the middle of the capitals' height of every one-line word on
+  a plate is within half a point of the middle of its plate. Laid today for a word alone on a plate.
+- world/effects/glaive.test.ts l.183 (effects_painter): the glaive is never drawn larger than the frame the
+  pack makes of it at the least of field_zoom_start_choices in the sharpest window with the starting Area.
+  Waits for Brandon's pick of a start under field_zoom_start.
+- world/effects/hatchets.test.ts l.198 (effects_painter): the same of the hatchets; the same wait.
+- world/effects/great-order.test.ts l.92 (effects_painter): a list of the scene holds the standing barrel on a
+  tick of the tell. Waits for the scene to hand the item.
+- world/effects/strays-order.test.ts l.82 (effects_painter): while a Camp Looter sprints in his burst a list
+  of the scene holds a stray coin (kit/REQUESTS.md, coin_stray). Waits for the scene.
+- world/effects/mutations.test.ts l.262 (effects_painter): A CONTROL: with every stamp laid whole the shared
+  place would be under the cap. It cannot be: the test proves the cap's assertion bites. Never lifted.
+- world/kit/ui_kit.test.ts l.766 (kit_builder): A CONTROL: the kit's whole building ends with no fault inside
+  CONTROL_MS. Only the limit can fail it: the test proves a test's own limit bites. Never lifted.
+- world/kit/ui_kit.lay.test.ts l.191 (kit_builder), once a row of the table not yet cured, with a browser:
+  the row's rule holds in every cell of the drawn stills; the title carries today's figure of the row.
+- world/marks/sweep-beam-wired.test.ts l.174 (marks_painter): at every tick of the strike the scene lists one
+  ground mark: live, the word of the sweep's beam, the whole fan the tell laid, the rules' breadth and the
+  beam's own way beside it. Waits for the lords to print sweep.beam with the widened print.
+- world/marks/sweep-beam-wired.test.ts l.198 (marks_painter): at every tick of the strike the painter lays the
+  core once on every place the rules' beam hurts at and on none it does not. The same wait.
+- world/marks/sweep-beam-wired.test.ts l.218 (marks_painter): at every tick of the tell the scene lists one
+  ground mark in its tell, with the beam's word and the breadth the rules' beam will hurt in, and no missile.
+  The same wait.
+
+NOT RUN in this row: npm test, tsc, the build, pre-push and skips --check (no file of code or of a test moved;
+the figures of 18061cc0 stand as measured there). The owners in brackets in the two lists are the kept list's
+as filled at 18061cc0 (the folder's namesake) or the table's above.
+
+## T55: THE KEPT LIST OF SKIPS, tools/skips.mjs (Dec 6, 2026; written 5:20 PM MT)
+
+The lead's order of 5:12 PM MT. FIRST, THE ANSWER: no tool and no test of main d76bc4f5 holds a kept list of
+the skipped files, skipped rows, todos and expected fails under tests/ (MEASURED by rg over tools/ and
+tests/tools/: the words stand in tools/gate.mjs and tools/lib/gate-host.mjs, which count at the end of a run
+what did not run and keep no list, in tests/tools/gate-host.test.ts, the test of that count, and in
+tests/tools/review.test.ts, which holds a skipIf of its own; and by rg over tests/, src/, pipeline/, tools/
+and bots/ no file searches the code for these words or names such a list).
+
+BUILT OVER ecdca6f6 (my hand-in of T54, taken; itself one child of main d76bc4f5), not over d76bc4f5 itself:
+the fixture of tools/pre-push.mjs holds an `it.skip` the list must name, and the order says to measure with
+pre-push. Three new files and this report: no file of src/, and src/data/MANIFEST.json does not move.
+
+- `node tools/skips.mjs` lists each place with its file and line; `--check` prints the counts and compares with
+  the kept list (exit code 1 on a red); `--rows` prints each place as a row ready for the list.
+- A PLACE: `.skip`, `.skipIf`, `.runIf`, `.todo` or `.fails` on the runner's describe, it, test or suite; the
+  same five called on another name (`ctx.skip()`); a test whose settings name skip, todo or fails. Comments,
+  strings and regular expressions are blanked first (the tree's five mentions of `it.fails` in comments are no
+  places). A place is counted once where it is written, so these are not the runner's counts of tests.
+- A ROW of tests/tools/skips.list.ts: file, how, name (the title, or the line of code where the call has no
+  title), owner, lifts. The line's number is said by the tool and not kept. A new place without a row is red
+  by name (NEW WITHOUT A ROW), a row with no place is red by name (LISTED AND GONE), a row with no owner or no
+  lifting row is red; UNKNOWN is allowed in both and counted.
+- THE COUNTS ON THIS TREE, MEASURED (`node tools/skips.mjs --check`, exit code 0):
+  `skips: tests/ holds 137 places where a test is not ridden or is expected to fail, in 86 files of 2055 read: 12 skip, 52 skipIf, 32 runIf, 19 todo, 22 fails`
+  `skips: the kept list tests/tools/skips.list.ts holds 137 rows; by owner: bodies_builder 13, kit_builder 10, cards_chests_builder 8, marks_painter 8, boss_roles_builder 7, capture_replay_builder 6, scene_builder 6, effects_painter 5, boss_builder 4, enemies_builder 4, rider_field_builder 4, screens_helper_2 3, screens_helper_3 3, weapons_builder 3, knight_painter 2, lords_builder 2, scaffold_builder 2, tools_builder 2, screens_app_builder 1, UNKNOWN 44; the row that lifts it is UNKNOWN for 129`
+  `skips: PASS: the kept list holds every one, and every row of it stands in the code`
+- THE OWNERS ARE READ, NOT CONFIRMED: from the folder where the folder's name is a builder's, else from
+  work/reports/ where one report alone names the file, else UNKNOWN. `lifts` is UNKNOWN for all but the tests
+  whose own title says the host could not ride them and the tool's own fixture.
+- RED FIRST, MEASURED 5:16 PM MT: `npx vitest run tests/tools/skips.test.ts` before the tool stood: 1 file
+  failed, no tests (Cannot find module '../../tools/skips.mjs'). After: 14 passed.
+- A NEW ONE PLAYED, MEASURED 5:19 PM MT: a probe file with one `it.todo` laid under tests/tools/: `--check`
+  exit code 1, `NEW WITHOUT A ROW: tests/tools/zz-probe.test.ts l.2 it.todo "a probe of the kept list"`; the
+  probe then removed, exit code 0.
+- OWED BY ANOTHER: package.json is not mine: `npm run skips -- --check` needs the line
+  `"skips": "node tools/skips.mjs",` beside `"picks"`; until then the line is `node tools/skips.mjs --check`.
+- WHAT FOLLOWS FOR A LANDING: a piece that adds or lifts a skip and does not move its row turns
+  tests/tools/skips.test.ts red on the joined head, so tools/pre-push.mjs refuses the push; `--check` names
+  each, and `--rows` prints the new rows.
+- 1 PICK: tools/skips.mjs (`.runIf`, a context's skip and a setting's skip are places; a row knows its place
+  by file, how and name, not by line).
+
 ## T54: THE STEP BEFORE A PUSH, tools/pre-push.mjs (Dec 6, 2026; written 4:51 PM MT, the proof on the red of T53 added 4:55 PM MT)
 
 The lead's order of 4:46 PM MT, on main d76bc4f5fa369c3bba11f42389b0def180772ee1. Three new files, all in
