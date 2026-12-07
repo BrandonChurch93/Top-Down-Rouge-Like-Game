@@ -3,6 +3,91 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 63: the kept look of the swept strike wired (the lever), over main d76bc4f5 (T53 landed); the child of LORD 62
+
+Written 5:29 PM MT, Dec 6 (clock read). The lead's orders of 2:33 PM (the child of db68229f with main merged) and of
+4:46 PM MT ("wire the kept look of the swept strike ... turn the lever, red first, and show Castellan Vanes
+sweep from a ride of the game"). THE MEASURED CODE HEAD IS 706a6a3a1322115b32a1f4866524bd3d7bf14412; this
+report is the one commit over it, of this file alone. No red stands on it by what I ran. MANIFEST: not moved
+(MEASURED: no path of src/data differs from main d76bc4f5).
+
+THE LINE, first parent from LORD 62 db68229f: 34149be6 (merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1)
+-> 480b4d0f (merge of the marks painter's MARKS 79 e01af674380d5218ad7765e1537140e6c8044e70) -> e8e36820 (my
+red) -> 194f336f6bd20a2369b9fdbf5a33a9e998542970 (the lever turned) -> 706a6a3a (the marks painter's child,
+one commit, his tests alone, taken fast-forward).
+
+WHAT IT HOLDS
+- RED FIRST, e8e36820: tests/sim/boss/lords/sweep-strike-kept-wired.test.ts: V1 Gate Sweep, V5 Banner
+  Reversal, W2 Crooked Axe on the first live tick of the strike: the word printed is the sweep's word alone
+  by its turn, and the picture's reading of it (src/world/marks/sweep.ts, sweepAsk) is the kept look.
+  MEASURED 3 of 3 red at the lever, then 3 of 3 green.
+- THE LEVER, 194f336f: src/world/marks/numbers.ts SWEEP.strikeInGame 'crossed' -> 'kept' and its comment;
+  tests/world/marks/sweep-strike-kept.test.ts, the lever's expect and its title. BOTH ARE THE MARKS PAINTER'S
+  PATHS, edited by me on the lead's word ("the lever ... is yours") and the painter's yes of 4:50 PM MT;
+  nothing else of his folder is touched by me. No file of src/sim/boss/lords is changed in this round.
+- THE PAINTER'S CHILD 706a6a3a: the lever turned 26 expects of his own red (MEASURED on 194f336f:
+  tests/world/marks 73 files, 2 failed; 2110 passed, 26 failed: 6 of sweep-strike-kept.test.ts, 20 of
+  sweep.test.ts); he cured them by his pen (two test files, 17 lines in, 10 out, MEASURED by git diff).
+
+MEASURED, each alone, niced
+- tsc --noEmit on 706a6a3a: exit 0.
+- My folders (lords, ridges, shards, sand-ridges) with sweep-beam-wired and writers-named, on 706a6a3a,
+  5:09:51 to 5:12:09 PM: 98 files passed, 1 skipped; 1493 passed, 0 failed, 19 skipped; 135.49 s.
+- npm run build on 706a6a3a: exit 0.
+- The four whole rides, on 194f336f, 4:55:58 to 5:09:13 PM: 1 file, 63 passed, 0 failed, 14 skipped,
+  793.18 s; 84 of 84 lines equal to those of T53's second head bb603347. NOT RUN AGAIN on 706a6a3a: it
+  differs from 194f336f by tests/world/marks/sweep-strike-kept.test.ts and tests/world/marks/sweep.test.ts
+  alone (MEASURED by git diff), which the rides do not read.
+- The readers (tests/sim/contract, tests/sim/integration, tests/scenes/level, tests/world/marks, the three
+  edge files of tests/ui), on 706a6a3a, 5:12:48 to 5:28:48 PM: 372 files passed, 0 failed; 4085 passed,
+  40 skipped, 4 todo; 957.89 s.
+- NOT RUN: the whole npm test (the rule of Dec 6).
+
+THE SHEETS (a probe, /tmp/scratch/v1_still.mjs: every figure of it is STATED, no test holds it)
+- The game's own scene (capture mode, scene=game, level LA1.10, the run set at the lord's block; not the dev
+  page), the rider standing still, the windows `wide` 1920x1080 (the computer) and `phoneUpright` 1179x2556,
+  the stage's own pixels. Before = the build of e8e36820 (lever crossed), after = the build of 194f336f.
+- The tell is 87 ticks, the strike 21 on both. The tell's stills (its first tick and its tick 75) are equal
+  pixel for pixel before and after. The strike's stills differ inside the fan alone: computer about 41,900
+  pixels in a box of 330 by 215, upright phone about 94,200 in a box of 495 by 324.
+- What is seen after: the tell's fill stays on the whole fan through the strike and the part the blade has
+  crossed lies over it in the stronger crimson; before, the whole fan falls back to a pale wash at the
+  strike's first tick and the part crossed is only a little darker.
+- With the rider standing in the fan the mark is gone from the strike's tick 8 on (the hit lands; the row
+  of the word `seen`, below), so the strike is shown at its ticks 0, 2, 4, 6.
+- Six sheets, mailed to the lead, kept in /tmp/scratch/v1still/sheets (not in the repo).
+
+PICKS: none new.
+
+NOT DONE, in hand next
+- The word `seen` (the lead's order of 4:06 PM): merge the contract's 700a5c4185c5dd01faf980f7dcf51eff7f3aad3e,
+  red first; I write 'hurting' on V1's fan and F1's beam and noteLanded (frame.ts) reads seenSpent beside
+  the phase. Not begun.
+- O1773 (the mapper, rev 149): the words sweep.head and sweep.against.head on A6 Hung Chain's fan
+  (monarch.ts, hungChain). Not begun.
+- The lead's word of 3:56 PM (why a Thrust or a Sweep fails to catch a rider who rides on): not read yet;
+  the riders builder has not asked.
+
+THE RECORD OF THE AFTERNOON, not in a report until now
+- The lead's order of 2:41 PM, on T53's first head 1d69962390fcda9e4e4d4a4ccc46800800ee3726, MEASURED, alone,
+  niced: the rides 63 passed, 0 failed, 14 skipped, 783.64 s; my list 91 files passed, 1 skipped; 1389
+  passed, 19 skipped. 25 of 84 ride lines differed from T52's (ipad 9, phoneSideways 8, wide 8).
+- On T53's second head bb6033471442e706363891b0ad43d649b8ea8364, MEASURED 3:35:54 to 3:50:56 PM: the rides 63
+  passed, 0 failed, 14 skipped, 765.61 s, 84 of 84 lines equal to the first head's; my list 91 files
+  passed, 1 skipped; 1389 passed, 19 skipped.
+- THE SEARCH (the lead's order of 3:01 PM, 3:02 to 3:28 PM; a scratch trace, removed, never committed:
+  STATED, no test holds a figure of it): the iPad ride's inputs are equal on T52 and T53 to tick 61358; the
+  first value that differs is at tick 230 (a contact hit turned by the rider's start-safety, addendum 042);
+  what parts the run is tick 50107, where three children of an elite carry a grace and a first cooldown
+  (src/sim/enemies/elites/play.ts, commit 3dc0187a); the rng parts at tick 51299; the builds are equal at
+  the lock and the 13 hands of the lord's fight deal other cards. The lead closed it at 3:30 PM: no fault
+  of the lord.
+- THE BEAM GONE AFTER ITS HIT (the painter's find; the lead's YES of 3:30 PM): the hurt ending is the rule
+  (ENEMIES-lords.md l.34), the bare floor a fault of the picture (l.389, l.391); the cause is the rider's
+  rule that spends a `once` hazard at its hit (src/sim/rider/index.ts l.2015). The row is the word `seen`.
+- THE TELL'S STRIPE of F1: the plan as written (l.387, l.389, l.391); closed by the lead, no fault.
+- The wall of a ring against a shot of the hero: no line of the plan found; listed open by the lead.
+
 ## LORD 62, FOR THE ROUND AFTER T53: the join (F1 Boreal Sweep under sweep.beam, way A) and W2 Crooked Axe's printed fan
 
 Written 2:32 PM MT, Dec 6 (clock read). The lead's orders of 12:16 PM, 12:49 PM, 12:56 PM and 1:47 PM MT. THE
