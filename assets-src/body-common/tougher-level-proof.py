@@ -41,7 +41,8 @@ STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026.
 SOURCES = ['src/world/bodies/index.ts']
 # the two windows of the order, by the names of config/showcase.json, in the sheet's order
 WINDOWS = {'wide': 'the computer (wide)', 'phoneUpright': 'the upright phone'}
-LARGE = 3          # the enlarged cell: each pixel of the still this many times, no smoothing
+LARGE = 2          # the enlarged cell: each pixel of the still this many times, no smoothing
+FIELD_RADII = 8    # the field cell: this many of his radii to each side of the body with the word, of the probe's wider cut (the sheet's 3 MB)
 PAD, GAP = 10, 16
 GROUND, WORDS, MARK = (24, 24, 26), (236, 236, 236), (236, 236, 236)
 NAMES = {'enemy_la1_brigand_crossbowman': 'Brigand Crossbowman', 'enemy_la1_warhorn_herald': 'Warhorn Herald'}
@@ -131,6 +132,9 @@ def window(key):
                        'beside': b['beside'], 'heldThen': b['heldThen'], 'stills': {'plain': still(a), 'tougher': still(b)}} | ({'plainElsewhere': elsewhere} if elsewhere else {})
         field = Image.open(os.path.join(ROOT, b['field']['file'])).convert('RGB')
         fx, fy = round(b['px'] - b['field']['x']), round(b['py'] - b['field']['y'])
+        half = round(FIELD_RADII * b['radiusPx'])
+        x0, y0 = max(0, min(field.width - 2 * half, fx - half)), max(0, min(field.height - 2 * half, fy - half))
+        field, fx, fy = field.crop((x0, y0, min(field.width, x0 + 2 * half), min(field.height, y0 + 2 * half))), fx - x0, fy - y0
         # the field with a mark OUTSIDE the picture: a tick above and one to the left, at his column and his row
         framed = Image.new('RGB', (field.width + 14, field.height + 14), GROUND)
         framed.paste(field, (14, 14))
