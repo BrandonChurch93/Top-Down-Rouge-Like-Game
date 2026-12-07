@@ -2,7 +2,136 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 8:54 PM MT: the table of parts made again for the kit's cap.stick (the ONE sha for T55, in the place of 1e7a891a)
 
+HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). Over 1e7a891a: the merge e8901597a of the kit builder's a81b0c39db09adffd774b9eba7decd0c68809003 (cap.stick, the stick cap of the first lesson for a controller; over main 6315bbcc; no conflict), then `src/ui/part-edges.json` made again by `python3 tests/ui/fit/part-edges.py`.
+
+HEARD: the lead's 8:46 PM MT: "Your table of parts made again for it: as ONE child over your 1e7a891a with a81b0c39 merged in, your list MEASURED on it, by 9:35 PM"; the kit builder's 8:44 PM MT. Free disk said before the fetch (3,905 MB at 8:47 PM MT); the fetch by the full sha.
+
+WHAT MOVED (MEASURED): the table holds 216 parts where it held 215: ONE row added, `cap.stick` (size 99 by 102, the register's), no other row moved (the diff is one line). `python3 tests/ui/fit/part-edges.py --check` before: "src/ui/part-edges.json is not what the pictures give"; after: "216 parts, as carried". Narrow, 8:54 PM MT: tests/ui/part-edges-size.test.ts and tests/ui/kit_lacking.test.ts, 2 files, 4 tests passed; tsc clean.
+
+WHAT GOES RED ON A JOIN WITHOUT IT (MEASURED by the script's check, STATED for the test): tests/ui/caps-on-plates.test.ts, the clause that runs `part-edges.py --check` and expects "as carried".
+
+The 8:39 PM MT hand-in of 1e7a891a: whole run 8:21:10 to 8:39:22 PM MT, alone: tsc 0, build 0, 331 files (330 passed, 1 skipped, 0 failed), 4,319 tests passed; free 3,906 MB.
+
+THE BANNER (not in this sha): red and cure stand on the local branch agent/screens-3-banner over 1e7a891a (narrow, 8:46 PM MT: warning-room, warning-plate, warning-names, plated-words: 4 files, 23 tests passed); its own sha and its whole run after this one.
+
+## Dec 6, 2026, 8:21 PM MT: the got-away notice over the landed main of T54 (for T55)
+
+HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). The merge e48af04ab joins d477694b (the got-away notice, which holds the boss names fb17d4ff and the mount cue 50d319e5) and main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (round T54 landed); no conflict; fetched by its full sha, free disk 3,088 MB said to the lead before the fetch.
+
+HEARD: the lead's 8:19 PM MT: T54 landed; d477694b taken for T55 in the place of fb17d4ff, one sha over this main by 9:35 PM; the banner, both picks YES, the plan as written (the room between the slots; the iPad's one step; the four fifths of T50 goes), "its own sha after the got-away notice, not inside it"; the hyphen break a line to the mapper; the trailer check before every push.
+
+The whole run of 7:56 to 8:14 PM MT on d477694b (323 of 324 files passed, 1 skipped, 0 failed) was beside file reads and gh api reads only.
+
+DISK: 2,854 MB free after the merge; my old proof stills of landed rounds thrown away (out/work/g3/c0 to c3, e1 to e4, and scratch under /tmp/b), 3,948 MB free after.
+
+THE BANNER, kept off this sha: its red is written (tests/ui/warning-room.test.ts, 4 of 6 red) on a local branch.
+
+
+## Dec 6, 2026, 7:56 PM MT: the got-away notice by the rule of the names (for the round after T54)
+
+HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). Holds fb17d4ff (a boss's name and its plate) and main d76bc4f5. The red is 621caa0f5, the cure e9e92857b.
+
+HEARD: the lead's 7:30 PM MT (the boss names received; "NEXT, in the order you pick: the got-away notice and the banner of the boss warning by the same rule, red first"; the cue of the mount only after the data builder's files are on a main). The data builder's 7:50 PM MT (his files handed in at agent/data-views e4bfeb86, not on a main; the cue's fit box 144 by 113): nothing bound.
+
+### What the fault was (MEASURED, tests/ui/got-away-wide.test.ts on the red commit 621caa0f5: 7 of 9 clauses red)
+The twelve files of boss_bar/bar_runner_got_away lay the notice's plate for their sample's sentence and the game writes every Runner's name into it (16 Runners: the eight and their Dread forms). Of 204 sentences laid (16 names and the file's sample, 12 files), 92 were drawn under their size or stood over the plate: the smallest at 0.6 of its size, and up to four lines on a plate laid for two. Up and down the ink's middle was off the plate's middle on all 204 (the sample on the computer 2.2 px high).
+
+### The rule (src/ui/strip-words.ts `noticePlates`, called by src/ui/compose.ts, lent; no carried file touched)
+Read from the carry's own twelve files, and held to them by the test's first clause:
+- THE STUDS' AIR: the words' room begins a capital's height from each stud's end (the carry's way on the wide windows); the file's own air where it keeps that within half a unit.
+- ONE LINE: the plate as wide as the sentence, the studs' air and the carry's clear room at each end (src/ui/name-plates.json `clear["plate.notice"]`: computer 1.5, iPad 1.7, sideways phone 1.6 units), about the bar's middle, where that is no wider than the bar. The upright phone has no such row: its carried plate is always as wide as the bar.
+- A WIDER SENTENCE: a plate as wide as the bar, the sentence at its full size on the lines the record's breaker makes of it (`linesTold`, the sentence's own break rule), the plate as high as its lines and what the carry keeps over them, its top where the file lays it. The studs come nearer than a capital's height (never nearer than the carry sets one: src/ui/name-plates.json `near`) only where that saves a line: the carry's own "STUD AIR" note.
+- The bar hangs at the plate's foot, and the pieces pinned as the plate in the bar's columns under it move by the growth; nothing else of the screen moves.
+- The studs keep their insets and stand at the middle of the plate's height. Up and down the sentence stands by its ink: the middle between the first line's capitals' top and the last line's baseline on the plate's middle (the notice's picture is a level face with a like line inside each rim: no part-edges row, the box's middle is the face's).
+
+### After (MEASURED, the same test, 9 of 9 green on e9e92857b, narrow run)
+All 204 at full size, none over a rim of its room or the plate. Of the 143 on a bar-wide plate: 10 on one line, 114 on two, 16 on three, 3 on four (the four: upright phone, Text 150). 25 of 204 with the studs nearer than a capital's height, 2 of them the files' own samples.
+
+### STATED (a scratch probe, not a test)
+With "Dread Gold-Thief on a Sand Strider" the rule lays the planner's own twelve files research/round7/compose/layouts/boss_bar/bar_got_away_longest_* (read at d76bc4f5): the plate's size, the words' room and the lines (2 everywhere, 3 at upright Text 125, 4 at upright Text 150) are the same; the studs the same but two by half a unit.
+
+### PICKS (2)
+1. More than two lines on the upright phone at full size (three at Text 125, four at Text 150 for the longest names). The lead's rule of 5:41 PM names two lines for a NAME; the notice is a sentence, and the planner's own longest files lay three and four lines there (above). To undo: cap the lines in `noticePlates` and the sentence shrinks again.
+2. The two tables (`clear["plate.notice"]`, `near`) are read from the carried files, not from a line of the plan (as the names' table). Held by the test's first clause. To undo: one number a window.
+
+### LISTED, not mine (the record's breaker)
+Upright phone, Text 150, "Dread Gold-Thief on a Sand Strider got away.": the breaker breaks after the hyphen ("Dread Gold- / Thief on a / Sand Strider / got away."). Its own rule keeps a hyphened name whole only where that costs no line and no line stands over the room (src/ui/line-break.ts `broken`, dk/measure.py _whole_hyphens). STATED from the still; not probed further.
+
+### PROOF (stills made by tests/world/kit/stills.mjs --source on main d76bc4f5; before = the table of notices empty, the plate as on fb17d4ff; after = e9e92857b)
+Four sheets, one a window, two names at Text 100 and 150, each pair PROVED different by the script before the sheet was written: /tmp/b/got-away_<window>_main-d76bc4f5_*.png (not committed). Looked at by me, all four.
+
+### NOT DONE
+The banner of the boss warning (next, red first). The cue of the mount (waits on the main the lead names).
+
+### O1771 and O1788 (the mapper's 4:06 PM MT), my readings
+- O1771, the status chips under a boss's bar (`hud_status_chip_pt`; BALANCE-feel.md l.153, l.162, l.452; GAME-PLAN-systems.md l.182, l.556): no carried file holds such an element, and the five status marks wait for Brandon's pick of their reference (src/world/effects/status.ts). BLOCKED on the marks' pictures; then a row of chips under the boss's bar bound to `SHOWN_STATUSES`. boss_bar's binder and flow.ts are not mine.
+- O1788: `menu.codex.hint_evolve`: an unmet entry cannot be opened, the hint has no place: NOT OWED by the screen (the planner's key to retire or to place). `menu.codex.lands`: the Bestiary entry tells the land by `menu.map.land_name`: NOT OWED. `menu.common.close`: no legend or reader name in the carry: the app's row if Brandon wants reader names. `menu.land.best_lord`, `menu.land.longest`, `menu.land.found_named`: land_view is not my screen.
+
+
+
+
+## Dec 6, 2026, 7:04 PM MT: a boss's name and its plate (for the round after T54)
+
+HEAD: see the mail (this entry is committed before the whole run, so the measured sha holds it). Holds 50d319e5 (the mount cue) and main d76bc4f5.
+
+HEARD: the lead's 6:38 PM MT (the mount cue taken, picks (a) and (b) yes; "On with the names of the bosses, red first"; the seventh reader's row 389); his ruling of 5:41 PM MT (the rule itself); the kit builder's two mails of 6:40 PM MT (his reader's row (w) cured; the tall ribbon at Text 150 measured by its ink: answered, below).
+
+### What the fault was (MEASURED, tests/ui/boss-name-wide.test.ts on the red commit 8b29f727)
+The files lay the name's plate for their sample's name and the game writes every boss's name on it. Of 16,068 names laid (every fight's shown name of src/data on every carried file that lays the plate, 132 files: 108 of boss_bar, 24 of hud; the three Text sizes lay the same boxes and the same letters, the name does not grow with Text size), 9,396 stood past an inner rim of the plate, the farthest 203.3 px; 13,680 plates were not their name's width. The seventh reader's row 389 by this sum: "Dread Skull-Banner Warchief" on the computer, ink x725.6 to x1198.3 against the plate's inner rims x768.2 and x1151.5 (his x724 to x1196 against the plate's ends x745 and x1175).
+
+### The rule (src/ui/strip-words.ts `namePlates`, called by src/ui/compose.ts, lent; no carried file touched)
+- THE MARGIN OF THE CARRY, at each end: the plate's own end inside its inner rim (part-edges `flat_ends`, at the plate's height) and the room the carried plates keep clear between their samples' names and that rim. That room is a table by window, src/ui/name-plates.json: computer 11.7, iPad 8.5, both phones 8.5 units of the file. It is held to the carry by the test (the least room of the 126 carried plates of one line, down to a tenth; every carried plate is the rule's width to half a unit). The same room and the same rim give the carry's own two-line box on the upright phone (141 units of a 199-unit plate), which is how the rule was found.
+- A name the bar holds with that margin: ONE line, the plate as wide as the name and the margin (up to the carry's half unit), about the bar's middle, as high as the file's plate of one line.
+- A wider name: TWO lines on a plate as wide as the bar and one line of the name higher, over the bar; the bar and all that hangs under the plate (the floor, the notches, the pills, the gate's clock: pinned as the plate, in the bar's columns, under the plate's foot) one line lower. Up and down the two lines stand by their ink: the middle between the first line's capitals' top and the last line's baseline at the middle of the lit flat face (the lead's yes of 6:38 PM MT to a block's line by its ink's middle).
+- A file the carry lays for two lines (the upright phone's bar_dread and bar_giant) with a short name: back to one line, the bar up a line.
+- Names on two lines (MEASURED, the test's print): computer 1 of 128, iPad 1 of 128, sideways phone 1 of 128 (the one name: Dread Gold-Thief on a Sand Strider), upright phone 63 of 128. Every name at its full size; after the cure the nearest ink stands 9.2 px INSIDE an inner rim.
+
+### PICKS (2)
+1. The table of the clear room (src/ui/name-plates.json) is read from the carried files, not from a line of the plan: the lead's ruling says "the margin of the carry" and the composer cannot see a file's sample once the game has written a name. Held by tests/ui/boss-name-wide.test.ts clause 1. To undo: one number a window.
+2. The plate of two lines is the KEPT plate on the higher box, as the carried files of the upright phone draw it (src/ui/strip-words.ts `namePlates`, the note's PICK). The kit's taller picture plate.boss_name.tall (KIT 53) is "NOT APPROVED" in the register. To change: name the tall part for the plate of two lines.
+
+### THE KIT'S ROW (listed, not patched: the plate's picture is his)
+Two lines on the plate of one line more stand outside the lit flat face (rule (163)), over and under alike (MEASURED by the test's print, the composer's boxes and part-edges `flat`, no pixel read): computer face 44.8 px high, ink 63.9 px high, 9.6 px over and 9.6 under; iPad 59.5 and 82.7, 11.6 and 11.6; both phones 63.6 and 90.2, 13.3 and 13.3. On main the same stands today on the upright phone's two carried files (bar_dread, bar_giant); the rule now draws it for one name on the three wide windows and for 63 names on the upright phone. The letters stay inside the gold line in my stills (LOOKED). By the kit's taller picture on the same box the face would be 54.0, 71.8 and 76.7 px (STATED, my sum from the register's face_inset 42 and 41 of 195 rows): still 5.0, 5.5 and 6.7 px short at each side.
+
+### NOT DONE
+- The got-away notice and the boss warning's banner are other plates: not in this rule.
+- The upright phone's hud files (6 of 132) lay an edge marker of another corner in the bar's columns: it is not moved with the bar (its place is the guide's); the test names those files.
+
+### The stills and the sheets (made over main d76bc4f5, not committed)
+- Four sheets, one a window, the head before (50d319e5) beside the cure (3cac1891), five cases each (bar_dread with Dread Skull-Banner Warchief, with Dread Gold-Thief on a Sand Strider and with Dread Great Roc; bar_runner_escaping with Dread Gold-Thief on a Sand Strider; bar_lord_guarded with Dread Bloodfen Mosquito Queen): `boss-name_<window>_before-50d319e5_beside_after-3cac1891_over-main-d76bc4f5.png`. The script proves each pair differs before it writes the sheet (computer: 23,212, 107,376, 15,508, 121,432 and 21,467 px). LOOKED, all four: every name of one line stands inside its plate; the name of two lines stands on a plate as wide as the bar with the bar, its floor, the pills and the gate's clock one line lower; Dread Great Roc on the upright phone is back on one line.
+- The two lines on the kept plate, by pixel (STATED, my own probe of the upright phone's still of bar_dread with Dread Gold-Thief on a Sand Strider, no test holds it): after the cure the letters' bright rows are y415..444 and y474..501, the dark face between the plate's inner gold lines about y415..501: the ink's middle is the face's middle, and the ink fills the face from gold line to gold line with no clear row. Before (the carried file of two lines) the rows were y409..438 and y468..495: the first line stood about 6 px over the upper gold line. So the cure is not worse than main and the row is still open: the kit's.
+- A TRIAL, NOT IN THE SHA (scratch, thrown away): the kit's plate.boss_name.tall on the same box, upright phone and computer, a sheet of three stills each (main today, the sha, the trial), proved to differ pair by pair: `boss-name-two-lines_<window>_main-d76bc4f5_3cac1891_trial.png`. LOOKED: on the taller picture both lines stand inside the face with clear room over and under; on the kept plate the second line's foot is at the lower gold line.
+
+### Disk
+Free 2,973 MB after the stills (under 3 GB, said here once); my stills of an earlier round (out/work/g3/r5) and an old out/work/dist-review thrown away: 3,386 MB free before the whole run.
+
+
+## Dec 6, 2026, 6:19 PM MT: for the round after T54: the mount's plate of Evolution and Fusion (the lead's row of 4:12 PM); the tall ribbon 99931a53 and Castellan Vane's still set down
+
+Branch `agent/screens-3-ink`, over 99931a53 (the tall ribbon, taken at 5:56 PM for the round after T54) over main d76bc4f5. The sha is in the mail; this entry is in it. Not built on trial/t54.
+
+THE MOUNT'S PLATE (the card a change is shown on, moments evolution_m4 and fusion_m4; reader 6's row of 4:08 PM):
+- WHOSE PICTURE THE SQUARES ARE: the carried files lay one or two pictures before the words, `art/cache/mutation_<family>_<stage>.webp` with a `crop` (mutation_holy_radiant_glory, mutation_blight_blightborn, mutation_fire_scorched_earth). The composer draws a picture with a crop as its stand-in alone, a dark plate at half strength (src/ui/compose.ts, "NOT BUILT: a crop of an item's picture ... such a place stays the plate"): that is the square. No mutation picture stands under public/assets or assets-src (public/assets/items: 57 files, none a mutation; LOOKED, by ls). So the picture is owed by the owner of the item pictures (pipeline/art, the data builder's side), not by the kit and not by a screen. STATED.
+- WHO SEES IT: in live play nobody. The three binders take the cue off (STAND-IN ui.mount-cue: src/ui/binders/evolve_fuse_choice.ts l.99, evolution.ts l.83, fusion.ts l.151: the stage a change gives the mount is not wired). It shows on stills of the carried samples only.
+- RED 8ad2e78b8 (src/ui/tail-plates.json `groups`: evolution and fusion, pill.dark.plain and pill.dark.plain.h160; tests/ui/plate-groups.test.ts): 22 plates of the table hold pictures beside one word, 21 of them a group (word set left after its pictures), 1 not (fusion upright phone Text 150: the pictures over the words, left as laid, the red control). Two files lay the plate in a list that scrolls and draw none of it at rest (evolution and fusion sideways phone Text 150): named by the test, not measured.
+- CURE 8c928a8f9: `plateGroups` (src/ui/strip-words.ts), called by the composer after `lineGroups` (src/ui/compose.ts, lent). UP AND DOWN: a word on more lines than one stands by its ink, the middle between its first line's capitals' top and its last line's baseline at the middle of the lit flat face (the table's `flat`). PICK (the order names the middle of the face and no line of a block; this may meet the block rule of rows 364 to 379 and 385, for which I hold no ruling). The lines' sum is the painter's (whole points; my red's first sum was not, mended in the cure's commit and said here): by it the words stood 2.4 to 7.1 px high on 15 plates, now 0.0.
+- ACROSS, AND MY OWN FAULT CAUGHT ON THE STILLS BEFORE ANY MAIL: 8c928a8f9 set pictures and words as one group in the middle of the plate. The stand-in shows nothing on the plate's dark face (one level of light), so on the stills the words stood 31.7 to 125.7 px RIGHT of the middle of a plate that shows words alone: worse than main to the eye. RED bc2d69ec2, CURE bc78be3be: A PICTURE THE WINDOW DOES NOT DRAW IS NO INK (PICK, the rule of the round): it stays where the file lays it and the words alone stand in the middle, from their first ink to their last; the day the picture is drawn (the composer tells its file) it is the group's first ink and pictures and words move as one, the room between them the file's (a clause holds that through the rule itself, since no carried file draws one today).
+- FIGURES, the test's (the composer's lay, every carried file of the two screens at its own Text size): the words' ink against the middle between the plate's inner rims, main: 76.2 px left to 116.6 px right, 20 of 21 over the mark; now 0.0 on 21.
+- FIGURES, my own pixel probe of my stills at Text 100 (STATED until a reader measures; the plate's inner rims by the bright runs of its bevels in the words' rows; the face's rows by the light beside the word's foot within 4 levels): across, before / after, px right of the middle: evolution computer -58.0 / 0.0, iPad -31.0 / 0.0, upright -63.5 / +0.5, sideways -33.5 / +0.5; fusion computer +34.5 / +0.5, iPad +52.0 / 0.0, upright +100.5 / +0.5, sideways +32.0 / 0.0. Up and down, rows over the first capital / under the last line's foot, before => after: evolution computer 7/12 => 9/10, iPad 8/16 => 12/12, upright 9/24 => 15/18, sideways 8/24 => 17/15; fusion computer 6/11 => 9/8, iPad 8/16 => 12/12, upright 4/21 => 10/15 (2.5 high by this probe's face, 0.0 by the table's), sideways 7/22 => 13/16. A tail of the last line keeps 3 to 8 clear rows (evolution; fusion's last line has none).
+- NOT IN THE RULE: evolve_fuse_choice lays the cue with no pill; a word of one line on such a plate (Text 150 on the computer and the iPad) is the composer's, by its capitals, as every such word; the HUD's pills on these screens (a kit piece and a figure) are no group of pictures and are not touched (held by the test's count).
+- THE SHEETS (not committed): /tmp/b/m-sheet.py counts the pixels that differ and writes no sheet where none do. Before = 99931a53 (main d76bc4f5 with the tall ribbon; these two screens as main), after = bc78be3b: evolution 7,109 / 14,176 / 21,477 / 22,153 px differ (computer, iPad, upright, sideways); fusion 10,739 / 22,105 / 35,629 / 31,710.
+
+THE TALL RIBBON, 99931a53 (mailed 5:52 PM, taken 5:56 PM for the round after T54; rows 310, 311, 388; the mapper's O1791, O1792): its hand-in was a mail and had no entry here. The kit's tall kind wired in the chest's moments by the table (`tall`), grown upward alone (the diamond rule under it keeps its rows), the name's line by the rule of every plate. MEASURED alone 5:32:31 to 5:50:13 PM on 99931a53: tsc 0, build 0, tests/ui + tests/app 321 files, 320 passed, 1 skipped; 4,236 tests passed, 0 failed. STATED by my probe: of 140 name/file rows, main 35 at 3.0 high or more, after 22, all on the computer at Text 125 (11 at 3.5: face 54 rows, capitals 34) and Text 150 (11 at 4.0: face 62, capitals 39): the plate too short for its letters, the kit builder's rows by his word of 5:57 PM. My pick on his row (w), a word with no tail by its middle, stands by the lead's word of 5:56 PM and the kit's of 5:57 PM.
+
+CASTELLAN VANE'S EDGE MARKER (5:54 PM, nothing built): one sheet from the marks painter's two stills (build bb603347 + MARKS 78), the marker as built beside the marker dimmed by hand (styles.json `states.dimmed`). STATED: on the upright phone the apex of the swept cone (y622) stands 14 rows over the marker's top (y636) and reads both ways; on the computer the apex lies inside the marker's box behind the chevron and reads neither way. The lead ruled one rule for every edge marker to the apps builder at 5:56 PM.
+
+HEARD, NOT MINE TO ANSWER NOW: the kit builder's row of 6:06 PM (Level Up on the iPad, "Knight's Lance" on two lines 6 px under the tag "Evolve Ready", no overlap: mine by the lay, for the round after T54); reader 6 at 6:08 PM (Escaping closed by his figures on trial/t54: 1.0 / 1.0 / 1.5 / 1.0 high; S1, the letters' shadow on the lower gold line, sent to the lead for ruling; row 382 on the iPad's "Steel" looked at, not measured).
+
+NEXT: the boss's names, red first (the lead's pick of 5:41 PM).
+
+MEASURES are in the mail (tsc, build and the whole of tests/ui + tests/app on the sha that holds this entry, run alone).
 
 ## Dec 6, 2026, 4:53 PM MT: T54, first piece over main d76bc4f5: "Escaping" in the middle of the lit flat face; like plates of one screen on one line (row 382)
 

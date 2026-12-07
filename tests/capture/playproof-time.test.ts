@@ -3,8 +3,16 @@
 // the pairs to ride again, never FAIL. Every time of a test is made from the limits the tool itself names.
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { GATE_TIME, PastTime, WINDOWS, gateLimits, gatePairs, gateRuns, gateTime, gateVerdict, layPairs, spansMs, withHold, withinTime } from '../../tools/playproof.mjs';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: none of this folder's files stands on the runner's own limit, which a loaded machine has run a test
+ * of seven times over (the lead's rule of Dec 4, 2026, 1:22 AM MT; tests/capture/time-limits.test.ts).
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 const names = gatePairs();
 const limits = gateLimits();

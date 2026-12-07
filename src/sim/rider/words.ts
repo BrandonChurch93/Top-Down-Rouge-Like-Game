@@ -71,8 +71,14 @@ export function isSpent(h: Hazard): boolean {
  * zero would: ENEMIES-lords.md l.34, "No hit changes the knight's ground position or steering"). Every
  * share the rules lay today is a setting inside the range (tests/sim/rider/words.test.ts, B SLOW 1), so
  * no ride meets the throw. A patch in its tell or spent is not read.
+ * THE WALLS' CUT (the lead's row of Dec 6, 2026, 2:41 PM MT, found by the elites builder on BRIAR 1, and
+ * his word of 3:19 PM MT; game-plan/GAME-PLAN-settings.md l.138, "act when the ground pivot is inside the
+ * painted shape"; ENEMIES-behaviours.md l.540, the snag's circle is "clipped to dry playable floor at
+ * lock"): a patch that `cut` says is cut at his pivot is not the painted shape there, and slows nothing.
+ * The caller gives the contract's one reading (clippedAt of his pivot); with none given, no patch is cut.
+ * The data's fault throws before the cut is asked: cut at his pivot or not.
  */
-export function slowShare(hazards: readonly Hazard[], centre: Vec): number {
+export function slowShare(hazards: readonly Hazard[], centre: Vec, cut?: (h: Hazard) => boolean): number {
   let least = 1;
   for (const h of hazards) {
     if (h.effect !== 'slow' || h.phase !== 'live') continue;
@@ -81,7 +87,7 @@ export function slowShare(hazards: readonly Hazard[], centre: Vec): number {
       throw new Error(`The slow patch ${h.id} of "${h.card ?? h.attack}" says the share ${share}: a slow patch's share lies above 0 and at most 1 (src/sim/contract/types.ts, Hazard.share)`);
     }
     if (!(share < least)) continue;
-    if (shapeTouchesRider(h.shape, centre, centre, 0)) least = share;
+    if (shapeTouchesRider(h.shape, centre, centre, 0) && !(h.clip !== undefined && cut !== undefined && cut(h))) least = share;
   }
   return least;
 }

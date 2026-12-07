@@ -1010,9 +1010,9 @@ export interface HoledShape {
 }
 
 /**
- * Contract 3C: every shape a hazard may come to carry, the holed one among them. Laid BESIDE AnyShape and
- * read by nothing yet: `Hazard.shape` stays an AnyShape until every reader of it that is not the
- * contract's takes this type (the way the box went: contract 3 laid it, 3B flipped the field). A reader
+ * Contract 3C: every shape a hazard may carry, the holed one among them. Laid BESIDE AnyShape, and
+ * `Hazard.shape` is of this type since the flip (O1300, step two; the way the box went: contract 3 laid
+ * it, 3B flipped the field). A hazard's printed mark stays an AnyShape (`HazardMark.shape`). A reader
  * that takes a HazardShape answers the hole in one of two ways, both by name: it tests the hole
  * (touchesHoled, bodyInBox), or it says that it fills it (wholeOf). There is no third way that compiles.
  */
@@ -1354,8 +1354,8 @@ export interface Hazard {
   class: DamageClass;
   /** `tell` cannot hurt yet; `live` hurts on a touch; `spent` is taken out at the clean-up. */
   phase: 'tell' | 'live' | 'spent';
-  /** Contract 3B: any shape, the box among them (AnyShape). */
-  shape: AnyShape;
+  /** Contract 3B: any shape, the box among them (AnyShape). Contract 3C, the flip (O1300): or a shape with a hole (HazardShape). */
+  shape: HazardShape;
   /** The tick the tell ends and the strike is live; the tick the hazard ends. */
   liveAt: Tick;
   endAt: Tick;
