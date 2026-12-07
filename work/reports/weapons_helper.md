@@ -2,6 +2,132 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE RUNE STONES WRITE `WeaponShape.sinceTurn`: HOW FAR EACH STONE HAS FLOWN SINCE ITS WAY LAST TURNED (Dec 7, 2026, 8:28 AM MT)
+
+FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED: 17 of 17 play whole equal to their checkpoints; none of them
+ever holds the Rune Stones). src/data/MANIFEST.json: NOT MOVED. No ride stored by me. It is a mover of the hash
+of any ride on which a Rune Stone flies; no such ride is stored today.
+
+The lead's yes of Dec 7, 2:23 AM MT ("the writer of WeaponShape.sinceTurn in src/sim/weapons/rune_stones.ts,
+red first, as ONE sha over the main that lands from the movers round; the weapons builder lends the file on
+this word"). ONE sha over main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56), merged under my work, no
+conflict: the head of agent/helper-ring named in my mail (the code is 8c08e4d372be7f4780f3bbafcf2696258ffb9671;
+this report is one commit on top and moves no code).
+
+### WHAT IS IN IT (over main c1274b26: `git diff --stat c1274b26 HEAD`, 5 files)
+
+| file | what |
+|---|---|
+| src/sim/weapons/rune_stones.ts | the writer: each stone keeps the place its way last turned at (`tx`, `ty`) and its shape says the straight way from there on every tick it is listed |
+| src/sim/weapons/frame.ts | `show` takes `sinceTurn` and writes it on the shape (the one door of the weapons to the shapes' list) |
+| tests/sim/weapons/rune_stones_since_turn.test.ts | new, 12 tests: six rules on the first row and the evolved one |
+| tests/sim/weapons/steel_pulse_loop.test.ts | a comment alone in its header (the weapons builder's wish of 2:17 AM MT): why the first level's witnesses are asked of two rides, and each ride's bound |
+| work/reports/weapons_helper.md | this file |
+
+### THE RULE AS BUILT
+
+The contract's word (src/sim/contract/types.ts, at `sinceTurn`): "the length of the straight way from the place
+it last turned (the place it was released, where it has never turned) to its place on this tick. Nought on a
+tick it stands on its turn or its release ... Written on every tick the shape is listed ... never under nought."
+
+- THE RELEASE: the knight's place at the throw. A stone flies its first step in the tick it is thrown, so the
+  first word its shape says is that one step, not nought (it never stands on its release on a tick it is listed).
+- A TURN AT A FOE: the place the stone stands when it turns to the next foe; its shape says nought on that
+  tick. A stone whose way to the next foe is exactly the way it already flies by has not turned and keeps its place.
+- A TURN AT AN EDGE (the plan's box, the window's edge, a wall's face): PICK, below.
+- A STONE AN EDGE SET ON ITSELF: PICK, below.
+- A stone whose returns are being drawn has no shape (as before) and says nothing.
+
+### PICKS (each marked `PICK` at its line in rune_stones.ts, with its undo)
+
+1. THE PLACE OF AN EDGE'S TURN. The contract says the place of a turn and not where it lies for a stone an edge
+   turned in the middle of its step; the contract's README says, shorter, "Nought on the tick of a turn". MY
+   PICK: the turn's place is where the stone's old way met the edge, so on the tick of the turn the shape says
+   the piece flown since the edge (over nought, under one step), and the trace behind the stone ends at the edge
+   itself and not short of it. At a corner the later of the two edges is the turn. Why not nought: the scene
+   reads a nought as "not told" (finding 1 below), so a nought on every edge turn would draw the old trace for
+   that tick. To undo: `since` of nought in `edge`.
+2. A STONE SET ON AN EDGE (held on the window's edge or a wall's, the knight outriding it; or past the edge
+   before its step, the edge having come to it; or the box too narrow for the piece). The contract names a turn
+   and a release, not this. MY PICK: it has flown no straight way to a place it is set on, so that place is the
+   near end from then and its shape says nought on that tick. To undo: leave the kept place where the axis set
+   the stone and turned nothing.
+3. THE FIRST WORD IS ONE STEP, NOT NOUGHT (the release above): the README's short sentence reads "Nought on the
+   tick of a turn or of the release"; the contract's own definition gives one step. I followed the definition.
+   To undo: lay the kept place at the stone's place after its first step.
+
+### MEASURED (all on the merged tree, head 8c08e4d3, the code's own commit; the report's commit on top moves no code)
+
+| what | command | result |
+|---|---|---|
+| red first, before the writer, on the merge of main | `npx vitest run tests/sim/weapons/rune_stones_since_turn.test.ts` with the two src files stashed | 12 of 12 red |
+| the new file with the writer | the same command | 12 of 12 green, exit 0 |
+| the test's teeth: four made faults of the writer, each laid and undone | the same command on each | edge turn's place = the stone's own: rows (4) red, 2 of 12; a held stone keeps its place: rows (5) red, 2 of 12; a foe turn keeps its place: rows (3) red, 2 of 12; nought on the throw: rows (2) red, 2 of 12 |
+| my folder | `nice npx vitest run tests/sim/weapons` | exit 0; 110 files, 3,326 tests: 3,325 passed, 0 failed, 1 skipped (the old OWED skip of blight_curse.real.test.ts); 7:21:53 to 7:41:56 AM MT |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0; 177 files, 1,780 tests: 1,739 passed, 0 failed, 37 skipped, 4 todo; 7:41:57 to 7:52:56 AM MT |
+| the stored rides | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0; 29 of 29 passed, 0 failed; every one of the 17 stored rides (6 of replays/, 11 of judged/) passes the guard, played whole; 7:52:56 to 8:09:39 AM MT |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0, no line of output |
+| the build | `nice npm run build` | exit 0 (dist/ 996 files, 157,868,319 B; removed after, it is in no commit); tsc and build 8:09:39 to 8:10:28 AM MT |
+| the new file at the start view of 1.00 | `/tmp/lay1.sh` (field_zoom_start 1.00, undone after, never committed), then the file | 12 of 12 green, exit 0; 8:12:45 AM MT (the folder run above is at the data's 0.75) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+THE WHOLE `npm test`: NOT RUN (the lead's rule: no owner runs it before handing in).
+tests/scenes, tests/world: NOT RUN (not my folders). STATED: no line of src/scenes or src/world is moved; the
+scene already hands the word on as `arc` (src/scenes/level/model.ts, `if (sh.flight === true && sh.sinceTurn
+!== undefined) it.arc = sh.sinceTurn;`), so from this sha a flown stone's item carries a number where it carried 0.
+
+### THE STORED RIDES: NONE MOVES
+
+MEASURED twice. (a) `nice npx vitest run tests/capture/players-ride.test.ts`: each of the 17 stored rides plays
+whole equal to its own checkpoints (above); tests/bots/replays.test.ts of the quick list holds too. (b) A probe
+of my own, in no commit (a test file laid in tests/sim/weapons and removed after; `nice npx vitest run` on it,
+exit 0, 8:11:38 to 8:28:18 AM MT): every stored ride played whole through `createSim`, each step asked which
+weapons the build holds and whether a listed shape says `sinceTurn`. Steps on which a shape said the word: 0 in
+every ride. `rune_stones` is in no ride's list:
+
+| ride | steps | weapons the build ever held (item/form) |
+|---|---|---|
+| replays/la1-1-all-seed-0.json | 39304 | censer/base, censer/evolved, fireball/base, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, spiked_flail/base |
+| replays/la1-1-death-revive.json | 15053 | blight_curse/base, fireball/base, greatsword/base |
+| replays/la1-1-death.json | 13599 | blight_curse/base, fireball/base, greatsword/base |
+| replays/la1-1-none-seed-0.json | 42146 | blight_curse/base, censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, spiked_flail/base |
+| replays/la1-5-all-seed-0.json | 41835 | blight_curse/base, censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, longbow/evolved, spiked_flail/base |
+| replays/la7-5-all-seed-0.json | 46401 | censer/base, frost_horn/base, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, spiked_flail/base |
+| judged/la1-1-none-seed-20261202-ipad.json | 48170 | censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, longbow/base, thunder_bell/base |
+| judged/la1-1-none-seed-20261202-phone-sideways.json | 49111 | blight_curse/base, censer/base, censer/evolved, greatsword/base, knight_lance/base |
+| judged/la1-1-none-seed-20261202-phone-upright.json | 48260 | censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, longbow/base |
+| judged/la1-1-none-seed-20261202-wide.json | 48097 | censer/base, censer/evolved, greatsword/base, greatsword/evolved, knight_lance/base, longbow/base |
+| judged/la1-1-none-seed-20261203-phone-upright.json | 39553 | comet_flail/fusion, fireball/base, greatsword/base, greatsword/evolved, knight_lance/base, spiked_flail/base, spiked_flail/evolved, thunder_bell/base, thunder_bell/evolved |
+| judged/la1-1-none-seed-20261203-wide.json | 39739 | comet_flail/fusion, fireball/base, greatsword/base, greatsword/evolved, knight_lance/base, spiked_flail/base, spiked_flail/evolved, thunder_bell/base, thunder_bell/evolved |
+| judged/la1-10-all-seed-20261203-ipad.json | 61083 | blight_curse/base, blight_curse/evolved, comet_flail/fusion, fireball/base, greatsword/base, greatsword/evolved, knight_lance/base, knight_lance/evolved, longbow/base, spiked_flail/base, spiked_flail/evolved, thunder_bell/base, thunder_bell/evolved |
+| judged/la1-5-none-seed-20261202-ipad.json | 26912 | censer/base, greatsword/base, knight_lance/base |
+| judged/la1-5-none-seed-20261202-phone-sideways.json | 17327 | censer/base, greatsword/base, knight_lance/base |
+| judged/la1-5-none-seed-20261202-phone-upright.json | 25457 | censer/base, greatsword/base, knight_lance/base |
+| judged/la1-5-none-seed-20261202-wide.json | 43117 | blight_curse/base, censer/base, censer/evolved, greatsword/base, knight_lance/base |
+
+I HAD SAID BEFORE THE MEASURE that it would move rides (my own forecast, in no mail): it was wrong for the rides
+stored today, and the cause is the table, not the hash. STATED (read, not run): the stone's kept place (`tx`,
+`ty`, in the slot's own state) and the shape's word are both hashed (src/sim/contract/hash.ts, rules 1 and 9),
+so a ride on which a Rune Stone flies would hash otherwise from this sha on. No test holds that figure, since
+no such ride is stored. No hit, no place and no number of the game is moved: the folder's older tests hold
+unturned (MEASURED, the folder row above). I recorded no ride.
+
+### FINDINGS FOR OTHERS (STATED: read, not run)
+
+1. THE SCENE'S NOUGHT. src/contracts/world.ts (at `shape`) and model.ts: `arc` 0 "reads both as not told and
+   as nought, and the trace is then drawn as before the word". With this writer a nought is said on the tick of
+   a foe's turn and on a tick a stone is set on an edge, so on those ticks the look (the effects painter's,
+   not yet built on the word as far as I read: no file of src/world reads a flown circle's `arc`) would draw
+   the old trace for one tick; a stone held on the window's edge tick after tick would draw it for as long. MY
+   PICK for its owner: the look draws NO trace on a nought once a weapon writes the word (a second word of the
+   item is the lead's key). Not built: not my folder.
+2. THE RIME GLAIVE is the other flown circle whose way turns (it comes back). It says no `sinceTurn` after this
+   sha: its trace is as before the word. MY PICK: its writer next, red first, on the lead's word. Not built.
+
+### OPEN
+
+- UNKNOWN: how the trace looks in the game with the word (no look reads it yet; no still made).
+
 ## THE SHEET FOR BRANDON: ONE GREATSWORD CUT THROUGH A HALF TURN, BEFORE AND AFTER (Dec 7, 2026, 2:15 AM MT)
 
 The lead's order of Dec 7, 1:48 AM and 2:10 AM MT. A sheet and this report alone; no code, no test, no stored
