@@ -1542,6 +1542,49 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(asked).toEqual(['lob', 'roll', 'ring', 'lob']);
   });
 
+  it('before with `plain`: the plain attack takes the attack\'s place (ENEMIES-bosses.md l.144, l.145: the Keg Lob); it begins at once with its whole wind-up, the attack is not asked for again, and what follows the attack follows', () => {
+    const asked: string[] = [];
+    let plain = false;
+    const seams: BombardierSeams = {};
+    seams.before = (_s, _c, _f, _b, attack) => {
+      asked.push(attack);
+      return plain && attack === 'roll' ? { plain: true } : null;
+    };
+    // The loop as the plain kit has it, for what follows.
+    const kit = fixture(false, seams);
+    const plainLoop = phaseLog(kit, () => {
+      park(kit);
+      return own(kit).loop >= 1;
+    });
+    expect(plainLoop.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['lob', 'roll', 'ring']);
+
+    plain = true;
+    asked.length = 0;
+    const f = fixture(false, seams);
+    until(f, () => own(f).attack === 'lob', 'the loop\'s own Keg Lob');
+    expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 0 });
+    const windup = own(f).until - own(f).from;
+    until(f, () => {
+      park(f);
+      return asked.includes('roll');
+    }, 'the Fuse Roll\'s turn');
+    // On that very tick the Keg Lob has begun in the Fuse Roll's place of the loop, with its whole wind-up.
+    expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 1 });
+    expect(own(f).until - own(f).from).toBe(windup);
+    expect(windup).toBeGreaterThan(0);
+    expect(own(f).inter ?? null).toBeNull();
+    const log = phaseLog(f, () => {
+      park(f);
+      return own(f).loop >= 1;
+    });
+    // The Keg Lob twice, the second in the Fuse Roll's place; the Powder Ring after it; as many rests as the plain loop.
+    expect(log.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['lob', 'ring']);
+    expect(log.filter((l) => l.attack === 'roll')).toHaveLength(0);
+    expect(log.filter((l) => l.phase === 'rest').length + 1).toBe(plainLoop.filter((l) => l.phase === 'rest').length);
+    // Asked once for the Fuse Roll and never for the Keg Lob that took its place; the last is the next loop's first.
+    expect(asked).toEqual(['lob', 'roll', 'ring', 'lob']);
+  });
+
   it('before with `waitS`: it comes to the place, stands there shut for the wait, then open for the seconds, and the attack begins with its full tell; a wait with no opening is never open', () => {
     for (const openS of [T.open, 0]) {
       let answered = 0;
