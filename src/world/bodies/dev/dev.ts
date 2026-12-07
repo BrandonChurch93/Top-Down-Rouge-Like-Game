@@ -1341,6 +1341,12 @@ function rideToSeen(seconds: number, look: string, form: string): { found: { tic
   const st = sim.state;
   return { found: null, tick: st.clock.tick, end: st.run.end === null ? null : String((st.run.end as { kind?: unknown }).kind ?? 'ended'), held: st.enemies.filter(his).length };
 }
+/** What the rules say a body does at the tick the run stands at (Enemy.act: its card, its state and that state's ticks); null where it plays no card or is gone. */
+function actOf(id: number): { tick: number; look: string; form: string; card: string; state: string; since: number; until: number } | null {
+  const st = need().state, e = st.enemies.find((x) => x.id === id);
+  if (!e || !e.act) return null;
+  return { tick: st.clock.tick, look: e.body, form: e.form, card: e.act.card, state: e.act.state, since: e.act.since, until: e.act.until };
+}
 /**
  * The word of the player's Flashing, handed to the page's scene as the app hands it (src/contracts/level-scene.ts,
  * setFlashing: the scene's list and the painters' `sink.flashing`). 'on' takes the word back: the scene as the
@@ -2196,7 +2202,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToSeen, fullestThrough, crowdNow,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToSeen, actOf, fullestThrough, crowdNow,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
