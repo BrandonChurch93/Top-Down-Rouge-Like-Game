@@ -80,6 +80,8 @@ interface Laid {
   barDown: number; under: number[]; others: number;
   /** Whether the carry pins everything in the bar's columns under the plate as it pins the plate. */
   pinned: boolean;
+  /** A part with no room under it hangs under the bar (src/ui/tail-plates.json `hung`: the gate's clock under a Runner's bar): pinned as the plate, in the bar's columns, its top no higher than the bar's foot. */
+  hangs: boolean;
   /** In px: the size the name is drawn at, the size its file sets it at, the family's floor of text. */
   drawnPx: number; fullPx: number; floorPx: number;
   /** In px, as the carried file lays them: how high its plate is, and how far under its plate's top its bar begins. */
@@ -197,6 +199,7 @@ beforeAll(async () => {
             || !(el.box[0] >= bar.box[0]! - SUM_PX && el.box[0] + el.box[2] <= bar.box[0]! + bar.box[2]! + SUM_PX && el.box[1] + el.box[3] / HALF > plate.box[1]! + plate.box[3]!)),
           drawnPx: sizePx * fit, fullPx: size * unit, floorPx: FLOORS[file.shape]!.text_min * unit,
           carriedHigh: plate.box[3]! * unit, carriedBar: (bar.box[1]! - plate.box[1]!) * unit,
+          hangs: file.elements.some((el) => boxed(el) && el !== plate && el !== word && el.pin === pin && HUNG.some((head) => el.part?.startsWith(head) === true) && el.box[0] >= bar.box[0]! - SUM_PX && el.box[0] + el.box[2] <= bar.box[0]! + bar.box[2]! + SUM_PX && el.box[1] >= bar.box[1]! + bar.box[3]! - SUM_PX),
           weight: now.word.weight, boxMid: mid(now.word.rect).y, marked: (now.word as { caps?: boolean }).caps === true, lift: (now.word as { lift?: number }).lift ?? 0,
         });
       }
@@ -213,6 +216,8 @@ function ruled(l: Laid, part: string, oneHigh: number): number {
   return Math.ceil(units / GRID - SUM) * GRID * l.unit;
 }
 const PART = Object.keys(NAME_BARS)[0]!;
+/** The beginnings of the parts that hang under the name's bar with no room under them (src/ui/tail-plates.json `hung`). */
+const HUNG = (tailPlates as unknown as { hung: Record<string, string[]> }).hung[PART] ?? [];
 /** By window: the height of the plate of one line, in px (the lowest plate drawn there). */
 const lowest = new Map<string, number>();
 function oneHigh(shape: string): number {
@@ -223,6 +228,9 @@ function oneHigh(shape: string): number {
 const room = (l: Laid): number => l.bar.width - (EDGES[PART]!.flat_ends![0] + EDGES[PART]!.flat_ends![1]) * (oneHigh(l.shape) / EDGES[PART]!.size[1]) - HALF * CLEAR[PART]![l.shape]! * l.unit;
 /** The smallest size a name may be set at, in px: its file's size less whole steps of the carry's half unit, never under the family's floor of text. */
 const leastPx = (l: Laid): number => l.fullPx - Math.max(0, Math.floor((l.fullPx - l.floorPx) / (GRID * l.unit) + SUM)) * GRID * l.unit;
+/** THE LEAD'S RULING of Dec 7, 2026, 4:18 PM MT (the one case under a Runner's bar): "(a) [...] at 33 px, for that one name under a Runners bar: one plate, one line, nothing else of the block moves, no number of the layout or the strip moves; the clear room to the inner rims is given up for this one case and no other".
+ *  By RULE: where a part with no room under it hangs under the bar (src/ui/tail-plates.json `hung`), a name that one line at the floor holds only WITHOUT the clear room stands so, between the plate's inner rims. */
+const bare = (l: Laid): boolean => l.hangs && l.wide * (leastPx(l) / l.fullPx) > room(l) + SUM_PX && l.wide * (leastPx(l) / l.fullPx) <= room(l) + HALF * CLEAR[PART]![l.shape]! * l.unit + SUM_PX;
 /** A name as it is drawn: its width on one line at the size it is drawn at. */
 const drawnWide = (l: Laid): Laid => ({ ...l, wide: l.wide * (l.drawnPx / l.fullPx) });
 const told = (l: Laid): string => `${l.file} ${l.name}: ${l.lines} lines at ${px(l.drawnPx)} px of ${px(l.fullPx)} (floor ${px(l.floorPx)}), ${px(l.wide)} wide at its full size in ${px(room(l))}, plate ${px(l.plate.x)} ${px(l.plate.width)} by ${px(l.plate.height)}, bar ${px(l.bar.x)} ${px(l.bar.width)}, a plate of one line ${px(oneHigh(l.shape))}`;
@@ -258,7 +266,7 @@ describe('a boss\'s name and its plate: the plate runs with the name; a name too
     const wider = laid.filter((l) => ruled(l, PART, oneHigh(l.shape)) > l.bar.width + SUM_PX);
     console.log(`boss-name-wide: names wider than the bar holds at their full size, by window: ${[...new Set(laid.map((l) => l.shape))].map((s) => `${s} ${new Set(wider.filter((l) => l.shape === s).map((l) => l.name)).size} of ${new Set(laid.filter((l) => l.shape === s).map((l) => l.name)).size}`).join(', ')}`);
     expect(new Set(wider.map((l) => l.shape)).size).toBe(new Set(laid.map((l) => l.shape)).size);
-    const off = wider.filter((l) => (l.lines === 1
+    const off = wider.filter((l) => !bare(l)).filter((l) => (l.lines === 1
       ? !(l.drawnPx < l.fullPx - SUM_PX) || Math.abs(l.plate.width - Math.min(l.bar.width, ruled(drawnWide(l), PART, oneHigh(l.shape)))) > SUM_PX || Math.abs(mid(l.plate).x - mid(l.bar).x) > GRID * l.unit / HALF + SUM_PX || Math.abs(l.plate.height - oneHigh(l.shape)) > SUM_PX
       : l.lines !== HALF || Math.abs(l.drawnPx - l.fullPx) > SUM_PX || Math.abs(l.plate.width - l.bar.width) > SUM_PX || Math.abs(l.plate.x - l.bar.x) > SUM_PX || Math.abs(l.plate.height - oneHigh(l.shape) - Math.ceil(l.line / GRID - SUM) * GRID * l.unit) > SUM_PX)).map(told);
     expect(few(off)).toEqual(few([]));
@@ -272,9 +280,21 @@ describe('a boss\'s name and its plate: the plate runs with the name; a name too
     const off = [
       ...laid.filter((l) => l.drawnPx < l.floorPx - SUM_PX).map((l) => `under the floor: ${told(l)}`),
       ...small.filter((l) => l.wide <= room(l) + SUM_PX).map((l) => `set smaller with room for its full size: ${told(l)}`),
-      ...small.filter((l) => l.wide * (l.drawnPx / l.fullPx) > room(l) + SUM_PX || l.wide * ((l.drawnPx + GRID * l.unit) / l.fullPx) <= room(l) - SUM_PX).map((l) => `not at the largest half unit the bar holds: ${told(l)}`),
+      ...small.filter((l) => !bare(l)).filter((l) => l.wide * (l.drawnPx / l.fullPx) > room(l) + SUM_PX || l.wide * ((l.drawnPx + GRID * l.unit) / l.fullPx) <= room(l) - SUM_PX).map((l) => `not at the largest half unit the bar holds: ${told(l)}`),
       ...laid.filter((l) => l.lines !== 1 && l.wide * (leastPx(l) / l.fullPx) <= room(l) - SUM_PX).map((l) => `on two lines with room for one line at the floor: ${told(l)}`),
-      ...laid.filter((l) => l.lines === 1 && l.wide * (leastPx(l) / l.fullPx) > room(l) + SUM_PX).map((l) => `on one line with no room at the floor: ${told(l)}`),
+      ...laid.filter((l) => !bare(l)).filter((l) => l.lines === 1 && l.wide * (leastPx(l) / l.fullPx) > room(l) + SUM_PX).map((l) => `on one line with no room at the floor: ${told(l)}`),
+    ];
+    expect(few(off)).toEqual(few([]));
+  }, WIDE_MS);
+
+  // THE LEAD'S RULING of Dec 7, 2026, 4:18 PM MT (see `bare`); the plan's line, game-plan/SCREENS-run.md l.993, as he read it: the block never covers the arena floor.
+  it('where a part with no room under it hangs under the bar, a name that one line at the floor holds only without the clear room stands on ONE line at the floor on a plate of one line as wide as the bar; every other name of one line keeps the clear room', () => {
+    const cases = laid.filter(bare);
+    console.log(`boss-name-wide: WITHOUT THE CLEAR ROOM: ${cases.length} laid, ${new Set(cases.map((l) => l.name)).size} names in ${new Set(cases.map((l) => l.file)).size} files, by window ${[...new Set(cases.map((l) => l.shape))].join(', ')}`);
+    expect(cases.length).toBeGreaterThan(0);
+    const off = [
+      ...cases.filter((l) => l.lines !== 1 || Math.abs(l.drawnPx - leastPx(l)) > SUM_PX || Math.abs(l.plate.width - l.bar.width) > SUM_PX || Math.abs(l.plate.x - l.bar.x) > SUM_PX || Math.abs(l.plate.height - oneHigh(l.shape)) > SUM_PX).map((l) => `not on one line at the floor on the bar's width: ${told(l)}`),
+      ...laid.filter((l) => !bare(l) && l.lines === 1 && l.wide * (l.drawnPx / l.fullPx) > room(l) + SUM_PX).map((l) => `the clear room lost: ${told(l)}`),
     ];
     expect(few(off)).toEqual(few([]));
   }, WIDE_MS);

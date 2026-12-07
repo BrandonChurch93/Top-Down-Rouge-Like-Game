@@ -806,6 +806,8 @@ function plateGroupsIn(screen: string, elements: readonly LayoutElement[], lines
 /** THE PLATES THAT RUN WITH A NAME (src/ui/tail-plates.json `names`): each with the beginning of the parts of the bar it stands on. */
 const NAME_BARS = (tailPlates as unknown as { names: Record<string, string> }).names;
 /** By such a plate, then window: the room the carry keeps clear between a name's end and the plate's inner rim, at each end, in the file's units (src/ui/name-plates.json). */
+/** THE PARTS THAT HANG UNDER A NAME'S BAR WITH NO ROOM UNDER THEM, by the name's plate, each by the beginning of its part (src/ui/tail-plates.json `hung`: the gate's clock under a Runner's bar; the lead's ruling of Dec 7, 2026, 4:18 PM MT). */
+const NAME_HUNG = (tailPlates as unknown as { hung: Record<string, string[]> }).hung;
 const NAME_CLEAR = (namePlateRooms as unknown as { clear: Record<string, Record<string, number>> }).clear;
 /** The carry lays its boxes on half units. */
 const GRID = 1 / HALF;
@@ -881,15 +883,24 @@ export function namePlates<F extends { shape: string; elements: LayoutElement[] 
     const floor = name.least === undefined ? name.size : Math.min(name.least, name.size);
     let size: number | null = null;
     for (let s = name.size; s >= floor - ROUNDING && size === null; s -= GRID) if (half(name.wide * (s / name.size) + clear * HALF + ends(oneHigh)) <= bar.box[2]) size = s;
+    // NO ROOM UNDER THE BLOCK (the lead's ruling of Dec 7, 2026, 4:18 PM MT: "one plate, one line, nothing else of the block moves [...] the clear room to the inner rims is given up for this one case and no other"):
+    // where a part of `hung` hangs under the bar, a plate one line higher would push it under the strip the rules and the camera hold; a name the floor holds between the plate's inner rims stands there on ONE line at the floor, without the clear room.
+    const hung = NAME_HUNG[plate.part!] ?? [];
+    const bare = size === null && half(name.wide * (floor / name.size) + ends(oneHigh)) <= bar.box[2] && now.some((el) => {
+      const box = boxOf(el);
+      return box !== null && el.pin === plate.pin && hung.some((head) => el.part?.startsWith(head) === true)
+        && box[0] >= bar.box[0] - ROUNDING && box[0] + box[2] <= bar.box[0] + bar.box[2] + ROUNDING && box[1] >= bar.box[1] + bar.box[3] - ROUNDING;
+    });
+    if (bare) size = floor;
     // TWO LINES, at the full size: a name the floor does not hold on one.
     const two = size === null;
     const drawn = size ?? name.size;
     const line = name.line * (drawn / name.size);
     const high = two ? oneHigh + step : oneHigh;
-    const wide = two ? bar.box[2] : half(name.wide * (drawn / name.size) + clear * HALF + ends(oneHigh));
-    const x = two ? bar.box[0] : Math.floor((midX(bar.box) - wide / HALF) / GRID + ROUNDING) * GRID;
+    const wide = two || bare ? bar.box[2] : half(name.wide * (drawn / name.size) + clear * HALF + ends(oneHigh));
+    const x = two || bare ? bar.box[0] : Math.floor((midX(bar.box) - wide / HALF) / GRID + ROUNDING) * GRID;
     const lines = two ? HALF : 1;
-    const room = wide - ends(high) - clear * HALF;
+    const room = wide - ends(high) - (bare ? 0 : clear * HALF);
     const tall = half(line * lines);
     // Up and down: one line by the box's middle (the composer sets it by its capitals); two by their ink, the block's middle under the ink's by what the baseline stands under a line's middle less half the capitals.
     const caps = capsOf(drawn, name.weight);
