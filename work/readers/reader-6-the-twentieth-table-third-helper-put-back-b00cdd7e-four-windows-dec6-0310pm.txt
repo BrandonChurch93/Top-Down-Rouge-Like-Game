@@ -1,0 +1,106 @@
+READER 6, TABLE 20: the put-back of the third helper, four windows
+Head measured: b00cdd7e4ac4e936237b0af367f7fe162f3e32da (tree d2db27ea8547c1e11ebd45c094c763e6a2a5c022), one commit over 239bda98; f957cb44 is an ancestor; 1d699623 and 9a564e74 are NOT (so the escape track here is the old, smaller one).
+Walk: /home/user/b00, four windows, 12 screens, PASS 249, built and walked by me 2:54 PM MT Dec 6. Written 3:10 PM MT (clock read).
+Compared with my own walks of f957cb44 (computer, iPad), 239bda98 (four windows) and the landed main 7e5612b0 (four windows).
+I changed nothing, committed nothing, pushed nothing. The tests: NOT RUN by me.
+Every figure below is MEASURED on the stills unless it says STATED, LOOKED or UNKNOWN. "T" and "B" are the clear rows over and under the capitals; + is high, - is low.
+
+IN SHORT
+- R1 tags, R2 and R3 pale pills, R4 chest ribbons, R5 ribbon over the diamond rule: ALL PUT BACK. None of table 19's five faults is left on this head.
+- N1 (boss name) and N2 (key caps): STILL CURED, pixel for pixel as on 239bda98, four windows.
+- Computer and iPad: every word is pixel-exact as f957cb44 but for N1 and N2. What else differs is paint on the panels' rims only (item 6).
+- NO NEW FAULT of this commit in any window.
+- TWO THINGS FOR YOUR RULING, neither made by this commit: G1 the no-tail word on the pale pill stands 2 px (phones) and 4 px (iPad) under the tailed word's line; G2 the sideways chest names on the overflow and the peak of three stand 2.0 to 2.5 low, the landed main's own pixels.
+- STILL OPEN, carried: R6 "Escaping" on the phones (4.5 and 3.0 high, yours for the round after); C21 (kit row (v)); C24; P29; the wax seal row (apps builder).
+- ONE CORRECTION OF MINE (item 2): "Holy" on the phones keeps exactly 2 clear rows, not "2 or 3"; and on the landed main it kept 1, not 2.
+
+1. R1, THE TAGS UNDER THE BOSS BAR: PUT BACK
+   Computer and iPad: the tag band (y205..285 / y325..425) is pixel-exact as f957cb44 in 8 stills each. Table 18's figures stand: computer capitals y231..253 on the face y227..259 (+1.0 by the face, 0.0 between the gold lines); iPad 0.0 by the face.
+   Window     capitals      lit face          by the face     gold lines     between the gold lines
+   sideways   y320..353     y314..360         T6 B7 (+0.5)    y309 / y362    -1.0
+   sideways, a ride's tag   y319..353                         (+1.0)
+   sideways "One health for both"  y321..356 on y317..363: T4 B7 (+1.5); gold 0.0
+   upright    y554..588     y547..598         T7 B10 (+1.5)   y542 / y600    T11 B11 (0.0)   all five tags
+   upright, the twin's plate: 3 rows lower as a whole (gold y545 / y603, capitals y557..591), same figures.
+   All inside the mark. On 239bda98 the tags stood high: computer 4.0, iPad 5.0, sideways 5.5, upright 5.5 (table 19); the upright tags were so on the landed main too. Cured here on all four.
+   UNKNOWN: "as on f957cb44" on the phones; f957cb44 was never walked there.
+
+2. R2 AND R3, THE PALE PILL ("Steel", "Holy"): PUT BACK
+   Computer and iPad: the nine Level Up stills are pixel-exact as f957cb44 from y380 (computer) and y600 (iPad) down.
+
+   THE ONE FIGURE YOU ASKED FOR, "Holy" on the phones
+   The face, read once on the kit's own picture (public/assets/ui/kit/pill.pale.png, 54 rows): the lit flat face is rows 9..45, 37 rows. Row 8 over it is 5 darker and row 46 under it is 6 darker than the face (173): neither is face by D1 (within 4). Row 47 is the bright lip.
+   On the phones the pill is drawn 60 rows tall (x 1.111): 37 rows become 41.1. On the letter-free columns of the stills the face reads 42 rows on both phones (upright y1275..1316, sideways y630..671).
+   The wobble was my tool's, not the game's: pill.py let a row in at "within 6", so the seam row (kit row 46) came in on some stills (43) and the first row fell out on others (41). Set to D1's 4 and read on letter-free columns it is 42 every time.
+
+   Window     capitals      tail to   face           against the middle   clear rows under the tail   against the line of the rule
+   upright    y1281..1305   y1314     y1275..1316    T6 B11 = 2.5 high    2 (y1315, y1316)            0.0, on the line
+   sideways   y636..660     y669      y630..671      T6 B11 = 2.5 high    2                           0.0, on the line
+   All 14 tailed pills of the two phones read 2 clear rows. Capitals in the middle would put the tail on the seam row: the lift is needed, and it is exactly the rule's.
+   CORRECTION: my first word said "2 or 3 clear" and "on the landed main the tail stood at exactly 2". By D1 the landed main kept 1 clear row (capitals y1282..1306, tail y1315) and 239bda98 kept 3. This head is the one that stands on the line.
+
+   "Steel" (no tail) on the phones' Level Up cards: capitals y775..799 on the face y767..808: T8 B9 = +0.5. (239bda98 T5 B12 = +3.5; landed T7 B10 = +1.5.) Lesson pills T7..8 B9 (+0.5 to +1.0), unchanged.
+
+   The same measure laid on the computer and the iPad (same pixels as f957cb44; table 18 gave them by the pill's grey box, here by the D1 face):
+   Window     face (rows)       "Holy"                                   "Steel"
+   computer   y504..528 (25)    T2 B6, tail to y528: 0 clear (C21)       T2 B6 on the cards (same line); lesson pills T4 B4 (0.0)
+   iPad       y780..813 (34)    T1 B11, tail to y810: 3 clear,           T5 B7 (+1.0)
+                                1.0 over the line of the rule
+   Computer: table 18 gave the lit face as y509..524; read again on letter-free columns it is y504..528. The finding is table 17's: the tail on the face's last row. The plate is too low for any line (the rule's line would be T0, 4.0 high): C21, the kit builder's row (v), as you ruled.
+   iPad "Holy" 1.0 over the line: listed, no fault, by your word of 3:01 PM.
+
+   G1, FOR YOUR RULING: on one pill the no-tail word and the tailed word stand on two lines.
+   Window     tailed word's line   no-tail word   apart
+   upright    T6                   T8             2 px
+   sideways   T6                   T8             2 px
+   iPad       T1                   T5             4 px
+   computer   T2                   T2             0 (Level Up cards)
+   By "the word holds each word" (10:17 AM) both are right. By "one plate, one line, never by the letters" (6:41 AM, 2:20 PM) the no-tail word is 2 px low on the phones (on the mark's edge) and 4 px low on the iPad (over it). The iPad's is f957cb44's own pixel, not this commit's. I do not call it. On the phones the two pills stand one under the other (same columns x882..1067, different rows), never side by side.
+
+3. N1 AND N2: STILL CURED
+   The name plate band is pixel-exact as 239bda98 in 14 boss bar and hud stills on each of the four windows. The Pause stills are pixel-exact as 239bda98 on the four windows. Table 19's figures stand.
+
+4. R4, THE CHEST RIBBONS: PUT BACK
+   Computer and iPad: chest and lesson stills pixel-exact as f957cb44 (20 of 21, 19 of 20; the one other differs by the kit's rim only).
+   Phones, between the gold lines:
+   Window     still                        rows between   capitals       mark            tail clear   landed main
+   upright    summaries of three           110            T39 B37        -1.0            25           the same pixels
+   upright    same, the tailed name                       T38 B37        -0.5            25           the same
+   upright    summary of one               65             T16 B15        -0.5                         +0.5
+   upright    peak of one                  79             T17 B17         0.0                         +3.0
+   upright    peak of three                65             T15..16 B15    -0.5 to 0.0     3            +0.5 to +1.0
+   sideways   summaries of three                          T15..16 B15    -0.5 to 0.0     3            +0.5 to +1.0, tail 4
+   sideways   summary of one                                             -0.5
+   sideways   peak of one                                                 0.0
+   sideways   overflow, peak of three      69             T19..20 B15    -2.0 to -2.5    3            the same pixels (G2)
+   On 239bda98 these stood 1.5 to 6.5 off on taller ribbons (78 to 134 rows).
+
+   G2, FOR YOUR RULING: sideways, the names on the chest overflow and on the peak of three stand 2.0 low (tailed names) and 2.5 low (no tail) between the gold lines y517 / y587 (peak of three y550 / y620). 2.5 is over the mark by the plain rule. They are the landed main's pixels exactly, and table 19 listed the same figure for landed; this commit did not make it. The ribbon there is 4 rows taller at the top than on the summaries, with the same 15 rows under the word. Crop sent.
+
+5. R5, THE RIBBON OVER THE GOLD DIAMOND RULE: PUT BACK
+   Window     ribbon with its rim ends   the diamond rule begins   clear rows   on 239bda98
+   sideways   y604                       y608                      3            0, 4 rows covered
+   upright    y1054                      y1058                     3            0, 8 rows covered
+   Row for row the same as the landed main in the nine columns about the diamond. Computer and iPad: the chest stills are pixel-exact as f957cb44. Crop sent.
+
+6. WHAT ELSE DIFFERS FROM f957cb44 ON THE COMPUTER AND THE iPad (the kit merges, 3e3a19f6 STATED)
+   Exact stills: computer 38 of 63, iPad 30 of 62.
+   - Boss bar stills: the name plate only (N1).
+   - Pause: two key caps (N2), computer x395..463 and x594..690, y937..981.
+   - Defeat, Victory, Revive prompt, Pause, Level Up build strip: only thin strips along the four rims of the panel, 17 to 19 px wide on the computer, 29 to 32 on the iPad; the top strip stops either side of the wax seal. No changed pixel lies anywhere else, so no word moved. LOOKED at the four panels on the computer as well: rims only. Sheet sent.
+   - iPad Title stills: about 225 px, each within 3 of 765 (1 level a channel), in the box x404..1642, y280..417 or y424..561. Not to be seen.
+
+7. THE REST OF THE PHONES
+   Against 239bda98 the phones differ ONLY inside the tag bands, the chest ribbon bands and the pale pills' words (40 of 62 and 41 of 62 stills exact; in the others every changed pixel lies in those boxes). So table 19's figures stand exactly for:
+   - R6 "Escaping": upright 4.5 high by the face, sideways 3.0 high, tail 4 clear. OPEN, with you for the round after.
+   - Counter "1 of 3" 0.0; lesson plate "Hold to ride" +0.5, 1.5 to 2.0 left; tool row within 1.0; "Relic" and "New" +0.5; "+550" 1.0 low upright, 0.0 sideways. No fault.
+
+8. CARRIED OPEN (STATED from tables 18, 19, 19b; not measured again, same pixels as f957cb44)
+   C21 pale pill "Holy" on the computer (kit builder's row (v)); C24 Skip of two lines (goes with G2's Skip); P29 "+550" on the iPad 2.5 low; the wax seal over the dimmed strip on Settings and Credits from Pause (apps builder, after T53).
+   E1 ("Escaping" on the larger track, iPad) is NOT on this head: here the track is the old one, as f957cb44. To be measured on the second head when its sha is named.
+
+9. UNKNOWN
+   Text size 125 and 150; a live ride; a tailed name on a ride's bar (no still shows one); the tests; "as on f957cb44" on the phones.
+
+FILES
+/home/user/look/send20/ : this table and six crops. Tools: pill.py (now D1's 4 by FT=4), pface.py (letter-free columns), rib.py, diam.py, exq.py.

@@ -1314,3 +1314,14 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Additive, both. No item of the state and no maker's line is moved: no stored ride and no hash moves.
 - PICK (`world.ts`, at `solids`; the lead's word "whose foot reaches the band"; `game-plan/BALANCE-feel.md` l.132): a solid reaches the band where any part of its capsule lies between the two reaches, as the field reads a prop's foot. To undo: the scene's fill alone.
 - Held by `tests/sim/contract/world-seen-spent.test.ts` (3 tests; red first 2 of 3 and tsc 6 lines, e693cbd7) and `tests/sim/contract/world-wall-solids.test.ts` (3 tests; red first 2 of 3 and tsc 11 lines, b21acd4a).
+
+### A signature's neutral ground: `BossFight.grounds` (Dec 6, 2026, 5:03 PM MT; `kit/REQUESTS.md` R26, the lead's yes of Dec 3, 4:12 AM MT; the mapper's row O275; the lead's yes to the row and the pick, Dec 6, 5:02 PM MT)
+
+- The fault a player meets: the Hollow Sentinel of land 2 offers Crossed Graft and its card tells him to "Ride across the marked seam" (`game-plan/boss-cards/LA2-blackwood-weald.md` l.34); the seam stood in `fight.own['breaker.la2']` (`src/sim/boss/breaker-la2.ts`) and was drawn by nobody.
+- THE KEY (`types.ts`): `grounds?: FightGround[]` on `BossFight`; `FightGround { id; kind; shape; since; until; state?; stateSince?; side? }`. Ground that is shown and is no hazard: it hurts nobody, stops nobody and slows nobody, and no rule reads it. A ground stands in the list from its `since` and only while `until` is ahead of the world's tick; absent: none is shown; never empty.
+- THE ONE READING (`grounds.ts`): `groundsOf(fight)`, an empty list where there is none.
+- THE GUARD (`grounds.ts`, `groundStrays(fight, tick?)`): the form of every ground, and with the world's tick that none is said before it is shown or stands past its end. A row of the bed.
+- Additive. Hashed where given, in id order, so a ride moves from the commit of the first signature that writes it, not from this one.
+- PICK (`types.ts`, at `FightGround`; LA2-blackwood-weald.md l.32, l.33): `kind` and `state` are open words their owner gives, as `role` and `pose` are, and `side` is the one fact of a line the plan asks beside them. To undo: a closed list and one clause of the guard.
+- Who: the boss's builder writes it (Crossed Graft's seam first; the Hart's arrow, R45, may follow); the scene's builder lists it; the marks' painter has the look. No line of theirs is moved here.
+- Held by `tests/sim/contract/fight-grounds.test.ts` (8 tests). Red first: 7 of 8 and tsc 2 lines (05f531de).

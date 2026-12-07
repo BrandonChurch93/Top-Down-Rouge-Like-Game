@@ -13,12 +13,19 @@
 // on, as wide as the caller says (the longest range of the elite's two cards), at his own speed, by his own
 // steering. He comes into and out of each card's range as a rider does who neither flees nor waits; no card is
 // handed a place.
-// PICK (no plan line names a test's rider; the lead's YES of Dec 6, 2026, 9:58 AM MT): this rider. To undo:
-// `inputs` below.
+// HE GOES ROUND WHAT HOLDS HIM (the lead's yes of Dec 6, 2026, 12:29 PM MT, tests only). The circle's steering
+// alone pressed him square into a log on one ride (LA3.2, seed 20261203: the game slides a rider along a solid
+// by the part of his steering that lies along it, so he came to rest where none of it did, and stood there
+// from about tick 300 until his own weapons had killed the elite). A rider who neither flees nor waits does
+// not stand in a log: where the step his steering asks for would end inside a solid of the level, he steers
+// along that solid's side instead, the way round that goes with his circle. The step asked of him is one
+// tick of his mount's own speed, and his body is the rider's own (rider_body_radius_L), both read by name.
+// PICK (no plan line names a test's rider; the lead's YES of Dec 6, 2026, 9:58 AM MT, and of 12:29 PM for the
+// way round): this rider. To undo: `inputs` below (the way round alone: `round`).
 // The view is the level's own, as the data lays it (field_zoom_start): no bed is laid here.
 // No number of the game is typed: each is read by its name.
 import { hypot } from '../../../../src/core/math';
-import { STEER_GRID, buildData, firstRideStart } from '../../../../src/sim/contract/index';
+import { STEER_GRID, buildData, firstRideStart, solidGap, solidNormal, solidsOf, stepSeconds } from '../../../../src/sim/contract/index';
 import type { DataId, Hazard, InputBody, LevelId, Modules, RunStart, State } from '../../../../src/sim/contract/index';
 import { eliteCards } from '../../../../src/sim/enemies/elites/index';
 import { buildModules, createSim } from '../../../../src/sim/index';
@@ -47,6 +54,8 @@ export interface Ride {
   /** The elite: his number and his body. */
   id: number;
   body: DataId;
+  /** The middle of the knight's circle. */
+  mid: { readonly x: number; readonly y: number };
   step(): SimEvent[];
 }
 
@@ -107,13 +116,34 @@ export function rideOf(level: LevelId, slot: number, far: number, seed: number):
     const x = -uy * along + ux * off;
     const y = ux * along + uy * off;
     const n = hypot(x, y);
-    return n > 0 ? [{ type: 'steer', x: Math.round((x / n) * STEER_GRID) + 0, y: Math.round((y / n) * STEER_GRID) + 0 }] : [];
+    if (!(n > 0)) return [];
+    const [sx, sy] = round(x / n, y / n, -uy, ux);
+    return [{ type: 'steer', x: Math.round(sx * STEER_GRID) + 0, y: Math.round(sy * STEER_GRID) + 0 }];
+  };
+  /**
+   * The way round: the steering (sx, sy), of length 1, as it is, unless one tick of it at his mount's speed
+   * would end his body inside a solid of the level. Then: along that solid's side, of its two ways the one
+   * that goes with the circle (ax, ay), the same one each time where neither does.
+   */
+  const round = (sx: number, sy: number, ax: number, ay: number): [number, number] => {
+    const body = sim.data.number('rider_body_radius_L');
+    const reach = state.build.derived.mountSpeed * stepSeconds();
+    const px = state.rider.pos.x + sx * reach;
+    const py = state.rider.pos.y + sy * reach;
+    for (const solid of solidsOf(state)) {
+      if (!(solidGap(solid.shape, px, py, body) < 0)) continue;
+      const out = solidNormal(solid.shape, state.rider.pos.x, state.rider.pos.y);
+      const with_ = -out.y * ax + out.x * ay;
+      return with_ < 0 ? [out.y, -out.x] : [-out.y, out.x];
+    }
+    return [sx, sy];
   };
   const ride: Ride = {
     sim,
     state,
     id: -1,
     body: '' as DataId,
+    mid,
     step() {
       state.rider.hp = state.rider.maxHp;
       const events = sim.step(inputs()).events;
