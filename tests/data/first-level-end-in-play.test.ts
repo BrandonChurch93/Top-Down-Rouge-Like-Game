@@ -185,6 +185,34 @@ describe('the first level comes to its end where the data says, in play', () => 
     expect(gold.lines['chest_gold_at_end'] ?? 0).toBeLessThanOrEqual(onGround * most);
   }, RUNS_THE_LOOP_MS);
 
+  it('gives the first chest of a later run the count of its roll, not the first run\'s', () => {
+    // Exact rules D2 (l.49) is the first run's alone (BALANCE.md l.1055: "later runs and later chests roll as
+    // usual"): the same start with the first run behind it, ridden to its first chest opened.
+    expect(start.firstRun).toBe(true);
+    const later = { ...start, firstRun: false } as RunStart;
+    const sim = createSim(later, SEED, 'computer', buildModules());
+    const state = sim.state;
+    const answers = new EveryTickRider(SEED);
+    const golds = settingNumbers('chest_gold');
+    const counts = Object.keys(S['chest_odds']!.value as Record<string, number>).map(Number).sort((a, b) => a - b);
+    const stored = new Map<number, number>();
+    let opened: Of<'chestOpened'> | null = null;
+    const cap = ticksOf(level.lengthS) * 3;
+    for (let steps = 0; state.run.end === null && opened === null && steps < cap; steps += 1) {
+      const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
+      for (const e of report.events) {
+        if (e.type === 'chestDropped') {
+          const chest = state.field.chests.find((c) => c.id === e.id);
+          if (chest) stored.set(e.id, chest.baseGold);
+        }
+        if (e.type === 'chestOpened' && opened === null) opened = e;
+      }
+    }
+    expect(opened, 'a chest is opened before the level ends').not.toBeNull();
+    console.log(`first level, seed ${SEED}, a later run: the first chest opened at ${seconds(state.clock.tick)} s holds ${opened!.count} and stored ${stored.get(opened!.id)} gold`);
+    expect(golds[counts.indexOf(opened!.count)]).toBe(stored.get(opened!.id));
+  }, RUNS_THE_LOOP_MS);
+
   it('drops no more chests than the level has elites and fights before its last', () => {
     // game-plan/BALANCE.md l.55, "Chests per clear": "The spine's count: 5 elites plus middle bosses";
     // game-plan/BALANCE-build.md l.128: "Each eligible killed elite and middle boss, not the last boss".
