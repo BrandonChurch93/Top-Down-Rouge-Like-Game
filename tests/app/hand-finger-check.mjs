@@ -27,6 +27,11 @@
 //      off that card it chooses nothing;
 //   9. with `--choose=mouse` the choice of 7 is the mouse's: pressed on the card and held it chooses nothing,
 //      and its release on the same card chooses.
+//  10. THE BANISH PROMPT'S TWO BUTTONS (the lead's ruling of Dec 6, 2026, 9:25 PM MT, on reader 6's table 27:
+//      "the panel's CANCEL and BANISH at the finger down" is a fault): the prompt opened by taps (the Banish
+//      tool, then a card), a finger down on CANCEL and held answers nothing, and its lift cancels with the
+//      charge unspent; opened again, a finger down on BANISH and held answers nothing, slid off and lifted
+//      it answers nothing, and a tap on BANISH banishes: the prompt closes and the charge is spent.
 // Last line: `hand-finger: PASS` or `hand-finger: FAIL`; exit code 0 only on PASS.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -120,6 +125,7 @@ try {
       cards: hand === null ? null : JSON.stringify(hand.cards),
       charges: state === null ? null : JSON.stringify(state.charges),
       part: (ui.handMoment ?? null) === null ? null : ui.handMoment.name,
+      ask: hand === null ? null : hand.banishAsk,
       detail: ui.handDetail ?? null,
       paused: state !== null && state.run.pause !== null,
       pictures: window.__handFinger.pictures,
@@ -284,6 +290,59 @@ try {
     `${name}: the mouse pressed on ${LAST_CARD} and held chose nothing at the press (${JSON.stringify(press === null ? null : { part: press.held.part, hand: press.held.hand })})`);
   say(press !== null && press.after.part === 'rest' && same(press.before, press.after),
     `${name}: the mouse released off the card chose nothing (${JSON.stringify(press === null ? null : { part: press.after.part, hand: press.after.hand })})`);
+
+  // 10. The Banish prompt's two buttons under the finger.
+  const BANISH_TOOL = 'run.card.tool_banish';
+  const CONFIRM = 'run.card.banish_confirm';
+  const CANCEL = 'run.card.cancel';
+  /** The prompt stands (or, `up` false, is gone) and the hand takes a press. */
+  const prompt = (up) => until(`the Banish prompt ${up ? 'up' : 'gone'}`, (want) => {
+    const s = window.game.state();
+    const o = s ? s.run.overlay : null;
+    return !!o && o.kind === 'hand' && s.run.pause === null && (o.banishAsk !== null) === want && s.run.gateTick >= o.inputFrom && window.game.controls().some((b) => b.id === (want ? 'run.card.cancel' : 'card:0'));
+  }, up, FOCUS_MS);
+  /** The prompt opened as a player opens it: a tap on the tool, a tap on a card. */
+  const openPrompt = async () => {
+    if (!await atRest()) return false;
+    await finger('pointerdown', BANISH_TOOL);
+    await finger('pointerup', BANISH_TOOL);
+    await pictures(AFTER);
+    await finger('pointerdown', LAST_CARD);
+    await finger('pointerup', LAST_CARD);
+    return prompt(true);
+  };
+  let panel = null;
+  if (tool !== null && tool.fault === undefined && await atRest()) {
+    const before = await read();
+    const up = await openPrompt();
+    await pictures(AFTER);
+    await finger('pointerdown', CANCEL);
+    await pictures(AFTER);
+    const held = await read();
+    await finger('pointerup', CANCEL);
+    const gone = await prompt(false);
+    const cancelled = await read();
+    const again = await openPrompt();
+    await pictures(AFTER);
+    await finger('pointerdown', CONFIRM);
+    await pictures(AFTER);
+    const heldOn = await read();
+    await finger('pointermove', CONFIRM, 2);
+    await finger('pointerup', CONFIRM, 2);
+    await pictures(AFTER);
+    const slidOff = await read();
+    await finger('pointerdown', CONFIRM);
+    await finger('pointerup', CONFIRM);
+    const done = await prompt(false);
+    panel = { before, up, held, gone, cancelled, again, heldOn, slidOff, done, after: await read() };
+  }
+  const asks = (r) => r !== undefined && r.ask !== null && r.ask !== undefined;
+  say(panel !== null && panel.up && panel.again, `${name}: the Banish prompt opens by a tap on the tool and a tap on ${LAST_CARD} (${JSON.stringify(panel === null ? null : { first: panel.up, again: panel.again })})`);
+  say(panel !== null && panel.up && asks(panel.held), `${name}: a finger down on CANCEL and held answers nothing (${JSON.stringify(panel === null ? null : { ask: panel.held.ask })})`);
+  say(panel !== null && panel.gone && !asks(panel.cancelled) && same(panel.before, panel.cancelled), `${name}: its lift cancels, the charge unspent and the cards as they were (${JSON.stringify(panel === null ? null : { ask: panel.cancelled.ask, charges: panel.cancelled.charges })})`);
+  say(panel !== null && panel.again && asks(panel.heldOn), `${name}: a finger down on BANISH and held answers nothing (${JSON.stringify(panel === null ? null : { ask: panel.heldOn.ask })})`);
+  say(panel !== null && panel.again && asks(panel.slidOff), `${name}: slid off BANISH and lifted it answers nothing (${JSON.stringify(panel === null ? null : { ask: panel.slidOff.ask })})`);
+  say(panel !== null && panel.done && !asks(panel.after) && panel.after.charges !== panel.before.charges && panel.after.hand === panel.before.hand, `${name}: a tap on BANISH banishes: the prompt closes and the charge is spent (${JSON.stringify(panel === null ? null : { ask: panel.after.ask, charges: panel.after.charges, from: panel.before.charges })})`);
 
   // 7 and 9. A tap chooses; or the mouse's release on the card it pressed.
   let tap = null;
