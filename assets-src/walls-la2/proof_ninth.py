@@ -29,7 +29,7 @@ Written, not asserted: the longest straight stretch of each foot's outline; the 
 """
 import importlib.util, json, os, shutil, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -293,8 +293,7 @@ def main():
     assert not np.array_equal(np.asarray(close(sL['8'])), np.asarray(close(sL['held']))) and not np.array_equal(np.asarray(close(sL['now'])), np.asarray(close(sL['held'])))
     for old_page in os.listdir(OUT):
         if 'rim of trees and roots, ninth sheet' in old_page and old_page.endswith('.jpg'): os.remove(os.path.join(OUT, old_page))
-    p35.page(f"{T}: take 8's leaves with their reach held to today's and lapped a few px over the wall; one new take of the right side, not cut; nothing cut into a piece; laid as a mock, the view at the data's start, the bodies as on main {MAIN[:8]}", under_t, legend,
-             [(f"THE LEFT WALL ON THE UPRIGHT PHONE, 100 percent, {ww_} columns by {wh_} rows",
+    blocks = [(f"THE LEFT WALL ON THE UPRIGHT PHONE, 100 percent, {ww_} columns by {wh_} rows",
                [[("TODAY'S FOOT (the seventh sheet's cut).", wall_l(sL['now']), []),
                  ("TAKE 8'S LEAVES AS THE EIGHTH SHEET LAID THEM: under the run, their own reach.", wall_l(sL['8']), []),
                  ("TAKE 8'S LEAVES HELD TO TODAY'S REACH AND LAPPED OVER THE WALL, by script.", wall_l(sL['held']), [])]]),
@@ -302,10 +301,14 @@ def main():
                [[("TODAY'S FOOT.", close(sL['now']), []),
                  ("TAKE 8 AS THE EIGHTH LAID IT: the leaves begin on the line.", close(sL['8']), []),
                  ("TAKE 8 HELD AND LAPPED: the leaves go over the wall's edge.", close(sL['held']), [])]]),
-              (f"THE RIGHT WALL ON THE UPRIGHT PHONE, 100 percent, {ww_} columns by {wh_} rows; and the takes as the tool gave them, on grey, one px of {SHOWN_TAKE}",
+              (f"THE RIGHT WALL ON THE UPRIGHT PHONE, 100 percent; and take 10 whole on grey, one px of {SHOWN_TAKE}",
                [[("AS CUT NOW (take 5, cut by make.py).", wall_r(sR['now']), []),
                  ("TAKE 10, NOT CUT: its foot, bark and lightness as the tool gave them.", wall_r(sR['10']), []),
-                 ("TAKE 10 WHOLE. The file on disk is untouched.", on_grey(TAKE10), [])]])],
+                 ("TAKE 10 WHOLE. The file on disk is untouched.", on_grey(TAKE10), [])]])]
+    wide_page = max(sum(pic.width for _, pic, _ in row) + 14 * (len(row) - 1) for _, rows in blocks for row in rows)       # the page's width less its two margins (proof35.py, page)
+    probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    for heading, _ in blocks: assert probe.textlength(heading, font=p25.font(23, True)) <= wide_page, ('a heading is wider than the page and would be cut', heading)
+    p35.page(f"{T}: take 8's leaves with their reach held to today's and lapped a few px over the wall; one new take of the right side, not cut; nothing cut into a piece; laid as a mock, the view at the data's start, the bodies as on main {MAIN[:8]}", under_t, legend, blocks,
              f"{T}, take 8's leaves held to today's reach and lapped over the wall, one new take of the right side not cut, the bodies as on main {MAIN[:8]}", numbers)
     json.dump(numbers, open(os.path.join(OUT, 'ninth-sheet.json'), 'w'), indent=1)
     looks = os.path.join(ROOT, 'out', 'work', 'floors', 'rim-ninth'); os.makedirs(looks, exist_ok=True)     # the stills whole, for the eye; never committed
