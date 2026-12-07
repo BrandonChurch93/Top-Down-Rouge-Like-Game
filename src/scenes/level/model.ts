@@ -12,7 +12,7 @@ import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entr
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -501,8 +501,6 @@ export class SceneModel {
   private readonly breaths: DrawItem[] = [];
   /** The direction of the breath being aimed (list): one pair, written anew for each. */
   private readonly breathWay = { x: 1, y: 0 };
-  /** The hazards seen live: one that turns live is new to it. */
-  private readonly hazardLive = new Set<number>();
 
   /**
    * The shake (game-plan/BALANCE-feel.md l.177). Its strength is the trauma, a share of the ceiling, at the
@@ -974,7 +972,6 @@ export class SceneModel {
     this.clipTick = -1;
     this.clipSolids = undefined;
     this.shapesSeen.clear();
-    this.hazardLive.clear();
     this.traumaNow = 0;
     this.traumaBefore = 0;
     this.ringSeen = null;
@@ -1507,13 +1504,9 @@ export class SceneModel {
     const hazards = state.hazards;
     for (const [id] of this.hazardSeen) if (!hazardPresent(hazards, id)) this.hazardSeen.delete(id);
     for (const h of hazards) if (!this.hazardSeen.has(h.id)) this.hazardSeen.set(h.id, now);
-    // A boss's slam or crush: his hazard that turns live at this tick. A warning hurts nothing and shakes nothing.
-    for (const id of this.hazardLive) if (!hazardPresent(hazards, id)) this.hazardLive.delete(id);
-    for (const h of hazards) {
-      if (h.phase !== 'live' || this.hazardLive.has(h.id)) continue;
-      this.hazardLive.add(h.id);
-      if (h.owner === 'boss' && !isNeutralHazard(h)) this.jolt(slamShakeL(this.shakeBy, h.class));
-    }
+    // A hazard that turns live shakes nothing of its own, a boss's of any class too (the lead's ruling of Dec
+    // 6, 2026, 9:55 PM MT: game-plan/SOUND.md l.259, row M012, ties the amounts to a HIT, and a strike that
+    // hits nobody must not move the mark the rider is reading while it is live). The hit shakes: onEvent.
     // What each standing solid gives way to at this tick (give-way.ts): by ticks, so that every picture
     // rate and a replay draw the same.
     this.decideGives(state, false);
