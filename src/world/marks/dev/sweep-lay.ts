@@ -139,8 +139,12 @@ export function sweepCardOf(which: SweepWhich): SweepCard {
 }
 
 export interface SweepAsk {
-  /** True: a stand-in stone's strip is cut out of the cone along its middle way (`STONE`); not of a beam's cone nor of one with a disk. */
-  stone?: boolean;
+  /**
+   * True: a stand-in stone's strip is cut out of the cone along its middle way (`STONE`); not of a beam's cone
+   * nor of one with a disk. 'through': the strip as the plan's one holed mark lays it, from a stone inside the
+   * cone on out past the cone's paint (`STONE_THROUGH`; LA7-gloaming-glade.md l.53).
+   */
+  stone?: boolean | 'through';
   /** The apex: the lord's front foot. */
   at: Vec;
   /** The locked aim, in radians. */
@@ -224,13 +228,14 @@ export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
   }
   // A stone on the cone's middle way (the cut cone's stills): the strip behind it is cut out of the cone, as
   // the rules' shape with a hole. No card of a lord lays one: a stand-in of this page, hand-set.
-  const near = along(ask.at, ask.aim, card.inner + (card.reach - card.inner) * STONE.from);
-  const far = along(ask.at, ask.aim, card.inner + (card.reach - card.inner) * STONE.to);
+  const through = ask.stone === 'through';
+  const near = along(ask.at, ask.aim, card.inner + (card.reach - card.inner) * (through ? STONE_THROUGH.from : STONE.from));
+  const far = along(ask.at, ask.aim, through ? card.reach + settingNumber('mark_paint_outset_L') * STONE_THROUGH.past : card.inner + (card.reach - card.inner) * STONE.to);
   return addHazard(state, {
     ownerId: -1, owner: 'boss', attack: card.name, class: card.cls, phase: ask.live ? 'live' : 'tell',
     // The rules' Hazard holds no shape with a hole yet (types.ts, Hazard.shape: AnyShape); the scene's model
     // reads one all the same (model.ts, wholeOf and holeOf of `h.shape`), as dev/pack-state.ts lays its holed ring.
-    shape: ask.stone === true ? (shapeHoled(shape, shapeBox(near.x, near.y, far.x, far.y, settingNumber('boggart.lee_width_L') / 2)) as unknown as Shape) : shape,
+    shape: ask.stone === true || through ? (shapeHoled(shape, shapeBox(near.x, near.y, far.x, far.y, settingNumber('boggart.lee_width_L') / 2)) as unknown as Shape) : shape,
     tellAt: liveAt - run, liveAt, endAt: liveAt + of, once: true, own: { card: card.code },
   });
 }
@@ -241,6 +246,14 @@ export function laySweep(state: State, card: SweepCard, ask: SweepAsk): Hazard {
  * the cut meets the circle where the fill's pieces meet. Its width is the plan's `boggart.lee_width_L`.
  */
 export const STONE = { from: 0.6, to: 1.15 } as const;
+
+/**
+ * The page's own (no size of the game): the strip that runs THROUGH the cone's far edge, as the strip behind
+ * a stone of the plan does (LA7-gloaming-glade.md l.53): it begins at `from`, a share of the way from the
+ * cone's near end to its reach, and ends `past` times the paint's growth beyond the reach, so that the hole
+ * as it is seen (hole.ts, seenHole: drawn in by the growth) still ends beyond the paint.
+ */
+export const STONE_THROUGH = { from: 0.3, past: 3 } as const;
 
 /**
  * The lord whose cone it is, standing with his front foot at the apex (the lead, Dec 6, 2026, 3:15 AM MT:

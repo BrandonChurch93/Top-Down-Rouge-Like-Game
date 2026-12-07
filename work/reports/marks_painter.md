@@ -4,6 +4,82 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 87: THE HOLE OF A MARK THAT HURTS IS SEEN DRAWN IN BY THE PAINT'S GROWTH (Dec 6, 2026; written 7:54 PM MT, clock read)
+
+THE ROW AS IT WAS NAMED RESTED ON A WRONG PREMISE, AND MY FIRST CURE WAS WRONG. The lead, 6:57 PM MT: "NEXT, red
+first: the side line of the T-join at the rim and the closing wedge ... The crescent of dark line beyond the far
+end of the stone is listed with that row." I read the crescent as paint that should not be there and cut it:
+f376804d (a red, strip-end.test.ts, whose law was wrong) and 61157643 (the cut carried on behind the strip's end).
+The stills of W2 then showed a deep part of the strike's fill gone behind the stone, and I read the rules:
+`src/sim/contract/shapes.ts`, `touchesHoled`: a body is hit when it touches the whole shape and does not lie
+WHOLLY inside the hole. The paint behind the strip's end is true danger, and the crescent is part of it.
+UNDONE in 83f3a44a (its tree is 987b870f's, file for file); 61157643 was pushed, never handed in.
+
+THE REAL FAULT, MEASURED by a red test (12c43073, `tests/world/marks/hole-hurt.test.ts`, 24 of 34 failed): a holed
+mark that hurts left the rules' WHOLE box bare, while the rules hit a rider whose middle stands in that box within
+his hurt circle of a side or an end. He was hit on unpainted floor, a strip of the growth along every side.
+THE PLAN says the hole shrinks: game-plan/GAME-PLAN-settings.md l.132 ("Holes and safe wedges shrink by the same
+amount. Where that closes a hole or a wedge (any opening narrower than 0.94 L), the footprint is painted closed
+there and nothing is drawn to mark the opening"); game-plan/boss-cards/LA7-gloaming-glade.md l.53 ("so the clear
+floor the player sees, 1.16 L, lies inside the stone's own outline"); LR333 ("paint the truth"). It CLASHES with
+the order of Dec 4, 2026, 3:17 AM MT ("nothing of the mark is painted inside the hole") and with the comment of
+the contract at WorldItem.hole (src/contracts/world.ts l.568 to 577), which I had built to (MARKS 21).
+PICK: the plan. To undo: `cutsOf` in paint.ts hands the hole on as it came (one line).
+
+THE CURE (023179e0): `hole.ts`, `seenHole(hole, grown)`: the box less the growth on all four sides, null where
+that closes it; `paint.ts`, `cutsOf` takes the growth; the two callers of a mark that hurts (`dangerOf`, `lineOf`)
+hand `mark_paint_outset_L` by its name; a mark that hurts nobody (the looks ENTRY, SOLID, NEUTRAL) is cut by the
+box as it came. The ivory line lies along the SEEN sides; a hole that closes is painted closed with no ivory.
+hole-hurt.test.ts holds: (1) every place the rules hit a rider's middle lies under danger paint; (2) the bare
+floor across the strip is `way_out_clear_L` and the ivory lies along the seen sides; (3) no danger paint inside
+the box drawn in; (5) a strip narrower than twice the growth is painted closed. 34 of 34 after.
+
+TESTS EDITED AFTER THEIR RED, said plainly. Each law stands of the hole as it is SEEN; the item now carries the
+rules' box, larger by the growth to every side: hole.test.ts (a helper `ruled`, six paint calls); line.test.ts
+(`holeAt`); line-join.test.ts (a helper `ruled`, two calls); paint-cut.test.ts (the hole read drawn in);
+line-holed.test.ts with dev/pack-places.ts `holedStrip` (the rules' box wider by the growth; `seen` is the strip
+of the sheet, a body on each long side as before). Before the edits the list was 174 files, 2,849 passed and 210
+failed in those five files (hole.test.ts 183, line.test.ts 24, the other three 1 each), all on the old law.
+
+NOT A FAULT OF THE FIRST TEN MINUTES (STATED, by reading): no hazard of the game carries a holed shape today.
+`shapeHoled(` is called only in src/sim/contract and in my dev lays; src/sim/boss/breaker-la7.ts and `quakePieces`
+(src/sim/boss/index.ts l.770 to 800) lay LA7's strip as ring sectors beside a wedge. So the game's real case is
+the safe wedge between sectors with an open hole: the closing wedge, MARKS 88.
+
+THE SHEET (HELD dev stills, software drawing; the strip is the dev page's hand-set stand-in):
+`assets-src/marks/proof/Dusk Knight - marks seen hole before and after HELD - 1656x3533.png`, made by the new
+`dev/seen-hole-sheet.py`, which proves each row's two stills differ and writes no sheet otherwise. Five rows,
+BEFORE (the painter of 12c43073 under this head's dev lay) and AFTER (the cure), and the px that change:
+- V1's tell, a strip THROUGH the far edge, the computer's window: 25,310 px differ; 23,565 bare before and painted after, 69 the other way.
+- W2's tell, a strip through, the computer's window: 18,761 differ; 17,771 and 21.
+- V5's strike, a strip through, the upright phone: 34,821 differ; 32,461 and 44.
+- V1's tell, a strip that ENDS inside the paint (the old stand-in), the computer's window: 25,259 differ; 24,024 and 112.
+- W2's tell, the old stand-in, shorter than twice the growth, painted closed: 19,242 differ; 18,439 and 64.
+The new stand-in `--stone through` (dev/sweep-lay.ts, `STONE_THROUGH`, the page's own shares) runs from inside the
+cone on out past its paint, as the plan's strip behind a stone does. LOOKED AT in two halves at 66 and 60 percent.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- visible seam or edge: the near end of the seen strip, inside the paint, is a bare edge of the wash with no line (the ivory lies on the two long sides alone, as before). In the plan the stone stands there.
+- visible seam or edge: the ivory side line ends square where the rim crosses it aslant (a notch of 0.48 to 1.12 px, STATED from the removed test).
+- one thing reads as another: W2's old stand-in is painted closed and nothing says a stone's lee was there; that is the plan's word (settings l.132), and a rider's middle is still spared in a sliver the paint covers.
+- 21 to 112 px along the rim, far from the strip, change between the two (white and red dots at the right of each row). Cause unread; STATED guess: pieces of the rim laid straight where the cut crosses them.
+- THE CRESCENT of dark line beyond the far end of the old stand-in (row 4, BEFORE) is gone AFTER, because the seen strip now ends inside the card and the rim is whole. A strip whose seen end falls inside the rim's band would still show it: NOT DONE, no test.
+
+MEASURED on this rev's tree, alone, niced, nothing beside each: the marks list, 7:50 to 7:53 PM MT,
+174 files, 3,059 passed, 0 failed, 0 skipped; tsc 0 and build 0, 7:46 to 7:50 PM MT. The whole npm test: NOT RUN. Free space 15,053 MB.
+The real GPU: UNKNOWN. Takes 0 made, 0 kept.
+
+NOT DONE: the side line's slanted end at the rim; the T-joins of the cut's unlapped translucent layers (W2 with
+the stone: 20 to 134 places, STATED); one bare px in the wash of V1 with the old stone on the upright phone
+(STATED, cause unread); a line across the near end of a seen strip; MARKS 88, the closing wedge with an open
+hole; the two re-lays of MARKS 85 and 86 over the landed main of T54 (not named yet).
+
+QUESTION, with my pick: the plan's shrink (settings l.132, LA7 l.53) against the order of Dec 4, 3:17 AM MT. My
+pick: the plan, as built. One line for kit/REQUESTS.md: the contract builder's comment at WorldItem.hole
+(src/contracts/world.ts l.568 to 577) says the hole SEEN on a mark that hurts is the box less
+`mark_paint_outset_L` on every side, painted closed where that closes it.
+
+
 ## MARKS 86: THE DARK EDGE LINE REACHES UNDER THE PALE LINE: NO BARE FLOOR BETWEEN THE TWO (Dec 6, 2026; written 6:55 PM MT, clock read)
 
 THE T-JOINS ROW (the lead, 6:16 PM MT: "T-joins red first on a dev lay, a sheet first: yes"; 6:34 PM MT: "YES:

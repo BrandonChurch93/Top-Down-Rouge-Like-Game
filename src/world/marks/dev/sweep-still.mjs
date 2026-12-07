@@ -10,7 +10,8 @@
 //   filled-NN      the same tick, the edge with the fill behind it
 //   live-NN        the strike NN hundredths run, as the rules lay it and the game draws it (no word reaches it)
 // With --stone every still with a mark has a stand-in stone's strip cut out of the cone along its middle way
-// (dev/sweep-lay.ts, STONE: hand-set, no card lays one): the cut cone's stills.
+// (dev/sweep-lay.ts, STONE: hand-set, no card lays one): the cut cone's stills. With --stone through the strip
+// runs on out past the cone's paint (dev/sweep-lay.ts, STONE_THROUGH), as the strip behind a stone of the plan.
 // With --set look (the lead's look of Dec 6, 2026, 3:15 AM MT; the lord stands at the apex in every one):
 //   floor          no mark at all
 //   filled-NN      the tell NN hundredths run, the edge with its fill (0, 3, 25, 50, 75, 97, 100)
@@ -203,7 +204,7 @@ try {
         }
         for (const [shot, given] of SET === 'look' && (said.hole > 0 || said.wide > 0) ? [...SHOTS, ...HOLED] : SHOTS) {
           if (ONLY && shot !== 'floor' && !ONLY.includes(shot)) continue;
-          const ask = { ...(a.nolord ? { ...given, lord: false } : given), ...(a.stone && given.marks !== 'none' ? { stone: true } : {}) };
+          const ask = { ...(a.nolord ? { ...given, lord: false } : given), ...(a.stone && given.marks !== 'none' ? { stone: a.stone === 'through' ? 'through' : true } : {}) };
           const before = await page.evaluate(() => window.packDev.sweepsHanded());
           const loaded = await page.evaluate((q) => window.packDev.load(q), { land, lay: 'sweep', sweep: card, ...ask, ...HELD });
           const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
