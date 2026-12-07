@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Adds, at the END of table Pictures of ASSETS.md, one row for every KEPT sheet of keys of a prepared giant that
-has none yet (the look's row is written by hand with its take). A row that stands is never changed here.
+has none yet (the look's row is written by hand with its take). A row that stands is changed here in ONE case alone:
+once the folder is built (its part.json stands), the row of a kept sheet that still says its keys are not cut says
+instead that they are, in the words a row written after the build would carry; nothing else of the row moves.
 
   python3 src/world/bodies/big/dev/rows.py assets-src/body-la2-giant-briar-thrall
 
@@ -19,13 +21,26 @@ if not text.rstrip('\n').split('\n')[-1].startswith('| `assets-src/'):
 sheet_key = plan['parent']['key'].split('-')[0]
 built = os.path.exists(os.path.join(folder, 'part.json'))
 added = 0
+changed = 0
 for m in plan['made']:
     file = f"assets-src/{name}/original/{m['file']}.png"
-    if not m['kept'] or m['piece'] == 'look' or f'| `{file}`' in text:
+    if not m['kept'] or m['piece'] == 'look':
         continue
     t = next(t for t in plan['takes'] if t['piece'] == m['piece'])
     of = len([x for x in plan['made'] if x['piece'] == m['piece']])
     keys = ', '.join(f"`{'open-' + k.split('-')[-1] if k.startswith('opening-') else k}`" for k in t['keys'])
+    if f'| `{file}`' in text:
+        # the row stands: where the folder is built since, its words of the keys alone are brought up to the build
+        waits = (f"its keys {keys} are cut by `src/world/bodies/big/dev/build.py` when every sheet of the giant is kept: "
+                 "no key of it is committed yet and no `part.json` stands")
+        cut_now = f"and the keys {keys} cut from it by `src/world/bodies/big/dev/build.py` into `assets-src/{name}/keys/` (`part.json`)"
+        lines = text.split('\n')
+        at = next(i for i, line in enumerate(lines) if line.startswith(f'| `{file}`'))
+        if built and waits in lines[at]:
+            lines[at] = lines[at].replace(waits, cut_now)
+            text = '\n'.join(lines)
+            changed += 1
+        continue
     first = 'figure 1 the approved pose again' if plan['drawn'] else "figure 1 the kept look's pose again"
     cut = (f"and the keys {keys} cut from it by `src/world/bodies/big/dev/build.py` into `assets-src/{name}/keys/` (`part.json`)" if built else
            f"its keys {keys} are cut by `src/world/bodies/big/dev/build.py` when every sheet of the giant is kept: no key of it is committed yet and no `part.json` stands")
@@ -51,4 +66,4 @@ for m in plan['made']:
     text = text.rstrip('\n') + '\n' + row + '\n'
     added += 1
 open(path, 'w', encoding='utf8').write(text)
-print(f'rows: {name}: {added} rows added')
+print(f'rows: {name}: {added} rows added, {changed} rows brought up to the build')

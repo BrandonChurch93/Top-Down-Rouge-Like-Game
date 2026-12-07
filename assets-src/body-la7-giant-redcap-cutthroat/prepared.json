@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 14 made, of cry-recovery, cry-strike, cry-tell, death, entry, flinch, hook-recovery, hook-strike, hook-tell, look, move, opening, rest; no key is cut and no part.json stands",
+ "state": "BUILT: 14 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la7_giant_redcap_cutthroat",
  "name": "Giant Redcap Cutthroat",
  "land": 7,
@@ -559,6 +559,79 @@
    "adds": "Mind this above all, since the last try got it wrong: the hand that reaches forward in figures 3 and 4 stands whole inside the picture, every fingertip, with clear empty space between it and the picture's right edge; set the four figures a little closer together if that is what it takes."
   }
  ],
+ "built": {
+  "keys": 33,
+  "keyNames": [
+   "cry-recovery-1",
+   "cry-recovery-2",
+   "cry-recovery-3",
+   "cry-strike-1",
+   "cry-tell-1",
+   "cry-tell-2",
+   "cry-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "hook-recovery-1",
+   "hook-recovery-2",
+   "hook-recovery-3",
+   "hook-strike-1",
+   "hook-strike-2",
+   "hook-strike-3",
+   "hook-tell-1",
+   "hook-tell-2",
+   "hook-tell-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_cryrecovery.png",
+   "original/t1_crystrike.png",
+   "original/t1_crytell.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_hookrecovery.png",
+   "original/t1_hookstrike.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_rest.png",
+   "original/t2_hooktell.png"
+  ],
+  "clips": {
+   "move": 3,
+   "entry": 3,
+   "rest": 3,
+   "open": 2,
+   "flinch": 3,
+   "hook-recovery": 3,
+   "cry-tell": 3,
+   "cry-strike": 1,
+   "cry-recovery": 3,
+   "death": 3,
+   "hook-strike": 3,
+   "hook-tell": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-redcap-cutthroat-crop.png",
+   "measure": "height",
+   "px": 542,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "feet"
+ },
  "made": [
   {
    "file": "t1_look",
