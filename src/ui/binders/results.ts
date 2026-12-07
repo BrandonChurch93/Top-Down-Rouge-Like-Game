@@ -1,7 +1,7 @@
 // The binder of Victory and Defeat: every line of the results (work/PHASE-1-MAP.md 1.9). See src/ui/bind.ts for a binder's shape.
 import type { State } from '../../sim/contract/index';
-import { stepHz } from '../../sim/contract/ticks';
-import { dataTableIds } from '../../data/index';
+import { stepHz, ticksOf } from '../../sim/contract/ticks';
+import { bossTimesS, dataTableIds, levels, nameInSentence } from '../../data/index';
 import rules from '../../data/ui/rules.json';
 import styles from '../../data/ui/styles.json';
 import { receiptOf } from '../../sim/field/index';
@@ -13,7 +13,7 @@ import { ITEM_IDS, showItem, shownItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
-import { nameOf, words } from '../words';
+import { hasWords as hasKey, nameOf, words } from '../words';
 import { LAST_ROW_SHOWS } from './chest';
 import { ITEMS } from './store';
 
@@ -550,14 +550,15 @@ const barOf = (file: Pick<LayoutFile, 'shape'>): number => (rules.shapes as unkn
 
 /** A row of a window that scrolls: a row of the damage, a line of the gold, or another thing with words; `top` and `foot` from the window's top. */
 interface Thing { el: LayoutElement; holder: LayoutElement | null; top: number; foot: number }
-function thingsOf(pane: LayoutElement): Thing[] {
+function thingsOf(pane: LayoutElement, apart = false): Thing[] {
   const out: Thing[] = [];
   for (const k of kids(pane)) {
     if (k.hidden === true || k.box === undefined) continue;
     const shown = kids(k).filter((r) => r.hidden !== true && r.box !== undefined);
     const rows = shown.filter((r) => isRow(r) || isLine(r));
     // A plate of several lines of words and no row (the things won): each line is a thing, so the window rests between two.
-    const said = rows.length > 0 ? [] : shown.filter(saysWords);
+    // `apart`: so is each part of a block that says or holds words (the gold's sum: its plate, its note).
+    const said = rows.length > 0 ? [] : shown.filter(apart ? hasWords : saysWords);
     const inner = rows.length > 0 ? rows : said.length > 1 ? said : [];
     for (const r of inner) out.push({ el: r, holder: k, top: k.box[Y]! + r.box![Y]!, foot: k.box[Y]! + footOf(r) });
     if (inner.length === 0 && hasWords(k)) out.push({ el: k, holder: null, top: k.box[Y]!, foot: footOf(k) });
@@ -565,14 +566,23 @@ function thingsOf(pane: LayoutElement): Thing[] {
   return out.sort((a, b) => a.top - b.top);
 }
 
-/** A row of the damage taller by `more`: as `layRing` grows one (what spans its middle grows, what stands under it goes down). */
+/**
+ * A row of the damage taller by `more`: as `layRing` grows one. What spans its middle grows; a ground or a rule
+ * under its middle goes down by it, one over it stays. The WORDS that stand over or under the middle (the name
+ * over its figures) go down together by half of it, to the half unit, so the name and its figures stay as near
+ * as they stood and the room the row gained is shared over and under them (seen on the iPad at Text 125 with
+ * six weapons, Dec 6, 2026: the name at the row's top, the figures at its foot, 23 apart).
+ */
 function tallerRow(row: LayoutElement, more: number): void {
   const was = row.box![H]!;
+  const lift = toHalf(more / HALF);
   row.box = [row.box![X]!, row.box![Y]!, row.box![W]!, was + more];
   for (const k of kids(row)) {
     if (k.box === undefined) continue;
-    if (k.box[Y]! >= was / HALF) k.box = [k.box[X]!, k.box[Y]! + more, k.box[W]!, k.box[H]!];
-    else if (footOf(k) > was / HALF) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + more];
+    const spans = k.box[Y]! < was / HALF && footOf(k) > was / HALF;
+    if (spans) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! + more];
+    else if (saysWords(k)) k.box = [k.box[X]!, k.box[Y]! + lift, k.box[W]!, k.box[H]!];
+    else if (k.box[Y]! >= was / HALF) k.box = [k.box[X]!, k.box[Y]! + more, k.box[W]!, k.box[H]!];
   }
 }
 
@@ -586,8 +596,8 @@ function tallerRow(row: LayoutElement, more: number): void {
  * row's top (a bare foot under the last row, at the list's end alone).
  * A window of two lists side by side is not rested (none is left on the sideways phone but the one not built).
  */
-function restWhole(pane: LayoutElement): void {
-  const things = thingsOf(pane);
+function restWhole(pane: LayoutElement, apart = false): void {
+  const things = thingsOf(pane, apart);
   if (things.some((t, i) => i > 0 && t.top < things[i - 1]!.foot - HAIR)) return;
   const room = pane.box![H]!;
   const cut = things.findIndex((t) => t.foot > room + HAIR);
@@ -622,7 +632,7 @@ function restWhole(pane: LayoutElement): void {
       holder.box = [holder.box![X]!, base + shifts[first]!, holder.box![W]!, holder.box![H]! + shifts[last]! + grows[last]! - shifts[first]!];
     }
   }
-  const laid = thingsOf(pane);
+  const laid = thingsOf(pane, apart);
   const over = Math.max(...laid.map((t) => t.foot)) - room;
   const cutAtEnd = laid.findIndex((t) => t.top < over - HAIR && t.foot > over + HAIR);
   const next = cutAtEnd < 0 ? undefined : laid[cutAtEnd + 1];
@@ -691,7 +701,7 @@ function fadeAtFoot(home: LayoutElement[], pane: LayoutElement, file: Pick<Layou
  * them and do not scroll, as at the smaller sizes. NOT BUILT: a file where they leave no room for the sum (the
  * sideways phone, the largest Text size, a weapon revealed) stays as composed.
  */
-function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
+function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
   const pane = elements.find((el) => isWindow(el) && el.box !== undefined && kids(el).some((k) => SUM_BLOCK.test(k.name)));
   if (pane?.box === undefined) return;
   const list = kids(pane).filter((k) => k.box !== undefined);
@@ -710,9 +720,15 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   const buttons = elements.filter((el) => el.box !== undefined && (el.role === 'primary' || el.role === 'secondary') && el.box[Y]! >= footOf(pane) - HAIR);
   const lower = hint === undefined || buttons.length === 0 ? 0 : Math.max(0, footOf(hint) - Math.max(...buttons.map(footOf)));
   let room = pane.box[H]! + lower - lead;
-  const inset = footOf(box) - footOf(sum);
   const sumLead = Math.min(...kids(sum).filter((k) => k.box !== undefined && !SUM_RULE.test(k.name)).map((k) => k.box![Y]!));
-  const sumNeeds = sum.box![H]! - sumLead + inset + inset;
+  const bare = sum.box![H]! - sumLead;
+  // A window the hint of the first buy made shorter (lineOfTheForm) where the sum and its two insets no longer
+  // have the room: the sum stands in its box with what room is left about it, shared over and under it.
+  // PICK (no line rules the inset of the sum in a box lower than the composer laid it): the sum whole beside
+  // the list rather than the list as composed, which shows only its heads there.
+  const full = footOf(box) - footOf(sum);
+  const inset = shorter.has(pane) && room < bare + full + full && room >= bare ? (room - bare) / HALF : full;
+  const sumNeeds = bare + inset + inset;
   // Where what stands across the two boxes leaves the sum no room (the largest Text size with a weapon revealed:
   // the three stats and the things won), the first row across stays on the page and what lies under it (the
   // things won) heads the list, at the list's width (the lead's word of Dec 6, 2026, 10:44 AM MT, question 2:
@@ -780,19 +796,168 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   if (gave.length > 0) growOwnWords(elements, file, (el) => gave.includes(el));
 }
 
-/** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest on the sideways phone (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
-function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
-  sumOutside(elements, file);
+/** The window of the damage's rows that the hint of the first buy made shorter: the composed one, or the one layRing made of a box made shorter. */
+const ofTheDamage = (pane: LayoutElement, shorter: ReadonlySet<LayoutElement>): boolean => pane.name === ROWS_WINDOW && (shorter.has(pane) || kids(pane).some((k) => shorter.has(k)));
+
+/** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest on the sideways phone and in a window made `shorter` (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
+function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
+  sumOutside(elements, file, shorter);
   const homes = [elements, ...[...each(elements)].map(kids)];
   for (const pane of [...each(elements)].filter((el) => isWindow(el) && el.box !== undefined)) {
-    if (file.shape === SIDEWAYS) restWhole(pane);
+    // THE DAMAGE'S OWN WINDOW the hint made shorter (the lead's yes of Dec 6, 2026, 2:41 PM MT: "by my rule of
+    // 8:50 AM (what scrolls rests on whole rows): the window of the damage rests on whole rows where the hint made
+    // it shorter"): whole rows at its start and its end on every shape, where layRing alone lets its foot show a
+    // third of a row (LR494 (2)(h)). It keeps its height: no row of it is given up for a bare band.
+    const damage = ofTheDamage(pane, shorter);
+    if (file.shape === SIDEWAYS || damage) restWhole(pane);
+    // A window the hint of the first buy made shorter than the composer laid it (lineOfTheForm) rests on whole
+    // things on every shape (the lead's row (2) of Dec 6, 2026, 8:51 AM MT: "NO ROW CUT THROUGH ITS WORDS at
+    // rest"), the plate of the gold's sum and its note each a thing: the plate stands whole where its note is cut.
+    else if (shorter.has(pane)) restWhole(pane, true);
+    // Where it cannot rest so (two lists side by side: the sideways phone's larger Text sizes, where the sum has
+    // no room outside the list), it ends on the top of the highest thing its foot would cut. PICK (no line rules
+    // a window of two lists that the hint made shorter): a bare band over the buttons rather than a line cut.
+    if (shorter.has(pane) && !damage) {
+      const cut = thingsOf(pane, true).filter((t) => t.top < pane.box![H]! - HAIR && t.foot > pane.box![H]! + HAIR);
+      if (cut.length > 0) pane.box = [pane.box![X]!, pane.box![Y]!, pane.box![W]!, Math.min(...cut.map((t) => t.top))];
+    }
     fadeAtFoot(homes.find((l) => l.includes(pane))!, pane, file);
   }
+}
+
+/**
+ * What the first defeat's gold can buy (LEAD-RULINGS.md LR58: "The first defeat's results point to what the gold
+ * can buy (a rank, or a starter weapon)"). The app's alone, of the save and the data (the apps builder's pure
+ * read `walletCovers(save)`; the lead's yes of Dec 6, 2026, 1:23 PM MT to the fact and its name): whether the
+ * save held no defeat before this one, and the things the wallet covers as it stands on this screen, in the
+ * order Upgrades lists them: a kind of upgrade by its id (the last part of `menu.upgrades.up_<kind>`), a starter
+ * gold buys by its weapon's id. Absent on a ride played back or a file bound by hand: the line is not shown.
+ */
+export interface FirstBuy { firstDefeat: boolean; covers: readonly string[] }
+/** The name of a kind of upgrade, by the key's beginning (game-plan/GAME-PLAN-text.md, `menu.upgrades.up_<kind>`), and the blank of the hint. */
+const KIND_NAME = 'menu.upgrades.up_';
+const HINT_BLANK = 'upgrade';
+/**
+ * The thing the hint of the first buy names, as it stands in the sentence; null where the hint is not shown.
+ * Shown (game-plan/SCREENS-run.md l.1358: "on a player's first defeat on Borderland Keep level 1 at or after the
+ * first boss time"; game-plan/GAME-PLAN-text.md l.326: "First defeat only ... the build names a rank or a
+ * starter the wallet really covers"): a defeat, the save's first, on the first level of the first land of the
+ * data, the wave clock at or after the level's first boss time (the plan's times are the wave clock's, which
+ * reaches a boss's time on the tick its warning falls due and stands there through the fight,
+ * src/sim/loop/sim.ts), with a wallet that covers a thing.
+ * PICK (LR58 and LR318 name no one of several the wallet covers; the lead's word of Dec 6, 2026, 12:56 PM MT:
+ * "mine would be the one the shop lists first among those covered, so that the player finds it where the line
+ * says"): the first the fact lists.
+ * The name stands inside a sentence, in mixed case (game-plan/GAME-PLAN-text.md l.79; the lead's word of 1:02 PM
+ * MT): a kind's by the data's `nameInSentence`, a starter's shown name as it stands.
+ */
+export function firstBuyName(state: State, ui: RunUi): string | null {
+  const end = state.run.end;
+  const fact = (ui as RunUi & { firstBuy?: FirstBuy }).firstBuy;
+  if (end === null || end.route === 'clear' || fact === undefined || !fact.firstDefeat) return null;
+  const land = levels[0];
+  const { level } = state.meta.level;
+  if (land === undefined || state.meta.level.land !== land.number || level !== land.levels[0]?.level) return null;
+  const bossAt = bossTimesS(level)[0];
+  if (bossAt === undefined || state.clock.wave < ticksOf(bossAt)) return null;
+  const id = fact.covers[0];
+  if (id === undefined) return null;
+  if (hasKey(KIND_NAME + id)) return nameInSentence(words(KIND_NAME + id));
+  return ITEM_IDS.has(id) ? nameOf(id) : null;
+}
+
+/** A button of the results' foot: a main or a second action that says its words by a key. */
+const isButton = (el: LayoutElement): boolean => el.box !== undefined && el.text_key !== undefined && (el.role === 'primary' || el.role === 'secondary');
+/**
+ * The hint of the first buy in a file that holds none: a defeat inside a ring (the lead's word of Dec 6, 2026,
+ * 1:02 PM MT: "RULED: the hint is carried into defeat_boss_ring too, under the plate of UPGRADES as in
+ * defeat_standard (SCREENS-run.md l.1358 names the time of the defeat, not the layout)"; his yes of 1:23 PM MT:
+ * "The laying of the three buttons of defeat_boss_ring as defeat_standard lays them, with the list ending that
+ * much higher: YES").
+ * The ring's files lay their buttons with no room for the line (on the upright phone 8 units stand between
+ * UPGRADES and MAIN MENU and the line asks 17; in the rows of the others the plates end 6 units over the
+ * group's foot). So the buttons stand as the form of the same family and Text size lays them, in its boxes and
+ * at its sizes, with the form's line under the plate of UPGRADES (LR489: the plate is as wide as the line asks,
+ * and the two together take the room of a `second2`); the data builder's fit of every fill in the form's box
+ * (tests/data/first-buy-hint-fit.test.ts) holds here, the box being the form's.
+ * PICK (the form's panel is not the ring's at one Text size of the sideways phone): the foot of the group stands
+ * where the foot of the ring's own buttons stood.
+ * PICK (what the things over the buttons give is ruled by "the list ending that much higher" alone): everything
+ * of the page that ended in the room the buttons now take, or as near over them as the file keeps its lowest,
+ * ends higher by what the buttons' top rose: a window that scrolls, a bare ground and the box of the damage's
+ * rows are shorter by it (rows that pass their box make it a window, layRing); a block of words (the gold's sum)
+ * stands higher by it, and a window over it that it would then meet ends on its top. Returns the windows made
+ * shorter: they rest on whole things (listsAtRest).
+ * Nothing is done where the form holds no line, or the buttons of the two are not the same.
+ */
+function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null, file: Pick<LayoutFile, 'shape' | 'text_scale'>): LayoutElement[] {
+  const shorter: LayoutElement[] = [];
+  const line = like?.elements.find((el) => el.text_key === HINT && el.box !== undefined);
+  if (like === null || line?.box === undefined) return shorter;
+  const own = elements.filter(isButton);
+  const theirs = own.map((b) => like.elements.find((el) => isButton(el) && el.text_key === b.text_key));
+  if (own.length === 0 || theirs.includes(undefined) || like.elements.filter(isButton).length !== own.length) return shorter;
+  // The plate the line stands under: the form's button over the line, the nearest to it.
+  const overLine = theirs.filter((b) => b!.box![X]! < rightOf(line) - HAIR && line.box![X]! < rightOf(b!) - HAIR && footOf(b!) <= line.box![Y]! + HAIR);
+  const plate = own[theirs.indexOf(overLine.sort((a, b) => footOf(b!) - footOf(a!))[0])];
+  if (plate === undefined) return shorter;
+  const down = Math.max(...own.map(footOf)) - Math.max(footOf(line), ...theirs.map((b) => footOf(b!)));
+  const wasTop = Math.min(...own.map((b) => b.box![Y]!));
+  // THE SIDEWAYS PHONE AT A LARGER TEXT SIZE KEEPS ITS OWN BUTTONS (the lead's yes of Dec 6, 2026, 2:14 PM MT:
+  // "the sideways phone at Text 125 and 150 in a ring keeps its own buttons and the line stands under its own
+  // UPGRADES"): the form's line takes two lines of words there, and with the form's buttons the list over them
+  // showed only its heads. The ring's file leaves no room under its buttons, so the three rise by the height of
+  // the line and no more. PICK (no line rules the width of a line under a plate narrower than its words): the
+  // line stands in ONE line of words about the middle of the plate of UPGRADES, as wide as the row of the
+  // buttons lets it be on both sides of that middle, its foot where the buttons' foot stood.
+  const keeps = file.shape === SIDEWAYS && file.text_scale > Math.min(...rules.text_scales);
+  const tall = lineOf(line, file);
+  const top = keeps ? wasTop - tall : Math.min(...theirs.map((b) => b!.box![Y]!)) + down;
+  const give = wasTop - top;
+  if (give > HAIR) {
+    const over = elements.filter((el) => el.box !== undefined && !own.includes(el) && footOf(el) <= wasTop + HAIR);
+    const room = wasTop - Math.max(...over.map(footOf));
+    const band = over.filter((el) => footOf(el) > top - room + HAIR);
+    for (const el of band) {
+      const shrinks = el.box![H]! > give && (isWindow(el) || kids(el).length === 0 || kids(el).some(isRow));
+      // The damage's rows are told too, by their window or by the box that holds them (layRing makes that box a
+      // window where the rows pass it): their window rests on whole rows (listsAtRest).
+      if (shrinks) { el.box![H] = el.box![H]! - give; if (isWindow(el) || kids(el).some(isRow)) shorter.push(el); continue; }
+      const was = el.box![Y]!;
+      el.box![Y] = was - give;
+      for (const o of over) {
+        if (band.includes(o) || !isWindow(o) || footOf(o) > was + HAIR || footOf(o) <= el.box![Y]! + HAIR) continue;
+        if (o.box![X]! < rightOf(el) - HAIR && el.box![X]! < rightOf(o) - HAIR) { o.box![H] = el.box![Y]! - o.box![Y]!; shorter.push(o); }
+      }
+    }
+  }
+  const laid = structuredClone(line);
+  delete laid.hidden;
+  if (keeps) {
+    const [left, right, foot] = [Math.min(...own.map((b) => b.box![X]!)), Math.max(...own.map(rightOf)), Math.max(...own.map(footOf))];
+    const middle = plate.box![X]! + plate.box![W]! / HALF;
+    const half = Math.min(middle - left, right - middle);
+    for (const b of own) b.box = [b.box![X]!, b.box![Y]! - give, b.box![W]!, b.box![H]!];
+    laid.box = [middle - half, foot - tall, half * HALF, tall];
+    laid.lines = 1;
+  } else {
+    own.forEach((b, i) => {
+      const form = theirs[i]!;
+      b.box = [form.box![X]!, form.box![Y]! + down, form.box![W]!, form.box![H]!];
+      if (form.size !== undefined) b.size = form.size;
+    });
+    laid.box = [line.box[X]!, line.box[Y]! + down, line.box[W]!, line.box[H]!];
+  }
+  elements.splice(elements.indexOf(plate) + 1, 0, laid);
+  return shorter;
 }
 
 function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: Pick<LayoutFile, 'shape' | 'text_scale'>, like: LayoutFile | null): void {
   const end = state.run.end;
   if (end === null) return;
+  // The hint of the first buy: what it names, and its place in a file that holds none (a defeat inside a ring).
+  const buy = firstBuyName(state, ui);
+  const shorter = new Set(buy !== null && !elements.some((el) => el.text_key === HINT) ? lineOfTheForm(elements, like, file) : []);
   // TIME is the ride's own length, on Victory and Defeat alike (the lead's ruling of Dec 6, 2026, 7:25 AM MT, (b);
   // game-plan/SCREENS-run.md l.806: "`16:59` total run time ... with a `119 s` lord fight"; LR68): the tick of
   // the ride's end, not the wave clock, which stands still through a boss's warning and fight
@@ -877,8 +1042,8 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   const price = found === undefined ? null : ITEMS.find((i) => i.id === found)?.price ?? null;
   for (const el of byKey(elements, REVEALED)) { if (found === undefined) el.hidden = true; else el.vars = { weapon: nameOf(found) }; }
   for (const el of byKey(elements, REVEALED_PRICE)) { if (found === undefined || price === null) el.hidden = true; else el.vars = { price: count(price) }; }
-  // The hint of the first buy names an upgrade of the shop: no shop in Phase 1, no hint.
-  for (const el of byKey(elements, 'run.defeat.first_buy_hint')) el.hidden = true;
+  // The hint of the first buy: shown on the first defeat alone, naming a thing the wallet covers (firstBuyName).
+  for (const el of byKey(elements, HINT)) { if (buy === null) el.hidden = true; else { delete el.hidden; el.vars = { [HINT_BLANK]: buy }; } }
   // NEXT LEVEL and UPGRADES are live, as composed (game-plan/SCREENS-run.md l.823, l.1358): the app opens the
   // next level's Loadout and the Upgrades (src/app/core.ts; game-plan/GAME-PLAN-exact-rules.md l.89, F6; l.174).
   // A lord's level (contract 3, B4: the state holds the lord whose victory locked, stats.lordKilled): the main
@@ -886,7 +1051,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   // What it opens is the app's (src/app/core.ts): the mount's reveal on a first win, then the World Map.
   if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
   // The lists where they scroll: the sum outside them, whole rows at rest, the fade of a cut edge.
-  listsAtRest(elements, file);
+  listsAtRest(elements, file, shorter);
 }
 /** A ground of the layout whose painting is owed: the record's own plain floor and the placeholders laid on it. */
 const OWED_GROUND = /^(backdrop$|PLACEHOLDER )/;
@@ -904,8 +1069,15 @@ export const ART_OF: Readonly<Record<string, string>> = {
 };
 /** The piece of the tall box, which lies to the window's left edge. */
 const EDGE_ART = ART_OF['PLACEHOLDER Defeat art']!;
-/** The dim Victory's layout lays over the field (src/data/ui/styles.json, `dim_layer_victory`, P2-14). */
-const FIELD_DIM = 'victory';
+/**
+ * The dim Defeat lays over its ended field: the styles' `dim_layer` (`"dim": true`, src/data/ui/styles.json), a
+ * step stronger than the one Victory's layout lays (`dim_layer_victory`, P2-14), which Defeat wore until the
+ * lead's ruling of Dec 6, 2026, 2:58 PM MT on the kit's sheet of KIT 84: "black of 0.60 over the field for
+ * DEFEAT ALONE, all four windows, a working value; Victory keeps 0.50"; and of 3:25 PM MT: "Defeat takes dim_layer
+ * of the styles (black 60 percent), no new key ...: if dim_layer is tuned later, Defeat follows it". Written by
+ * the kit's builder by the lead's leave by name; held by tests/world/kit/ui_kit.defeat_look.test.ts.
+ */
+const FIELD_DIM = true;
 export const bind: Binder = (elements, { state, ui, file, sibling }) => {
   if (state === null) return;
   bindResults(elements, state, ui, file, sibling?.(ROWS_FORM) ?? null);
@@ -937,6 +1109,18 @@ export const bind: Binder = (elements, { state, ui, file, sibling }) => {
       // The computer's box begins at the edge as composed ("the computer as it is"); the upright phone's lying
       // band is another piece, laid over the panel's width, and is the file's own.
       if (el.part === EDGE_ART && el.bleed === true && el.box !== undefined && el.box[X]! > 0) el.box = [0, el.box[Y]!, el.box[X]! + el.box[W]!, el.box[H]!];
+      // The lying knight of the upright phone stands with his foot on the panel's frame (the lead's ruling of
+      // Dec 6, 2026, 2:58 PM MT on the kit's sheets of KIT 79 and KIT 84: "the upright phone takes the knight cut
+      // free at 91.0 as the working look too, so the four windows wear one look"; of 3:25 PM MT: "the box of the
+      // knight on the upright phone moved down until its foot stands on the frame of the panel; no number
+      // typed"). In the file's box he lay across whatever the ride left above the panel (in a ring its outer
+      // wall); lower, he lies on the ground before the panel, and the crest, laid after him, stands over his hem.
+      // The box keeps its breadth and its height; a panel that begins above his foot moves nothing. Written by
+      // the kit's builder by the lead's leave by name; held by tests/world/kit/ui_kit.defeat_look.test.ts.
+      if (el.part !== EDGE_ART && el.box !== undefined) {
+        const panel = elements.find((other) => other.part === PANEL)?.box;
+        if (panel !== undefined && panel[Y]! > el.box[Y]! + el.box[H]!) el.box = [el.box[X]!, panel[Y]! - el.box[H]!, el.box[W]!, el.box[H]!];
+      }
       continue;
     }
     if (el.bleed !== true || !OWED_GROUND.test(el.name)) continue;

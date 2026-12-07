@@ -43,6 +43,9 @@ PAGE = Path(os.environ.get('DK_PAGE', 'out/work/lu_page'))
 OUT = Path(os.environ.get('DK_FILM_STILLS', 'out/work/lu_film'))
 MAIN = os.environ.get('DK_MAIN', '')
 PARTS = os.environ.get('DK_PARTS', '')
+# A page made again after a change is a NEW page: DK_WORD goes into its name (', the sparks keeping their light longer') and DK_TAG into its numbers' file.
+WORD = os.environ.get('DK_WORD', '')
+TAG = os.environ.get('DK_TAG', '')
 WINDOWS = (('wide', 'computer'), ('phoneUpright', 'upright phone'))
 MOVED = 2            # of 255: a pixel is lit by the paint where a channel moved by more than this
 COLS = [2, 8, 14, 17, 20, 26, 38, 60]     # the page's steps
@@ -277,7 +280,7 @@ def measure(win):
 
 def page():
     faults = {}
-    ff = HERE / 'faults' / 'film.txt'
+    ff = HERE / 'faults' / os.environ.get('DK_FAULTS', 'film.txt')
     if ff.exists():
         key = None
         for line in ff.read_text().split('\n'):
@@ -329,11 +332,14 @@ def page():
             im.save(out / f'film-{win}.png')
             print('look:', out / f'film-{win}.png', im.size)
         else:
-            name, size_b = S.save(im, f'Dusk Knight - Level Up moment, eight steps of each film, moving, Flashing off, Reduce Motion, {says} - main {MAIN}')
+            name, size_b = S.save(im, f'Dusk Knight - Level Up moment, eight steps of each film, moving, Flashing off, Reduce Motion, {says}{WORD} - main {MAIN}')
             print(f'{name}: {size_b} B')
     out = Path('/tmp/lu3/look') if os.environ.get('DK_LOOK') else S.OUT
-    (out / 'film-measures.json').write_text(json.dumps(allm, indent=1) + '\n')
-    print('measures:', out / 'film-measures.json')
+    mfile = 'film-measures' + (('-' + TAG) if TAG else '') + '.json'
+    if not os.environ.get('DK_LOOK') and (out / mfile).exists() and TAG:
+        S.die(f'{mfile} stands: a mailed sheet\'s numbers are never written over')
+    (out / mfile).write_text(json.dumps(allm, indent=1) + '\n')
+    print('measures:', out / mfile)
 
 
 if __name__ == '__main__':
