@@ -1,5 +1,63 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 73: THE KEGS OF THE POWDER RING, READ; MY LISTS ON THE MERGED MAIN d76bc4f5 (Dec 6, 2026, 5:02 PM MT)
+
+THE HEAD: agent/boss-39 2b4fb33ad2eb825f471f5d180793d9fcec794761, the merge of main
+d76bc4f5fa369c3bba11f42389b0def180772ee1 (T53 landed; fetched by its full sha) into faf2f50e. Against main it
+differs by this report alone (MEASURED when merged: `git diff --name-only d76bc4f5 HEAD`). No file of src/ or
+tests/ is moved by me in this rev: NO RULE MOVES, src/data/MANIFEST.json is not moved.
+
+MEASURED on 2b4fb33a, Dec 6, the run ALONE (beside it only reads: rg, sed, one python read, one `gh api` read
+of work/OWED.md at agent/phase2-map), niced:
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts` (4:50 to 5:01 PM MT; /tmp/g159.log): 273 files: 270 passed, 0 failed,
+  3 skipped; 4,575 passed, 0 failed, 31 skipped, 11 todo (4,617); 682.51 s. The 24 reds of J 72 (the stored
+  rides of an old data set) are gone on this head.
+- `nice npx tsc --noEmit`: exit 0. `nice npm run build`: exit 0 (/tmp/g160.log).
+- Free disk after it: 2.1 GB (under 3 GB, said; no new clone or tree).
+NOT RUN: the whole `npm test` (the lead's word of 3:36 AM); the marks measure on this head (it reads nothing
+this merge moved of mine; its last figures are J 72's, on 1d699623).
+
+THE KEGS (the lead's question of 3:24 PM; answered by mail at 4:51 PM; RULED by the lead at 4:52 PM).
+- THE PROBE, STATED (a scratch test of mine in tests/sim/boss/, removed, never committed; no test holds its
+  figures): judged/la1-5-none-seed-20261202-wide.json played step by step through src/sim/index (createSim,
+  buildModules, buildData) to step 13518 (clock tick 13378). On that step the Powder-Badger begins the tell
+  of POWDER RING (card Bo3; four hazards 185 to 188, circles of r 1.5 L, liveAt 13510), not a Keg Lob. The
+  ring: r 6 L, locked. He stands 5.38 L from its middle. His four kegs' middles lie 3.26 L (185), 7.73 L
+  (186), 6.80 L (187) and 4.92 L (188) from it: 187 is 0.80 L past the wall (its circle reaches in and is
+  drawn cut), 186 is 1.73 L past it (nothing of it reaches in: no circle). These are the two of the still.
+- THE PLAN (game-plan/ENEMIES-bosses.md, read): l.375 a Keg Lob's rings fall "each where the rider is at the
+  moment of its throw" (so a lobbed keg is always inside a locked ring); l.395 Powder Ring "When: last of the
+  loop; any range"; l.397 "four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier straight
+  ahead, behind, left and right ... it cowers there clear of its four blasts"; l.127 "No attack lands from
+  outside the ring"; l.154 the clipping. Of a wall inside the plus the plan says nothing.
+- THE RULES (src/sim/boss/bombardier.ts, the roles' builder's, read): `startRing` l.1024 to l.1034 lays the
+  four places at body.pos + awayL along the aim and its three turns with no look at the ring's wall; `lock`
+  (l.600) asks the rider's way out alone.
+- WHOSE: the boss roles builder's row (bombardier.ts and its tests). Nothing of mine holds it; I built
+  nothing.
+- MY PICK, RULED YES by the lead (4:52 PM): "the plus stays whole and its middle is drawn in: before the tell
+  he walks toward the rings middle until he stands no farther from it than the rings r less the cards away
+  (6 less 2.5 = 3.5 L, both read from the data), then tells; the loops order stands." Not each keg drawn in
+  alone: a keg drawn in from 6.80 or 7.73 L lands on his own stand, against l.397. The lead ordered the row of
+  the roles' builder with these words.
+
+MY ROWS OF THE MAPPER'S LIST (work/OWED.md rev 149 of 3:59 PM at agent/phase2-map, read by `gh api`, no
+fetch; it names six rows of mine that wait on nothing). STATED from this report's own sections:
+- O1154 and O1207: built in J 47 and J 48 (the still knight; a run a solid stops ends on its rim), on main.
+- O679: the three built cases tested in J 38, the condition's tests named in J 53.
+- O974: J 39's limits rode in with J 39's later heads (on main).
+- O1512: the step cut by a rise and the real loop with the module's own door: tested in J 57 (on main); "a
+  stored ride on the join": the riders recorded the stored rides anew in T53 (the lead's mail of 3:35 PM),
+  not read by me ride by ride: UNKNOWN whether one of them carries a land's rule.
+- O1300 (the Quake's cut at one made angle) is the ONE OPEN ROW, AND IT WAITS ON THE CONTRACT: my pick of
+  J 42 stands ("one made angle comes with ... the Quake as a HoledShape, where the cut is made once").
+  MEASURED by reading main d76bc4f5: src/sim/contract/types.ts holds `HoledShape` (l.951) and `HazardShape`
+  (l.964), but `Hazard.shape` is still `AnyShape` ("Laid BESIDE AnyShape and read by nothing yet"), so a
+  hazard cannot carry the hole yet. Asked of the lead in the hand-in's line, with my pick.
+
+PICKS: 0 new. NOT DONE: nothing built in this rev; O1300 (waits, above); the whole `npm test`.
+
 ## J 72: MY FULL MEASURE ON THE FIRST HEAD OF T53, trial/t53 1d699623 (Dec 6, 2026, 3:09 PM MT)
 
 THE ORDER: the lead's mail of 2:41 PM ("trial/t53 = 1d69962390fcda9e4e4d4a4ccc46800800ee3726 (tree
