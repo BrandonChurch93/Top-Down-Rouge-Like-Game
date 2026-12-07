@@ -1,3 +1,37 @@
+## Dec 6, 2026, 11:46 PM MT: ONE SHA OVER THE SECOND T55 HEAD: 657fe240 merged under in the place of 9909ab68; nothing of my piece moved
+
+Branch `agent/rider-field-o447`. Over e414482a (taken by the lead at 11:07 PM) and the report commits after
+it: one merge, 03adeaee36d1eb155aa565d8af87fb4a937fb9ef, then this report. MANIFEST not moved. Never rebased,
+never forced. Free disk 3312 MB (MEASURED, `df -m`, 11:46 PM; 3313 MB before the fetch, under 4 GB, said in
+each mail).
+
+THE MERGE (the lead, 11:33 PM: trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52, tree 8af647f6): fetched by
+its full sha, 6 blobs of the sparse cone missing and fetched; no conflict. Six paths came with it, the six the
+lead measured (judged/README.md, judged/la1-10-all-seed-20261203-ipad.json, pipeline/PICTURE-MEMORY.page.json,
+pipeline/PICTURE-MEMORY.tsv, tests/sim/cards/outside-rides.list.ts, work/reports/sandbox_prober.md): NO file of
+my piece and none of src/data (MEASURED: `git diff --cached --name-only` against my paths before the merge was
+closed, 0). The sha holds: T, the O902 cure, O297's line, the contract builder's 4b88ec4a, the second T55 head.
+
+MEASURED on the merged tree (03adeaee), ONE run, alone but for file reads (11:34:01 to 11:45:57 PM MT, niced,
+/tmp/o-box/g3.sh):
+- tsc --noEmit: exit 0.
+- vitest run tests/sim/rider tests/sim/field: 98 files passed of 98; 2067 tests: 2066 passed, 1 expected fail
+  (tests/sim/rider/holed.test.ts `past`), 0 failed, 0 skipped; 679 s.
+- npm run build: exit 0.
+
+NOT RUN on this tree: the whole npm test; the stored rides' replays (none made anew by me); the other owners'
+ring tests (the scene builder's ring-spot.test.ts l.179 stands red until he turns it; STATED).
+THROWN AWAY, both times named (11:46:10 to 11:46:14 PM): tests/sim/cards/outside-rides.test.ts run once on my
+clone gave 7 failed of 48. It is no measure of the head: my sparse clone holds no .mjs of assets-src (the four
+rows that failed name such files, and the three clauses of the walk read them), so the lead's cure of that row
+is NOT MEASURED by me.
+
+A STORED RIDE: as said for e414482a. The second head brings one judged ride recorded anew by its owner
+(la1-10 iPad); my piece over it moves every stored ride with a fight (O902, T), O297 none (STATED, NOT PLAYED).
+
+NOT DONE: O199's sender (the lead's word); the first holed hazard's ride tests (after T55 lands); the read of
+addendum 048 against the code (when the lead names its sha).
+
 ## Dec 6, 2026, 11:20 PM MT: THE O902 STRIP (the lead's order of 10:49 PM): a giant's warning through the lock on the computer and the upright phone, after the cure; a side branch, never to land
 
 Side branch `agent/rider-field-o902-strip`, c31cc0b63d4ee4a1167bfd1fcef23df5ead9e026, one commit over
