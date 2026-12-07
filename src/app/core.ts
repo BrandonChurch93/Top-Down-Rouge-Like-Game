@@ -1274,8 +1274,20 @@ export function createCore(options: CoreOptions): Core {
       if (handShut()) return 'none';
       if (overlay.banishAsk !== null) {
         if (control === 'run.card.banish_confirm') { ui.handMode = 'pick'; return send({ type: 'confirm' }); }
-        if (control === 'run.card.cancel' || control === 'run.card.tool_banish') { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
+        // BACK ON THE CONFIRM IS ITS CANCEL (the lead's ruling of Dec 7, 2026, 3:33 AM MT: "the confirm is the last
+        // part of the Banish pick step, so Back on it does what its CANCEL does: the panel closes, no charge is
+        // spent, the same hand stands; it never closes the hand").
+        if (control === 'run.card.cancel' || control === 'run.card.tool_banish' || control === BACK) { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
         return 'none';
+      }
+      // BACK INSIDE THE PICK STEP (game-plan/LEAD-RULINGS.md LR349 (4): "Inside the step, Back (`Esc`, controller
+      // `B`, Android Back) does what the step's `Cancel` does and nothing else; it never closes the hand (exact
+      // rules C6)"): the step's Cancel is the tool that was pressed, pressed again (the cases below). On the
+      // hand that waits for nothing Back does nothing, as it did.
+      if (control === BACK) {
+        if (ui.handMode === 'pick') return 'none';
+        ui.handMode = 'pick';
+        return 'screen';
       }
       const card = HAND_CARD.exec(control);
       if (card) {
