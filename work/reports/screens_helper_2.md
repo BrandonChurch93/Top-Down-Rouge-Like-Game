@@ -4,6 +4,306 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE DETAIL STRIP rev 1 (handStrip: what a card says on demand, in the room the file names, from ui.handFocus), Dec 6, 2026, 6:47 PM MT (clock read)
+
+Branch `agent/screens-2-detail-strip`, over my 96aad900 (the list's line at its middle). For the round after T54.
+The lead's order, 6:12 PM MT: "then the detail strip from ui.handFocus"; his ruling of 6:38 PM MT: "the place of
+the strip is read from an element the file names for it; where a file names none, no strip is drawn; for a tool
+the focus draws the plate over the top edge of the tool. So nothing new shows on the built page until the files
+of the new Level Up layout name the room". The apps builder's word, 6:40 PM MT: "build on `detail strip`; no
+file and no script of mine names that room otherwise".
+
+WHAT IT HOLDS (src/ui/binders/hand-detail.ts, tests/ui/binders/hand-strip.test.ts, new):
+- `handStrip(elements, { state, file }, focus, tell = cardTold, tools = toolTold)`, the fact in the kinds of
+  `handDetail` (`{ card } | { tool } | null`). One line calls it from the hand's binder after the hand is
+  bound: `handStrip(elements, ctx, ui.handFocus)`. That line is the apps builder's (level_up.ts).
+- A file that names no element `detail strip` at its top: nothing drawn, nothing changed, null.
+- A card in focus: the room is drawn, where the file lays it and as wide, with what the card says on demand
+  (rule 4 of 037: `New` or the rank, the element, every stat line, the stage card whole, the evolve line), in
+  columns; a bare line of words the file lays inside the room (the hint line, rule 8) is hidden.
+- A tool in focus: the room is not drawn; the plate over the tool's top edge is laid last, the same as a
+  finger at rest lays it (`handDetail`, with the door's reason).
+- No focus, no hand open, a card or a tool the file does not lay: the room is not drawn; the line in its place
+  stays.
+- The sheet's groups moved into `saysOf`, read by both drawings; the sheet says what it said (its nine tests
+  stand).
+RED FIRST: e0f0e12dc527067307e5464d1c3343b167114d7c (6 failed, 1 passed; tsc 1 fault: no exported member
+handStrip), cure b5370c17b6a42f67c2b984cbdf40284cd8d78ef1.
+
+MEASURED on b5370c17:
+- hand-strip.test.ts 7 passed. No carried file names the room, so the test lays one from each file's own boxes
+  (under its cards, as wide as their row, twice a card's own line high, on the cards' part) and a line of the
+  file's own words inside it: 36 strips on 12 files (the four shapes at the three Text sizes), three columns
+  each; every line whole inside its strip, none over another, each in the lines its words ask; the strip says
+  exactly the owed lines and no word more; the stage card of every stage of `LINES` in one column, word over
+  name over line; a tool's plate deep-equal to the finger's. 32 of the 36 strips are higher than the room the
+  test lays (D28).
+- hand-detail.test.ts 9 passed. tests/ui/binders with tests/tools/git-reads.test.ts: 94 files, 789 passed,
+  0 failed, 2 skipped, 5 expected fail. npx tsc --noEmit -p . 0; node tools/plan-values.mjs --check 0;
+  npm run build 0. The whole npm test NOT run (the disk rule). src/data/MANIFEST.json not moved.
+
+PICKS (hand-detail.ts):
+- D27 (rule 4 names what stands on demand, not how the strip lays it; 038 l.35 gives a room wide and low): the
+  groups stand side by side as columns of one width with the card's own air about each: what it is; every stat
+  line; the stage card and the evolve line. The card's name is not said again (the card stands by its strip).
+- D28 (no line says what a strip does whose lines ask more than its room): it keeps the room's top, left and
+  width and is as high as its tallest column asks, never lower than the room.
+- D29 (037 rule 8, 038 rule 7: the strip "stands where the hint line stands"): where the strip is drawn, a
+  bare line of words the file lays inside its room is hidden; with no focus the line stays.
+- D30 (rule 4 has `New` or the rank and the element on demand; the card's face of 037 holds neither): in the
+  strip they are set as the strip's own line is set where the card lays no piece of theirs. The sheet still
+  leaves them out there, as it stood: a row for the sheet when the new files come.
+
+NOT DONE, each by name:
+- No still: no file names the room and level_up.ts does not call handStrip, so nothing of this shows on the
+  built page (the lead's ruling says so).
+- The measure of the strip's fit in the real room (640 by 42 pt on the computer, 038 l.35) with the letters
+  of the new layout: UNKNOWN until the files stand. With today's letters most strips ask more than two lines.
+- The kit names no part for the strip (rule 17 of 037: the kit builder's form); the strip is drawn on
+  whatever part the file gives the room.
+
+## THE LIST'S LINE AT ITS MIDDLE rev 1 (chest, both phones: a line's words stand at its middle), Dec 6, 2026, 6:36 PM MT (clock read)
+
+Branch `agent/screens-2-chest-line-room`, over my newest head 38132476 (the tools' reasons). For the round after
+T54. The lead's row, 6:12 PM MT: "The fault you saw on the sideways phone at Text 100 (the second line of the
+list some 4 units higher than the others): a row of yours after those, red first."
+
+THE CAUSE (STATED from the file and the code, then MEASURED by the test): a file's line is composed for its
+sample's rows of tags. In chest_war_chest_sideways_phone.json and chest_war_chest_upright_phone.json line 2 is
+composed for two rows (56 high, its words from its top to its foot), the other lines for one (48 high, their
+words 3.5 or 4 under the top). `layLine` kept each line's words where its sample had them and made the line
+as high as the tags' foot counted from the line's top: a line 2 with one row of tags kept its words at the top
+of a line of 48 (0 over them, 7.5 under); a line 1, 3, 4 or 5 with two rows kept the air over its words and
+stood 59.5 or 60 high where line 2 of the same file, composed for two rows, is 56.
+
+WHAT IT HOLDS (src/ui/binders/chest.ts, tests/ui/binders/chest-list.test.ts):
+- A line is as high as its words ask, from the highest of its name, its pill and its tags to the lowest foot of
+  them, never lower than the file's lowest line (`layLine`).
+- The block of its words stands at the line's middle (`wordsMid`), as `lineHigh` sets its picture; a block
+  less than a half of a unit off the middle stays where the file has it, so a line bound as its sample was does
+  not move.
+- A line the window's rest makes higher (`restList`, LR494 (2)(h)) holds its words at its middle too: they
+  stood at its top with all the room it grew by under them.
+RED FIRST: 3d69f9a7fcf11bd8c3a9aa9a603c87321576c8eb (1 failed, 4 passed: 54 composed lines of the 16 lists all
+stand so; of 2760 bound lines 150 faults: sideways 60, upright Text 100 84, upright Text 150 6), cure
+87024920b74d391e990f6c7dcd197968d993a41f.
+
+MEASURED on 87024920:
+- npx vitest run tests/ui/binders/chest-list.test.ts: 5 passed. Lines: 54 composed, 2760 bound (1854 not as
+  their sample was, 64 lists in a window), 0 faults. The three tests of f4a0b5a0 stand with the same counts:
+  names 1620 on 16 lists, 75 that ask two lines, 0 faults; frames 859 whole, 41 scroll, 0 faults; rooms 74
+  centred, 7 as low as the box lets, 39 scroll, 89 nothing over, 120 with the note, 0 faults.
+- tests/ui/binders with tests/tools/git-reads.test.ts: 93 files, 782 passed, 0 failed, 2 skipped, 5 expected
+  fail. npx tsc --noEmit -p . 0; node tools/plan-values.mjs --check 0; npm run build 0. The whole npm test NOT
+  run (the disk rule). src/data/MANIFEST.json not moved.
+- Stills of the built page (the probe sets the five items by hand on the open chest; the figures of a rank
+  change are the probe's, e.g. "Rank 3 to 2"), before c40d5d48 | after 87024920, proven by pixels:
+  sideways Text 100 30562 px differ, box (368, 329, 1750, 461): line 2 alone; upright Text 100 31667 px, box
+  (239, 834, 1107, 968): line 2 alone; upright Text 100 with Fireball and Rime Glaive first (two rows of tags
+  on lines 1 and 2) 310667 px. Text 125 and 150 on both phones with the five items of the lead's row: 0 px
+  (those files compose every line for the rows it gets). LOOKED at: Plague Mire's name and tag stand in their
+  line as Longbow's and Hourglass's do; nothing lies on a hairline.
+
+PICKS:
+- D25 (no line of the plan names the place; the carried files do: every composed line holds its words' block at
+  its middle to the half of a unit, some 3.5 over and 4 under, some 4 and 3.5): a block the binder moves stands
+  the lower half of a unit higher where the room is odd, as `lineHigh` already sets the picture.
+- D26 (game-plan/LEAD-RULINGS.md l.653, LR494 (2)(h), says the rows grow and not where their words go; no
+  carried file composes a grown line): the words of a grown line stand at its middle with its picture.
+
+NOT DONE: no still of a grown line in a window (the items of the lead's row do not make one; the test holds
+it on rime_glaive at upright Text 150). The look is the lead's.
+
+## THE TOOLS' REASONS BY THE RULES' DOOR rev 1 (toolTold bound; the stage card's id read from the door), Dec 6, 2026, 6:21 PM MT (clock read)
+
+Branch `agent/screens-2-tool-told`, over my newest head f4a0b5a0 (the chest's list on the phone) with the cards
+builder's 9b23475da727ade32d095d81a6659778be87aff6 merged in (his word of 6:15 PM MT: "Build over 9b23475d";
+main d76bc4f5 and his 6e4c5b19 are under it, and my own f2a9f506, the sheet that rests on borders). For the
+round after T54. The lead's row, 1:47 PM MT: "used to run.card.tool_dim_used; noItem to run.card.tool_dim_hold,
+_banish or _skip by the tool; fixed to run.card.tool_dim_reroll; held to the words of _used [...] Bind when
+his sha comes, red first."
+
+WHAT IT HOLDS (my files over the merge: src/ui/binders/hand-detail.ts, tests/ui/binders/hand-detail.test.ts):
+- THE PLATE OVER A TOOL SAYS THE DOOR'S REASON. `handDetail` takes the door of the tools (`toolTold` by default)
+  as it takes the door of a card; `toolPlate` reads the tool's word and says the plan's line of it (`REASON`):
+  ready none, used and held the words of run.card.tool_dim_used, noItem the line of the tool's own name, fixed
+  run.card.tool_dim_reroll. PICK D5 (the reason read off the tool's own dim, the spent charge alone) ENDS.
+- THE STAGE CARD ON A SHEET IS THE ONE WHOSE ID THE DOOR TELLS (`MountTold.id`, new in 9b23475d): the binder
+  works out no id from the element and the stage, and reads ./stable no more. Not asked by name; built on my
+  pick (D24), because the file's own rule is that it works out no rule.
+RED FIRST: 9aa2020b (the tools: 2 failed, 6 passed; tsc 1 fault, the door not taken), cure b7f7b00f;
+99c75122 (the id: 1 failed, 8 passed), cure 1ee51c64ce86176e06cc390390976e72b7be0de4.
+
+MEASURED on 1ee51c64:
+- hand-detail.test.ts 9 passed. The plate holds the mapping for every tool, every one of the door's five words
+  and both ways of the tool's own dim, on 12 files; and through the rules' own door on four hands (as it
+  stands, every charge spent, fallbacks alone, a reserve going out): the door told held, noItem, ready, used.
+  `fixed` is held by the handed-in door alone: no hand of this test makes the rules tell it.
+- tests/ui/binders with tests/tools/git-reads.test.ts: 93 files, 781 passed, 0 failed, 2 skipped, 5 expected fail
+  (git-reads 39 of the passed).
+- tsc 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule). The cards
+  builder's own tests (tests/sim/cards, tests/sim/chests) NOT run by me.
+
+NOT DONE:
+- No still. The fact that calls the plate (ui.handDetail) and the one line of level_up.ts that reads it are in
+  the apps builder's da6fdc9f, not under this head; the plate is held by the test alone.
+- The line 135 and the line 153 of the cards builder's count in hand-detail.test.ts came in by the merge with
+  his word `id`; I did not edit them (they stand at l.153 and l.171 now, my lines over them).
+
+FAULT I SEE, not mine to cure (STATED from src/ui/binders/level_up.ts l.634 to 636; no test of mine holds it):
+the hand dims a tool where its charge is spent and nowhere else. A tool the door tells noItem, fixed or held
+is not dimmed, and Skip is never dimmed; so on a hand of fallbacks alone the four tools stand lit, refuse the
+press, and say their reason on demand only. 037 rule 5: "A tool with no charge left and a tool that cannot act
+keep today's dimmed states".
+
+PICKS:
+- D23 Reroll's noItem takes run.card.tool_dim_reroll (the lead's mapping names no line of Reroll's on a hand of
+  fallbacks alone; the plan gives Reroll one dim line; told.ts: "both words take the same line of the screen").
+- D24 The stage card's id is read from the door (src/sim/cards/told.ts, `MountTold`: "the id its card's text
+  keys hold"); a stage whose id has no words draws no stage card.
+QUESTION (the lead's): who dims a tool that cannot act? My pick: the owner of level_up.ts sets `off` where
+`toolTold` tells any word but ready, in the three lines that read the charges today.
+
+## THE CHEST'S LIST ON THE PHONE rev 1 (a name takes its lines, the frame as high as its lines, centred in its room), Dec 6, 2026, 6:08 PM MT (clock read)
+
+Branch `agent/screens-2-chest-phone-text`, over the Longbow aslant 45eca938 (itself over the wells efd12d93, taken
+for T54). For the round after T54. The lead's row, 3:56 PM MT: "the faults of the upright phone at Text 150 are a
+row of yours in chest.ts (the picture of the chest not drawn at 125 and 150, the figures of the Reliquary a bare
+line, the bare band under the last row, Plague Mire in two lines)"; 5:41 PM MT: "NEXT as you named, red first".
+
+WHAT IT HOLDS (paths over 45eca938: src/ui/binders/chest.ts, tests/ui/binders/chest-list.test.ts NEW):
+- A NAME TAKES THE LINES ITS WORDS ASK, on every line of a list (`nameRoom`, called in `bindRow`): the lines are
+  those `needOf` of own-words.ts says for the name in its cell; the name, its rank's pill and its tags are laid
+  as the file's own line of that many name lines is; where the file holds no such line, the name keeps its top,
+  is as high as its lines, the tags follow it and the pill stays. So the Reliquary's figures stand right under
+  its name (its line was composed for a name of two), and a name of two on a line composed for one is no longer
+  pressed into its tags.
+- THE FRAME IS AS HIGH AS ITS LINES (`restack` for a list, `ownWindow`): it ends under its last line by as much
+  as it keeps over its first; the file's own window ends on the foot of the last thing it shows.
+- ON A FILE THAT HOLDS NO CHEST THE FRAME STANDS CENTRED IN ITS ROOM (`centred`): between the foot of what is
+  shown over it and the top of what is shown under it, never into the box of the thing under it; the note of
+  more rewards rides with the frame; where the lines ask more than the room, it is a window from the room's top.
+  Where nothing stands over the frame (the sideways phone) its middle stays where the file has it and it never
+  rises over the file's top.
+- NOT TOUCHED: a file that holds the chest (the upright phone at Text 100, the computer, the iPad).
+
+RED FIRST: e6ed7c80 (3 failed, 1 passed). That first test bound fewer ranks than a file's lines by hand, which
+the app never does (src/ui/chest-extras.ts closes those lines before the binder), so its figures of frames and
+rooms were too high; set right in a second red, 82d77564, MEASURED on the binder of 45eca938: 3 failed, 1 passed;
+names 1620 on 16 lists, 75 that ask two lines, 75 faults; frames 26 faults; rooms 149 faults, 0 centred.
+CURE c40d5d484db9f61512cff5961b6d5996c2c341ac.
+
+MEASURED on c40d5d48:
+- chest-list.test.ts 4 passed: names 1620 on 16 lists, 75 that ask two lines, 0 faults; frames 859 with every
+  line whole, 41 that scroll, 0 faults; rooms 74 centred between two things, 7 as low as the box under them
+  lets, 39 that scroll, 89 with nothing over them, 120 with the note, 0 faults.
+- tests/ui/binders with tests/tools/git-reads.test.ts: 93 files, 778 passed, 0 failed, 2 skipped, 5 expected fail
+  (git-reads 39 of the passed; the binders alone 92 files, 739 passed).
+- tsc 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+
+STILLS (scratch, not committed; the Treasure summary, five rewards set by my probe's hand: Longbow, Plague Mire,
+Hourglass, Reliquary, Greatsword, each to rank 2; before 747b8cde built, after c40d5d48 built). A script proves by
+pixels what differs (a pixel differs where any channel differs by more than 8):
+- upright phone, Text 100: 0 px (the file holds the chest; untouched).
+- upright phone, Text 125: 508472 px (16.87%), box 48, 714 to 1131, 1812: the same list, centred in its room.
+- upright phone, Text 150: 825962 px (27.41%), box 48, 635 to 1131, 1958.
+- upright phone, Text 150, Cinder Hatchets first: 784776 px (26.04%), box 48, 627 to 1131, 1958.
+- sideways phone, Text 100, 125, 150: 289317 px (9.60%), 483523 px (16.05%), 615851 px (20.44%).
+LOOKED AT, both sheets and the lists at their own pixels:
+- upright, Text 150, before: the frame from under the title to the gold, the Reliquary's figures a bare line
+  under its name, a bare band under the Greatsword. After: every line its own height, the frame ends under the
+  Greatsword, the band is gone, the frame stands midway between the title and the gold.
+- upright, Text 150, Cinder Hatchets first, before: "Cinder Hatchets" in two lines over its own tag (the two run
+  into each other), "Plague Mire" in two lines over "Damage +33%" (the same), the Reliquary and the Hourglass
+  with a bare line. After: none of the four.
+- upright, Text 125: before the list hung under the title with all the bare room under it; after it is centred.
+- sideways, all three sizes: the same lines, the frame a little shorter and on its old middle; nothing new cut,
+  the frame clear of the gold and of COLLECT.
+
+FAULTS I SEE, not cured here:
+- Sideways phone, Text 100: the second line of the list is some 4 of the file's units higher than the others
+  (the file composes it for two lines of tags; with one line of tags the binder keeps the room). It was so
+  before this rev; STATED from the still and the file, no test holds it.
+- Growth on the sideways phone still goes down only (nothing stands over the frame to centre it on).
+- The lines of a place that pays gold are closed by src/ui/chest-extras.ts, not by this binder (not my file).
+- No still of the list with the note of more rewards or of a place that pays gold: the test holds both (120
+  frames with the note, the way of gold bound through `chestFile`), the look is owed.
+- The stills are of my probe's five rewards; no still of the computer or the iPad was made (their files hold
+  the chest and the test's figures say they are not lists).
+
+PICKS (D18 to D22):
+- D18 "The picture of the chest not drawn at 125 and 150" is NOT cured by drawing it. RULES.md l.105 (rule 16):
+  "The panel is as high as its lines ask and stands centred in its room. The opened chest is not drawn"; the
+  lead's 4:31 AM ruling (no chest on a file that holds none) stands; and the composed files of Text 125 and 150
+  hold no chest themselves (STATED from the files: at 125 the frame is composed from 238 to 630 between the
+  title's foot at 203.5 and the gold at 665, midway, with no room for a chest). What the player sees of that
+  fault, the bare room under the list, is cured by the centring. QUESTION to the lead, my pick: the chest stays
+  undrawn on those two files.
+- D19 "Plague Mire in two lines" STANDS: RULES.md l.100 (rule 11), the name "is never shrunk to its cell; it
+  takes two lines first". What is cured is that every name gets the room of its lines.
+- D20 The room's foot is the top of what is SHOWN under the frame (the gold block without the war chest's pill
+  begins at its plate), but the frame never enters the box of the thing under it (rule 16; chest-lines.test.ts
+  "the rewards lies on chest gold" holds it).
+- D21 On the sideways phone, where nothing stands over the frame, its middle stays where the file has it and it
+  does not rise over the file's top (rule 16 names a room; the file gives it no thing over the frame).
+- D22 A file with no line of that many name lines: the name keeps its top, is as high as its lines, its tags
+  follow, the pill stays (rule 11; no carried file is edited).
+
+## THE LONGBOW ASLANT rev 1 (wired, by the table of the ink held to the pack's record), Dec 6, 2026, 5:38 PM MT (clock read)
+
+Branch `agent/screens-2-aslant`, over the wells over main efd12d93 (taken for T54). For the round after T54.
+The lead's rulings: 3:56 PM MT ("THE THIRD, aslant and 1.2 times as long [...] Wired only when the data gives the
+shape of the ink [...], red first; no number typed") and 4:12 PM MT ("the shape is read from the record of the
+item pack (public/assets/items/pack.json, or the table your item-shapes.ts holds made from it by a script), NOT
+from src/data; one test holds your table to the pack record, row by row").
+
+WHAT IT HOLDS (paths over efd12d93: src/ui/binders/chest.ts, src/ui/item-shapes.ts, src/ui/item-ink.json NEW,
+tests/ui/binders/item-ink.py NEW, tests/ui/binders/item-ink.test.ts NEW, tests/ui/binders/chest-tile.test.ts):
+- THE TABLE `src/ui/item-ink.json`, made by `tests/ui/binders/item-ink.py` (Pillow) from the pack's 56 files: a
+  row a file with the size and the sha256 the pack's row has, and `aslant`: from the picture's middle to its
+  ink's left, top, right and foot when the picture is turned till its file's diagonal stands at the half of a
+  quarter turn. The pack's record gives a file's size alone; where the ink lies when the file is turned is
+  measured on the file. `--check` says whether the table is the one the script makes (MEASURED: it is).
+- THE TEST of the table, `item-ink.test.ts`: every picture of the pack has a row, every row holds the pack's size
+  and sha256, no row is of no picture; no ink lies further from the middle than the turned file reaches. A
+  picture made anew turns it red till the script is run again (the test does not run Python).
+- THE BINDER, `layFields`: in a room NOT broader than high, a weapon taller than the data's measure is turned by
+  the half of a quarter turn less the lean of its file's diagonal, and is as large as its ink fills the room,
+  the ink's middle on the room's; on a card of the fan the card's turn is added. In a broad room it lies as
+  before. No number of it is typed: the turn is of the file's shape, the size of the table's row.
+RED b6b150cb: item-ink.test.ts 2 failed (56 pictures, 0 rows); chest-tile.test.ts 1 failed, 3 passed (147 faults
+in 49 rooms: the Longbow stands). CURE 747b8cde.
+
+MEASURED on 747b8cde:
+- chest-tile.test.ts 4 passed, item-ink.test.ts 2 passed: the Longbow aslant in 49 rooms not broader than high,
+  1.217 times as long as the room is high (432 of its pixels high, its ink aslant 343 by 355); 56 rows, 0 faults.
+- tests/ui/binders: 91 files, 735 passed, 0 failed, 2 skipped, 5 expected fail. git-reads 39 passed.
+- tsc 0; plan-values --check 0; npm run build 0. The whole npm test NOT run (the disk rule).
+
+STILLS (scratch, not committed; the Treasure summary, five rewards set by my probe's hand; before efd12d93 built,
+after 747b8cde built). A script proves by pixels what differs:
+- upright phone, Text 100: 1875 px (0.06%), all inside the Longbow's tile (box 90, 678 to 198, 792).
+- sideways phone, Text 100: 1884 px (0.06%), all inside the Longbow's tile (box 218, 161 to 328, 274).
+- computer and iPad, Text 100: the same still, 0 px (the bow lies there, as before).
+LOOKED AT, both phones' sheets: the bow runs from the tile's lower left to its upper right, as the Greatsword
+does, its tips inside the well's rim.
+
+MY FAULTS:
+- the bow is thin: aslant it is longer, not broader; in the small tile it is still a faint thing beside the
+  Greatsword.
+- NOT BUILT, as before: in a window that cuts (the upright phone at Text 125 and 150) the picture stands.
+- NOT SHOT: the peak's fan on the phones (the test holds the card's turn; no still), Text 125 and 150.
+- a row of the table is measured for all 56 pictures; only the one weapon over the data's measure is turned.
+
+PICKS:
+- D14 (the ruling says the ink's shape is read from the pack's record; the record holds no ink): a table made
+  from the pack's own files by a script, each row tied to the pack's row by its sha256.
+- D15 (what is ink): every pixel not wholly clear; of the turned picture, every pixel covered by the half or more.
+- D16 (the ruling says 1.2 times as long and no number typed): as large as the ink fills the room, which the
+  table makes 1.217.
+- D17 (a script in Python under tests/ui/binders, as tests/ui/fit/part-edges.py is): it needs Pillow and is not
+  run by npm test.
+
 ## THE WELLS OVER MAIN (chest tile, ONE child over d76bc4f5), Dec 6, 2026, 5:14 PM MT (clock read)
 
 The lead's word of 5:11 PM MT: the Treasure summary's painted wells ride T54 as one child over main d76bc4f5.

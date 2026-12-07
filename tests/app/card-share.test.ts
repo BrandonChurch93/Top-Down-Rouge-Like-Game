@@ -92,7 +92,7 @@ function tellings(c: HandCard): CardTold[] {
   const out: CardTold[] = [{ mount: null, ready: false }];
   const element = c.kind === 'weapon' && c.item !== null ? factsOf(c.item)?.element : undefined;
   const stages = element === undefined ? [] : LINES[element.toLowerCase()] ?? [];
-  stages.forEach((_, i) => out.push({ mount: { element: element!, stage: i + WHOLE }, ready: false }));
+  stages.forEach((id, i) => out.push({ mount: { element: element!, stage: i + WHOLE, id }, ready: false }));
   return out;
 }
 
