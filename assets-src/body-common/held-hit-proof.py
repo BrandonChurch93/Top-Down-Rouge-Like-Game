@@ -36,7 +36,7 @@ STEM = f"Dusk Knight - A hit on a {WHO} the ice holds, the body free, held, hit,
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # THE SHEET'S OWN, no number of the game: the box cut round the body's ground point, in L each way and how far over it
 # its middle lies; the enlarged cell; a pixel is NEAR WHITE where its darkest channel is at least this.
-SIDE_L, LIFT_L, LARGE, NEAR_WHITE = 1.8, 0.35, 3, 230
+SIDE_L, LIFT_L, LARGE, NEAR_WHITE = 1.6, 0.35, 3, 230
 PAD, GAP = 10, 16
 GROUND, WORDS = (24, 24, 26), (236, 236, 236)
 WINDOWS = {'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone', 'wide': 'computer', 'ipad': 'iPad'}
@@ -113,7 +113,10 @@ def main():
         for name, what in STILLS:
             if name in crops:
                 im = crops[name]
-                cells += [(im, f"{what}, 100 %"), (im.resize((side * LARGE, side * LARGE), Image.NEAREST), f"{what.split(',')[0]}, each pixel {LARGE} times")]
+                cells += [(im, f"{what}, 100 %")]
+                # the free body is set beside for its colours alone: no enlarged cell of it (a sheet stays under its 3 MB)
+                if name != 'free':
+                    cells += [(im.resize((side * LARGE, side * LARGE), Image.NEAREST), f"{what.split(',')[0]}, each pixel {LARGE} times")]
         widths = [max(im.width, int(probe.textlength(t, font=font)) + 4) for im, t in cells]
         width = sum(widths) + GAP * (len(cells) - 1)
         head = S.wrap(probe, title, font, width)
