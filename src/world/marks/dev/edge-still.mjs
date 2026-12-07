@@ -67,10 +67,17 @@ try {
     for (const floor of floors) {
       const steps = typeof a.steps === 'string' || typeof a.steps === 'number' ? String(a.steps).split(',').map(Number) : [0];
       const crowd = Math.max(0, Math.round(Number(a.crowd ?? 0)));
-      const shots = crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
-      for (const [shot, ask] of shots) {
+      // --walk N: N steps of plain hounds walking across the outline under the cut's look, each step three stills:
+      // the picture as built, the edges' listing not laid (`off`) and laid uncut (`whole`) (dev/edges-game.ts).
+      const walk = Math.max(0, Math.round(Number(a.walk ?? 0)));
+      const walked = [];
+      for (let w = 0; w < walk; w++) for (const show of [null, 'off', 'whole']) walked.push([`walk-${String(w).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], walk: w }, show]);
+      const shots = walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
+      const bodies = 1 + (walk > 0 ? 3 : crowd);
+      for (const [shot, ask, show = null] of shots) {
         const asked = { land: floor.land, level: floor.level, lay: 'edge', pack: 'none', marks: 'live', still: true, place: floor.place, ...ask };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
+        await page.evaluate((v) => window.packDev.setEdges(v), show);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const boxes = await page.evaluate(() => window.packDev.boxes());
         const cost = await page.evaluate(() => window.packDev.draw(1));
@@ -80,12 +87,14 @@ try {
         // The window looks at the knight's place: a place of the world in pixels of the still.
         const toPx = (b) => b ? { x0: width / 2 + (b.x0 - floor.place.x) * px, y0: height / 2 + (b.y0 - floor.place.y) * px, x1: width / 2 + (b.x1 - floor.place.x) * px, y1: height / 2 + (b.y1 - floor.place.y) * px } : null;
         if (!boxes.rider) throw new Error(`${file}: the view says no box of the knight`);
-        if (boxes.laid.length !== 1 + crowd) throw new Error(`${file}: the view says ${boxes.laid.length} boxes of bodies, not ${1 + crowd}`);
+        if (boxes.laid.length !== bodies) throw new Error(`${file}: the view says ${boxes.laid.length} boxes of bodies, not ${bodies}`);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), cover: boxes.cover ? boxes.cover.map(toPx) : null, at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
+        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, show, walk: ask.walk ?? null, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), cover: boxes.cover ? boxes.cover.map(toPx) : null, at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
         console.log(`edge still: ${file} ${width}x${height}, ${loaded.hazards} hazards (${loaded.makers} of a body), ${cost.draws} draws ${cost.indices} indices, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
+    const edgesSeen = await page.evaluate(() => window.packDev.edgesSeen());
+    if (edgesSeen === 0 && facts.some((f) => f.walk !== null)) { failed = true; console.error('edge still: no item with edges reached the page: the scene lists none'); }
     const faults = await page.evaluate(() => window.packDev.faults());
     if (faults.length) { failed = true; console.error(`edge still: faults of the world's door: ${faults.join(' | ')}`); }
     if (outside.length) { failed = true; console.error(`edge still: ${outside.length} requests to another site were refused: ${outside.slice(0, 3).join(', ')}`); }

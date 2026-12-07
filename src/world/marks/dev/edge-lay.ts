@@ -10,6 +10,14 @@
 // middle looks at the hound. The edges of a mark show over a weapon's look alone: without the cut the two
 // lines lie on themselves and no end is seen. Nothing is hit, nothing bleeds: the page shows the picture.
 //
+// THE WALK (the lead's order of Dec 7, 2026, 4:25 AM MT: "one strip of 12 steps of the clock of the game ...
+// of a crowd WALKING across a rim"): with `walk`, plain hounds stand below the knight on the outline, under
+// the cut's look (the cut's middle looks at the middle one), and walk straight toward the disk's middle at
+// the data's walking speed, so that each crosses the outline at the middle of `walkOver` steps; `walk` is
+// the step asked, and the clock of the state is so many ticks on. The cut's own time does NOT run with the
+// walk (its look is held at `since`), so that what changes from a step to the next is the bodies and the
+// edges alone: HAND-SET, and the strip says so.
+//
 // A dev tool: no file of the game reads it. It types no number of the game: the lay's own are named here.
 import { proseNumber, settingNumber, settingNumbers } from '../../../data/index';
 import { addHazard } from '../../../sim/contract/index';
@@ -22,7 +30,9 @@ import { paintNumbers } from '../numbers';
  * place, up the screen; the tick the disk went live before the still, in ticks (past the first tick's
  * accent); how long the cut and the disk stand on, in ticks.
  */
-export const EDGE_LAY = { radius: 1.3, up: 0.3, makerTurn: 0.16, liveFor: 12, on: 60, crowdFrom: 0.14, crowdStep: 0.1, crowdMost: 6 } as const;
+export const EDGE_LAY = { radius: 1.3, up: 0.3, makerTurn: 0.16, liveFor: 12, on: 60, crowdFrom: 0.14, crowdStep: 0.1, crowdMost: 6, walkTurns: [0.1, 0.17, 0.24], walkOver: 12 } as const;
+// `walkTurns`: where the walkers cross the outline, in turns from the disk's right, down the screen (the
+// knight stands a little under the right); `walkOver`: how many steps the walk is laid over. The lay's own.
 // THE CROWD (the lead's order of Dec 7, 2026, 3:12 AM MT, row (2): "both lines are to be left out of the box
 // of EVERY body laid in the picture and of every health mark"): `crowd` more hounds, elite ones (an elite
 // wears a health mark), stand on the same outline, the first `crowdFrom` of a turn beyond the maker and each
@@ -44,7 +54,7 @@ export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { rad
  * the hound at a place and gives him back. `cut` false: no weapon's look (the lines lie on themselves).
  * `since`: how many ticks of the cut's own time are run at the still.
  */
-export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number }): EdgeLaid {
+export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number }): EdgeLaid {
   state.rider.pos = { ...place };
   state.rider.prev = { ...place };
   const outline = EDGE_LAY.radius + paintNumbers().outsetL;
@@ -66,13 +76,32 @@ export function layEdge(state: State, place: Vec, tick: number, body: (x: number
       shape: { kind: 'circle', x: middle.x, y: middle.y, r: EDGE_LAY.radius }, liveAt: tick - EDGE_LAY.liveFor, endAt: tick + EDGE_LAY.on, once: false, own: {},
     });
   }
-  // One side cut of the Greatsword's first rank, as the weapon says it (greatsword.ts, show): its middle at the hound.
+  // The walkers: each on his own radius of the disk, inward, crossing the outline at the middle of the walk.
+  const walk = ask.walk === undefined ? undefined : Math.max(0, Math.round(ask.walk));
+  let aim = maker;
+  if (walk !== undefined) {
+    const hz = settingNumber('sim_step_hz');
+    const step = (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')) / hz;
+    EDGE_LAY.walkTurns.forEach((turn, k) => {
+      const t = turn * TURN;
+      const out = { x: Math.cos(t), y: Math.sin(t) };
+      const r = outline + step * ((EDGE_LAY.walkOver - 1) / 2 - walk);
+      const walker = body(middle.x + out.x * r, middle.y + out.y * r);
+      walker.prev = { x: middle.x + out.x * (r + step), y: middle.y + out.y * (r + step) };
+      walker.vel = { x: -out.x * step * hz, y: -out.y * step * hz };
+      crowd.push({ x: middle.x + out.x * outline, y: middle.y + out.y * outline });
+      if (k === Math.floor(EDGE_LAY.walkTurns.length / 2)) aim = { x: middle.x + out.x * outline, y: middle.y + out.y * outline };
+    });
+  }
+  // One side cut of the Greatsword's first rank, as the weapon says it (greatsword.ts, show): its middle at
+  // the hound, or at the middle walker. With a walk the state's clock is `walk` ticks on and the cut's time is held.
+  const now = tick + (walk ?? 0);
   const radius = settingNumbers('w_greatsword_radius_L')[0]!;
   const half = (settingNumbers('w_greatsword_arc_deg')[0]! * DEG) / 2;
-  const dir = Math.atan2(maker.y - place.y, maker.x - place.x);
+  const dir = Math.atan2(aim.y - place.y, aim.x - place.x);
   if (ask.cut) {
     state.shapes.push({
-      id: 1, slot: 0, weapon: 'greatsword', form: 'base', from: tick - ask.since, until: tick - ask.since + cutTicks() - 1, phase: 'live',
+      id: 1, slot: 0, weapon: 'greatsword', form: 'base', from: now - ask.since, until: now - ask.since + cutTicks() - 1, phase: 'live',
       shape: { kind: 'sector', x: place.x, y: place.y, rInner: 0, rOuter: radius, dir, halfAngle: half },
     });
   }

@@ -25,6 +25,8 @@ import { rimOver, rimsLaid } from './rim-over';
 import type { RimShow } from './rim-over';
 import type { RimLine } from './rim';
 import { lineGame, linesSeen } from './line-game';
+import { edgesGame, edgesSeen } from './edges-game';
+import type { EdgesShow } from './edges-game';
 import type { LineShow } from './line-game';
 import { castOver, stripesOffered } from './patch-cast';
 import { trailOver, trailsHanded } from './trail-hand';
@@ -177,6 +179,12 @@ const packDev = {
     const state = shown;
     lineGame(show, (mark) => makerIn(state, mark));
   },
+  /** The game's own edges' listing shown the page's way from now on (dev/edges-game.ts), or as the game lays it (null). */
+  setEdges(show: EdgesShow | null): void {
+    edgesGame(show);
+  },
+  /** How many items with `edges` reached the page so far (dev/edges-game.ts). */
+  edgesSeen,
   /** How many dust trails the page handed the painter since it began (dev/trail-hand.ts). */
   trailsHanded,
   /** How many entry marks the page handed the painter since it began (dev/entry-hand.ts). */
