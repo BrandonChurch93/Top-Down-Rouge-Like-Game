@@ -24,6 +24,10 @@ const ROOT = path.resolve(__dirname, '../../..');
 const FULL = settingNumber('revive_health');
 /** A tick the bed's state stands at, with ticks behind it to have stood since. */
 const NOW = 3;
+/** The two sides a lying part can fall to, as `facing` says its sides: to the right, to the left. No number of the game. */
+const SIDES = [1, -1] as const;
+/** Numbers that are no side: nought, one past a side, a share between the two, and no number. No number of the game. */
+const NO_SIDES = [0, 2, 0.5, Number.NaN];
 
 /** A state at the tick NOW with a boss and its part, as the contract's stubs spawn them. */
 function bed(): { state: State; boss: Enemy; part: Enemy } {
@@ -142,6 +146,84 @@ describe('Enemy.stand: how a part stands', () => {
       'the state of the tick `until` is the first that holds it \'planted\'',
       'Absent while its boss runs to it',
       'Hashed where given',
+    ]) expect(said, bound).toContain(bound);
+  });
+
+  // THE SIDE A LYING PART FELL TO (the lead's ruling of Dec 6, 2026, 3:05 PM MT to the second boss roles'
+  // builder: "the side the standard falls to is A SIGN OF ITS OWN written by the rules on the topple tick,
+  // NOT the facing of the part"; his proposal of 3:13 PM MT by his clock, taken as it stands; the plan,
+  // LA1-borderland-keep.md, Never: "a toppled standard never falls on the rider").
+  it('PartStand.fall: 1 or -1, the two sides of `facing`; optional; a lying part with a side and one with none stray by nothing', () => {
+    const sides: NonNullable<PartStand['fall']> extends 1 | -1 ? true : false = true;
+    const both: 1 | -1 extends NonNullable<PartStand['fall']> ? true : false = true;
+    const optional: undefined extends PartStand['fall'] ? true : false = true;
+    expect([sides, both, optional]).toEqual([true, true, true]);
+    const { state, part } = bed();
+    part.stand = { how: 'lie', since: NOW };
+    expect('fall' in part.stand).toBe(false);
+    expect(partStandStrays(state)).toBe(false);
+    for (const fall of SIDES) {
+      part.stand = { how: 'lie', since: NOW, fall };
+      expect([fall, partStandStrays(state)]).toEqual([fall, false]);
+      // Through the heave too: the side is kept while it lies.
+      part.stand = { how: 'lie', since: NOW, until: NOW + 1, fall };
+      expect([fall, 'heave', partStandStrays(state)]).toEqual([fall, 'heave', false]);
+    }
+  });
+
+  it('the side is a lying part\'s alone: on a planted or a held part it strays, and so does a side that is neither 1 nor -1', () => {
+    const { state, part } = bed();
+    for (const how of PART_STANDS.filter((word) => word !== 'lie')) {
+      for (const fall of SIDES) {
+        part.stand = { how, since: NOW, fall };
+        expect([how, fall, partStandStrays(state)]).toEqual([how, fall, true]);
+      }
+    }
+    for (const wrong of NO_SIDES) {
+      part.stand = { how: 'lie', since: NOW, fall: wrong as 1 };
+      expect([wrong, partStandStrays(state)]).toEqual([wrong, true]);
+    }
+    part.stand = { how: 'lie', since: NOW, fall: SIDES[0] };
+    expect(partStandStrays(state)).toBe(false);
+  });
+
+  it('the hash: a lying part with no side hashes as before the key; a side given moves it, each side its own way', () => {
+    const { state, part } = bed();
+    part.stand = { how: 'lie', since: NOW };
+    const rest = hashState(state);
+    const seen = new Set([rest]);
+    for (const fall of SIDES) {
+      part.stand = { how: 'lie', since: NOW, fall };
+      const hash = hashState(state);
+      expect([fall, seen.has(hash)]).toEqual([fall, false]);
+      seen.add(hash);
+    }
+    part.stand = { how: 'lie', since: NOW };
+    expect(hashState(state)).toBe(rest);
+  });
+
+  it('the sentence beside `fall` says the plan\'s line, the two sides, who writes it and when, how long it is kept, and what absent means', () => {
+    const text = fs.readFileSync(path.join(ROOT, 'src/sim/contract/types.ts'), 'utf8');
+    const at = text.indexOf('  fall?: 1 | -1;');
+    expect(at, 'the line of fall in src/sim/contract/types.ts').toBeGreaterThan(-1);
+    const said = text.slice(text.lastIndexOf('/**', at), at).replace(/^\s*\/?\*+\/?/gm, ' ').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+    const plan = fs.readFileSync(path.join(ROOT, 'game-plan/boss-cards/LA1-borderland-keep.md'), 'utf8').split('\n');
+    const line = plan.findIndex((words) => words.includes('a toppled standard never falls on the rider')) + 1;
+    expect(line, 'the plan\'s Never of the standard').toBeGreaterThan(0);
+    for (const bound of [
+      `game-plan/boss-cards/LA1-borderland-keep.md l.${line}`,
+      'a toppled standard never falls on the rider',
+      'On a lying part alone',
+      'the side it fell to',
+      '1 to the right and -1 to the left on the state\'s ground',
+      'A SIGN OF ITS OWN',
+      'not the part\'s facing',
+      'Written by the part\'s maker on the tick how becomes \'lie\'',
+      'kept as it is as long as how is \'lie\'',
+      'Absent on a part that stands or is held, and on a lying part whose maker names no side',
+      'a reader then shows it as it did before the key',
+      'Hashed where given',
+      'partStandStrays',
     ]) expect(said, bound).toContain(bound);
   });
 

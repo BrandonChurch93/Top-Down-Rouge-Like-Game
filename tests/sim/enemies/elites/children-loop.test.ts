@@ -32,12 +32,15 @@
 //        had risen stays unless a kill of the knight's is said of it, and such a child still pays nothing.
 //    Half (b) reads the children that live at his death: the knight's own weapons may have killed them all
 //    by then, so the last case of this file holds that of each of the six one ride at least had a risen
-//    child at his death and killed an orphan. The two halves are NOT held joined (a further call told with
-//    children of an earlier one alive): a ride does not reach that by rule. MEASURED on the first writing of
-//    this file: on LA3.2, seed 20261203, the circle's steering presses the knight square into a log (the
-//    solid of the level nearest his start) from about tick 300 on, the Coven Mire-Witch stands on him, her
-//    Drowned Toll finds no site clear of him and his weapons kill her before she bears again. No rule is
-//    broken there (a rider who steers into a log stands), so the test asks no second call of a ride.
+//    child at his death and killed an orphan.
+//    (c) THE TWO JOINED, as l.77 says them in one sentence: killed a tick after his card told a FURTHER call,
+//        with children of an earlier call alive, no child of his is born from there on for the call's own
+//        length and a second, and every child that had risen stays unless a kill of the knight's is said of
+//        it. Every ride is asked for it (the lead's yes of Dec 6, 2026, 12:29 PM MT). It was not held at this
+//        file's first green: on LA3.2, seed 20261203, the test's rider then stood pressed square into a log
+//        of the level from about tick 300 on, the Coven Mire-Witch stood on him, her Drowned Toll found no
+//        site clear of him and his weapons killed her before she bore again. No rule was broken (a rider who
+//        steers into a log stands); the rider of ./real-loop.ts now goes round what holds him.
 // What it does NOT hold: the children's class (the Houndmaster's hounds are born of the roster's class,
 // where l.77 says Fodder: asked of the lead, not built), their gait or pursuit (cards.ts lists them as
 // waiting), how many are born of a call (./summon-cap.test.ts, on a bed), the boss's warning (l.19).
@@ -183,6 +186,54 @@ describe('the children of the summoning elites on the real loop: their grace, no
         for (let i = 0; i < after; i++) {
           ride.step();
           expect(born(), `${level}: no child of his is born after his death in the tell (${i} ticks on)`).toEqual([]);
+        }
+      });
+
+      it(`${name}${veteran ? ', a veteran' : ''}, seed ${seed}: killed in the tell of a further call, his risen children stay and no other is born`, { timeout: REAL_LOOP_MS }, () => {
+        const cards = cardsOfElite((s) => probe.ctx.ticks(s), probe.data.stepHz, name, veteran);
+        const call = cards.find((c) => c.summon !== null)!;
+        const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
+        const { ride, level } = rideTo(name, veteran ? VETERAN_FROM : 1, far, seed);
+        const { sim, state } = ride;
+        /** The ride's bound: the time the level's first slot would have taken to fall due. */
+        const cap = sim.ctx.ticks(sim.data.level(level).eliteTimesS[0]!);
+        /** Every child of his the ride has seen, and those a kill of the knight's was said of. */
+        const known = new Set<number>();
+        const killed = new Set<number>();
+        const living = (): Enemy[] => state.enemies.filter((e) => !e.gone && e.parent === ride.id);
+        let steps = 0;
+        const step = (): SimEvent[] => {
+          const events = ride.step();
+          steps += 1;
+          expect(state.run.end, `${level}: the ride has not ended (tick ${state.clock.tick})`).toBeNull();
+          for (const k of living()) known.add(k.id);
+          for (const e of events) if (e.type === 'enemyKilled' && known.has(e.id)) killed.add(e.id);
+          return events;
+        };
+        // HIS DEATH, (c): to his first child, then on to a further tell of the call with children of his alive.
+        while (steps < cap && known.size === 0) step();
+        expect(known.size, `${level}: a child of his was born within the slot's own time`).toBeGreaterThan(0);
+        let told = false;
+        while (steps < cap && !told) {
+          const he = enemyById(state, ride.id);
+          expect(he !== undefined && !he.gone, `${level}: he is on the field until he calls again (tick ${state.clock.tick})`).toBe(true);
+          const events = step();
+          told = living().length > 0 && events.some((e) => e.type === 'attackBeat' && e.id === ride.id && e.beat === 'tell' && e.attack === call.name);
+        }
+        expect(told, `${level}: he calls again, with children of his alive, within the slot's own time`).toBe(true);
+        step();
+        const risen = living().map((e) => e.id);
+        const before = new Set(known);
+        sim.modules.enemies.kill(state, sim.ctx, ride.id, TEST_WEAPON);
+        // The call's own length (its tell and its strike) and a second.
+        const after = sim.ctx.ticks(eliteNumber(call.heading, 'tell_s')) + sim.ctx.ticks(eliteNumber(call.heading, 'strike_s')) + sim.ctx.ticks(1);
+        for (let i = 0; i < after; i++) {
+          step();
+          expect(living().map((e) => e.id).filter((id) => !before.has(id)), `${level}: no child of his is born after his death in a further call (${i} ticks on)`).toEqual([]);
+          for (const id of risen) {
+            const k = enemyById(state, id);
+            expect((k !== undefined && !k.gone) || killed.has(id), `${level}: a child that had risen stays, unless the knight killed it (${i} ticks on)`).toBe(true);
+          }
         }
       });
     }

@@ -1,5 +1,36 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T54: THE STEP BEFORE A PUSH, tools/pre-push.mjs (Dec 6, 2026; written 4:51 PM MT, the proof on the red of T53 added 4:55 PM MT)
+
+The lead's order of 4:46 PM MT, on main d76bc4f5fa369c3bba11f42389b0def180772ee1. Three new files, all in
+tools/ and tests/tools/: no file of src/, and src/data/MANIFEST.json does not move.
+
+- THE ONE LINE: `node tools/pre-push.mjs` (from the repo's folder). It rides `nice npx vitest run tests/tools`
+  with the runner's own print passed through, reads the runner's report by name, and ends with exit code 0
+  (the push may go) or 1 (no push). `node tools/pre-push.mjs <folder>` rides another folder of tests.
+- WHAT IT PRINTS, each line led by `pre-push: `: the two hours in Mountain Time, the seconds and the head (and
+  whether the working tree is clean); the line it rode with its exit code and the counts (files, tests passed,
+  failed, skipped, todo); `RED i of n:` for every red by file and test (a time limit alone and a full disk are
+  said as such); what did not run; the host (free disk, what rode beside at the start); and as its LAST line
+  `PASS: the push may go` or `REFUSED: ...: no push`.
+- IT REFUSES (exit code 1) on: a red test or file, or a runner that ended red; a test that did not run and says
+  the host could not ride it (NOT MEASURED ON THIS HOST, the bound of tools/lib/gate-host.mjs); and, by a PICK
+  (tools/pre-push.mjs l.70), a report that was not read, a run that rode no test, or a test file under the
+  folder that the report does not hold.
+- IT CHANGES NOTHING: no push, no file written in the repo (its report lies in the system's temporary folder
+  and is removed). What rode beside is a note and refuses nothing.
+- THE FIXTURE: tests/tools/pre-push-fixture/ride.test.ts, two small tests, green in every run. It goes red or
+  plays a skipped test of an unfit host only where tests/tools/pre-push.test.ts starts the step on that folder
+  with a word in DUSK_PRE_PUSH_FIXTURE, so the step's two refusals are held by a true run of the script.
+- RED FIRST, MEASURED 4:49 PM MT: `npx vitest run tests/tools/pre-push.test.ts` before the script stood:
+  1 file failed, no tests (Cannot find module '../../tools/pre-push.mjs'). After: 13 passed.
+- THE RED OF T53, MEASURED 4:53:41 to 4:54:40 PM MT: with the row of src/world/sheets/dev/closer.py taken out
+  of tools/lib/git-hold.mjs in the working tree (the state of the pushed head bb603347), `node tools/pre-push.mjs`
+  ended with exit code 1: 31 files (30 passed, 1 failed), 625 tests: 624 passed, 1 failed; `RED 1 of 1:
+  tests/tools/git-reads.test.ts > THE WALK ... > finds no file that calls and has no row ...`; last line
+  `REFUSED: 1 red in nice npx vitest run tests/tools, exit code 1: no push`. The row was then put back.
+- The figures of the whole folder, tsc and the build on the handed sha stand in the mail of the hand-in.
+
 ## T53: THE ROW OF `over` IN mark-floor --check, AND THE BOUND OF THE HOST'S NOTES (Dec 6, 2026; written 1:55 PM MT)
 
 The lead's order of 1:33 PM MT. On main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52), merged by a fast

@@ -2,6 +2,112 @@
 
 Branches `agent/rider-field` and, for the field's zoom, `agent/rider-field-zoom` (one report file, one history). Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 6, 2026, 5:15 PM MT: FOR T54, ONE SHA: THE RING'S TOP WALL ON THE UPRIGHT PHONE (the lever ON, a working value) AND THE WORD SEEN (a hazard seen and hurting no more)
+
+Branch `agent/rider-field-o447`. The measured head is 54f196ff20aca0679b4bab1b2a736e6371c87c73; this report
+is the one commit after it, no code and no test in it. Its line, oldest first (never rebased, never forced;
+each merge carries the trailer): f7018f7b (O447 (c), not handed in yet: see NOT DONE) -> d0598809 (ring top
+rev 1, red) -> 378ac54b (rev 1) -> cefa496a (rev 2, red: 25 of 57) -> d290eb8c (rev 2) -> 98387feb (the lever
+on) -> e61d5c05 (the merge of the contract's 700a5c4185c5dd01faf980f7dcf51eff7f3aad3e, by its full sha) ->
+f1edba24 (the word seen, red: 7 of 8, tsc 0) -> the cure -> 9667b1ce (clause (9) holds a lord's ring) ->
+54f196ff (the merge of main d76bc4f5fa369c3bba11f42389b0def180772ee1, T53 landed, by its full sha).
+src/data/MANIFEST.json moved by the merge of main alone, never by my hand.
+
+### 1. The ring's top wall (the lead's rows of 2:25, 2:32, 3:29, 3:58 PM MT)
+
+THE FAULT (MEASURED by tests/sim/rider/camera-ring-top.test.ts, clause (2) and its print, the upright phone
+12.225 x 26.503 L): the plan's camera (game-plan/BALANCE-feel.md l.176, normal knight follow on an upright
+phone) holds a ring's wall by nothing, so the top of the outer ring passes under the foot of the strip and
+tray once he stands 0.099 L under the ring's middle (the plain bar; under the other four kinds of bar it is
+under the foot at the middle already, by 0.17 to 0.52 L), and at the floor's foot 5.54 to 6.16 L of it are
+hidden.
+
+AS BUILT (src/sim/rider/index.ts, camera(), behind RING_TOP_STOP, a lever that is ON by the lead's ruling of
+3:58 PM as a working value; Brandon may say no: one word turns it off, and with it off the camera is the
+camera of before on every tick):
+- THE STOP: where the camera follows him in a ring, the place it goes to is never so low that the top of the
+  outer ring passes under the contract's hudFoot, read at the zoom the ring's view goes to.
+- THE GIVE-WAY IS THE THUMB ZONE (rev 2): he never stands lower in the window than the line where the thumb
+  zone begins (touch_stick_zone_pct, read from the data: 60.0 per cent down; BALANCE-feel.md l.270, l.525;
+  SCREENS-run.md l.1297). Below that line the stop yields.
+- THE RELEASE (rev 2): when the fight ends the stop is let go over boss_camera_ease_s by the camera's own
+  smooth step.
+MEASURED (the test's prints): at the foot of the standard ring's floor he stands 60.0 per cent down (rest
+47.0), 10.601 L of window below him (the plan's camera: 14.047), and the ring's top lies under the foot by
+2.095 (bar), 2.360 (runner), 2.453 (captioned), 2.484 (twin), 2.717 L (dread). IN A LORD'S RING (the lead's
+question of 4:46 PM; clause (9) run with lord_arena_radius_L): 6.095, 6.360, 6.453, 6.484, 6.717 L, two
+radii's difference more; so the stop holds a lord's top wall on the foot only while he stands more than
+that above the floor's foot, of 15.280 L of floor, and in the lowest 6.1 to 6.7 L a mark at the ring's upper
+side lies under the bar still. The step of the camera on the tick the fight ends: 0.0001 L (rev 1: 0.555 to
+0.610). Riding up from the line the top stays under the foot above the line at most 0.51 to 0.69 L,
+shrinking by the catch-up's share a tick (the lead's yes of 3:58 PM).
+THE RIDES IT MOVES (MEASURED before the lever's commit, on main 7e5612b0 + mine, 4:28:07 to 4:36:14 PM,
+alone): 11 of 14 equal, 3 moved, the three judged rides of the upright phone. On the handed-in head: below.
+ONE EXPECT OF MY OWN TEST MOVED: tests/sim/rider/camera-held.test.ts, addendum 019 rule 4: its clause of the
+floor's foot turns the lever off (the plan as written), and with the lever as built he at the floor's top
+rests as the field camera rests.
+THE STILLS (not committed; sent to the lead at 3:27 and 3:56 PM): pair 1, the stored ride
+judged/la1-1-none-seed-20261203-phone-upright.json at step 18801, off and on; pair 2, a ride made from it and
+steered to the floor's foot, step 18900, off and on with the give-way. The lead's faults of pair 2: the top
+of the ring behind the weapon slots and the plate of the name at the floor's foot (the 2.1 to 2.7 L); a
+marker of a pickup at the left border; the header's word rev 2.
+PICKS (4, all in comments of src/sim/rider/index.ts at the stop; the lead's yes to each as a working pick):
+the stop bears on the place the camera goes to, not on the rectangle; it is read at the zoom the ring's view
+goes to; the line is read in the window shown at this tick's zoom; the release is the same under Reduce
+motion.
+UNKNOWN: whether the plate Phase 3 of 3 of a lord hangs lower than hudFoot (hudTray, else hudTop): if it
+does the stop does not count it. STATED: the marks painter's MARKS 80 is made on a head without the lever.
+
+### 2. Seen and hurting no more (the lead's ruling of 3:30 PM and order of 4:06 PM MT)
+
+The contract's word (700a5c41: Hazard.seen, 'hurting' or 'spent', on a once hazard alone; seenSpent, the one
+reading; the guard seenStrays). The three places the contract builder named stand as he read them, 155 to
+157 lines lower on my head (the lever's lines above them).
+AS BUILT: spend(h) of src/sim/rider/words.ts is the one place the rule spends a once hazard at a hit: one
+whose maker said 'hurting' gets the word 'spent' and keeps its phase and its place in the lists; one with no
+word is spent by its phase, as before. Called where its hit lands, where its cast's hit lands (takeHits and
+wordsLanded) and on a mark of a spent cast, in its tell too. isSpent(h) (the phase, or seenSpent) is read
+wherever the rule asks whether a hazard can hurt; a rider's way out (src/sim/rider/way-out.ts, gather) reads
+seenSpent beside the phase.
+THE TEST: tests/sim/rider/seen-spent.test.ts, 8 clauses: red 7 of 8 on f1edba24 (the eighth, the rise, is a
+pin of what stands), 8 of 8 on the cure.
+PICKS (2): (a) src/sim/rider/words.ts, wordsBegin: a hazard whose phase is live carries its cast's number on,
+spent by the word or not, so a cast seen still on the floor stays spent (ENEMIES-lords.md l.34); to undo:
+`&& !seenSpent(h)` there. (b) src/sim/rider/index.ts, rise: a rise clears a hazard that is seen as it clears
+every shot and mark, by its phase (GAME-PLAN-exact-rules.md l.95, G2); to undo: `&& h.seen === undefined`.
+NO HASH MOVES BY IT: MEASURED. No maker writes the word on this head, and the rides say so: on
+54f196ff the 12 rides of other windows are equal with the rule in (the gates below), and the three judged
+rides of the upright phone, which the lever moves, are equal at every checkpoint and at the end with the
+lever turned off by hand in the working copy and put back (`node tools/replay.mjs
+judged/*phone-upright.json`, 5:12:56 to 5:14:55 PM, alone: 3 of 3). So the rule moves none of the 15, and the
+lever moves three. Before the merge of main the same was read another way: the merge of 700a5c41 (e61d5c05,
+before the rule) played the 14 rides of my base to the same end hashes as 98387feb did.
+
+### 3. The gates
+
+MEASURED on 54f196ff, one run alone and niced, 4:52:29 to 5:12:45 PM (nothing beside it but reads of
+files and this report's draft outside the tree):
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field`: 92 files passed of 92, 0 failed; 2,005 tests passed, 5
+  expected fail, 0 failed, 0 skipped; 638.0 s.
+- `node tools/replay.mjs replays/*.json judged/*.json` (the five stored and the ten judged rides of main
+  d76bc4f5): 12 of 15 equal at every checkpoint and at the end; 3 MOVED, exit 1: the three judged rides of the
+  upright phone, by the lever (first at checkpoint 46 of 117, 62 of 127 and 33 of 43, the same places as on
+  my older base), theirs to be recorded anew by the capture builder on the joined head. The five stored
+  rides and the seven judged rides of other windows: equal.
+- `npm run build`: exit 0 (built in 8.35 s).
+NOT RUN on it: the whole `npm test` (so a red of another folder that only the whole run finds is not ruled
+out: none of my changes is read by another folder but through the rider's rule and the camera of the
+upright phone in a ring); `npm run bots`; the play proof; the real page.
+THE DISK: the fetch of main d76bc4f5 was made with 3.9 GB free (4.0 before the merge of 700a5c41 was checked
+out); said to the lead in the hand-in's mail. Nothing was removed.
+
+### NOT DONE (owed, in the lead's order)
+
+slowShare skips a hazard the walls cut at his pivot (red drafted outside the tree, not run); O1770 (no hurt
+at a level's start); O447 (c) (f7018f7b is in this line's history; its hand-in waits on its whole test, and
+its two QUESTIONS are not yet mailed as a hand-in); O729, O838, O931, O1513.
+
 ## Dec 6, 2026, 11:43 AM MT: 042 FOR T53 OVER THE LANDED MAIN (T52), and O447's COST MEASURED (over the bar: stopped for the lead's ruling)
 
 Branch `agent/rider-field-042`: 9bc52b8e8340881c1e22a25a3220186ef09a9e0d is the merge of main

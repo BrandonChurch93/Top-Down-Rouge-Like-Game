@@ -118,6 +118,81 @@ describe('the word of how a part stands is handed on to its painter', () => {
   }, TEST_MS);
 });
 
+// THE SIDE A LYING PART FELL TO (the round after T53; src/contracts/world.ts, WorldItem.stand: "`fall`, on a
+// lying part alone and only where its maker names one, the side it fell to, 1 to the right and -1 to the
+// left ... a sign of its own, not the item's `facing`"; the lead's ruling of Dec 6, 2026, 3:05 PM MT, and
+// his order of 3:38 PM MT: "The carrying of the sign from the rules to the item is yours, red first").
+// The two signs are the contract's own (PartStand.fall), named here once as the type holds them.
+const FALLS: readonly NonNullable<PartStand['fall']>[] = [1, -1];
+/** The word of a part that lies (PART_STANDS holds it; read from the list, not typed twice). */
+const LIE = PART_STANDS.find((how) => how === 'lie')!;
+
+describe('the side a lying part fell to is handed on with its word (WorldItem.stand.fall)', () => {
+  it('a living lying part\'s item carries the sign as the state says it, whichever way the item faces; a lying part whose maker names no side carries none; the sign is gone when the part stands again', () => {
+    for (const window of PHASE_1_WINDOWS) {
+      for (const fall of FALLS) {
+        const b = bed(window);
+        const tick = b.state.clock.tick;
+        const stand: PartStand = { how: LIE, since: tick, until: tick + ONE_LENGTH, fall };
+        const p = part(b.state, b.boss, { stand });
+        const item = itemsOf(step(b), p.id)[0]!;
+        const where = `${window}, fall ${fall}`;
+        expect(item.stand, where).toEqual(stand);
+        expect(item.stand!.fall, where).toBe(fall);
+        // Planted again: the state's word has no sign and the item none.
+        p.stand = { how: PART_STANDS[0], since: b.state.clock.tick + 1 };
+        const again = itemsOf(step(b), p.id)[0]!.stand!;
+        expect(again, `${where}, planted again`).toEqual(p.stand);
+        expect('fall' in again && again.fall !== undefined, `${where}, planted again`).toBe(false);
+      }
+      const b = bed(window);
+      const p = part(b.state, b.boss, { stand: { how: LIE, since: b.state.clock.tick } });
+      const none = itemsOf(step(b), p.id)[0]!.stand!;
+      expect(none.fall, `${window}: no side named`).toBeUndefined();
+    }
+  }, TEST_MS);
+
+  it('RED FIRST: a part that lay fallen when it died with its boss keeps the sign with the rest of its last word ("`how`, `since`, `until` and `fall` as they stood")', () => {
+    for (const window of PHASE_1_WINDOWS) {
+      for (const fall of FALLS) {
+        const b = bed(window);
+        const tick = b.state.clock.tick;
+        const stand: PartStand = { how: LIE, since: tick, until: tick + deadBodyListedTicks(b.boss.form), fall };
+        const p = part(b.state, b.boss, { stand });
+        paintThePart(b.boss);
+        const alive = itemsOf(step(b), p.id)[0]!;
+        expect(alive.stand, `${window}, fall ${fall}: alive`).toEqual(stand);
+        b.state.clock.tick++;
+        const at = b.state.clock.tick;
+        noteDeparture(b.state, b.boss, true, null);
+        noteDeparture(b.state, p, false, null);
+        const items = itemsOf(leave(b, [b.boss, p]), p.id);
+        const where = `${window}, fall ${fall}`;
+        expect(items.length, where).toBe(1);
+        expect(items[0]!.deadAt, where).toBe(at);
+        expect(items[0]!.stand, where).toEqual(stand);
+        // And on a later picture of the dead part, the same.
+        b.state.departed = [];
+        expect(itemsOf(step(b), p.id)[0]!.stand, `${where}: a tick later`).toEqual(stand);
+        for (const [look, form] of painted.splice(0)) unregister('enemy', look, form);
+      }
+      // A part that lay with no side named dies with none.
+      const b = bed(window);
+      const stand: PartStand = { how: LIE, since: b.state.clock.tick };
+      const p = part(b.state, b.boss, { stand });
+      paintThePart(b.boss);
+      step(b);
+      b.state.clock.tick++;
+      noteDeparture(b.state, b.boss, true, null);
+      noteDeparture(b.state, p, false, null);
+      const dead = itemsOf(leave(b, [b.boss, p]), p.id)[0]!.stand!;
+      expect(dead, `${window}: no side named`).toEqual(stand);
+      expect('fall' in dead, `${window}: no side named`).toBe(false);
+      for (const [look, form] of painted.splice(0)) unregister('enemy', look, form);
+    }
+  }, TEST_MS);
+});
+
 describe('a boss\'s part dies with its boss: kept listed with deadAt by the frame\'s record on the step of the kill', () => {
   it('on the step the boss is killed and the frame takes the part off: the part\'s item stays, with `deadAt` that tick, at the place of the record, its form, its look and its last word; it leaves the list when its boss\'s dead body does', () => {
     for (const window of PHASE_1_WINDOWS) {
