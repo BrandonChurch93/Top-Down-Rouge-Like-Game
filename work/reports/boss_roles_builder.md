@@ -274,6 +274,167 @@ beginning b88af435931a0ee8; the clocks are read from the chain's own log (`TZ=Am
 - `node tools/picks.mjs` not run; `work/PICKS.md` not touched.
 - This head stands over main c1274b26 alone: nothing of T57's first cut d95c206c is in it.
 
+## J2: O297, THE WRITER'S PART: the Warlord writes `Enemy.goTo`, `Enemy.harmlessUntil` and `Enemy.pausedUntil` on its guards; a sent guard is held at its next step (the lead's words of Dec 7, 2026, 1:13 and 1:23 AM MT; written written 2:53 AM MT)
+
+Signed J2. ONE sha for the round after the movers round (T56). It stands over the seat's `0c9cf86c93cd319b3c2eae414397e31423ddc764`
+(taken for T56 and not touched by this) with the enemies builder's `2f0fc1dc0790f7fce8cba87a4fd4d74eef52c5df` merged
+under it (`19c34f6c66bba8c0462f52aa5fa450ee94a7c635`). WHICH, as the lead asked: 2f0fc1dc IS under, because the tests of
+this part ride the real loop and hold what the enemies' reader does with the words (the walk to the place,
+the body that stands), and because the contract's words themselves (`src/sim/contract/sent.ts`, the three
+fields of `types.ts`, O297 `0e18bf10e0c47550b29a77eb4f448206a6a2100b`) came with it. When the lead names his
+join it is merged under by its full sha and everything below is measured again.
+
+### What it holds
+
+| Sha | What |
+| --- | --- |
+| `19c34f6c66bba8c0462f52aa5fa450ee94a7c635` | the merge of 2f0fc1dc under; no conflict; nothing of mine in it |
+| `d068c3d4832eb80a5b053bc793f10649c2aa5c05` | RED: tests alone (`tests/sim/boss/beat.test.ts`, new `tests/sim/boss/warlord-sent-ride.test.ts`) |
+| `c58c1da50e131b5e13db9b867f4193758b758d2a` | the cure: `src/sim/boss/warlord.ts` alone |
+| this report's commit | the block you read; no code |
+
+The writer, in `writeGuards` of `src/sim/boss/warlord.ts` (the one place the Warlord writes on a guard):
+
+- A SENDING (`Beat.guardsTo`; LA3-blighted-mire.md l.141 "Already risen guards walk to the indicated bank,
+  harmless while moving"). On every tick the bag holds a place (`own.guardsTo`) each living guard of the
+  Warlord's own carries it as `Enemy.goTo`, a pair of its own (never the bag's pair, never shared between
+  two guards), and `Enemy.harmlessUntil`, the tick after this one. On the tick the sending ends, at a Rise
+  again and at the Warlord's death both are deleted, never nulled.
+- A PAUSE (`Stagger.hold`; LA4-scorched-wastes.md l.158). A guard the bag holds as paused (`own.paused`, an
+  `until` later than this tick) carries that `until` as `Enemy.pausedUntil` from the stagger's tick; on the
+  tick the bag forgets the pause, at a Rise again and at the death it is deleted. The tick's meaning: the
+  body stands where it stood in the states of the ticks from the stagger's to `until` less one, and walks
+  on in the state of `until`: the pause's seconds as the state shows them.
+- Only the Warlord's own guards are written. A helper of another's and a Warlord that sends and pauses
+  nobody carry none of the three words (a test of two whole loops holds it), so a ride with no sent and no
+  paused guard hashes as before.
+- `AHEAD`: a named order of a step, no number of the game (in a tick `enemies.move` runs before `boss.move`
+  and `rider.takeHits` after it, `src/sim/loop/sim.ts`). A word written in `boss.move` is read by the rider's
+  hits on the same tick and by the guard's own step on the tick after.
+
+### A fault that stood before and is cured here (it is why two asserts changed their meaning)
+
+The hold of a sending named the tick after the boss's tick and no further (`guardsHeldUntil = tick + 1`).
+The enemies ask `tick < holdAttackUntil` at their step of the NEXT tick, where that is false: the hold held
+nothing, and a sent guard began its cards on the way to the bank. MEASURED on the real loop by the red
+(below): in land 3 a sent guard's tell begun inside a standing sending. The cure names the tick after the
+guards' next step (`AHEAD` twice). Two older asserts of `tests/sim/boss/beat.test.ts` said the old figure to
+the tick and are worded anew; NO CHECK TAKEN AWAY, each still holds its side and the new tests hold the rest:
+
+| Was | Is | Why |
+| --- | --- | --- |
+| in the beat: `guardsHeldUntil` `toBe(tick + 1)` | `toBeGreaterThan(tick + 1)` | the hold must reach the guards' next step; the new test beside it holds each guard's own `holdAttackUntil` over `now + 1` on every tick of the sending |
+| after the beats: `guardsHeldUntil` `toBe(tick)` | `toBeLessThanOrEqual(tick + 1)` | the hold is written no more on the tick it leaves its beats, so the guards' step after that tick is free; what was written the tick before may name that tick's end |
+
+### The tests (one a card's line; red first)
+
+- `beat.test.ts`: the two todos that waited for the contract's word are tests now, five of them: the pause
+  carried from the stagger's tick to its end and by no other body; a Rise again and the death take it off;
+  the sending on every tick (a pair of its own, harmless a tick ahead, held at the next step) and its end;
+  a Rise again and the death take the sending off; a Warlord that sends and pauses nobody writes nothing.
+- `warlord-sent-ride.test.ts`, the real loop (its limit a named `REAL_RIDE_MS` of 240,000): LAND 3, four
+  rides of two sendings each: on every tick each living guard carries the bank and a harmless touch; the
+  enemies walk it there; no step of its walk leaves the bank farther but where a body presses on it; it
+  begins no attack; the tick the sending ends both words are gone. LAND 4, four rides: an Outrider of the
+  fork felled in its window, the opposite flank's guards carry the tick their pause ends and stand where
+  they stood until it; no other guard is paused; on that tick the word is gone and they walk on.
+- THE HAND OF THE LAND 4 TEST, said plainly: the Outrider is felled by the test (`enemies.kill`), because the
+  bed's rider fells none in its window (STATED from a probe of mine that is not committed: none in 36,000
+  ticks). Everything after the fall is the real loop's.
+- ONE TODO, new, by the lead's standing word (an unnamed thing stays off behind a todo): "a sent guard's
+  touch lands no hit on the knight in the real loop". The word is written and held on every tick; its
+  READER is not there: `harmlessAt` is asked nowhere in `src/sim/rider` (the rider's step that tests a
+  body's touch against the knight), which is not my folder. Until it is, a sent guard that walks through
+  the knight still hits by touch. See QUESTIONS.
+
+### MEASURED (each alone on this machine, niced 15, one after the other; nothing beside a run but reading)
+
+| What | When (MT, Dec 7) | Result |
+| --- | --- | --- |
+| RED, the two files on d068c3d4 | 1:32:28 to 1:32:36 AM | 2 files failed; 13 failed, 114 passed, 1 todo |
+| the two files on the cure | ended 1:34:52 AM (the log's own time) | 2 files passed; 127 passed, 1 todo; exit 0 |
+| `npx tsc --noEmit` on c58c1da5 | 1:35:05 to 1:35:17 AM | exit 0 |
+| `tests/sim/boss` | 1:35:17 to 1:43:20 AM | 288 files (284 passed, 4 skipped); 4,733 passed, 0 failed, 37 skipped, 11 todo; exit 0 |
+| the quick list (contract, integration, loop, sound, engine-math, no-clock, bots/replays, rider/walls-clip) | 1:43:20 to 1:53:59 AM | 174 files passed; 1,687 passed, 0 failed, 37 skipped, 4 todo; exit 0 |
+| `tests/sim/enemies` | 1:53:59 to 1:59:17 AM | 182 files passed; 5,574 passed, 0 failed, 1 skipped, 1 todo; exit 0 |
+| `npm run build` | 1:59:17 to 1:59:50 AM | exit 0; `dist` 987 files, 151,858,378 B |
+| the sixteen rides (`node tools/replay.mjs --twice --all-rates`, no file named: `replays/` and `judged/`) | 1:59:50 to 2:51:50 AM | exit 1, as on 0c9cf86c: 10 of 16 equal at every checkpoint, at the end and at 30, 60 and 120 pictures a second; the same six differ at the same first checkpoints |
+
+Against 0c9cf86c's own measure: the folder is 1 file and 13 tests more and 1 todo less (five tests for two
+todos in `beat.test.ts`; eight tests and one todo in the new file); the quick list is 3 files and 21 tests
+more, all of 2f0fc1dc (`tests/sim/contract/enemy-sent-paused.test.ts`, `rider-hit-pos.test.ts`,
+`tests/sim/integration/enemy-sent-ride.test.ts`); `dist` is 1,011 B more, the same count of files.
+
+THE RIDES, MEASURED: this sha is NO NEW MOVER. The replay's log on it is, line for line, the log of the same
+run on 0c9cf86c's code (12:00:12 to 12:50:29 AM, `diff` of the two logs less their dates: nothing): every
+end hash and every first differing hash is the same. So neither the writer nor 2f0fc1dc under it moves a
+ride; what moves is what 0c9cf86c moves:
+
+| Ride | First difference | Played end hash |
+| --- | --- | --- |
+| `replays/la1-5-all-seed-0` | checkpoint 47 of 140, step 14121, world tick 13800 | `adc1a228901cee9c` |
+| `judged/la1-5-none-seed-20261202-ipad` | checkpoint 37 of 43, step 14728, world tick 14588 | `d2f73f96eda80def` |
+| `judged/la1-5-none-seed-20261202-phone-sideways` | checkpoint 37 of 42, step 14080, world tick 13920 | `d7a8510dc71da29b` |
+| `judged/la1-5-none-seed-20261202-phone-upright` | checkpoint 36 of 43, step 14054, world tick 13914 | `8f13d0872986bbe0` |
+| `judged/la1-5-none-seed-20261202-wide` | checkpoint 36 of 40, step 14052, world tick 13912 | `62c4d06a071b3d9d` |
+| `judged/la1-10-all-seed-20261203-ipad` | checkpoint 66 of 191, step 19297, world tick 18793 | `9972a6f037d51de4` |
+
+Why none: the stored rides are all of land 1, whose Warchief names no `guardsTo` and no `Stagger.hold`; the
+test of two whole loops holds that such a Warlord writes none of the three words.
+
+Beside the runs I polled their logs, read git (names of a diff, a grep; no test, no build, no fetch) and
+wrote mails; no other run stood beside one.
+
+STATED (prints of my probes, in no test): land 3's sendings stand some hundreds of ticks each and the guards
+end on the very place; land 4: felled on tick 338, the pause from 339 to 399.
+
+Free disk: 2,220 MB at 2:52 AM (MEASURED; it was 2,229 MB at 1:33 AM; the lead's floor is 1,200).
+
+### NOT RUN, NOT DONE
+
+- The whole `npm test` and `plan-values --check`: not run (the lead's word, T51: no owner runs the whole).
+- No stored ride recorded (the lead's word of 10:24 PM, Dec 6).
+- The touch's reader (above): not mine.
+- Two comments of SIGNS A's files still say the walk and the pause WAIT for a word of the contract
+  (`src/sim/boss/warlord-la3.ts` near l.44, `src/sim/boss/warlord-la4.ts` near l.38). They are stale since
+  this sha; I did not edit them (not my files) and told SIGNS A.
+
+### PICKS
+
+None new: 15, as on 0c9cf86c (4 `bombardier.ts`, 1 `warlord-la1.ts`, 10 `warlord.ts`).
+
+### QUESTIONS (each with my pick)
+
+1. WHO READS `harmlessAt`? My pick: the rider's builder, in the step that tests an enemy's touch against
+   the knight (`src/sim/rider`), one line and a test of his own; my todo turns into a test on the same day.
+   Until then "harmless while moving" (LA3 l.141) holds for the cards (no attack begun) and not for touch.
+
+### THE GUARDS' ROW IN THE MUSTER LINE'S TELL (J2b's; where it stands; nothing of it is in this sha)
+
+- 1:23 AM: the lead ruled "six on the chord in the tell". 1:33 AM: J2b built it (red `f8733490`, cure
+  `b1667548`, local) and found the ruling's words cannot all hold (one-sided rows on 11 of 12, heaps on 3 of 12).
+- 1:35 AM: the lead WITHDREW that ruling and ruled (B), my pick: in the tell the guards of each side stand
+  evenly on that side's floor of the chord, none in the gap, none through the wall, a side with no floor
+  shows none, no jump. 1:39 AM: J2b showed that "no jump" and "not a figure of the march moved" cannot both
+  hold in the march's first half; as built the guards spread without a jump to the wide places at the
+  ring's middle and from there on every figure is 0c9cf86c's. I agreed (1:44 AM).
+- 1:50 AM: his ONE sheet of (B) on three Muster Lines; 1:53 AM: I sent it to the lead with my pick ((B)
+  with the heap, as built). His shas, local, no chain yet: red `2d2b172971bab3587619d40ba4efd8b418e6dcbd`,
+  cure `063bbbc921d58eb0920d9679eecf6f286c507a94`, a check `34270add3ee625f2753df4d52341a2f5da99b052`.
+- 2:32 AM: the lead RULED "(B) WITH THE HEAP AS BUILT ... YES as a working rule of mine"; the other way of
+  the heap and (C) are not built; the faint guards at the tell's first step are the scene builder's row.
+  STATED by J2b: pushed at 2:38 AM, `origin/agent/boss-2b` = `34270add3ee625f2753df4d52341a2f5da99b052`;
+  his chain on it began at 2:38:22 AM. When the main of the movers round lands he merges it under and
+  hands ONE sha to me, named a MOVER of `judged/la1-10-all-seed-20261203-ipad`; I read and run it before it
+  goes to the lead. Not read and not run by me yet.
+
+### Stamps I got wrong (said, not hidden)
+
+- A note of mine to J said "12:55 AM"; it went near 12:54 AM.
+- A line of mine to the lead was stamped "1:21 AM"; the clock stood at 1:19:14 AM when it went.
+- Two notes of mine (to the scene builder and to J2b) were stamped "2:41 AM"; the clock stood at 2:38:11 AM
+  just after they went.
+
 ## J2: THE JOIN: T55's second head 657fe240 merged under the seat's three; the sixteen rides on it; the one field of LA1.10 (the lead's words of Dec 6, 2026, 10:31, 11:33 and 11:39 PM MT; written Dec 7, 2026, 12:53 AM MT)
 
 Signed J2. The lead at 10:31 PM: "merge this head under it (never rebase, never force), run your own list,

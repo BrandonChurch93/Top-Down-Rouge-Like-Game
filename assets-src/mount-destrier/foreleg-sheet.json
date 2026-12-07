@@ -1,0 +1,60 @@
+{
+ "note": "The words of the look's pages. `{...}` is filled by foreleg-look.py from what it measured; a word left unfilled stops the script.",
+ "title": "THE WING AND THE FORELEGS AT THE GALLOP, A LOOK: three ways, {window} at {px} px a L, {which} floor of land 1 ({floor})",
+ "intro": [
+  "A LOOK: nothing cut, nothing wired, no take. Laid by a script in the rig as the painter lays it (over the mane, under the cape and the knight); the floor does not run under him. Each row the {keys} keys of the gallop at true size, facing right."
+ ],
+ "states": {
+  "folded": "THE WING FOLDED (what the build lays on every tick of the stage)",
+  "spread": "THE WING SPREAD (the widest of its beat)"
+ },
+ "ways": {
+  "today": "TODAY, as cut: the wing down the forearm, over the forelegs. It covers {cover} percent of the forelegs' paint.",
+  "legs": "LEGS: the same wing, the horse's forelegs from the elbow down laid over it. It covers {cover} percent of the forelegs' paint.",
+  "back": "BACK: the wing mirrored about its root and swept back along the flank, under the knight's leg and the cape. It covers {cover} percent of the forelegs' paint."
+ },
+ "big": "The same stills at {times} percent (nearest pixel), the wing {state}: TODAY, LEGS, BACK",
+ "names": {
+  "today": "TODAY",
+  "legs": "LEGS",
+  "back": "BACK"
+ },
+ "wordsTitle": "THE WING AND THE FORELEGS AT THE GALLOP, A LOOK: the words, what was measured and the faults",
+ "wordsIntro": [
+  "A LOOK of the known fault of the wing cut: at the gallop the wing lies over the near foreleg. Three ways on the {keys} keys of the gallop, the wing folded and spread, {window} at {px} px a L, facing right. Nothing is cut, nothing is wired, no take was made; the frames of the cut handed in are not touched.",
+  "TODAY is the cut as handed in (the script proves its frames equal the stored ones). LEGS empties the wing where the horse's forelegs lie below a line marked by hand on each key at the elbow. BACK mirrors the wing about its root and sweeps it back along the flank, at the gallop and at the halt."
+ ],
+ "foot": [
+  [
+   "MEASURED (by the script that made the pages; in the key's own pixels unless said)",
+   [
+    "The forelegs' paint the wing covers, over the {keys} keys: TODAY {today_folded_cover} percent folded and {today_spread_cover} percent spread; LEGS {legs_folded_cover} and {legs_spread_cover}; BACK {back_folded_cover} and {back_spread_cover}.",
+    "Pixels of the game the wing changes at the gallop (what is seen of it beside the cape and the knight, {window}): TODAY {today_folded_seen} folded and {today_spread_seen} spread; LEGS {legs_folded_seen} and {legs_spread_seen}; BACK {back_folded_seen} and {back_spread_seen}.",
+    "PROVEN by the script before a page is written: TODAY equals the stored frames; the three stills differ pairwise on every key, state and floor; LEGS differs from TODAY only within {reach} px of the forelegs' paint; under BACK no pixel of the wing lies on the horse's head, at the gallop and at the halt."
+   ]
+  ],
+  [
+   "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (seen by the painter at true size and at {times} percent; not measured)",
+   [
+    "TODAY: parts pass through each other (the wing lies over the near foreleg, and spread it reaches the hoof); one thing reads as another (folded it reads as a pale cloth hung at the chest).",
+    "LEGS: visible seam or edge (the wing ends in a straight cut at the elbow line); one thing reads as another (spread, the feathers left below the legs read as a second small wing at the hooves); the wing reads as behind the chest though its root is on the shoulder.",
+    "BACK: the wing covers the saddle cloth's star and lies partly under the knight's leg, so its root is not seen; flicker or pop if it is swept back at the gallop alone (it flips at every start and stop), so it is shown at the halt too; the breast cloth is bared where the wing lay.",
+    "All three: folded, the wing is small at true size."
+   ]
+  ],
+  [
+   "NOT DONE",
+   [
+    "The other three windows, facing left, the opening state between folded and spread, the rear and the fall, the beat in motion.",
+    "No frame of the wing is cut anew and nothing of src/ is changed: the build draws TODAY until a ruling."
+   ]
+  ],
+  [
+   "QUESTION, with the painter's pick",
+   [
+    "Which way is cut? PICK: BACK, at the gallop and at the halt alike (the legs are free on every key and there is no seam; it gives up the saddle cloth's star). It changes the ruling that the wing lies down the forearm at the gallop, so it is the lead's to rule. Second: TODAY stays. Not LEGS: its seam and the feathers at the hooves are worse than what it cures."
+   ]
+  ]
+ ],
+ "halt": "AT THE HALT, where no leg is under the wing: TODAY above, BACK below (if the wing is swept back at the gallop alone it flips at every start and stop)"
+}

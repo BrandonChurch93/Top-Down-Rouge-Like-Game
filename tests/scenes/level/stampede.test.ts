@@ -16,6 +16,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { hazardById, roleFixture, until } from '../../sim/boss/role-helpers';
 import type { RoleFixture } from '../../sim/boss/role-helpers';
 import { backOf, expectKept } from './lane-read';
+import { modelLessEdges } from './less-edges';
 import { copy } from './run';
 
 type F = RoleFixture<SkylordKit>;
@@ -44,7 +45,7 @@ describe('the Skylord\'s Stampede lanes in the picture, on the role\'s fixture',
     // The stronger form: its loop holds the Swoop and the Cross Swoop both (game-plan/ENEMIES-bosses.md l.462).
     const f = roleFixture(skylord, 'Skylord', true);
     const own = () => skylordOwn(f.fight);
-    const model = new SceneModel();
+    const model = modelLessEdges();
     walk(f, model, () => own().phase === 'tell' && own().attack === 'cross' && own().preview >= 0, 'the tell of a Cross Swoop');
     const second = hazardById(f, own().preview);
     expect(second.mark).toMatchObject({ kind: 'stampede', preview: true });
@@ -104,7 +105,7 @@ describe('the Skylord\'s Stampede lanes in the picture, on the role\'s fixture',
     // The stronger form: its loop holds the Swoop and the Cross Swoop both (game-plan/ENEMIES-bosses.md l.462).
     const f = roleFixture(skylord, 'Skylord', true);
     const own = () => skylordOwn(f.fight);
-    const model = new SceneModel();
+    const model = modelLessEdges();
     for (const attack of ['swoop', 'cross']) {
       walk(f, model, () => own().phase === 'tell' && own().attack === attack, `the tell of ${attack}`);
       const first = hazardById(f, own().hazard);

@@ -161,6 +161,16 @@ export interface SpawnRequest {
    * the enemies copy it to Enemy.parent. Absent = none.
    */
   parent?: number;
+  /**
+   * The word of each body (E16; the lead's order of Dec 7, 2026, 9:35 AM MT; ENEMIES-behaviours.md l.717 to
+   * l.719: the tougher forms from level 6 on arrive by the clock, one learned role at a time beside plain
+   * ones): true when the body is asked for in its tougher form. Who asks writes it (the director; the
+   * enemies on their own spawn of a tougher parent's child); the enemies read it at the spawn and copy it
+   * to Enemy.tougher. Absent = plain, as every asking before it. Never `false`: plain is the word's
+   * absence, so that plain has one spelling. The enemies' rule says which bodies take it; an asking for
+   * any other body leaves it out.
+   */
+  tougher?: true;
 }
 
 /** How a body leaves the field without being killed. */

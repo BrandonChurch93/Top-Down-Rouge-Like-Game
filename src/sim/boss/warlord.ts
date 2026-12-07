@@ -36,11 +36,16 @@
 //   (Beat.guardsTo), a stagger's pause (Stagger.hold) and a beat's grace (Beat.helpers.graceS): the latest.
 // - The guards' walk to a place a beat names (Beat.guardsTo; LA3-blighted-mire.md l.141 "Already risen guards
 //   walk to the indicated bank, harmless while moving"): the place stands in the bag (`guardsTo`) and the
-//   guards begin no attack (`Enemy.holdAttackUntil`). A guard is the enemies' body: the contract has no word
-//   by which its boss names it a place to walk to or takes its touch away (asked of the mapper for
-//   CONTRACT 4).
-// - A paused guard (Stagger.hold; LA4-scorched-wastes.md l.158) begins no attack (`Enemy.holdAttackUntil`);
-//   that it stands still has no word of the contract (asked of the mapper for CONTRACT 4).
+//   guards begin no attack (`Enemy.holdAttackUntil`, held at each guard's next step). Since OWED O297 (the
+//   contract's words, src/sim/contract/types.ts and sent.ts) each living guard carries the place as
+//   `Enemy.goTo`, a pair of its own, on every tick the sending stands, and a touch that deals nothing on
+//   that tick, `Enemy.harmlessUntil`, a tick ahead; both are taken off (deleted, never nulled) on the tick
+//   the sending ends, at a Rise again and at the Warlord's death. The walk is the enemies' own, on the word;
+//   the touch waits for the reader of `harmlessAt` where a body's touch is tested against the rider.
+// - A paused guard (Stagger.hold; LA4-scorched-wastes.md l.158) begins no attack (`Enemy.holdAttackUntil`)
+//   and, since O297, carries the tick its pause ends as `Enemy.pausedUntil` from the stagger's tick: the
+//   bag's own tick (`paused`), so that it stands where it stood through the pause's seconds as the state
+//   shows them; taken off on the tick the bag forgets the pause, at a Rise again and at the death.
 // - "guards keep their distance (2 L)" in the Warlord's tells (l.485): `warlord.guard_keep_L` is read into
 //   the kit; a guard's walk is the enemies' own, with no word of the contract for it.
 import { TAU } from '../../core/math';
@@ -88,6 +93,15 @@ const SPLASHES = 'B148';
  * name a land card's own helpers, where one does.
  */
 const GUARDS = ['Swarmer', 'Pack Flanker', 'Heavy Shieldbearer'];
+
+/**
+ * One tick ahead: the order of a step, no number of the game (src/sim/loop/sim.ts: in a tick enemies.move
+ * runs before boss.move, and rider.takeHits after it). A word this role writes on a guard in boss.move of a
+ * tick is read by the rider's hits on the same tick and by the guard's own walk and its cards on the tick
+ * after. So a touch that is to be harmless on this tick names the tick after it (`Enemy.harmlessUntil`: "a
+ * tick ahead"), and a hold that is to stand at the guard's next step names the tick after that step.
+ */
+const AHEAD = 1;
 
 export type WarlordAttack = 'call' | 'roar' | 'reave' | 'muster';
 
@@ -1618,12 +1632,19 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * `warlord.banner_guard_share` is taken off it; taken off the guard when it does not glow. With `off`
    * (the Warlord died) both are taken off. The share is held as a share (heldShare): what is left of a hit
    * is never under nothing and never over the whole, whatever the data says.
+   * Since OWED O297, the contract's three words of a helper its boss sends or stands still (types.ts; read
+   * through sentTo, harmlessAt and pausedAt of sent.ts): `goTo`, the place a beat names (Beat.guardsTo;
+   * LA3-blighted-mire.md l.141), a pair of the guard's own, and `harmlessUntil`, the tick after this one,
+   * on every tick the sending stands; `pausedUntil`, the tick the bag says a stagger's pause ends
+   * (Stagger.hold; LA4-scorched-wastes.md l.158). Each is deleted, never nulled, when what it says stands no
+   * more, and with `off`. Only the Warlord's own guards are written: a helper of another's is left as it is.
    */
   function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
     const kit = kitFor(state, ctx);
     const own = warlordOwn(fight);
     const tick = state.clock.tick;
     const glows = !off && own.planted && !own.toppled && own.phase !== 'opening' && kit.bannerL !== null;
+    const to = off ? null : own.guardsTo;
     for (const g of own.guards) {
       const e = enemyById(state, g.id);
       if (!e || e.gone) continue;
@@ -1636,6 +1657,18 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       else if (e.holdAttackUntil !== undefined) delete e.holdAttackUntil;
       if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - heldShare(kit.bannerGuardShare);
       else if (e.takenMult !== undefined) delete e.takenMult;
+      // O297: the place it is sent to and its harmless touch, for as long as the sending stands.
+      if (to) {
+        if (e.goTo === undefined || e.goTo.x !== to.x || e.goTo.y !== to.y) e.goTo = { x: to.x, y: to.y };
+        e.harmlessUntil = tick + AHEAD;
+      } else {
+        if (e.goTo !== undefined) delete e.goTo;
+        if (e.harmlessUntil !== undefined) delete e.harmlessUntil;
+      }
+      // O297: its pause, with the tick the bag says it ends.
+      const pause = off ? undefined : own.paused.find((p) => p.id === g.id && p.until > tick);
+      if (pause) e.pausedUntil = pause.until;
+      else if (e.pausedUntil !== undefined) delete e.pausedUntil;
     }
   }
 
@@ -1643,6 +1676,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * The guards of a beat (Beat.guardsTo): while the Warlord is in its beats and one of them named a place,
    * the place stands in the bag and the guards' hold runs tick for tick; the tick it leaves its beats both
    * end. A beat that follows at the same joint and names no place holds them where the last sent them.
+   * The hold names the tick after the guards' next step (AHEAD twice): that step is the enemies' of the tick
+   * after this one and asks `tick < holdAttackUntil` there. Before O297 it named the tick after this one and
+   * no further, which held nothing at that step: a sent guard began its cards on the way (MEASURED in the
+   * real loop, tests/sim/boss/warlord-sent-ride.test.ts, red before). On the tick the Warlord leaves its
+   * beats the hold is written no more, so the guards' step after that tick is free.
    */
   function sendGuards(state: State, own: WarlordOwn): void {
     if (own.phase !== 'beat') {
@@ -1651,7 +1689,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     const to = own.inter?.guardsTo ?? null;
     if (to) own.guardsTo = { x: to.x, y: to.y };
-    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + 1);
+    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + AHEAD + AHEAD);
   }
 
   /** What the body does in its phase on this tick. */
