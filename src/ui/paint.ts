@@ -794,9 +794,9 @@ function browserIo(register: KitRegister): KitIo {
 }
 
 let committed: Kit | null = null;
-/** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), and `behind` (heard then alone as well) makes it in two parts (`Kit.take`). */
-export function committedKit(teller: WindowTeller | null = null, behind = false): Kit {
-  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind);
+/** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), `behind` (heard then alone as well) makes it in two parts (`Kit.take`), and `atHand` (heard then alone too) is the switch of the item pictures where the page says it (`ITEMS_AT_THE_HAND`; unsaid: the switch's own word). */
+export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand);
   return committed;
 }
 
