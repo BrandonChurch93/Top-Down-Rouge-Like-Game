@@ -80,6 +80,13 @@ rows stand as in the entry below. Whether a body of the form 'giant' with a beha
 would lay its mark (l.169 names the giant among the forms that keep it) is UNKNOWN: bodyDef reads every form
 that is no elite as a regular; I found no giant that is spawned through it (the giants are the boss's and
 the elites builder's), and I built nothing on it.
+ADDED 5:42 PM MT (clock read), by the lead's word of 5:41 PM: nothing built in src; ONE it.todo holds it,
+tests/sim/enemies/mark-none.test.ts, "ENEMIES-behaviours.md l.169: a body of the form giant with the Shield
+Shove lays the cone of l.169 as its mark, if a giant ever comes through bodyDef". STATED by reading: a giant
+is added by the boss's module itself (src/sim/boss/index.ts l.609 to l.614, addEnemy, owner 'boss', form
+'giant') and plays the boss's kit (src/sim/boss/kit.ts l.239, the Giant Shield Shove, ENEMIES-behaviours.md
+l.188 to l.197); my module thinks for the owner 'enemies' alone, and no caller of its spawn names the form
+giant. Asked of the bodies' builder and of the boss's builder after this entry; the answer goes to the lead.
 
 OWED FROM THE LAST STRETCH, said here once.
 - SLIP: my line to the lead of 11:55 AM MT was stamped without a clock read.
