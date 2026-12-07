@@ -1,3 +1,33 @@
+## THE ESCAPING PLUNDERER AT ITS GATE, in pushEnd (the lead's order of 5:29 PM MT, Dec 6, 2026; the contract builder's word of 5:35 PM MT)
+
+Written at 18:12:23 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No number typed; no setting added; no PICK new of mine (one PICK of mine is closed, and one of the contract's goes with the word: below).
+
+### The ask and the answer
+
+My one line to the contract builder at 17:31 (my pick: an optional word on Enemy, written by the body's owner, read by pushEnd through stopsGround). His answer at 5:35 PM, YES: `Enemy.passesGates?: true` (src/sim/contract/types.ts), the one reading `passerOf(enemy)` and the guard `gatePassStrays` (src/sim/contract/gate-pass.ts), on his sha 36c79e42ee0a894e9565902122ea52e7e82ad4e9 (agent/contract-t55; main d76bc4f5 lies under it). STATED by him: his whole tree's tsc and his list were still running when he wrote.
+
+### What is built (on the contract's 36c79e42, merged by bee6c30c; red 0e53ca1cd2dd005ed69972228a7c9b5d8980da61; the mend 3481b39a684d4fada19630b39805e5d422f06e45)
+
+- src/sim/weapons/frame.ts, pushEnd: a ground body that says the word is asked of the solids as the gates' one passer, `solidsOf(state).filter((s) => stopsGround(s, passerOf(e)))`; every other ground body takes all of them, and a body that flies takes the fliers' solids, as before. It is the owner's own question, line for line (src/sim/enemies/index.ts, solidsFor l.999-1001). The PICK of pushEnd that named "the escaping Plunderer at its gate" as not known is closed and its words taken out.
+- THE CONTRACT'S PICK THAT GOES WITH IT (types.ts, Enemy.passesGates): the word is the owner's answer of its LAST step; the weapons step before the enemies, so on the one tick his clock runs out pushEnd reckons the gate shut. To undo: the owner writes it a step ahead; nothing of mine changes.
+- tests/sim/weapons/push_gate.test.ts, new, four tests, one clause each, a made bed with no loop (view 1 by name; a limit of its own, CASE_MS 60,000): a gate stops a body that does not say the word; a gate that names its passer does not stop a body that says it; a gate that names no passer stops it; a wall stops it.
+
+### MEASURED
+
+- Red first, `npx vitest run tests/sim/weapons/push_gate.test.ts` on 0e53ca1c (the test, before the code): 1 failed, 3 passed. The red: "a gate that names its passer does not stop a body that says the word: the push ends whole" (expected { x: 0, y: -2.5 } to deeply equal { x: 0, y: -3 }: the push ended at the gate). The other three hold what stays and are green before and after.
+- After the code: 4 passed. `npx tsc --noEmit`: exit 0.
+- My folder and the contract's test of the word, alone at 0.75, `npx vitest run tests/sim/weapons tests/sim/contract/enemy-passes-gates.test.ts`, 17:37:51 to 17:54:32 MT: 104 files passed, 3,159 tests passed, 0 failed, 1 skipped (exit 0; 998.27 s).
+- The same alone with the ONE line 1.00 laid over src/data/settings.json (line 2740, the value of field_zoom_start, whose key stands on l.2736 after the merge; committed nowhere, put back, the tree clean after), 17:54:43 to 18:11:24 MT: 104 files passed, 3,159 tests passed, 0 failed, 1 skipped (exit 0; 999.02 s).
+- `npm run build`: exit 0, 18:11:33 to 18:12:03 MT (dist/ holds 944 files).
+- BESIDE THE TWO RUNS, said as it was: I read files of the tree (sed, rg), read two files of the helper's head by gh api, and wrote mail and this text. No vitest, no tsc, no build, no fetch, no file of the tree written beside either. The two runs took 998 s and 999 s, as the folder alone took before (about 16.5 min).
+
+### NOT DONE, NOT RUN, UNKNOWN
+
+- NOT DONE, not mine: THE WRITER. No module writes the word yet (the enemies' solidsFor is its place: the contract builder's word, and the lead orders that row). Until it is written no body says the word and pushEnd reads as before: this rev moves no ride (STATED by the code: passerOf gives nothing for a body without the word; MEASURED only so far as the folder's rides stand green).
+- NOT DONE: the proof on the real loop (a Plunderer pushed through his gate by the Steel pulse, the capsule's end against the place his owner writes, as steel_pulse_loop.test.ts and steel_pulse_landed.test.ts do for the others). It cannot be made before the writer exists; it is owed by me the round after the writer lands.
+- NOT RUN on this sha: the whole `npm test` beyond my folder and the one test of the contract named above; the bots; the play proof. The contract's sha under it brings the lords', the marks' and the contract's own files: none of them is measured by me.
+- UNKNOWN: whether the contract builder's whole list is green on 36c79e42 (his to say).
+
 # Weapons (agent C) — reports, newest on top
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
