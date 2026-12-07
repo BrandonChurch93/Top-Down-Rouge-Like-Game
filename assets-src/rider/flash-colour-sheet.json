@@ -1,0 +1,53 @@
+{
+ "title": "The knight's flash at a hit, a LOOK: {window} at the closer start ({px} px a L), {which} floor of land 1 ({floor})",
+ "pageIntro": [
+  "Nothing wired. Each row: before the hit, then the tick of the hit under Flashing on and under Flashing reduced, each in the white as built and in the addendum's colour. Each cell: true size at the left, the same still at 300 percent beside it. The words, what was measured and the faults are on the page of words."
+ ],
+ "wordsTitle": "The knight's own flash at a hit in the warm white of addendum 047, a LOOK: the words of the four pages of stills",
+ "intro": [
+  "A WORKING LOOK, NOTHING WIRED (the mapper's row O1889; the lead's order of Dec 6, 2026, 11:45 PM MT). Addendum 047 ({addendum}, at {addendumAt}) gives the pulse of a foe's body at a hit the colour {setting} = {warm} and says in its rule 4 that the knight's own flash stays as it is built until a sheet of his shows it in this colour. This is that sheet.",
+  "WHAT IS SET SIDE BY SIDE. The knight's flash is built in {built} ({builtAt}; laid at l.1045 of the same file over all his layers, every layer's own shape, whole with Flashing on and at {cap} percent with Flashing reduced). The one thing changed between the two columns of a pair is that colour. The outline of the hurt under him keeps the plan's two colours ({dark} and {pale}) in both. With Flashing off no shape is laid, so the colour changes nothing there and that state is not shown.",
+  "HOW THE STILLS ARE MADE (STATED: laid by assets-src/rider/flash-colour-look.py after the code's own order, not drawn by the game; the game's own stills of the white flash on main f66c178e lie beside these under assets-src/rider/proof/). Two windows at their closer start, wide screen and upright phone; two keys, the halt and the gallop; the palest and the darkest floor of land 1. NOT SHOWN: facing left (the same picture mirrored), the iPad and the sideways phone, the throw of the hit, a hit under Frost, the lethal hit's white of the death moment (the same line of code lays it)."
+ ],
+ "states": {
+  "before": "BEFORE THE HIT",
+  "on built": "Flashing ON, as built ({built})",
+  "on warm": "Flashing ON, {setting} ({warm})",
+  "reduced built": "Flashing REDUCED, as built ({built})",
+  "reduced warm": "Flashing REDUCED, {setting} ({warm})"
+ },
+ "foot": [
+  [
+   "MEASURED by the script on these stills",
+   [
+    "The two colours differ on {onShare} percent of his shape and on {offShape} pixels off it; the most a channel differs is {onMost} of 255 with Flashing on and {reducedMost} with reduced. Every pair of the five stills of a row differs, and the still before the hit is the rig alone: the script stops otherwise.",
+    "His shape's mean colour, Flashing on: {rgbOnBuilt} as built, {rgbOnWarm} in the addendum's colour. Flashing reduced: {rgbReducedBuilt} as built, {rgbReducedWarm} in the addendum's colour.",
+    "His shape's light over the floor's about him (middle values, linear light; before the hit {lightBefore}). Flashing on, the palest floor: {lightOnBuiltPalest} as built, {lightOnWarmPalest} warm; the darkest floor: {lightOnBuiltDarkest} as built, {lightOnWarmDarkest} warm. Flashing reduced, the palest: {lightReducedBuiltPalest} as built, {lightReducedWarmPalest} warm; the darkest: {lightReducedBuiltDarkest} as built, {lightReducedWarmDarkest} warm.",
+    "The outline at the tick of the hit reaches {outlinePxWide} px past his edge on the wide screen and {outlinePxPhone} px on the upright phone (pale line and dark rim, {lays} lays a layer)."
+   ]
+  ],
+  [
+   "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md, at the size of the game",
+   [
+    "One thing reads as another, Flashing on: in white his shape and the pale line of the outline are one pale mass with a dark rim; in the warm colour the shape parts from the line, a cream body inside a cooler, greyer ring. He keeps his own outline better so, but the ring and the body are now two whites of two tempers side by side.",
+    "Empty or unfinished area, Flashing on, both colours: the shape is flat, with nothing of him inside it but thin dark seams where two layers meet. The cream is nearer the painted floor than the white, which is the brightest thing in the window and reads as a hole cut in the picture.",
+    "Flat or plastic material, Flashing reduced: the warm veil yellows his steel and dusts his red cape a little more than the white veil does. At true size the two reduced stills are hard to tell apart.",
+    "Does it still read as a hit on the palest floor: yes on these stills, in both windows. The warm shape stands at {lightOnWarmPalest} times the floor's light there, the white one at {lightOnBuiltPalest}, and the outline's dark rim holds it off the floor in both."
+   ]
+  ],
+  [
+   "WHAT WIRING IT WOULD TAKE (STATED, nothing of it done)",
+   [
+    "The hit's shape at l.1045 of src/world/rider/index.ts reads {setting} from the data in place of the typed WHITE, once the data holds the setting (addendum 047, rules 2 and 3); the WHITE of l.114 stays for a plain picture's no-tint. A test of tests/world/rider/ holds it, red first; the expect of tests/world/rider/painter.test.ts l.516 names the white today.",
+    "The same line lays the white of the lethal hit in the death moment, so that goes warm with it unless it is given its own colour.",
+    "The records that count his white are made anew with the wiring and say the colour they read (rule 7): proof/hit-flashing-record.json, proof/flash-shape-game.json and the death moment's."
+   ]
+  ],
+  [
+   "MY PICK, and the question it comes with",
+   [
+    "YES to {setting} for the knight's own flash, with Flashing on and reduced: one colour for every hit of the game, and on these stills it still reads as a hit on the palest floor. The outline keeps the plan's two colours. The lethal hit's white goes with it by the same line. I wire nothing before the lead's ruling."
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "note": "PICKS OF THE PROOFS OF THE PICTURES BETWEEN HALF OPEN AND SPREAD (wing-between.py, wing-between-film.mjs), no number of the game; every value told by eye on the proofs' own grid (STATED). NOTHING OF THIS IS WIRED: no frame of wing/, no part.json and nothing of src/ is written. `take`: the take the two pictures are cut from. `pieces`: its figures from the left. `root`: where each wing's root stands on the take, in the take's pixels. `share`: each figure's share of the take's own size (wing-cut-marks.json, `takePxPerL`), so that it stands between the half-open wing and the spread one in size. `turnDeg`: its turn about its root, clockwise. `piecePadPx`: the room a piece is cut with on the take (wider than the cut's, since these figures are drawn larger and their dark line is wider on the take). All else of the cut is that of wing-cut-marks.json. `ways`: the two films: which pictures the wing passes from half open up to the spread, each for an equal share of the beat's first quarter; it passes them back in the last. `faults`: the painter's own list of faults, set on the sheet word for word. `gridKeys`: the keys of the painter's own grid. `none` is the cut as it stands, for the eye. `wayWords`: each way's words in a film's name. `sheet`: the still sheet: the four pictures of one tick (`sweep`, `age`: which sweep of the film and how many ticks after it), `boxL` the cut round him in L from where his picture stands, `times` its enlargement. `film`: as wing-beat-film.json; and `sameLevels`: by how many levels of 255 a pixel of the same tick may differ between the two scratch packs and still be the same picture (the same frames stand at another place of the sheet), `leastPx`: how many pixels must differ by more than that for two pictures to be told apart.",
+ "take": "original/t3_wing.png",
+ "pieces": ["between1", "between2"],
+ "root": {"between1": [116, 360], "between2": [931, 354]},
+ "share": {"between1": 0.73, "between2": 0.68},
+ "turnDeg": {"between1": -5, "between2": -6},
+ "piecePadPx": 22,
+ "ways": {
+  "none": ["opening"],
+  "one": ["opening", "between1"],
+  "two": ["opening", "between1", "between2"]
+ },
+ "wayWords": {"none": "no picture between (the cut as it stands)", "one": "one picture between", "two": "two pictures between"},
+ "sheet": {"times": 3, "boxL": [-0.95, -1.0, 0.75, 0.3], "sweep": 2, "age": 0},
+ "faults": ["FLICKER OR POP: the first picture between is broader at the root and stands higher on the cloth than both the half-open and the spread wing, so the wing swells at the root and thins again instead of only opening.", "FLICKER OR POP: the second picture between hangs its tips lower than the spread wing does, so the tips swing down and then back; and the pictures between are of another take than the half-open one, so the rows of feathers change from picture to picture.", "FLICKER OR POP: the step from folded to half open is the same in all three films; no picture between mends it.", "ONE THING READS AS ANOTHER: at true size the four pictures are told apart by a few pixels; with two between I do not tell the second from the spread wing at true size, only at 300 percent.", "THE LEAD'S, Dec 7 4:50 AM, standing: the folded wing at the halt reads as little; at the gallop the spread wing is hardly longer than the cloth is wide (a small wing); my own: the helmet is cut off at 300 percent.", "NOT JUDGED IN MOTION BY ME: I looked at stills taken out of the films, picture by picture; the films themselves are for the lead's eye."],
+ "gridKeys": ["halt-1", "gallop-1", "gallop-4"],
+ "film": {"window": "wide", "sweeps": [2, 4], "leadTicks": 45, "tailTicks": 28, "boxL": [-1.5, -1.6, 1.5, 0.8], "times": 3, "paper": "0x18161C", "crf": 21, "most": 10000000, "sameLevels": 1, "leastPx": 30}
+}

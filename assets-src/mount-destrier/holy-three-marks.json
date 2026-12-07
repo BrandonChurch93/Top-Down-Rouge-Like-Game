@@ -1,0 +1,27 @@
+{
+ "note": "PICKS of a LOOK (holy-three-look.py), no number of the game, nothing read by the game: HOLY STAGE 3 (Radiant Glory: the rayed halo, the wide raised wings kept clear of the rider) laid by a script on the rig. `near`: the near wing of stage 3, the cut's spread piece drawn at `share` of the take (the cut of stage 2 draws it smaller) and turned `turnDeg` clockwise, a gait (the cut's own turn stands in wing-cut-marks.json): at the halt it stands up behind the hanging cape, at the gallop it lies level under the streaming one. `far`: the far wing, the way `back` of wing-cut-marks.json `farLook`, read by name (the lead's ruling for stage 3). `ring`: the take of the rayed ring, its pieces from left to right, `bandWidePx` the width of each ring's band without its rays in the take's pixels (told by eye on the take, STATED); the band is drawn as wide in L as the plain ring of the first look (wing-marks.json `ringWideL`, read by name) and stands where the second look put the ring (wing-edge-marks.json `ring`, read by name), raised by `liftL`, a gait (at the halt the lance lies across the second look's place); `ways`: a ring of a column, [its piece, how much wider than the plain ring its band is drawn]. `columns`: the cells of a row, each [word, the near wing, the far wing, the ring]. `windows`, `keys`: what is laid. `boxL`: the cut of a cell round him, in L from his place. `times`: how much the enlarged row is made larger. `leastPx`: by how many pixels two cells set side by side must differ. `memory`: the column (counted from 0) whose cut holy-three-memory.py measures, and the room round the horse the larger wing is cut in (the packer trims it away). `verdict`, `faults`: my own words after I looked.",
+ "near": {"share": 1.25, "turnDeg": {"halt": 62, "gallop": 24}},
+ "far": {"way": "back", "state": "spread"},
+ "ring": {"take": "original/t1_halo.png", "pieces": ["short", "long"], "bandWidePx": {"short": 587, "long": 561}, "padPx": 14, "liftL": {"halt": 0.14, "gallop": 0.0}, "ways": {"short": ["short", 1.0], "shortLarger": ["short", 1.4], "longLarger": ["long", 1.4]}},
+ "columns": [
+  ["STAGE 2 AS CUT (the wing folded; no ring is cut yet)", "folded", null, null],
+  ["STAGE 3, the near wing as the cut's spread, the far wing BACK, short rays, the ring as wide as the plain ring", "spread", "back", "short"],
+  ["STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER", "raised", "back", "shortLarger"],
+  ["STAGE 3, the same, LONG rays", "raised", "back", "longLarger"]
+ ],
+ "windows": ["wide", "phoneUpright"],
+ "keys": ["halt-1", "gallop-1"],
+ "boxL": [-1.35, -1.6, 1.1, 0.1],
+ "times": 3,
+ "leastPx": 30,
+ "memory": {"column": 2, "canvasPadPx": 160},
+ "verdict": "MY PICK of the four: the third column (the near wing RAISED and larger, the far wing BACK, the SHORT rays, the ring larger than the plain one). The long rays are hardly told from the short ones at true size, and the short ring is the calmer shape beside the lance. What the look found: no one turn of the near wing serves both gaits, so the turn is a gait's (at the halt it stands up behind the hanging cape beside the far wing; at the gallop it lies level under the streaming cape). Nothing is cut and nothing is wired; what a cut would hold in memory is UNKNOWN, not measured.",
+ "faults": [
+  "parts pass through each other: at the halt the raised near wing goes behind the cape and behind the knight, and only its tip stands out over the cape's shoulder: the plan's words are `kept clear of the rider` and this is under him, not clear of him; at the gallop the wing's root lies under the knight's leg.",
+  "one thing reads as another: at the halt the near wing and the dimmed far wing stand side by side behind the cape and read as one wing of two tones; the rest of the near wing shows as a pale tuft at the knight's knee (the tuft the lead named in the folded wing).",
+  "empty or unfinished area: at the gallop the far wing is covered whole by the streaming cape, so stage 3 shows one wing there, not two.",
+  "flicker or pop: the turn is a gait's, and no picture stands between the two turns; from the halt to the gallop the wing would jump.",
+  "blurry where it should be sharp: the ring is a small thing at true size, its rays a soft fringe rather than rays; the long rays and the short are hardly told apart there (the sheet's own count of changed pixels says how few).",
+  "one thing reads as another: at the halt the ring stands over the lance in front of the helm and may read as a thing the knight looks at, not as his halo; at the gallop it lies under the lance over the horse's neck, by the plan's place for it."
+ ]
+}

@@ -32,12 +32,27 @@
 //      tool, then a card), a finger down on CANCEL and held answers nothing, and its lift cancels with the
 //      charge unspent; opened again, a finger down on BANISH and held answers nothing, slid off and lifted
 //      it answers nothing, and a tap on BANISH banishes: the prompt closes and the charge is spent.
+//  11. THE KEY AND THE CONTROLLER'S BUTTON (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice
+//      needs a press and a release on the same card"; the lead's ruling of Dec 7, 2026, 3:33 AM MT, on reader
+//      6's table 28, row 9: "A key chooses at its lift, on the card that had the focus at its press; a repeat
+//      chooses nothing; a key already down when the gate opens is no press until it has lifted and is pressed
+//      anew ... The same for a controller button"). With `--choose=key` the choice of 7 is the number key of
+//      the first card, with `--choose=enter` it is Enter on the card in the keys' focus, with `--choose=pad`
+//      the Confirm button of a controller (a made-up one, laid under `navigator.getGamepads`):
+//      a. pressed while the first hand rises, before it takes a press, and held until the hand rests, its
+//         lift chooses nothing;
+//      b. pressed anew on the hand at rest and held, it chooses nothing at the press, nor (a key) at the
+//         browser's repeats of it;
+//      c. Enter and the button: the focus moved to another control while it is held, its lift chooses the
+//         card that had the focus at the press; the number key: the card of its number;
+//      d. the lift chooses.
 // Last line: `hand-finger: PASS` or `hand-finger: FAIL`; exit code 0 only on PASS.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
-import { config } from '../../tools/lib.mjs';
+import { config, readJson } from '../../tools/lib.mjs';
+import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
@@ -50,15 +65,40 @@ const HASTE = 30;
 const AFTER = 4;
 /** The times a part is tried again where the page paused itself under the finger (software drawing). */
 const TRIES = 3;
+/** The time of the long press, in ms: the setting `level_up_long_press_s` (kit/addenda/037, rule 4), read from the data. */
+const MS_A_SECOND = 1000;
+const LONG_MS = readJson('src/data/settings.json').level_up_long_press_s.value * MS_A_SECOND;
 const FIRST_CARD = 'card:0';
 const TOOL = 'run.card.tool_reroll';
 const WINDOW = 'phoneUpright';
 /** The finger's own number among the pointers (the check's own). */
 const FINGER = 7;
+/** The keys of 11, by the word of `--choose`: the code a browser gives the key and its `key` (the first card's number key; Enter). */
+const KEYS = { key: { code: 'Digit1', key: '1' }, enter: { code: 'Enter', key: 'Enter' } };
+/** The Gamepad API's standard mapping: the place of the lower face button, the page's Confirm (src/app/inputs/gamepad.ts `PAD.a`), and how many buttons a standard controller has. */
+const PAD_CONFIRM = 0;
+const PAD_BUTTONS = 17;
+/** The browser's repeats of a held key tried in 11 b (the check's own). */
+const REPEATS = 3;
 
 /** Put in the page before its own code: the ride to the first hand hastened, the page's own Pause resumed, both counted. */
-const WATCH_SCRIPT = `(() => {
-  const W = (window.__handFinger = { resumed: 0, hastened: 0, faults: [], pictures: 0 });
+const watchScript = (early) => `(() => {
+  const W = (window.__handFinger = { resumed: 0, hastened: 0, faults: [], pictures: 0, pad: null, early: null, chosen: [] });
+  // A made-up controller, where the check lays one: the browser's own answer until then.
+  const real = typeof navigator.getGamepads === 'function' ? navigator.getGamepads.bind(navigator) : () => [];
+  navigator.getGamepads = () => (W.pad === null ? real() : [W.pad]);
+  const EARLY = ${JSON.stringify(early)};
+  /** 11 a: the key or the button goes down on the first picture of the first hand, while it takes no press yet. */
+  const pressEarly = (g) => {
+    if (EARLY === null || W.early !== null) return;
+    const now = g.state();
+    const open = now === null ? null : now.run.overlay;
+    if (open === null || open.kind !== 'hand') return;
+    W.early = { gate: now.run.gateTick, from: open.inputFrom, before: now.run.gateTick < open.inputFrom };
+    if (EARLY.pad !== undefined) {
+      W.pad = { connected: true, mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: EARLY.buttons }, (_, i) => ({ pressed: i === EARLY.pad })) };
+    } else window.dispatchEvent(new KeyboardEvent('keydown', { code: EARLY.code, key: EARLY.key, bubbles: true, cancelable: true }));
+  };
   const look = () => {
     try {
       W.pictures += 1;
@@ -75,6 +115,9 @@ const WATCH_SCRIPT = `(() => {
             W.hastened += 1;
           }
         } else if (state.run.overlay !== null && state.run.overlay.kind === 'hand') W.met = true;
+        pressEarly(g);
+        const part = ui.handMoment ?? null;
+        if (part !== null && part.name === 'choice' && W.chosen[W.chosen.length - 1] !== part.chosen) W.chosen.push(part.chosen);
       }
     } catch (e) { W.faults.push(String(e && e.message ? e.message : e).slice(0, 200)); }
     requestAnimationFrame(look);
@@ -85,8 +128,12 @@ const WATCH_SCRIPT = `(() => {
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
 const only = arg('window') ?? WINDOW;
 const stills = arg('stills');
-/** Who makes the one choice of the check: the finger (as it stood) or the mouse. */
+/** Who makes the one choice of the check: the finger (as it stood), the mouse, a number key, Enter or a controller's button. */
 const chooseBy = arg('choose') ?? 'finger';
+if (!['finger', 'mouse', 'key', 'enter', 'pad'].includes(chooseBy)) throw new Error(`--choose=${chooseBy}: finger, mouse, key, enter or pad.`);
+/** True where the choice is made by a lift of a key or of a button (11). */
+const byLift = chooseBy === 'key' || chooseBy === 'enter' || chooseBy === 'pad';
+const WATCH_SCRIPT = watchScript(!byLift ? null : chooseBy === 'pad' ? { pad: PAD_CONFIRM, buttons: PAD_BUTTONS } : KEYS[chooseBy]);
 
 ensureBuilt();
 const site = await serveDist();
@@ -99,7 +146,8 @@ try {
   const win = config().windows[only];
   if (typeof win !== 'object') throw new Error(`No window named ${only} in config/showcase.json.`);
   const name = only;
-  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  // The window as its device opens it: the points, the px a point and the touch of its family (tests/app/true-window.mjs).
+  const context = await browser.newContext(trueWindow(only).context);
   await context.addInitScript(WATCH_SCRIPT);
   const page = await context.newPage();
   const faults = [];
@@ -129,6 +177,7 @@ try {
       detail: ui.handDetail ?? null,
       paused: state !== null && state.run.pause !== null,
       pictures: window.__handFinger.pictures,
+      now: performance.now(),
     };
   });
   /** A pointer of the finger, on the middle of a control as the page lays it and `slide` of its width aside. */
@@ -138,8 +187,10 @@ try {
     if (!k || !canvas) return false;
     const r = canvas.getBoundingClientRect();
     const at = { clientX: r.left + r.width * (k.x + k.width / 2 + slide * k.width) / canvas.width, clientY: r.top + r.height * (k.y + k.height / 2) / canvas.height };
-    (type === 'pointerdown' ? canvas : window).dispatchEvent(new PointerEvent(type, { pointerId: pointer, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, button: 0, ...at }));
-    return true;
+    const event = new PointerEvent(type, { pointerId: pointer, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, button: 0, ...at });
+    (type === 'pointerdown' ? canvas : window).dispatchEvent(event);
+    // The stamp the browser gave the event, in ms of the page's clock (never 0: the page has stood a while).
+    return event.timeStamp;
   }, { type, id, slide, pointer: FINGER });
   /** The picture the game draws, by its hash; written where stills are asked for. */
   const still = async (word) => {
@@ -165,7 +216,8 @@ try {
       if (!await atRest()) return null;
       const before = await read();
       const plain = await still(`${word}-before`);
-      if (!await finger('pointerdown', id)) return { before, fault: `the page lays no control ${id}` };
+      const down = await finger('pointerdown', id);
+      if (!down) return { before, fault: `the page lays no control ${id}` };
       // Read a picture after the landing, so a press taken at the landing shows as the choice it began.
       await pictures(1);
       const landed = await read();
@@ -183,20 +235,49 @@ try {
       await pictures(AFTER);
       const after = await read();
       if (stood && told.detail === null && told.paused) continue;
-      return { before, landed, told, lifted, after, plain, shown };
+      return { before, landed, told, lifted, after, plain, shown, landedMs: landed.now - down };
     }
     return { fault: `the page paused itself under the finger ${TRIES} times` };
   };
 
+  /** 11: the key or the button of the check, down and up. A key by the browser's own keyboard; the button on the made-up controller. */
+  const lever = (down) => chooseBy === 'pad'
+    ? page.evaluate(({ at, down }) => { window.__handFinger.pad.buttons[at] = { pressed: down }; }, { at: PAD_CONFIRM, down })
+    : down ? page.keyboard.down(KEYS[chooseBy].code) : page.keyboard.up(KEYS[chooseBy].code);
+
   const title = await until('the Title', () => !!window.game && window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride'));
   const began = title && await page.evaluate(() => window.game.pressControl('menu.title.ride'));
   say(began === true, `${name}: RIDE pressed on the Title of a fresh save`);
+  // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
+  const laidFamily = await page.evaluate(() => window.game.layout().family);
+  say(laidFamily === trueWindow(name).family, `${name}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${laidFamily})`);
+
+  // 11 a. The key or the button that went down while the first hand rose is lifted on the hand at rest.
+  let early = null;
+  if (byLift && began === true && await atRest()) {
+    const before = await read();
+    const told = await page.evaluate(() => window.__handFinger.early);
+    await pictures(AFTER);
+    const held = await read();
+    await lever(false);
+    await pictures(AFTER);
+    early = { before, told, held, after: await read() };
+  }
+  if (byLift) {
+    say(early !== null && early.told !== null && early.told.before === true, `${name}: the ${chooseBy} went down while the first hand took no press yet (${JSON.stringify(early?.told ?? null)})`);
+    say(early !== null && early.held.part === 'rest' && early.before.hand === early.held.hand && early.before.cards === early.held.cards && early.before.charges === early.held.charges,
+      `${name}: held until the hand rested, it chose nothing (${JSON.stringify(early === null ? null : { part: early.held.part, hand: early.held.hand })})`);
+    say(early !== null && early.after.part === 'rest' && early.before.hand === early.after.hand && early.before.cards === early.after.cards && early.before.charges === early.after.charges,
+      `${name}: its lift on the hand at rest chose nothing (${JSON.stringify(early === null ? null : { part: early.after.part, hand: early.after.hand })})`);
+  }
 
   // 1 to 3. A finger rests on a card.
   const card = began === true ? await restOn(FIRST_CARD, 'card') : null;
   const same = (a, b) => a.hand === b.hand && a.cards === b.cards && a.charges === b.charges;
-  say(card !== null && card.fault === undefined && card.landed.part === 'rest' && same(card.before, card.landed) && card.landed.detail === null,
-    `${name}: a finger landed on ${FIRST_CARD} chooses nothing at its landing (${JSON.stringify(card?.fault ?? { part: card?.landed.part, hand: card?.landed.hand, detail: card?.landed.detail })})`);
+  // The rest is counted by the page's clock (tests/app/hand-rest-clock.test.ts): on a page whose picture after the
+  // landing came the long press's time later, the sheet's fact stands at that reading already, and rightly.
+  say(card !== null && card.fault === undefined && card.landed.part === 'rest' && same(card.before, card.landed) && (card.landed.detail === null || card.landedMs >= LONG_MS),
+    `${name}: a finger landed on ${FIRST_CARD} chooses nothing at its landing, and no sheet stands before level_up_long_press_s (${JSON.stringify(card?.fault ?? { part: card?.landed.part, hand: card?.landed.hand, detail: card?.landed.detail, readAfterMs: Math.round(card?.landedMs ?? 0) })})`);
   say(card !== null && card.fault === undefined && JSON.stringify(card.told.detail) === JSON.stringify({ card: 0 }) && card.told.part === 'rest' && same(card.before, card.told),
     `${name}: resting, the fact says the card and the hand stands at rest as it was (${JSON.stringify(card?.told?.detail ?? null)}, ${card?.told?.part}, ${card ? card.told.pictures - card.landed.pictures : '-'} pictures after the landing)`);
   say(card !== null && card.fault === undefined && typeof card.plain === 'string' && typeof card.shown === 'string' && !card.plain.startsWith('fault') && !card.shown.startsWith('fault') && card.plain !== card.shown,
@@ -344,9 +425,11 @@ try {
   say(panel !== null && panel.again && asks(panel.slidOff), `${name}: slid off BANISH and lifted it answers nothing (${JSON.stringify(panel === null ? null : { ask: panel.slidOff.ask })})`);
   say(panel !== null && panel.done && !asks(panel.after) && panel.after.charges !== panel.before.charges && panel.after.hand === panel.before.hand, `${name}: a tap on BANISH banishes: the prompt closes and the charge is spent (${JSON.stringify(panel === null ? null : { ask: panel.after.ask, charges: panel.after.charges, from: panel.before.charges })})`);
 
-  // 7 and 9. A tap chooses; or the mouse's release on the card it pressed.
+  // 7, 9 and 11. A tap chooses; or the mouse's release on the card it pressed; or the lift of a key or of a button.
   let tap = null;
   let heldBy = null;
+  /** 11: the card the press landed on, what stood after the repeats, where the focus went while it was held, and the card chosen. */
+  let lift = null;
   if (tool !== null && tool.fault === undefined && await atRest()) {
     const before = await read();
     if (chooseBy === 'mouse') {
@@ -363,6 +446,30 @@ try {
         heldBy = await read();
         await page.mouse.up();
       }
+    } else if (byLift) {
+      // The card of the press: the number key's own, or the card the keys' focus stands on (walked to one by Tab).
+      const focusOn = () => page.evaluate(() => window.game.focus());
+      const controls = await page.evaluate(() => window.game.controls().length);
+      await page.keyboard.press('Tab');
+      let on = await focusOn();
+      for (let n = 0; n < controls && !/^card:\d+$/.test(on ?? ''); n++) { await page.keyboard.press('Tab'); on = await focusOn(); }
+      const card = chooseBy === 'key' ? FIRST_CARD : on;
+      const walked = await read();
+      await lever(true);
+      await pictures(AFTER);
+      heldBy = await read();
+      // b. The browser's repeats of the held key.
+      if (chooseBy !== 'pad') for (let n = 0; n < REPEATS; n++) await page.keyboard.down(KEYS[chooseBy].code);
+      await pictures(AFTER);
+      const repeated = await read();
+      // c. The focus walks on while the key or the button is held.
+      await page.keyboard.press('ArrowRight');
+      await pictures(AFTER);
+      const moved = await focusOn();
+      const walkedOn = await read();
+      const chosenBefore = await page.evaluate(() => window.__handFinger.chosen.length);
+      await lever(false);
+      lift = { card, on, walked, repeated, moved, walkedOn, chosenBefore };
     } else {
       await finger('pointerdown', FIRST_CARD);
       await finger('pointerup', FIRST_CARD);
@@ -374,11 +481,25 @@ try {
       return ((ui.handMoment ?? null) !== null && ui.handMoment.name === 'choice') || s === null || s.run.overlay === null;
     });
     tap = { before, chose, after: await read() };
+    // The watch notes the card of a choice at the picture after it began: one is waited for.
+    if (lift !== null) { await pictures(1); lift.chosen = await page.evaluate((from) => window.__handFinger.chosen.slice(from), lift.chosenBefore); }
+  }
+  if (byLift) {
+    const at = lift === null ? null : /^card:(\d+)$/.exec(lift.card ?? '');
+    say(lift !== null && at !== null && lift.walked.part === 'rest' && same(tap.before, lift.walked), `${name}: the ${chooseBy} is pressed on a card of the hand at rest (${JSON.stringify(lift === null ? null : { card: lift.card, focus: lift.on })})`);
+    say(tap !== null && heldBy !== null && heldBy.part === 'rest' && same(tap.before, heldBy),
+      `${name}: the ${chooseBy} pressed on ${lift?.card ?? null} and held chose nothing at the press (${JSON.stringify(heldBy === null ? null : { part: heldBy.part, hand: heldBy.hand })})`);
+    if (chooseBy !== 'pad') say(lift !== null && lift.repeated.part === 'rest' && same(tap.before, lift.repeated),
+      `${name}: ${REPEATS} repeats of the held key chose nothing (${JSON.stringify(lift === null ? null : { part: lift.repeated.part, hand: lift.repeated.hand })})`);
+    say(lift !== null && lift.walkedOn.part === 'rest' && same(tap.before, lift.walkedOn) && (chooseBy === 'key' || (lift.moved !== null && lift.moved !== lift.card)),
+      `${name}: the focus walked on while it was held, and nothing was chosen (${JSON.stringify(lift === null ? null : { from: lift.on, to: lift.moved, part: lift.walkedOn.part })})`);
+    say(lift !== null && at !== null && tap.chose && Array.isArray(lift.chosen) && lift.chosen.length === 1 && lift.chosen[0] === Number(at[1]),
+      `${name}: its lift chose the card of the press, ${lift?.card ?? null} (${JSON.stringify(lift === null ? null : { chosen: lift.chosen ?? null, focusAtLift: lift.moved })})`);
   }
   if (chooseBy === 'mouse') say(tap !== null && heldBy !== null && heldBy.part === 'rest' && same(tap.before, heldBy),
     `${name}: the mouse pressed on ${FIRST_CARD} and held chose nothing at the press (${JSON.stringify(heldBy === null ? null : { part: heldBy.part, hand: heldBy.hand })})`);
   say(tap !== null && tap.chose && (tap.after.part === 'choice' || tap.after.hand !== tap.before.hand),
-    `${name}: ${chooseBy === 'mouse' ? 'the mouse released on' : 'a tap on'} ${FIRST_CARD} chose (${JSON.stringify(tap === null ? null : { part: tap.after.part, hand: tap.after.hand, from: tap.before.hand })})`);
+    `${name}: ${chooseBy === 'mouse' ? 'the mouse released on' : byLift ? `the lift of the ${chooseBy} pressed on` : 'a tap on'} ${byLift ? lift?.card ?? null : FIRST_CARD} chose (${JSON.stringify(tap === null ? null : { part: tap.after.part, hand: tap.after.hand, from: tap.before.hand })})`);
 
   const told = await page.evaluate(() => window.__handFinger);
   console.log(`hand-finger: NOTE  ${name}: the ride before the first hand was hastened by ${told.hastened} steps of the page's own core; the page paused itself on a stalled picture and was resumed ${told.resumed} times (software drawing)`);

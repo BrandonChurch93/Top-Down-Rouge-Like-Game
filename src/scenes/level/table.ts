@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { BARRIER, FLAG, FLASHING, ITEM_KINDS, ashColour, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { BARRIER, FLAG, FLASHING, ITEM_KINDS, ashColour, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_SHUFFLE_DUST, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -22,6 +22,9 @@ import { isBarrierFoot, isWallFoot } from './wall-foot';
 export const STATIC_SHAPES = [
   'disc', 'discBig', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
   'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9',
+  // The fading box (shapes.ts): a box whose strength falls evenly from the whole at its near end (x = -1/2)
+  // to nothing at its far end (x = +1/2). For a painter's faded end, ONE part; no stand-in of the scene lays it.
+  'fade',
 ] as const;
 /**
  * The line shapes that are no closed line: a ring of separated segments (shapes.ts, dashesOf). A harmless
@@ -75,6 +78,14 @@ export interface PartSink {
    * (view.ts); a sink made over it reads it through. Absent: the one who lays cannot say.
    */
   riderBox?: WorldSink['riderBox'];
+  /**
+   * The box about the pictures laid so far in this picture for the i-th item of the kind `enemy` or `health`
+   * (src/contracts/world.ts, WorldSink.coverBox): the marks' painter walks it for a mark's `edges`, which are
+   * left out of every body's box and every health mark's, and lays nothing of them where the word is absent.
+   * The view's sink carries it (view.ts); a sink made over it reads it through. Absent: the one who lays
+   * cannot say.
+   */
+  coverBox?: WorldSink['coverBox'];
 }
 
 /**
@@ -1255,7 +1266,8 @@ function ring(it: DrawItem, s: PartSink): void {
   if (it.look === RING_GOING || it.look === RING_COMING) return goingCue(it, s);
   // A Rune Stone's bounce (kinds.ts, RING_STONE_BOUNCE): a harmless ring of dashes in a spark's own white.
   // PICK (the effects' painter's ask names the item and no stand-in): no new colour and no new length.
-  if (it.look === RING_STONE_BOUNCE) {
+  // The Ogre's shuffle dust (kinds.ts, RING_SHUFFLE_DUST, PICK (e)): the same stand-in.
+  if (it.look === RING_STONE_BOUNCE || it.look === RING_SHUFFLE_DUST) {
     const r = it.size * (RATIO.ringFrom + (RATIO.ringTo - RATIO.ringFrom) * it.t);
     s.add('dash', it.x, it.y, r, r, 0, COLOUR.spark, 1 - it.t);
     return;
@@ -1714,7 +1726,7 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
     case 'trace': return pairs(traceLooks(), ['']);
     case 'spark': return pairs(SPARK_LOOKS, ['']);
     case 'burst': return bodyCases(land, everyForm);
-    case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_STONE_BOUNCE], ['']), ...pairs([RING_GOING, RING_COMING], ELITE_FORMS)];
+    case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_STONE_BOUNCE, RING_SHUFFLE_DUST], ['']), ...pairs([RING_GOING, RING_COMING], ELITE_FORMS)];
     case 'number': return [['', '']];
   }
 }

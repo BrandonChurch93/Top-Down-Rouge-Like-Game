@@ -1,0 +1,1368 @@
+{
+ "note": "MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/wingcut.py). MEASURED on the cut frames, in the horse key's pixels: per state of the wing and key of the horse, where the wing's root stands (in L from his place and in px of the key), its turn, the frame's size, the pixels of the wing's paint and of the wing with its dark line, how many of those lie on the horse's paint and off it, the pixels of the shade beside the wing and how many of them lie off the horse's paint, the pixels of the wing with its line that lie on the horse's head (the horse's own paint within `head.halfWideL` of the line from its poll to its muzzle; that width is told by eye, STATED) and the least room between the two in L, and the pixels of the stored white shape.",
+ "take": "original/t1_wing.png",
+ "takeSha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066",
+ "pxPerL": 337,
+ "headHalfWideL": 0.1,
+ "line": {
+  "rgb": "#141516",
+  "wideL": 0.0207,
+  "insideL": 0.0104
+ },
+ "taken": {
+  "folded": {
+   "piece": "opening",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "paintBox": [
+    515,
+    334,
+    974,
+    612
+   ],
+   "takePxPerL": 1187.5,
+   "shareOfTheTake": 0.8
+  },
+  "opening": {
+   "piece": "opening",
+   "box": [
+    495,
+    314,
+    994,
+    632
+   ],
+   "paintBox": [
+    515,
+    334,
+    974,
+    612
+   ],
+   "takePxPerL": 950.0,
+   "shareOfTheTake": 1
+  },
+  "spread": {
+   "piece": "spread",
+   "box": [
+    999,
+    303,
+    1672,
+    695
+   ],
+   "paintBox": [
+    1019,
+    323,
+    1668,
+    675
+   ],
+   "takePxPerL": 1117.65,
+   "shareOfTheTake": 0.85
+  }
+ },
+ "states": {
+  "folded": {
+   "gallop-1": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5852
+    ],
+    "rootKeyPx": [
+     176.79,
+     69.18
+    ],
+    "turnDeg": -2.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     152,
+     115
+    ],
+    "wingPaintPx": 5583,
+    "wingWithItsLinePx": 6899,
+    "wingBoxL": [
+     -0.384,
+     -0.639,
+     0.016,
+     -0.378
+    ],
+    "onTheHorsePx": 6899,
+    "offTheHorsePx": 0,
+    "shadePx": 2759,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.206,
+    "backOfRootL": 0.184,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 5583,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 467,
+    "lowerPaintTone": 186.76,
+    "clothGoldTone": 175.12,
+    "starPx": 614,
+    "starCoveredPx": 46
+   },
+   "gallop-2": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5852
+    ],
+    "rootKeyPx": [
+     174.65,
+     71.79
+    ],
+    "turnDeg": -2.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     152,
+     116
+    ],
+    "wingPaintPx": 5583,
+    "wingWithItsLinePx": 6903,
+    "wingBoxL": [
+     -0.384,
+     -0.638,
+     0.017,
+     -0.377
+    ],
+    "onTheHorsePx": 6903,
+    "offTheHorsePx": 0,
+    "shadePx": 2719,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.185,
+    "backOfRootL": 0.183,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 5583,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.53,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 445,
+    "lowerPaintTone": 186.45,
+    "clothGoldTone": 176.05,
+    "starPx": 579,
+    "starCoveredPx": 71
+   },
+   "gallop-3": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.4903
+    ],
+    "rootKeyPx": [
+     257.24,
+     67.77
+    ],
+    "turnDeg": -2.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     152,
+     116
+    ],
+    "wingPaintPx": 5586,
+    "wingWithItsLinePx": 6895,
+    "wingBoxL": [
+     -0.386,
+     -0.543,
+     0.018,
+     -0.282
+    ],
+    "onTheHorsePx": 6895,
+    "offTheHorsePx": 0,
+    "shadePx": 2382,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.213,
+    "backOfRootL": 0.183,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 5586,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 434,
+    "lowerPaintTone": 186.57,
+    "clothGoldTone": 175.47,
+    "starPx": 627,
+    "starCoveredPx": 38
+   },
+   "gallop-4": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.542
+    ],
+    "rootKeyPx": [
+     233.81,
+     78.35
+    ],
+    "turnDeg": -2.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     152,
+     115
+    ],
+    "wingPaintPx": 5587,
+    "wingWithItsLinePx": 6896,
+    "wingBoxL": [
+     -0.384,
+     -0.596,
+     0.016,
+     -0.335
+    ],
+    "onTheHorsePx": 6896,
+    "offTheHorsePx": 0,
+    "shadePx": 2382,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.2,
+    "backOfRootL": 0.184,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 5587,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 402,
+    "lowerPaintTone": 187.05,
+    "clothGoldTone": 175.46,
+    "starPx": 591,
+    "starCoveredPx": 30
+   },
+   "gallop-5": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5701
+    ],
+    "rootKeyPx": [
+     199.77,
+     85.88
+    ],
+    "turnDeg": -2.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     152,
+     114
+    ],
+    "wingPaintPx": 5581,
+    "wingWithItsLinePx": 6900,
+    "wingBoxL": [
+     -0.384,
+     -0.623,
+     0.016,
+     -0.362
+    ],
+    "onTheHorsePx": 6900,
+    "offTheHorsePx": 0,
+    "shadePx": 2430,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.223,
+    "backOfRootL": 0.183,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 5581,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 406,
+    "lowerPaintTone": 187.13,
+    "clothGoldTone": 172.24,
+    "starPx": 564,
+    "starCoveredPx": 9
+   },
+   "gallop-6": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5852
+    ],
+    "rootKeyPx": [
+     176.91,
+     86.04
+    ],
+    "turnDeg": -2.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     151,
+     115
+    ],
+    "wingPaintPx": 5578,
+    "wingWithItsLinePx": 6900,
+    "wingBoxL": [
+     -0.385,
+     -0.639,
+     0.019,
+     -0.378
+    ],
+    "onTheHorsePx": 6900,
+    "offTheHorsePx": 0,
+    "shadePx": 2660,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.215,
+    "backOfRootL": 0.183,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 5578,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 506,
+    "lowerPaintTone": 186.66,
+    "clothGoldTone": 175.87,
+    "starPx": 555,
+    "starCoveredPx": 22
+   },
+   "halt-1": {
+    "gait": "halt",
+    "rootL": [
+     0.0448,
+     -0.615
+    ],
+    "rootKeyPx": [
+     199.41,
+     117.75
+    ],
+    "turnDeg": -6.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     150,
+     124
+    ],
+    "wingPaintPx": 5591,
+    "wingWithItsLinePx": 6895,
+    "wingBoxL": [
+     -0.324,
+     -0.668,
+     0.067,
+     -0.389
+    ],
+    "onTheHorsePx": 6895,
+    "offTheHorsePx": 0,
+    "shadePx": 2532,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.189,
+    "backOfRootL": 0.18,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 5591,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.53,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 502,
+    "lowerPaintTone": 186.24,
+    "clothGoldTone": 163.38,
+    "starPx": 545,
+    "starCoveredPx": 0
+   },
+   "halt-2": {
+    "gait": "halt",
+    "rootL": [
+     0.0148,
+     -0.5543
+    ],
+    "rootKeyPx": [
+     189.0,
+     103.2
+    ],
+    "turnDeg": -6.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     150,
+     123
+    ],
+    "wingPaintPx": 5579,
+    "wingWithItsLinePx": 6903,
+    "wingBoxL": [
+     -0.353,
+     -0.608,
+     0.039,
+     -0.326
+    ],
+    "onTheHorsePx": 6765,
+    "offTheHorsePx": 138,
+    "shadePx": 1874,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.243,
+    "backOfRootL": 0.18,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 5563,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.53,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 452,
+    "lowerPaintTone": 187.22,
+    "clothGoldTone": 166.97,
+    "starPx": 545,
+    "starCoveredPx": 0
+   },
+   "rear-1": {
+    "gait": "rear",
+    "rootL": [
+     -0.1501,
+     -0.7097
+    ],
+    "rootKeyPx": [
+     175.87,
+     176.85
+    ],
+    "turnDeg": -32.64,
+    "bodyTurnDeg": -26.64,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     126,
+     160
+    ],
+    "wingPaintPx": 5578,
+    "wingWithItsLinePx": 6906,
+    "wingBoxL": [
+     -0.399,
+     -0.76,
+     -0.123,
+     -0.374
+    ],
+    "onTheHorsePx": 6906,
+    "offTheHorsePx": 0,
+    "shadePx": 3123,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.272,
+    "backOfRootL": 0.18,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 5578,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 517,
+    "lowerPaintTone": 184.92,
+    "clothGoldTone": 157.89,
+    "starPx": 574,
+    "starCoveredPx": 0
+   },
+   "rear-2": {
+    "gait": "rear",
+    "rootL": [
+     -0.1431,
+     -0.9606
+    ],
+    "rootKeyPx": [
+     134.92,
+     177.28
+    ],
+    "turnDeg": -56.77,
+    "bodyTurnDeg": -50.77,
+    "takePxAKeyPx": 3.5237,
+    "frame": [
+     106,
+     168
+    ],
+    "wingPaintPx": 5584,
+    "wingWithItsLinePx": 6906,
+    "wingBoxL": [
+     -0.273,
+     -1.0,
+     -0.072,
+     -0.558
+    ],
+    "onTheHorsePx": 6906,
+    "offTheHorsePx": 0,
+    "shadePx": 3467,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.285,
+    "backOfRootL": 0.18,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 5584,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.53,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 500,
+    "lowerPaintTone": 186.32,
+    "clothGoldTone": 156.15,
+    "starPx": 648,
+    "starCoveredPx": 0
+   }
+  },
+  "opening": {
+   "gallop-1": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5852
+    ],
+    "rootKeyPx": [
+     176.79,
+     69.18
+    ],
+    "turnDeg": -10.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     178,
+     156
+    ],
+    "wingPaintPx": 8745,
+    "wingWithItsLinePx": 10393,
+    "wingBoxL": [
+     -0.444,
+     -0.651,
+     0.022,
+     -0.28
+    ],
+    "onTheHorsePx": 10310,
+    "offTheHorsePx": 83,
+    "shadePx": 2972,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.206,
+    "backOfRootL": 0.22,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 8744,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 527,
+    "lowerPaintTone": 188.44,
+    "clothGoldTone": 175.12,
+    "starPx": 614,
+    "starCoveredPx": 32
+   },
+   "gallop-2": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5852
+    ],
+    "rootKeyPx": [
+     174.65,
+     71.79
+    ],
+    "turnDeg": -10.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     178,
+     156
+    ],
+    "wingPaintPx": 8739,
+    "wingWithItsLinePx": 10407,
+    "wingBoxL": [
+     -0.443,
+     -0.65,
+     0.023,
+     -0.279
+    ],
+    "onTheHorsePx": 10349,
+    "offTheHorsePx": 58,
+    "shadePx": 2886,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.185,
+    "backOfRootL": 0.22,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 8739,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.53,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 734,
+    "lowerPaintTone": 188.88,
+    "clothGoldTone": 176.05,
+    "starPx": 579,
+    "starCoveredPx": 54
+   },
+   "gallop-3": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.4903
+    ],
+    "rootKeyPx": [
+     257.24,
+     67.77
+    ],
+    "turnDeg": -10.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     178,
+     140
+    ],
+    "wingPaintPx": 8748,
+    "wingWithItsLinePx": 10384,
+    "wingBoxL": [
+     -0.445,
+     -0.555,
+     0.021,
+     -0.184
+    ],
+    "onTheHorsePx": 9630,
+    "offTheHorsePx": 754,
+    "shadePx": 1831,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.214,
+    "backOfRootL": 0.22,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 8743,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 179,
+    "lowerPaintTone": 188.49,
+    "clothGoldTone": 175.47,
+    "starPx": 627,
+    "starCoveredPx": 19
+   },
+   "gallop-4": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.542
+    ],
+    "rootKeyPx": [
+     233.81,
+     78.35
+    ],
+    "turnDeg": -10.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     178,
+     134
+    ],
+    "wingPaintPx": 8739,
+    "wingWithItsLinePx": 10385,
+    "wingBoxL": [
+     -0.444,
+     -0.605,
+     0.022,
+     -0.237
+    ],
+    "onTheHorsePx": 9391,
+    "offTheHorsePx": 994,
+    "shadePx": 1596,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.2,
+    "backOfRootL": 0.22,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 8739,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 171,
+    "lowerPaintTone": 188.44,
+    "clothGoldTone": 175.46,
+    "starPx": 591,
+    "starCoveredPx": 15
+   },
+   "gallop-5": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5701
+    ],
+    "rootKeyPx": [
+     199.77,
+     85.88
+    ],
+    "turnDeg": -10.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     177,
+     153
+    ],
+    "wingPaintPx": 8740,
+    "wingWithItsLinePx": 10389,
+    "wingBoxL": [
+     -0.444,
+     -0.635,
+     0.022,
+     -0.264
+    ],
+    "onTheHorsePx": 9374,
+    "offTheHorsePx": 1015,
+    "shadePx": 2102,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.223,
+    "backOfRootL": 0.219,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 8732,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 244,
+    "lowerPaintTone": 188.69,
+    "clothGoldTone": 172.24,
+    "starPx": 564,
+    "starCoveredPx": 0
+   },
+   "gallop-6": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5852
+    ],
+    "rootKeyPx": [
+     176.91,
+     86.04
+    ],
+    "turnDeg": -10.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     178,
+     157
+    ],
+    "wingPaintPx": 8739,
+    "wingWithItsLinePx": 10388,
+    "wingBoxL": [
+     -0.444,
+     -0.651,
+     0.022,
+     -0.28
+    ],
+    "onTheHorsePx": 10311,
+    "offTheHorsePx": 77,
+    "shadePx": 3100,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.214,
+    "backOfRootL": 0.22,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 8736,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 601,
+    "lowerPaintTone": 188.75,
+    "clothGoldTone": 175.87,
+    "starPx": 555,
+    "starCoveredPx": 12
+   },
+   "halt-1": {
+    "gait": "halt",
+    "rootL": [
+     0.0448,
+     -0.615
+    ],
+    "rootKeyPx": [
+     199.41,
+     117.75
+    ],
+    "turnDeg": -14.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     173,
+     166
+    ],
+    "wingPaintPx": 8740,
+    "wingWithItsLinePx": 10387,
+    "wingBoxL": [
+     -0.375,
+     -0.68,
+     0.073,
+     -0.288
+    ],
+    "onTheHorsePx": 9975,
+    "offTheHorsePx": 412,
+    "shadePx": 2620,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.185,
+    "backOfRootL": 0.214,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 8714,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.53,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 370,
+    "lowerPaintTone": 187.69,
+    "clothGoldTone": 163.38,
+    "starPx": 545,
+    "starCoveredPx": 0
+   },
+   "halt-2": {
+    "gait": "halt",
+    "rootL": [
+     0.0148,
+     -0.5543
+    ],
+    "rootKeyPx": [
+     189.0,
+     103.2
+    ],
+    "turnDeg": -14.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     172,
+     164
+    ],
+    "wingPaintPx": 8741,
+    "wingWithItsLinePx": 10390,
+    "wingBoxL": [
+     -0.407,
+     -0.617,
+     0.042,
+     -0.226
+    ],
+    "onTheHorsePx": 8921,
+    "offTheHorsePx": 1469,
+    "shadePx": 1711,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.242,
+    "backOfRootL": 0.214,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 8675,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 355,
+    "lowerPaintTone": 188.83,
+    "clothGoldTone": 166.97,
+    "starPx": 545,
+    "starCoveredPx": 0
+   },
+   "rear-1": {
+    "gait": "rear",
+    "rootL": [
+     -0.1501,
+     -0.7097
+    ],
+    "rootKeyPx": [
+     175.87,
+     176.85
+    ],
+    "turnDeg": -40.64,
+    "bodyTurnDeg": -26.64,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     130,
+     201
+    ],
+    "wingPaintPx": 8741,
+    "wingWithItsLinePx": 10393,
+    "wingBoxL": [
+     -0.399,
+     -0.766,
+     -0.114,
+     -0.258
+    ],
+    "onTheHorsePx": 10265,
+    "offTheHorsePx": 128,
+    "shadePx": 3173,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.267,
+    "backOfRootL": 0.214,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 8735,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 542,
+    "lowerPaintTone": 188.12,
+    "clothGoldTone": 157.89,
+    "starPx": 574,
+    "starCoveredPx": 0
+   },
+   "rear-2": {
+    "gait": "rear",
+    "rootL": [
+     -0.1431,
+     -0.9606
+    ],
+    "rootKeyPx": [
+     134.92,
+     177.28
+    ],
+    "turnDeg": -64.77,
+    "bodyTurnDeg": -50.77,
+    "takePxAKeyPx": 2.819,
+    "frame": [
+     119,
+     205
+    ],
+    "wingPaintPx": 8741,
+    "wingWithItsLinePx": 10385,
+    "wingBoxL": [
+     -0.267,
+     -1.003,
+     -0.024,
+     -0.451
+    ],
+    "onTheHorsePx": 10040,
+    "offTheHorsePx": 345,
+    "shadePx": 2458,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.282,
+    "backOfRootL": 0.214,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 8720,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 360,
+    "lowerPaintTone": 188.6,
+    "clothGoldTone": 156.15,
+    "starPx": 648,
+    "starCoveredPx": 0
+   }
+  },
+  "spread": {
+   "gallop-1": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5852
+    ],
+    "rootKeyPx": [
+     176.79,
+     69.18
+    ],
+    "turnDeg": -13.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     207,
+     167
+    ],
+    "wingPaintPx": 10781,
+    "wingWithItsLinePx": 12769,
+    "wingBoxL": [
+     -0.53,
+     -0.645,
+     0.019,
+     -0.23
+    ],
+    "onTheHorsePx": 11558,
+    "offTheHorsePx": 1211,
+    "shadePx": 2446,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.216,
+    "backOfRootL": 0.259,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 10766,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 548,
+    "lowerPaintTone": 183.73,
+    "clothGoldTone": 175.12,
+    "starPx": 614,
+    "starCoveredPx": 1
+   },
+   "gallop-2": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5852
+    ],
+    "rootKeyPx": [
+     174.65,
+     71.79
+    ],
+    "turnDeg": -13.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     207,
+     174
+    ],
+    "wingPaintPx": 10787,
+    "wingWithItsLinePx": 12743,
+    "wingBoxL": [
+     -0.529,
+     -0.644,
+     0.02,
+     -0.231
+    ],
+    "onTheHorsePx": 11636,
+    "offTheHorsePx": 1107,
+    "shadePx": 2494,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.198,
+    "backOfRootL": 0.259,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 10786,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 433,
+    "lowerPaintTone": 183.73,
+    "clothGoldTone": 176.05,
+    "starPx": 579,
+    "starCoveredPx": 0
+   },
+   "gallop-3": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.4903
+    ],
+    "rootKeyPx": [
+     257.24,
+     67.77
+    ],
+    "turnDeg": -13.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     207,
+     156
+    ],
+    "wingPaintPx": 10791,
+    "wingWithItsLinePx": 12750,
+    "wingBoxL": [
+     -0.528,
+     -0.549,
+     0.018,
+     -0.136
+    ],
+    "onTheHorsePx": 10634,
+    "offTheHorsePx": 2116,
+    "shadePx": 1535,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.224,
+    "backOfRootL": 0.259,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 10772,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 171,
+    "lowerPaintTone": 183.39,
+    "clothGoldTone": 175.47,
+    "starPx": 627,
+    "starCoveredPx": 0
+   },
+   "gallop-4": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.542
+    ],
+    "rootKeyPx": [
+     233.81,
+     78.35
+    ],
+    "turnDeg": -13.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     206,
+     149
+    ],
+    "wingPaintPx": 10779,
+    "wingWithItsLinePx": 12752,
+    "wingBoxL": [
+     -0.53,
+     -0.599,
+     0.019,
+     -0.187
+    ],
+    "onTheHorsePx": 9859,
+    "offTheHorsePx": 2893,
+    "shadePx": 1416,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.213,
+    "backOfRootL": 0.259,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 10769,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 135,
+    "lowerPaintTone": 183.44,
+    "clothGoldTone": 175.46,
+    "starPx": 591,
+    "starCoveredPx": 0
+   },
+   "gallop-5": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5701
+    ],
+    "rootKeyPx": [
+     199.77,
+     85.88
+    ],
+    "turnDeg": -13.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     206,
+     173
+    ],
+    "wingPaintPx": 10783,
+    "wingWithItsLinePx": 12756,
+    "wingBoxL": [
+     -0.53,
+     -0.629,
+     0.019,
+     -0.217
+    ],
+    "onTheHorsePx": 10488,
+    "offTheHorsePx": 2268,
+    "shadePx": 2426,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.235,
+    "backOfRootL": 0.257,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 10763,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 202,
+    "lowerPaintTone": 183.68,
+    "clothGoldTone": 172.24,
+    "starPx": 564,
+    "starCoveredPx": 0
+   },
+   "gallop-6": {
+    "gait": "gallop",
+    "rootL": [
+     -0.0052,
+     -0.5852
+    ],
+    "rootKeyPx": [
+     176.91,
+     86.04
+    ],
+    "turnDeg": -13.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     206,
+     168
+    ],
+    "wingPaintPx": 10776,
+    "wingWithItsLinePx": 12756,
+    "wingBoxL": [
+     -0.53,
+     -0.645,
+     0.019,
+     -0.229
+    ],
+    "onTheHorsePx": 11912,
+    "offTheHorsePx": 844,
+    "shadePx": 2580,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.227,
+    "backOfRootL": 0.258,
+    "onTheForelegsPx": 0,
+    "whiteShapePx": 10771,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 598,
+    "lowerPaintTone": 183.5,
+    "clothGoldTone": 175.87,
+    "starPx": 555,
+    "starCoveredPx": 0
+   },
+   "halt-1": {
+    "gait": "halt",
+    "rootL": [
+     0.0448,
+     -0.615
+    ],
+    "rootKeyPx": [
+     199.41,
+     117.75
+    ],
+    "turnDeg": -17.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     202,
+     179
+    ],
+    "wingPaintPx": 10785,
+    "wingWithItsLinePx": 12759,
+    "wingBoxL": [
+     -0.458,
+     -0.674,
+     0.07,
+     -0.231
+    ],
+    "onTheHorsePx": 11573,
+    "offTheHorsePx": 1186,
+    "shadePx": 2422,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.197,
+    "backOfRootL": 0.249,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 10698,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 336,
+    "lowerPaintTone": 183.97,
+    "clothGoldTone": 163.38,
+    "starPx": 545,
+    "starCoveredPx": 0
+   },
+   "halt-2": {
+    "gait": "halt",
+    "rootL": [
+     0.0148,
+     -0.5543
+    ],
+    "rootKeyPx": [
+     189.0,
+     103.2
+    ],
+    "turnDeg": -17.0,
+    "bodyTurnDeg": 0.0,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     203,
+     184
+    ],
+    "wingPaintPx": 10778,
+    "wingWithItsLinePx": 12745,
+    "wingBoxL": [
+     -0.49,
+     -0.611,
+     0.042,
+     -0.172
+    ],
+    "onTheHorsePx": 9905,
+    "offTheHorsePx": 2840,
+    "shadePx": 2203,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.254,
+    "backOfRootL": 0.249,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 10628,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 189,
+    "lowerPaintTone": 183.72,
+    "clothGoldTone": 166.97,
+    "starPx": 545,
+    "starCoveredPx": 0
+   },
+   "rear-1": {
+    "gait": "rear",
+    "rootL": [
+     -0.1501,
+     -0.7097
+    ],
+    "rootKeyPx": [
+     175.87,
+     176.85
+    ],
+    "turnDeg": -43.64,
+    "bodyTurnDeg": -26.64,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     164,
+     227
+    ],
+    "wingPaintPx": 10784,
+    "wingWithItsLinePx": 12750,
+    "wingBoxL": [
+     -0.473,
+     -0.757,
+     -0.081,
+     -0.178
+    ],
+    "onTheHorsePx": 12326,
+    "offTheHorsePx": 424,
+    "shadePx": 1997,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.277,
+    "backOfRootL": 0.249,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 10770,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.53,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 383,
+    "lowerPaintTone": 184.99,
+    "clothGoldTone": 157.89,
+    "starPx": 574,
+    "starCoveredPx": 3
+   },
+   "rear-2": {
+    "gait": "rear",
+    "rootL": [
+     -0.1431,
+     -0.9606
+    ],
+    "rootKeyPx": [
+     134.92,
+     177.28
+    ],
+    "turnDeg": -67.77,
+    "bodyTurnDeg": -50.77,
+    "takePxAKeyPx": 3.3165,
+    "frame": [
+     122,
+     226
+    ],
+    "wingPaintPx": 10786,
+    "wingWithItsLinePx": 12749,
+    "wingBoxL": [
+     -0.247,
+     -0.991,
+     0.006,
+     -0.365
+    ],
+    "onTheHorsePx": 11456,
+    "offTheHorsePx": 1293,
+    "shadePx": 1970,
+    "shadeOffTheHorsePx": 0,
+    "onTheHeadPx": 0,
+    "headGapL": 0.294,
+    "backOfRootL": 0.249,
+    "onTheForelegsPx": null,
+    "whiteShapePx": 10739,
+    "shadeFloorTone": 31.53,
+    "shadeDarkestTone": 31.54,
+    "shadeUnderTheFloorPx": 0,
+    "shadeAtTheCapPx": 328,
+    "lowerPaintTone": 186.04,
+    "clothGoldTone": 156.15,
+    "starPx": 648,
+    "starCoveredPx": 0
+   }
+  }
+ },
+ "madeFrom": {
+  "what": "the horse keys and the wing frames, each path with its sha256, a line a file, sorted",
+  "files": 70,
+  "sha256": "e851ee70507d9415bba0201d234675c825cb578928861b757fa86d37cfe89fc3"
+ }
+}
