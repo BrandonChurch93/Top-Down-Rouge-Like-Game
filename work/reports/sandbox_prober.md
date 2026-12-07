@@ -2,6 +2,46 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 1:12 AM MT: THE DRAW-COST ROW ON THE LANDED MAIN 82bb6099 (T55), a standing row; no fetch made
+
+WHY. The lead's landing notice of 12:53 AM: T55 is origin main 82bb60995024b81c7349015be89c2c66b506280a (tree
+385a08ac02cf8e47e0c25911898b6382d3db25c3). The standing word: the draw-cost check is run on a landed main whenever
+a pack or the scenes listing moved. Read from GitHub's own listing of the two heads (no pack fetched): over main
+6315bbcc the trees public/assets, src/scenes/level and judged moved (in judged: README.md and
+la1-10-all-seed-20261203-ipad.json). So the row is owed.
+
+THE TREE, without a fetch (the disk was 3.87 GB free, under the 4 GB of the fetch rule): main's tree is my handed
+1e87cbec's tree and four paths more. Three (judged/README.md, judged/la1-10-all-seed-20261203-ipad.json,
+tests/sim/cards/outside-rides.list.ts) were laid in the working tree of my tip from the copies read by gh api at
+the second T55 head; the fourth, work/PICKS.md (1,232,512 B, read by gh api at 82bb6099), is read by no build and
+was not laid. PROVED, MEASURED: a scratch index of 1e87cbec with the four added writes the tree
+385a08ac02cf8e47e0c25911898b6382d3db25c3, the lead's. The working tree differed from it only by this report. The
+three files were put back after the run (git status clean after).
+
+MEASURED, alone on my machine, niced: build exit 0, 12:54:36 to 12:55:01 AM (987 files, 151,854,489 B);
+`node tests/doorways/draw-cost-check.mjs` 12:55:09 to 1:11:26 AM, exit 0, PASS "the cost of the drawing is
+measured" (no second site named: nothing judged beside it). The densest stored ride of 16 that are the ipad
+window's own (3): judged/la1-1-none-seed-20261202-ipad.json, 154 bodies at step 39385, the 100 pictures steps 39335
+to 39434: the same ride, step and bodies as on 6315bbcc. (The ride that moved, la1-10-all-seed-20261203-ipad.json,
+now holds 153 bodies at step 55174 of 60986: one body short of the densest.) ipad 2048 by 1536 px; Chromium
+159.0.8154.6, SwiftShader; state equal at step 39434 in each run.
+
+| | main 82bb6099 (T55) | main 6315bbcc (T54) |
+|---|---|---|
+| draw calls a frame | 31.73 (the same in each of 3 runs) | 31.73 |
+| the frame's time at the 95th of 100, ms | 534.20, the middle of 534.20, 535.20, 515.10 | 525.10, of 550.30, 518.30, 525.10 |
+| by the body, ms | 4.09 (mean of the 3: 4.05) | 4.02 (4.07) |
+| the step of the rules, mean ms (the runs) | 3.05 (3.13, 3.05, 2.97) | 3.24 (3.05, 3.22, 3.47) |
+| the step: median, 95th, worst, ms | 2.70, 4.70, 17.80 | 2.80, 4.90, 21.80 |
+| steps over the time a step has at play (sim_step_hz) | 1 of 300 (the runs: 1, 0, 0) | 1 of 300 |
+
+The draw calls are the same; the 95th is 9.10 ms (1.7%) over the row of 6315bbcc, inside the spread of the three
+runs of either (35.2 ms there, 20.1 ms here); under the rule's tenth, which judges only a second site named beside.
+No fault of the first ten minutes seen. The record out/work/draw-cost/draw-cost.json is not in the tree.
+NOT RUN on this main: npm test, tsc, my quick list, the ledger, the played ride, the hand-paint check, the page
+check (the lead's third trial of its tested head 657fe240 ended with no red, STATED by him). Free disk after:
+3.87 GB. Nothing built; src/data/MANIFEST.json not moved by me.
+
 ## Dec 7, 2026, 12:52 AM MT: O1902, THE SPLIT of the one-time work at the first Level Up hand's opening on main 6315bbcc, four windows (a scratch measure, nothing built)
 
 THE QUESTION (the lead, 12:31 AM): of the one-time work at the first hand's opening (my 112.0 to 138.3 ms of the
