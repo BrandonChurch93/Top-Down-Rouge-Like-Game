@@ -11,23 +11,25 @@
 // weapons' own derive() (src/sim/weapons/stats.ts) is asked on a copy with the pick placed by the cards' own
 // `place` (hand.ts), so a change of a relic's row or of the stat order changes the answer with it.
 //
-// STAND-IN, until the weapons say it themselves (asked of the lead, Dec 6, 2026): WHICH WEAPON READS WHICH
-// FIGURE is written nowhere but in the weapons' code, and a rule cannot read a file. WEAPONS_OWN and
-// WEAPON_READS say it here, by hand, and tests/sim/cards/unread.test.ts holds every row to the weapons' files
-// as they stand (a figure named in a weapon's own file, reached by a helper it calls, or read by a weapon
-// whose file it imports from): a weapon's file that comes to read a figure, or stops, turns that test red
-// with the row to change. When a weapon's
-// definition (WeaponDef, src/sim/weapons/frame.ts) says what it reads, the two tables go and `readsOf` asks it.
+// WHICH WEAPON READS WHICH FIGURE is the weapons' to say: `reads` on each weapon's definition (WeaponDef,
+// src/sim/weapons/frame.ts; the row asked of the lead on Dec 6, 2026, on main since T53), held to a measure
+// and to the weapons' text by tests/sim/weapons/reads.test.ts. `readsOf` asks it. The table this file kept by
+// hand until then is gone, and tests/sim/cards/unread.test.ts holds that none comes back.
+//
+// WHICH FIGURES ARE THE WEAPONS' ALONE is no weapon's to say, for it is said of every rule at once: WEAPONS_OWN
+// stays here, by hand, held by the same test to the rules' files as they stand. It is not the rows put
+// together: a weapon may read a figure another rule reads too (the mount's speed, which the rider moves by),
+// and a pick that moves such a figure is seen whatever is held.
 import type { DataId, Derived, HandCard, State } from '../contract/index';
+import { FRAME_READS } from '../weapons/frame';
+import type { Figure } from '../weapons/frame';
+import { WEAPONS } from '../weapons/registry';
 import { derive } from '../weapons/stats';
 import { place } from './hand';
 
-/** A figure of build.derived by its key; a key of `more` by `more.<key>`. */
-export type Figure = Exclude<keyof Derived, 'more'> | `more.${string}`;
+/** A figure of build.derived by its key; a key of `more` by `more.<key>`: the weapons' own word for it. */
+export type { Figure };
 
-const DAMAGE: Figure = 'damageMult';
-const RATE: Figure = 'attackRateMult';
-const CRIT: Figure = 'critChancePct';
 const AREA: Figure = 'areaMult';
 const FLIGHT: Figure = 'flightSpeedMult';
 const LASTS: Figure = 'durationMult';
@@ -35,54 +37,21 @@ const COUNT: Figure = 'extraCount';
 const PIERCE: Figure = 'extraPierce';
 const SHARE: Figure = 'more.quiverHitShare';
 
-/** What every weapon reads, through the weapons' frame (src/sim/weapons/frame.ts: the hit and the attack's rate). */
-const FRAME: readonly Figure[] = [DAMAGE, RATE, CRIT];
-
 /**
  * The figures that are the weapons' own: no rule but a weapon's file (or a helper it calls) reads them, so a
  * pick that moves only these shows nothing while no held weapon reads one. Every other figure is the
  * rider's, the field's or the cards' (or, the chests' shift, read by them from the data itself), and a pick
- * that moves one is never said unread.
+ * that moves one is never said unread. The first three are what every weapon reads through the weapons'
+ * frame (FRAME_READS, the weapons' own list: the hit and the attack's rate).
  */
-export const WEAPONS_OWN: readonly Figure[] = [...FRAME, AREA, FLIGHT, LASTS, COUNT, PIERCE, SHARE];
+export const WEAPONS_OWN: readonly Figure[] = [...FRAME_READS, AREA, FLIGHT, LASTS, COUNT, PIERCE, SHARE];
 
 /**
- * Each weapon of the registry (a slot's item: a base weapon, evolved or not, or a fusion) and the figures of
- * WEAPONS_OWN its file reads. One line a weapon, in the registry's order.
- */
-export const WEAPON_READS: Readonly<Record<DataId, readonly Figure[]>> = {
-  greatsword: [...FRAME, AREA],
-  knight_lance: [...FRAME, AREA],
-  spiked_flail: [...FRAME, AREA],
-  longbow: [...FRAME, AREA, FLIGHT, COUNT, PIERCE, SHARE],
-  fireball: [...FRAME, AREA, FLIGHT, COUNT, SHARE],
-  frost_horn: [...FRAME, AREA],
-  iron_bulwark: [...FRAME, AREA],
-  thunder_bell: [...FRAME, AREA, COUNT, SHARE],
-  censer: [...FRAME, AREA],
-  blight_curse: [...FRAME],
-  cinder_hatchets: [...FRAME, AREA, FLIGHT, COUNT, PIERCE, SHARE],
-  iron_snares: [...FRAME, AREA, LASTS],
-  plague_mire: [...FRAME, AREA, LASTS],
-  pyre_nova: [...FRAME, AREA],
-  saints_ray: [...FRAME, AREA],
-  rime_glaive: [...FRAME, AREA, FLIGHT, COUNT, SHARE],
-  rune_stones: [...FRAME, AREA, FLIGHT, LASTS, COUNT, PIERCE, SHARE],
-  storm_falcons: [...FRAME, AREA, COUNT, SHARE],
-  unbroken_charge: [...FRAME, AREA],
-  comet_flail: [...FRAME, AREA, FLIGHT, COUNT, SHARE],
-  cathedral_of_dawn: [...FRAME, AREA],
-  frostfire_maelstrom: [...FRAME, AREA],
-  the_wild_hunt: [...FRAME, AREA, FLIGHT, COUNT, PIERCE, SHARE],
-  stormward_snares: [...FRAME, AREA, LASTS],
-};
-
-/**
- * The figures of WEAPONS_OWN a held weapon reads. A weapon with no row is taken to read them all: the card
- * of a relic is never said unread on a guess (the test holds that every weapon of the registry has its row).
+ * The figures a held weapon reads: its definition's own row. A held thing the registry has no definition of
+ * is taken to read every figure of WEAPONS_OWN: the card of a relic is never said unread on a guess.
  */
 function readsOf(weapon: DataId): readonly Figure[] {
-  return WEAPON_READS[weapon] ?? WEAPONS_OWN;
+  return WEAPONS[weapon]?.reads ?? WEAPONS_OWN;
 }
 
 function flat(derived: Derived): Record<string, number> {
