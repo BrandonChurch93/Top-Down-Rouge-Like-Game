@@ -4,6 +4,81 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 81: WHICH OLDER SHEETS CARRY THE SHAKE OF THE DEV PAGE; AND TWO HAND-OFFS (Dec 6, 2026; written 5:02 PM MT, clock read)
+
+Branch `agent/world-marks-shake`: MARKS 79 e01af674, the tools 1668e75dc96793b310255efe5d23f90619b494cf, main
+d76bc4f5 (round T53 landed) merged in at 81e7a712b8c46ea76f0bf772b1e30bdb7fecc886, this report on top. The
+lead's word of 4:12 PM MT: "mark in your report which older sheets carry it when you know"; his YES of 4:46 PM.
+A dev page's tools and this report alone: no code the game runs, no test changed.
+
+THE TOOLS: `dev/sweep-still.mjs --held` (the word `still` on every ask of every set, and of the film's);
+`dev/shake-of.py --as <dir> --held <dir>`: one set shot as it was and held still, compared name by name:
+SAME (one picture, pixel for pixel) or MOVED, with a shift read from four corner patches of the window.
+
+MEASURED (4:38 to 4:45 PM MT, one run at a time, niced; the dev page of this tree, drawn in software; SAME
+and MOVED are of the files themselves; the shifts are the tool's reading: STATED):
+| set, card, land, window | stills | MOVED | which |
+|---|---|---|---|
+| sheet, V1, LA1, computer | 6 | 3 | live-00, live-50, live-100 |
+| sheet, V5, LA1, computer | 5 | 3 | live-00, live-50, live-100 |
+| look, V1, LA1, computer (the whole set) | 20 | 6 | live-00/50/100, strike-00/50/100 |
+| look, V1, LA1, upright phone | 8 | 6 | the same six |
+| look, V5, LA1, computer | 8 | 6 | the same six |
+| look, W2, LA2, computer | 9 | 0 | none |
+| look, F1, LA5, computer | 9 | 6 | live-00/50/100, strike-00/50/100 |
+| stripe, F1, LA5, computer (the whole set) | 11 | 2 | strike-00, strike-50 |
+| chain, A6, LA6, computer (the whole set) | 32 | 10 | live-00/15/65/80/100, strike-00/15/65/80/100 |
+NO PICTURE OF A TELL MOVED in any set; every picture of a LIVE mark of V1, V5, F1 and A6 did but A6's
+live-45 and strike-45 (the disk cleared, the cone waiting); W2's none.
+Within one set every moved picture is moved alike. The shift on land 1 (where the corners hold floor): the
+computer 8 to 11 px sideways and -1 to 5 px up and down, the corners not alike (moved and rolled); the upright
+phone 8 to 16 px and 1 to 4 px. On lands 5 and 6 the corner patches lie off the floor and the reading of the
+shift is void (it stood at the edge of its search with nothing left over); MOVED there is of the files alone.
+
+THE OLDER SHEETS THAT CARRY IT (their strike pictures stand that far off the place their tells stand at, and
+a cut or a figure reckoned for a strike picture from the lay's facts was laid that far off the picture):
+- `Dusk Knight - swept cone strike {V1, V5, F1, A6} {wide, phoneUpright} - ....png` (sweep-look-sheet.py and
+  chain-sheet.py; the phone is measured for V1 alone, STATED for the others). W2's two: NOT moved on the
+  computer; the phone not measured.
+- `Dusk Knight - a swept cone's edge on {V1 Gate Sweep, V5 Banner Reversal}, hand-set, the edge alone, the
+  strike and close, computer closer view - ....png` (sweep-sheet.py, the three live pictures).
+- `Dusk Knight - beam stripe {palest, darkest} floor {computer, upright phone} - ....png` (stripe-sheet.py,
+  strike-00 and strike-50; measured on LA5 on the computer, the other floor and the phone not).
+- `Dusk Knight - print of a beam fan beside the wider cone, {darkest, palest} floor, {computer, upright
+  phone} - ....png` (print-sheet.py, the strike's three).
+- `Dusk Knight - swept cone live part bound before and after, {computer, upright phone} - ....png`
+  (bound-sheet.py, strike-50 and strike-65).
+- the sheets of apart-sheet.py with `--f1` (strike-50 of F1).
+- the films of `--set clip`: their strike's pictures are asked as the stills are; NOT measured.
+NOT CARRYING IT: every sheet of tells alone (`swept cone tell ...`, `today beside the edge with its fill`,
+`cut cone ... behind a hand-set stone`, which reads today-50); the sheets of MARKS 77 and 79 (held still,
+proved by the sheet's tool); the sheets from a ride in the built game (MARKS 74, 75, 80: there a shake is
+the game's own). NOT MEASURED: the dev pages of the other marks (pack, block, entry, gust, barrel, patch,
+spark, teeth, trail) where a live mark may lie on the rider; whether any figure stated on a sheet above
+changes when read from a held still. None of those sheets is remade here.
+
+MEASURED on 81e7a712 (main merged in; 4:59 to 5:01 PM MT, alone, niced): my list 159 files, 2,813 passed /
+0 failed / 0 skipped, 3 expected fail; tsc 0. On 1668e75d's own line before the merge (4:46 to 4:48 PM MT):
+2,800 passed / 2 failed (ring-fence-wired, the two clauses that waited on the scene; green with main).
+NOT RUN: the whole npm test; the build of this sha. Free 15.3 GB.
+
+TWO HAND-OFFS OF THIS HOUR, each by the lead's order of 4:46 PM MT:
+- THE RIDE'S TOOLS TO THE CARDS' BUILDER (R-MARKS-RIDE): 350ddcab71152826b55803e1a789850b34c1df29
+  (`agent/world-marks-ride-tools`, one commit on main d76bc4f5: dev/lord-beam-still.mjs, dev/lord-beam-sheet.py).
+  MEASURED 4:50 to 4:53 PM MT: tsc 0; build 0; my list 156 files, 2,703 passed / 1 failed
+  (tests/sim/cards/outside-rides.test.ts, "a file of the walk ... is listed": the file with no row, his to
+  cure by the row) / 0 skipped, 3 expected fail; the tool run once on that build (V1, the computer, 6 stills,
+  page faults 0; STATED). Mailed to him 4:54 PM MT; the pair lands as his child.
+- THE LEVER'S TESTS TO THE LORDS' BUILDER: he turned `SWEEP.strikeInGame` to `kept` on my yes (194f336f, two
+  edits in my folder) and named 26 reds of mine; the cure, tests alone: 706a6a3a1322115b32a1f4866524bd3d7bf14412
+  (`agent/world-marks-kept-wired`, one commit on 194f336f): sweep-strike-kept.test.ts (6: the word alone is the
+  kept look) and sweep.test.ts (20: the look named crossed held by its own name). MEASURED 4:56 to 4:58 PM
+  MT: tsc 0; my list with his sweep-strike-kept-wired.test.ts 162 files, 2,846 passed / 0 failed / 0 skipped.
+  Mailed to him 4:59 PM MT. NOT SEEN by me: a still of the game with the lever turned.
+The sections MARKS 74, 75 and 80 (sheets from rides) live on `agent/world-marks-lord-beam` 582b81bf.
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
 ## MARKS 79: THE KEPT STRIKE AT THE PLAN'S STRENGTH, 0.82 BY NAME (Dec 6, 2026; written 4:30 PM MT, clock read)
 
 Branch `agent/world-marks-sweep-strike`, on MARKS 77 2dd4be3e. The lead's ruling of 4:12 PM MT on the sheet of
