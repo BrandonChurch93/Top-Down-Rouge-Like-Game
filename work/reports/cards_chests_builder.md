@@ -2,6 +2,15 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 5:48 AM MT: J2's red of my warlord-la7-ride test: a fault of my test's count; probed, mailed, nothing built
+
+- J2 (5:45 AM, STATED): on his head e7a0a574849621f55b3a7c5c8d5fd161517b68ff (the guards' turns, not pushed) tests/sim/boss/warlord-la7-ride.test.ts l.179 goes red (into.neither 1): the Herald steps back toward its banner over a knight who stands on its rim, the distance falls inside the rim, and my ride() calls it a step of his. His pick: a step is HIS only where the knight is nearer the body's place of before the step.
+- MEASURED 5:46 to 5:47 AM, alone, niced, on 019ad5ff610d553390a3aff49f2d6e7a6114a730: the file as it stands, npx vitest run tests/sim/boss/warlord-la7-ride.test.ts exit 0, 8 of 8. By a scratch copy of the file with ride() widened (the places of before the step kept; removed after; a probe's figures, STATED until a test holds them): seeds 20261202 to 20261261, both forms, both riders, 240 rides, exit 0 in 78 s: 2 rides count into.neither above 0 (plain form, the other rider, seed 20261207 tick 1110 and seed 20261252 tick 708, one step each); in both the body moved on that tick (0.030 and 0.021 L) and the knight did not (0.00003 and 0 L); by J2's count 0 of 240 are a step of his.
+- THE FAULT IS MY TEST'S: l.135 counts every tick the distance falls inside the rim as his step; BED_SEEDS stood clear by chance. No fault of the rules is shown by it.
+- MAILED 5:48 AM to the lead (and a line to J2): I read it as J2 does. MY PICK: I mend ride() as he words it, the body's strides at him counted beside and printed, l.175 and l.179 as worded, red first on one of the two seeds, ONE sha over main 82bb6099 for J2 to merge under his; the other way a lend of those lines to J2. Disk 3,283 MB free, under 4 GB, said before the fetch.
+- NOT RUN: J2's head; the whole npm test; the quick list. The main clone is clean on 019ad5ff.
+- WAITING ON: the lead's order by name for this; his word on the O1865 sheets; O1758's and O1856's shas.
+
 ## Dec 7, 2026, 3:59 AM MT: T55 landed (read); one row of outside-rides lent to the marks' painter; two WAITS comments of mine owed after J2's sha
 
 - THE LEAD (12:53 AM, STATED): round T55 is main 82bb60995024b81c7349015be89c2c66b506280a; the next is the movers round, joined by the lead; a piece not handed in yet is ONE sha over this main; no stored rides recorded by an owner. Nothing of it is fetched by me yet (disk 3,284 MB free at my last reading, under 4 GB: said before a fetch).
