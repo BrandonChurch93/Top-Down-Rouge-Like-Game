@@ -1541,6 +1541,9 @@ try {
     // --tellstep 200: the scan says every so many ticks alone (to find when the ride's enemies first lay a danger mark); --tellmarkfrom <a scan's json>: the
     // film's stand-in mark is a copy of the mark that scan of the SAME ride saw (its tick is said), where the film begins before the ride's enemies lay one
     const scanStep = typeof a.tellstep === 'string' ? Number(a.tellstep) : 1;
+    // --tellalpha 1 (the film's own): each picture at the END of its tick, the share 1, where the knight and a shape about him are at one place as in the game's own
+    // draw (dev.ts, standsNow: at the share 0 the scene lays the knight at his last place, one tick's ride from a shape about him, in a still alone)
+    const tellAlpha = typeof a.tellalpha === 'string' ? Number(a.tellalpha) : 1;
     const given = typeof a.tellmarkfrom === 'string' ? JSON.parse(readFileSync(at(a.tellmarkfrom), 'utf8')).copies ?? [] : [];
     for (const name of names) {
       const w = await open(name);
@@ -1571,13 +1574,14 @@ try {
       for (let i = 0; i < frames && got.end === 'reached'; i++) {
         got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
         if (mark && !laidMark && got.tick >= Number(mark[3])) laidMark = { ...(await w.page.evaluate(([k, x, y]) => window.effectsDev.markStand(k, x, y), [mark[0], Number(mark[1]), Number(mark[2])])), laidAtTick: got.tick, frame: i };
-        const shot = await w.page.evaluate(() => { const d = window.effectsDev; const url = d.png(0); const b = d.blowNow('pyre_nova', 3); return { url, shapes: b.shapes, near: b.near, rider: d.riderNow() }; });
+        const shot = await w.page.evaluate(([al]) => { const d = window.effectsDev; const url = d.png(al); const b = d.blowNow('pyre_nova', 3); return { url, shapes: b.shapes, near: b.near, rider: d.riderNow(), drawn: d.blowsDrawn(['pyre_nova']) }; }, [tellAlpha]);
         writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
-        said.push({ frame: i, tick: got.tick, step: got.step, shapes: shot.shapes, near: shot.near, rider: shot.rider });
+        // `drawn`: the knight's point and the look's items as points of THIS picture (the scene's own camera and shake; dev.ts, blowsDrawn): what a script reads the drawn paint against
+        said.push({ frame: i, tick: got.tick, step: got.step, shapes: shot.shapes, near: shot.near, rider: shot.rider, drawn: shot.drawn });
       }
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
       const shown = await w.page.evaluate(() => window.effectsDev.tellAhead(null).shown);
-      writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, way, by: 'a ride of the page with the Pyre Nova: the rules\' own rings and hits; the tell\'s round is the page\'s twin over the rules\' own wind-up ticks (dev.ts, withTellAhead), the mark a stand-in that hurts nobody (dev.ts, markStand)', from, frames: said.length, perSecond: got.hz ?? null, pxPerL: got.pxPerL, mark: laidMark, markFrom: given.map((c) => ({ kind: c.kind, seenAtTick: c.seen, attack: c.hazard.attack })), twins: shown, pictures: said }, null, 1) + '\n');
+      writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, way, alpha: tellAlpha, by: 'a ride of the page with the Pyre Nova: the rules\' own rings and hits; the tell\'s round is the page\'s twin over the rules\' own wind-up ticks (dev.ts, withTellAhead), the mark a stand-in that hurts nobody (dev.ts, markStand)', from, frames: said.length, perSecond: got.hz ?? null, pxPerL: got.pxPerL, mark: laidMark, markFrom: given.map((c) => ({ kind: c.kind, seenAtTick: c.seen, attack: c.hazard.attack })), twins: shown, pictures: said }, null, 1) + '\n');
       console.log(`effects still: ${dir}: ${said.length} pictures, one a step, from tick ${from}; ${shown.length} twins shown${laidMark ? `; the mark laid at tick ${laidMark.laidAtTick}` : ''}`);
       await w.context.close();
     }
