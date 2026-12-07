@@ -36,7 +36,7 @@ STEM = f"Dusk Knight - A {WHO} the ice holds under many hits, every tick of one 
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # THE SHEET'S OWN, no number of the game: the cells of a row; the enlarged cell and how many ticks from the hit it
 # shows; the width of one tick of the line of ticks; a pixel is NEAR WHITE where its darkest channel is at least this.
-PER_ROW, LARGE, LARGE_TICKS, TICK_W, NEAR_WHITE = 20, 3, 6, 10, 230
+PER_ROW, LARGE, LARGE_TICKS, TICK_W, NEAR_WHITE = 20, 3, 4, 10, 230   # 4 ticks enlarged: a sheet stays under its 3 MB
 PAD, GAP, MARK = 10, 16, 8
 GROUND, WORDS, GOLD = (24, 24, 26), (236, 236, 236), (255, 214, 120)
 FLAG, HELD, NONE = (255, 255, 255), (96, 190, 230), (62, 62, 66)
