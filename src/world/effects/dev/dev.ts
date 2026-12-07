@@ -568,12 +568,15 @@ function watchSteps(st: State, events: readonly unknown[]): void {
  * never in the one it is told at a tick, so the scene keeps nothing of it. No ride of this sheet carries a Pyre Nova. The rules' state is never written.
  */
 let ogreDustWay: OgreDustWay | null = null;
+/** For a film's measure alone: the fight's body left out of the copy the scene draws (the twin picture that says which px are his: his two boots' span is read from it). */
+let ogreNobody = false;
 const OGRE_DUST_BASE = Number.MAX_SAFE_INTEGER - 8000;
 const OGRE_DUST_MOST = 64;
 const ogreDustOf = new Map<number, StepSeen>();
 const ogreDustLife = (): number => ticksOf(Number(soundCues[STEP_MOMENT]['length_s']));
 function withOgreDust(st: State): State {
   ogreDustOf.clear();
+  if (ogreNobody && st.boss) { const gone = st.boss.enemyId; return { ...st, enemies: st.enemies.filter((e) => e.id !== gone) } as unknown as State; }
   if (!ogreDustWay) return st;
   const now = st.clock.tick, life = ogreDustLife();
   const twins: unknown[] = [];
@@ -2326,8 +2329,8 @@ const effectsDev = {
    * THE SHUFFLE DUST OF A SHEET (see `withOgreDust`): the offer the page lays on every step it heard from the next picture on; null: none (the game as it is).
    * Answers the puff's life in ticks, and for each step alive at this tick where its boot stands in the picture (px) and the share of its life gone.
    */
-  ogreDustAs(way: OgreDustWay | null): { way: string | null; lifeTicks: number; piecesL: { thick: number | null; thin: number | null }; live: { tick: number; age: number; t: number; way: number; body: { px: number; py: number; rPx: number }; boot: { px: number; py: number } }[] } {
-    ogreDustWay = way;
+  ogreDustAs(way: OgreDustWay | null, nobody = false): { way: string | null; lifeTicks: number; piecesL: { thick: number | null; thin: number | null }; live: { tick: number; age: number; t: number; way: number; body: { px: number; py: number; rPx: number }; boot: { px: number; py: number } }[] } {
+    ogreDustWay = way; ogreNobody = nobody === true;
     if (way) register('shape', PYRE_LOOK, ANY, (item, sink) => { const s = ogreDustOf.get(item.id); if (s) ogreDust(frameInfo, ogreDustWay ?? 'A', s, ((sink.now ?? need().state.clock.tick) - s.tick) / ogreDustLife(), sink); });
     else unregister('shape', PYRE_LOOK, ANY);
     const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h), life = ogreDustLife();
@@ -3453,6 +3456,16 @@ const effectsDev = {
   png(alpha: number): string {
     effectsDev.show(alpha);
     return canvas.toDataURL('image/png');
+  },
+  /** The picture's cut `w` by `h` px from (`x`, `y`), at its own size: for a film's stills, whose whole pictures would fill the disk (still.mjs proves a cut equal to the whole picture's own px before a film is made of cuts). */
+  pngCut(alpha: number, x: number, y: number, w: number, h: number): string {
+    effectsDev.show(alpha);
+    const cut = document.createElement('canvas');
+    cut.width = w; cut.height = h;
+    const to = cut.getContext('2d');
+    if (!to) return '';
+    to.drawImage(canvas, -x, -y);
+    return cut.toDataURL('image/png');
   },
   /**
    * Draw the moments in a row at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's own

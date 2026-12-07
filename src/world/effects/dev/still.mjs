@@ -1183,6 +1183,55 @@ try {
       await w.context.close();
     }
   }
+  // --ogrefilm <from>:<count> [--ogrebox x,y,w,h] [--ogrenobody t1,t2]: THE RULED DUST IN MOTION (the lead's mail of Dec 7, 2026, 5:57 AM MT: "ONE film of it at true
+  // size, the computer and the upright phone side by side, three steps running, before any build"). One ride of the page; from the tick named, each tick two pictures:
+  // `bare` (the game as it is) and `R` (dev/ogre.ts, the ruled B), each CUT to the box named at its own size (dev.ts, pngCut), as <out>/ogrefilm-<window>/<what>-NNNN.png;
+  // at the ticks of --ogrenobody a third, `nobody` (the fight's body left out of the drawn copy: the twin that says which px are his). With no box: no picture, the facts
+  // alone (where he and each live step stand in the picture at each tick), from which the box is picked. On the first tick the cut is proved equal to the whole picture's px.
+  if (typeof a.ogrefilm === 'string') {
+    const [from, count] = a.ogrefilm.split(':').map(Number);
+    const box = typeof a.ogrebox === 'string' ? a.ogrebox.split(',').map(Number) : null;
+    const nobodyAt = new Set(typeof a.ogrenobody === 'string' ? a.ogrenobody.split(',').map(Number) : []);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const dir = `${OUT}/ogrefilm-${name}`;
+      if (box) { rmSync(at(dir), { recursive: true, force: true }); mkdirSync(at(dir), { recursive: true }); }
+      let got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [from - 1]);
+      const said = [];
+      let cutProved = null;
+      for (let i = 0; i < count && got.end === 'reached'; i++) {
+        got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
+        const shot = await w.page.evaluate(([b, nobody, prove]) => {
+          const d = window.effectsDev, out = {};
+          out.laid = d.ogreDustAs('R');
+          if (b) out.R = d.pngCut(1, b[0], b[1], b[2], b[3]);
+          if (b && prove) out.wholeR = d.png(1);
+          d.ogreDustAs(null);
+          if (b) out.bare = d.pngCut(1, b[0], b[1], b[2], b[3]); else d.show(1);
+          if (b && nobody) { d.ogreDustAs(null, true); out.nobody = d.pngCut(1, b[0], b[1], b[2], b[3]); d.ogreDustAs(null); }
+          out.knight = d.riderNow(); out.log = d.stepsLog();
+          return out;
+        }, [box, nobodyAt.has(got.tick), i === 0]);
+        const n = String(i).padStart(4, '0');
+        if (box) {
+          writeFileSync(at(`${dir}/R-${n}.png`), pngBytes(shot.R));
+          writeFileSync(at(`${dir}/bare-${n}.png`), pngBytes(shot.bare));
+          if (shot.nobody) writeFileSync(at(`${dir}/nobody-${n}.png`), pngBytes(shot.nobody));
+          if (shot.wholeR) { writeFileSync(at(`${dir}/whole-R-${n}.png`), pngBytes(shot.wholeR)); cutProved = `whole-R-${n}.png`; }
+        }
+        const k = shot.knight, b = shot.log.boss;
+        said.push({ frame: i, tick: got.tick, step: got.step, live: shot.laid.live, nobody: !!shot.nobody,
+          boss: b ? { ...b, px: Math.round((k.px + (b.x - k.x) * k.pxPerL) * 100) / 100, py: Math.round((k.py + (b.y - k.y) * k.pxPerL) * 100) / 100 } : null, knight: { px: k.px, py: k.py } });
+        if (i === 0) said[0].laid = { lifeTicks: shot.laid.lifeTicks, piecesL: shot.laid.piecesL };
+      }
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
+      writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, from, box, wholeOfFirst: cutProved, pxPerL: got.pxPerL, perSecond: got.hz ?? null,
+        by: 'the dev page on a real fight: the rules\' own steps (the beat B016 the page heard); the dust is the draft painter of dev/ogre.ts (R, the ruled B) on a stand-in twin shown to the scene\'s draw in a copy of the state (dev.ts, withOgreDust); nothing of it in the game', pictures: said }));
+      console.log(`effects still: ${dir}: ${said.length} ticks from ${from}${box ? ', two pictures a tick, cut to ' + box.join(',') : ', facts alone'}`);
+      await w.context.close();
+    }
+  }
   // --kegsride scan:<to> rides to that tick and writes every ring and rolling keg the page saw of his bag (kegsride-scan-<window>.json);
   // --kegsride 13000[,..] makes three stills of each tick: `bare` (this main: the rules' rings and lane, no keg), `kegs` (the draft's kegs) and `alone` (each keg's own picture and nothing else of it: what a size is measured on).
   if (typeof a.kegsride === 'string') {

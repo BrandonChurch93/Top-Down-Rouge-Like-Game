@@ -27,7 +27,12 @@ import type { FrameBook } from '../steel';
 /** A step as an item would say it. `way`: +1 as his bearing grew on the step's tick, -1 as it fell (the rules' own sign of a turn). */
 export type OgreStep = { tick: number; x: number; y: number; r: number; bearing: number; way: number };
 /** The sheet's three offers. A: the kept dust piece at the stepping boot. B: a pale cloud under that piece, and clods thrown from under the boot. C: the pale cloud alone, by paint. */
-export type OgreDustWay = 'A' | 'B' | 'C';
+export type OgreDustWay = 'A' | 'B' | 'C' | 'R';
+// R IS B AS THE LEAD RULED IT on the sheet (his mail of Dec 7, 2026, 5:57 AM MT): "(a) B, changed in three ways before its film: the cloud SOFT at its rim from
+// its first tick (no hard disc), no wider than his two boots, strongest on the step and thinned to nothing by its end, so that what is left behind him is a
+// thinning puff and not a patch; the clods two or three, fallen back within the first third of the life, and OUT if the film reads them as pebbles." A, B and C
+// stand as the sheet showed them (a sheet already made is not made again). The soft rim is the kept piece's own: its SHAPE laid in the pale colour
+// (WorldSink.shapeOf: the frame's own alpha in one colour, made at the draw) under the piece itself; no disc of the code is in the cloud of R.
 
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
@@ -57,6 +62,12 @@ export const OGRE_DUST = {
   /** each this share of his radius across (born, at its end; the smallest of them this share of the largest), thrown up to this share of his radius behind the boot and this share to either side, this flat. */
   discGrow: [0.3, 0.7], discLeast: 0.5, discBack: 1.1, discAside: 0.6, discFlat: 0.65,
   /** B, the clods: so many, thrown this share of his radius (from, to) behind the boot within this share of a turn each side, each this share of his radius, hopping this high, gone at this share of the life. */
+  /** R, the ruled B. The cloud is never wider than this share of his radius (PICK: under his two boots' span, which the film's script measures on the twin with no body: assets-src/fx-ogre/proof/ogre-dust-film-measures.json, his_two_boots_as_drawn; and never over the kept piece's own file); it is born this share of that breadth. */
+  ruledWide: 1.6, ruledBorn: 0.7,
+  /** R: the pale shape under the piece and the piece over it are this strong on the step; both thin evenly to nothing at the end of the life. */
+  ruledPale: 0.8, ruledPiece: 0.5,
+  /** R: so many clods, down and gone at this share of the life (the first third), thrown at the most this share of his radius behind the boot. */
+  ruledClods: 3, ruledClodGone: 1 / 3, ruledClodTo: 0.8,
   clods: 5, clodFrom: 0.3, clodTo: 1.5, clodSpread: 0.12, clodSize: 0.075, clodLeast: 0.6, clodHop: 0.35, clodGone: 0.85, clodColour: 0x4e3d2a, clodAlpha: 0.95,
 } as const;
 
@@ -84,6 +95,29 @@ export function ogreDust(book: FrameBook, way: OgreDustWay, step: OgreStep, t0: 
   const thick = 1 - clamp01(t / D.thickTo);
   const fade = t <= D.fadeFrom ? 1 : 1 - (t - D.fadeFrom) / (1 - D.fadeFrom);
   const bx = boot.x - boot.wx * r * D.back * out, by = boot.y - boot.wy * r * D.back * out * D.flat - r * D.rise * out;
+  if (way === 'R') {
+    // strongest on the step, thinned evenly to nothing by its end; never wider than his two boots; the rim soft from the first tick (the piece's own alpha)
+    const left = 1 - t, wide = r * D.ruledWide * mix(D.ruledBorn, 1, out);
+    for (const [name, share] of [[THICK, thick], [THIN, 1 - thick]] as const) {
+      const f = book(name);
+      if (!f || !(share > 0)) continue;
+      const w = Math.min(wide, f.wL), h = (w * f.hL) / f.wL, sx = mirror ? -w : w;
+      if (sink.shapeOf) sink.shapeOf(name, bx, by, sx, h, 0, D.pale, D.ruledPale * share * left, 0.5, 0.5);
+      sink.picture(name, bx, by, sx, h, 0, WHITE, D.ruledPiece * share * left, 0.5, 0.5);
+    }
+    if (t < D.ruledClodGone) {
+      const spent = t / D.ruledClodGone, o = thrown(spent), back = Math.atan2(-boot.wy, -boot.wx);
+      for (let i = 0; i < D.ruledClods; i++) {
+        const a = back + (shareOf(step.tick + i * 7, 3) * 2 - 1) * D.clodSpread * TURN;
+        const far = mix(D.clodLeast, 1, shareOf(step.tick + i * 7, 11));
+        const d = r * mix(D.clodFrom, D.ruledClodTo, o) * far;
+        const hop = r * D.clodHop * far * 4 * spent * (1 - spent);
+        const big = r * D.clodSize * mix(D.clodLeast, 1, shareOf(step.tick + i * 7, 19));
+        sink.add('disc', boot.x + Math.cos(a) * d, boot.y + Math.sin(a) * d * D.flat - hop, big, big * D.flat, 0, D.clodColour, D.clodAlpha * (1 - spent * spent));
+      }
+    }
+    return;
+  }
   if (way !== 'A') {
     // the pale cloud: small unequal discs kicked back from under the boot one after another, each growing and thinning as it goes, so that it reads as dust thrown and not as a stain laid down
     for (let i = 0; i < D.discs; i++) {
