@@ -209,6 +209,24 @@ function layBand(item: WorldItem, sink: WorldSink, whole: number, out: number): 
 }
 
 /**
+ * A beam of the rules, a BOX (the scene's item of it: `x`, `y` its middle, `x2`, `y2` its far end, `size` its half width, `angle` its way): the band's own
+ * layers about the box's middle, each narrower by its share of the band's softening and shorter at BOTH ends by the same length, so all four sides are soft
+ * alike, no two layers end on one line and nothing lies outside the box.
+ */
+function layBeam(item: WorldItem, sink: WorldSink, whole: number): void {
+  const long = 2 * Math.hypot(item.x2 - item.x, item.y2 - item.y);
+  const wide = item.size * 2;
+  if (!(long > 0) || !(wide > 0) || !(whole > 0)) return;
+  const n = layersOf(whole, REACH.bandLayers);
+  const a = each(whole, n);
+  for (let i = 0; i < n; i++) {
+    const less = n > 1 ? (wide * REACH.bandSoft * i) / (n - 1) : 0;
+    if (!(long - less > 0)) continue;
+    sink.add('box', item.x, item.y, long - less, wide - less, item.angle, REACH.colour, a);
+  }
+}
+
+/**
  * THE TELL BEFORE THE HIT (the lead's row of Dec 6, 2026, 5:41 PM MT: "Their look is yours, the reach fill as
  * ruled for the Greatsword (fill 0.5, no line) as the start"): the shape the rules list for a tell, filled
  * with the reach's own picks, whole for as long as the tell is listed. A wedge (`sector`) as the Greatsword's
@@ -224,5 +242,6 @@ export function tellFill(): WorldPainter {
     if (item.shape === 'sector') { if (item.arc > 0) layWedge(item, item.arc, sink, REACH.alpha); }
     else if (item.shape === 'circle') layWedge(item, Math.PI, sink, REACH.alpha);
     else if (item.shape === 'capsule') layBand(item, sink, REACH.alpha * REACH.band, Math.hypot(item.x2 - item.x, item.y2 - item.y) + item.size);
+    else if (item.shape === 'box') layBeam(item, sink, REACH.alpha * REACH.band);
   };
 }
