@@ -1,5 +1,101 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 78: O1885 BUILT ON MY PICK (A): A GIANT'S LUNGE A SOLID CUTS UNDER ITS MARK'S WIDTH IS NOT LAID, AND A GIANT SO REFUSED BACKS OFF FROM THE RIDER UNTIL THE WAY OPENS; OVER THE LANDED MAIN 82bb6099 (Dec 7, 2026, 1:19 AM MT)
+
+THE HEAD: agent/boss-39. Over J 77 (8c0d2dbe): ccf80bbe (the test, red first: 7 red of 13), 82a5bf88 (the
+rule, the cure, the tests moved with the rule), 181e5282 (the merge of main
+82bb60995024b81c7349015be89c2c66b506280a, round T55 landed; two parents, the trailer on it), and this report.
+Never rebased, never forced. `git diff --stat HEAD 82bb6099` names only files of my piece. IT IS IN NO ROUND
+YET: the lead's mail of 12:53 AM ("build on your pick meanwhile, in no round yet"); his ruling on the hole is
+still to come. It holds J 75 to J 77 under it (J 77 stands in the movers list).
+
+WHAT IS BUILT (src/sim/boss/index.ts).
+- THE RULE, as ruled 12:28 AM: lungeFrom (l.1687) gives no lane where a solid cuts it under the mark's width
+  (cutUnderWidth, l.1723). The ring wall's cut stays measured by the tick alone. Each caller takes the null as
+  it took the old one: an inherited slot stays open and tries on; an added attack falls to its plain lunge and
+  that to the land's rest; a later lane of a Pounce Chain is cancelled with the ones after it and the
+  recovery starts after the last lunge (showNextLane).
+- THE HOLE THE RULE ALONE LEFT (found by my own no-stall case, mailed 12:40 AM): a knight who stands still
+  beside a prop was never attacked by a giant made of the Pack Flanker or of the Charger, whose every attack
+  is a lunge. MEASURED then, with the rule alone: the two no-stall cases red at 36,000 ticks; a scratch trace
+  of 36 places (both giants, the prop on either side, the giant off the line by 0 to 1 L): no lunge told in
+  33 (STATED: the trace is not kept as a test in that form; the 64 cases below hold the cure).
+- THE CURE, PICK (A), under BUILD-55's own words ("it gives ground at its own gait until a way opens"):
+  giveGround (l.1529). In the rest that stands in an attack's place, on every tick on which a solid cuts the
+  lane of the giant's plain lunge at its plain aim under the width (lungeCutHere, l.1731), the giant takes its
+  stride straight AWAY FROM THE RIDER and not toward the ring's middle; on the first tick the lane is free
+  for the width it stands, until the loop's next place tries the lunge from there. Where the rest ends before
+  the way has opened (the Giant Ram's mark is as wide as the land's rest at Walk is long, to a tick; a slowed
+  giant walks less), it backs on in the inherited slot that follows, while its try fails, the lane is still
+  so cut and the rider is in the range of the card's When (backsOn, l.1717): it never backs out of the range
+  it may lunge from. One key more in the bag, `backs`, present only from such a rest to the tick the way
+  opens. A giant whose lane was never so cut goes to the middle as before; every other boss does.
+- NOT CURED, said in the code: a giant with the ring's wall or a second solid at its back, which cannot back
+  the width off; it stands there, as it stood before the rule. UNKNOWN whether a real field holds such a
+  place: the still-knight files (below) hold the fields they hold, and they are green.
+- IT TOUCHES ADDENDUM 005, rule 2 ("while it is open the giant walks at the rider and tries on every tick"):
+  the try is made on every tick as written; on a tick of backsOn the step is away from him. Said to the lead.
+
+THE TESTS.
+- tests/sim/boss/giant-lunge-short-lane.test.ts, 75 cases (13 when it was red first; the no-stall case is now
+  64: 2 giants by 2 sides of the prop by 8 places off the ring's level line by 2 paces, whole and half, the
+  half being a slowed giant whose rest is too short to back the width off in). Held: a first lane under the
+  width is not told and lays no mark (the Cut-in, the Ram, the Pounce Chain, the Wall Breaker); a later lane
+  of a Pounce Chain so cut is cancelled; a lane of the width and more is told clipped and run; the ring
+  wall's cut alone is told as before; the knight standing still is told a lunge again whose lane the prop
+  does not cut under the width, the giant never in the prop, and in the rest it backs off in it takes no step
+  nearer him. MEASURED in the run below: 32 cases told after 480 ticks (the Pack Flanker), 16 after 576
+  and 16 after 623 (the Charger, whole and slowed).
+- TWO TESTS OF MINE MOVED WITH THE RULE, each because the scene it built is the one the ruling ends, and
+  each holds what it held:
+  1. tests/sim/boss/lanes.test.ts, "a giant's lunge ... shorter than it is wide hurts nowhere beyond its
+     lane": the short lunge was made by a pillar half a hurt radius from the body; such a lunge is no longer
+     told. The lane shorter than wide that is left is the ring wall's: the giant is stood with its front its
+     own hurt radius from the wall, the rider between. MEASURED: 9 such lunges (Charger) and 12 (Pack
+     Flanker) told and looked at on every tick, 72 and 77 live ticks.
+  2. tests/sim/boss/run-stop.test.ts, the Cut-in a prop stops: the 48 parts of the lane the prop leaves ran
+     from half the lane, and the first of them lay under the width (MEASURED: way 0 red in the run of
+     12:50 AM, /tmp/g196.log; how many more, not counted). They run from over the width to under the whole.
+- MUTANTS, each MEASURED on giant-lunge-short-lane.test.ts alone, index.ts restored after (cmp):
+  the rule dropped: 68 cases red; the wall counted as a solid is: 2 failed, 73 passed; the back-off dropped:
+  58 failed, 17 passed; backsOn dropped: 16 failed, 59 passed (the slowed Charger); "it stands where the way
+  has opened" dropped: 75 passed at first, so I added the line that holds it (no step nearer him in that
+  rest) and the mutant is red (its count not read).
+
+MEASURED ON THE MERGED TREE 181e5282 (hours MT, Dec 7; one run, alone, niced; /tmp/g197.log).
+- `nice npx tsc --noEmit`: exit 0 (1:05 AM).
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts` (1:05 to 1:18 AM): 288 files: 283 passed, 1 failed, 4 skipped;
+  4,940 tests passed, 1 failed, 37 skipped, 11 todo; 754.86 s.
+- THE ONE RED, KNOWN (J 75 to J 77): tests/capture/players-ride.test.ts,
+  judged/la1-1-none-seed-20261202-wide.json: 118 of 121 checkpoints equal, checkpoint 119, step 44579, played
+  hash 5391d85ed4ce3c6f: the same hash at the same step as on J 77 (/tmp/g193.log). It is J 75's mover (the
+  Ogre's short Charge), recorded anew once on the lead's join, not by me.
+- WHICH STORED RIDE O1885 MOVES, BY players-ride: NONE of the 27 that pass today; they pass. Of the 28th
+  (above) it is UNKNOWN past its step 44579, where J 75 already parts it; STATED: my count of J 77 found no
+  lunge laid or refused in a stored ride. No ride made anew.
+- tests/sim/boss/still-knight.test.ts (31 tests, 1 todo), still-knight-lands.test.ts (21),
+  still-knight-giants.test.ts (22): passed in that run.
+- `nice npm run build`: exit 0, dist/ holds 987 files (1:19 AM).
+- Free disk after the run: 6,429 MB. The fetch of main: by its full sha with 6,430 MB free, then the one
+  blob it needed (work/PICKS.md) by its name.
+- `node tools/picks.mjs --check`: names index.ts alone (3 lines in the code and not in the file, 2 in the
+  file and no more in the code: the branch's own picks and their moved lines); work/PICKS.md is main's,
+  untouched by me.
+- NOT RUN: the whole `npm test` (the lead's order of Dec 6, 3:36 AM).
+
+PICKS over main: 2, both in src/sim/boss/index.ts. (1) runLane, J 75, ruled YES 10:24 PM Dec 6. (2) NEW:
+giveGround's backsOff (l.1510), the cure above; to undo: the block of lungeCutHere in giveGround and `backs`
+in beginStep and in the loop's walk up.
+
+NOT DONE.
+- The lead's ruling on the hole: if he rules (B) (the rule for later lanes of the Pounce Chain only) or (C),
+  82a5bf88 is undone in part or whole by a commit over this head.
+- The stunned pose row of the wall's case: the mapper's, not mine (the lead, 11:15 PM Dec 6).
+- O1300 and O1849 (the Quake's hole of LA7 over the flip 12d5bc7b, now in main by the landing notice of
+  12:53 AM): my next rows, begun after this hand-in.
+- O1827, O1826, O1512: open.
+
 ## J 77: THE SECOND T55 TRIAL HEAD 657fe240 MERGED UNDER J 76; MY LISTS ON THE MERGED TREE; THE WALL'S CASE SEEN (a still, the Wall Stun); THE LUNGE COUNT FOR O1885 (Dec 7, 2026, 12:20 AM MT)
 
 THE HEAD: agent/boss-39. Over J 76 (8d2515b3) one merge commit, 7d91591c2ddda5ae02f8230571a4129026aecb96
