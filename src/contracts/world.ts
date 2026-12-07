@@ -137,7 +137,10 @@ export interface WorldItem {
    */
   readonly angle: number;
   readonly arc: number;
-  /** 1: it looks to the right; -1: to the left. */
+  /**
+   * 1: it looks to the right; -1: to the left. On a ring of the look `shuffleDust` (see `look`): the sign of
+   * the body's turn, not a side.
+   */
   readonly facing: 1 | -1;
   /**
    * The row inside the kind. enemy: the body's id of the data (`enemy_la1_boar_raider`). hazard:
@@ -162,6 +165,20 @@ export interface WorldItem {
    * quarter turn down the screen), where the scene can reckon it: `size2` 1 where `angle` is told, `size2`
    * 0 and `angle` 0 where it is not. So a painter reads `size2` before `angle`: a way straight to the
    * right and no way told read the same in `angle`.
+   * ring, the look `shuffleDust` (the effects' painter's row of Dec 7, 2026, 7:10 AM MT, by the lead's
+   * rulings of 5:57 AM and 6:47 AM MT): the dust of one shuffle step of the Ogre
+   * (game-plan/boss-cards/LA1-borderland-keep.md l.37), an item of its own for each event `bossBeat` of
+   * the rules whose moment is the step's cue `B016` (src/sim/boss/breaker-la1.ts), listed from that tick
+   * for the length of that cue in the data's sound list and then dropped; UNDER the danger marks and under
+   * the bodies, over the floor. `x`, `y` the body's ground point on the step's tick, never moved after;
+   * `size` his radius; `angle` his bearing to the rider on that tick, in radians as atan2(dy, dx) on the
+   * state's ground; `facing` the sign of his turn on that tick, 1 as the angle grows (clockwise as the
+   * player sees it), -1 the other way, and no side he looks to; `stateSince` the step's tick; `t` the
+   * share of its life gone; `flags` 0, with Reduce motion on too, and the same item under every word of
+   * Flashing (the cloud is whole: paint, no light). Each step its own item with its own `id`: more than
+   * one may lie at once. The sign is the scene's reckoning from the state's places of the tick and of the
+   * tick before (the event tells none); tests/scenes/level/shuffle-dust.test.ts holds it against the
+   * rules' own count on a real ride.
    */
   readonly look: string;
   /**
@@ -349,6 +366,20 @@ export interface WorldItem {
    */
   readonly pose?: string | undefined;
   readonly poseSince?: number | undefined;
+  /**
+   * The ticks a body's crank still spins (kind enemy; the giants' painter's ask, the lead's row of Dec 7,
+   * 2026, 6:56 AM MT; the name is the contract builder's): on a living body of a fight that keeps the Crank
+   * Wind (game-plan/boss-cards/LA1-borderland-keep.md l.65: "after every Fan Volley the crank handle spins by
+   * itself with a fast ratchet clatter and a glint on the gear, for `quarrel.crank_wind_s`"), `spin` is the
+   * rules' own count, crankWindOwn(fight).left (src/sim/boss/marksman-la1.ts: "The ticks the crank still
+   * spins, this one counted"), on every tick on which crankSpins(fight) is true: the Fan Volley's recovery
+   * and the rest after it, which the words `state` and `card` do not tell from a rest after a Tracking Burst.
+   * A count of the rules' own ticks and no tick of the scene's clock: it does not run on while the world
+   * stands, and the window's whole length is the setting's, so the share gone is the painter's to reckon.
+   * Absent where the crank does not spin, on a body of every other fight, on a dead body and on every other
+   * kind.
+   */
+  readonly spin?: number | undefined;
   /**
    * HOW A BOSS'S PART STANDS (kind enemy, the form `part`; T51, the lead's ruling of Dec 6, 2026, 12:48 AM MT
    * on the giants' painter's finding of Dec 5, 11:02 PM MT: the rules held the Warchief's standard toppled
