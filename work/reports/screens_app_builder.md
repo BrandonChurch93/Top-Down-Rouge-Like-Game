@@ -32,7 +32,8 @@ MEASURED on 257a6c5d, each ALONE and niced (nice -n 15), one at a time, logs /tm
 - `node tests/doorways/stand-in-check.mjs`: exit 0, 54 PASS (the second run, as said above).
 - `npx vitest run tests/doorways` and hand-paint-check: RED, as said first.
 - Free disk at the end: 1.4 GB (under 3 GB: said; I stop under 1 GB).
-NOT RUN on this head: the whole `npm test`; the quick list beyond tests/app (tests/ui, tests/sim/integration, tests/scenes, the two single files); `node tests/app/page-check.mjs` (37 min: THE WHOLE PAGE CHECK IS OWED to this landing and is not in this hand-in); the hand and way-back checks; `npm run replay`; draw-cost-check, level-change. UNKNOWN: a real phone's lost context; a return on a slow line.
+- ADDED AFTER THE HAND-IN (the lead's YES of 2:54 AM): `node tests/app/page-check.mjs`, whole, alone, niced, 2:53:53 to 3:30:57 AM, on the tree of a9153d28 (257a6c5d and this file): exit 0; 756 PASS, 0 FAIL, 2 NOTE; dist of the same sha256 before and after; no browser died; free disk 1,344 MB and 3,884 MB of memory free at its end. The lead's rulings of 3:22 AM: the three picks YES.
+NOT RUN on this head: the whole `npm test`; the quick list beyond tests/app (tests/ui, tests/sim/integration, tests/scenes, the two single files); the hand and way-back checks; `npm run replay`; draw-cost-check, level-change. UNKNOWN: a real phone's lost context; a return on a slow line.
 
 THE DOORS OF THE DANGER MARKS (not handed in): RED 3940646672 and CURE 8f46df3fe7 stand local on agent/screens-t53-laying over 63894af2; MEASURED on 8f46df3f alone before this order: tsc 0, build 0, hostcheck 0, page-check whole 1:38:30 to 2:15:16 AM exit 0 (768 PASS, 0 FAIL, 2 NOTE), stand-in exit 0, lost-context exit 0 (22 PASS, the check before the prober's six clauses), hand-paint the known red. Its quick list ran 2:23 to 2:30 AM and was STOPPED BY ME for this order: thrown away, not a measure. Owed before its hand-in: the quick list alone.
 
