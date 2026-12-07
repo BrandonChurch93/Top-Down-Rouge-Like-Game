@@ -2,6 +2,68 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 10:11 PM MT: THE LOST-CONTEXT CHECK HOLDS THAT THE LAND COMES BACK: a third page, RED BY DESIGN, handed to the sheets builder alone (row A); a finding beside it
+
+ASKED by the sheets builder, his Q1 of 9:52 PM: "not one flat colour passes with the floor alone or with the kit
+alone, so it does not hold that the land's sheets came back. After the return and before any press ... THE CARD
+HOLDS THE LAND AGAIN ... and the picture the player sees is the picture of the same pause before the loss ...
+And after the fresh press: no sheet's bitmap that is on the card is alive and not closed".
+
+THE SHA: `86b14f90b580e7b4df6a5449e2b9b9088ba459b8`, ONE commit over main `6315bbcc`, on a NEW branch
+`agent/packs-lost-bitmaps` (pushed), holding `tests/doorways/lost-context-check.mjs` alone (181 lines added, 2
+moved in the head's last sentence). It is NOT this branch and does not hold the peak row (cb0ebfaa). NOT A
+HAND-IN: it is red, and it rides under the sheets builder's cure in his one sha. MANIFEST not moved.
+
+WHAT IT ADDS. No clause that stood is moved (the 21 stand as they were). A third page, the played game PAUSED BY
+THE PLAYER (the HUD's `pause`) before the loss, so that the same pause stands before the loss and after the
+return. Six clauses, each named "paused:":
+
+| # | the clause | on main's build today (MEASURED) |
+|---|---|---|
+| 1 | a run rides by the clock, the player pauses it, the picture stands still, the card holds the sheets | PASS: 11 textures of the ledger's sheets' sizes |
+| 2 | the loss is answered and the context comes back | PASS |
+| 3 | THE CARD HOLDS THE LAND AGAIN before any press: each sheet held at the pause is sent anew at its own size | **FAIL: 4 of 11**; not sent again: la1-1, la1-6, la1-17, la1-18, la1-20, la1-23, la1-28 |
+| 4 | nothing stepped since the loss and the ride's clock stands where the player paused it | PASS (tick the same before and after) |
+| 5 | the picture after the return is the picture of the pause before the loss, byte for byte | PASS (0 pixels apart) |
+| 6 | after one fresh press the ride goes on and no sheet's bitmap sent to the card is alive and not closed; of the page's own making, of a sheet's size, no more than at the pause | **FAIL: 11 alive, 83,152,016 B** |
+
+MEASURED on the commit's own tree (main 6315bbcc and the one file), alone, one at a time, niced, Chromium
+159.0.8154.6, 1280x720: tsc exit 0 (10:06:22 to 10:06:36 PM); the quick list 33 files, 218 passed, 0 failed, 3
+expected fail (to 10:06:59 PM); build exit 0 (to 10:07:24 PM); `node tests/doorways/lost-context-check.mjs stills`
+exit 1, 25 PASS, 2 FAIL (10:07:24 to 10:09:53 PM). Three scratch runs before it on the build of this branch's
+code (9:54 to 10:05 PM, /tmp/t54h/run1..3.log) gave the same two reds each time.
+
+A FINDING BESIDE ROW A (MEASURED, clause 3): after a lost context under Pause, the canvas library sends a sheet to
+the card only at the picture that first draws it. Before the press 4 of LA1's 11 sheets are on the card again;
+the other 7 are sent in the ride, after the press. So the page's own rule in src/app/game.ts (`world.card`: "each
+sheet of a land on the card before its first step") does not hold for the first step after a return. What a
+player would see of it is UNKNOWN (no frame was timed here); it is not a first-ten-minutes fault.
+
+PICKS (2). P1: the clause "every sheet the card held at the pause is sent anew before the press"
+(game-plan/GAME-PLAN-exact-rules.md l.195, "the pictures load again"; src/app/game.ts `world.card`). Without it
+the last clause can be passed by a sheet that is loaded again from its file and never sent: its bitmap is alive
+beside the card and no count of sent bitmaps sees it. P2: "sent anew" is counted at texImage2D and texSubImage2D
+by the size of the source, not by `window.__pictureMemory.held`: the lost card's textures are never given back
+by a call, so `held` cannot tell an old texture from a new one. A size is not a name: two pictures of one size
+are one line (as in the ledger's own reading by size).
+
+THE CHECK'S OWN NUMBERS (none of the game): LAND_AGAIN_MS 60,000 (the wait for the sheets after the return,
+which may decode pictures); COLLECTINGS 3; SETTLE_TRIES 20 and SETTLE_FRAMES 10 (a picture is taken until two
+looks in a row are the same); PIXEL_BYTES 4. The ride's rate, the screens of the live ride and the pause's rows
+are read by name as before.
+
+A THING SEEN AND NOT JUDGED: under the player's pause the record's `steps` go on rising a picture at a time
+(554 at the pause, 567 at the loss in one run) while the ride's clock tick stands (361, 361). The first writing
+of clause 4 held the steps against the pause and was red by that; it now holds the steps against the loss, as
+the played part above it does, and the clock's tick against the pause.
+
+NOT RUN: the check with the sheets builder's cure (I do not hold it); the iPad window; npm test; the stand-in;
+the played ledger; the draw cost. Free disk 4,098,240,512 B (10:10 PM). `dist/` now holds the build of main's
+tree with the one file.
+
+A STAMP MENDED: the entry below headed "8:43 PM" was committed at 8:42:39 PM, a minute ahead of the clock; its
+figures stand.
+
 ## Dec 6, 2026, 9:05 PM MT: THE BITMAPS NOT CLOSED, COUNTED AT FIVE MOMENTS: a scratch the sheets builder takes as his red (16 FAIL today); the ruling passed on; A CORRECTION of the entry below
 
 THE LEAD'S RULING of 9:00 PM: "(1) THE FILES IN THE WAIT: closed. ... (2) THE BITMAPS BESIDE THE CARD: taken as
