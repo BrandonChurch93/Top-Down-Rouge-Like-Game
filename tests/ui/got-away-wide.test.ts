@@ -75,8 +75,8 @@ interface Laid {
   plate: Rect; bar: Rect; room: Rect; studs: Rect[];
   /** In px: the first and the last ink of the lines, the first line's capitals' top and the last line's baseline. */
   inkLeft: number; inkRight: number; inkTop: number; inkFoot: number;
-  /** In the file's units: the sentence on one line at its full size, a line of it, a capital of it, a stud's end from the plate's end, what the carry keeps over the lines of this file's plate. */
-  wide: number; line: number; caps: number; studEnd: number; over: number;
+  /** In the file's units: the sentence on one line at its full size, a line of it, a capital of it, a stud's end from the plate's end, the file's own room between that and its words, what the carry keeps over the lines of this file's plate. */
+  wide: number; line: number; caps: number; studEnd: number; fileAir: number; over: number;
   /** A unit of the file in px. */
   unit: number;
   /** The fewest lines the record's breaker makes of the sentence in a room of so many units. */
@@ -192,7 +192,7 @@ beforeAll(async () => {
           plate: now.plate.rect, bar: now.bar.rect, room: now.word.rect, studs: now.studs.map((s) => s.rect),
           inkLeft: Math.min(...inks.map((k) => k.left)), inkRight: Math.max(...inks.map((k) => k.right)),
           inkTop: blockTop + under - caps, inkFoot: blockTop + linePx * (told.length - 1) + under,
-          wide: measure(said, size), line, caps: capsOf(size, now.word.weight) ?? 0, studEnd, over: Math.floor((plate.box[3] - fileLines * line) / GRID + SUM) * GRID,
+          wide: measure(said, size), line, caps: capsOf(size, now.word.weight) ?? 0, studEnd, fileAir: word.box[0] - studEnd, over: Math.floor((plate.box[3] - fileLines * line) / GRID + SUM) * GRID,
           unit, count,
           barDown: now.bar.rect.y - own.bar.rect.y,
           others: items.length !== ownItems.length ? Number.NaN : items.filter((it, i) => !now.own.has(i) && !own.own.has(i) && (Math.abs(it.rect.x - ownItems[i]!.rect.x) > SUM_PX || Math.abs(it.rect.y - ownItems[i]!.rect.y) > SUM_PX)).length,
@@ -207,11 +207,13 @@ const px = (n: number): number => Math.round(n * TENTHS) / TENTHS;
 const PART = Object.keys(NOTICES)[0] ?? '';
 /** In the file's units: the room between the left stud's end and the words' room, as drawn. */
 const air = (l: Laid): number => (l.room.x - l.plate.x) / l.unit - l.studEnd;
-/** In the file's units: the words' room on a plate as wide as the bar with the studs a capital's height from it (up to the half unit), and with the studs as near as the carry ever sets them. */
-const fullRoom = (l: Laid): number => l.bar.width / l.unit - HALF * half(l.studEnd + l.caps);
-const nearRoom = (l: Laid): number => l.bar.width / l.unit - HALF * (l.studEnd + Math.min(NEAR[PART]?.[l.shape] ?? Number.NaN, half(l.studEnd + l.caps) - l.studEnd));
-/** In the file's units: the plate of one line the rule gives a sentence, the studs a capital's height from its room. */
-const oneWide = (l: Laid): number => half(l.wide + HALF * (CLEAR[PART]?.[l.shape] ?? 0)) + HALF * half(l.studEnd + l.caps);
+/** In the file's units: from the plate's end to the words' room with the studs a capital's height from it: the file's own where the file keeps that air to its half unit, else that height up to the half unit. */
+const fullPad = (l: Laid): number => (Math.abs(l.fileAir - l.caps) <= GRID + SUM ? l.studEnd + l.fileAir : half(l.studEnd + l.caps));
+/** In the file's units: the words' room on a plate as wide as the bar with that air, and with the studs as near as the carry ever sets them. */
+const fullRoom = (l: Laid): number => l.bar.width / l.unit - HALF * fullPad(l);
+const nearRoom = (l: Laid): number => l.bar.width / l.unit - HALF * Math.min(l.studEnd + (NEAR[PART]?.[l.shape] ?? Number.NaN), fullPad(l));
+/** In the file's units: the plate of one line the rule gives a sentence: the sentence and the carry's clear room up to the half unit, between the studs' air; none in a window with no row of the clear room. */
+const oneWide = (l: Laid): number => (CLEAR[PART]?.[l.shape] === undefined ? Number.POSITIVE_INFINITY : half(l.wide + HALF * CLEAR[PART]![l.shape]!) + HALF * fullPad(l));
 
 describe('the got-away notice and its plate: the plate runs with the sentence, and a sentence too wide for the bar stands on the lines it needs', () => {
   it('the tables are the carry\'s: by window the least clear room a carried plate of one line keeps at each end of its sample, and the nearest a carried stud stands to its words', () => {
@@ -235,15 +237,15 @@ describe('the got-away notice and its plate: the plate runs with the sentence, a
   }, AWAY_MS);
 
   it('a sentence the bar\'s width holds on one line with the studs\' air and the carry\'s clear room stands on a plate as wide as that, about the bar\'s middle', () => {
-    const one = laid.filter((l) => oneWide(l) <= l.bar.width / l.unit - GRID);
+    const one = laid.filter((l) => oneWide(l) <= l.bar.width / l.unit + SUM);
     expect(one.length).toBeGreaterThan(0);
-    const off = one.filter((l) => l.lines !== 1 || Math.abs(l.plate.width / l.unit - oneWide(l)) > GRID + SUM || Math.abs(mid(l.plate).x - mid(l.bar).x) > GRID * l.unit / HALF + SUM_PX)
+    const off = one.filter((l) => l.lines !== 1 || Math.abs(l.plate.width / l.unit - oneWide(l)) > SUM || Math.abs(mid(l.plate).x - mid(l.bar).x) > GRID * l.unit / HALF + SUM_PX)
       .map((l) => `${l.file} ${l.name}: ${l.lines} lines, plate ${px(l.plate.width / l.unit)} for ${px(oneWide(l))}, its middle ${px(mid(l.plate).x - mid(l.bar).x)} px from the bar's`);
     expect(few(off)).toEqual(few([]));
   }, AWAY_MS);
 
   it('a wider sentence stands on a plate as wide as the bar, over the bar, on the fewest lines the record\'s breaker makes of it at its full size', () => {
-    const wider = laid.filter((l) => oneWide(l) > l.bar.width / l.unit + GRID);
+    const wider = laid.filter((l) => oneWide(l) > l.bar.width / l.unit + SUM);
     console.log(`got-away-wide: sentences on a plate as wide as the bar, by window: ${[...new Set(laid.map((l) => l.shape))].map((s) => `${s} ${new Set(wider.filter((l) => l.shape === s).map((l) => l.name)).size} of ${new Set(laid.filter((l) => l.shape === s).map((l) => l.name)).size}`).join(', ')}; lines drawn, by count: ${[...new Set(wider.map((l) => l.lines))].sort().map((n) => `${n}: ${wider.filter((l) => l.lines === n).length}`).join(', ')}`);
     expect(new Set(wider.map((l) => l.shape)).size).toBe(new Set(laid.map((l) => l.shape)).size);
     const off = wider.filter((l) => Math.abs(l.plate.width - l.bar.width) > SUM_PX || Math.abs(l.plate.x - l.bar.x) > SUM_PX || l.lines !== l.count(nearRoom(l)))

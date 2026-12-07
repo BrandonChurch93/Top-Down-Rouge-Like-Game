@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, namePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
+import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -1031,12 +1031,24 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   );
   // Then a boss's name and its plate: the plate as wide as the name and the carry's margin, a name too wide for the bar on two lines on a bar-wide plate
   // one line higher, what hangs under the plate moved with its foot (the lead's ruling of Dec 6, 2026, 5:41 PM MT; src/ui/strip-words.ts `namePlates`).
-  const plated = namePlates(platedAs, (el) => {
+  /** The lines a trial box is told so that the breaker wraps the words in it: more than one. */
+  const WRAPPED = 2;
+  const wideOf = (el: LayoutElement): { said: string; wide: number; size: number; weight: number; line: number } | null => {
     const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
     const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
     if (said === null || el.size === undefined || measure === null) return null;
     const size = sizeAt(el, platedAs);
-    return { wide: measure(said, size), size, weight: textPaint(el.style).weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+    return { said, wide: measure(said, size), size, weight: textPaint(el.style).weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+  };
+  const named = namePlates(platedAs, wideOf);
+  // Then the got-away notice and its plate: the plate as wide as its sentence and the carry's margin, a sentence too wide for the bar on the lines the record's breaker
+  // makes of it on a bar-wide plate as high as its lines, the bar moved with its foot (the lead's order of Dec 6, 2026, 7:30 PM MT; src/ui/strip-words.ts `noticePlates`).
+  const plated = noticePlates(named, (el) => {
+    const of = wideOf(el);
+    if (of === null) return null;
+    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width (two lines told, so the words wrap).
+    const linesIn = (room: number): number => (of.wide <= room ? 1 : (linesTold({ ...el, box: [0, 0, room, of.line * WRAPPED], lines: WRAPPED, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said]).length);
+    return { ...of, linesIn };
   });
   const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
   // The strip's rooms end where the PAINT ends (the lead's rule of Dec 6, 2026, 1:48 AM MT; `paintedClear`): the part as the register lays it on its box.

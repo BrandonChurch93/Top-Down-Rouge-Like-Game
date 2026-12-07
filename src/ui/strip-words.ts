@@ -895,6 +895,115 @@ export function namePlates<F extends { shape: string; elements: LayoutElement[] 
   return laid === null ? file : { ...file, elements: laid };
 }
 
+/** THE PLATES THAT RUN WITH A SENTENCE WHICH NAMES A BOSS (src/ui/tail-plates.json `notices`): each with the beginning of the parts of the bar it stands over. */
+const NOTICE_BARS = (tailPlates as unknown as { notices: Record<string, string> }).notices;
+/** By such a plate, then window: the nearest a carried stud's end stands to the words' room, in the file's units (src/ui/name-plates.json `near`). */
+const NOTICE_NEAR = (namePlateRooms as unknown as { near: Record<string, Record<string, number>> }).near;
+/** What `noticePlates` is told of a sentence: as a name, and the fewest lines the record's breaker makes of it at its full size in a room of so many of the file's units. */
+export interface SentenceWide extends NameWide { linesIn: (room: number) => number }
+/**
+ * THE GOT-AWAY NOTICE AND ITS PLATE: THE PLATE RUNS WITH THE SENTENCE (the lead's order of Dec 6, 2026, 7:30 PM MT:
+ * "the got-away notice and the banner of the boss warning by the same rule"; the rule is his ruling of 5:41 PM MT:
+ * "the plate as wide as the name and the margin of the carry, never wider than the bar; a wider name on two lines
+ * on a bar-wide plate, the bar and its floor moved down one line"; his rule of a word in its box, point 4: "No
+ * ink on a border"). The files lay the plate for their sample's Runner and the game writes every Runner's name in
+ * the sentence: a longer name was drawn smaller on one line, and where the words wrap they stood on more lines
+ * than the plate is high.
+ * A plate the table names (src/ui/tail-plates.json `notices`) that holds ONE word and TWO studs as its children
+ * (the studs: its own parts, at one distance from its two ends), with a bar of the table's parts in the file (the
+ * widest such piece), is laid anew for the sentence it shows (`wordOf`), by the carry's own way:
+ *  - THE STUDS' AIR (the carried plate's note STUD AIR: "the stud a capital's height from the words"): the words'
+ *    room begins a capital's height from each stud's end, up to the carry's half unit; the file's own distance
+ *    where the file keeps that air;
+ *  - a sentence that the bar's width holds on one line with that air and the room the carry keeps clear at each
+ *    end of its sample (src/ui/name-plates.json `clear`) stands on ONE line on a plate as wide as that, about the
+ *    bar's middle; a window whose carried plates are all as wide as the bar has no such row and no such plate;
+ *  - a wider sentence stands on a plate AS WIDE AS THE BAR, over the bar, on the lines the record's breaker makes
+ *    of it at its full size; where the studs' air would cost a line more, the studs stand as near to the words as
+ *    the carry ever sets them in that window and no nearer (src/ui/name-plates.json `near`; the same note: "this
+ *    plate would take a line more (or lose its lead's size); the stud stands as near as before");
+ *  - the plate is AS HIGH AS ITS LINES and what the file's own plate keeps over its own (the words' note: "the
+ *    got-away plate follows its words, as high as the lines of the sentence it shows"), up to the half unit, its
+ *    top kept; each stud keeps its distance from its end and stands at the middle of the plate's height;
+ *  - up and down the sentence stands by its ink: the middle between its first line's capitals' top and its last
+ *    line's baseline at the plate's middle (the plate's face is level from rim to rim);
+ *  - what hangs under the plate (pinned to the window as the plate is, in the bar's columns, its middle under the
+ *    plate's foot: the bar) moves down or up by as much as the plate has grown or shrunk.
+ * PICK (the ruling says "two lines"; the bar of the upright phone holds the longest sentences on no fewer than
+ * three lines at the larger Text sizes, four at the largest): as many lines as the sentence needs at its full
+ * size, never a smaller size.
+ * The file is not changed: a copy is laid. Left as laid: a plate with no word or more than one, with studs other
+ * than a pair at one distance, no bar, no row of the tables, a sentence not known.
+ */
+export function noticePlates<F extends { shape: string; elements: LayoutElement[] }>(file: F, wordOf: (word: LayoutElement) => SentenceWide | null): F {
+  let laid: LayoutElement[] | null = null;
+  file.elements.forEach((plate, at) => {
+    const own = boxOf(plate);
+    const barParts = plate.part === undefined ? undefined : NOTICE_BARS[plate.part];
+    const kids = plate.children;
+    if (own === null || barParts === undefined || kids === undefined) return;
+    const near = NOTICE_NEAR[plate.part!]?.[file.shape];
+    if (near === undefined) return;
+    const boxes = kids.map((el, index) => ({ el, index, box: boxOf(el) })).filter((k): k is { el: LayoutElement; index: number; box: Box } => k.box !== null);
+    const said = boxes.filter((k) => isWord(k.el));
+    const studs = boxes.filter((k) => !isWord(k.el) && k.el.part?.startsWith(plate.part!) === true).sort((a, b) => a.box[0] - b.box[0]);
+    const now = laid ?? file.elements;
+    const bar = now.map((el) => ({ el, box: boxOf(el) })).filter((k): k is { el: LayoutElement; box: Box } => k.box !== null && k.el.part?.startsWith(barParts) === true).sort((a, b) => b.box[2] - a.box[2])[0];
+    const [word] = said;
+    const [first, last] = studs;
+    if (said.length !== 1 || word === undefined || studs.length !== HALF || first === undefined || last === undefined || bar === undefined) return;
+    const studEnd = first.box[0] + first.box[2];
+    const lastEnd = own[2] - last.box[0];
+    if (Math.abs(studEnd - lastEnd) > ROUNDING) return;
+    const name = wordOf(word.el);
+    const caps = name === null ? null : capsOf(name.size, name.weight);
+    if (name === null || caps === null || !(name.line > 0)) return;
+    const half = (units: number): number => Math.ceil(units / GRID - ROUNDING) * GRID;
+    // The studs' air: the file's own distance where the file keeps a capital's height (to its half unit), else that height up to the half unit.
+    const fullPad = Math.abs(word.box[0] - studEnd - caps) <= GRID + ROUNDING ? word.box[0] : half(studEnd + caps);
+    const nearPad = Math.min(fullPad, studEnd + near);
+    const clear = NAME_CLEAR[plate.part!]?.[file.shape];
+    const one = clear === undefined ? Number.POSITIVE_INFINITY : half(name.wide + clear * HALF) + fullPad * HALF;
+    let wide = one;
+    let pad = fullPad;
+    let lines = 1;
+    if (one > bar.box[2]) {
+      wide = bar.box[2];
+      const full = name.linesIn(wide - fullPad * HALF);
+      const fewest = name.linesIn(wide - nearPad * HALF);
+      pad = fewest < full ? nearPad : fullPad;
+      lines = Math.min(full, fewest);
+    }
+    if (!(lines >= 1) || !Number.isFinite(lines)) return;
+    // As high as its lines and what the file's plate keeps over its own lines; the carry lays both on half units.
+    const over = Math.floor((own[3] - (word.el.lines ?? 1) * name.line) / GRID + ROUNDING) * GRID;
+    const high = half(lines * name.line + over);
+    const x = wide === bar.box[2] ? bar.box[0] : Math.floor((midX(bar.box) - wide / HALF) / GRID + ROUNDING) * GRID;
+    // Up and down by the ink: the block's middle under the ink's by what the baseline stands under a line's middle less half the capitals.
+    const under = baseUnder(name.line, { rise: Math.round(LINE.rise * name.size), fall: Math.round(LINE.fall * name.size), unit: 1 });
+    const tall = lines * name.line;
+    const middle = high / HALF + name.line / HALF + caps / HALF - under;
+    const children = kids.slice();
+    const named: LayoutElement = { ...word.el, box: [pad, middle - tall / HALF, wide - pad * HALF, tall], lines, ...(lines > 1 && word.el.break === undefined ? { break: 'sentence' } : {}) };
+    delete (named as { valign?: unknown }).valign;
+    children[word.index] = named;
+    const studAt = (stud: Box): number => (high === own[3] ? stud[1] : Math.round((high - stud[3]) / HALF / GRID) * GRID);
+    children[first.index] = { ...first.el, box: [first.box[0], studAt(first.box), first.box[2], first.box[3]] };
+    children[last.index] = { ...last.el, box: [wide - lastEnd, studAt(last.box), last.box[2], last.box[3]] };
+    const out = laid ?? (laid = file.elements.slice());
+    out[at] = { ...plate, box: [x, own[1], wide, high], children };
+    const grown = high - own[3];
+    if (grown === 0) return;
+    file.elements.forEach((el, index) => {
+      const box = boxOf(el);
+      if (index === at || box === null || el.pin !== plate.pin) return;
+      if (box[0] < bar.box[0] - ROUNDING || box[0] + box[2] > bar.box[0] + bar.box[2] + ROUNDING || midY(box) <= own[1] + own[3]) return;
+      out[index] = { ...out[index]!, box: [box[0], box[1] + grown, box[2], box[3]] };
+    });
+  });
+  return laid === null ? file : { ...file, elements: laid };
+}
+
 /**
  * A PLATE'S OWN WORD THAT KEEPS THE SAME ROOM AT BOTH ENDS STANDS IN THE MIDDLE OF THE PLATE (the lead's rule
  * of a word in its box, Dec 6, 2026, 1:50 AM MT, points 1, 5 and 6: a head word stands on the middle of what
