@@ -21,7 +21,7 @@
  ],
  "overAtTick": 42,
  "reachL": 1.5,
- "madeFromTheCut": "afe034a7c9e9a2b63a6c9afac2fac6953f11ef365acad5c73ebb1d8a2b0d3a4f",
+ "madeFromTheCut": "d82e69caf55b80d3745a09489c7c2a3fb8cbc9920b492db0fddbf771db9f5c4f",
  "windows": {
   "wide": {
    "name": "wide screen",
@@ -58,344 +58,339 @@
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 883,
+        "pixelsChanged": 771,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.331,
-         -0.231
+         -0.344,
+         -0.653,
+         0.031,
+         -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1306,
+        "pixelsChanged": 1221,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.634,
-         0.425,
-         -0.184
+         -0.447,
+         -0.653,
+         0.031,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 1537,
+        "pixelsChanged": 1434,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.625,
-         0.509,
-         -0.119
+         -0.531,
+         -0.644,
+         0.031,
+         -0.194
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 883,
+        "pixelsChanged": 758,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.341,
-         -0.241
+         -0.344,
+         -0.653,
+         0.031,
+         -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1300,
+        "pixelsChanged": 1205,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.634,
-         0.425,
-         -0.184
+         -0.447,
+         -0.653,
+         0.031,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 1549,
+        "pixelsChanged": 1463,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.625,
-         0.509,
-         -0.119
+         -0.531,
+         -0.653,
+         0.031,
+         -0.194
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 864,
+        "pixelsChanged": 738,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.531,
-         0.331,
-         -0.138
+         -0.344,
+         -0.55,
+         0.031,
+         -0.222
         ]
        },
        "opening": {
-        "pixelsChanged": 1303,
+        "pixelsChanged": 1155,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.541,
-         0.425,
-         -0.063
+         -0.447,
+         -0.55,
+         0.031,
+         -0.175
         ]
        },
        "spread": {
-        "pixelsChanged": 1498,
+        "pixelsChanged": 1395,
         "boxFromHisPlaceL": [
-         0.013,
          -0.531,
-         0.5,
-         -0.016
+         -0.55,
+         0.031,
+         -0.128
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 848,
+        "pixelsChanged": 714,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.588,
-         0.331,
-         -0.222
+         -0.344,
+         -0.606,
+         0.031,
+         -0.278
         ]
        },
        "opening": {
-        "pixelsChanged": 1315,
+        "pixelsChanged": 1134,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.588,
-         0.425,
-         -0.138
+         -0.447,
+         -0.597,
+         0.031,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 1572,
+        "pixelsChanged": 1374,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.578,
-         0.509,
-         -0.081
+         -0.531,
+         -0.597,
+         0.031,
+         -0.184
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 845,
+        "pixelsChanged": 722,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.606,
-         0.331,
-         -0.25
+         -0.344,
+         -0.625,
+         0.031,
+         -0.306
         ]
        },
        "opening": {
-        "pixelsChanged": 1287,
+        "pixelsChanged": 1153,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.616,
-         0.425,
-         -0.175
+         -0.447,
+         -0.634,
+         0.031,
+         -0.25
         ]
        },
        "spread": {
-        "pixelsChanged": 1539,
+        "pixelsChanged": 1425,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.606,
-         0.509,
-         -0.109
+         -0.531,
+         -0.625,
+         0.031,
+         -0.184
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 880,
+        "pixelsChanged": 763,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.331,
-         -0.231
+         -0.344,
+         -0.653,
+         0.031,
+         -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1326,
+        "pixelsChanged": 1207,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.634,
-         0.425,
-         -0.184
+         -0.447,
+         -0.653,
+         0.031,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 1542,
+        "pixelsChanged": 1453,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.625,
-         0.5,
-         -0.119
+         -0.531,
+         -0.644,
+         0.031,
+         -0.194
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 859,
+        "pixelsChanged": 682,
         "boxFromHisPlaceL": [
-         0.05,
-         -0.681,
-         0.444,
-         -0.4
+         -0.278,
+         -0.663,
+         0.078,
+         -0.325
         ]
        },
        "opening": {
-        "pixelsChanged": 1282,
+        "pixelsChanged": 1083,
         "boxFromHisPlaceL": [
-         0.05,
-         -0.681,
-         0.556,
-         -0.344
+         -0.381,
+         -0.663,
+         0.088,
+         -0.25
         ]
        },
        "spread": {
-        "pixelsChanged": 1575,
+        "pixelsChanged": 1384,
         "boxFromHisPlaceL": [
-         0.05,
-         -0.681,
-         0.641,
-         -0.297
+         -0.466,
+         -0.653,
+         0.078,
+         -0.194
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 862,
+        "pixelsChanged": 710,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.616,
-         0.416,
-         -0.344
+         -0.306,
+         -0.606,
+         0.05,
+         -0.269
         ]
        },
        "opening": {
-        "pixelsChanged": 1291,
+        "pixelsChanged": 1134,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.528,
-         -0.288
+         -0.409,
+         -0.606,
+         0.059,
+         -0.194
         ]
        },
        "spread": {
-        "pixelsChanged": 1554,
+        "pixelsChanged": 1434,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.616,
-         0.612,
-         -0.241
+         -0.494,
+         -0.588,
+         0.05,
+         -0.138
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 876,
+       "pixelsChanged": 748,
        "boxFromHisPlaceL": [
-        -0.334,
-        -0.625,
-        -0.016,
-        -0.231
+        -0.034,
+        -0.644,
+        0.341,
+        -0.316
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1321,
+       "pixelsChanged": 1193,
        "boxFromHisPlaceL": [
-        -0.428,
-        -0.634,
-        -0.016,
-        -0.184
+        -0.034,
+        -0.644,
+        0.444,
+        -0.241
        ]
       },
       "looking left, gallop, spread": {
-       "pixelsChanged": 1549,
+       "pixelsChanged": 1440,
        "boxFromHisPlaceL": [
-        -0.503,
-        -0.625,
-        -0.006,
-        -0.119
+        -0.034,
+        -0.644,
+        0.528,
+        -0.194
        ]
       },
       "looking left, halt, folded": {
-       "pixelsChanged": 863,
+       "pixelsChanged": 708,
        "boxFromHisPlaceL": [
-        -0.419,
-        -0.616,
-        -0.025,
-        -0.344
+        -0.053,
+        -0.606,
+        0.303,
+        -0.269
        ]
       },
       "looking left, halt, opening": {
-       "pixelsChanged": 1283,
+       "pixelsChanged": 1136,
        "boxFromHisPlaceL": [
-        -0.522,
-        -0.625,
-        -0.025,
-        -0.288
+        -0.053,
+        -0.606,
+        0.406,
+        -0.194
        ]
       },
       "looking left, halt, spread": {
-       "pixelsChanged": 1567,
+       "pixelsChanged": 1443,
        "boxFromHisPlaceL": [
-        -0.616,
-        -0.616,
-        -0.025,
-        -0.241
+        -0.053,
+        -0.597,
+        0.491,
+        -0.138
        ]
       },
       "flash, folded": {
-       "pixelsChanged": 214,
-       "boxFromHisPlaceL": [
-        0.191,
-        -0.531,
-        0.331,
-        -0.241
-       ]
+       "pixelsChanged": 1,
+       "insideTheWhiteShape": true
       },
       "flash, spread": {
-       "pixelsChanged": 698,
+       "pixelsChanged": 251,
        "boxFromHisPlaceL": [
-        0.069,
-        -0.503,
-        0.5,
-        -0.119
+        -0.531,
+        -0.391,
+        -0.091,
+        -0.203
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 999,
+       "pixelsChanged": 762,
        "boxFromHisPlaceL": [
-        0.144,
-        -0.625,
-        0.519,
-        -0.222
+        -0.212,
+        -0.653,
+        0.163,
+        -0.316
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2014,
+       "pixelsChanged": 1601,
        "boxFromHisPlaceL": [
-        0.134,
-        -0.625,
-        0.697,
-        -0.063
+        -0.466,
+        -0.644,
+        0.163,
+        -0.175
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 807,
+       "pixelsChanged": 901,
        "boxFromHisPlaceL": [
-        0.078,
-        -0.653,
-        0.5,
-        -0.391
+        -0.222,
+        -0.644,
+        0.116,
+        -0.25
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 873,
+       "pixelsChanged": 778,
        "boxFromHisPlaceL": [
-        0.041,
-        -1.075,
-        0.491,
-        -0.831
+        -0.1,
+        -0.944,
+        0.134,
+        -0.484
        ]
       }
      },
@@ -413,351 +408,346 @@
      ],
      "haltStepL": [
       -0.028,
-      0.065
+      0.057
      ]
     },
     "the darkest": {
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 883,
+        "pixelsChanged": 768,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.331,
-         -0.231
+         -0.344,
+         -0.644,
+         0.031,
+         -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1299,
+        "pixelsChanged": 1226,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.425,
-         -0.184
+         -0.447,
+         -0.653,
+         0.031,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 1515,
+        "pixelsChanged": 1434,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.616,
-         0.509,
-         -0.119
+         -0.531,
+         -0.644,
+         0.031,
+         -0.184
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 877,
+        "pixelsChanged": 754,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.341,
-         -0.241
+         -0.344,
+         -0.644,
+         0.031,
+         -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1296,
+        "pixelsChanged": 1201,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.425,
-         -0.184
+         -0.447,
+         -0.644,
+         0.031,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 1533,
+        "pixelsChanged": 1440,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.616,
-         0.509,
-         -0.119
+         -0.531,
+         -0.644,
+         0.031,
+         -0.184
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 860,
+        "pixelsChanged": 723,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.522,
-         0.331,
-         -0.128
+         -0.344,
+         -0.541,
+         0.031,
+         -0.222
         ]
        },
        "opening": {
-        "pixelsChanged": 1296,
+        "pixelsChanged": 1146,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.531,
-         0.425,
-         -0.063
+         -0.447,
+         -0.55,
+         0.031,
+         -0.175
         ]
        },
        "spread": {
-        "pixelsChanged": 1494,
+        "pixelsChanged": 1377,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.522,
-         0.5,
-         -0.006
+         -0.531,
+         -0.531,
+         0.031,
+         -0.128
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 844,
+        "pixelsChanged": 717,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.578,
-         0.331,
-         -0.222
+         -0.344,
+         -0.597,
+         0.031,
+         -0.278
         ]
        },
        "opening": {
-        "pixelsChanged": 1303,
+        "pixelsChanged": 1132,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.578,
-         0.425,
-         -0.138
+         -0.447,
+         -0.597,
+         0.031,
+         -0.231
         ]
        },
        "spread": {
-        "pixelsChanged": 1575,
+        "pixelsChanged": 1363,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.578,
-         0.509,
-         -0.072
+         -0.531,
+         -0.588,
+         0.031,
+         -0.184
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 839,
+        "pixelsChanged": 720,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.606,
-         0.331,
-         -0.25
+         -0.344,
+         -0.634,
+         0.031,
+         -0.306
         ]
        },
        "opening": {
-        "pixelsChanged": 1279,
+        "pixelsChanged": 1145,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.616,
-         0.425,
-         -0.166
+         -0.447,
+         -0.634,
+         0.031,
+         -0.25
         ]
        },
        "spread": {
-        "pixelsChanged": 1545,
+        "pixelsChanged": 1410,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.606,
-         0.509,
-         -0.1
+         -0.531,
+         -0.616,
+         0.031,
+         -0.175
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 882,
+        "pixelsChanged": 757,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.331,
-         -0.231
+         -0.344,
+         -0.634,
+         0.031,
+         -0.316
         ]
        },
        "opening": {
-        "pixelsChanged": 1314,
+        "pixelsChanged": 1201,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.625,
-         0.425,
-         -0.175
+         -0.447,
+         -0.644,
+         0.031,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 1532,
+        "pixelsChanged": 1431,
         "boxFromHisPlaceL": [
-         0.013,
-         -0.616,
-         0.5,
-         -0.119
+         -0.531,
+         -0.634,
+         0.031,
+         -0.184
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 851,
+        "pixelsChanged": 675,
         "boxFromHisPlaceL": [
-         0.05,
-         -0.672,
-         0.444,
-         -0.4
+         -0.278,
+         -0.663,
+         0.078,
+         -0.325
         ]
        },
        "opening": {
-        "pixelsChanged": 1283,
+        "pixelsChanged": 1068,
         "boxFromHisPlaceL": [
-         0.05,
-         -0.681,
-         0.556,
-         -0.344
+         -0.381,
+         -0.672,
+         0.088,
+         -0.25
         ]
        },
        "spread": {
-        "pixelsChanged": 1579,
+        "pixelsChanged": 1377,
         "boxFromHisPlaceL": [
-         0.05,
-         -0.672,
-         0.641,
-         -0.288
+         -0.466,
+         -0.653,
+         0.078,
+         -0.194
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 855,
+        "pixelsChanged": 700,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.616,
-         0.416,
-         -0.344
+         -0.306,
+         -0.606,
+         0.05,
+         -0.259
         ]
        },
        "opening": {
-        "pixelsChanged": 1290,
+        "pixelsChanged": 1126,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.616,
-         0.528,
-         -0.278
+         -0.409,
+         -0.606,
+         0.059,
+         -0.184
         ]
        },
        "spread": {
-        "pixelsChanged": 1554,
+        "pixelsChanged": 1430,
         "boxFromHisPlaceL": [
-         0.022,
-         -0.616,
-         0.612,
-         -0.231
+         -0.494,
+         -0.588,
+         0.05,
+         -0.128
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 876,
+       "pixelsChanged": 755,
        "boxFromHisPlaceL": [
-        -0.334,
-        -0.625,
-        -0.016,
-        -0.231
+        -0.034,
+        -0.644,
+        0.341,
+        -0.316
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1318,
+       "pixelsChanged": 1192,
        "boxFromHisPlaceL": [
-        -0.428,
-        -0.625,
-        -0.016,
-        -0.175
-       ]
-      },
-      "looking left, gallop, spread": {
-       "pixelsChanged": 1525,
-       "boxFromHisPlaceL": [
-        -0.503,
-        -0.616,
-        -0.006,
-        -0.119
-       ]
-      },
-      "looking left, halt, folded": {
-       "pixelsChanged": 857,
-       "boxFromHisPlaceL": [
-        -0.419,
-        -0.616,
-        -0.025,
-        -0.344
-       ]
-      },
-      "looking left, halt, opening": {
-       "pixelsChanged": 1282,
-       "boxFromHisPlaceL": [
-        -0.522,
-        -0.616,
-        -0.025,
-        -0.278
-       ]
-      },
-      "looking left, halt, spread": {
-       "pixelsChanged": 1560,
-       "boxFromHisPlaceL": [
-        -0.616,
-        -0.616,
-        -0.025,
-        -0.231
-       ]
-      },
-      "flash, folded": {
-       "pixelsChanged": 212,
-       "boxFromHisPlaceL": [
-        0.181,
-        -0.522,
-        0.331,
+        -0.034,
+        -0.644,
+        0.444,
         -0.241
        ]
       },
-      "flash, spread": {
-       "pixelsChanged": 685,
+      "looking left, gallop, spread": {
+       "pixelsChanged": 1423,
        "boxFromHisPlaceL": [
-        0.059,
-        -0.494,
-        0.5,
-        -0.119
+        -0.034,
+        -0.644,
+        0.528,
+        -0.184
+       ]
+      },
+      "looking left, halt, folded": {
+       "pixelsChanged": 710,
+       "boxFromHisPlaceL": [
+        -0.053,
+        -0.606,
+        0.303,
+        -0.259
+       ]
+      },
+      "looking left, halt, opening": {
+       "pixelsChanged": 1132,
+       "boxFromHisPlaceL": [
+        -0.053,
+        -0.606,
+        0.406,
+        -0.184
+       ]
+      },
+      "looking left, halt, spread": {
+       "pixelsChanged": 1441,
+       "boxFromHisPlaceL": [
+        -0.053,
+        -0.588,
+        0.491,
+        -0.128
+       ]
+      },
+      "flash, folded": {
+       "pixelsChanged": 0,
+       "insideTheWhiteShape": true
+      },
+      "flash, spread": {
+       "pixelsChanged": 239,
+       "boxFromHisPlaceL": [
+        -0.531,
+        -0.381,
+        -0.062,
+        -0.194
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 1012,
+       "pixelsChanged": 762,
        "boxFromHisPlaceL": [
-        0.144,
-        -0.625,
-        0.519,
-        -0.213
+        -0.212,
+        -0.644,
+        0.163,
+        -0.316
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2001,
+       "pixelsChanged": 1604,
        "boxFromHisPlaceL": [
-        0.134,
-        -0.616,
-        0.697,
-        -0.063
+        -0.466,
+        -0.644,
+        0.163,
+        -0.166
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 811,
+       "pixelsChanged": 892,
        "boxFromHisPlaceL": [
-        0.078,
-        -0.653,
-        0.5,
-        -0.381
+        -0.222,
+        -0.634,
+        0.116,
+        -0.25
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 864,
+       "pixelsChanged": 769,
        "boxFromHisPlaceL": [
-        0.041,
-        -1.075,
-        0.491,
-        -0.822
+        -0.091,
+        -0.934,
+        0.134,
+        -0.484
        ]
       }
      },
@@ -775,7 +765,754 @@
      ],
      "haltStepL": [
       -0.028,
-      0.056
+      0.057
+     ]
+    }
+   }
+  },
+  "ipad": {
+   "name": "iPad",
+   "width": 2048,
+   "height": 1536,
+   "pxPerL": 131.37926125559483,
+   "steps": [
+    2,
+    23
+   ],
+   "foesOnTheField": 0,
+   "places": [
+    [
+     -4.26,
+     0.57
+    ],
+    [
+     4.57,
+     0.87
+    ]
+   ],
+   "keysLaidAtStep": {
+    "gallop-1": 2,
+    "halt-1": 2,
+    "gallop-2": 5,
+    "gallop-3": 9,
+    "gallop-4": 13,
+    "gallop-5": 18,
+    "halt-2": 20,
+    "gallop-6": 22
+   },
+   "floors": {
+    "the palest": {
+     "keys": {
+      "gallop-1": {
+       "folded": {
+        "pixelsChanged": 1158,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.646,
+         0.027,
+         -0.311
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1859,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.646,
+         0.034,
+         -0.235
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2203,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.639,
+         0.027,
+         -0.19
+        ]
+       }
+      },
+      "gallop-2": {
+       "folded": {
+        "pixelsChanged": 1140,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.646,
+         0.027,
+         -0.311
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1851,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.639,
+         0.034,
+         -0.235
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2222,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.639,
+         0.027,
+         -0.19
+        ]
+       }
+      },
+      "gallop-3": {
+       "folded": {
+        "pixelsChanged": 1124,
+        "boxFromHisPlaceL": [
+         -0.346,
+         -0.547,
+         0.034,
+         -0.212
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1757,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.555,
+         0.034,
+         -0.174
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2144,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.532,
+         0.034,
+         -0.121
+        ]
+       }
+      },
+      "gallop-4": {
+       "folded": {
+        "pixelsChanged": 1080,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.601,
+         0.027,
+         -0.273
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1741,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.593,
+         0.034,
+         -0.228
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2066,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.585,
+         0.034,
+         -0.182
+        ]
+       }
+      },
+      "gallop-5": {
+       "folded": {
+        "pixelsChanged": 1094,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.631,
+         0.027,
+         -0.304
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1756,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.631,
+         0.034,
+         -0.251
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2152,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.623,
+         0.027,
+         -0.174
+        ]
+       }
+      },
+      "gallop-6": {
+       "folded": {
+        "pixelsChanged": 1149,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.646,
+         0.034,
+         -0.311
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1841,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.646,
+         0.034,
+         -0.235
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2198,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.639,
+         0.034,
+         -0.19
+        ]
+       }
+      },
+      "halt-1": {
+       "folded": {
+        "pixelsChanged": 1052,
+        "boxFromHisPlaceL": [
+         -0.278,
+         -0.669,
+         0.08,
+         -0.319
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1632,
+        "boxFromHisPlaceL": [
+         -0.377,
+         -0.662,
+         0.08,
+         -0.243
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2101,
+        "boxFromHisPlaceL": [
+         -0.46,
+         -0.646,
+         0.08,
+         -0.19
+        ]
+       }
+      },
+      "halt-2": {
+       "folded": {
+        "pixelsChanged": 1071,
+        "boxFromHisPlaceL": [
+         -0.308,
+         -0.601,
+         0.049,
+         -0.258
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1724,
+        "boxFromHisPlaceL": [
+         -0.407,
+         -0.601,
+         0.057,
+         -0.182
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2172,
+        "boxFromHisPlaceL": [
+         -0.491,
+         -0.578,
+         0.049,
+         -0.129
+        ]
+       }
+      }
+     },
+     "more": {
+      "looking left, gallop, folded": {
+       "pixelsChanged": 1114,
+       "boxFromHisPlaceL": [
+        -0.034,
+        -0.639,
+        0.339,
+        -0.311
+       ]
+      },
+      "looking left, gallop, opening": {
+       "pixelsChanged": 1825,
+       "boxFromHisPlaceL": [
+        -0.034,
+        -0.646,
+        0.445,
+        -0.235
+       ]
+      },
+      "looking left, gallop, spread": {
+       "pixelsChanged": 2180,
+       "boxFromHisPlaceL": [
+        -0.034,
+        -0.639,
+        0.529,
+        -0.19
+       ]
+      },
+      "looking left, halt, folded": {
+       "pixelsChanged": 1094,
+       "boxFromHisPlaceL": [
+        -0.057,
+        -0.601,
+        0.301,
+        -0.258
+       ]
+      },
+      "looking left, halt, opening": {
+       "pixelsChanged": 1728,
+       "boxFromHisPlaceL": [
+        -0.057,
+        -0.601,
+        0.407,
+        -0.182
+       ]
+      },
+      "looking left, halt, spread": {
+       "pixelsChanged": 2202,
+       "boxFromHisPlaceL": [
+        -0.057,
+        -0.585,
+        0.491,
+        -0.129
+       ]
+      },
+      "flash, folded": {
+       "pixelsChanged": 2,
+       "insideTheWhiteShape": true
+      },
+      "flash, spread": {
+       "pixelsChanged": 366,
+       "boxFromHisPlaceL": [
+        -0.529,
+        -0.388,
+        -0.088,
+        -0.205
+       ]
+      },
+      "hurt, folded": {
+       "pixelsChanged": 1146,
+       "boxFromHisPlaceL": [
+        -0.209,
+        -0.639,
+        0.164,
+        -0.311
+       ]
+      },
+      "hurt, spread": {
+       "pixelsChanged": 2436,
+       "boxFromHisPlaceL": [
+        -0.46,
+        -0.639,
+        0.164,
+        -0.167
+       ]
+      },
+      "the fall, rear-1, folded": {
+       "pixelsChanged": 1353,
+       "boxFromHisPlaceL": [
+        -0.217,
+        -0.631,
+        0.118,
+        -0.243
+       ]
+      },
+      "the fall, rear-2, folded": {
+       "pixelsChanged": 1164,
+       "boxFromHisPlaceL": [
+        -0.08,
+        -0.936,
+        0.141,
+        -0.479
+       ]
+      }
+     },
+     "beatProven": [
+      {
+       "ticksAfterTheSweep": 32,
+       "isTheStillOf": "opening",
+       "key": "gallop-1"
+      },
+      {
+       "ticksAfterTheSweep": 42,
+       "isTheStillOf": "folded",
+       "key": "gallop-1"
+      }
+     ],
+     "haltStepL": [
+      -0.03,
+      0.068
+     ]
+    },
+    "the darkest": {
+     "keys": {
+      "gallop-1": {
+       "folded": {
+        "pixelsChanged": 1167,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.646,
+         0.027,
+         -0.319
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1840,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.654,
+         0.034,
+         -0.243
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2179,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.639,
+         0.027,
+         -0.19
+        ]
+       }
+      },
+      "gallop-2": {
+       "folded": {
+        "pixelsChanged": 1154,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.639,
+         0.034,
+         -0.319
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1821,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.639,
+         0.034,
+         -0.243
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2215,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.639,
+         0.034,
+         -0.19
+        ]
+       }
+      },
+      "gallop-3": {
+       "folded": {
+        "pixelsChanged": 1104,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.555,
+         0.034,
+         -0.22
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1742,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.555,
+         0.034,
+         -0.174
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2079,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.532,
+         0.034,
+         -0.129
+        ]
+       }
+      },
+      "gallop-4": {
+       "folded": {
+        "pixelsChanged": 1088,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.593,
+         0.027,
+         -0.273
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1724,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.601,
+         0.034,
+         -0.235
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2088,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.585,
+         0.034,
+         -0.182
+        ]
+       }
+      },
+      "gallop-5": {
+       "folded": {
+        "pixelsChanged": 1088,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.631,
+         0.027,
+         -0.311
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1755,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.639,
+         0.034,
+         -0.251
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2142,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.623,
+         0.027,
+         -0.182
+        ]
+       }
+      },
+      "gallop-6": {
+       "folded": {
+        "pixelsChanged": 1152,
+        "boxFromHisPlaceL": [
+         -0.339,
+         -0.646,
+         0.034,
+         -0.319
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1826,
+        "boxFromHisPlaceL": [
+         -0.445,
+         -0.646,
+         0.034,
+         -0.243
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2171,
+        "boxFromHisPlaceL": [
+         -0.529,
+         -0.646,
+         0.034,
+         -0.19
+        ]
+       }
+      },
+      "halt-1": {
+       "folded": {
+        "pixelsChanged": 1058,
+        "boxFromHisPlaceL": [
+         -0.278,
+         -0.662,
+         0.08,
+         -0.327
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1649,
+        "boxFromHisPlaceL": [
+         -0.377,
+         -0.684,
+         0.088,
+         -0.251
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2096,
+        "boxFromHisPlaceL": [
+         -0.46,
+         -0.654,
+         0.08,
+         -0.197
+        ]
+       }
+      },
+      "halt-2": {
+       "folded": {
+        "pixelsChanged": 1064,
+        "boxFromHisPlaceL": [
+         -0.308,
+         -0.608,
+         0.049,
+         -0.266
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1716,
+        "boxFromHisPlaceL": [
+         -0.407,
+         -0.608,
+         0.057,
+         -0.19
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2169,
+        "boxFromHisPlaceL": [
+         -0.491,
+         -0.601,
+         0.049,
+         -0.136
+        ]
+       }
+      }
+     },
+     "more": {
+      "looking left, gallop, folded": {
+       "pixelsChanged": 1150,
+       "boxFromHisPlaceL": [
+        -0.034,
+        -0.646,
+        0.339,
+        -0.319
+       ]
+      },
+      "looking left, gallop, opening": {
+       "pixelsChanged": 1796,
+       "boxFromHisPlaceL": [
+        -0.034,
+        -0.646,
+        0.445,
+        -0.243
+       ]
+      },
+      "looking left, gallop, spread": {
+       "pixelsChanged": 2141,
+       "boxFromHisPlaceL": [
+        -0.034,
+        -0.646,
+        0.529,
+        -0.19
+       ]
+      },
+      "looking left, halt, folded": {
+       "pixelsChanged": 1084,
+       "boxFromHisPlaceL": [
+        -0.057,
+        -0.608,
+        0.308,
+        -0.266
+       ]
+      },
+      "looking left, halt, opening": {
+       "pixelsChanged": 1708,
+       "boxFromHisPlaceL": [
+        -0.057,
+        -0.608,
+        0.407,
+        -0.19
+       ]
+      },
+      "looking left, halt, spread": {
+       "pixelsChanged": 2175,
+       "boxFromHisPlaceL": [
+        -0.057,
+        -0.601,
+        0.491,
+        -0.136
+       ]
+      },
+      "flash, folded": {
+       "pixelsChanged": 2,
+       "insideTheWhiteShape": true
+      },
+      "flash, spread": {
+       "pixelsChanged": 363,
+       "boxFromHisPlaceL": [
+        -0.529,
+        -0.388,
+        -0.065,
+        -0.197
+       ]
+      },
+      "hurt, folded": {
+       "pixelsChanged": 1144,
+       "boxFromHisPlaceL": [
+        -0.209,
+        -0.646,
+        0.164,
+        -0.319
+       ]
+      },
+      "hurt, spread": {
+       "pixelsChanged": 2419,
+       "boxFromHisPlaceL": [
+        -0.46,
+        -0.639,
+        0.164,
+        -0.174
+       ]
+      },
+      "the fall, rear-1, folded": {
+       "pixelsChanged": 1351,
+       "boxFromHisPlaceL": [
+        -0.217,
+        -0.639,
+        0.118,
+        -0.251
+       ]
+      },
+      "the fall, rear-2, folded": {
+       "pixelsChanged": 1173,
+       "boxFromHisPlaceL": [
+        -0.088,
+        -0.943,
+        0.141,
+        -0.486
+       ]
+      }
+     },
+     "beatProven": [
+      {
+       "ticksAfterTheSweep": 32,
+       "isTheStillOf": "opening",
+       "key": "gallop-1"
+      },
+      {
+       "ticksAfterTheSweep": 42,
+       "isTheStillOf": "folded",
+       "key": "gallop-1"
+      }
+     ],
+     "haltStepL": [
+      -0.03,
+      0.054
      ]
     }
    }
@@ -815,344 +1552,339 @@
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 1287,
+        "pixelsChanged": 1117,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.622,
-         0.339,
-         -0.234
+         -0.338,
+         -0.638,
+         0.028,
+         -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1906,
+        "pixelsChanged": 1761,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.63,
-         0.424,
-         -0.187
+         -0.447,
+         -0.646,
+         0.035,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 2220,
+        "pixelsChanged": 2089,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.622,
-         0.51,
-         -0.117
+         -0.532,
+         -0.646,
+         0.028,
+         -0.187
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 1278,
+        "pixelsChanged": 1109,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.622,
-         0.339,
-         -0.234
+         -0.338,
+         -0.638,
+         0.035,
+         -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1883,
+        "pixelsChanged": 1731,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.63,
-         0.424,
-         -0.187
+         -0.447,
+         -0.638,
+         0.035,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 2242,
+        "pixelsChanged": 2117,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.622,
-         0.51,
-         -0.117
+         -0.532,
+         -0.638,
+         0.035,
+         -0.187
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 1266,
+        "pixelsChanged": 1057,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.529,
-         0.339,
-         -0.132
+         -0.338,
+         -0.552,
+         0.035,
+         -0.218
         ]
        },
        "opening": {
-        "pixelsChanged": 1876,
+        "pixelsChanged": 1680,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.537,
-         0.424,
-         -0.062
+         -0.447,
+         -0.552,
+         0.035,
+         -0.171
         ]
        },
        "spread": {
-        "pixelsChanged": 2187,
+        "pixelsChanged": 2017,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.521,
-         0.502,
-         -0.008
+         -0.532,
+         -0.545,
+         0.035,
+         -0.125
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 1230,
+        "pixelsChanged": 1038,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.583,
-         0.339,
-         -0.226
+         -0.338,
+         -0.599,
+         0.028,
+         -0.272
         ]
        },
        "opening": {
-        "pixelsChanged": 1935,
+        "pixelsChanged": 1649,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.583,
-         0.424,
-         -0.14
+         -0.447,
+         -0.591,
+         0.035,
+         -0.234
         ]
        },
        "spread": {
-        "pixelsChanged": 2291,
+        "pixelsChanged": 1975,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.576,
-         0.502,
-         -0.078
+         -0.532,
+         -0.591,
+         0.035,
+         -0.187
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 1231,
+        "pixelsChanged": 1043,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.607,
-         0.339,
-         -0.249
+         -0.338,
+         -0.622,
+         0.028,
+         -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1887,
+        "pixelsChanged": 1675,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.615,
-         0.424,
-         -0.171
+         -0.447,
+         -0.638,
+         0.035,
+         -0.249
         ]
        },
        "spread": {
-        "pixelsChanged": 2256,
+        "pixelsChanged": 2058,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.607,
-         0.51,
-         -0.101
+         -0.532,
+         -0.622,
+         0.028,
+         -0.179
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 1286,
+        "pixelsChanged": 1104,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.622,
-         0.339,
-         -0.226
+         -0.338,
+         -0.638,
+         0.035,
+         -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1923,
+        "pixelsChanged": 1736,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.63,
-         0.424,
-         -0.179
+         -0.447,
+         -0.646,
+         0.035,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 2251,
+        "pixelsChanged": 2075,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.622,
-         0.502,
-         -0.117
+         -0.532,
+         -0.646,
+         0.035,
+         -0.187
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 1253,
+        "pixelsChanged": 1003,
         "boxFromHisPlaceL": [
-         0.051,
-         -0.677,
-         0.448,
-         -0.397
+         -0.276,
+         -0.669,
+         0.082,
+         -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1860,
+        "pixelsChanged": 1565,
         "boxFromHisPlaceL": [
-         0.051,
-         -0.685,
-         0.556,
-         -0.342
+         -0.377,
+         -0.677,
+         0.082,
+         -0.249
         ]
        },
        "spread": {
-        "pixelsChanged": 2294,
+        "pixelsChanged": 2020,
         "boxFromHisPlaceL": [
-         0.051,
-         -0.677,
-         0.642,
-         -0.296
+         -0.462,
+         -0.653,
+         0.082,
+         -0.195
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 1264,
+        "pixelsChanged": 1014,
         "boxFromHisPlaceL": [
-         0.028,
-         -0.615,
-         0.416,
-         -0.342
+         -0.307,
+         -0.607,
+         0.051,
+         -0.265
         ]
        },
        "opening": {
-        "pixelsChanged": 1863,
+        "pixelsChanged": 1649,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.622,
-         0.525,
-         -0.28
+         -0.408,
+         -0.607,
+         0.059,
+         -0.187
         ]
        },
        "spread": {
-        "pixelsChanged": 2262,
+        "pixelsChanged": 2092,
         "boxFromHisPlaceL": [
-         0.028,
-         -0.615,
-         0.611,
-         -0.234
+         -0.493,
+         -0.599,
+         0.051,
+         -0.132
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 1284,
+       "pixelsChanged": 1104,
        "boxFromHisPlaceL": [
-        -0.338,
-        -0.622,
-        -0.019,
-        -0.226
+        -0.035,
+        -0.638,
+        0.339,
+        -0.311
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1928,
+       "pixelsChanged": 1735,
        "boxFromHisPlaceL": [
-        -0.423,
-        -0.63,
-        -0.019,
-        -0.179
+        -0.035,
+        -0.646,
+        0.448,
+        -0.241
        ]
       },
       "looking left, gallop, spread": {
-       "pixelsChanged": 2250,
+       "pixelsChanged": 2084,
        "boxFromHisPlaceL": [
-        -0.509,
-        -0.622,
-        -0.011,
-        -0.117
+        -0.035,
+        -0.646,
+        0.533,
+        -0.187
        ]
       },
       "looking left, halt, folded": {
-       "pixelsChanged": 1264,
+       "pixelsChanged": 1024,
        "boxFromHisPlaceL": [
-        -0.416,
-        -0.615,
-        -0.027,
-        -0.342
+        -0.05,
+        -0.607,
+        0.308,
+        -0.265
        ]
       },
       "looking left, halt, opening": {
-       "pixelsChanged": 1861,
+       "pixelsChanged": 1658,
        "boxFromHisPlaceL": [
-        -0.525,
-        -0.622,
-        -0.019,
-        -0.28
+        -0.058,
+        -0.607,
+        0.409,
+        -0.187
        ]
       },
       "looking left, halt, spread": {
-       "pixelsChanged": 2266,
+       "pixelsChanged": 2084,
        "boxFromHisPlaceL": [
-        -0.61,
-        -0.615,
-        -0.027,
-        -0.234
+        -0.05,
+        -0.599,
+        0.486,
+        -0.132
        ]
       },
       "flash, folded": {
-       "pixelsChanged": 304,
-       "boxFromHisPlaceL": [
-        0.175,
-        -0.529,
-        0.339,
-        -0.234
-       ]
+       "pixelsChanged": 2,
+       "insideTheWhiteShape": true
       },
       "flash, spread": {
-       "pixelsChanged": 1002,
+       "pixelsChanged": 377,
        "boxFromHisPlaceL": [
-        0.059,
-        -0.49,
-        0.502,
-        -0.117
+        -0.532,
+        -0.389,
+        -0.066,
+        -0.195
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 1469,
+       "pixelsChanged": 1117,
        "boxFromHisPlaceL": [
-        0.152,
-        -0.622,
-        0.525,
-        -0.218
+        -0.214,
+        -0.638,
+        0.168,
+        -0.311
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2912,
+       "pixelsChanged": 2329,
        "boxFromHisPlaceL": [
-        0.136,
-        -0.622,
-        0.696,
-        -0.062
+        -0.462,
+        -0.638,
+        0.168,
+        -0.171
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 1177,
+       "pixelsChanged": 1296,
        "boxFromHisPlaceL": [
-        0.074,
-        -0.653,
-        0.502,
-        -0.381
+        -0.221,
+        -0.63,
+        0.121,
+        -0.241
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 1263,
+       "pixelsChanged": 1107,
        "boxFromHisPlaceL": [
-        0.043,
-        -1.073,
-        0.494,
-        -0.825
+        -0.097,
+        -0.941,
+        0.136,
+        -0.482
        ]
       }
      },
@@ -1169,7 +1901,7 @@
       }
      ],
      "haltStepL": [
-      -0.023,
+      -0.031,
       0.062
      ]
     },
@@ -1177,344 +1909,339 @@
      "keys": {
       "gallop-1": {
        "folded": {
-        "pixelsChanged": 1271,
+        "pixelsChanged": 1119,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.63,
-         0.339,
-         -0.234
+         -0.338,
+         -0.653,
+         0.035,
+         -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1881,
+        "pixelsChanged": 1771,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.63,
-         0.424,
-         -0.187
+         -0.447,
+         -0.653,
+         0.035,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 2200,
+        "pixelsChanged": 2082,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.622,
-         0.51,
-         -0.125
+         -0.525,
+         -0.646,
+         0.035,
+         -0.195
         ]
        }
       },
       "gallop-2": {
        "folded": {
-        "pixelsChanged": 1277,
+        "pixelsChanged": 1086,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.63,
-         0.339,
-         -0.241
+         -0.338,
+         -0.646,
+         0.035,
+         -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1878,
+        "pixelsChanged": 1745,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.63,
-         0.424,
-         -0.187
+         -0.447,
+         -0.646,
+         0.035,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 2215,
+        "pixelsChanged": 2096,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.622,
-         0.51,
-         -0.125
+         -0.525,
+         -0.646,
+         0.035,
+         -0.195
         ]
        }
       },
       "gallop-3": {
        "folded": {
-        "pixelsChanged": 1256,
+        "pixelsChanged": 1060,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.529,
-         0.339,
-         -0.14
+         -0.338,
+         -0.552,
+         0.035,
+         -0.226
         ]
        },
        "opening": {
-        "pixelsChanged": 1880,
+        "pixelsChanged": 1667,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.537,
-         0.432,
-         -0.062
+         -0.447,
+         -0.56,
+         0.035,
+         -0.179
         ]
        },
        "spread": {
-        "pixelsChanged": 2175,
+        "pixelsChanged": 2019,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.529,
-         0.51,
-         -0.016
+         -0.532,
+         -0.537,
+         0.035,
+         -0.132
         ]
        }
       },
       "gallop-4": {
        "folded": {
-        "pixelsChanged": 1216,
+        "pixelsChanged": 1035,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.583,
-         0.339,
-         -0.226
+         -0.338,
+         -0.607,
+         0.035,
+         -0.28
         ]
        },
        "opening": {
-        "pixelsChanged": 1892,
+        "pixelsChanged": 1631,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.591,
-         0.424,
-         -0.14
+         -0.447,
+         -0.599,
+         0.035,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 2269,
+        "pixelsChanged": 1981,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.583,
-         0.51,
-         -0.078
+         -0.532,
+         -0.591,
+         0.035,
+         -0.187
         ]
        }
       },
       "gallop-5": {
        "folded": {
-        "pixelsChanged": 1224,
+        "pixelsChanged": 1039,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.615,
-         0.339,
-         -0.249
+         -0.338,
+         -0.638,
+         0.035,
+         -0.311
         ]
        },
        "opening": {
-        "pixelsChanged": 1860,
+        "pixelsChanged": 1674,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.615,
-         0.424,
-         -0.171
+         -0.447,
+         -0.63,
+         0.035,
+         -0.257
         ]
        },
        "spread": {
-        "pixelsChanged": 2233,
+        "pixelsChanged": 2035,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.607,
-         0.51,
-         -0.109
+         -0.525,
+         -0.63,
+         0.035,
+         -0.179
         ]
        }
       },
       "gallop-6": {
        "folded": {
-        "pixelsChanged": 1277,
+        "pixelsChanged": 1092,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.63,
-         0.339,
-         -0.234
+         -0.338,
+         -0.646,
+         0.035,
+         -0.319
         ]
        },
        "opening": {
-        "pixelsChanged": 1914,
+        "pixelsChanged": 1741,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.63,
-         0.424,
-         -0.179
+         -0.447,
+         -0.646,
+         0.035,
+         -0.241
         ]
        },
        "spread": {
-        "pixelsChanged": 2229,
+        "pixelsChanged": 2084,
         "boxFromHisPlaceL": [
-         0.012,
-         -0.622,
-         0.51,
-         -0.125
+         -0.532,
+         -0.646,
+         0.035,
+         -0.195
         ]
        }
       },
       "halt-1": {
        "folded": {
-        "pixelsChanged": 1231,
+        "pixelsChanged": 988,
         "boxFromHisPlaceL": [
-         0.051,
-         -0.677,
-         0.448,
-         -0.405
+         -0.276,
+         -0.669,
+         0.082,
+         -0.327
         ]
        },
        "opening": {
-        "pixelsChanged": 1873,
+        "pixelsChanged": 1560,
         "boxFromHisPlaceL": [
-         0.051,
-         -0.685,
-         0.556,
-         -0.35
+         -0.377,
+         -0.669,
+         0.09,
+         -0.249
         ]
        },
        "spread": {
-        "pixelsChanged": 2241,
+        "pixelsChanged": 2003,
         "boxFromHisPlaceL": [
-         0.051,
-         -0.677,
-         0.642,
-         -0.296
+         -0.462,
+         -0.661,
+         0.082,
+         -0.202
         ]
        }
       },
       "halt-2": {
        "folded": {
-        "pixelsChanged": 1241,
+        "pixelsChanged": 1003,
         "boxFromHisPlaceL": [
-         0.028,
-         -0.622,
-         0.416,
-         -0.342
+         -0.307,
+         -0.607,
+         0.051,
+         -0.265
         ]
        },
        "opening": {
-        "pixelsChanged": 1884,
+        "pixelsChanged": 1634,
         "boxFromHisPlaceL": [
-         0.02,
-         -0.622,
-         0.525,
-         -0.288
+         -0.408,
+         -0.607,
+         0.059,
+         -0.187
         ]
        },
        "spread": {
-        "pixelsChanged": 2259,
+        "pixelsChanged": 2078,
         "boxFromHisPlaceL": [
-         0.028,
-         -0.622,
-         0.611,
-         -0.241
+         -0.486,
+         -0.591,
+         0.051,
+         -0.14
         ]
        }
       }
      },
      "more": {
       "looking left, gallop, folded": {
-       "pixelsChanged": 1281,
+       "pixelsChanged": 1090,
        "boxFromHisPlaceL": [
-        -0.338,
-        -0.63,
-        -0.019,
-        -0.234
+        -0.035,
+        -0.646,
+        0.339,
+        -0.319
        ]
       },
       "looking left, gallop, opening": {
-       "pixelsChanged": 1923,
+       "pixelsChanged": 1749,
        "boxFromHisPlaceL": [
-        -0.423,
-        -0.63,
-        -0.019,
-        -0.179
-       ]
-      },
-      "looking left, gallop, spread": {
-       "pixelsChanged": 2220,
-       "boxFromHisPlaceL": [
-        -0.501,
-        -0.622,
-        -0.011,
-        -0.125
-       ]
-      },
-      "looking left, halt, folded": {
-       "pixelsChanged": 1235,
-       "boxFromHisPlaceL": [
-        -0.416,
-        -0.622,
-        -0.019,
-        -0.342
-       ]
-      },
-      "looking left, halt, opening": {
-       "pixelsChanged": 1879,
-       "boxFromHisPlaceL": [
-        -0.525,
-        -0.622,
-        -0.019,
-        -0.288
-       ]
-      },
-      "looking left, halt, spread": {
-       "pixelsChanged": 2257,
-       "boxFromHisPlaceL": [
-        -0.61,
-        -0.622,
-        -0.019,
+        -0.035,
+        -0.646,
+        0.448,
         -0.241
        ]
       },
-      "flash, folded": {
-       "pixelsChanged": 289,
+      "looking left, gallop, spread": {
+       "pixelsChanged": 2089,
        "boxFromHisPlaceL": [
-        0.191,
-        -0.537,
-        0.339,
-        -0.249
+        -0.035,
+        -0.646,
+        0.533,
+        -0.195
        ]
       },
-      "flash, spread": {
-       "pixelsChanged": 974,
+      "looking left, halt, folded": {
+       "pixelsChanged": 1040,
        "boxFromHisPlaceL": [
-        0.059,
-        -0.498,
-        0.51,
-        -0.125
+        -0.05,
+        -0.607,
+        0.308,
+        -0.265
+       ]
+      },
+      "looking left, halt, opening": {
+       "pixelsChanged": 1675,
+       "boxFromHisPlaceL": [
+        -0.058,
+        -0.607,
+        0.409,
+        -0.187
+       ]
+      },
+      "looking left, halt, spread": {
+       "pixelsChanged": 2106,
+       "boxFromHisPlaceL": [
+        -0.05,
+        -0.591,
+        0.494,
+        -0.14
+       ]
+      },
+      "flash, folded": {
+       "pixelsChanged": 1,
+       "insideTheWhiteShape": true
+      },
+      "flash, spread": {
+       "pixelsChanged": 355,
+       "boxFromHisPlaceL": [
+        -0.532,
+        -0.389,
+        -0.058,
+        -0.202
        ]
       },
       "hurt, folded": {
-       "pixelsChanged": 1470,
+       "pixelsChanged": 1080,
        "boxFromHisPlaceL": [
-        0.152,
-        -0.63,
-        0.525,
-        -0.218
+        -0.206,
+        -0.653,
+        0.168,
+        -0.319
        ]
       },
       "hurt, spread": {
-       "pixelsChanged": 2888,
+       "pixelsChanged": 2330,
        "boxFromHisPlaceL": [
-        0.144,
-        -0.622,
-        0.696,
-        -0.07
+        -0.462,
+        -0.646,
+        0.168,
+        -0.171
        ]
       },
       "the fall, rear-1, folded": {
-       "pixelsChanged": 1179,
+       "pixelsChanged": 1290,
        "boxFromHisPlaceL": [
-        0.074,
-        -0.653,
-        0.502,
-        -0.389
+        -0.214,
+        -0.638,
+        0.121,
+        -0.249
        ]
       },
       "the fall, rear-2, folded": {
-       "pixelsChanged": 1266,
+       "pixelsChanged": 1122,
        "boxFromHisPlaceL": [
-        0.043,
-        -1.081,
-        0.494,
-        -0.832
+        -0.089,
+        -0.941,
+        0.144,
+        -0.49
        ]
       }
      },
@@ -1531,34 +2258,765 @@
       }
      ],
      "haltStepL": [
-      -0.023,
-      0.055
+      -0.031,
+      0.062
+     ]
+    }
+   }
+  },
+  "phoneSideways": {
+   "name": "sideways phone",
+   "width": 2556,
+   "height": 1179,
+   "pxPerL": 128.58892297204727,
+   "steps": [
+    2,
+    23
+   ],
+   "foesOnTheField": 0,
+   "places": [
+    [
+     -4.27,
+     0.59
+    ],
+    [
+     -5.89,
+     -1.71
+    ]
+   ],
+   "keysLaidAtStep": {
+    "gallop-1": 2,
+    "halt-1": 2,
+    "gallop-2": 5,
+    "gallop-3": 9,
+    "gallop-4": 13,
+    "gallop-5": 18,
+    "halt-2": 20,
+    "gallop-6": 22
+   },
+   "floors": {
+    "the palest": {
+     "keys": {
+      "gallop-1": {
+       "folded": {
+        "pixelsChanged": 1093,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.646,
+         0.035,
+         -0.311
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1770,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.646,
+         0.035,
+         -0.234
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2078,
+        "boxFromHisPlaceL": [
+         -0.525,
+         -0.638,
+         0.035,
+         -0.187
+        ]
+       }
+      },
+      "gallop-2": {
+       "folded": {
+        "pixelsChanged": 1071,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.646,
+         0.035,
+         -0.311
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1754,
+        "boxFromHisPlaceL": [
+         -0.439,
+         -0.638,
+         0.035,
+         -0.234
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2103,
+        "boxFromHisPlaceL": [
+         -0.525,
+         -0.638,
+         0.035,
+         -0.187
+        ]
+       }
+      },
+      "gallop-3": {
+       "folded": {
+        "pixelsChanged": 1052,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.545,
+         0.035,
+         -0.218
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1678,
+        "boxFromHisPlaceL": [
+         -0.439,
+         -0.552,
+         0.035,
+         -0.171
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2023,
+        "boxFromHisPlaceL": [
+         -0.525,
+         -0.537,
+         0.035,
+         -0.125
+        ]
+       }
+      },
+      "gallop-4": {
+       "folded": {
+        "pixelsChanged": 1032,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.599,
+         0.035,
+         -0.272
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1629,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.591,
+         0.035,
+         -0.234
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 1983,
+        "boxFromHisPlaceL": [
+         -0.525,
+         -0.591,
+         0.035,
+         -0.179
+        ]
+       }
+      },
+      "gallop-5": {
+       "folded": {
+        "pixelsChanged": 1027,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.63,
+         0.035,
+         -0.304
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1686,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.622,
+         0.035,
+         -0.249
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2043,
+        "boxFromHisPlaceL": [
+         -0.525,
+         -0.622,
+         0.035,
+         -0.171
+        ]
+       }
+      },
+      "gallop-6": {
+       "folded": {
+        "pixelsChanged": 1088,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.646,
+         0.035,
+         -0.311
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1752,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.638,
+         0.035,
+         -0.234
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2111,
+        "boxFromHisPlaceL": [
+         -0.525,
+         -0.638,
+         0.035,
+         -0.187
+        ]
+       }
+      },
+      "halt-1": {
+       "folded": {
+        "pixelsChanged": 1004,
+        "boxFromHisPlaceL": [
+         -0.268,
+         -0.661,
+         0.082,
+         -0.319
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1581,
+        "boxFromHisPlaceL": [
+         -0.377,
+         -0.661,
+         0.09,
+         -0.241
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2007,
+        "boxFromHisPlaceL": [
+         -0.455,
+         -0.646,
+         0.082,
+         -0.195
+        ]
+       }
+      },
+      "halt-2": {
+       "folded": {
+        "pixelsChanged": 1027,
+        "boxFromHisPlaceL": [
+         -0.299,
+         -0.599,
+         0.059,
+         -0.257
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1658,
+        "boxFromHisPlaceL": [
+         -0.4,
+         -0.607,
+         0.059,
+         -0.179
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2096,
+        "boxFromHisPlaceL": [
+         -0.486,
+         -0.583,
+         0.059,
+         -0.132
+        ]
+       }
+      }
+     },
+     "more": {
+      "looking left, gallop, folded": {
+       "pixelsChanged": 1093,
+       "boxFromHisPlaceL": [
+        -0.027,
+        -0.638,
+        0.346,
+        -0.311
+       ]
+      },
+      "looking left, gallop, opening": {
+       "pixelsChanged": 1762,
+       "boxFromHisPlaceL": [
+        -0.027,
+        -0.638,
+        0.448,
+        -0.234
+       ]
+      },
+      "looking left, gallop, spread": {
+       "pixelsChanged": 2101,
+       "boxFromHisPlaceL": [
+        -0.027,
+        -0.638,
+        0.533,
+        -0.187
+       ]
+      },
+      "looking left, halt, folded": {
+       "pixelsChanged": 1028,
+       "boxFromHisPlaceL": [
+        -0.05,
+        -0.599,
+        0.308,
+        -0.257
+       ]
+      },
+      "looking left, halt, opening": {
+       "pixelsChanged": 1663,
+       "boxFromHisPlaceL": [
+        -0.05,
+        -0.607,
+        0.409,
+        -0.179
+       ]
+      },
+      "looking left, halt, spread": {
+       "pixelsChanged": 2094,
+       "boxFromHisPlaceL": [
+        -0.05,
+        -0.599,
+        0.494,
+        -0.132
+       ]
+      },
+      "flash, folded": {
+       "pixelsChanged": 1,
+       "insideTheWhiteShape": true
+      },
+      "flash, spread": {
+       "pixelsChanged": 361,
+       "boxFromHisPlaceL": [
+        -0.525,
+        -0.381,
+        -0.089,
+        -0.195
+       ]
+      },
+      "hurt, folded": {
+       "pixelsChanged": 1101,
+       "boxFromHisPlaceL": [
+        -0.206,
+        -0.638,
+        0.168,
+        -0.311
+       ]
+      },
+      "hurt, spread": {
+       "pixelsChanged": 2329,
+       "boxFromHisPlaceL": [
+        -0.462,
+        -0.638,
+        0.168,
+        -0.164
+       ]
+      },
+      "the fall, rear-1, folded": {
+       "pixelsChanged": 1294,
+       "boxFromHisPlaceL": [
+        -0.214,
+        -0.638,
+        0.121,
+        -0.241
+       ]
+      },
+      "the fall, rear-2, folded": {
+       "pixelsChanged": 1130,
+       "boxFromHisPlaceL": [
+        -0.089,
+        -0.933,
+        0.144,
+        -0.482
+       ]
+      }
+     },
+     "beatProven": [
+      {
+       "ticksAfterTheSweep": 32,
+       "isTheStillOf": "opening",
+       "key": "gallop-1"
+      },
+      {
+       "ticksAfterTheSweep": 42,
+       "isTheStillOf": "folded",
+       "key": "gallop-1"
+      }
+     ],
+     "haltStepL": [
+      -0.031,
+      0.062
+     ]
+    },
+    "the darkest": {
+     "keys": {
+      "gallop-1": {
+       "folded": {
+        "pixelsChanged": 1116,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.653,
+         0.035,
+         -0.319
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1771,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.653,
+         0.035,
+         -0.241
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2087,
+        "boxFromHisPlaceL": [
+         -0.532,
+         -0.646,
+         0.035,
+         -0.195
+        ]
+       }
+      },
+      "gallop-2": {
+       "folded": {
+        "pixelsChanged": 1096,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.646,
+         0.035,
+         -0.319
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1733,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.646,
+         0.035,
+         -0.241
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2089,
+        "boxFromHisPlaceL": [
+         -0.525,
+         -0.646,
+         0.035,
+         -0.195
+        ]
+       }
+      },
+      "gallop-3": {
+       "folded": {
+        "pixelsChanged": 1064,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.552,
+         0.035,
+         -0.218
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1658,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.56,
+         0.035,
+         -0.179
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2009,
+        "boxFromHisPlaceL": [
+         -0.532,
+         -0.537,
+         0.035,
+         -0.132
+        ]
+       }
+      },
+      "gallop-4": {
+       "folded": {
+        "pixelsChanged": 1039,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.607,
+         0.035,
+         -0.28
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1642,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.599,
+         0.035,
+         -0.234
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 1980,
+        "boxFromHisPlaceL": [
+         -0.532,
+         -0.591,
+         0.035,
+         -0.187
+        ]
+       }
+      },
+      "gallop-5": {
+       "folded": {
+        "pixelsChanged": 1041,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.63,
+         0.035,
+         -0.311
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1655,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.638,
+         0.035,
+         -0.257
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2051,
+        "boxFromHisPlaceL": [
+         -0.532,
+         -0.622,
+         0.035,
+         -0.179
+        ]
+       }
+      },
+      "gallop-6": {
+       "folded": {
+        "pixelsChanged": 1098,
+        "boxFromHisPlaceL": [
+         -0.338,
+         -0.646,
+         0.035,
+         -0.319
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1738,
+        "boxFromHisPlaceL": [
+         -0.447,
+         -0.653,
+         0.035,
+         -0.241
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2076,
+        "boxFromHisPlaceL": [
+         -0.532,
+         -0.646,
+         0.035,
+         -0.195
+        ]
+       }
+      },
+      "halt-1": {
+       "folded": {
+        "pixelsChanged": 1007,
+        "boxFromHisPlaceL": [
+         -0.276,
+         -0.677,
+         0.082,
+         -0.327
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1568,
+        "boxFromHisPlaceL": [
+         -0.377,
+         -0.677,
+         0.09,
+         -0.249
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 1991,
+        "boxFromHisPlaceL": [
+         -0.462,
+         -0.653,
+         0.082,
+         -0.195
+        ]
+       }
+      },
+      "halt-2": {
+       "folded": {
+        "pixelsChanged": 1006,
+        "boxFromHisPlaceL": [
+         -0.307,
+         -0.607,
+         0.051,
+         -0.265
+        ]
+       },
+       "opening": {
+        "pixelsChanged": 1644,
+        "boxFromHisPlaceL": [
+         -0.408,
+         -0.607,
+         0.059,
+         -0.187
+        ]
+       },
+       "spread": {
+        "pixelsChanged": 2065,
+        "boxFromHisPlaceL": [
+         -0.486,
+         -0.607,
+         0.051,
+         -0.132
+        ]
+       }
+      }
+     },
+     "more": {
+      "looking left, gallop, folded": {
+       "pixelsChanged": 1092,
+       "boxFromHisPlaceL": [
+        -0.035,
+        -0.646,
+        0.339,
+        -0.319
+       ]
+      },
+      "looking left, gallop, opening": {
+       "pixelsChanged": 1733,
+       "boxFromHisPlaceL": [
+        -0.035,
+        -0.646,
+        0.448,
+        -0.241
+       ]
+      },
+      "looking left, gallop, spread": {
+       "pixelsChanged": 2086,
+       "boxFromHisPlaceL": [
+        -0.035,
+        -0.646,
+        0.533,
+        -0.195
+       ]
+      },
+      "looking left, halt, folded": {
+       "pixelsChanged": 1031,
+       "boxFromHisPlaceL": [
+        -0.05,
+        -0.607,
+        0.308,
+        -0.265
+       ]
+      },
+      "looking left, halt, opening": {
+       "pixelsChanged": 1652,
+       "boxFromHisPlaceL": [
+        -0.058,
+        -0.607,
+        0.409,
+        -0.187
+       ]
+      },
+      "looking left, halt, spread": {
+       "pixelsChanged": 2082,
+       "boxFromHisPlaceL": [
+        -0.05,
+        -0.599,
+        0.494,
+        -0.132
+       ]
+      },
+      "flash, folded": {
+       "pixelsChanged": 0,
+       "insideTheWhiteShape": true
+      },
+      "flash, spread": {
+       "pixelsChanged": 364,
+       "boxFromHisPlaceL": [
+        -0.532,
+        -0.389,
+        -0.05,
+        -0.218
+       ]
+      },
+      "hurt, folded": {
+       "pixelsChanged": 1089,
+       "boxFromHisPlaceL": [
+        -0.206,
+        -0.646,
+        0.168,
+        -0.319
+       ]
+      },
+      "hurt, spread": {
+       "pixelsChanged": 2318,
+       "boxFromHisPlaceL": [
+        -0.462,
+        -0.646,
+        0.168,
+        -0.171
+       ]
+      },
+      "the fall, rear-1, folded": {
+       "pixelsChanged": 1299,
+       "boxFromHisPlaceL": [
+        -0.214,
+        -0.638,
+        0.121,
+        -0.249
+       ]
+      },
+      "the fall, rear-2, folded": {
+       "pixelsChanged": 1115,
+       "boxFromHisPlaceL": [
+        -0.089,
+        -0.941,
+        0.136,
+        -0.49
+       ]
+      }
+     },
+     "beatProven": [
+      {
+       "ticksAfterTheSweep": 32,
+       "isTheStillOf": "opening",
+       "key": "gallop-1"
+      },
+      {
+       "ticksAfterTheSweep": 42,
+       "isTheStillOf": "folded",
+       "key": "gallop-1"
+      }
+     ],
+     "haltStepL": [
+      -0.031,
+      0.07
      ]
     }
    }
   }
  },
- "furthestChangedPixelL": 1.135,
+ "furthestChangedPixelL": 0.939,
  "pages": [
   {
-   "file": "proof/Dusk Knight - The true wing CUT, drawn by the game, wide screen, the palest floor of land 1 - 2646x2396.jpg",
-   "bytes": 2258184
-  },
-  {
-   "file": "proof/Dusk Knight - The true wing CUT, drawn by the game, wide screen, the darkest floor of land 1 - 2646x2396.jpg",
-   "bytes": 2294174
-  },
-  {
-   "file": "proof/Dusk Knight - The true wing CUT, drawn by the game, upright phone, the palest floor of land 1 - 3174x2795.jpg",
-   "bytes": 2985592
-  },
-  {
-   "file": "proof/Dusk Knight - The true wing CUT, drawn by the game, upright phone, the darkest floor of land 1 - 3174x2795.jpg",
-   "bytes": 2929408
-  },
-  {
-   "file": "proof/Dusk Knight - The true wing CUT, drawn by the game, the words, what was measured and the faults - 1900x958.png",
-   "bytes": 229974
+   "file": "proof/Dusk Knight - The true wing CUT laid BACK, drawn by the game, the four windows at true size and 300 percent - 2858x4586.jpg",
+   "bytes": 2946852
   }
  ]
 }

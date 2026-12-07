@@ -1,29 +1,33 @@
 #!/usr/bin/env python3
 """THE NEAR WING, CUT, SEEN IN THE GAME: the cut frames (wingcut.py by build-rig.py) laid by the painter in the
-build's scene (the lead's order of Dec 7, 2026, 12:53 AM MT: `Report with a sheet of stills drawn by the game
-itself, at true size, with your own list of faults`).
+build's scene. The lead's order of Dec 7, 2026, 12:53 AM MT: `Report with a sheet of stills drawn by the game
+itself, at true size, with your own list of faults`; and, for the wing laid BACK, of 3:18 AM MT: `one proof sheet:
+the four windows at true size and 300 percent, facing left too, and BACK beside the far wing of stage 3`.
 
-  npm run art -- --out out/work/rider/assets
-  bash assets-src/mount-destrier/wing-game.sh           (the stills: out/work/rider/wing/, .../wing-phoneUpright/)
+  bash assets-src/mount-destrier/wing-game.sh           (the light pack and the stills: out/work/rider/wing[-<window>]/)
+  python3 assets-src/mount-destrier/wing-far-look.py    (the look of the far wing: out/work/rider/far/)
   python3 assets-src/mount-destrier/wing-game-proof.py
 
 MY OWN RIDE (the replay's inputs on this tree's rules, the stick let go for good at the first still so that he and
 the view stand). The Holy stage, the tick of the sweep, the pose, the hit and the fall are said by the proof page
 (src/world/rider/dev/level.ts: `wing`, `pose`, `fall`); every still is the game's own picture of that tick, cut
-round him at the window's own pixels, nothing scaled but the last row, which says so.
+round him at the window's own pixels, nothing scaled but the cells that say so. The cells of the far wing are NOT
+the game's: a script lays them (wing-far-look.py) and the sheet says so.
 
 The sheet sets states side by side. The script stops with NOT PROVEN unless
-  both windows were drawn on the same data of this tree with no error of the page;
+  all four windows were drawn on the same data of this tree with no error of the page;
   on every key of the gallop and of the halt, on both floors, the still with the wing at rest, the one of the first
   part of its beat and the one of the second each differ from the still without the wing AND from each other;
   the third part of the beat is, pixel for pixel, the still of the first, and the first tick after the cue the
   still of the wing at rest;
-  looking left, in the hit, in the hurt's outline and on both keys of the fall the still with the wing differs
-  from the one without;
-  no pixel differs from the still without the wing further than `proof.reachL` (wing-cut-marks.json) from his place.
+  looking left, in the hurt's outline, on both keys of the fall and, spread, in the hit's white shape the still
+  with the wing differs from the one without (FOLDED and laid back the wing lies inside his own white shape in a
+  hit, so that still is only measured: `insideTheWhiteShape`);
+  no pixel differs from the still without the wing further than `proof.reachL` (wing-cut-marks.json) from his place;
+  every still the sheet sets beside another differs from it.
 It measures ON THE STILLS how many pixels the wing changes, the box of them, and how far the wing's box steps
 between the halt's two keys.
-Writes proof/wing-game.json and the pages under proof/ (JPEG of quality 92; a page of 3,000,000 B or more stops it).
+Writes proof/wing-game.json and ONE sheet under proof/ (JPEG of quality 92; 3,000,000 B or more stops it).
 """
 import json, os, shutil, sys, tempfile
 import numpy as np
@@ -35,12 +39,13 @@ marks = json.load(open(os.path.join(HERE, 'wing-cut-marks.json')))
 texts = json.load(open(os.path.join(HERE, 'wing-game-sheet.json')))
 cut = json.load(open(os.path.join(HERE, 'proof', 'wing-cut.json')))
 rig = json.load(open(os.path.join(ROOT, 'src/world/rider/rig.json')))
-DIRS = {'wide': os.path.join(ROOT, 'out/work/rider/wing'), 'phoneUpright': os.path.join(ROOT, 'out/work/rider/wing-phoneUpright')}
+P = marks['proof']
+DIRS = {key: os.path.join(ROOT, 'out/work/rider/wing' + ('' if key == 'wide' else f'-{key}')) for key in P['windows']}
+FAR = os.path.join(ROOT, 'out/work/rider/far')
 FLOORS = ('the palest', 'the darkest')        # the order assets-src/rider/moment-proof.py floor-pick prints them in
 MOST, QUALITY = 3_000_000, 92
 STATUS = ("Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store "
           "or given a copyright line before Brandon's word in writing.")
-P = marks['proof']
 REST = marks['game']['rest']
 BEAT = [b[0] for b in marks['game']['beat']]
 WINGS = [REST] + BEAT[:2]                      # the three states of the wing, as they grow
@@ -114,7 +119,8 @@ facts = dict(note='MADE BY assets-src/mount-destrier/wing-game-proof.py. MEASURE
                   'stage, the sweep\'s tick, the pose, the hit and the fall are said by the proof page.',
              status=STATUS, replay=first['replay'], treeData=first['treeData'], stage=first['stage'], cueTicks=first['cueTicks'], beat=first['beat'], overAtTick=first['over'],
              reachL=P['reachL'], madeFromTheCut=cut['madeFrom']['sha256'], windows={})
-worst_far, least_px, most_px = 0.0, None, 0
+worst_far, least_px, most_px, most_inside = 0.0, None, 0, 0
+INSIDE = f'flash, {REST}'
 for key, r in recs.items():
     shots = {s['file'][:-4]: dict(s, boxL=r['box']) for s in r['shots']}
     w = dict(name=r['window'], width=r['width'], height=r['height'], pxPerL=r['shots'][0]['pxPerL'], steps=[r['step'], r['lastStep']], foesOnTheField=r['enemies'],
@@ -157,6 +163,11 @@ for key, r in recs.items():
         pairs += [(f'{i}-fall-{k}-none', f'{i}-fall-{k}-{REST}', f'the fall, {k}, {REST}') for k in rig['rear']]
         for a, b, what in pairs:
             m = differ(still(key, a), still(key, b))
+            if what == INSIDE:
+                # folded and laid back, the wing lies inside his white shape: the pixels are counted, none is asked for
+                fl['more'][what] = dict(pixelsChanged=int(m.sum()), insideTheWhiteShape=True)
+                most_inside = max(most_inside, int(m.sum()))
+                continue
             if not m.any():
                 sys.exit(f'NOT PROVEN: {key} {floor}: {what}: the still with the wing is the still without it')
             bl, far = box_l(m, shots[b])
@@ -172,14 +183,16 @@ for key, r in recs.items():
 facts['furthestChangedPixelL'] = round(worst_far, 3)
 
 # ---------------------------------------------------------------- the pages
-wide, phone = facts['windows']['wide'], facts['windows']['phoneUpright']
+wide = facts['windows']['wide']
 head_gaps = [m['headGapL'] for st in cut['states'].values() for m in st.values()]
 FACTS = dict(
     stage=facts['stage'], frames=sum(len(v) for v in cut['states'].values()), keys=len(KEYS) + len(rig['rear']), states=len(WINGS),
     cueTicks=num(facts['cueTicks']), cueS=num(rig['wing']['cueS']), cue=rig['wing']['cue'],
     t1=first['beat'][1]['since'], t2=first['beat'][2]['since'], t3=first['over'],
-    least=least_px, most=most_px, far=num(worst_far), reach=num(P['reachL']),
-    widePx=num(wide['pxPerL']), phonePx=num(phone['pxPerL']),
+    least=least_px, most=most_px, inside=most_inside, far=num(worst_far), reach=num(P['reachL']),
+    pxs=', '.join(f"{w['name']} {num(w['pxPerL'])}" for w in facts['windows'].values()), windows=len(facts['windows']),
+    onLegs=max(m['onTheForelegsPx'] for st in cut['states'].values() for m in st.values() if m['onTheForelegsPx'] is not None),
+    backLeast=num(min(m['backOfRootL'] for st in cut['states'].values() for m in st.values())),
     onHead=max(m['onTheHeadPx'] for st in cut['states'].values() for m in st.values()), gapLeast=num(min(head_gaps)), gapMost=num(max(head_gaps)),
     shadeOff=max(m['shadeOffTheHorsePx'] for st in cut['states'].values() for m in st.values()),
     haltStep=num(max(abs(v) for w in facts['windows'].values() for fl in w['floors'].values() for v in fl['haltStepL'])),
@@ -189,80 +202,100 @@ FACTS = dict(
 )
 
 
-def page(key, i):
-    r, w = recs[key], facts['windows'][key]
-    cw, ch = r['shots'][0]['w'], r['shots'][0]['h']
-    p = w['pxPerL']
-    cb = P['closeBoxL']
-    close = (round((cb[0] - P['boxL'][0]) * p), round((cb[1] - P['boxL'][1]) * p), round((cb[2] - P['boxL'][0]) * p), round((cb[3] - P['boxL'][1]) * p))
-    bw, bh = (close[2] - close[0]) * P['times'], (close[3] - close[1]) * P['times']
-    rows = [(texts['rows'][s], [(texts['keys'].get(k, k), f'{i}-{k}-{s}') for k in KEYS]) for s in STATES]
-    rows.append((texts['rows']['left'], [(f"{texts['more'][how]}, {texts['short'][s]}", f'{i}-left-{how}-{s}') for how in ('gallop', 'halt') for s in STATES]))
-    rows.append((texts['rows']['hit'], [(f"{texts['more'][hit]}, {texts['short'][s]}", f'{i}-{hit}-{s}') for hit in ('flash', 'hurt') for s in ('none', WINGS[0], WINGS[2])]
-                 + [(f"{texts['more']['fall']} {k}, {texts['short'][REST]}", f'{i}-fall-{k}-{REST}') for k in rig['rear']]))
-    big = [(f"{texts['keys'][rig['halt'][0]]}, {texts['short'][s]}", f"{i}-{rig['halt'][0]}-{s}") for s in WINGS] \
-        + [(f"{texts['keys'][rig['gallop'][0]]}, {texts['short'][WINGS[2]]}", f"{i}-{rig['gallop'][0]}-{WINGS[2]}"), (f"{texts['more']['flash']}, {texts['short'][WINGS[2]]}", f'{i}-flash-{WINGS[2]}')]
-    cols = len(KEYS)
-    width = 2 * PAD + cols * cw + (cols - 1) * GAP
-    title = fill(texts['title'], dict(window=w['name'], px=num(p), which=FLOORS[i]))
-    intro = [l for t in texts['pageIntro'] for l in wrap(fill(t, FACTS), F, width - 2 * PAD)]
-    height = PAD + 40 + 23 * len(intro) + 10 + len(rows) * (26 + LABEL + ch + GAP) + 30 + LABEL + bh + PAD
-    im = Image.new('RGB', (width, height), PAPER)
-    d = ImageDraw.Draw(im)
-    d.text((PAD, PAD), title, font=FT, fill=GOLD)
-    y = PAD + 40
-    for l in intro:
-        d.text((PAD, y), l, font=F, fill=INK); y += 23
-    y += 10
-    for head, cells in rows:
-        d.text((PAD, y), fill(head, FACTS), font=FB, fill=GOLD); y += 26
-        for c, (label, name) in enumerate(cells):
-            x = PAD + c * (cw + GAP)
-            d.text((x, y), label, font=FS, fill=INK)
-            im.paste(still(key, name), (x, y + LABEL))
-        y += LABEL + ch + GAP
-    d.text((PAD, y), fill(texts['rows']['big'], FACTS), font=FB, fill=GOLD); y += 30
-    for c, (label, name) in enumerate(big):
-        x = PAD + c * (bw + GAP)
-        d.text((x, y), label, font=FS, fill=INK)
-        im.paste(still(key, name).crop(close).resize((bw, bh), Image.NEAREST), (x, y + LABEL))
-    return im, f"Dusk Knight - The true wing CUT, drawn by the game, {w['name']}, {FLOORS[i]} floor of land 1 - {im.width}x{im.height}.jpg"
+def crop_of(box, shot_box, p, left=False):
+    """A cut in L from his place as pixels of a still; looking left the cut is mirrored about his place."""
+    b = [-box[2], box[1], -box[0], box[3]] if left else box
+    return (round((b[0] - shot_box[0]) * p), round((b[1] - shot_box[1]) * p), round((b[2] - shot_box[0]) * p), round((b[3] - shot_box[1]) * p))
 
 
-def words():
-    width = 1900
-    body = width - 2 * PAD
-    lines = [(FT, GOLD, texts['wordsTitle'], 40)]
+def strip(cells):
+    w = sum(im.width for _, im in cells) + GAP * (len(cells) - 1)
+    out = Image.new('RGB', (w, LABEL + max(im.height for _, im in cells)), PAPER)
+    d, x = ImageDraw.Draw(out), 0
+    for label, im in cells:
+        d.text((x, 1), label, font=FS, fill=INK)
+        out.paste(im, (x, LABEL))
+        x += im.width + GAP
+    return out
+
+
+def big(im):
+    return im.resize((im.width * P['times'], im.height * P['times']), Image.NEAREST)
+
+
+def sheet():
+    blocks = [('title', fill(texts['title'], FACTS))]
     for t in texts['intro']:
-        for l in wrap(fill(t, FACTS), F, body):
-            lines.append((F, INK, l, 23))
-        lines.append((F, INK, '', 8))
+        blocks.append(('text', fill(t, FACTS)))
+    for key, r in recs.items():
+        w = facts['windows'][key]
+        p = w['pxPerL']
+        blocks.append(('gap', 8))
+        blocks.append(('head', fill(texts['window'], dict(FACTS, window=w['name'].upper(), px=num(p), w=w['width'], h=w['height']))))
+        true = [(label, still(key, f'0-{name}').crop(crop_of(P['sheetBoxL'], P['boxL'], p, name.startswith('left')))) for label, name in texts['row']]
+        close = [(f"{label}, {P['times'] * 100} percent", big(still(key, f'1-{name}').crop(crop_of(P['closeBoxL'], P['boxL'], p, name.startswith('left'))))) for label, name in texts['big']]
+        seen = [np.asarray(im) for _, im in true]
+        for a in range(len(seen)):
+            for b in range(a + 1, len(seen)):
+                if seen[a].shape == seen[b].shape and np.array_equal(seen[a], seen[b]):
+                    sys.exit(f"NOT PROVEN: {key}: the cell {true[a][0]} equals the cell {true[b][0]}")
+        if np.array_equal(np.asarray(close[0][1]), np.asarray(close[1][1])):
+            sys.exit(f'NOT PROVEN: {key}: the two enlarged cells are the same')
+        blocks.append(('image', strip(true)))
+        blocks.append(('image', strip(close)))
+    # the look of the far wing: a script's cells, not the game's
+    far = json.load(open(os.path.join(FAR, 'far.json')))
+    fl = marks['farLook']
+    blocks.append(('gap', 8))
+    blocks.append(('head', fill(texts['far'], dict(FACTS, window=far['window'], px=num(far['pxPerL'])))))
+    def far_cell(key, state, way):
+        return Image.open(os.path.join(FAR, f'{key}-{state}-{way}.png')).convert('RGB')
+    cells = [(f"{texts['farKeys'][key]}, {texts['farWays'][way]}", far_cell(key, state, way)) for key in fl['keys'] for state in fl['states'] for way in ['none'] + list(fl['ways'])]
+    blocks.append(('image', strip(cells)))
+    cb = crop_of(fl['closeBoxL'], fl['boxL'], far['pxPerL'])
+    blocks.append(('image', strip([(f"{texts['farKeys'][key]}, {texts['farWays'][way]}, {fl['times'] * 100} percent", far_cell(key, fl['states'][0], way).crop(cb).resize(((cb[2] - cb[0]) * fl['times'], (cb[3] - cb[1]) * fl['times']), Image.NEAREST))
+                                   for key, way in fl['closeCells']])))
     for head, rows in texts['foot']:
-        lines.append((F, INK, '', 9))
-        for l in wrap(head, FB, body):
-            lines.append((FB, GOLD, l, 25))
+        blocks.append(('gap', 10))
+        blocks.append(('head', fill(head, FACTS)))
         for t in rows:
-            for n, l in enumerate(wrap(fill(t, FACTS), F, body - 24)):
-                lines.append((F, INK, ('- ' if n == 0 else '  ') + l, 23))
-    lines.append((F, INK, '', 12))
-    for l in wrap(STATUS, F, body):
-        lines.append((F, DIM, l, 23))
-    height = 2 * PAD + sum(l[3] for l in lines)
-    im = Image.new('RGB', (width, height), PAPER)
-    d = ImageDraw.Draw(im)
-    y = PAD
-    for f, colour, text, step in lines:
-        d.text((PAD, y), text, font=f, fill=colour); y += step
-    return im, f'Dusk Knight - The true wing CUT, drawn by the game, the words, what was measured and the faults - {im.width}x{im.height}.png'
+            blocks.append(('bullet', fill(t, FACTS)))
+    blocks.append(('gap', 12))
+    blocks.append(('dim', STATUS))
+    width = max(2 * PAD + b[1].width for b in blocks if b[0] == 'image')
+    body = width - 2 * PAD
+    rows = []
+    for kind, thing in blocks:
+        if kind == 'title':
+            rows += [(FT, GOLD, l, 38) for l in wrap(thing, FT, body)]
+        elif kind == 'head':
+            rows += [(FB, GOLD, l, 26) for l in wrap(thing, FB, body)]
+        elif kind in ('text', 'dim'):
+            rows += [(F, INK if kind == 'text' else DIM, l, 23) for l in wrap(thing, F, body)]
+        elif kind == 'bullet':
+            rows += [(F, INK, ('- ' if n == 0 else '  ') + l, 23) for n, l in enumerate(wrap(thing, F, body - 24))]
+        elif kind == 'gap':
+            rows.append((None, None, None, thing))
+        else:
+            rows.append(('image', None, thing, thing.height + GAP))
+    im = Image.new('RGB', (width, 2 * PAD + sum(r[3] for r in rows)), PAPER)
+    d, y = ImageDraw.Draw(im), PAD
+    for f, colour, thing, step in rows:
+        if f == 'image':
+            im.paste(thing, (PAD, y))
+        elif f is not None:
+            d.text((PAD, y), thing, font=f, fill=colour)
+        y += step
+    return im, f"Dusk Knight - The true wing CUT laid BACK, drawn by the game, the four windows at true size and 300 percent - {im.width}x{im.height}.jpg"
 
 
 PROOF = os.path.join(HERE, 'proof')
 for old in os.listdir(PROOF):
-    if old.startswith('Dusk Knight - The true wing CUT, drawn by the game'):
+    if old.startswith('Dusk Knight - The true wing CUT'):   # the pages of an older run, the forearm's five among them
         os.remove(os.path.join(PROOF, old))
 tmp = tempfile.mkdtemp()
 facts['pages'] = []
-for im, name in [page(key, i) for key in DIRS for i in range(len(FLOORS))] + [words()]:
+for im, name in [sheet()]:
     path = os.path.join(tmp, 'page' + os.path.splitext(name)[1])
     im.save(path, quality=QUALITY) if name.endswith('.jpg') else im.save(path, optimize=True)
     size = os.path.getsize(path)

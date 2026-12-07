@@ -9,6 +9,12 @@ than at stage 3 ... the rigs dark edge on the wings at the cut`), and Dec 7, 202
 forearm, one mark from the withers; (3) YES, DROP the far wing at stage 2 and keep it for stage 3; (4) YES, the
 beat a quarter, a half, a quarter`); the order of 12:53 AM MT: `the near wing alone at stage 2 ... its dark line
 and its shade cut into its pictures; at the gallop it lies along the foreleg`.
+CHANGED by his ruling of Dec 7, 2026, 3:18 AM MT on the look of the forelegs (foreleg-look.py, a6aaa26d): `RULED:
+BACK, gallop and halt alike ... THIS CHANGES MY RULING at the gallop down the forearm. The covered star of the
+saddle cloth is accepted as the price. THE CUT ...: folded, opening and spread, gallop and halt, facing both ways,
+the rear and the fall under BACK`. So the take's wing is MIRRORED about its root (`mirror` of the marks) and lies
+back along the flank from one mark a gait; the forelegs stay free (measured against the elbow lines marked on the
+six keys of the gallop, `forelegs` of the marks).
 
 What a frame holds, in the horse key's own pixels: the take's wing with its soft glow cut away at its paint, a
 shade of its own form (darker toward its lower feathers), the rig's dark line round it (`edge_dark_rgb`,
@@ -99,6 +105,12 @@ def pieces_of(here, marks, line):
             cast=ndimage.gaussian_filter(solid.astype(np.float64), c['softL'] * own) * c['share'],
             root=(marks['root'][name][0] - box[0], marks['root'][name][1] - box[1]), own=own,
             box=[int(v) for v in box], paintBox=[int(xs.min() + box[0]), int(ys.min() + box[1]), int(xs.max() + 1 + box[0]), int(ys.max() + 1 + box[1])])
+    if marks.get('mirror'):
+        # BACK: each piece mirrored left to right, its root with it (the take's boxes are told of the take as it is)
+        for p in out.values():
+            wide = p['wing'].shape[1]
+            p['wing'], p['shape'], p['cast'] = p['wing'][:, ::-1].copy(), p['shape'][:, ::-1].copy(), p['cast'][:, ::-1].copy()
+            p['root'] = (wide - p['root'][0], p['root'][1])
     return out
 
 
@@ -127,6 +139,14 @@ def head_of(shape, anchor, px, st, horse, half):
     lx, ly = (xx + 0.5 - anchor[0]) / px, (yy + 0.5 - anchor[1]) / px
     t = np.clip(((lx - x1) * (x2 - x1) + (ly - y1) * (y2 - y1)) / ((x2 - x1) ** 2 + (y2 - y1) ** 2), 0, 1)
     return horse & (np.hypot(lx - (x1 + t * (x2 - x1)), ly - (y1 + t * (y2 - y1))) <= half)
+
+
+def below_elbow(shape, polygon):
+    """The inside of a closed line marked on a key (its own pixels), as a mask."""
+    from PIL import ImageDraw
+    mask = Image.new('L', (shape[1], shape[0]), 0)
+    ImageDraw.Draw(mask).polygon([tuple(v) for v in polygon], fill=255)
+    return np.array(mask) > 0
 
 
 def cut(here, marks, horses, px, rig, line):
@@ -181,6 +201,12 @@ def cut(here, marks, horses, px, rig, line):
             on_head = int((head & painted).sum())
             gap = float(ndimage.distance_transform_edt(~head)[painted].min()) / px if painted.any() and head.any() else None
             wy, wx = np.nonzero(painted)
+            # BACK: how far the middle of its paint stands from its root toward the dock, along the horse's own back
+            back = (st['dock'][0] - st['withers'][0], st['dock'][1] - st['withers'][1])
+            back_of_root = ((wx.mean() + 0.5 - at[0]) * back[0] + (wy.mean() + 0.5 - at[1]) * back[1]) / math.hypot(*back) / px
+            # the forelegs' paint below the elbow line marked on the key (the keys of the gallop alone are marked)
+            poly = marks.get('forelegs', {}).get('below', {}).get(key)
+            on_legs = None if poly is None else int((painted & np.pad(below_elbow(him.shape[:2], poly) & (him[..., 3] > 255 * SOLID), ((pad, pad), (pad, pad)))).sum())
             measures[state][key] = dict(
                 gait=gait, rootL=[round(root_l[0], 4), round(root_l[1], 4)], rootKeyPx=[round(at[0] - pad, 2), round(at[1] - pad, 2)],
                 turnDeg=round(math.degrees(rot), 2), bodyTurnDeg=round(math.degrees(body), 2), takePxAKeyPx=round(1 / k, 4),
@@ -189,6 +215,7 @@ def cut(here, marks, horses, px, rig, line):
                 onTheHorsePx=int((painted & (horse[..., 3] > SOLID)).sum()), offTheHorsePx=int((painted & ~(horse[..., 3] > SOLID)).sum()),
                 shadePx=int(((shade[..., 3] > 0.02) & ~painted).sum()), shadeOffTheHorsePx=int(((F[..., 3] > 0) & ~(wing[..., 3] > 0) & ~(horse[..., 3] > 0)).sum()),
                 onTheHeadPx=on_head, headGapL=None if gap is None else round(gap, 3),
+                backOfRootL=round(float(back_of_root), 3), onTheForelegsPx=on_legs,
                 whiteShapePx=int((fl[..., 3] > 127).sum()),
             )
             frames[state][key] = (F[y0:y1, x0:x1], fl[y0:y1, x0:x1], [round(anchor[0] + pad - float(x0), 2), round(anchor[1] + pad - float(y0), 2)])

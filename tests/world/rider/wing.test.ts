@@ -2,6 +2,9 @@
 // l.334, l.347). The lead's rulings of Dec 6, 2026, 11:45 PM MT and Dec 7, 12:28 AM MT, and his order of 12:53 AM MT:
 // `cut the true wing as ruled (the near wing alone at stage 2, the far wing kept for stage 3; its dark line and its
 // shade cut into its pictures; at the gallop it lies along the foreleg; its beat a quarter, a half and a quarter)`.
+// The lead's ruling of Dec 7, 2026, 3:18 AM MT on the look of the forelegs (a6aaa26d) CHANGES where it lies: `RULED:
+// BACK, gallop and halt alike ... THIS CHANGES MY RULING at the gallop down the forearm ... THE CUT ...: folded,
+// opening and spread, gallop and halt, facing both ways, the rear and the fall under BACK`.
 // What the cut holds (assets-src/mount-destrier/wingcut.py by assets-src/rider/build-rig.py) and what the painter
 // lays of it.
 import { createHash } from 'node:crypto';
@@ -161,7 +164,7 @@ describe('the painter with the wing', () => {
 
 describe('the wing as it is cut', () => {
   const part = JSON.parse(read('assets-src/mount-destrier/part.json')) as { frames: { name: string; file: string; anchor: number[]; from: string }[] };
-  type Key = { gait: string; frame: number[]; wingPaintPx: number; wingWithItsLinePx: number; onTheHorsePx: number; offTheHorsePx: number; shadePx: number; shadeOffTheHorsePx: number; onTheHeadPx: number; headGapL: number | null; whiteShapePx: number };
+  type Key = { gait: string; backOfRootL: number; onTheForelegsPx: number | null; frame: number[]; wingPaintPx: number; wingWithItsLinePx: number; onTheHorsePx: number; offTheHorsePx: number; shadePx: number; shadeOffTheHorsePx: number; onTheHeadPx: number; headGapL: number | null; whiteShapePx: number };
   const proof = JSON.parse(read('assets-src/mount-destrier/proof/wing-cut.json')) as { take: string; takeSha256: string; madeFrom: { sha256: string; files: number }; states: Record<string, Record<string, Key>> };
   const sha = (rel: string): string => createHash('sha256').update(readFileSync(join(ROOT, rel))).digest('hex');
 
@@ -200,6 +203,20 @@ describe('the wing as it is cut', () => {
         expect(m.onTheHeadPx, `${state} ${key}`).toBe(0);
         expect(m.headGapL, `${state} ${key}`).toBeGreaterThan(0);
       }
+    }
+  });
+
+  it('lies BACK along the flank on every key and in every state: the middle of its paint stands from its root toward the dock', () => {
+    for (const state of marks.pieces) {
+      for (const key of KEYS) expect(proof.states[state]![key]!.backOfRootL, `${state} ${key}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('leaves the forelegs free at the gallop: on its six keys no pixel of the wing or of its dark line lies on the forelegs\' paint below the marked elbow line', () => {
+    const below = (marks as unknown as { forelegs: { below: Record<string, number[][]> } }).forelegs.below;
+    expect(Object.keys(below).sort()).toEqual([...rig.gallop].sort());
+    for (const state of marks.pieces) {
+      for (const key of rig.gallop) expect(proof.states[state]![key]!.onTheForelegsPx, `${state} ${key}`).toBe(0);
     }
   });
 
