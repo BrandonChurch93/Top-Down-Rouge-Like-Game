@@ -16,6 +16,9 @@ it) from this tree's parts by links, the part of the mount a scratch copy with a
            and its white shape;
   rig      the lead's other way: NO new picture of the near wing (the cut's own spread wing turned and drawn larger
            by the rig); the far wing and the ring as above.
+  one      my question after the lead ruled `rig` (Dec 7, 2026, 6:01 AM MT): the near wing as ONE picture and its white
+           shape, the spread piece alone at the raised size with no shade of it on the horse, turned by the rig; the
+           far wing and the ring as above.
 The memory of a way is width times height times 4 of every sheet of the pack, as the packer says it itself (proved
 equal). The pictures of a frame as the packer cut it are read from its pack.json.
 """
@@ -86,6 +89,15 @@ for k in KEYS:
     put('near', f'wing-raised-horse-{k}', F, anchor, first['takes']['near']['file'])
     put('near', f'flash-wing-raised-horse-{k}', flash, anchor, first['takes']['near']['file'])
 
+# the near wing as ONE picture for the rig: the spread piece alone at the raised size (no shade of it on the horse), and its white shape
+marks1 = copy.deepcopy(cutmarks)
+marks1['share'][spread] = M['near']['share']
+p1 = wingcut.pieces_of(HERE, marks1, LINE)[spread]
+im, anchor = sized(wingcut.as8(p1['wing']), list(p1['root']), p1['own'])
+new['one'] = []
+put('one', 'wing-raised', im, anchor, first['takes']['near']['file'])
+put('one', 'flash-wing-raised', white(im), anchor, first['takes']['near']['file'])
+
 # the far wing: one picture, as the look lays it (mirrored, dimmed whole), and its white shape
 FARWAY = cutmarks['farLook']['ways'][M['far']['way']]
 take = first['takes']['far']
@@ -116,7 +128,7 @@ im, anchor = sized(wingcut.as8(piece), [piece.shape[1] / 2, piece.shape[0] / 2],
 put('ring', 'ring-rayed', im, anchor, R['take'])
 put('ring', 'flash-ring-rayed', white(im), anchor, R['take'])
 
-ways = dict(today=[], cut=new['near'] + new['far'] + new['ring'], rig=new['far'] + new['ring'])
+ways = dict(today=[], cut=new['near'] + new['far'] + new['ring'], rig=new['far'] + new['ring'], one=new['one'] + new['far'] + new['ring'])
 common = sorted(os.path.basename(os.path.dirname(q)) for q in
                 (os.path.join(ROOT, 'assets-src', d, 'part.json') for d in os.listdir(os.path.join(ROOT, 'assets-src')))
                 if os.path.exists(q) and json.load(open(q)).get('pack') == part['pack'])
@@ -150,7 +162,7 @@ for way, more in ways.items():
     facts['ways'][way] = dict(frames=len(pj['frames']), newFrames=len(more), pxPerL=pj.get('pxPerL'),
                               sheets=[dict(width=s['width'], height=s['height'], fileBytes=s['bytes']) for s in pj['sheets']], memoryBytes=mem, megabytes=round(mem / 1048576, 3), packed=pics)
 base = facts['ways']['today']
-for way in ('cut', 'rig'):
+for way in ('cut', 'rig', 'one'):
     w = facts['ways'][way]
     add = w['memoryBytes'] - base['memoryBytes']
     w['adds'] = dict(frames=w['frames'] - base['frames'], memoryBytes=add, megabytes=round(add / 1048576, 3),

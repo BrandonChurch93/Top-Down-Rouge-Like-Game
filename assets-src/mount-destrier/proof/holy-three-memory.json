@@ -461,6 +461,112 @@
     "megabytes": 0.0,
     "fileBytes": 15234
    }
+  },
+  "one": {
+   "frames": 304,
+   "newFrames": 6,
+   "pxPerL": 98.534446,
+   "sheets": [
+    {
+     "width": 2048,
+     "height": 1932,
+     "fileBytes": 4260218
+    }
+   ],
+   "memoryBytes": 15826944,
+   "megabytes": 15.094,
+   "packed": {
+    "wing-raised": {
+     "sheet": 0,
+     "x": 326,
+     "y": 1624,
+     "w": 114,
+     "h": 64,
+     "wL": 0.869436,
+     "hL": 0.486647,
+     "ax": 0.968567,
+     "ay": 0.177683,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised": {
+     "sheet": 0,
+     "x": 1182,
+     "y": 626,
+     "w": 114,
+     "h": 64,
+     "wL": 0.869436,
+     "hL": 0.486647,
+     "ax": 0.968567,
+     "ay": 0.177683,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-far": {
+     "sheet": 0,
+     "x": 490,
+     "y": 1699,
+     "w": 78,
+     "h": 56,
+     "wL": 0.596439,
+     "hL": 0.4273,
+     "ax": 0.961045,
+     "ay": 0.880764,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t2_wing.png"
+     ]
+    },
+    "flash-wing-far": {
+     "sheet": 0,
+     "x": 127,
+     "y": 1697,
+     "w": 78,
+     "h": 56,
+     "wL": 0.596439,
+     "hL": 0.4273,
+     "ax": 0.961045,
+     "ay": 0.880764,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t2_wing.png"
+     ]
+    },
+    "ring-rayed": {
+     "sheet": 0,
+     "x": 594,
+     "y": 942,
+     "w": 51,
+     "h": 19,
+     "wL": 0.391691,
+     "hL": 0.142433,
+     "ax": 0.498333,
+     "ay": 0.498333,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t1_halo.png"
+     ]
+    },
+    "flash-ring-rayed": {
+     "sheet": 0,
+     "x": 539,
+     "y": 942,
+     "w": 51,
+     "h": 19,
+     "wL": 0.391691,
+     "hL": 0.142433,
+     "ax": 0.498333,
+     "ay": 0.498333,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t1_halo.png"
+     ]
+    }
+   },
+   "adds": {
+    "frames": 6,
+    "memoryBytes": 65536,
+    "megabytes": 0.062,
+    "fileBytes": 25992
+   }
   }
  }
 }
