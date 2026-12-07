@@ -67,6 +67,8 @@ interface Stack {
   row: string; lines: [number, number];
   /** The block's ink down the still: the head of the upper word's capitals and the lower word's line; and the middle of the plate's lit flat face. */
   ink: [number, number]; middle: number;
+  /** Both words are marked to stand by their capitals in the middle of their boxes; and the lower word carries a picture beside it. */
+  byCaps: boolean; pictured: boolean;
 }
 const stacks: Stack[] = [];
 /** The blocks of the cells of a stat's plate: a plate with more words than two, each a label over its figure in a box of its own. */
@@ -136,7 +138,12 @@ beforeAll(async () => {
         const scale = plate.rect.height / edge.size[1];
         const face = { top: plate.rect.y + edge.flat[0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat[1] * scale };
         const rows = litRows(face);
-        const [first, last] = [lineBase(upper, 1), lineBase(lower, 1)];
+        // The line of a word as the painter draws it: a word the composer marks to stand by its capitals (`caps`) has them in the middle of its box, any other is on main's line.
+        const lineOf = (word: Word): number | null => {
+          const high = capsOf(word.sizePx, word.weight);
+          return word.caps === true && high !== null ? Math.round(word.rect.y + word.rect.height / HALF + high / HALF) : lineBase(word, 1);
+        };
+        const [first, last] = [lineOf(upper), lineOf(lower)];
         const caps = capsOf(upper.sizePx, upper.weight);
         // On a plate whose figure may carry a mark (`figures`) the deepest ink under the lower word's line is that mark's, whatever the figure reads, and its room is the plate's ground.
         const marks = STACKS.figures[plate.piece.part];
@@ -152,6 +159,7 @@ beforeAll(async () => {
           clear: tail === null ? null : rows.last - tailRow(last, tail),
           mark: marks === undefined || last === null || first === null ? null : { clear: ground!.last - tailRow(last, hang!), gap: last - figure! - first, least: deep! + TAIL_CLEAR_PX, lap },
           row: `${screen}/${name} ${plate.piece.part} y${plate.rect.y}`, lines: [first, last], ink: [first - caps, last], middle: (face.top + face.foot) / HALF,
+          byCaps: upper.caps === true && lower.caps === true, pictured: lower.icon !== undefined,
         });
         }
       }
@@ -279,6 +287,13 @@ describe('two words, one over the other, alone on one button', () => {
     expect(off.slice(0, 6).map((b) => `${b.row}: ${b.rows} rows of cells, the ink ${Math.abs(b.off).toFixed(1)} px ${b.off < 0 ? 'over' : 'under'} the middle`)).toEqual([]);
     expect(uneven.slice(0, 6).map((b) => b.row)).toEqual([]);
     expect(near, few(near)).toEqual([]);
+  }, STACKS_MS);
+
+  it('A FIGURE AND THE PICTURE BESIDE IT SHARE ONE MIDDLE in a cell of a stat\'s plate (the coins by 624, the skull by 2,504): every word of a cell stands by its capitals in the middle of its own box, where the painter stands the picture', () => {
+    const not = celled.filter((s) => !s.byCaps);
+    console.log(`stacked-words: the cells of a stat's plate: ${celled.filter((s) => s.pictured).length} of ${celled.length} figures carry a picture; cells with a word not set by its capitals: ${not.length}`);
+    expect(celled.some((s) => s.pictured)).toBe(true);
+    expect(not, few(not)).toEqual([]);
   }, STACKS_MS);
 
   it('A BUTTON A BINDER TURNS OFF KEEPS ITS BLOCK WHERE IT STOOD: on the dead plate each of the two words stands on the rows it stood on alive', () => {
