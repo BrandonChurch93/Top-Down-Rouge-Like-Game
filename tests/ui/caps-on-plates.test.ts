@@ -217,6 +217,8 @@ const named = new Set<string>();
 const unflat = new Set<string>();
 const shapes = new Set<string>();
 let marked = 0;
+let lone = 0;
+const unlone: string[] = [];
 let files = 0;
 
 beforeAll(async () => {
@@ -354,7 +356,12 @@ beforeAll(async () => {
         const fit = (item as { fit?: number }).fit ?? 1;
         const like = onPlates.find((w) => w.item.weight === item.weight && Math.abs(w.item.sizePx * ((w.item as { fit?: number }).fit ?? 1) - item.sizePx * fit) <= HAIR && Math.abs(w.plate.rect.width - plate.rect.width) <= HAIR
           && Math.abs(w.plate.rect.height - plate.rect.height) <= HAIR && Math.abs(w.item.rect.y - w.plate.rect.y - (item.rect.y - plate.rect.y)) <= HAIR && Math.abs(w.item.rect.height - item.rect.height) <= HAIR);
-        if (like === undefined) { if (item.caps === true) { marked += 1; bare.push(told); } continue; }
+        // A TWIN WITH NO LIT LIKE PLATE ON ITS SCREEN (the chest's spent Redraw, its lit plate another moment of the screen): with no letter that has a tail it keeps its mark, its
+        // capitals in the middle of its box, where the word of its lit plate stands when that word is alone on it (a word with no tail is held by its middle alone); with one it is left.
+        if (like === undefined) {
+          if (!TAILS.test(item.text)) { lone += 1; if (item.caps === true) marked += 1; else unlone.push(told); } else if (item.caps === true) { marked += 1; bare.push(told); }
+          continue;
+        }
         twins += 1;
         const face = FACES[String(item.weight)];
         if (item.caps !== true || face === undefined) { twinless.push(`${told}: not marked, beside "${like.item.text}" on a plate of its size`); continue; }
@@ -474,6 +481,12 @@ describe('a word is set up and down by its capitals only where it stands alone i
     console.log(`caps-on-plates: words on the empty twin of a lit plate: ${twins}`);
     expect(twins).toBeGreaterThan(0);
     expect(told(twinless)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('a twin with no lit like plate on its screen and no letter with a tail keeps its mark: its capitals in the middle of its box, where its lit plate\'s word stands in the screen\'s other moment', () => {
+    console.log(`caps-on-plates: words on an empty twin with no lit like plate on their screen, with no tail: ${lone}; not marked: ${unlone.length}`);
+    expect(lone).toBeGreaterThan(0);
+    expect(told(unlone)).toEqual(told([]));
   }, CAPS_MS);
 
   it('one plate at two moments: in one window the words of one size and kind (with a tail; with none, in the middle; with none, lifted with a word of its row) on one plate stand as far under the plate\'s top, to the rows the plate itself falls on', () => {
