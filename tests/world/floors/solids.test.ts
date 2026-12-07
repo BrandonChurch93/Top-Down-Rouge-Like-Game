@@ -18,7 +18,7 @@ import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { PACK } from '../../../src/world/floors/layout';
 import { PILLAR_SHADOW, SHADOW_STEPS, SOLID_SHADOW } from '../../../src/world/floors/look';
-import { SOLIDS, SOLIDS_PACK, leftOf, registerSolids, turnBetween, unregisterSolids, wayFor } from '../../../src/world/floors/solids';
+import { SOLIDS, SOLIDS_PACK, STONE_FOOT, STONE_FOOT_CLASSES as FOOTED, leftOf, registerSolids, turnBetween, unregisterSolids, wayFor } from '../../../src/world/floors/solids';
 import solids from '../../../src/world/floors/solids.json';
 import things from '../../../src/world/floors/things.json';
 import { drop, hold } from '../../../src/world/sheets/pack';
@@ -155,6 +155,9 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
   });
 
   it('names a painter of its own for the foot of each class the scene lists a foot of (small, medium, long), for as long as the solids are named, and none for the pillar; with no picture in the pack the foot lays nothing, as the stone lays nothing', { timeout: READ_MS }, () => {
+    // the painter's word and classes are the scene's (src/scenes/level/wall-foot.ts): one word of a foot, the three classes of the order
+    expect(STONE_FOOT).toBe(STONE_FOOT_FORM);
+    expect([...FOOTED]).toEqual([...STONE_FOOT_CLASSES]);
     const footOf = (c: string): unknown => lookFor('solid', c, STONE_FOOT_FORM);
     for (const c of STONE_FOOT_CLASSES) expect(footOf(c), c).toBeNull();
     registerSolids();
