@@ -104,6 +104,23 @@ const OVER: Record<string, { square: number; faded: number }> = {
 // Dec 7, 2026, 5:20 AM MT was made on ("24 along the rim").
 const DEAREST = { n: 38, square: 1255, faded: 186 } as const;
 const RULED_ON = { n: 24, square: 1030, faded: 152 } as const;
+// THE WORK OF THE LAYING, IN TIME (MEASURED on a page of the day, Dec 7, 2026, software card: with the
+// largest cap of a window over the band the faded laying took 57 ms a picture where the square one took 9:
+// the reading of the boxes grew with the square of the crowd). No law of the game: a guard of the test's
+// own. How many times each laying is timed (the middle one counts), and how many times the square laying's
+// time the faded one may take, the crowd being the largest cap over the band.
+const TIMED = 9;
+const TIMES_SQUARE = 2;
+/** The middle time of `TIMED` runs of a piece of work, in milliseconds of the test's own machine. */
+function middle(work: () => void): number {
+  const took: number[] = [];
+  for (let i = 0; i < TIMED; i++) {
+    const t = performance.now();
+    work();
+    took.push(performance.now() - t);
+  }
+  return took.sort((a, b) => a - b)[TIMED >> 1]!;
+}
 
 describe('the worst rim of the game with and without the fade, in parts (the Quake Stomp\'s tell under each cap of bodies)', () => {
   it('the mark is the kit card\'s: a band from its inner radius to the ring wall with its gap, and its outline is whole with nobody on it', () => {
@@ -139,5 +156,15 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
     const parts = lay(along(RULED_ON.n, OUTER + N.outsetL), EDGE_FADE.steps);
     expect(parts.filter((p) => p.shape !== 'fade' && p.alpha < 1)).toEqual([]);
     expect(parts.filter((p) => p.shape === 'fade').length).toBeGreaterThan(0);
+  });
+
+  it('the largest cap over the band: the faded laying takes no more than TIMES_SQUARE the time of the square one', () => {
+    const boxes = over(Math.max(...CAPS.map((c) => settingNumber(c))));
+    // Once each before the count, so that neither pays for the first run of its code.
+    lay(boxes, 0);
+    lay(boxes, EDGE_FADE.steps);
+    const square = middle(() => lay(boxes, 0));
+    const faded = middle(() => lay(boxes, EDGE_FADE.steps));
+    expect(faded, `faded ${faded.toFixed(2)} ms, square ${square.toFixed(2)} ms`).toBeLessThanOrEqual(square * TIMES_SQUARE);
   });
 });
