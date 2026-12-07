@@ -1,5 +1,80 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 7, 2026, 9:26 AM MT (clock read). THE TOUGHER TIER BY THE CLOCK (tier_first_beat_s): my reading before any build
+
+The lead's order of 9:22 AM MT: reading (a) stands (a tougher body changes what its cards change and nothing
+of health, damage or experience); tier_first_beat_s is ordered of me; FIRST this reading, no build before
+his yes. Everything below is STATED by reading (the plan's lines and the tree of the joined head c7b52d26);
+nothing of it is built or run. Lines are game-plan/ENEMIES-behaviours.md unless a file is named.
+
+AS BUILT (read): the tier is the level's number alone. `tougher(state, ctx)` of src/sim/enemies/reads.ts
+l.67 is `level >= tier2_from_level`; `tierNum` (l.72) and guardHalfOf (index.ts l.1102) read it, and through
+them every regular body of the level, the level's new role too, from step 0: the Swarmer's and the
+Flanker's timing, the Shieldbearer's arc, the Charger's lane, the Skirmisher's, Splitter's, Summoner's
+cooldown, the Sapper's, Flier's radius, the Burrower's strip and dig, the Banner's targets, the Splitter's
+children, the Plunderer's rest. No rule names tier_first_beat_s. The scene paints by the same number
+(src/scenes/level/model.ts l.2335 and pictureOf l.2856; level-looks.ts l.28; src/world/sheets/levels.ts
+l.110 lists ONE picture of a regular for a level: the first under level 6, the further from it).
+
+WHAT THE PLAN FIXES AND WHAT IT LEAVES OPEN, LEVEL BY LEVEL (a block = a row of the minute pattern, l.651)
+
+| Level | Fixed by the plan | Open, with my pick |
+|---|---|---|
+| 1 to 5 | plain alone (l.703, "Starting tier is the only regular tier until level 6") | nothing |
+| 6 | the level's new regular stays plain (l.717, "keep its introductory form plain"); nothing tougher before minute 3; from then ONE role learned before, at a time; two tougher forms are not first shown together (tier_first_beat_s); a tougher form waits out a lesson's beat (l.646, "Recolours wait until the plain variant's introductory beat ends") | O1 "minute 3": PICK 180 s of the wave clock, the table's own "180 s (3:00)", not the third minute (120 s). O2 how long the new role stays plain: PICK the whole level. O3 "one at a time": PICK one role A BLOCK arrives tougher and every other role of the block plain; the other reading (roles turn one after another and each stays tougher) is not taken. O4 which role, and the order: PICK among the block's filled slots whose role was first met before this level, the role that was the tougher one in the fewest earlier blocks of this level, ties by the row's written slot order. So the first is slot one of the row at 180 s (Skirmisher, or Sapper), then the Swarmer at 240 s, then the Heavy or the Flanker: a walk through the learned roles, no draw of a random stream. O5 every arrival of that role in its block is tougher (PICK), no share. |
+| 7 | "familiar two-role pairs with ONE tougher role" (l.718) | O6 from when: PICK from the first pair, the row at 60 s (the loose stream of the row at 0 s plain); the role by O4. |
+| 8 | the late mix cap (l.649: four roles in the late blocks); "Keep a plain member with a tougher version on first appearance of that version" (l.718) | O7 how many roles of a block: PICK every learned role of the block but ONE, so a plain member always stands beside (a pair holds one tougher role, a block of four three); the plain one is the last by O4's order. "Member" read as a role of the pairing, not a second body of the same role. From the row at 60 s as level 7. |
+| 9, 10 | "Start with plain pursuit"; "known tougher waves and elites approaching the peaks"; "the hardest known combination only after the first middle fight"; "rely on the final few blocks rather than giving every enemy a bigger hit" (l.719) | O8 PICK: the pursuit rows (0, 60, 120 s) plain; from 180 s one role a block as level 7 until the level's first middle fight has ended; after it every learned role of a block is tougher. "Known" read as first met before this level (the rule keeps no memory of an earlier level's run). Level 10 by the 900 s column, the same three steps. The other reading (all but one as level 8, every role only in the last blocks) is not taken: the plan names no block. |
+
+FOR ALL OF 6 TO 10, with my picks
+- O9, what tier_first_beat_s does where a block holds one tougher role: PICK it is a clock of the director.
+  The first tougher arrival of a role in this level starts it; while it runs no OTHER role's tougher form is
+  first shown (that role arrives plain until the clock ends). Between blocks it bites only when the first
+  arrival came late in its block; in levels 8 to 10 it spaces the two or three roles of one block.
+- O10, a lesson's beat (l.646): PICK no tougher arrival of any role while lessonUntil runs.
+- O11, event bodies and the gold runner (l.647: "Plunderer and scripted formations use their own clocks";
+  l.121 the tougher flock, l.500 the tougher Plunderer): PICK they are no role of a block and do not count
+  against the one; each is tougher from level 6 on a level after the one that first met it (so the
+  Plunderer of level 6 of lands 1, 2, 3, 7 is plain there and tougher from 7; the crows of LA1 from 6).
+- O12, a Splitter's children and a Summoner's adds: PICK children take their parent's tier (l.347, "Tougher
+  children are Light": by the ruling no health class moves, so the word alone is carried); a Summoner's adds
+  are plain (l.373 names the caster's cooldown, no tougher add).
+- Elites, named elites, giants, bosses, helpers, parts: no tier, as built (their own cards).
+
+WHAT A BODY ON THE FIELD DOES WHEN ITS ROLE TURNS: nothing. The plan fixes it: "These rows govern new
+arrivals, not removal of prior-wave bodies" (l.643), "Previously living bodies retain their scripts"
+(l.645). A body is plain or tougher from its spawn to its end; a turn changes the arrivals after it.
+
+WHAT THE SCENE MUST KNOW: today one word, the level's number. With this rule it is a word OF EACH BODY.
+- Contract (the contract builder's row): `SpawnRequest.tougher?: true`, written by the director, and
+  `Enemy.tougher?: true`, written by the enemies at the spawn; absent = plain. My stand-in until it lands:
+  a key of the body's own bag, which the scene cannot read, so my rev must LAND TOGETHER with that word and
+  the scene's read, or the picture and the rule part ways on levels 6 to 10.
+- Scene (the scene builder's row): pictureOf (model.ts l.2856) reads the body's word in the place of
+  `this.tougher`; level-looks.ts l.28 and src/world/sheets/levels.ts l.110 list BOTH pictures of a regular
+  for a level from 6 on (the sheets' builder says what that costs the pack's memory).
+- Bodies (the bodies builder's row): src/world/bodies/dev/tougher-level.mjs, its proof and
+  tests/world/bodies/tougher-level.test.ts hold "from the level's start".
+
+WHAT WOULD MOVE (STATED by grep and by reading, not run)
+- Stored rides: ONE, judged/la1-10-all-seed-20261203-ipad.json (level 10: its Swarmers are tougher from step
+  0 today and plain under this rule). The other 16 are of levels 1 and 5 and cannot move: under level 6 the
+  rule reads nothing and draws nothing.
+- Tests of other owners that name a level from 6 on: 31 files (tests/sim/boss 20; tests/bots 5; world/rider
+  2; sound, sim/weapons, doorways, app one each); those that ride the real loop there may find other cases.
+  By what they hold: tests/scenes/level/picture.test.ts and level-looks.test.ts, tests/world/sheets/
+  groups.test.ts l.204, tests/world/bodies/tougher-level.test.ts; the riders' tables of levels 6 to 10;
+  pipeline/settings-unread.read.tsv l.106 (tier_first_beat_s "unbuilt").
+- Mine: 10 test files that set the level to tier2_from_level to reach a tougher card set the body's word
+  instead; sapper-boss-wave (LA7.3, LA7.8) and flanker-weight (LA7.7) ride there and are measured anew.
+
+THE BUILD, on the yes: (1) director: the tier plan of a level, a pure reading of its resolved rows
+(plan-of-level.ts), the clock of O9 in the director's bag, the word on each spawn; (2) enemies: the word on
+the body, `tougher(state, ctx)` and tierNum read the BODY, the level's number read no more; (3) tests, red
+first: the plan row by row for levels 6 to 10 of each land, the beat's clock, the lesson's beat, a body
+that keeps its tier, a ride of levels 6 and 9 of land 1. FORECAST (STATED): about six hours from the yes
+to a measured sha, two whole runs in it.
+
 ## Dec 7, 2026, 6:03 AM MT (clock read). D T56, fifth rev: my two own riders take RIDES_WITH; rev 4's rulings and measures
 
 On agent/enemies-t56 over rev 4 66f0b04d16c36351eacb793d3ed88418680b795d (taken by the lead in the join of the
