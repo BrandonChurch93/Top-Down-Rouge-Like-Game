@@ -3,6 +3,117 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BD: THE TRACE OF (2) THROUGH THE POWDER RING; THE CURE TRIED DID NOT REACH ITS BAR (LA1.5: 5 OF 20, THE BAR 13); RIDES_WITH EMPTY, THE SWITCH KEPT AND OFF (Dec 7, 2026, 7:14 AM MT)
+
+The lead's rulings of 6:39 AM and 6:53 AM MT: the cause first; then ONE sha, "EITHER the cure with (2) on, green,
+with the same twenty of LA1.5 and LA1.1 on the joins rules not under the rows with it off; OR RIDES_WITH empty,
+the switch kept and off". This sha is the second. The code is commit c89e0f39 over RIDERS-BC 3ece1769 (bots/policy.ts,
+tests/bots/boss-body.test.ts, one row in work/OWED.md); the sha handed in is that tree with this report over it.
+
+### 1. What this sha holds
+
+- `RIDES_WITH` (bots/policy.ts) is `{}`: every rider a file of bots/ makes rides with bossBody, keptArc and aimArc
+  OFF. He is the rider of RIDERS-BA bd54a2cc in every ride. The five makers of bots/ and the six owners' calls
+  outside still spread `RIDES_WITH` by name: nothing of theirs changes.
+- The switches `bossBody`, `keptArc`, `aimArc` stay built in the mind, off when absent, with their tests.
+- `RIDER_NOTE` (the line under the tables) says he reckons his way through a boss's body and that the switch is off.
+- tests/bots/boss-body.test.ts: the case that held `RIDES_WITH` to `{ bossBody: true }` holds it to `{}` and the
+  three switches off in a mind made with it; the count of makers that spread it is as it was. This is the ruling
+  turned, not an expect weakened: no other case of the file is touched.
+- tests/bots/courtier-ride.test.ts is not edited and is green again: the stored ride is the rider's again.
+- work/OWED.md: one row at the end of table H, id `RIDERS-BD-ii`, for (ii) below; the counts the mapper's script
+  wrote are not touched by me.
+
+### 2. MEASURED on this tree (c89e0f39, alone, 7:08:13 to 7:13:49 AM; 4,432 MB free at its start)
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `NO_COLOR=1 npx vitest run tests/bots`: 35 files passed of 35, 414 tests passed of 414, exit 0
+  (tests/bots/courtier-ride.test.ts among them, green again; tests/bots/boss-body.test.ts and kept-arc.test.ts too).
+- `npm run build`: exit 0 ("built in 9.28s").
+- A RUN THROWN AWAY, both times named: the same three commands on the same head, 7:02:26 to 7:07:53 AM, came out
+  the same (414 of 414, exits 0), but I read two scratch files with a script beside it, so it is not counted.
+
+NOT RUN: the whole `npm test` (no owner runs it before handing in); the twenty of LA1.1 with the cure; the tables
+of bots/out anew (after the landed sha); the campaign's record (not begun); no ride stored by me.
+
+### 3. The trace (all STATED: scratch probes on the join's rules 55cba148 with my policy 3ece1769, LA1.5, seed 2; no test holds a figure)
+
+- THE PARTING: tick 12,958 (step 13,118), in fight 1, no keg laid. 1.34 L off the Badger's rim the
+  rider with (2) on steers (-1000, 0), the rider with it off (-924, 383). ON dies at tick 19,049 after five Powder
+  Ring hits of 21.8; OFF clears the level with one.
+- THE PLUS: four kegs of radius 1.5 L, their middles 2.5 L from the Badger's middle, at -68, 22, 112 and -158
+  degrees in that ring; his body 0.6 L, the rider's 0.36, the rider's hurt radius 0.32; the tell 132 ticks (2.20 s).
+- ON, THE FIRST RING: tell from tick 13,470, live at 13,602. He stands 1.72 L from the Badger's middle on the arm at
+  -68. He has read that keg alone (ruling O10: a keg is read when he comes
+  within his own width of it). His seventeen headings by his own sums: standing 2,395; out sideways 1,116 to 1,386;
+  the heading (-707, 707) AT the body 855, the cheapest: by his sums it lands 1.03 L from the Badger's middle on
+  the far side (-157 degrees), and the marks of that way are read on the straight line there, a line through the
+  body. The rules take him to the rim at 13,488; he slides round it, crosses the free diagonal at 13,518 to
+  13,524, rides on and from 13,572 STANDS (steer 0, 0) at 41 degrees, 0.20 L inside
+  a keg by the rules' reach. It hits at 13,602.
+- AT 13,572, 0.50 s left, he has read all four kegs. By his own width about a mark (0.68 L:
+  hurt plus body) the pocket on the diagonal lies inside TWO kegs and costs more than a place inside ONE.
+- OFF, THE SAME RING (tell from 13,474): he steers at the body's middle, is held at the
+  rim on the diagonal between two arms, free by 0.03 to 0.2 L, and stays pressed there: unhurt. His error of
+  taking the middle for free ground parks him in the one free pocket.
+- THE QUESTION THAT DECIDES: YES. At the tell's start a place free of every mark, on a straight ride that crosses
+  no body, lay 1.12 L off: 0.27 s of the 2.20 s (by the rules' reach); by his own wider width 2.21 L, 0.54 s. At
+  13,572: 0.37 L, 0.09 s of the 0.50 s by the rules' reach; by his own width 2.24 L, 0.54 s, more than is left.
+  The fault is the rider's steering. Nothing went to the boss roles' builder.
+
+### 4. The cure tried, and why it is not in this sha
+
+- THE CURE (i), ruled YES at 6:53 AM: with (2) on, a mark is read at the places the slide leaves him after each
+  share of the look ahead (the way as ridden), not on the straight line to the slid place.
+- It is built on a branch of its own, NOT handed: `agent/riders-t56-way`, 98c24631 (bots/policy.ts: `wayAsRidden`,
+  `wayOf`, `BodyStop`, one PICK) and 20a255bc (tests/bots/boss-body.test.ts: four cases more). MEASURED there: red first,
+  7:00:27 AM, 2 failed and 9 passed with the cure's line given back as null; with the cure, 7:00:36 AM, 1 failed
+  and 10 passed. THE ONE RED IS THE NAMED TEST: "the Badger's first ring of LA1.5, seed 2: on, he leaves the arm
+  sideways and does not ride at the body". With the way as ridden he still takes the heading (924, -383), slid at
+  the body, in the scene laid from the data (the body's radius, card Bo3's four kegs, its tell). That branch is
+  red by that one test and is mailed as no hand-in.
+- THE BAR, MEASURED AS A PROBE (STATED until a test holds it): the same twenty first rides of LA1.5 on the join's
+  rules with (2) on and the cure, alone, 6:55:37 to 6:59:39 AM: 5 clears of 20 (seeds 4, 6, 8, 15, 18). Under 13.
+- MY FORECAST WAS WRONG: I wrote "ring hits fall well under 71"; they are 68. Read one keg at a time, the way out
+  of the arm he stands on leads past the body into the next arm, and at the rim (ii) holds him in a keg.
+- (ii), NOT TOUCHED (the lead's ruling): by his own width of 0.68 L no place at the rim is free, so standing in
+  one keg is his cheapest place; and a mark that does not hurt yet costs him what it costs while it hurts. It is
+  the OFF rider's too. Row `RIDERS-BD-ii` in work/OWED.md.
+
+### 5. The two twenties on the join's rules (all STATED: probes; the plan's row is game-plan/BALANCE.md l.509, level 5 of land 1, 88 percent of 40 seeds)
+
+| The same twenty first rides | LA1.5 clears | LA1.5 falls, by the fight that holds them | Powder Ring hits, fight 1 | LA1.1 clears |
+|---|---|---|---|---|
+| The plan (BALANCE.md l.509) | 88 percent | | | |
+| (2) OFF: the rider of this sha | 13 of 20 (65 percent) | 2 before fight 1; 2 in fight 1 (the Badger); 1 after fight 1; 2 in fight 2 | 27 | 17 of 20 |
+| (2) ON (3ece1769) | 5 of 20 (25 percent) | 2 before fight 1; 9 in fight 1 (the Badger); 3 after fight 1; 1 after fight 2 | 71 | 17 of 20 |
+| (2) ON with the cure (i) (98c24631) | 5 of 20 (25 percent) | 2 before fight 1; 10 in fight 1; 3 after fight 1 | 68 | NOT RUN |
+| (2) ON with aimArc (17635091) | 9 of 20 (45 percent) | 9 in fight 1; 2 after fight 1 | 71 | 18 of 20 |
+
+The test rider is blind to a wind-up with no mark. Fight 1 of LA1.5 is the Badger's (Powder Ring, Keg Lob, Fuse
+Roll). Of the ten of the cure's row that died in fight 1 the last hit was a Powder Ring 8 times, a Keg Lob twice.
+No number of BALANCE.md moves on these rows. Ridden when: off 6:28:21 to 6:35:00 AM, on 6:16:14 to 6:21:56 AM, the
+cure 6:55:37 to 6:59:39 AM, aimArc 6:21:57 to 6:27:41 AM; LA1.1 in RIDERS-BC below.
+
+### 6. What stored thing moves, and who makes it anew
+
+- By this sha: no stored ride should move against RIDERS-BA bd54a2cc, the rider being that rider with every
+  switch off (STATED). MEASURED of it only what tests/bots holds: the stored rides' tests of this tree are green
+  in the run of section 2, the Lantern Courtier's ride among them. The stored rides were not ridden anew by me.
+- Against 8df94fc8 and 3ece1769, which stand as handed and do not join: nothing of theirs was stored.
+- STATED by the lead's mail of 6:53 AM: the enemies' builder's rev 5 (23b274a0, `stepInView`) moves the stored
+  ride replays/la7-5-all-seed-0.json at step 4,241; it is made anew by the capture builder in his ONE recording
+  on the join. Not measured by me.
+- The six owners' calls (STATED by their mails: capture, tools/lib/judged-ride.mjs and tools/playproof.mjs; the
+  enemies' two tests; the scene's three dev scripts, d67f7aea, mailed 7:08 AM; the rider and field's, the marks'
+  painter's, the boss roles') take `RIDES_WITH` by name whatever it holds: with it empty their rider is the rider
+  they had. Not run by me.
+
+### 7. PICKs
+
+None new in this sha. On `agent/riders-t56-way` one: bots/policy.ts, `wayAsRidden` (the shares a mark is read at
+on a slid way are the ones of a straight way, each slid by itself).
+
 ## RIDERS-BC: THE NEW WORDING OF THE KEPT ARC (HE AIMS FOR THE STEP A WIND-UP BEGINS), A SWITCH OF ITS OWN, OFF; AND A FINDING: ON THE JOIN'S RULES THE BOSS'S BODY ON MAKES LA1.5 FALL FROM 13 TO 5 (Dec 7, 2026, 6:36 AM MT)
 
 The lead's ruling of 5:20 AM ("THE NEW WORDING OF (1), a switch of its own or in place of the first, your pick: the
