@@ -10,11 +10,11 @@
 // at its lock (kit/addenda/007-a-ring-and-the-solids.md, rule 2) and the view has that slide to cross.
 // THE RIDE: the bed's PocketRider on the plan's first window (the computer's, as run-wide.test.ts reads it),
 // twice with one seed. THE SCOUT rides on as the kiter does and says on which tick of the warning the ring
-// that would lock stood farthest off him. THE STANDER is the same knight to that tick, lets go there and
+// that would lock stood farthest off him side to side, the way the rule is written of. THE STANDER is the same knight to that tick, lets go there and
 // stands until the ring locks. One clause a test:
 //   the rides are whole (the scout met a pocket worth the standing; the stander stood and met his lock);
 //   THE CONTROL: the scout, who rode on, locks with no gap to spend, as every ride of the bed before;
-//   the stander's lock has a gap to spend, of more than one tick's glide;
+//   the stander's lock has a gap to spend, of more than one tick's glide side to side;
 //   addendum 048, rules 1, 2 and 3 (./ring-aim.ts), now on a way that has ticks in it;
 //   the gap is spent by the tick the bed's sum names (dueTicks), and from then the whole outer ring of the
 //     locked wall lies inside the HUD-clear rectangle (BALANCE-feel.md l.176);
@@ -28,7 +28,6 @@
 import { describe, expect, it } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { NO_TICK, ticksOf, viewOf } from '../../../src/sim/index';
-import type { State } from '../../../src/sim/index';
 import * as bed from './bed';
 import { BED_SEEDS, bedRun, data, level, start } from './bed';
 import type { BedRider, BedRun } from './bed';
@@ -39,8 +38,8 @@ import { rideLimit } from './limits';
 rideLimit();
 
 /** The bed's rider of this file, taken by name so that the file runs where he is not yet. */
-type Pocket = BedRider & { most: number; mostAt: number; lockAt: number; stood: number };
-const PocketRider = (bed as unknown as { PocketRider: new (seed: number, standFrom?: number, seen?: (state: State) => void) => Pocket }).PocketRider;
+type Pocket = BedRider & { most: number; mostAt: number; lockAt: number; sideAtLock: number; stood: number };
+const PocketRider = (bed as unknown as { PocketRider: new (seed: number, standFrom?: number) => Pocket }).PocketRider;
 
 /** Counts of the test, no number of the game. */
 const NONE = 0;
@@ -80,7 +79,7 @@ describe('addendum 048, rule 3, on the real loop: a knight who stands beside a p
   it('the rides are whole: the scout met a pocket farther off than two ticks of the glide, and the stander stood from that tick and met his lock', () => {
     const { scout, stander } = rides();
     const glide = glideLength(stander.run.facts.ring.ringR);
-    console.log(`  the pocket: the scout saw the ring that would lock ${scout.rider.most} L off him at the most, on tick ${scout.rider.mostAt}, and locked on ${scout.rider.lockAt}; the stander stood ${stander.rider.stood} steps and locked on ${stander.rider.lockAt}; the glide ${glide} L a tick; a ride of ${STEPS} steps`);
+    console.log(`  the pocket: the scout saw the ring that would lock ${scout.rider.most} L off him side to side at the most, on tick ${scout.rider.mostAt}, and locked on ${scout.rider.lockAt}; the stander stood ${stander.rider.stood} steps and locked on ${stander.rider.lockAt}; the glide ${glide} L a tick; a ride of ${STEPS} steps`);
     expect(scout.rider.mostAt).not.toBe(NO_TICK);
     expect(scout.rider.lockAt).not.toBe(NO_TICK);
     expect(scout.rider.most).toBeGreaterThan(TWO * glide);
@@ -97,10 +96,12 @@ describe('addendum 048, rule 3, on the real loop: a knight who stands beside a p
     expect(coming.wayTicks).toBe(NONE);
   });
 
-  it('the stander\'s lock has a gap to spend, of more than one tick\'s glide', () => {
-    const ring = rides().stander.run.facts.ring;
+  it('the stander\'s lock has a gap to spend, of more than one tick\'s glide side to side', () => {
+    const { rider, run } = rides().stander;
+    const ring = run.facts.ring;
     expect(ring.coming.gapLocks).toBe(ONCE);
-    expect(ring.coming.aimGapAtLock).toBeGreaterThan(glideLength(ring.ringR));
+    expect(rider.sideAtLock).toBeGreaterThan(glideLength(ring.ringR));
+    expect(ring.coming.aimGapAtLock).toBeGreaterThanOrEqual(rider.sideAtLock);
     expect(ring.coming.dueMost).toBeGreaterThan(ONCE);
   });
 
@@ -108,8 +109,9 @@ describe('addendum 048, rule 3, on the real loop: a knight who stands beside a p
 
   it('the gap is spent by the tick the bed\'s sum names, and from then to the ride\'s end the whole outer ring of the locked wall lies inside the HUD-clear rectangle', () => {
     const ring = rides().stander.run.facts.ring;
-    console.log(`  the way of a lock with a gap: ${ring.coming.aimGapAtLock} L to cross, due in ${ring.coming.dueMost} ticks, crossed in ${ring.coming.wayTicks}, ${ring.coming.aimStepMost} L in a tick at the most; the rest: ${ring.rest.ticks} ticks, the wall cut in ${ring.rest.cutTicks}`);
+    console.log(`  the way of a lock with a gap: ${ring.coming.aimGapAtLock} L to cross, ${rides().stander.rider.sideAtLock} L of it side to side, due in ${ring.coming.dueMost} ticks, crossed in ${ring.coming.wayTicks}, ${ring.coming.aimStepMost} L in a tick at the most; the rest: ${ring.rest.ticks} ticks, the wall cut in ${ring.rest.cutTicks}`);
     expect(ring.coming.wayTicks).toBeGreaterThan(NONE);
+    expect(ring.coming.aimStepMost).toBeGreaterThan(NONE);
     expect(ring.coming.wayTicks).toBeLessThanOrEqual(ring.coming.dueMost);
     expect(ring.rest.ticks).toBeGreaterThan(ring.coming.dueMost);
     expect(ring.rest.firstCut).toBe('');

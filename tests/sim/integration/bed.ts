@@ -39,6 +39,9 @@ const SECOND = ticksOf(1);
 /** The word of a LiftRider who has not let go yet: the contract's word for no tick. */
 export const LIFT_NOT_YET = NO_TICK;
 
+/** The word of a PocketRider for no tick of his own: none to stand from (the scout), none met yet. The contract's word for no tick. */
+export const POCKET_NEVER = NO_TICK;
+
 /**
  * The stated cap of a run, in calls of step(): twice the level's length. A run that reaches it has not ended
  * by a named end (a boss no weapon can kill holds the wave clock for ever); the bed says so and holds the
@@ -890,6 +893,50 @@ export class LiftRider implements BedRider {
     if (this.asked <= this.ride + this.roll) return [this.turn ?? this.way];
     if (this.asked > this.ride + this.roll + 1) return [];
     this.letGoAt = state.clock.tick;
+    return [{ type: 'steer', x: 0, y: 0 }];
+  }
+}
+
+/**
+ * The kiter who stands in a prop's pocket through a boss's warning (kit/addenda/007-a-ring-and-the-solids.md,
+ * rules 2 and 6: through the warning BossRing's x and y are "where the ring would lock on this tick", slid
+ * off a prop that would make a pocket at its wall). He rides as EveryTickRider does, and answers a hand, a
+ * chest and the prompt as he does. Through the first warning he reads, as a player reads the faint ring, how
+ * far the ring that would lock stands off him SIDE TO SIDE (the way the view has to cross after the lock:
+ * kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md, rule 3), and keeps the farthest and the
+ * world's tick he was asked on (`most`, `mostAt`). From the world's tick `standFrom` on, while that ring is
+ * not locked, he lets go and stands (`stood` askings); with POCKET_NEVER he rides on: the scout. `lockAt`:
+ * the first tick he saw the ring locked, and `sideAtLock` how far its centre stood off him side to side
+ * then. After it he rides as the kiter again. A rider's reading and no rule: it writes nothing.
+ */
+export class PocketRider implements BedRider {
+  private readonly kiter: EveryTickRider;
+  most = 0;
+  mostAt: number = POCKET_NEVER;
+  lockAt: number = POCKET_NEVER;
+  sideAtLock = 0;
+  stood = 0;
+
+  constructor(seed: number, private readonly standFrom: number = POCKET_NEVER) {
+    this.kiter = new EveryTickRider(seed);
+  }
+
+  inputs(state: State): InputBody[] {
+    const ridden = this.kiter.inputs(state);
+    const ring = state.boss === null ? null : state.boss.ring;
+    if (ring === null || state.run.overlay !== null || this.lockAt !== POCKET_NEVER) return ridden;
+    const off = Math.abs(ring.x - state.rider.pos.x);
+    if (ring.locked) {
+      this.lockAt = state.clock.tick;
+      this.sideAtLock = off;
+      return ridden;
+    }
+    if (off > this.most) {
+      this.most = off;
+      this.mostAt = state.clock.tick;
+    }
+    if (this.standFrom === POCKET_NEVER || state.clock.tick < this.standFrom) return ridden;
+    this.stood += 1;
     return [{ type: 'steer', x: 0, y: 0 }];
   }
 }
