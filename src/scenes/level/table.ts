@@ -22,6 +22,9 @@ import { isBarrierFoot, isWallFoot } from './wall-foot';
 export const STATIC_SHAPES = [
   'disc', 'discBig', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
   'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9',
+  // The fading box (shapes.ts): a box whose strength falls evenly from the whole at its near end (x = -1/2)
+  // to nothing at its far end (x = +1/2). For a painter's faded end, ONE part; no stand-in of the scene lays it.
+  'fade',
 ] as const;
 /**
  * The line shapes that are no closed line: a ring of separated segments (shapes.ts, dashesOf). A harmless

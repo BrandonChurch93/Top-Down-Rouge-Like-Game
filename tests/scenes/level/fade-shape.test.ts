@@ -49,8 +49,8 @@ afterEach(() => {
   for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
 });
 
-/** The name, as the scene's list says it (the contract's list of names is the contract builder's pen). */
-const FADE = 'fade' as WorldShape;
+/** The name, the contract's own (src/contracts/world.ts, WorldShape: the contract builder's pen, 78702cc0). */
+const FADE = 'fade' satisfies WorldShape;
 const R = riderRadius();
 /** The test's own part: its length, its width, its turn, its colour and its strength. */
 const LONG = R * 3;
