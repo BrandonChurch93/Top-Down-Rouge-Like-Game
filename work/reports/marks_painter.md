@@ -4,6 +4,47 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 85: THE PAINTERS READ `path`, `cast` AND `gates` AS THE ITEM'S OWN WORDS, NO CAST (Dec 6, 2026; written 6:15 PM MT, clock read)
+
+A row of my own list, named in the mail of MARKS 84; the lead's YES at 6:12 PM MT: "your next row yes: the cast
+of it.path in trail.ts, red first."
+
+BRANCH `agent/world-marks-spent-lords`, on top of MARKS 84's 3728fa77 (not over main: main d76bc4f5 does not
+hold the contract's word `path`; this head does, by the contract's e05eb983, and so does the round's head
+trial/t54 e962ba75, src/contracts/world.ts l.807, read by me through the API with no fetch). Main is not
+merged here. It rides with the wiring of the spent look, or alone over the main that T54 becomes, on the
+lead's word.
+
+WHY: three words of an item were read by the painters before the contract held them, each through a cast of
+the item: `(it as { path?: unknown }).path` (trail.ts l.117), `cast` (paint.ts, castOf) and `gates` (paint.ts,
+gapsOf). The contract holds all three now. A key read through a cast is a key the compiler does not hold: were
+the word renamed, the painter would read the old one, find nothing and lay nothing, with no red anywhere.
+
+RED FIRST: tests/world/marks/own-words.test.ts (5 clauses). MEASURED 6:12 PM MT: 4 failed, 1 passed. The
+reds: "no painter reads a key of an item through a cast of the item" (three lines found: paint.ts l.653,
+paint.ts l.1663, trail.ts l.117) and the three of "the word ... is read as the item's own in one place of the
+painters". Green at the writing: "the contract's WorldItem holds `path`, `cast` and `gates`". No edit of the
+test after its red.
+
+THE CURE: three lines; `it.path`, `it.cast`, `it.gates`. Each value is still taken as `unknown` and read as a
+thing that may be anything (the painters' own tests of a list that is none or a place that is no number are
+green in the list), so nothing is thrown and no picture changes. STATED: no still was made; the claim of no
+change rests on the code reading the same value and on the list's tests of the trail, the patch groups and the
+ring's gates.
+
+LEFT AS IT IS, said: sweep.ts, sweepPart and beamPart read `part` through a cast, but their `it` is typed
+`unknown` by their own word (tests hand them things that are no items): no cast of a WorldItem.
+
+MEASURED 6:12 to 6:15 PM MT, each ALONE on this machine, niced, on the tree of the cure:
+- THE LIST: 172 files, 2,929 passed / 0 failed / 0 skipped (133.8 s). Log out/work/marks/run/list-85.log.
+- tsc --noEmit: exit 0, no line. npm run build: exit 0. Free space: 15,249 MB.
+NOT RUN: the whole npm test; no ride; no still; no film.
+
+PICKS: none of the game. One of the test: the dev pages are not asked (they are no painters).
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026. Working minutes: 5,085.
+
+
 ## MARKS 84: THE SPENT STRIKE IS THE SHELL ALONE, ON A BEAM'S FAN AND A BENT BOLT; THE TURN STEP BY STEP ON A RING AND A FAN; ONE SHEET, NOTHING WIRED (Dec 6, 2026; written 6:09 PM MT, clock read)
 
 The lead's ruling of 5:56 PM MT on MARKS 83: "(1) THE LOOK IS shell, your pick: the two edge lines whole and
