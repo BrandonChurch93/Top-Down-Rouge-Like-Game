@@ -35,7 +35,7 @@ const STAND_IN = 'cap';
 const ALL = [...REAL, STAND_IN];
 
 describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED (assets-src/body-ice/proof/phial-measures.json)', () => {
-  // OWED ANEW, AND SAID SO BY A CASE THAT MUST FAIL (the bodies builder's pick of Dec 6, 2026, 11:50 PM MT, the lead to
+  // OWED ANEW, AND SAID SO BY A CASE THAT MUST FAIL (the bodies builder's pick of Dec 6, 2026, 11:49 PM MT, the lead to
   // rule): the wiring of addendum 047 moved src/world/bodies/regular.ts (the hit's line lays the setting's colour and no
   // typed white; nothing of the ice or of a held body's draws), so the sums below part. The measure cannot be made anew
   // on this tree: src/world/bodies/dev/ice-phial.mjs plays stored rides, and the replay refuses a ride of another data
