@@ -1,0 +1,412 @@
+{
+ "note": "THE LOOKS OF THE CHECK OF THE WORDS ON THE MIDDLE OF THEIR CONTAINERS (tests/ui/words-middle-page-check.mjs): by window (the names of config/showcase.json `windows`), a screen's moment as the page lists it (window.game.moments), `live` where it is opened as the road shows it (window.game.openLive), and `kinds`: the kinds of container (the kit's part with its state, or `filled shape`) the look is there for. Chosen from the measure of Dec 7, 2026 on the cut trial/t57-cut2 d7f73127 (every moment, both ways, four windows, Text 100 %): of the 413 words that stood more than 2 px off by the body of their capitals, at least one moment of every kind of container in each window where one was off: 81 pairs of window and kind, 35 kinds, the fewest looks that hold them all. The check judges every word of each look, not the kind alone.",
+ "looks": {
+  "wide": [
+   {
+    "screen": "chest",
+    "moment": "chest_overflow",
+    "kinds": [
+     "section.strip.iron.tall"
+    ]
+   },
+   {
+    "screen": "codex_armoury",
+    "moment": "sections_scrolled",
+    "kinds": [
+     "chip.selected",
+     "chip.unselected"
+    ]
+   },
+   {
+    "screen": "defeat",
+    "moment": "defeat_boss_ring",
+    "kinds": [
+     "plate.stat"
+    ]
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": [
+     "key.square",
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "tab_card_frames",
+    "kinds": [
+     "card.frame.dark",
+     "filled shape"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "controller_caps",
+    "kinds": [
+     "cap.bumper",
+     "cap.round"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [
+     "section.pill"
+    ]
+   },
+   {
+    "screen": "upgrades",
+    "moment": "first_defeat_buy",
+    "kinds": [
+     "plate.row",
+     "plate.row.selected"
+    ]
+   }
+  ],
+  "ipad": [
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": [
+     "floor.parchment"
+    ]
+   },
+   {
+    "screen": "codex_armoury",
+    "moment": "early",
+    "kinds": [
+     "chip.unselected"
+    ]
+   },
+   {
+    "screen": "defeat",
+    "moment": "defeat_boss_ring",
+    "kinds": [
+     "plate.stat"
+    ]
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": [
+     "button.danger.c.t1"
+    ]
+   },
+   {
+    "screen": "import_save",
+    "moment": "focus_cancel",
+    "kinds": [
+     "plate.note",
+     "plate.row"
+    ]
+   },
+   {
+    "screen": "land_rules",
+    "moment": "land_rule_la4",
+    "kinds": [
+     "plate.notice"
+    ]
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": [
+     "pill.dark.plain",
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "focus_tab_grid",
+    "kinds": [
+     "cap.bumper",
+     "cap.round",
+     "header.plate"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "tab_card_frames",
+    "kinds": [
+     "card.frame.dark",
+     "filled shape"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "after_reset",
+    "kinds": [
+     "key.square",
+     "key.wide"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [
+     "section.pill"
+    ]
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_first_chest_summary",
+    "kinds": [
+     "section.strip.iron.tall"
+    ]
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_ride_controller_not_approved",
+    "kinds": [
+     "cap.stick"
+    ]
+   },
+   {
+    "screen": "world_map",
+    "moment": "focus_land",
+    "kinds": [
+     "panel.frame"
+    ]
+   }
+  ],
+  "phoneUpright": [
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": [
+     "floor.parchment"
+    ]
+   },
+   {
+    "screen": "codex_armoury",
+    "moment": "early",
+    "kinds": [
+     "chip.unselected"
+    ]
+   },
+   {
+    "screen": "codex_bestiary",
+    "moment": "lord_entry",
+    "kinds": [
+     "plate.stat"
+    ]
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": [
+     "button.danger"
+    ]
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m4",
+    "kinds": [
+     "strip.parchment"
+    ]
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_evolution",
+    "kinds": [
+     "header.plate"
+    ]
+   },
+   {
+    "screen": "import_save",
+    "moment": "focus_cancel",
+    "kinds": [
+     "plate.note"
+    ]
+   },
+   {
+    "screen": "land_rules",
+    "moment": "land_rule_la4",
+    "kinds": [
+     "plate.notice"
+    ]
+   },
+   {
+    "screen": "land_view",
+    "moment": "level_cleared",
+    "kinds": [
+     "node.cleared",
+     "node.current",
+     "node.locked"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "other_tab_not_approved",
+    "kinds": [
+     "banner.save"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "tab_horse_cloth",
+    "kinds": [
+     "card.frame.dark",
+     "filled shape"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "key_caps_not_approved",
+    "kinds": [
+     "key.square",
+     "key.wide"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [
+     "plate.lesson",
+     "section.pill"
+    ]
+   },
+   {
+    "screen": "settings",
+    "moment": "focus_group_tab",
+    "kinds": [
+     "cap.bumper",
+     "cap.round",
+     "plate.row",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "settings",
+    "moment": "group_danger",
+    "kinds": [
+     "tab.selected"
+    ]
+   },
+   {
+    "screen": "world_map",
+    "moment": "fog_lifting",
+    "kinds": [
+     "header.bar",
+     "plaque.land",
+     "plaque.land.selected"
+    ]
+   }
+  ],
+  "phoneSideways": [
+   {
+    "screen": "boss_bar",
+    "moment": "bar_twin",
+    "kinds": [
+     "plate.boss_name"
+    ]
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": [
+     "filled shape",
+     "floor.parchment"
+    ]
+   },
+   {
+    "screen": "codex_armoury",
+    "moment": "early",
+    "kinds": [
+     "chip.unselected"
+    ]
+   },
+   {
+    "screen": "defeat",
+    "moment": "defeat_boss_ring",
+    "kinds": [
+     "plate.stat"
+    ]
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": [
+     "button.danger.c.t1"
+    ]
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m4",
+    "kinds": [
+     "strip.parchment"
+    ]
+   },
+   {
+    "screen": "land_rules",
+    "moment": "land_rule_la4",
+    "kinds": [
+     "plate.notice"
+    ]
+   },
+   {
+    "screen": "land_view",
+    "moment": "level_cleared",
+    "kinds": [
+     "node.cleared",
+     "node.current",
+     "node.locked"
+    ]
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": [
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "tab_card_frames",
+    "kinds": [
+     "card.frame.dark"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "key_caps_not_approved",
+    "kinds": [
+     "key.square",
+     "key.wide"
+    ]
+   },
+   {
+    "screen": "settings",
+    "moment": "save_export_done",
+    "kinds": [
+     "plate.row"
+    ]
+   },
+   {
+    "screen": "store",
+    "moment": "card_frames_item_owned_not_approved",
+    "kinds": [
+     "tab.selected"
+    ]
+   },
+   {
+    "screen": "store",
+    "moment": "focus_tab_stock_buy",
+    "kinds": [
+     "cap.bumper",
+     "cap.round",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "world_map",
+    "moment": "fog_lifting",
+    "kinds": [
+     "plaque.land",
+     "plaque.land.selected"
+    ]
+   }
+  ]
+ }
+}

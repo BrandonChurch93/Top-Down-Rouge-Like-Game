@@ -1,0 +1,111 @@
+// node tests/ui/words-middle-page-check.mjs [--window=<name>|all] [--only=<screen>[/<moment>]] [--rows=<file.json>] [--crops=<folder>]
+// THE WORDS ON THE MIDDLE OF THEIR CONTAINERS, ON THE BUILT PAGE (the lead's order of Dec 7, 2026, 1:00 PM MT, for
+// Brandon's first point of Dec 5, "pretty much everything is misaligned inside of its container": "every word judged on
+// a container stands with the middle of its capitals body within 2 px of the middle of the painted face of its
+// container, up and down ..., in the four windows at Text 100 percent"; "The red: your probe made into a check that the
+// repo keeps, small enough to run in a round (... at least one moment of every kind of part of the 413 in each window
+// where it is off, read from the built page), failing before the cure and passing after").
+// The looks are the table tests/ui/words-middle-looks.json: by window, a screen's moment (as composed with its fixed
+// state, or `live`: as the road shows it) and the kinds of container it is there for. Each look is drawn twice, with its
+// words and without (tests/ui/words-middle-inpage.js), and every word is judged by tests/ui/words-middle.mjs.
+// Three clauses: (1) every look of the table opens and shows its screen; (2) every kind of container a look is there
+// for is judged in a look of its window (the check does not pass by losing what it judges); (3) no judged word stands
+// with the middle of its capitals' body more than 2 px over or under the middle of its container's face.
+//   --window  a judged window of config/showcase.json, or `all` (the default)
+//   --only    the looks of one screen, or one moment of it (clause (2) is then not judged)
+//   --rows    every judged row is written to this file as JSON (for a sheet or a count)
+//   --crops   a picture of every row that is off is written into this folder, at true size
+// It is a command, not a test of `npm test`: that has neither a built page nor a browser. What needs no page (the
+// verdict) is tests/ui/words-middle.mjs, held by tests/ui/words-middle.test.ts.
+// Last line: `words-middle: PASS` or `words-middle: FAIL`; exit code 0 only on PASS.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
+import { at, config } from '../../tools/lib.mjs';
+import { OFF, judge } from './words-middle.mjs';
+
+const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
+const WINDOW = arg('window', 'all');
+const ONLY = arg('only', null);
+const ROWS = arg('rows', null);
+const CROPS = arg('crops', null);
+/** The margin of a crop about a container, in px, and how often a browser that died is begun again. */
+const CROP_MARGIN = 12;
+const AGAIN_MOST = 8;
+/** The browser's own window (the page draws the judged window whole on its canvas, whatever this is). */
+const VIEW = { width: 1280, height: 720 };
+
+const LOOKS = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks.json'), 'utf8')).looks;
+const register = JSON.parse(readFileSync(at('public', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts;
+const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8')).parts;
+const judgedWindows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object').map(([name]) => name);
+const windows = WINDOW === 'all' ? judgedWindows.filter((name) => LOOKS[name] !== undefined) : [WINDOW];
+
+ensureBuilt();
+const site = await serveDist();
+let bad = 0;
+const say = (ok, text) => { if (!ok) bad += 1; console.log(`words-middle: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
+const kept = [];
+if (CROPS !== null) mkdirSync(CROPS, { recursive: true });
+let browser = null;
+for (const name of windows) {
+  const looks = (LOOKS[name] ?? []).filter((look) => ONLY === null || look.screen === ONLY || `${look.screen}/${look.moment}` === ONLY);
+  let page = null;
+  const errors = [];
+  const fresh = async () => {
+    try { await browser?.close(); } catch { /* gone */ }
+    ({ browser } = await launch({}));
+    const context = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1 });
+    await context.addInitScript(readFileSync(at('tests', 'ui', 'words-middle-inpage.js'), 'utf8'));
+    page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+    await page.evaluate(async () => { await window.showcase.ready; });
+  };
+  await fresh();
+  const moments = await page.evaluate(() => window.game.moments());
+  // The screen shown between the two pictures of a look, so that each is laid anew: two moments of the table's own, of two screens.
+  const between = [];
+  for (const look of LOOKS[name] ?? []) if (!look.live && moments.includes(`${look.screen}/${look.moment}`) && between.every((b) => b[0] !== look.screen) && between.length < 2) between.push([look.screen, look.moment]);
+  let again = 0;
+  const judgedKinds = new Set();
+  const off = [];
+  let words = 0;
+  let opened = 0;
+  for (const look of looks) {
+    const other = between.find((b) => b[0] !== look.screen) ?? between[0];
+    const measure = () => page.evaluate(([id, moment, live, o]) => globalThis.__measure(id, moment, live, o, null), [look.screen, look.moment, look.live === true, other]);
+    let got;
+    try { got = await measure(); } catch (e) { got = { fault: String(e.message ?? e).slice(0, 200) }; }
+    if (got.fault !== undefined && /closed|crash/i.test(got.fault) && again < AGAIN_MOST) { again += 1; await fresh(); try { got = await measure(); } catch (e) { got = { fault: String(e.message ?? e).slice(0, 200) }; } }
+    const title = `${name}: ${look.screen}/${look.moment}${look.live ? ' (as the road shows it)' : ''}`;
+    if (got.fault !== undefined) { say(false, `${title}: does not open: ${got.fault}`); continue; }
+    if (!got.same) { say(false, `${title}: the look with its words and the look without were not composed alike`); continue; }
+    opened += 1;
+    const { rows } = judge(got, register, edges);
+    for (const row of rows) {
+      if (!row.judged) continue;
+      words += 1;
+      judgedKinds.add(row.part);
+      kept.push({ window: name, screen: look.screen, moment: look.moment, live: look.live === true, ...row });
+      if (!row.off) continue;
+      off.push({ look: title, row });
+      if (CROPS !== null) {
+        const url = await page.evaluate(([x, y, w, h]) => globalThis.__cropLast(x, y, w, h), [row.box[0] - CROP_MARGIN, row.box[1] - CROP_MARGIN, row.box[2] + CROP_MARGIN * 2, row.box[3] + CROP_MARGIN * 2]);
+        writeFileSync(`${CROPS}/${name}--${look.screen}--${look.moment}${look.live ? '--live' : ''}--${row.part}--${row.text.replace(/[^A-Za-z0-9]+/g, '_').slice(0, 40)}.png`, Buffer.from(url.split(',')[1], 'base64'));
+      }
+    }
+  }
+  say(opened === looks.length, `${name}: (1) ${opened} of ${looks.length} looks of the table open and show their screen${errors.length > 0 ? `; page errors ${errors.length}: ${errors.slice(0, 2).join(' | ').slice(0, 200)}` : ''}`);
+  if (ONLY === null) {
+    const asked = [...new Set(looks.flatMap((look) => look.kinds))].sort();
+    const lost = asked.filter((kind) => !judgedKinds.has(kind));
+    say(lost.length === 0, `${name}: (2) ${asked.length - lost.length} of ${asked.length} kinds of container the table names are judged in a look${lost.length > 0 ? `; NOT judged: ${lost.join(', ')}` : ''}`);
+  }
+  say(off.length === 0, `${name}: (3) ${words} words judged on ${judgedKinds.size} kinds of container; ${off.length} stand more than ${OFF} px off the middle of the face, by the body of their capitals`);
+  for (const { look, row } of off) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.caps ? `, by its capitals${row.lift ? `, lifted ${row.lift}` : ''}` : ''}${row.stacked ? ', with a picture over or under it' : ''}${row.block ? ', the rows together' : ''}): ${Math.abs(row.down)} px too ${row.down < 0 ? 'HIGH' : 'LOW'} (the readings ${row.readings.join(', ')})`);
+}
+try { await browser?.close(); } catch { /* gone */ }
+await site.close();
+if (ROWS !== null) writeFileSync(ROWS, JSON.stringify(kept));
+console.log(`words-middle: ${bad === 0 ? 'PASS' : 'FAIL'}`);
+process.exit(bad === 0 ? 0 : 1);
