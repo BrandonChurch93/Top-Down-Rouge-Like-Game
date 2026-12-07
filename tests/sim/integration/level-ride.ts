@@ -19,7 +19,9 @@
 // the level's length.
 // HELD, one clause a test: the ride ends by a Clear before the cap; every fight of the level's own row
 // began, and each ended by a kill or by the escape of a boss whose card is a Runner's, each end after its
-// start and each start after the end before it; the bed's guards find no fault at any tick.
+// start and each start after the end before it; every chest the ride opened it collected, and every
+// recipe chosen at a chest was made, one for one (`chestEnds` below; level-chests.test.ts its control);
+// the bed's guards find no fault at any tick.
 // NOT HELD: the replay's check and the resume (the bed's whole rides of the first level hold them); a
 // ride that is not kept alive; the second seed; the data's own start of the view; any land but the first.
 // No number of the game is typed: the level is a row of the data's first land, its length and its fights
@@ -85,6 +87,23 @@ export function fightEnds(
 }
 
 /**
+ * WHAT IS WRONG WITH THE CHESTS OF A RIDE THAT ENDED BY A CLEAR; an empty list where nothing is. `chests`:
+ * what the bed counted by the ride's events (BedRun, facts.chests). `made`: the evolutions and the fusions
+ * told, together. Held: no more opened than dropped; every chest opened was collected ("Touch opens it",
+ * game-plan/GAME-PLAN-exact-rules.md l.47, D1: an open chest holds the run, so a Clear leaves none open);
+ * a chest takes one choice (D3, l.51); a recipe is made at a chest alone, one for each recipe chosen (D4,
+ * l.53). A chest dropped and never touched is no fault: the fighter rides at bodies, not at chests.
+ */
+export function chestEnds(chests: Pick<BedRun['facts']['chests'], 'dropped' | 'opened' | 'collected' | 'chosen'>, made: number): string[] {
+  const faults: string[] = [];
+  if (chests.opened > chests.dropped) faults.push(`${chests.opened} chests opened of ${chests.dropped} dropped`);
+  if (chests.collected !== chests.opened) faults.push(`${chests.opened} chests opened, ${chests.collected} collected`);
+  if (chests.chosen > chests.opened) faults.push(`${chests.chosen} recipes chosen at ${chests.opened} chests opened`);
+  if (made !== chests.chosen) faults.push(`${chests.chosen} recipes chosen at a chest, ${made} evolutions and fusions made`);
+  return faults;
+}
+
+/**
  * The tests of the fighter's ride of one level of the data's first land. `place`: the level's place in
  * that land's list, counted from nought (the list's own order, no number of the game).
  */
@@ -102,7 +121,7 @@ export function levelRide(place: number): void {
     beforeAll(() => {
       run = bedRun(`the fighter on ${id}, seed ${SEED}, a view of 1`, SEED, new FightRider(), { start: START, capSteps: cap });
       const boss = run.facts.boss;
-      console.log(`  the fighter on ${id}: ${run.steps} steps of a cap of ${cap}, the end ${run.file.end?.route ?? 'none'} on the world's tick ${run.file.end?.tick ?? 'none'}; ${level.fights.length} fights of the level's row, ${boss.startTicks.length} begun on ${boss.startTicks.join(', ')}, ${boss.killed} killed on ${boss.killTicks.join(', ')}; got away: ${boss.escapes.length === NONE ? 'none' : boss.escapes.map((e) => `fight ${e.fight} (${e.card}) on ${e.tick}, its health ${String(e.hp)} of ${String(e.maxHp)} as last seen`).join('; ')}; ${run.facts.enemies.kills} kills, ${run.facts.cards.hands} hands; faults ${run.faultCount}`);
+      console.log(`  the fighter on ${id}: ${run.steps} steps of a cap of ${cap}, the end ${run.file.end?.route ?? 'none'} on the world's tick ${run.file.end?.tick ?? 'none'}; ${level.fights.length} fights of the level's row, ${boss.startTicks.length} begun on ${boss.startTicks.join(', ')}, ${boss.killed} killed on ${boss.killTicks.join(', ')}; got away: ${boss.escapes.length === NONE ? 'none' : boss.escapes.map((e) => `fight ${e.fight} (${e.card}) on ${e.tick}, its health ${String(e.hp)} of ${String(e.maxHp)} as last seen`).join('; ')}; ${run.facts.enemies.kills} kills, ${run.facts.cards.hands} hands; chests ${run.facts.chests.dropped} dropped, ${run.facts.chests.opened} opened, ${run.facts.chests.collected} collected, ${run.facts.chests.chosen} recipes chosen and ${run.facts.chests.notNow} not now, ${run.facts.events['evolved'] ?? NONE} evolved, ${run.facts.events['fused'] ?? NONE} fused; faults ${run.faultCount}`);
     }, BED_MS);
 
     it('the ride ends by a Clear before the cap', () => {
@@ -119,6 +138,12 @@ export function levelRide(place: number): void {
       expect(boss.killed + boss.escapes.length).toBe(level.fights.length);
       expect(boss.killTicks.length).toBe(level.fights.length);
       expect(boss.escapes.length).toBe(run.facts.events['bossEscaped'] ?? NONE);
+    });
+
+    it('every chest the ride opened it collected, and every recipe chosen at a chest was made, one for one', () => {
+      const made = (run.facts.events['evolved'] ?? NONE) + (run.facts.events['fused'] ?? NONE);
+      expect(chestEnds(run.facts.chests, made)).toEqual([]);
+      expect(run.facts.chests.chosen + run.facts.chests.notNow).toBe(run.facts.events['chestChoice'] ?? NONE);
     });
 
     it('the bed\'s guards find no fault at any tick of the ride', () => {

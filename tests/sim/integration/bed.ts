@@ -537,7 +537,11 @@ export interface Facts {
     lastHazard: number; standing: number[]; helpersLast: number;
   };
   cards: { xp: number; levels: number; runLevel: number; hands: number; picks: number; skips: number; tools: number };
-  chests: { dropped: number; opened: number; collected: number };
+  /**
+   * The chests of the ride by its events. `chosen`: the choices that named a recipe (the event
+   * chestChoice with a choice; exact-rules D3); `notNow`: those that named none.
+   */
+  chests: { dropped: number; opened: number; collected: number; chosen: number; notNow: number };
   field: { pickups: Record<string, number>; quarters: number; gold: number; banked: number; lines: Record<string, number>; gemsLeft: number; coinsLeft: number };
   events: Record<string, number>;
   nested: Record<string, number>;
@@ -565,7 +569,7 @@ function newFacts(): Facts {
     weapons: { hits: 0, dealt: 0, byWeapon: {}, carried: [], relics: [], evolved: 0, fused: 0 },
     boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [], escapes: [], bodyLast: null, openTicks: [], rallyTicks: [], mostHelpers: 0, helpersAtOpen: [], hitsBy: {}, takenBy: {}, marks: [], lastHazard: -1, standing: [], helpersLast: 0 },
     cards: { xp: 0, levels: 0, runLevel: 0, hands: 0, picks: 0, skips: 0, tools: 0 },
-    chests: { dropped: 0, opened: 0, collected: 0 },
+    chests: { dropped: 0, opened: 0, collected: 0, chosen: 0, notNow: 0 },
     field: { pickups: {}, quarters: 0, gold: 0, banked: 0, lines: {}, gemsLeft: 0, coinsLeft: 0 },
     events: {},
     nested: {},
@@ -618,6 +622,7 @@ function countEvents(facts: Facts, events: readonly SimEvent[]): void {
       case 'chestDropped': facts.chests.dropped += 1; break;
       case 'chestOpened': facts.chests.opened += 1; break;
       case 'chestCollected': facts.chests.collected += 1; break;
+      case 'chestChoice': if (e.choice === null) facts.chests.notNow += 1; else facts.chests.chosen += 1; break;
       case 'bossWarning': facts.boss.warnings += 1; break;
       case 'fieldCleared': facts.boss.fieldCleared += 1; break;
       case 'ringLocked': facts.boss.ringsLocked += 1; break;
