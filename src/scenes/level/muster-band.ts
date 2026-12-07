@@ -26,7 +26,9 @@
 // listed for it in place of the plain capsule, in the same place of the order, under the hazard's id: the
 // capsule's two ends and its radius, the march's way in `angle` (musterWay), the share of the march done in
 // `t`, the side in `value` (musterSide: 1 or -1, the way out from the gap is (-sin(angle), cos(angle)) *
-// value; on a disc too), the hazard's two ticks. No painter answers it today: the plain capsule stands.
+// value; on a disc too), the hazard's two ticks. The painter must be that look's OWN line: the effects name
+// the death's painter for every look of the kind `burst`, and that line is no band's (model.ts, musterBands).
+// Until the effects' own line is on the tree the plain capsule stands.
 //
 // WHAT IS READ, and nothing of the fight's bag: the hazard alone (its owner, its name, its phase, its shape).
 // PICKS (each the easiest to undo):

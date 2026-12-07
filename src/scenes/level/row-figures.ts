@@ -17,7 +17,8 @@
 //  - ONLY WHERE A PAINTER ANSWERS THE REGULAR LOOK (the lead's yes of Dec 6, 2026, 4:46 PM MT: "a guard is
 //    drawn only where its lands pack holds the regular look with a move set; else no figure and the band
 //    alone; never another lands body, never a giant shrunk"). Read as: a painter of the kind `enemy`, the
-//    body's look and the form `regular` is registered. A stand-in is never a guard. To undo: figureLook.
+//    body's look and the form `regular` is registered, and it is that look's own line (not the line of
+//    every look). A stand-in is never a guard. To undo: figureLook.
 //  - HOW STRONG: `effect_in_mark_alpha` (game-plan/BALANCE-weapons.md l.1208 to l.1210: what an effect inside
 //    an enemy danger mark is held down to, so that the mark stays readable): the guards are "a formation
 //    effect" that stands in its own danger band. The plan says "see-through" and no share. To undo:
@@ -54,7 +55,10 @@ export function rowFiguresOf(h: Hazard): readonly HazardFigure[] {
 /** The look a figure of this body is laid in, or null where no painter answers a regular of it. */
 export function figureLook(body: string): string | null {
   const look = bodyLook(body).id;
-  return lookFor('enemy', look, FIGURE_FORM) === null ? null : look;
+  // The body's own line, not the line of a look no one names (a painter named for every look of the kind is
+  // no pack that holds this body).
+  const painter = lookFor('enemy', look, FIGURE_FORM);
+  return painter === null || painter === lookFor('enemy', '', FIGURE_FORM) ? null : look;
 }
 
 const radii = new Map<string, number>();

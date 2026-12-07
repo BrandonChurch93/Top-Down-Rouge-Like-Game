@@ -4452,7 +4452,12 @@ export class SceneModel {
     // for it IN PLACE OF the plain capsule, in the same place of the order: the capsule's two ends and its
     // radius, the march's way in `angle`, the share of the march done in `t` (from the tick the side went
     // live to its end, at this picture), the side in `value` (musterSide), the hazard's two ticks.
-    const painted = lookFor(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM) !== null;
+    // ITS OWN LINE, not the line of a look no one names (the effects' painter's finding of Dec 6, 2026, 5:04 PM
+    // MT: the effects name the death's painter for the kind `burst` in every look and every form, so the
+    // register answers this look with the death's painter on every tree with the effects): as the facing
+    // mark's painter is asked.
+    const painter = lookFor(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM);
+    const painted = painter !== null && painter !== lookFor(MUSTER_BAND_KIND, '', MUSTER_BAND_FORM);
     const ring = state.boss?.ring;
     for (const h of state.hazards) {
       const row = musterRowOf(h);
