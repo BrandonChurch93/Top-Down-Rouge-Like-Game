@@ -1325,6 +1325,16 @@ function edgesOf(it: WorldItem, sink: WorldSink): void {
     const made = sink.laidBox(it.maker);
     if (made && !boxInto(made, read)) return;
   }
+  edgesLess(it, sink, read, EDGE_FADE.steps);
+}
+
+/**
+ * The two edge lines of a danger mark, and a hole's line, left out of these boxes (each holds ground, its
+ * numbers numbers: boxInto) and faded toward them in so many steps (box-fade.ts). The boxes are a list of
+ * any length (the lead's order of Dec 7, 2026, 3:12 AM MT, row (2)); no step, the cut ends square at a
+ * box's sides as it did before the fade. edgesOf reads the boxes of the sink and lays by this.
+ */
+export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox[], steps: number): void {
   // The card, the cuts and the accent as the first listing has them (dangerOf).
   const first = cardFor(it);
   const spent = !patchOf(it, first) && spentAsked(it);
@@ -1342,7 +1352,7 @@ function edgesOf(it: WorldItem, sink: WorldSink): void {
   const length = EDGE_FADE.inLines * (w.dark + w.pale);
   const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
   const accent = !spent && strikesNow(it, sink);
-  for (const step of boxFade(boxes, length, EDGE_FADE.steps)) {
+  for (const step of boxFade(boxes, length, steps)) {
     const less = (cutters: Cutter[]): WorldSink => {
       const by = step.cutters.length > 0 ? [...cutters, ...step.cutters] : cutters;
       const cut = by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
