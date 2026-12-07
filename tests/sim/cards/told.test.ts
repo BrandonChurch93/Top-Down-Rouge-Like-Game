@@ -17,7 +17,7 @@ import { fallbackCard, itemCard } from '../../../src/sim/cards/hand';
 import { RELIC_IDS, WEAPON_IDS, partnerRelic } from '../../../src/sim/cards/pool';
 import { cardTold, slotReady } from '../../../src/sim/cards/told';
 import { factsOf, readyRecipes, updateMutation } from '../../../src/sim/weapons/recipes';
-import { cap, carry, firstRank, rig } from './helpers';
+import { cap, carry, firstRank, rig, stageTold } from './helpers';
 import type { Rig } from './helpers';
 import { CARRIED_FILE_MS } from './helpers';
 
@@ -53,12 +53,12 @@ function made(lay: (state: State) => void): Rig {
 }
 
 /** What the rules do when the card is picked, on a rig of its own: the stage events of the pick and the evolutions newly ready. */
-function picked(lay: (state: State) => void, item: DataId): { stages: { element: string; stage: number }[]; ready: DataId[] } {
+function picked(lay: (state: State) => void, item: DataId): { stages: ReturnType<typeof stageTold>[]; ready: DataId[] } {
   const r = made(lay);
   const before = readyRecipes(r.state, r.ctx).filter((x) => x.kind === 'evolve').map((x) => x.into);
   r.modules.cards.grant(r.state, r.ctx, item);
   updateMutation(r.state, r.ctx);
-  const stages = r.ctx.events.flatMap((e) => (e.type === 'mutationStage' ? [{ element: e.element, stage: e.stage }] : []));
+  const stages = r.ctx.events.flatMap((e) => (e.type === 'mutationStage' ? [stageTold(e.element, e.stage)] : []));
   const ready = readyRecipes(r.state, r.ctx).filter((x) => x.kind === 'evolve' && !before.includes(x.into)).map((x) => x.into);
   return { stages, ready };
 }
@@ -86,12 +86,12 @@ describe('the data the made hands stand on', () => {
 describe('cardTold: the mount\'s stage a pick would show (GAME-PLAN-text.md l.144, l.151; BALANCE-build.md l.140)', () => {
   it('the first weapon of an element shows the carried stage of that element', () => {
     const answer = told((s) => { carry(s, FIRST, firstRank()); }, OTHER);
-    expect(answer).toEqual({ mount: { element: elementOf(OTHER), stage: CARRIED }, ready: false });
+    expect(answer).toEqual({ mount: stageTold(elementOf(OTHER), CARRIED), ready: false });
   });
 
   it('the rank that the second stage stands at shows the ranked stage', () => {
     const answer = told((s) => { carry(s, FIRST, firstRank()); carry(s, OTHER, RANKED_AT - ONE); }, OTHER);
-    expect(answer).toEqual({ mount: { element: elementOf(OTHER), stage: RANKED }, ready: false });
+    expect(answer).toEqual({ mount: stageTold(elementOf(OTHER), RANKED), ready: false });
   });
 
   it('a rank that reaches no stage shows none', () => {

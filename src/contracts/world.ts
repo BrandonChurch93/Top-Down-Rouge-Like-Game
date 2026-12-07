@@ -385,6 +385,11 @@ export interface WorldItem {
    * `angle` the way of its last move, in radians as atan2(dy, dx) on the state's ground, and `size2` that
    * step's length in L; `size2` 0: not told, and `angle` is then 0, so a painter reads `size2` before
    * `angle`. A circle of no flight carries 0 in both, as before the words.
+   * T55 (the lead's loan of Dec 6, 2026, 6:01 PM MT; the effects' painter's pick and the scene builder's,
+   * 5:46 PM MT): on a flown circle `arc` how far it has flown since its way last turned, in L, to its place
+   * on this tick (WeaponShape.sinceTurn of src/sim/contract/types.ts, handed on as the rules say it), so
+   * that a trace behind it lies on no ground past its corner; `arc` 0: not told or nought, as on a circle
+   * of no flight, and the trace is then drawn as before the word.
    * `t` = (now less `from`) over (`until` less `from`), 0 to 1, between two ticks; `state` its phase (tell,
    * armed, live); `stateSince` = `from` and `until` = `until`, the rules' ticks.
    * `facing`: the sense of a sector's sweep, 1 = clockwise as the player sees it, -1 = against the clock

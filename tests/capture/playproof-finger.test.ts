@@ -15,6 +15,14 @@ import * as dataIndex from '../../src/data/index';
 import * as views from '../../src/data/views';
 import * as sim from '../../src/sim/index';
 
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: none of this folder's files stands on the runner's own limit, which a loaded machine has run a test
+ * of seven times over (the lead's rule of Dec 4, 2026, 1:22 AM MT; tests/capture/time-limits.test.ts).
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
+
 const data = sim.buildData();
 const GRID = sim.STEER_GRID;
 const TWO = 1 + 1;

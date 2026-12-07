@@ -16,7 +16,7 @@
  * HOW MUCH OF A MARK IS HIDDEN (addendum 041, rule 3: "the share of its paint that the player is not shown
  * on that step"): hiddenShare, the paint itself read on a grid, of the window given.
  */
-import { NEUTRAL_MARK_KINDS } from '../../../src/sim/index';
+import { NEUTRAL_MARK_KINDS, wholeOf } from '../../../src/sim/index';
 import type { AnyShape, Hazard, State } from '../../../src/sim/index';
 
 /** A rectangle with upright sides, in L; y grows down. */
@@ -80,7 +80,7 @@ export function outBy(e: Rect, win: Rect): number {
 export function warningMark(h: Hazard, tick: number): AnyShape | null {
   if (h.phase !== 'tell') return null;
   const m = h.mark;
-  if (m === undefined) return h.shape;
+  if (m === undefined) return wholeOf(h.shape);
   if (m.kind === 'none' || (NEUTRAL_MARK_KINDS as readonly string[]).includes(m.kind) || tick < m.from) return null;
   return m.shape;
 }

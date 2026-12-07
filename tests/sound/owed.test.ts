@@ -41,11 +41,15 @@ import { PLATFORM_CREW } from '../../src/sim/boss/warlord-la5';
 import { EMBER_RIFT } from '../../src/sim/boss/warlord-la6';
 import { actedRides } from './acts';
 import { bossRide, middleBosses } from './bosses';
-import type { BossRide } from './bosses';
+import type { BossRide, BossRow } from './bosses';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { nothingRiddenAtTheRead, once } from './read';
 import { undoneLine, undoneOf } from './undone';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
+
+// The map's row O1556 (tests/sound/read.ts): no ride of this file is ridden where it is read.
+nothingRiddenAtTheRead();
 
 const OWED_FILE = join(import.meta.dirname, 'owed.json');
 const DEAF_FILE = join(import.meta.dirname, 'deaf.json');
@@ -91,12 +95,24 @@ const silentOf = (boss: Boss, keep?: (event: SimEvent) => boolean): string[] => 
   return boss.lines.filter((line) => !asked.has(line));
 };
 
-/** The bosses, ridden as the file is read (as the Hunt's ride is, tests/sound/hunt.test.ts): no test's clock runs on the rides. */
-const bosses: Boss[] = (() => {
+/** The fights of the middle bosses, by the data: none is ridden where the file is read, each by a test of its own below. */
+const ROWS: readonly BossRow[] = middleBosses();
+/** A fight's name in a line: its boss, its level and its form. */
+const fightOf = (row: BossRow): string => `${nameOf(row)}, ${row.level}${row.strong ? ', the stronger form' : ''}`;
+/** The rides of each fight ridden so far: put here by the fight's own test. */
+const riddenRows = new Map<BossRow, BossRide[]>();
+/** The rides of one fight: the four riders', and the acted rides of its body (tests/sound/acts.ts). */
+function rideFight(row: BossRow): BossRide[] {
+  const rides = [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'long'), bossRide(row, 'sweeping', 'long'), bossRide(row, 'chasing', 'kill')];
+  rides.push(...actedRides(row, rides[0]!.body));
+  return rides;
+}
+/** The bosses, each with the rides of its fights and its lines: asked for by a test that stands after the fights' own. */
+const bosses = once((): Boss[] => {
+  if (riddenRows.size !== ROWS.length) throw new Error(`${riddenRows.size} of ${ROWS.length} fights of the middle bosses are ridden: a fight's own test failed or was not run. Run tests/sound/owed.test.ts whole, not one test by its name.`);
   const byName = new Map<string, Boss>();
-  for (const row of middleBosses()) {
-    const rides = [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'long'), bossRide(row, 'sweeping', 'long'), bossRide(row, 'chasing', 'kill')];
-    rides.push(...actedRides(row, rides[0]!.body));
+  for (const row of ROWS) {
+    const rides = riddenRows.get(row)!;
     const boss = byName.get(nameOf(row)) ?? { name: nameOf(row), body: rides[0]!.body, card: row.card, lines: [], rides: [] };
     boss.rides.push(...rides);
     byName.set(boss.name, boss);
@@ -107,14 +123,14 @@ const bosses: Boss[] = (() => {
     }
   }
   return [...byName.values()];
-})();
+});
 
 /** The list of the moments keyed to every body: no boss's own, asked by any ride of any of them. */
 const EVERY = 'every middle boss';
-const every: Boss = { name: EVERY, body: ANY, card: '', rides: bosses.flatMap((boss) => boss.rides), lines: Object.entries(pairing).flatMap(([cue, pairs]) => pairs.filter((pair) => pair.trigger === 'bossBeat' && pair.key.split(KEY_JOIN)[0] === ANY).map((pair) => lineOf(cue, pair))) };
+const every = once((): Boss => ({ name: EVERY, body: ANY, card: '', rides: bosses().flatMap((boss) => boss.rides), lines: Object.entries(pairing).flatMap(([cue, pairs]) => pairs.filter((pair) => pair.trigger === 'bossBeat' && pair.key.split(KEY_JOIN)[0] === ANY).map((pair) => lineOf(cue, pair))) }));
 /** The lists: one a boss, and the one of every body. */
-const lists: Boss[] = [...bosses, every];
-const silent = new Map<string, string[]>(lists.map((boss) => [boss.name, silentOf(boss)]));
+const lists = once((): Boss[] => [...bosses(), every()]);
+const silent = once(() => new Map<string, string[]>(lists().map((boss) => [boss.name, silentOf(boss)])));
 
 const readOwed = (): Record<string, string[]> => (existsSync(OWED_FILE) ? (JSON.parse(readFileSync(OWED_FILE, 'utf8')) as { bosses: Record<string, string[]> }).bosses : {});
 
@@ -150,7 +166,7 @@ const SIGNATURES: readonly { word: string; cues: readonly string[] }[] = [
   { word: SLAB_SHARD, cues: ['B260', 'B590', 'B261'] },
 ];
 /** The bosses whose rides send a beat of an attack of this name. */
-const sendersOf = (word: string): Boss[] => bosses.filter((boss) => boss.rides.some((ride) => ride.events.some((event) => event.type === BEAT && event.attack === word)));
+const sendersOf = (word: string): Boss[] => bosses().filter((boss) => boss.rides.some((ride) => ride.events.some((event) => event.type === BEAT && event.attack === word)));
 /** A body's moment of one cue's code, as the rules tell it. */
 const isMoment = (event: SimEvent, cue: string): boolean => event.type === MOMENT && event.moment === cue;
 /** The sound's own word for the part of a key that holds an attack's name, and the triggers whose key has it (src/sound/triggers.ts). */
@@ -172,11 +188,26 @@ const count = (of: readonly string[]): Record<string, number> => {
   return out;
 };
 
+describe('the fights of the middle bosses, each ridden by a test of its own (the map\'s row O1556)', () => {
+  for (const row of ROWS) {
+    it(`rides ${fightOf(row)}`, () => {
+      const rides = rideFight(row);
+      riddenRows.set(row, rides);
+      expect(rides.length, fightOf(row)).toBeGreaterThan(0);
+    });
+  }
+
+  it('every fight of the data was ridden by its own test, each under a name of its own', () => {
+    expect([...riddenRows.keys()]).toEqual([...ROWS]);
+    expect(new Set(ROWS.map(fightOf)).size).toBe(ROWS.length);
+  });
+});
+
 describe('the middle bosses, ridden', () => {
   it('rides every middle boss of the data: each stands, and each is killed by the ride that kills', () => {
-    expect(bosses.length).toBeGreaterThan(0);
+    expect(bosses().length).toBeGreaterThan(0);
     const faults: string[] = [];
-    for (const boss of bosses) {
+    for (const boss of bosses()) {
       for (const ride of boss.rides) {
         if (ride.body === '') faults.push(`${boss.name} (${ride.level}, ${ride.rider}, ${ride.end}): no body stood`);
         else if (ride.body !== boss.body) faults.push(`${boss.name} (${ride.level}): the body is ${ride.body} in one ride and ${boss.body} in another`);
@@ -188,7 +219,7 @@ describe('the middle bosses, ridden', () => {
   });
 
   it('no end of a loop finds it not sounding and is followed by its start on that tick, on any ride (tests/sound/undone.ts)', () => {
-    const faults = bosses.flatMap((boss) => boss.rides.flatMap((ride) =>
+    const faults = bosses().flatMap((boss) => boss.rides.flatMap((ride) =>
       undoneOf(ride.events, ride.start).map((fault) => undoneLine(`${boss.name} (${ride.level}, ${ride.rider}${ride.act === undefined ? '' : ` ${ride.act}`}, ${ride.end})`, fault))));
     expect(faults, faults.join('\n')).toEqual([]);
   });
@@ -196,7 +227,7 @@ describe('the middle bosses, ridden', () => {
   it('gives no line to two bosses', () => {
     const owner = new Map<string, string>();
     const faults: string[] = [];
-    for (const boss of lists) {
+    for (const boss of lists()) {
       for (const line of boss.lines) {
         if (owner.has(line)) faults.push(`${line}: of ${owner.get(line)} and of ${boss.name}`);
         owner.set(line, boss.name);
@@ -208,8 +239,8 @@ describe('the middle bosses, ridden', () => {
   it('finds a sender struck out: with no bossOpen in the rides, the lines of bossOpen are silent and no other is', () => {
     let more = 0;
     const strange: string[] = [];
-    for (const boss of lists) {
-      const now = new Set(silent.get(boss.name));
+    for (const boss of lists()) {
+      const now = new Set(silent().get(boss.name));
       for (const line of silentOf(boss, (event) => event.type !== 'bossOpen')) {
         if (now.has(line)) continue;
         more++;
@@ -246,7 +277,7 @@ describe('a signature listed as deaf by its name is sounded by its body\'s momen
     for (const { word, cues } of SIGNATURES) {
       if (cues.length === 0) faults.push(`"${word}": no cue is named for it`);
       for (const boss of sendersOf(word)) {
-        const now = new Set(silent.get(boss.name));
+        const now = new Set(silent().get(boss.name));
         for (const cue of cues) {
           const lines = boss.lines.filter((line) => cueOf(line) === cue && triggerOf(line) === MOMENT);
           if (lines.length === 0) faults.push(`"${word}", ${boss.name}: ${cue} is no line of this boss at ${MOMENT}`);
@@ -264,7 +295,7 @@ describe('a signature listed as deaf by its name is sounded by its body\'s momen
     let struck = 0;
     for (const { word, cues } of SIGNATURES) {
       for (const boss of sendersOf(word)) {
-        const now = new Set(silent.get(boss.name));
+        const now = new Set(silent().get(boss.name));
         for (const cue of cues) {
           const more = silentOf(boss, (event) => !isMoment(event, cue)).filter((line) => !now.has(line));
           expect(more.length, `"${word}", ${boss.name}: ${cue} struck out and no line fell silent`).toBeGreaterThan(0);
@@ -281,7 +312,7 @@ describe('the cues of the middle bosses that nothing asks for, as an owed list t
   if (process.env.SOUND_OWED_WRITE) {
     it('writes tests/sound/owed.json anew, and only lower', () => {
       const out: Record<string, string[]> = {};
-      for (const boss of lists) if (silent.get(boss.name)!.length > 0) out[boss.name] = silent.get(boss.name)!;
+      for (const boss of lists()) if (silent().get(boss.name)!.length > 0) out[boss.name] = silent().get(boss.name)!;
       if (existsSync(OWED_FILE)) {
         const old = readOwed();
         const added: string[] = [];
@@ -297,7 +328,7 @@ describe('the cues of the middle bosses that nothing asks for, as an owed list t
   it('no line outside the owed list is silent: no sender was dropped', () => {
     const owed = readOwed();
     const faults: string[] = [];
-    for (const boss of lists) for (const line of silent.get(boss.name)!) if (!(owed[boss.name] ?? []).includes(line)) faults.push(`${boss.name}: ${line}`);
+    for (const boss of lists()) for (const line of silent().get(boss.name)!) if (!(owed[boss.name] ?? []).includes(line)) faults.push(`${boss.name}: ${line}`);
     expect(faults, `lines of a middle boss that no ride asks for and the owed list does not hold; a sender was dropped:\n${faults.join('\n')}\n`).toEqual([]);
   });
 
@@ -305,12 +336,12 @@ describe('the cues of the middle bosses that nothing asks for, as an owed list t
     const owed = readOwed();
     const faults: string[] = [];
     for (const [name, lines] of Object.entries(owed)) {
-      const boss = lists.find((one) => one.name === name);
+      const boss = lists().find((one) => one.name === name);
       if (!boss) {
         faults.push(`${name}: no middle boss of the data. Remove its list from tests/sound/owed.json.`);
         continue;
       }
-      const now = new Set(silent.get(name));
+      const now = new Set(silent().get(name));
       for (const line of lines) {
         if (now.has(line)) continue;
         faults.push(boss.lines.includes(line) ? `${name}: ${line} is asked for now. Remove it from tests/sound/owed.json.` : `${name}: ${line} is no line of the pairing now. Remove it from tests/sound/owed.json.`);
@@ -323,11 +354,11 @@ describe('the cues of the middle bosses that nothing asks for, as an owed list t
     const owed = readOwed();
     const lines = Object.values(owed).flat();
     const cues = new Set(lines.map(cueOf));
-    const all = lists.flatMap((boss) => boss.lines);
+    const all = lists().flatMap((boss) => boss.lines);
     const tiers = count([...cues].map((cue) => String((soundCues as Record<string, Record<string, unknown>>)[cue]?.['tier'])));
     console.log(lines.length === 0
-      ? `sound owed: the owed list is empty. Every line of the ${bosses.length} middle bosses is asked for on a ride; tests/sound/owed.json may go.`
-      : `sound owed: ${lines.length} lines in ${cues.size} cues of ${Object.keys(owed).filter((name) => name !== EVERY).length} of ${bosses.length} middle bosses${EVERY in owed ? ` and ${owed[EVERY]!.length} keyed to every body` : ''} are asked for by nothing (tests/sound/owed.json); of ${all.length} lines in ${new Set(all.map(cueOf)).size} cues. By trigger: ${JSON.stringify(count(lines.map(triggerOf)))}. All their lines by trigger: ${JSON.stringify(count(all.map(triggerOf)))}. The owed cues by tier: ${JSON.stringify(tiers)}.`);
+      ? `sound owed: the owed list is empty. Every line of the ${bosses().length} middle bosses is asked for on a ride; tests/sound/owed.json may go.`
+      : `sound owed: ${lines.length} lines in ${cues.size} cues of ${Object.keys(owed).filter((name) => name !== EVERY).length} of ${bosses().length} middle bosses${EVERY in owed ? ` and ${owed[EVERY]!.length} keyed to every body` : ''} are asked for by nothing (tests/sound/owed.json); of ${all.length} lines in ${new Set(all.map(cueOf)).size} cues. By trigger: ${JSON.stringify(count(lines.map(triggerOf)))}. All their lines by trigger: ${JSON.stringify(count(all.map(triggerOf)))}. The owed cues by tier: ${JSON.stringify(tiers)}.`);
     expect(lines.length).toBe(new Set(lines).size);
   });
 });

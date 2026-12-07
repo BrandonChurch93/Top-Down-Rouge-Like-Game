@@ -18,6 +18,7 @@
     "assets-src/ui-kit/original/cap.bumper.cap.webp": "5968f801a6dea6cf2780caa1af1e49aad4610b6c6ed735310f135e3b5a66976b",
     "assets-src/ui-kit/original/cap.round.cap.webp": "0f5f5b9a14d9021436a3c4c7a8903830ac44eac00e91791707b17a1a5a3ade1f",
     "assets-src/ui-kit/original/cap.small.cap.webp": "e3d30b5a69eaf1b63c1d572afd16a9deeb1ac44cb74ecfb549bcaf8cd8224582",
+    "assets-src/ui-kit/original/cap.stick.cap.webp": "92023fe79dbf0891d1785747f0f56d2de8e3abb8566c111ca76ec2af041ad17e",
     "assets-src/ui-kit/original/divider.divider.webp": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
     "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png": "f86a5b9fca1a400f9a90e6ef20887e5f9120aa82dcd6030de0b3832d4360e895",
     "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Panel Gold Take C Card Cleaned Cut - 1283x861.png": "37c61a7a0c4bb4d0fd98398eb7d4920b2219d0176475980d2d6efa20a8ac03d5",
@@ -2031,6 +2032,41 @@
         "remap_keys"
       ],
       "hold": "over"
+    },
+    "cap.stick": {
+      "file": "kit/cap.stick.webp",
+      "size": [
+        99,
+        102
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 99,
+        "h": 102
+      },
+      "kind": "piece",
+      "status": "passed",
+      "trimmed": {
+        "from": [
+          313,
+          323
+        ],
+        "of": "assets-src/ui-kit/original/cap.stick.cap.webp",
+        "scale": 0.3157894736842105,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "teach_captions/teach_ride_controller_computer_t150",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 313 x 323 px at 99 x 102: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
+      "from": "assets-src/ui-kit/original/cap.stick.cap.webp",
+      "asked_by": [
+        "teach_captions"
+      ],
+      "hold": "run"
     },
     "cap.trigger.wide": {
       "file": "kit/cap.trigger.wide.png",

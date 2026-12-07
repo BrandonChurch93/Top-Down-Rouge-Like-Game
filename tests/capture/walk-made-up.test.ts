@@ -3,13 +3,22 @@
 // browser here: the kinds are read from the files of src/ui/layouts/ as they stand, the record's lines from
 // rows made for the test.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DASH, FIELD_STAND_IN, FIXTURE_NOTE, LAYOUTS, MADE_UP, NOT_IN_PLAN, PLACEHOLDER, againstPlan, composedScreens, layoutFile, layoutNames, madeUpCounts, madeUpKinds, madeUpOf, planScreens, stillsWord, walkSteps } from '../../tools/lib/walk-list.mjs';
 import { contactSheet, flatStills, stateWords } from '../../tools/walk.mjs';
 import { windowNames } from '../../tools/lib/game-page.mjs';
 import { at } from '../../tools/lib.mjs';
 import { NO_VALUE } from '../../src/ui/bind';
 import { layoutPath } from '../../src/ui/layouts';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests read files of the tree (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 for such a
+ * test, none on the runner's own limit; the gate's red of Dec 6, 2026, 7:46 PM MT on walk-holds.test.ts,
+ * 10,943 ms in the whole run and 1,540 ms alone).
+ */
+const READ_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 const names = layoutNames();
 type Family = Parameters<typeof layoutPath>[2];

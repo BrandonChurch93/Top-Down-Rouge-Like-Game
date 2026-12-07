@@ -36,7 +36,7 @@ import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTe
 import styles from '../data/ui/styles.json';
 import { artSize } from './art-size';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
+import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
@@ -144,6 +144,29 @@ export interface Kit {
   take?(addresses: readonly string[]): Promise<void>;
   rest?(): Promise<void>;
   whole?(): boolean;
+  /**
+   * THE REST CUT SHORT FOR A RIDE (the lead's YES of Dec 6, 2026, 8:13 AM MT: "the Title's pictures let go at
+   * the press of RIDE and a ride skipping the menus' rows"; his ruling of 9:59 AM MT: "no menus' file asked
+   * from a ride's beginning on ... the menus' files are asked from the step the ride ENDS"; MEASURED by the
+   * prober on the landed T52 page, tests/doorways/ride-first-measure.mjs, RIDE pressed as the Title stood: the
+   * door into the ride waited for every picture of the window, the menus' too, each made a picture only to be
+   * let go by the ride's telling; his ruling of 12:29 PM MT: "the bytes alone from the first step of the ride,
+   * a gang of 6, no picture made, nothing to the card").
+   * `short`: from its telling on the rest asks for no row of the menus alone (a row neither a ride nor the time
+   * over one holds); the rows of a ride and of the time over it are still asked for, and it settles, and with
+   * it `ready` and `whole`, when those and whatever was on its way have come or failed. The menus told before
+   * a ride (at boot, answered then) ask for none of the rows left either. Told on a kit whose rest was never
+   * told it begins that short rest itself; on a kit not made `behind` it is `ready`.
+   * `rest` told after it (the way back to the Title out of the wait) asks for the rows left: the kit is not
+   * `whole` until they have come, and what it gives settles then.
+   * `bring` (the ride has taken its first step): the BYTES of the rows left are asked of the loader by its word `keep`, no
+   * more than `REST_AT_ONCE` at once; no picture is made, so nothing is added to what the card or the page
+   * holds unpacked beside the land. The menus told after the ride make their pictures of those bytes. Settles
+   * when each has come or failed; at once on a loader that keeps no bytes.
+   * The menus told after a ride load every row of the window, as before, and end the cut.
+   */
+  short?(): Promise<void>;
+  bring?(): Promise<void>;
   /** Of the addresses named, the register's own pictures the kit neither holds nor has failed to load (one that failed is its stand-in and is waited for no more), in the order named. */
   lacks?(addresses: readonly string[]): string[];
   /** The pictures of the window's family as the register names them, and how many of them have come or failed. */
@@ -224,7 +247,12 @@ export const CARD_FREED_AT_RIDE = true;
 const WHITE_LEVEL = 0xff;
 
 /** How a kit's pictures are loaded and let go: the canvas's own loader in a browser; a test gives its own. */
-export interface KitIo { load(address: string): Promise<Texture>; unload(address: string): Promise<void> }
+export interface KitIo {
+  load(address: string): Promise<Texture>;
+  unload(address: string): Promise<void>;
+  /** The bytes of a file alone, fetched and kept: no picture is made of them (`Kit.bring`). Absent on a loader that keeps no bytes. */
+  keep?(address: string): Promise<void>;
+}
 const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload: (address) => Assets.unload(address) };
 
 /** How a file's bytes are fetched and a picture is made of them: the browser's own; a test gives its own. */
@@ -255,18 +283,30 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
   const held = new Map<string, Blob>();
   const made = new Map<string, Texture>();
   const fetched = new Map<string, number>();
+  // The files on their way, each once: bytes asked for again while they come (`keep`, then `load`) are that same coming.
+  const fetching = new Map<string, Promise<Blob>>();
+  const packedOf = (address: string): Promise<Blob> => {
+    const packed = held.get(address);
+    if (packed !== undefined) return Promise.resolve(packed);
+    const going = fetching.get(address);
+    if (going !== undefined) return going;
+    fetched.set(address, (fetched.get(address) ?? 0) + 1);
+    const comes = bytes.fetch(address).then((got) => {
+      fetching.delete(address);
+      if (keep(address)) held.set(address, got);
+      return got;
+    }, (fault: unknown) => { fetching.delete(address); throw fault; });
+    fetching.set(address, comes);
+    return comes;
+  };
   return {
     load: async (address) => {
-      let packed = held.get(address);
-      if (packed === undefined) {
-        fetched.set(address, (fetched.get(address) ?? 0) + 1);
-        packed = await bytes.fetch(address);
-        if (keep(address)) held.set(address, packed);
-      }
-      const picture = await bytes.picture(packed);
+      const picture = await bytes.picture(await packedOf(address));
       made.set(address, picture);
       return picture;
     },
+    // THE BYTES ALONE (`Kit.bring`): a file `keep` names is fetched and kept, and no picture is made; one not named is not fetched (its bytes would be dropped).
+    keep: (address) => (keep(address) ? packedOf(address).then(() => undefined) : Promise.resolve()),
     unload: (address) => {
       const picture = made.get(address);
       made.delete(address);
@@ -437,29 +477,79 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let restCome: () => void = () => undefined;
   const restComes = new Promise<void>((come) => { restCome = come; });
   const ready: Promise<void> = Promise.all(behind && io !== null ? [...waits, restComes] : waits).then(() => { rested = true; });
-  const rest = (): Promise<void> => {
-    if (!behind || io === null || restCome === NOT_AGAIN) return ready;
-    const come = restCome;
-    restCome = NOT_AGAIN;
+  // The list of the rest and how far the gang has gone through it; null until the rest is told.
+  let queue: string[] | null = null;
+  let reached = 0;
+  let going = 0;
+  // The coming of the telling that stands: the first is `ready`; `rest` told after `short` has one of its own.
+  let round: Promise<void> = ready;
+  let roundCome: () => void = restCome;
+  // THE REST CUT SHORT (`Kit.short`): while `cut`, a row that is not of `rides` (a ride's or the time's over one) is not asked for but noted in `skipped`.
+  let cut = false;
+  let rides = new Set<string>();
+  let skipped: string[] = [];
+  const next = (): void => {
+    if (io === null || queue === null) return;
+    while (going < REST_AT_ONCE && reached < queue.length) {
+      const address = queue[reached++]!;
+      // One held, one that failed or one on its way (taken ahead) is not asked for a second time.
+      if (textures.has(address) || faults.includes(address) || coming.has(address)) continue;
+      if (cut && !rides.has(address)) { skipped.push(address); continue; }
+      going += 1;
+      void load(io, address).then(() => { going -= 1; next(); });
+    }
+    // The gang has gone through the list: what was taken ahead and is still on its way is waited for as well.
+    if (going === 0 && reached >= queue.length) { const come = roundCome; void Promise.all([...coming.values()]).then(come); }
+  };
+  /** The list of the first telling: the rows of a ride first, then every other of the window. */
+  const begin = (): void => {
     const mine = family();
-    const rides = heldIn(register, RIDE, mine);
-    const first = new Set(rides);
-    const queue = [...rides, ...addressesOf(register, mine).filter((address) => !first.has(address))];
-    let at = 0;
-    let going = 0;
-    const next = (): void => {
-      while (going < REST_AT_ONCE && at < queue.length) {
-        const address = queue[at++]!;
-        // One held, one that failed or one on its way (taken ahead) is not asked for a second time.
-        if (textures.has(address) || faults.includes(address) || coming.has(address)) continue;
-        going += 1;
-        void load(io, address).then(() => { going -= 1; next(); });
+    const first = heldIn(register, RIDE, mine);
+    const seen = new Set(first);
+    rides = new Set(heldIn(register, OVER_RIDE, mine));
+    queue = [...first, ...addressesOf(register, mine).filter((address) => !seen.has(address))];
+  };
+  const rest = (): Promise<void> => {
+    if (!behind || io === null) return ready;
+    // Told again and not cut short: the same coming.
+    if (queue !== null && !cut) return round;
+    if (queue === null) begin();
+    else {
+      // Told after `short`: the rows left are asked for, before what the gang had not reached; a kit that was whole is not until they have come.
+      queue = [...skipped, ...queue.slice(reached)];
+      reached = 0;
+      skipped = [];
+      if (rested) {
+        rested = false;
+        round = new Promise<void>((come) => { roundCome = come; }).then(() => { rested = true; });
       }
-      // The gang has gone through the list: what was taken ahead and is still on its way is waited for as well.
-      if (going === 0 && at >= queue.length) void Promise.all([...coming.values()]).then(come);
-    };
+    }
+    cut = false;
     next();
-    return ready;
+    return round;
+  };
+  const short = (): Promise<void> => {
+    if (!behind || io === null) return ready;
+    cut = true;
+    if (queue === null) { begin(); next(); }
+    return round;
+  };
+  const bring = (): Promise<void> => {
+    if (io === null || io.keep === undefined) return Promise.resolve();
+    const keep = (address: string): Promise<void> => io.keep!(address).catch(() => undefined);
+    const list = skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
+    return new Promise<void>((done) => {
+      let flying = 0;
+      let reachedOf = 0;
+      const more = (): void => {
+        while (flying < REST_AT_ONCE && reachedOf < list.length) {
+          flying += 1;
+          void keep(list[reachedOf++]!).then(() => { flying -= 1; more(); });
+        }
+        if (flying === 0 && reachedOf >= list.length) done();
+      };
+      more();
+    });
   };
   const take = (addresses: readonly string[]): Promise<void> => {
     if (io === null) return Promise.resolve();
@@ -468,7 +558,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const lacks = (addresses: readonly string[]): string[] => (io === null ? [] : addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)));
   const tally = (): { asked: number; come: number } => {
-    const all = addressesOf(register, family());
+    // While the rest is cut short (`Kit.short`) the rows left are not asked for and are not counted: the count is of what the wait waits for.
+    const all = addressesOf(register, family()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
     return { asked: all.length, come: all.filter((address) => textures.has(address) || faults.includes(address)).length };
   };
   let last = ready;
@@ -492,12 +583,17 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
       // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
       const stays = left || (word === MENUS && (at === null || at === MENUS));
+      // THE REST CUT SHORT (`Kit.short`): the menus told after a ride end the cut, and every row of the window
+      // is loaded, as before; told first or at the menus while it stands (the boot's telling, answered when
+      // the short rest has come) they ask for none of the rows left.
+      if (turned && word === MENUS && at !== null) { cut = false; skipped = []; }
+      const shortened = cut && word === MENUS;
       at = word;
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
       // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
       const mine = family();
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine));
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -559,7 +655,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, whole: () => rested, lacks, tally, faced: () => faced };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, whole: () => rested, lacks, tally, faced: () => faced };
 }
 
 /**
@@ -570,8 +666,6 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
  * from one site at once over the older protocol; a number of the loading, none of the game.
  */
 export const REST_AT_ONCE = 6;
-/** The mark of a rest that was told: its coming is not begun a second time. */
-const NOT_AGAIN = (): void => undefined;
 
 /**
  * THE PICTURES A SCREEN ASKS THE KIT FOR (the kit in two parts, `Kit.take`): every address a painting of
@@ -784,6 +878,26 @@ export class Shaped extends Container {
     this.addChild(shape);
     this.by = new AlphaMask({ mask: shape });
     this.addEffect(this.by);
+  }
+}
+
+/**
+ * A GUEST CUT TO A WORD'S LETTERS (`ScreenPainter.guest`, `by`): the guest's own Container and, last, a copy of
+ * the word in one colour, laid on the holder by its light. The guest is not the painter's: `release` takes it
+ * out whole and gives the copy back for the pool; the holder is then let go.
+ */
+export class Guested extends Container {
+  readonly by: AlphaMask;
+  constructor(readonly guest: Container, readonly shape: Text) {
+    super();
+    this.addChild(guest, shape);
+    this.by = new AlphaMask({ mask: shape });
+    this.addEffect(this.by);
+  }
+  release(): Text {
+    this.removeEffect(this.by);
+    this.removeChild(this.guest, this.shape);
+    return this.shape;
   }
 }
 
@@ -1137,6 +1251,10 @@ function warm(renderer: unknown): void {
   });
 }
 
+/** The layer's name of a word's copy that a guest is cut to, and its one whole colour (a mask is read by its light). */
+const SHAPE_LAYER = 'shape';
+const SHAPE_PAINT: Paint = { color: 0xffffff, alpha: 1 };
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -1159,6 +1277,13 @@ export class ScreenPainter {
   /** The turn of the kit's holding this painter last let its idle words go at, and the screen it last laid (without the kit's count). */
   private turn: number;
   private laid = '';
+  /**
+   * THE GUESTS OF THE PICTURE, by the depth each is seated at (`guest`). A guest is a Container that is not the
+   * painter's (the paint of the Level Up moment, src/app/level-up-show.ts): it is seated among what the
+   * painter lays, where the composed screen names its depth (`Composed.depths`), is never let go here, and is
+   * in no picture whose screen does not name its depth.
+   */
+  private guests = new Map<string, { layer: Container; by: string | null }>();
 
   constructor(private readonly kit: Kit = committedKit()) {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
@@ -1181,6 +1306,18 @@ export class ScreenPainter {
   }
 
   /**
+   * Seat a guest at a depth: from the next screen laid, `layer` stands in the picture where the composed
+   * screen names the depth `depth` (before everything laid at it), straight on the painter's root, under no
+   * mask and no filter of the painter's. With `by`, the name of another depth that is a word: the guest is
+   * drawn only on that word's letters (`Guested`), and not at all where the screen lays no such word.
+   * The guest stays its owner's: the painter adds it and takes it out, and lets nothing of it go.
+   */
+  guest(depth: string, layer: Container, by: string | null = null): void {
+    this.guests.set(depth, { layer, by });
+    this.key = '';
+  }
+
+  /**
    * Draw the composed screen, and a ring round the control in focus (keys and controller). `over` are the
    * focused control's own parts that stand over its edge (the tags of a card): they are drawn again on the ring.
    * PICK (game-plan/GAME-PLAN-settings.md l.317, "a high-contrast warm-gold outer border", names no place for
@@ -1191,7 +1328,7 @@ export class ScreenPainter {
     this.shown = [composed, focus, ring, over];
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
-    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring]);
+    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring, composed.depths ?? null]);
     if (key === this.key) return;
     this.key = key;
     const put = (child: Container): void => {
@@ -1204,7 +1341,11 @@ export class ScreenPainter {
         // A holder (a part in a state, a mirrored part, a fill in its well) is let go with what it holds; no word lies in one.
       } else child.destroy({ children: true });
     };
+    const guests = new Set([...this.guests.values()].map((guest) => guest.layer));
     const free = (child: Container): void => {
+      // A guest is its owner's: taken out, not let go; the copy of the word it was cut to goes back to the pool.
+      if (guests.has(child)) return;
+      if (child instanceof Guested) { put(child.release()); child.destroy(); return; }
       // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
       if (child instanceof Cut) { child.mask = null; for (const inner of child.removeChildren()) put(inner); }
       // So do the words of a row that fades, and the row's cut words: its holder and the holder's mask are let go.
@@ -1215,7 +1356,7 @@ export class ScreenPainter {
     this.used.clear();
     this.glowsUsed.clear();
     if (composed === null) { this.drain(); this.spill(laid); return; }
-    this.lay(composed.items);
+    this.lay(composed.items, composed.depths);
     if (focus !== null && ring !== null) {
       const { gold, dark } = ringLines(focus, ring.width, ring.round === true, ring.cut ?? 0);
       const f = new Graphics();
@@ -1237,7 +1378,32 @@ export class ScreenPainter {
    * a `turn`, alone in its (`turned`; K2 of O1280). The items that follow
    * one another with one window's `fade` are laid so in that window's holder (`Faded`), under its one mask.
    */
-  private lay(items: readonly Item[]): void {
+  private lay(items: readonly Item[], depths: readonly Depth[] = []): void {
+    // The guests this screen names a depth for, in the order of their places (`Depth.at`).
+    const due = [...this.guests].flatMap(([name, guest]) => {
+      const depth = depths.find((d) => d.name === name);
+      return depth === undefined ? [] : [{ at: depth.at, ...guest }];
+    }).sort((a, b) => a.at - b.at);
+    /** The word drawn for each item of a depth a guest is cut to, by the item's place. */
+    const cutTo = due.flatMap((guest) => (guest.by === null ? [] : depths.filter((d) => d.name === guest.by)));
+    const words = new Map<number, Text>();
+    let next = 0;
+    /** Seat the guests whose place is before item `i`: each alone on the root, between what lies under and over it. */
+    const seat = (i: number): void => {
+      while (next < due.length && due[next]!.at <= i) {
+        const { layer, by } = due[next]!;
+        next += 1;
+        // The guest stands in no window's row, and the shapes after it begin a drawing of their own.
+        turn(undefined);
+        g = null;
+        if (by === null) { this.root.addChild(layer); continue; }
+        const word = depths.find((d) => d.name === by);
+        const at = word === undefined ? -1 : items.findIndex((item, j) => j >= word.from && j < word.to && item.kind === 'text' && words.has(j));
+        const item = items[at];
+        if (item === undefined || item.kind !== 'text') continue;
+        this.root.addChild(new Guested(layer, this.shapeOf(item, words.get(at)!)));
+      }
+    };
     let g: Graphics | null = null;
     let into: Container = this.root;
     let row: Faded | null = null;
@@ -1265,9 +1431,20 @@ export class ScreenPainter {
     this.stacks.clear();
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
+      seat(i);
       turn(item.fade);
       (row as Faded | null)?.keep(item);
-      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.seated(item, item.icon, items, i) ?? this.beside(item, item.icon) : this.dressed(item, this.underSeat(item, items, i) ?? this.word(item))); continue; }
+      if (item.kind === 'text') {
+        const made = item.icon !== undefined ? this.seated(item, item.icon, items, i) ?? this.beside(item, item.icon) : this.dressed(item, this.underSeat(item, items, i) ?? this.word(item));
+        // The word itself, where a guest is cut to its letters: the last of its layers (its shadows lie under it).
+        if (cutTo.some((d) => i >= d.from && i < d.to)) {
+          const top = made[made.length - 1];
+          const own = top instanceof Text ? top : top instanceof LitWord ? top.word : null;
+          if (own !== null) words.set(i, own);
+        }
+        add(item, made);
+        continue;
+      }
       // An item's own picture, where the kit has it: it stands for the item's plain plate.
       const art = item.kind === 'rect' && item.art !== undefined ? this.art(item, item.art) : null;
       if (art !== null) { add(item, [art]); continue; }
@@ -1291,6 +1468,7 @@ export class ScreenPainter {
       if (g === null) { g = new Graphics(); into.addChild(g); }
       shape(g, item);
     }
+    seat(items.length);
     turn(undefined);
     // A line made for a seated plate and drawn by no word of it goes back to the pool: none is left behind.
     for (const stack of this.stacks.values()) for (const text of stack.texts.values()) {
@@ -1848,6 +2026,15 @@ export class ScreenPainter {
     return text;
   }
 
+  /** The letters of a word as drawn, in one whole colour, where the word stands: what a guest is cut to (`Guested`). From the pool like any word. */
+  private shapeOf(item: Item & { kind: 'text' }, drawn: Text): Text {
+    const shape = this.copy(item, SHAPE_LAYER, SHAPE_PAINT, 0, null);
+    shape.scale.copyFrom(drawn.scale);
+    shape.position.copyFrom(drawn.position);
+    shape.alpha = 1;
+    return shape;
+  }
+
   /** The lines of a word in its canvas; of a word not made here (a test's, with no canvas), the canvas's own box. */
   private boxOf(text: Text): LineBox {
     return this.boxes.get(text) ?? { top: 0, height: text.height / (text.scale.y || 1) };
@@ -1913,6 +2100,9 @@ export class ScreenPainter {
     this.used.clear();
     this.glowsUsed.clear();
     this.drain();
+    // A guest is its owner's: taken out before the root is let go with all it holds.
+    for (const { layer } of this.guests.values()) layer.parent?.removeChild(layer);
+    this.guests.clear();
     this.root.destroy({ children: true });
   }
 }

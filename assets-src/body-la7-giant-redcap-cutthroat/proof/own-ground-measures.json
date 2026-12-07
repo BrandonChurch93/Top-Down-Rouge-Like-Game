@@ -1,0 +1,339 @@
+{
+ "tree": "TREE: 7ab115f7d850c016416a41a9e65f13dae71d2c20, with 4 uncommitted file(s) of src/ or assets-src/",
+ "approved": "references/approved/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+ "approvedSha256": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b",
+ "pxPerL": 64.91815476190476,
+ "drawnLengthL": 1.85,
+ "looks": [
+  {
+   "name": "Redcap Cutthroat: the plan's EN32-3",
+   "model": null,
+   "file": "assets-src/body-la7-giant-redcap-cutthroat/passed-in/EN32-3-redcap-cutthroat-cut.png",
+   "canvas": [
+    1187,
+    1162
+   ],
+   "outline": [
+    1187,
+    1162
+   ],
+   "paintOnEdge": {
+    "left": 18,
+    "right": 24,
+    "top": 14,
+    "bottom": 10
+   }
+  },
+  {
+   "name": "Redcap Cutthroat: THE TAKE",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la7-giant-redcap-cutthroat/original/t1_look.png",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    1181,
+    1207
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Gloam Hound: the plan's EN32-4",
+   "model": null,
+   "file": "assets-src/body-la7-giant-gloam-hound/passed-in/EN32-4-gloam-hound-cut.png",
+   "canvas": [
+    1449,
+    1003
+   ],
+   "outline": [
+    1449,
+    1003
+   ],
+   "paintOnEdge": {
+    "left": 4,
+    "right": 9,
+    "top": 5,
+    "bottom": 3
+   }
+  },
+  {
+   "name": "Gloam Hound: THE TAKE",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la7-giant-gloam-hound/original/t1_look.png",
+   "canvas": [
+    1272,
+    1237
+   ],
+   "outline": [
+    1201,
+    1193
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 29,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Blackthorn Knight: the plan's EN32-5",
+   "model": null,
+   "file": "assets-src/body-la7-giant-blackthorn-knight/passed-in/EN32-5-blackthorn-knight-cut.png",
+   "canvas": [
+    1200,
+    1254
+   ],
+   "outline": [
+    1200,
+    1254
+   ],
+   "paintOnEdge": {
+    "left": 2,
+    "right": 4,
+    "top": 4,
+    "bottom": 8
+   }
+  },
+  {
+   "name": "Blackthorn Knight: THE TAKE",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la7-giant-blackthorn-knight/original/t1_look.png",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    929,
+    1243
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 12
+   }
+  }
+ ],
+ "grounds": [
+  {
+   "ground": "the moss",
+   "patch": [
+    260,
+    380,
+    1280,
+    600
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Redcap Cutthroat: the plan's EN32-3",
+     "asTaken": {
+      "p10": 1.39,
+      "middle": 2.29,
+      "contourPx": 635,
+      "differPx": 7134
+     },
+     "darkEdge": {
+      "p10": 1.79,
+      "middle": 2.58,
+      "contourPx": 582,
+      "differPx": 7610
+     }
+    },
+    {
+     "name": "Redcap Cutthroat: THE TAKE",
+     "asTaken": {
+      "p10": 1.73,
+      "middle": 2.57,
+      "contourPx": 616,
+      "differPx": 7131
+     },
+     "darkEdge": {
+      "p10": 1.94,
+      "middle": 2.81,
+      "contourPx": 554,
+      "differPx": 7445
+     }
+    },
+    {
+     "name": "Gloam Hound: the plan's EN32-4",
+     "asTaken": {
+      "p10": 1.3,
+      "middle": 2.24,
+      "contourPx": 660,
+      "differPx": 3809
+     },
+     "darkEdge": {
+      "p10": 1.99,
+      "middle": 2.8,
+      "contourPx": 642,
+      "differPx": 4353
+     }
+    },
+    {
+     "name": "Gloam Hound: THE TAKE",
+     "asTaken": {
+      "p10": 1.85,
+      "middle": 2.75,
+      "contourPx": 794,
+      "differPx": 6355
+     },
+     "darkEdge": {
+      "p10": 1.96,
+      "middle": 2.81,
+      "contourPx": 754,
+      "differPx": 6865
+     }
+    },
+    {
+     "name": "Blackthorn Knight: the plan's EN32-5",
+     "asTaken": {
+      "p10": 1.26,
+      "middle": 2.05,
+      "contourPx": 719,
+      "differPx": 6275
+     },
+     "darkEdge": {
+      "p10": 1.97,
+      "middle": 2.78,
+      "contourPx": 620,
+      "differPx": 6824
+     }
+    },
+    {
+     "name": "Blackthorn Knight: THE TAKE",
+     "asTaken": {
+      "p10": 1.51,
+      "middle": 2.28,
+      "contourPx": 681,
+      "differPx": 5463
+     },
+     "darkEdge": {
+      "p10": 2.03,
+      "middle": 3.09,
+      "contourPx": 600,
+      "differPx": 5943
+     }
+    }
+   ]
+  },
+  {
+   "ground": "the moss with the path of stones",
+   "patch": [
+    300,
+    540,
+    1320,
+    760
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Redcap Cutthroat: the plan's EN32-3",
+     "asTaken": {
+      "p10": 1.25,
+      "middle": 1.95,
+      "contourPx": 635,
+      "differPx": 7104
+     },
+     "darkEdge": {
+      "p10": 1.41,
+      "middle": 2.22,
+      "contourPx": 582,
+      "differPx": 7567
+     }
+    },
+    {
+     "name": "Redcap Cutthroat: THE TAKE",
+     "asTaken": {
+      "p10": 1.47,
+      "middle": 2.3,
+      "contourPx": 616,
+      "differPx": 7111
+     },
+     "darkEdge": {
+      "p10": 1.73,
+      "middle": 2.6,
+      "contourPx": 554,
+      "differPx": 7421
+     }
+    },
+    {
+     "name": "Gloam Hound: the plan's EN32-4",
+     "asTaken": {
+      "p10": 1.29,
+      "middle": 2.29,
+      "contourPx": 660,
+      "differPx": 3815
+     },
+     "darkEdge": {
+      "p10": 2.03,
+      "middle": 2.88,
+      "contourPx": 642,
+      "differPx": 4365
+     }
+    },
+    {
+     "name": "Gloam Hound: THE TAKE",
+     "asTaken": {
+      "p10": 1.67,
+      "middle": 2.61,
+      "contourPx": 794,
+      "differPx": 6351
+     },
+     "darkEdge": {
+      "p10": 1.83,
+      "middle": 2.69,
+      "contourPx": 754,
+      "differPx": 6863
+     }
+    },
+    {
+     "name": "Blackthorn Knight: the plan's EN32-5",
+     "asTaken": {
+      "p10": 1.22,
+      "middle": 2.23,
+      "contourPx": 719,
+      "differPx": 6281
+     },
+     "darkEdge": {
+      "p10": 1.84,
+      "middle": 3.07,
+      "contourPx": 620,
+      "differPx": 6817
+     }
+    },
+    {
+     "name": "Blackthorn Knight: THE TAKE",
+     "asTaken": {
+      "p10": 1.41,
+      "middle": 2.18,
+      "contourPx": 681,
+      "differPx": 5448
+     },
+     "darkEdge": {
+      "p10": 1.93,
+      "middle": 2.86,
+      "contourPx": 600,
+      "differPx": 5924
+     }
+    }
+   ]
+  }
+ ],
+ "faults": [
+  "ALL SIX are laid by the page with no rim and no shadow, so they lie flat on the ground: a fault of how a first look is laid, not of the paint. The ground is a painting's, not the game's floor: how they read on the game's floor of land 7 is UNKNOWN. The plan's three are WORKING pictures too: not one of the six is approved.",
+  "GIANT REDCAP CUTTHROAT: THE TAKE IS THE PLAN'S PAINTING AGAIN, hardly changed: the same goblin, leather, bells and sickle. What the take adds: it stands on both boots where the plan's lunges, and the sickle is held higher, off the front knee. The cap came soft with its point bent back, not the stiff tall cap asked. Both read on the moss by the pale blade and the face; the rust-brown body sits nearer the ground on the path of stones. The eyes are a pixel or two at 100 percent.",
+  "GIANT GLOAM HOUND: TO THE EYE it reads best of the three, ivory on green, on both grounds. THE TAKE STANDS FAR LARGER than the plan's: the plan's hound runs with its long tail streaming, so its longer side is tail and it is laid small and thin; the take stalks with the tail low, so the body and the ears fill the length. A FAULT of the take: the tip of its nose touches the right edge of the tool's canvas (the figure in the line of the files above), so the muzzle may be cut short: a second take is owed before any key. The collar's leaves are a few green pixels at 100 percent.",
+  "GIANT BLACKTHORN KNIGHT: TO THE EYE the nearest to the ground of the three, dark bronze-brown and green on green moss, carried by the pale slab and the white flowers (the rough measure above does not single it out). THE TAKE has the card's ONE spiral and a closed visor; the plan's slab carries about three spirals. A FAULT of the take: THE GLAIVE IS RAISED over the head, blade forward, which reads as the wind-up of a blow, not as a body at rest; it was asked sloped back over the shoulder. It is clear of both legs, where the plan's lies across both. The take is narrow, so it is laid tall and thin beside the plan's. The toe of its far boot touches the bottom edge of the tool's canvas. A second take is owed before any key: the glaive at rest.",
+  "Vines and flowers lie across the face of the take's slab, which the card does not name; the take's glaive has one blade, the plan's a barbed head and a small spike at the butt.",
+  "The tool gave 1254x1254, 1272x1237 and 1254x1254 where 1:1 was asked."
+ ],
+ "sheet": "Dusk Knight - Work In Progress - Land 7 giants, the plan's painting and a first look of each, on the approved Gloaming Glade, a reference ground, 100 percent and 200 - 2070x3352.jpg",
+ "bytes": 2694718
+}
