@@ -319,10 +319,14 @@ const PLANS: readonly Plan[] = [
 const EVERY_LEVEL: LevelId[] = levels.flatMap((land) => land.levels.map((row) => levelId({ land: land.number, level: row.level })));
 const LAST_LEVELS: LevelId[] = levels.map((land) => levelId({ land: land.number, level: land.levels[land.levels.length - 1]!.level }));
 /**
- * The limit of a ride's own test, in milliseconds (tests/sound/limits.ts).
- * RED: as it stands, every ride under the sound's one limit, the kept rides too.
+ * The limit of a ride's own test, in milliseconds (tests/sound/limits.ts): a ride of a knight who may fall the
+ * sound's; a ride of a knight kept alive one of the two ruled for them, the longer on a land's last level.
  */
-const limitOf = (_plan: Pick<Plan, 'level' | 'kept'>): number => SOUND_TEST_LIMIT_MS;
+// PICK (the lead's ruling names "the tenth levels"; game-plan/GAME-PLAN-systems.md l.50: "8 lands of 10 levels
+// each"): read as the last level of each land by the data, so that no level's number is typed here. To undo:
+// LAST_LEVELS alone.
+const limitOf = (plan: Pick<Plan, 'level' | 'kept'>): number =>
+  !plan.kept ? SOUND_TEST_LIMIT_MS : LAST_LEVELS.includes(plan.level) ? SOUND_KEPT_LAST_LIMIT_MS : SOUND_KEPT_LIMIT_MS;
 /** The rides ridden so far, in the plans' order: each is put here by its own test. */
 const ridden: LandRide[] = [];
 /** The rides, all of them: asked for by a test that stands after the rides' own. */
@@ -432,7 +436,7 @@ describe('the rides, each a test of its own (the map\'s row O1556)', () => {
       }
       expect(ride.kinds.length - deaf, `${nameOf(ride)}: no signal of the ride is heard`).toBeGreaterThan(0);
       expect(deaf, `${nameOf(ride)}: every signal of the ride is heard, so the ride proves nothing here`).toBeGreaterThan(0);
-    });
+    }, limitOf(plan));
   }
 
   it('every ride of the plan was ridden by its own test, in the plan\'s order, and none beside them', () => {
