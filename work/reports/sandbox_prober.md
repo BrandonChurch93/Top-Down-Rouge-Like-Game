@@ -2,6 +2,38 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 7:46 AM MT: the hand-in for the round after T56: the lost-context check made firm, over the landed main c1274b26; the played row stands
+
+WHAT IT IS. The landed main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (tree 8119653c) merged under my work (the
+merge 1c5c78af5; fetched by its full sha, free disk 3.38 GB said before). Over the landed main the tree differs by
+five paths, all mine: tests/doorways/lost-context-check.mjs, tests/doorways/ride-goes.mjs, its `.d.mts`, its
+test, and this report. No path under src/, public/, pipeline/, replays/ or judged/. src/data/MANIFEST.json not
+moved. No stored ride moves and none was stored. What the work is and why: the entry of 5:26 AM below.
+
+MEASURED on the merged tree, each run alone and niced, nothing beside it:
+- the ledger first, 7:19:19 AM: `node src/app/doorways/picture-memory.mjs` exit 0, the tree clean after it;
+  `--check` exit 0.
+- `npm run build` exit 0: 996 files, 157,867,961 B, every file's sha256 the same as in the build of the joined
+  head 9834f734 (one list of names and sums, cmp equal), which was the same as 86ef8dca's.
+- the played ride, `node tests/doorways/picture-memory-check.mjs --write`, 7:19:57 to 7:43:55 AM: exit 0, 111
+  PASS, 0 FAIL. The ledger again exit 0, `--check` exit 0. The two files came out byte for byte as they stand on
+  the landed main (PICTURE-MEMORY.page.json 1,953 B, sha256 017535f763f3aa12...; PICTURE-MEMORY.tsv 65,446 B,
+  sha256 d08f059feb0dfda1...): the tree clean, so no commit of the row.
+- the played row's line: "ipad held 115.5 MB beside its land at chest/chest_open; with the heaviest land (LA1, its
+  heaviest level LA1.10, 130.8 MB) 246.2 MB of the tripwire of 290 MB". The ledger's sum 288.2 MB of the plan's
+  about 300.
+- `node tests/doorways/lost-context-check.mjs`, 7:44:10 to 7:45:23 AM: exit 0, 29 PASS, 0 NOTE, 0 FAIL.
+- the quick list, 7:45:29 AM: 35 files, 239 passed, 0 failed, 3 expected fail. tsc 0.
+- NOT RUN on the merged tree: the whole `npm test`, the draw cost, the stand-in check, the hand-paint check, the
+  page check; the lost-context check beside busy loops (those runs are of 5:11 to 5:24 AM, on c6e70afeb's tree,
+  whose check and wait are the same files). Free disk 3,337,437,184 B.
+
+THE KNIGHT PAINTER'S MAILS (5:58, 6:15 and 7:22 AM), kept here, nothing built: his cut of Holy stage 3 is not on
+main; by his packer's measure (STATED, his scratch) the knight's shared sheet after it is 301 frames, one sheet
+2048 by 1924, 15,761,408 B, 0 B more than his 298 frames. The ledger on the landed main still counts the sheet
+under public/: 238 frames, 2048 by 1812, 14,843,904 B. So my figures of 5:26 AM for the wing's frames stand as
+they were said: with his sheet in, LA1's forecast 297.4 to 298.3 MB and today's peak 289.1 MB (STATED, my sum).
+
 ## Dec 7, 2026, 5:26 AM MT: the lost-context check failed once in the lead's trial: the cause, and the check made firm (M12.7); the wing's 60 frames against the forecast of LA1
 
 THE ORDER (the lead, 4:47 AM): in the rehearsal on 20350da9 `node tests/doorways/lost-context-check.mjs` failed
