@@ -442,6 +442,192 @@ right after it.
 
 ## Revs (newest on top)
 
+### G2 T54: THE DAMAGE'S WINDOW RESTS ON WHOLE ROWS WHERE THE HINT MADE IT SHORTER (Dec 6, 2026, 3:44 PM MT)
+
+The lead's yes of 2:41 PM MT: "by my rule of 8:50 AM (what scrolls rests on whole rows): the window of the damage
+rests on whole rows where the hint made it shorter, red first, a child of bf9cd81f". Branch
+`agent/screens-2-t54-damage-rows`, four commits over bf9cd81f: 0c7fd001 RED, 1837b989 the cure, b5601552 RED of a
+fault I saw on my own still, 9313d589 its cure. Files of mine: `src/ui/binders/results.ts`,
+`tests/ui/binders/results-first-buy.test.ts`, this report. MANIFEST.json not moved; no layout file touched.
+
+WHAT IT DOES.
+- `lineOfTheForm` tells the damage's rows it made shorter (their composed window, or the box that `layRing` makes
+  a window of where the rows pass it); `listsAtRest` rests that window on whole rows on every shape
+  (`restWhole`: the rows over the one its foot would cut grow alike, in halves of a unit, till the foot is a whole
+  row's foot; at its end the list is longer by what brings the window's top to a row's top). It keeps its height:
+  no row is given up for a bare band. Before, the damage's own window kept `layRing`'s rule alone (a third of the
+  last row may show, LR494 (2)(h)), and with the hint its foot cut a row through its words.
+- `tallerRow` (the growing of a row at rest, used by `restWhole` on every shape): the words that stand over or
+  under the row's middle (the name over its figures) go down together by half of what the row grew, so they stay
+  as near as they stood, in the row's middle. Before, the name stayed at the row's top and the figures went to its
+  foot. Grounds and rules as before.
+
+RED FIRST, MEASURED, each test alone. 0c7fd001: 22 windows of the damage made shorter by the hint over the builds
+of one weapon to as many as a file has rows (computer and iPad at the three Text sizes; the phones' rings hold no
+such window), 19 faults. After 1837b989: 0. The second red: 2 faults (defeat_boss_ring_ipad_t125, six weapons: the
+words of the two rows in view 23.5 and 23 apart, those of a row not grown 0). After 9313d589: 0.
+
+MEASURED on 9313d589: results-first-buy 8 passed; `npx vitest run tests/ui/binders` 90 files passed, 736 passed,
+5 expected fail, 2 skipped, exit 0 (3:32 to 3:34 PM MT by clock reads); tsc 0; plan-values --check 0; npm run
+build 0. OVER THE SECOND HEAD OF T53 (bb603347, the lead's word of 3:35 PM MT), by a merge of my own clone that is
+not pushed: tests/ui/binders 90 files passed, 737 passed, 5 expected fail, 2 skipped, exit 0 (3:41 to 3:43 PM);
+tsc 0; plan-values 0; `git merge-tree` of the chest tile and of the hand's sheet with that head: no conflict.
+NOT RUN: the whole npm test. No file of the row calls git.
+
+STILLS (scratch, mailed, not committed): the built game, a real ride into the first ring ended by End the run;
+SET BY THE PROBE'S HAND: six weapons with six damages, and the fact of the first buy. Before = the build of
+e94942f1. Four sheets: computer and iPad at Text 100 and 125, the hint shown, before | after, with what differs at
+its own pixels. The script proves that the hint changes each still, that with no hint the two builds draw the
+same (0 px in all), and says how far after differs from before with the hint: 3.57, 4.01, 3.56, 2.16 percent of
+the pixels. The two phones at Text 125: 0 px differ, with the hint and without (their rings hold no window of the
+damage that the hint makes shorter; shot, no sheet). STATED figures of a probe, not held by a test.
+
+MY OWN LIST OF FAULTS, from the look at the four sheets:
+a. iPad, Text 125, six weapons: TWO rows in view where three stood cut; each grew by 23, so they stand in much
+   air. Whole, and loose. With five weapons at that size my probe gave rows of uneven heights (71.5, 45, 71.5,
+   38.5, 38.5; STATED, not looked into: I take it for names of one line and of two).
+b. The same still: the picture of a row that grew is drawn larger than the pictures of the rows under it (its
+   box grows with the row).
+c. Where the window now ends on a row's foot, the soft band lies over that row's own air: only the bar says
+   that more rows are under it (computer and iPad, Text 100).
+d. Computer, Text 150, four to six weapons: the rows stand at thirds of a unit (75.33): `layRing`'s own rest
+   divides by the rows; it was so before this row, with the hint and without. Not cured here.
+e. NOT SHOT: Text 150; builds of fewer than six weapons; a ring with a weapon revealed.
+f. The kit builder's child 9e27ec1e (KIT 84) writes results.ts too (the knight's place, FIELD_DIM): other lines
+   than mine: `git merge-tree` of 9313d589 with it gives no conflict (MEASURED); the tests on the two together
+   NOT RUN.
+
+PICKS (2, marked in the code): (1) the damage's window keeps its height and its rows grow, rather than the window
+ending on a bare band as the other windows the hint made shorter do where they cannot rest; (2) the words of a row
+that grew go to the row's middle together, on every shape (the sideways phone's rest uses the same growing).
+
+### G2 T54 rev 2: THE HINT IN A RING ON THE SIDEWAYS PHONE AT TEXT 125 AND 150 (Dec 6, 2026, 2:28 PM MT)
+
+The lead's yes of 2:14 PM MT: "the sideways phone at Text 125 and 150 in a ring keeps its own buttons and the
+line stands under its own UPGRADES; red first, stills SHOT at both sizes." Same branch, three commits over
+61ef7a9c: 48ffcb94 RED (the test, 1 failed 6 passed), e94942f1 (the cure), 6b81c66a (a guard, green at once: every
+fill of the line in its one line). Files of mine: `src/ui/binders/results.ts`,
+`tests/ui/binders/results-first-buy.test.ts`, this report. MANIFEST.json not moved; no layout file touched.
+
+WHAT IT DOES (in `lineOfTheForm`, which now takes the file; and in `sumOutside`, which now takes the windows
+the hint made shorter):
+- A ring's file of the sideways shape at a Text size over the least of `text_scales` (no size typed) keeps its
+  own three buttons, each in its own place across and of its own size. The ring's file leaves no room under
+  them, so the three rise by ONE line's height of the line (`lineOf`), and the line stands in ONE line of words,
+  its foot where the buttons' foot stood. Every other ring's file is laid as rev 1 laid it (the form's boxes).
+- At the largest Text size the gold's sum with its two insets asks exactly the room the file gives (no slack),
+  so a window made shorter by the hint lets the sum stand in its box with what room is left about it, shared
+  over and under; without this the list stayed as composed and showed only its heads, as in rev 1.
+
+FIGURES OF MY OWN PROBE (STATED, a scratch test deleted after; the test holds the rules, not these numbers):
+- Text 125: buttons from y 298 to 277 (by 21), line [184.5, 329, 504.5, 21]; the gold's box and the list from
+  110 to 89 high. Rev 1 left the list 43 high.
+- Text 150: buttons from y 298 to 272.5 (by 25.5), line [184.5, 324.5, 504.5, 25.5]; the gold's box and the
+  list from 98.5 to 73 high; the sum stands 1.5 under its box's top and 1 over its foot. Rev 1 left 38.5.
+
+MEASURED on e94942f1 (the source; 6b81c66a changes the test file alone):
+- `npx vitest run tests/ui/binders`: 90 files passed; 735 passed, 5 expected fail, 2 skipped; exit 0.
+- on 6b81c66a: the hint's test with the results' tests (15 files): 50 passed, 2 expected fail; exit 0.
+- `npx tsc --noEmit -p .`: exit 0 (on 6b81c66a). `node tools/plan-values.mjs --check`: exit 0. `npm run build`:
+  exit 0. The whole `npm test`: NOT RUN (the lead's word on the disk).
+
+STILLS (SHOT on the built page of e94942f1, 2556 x 1179, a real ride into the first ring ended by End the run,
+the fact set by the probe's hand; scratch, not committed): for each of Text 125 and 150 three stills, no line,
+the line as rev 1 laid it (a build of cada06f2), the line as rev 2 lays it. The sheet's script PROVES the three
+differ: at 125 rev 2 differs from no line in 15.00 percent of the pixels and from rev 1 in 17.80; at 150 in
+15.46 and 17.38. LOOKED AT by me, the two sheets reduced and the lower half of each rev 2 still at full pixel.
+
+WHAT I SAW, my own list of faults:
+a. Text 150: the sum's plate stands on the upper border of its box and "Already in your purse" on the lower
+   one, a unit of room each. Whole, legible, and tight. It is the price of the list showing a line.
+b. Both sizes: the line stands close under the plates with no room between (the plates' foot, then the words).
+   The ring's file has none to give.
+c. Both sizes: the list beside the sum shows GOLD and one line (Gold kept) at rest, where it showed two with
+   no hint. Rev 1 showed none.
+d. Both sizes: the line is centred on UPGRADES and its box is far wider than the plate (504.5 against 207.5),
+   so the words run out under RETRY and MAIN MENU: at Text 150 already with Might they are wider than the
+   plate. Seen with Might alone; the longest fill NOT SHOT (the guard holds that all thirteen stand in one
+   line of that box).
+e. NOT SHOT: the iPad, the computer and the upright phone at Text 125 and 150 (they are laid as rev 1, the
+   form's boxes; the test holds them); a ring with a weapon revealed (a first defeat cannot show it).
+f. Kept from rev 1: the sideways standard changes its whole form when the line shows (the lead: a row after).
+
+PICKS (2 new, both marked in `src/ui/binders/results.ts`):
+1. The line in ONE line of words about the middle of UPGRADES, as wide as the buttons' row lets it be on both
+   sides of that middle (no line rules the width of a line under a plate narrower than its words).
+2. The sum whole in a lower box with what room is left about it, rather than the list as composed (no line
+   rules the inset of the sum in a box lower than the composer laid it).
+
+### G2 T54: THE HINT OF THE FIRST DEFEAT (Dec 6, 2026, 1:51 PM MT)
+
+The lead's row of 12:56 PM MT ("THE FIRST DEFEAT HINT IS HIDDEN ALWAYS"), his rulings of 1:02 PM (carried into
+defeat_boss_ring under the plate of UPGRADES; the name in mixed case) and of 1:23 PM (the ring's three buttons
+laid as defeat_standard lays them, the list ending that much higher; the fact `RunFacts.firstBuy { firstDefeat,
+covers }` from `walletCovers(save)`, the line naming `covers[0]`). Branch `agent/screens-2-t54-first-buy-hint`,
+over f5f5cd5e, with the data builder's ed0c103e (`nameInSentence`, tests/data/first-buy-fills.ts) and my own
+424979d5 merged. Files of mine: `src/ui/binders/results.ts`, `tests/ui/binders/results-first-buy.test.ts`, this
+file. No carried layout, no line of flow.ts, compose.ts or src/app was written.
+
+RED d0c999f8 (3 failed, 4 passed), CURE 8ca31591; RED 217f0e59 (1 failed, 6 passed), CURE 465c1992.
+WHAT HOLDS. `firstBuyName(state, ui)`: the name the line says, or null. It is said where the ride ended in a
+defeat (not a Victory), the fact says first defeat, the level is the first of the data (`levels[0]`), the wave
+clock is at or after the level's first boss time (`ticksOf(bossTimesS(level)[0])`), and `covers[0]` is a kind of
+upgrade (`menu.upgrades.up_<id>`, said by `nameInSentence`: "Might") or an item (its shown name: "Knight's
+Lance"). In every other case the line is hidden as before. IN A RING (`lineOfTheForm`): the ring's files hold no
+line; where the line shows, the three buttons take the boxes and sizes of defeat_standard of the same shape and
+Text size, the form's line under UPGRADES, the group's foot where the ring's own buttons' foot stood; what stood
+over the buttons gives that much (a window, a bare ground, a row's box grows shorter; the block of the gold's sum
+moves up, a window over it ends on its top). A window made shorter rests on whole things (the plate of the sum
+and its note each one); where it cannot, it ends on the top of the highest thing its foot would cut. With the
+line not shown the ring's file is bound as it was (held by a test against the file bound without the cure's path).
+
+ANSWER, defeat_weapon_revealed: a first defeat on level 1 of land 1 cannot show it. STATED by the code: a weapon
+is revealed only where the level holds a loan (`loanAt`), and `loanAt` of the first level is null (MEASURED, the
+seventh test), so `ui.revealedNow` is never written there (src/app/core.ts, revealLoan; src/ui/flow.ts,
+runScreen). Not carried there.
+
+MEASURED on cada06f2 (the code; the commit over it holds this file only): `npx vitest run tests/ui/binders`: 90
+files passed; 735 passed, 5 expected fail, 2 skipped, 0 failed. tests/data first-buy-hint-fit, name-in-sentence,
+blank-fills and tests/app/defeat-art: 4 files, 10 passed. `npx tsc --noEmit`: exit 0. `node tools/plan-values.mjs
+--check`: exit 0. `npm run build`: exit 0. NOT RUN: the whole `npm test` (the lead's rule of the disk).
+
+PICKS (4). (1) The line names the FIRST thing the fact lists (LR58 and LR318 name none; the lead's pick of
+12:56 PM). (2) "At or after the first boss time" (SCREENS-run.md l.1358) is read on the wave clock,
+`state.clock.wave`, which reaches the boss time on the tick of the warning (src/sim/loop/sim.ts l.347 to 357).
+(3) The group's foot stays where the ring's own buttons' foot stood (the lead's yes of 1:23 PM says "the list
+ending that much higher"). (4) A window the line made shorter that cannot rest on a whole thing ends on the top
+of the thing its foot would cut: a bare band rather than a line cut (no line of the plan rules it).
+
+THE STILLS (scratch, mailed, not committed): a sheet a window of five stills of the built page (the build of
+cada06f2): the defeat outside a ring with the line hidden, naming Might, naming Knight's Lance; inside a ring
+before and after. The script PROVES each still with the line differs from its still without. STATED, not a
+player's ride: the fact `firstBuy` is set by the probe's hand (the apps builder's `walletCovers` is not on this
+head); outside a ring the wave clock is set by hand; the ride is ended by End the run, not by a death.
+
+MY LIST OF FAULTS (looked at on the four sheets).
+(a) CURED before this hand-in: on the upright phone inside a ring the list ended through "Already in your purse".
+    Now the plate of the sum stands whole and its note is under the fold (by a scroll).
+(b) Sideways phone, in a ring, after: the list over the buttons shows the sum and two gold lines only (Gold
+    kept, Gold lost); before, three lines and the sum.
+(c) Sideways phone, outside a ring: showing the line changes the page's whole form (the sum beside the list in
+    place of two boxes and lowered buttons: the rule of `sumOutside`, which lowers the buttons only where the
+    line is hidden). 21 percent of the still's pixels differ between hidden and shown. As composed; not moved.
+(d) LARGER TEXT SIZES IN A RING, held by the test only, NOT SHOT: the lists grow short. With the line shown the
+    window shows: computer T150 two gold lines (three before); iPad T125 two (three), iPad T150 one (two);
+    upright T125 the strip GOLD and one line (two), upright T150 the three stats and no GOLD strip (the strip
+    and one line before); sideways T125 and T150 ONLY the strip GOLD and the head "Damage by weapon", a window of
+    43 and 38.5 units (110 and 98.5 before). The last two are poor: a player sees two heads and no figure until
+    a scroll. MY PICK if it is to be cured: on the sideways phone at T125 and T150 the ring keeps its own
+    buttons and the line stands under its own UPGRADES plate, a row for a ruling.
+(e) In the probe's ride the gold was +117 to +126 (ended by hand at 5:03), under the cheapest rank: the true
+    fact would be empty there. Whether a death at the first boss time pays for a rank is BALANCE's and
+    `walletCovers`'s: UNKNOWN here.
+(f) Not this row, seen again: the knight's picture is a small cut strip at the panel's left on the computer, the
+    iPad and the sideways phone.
+(g) The line is the form's own: 14 px `small` on the phones (LR318 speaks of Noto Sans under 12 pt): as composed.
+
+NOT DONE: the type of the fact is a cast in results.ts (`RunUi & { firstBuy?: FirstBuy }`) until the apps
+builder's `RunFacts.firstBuy` is under this head; stills at T125 and T150; a still of a true first death.
 ### G2 THE LONGBOW ASLANT, ONE SHEET, NOTHING WIRED; and the tile at Text 125 and 150 (Dec 6, 2026, 3:51 PM MT)
 
 The lead's word of 3:24 PM MT: "ONE SHEET FIRST [...]: the Longbow laid aslant, corner to corner, in the square

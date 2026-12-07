@@ -38,7 +38,7 @@ import { addHazard, enemyById, leftOf, rightOf, wholeOf } from '../contract/inde
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Hazard, Shape, SimData, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
-import { sayBeat, sayMoment } from './beats';
+import { sayBeat, sayKeyedBeat, sayMoment } from './beats';
 import { addPart, angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, fallBegins, rideToward, sayFall, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
@@ -816,6 +816,35 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     }
   }
 
+  /**
+   * True while something stands of a Fuse Roll whose keg has travelled: the keg on its lane, from the tick
+   * the lane is live, and, its travel over, a ring of the roll that has not burst out (the burst at the
+   * lane's end, l.388). A roll in its tell is none: nothing of it travels yet.
+   */
+  function rollStands(own: BombardierOwn, tick: Tick): boolean {
+    return own.roll.id >= 0 ? tick >= own.roll.liveAt : own.blasts.some((b) => b.attack === 'roll');
+  }
+
+  /**
+   * The Fuse Roll's 'end' (the contract, src/sim/contract/events.ts l.13 and l.14: "'end' when the attack's
+   * travelling or standing thing is over", "sent only by a card whose cue needs them"): said where the keg
+   * was last, through the frame's sender, which sends it for a body the data keys a line to under this
+   * card and this beat and for no other (beats.ts, sayKeyedBeat). The data ends the loop of the keg's
+   * travel by it (game-plan/sound/cues.tsv, "travel of Bo2 Fuse Roll"); no body is named here.
+   * PICK (events.ts l.13 "'end' when the attack's travelling or standing thing is over" names no one thing
+   * of a card that has two, the keg that travels and the burst that stands at the lane's end, l.388): it is
+   * said once a roll, on the tick the LAST of them is over: after the burst where the roll bursts, at the
+   * travel's end where a stagger cleared the burst (l.161), and at once where the roll is cut while the keg
+   * travels (a Rise again, l.196; the body's death). A roll cut in its tell says none: nothing travelled.
+   * The burst's ring strikes under the card's own name on the tick the travel ends, and the frame says that
+   * 'strike' after this role's move; the data starts the loop at the card's 'strike', so an 'end' said at
+   * the travel's end would be followed by a start on the same tick and the loop would sound on. To undo:
+   * say it where `roll.id` is unset in `clocks`.
+   */
+  function rollEnds(ctx: Ctx, kit: BombardierKit, own: BombardierOwn, body: Enemy): void {
+    sayKeyedBeat(ctx, body, kit.roll.name, kit.roll.class, 'end', { x: own.roll.fx, y: own.roll.fy });
+  }
+
   /** The clocks of the rings, of the rolling keg and of a signature's marks: live when the tell ends, spent when the strike does. */
   function clocks(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
@@ -823,6 +852,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const tick = state.clock.tick;
     const seams = seamsFor(state);
     const roll = own.roll;
+    const rolled = rollStands(own, tick);
     if (roll.id >= 0) {
       const hazard = state.hazards.find((h) => h.id === roll.id);
       if (tick >= roll.endAt) {
@@ -868,6 +898,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       else if (tick >= p.liveAt && hazard.phase === 'tell') hazard.phase = 'live';
     }
     if (own.also.some((p) => tick >= p.endAt)) own.also = own.also.filter((p) => tick < p.endAt);
+    // The last thing of a roll that travelled is over on this tick (`rollEnds`).
+    if (rolled && !rollStands(own, tick)) rollEnds(ctx, kit, own, body);
   }
 
   /**
@@ -1486,6 +1518,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const own = bombardierOwn(fight);
       const tick = state.clock.tick;
       if (own.phase === 'start') return;
+      // A roll cut while its keg travels or its burst stands is over here (`rollEnds`).
+      if (rollStands(own, tick)) rollEnds(ctx, kitFor(state, ctx), own, body);
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
       own.blasts = [];
       own.also = [];
@@ -1513,6 +1547,9 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
 
     /** The Bombardier dies: its land's signature is told (ended). The role keeps nothing that outlives it. */
     died(state, ctx, fight, body) {
+      const own = bombardierOwn(fight);
+      // A roll whose keg travels or whose burst stands goes with the body: it is over here (`rollEnds`).
+      if (rollStands(own, state.clock.tick)) rollEnds(ctx, kitFor(state, ctx), own, body);
       seamsFor(state)?.ended?.(state, ctx, fight, body, 'died');
     },
 

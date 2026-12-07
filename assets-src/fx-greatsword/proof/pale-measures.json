@@ -1,0 +1,572 @@
+{
+ "made_from": {
+  "main": "7e5612b0",
+  "dev_page_of": "f65cf304",
+  "REACH.alpha": 0.32,
+  "seed": 20261202
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Greatsword reach on the palest paving, today beside the fill stronger and a thin darker line, steps 1 and 5, computer - main 7e5612b0 - 1700x2144.png",
+   "bytes": 1086236
+  },
+  {
+   "file": "Dusk Knight - Greatsword reach on the palest paving, today beside the fill stronger and a thin darker line, steps 1 and 5, upright phone - main 7e5612b0 - 2012x2278.png",
+   "bytes": 1375999
+  }
+ ],
+ "windows": {
+  "wide": {
+   "stills": {
+    "ground": {
+     "1": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-a1.png",
+      "sha256": "7dd6ce06f3a568d5ee208b9d7f1d0d8f2157184c701e7f1ab13c9bf03b9913f6"
+     },
+     "5": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-a5.png",
+      "sha256": "dfba35213a6f6eabc1cdd4fa41372828738bedead041919e5c4c0b9019f95acd"
+     }
+    },
+    "ground-stronger-0.5": {
+     "1": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-stronger-0.5-a1.png",
+      "sha256": "b8060c723d3c2859ee266917a63b3e78109c5bbef0c7daea918023880c764c7e"
+     },
+     "5": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-stronger-0.5-a5.png",
+      "sha256": "9d78353e98e91864b3e21da85715295947df7abc26f197dbe4297ed06301084b"
+     }
+    },
+    "ground-stronger-0.64": {
+     "1": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-stronger-0.64-a1.png",
+      "sha256": "3be414a85a3906c2017ced342a85b47d4da549c79cee4cfebe983facd6bbab85"
+     },
+     "5": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-stronger-0.64-a5.png",
+      "sha256": "0511e91208324144bb1c01395d4813da388125eb14d2deb26fff30e2ceb74310"
+     }
+    },
+    "ground-line": {
+     "1": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-line-a1.png",
+      "sha256": "82506bdfc8846b5f0318b7fbabbc957b5a665ea7e8a1278d2938ed8b72485e1e"
+     },
+     "5": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-line-a5.png",
+      "sha256": "79736c717425ec741929f30e45e688ec5ca2f7999fbc9ca307299eb70723fafc"
+     }
+    },
+    "today": {
+     "1": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-today-a1.png",
+      "sha256": "bba9f4466f39e85aa4f7e5581e17dadc7532b72e02e7f27c71a37e6da73c82d5"
+     },
+     "5": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-today-a5.png",
+      "sha256": "d29d2397b678cd14c5b3cf62f67dd0d4ccc0b6c545fcebde7075ad99b1454952"
+     }
+    },
+    "none": {
+     "1": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-none-a1.png",
+      "sha256": "48ead0898dcd078ff84cd59ed524eff0eec15fe504e0aa630cf9b5b444fbe886"
+     },
+     "5": {
+      "file": "out/work/gs_pale_w/reach-wide-greatsword-none-a5.png",
+      "sha256": "8d8faaaf6cdfd2f1ae0aca7c254c07c35c44f998b8ce7d4441fa85e2e84b9cbc"
+     }
+    }
+   },
+   "the_page_s_words": {
+    "ground": {
+     "alpha": 0.32,
+     "line": false,
+     "lineOf": {
+      "colour": 3029064,
+      "alpha": 0.5,
+      "wideL": 0.035
+     }
+    },
+    "ground-stronger-0.5": {
+     "alpha": 0.5,
+     "line": false,
+     "lineOf": {
+      "colour": 3029064,
+      "alpha": 0.5,
+      "wideL": 0.035
+     }
+    },
+    "ground-stronger-0.64": {
+     "alpha": 0.64,
+     "line": false,
+     "lineOf": {
+      "colour": 3029064,
+      "alpha": 0.5,
+      "wideL": 0.035
+     }
+    },
+    "ground-line": {
+     "alpha": 0.32,
+     "line": true,
+     "lineOf": {
+      "colour": 3029064,
+      "alpha": 0.5,
+      "wideL": 0.035
+     }
+    }
+   },
+   "by_step": {
+    "1": {
+     "tick": 934,
+     "px_per_L": 106.66,
+     "the_rules_radius_px": 213.3,
+     "the_rules_half_angle_rad": 0.9599,
+     "fill_seen_px": 25652,
+     "fill_seen_outside_the_rules_wedge_px": 87,
+     "fill_seen_farthest_outside_the_rules_rim_px": 0.51,
+     "radius_read_px": 213.4,
+     "radius_offset_L": 0.001,
+     "half_angle_read_rad": 0.9605,
+     "half_angle_offset_rad": 0.0006,
+     "bare_paving_read_px": 7760,
+     "paving_without_fill_rgb": [
+      183.0,
+      137.0,
+      74.0
+     ],
+     "paving_without_fill_brightness": 142.79,
+     "paving_without_fill_brightness_tenth_to_ninetieth": [
+      86.4,
+      158.2
+     ],
+     "line": {
+      "px": 1090,
+      "px_outside_the_rules_wedge": 27,
+      "farthest_outside_the_rules_rim_px": 0.3,
+      "radius_read_px": [
+       209.1,
+       213.5
+      ],
+      "breadth_read_px": 4.4,
+      "outer_edge_offset_L": 0.001,
+      "half_angle_read_rad": 0.8987,
+      "darkens_the_fill_by_brightness": 44.57,
+      "rise_rgb": [
+       -69.0,
+       -41.0,
+       -5.0
+      ],
+      "brightness_on_the_line": 107.1,
+      "paving_beside_it_without_fill": 150.15
+     },
+     "ways": {
+      "ground": {
+       "strength_read": 0.314,
+       "rise_rgb": [
+        16.0,
+        32.0,
+        53.0
+       ],
+       "rise_of_brightness": 29.12,
+       "step_of_brightness_at_the_far_arc": 12.07
+      },
+      "ground-stronger-0.5": {
+       "strength_read": 0.472,
+       "rise_rgb": [
+        17.0,
+        44.0,
+        79.0
+       ],
+       "rise_of_brightness": 40.65,
+       "step_of_brightness_at_the_far_arc": 18.74
+      },
+      "ground-stronger-0.64": {
+       "strength_read": 0.62,
+       "rise_rgb": [
+        23.0,
+        58.0,
+        103.0
+       ],
+       "rise_of_brightness": 53.88,
+       "step_of_brightness_at_the_far_arc": 26.65
+      },
+      "ground-line": {
+       "strength_read": 0.314,
+       "rise_rgb": [
+        16.0,
+        32.0,
+        53.0
+       ],
+       "rise_of_brightness": 29.12,
+       "step_of_brightness_at_the_far_arc": 12.07
+      }
+     }
+    },
+    "5": {
+     "tick": 938,
+     "px_per_L": 106.66,
+     "the_rules_radius_px": 213.3,
+     "the_rules_half_angle_rad": 0.9599,
+     "fill_seen_px": 20522,
+     "fill_seen_outside_the_rules_wedge_px": 44,
+     "fill_seen_farthest_outside_the_rules_rim_px": 0.25,
+     "radius_read_px": 213.3,
+     "radius_offset_L": -0.0,
+     "half_angle_read_rad": 0.9604,
+     "half_angle_offset_rad": 0.0005,
+     "bare_paving_read_px": 3002,
+     "paving_without_fill_rgb": [
+      181.0,
+      138.0,
+      71.0
+     ],
+     "paving_without_fill_brightness": 142.44,
+     "paving_without_fill_brightness_tenth_to_ninetieth": [
+      80.3,
+      161.1
+     ],
+     "line": {
+      "px": 1064,
+      "px_outside_the_rules_wedge": 18,
+      "farthest_outside_the_rules_rim_px": 0.4,
+      "radius_read_px": [
+       209.1,
+       213.5
+      ],
+      "breadth_read_px": 4.4,
+      "outer_edge_offset_L": 0.002,
+      "half_angle_read_rad": 0.9005,
+      "darkens_the_fill_by_brightness": 43.46,
+      "rise_rgb": [
+       -66.0,
+       -40.0,
+       -5.0
+      ],
+      "brightness_on_the_line": 112.31,
+      "paving_beside_it_without_fill": 153.11
+     },
+     "ways": {
+      "ground": {
+       "strength_read": 0.313,
+       "rise_rgb": [
+        16.0,
+        30.0,
+        53.0
+       ],
+       "rise_of_brightness": 28.25,
+       "step_of_brightness_at_the_far_arc": 9.87
+      },
+      "ground-stronger-0.5": {
+       "strength_read": 0.471,
+       "rise_rgb": [
+        17.0,
+        42.0,
+        80.0
+       ],
+       "rise_of_brightness": 39.64,
+       "step_of_brightness_at_the_far_arc": 15.76
+      },
+      "ground-stronger-0.64": {
+       "strength_read": 0.619,
+       "rise_rgb": [
+        23.0,
+        56.0,
+        103.0
+       ],
+       "rise_of_brightness": 52.52,
+       "step_of_brightness_at_the_far_arc": 22.63
+      },
+      "ground-line": {
+       "strength_read": 0.313,
+       "rise_rgb": [
+        16.0,
+        30.0,
+        53.0
+       ],
+       "rise_of_brightness": 28.25,
+       "step_of_brightness_at_the_far_arc": 9.87
+      }
+     }
+    }
+   }
+  },
+  "phoneUpright": {
+   "stills": {
+    "ground": {
+     "1": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-ground-a1.png",
+      "sha256": "0e2e8cc38dc5b68f1cb21aa7e03ee6904e0ca5f104b203fbaed28b3c4704f8ad"
+     },
+     "5": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-ground-a5.png",
+      "sha256": "7a83d7d94def981a93e0016ada678a3f322e5f45509c32fc8aeabb3d91668759"
+     }
+    },
+    "ground-stronger-0.5": {
+     "1": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-ground-stronger-0.5-a1.png",
+      "sha256": "6908fd63a686f58a99a40d4b4cc69f71fbb7fc75b764bc61519cdb0a06c89f6f"
+     },
+     "5": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-ground-stronger-0.5-a5.png",
+      "sha256": "cd7ecc366aae7874fa28f280bfa5821a546ce50b2058d0d7649f5dc138ef0c21"
+     }
+    },
+    "ground-stronger-0.64": {
+     "1": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-ground-stronger-0.64-a1.png",
+      "sha256": "77377e6713489f7de0df79be99762e076260e102c97ed5b96337facf1630eae2"
+     },
+     "5": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-ground-stronger-0.64-a5.png",
+      "sha256": "e1837f8efd51d4037510db555437ac9e32259e75a7bd4ac7c6509c61beba84ab"
+     }
+    },
+    "ground-line": {
+     "1": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-ground-line-a1.png",
+      "sha256": "2a2717a0ff81b256750b5c4d57d3169d377dd23dd32f9322e7609a9f4c78a1a2"
+     },
+     "5": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-ground-line-a5.png",
+      "sha256": "26b4bd4d51618f0712d2a819cc1e02026492daa1cdaa7bb96d476196289c9d57"
+     }
+    },
+    "today": {
+     "1": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-today-a1.png",
+      "sha256": "9a8344afec001f6af22eda3f8f262f8921a4585b11535c671f7e9480943f42f1"
+     },
+     "5": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-today-a5.png",
+      "sha256": "992e95b5bd3d40b609ccf41778ef107dc79edbc80ea3943160daf23e0cf52821"
+     }
+    },
+    "none": {
+     "1": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-none-a1.png",
+      "sha256": "faa52db2805678a860b87f220d52d4b0b2498c21fab4ef7b9f0b69091b87fd7f"
+     },
+     "5": {
+      "file": "out/work/gs_pale_p/reach-phoneUpright-greatsword-none-a5.png",
+      "sha256": "f6268838eb7e6881ca5263b8bf13f7a54ff48d0c1fb29173ec0482e22c62ab9f"
+     }
+    }
+   },
+   "the_page_s_words": {
+    "ground": {
+     "alpha": 0.32,
+     "line": false,
+     "lineOf": {
+      "colour": 3029064,
+      "alpha": 0.5,
+      "wideL": 0.035
+     }
+    },
+    "ground-stronger-0.5": {
+     "alpha": 0.5,
+     "line": false,
+     "lineOf": {
+      "colour": 3029064,
+      "alpha": 0.5,
+      "wideL": 0.035
+     }
+    },
+    "ground-stronger-0.64": {
+     "alpha": 0.64,
+     "line": false,
+     "lineOf": {
+      "colour": 3029064,
+      "alpha": 0.5,
+      "wideL": 0.035
+     }
+    },
+    "ground-line": {
+     "alpha": 0.32,
+     "line": true,
+     "lineOf": {
+      "colour": 3029064,
+      "alpha": 0.5,
+      "wideL": 0.035
+     }
+    }
+   },
+   "by_step": {
+    "1": {
+     "tick": 934,
+     "px_per_L": 128.59,
+     "the_rules_radius_px": 257.2,
+     "the_rules_half_angle_rad": 0.9599,
+     "fill_seen_px": 33680,
+     "fill_seen_outside_the_rules_wedge_px": 60,
+     "fill_seen_farthest_outside_the_rules_rim_px": 0.57,
+     "radius_read_px": 257.1,
+     "radius_offset_L": -0.001,
+     "half_angle_read_rad": 0.9602,
+     "half_angle_offset_rad": 0.0003,
+     "bare_paving_read_px": 9505,
+     "paving_without_fill_rgb": [
+      185.0,
+      138.0,
+      75.0
+     ],
+     "paving_without_fill_brightness": 144.01,
+     "paving_without_fill_brightness_tenth_to_ninetieth": [
+      108.9,
+      159.9
+     ],
+     "line": {
+      "px": 1693,
+      "px_outside_the_rules_wedge": 10,
+      "farthest_outside_the_rules_rim_px": 0.22,
+      "radius_read_px": [
+       252.0,
+       257.2
+      ],
+      "breadth_read_px": 5.2,
+      "outer_edge_offset_L": 0.0,
+      "half_angle_read_rad": 0.8988,
+      "darkens_the_fill_by_brightness": 45.28,
+      "rise_rgb": [
+       -67.0,
+       -42.0,
+       -8.0
+      ],
+      "brightness_on_the_line": 105.12,
+      "paving_beside_it_without_fill": 148.17
+     },
+     "ways": {
+      "ground": {
+       "strength_read": 0.314,
+       "rise_rgb": [
+        16.0,
+        31.0,
+        53.0
+       ],
+       "rise_of_brightness": 29.11,
+       "step_of_brightness_at_the_far_arc": 11.03
+      },
+      "ground-stronger-0.5": {
+       "strength_read": 0.472,
+       "rise_rgb": [
+        17.0,
+        44.0,
+        80.0
+       ],
+       "rise_of_brightness": 40.65,
+       "step_of_brightness_at_the_far_arc": 17.22
+      },
+      "ground-stronger-0.64": {
+       "strength_read": 0.62,
+       "rise_rgb": [
+        23.0,
+        58.0,
+        103.0
+       ],
+       "rise_of_brightness": 53.79,
+       "step_of_brightness_at_the_far_arc": 24.82
+      },
+      "ground-line": {
+       "strength_read": 0.314,
+       "rise_rgb": [
+        16.0,
+        31.0,
+        53.0
+       ],
+       "rise_of_brightness": 29.11,
+       "step_of_brightness_at_the_far_arc": 11.03
+      }
+     }
+    },
+    "5": {
+     "tick": 938,
+     "px_per_L": 128.59,
+     "the_rules_radius_px": 257.2,
+     "the_rules_half_angle_rad": 0.9599,
+     "fill_seen_px": 29573,
+     "fill_seen_outside_the_rules_wedge_px": 53,
+     "fill_seen_farthest_outside_the_rules_rim_px": 0.33,
+     "radius_read_px": 257.0,
+     "radius_offset_L": -0.001,
+     "half_angle_read_rad": 0.9604,
+     "half_angle_offset_rad": 0.0005,
+     "bare_paving_read_px": 3004,
+     "paving_without_fill_rgb": [
+      182.0,
+      137.0,
+      70.0
+     ],
+     "paving_without_fill_brightness": 142.24,
+     "paving_without_fill_brightness_tenth_to_ninetieth": [
+      85.1,
+      160.9
+     ],
+     "line": {
+      "px": 1930,
+      "px_outside_the_rules_wedge": 28,
+      "farthest_outside_the_rules_rim_px": 0.31,
+      "radius_read_px": [
+       251.9,
+       257.3
+      ],
+      "breadth_read_px": 5.4,
+      "outer_edge_offset_L": 0.001,
+      "half_angle_read_rad": 0.8998,
+      "darkens_the_fill_by_brightness": 43.78,
+      "rise_rgb": [
+       -65.0,
+       -41.0,
+       -8.0
+      ],
+      "brightness_on_the_line": 113.05,
+      "paving_beside_it_without_fill": 154.98
+     },
+     "ways": {
+      "ground": {
+       "strength_read": 0.313,
+       "rise_rgb": [
+        15.0,
+        30.0,
+        54.0
+       ],
+       "rise_of_brightness": 28.06,
+       "step_of_brightness_at_the_far_arc": 10.31
+      },
+      "ground-stronger-0.5": {
+       "strength_read": 0.471,
+       "rise_rgb": [
+        16.0,
+        42.0,
+        80.0
+       ],
+       "rise_of_brightness": 39.85,
+       "step_of_brightness_at_the_far_arc": 17.15
+      },
+      "ground-stronger-0.64": {
+       "strength_read": 0.619,
+       "rise_rgb": [
+        22.0,
+        56.0,
+        105.0
+       ],
+       "rise_of_brightness": 52.57,
+       "step_of_brightness_at_the_far_arc": 24.54
+      },
+      "ground-line": {
+       "strength_read": 0.313,
+       "rise_rgb": [
+        15.0,
+        30.0,
+        54.0
+       ],
+       "rise_of_brightness": 28.06,
+       "step_of_brightness_at_the_far_arc": 10.3
+      }
+     }
+    }
+   }
+  }
+ }
+}

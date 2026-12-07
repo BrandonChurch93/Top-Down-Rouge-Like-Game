@@ -69,7 +69,8 @@ export interface FanMeasures {
   /**
    * True when the tell shows an edge crossing the fan the way the blade will (V1 l.64 "A bright edge sweeps
    * through the fill in the blade's direction"; V5 l.108 "A pale stripe sweeps in the opposite direction to
-   * V1"): the fan then prints the swept cone's mark. Absent on W2 until the lead rules its card.
+   * V1"; W2 l.153 "A wedge moves left to right through the edge", the lead's ruling of Dec 6, 2026, 12:56 PM
+   * MT): the fan then prints the swept cone's mark.
    */
   edge?: boolean;
 }

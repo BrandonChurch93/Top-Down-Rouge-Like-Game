@@ -58,6 +58,7 @@ import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
 import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs';
 import { readWindowPromise } from './windowpromise.mjs';
+import { readStylesAdded, StyleAddedError } from './stylesadded.mjs';
 import { makeGroundMarks } from './groundmarks.mjs';
 import { readEliteNumbers } from './elitenumbers.mjs';
 
@@ -318,6 +319,18 @@ export function buildData(root, opt = {}) {
   // window_rule, nothing changed. The provenance keeps the carried file's own hash and names what was added.
   const windowPromise = readWindowPromise(firstRun.byPath, `${planDir}/rulings/LR515.md`, ui.rules);
   uiProv.rules.added = { by: 'pipeline/lib/windowpromise.mjs', note: windowPromise.note, values: windowPromise.provenance };
+  // A ground of the styles an addendum of the kit lays (the composed styles are carried and not edited by hand):
+  // one name a row of pipeline/styles-added.where.tsv, its black a setting's value, nothing changed. The
+  // provenance keeps the carried file's own hash and names what was added.
+  const stylesAdded = (() => {
+    const stylesWhere = 'pipeline/styles-added.where.tsv', by = 'pipeline/lib/stylesadded.mjs';
+    let r;
+    try {
+      r = readStylesAdded({ path: stylesWhere, text: fs.readFileSync(path.join(root, stylesWhere), 'utf8') }, ui.styles, settings, settingsProv, by);
+    } catch (e) { if (e instanceof StyleAddedError) throw new BuildError(`styles added: ${e.message}`); throw e; }
+    uiProv.styles.added = { by, values: r.provenance };
+    return r;
+  })();
 
   // The order of a relic's card lines as the plan's rows have it, and the sizes of a number in the field.
   // PICK: a file of the planning record that a view reads and that is not in this clone is read from the plan
@@ -1003,6 +1016,7 @@ export function buildData(root, opt = {}) {
   counts.touchStickPlace = touchStickPlace.counts;
   counts.hitFlashMost = hitFlashMost.counts;
   counts.regularMovePoseRate = regularMovePoseRate.counts;
+  counts.stylesAdded = stylesAdded.count;
   const wordOverrideRows = wordOverrides.map((key) => ({ key, ...words.provenance[key].overridden, plan_file: words.provenance[key].file, plan_line: words.provenance[key].line }));
   return { files, manifest, counts, notParsed, overrides, wordOverrideRows, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, lawfulCards: { path: lawfulCardsName, rows: lawfulCardRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

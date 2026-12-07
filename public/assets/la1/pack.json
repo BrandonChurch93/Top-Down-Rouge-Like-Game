@@ -252,10 +252,10 @@
   },
   {
    "file": "la1-31.webp",
-   "width": 256,
-   "height": 912,
-   "bytes": 119572,
-   "sha256": "ff0c1bc8d99fac9a3e09d59f9c7cb0f153c3039ba47c6a7819afc3006455c1a1",
+   "width": 512,
+   "height": 524,
+   "bytes": 130778,
+   "sha256": "d42415a248b74a4ef471e987902b20684092773c023a98ea634c5f1ac513f24f",
    "group": "body-la1-warchief-standard"
   },
   {
@@ -26653,21 +26653,21 @@
   "body-la1-warchief-standard/edge-lie-1": {
    "sheet": 31,
    "x": 2,
-   "y": 786,
-   "w": 192,
-   "h": 60,
-   "wL": 1.951172,
-   "hL": 0.607031,
-   "ax": 0.02037,
-   "ay": 0.988095,
+   "y": 264,
+   "w": 262,
+   "h": 67,
+   "wL": 2.659375,
+   "hL": 0.675684,
+   "ax": 0.016304,
+   "ay": 0.989305,
    "from": [
-    "assets-src/body-la1-warchief-standard/original/t1_standard.png"
+    "assets-src/body-la1-warchief-standard/original/t2_standard.png"
    ]
   },
   "body-la1-warchief-standard/edge-stand-1": {
    "sheet": 31,
-   "x": 2,
-   "y": 264,
+   "x": 189,
+   "y": 2,
    "w": 80,
    "h": 258,
    "wL": 0.812988,
@@ -26709,21 +26709,21 @@
   "body-la1-warchief-standard/lie-1": {
    "sheet": 31,
    "x": 2,
-   "y": 850,
-   "w": 191,
-   "h": 58,
-   "wL": 1.936719,
-   "hL": 0.592578,
-   "ax": 0.016791,
+   "y": 335,
+   "w": 260,
+   "h": 65,
+   "wL": 2.637695,
+   "hL": 0.657617,
+   "ax": 0.012329,
    "ay": 1,
    "from": [
-    "assets-src/body-la1-warchief-standard/original/t1_standard.png"
+    "assets-src/body-la1-warchief-standard/original/t2_standard.png"
    ]
   },
   "body-la1-warchief-standard/stand-1": {
    "sheet": 31,
-   "x": 170,
-   "y": 525,
+   "x": 273,
+   "y": 263,
    "w": 79,
    "h": 257,
    "wL": 0.798535,
@@ -26736,8 +26736,8 @@
   },
   "body-la1-warchief-standard/stand-2": {
    "sheet": 31,
-   "x": 86,
-   "y": 525,
+   "x": 372,
+   "y": 2,
    "w": 80,
    "h": 257,
    "wL": 0.812988,
@@ -26750,8 +26750,8 @@
   },
   "body-la1-warchief-standard/stand-3": {
    "sheet": 31,
-   "x": 86,
-   "y": 264,
+   "x": 273,
+   "y": 2,
    "w": 95,
    "h": 257,
    "wL": 0.968359,
@@ -36186,15 +36186,15 @@
   "assets-src/body-la1-skull-banner-warchief/keys/roar-tell-2.png": "ab30cbba96a74948ac88a0e67232bcef4d1cc443139d280d9afde4286b813de6",
   "assets-src/body-la1-skull-banner-warchief/keys/roar-tell-3.png": "668d668b9434419325e5322aba4dab7f909b845ade56e1316871d2cbd8563499",
   "assets-src/body-la1-skull-banner-warchief/part.json": "a07ef81a1bebdc0be31a8e5b2ee503c3b73470c6b61d1ab09f052d281bc27162",
-  "assets-src/body-la1-warchief-standard/edge/lie-1.png": "8c0dcb5b08344d963a35813dbf870f46f1f89849ff4cafe2209ad3278a218b6c",
+  "assets-src/body-la1-warchief-standard/edge/lie-1.png": "1f06ec8db10c9a269da1dae82d826ce5a6c6d17d8e44eaae8e5f337ebe539461",
   "assets-src/body-la1-warchief-standard/edge/stand-1.png": "56383e47d2eaf94abed0204e3a0f6db55ff598fd1b79926b628e9d65b5f6db95",
   "assets-src/body-la1-warchief-standard/edge/stand-2.png": "6c3876a82f3dc84d3a764ab714dbf1725862becdfe3eac4430bd6a4148f95900",
   "assets-src/body-la1-warchief-standard/edge/stand-3.png": "858765d0f7161406ffbd08f37c4934920f0a7c2e78b405bc3225c5d0dfbcfeff",
-  "assets-src/body-la1-warchief-standard/keys/lie-1.png": "3c41414fa65090f6571919d99b7184502d9b72357efc3130489acf83966e467b",
+  "assets-src/body-la1-warchief-standard/keys/lie-1.png": "09e7dc105edf7a8a8f0acc7fd6ee79aef3d35a9af5d018fa9641b14ebc94f4ed",
   "assets-src/body-la1-warchief-standard/keys/stand-1.png": "da002650b00a6785b92db030625c3188d0ac32e156ecc8467f9a73a1a2e03d4a",
   "assets-src/body-la1-warchief-standard/keys/stand-2.png": "b4b8b8babe4a21da1123e8737018637d370421da95e9742400b16a6ecb53b268",
   "assets-src/body-la1-warchief-standard/keys/stand-3.png": "0ecb44b61ec2b843acb06d6a798220e91a69b1b3d4a49de02ab533a2c49e8626",
-  "assets-src/body-la1-warchief-standard/part.json": "9944bdc634b1f6ac6dfd2f7ac3a1d1492085a6c47f2fc58c81c63741bea80f8c",
+  "assets-src/body-la1-warchief-standard/part.json": "be968fd67e03fcdb518ed07f0613168824eb62749995551133b71526fc51061c",
   "assets-src/body-la1-warhorn-herald-tougher/baked/arrival-1.png": "29b27fdd2fb9cb2ca0611476d91d10238a1c152378c8c4add7edf84ffb4741b9",
   "assets-src/body-la1-warhorn-herald-tougher/baked/arrival-2.png": "f5be64598e691b1fbb76209a31f314cfd65dd4be2f4517cd46a6c0c8f228ccd8",
   "assets-src/body-la1-warhorn-herald-tougher/baked/arrival-3.png": "d8deab8a0dbf91831cb0d035f051703f7630f85271d2b1301e25fdaf387f2ce4",
@@ -36708,6 +36708,7 @@
   "assets-src/body-la1-skull-banner-warchief/original/t1_roarrec.png": "5daf97e045a6da9163ab0628a5e797875e0982cd19e4c8cefe3c93a19fbde537",
   "assets-src/body-la1-skull-banner-warchief/original/t1_roartell.png": "b107e55bc524bae7677e0e593cd7301d3cf6ea3c53a3b313c9feafbce79e01c3",
   "assets-src/body-la1-warchief-standard/original/t1_standard.png": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5",
+  "assets-src/body-la1-warchief-standard/original/t2_standard.png": "1700a64f4b9f32068553aff2fd3d1e55c00027f14670c6b9bb70038e74aab555",
   "assets-src/body-la1-warhorn-herald-tougher/original/t1_arrival.png": "65b9503a13fd6b173a3e564c33d8315df1eb94115e007ee0e337ce4ebb84923a",
   "assets-src/body-la1-warhorn-herald-tougher/original/t1_death.png": "8ef659dee79b015c80958b313190bdd96b50b4d9dc7bec4d7399018d9ee518f8",
   "assets-src/body-la1-warhorn-herald-tougher/original/t1_idlehit.png": "9ef4dc869d3c3a41488aeb056137bb725a88d828140cd9868b44e84594d3b0ea",
@@ -36997,7 +36998,7 @@
    "sheets": [
     31
    ],
-   "memoryBytes": 933888
+   "memoryBytes": 1073152
   },
   "body-la1-warhorn-herald": {
    "parts": [
@@ -37018,5 +37019,5 @@
    "memoryBytes": 753664
   }
  },
- "memoryBytes": 193382544
+ "memoryBytes": 193521808
 }

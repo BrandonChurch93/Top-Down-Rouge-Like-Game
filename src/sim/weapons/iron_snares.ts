@@ -68,17 +68,38 @@ function places(f: Fire): Vec[] {
  * PICK (two places of one drop that pass the same face along one line, a rank's line straight behind a knight
  * whose back is to the wall, come to one place at the face): they are laid there together. To undo: lay only
  * the first of them.
+ *
+ * A LOCKED RING'S WALL AND A SNARE (the lead's ruling of Dec 6, 2026, 4:55 PM MT, the plan silent as above:
+ * "a jaw whose trigger circle would pass a LOCKED ring's wall is laid at the wall's inner face, the rim on
+ * it, toward the ring's middle; an unlocked or absent ring changes nothing"). Found by a probe of that day
+ * (work/reports/weapons_helper.md): with the knight at the ring's wall the Maw's jaws on the wall's side lay
+ * wholly past it, where no foe of the ground comes, and none sprang.
+ * PICK (the ruling, where l.134 gives the places): the same line as a map's wall, the trigger circle's rim
+ * on the wall, the place moved along its own line to the ring's middle. The wall is the one a push reads
+ * (frame.ts, ringLeaves): a ring that is locked, of a fight that is not dead; a gate of the ring lies on the
+ * wall and is the wall here. A map's wall is held first, then the ring's. To undo: take `inRing` out of `laid`.
  */
 function laid(f: Fire, p: Vec): Vec {
-  const b = f.state.field.bounds;
-  if (!b) return p;
   const r = num('w_snares_trigger_radius_L');
+  const b = f.state.field.bounds;
+  if (!b) return inRing(f, p, r);
   const held = (v: number, lo: number | null, hi: number | null): number => {
     if (hi !== null && v > hi - r) return hi - r;
     if (lo !== null && v < lo + r) return lo + r;
     return v;
   };
-  return { x: held(p.x, b.x0, b.x1), y: held(p.y, b.y0, b.y1) };
+  return inRing(f, { x: held(p.x, b.x0, b.x1), y: held(p.y, b.y0, b.y1) }, r);
+}
+
+/** The place `p` held `r` inside the wall of a locked ring, on its own line to the ring's middle (`laid`). */
+function inRing(f: Fire, p: Vec, r: number): Vec {
+  const fight = f.state.boss;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return p;
+  const ring = fight.ring;
+  const most = Math.max(0, ring.r - r);
+  const d = dist(p, ring);
+  if (d <= most) return p;
+  return { x: ring.x + ((p.x - ring.x) / d) * most, y: ring.y + ((p.y - ring.y) / d) * most };
 }
 
 /** One drop: the row's count of snares at their places, the oldest waiting ones gone past the cap. */

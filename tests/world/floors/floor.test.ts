@@ -67,13 +67,43 @@ describe('the floor of LA1: the pictures and what the code knows of them', () =>
       expect(sha(file), f.file).toBe((meta.files as Record<string, string>)[f.file]);
       // The size of a PNG stands in its first chunk.
       const head = readFileSync(file);
-      const size = (meta.frames as Record<string, { px: number[]; wL: number; hL: number }>)[f.name]!;
+      const size = (meta.frames as unknown as Record<string, { px: number[]; box: number[]; wL: number; hL: number }>)[f.name]!;
       expect([head.readUInt32BE(16), head.readUInt32BE(20)], f.file).toEqual(size.px);
-      expect(size.wL).toBeCloseTo(size.px[0]! / meta.pxPerL, 5);
-      expect(size.hL).toBeCloseTo(size.px[1]! / meta.pxPerL, 5);
+      // its sides in L are those of its `box`: the part of the file the pack keeps (the test after this one)
+      expect(size.box, f.name).toHaveLength(4);
+      expect(size.box[0]! >= 0 && size.box[1]! >= 0 && size.box[2]! <= size.px[0]! && size.box[3]! <= size.px[1]!, f.name).toBe(true);
+      expect(size.wL).toBeCloseTo((size.box[2]! - size.box[0]!) / meta.pxPerL, 5);
+      expect(size.hL).toBeCloseTo((size.box[3]! - size.box[1]!) / meta.pxPerL, 5);
     }
     expect(part.frames.find((f) => f.name === 'base')).toMatchObject({ alone: true, opaque: true });
     for (const [name, hash] of Object.entries(meta.originals)) expect(sha(join(SRC, name)), name).toBe(hash);
+  });
+
+  // THE PACK TRIMS, THE LAY MUST NOT STRETCH (found Dec 6, 2026, by the reading back of the worn earth's sheet;
+  // the lead's word of 3:44 PM MT: "the mend of the stretch is a row of yours ..., red first"). The packer cleans a
+  // frame's alpha and keeps the box of what is left (pipeline/art/pack.mjs, buildPart; lib/image.mjs, cleanAlpha
+  // and alphaBox); the lay draws the kept picture at the sides frames.json names. While those were the FILE's
+  // sides, every frame with a clear margin was drawn larger than it was painted. So frames.json names the sides
+  // the pack keeps, and this test holds it to the pack on disk, frame by frame: the px kept and the sides in L.
+  it('every frame is drawn at the sides the pack keeps: frames.json and the pack on disk say the same of each', { timeout: READ_MS }, () => {
+    const pack = JSON.parse(readFileSync(join(ROOT, 'public', 'assets', PACK, 'pack.json'), 'utf8')) as { pxPerL: number; frames: Record<string, { w: number; h: number; wL: number; hL: number }> };
+    expect(pack.pxPerL).toBeCloseTo(meta.pxPerL, 5);
+    const sizes = meta.frames as unknown as Record<string, { px: number[]; box?: number[]; wL: number; hL: number }>;
+    const stretched: string[] = [];
+    let trimmed = 0;
+    for (const [name, size] of Object.entries(sizes)) {
+      const kept = pack.frames[`${PART}/${name}`];
+      expect(kept, name).toBeDefined();
+      const wide = size.wL / kept!.wL, high = size.hL / kept!.hL;
+      if (Math.abs(wide - 1) > 1e-5 || Math.abs(high - 1) > 1e-5) stretched.push(`${name} ${((wide - 1) * 100).toFixed(1)} and ${((high - 1) * 100).toFixed(1)} percent`);
+      if (size.box) {
+        expect([size.box[2]! - size.box[0]!, size.box[3]! - size.box[1]!], name).toEqual([kept!.w, kept!.h]);
+        if (kept!.w < size.px[0]! || kept!.h < size.px[1]!) trimmed++;
+      }
+    }
+    expect(stretched, `drawn larger than painted, wider and higher: ${stretched.join('; ')}`).toEqual([]);
+    // the test is not empty: the pack does trim frames of this part
+    expect(trimmed).toBeGreaterThan(0);
   });
 
   it('is never drawn larger than it was painted, in any of the four windows', { timeout: SUMS_MS }, () => {
@@ -184,10 +214,11 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
         expect(d.sy).toBeLessThanOrEqual(size.hL);
         expect(Math.abs(d.sx) / size.wL).toBeCloseTo(d.sy / size.hL, 9);
       } else if (kind.lots && !kind.frames.includes(nameOf(d))) {
-        // a piece of a group: drawn by its group's own stretch (the group is drawn as wide as its file, a few px wider
-        // than its packed frame; the piece's file is its packed frame), so no smaller than its file: lots.test.ts holds the size
-        expect(Math.abs(d.sx)).toBeGreaterThanOrEqual(size.wL);
-        expect(d.sy).toBeGreaterThanOrEqual(size.hL);
+        // a piece of a group: at the sides of its own file, which is its packed frame (pieces.py). Until the mend of
+        // the stretch (Dec 6, 2026) it was drawn by its group's stretch, the group as wide as its FILE, and this row
+        // held only "no smaller than its file"; today it is drawn as painted, to the sixth place frames.json keeps
+        expect(Math.abs(d.sx)).toBeCloseTo(size.wL, 5);
+        expect(d.sy).toBeCloseTo(size.hL, 5);
       } else {
         expect(Math.abs(d.sx)).toBe(size.wL);
         expect(d.sy).toBe(size.hL);

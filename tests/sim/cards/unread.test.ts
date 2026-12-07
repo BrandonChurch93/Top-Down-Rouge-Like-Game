@@ -9,17 +9,21 @@
 // a helper (a file of the weapons' folder that a weapon's file imports from) names it and no other file of
 // src/sim does; stats.ts, where the figures are made, and the rule's own file, which names them to say who
 // reads them, are not asked. A figure no file names is not the weapons' (the chests read the Gambler's Bones'
-// rank from the data itself, src/sim/chests/index.ts). A weapon READS a figure when its own file names it,
-// when it calls an exported function of a helper that names it, or when it imports from another weapon's file
-// that reads it. A card is unread when its pick moves a figure, every moved figure is the weapons' own and no
-// held weapon reads one. It is a reading of text: it says what a file names, not what a player notices, and
-// where it cannot tell (an import from another weapon's file) it says the weapon reads.
+// rank from the data itself, src/sim/chests/index.ts). A card is unread when its pick moves a figure, every
+// moved figure is the weapons' own and no held weapon reads one.
 //
-// The rule's own table (unread.ts, WEAPON_READS: it cannot read a file) is held to that reading row by row, so
-// a weapon's file that comes to read a figure, or stops, turns this test red with the row to change.
+// WHICH WEAPON READS WHICH FIGURE IS THE WEAPONS' TO SAY (the lead's row of Dec 6, 2026, 9:32 AM MT; on main
+// since T53): `reads` on each weapon's definition (WeaponDef, src/sim/weapons/frame.ts), held to a measure and
+// to the weapons' text by the weapons' own test (tests/sim/weapons/reads.test.ts). The rule ASKS those rows:
+// the table it kept by hand until then (WEAPON_READS, 24 rows) is gone, and this test holds that none comes
+// back: the rule's file names no weapon, and a row changed on a definition changes the rule's answer in the
+// same breath. WHICH FIGURES ARE THE WEAPONS' ALONE is no weapon's to say (it is said of every rule at once):
+// that list stays the rule's, WEAPONS_OWN, held here to the text as before. It is not the rows put together:
+// a weapon may read a figure another rule reads too (the mount's speed, which the rider moves by), and a pick
+// that moves such a figure is seen whatever is held.
 // No number and no name of the game is typed but two setting names of the plan (the Area's cap and its
 // permanent rank, game-plan/BALANCE-build.md l.36), for the one case of a pick that moves nothing.
-import { existsSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -27,7 +31,9 @@ import { hashState } from '../../../src/sim/contract/index';
 import type { DataId, HandCard, State } from '../../../src/sim/contract/index';
 import { fallbackCard, itemCard, place } from '../../../src/sim/cards/hand';
 import { RELIC_IDS, WEAPON_IDS } from '../../../src/sim/cards/pool';
-import { WEAPONS_OWN, WEAPON_READS, relicUnread } from '../../../src/sim/cards/unread';
+import * as rule from '../../../src/sim/cards/unread';
+import { WEAPONS_OWN, relicUnread } from '../../../src/sim/cards/unread';
+import type { Figure } from '../../../src/sim/weapons/frame';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { derive } from '../../../src/sim/weapons/stats';
 import { CARRIED_FILE_MS, cap, carry, firstRank, readText, rig } from './helpers';
@@ -56,7 +62,6 @@ const textOf = (file: string) => TEXT.get(file) ?? '';
 const importsOf = (file: string) => [...textOf(file).matchAll(/^import (?!type )[^;]*? from '\.\/([\w-]+)';/gm)].map((m) => `${WEAPONS_DIR}/${m[1]}.ts`);
 /** A helper: a file of the weapons' folder, not a weapon's own and not stats.ts, that a weapon's file imports from. */
 const HELPERS = [...new Set([...OWN_FILES.keys()].flatMap(importsOf))].filter((file) => !OWN_FILES.has(file) && file !== STATS_FILE);
-const exportsOf = (file: string) => [...textOf(file).matchAll(/^export (?:async )?function (\w+)/gm)].map((m) => m[1]!);
 
 /** A figure named as a read: `.name` or `['name']`, by the last word of its key. */
 const named = (figure: string) => new RegExp(`(?:\\.|\\[['"])${figure.split('.').pop()}\\b`);
@@ -65,16 +70,8 @@ const weapons = (file: string) => OWN_FILES.has(file) || HELPERS.includes(file);
 /** The weapons' own: named by a weapon's file or a helper, and by no other file of the rules (stats.ts and the rule's file not asked). */
 const weaponsOwn = (figure: string) => [...TEXT.keys()].some((file) => weapons(file) && names(file, figure))
   && ![...TEXT.keys()].some((file) => !weapons(file) && file !== STATS_FILE && file !== RULE_FILE && names(file, figure));
-function reads(weapon: DataId, figure: string, seen: DataId[] = []): boolean {
-  const file = fileOf(weapon);
-  if (names(file, figure)) return true;
-  const imported = importsOf(file);
-  if (HELPERS.some((helper) => imported.includes(helper) && names(helper, figure) && new RegExp(`\\b(?:${exportsOf(helper).join('|')})\\(`).test(textOf(file)))) return true;
-  return imported.some((other) => {
-    const kin = OWN_FILES.get(other);
-    return kin !== undefined && !seen.includes(kin) && reads(kin, figure, [...seen, weapon]);
-  });
-}
+/** Whether a weapon reads a figure: its own definition's row, as the weapons say it (WeaponDef.reads). */
+const reads = (weapon: DataId, figure: string): boolean => (WEAPONS[weapon]?.reads as readonly string[] | undefined)?.includes(figure) ?? false;
 
 // ---- the figures, by the rules' own derive() ----
 const flat = (d: object): Record<string, number> => Object.fromEntries(Object.entries(d)
@@ -87,7 +84,7 @@ function moved(state: State, item: DataId): string[] {
   const b = flat(derive(next));
   return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]);
 }
-/** What the text says of the card of a relic on this state. */
+/** What the weapons' rows and the rules' text say of the card of a relic on this state. */
 function byText(state: State, relic: DataId): boolean {
   const figures = moved(state, relic);
   if (figures.length === 0 || !figures.every(weaponsOwn)) return false;
@@ -107,32 +104,78 @@ const FIGURES = Object.keys(flat(derive(made(() => {}))));
 /** The figures that are the weapons' own. */
 const ALONE = FIGURES.filter(weaponsOwn);
 
-describe('the table of the rule is the reading of the weapons\' files', () => {
-  it('every weapon of the registry has a file of its name and a row; no row is of another', () => {
-    for (const weapon of REGISTRY) expect(existsSync(join(ROOT, fileOf(weapon))), fileOf(weapon)).toBe(true);
-    expect(Object.keys(WEAPON_READS).sort()).toEqual([...REGISTRY].sort());
-    expect(HELPERS.length, 'the weapons\' files import from helpers of their folder').toBeGreaterThan(0);
+/** A weapon's row laid anew for the length of one question, then put back as it stood: the registry is the game's. */
+function withRow<T>(weapon: DataId, row: readonly Figure[], ask: () => T): T {
+  const def = WEAPONS[weapon] as { reads: readonly Figure[] };
+  const kept = def.reads;
+  def.reads = row;
+  try { return ask(); } finally { def.reads = kept; }
+}
+
+describe('the rule keeps no table: it asks the weapons\' own rows', () => {
+  it('its file names no weapon of the registry and gives out no table of rows', () => {
+    const text = code(RULE_FILE);
+    expect(REGISTRY.length).toBeGreaterThan(0);
+    expect(REGISTRY.filter((weapon) => new RegExp(`\\b${weapon}\\b`).test(text)), 'weapons named in the rule\'s file').toEqual([]);
+    expect('WEAPON_READS' in rule, 'the table by hand is gone').toBe(false);
   });
 
-  it('the figures it calls the weapons\' own are those a weapon\'s file names and no other rule does', () => {
+  it('the figures it calls the weapons\' own are those a weapon\'s file names and no other rule does; each stands in a weapon\'s row, and a row\'s figure beyond them is another rule\'s too', () => {
     expect([...WEAPONS_OWN].sort()).toEqual([...ALONE].sort());
+    expect(HELPERS.length, 'the weapons\' files import from helpers of their folder').toBeGreaterThan(0);
     expect(ALONE.length).toBeGreaterThan(0);
     expect(ALONE.length, 'some figure is not the weapons\'').toBeLessThan(FIGURES.length);
+    const rows = [...new Set(Object.values(WEAPONS).flatMap((def) => def.reads as readonly string[]))];
+    expect(WEAPONS_OWN.filter((figure) => !rows.includes(figure)), 'figures said the weapons\' own that no weapon\'s row holds').toEqual([]);
+    expect(rows.filter((figure) => !(WEAPONS_OWN as readonly string[]).includes(figure)).filter(weaponsOwn), 'figures of a row that are the weapons\' alone and not said so').toEqual([]);
   });
 
-  it('a weapon\'s row is the figures its file reads, no more and no fewer', () => {
-    const wrong: string[] = [];
-    for (const weapon of REGISTRY) {
-      const row = WEAPON_READS[weapon] ?? [];
-      const read = ALONE.filter((figure) => reads(weapon, figure));
-      if ([...row].sort().join() !== read.sort().join()) wrong.push(`${weapon}: the row says [${[...row].sort().join(', ')}], ${fileOf(weapon)} reads [${read.join(', ')}]`);
+  it('a row changed on a weapon\'s definition changes the answer at once, both ways', () => {
+    let gained = 0;
+    let lost = 0;
+    for (const relic of RELIC_IDS) {
+      for (const weapon of WEAPON_IDS) {
+        const state = made((s) => { carry(s, weapon, firstRank()); });
+        const figures = moved(state, relic) as Figure[];
+        if (figures.length === 0 || !figures.every(weaponsOwn)) continue;
+        const row = WEAPONS[weapon]!.reads;
+        const asked = () => relicUnread(state, card(state, relic));
+        if (byText(state, relic)) {
+          // Unread as the row stands: the row given one of the pick's figures, the weapon reads the card.
+          gained += 1;
+          expect(asked(), `${relic} beside ${weapon}`).toBe(true);
+          expect(withRow(weapon, [...row, figures[0]!], asked), `${relic} beside ${weapon}, its row given ${figures[0]}`).toBe(false);
+        } else {
+          // Read as the row stands: the row less every figure of the pick, the card is unread.
+          lost += 1;
+          expect(asked(), `${relic} beside ${weapon}`).toBe(false);
+          expect(withRow(weapon, row.filter((figure) => !figures.includes(figure)), asked), `${relic} beside ${weapon}, its row less the pick's figures`).toBe(true);
+        }
+        expect(WEAPONS[weapon]!.reads, 'the row is put back').toBe(row);
+      }
     }
-    expect(wrong, 'rows of WEAPON_READS (src/sim/cards/unread.ts) to change').toEqual([]);
+    expect(gained, 'a card unread that a longer row reads').toBeGreaterThan(0);
+    expect(lost, 'a card read that a shorter row leaves unread').toBeGreaterThan(0);
+  });
+
+  it('a held thing the registry does not know is taken to read every figure: no card is said unread on a guess', () => {
+    // A name of no weapon, the test's own: the slot of a thing the weapons have no definition of.
+    const STRANGER = 'a_weapon_no_registry_holds';
+    expect(WEAPONS[STRANGER]).toBeUndefined();
+    let met = 0;
+    for (const relic of RELIC_IDS) {
+      const state = made((s) => { s.build.weapons.push({ item: STRANGER, rank: firstRank(), form: 'base', since: s.clock.tick, own: {} }); });
+      const figures = moved(state, relic);
+      if (figures.length === 0 || !figures.every(weaponsOwn)) continue;
+      met += 1;
+      expect(relicUnread(state, card(state, relic)), relic).toBe(false);
+    }
+    expect(met, 'a relic whose figures are the weapons\' own').toBeGreaterThan(0);
   });
 });
 
 describe('a relic\'s card no held weapon reads', () => {
-  it('says what the text says for every relic beside every weapon, new and ranked', () => {
+  it('says what the weapons\' rows say for every relic beside every weapon, new and ranked', () => {
     let unread = 0;
     let readOnes = 0;
     for (const weapon of REGISTRY) {
@@ -164,7 +207,7 @@ describe('a relic\'s card no held weapon reads', () => {
     expect(met, 'a relic one weapon reads and another does not').toBeGreaterThan(0);
   });
 
-  it('on the first ride\'s own start says what the text says of each relic, and some are unread', () => {
+  it('on the first ride\'s own start says what the weapons\' rows say of each relic, and some are unread', () => {
     const state = made((s) => { carry(s, s.meta.start.loadout.starter, firstRank()); });
     const unread = RELIC_IDS.filter((relic) => relicUnread(state, card(state, relic)));
     expect(unread).toEqual(RELIC_IDS.filter((relic) => byText(state, relic)));
