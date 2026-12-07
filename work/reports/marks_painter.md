@@ -4,6 +4,82 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 106: THE BRIAR SNAG'S FADE CURED TWICE AND WIRED, ONE SHA OVER THE SCENE'S c97c7aa1; BEFORE AND AFTER ON ONE SHEET (Dec 7, 2026; written 2:55 AM MT, clock read)
+
+The lead's ruling of 2:33 AM MT on MARKS 105: the three keys read as a fade and the plan line is held; "YOUR TWO
+OWN FAULTS ARE RIGHT, cure both in the laying: (1) the pieces shrink IN PLACE, each on the radius it stood at, so
+the ring does not read as drawing in on the knight; (2) key 3 flat and dull, no pale core, so the scraps do not
+read as small gems or pickups. Picks (a) to (d) stand. ... lay it again and wire it as ONE sha over the scenes
+c97c7aa1 (the head that holds MARKS 103 and O1898), red first, before and after on one sheet at true size, the
+computer and the upright phone; for the round after."
+
+Branch `agent/world-marks-snag-fade-wired`, over the scene builder's c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb
+(fetched by its full sha with 9.7 GB free).
+
+WHAT IT HOLDS, a rev a thing.
+- f3435ea4e the merge of MARKS 105 0a589105 over c97c7aa1; two conflicts closed by hand, both in my own files
+  (one import line of paint.ts; this report).
+- 3d7cd2897 RED: `tests/world/marks/fade-keys.test.ts`, 11 clauses, MEASURED 4 failed, 7 passed.
+- CURE 1 (in place): a key of `FADE` carries no radius of its own; `fadeKey` lays every piece's middle on the
+  live line's. MEASURED 3 failed, 8 passed. One line of another clause changed with it and is said in the
+  commit: "inside the footprint" became "no further out than the live cue" (the live cue's own boxes reach
+  0.4516 L on a radius of 0.45 L).
+- CURE 2 (flat and dull): a key says whether it keeps its pale core; the last does not. MEASURED 1 failed, 10 passed.
+- WIRED: `FADE.inGame` is true. MEASURED fade-keys.test.ts and the scene's snag-fade.test.ts, 18 passed.
+- 1f89f44dc the dev lay's wired way, `snag-still.mjs --ticks --wired`, `snag-sheet.py pair`.
+- this rev: the two sheets under `assets-src/marks/proof/` and this section.
+
+PICK (1, new; at `FADE`, src/world/marks/numbers.ts): the dull colour of the last key is the cue's own dark edge
+colour, at full strength as every key; no colour is added (the lead: "flat and dull, no pale core"). The four
+picks of MARKS 105 stand as ruled.
+
+MEASURED (each alone on this machine, niced, on the tree of 1f89f44dc; this rev adds two pictures and this file).
+- The marks list with the scene's tests/scenes/level/snag-fade.test.ts beside it: 181 files; 3205 passed /
+  0 failed / 0 skipped; 141.77 s (out/work/marks/run/fade-wired-list.log).
+- tests/scenes/level whole, because the wiring changes what the game's row lays: 196 files; 993 passed /
+  0 failed / 3 skipped (the skips are the scene's own); 465.17 s (fade-wired-scenes.log).
+- tsc --noEmit: exit 0, no line. npm run build: exit 0.
+- The sheets, by the script on the drawn pictures before it wrote (snag-sheet.py pair), a window each:
+  every two cells of a row differ and each key differs before and after (46 pairs a window); each AFTER key,
+  drawn with NOTHING handed (the scene's own listing, the game's own row), is equal px for px to the same tick
+  handed by hand, and the first tick after the fade to the bare floor; the paint falls from state to state
+  (computer 2844, 2155, 1144, 432; upright phone 4143, 3139, 1656, 643); IN PLACE: the nearest changed px to
+  the snag's middle, in its radius, live 0.60, keys 0.60, 0.67, 0.67 (before the cure 0.46, 0.51, 0.48); the
+  farthest 1.01, 1.00, 0.94, 0.92 (before 0.86, 0.78, 0.73); DULL: the last key holds 0 px of the cue's pale
+  colour (before 77 on the computer, 114 on the upright phone). The count is of an exact colour, read from
+  the live still (the two most frequent colours of its changed px: #30343c and #dedfdd).
+- Free space 9.3 GB.
+
+HELD, and why: no Briar Snag stands in a land that can be played (no pack of land 2 stands under
+public/assets), so the sheet is a dev page: the snag is laid by hand by the fields the land rule lays it by, on
+land 1's floor, and taken off the state by hand as the rules take it off. From there nothing is handed: the
+scene lists the fade and the game's row lays it. Drawn in software (SwiftShader); the GPU is UNKNOWN.
+
+NOT RUN: the whole npm test (the lead, 3:36 AM MT Dec 6). Stored rides: NOT PLAYED. No film.
+
+WHAT A FRESH EYE WOULD FAULT ON THE AFTER ROWS (looked at: the computer sheet whole at about 41 percent; the
+upright phone's AFTER row on the darkest place at 100 percent of the sheet, its cells at 300 and at true size).
+- Motion that stutters: key 1 is the live cue less an eighth at each tip and nothing else; at true size the
+  first 0.10 s of the fade can read as no change, so the fade reads as two steps and not three. UNKNOWN on a still.
+- One thing reads as another: the last key's flat dark lozenges can read as small holes or shadows on the
+  ground; on the darkest floor they are near the floor's own dark and hard to see (which a harmless end may be).
+- Flat or plastic material: hard flat shapes on a painted floor, as the live cue is.
+- Does not match the approved picture: UNKNOWN, there is none of this fade.
+
+A CORRECTION OF MARKS 105's MAIL (said to the lead and to the scene builder at 2:13 AM MT): the row I named
+there, "the edges laid whole where no box reaches the line", was withdrawn: STATED (a probe over MARKS 103, in
+no sha) the edges' listing lays the same count of parts with the knight's box far off or small at the middle
+as with no box (a ring 4, a ring with its gap 16, a disk 2, a cone 12, a lane with square ends 16, with round
+ends 8). The parts the scene builder counted are the two lines laid once more, as the ruling orders.
+
+NOT DONE: the Hex-Cross Root Glyph's fade (game-plan/ENEMIES-elites.md l.143; the scene lists it on in no
+head); a strip or a film of the game through a snag's fade (no land with a snag can be played); the same on
+land 2's floor; the edge sheets of MARKS 104 remade on c97c7aa1.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+
+
 ## MARKS 105: O1883, THE THREE KEYS OF THE BRIAR SNAG'S HARMLESS FADE, HELD SHEETS, NOTHING WIRED (Dec 7, 2026; written 2:10 AM MT, clock read)
 
 The row: the mapper's O1883 (11:37 PM MT Dec 6: "the snag's harmless fade is drawn, not ruled; you draw the three
