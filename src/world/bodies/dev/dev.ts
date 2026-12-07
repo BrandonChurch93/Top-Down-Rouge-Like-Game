@@ -1445,7 +1445,7 @@ type FlashWord = 'on' | 'reduced' | 'off';
 const FLASH_WORDS: readonly FlashWord[] = ['reduced', 'off', 'on'];
 type StateNote = { draws: number; bodies: number; wrong: number; nothing: number; pictures: Record<string, number>; parts: Record<string, number>; firstTick: number | null };
 type StateSeen = { id: number; look: string; word: 'plain' | 'tougher'; tag: StateTag; picture: number | undefined; x: number; y: number; into: number; of: number };
-type StateBest = StateSeen & { tick: number; near: number; px: number; py: number; radiusPx: number; pxPerL: number };
+type StateBest = StateSeen & { tick: number; near: number; farL: number; px: number; py: number; radiusPx: number; pxPerL: number };
 type StatesNote = { first: string; further: string; picture: number; said: Record<FlashWord, Record<'plain' | 'tougher', Record<StateTag, StateNote>>>; unknown: number; wrongAt: { tick: number; id: number; flashing: FlashWord; word: string; tag: StateTag; picture: number | undefined; parts: string[] }[]; best: Record<string, StateBest> };
 let statesWas: { look: string; form: string; was: WorldPainter }[] = [];
 let statesNote: Record<string, StatesNote> = {};
@@ -1529,7 +1529,8 @@ type StateSought = { look: string; word: 'plain' | 'tougher'; tag: StateTag; fro
  * Ride on to `untilS` seconds of the rules' clock, a tick at a time, noting every draw (statesOf). For each of the
  * `sought` it keeps THE BEST TICK FOR A STILL: the body well inside the view and clear of the knight (rideToFrozen's
  * framing), as far into its state as asked, with the fewest other living bodies within `nearL` of it; of equals, the
- * first. A second ride of the same seed goes to that tick and cuts it (tougher-states.mjs): this ride cuts nothing.
+ * one farthest from the knight (the effects of his own blows lie round him and hide a body under them); of equals,
+ * the first. A second ride of the same seed goes to that tick and cuts it (tougher-states.mjs): this ride cuts nothing.
  */
 function rideThroughStates(untilS: number, sought: StateSought[], nearL: number): { tick: number; end: string | null; watchedFrom: number | null; watched: number } {
   const sim = need();
@@ -1562,14 +1563,15 @@ function rideThroughStates(untilS: number, sought: StateSought[], nearL: number)
           const at = seen.of > 0 ? seen.into / seen.of : seen.into;
           if (at < s.from || at > s.to) continue;
           if (!(Math.abs(seen.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(seen.y - v.y) < (INSIDE * height) / k / 2)) continue;
+          const farL = Math.hypot(seen.x - st.rider.pos.x, seen.y - st.rider.pos.y);
           if (Math.hypot(seen.x - v.x, seen.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
           const near = st.enemies.filter((e) => e.id !== seen.id && !e.gone && e.hp > 0 && Math.hypot(e.pos.x - seen.x, e.pos.y - seen.y) < nearL).length;
           const key = `${s.word} ${s.tag}`;
           const note = statesNote[s.look]!;
           const was = note.best[key];
-          if (was !== undefined && was.near <= near) continue;
+          if (was !== undefined && (was.near < near || (was.near === near && was.farL >= farL))) continue;
           const radius = statesRadius.get(seen.id) ?? 0;
-          note.best[key] = { ...seen, tick: now, near, px: width / 2 + (seen.x - v.x) * k, py: height / 2 + (seen.y - v.y) * k, radiusPx: radius * k, pxPerL: k };
+          note.best[key] = { ...seen, tick: now, near, farL, px: width / 2 + (seen.x - v.x) * k, py: height / 2 + (seen.y - v.y) * k, radiusPx: radius * k, pxPerL: k };
         }
       }
     }

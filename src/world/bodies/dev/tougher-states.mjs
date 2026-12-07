@@ -16,7 +16,8 @@
 // dyingHeld, leaving, other), with the `picture` it carried and the part of every frame and made shape laid, and
 // the draws that went `wrong` (a picture that is not the word's, or a frame of the other picture's part) are counted.
 // THE STILLS: the first ride keeps, for each state the sheet shows, the tick a body in it stands well inside the view
-// with the fewest others near it; a second ride of the same seed goes to that tick, asks the scene whether the body
+// with the fewest others near it and, of equals, farthest from the knight (the
+// effects of his blows hide a body under them); a second ride of the same seed goes to that tick, asks the scene whether the body
 // is in that state there (it stops if not: the two rides are then not one), and cuts it at 100 percent; of a hit
 // the same tick under Flashing on, reduced and off.
 //
@@ -142,8 +143,8 @@ try {
         files[flashing] = { file, sha256: createHash('sha256').update(bytes).digest('hex') };
       }
       await say('flashingIs', 'on');
-      stills.push({ look: b.look, word: b.word, tag: b.tag, level, id: b.id, tick: b.tick, picture: b.picture ?? null, into: b.into, of: b.of, near: b.near, x, y, side: sd, radiusPx: b.radiusPx, pxPerL: b.pxPerL, px: b.px, py: b.py, files });
-      console.log(`bodies tougher states: ${WINDOW}, ${level}: still of ${b.look} ${b.word.toUpperCase()} ${b.tag} at tick ${b.tick}, id ${b.id}, ${b.near} other(s) within ${NEAR_L} L`);
+      stills.push({ look: b.look, word: b.word, tag: b.tag, level, id: b.id, tick: b.tick, picture: b.picture ?? null, into: b.into, of: b.of, near: b.near, farL: b.farL, x, y, side: sd, radiusPx: b.radiusPx, pxPerL: b.pxPerL, px: b.px, py: b.py, files });
+      console.log(`bodies tougher states: ${WINDOW}, ${level}: still of ${b.look} ${b.word.toUpperCase()} ${b.tag} at tick ${b.tick}, id ${b.id}, ${b.near} other(s) within ${NEAR_L} L, ${b.farL.toFixed(1)} L from the knight`);
     }
     // the register as it was, before the next ride
     await say('statesOf');
