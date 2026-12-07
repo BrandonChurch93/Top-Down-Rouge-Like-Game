@@ -378,12 +378,14 @@ describe('the trace behind a stone in flight', () => {
     bolts(half).forEach((p, i) => expect(near(p.alpha, bolts(whole)[i]!.alpha * 0.5)).toBe(true));
     expect(half.pics.at(-1)).toEqual(whole.pics.at(-1));
   });
-  it('under Flashing off adds no light: the paint of each length alone, as strong as with it on; under reduced as painted', () => {
-    expect(fly({}, 60, { flashing: 'reduced' })).toEqual(fly());
-    const off = bolts(fly({}, 60, { flashing: 'off' }));
-    expect(off.length).toBe(STONE_TRACE.bits);
-    expect(off.every((p) => !p.add)).toBe(true);
-    expect(off).toEqual(bolts(fly()).filter((p) => !p.add));
+  it('under Flashing reduced and under off adds no light: the paint of each length alone, as strong as with it on (restated Dec 6, 2026: the lead\'s rulings of 6:44 and 7:09 PM MT, every knight weapon\'s added light is dropped under reduced as under off)', () => {
+    expect(fly({}, 60, { flashing: 'on' })).toEqual(fly());
+    for (const word of ['reduced', 'off']) {
+      const laid = bolts(fly({}, 60, { flashing: word }));
+      expect(laid.length, word).toBe(STONE_TRACE.bits);
+      expect(laid.every((p) => !p.add), word).toBe(true);
+      expect(laid, word).toEqual(bolts(fly()).filter((p) => !p.add));
+    }
   });
   it('a stone whose pictures the pack holds and the bell\'s it does not is the stone and its shadow, with no trace', () => {
     const onlyStone: FrameBook = (name) => (name.startsWith(`${STONE_PART}/`) ? book(name) : null);

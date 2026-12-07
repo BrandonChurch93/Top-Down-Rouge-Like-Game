@@ -21,6 +21,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import { edgeAndShadow } from '../bodies/plan';
+import { flareLaid } from './flare';
 import { BELL_PART } from './open';
 import { ringLeft } from './pyre';
 import { REDUCE_MOTION } from './rings';
@@ -177,8 +178,9 @@ function layBolt(sink: WorldSink, f: FrameFacts, x: number, y: number, way: numb
  * since the scene first listed it, by the step told (a faster stone has it sooner; no speed is read here).
  * NOT KNOWN TO THIS PAINTER: the tick of the stone's last bounce. For the ticks after a corner the far
  * lengths lie on the line of the NEW way behind the stone, where it did not fly (a need of the scene, asked
- * for kit/REQUESTS.md, Dec 6, 2026). Under `flashing` off no light is added: the paint of each length alone
- * (GAME-PLAN-settings.md l.36); the trace is a steady light, not a pulse, and `reduced` leaves it as painted.
+ * for kit/REQUESTS.md, Dec 6, 2026). Under `flashing` reduced and off no light is added: the paint of each
+ * length alone, at its strength (GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and
+ * 7:09 PM MT, "The rule covers every knight weapon that lays an added light"; flare.ts).
  */
 function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | undefined, strength: number): void {
   if (!bolt || !(item.size2 > 0) || !(strength > 0) || item.stateSince === undefined || sink.now === undefined) return;
@@ -192,7 +194,7 @@ function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | un
     const a = STONE_TRACE.fall[j]! * strength;
     // against the way: the foot toward the stone, the head behind it
     layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, long, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.body, false);
-    if (sink.flashing !== FLASHING_OFF) layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, long, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.glow, true);
+    if (flareLaid(sink)) layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, long, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.glow, true);
     d += long + STONE_TRACE.gapOfHit * item.size;
   }
 }
