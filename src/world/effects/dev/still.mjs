@@ -998,6 +998,68 @@ try {
       await w.context.close();
     }
   }
+  // THE OGRE'S SHUFFLE DUST IN THE GAME (the lead's order of Dec 7, 2026, 8:42 AM MT; ../ogre.ts; dev.ts, shuffleDustSaid, shuffleDustTwin).
+  // --dustride 15380:300 --dustages 4,10 [--level 1.3 --zoom 0.75]: one ride of the page a window through a real fight of the rules; on every tick from the
+  // first for so many, where the SCENE lists a ring of the look `shuffleDust` of one of the ages named, two pictures of that tick: the game as this tree
+  // draws it (the game's own painter) and its twin (the look painted by nothing). The facts say each item's words as the scene listed them and where his
+  // ground point and his boot fall in the picture. Nothing of the rules' state is written.
+  if (typeof a.dustride === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const [from, count] = a.dustride.split(':').map(Number);
+    const ages = String(a.dustages ?? '4').split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const facts = [], steps = new Map();
+      for (let t = from; t < from + count; t++) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const said = await w.page.evaluate(() => { window.effectsDev.show(1); return window.effectsDev.shuffleDustSaid(); });
+        for (const it of said) if (!steps.has(it.id)) steps.set(it.id, { id: it.id, stepTick: it.stateSince, firstListedAtTick: got.tick, x: it.x, y: it.y, size: it.size, angle: it.angle, facing: it.facing });
+        if (!said.some((it) => ages.includes(it.age))) continue;
+        const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(1); const url = window.effectsDev.png(1); const dust = window.effectsDev.shuffleDustSaid(); const twin = window.effectsDev.shuffleDustTwin(1); return { url, twin, dust, unpainted: counts.unpainted, knight: window.effectsDev.riderNow(), inView: window.effectsDev.bodies() }; });
+        const file = save(`dust-${name}-t${got.tick}-game.png`, shot.url), twin = save(`dust-${name}-t${got.tick}-twin.png`, shot.twin);
+        facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, tick: got.tick, pxPerL: got.pxPerL, file, twin, dust: shot.dust, unpainted: shot.unpainted, knight: shot.knight, inView: shot.inView });
+        console.log(`effects still: ${file}  ages ${shot.dust.map((d) => d.age).join(',')}`);
+      }
+      writeFileSync(`${OUT}/dust-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, from, count, ages, steps: [...steps.values()], stills: facts }));
+      await w.context.close();
+    }
+  }
+  // A STAND-IN STEP OF THE SHUFFLE DUST ON ANOTHER FLOOR, NOTHING OF IT IN THE GAME (dev.ts, withShuffleStand, shuffleStandHere): --duststand 13080
+  // --dustoff -2.6,0.6 --dustages 4,10 [--level 1.5 --zoom 0.75]: at that tick of the page's ride, for each age, a step so far off the rider (in L), so many
+  // ticks old, of the Ogre's own radius; two pictures: THE GAME'S OWN PAINTER laid on the stand-in, and its twin (the stand-in painted by nothing).
+  if (typeof a.duststand === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const tick = Number(a.duststand);
+    const off = String(a.dustoff ?? '2,0').split(',').map(Number);
+    const ages = String(a.dustages ?? '4').split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [tick]);
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); await w.context.close(); continue; }
+      const facts = [];
+      for (const age of ages) {
+        const shot = await w.page.evaluate(([dx, dy, ag]) => {
+          const d = window.effectsDev;
+          d.show(1); // the scene's camera of this tick, before a place is read through it
+          const stood = d.shuffleStandHere(dx, dy, ag, 1, true, 1);
+          const counts = d.show(1);
+          const url = d.png(1);
+          d.shuffleStandHere(dx, dy, ag, 1, false, 1);
+          const twin = d.png(1);
+          d.shuffleStandHere(null);
+          return { stood, url, twin, unpainted: counts.unpainted, knight: d.riderNow(), listedByTheScene: d.shuffleDustSaid().length };
+        }, [off[0], off[1], age]);
+        const file = save(`duststand-${name}-t${got.tick}-a${age}-game.png`, shot.url), twin = save(`duststand-${name}-t${got.tick}-a${age}-twin.png`, shot.twin);
+        facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, pxPerL: got.pxPerL, age, file, twin, stood: shot.stood, unpainted: shot.unpainted, knight: shot.knight, listedByTheScene: shot.listedByTheScene });
+        console.log(`effects still: ${file}`);
+      }
+      writeFileSync(`${OUT}/duststand-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick, off, ages, stills: facts }));
+      await w.context.close();
+    }
+  }
   // THE GREAT BARREL'S BURST, A DRAFT FOR A SHEET, NOTHING OF IT IN THE GAME (the lead, Dec 5, 2026, 2:40 PM MT; dev/great.ts; dev.ts,
   // kegsHere: `greats`, `bursts`). --great 450 makes the stills of that tick. Nothing of the rules' state is written.
   if (typeof a.great === 'string') {

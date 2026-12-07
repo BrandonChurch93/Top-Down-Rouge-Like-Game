@@ -65,9 +65,12 @@ const WAYS: { name: string; over: Partial<WorldItem>; now: number; sinceEnd?: nu
   { name: 'the first tick of the fall', over: fallen, now: 300, sinceEnd: 0 },
 ];
 const COLD = `${FROST}1`;
-// the least stage that wears the wing is the rig's own word (rig.json `wing.fromStage`); a stage far over it wears it too
+// the stage that wears the wing is the rig's own word (rig.json `wing.fromStage`). A stage far over it wears, from
+// the cut of Holy stage 3 (the lead's ruling of Dec 7, 2026, 6:44 AM MT), three whole pictures instead, whitened by
+// the sink's word as every whole key (tests/world/rider/holy-three.test.ts holds what is laid of them)
 const HIGH = 9;
-const WINGED = `${HOLY}${HIGH}`;
+const WINGED = `${HOLY}${(JSON.parse(readFileSync(join(ROOT, 'src/world/rider/rig.json'), 'utf8')) as { wing: { fromStage: number } }).wing.fromStage}`;
+const GLORY = `${HOLY}${HIGH}`;
 
 describe('the white shapes of the knight and the Destrier, made at the draw where the sink can', () => {
   it('gives a sink that has `shapeOf` every white shape of a whole key by that word under the key\'s own name, and no stored `flash-` frame of a whole key', () => {
@@ -88,7 +91,7 @@ describe('the white shapes of the knight and the Destrier, made at the draw wher
 
   it('lays each shape with the key\'s own numbers of the register, and beside the shapes what a sink without the word is laid: that sink is laid no white shape of a whole key', () => {
     for (const w of WAYS) {
-      for (const look of ['', COLD, WINGED, `${COLD} ${WINGED}`]) {
+      for (const look of ['', COLD, WINGED, GLORY, `${COLD} ${WINGED}`, `${COLD} ${GLORY}`]) {
         const over = { ...w.over, look };
         const got = paint(over, w.now, 'has', w.sinceEnd);
         for (const s of got.filter((l) => l.by === 'shapeOf')) {
@@ -126,7 +129,7 @@ describe('the white shapes of the knight and the Destrier, made at the draw wher
   it('names no `flash-` frame of a whole key under any sink, by `picture` or to its register: the stored shapes of the frost and of the wing alone carry the name', () => {
     for (const word of ['has', 'none', 'cannot'] as Word[]) {
       for (const w of WAYS) {
-        for (const look of ['', COLD, WINGED, `${COLD} ${WINGED}`]) {
+        for (const look of ['', COLD, WINGED, GLORY, `${COLD} ${WINGED}`, `${COLD} ${GLORY}`]) {
           const asked: string[] = [];
           const got = paint({ ...w.over, look }, w.now, word, w.sinceEnd, (name) => { asked.push(name); return book(name); });
           const named = [...asked, ...got.map((l) => l.frame)].filter((n) => n.split('/')[1]!.startsWith(FLASH));
@@ -138,7 +141,7 @@ describe('the white shapes of the knight and the Destrier, made at the draw wher
   });
 
   it('lays a sink that names the word and cannot (undefined, as the scene\'s sink that cuts a picture) what it lays one without the word', () => {
-    for (const w of WAYS) for (const look of [COLD, WINGED]) expect(paint({ ...w.over, look }, w.now, 'cannot', w.sinceEnd), w.name).toEqual(paint({ ...w.over, look }, w.now, 'none', w.sinceEnd));
+    for (const w of WAYS) for (const look of [COLD, WINGED, GLORY]) expect(paint({ ...w.over, look }, w.now, 'cannot', w.sinceEnd), w.name).toEqual(paint({ ...w.over, look }, w.now, 'none', w.sinceEnd));
   });
 });
 

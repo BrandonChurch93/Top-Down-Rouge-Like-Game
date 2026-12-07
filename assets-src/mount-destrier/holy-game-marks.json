@@ -1,0 +1,70 @@
+{
+ "note": "PICKS of the sheets `Holy stage 3 drawn by the game` (holy-game.sh, holy-game-proof.py): no number of the game, nothing read by the game. The step of the field, the windows and how the floor's two pieces are found are those of the wing's sheet (wing-cut-marks.json, `proof`). The Holy stage is read from the rig (src/world/rider/rig.json, `wing.raised.fromStage`).",
+ "boxL": [
+  -1.35,
+  -1.6,
+  1.1,
+  0.1
+ ],
+ "haltBoxL": [
+  -0.95,
+  -1.6,
+  0.85,
+  0.1
+ ],
+ "lost": [
+  0,
+  0.2,
+  0.4,
+  0.6,
+  0.8,
+  0.98
+ ],
+ "stopWindow": "phoneUpright",
+ "stopFloors": [
+  0,
+  1
+ ],
+ "stopBoxL": [
+  -1.35,
+  -1.6,
+  1.1,
+  0.1
+ ],
+ "moreBoxL": [
+  -1.35,
+  -1.6,
+  1.1,
+  0.1
+ ],
+ "moreWindow": "phoneUpright",
+ "sweepEvery": 2,
+ "sweepWindow": "phoneUpright",
+ "sweepFloors": [
+  0,
+  1
+ ],
+ "leastPx": 12,
+ "verdict": "WHAT I SAW ON THE GAME'S OWN STILLS, at true size (my eye, STATED). The raised wing as ONE picture is sharp in all four windows and its dark line holds; it is never drawn larger than the pack holds it (proof/holy-game.json, `aPackPixelOfTheMountIsDrawn`). At the gallop it lies spread back along the flank, the largest pale shape of the whole rider. At the halt it stands up behind his back and the cape covers its root and its lower half: what is seen is a fan of feather tips over the cape, the darker far wing a step behind it. THE STOP holds by the rig: the wing rises as the cape falls and the ring climbs from the horse's ears to its place over the lance. THE RING: at the halt a fresh eye counts five to seven of the eight rays on the darkest floor and three to five on the palest (the side rays fade into the grass); at the gallop the ring lies on the horse's head and its lower rays are lost on the brown of his poll. In a hit the three whiten with him; the hurt's outline runs round them; in the fall they turn with the horse.",
+ "faults": [
+  "one thing reads as another: at the gallop the ring sits between the horse's ears and reads as the HORSE'S halo, not the knight's glory; at the halt it hangs before his visor (the lead's own known difference); at the halt the two wings stand behind his back and can read as the knight's own (known difference); through the fall the ring stays on the horse's head while the knight is out of the saddle.",
+  "empty or unfinished area: at the whole gallop the far wing is not seen at all (the near wing and the cape hide it); it first shows about two fifths into the stop. At the halt the cape hides the lower half of the raised wing. The eight rays are small ticks at true size: on the palest floor three to five are counted, and the ring's band is a pale thread.",
+  "flat or plastic material: the raised wing casts no shade on the flank or the cloth (known difference); at the gallop it lies on him as a flat pale board, brighter than everything else of the rider.",
+  "parts pass through each other: in the middle of the stop the falling cape crosses the rising wing (ruled the right order); in the fall the knight's legs lie across the wing; at the gallop the wing covers the hind half of the saddle cloth and his leg is drawn over the wing's root.",
+  "flicker or pop: at the last step of the stop the cape and the horse change keys (the keys' own, not ruled here); a sweep's beat changes NOTHING at stage 3 (not built: the raised wing holds, where at stage 2 the wing beats); between stage 2 and stage 3 the folded wing becomes the spread one with no step between.",
+  "visible seam or edge: in the hit's white shape the ring's hollow shows as a thin dark slit at the horse's poll; none found at the wing's root at true size.",
+  "blurry where it should be sharp: none found at true size in the four windows; on the wide screen the ring is 43 px wide and its rays two or three pixels each.",
+  "does not match the approved picture: UNKNOWN to me beyond the lead's own differences from MU6-6 (the wings' root on the horse, the ring's place)."
+ ],
+ "sweepVerdict": "THE SWEEP'S BEAT AT STAGE 3 ON THE GAME'S OWN STILLS, at true size on the upright phone (my eye, STATED; a WORKING PICK by the lead's ruling of Dec 7, 2026, 8:50 AM MT on the film, not approved). FIRST BUILT both wings were turned further the way they rise: at the gallop the near wing rose under the cape and read SHORTER than at rest, at the halt the fan only nodded. NOW the offer of the film is the rig's: at the gallop the near wing swings down and out about its root across the hind quarter, eased, and comes back; it stays whole and clear of the cape on every step and reads as a down stroke; the far wing is not moved. At the halt the pale wing leans out from his back and the dark far wing comes down from above it to lie under it, where it shows only as a dark edge: the change is smaller than at the gallop and is told on both floors. It is ONE picture a wing, so nothing of it goes soft and the dark line holds on every step. The wing is no longer at WHOLE than at rest; a wing that truly beats is a new picture.",
+ "sweepFaults": [
+  "one thing reads as another: at the halt the dark far wing under the pale one reads as its shade (the lead's named fault); at the gallop the wing turned down can read as a wing hung or let fall, or as a pale cloth of the horse; at the halt the beat reads as the knight's own wings (the lead's known difference).",
+  "empty or unfinished area: at the gallop it is a beat of ONE wing (the lead's named fault): the far wing is not moved and not seen; the wing is no longer at WHOLE than at rest.",
+  "flat or plastic material: each wing turns as one stiff board about its root, no shade (the lead's named fault); no feather bends and no shade moves on the horse.",
+  "parts pass through each other: at the gallop the wing lies over the hind legs for the length of the beat (the lead's named fault) and hides their stride; its root slides a little under his leg, at the halt under the cape.",
+  "picture and light out of step: the scene lists the sweep's light from the sweep's own tick, on which the wing is still at rest; it is whole only on the first whole tick after the beat's first share, and holds whole to the step the light ends.",
+  "flicker or pop: none found in the wing's own motion on the stills (it starts and ends slowly both ways); in motion UNKNOWN to my eye (the film of the offer was read as pictures, by the lead and by me).",
+  "blurry where it should be sharp: none found at true size on the upright phone.",
+  "does not match the approved picture: UNKNOWN to me (MU6-6 shows the wings still)."
+ ]
+}

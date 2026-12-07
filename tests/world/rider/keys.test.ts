@@ -84,8 +84,9 @@ describe('the keys of the knight on the Destrier', () => {
           continue;
         }
         // a frame of the frost on the horse's nose is cut from its own take (assets-src/mount-destrier/frostcut.py)
-        // and a frame of the near wing from its own (assets-src/mount-destrier/wingcut.py)
-        const cut = ['frost', 'wing'].find((dir) => f.file.startsWith(`${dir}/`));
+        // and a frame of the near wing from its own (assets-src/mount-destrier/wingcut.py); each of the three pictures
+        // of Holy stage 3 from its own (assets-src/mount-destrier/holycut.py)
+        const cut = ['frost', 'wing', 'holy'].find((dir) => f.file.startsWith(`${dir}/`));
         const own = cut ? (JSON.parse(readFileSync(join(folder(m.part), cut, 'index.json'), 'utf8')) as { keys: typeof index }).keys : index;
         const key = own[f.name.replace(/^(edge|flash|rim)-/, '')]!;
         expect(join(ROOT, key.sheet)).toBe(join(folder(m.part), f.from));

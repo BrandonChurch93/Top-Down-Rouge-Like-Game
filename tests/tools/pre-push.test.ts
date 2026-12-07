@@ -7,12 +7,12 @@
 // rides more folders than one, each in a run of its own; a second fixture (tests/tools/pre-push-second/)
 // goes red alone where this file asks, so that a red second folder beside a green first is a true run.
 import { execFile } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NOT_MEASURED } from '../../tools/lib/gate-host.mjs';
-import { commandOf, joinedOf, PRE_PUSH, testFilesOf, verdictOf } from '../../tools/pre-push.mjs';
+import { commandOf, joinedOf, leftOf, PRE_PUSH, READS, testFilesOf, verdictOf } from '../../tools/pre-push.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
@@ -177,6 +177,53 @@ describe('the step before a push: what it reads in a report', () => {
     const empty = verdict({ report: { testResults: [] }, onDisk: [] });
     expect(empty.ok).toBe(false);
     expect(empty.lines.at(-1)).toMatch(/^REFUSED: the run rode no test/);
+  });
+});
+
+describe('the step before a push: the tests it leaves to the step after a push', () => {
+  // The lead's yes by mail of Dec 7, 2026, 5:23 AM MT: "build-same out of the quick check into the step
+  // after a push: YES if the whole npm test still rides it".
+  const LEFT = 'tests/tools/build-same.test.ts';
+
+  it('leaves the one test that bundles the site twice, and the whole run of the tests still rides it', () => {
+    expect(PRE_PUSH.left.map((row: { file: string }) => row.file)).toEqual([LEFT]);
+    for (const row of PRE_PUSH.left as { file: string; reads: string; why: string }[]) {
+      expect(existsSync(join(ROOT, row.file)), row.file).toBe(true);
+      // npm test rides every file of tests/ that ends so (vite.config.ts): a row is never out of the whole run.
+      expect(row.file.startsWith('tests/') && row.file.endsWith(PRE_PUSH.ending), row.file).toBe(true);
+      expect(READS, row.file).toContain(row.reads);
+      expect(row.why.length, row.file).toBeGreaterThan(0);
+    }
+  });
+
+  it('names what it leaves of a folder, and of no other', () => {
+    expect(leftOf('tests/tools')).toEqual([LEFT]);
+    expect(leftOf('tests/tools/')).toEqual([LEFT]);
+    expect(leftOf('tests/tool')).toEqual([]);
+    expect(leftOf('tests/sim/contract')).toEqual([]);
+    expect(testFilesOf(ROOT, 'tests/tools')).toContain(LEFT);
+  });
+
+  it('rides the folder without it, and says so in the line it rode', () => {
+    expect(commandOf('tests/tools', '/tmp/r.json', undefined, [LEFT])).toEqual({
+      program: 'nice',
+      args: ['npx', 'vitest', 'run', 'tests/tools', '--exclude', LEFT, '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json'],
+      words: `nice npx vitest run tests/tools --exclude ${LEFT}`,
+    });
+    // with nothing left the line reads to the letter as it did
+    expect(commandOf('tests/tools', '/tmp/r.json', undefined, [])).toEqual(commandOf('tests/tools', '/tmp/r.json'));
+  });
+
+  it('lets the push go over a folder whose left file did not ride, and names the file and the step that rides it', () => {
+    const v = verdict({ left: ['tests/tools/c.test.ts'] });
+    expect(v.ok).toBe(true);
+    expect(v.lines[0]).toBe('nice npx vitest run tests/tools --exclude tests/tools/c.test.ts: exit code 0; 2 files (2 passed, 0 failed); 3 tests: 3 passed, 0 failed, 0 skipped, 0 todo');
+    expect(v.lines).toContain('tests/tools: 1 test file left to the step after a push, not ridden here (tests/tools/c.test.ts): node tools/after-push.mjs <main> --ride rides it');
+    expect(v.lines.at(-1)).toBe('PASS: the push may go');
+    // a file of the folder that is not left and did not ride still refuses
+    expect(verdict({ left: ['tests/tools/c.test.ts'], onDisk: [...ON_DISK, 'tests/tools/d.test.ts'] }).ok).toBe(false);
+    // with nothing left no such line is said
+    expect(verdict().lines.join('\n')).not.toContain('left to the step after a push');
   });
 });
 

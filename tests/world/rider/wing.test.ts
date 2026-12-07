@@ -98,7 +98,7 @@ describe('the painter with the wing', () => {
   it('lays nothing of the wing where the item names no stage of the Holy line or one under the wing\'s', () => {
     for (const look of ['', `${HOLY}${STAGE - 1}`, `${FROST}${STAGE}`]) {
       for (const over of [{}, { speed: 0 }, { flags: FLAG.flash }] as Partial<WorldItem>[]) {
-        expect(paint({ ...over, look }, 7, { sweepAt: () => 7 }).filter((l) => l.frame.includes(`/${WING}-`) || l.frame.includes(`-${WING}-`)), look).toEqual([]);
+        expect(paint({ ...over, look, sweepAt: 7 }, 7).filter((l) => l.frame.includes(`/${WING}-`) || l.frame.includes(`-${WING}-`)), look).toEqual([]);
       }
     }
   });
@@ -120,24 +120,29 @@ describe('the painter with the wing', () => {
     }
   });
 
-  it('lays the stage\'s wing at a higher stage too until that stage is cut, and beside the frost, each in its place', () => {
+  // The lead's ruling of Dec 7, 2026, 6:44 AM MT (`NOW YOU MAY CUT AND WIRE STAGE 3`) turns this clause: the stage
+  // after is cut now (tests/world/rider/holy-three.test.ts holds what is laid of it), so the stage's wing is worn
+  // at a higher stage only where that stage's raised wing is in no pack.
+  it('lays the stage\'s wing at a higher stage too where that stage\'s own wing is in no pack, and beside the frost, each in its place', () => {
     const state = poseAt(item(), 0).state;
     const name = `${MOUNT}/${WING}-${wing.rest}-horse-${state}`;
-    expect(paint({ look: `${HOLY}${STAGE + 1}` }, 0).filter(winged).map((l) => l.frame)).toEqual([name]);
+    const raised = (rig as unknown as { wing: { raised: { near: string } } }).wing.raised.near;
+    expect(paint({ look: `${HOLY}${STAGE + 1}` }, 0, {}, (n) => (n === `${MOUNT}/${raised}` ? null : every(n))).filter(winged).map((l) => l.frame)).toEqual([name]);
+    expect(paint({ look: `${HOLY}${STAGE + 1}` }, 0).filter(winged)).toEqual([]);
     const both = paint({ look: `${FROST}1 ${LOOK}` }, 0).map((l) => l.frame);
     expect(both.indexOf(`${MOUNT}/${FROST}-1-horse-${state}`)).toBeGreaterThan(0);
     expect(both.indexOf(name)).toBeGreaterThan(both.indexOf(`${MOUNT}/${FROST}-1-horse-${state}`));
     expect(paint({ look: LOOK }, 0, {}, (n) => (n.includes(`${WING}-`) ? null : every(n))).filter(winged)).toEqual([]);
   });
 
-  it('lays the wing\'s state of the beat by the ticks since the sweep a proof tells, and the folded one where none is told', () => {
+  it('lays the wing\'s state of the beat by the ticks since the sweep the item tells (WorldItem.sweepAt), and the folded one where it tells none', () => {
     const now = 400;
     const state = poseAt(item(), now).state;
-    const laid = (since: number | undefined): string[] => paint({ look: LOOK }, now, since === undefined ? {} : { sweepAt: (n) => n - since }).filter(winged).map((l) => l.frame);
+    const laid = (since: number | undefined): string[] => paint({ look: LOOK, ...(since === undefined ? {} : { sweepAt: now - since }) }, now).filter(winged).map((l) => l.frame);
     expect(laid(undefined)).toEqual([`${MOUNT}/${WING}-${wing.rest}-horse-${state}`]);
     for (let since = 0; since <= Math.ceil(CUE()) + 1; since++) expect(laid(since), `${since} ticks`).toEqual([`${MOUNT}/${WING}-${wingState(since)}-horse-${state}`]);
     // the same tick asked twice lays the same: no clock but the sink's
-    expect(paint({ look: LOOK }, now, { sweepAt: (n) => n - 1 })).toEqual(paint({ look: LOOK }, now, { sweepAt: (n) => n - 1 }));
+    expect(paint({ look: LOOK, sweepAt: now - 1 }, now)).toEqual(paint({ look: LOOK, sweepAt: now - 1 }, now));
   });
 
   it('whitens the wing with the horse in a hit: its stored white shape laid after the mane\'s, at the same share', () => {

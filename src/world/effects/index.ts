@@ -46,6 +46,7 @@ import { pyreRing } from './pyre';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
+import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
 import { unbrokenWave } from './unbroken';
 import { lightLeft, shapeLines } from './weapons';
@@ -547,6 +548,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // its own, none of RING_LOOKS (src/scenes/level/kinds.ts l.1034 to l.1037: "a painter is named for it by ('ring',
   // RING_STONE_BOUNCE)"). The bell's own frames of the shared pack, cut for the bell's radius.
   paint(PACK, 'ring', STONE_BOUNCE_LOOK, any, stoneBounce(frameInfo, settingNumber(STONE_PART_SETTING), settingNumber(BELL_PART_SETTING), (sink) => effects(sink).brightness));
+  // The dust of one shuffle step of the Ogre (ogre.ts, shuffleDust; the lead's order of Dec 7, 2026, 8:42 AM MT, the look T as ruled 7:55 AM):
+  // the scene's ring of a look of its own, none of RING_LOOKS (src/scenes/level/kinds.ts, RING_SHUFFLE_DUST: "a painter is named for it by
+  // ('ring', RING_SHUFFLE_DUST)"), from the scene's DUST rev 1 on; on a tree before it no item carries the look and the line answers nothing.
+  // The steel part's two kept dust pieces of the shared pack: no new frame.
+  paint(PACK, 'ring', SHUFFLE_DUST_LOOK, any, shuffleDust(frameInfo));
   // The Powder-Badger's kegs (kegs.ts; the lead's rulings of Dec 5, 2026, 8:21, 9:10 and 9:29 AM MT; the kind and the
   // four looks are the scene builder's words of 10:12 AM, from the scene's T49 on: on a tree before it no item carries
   // them and the lines answer nothing). PICK: the lines are named for the pack every land shares although the kegs'
@@ -600,7 +606,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + 1 + KEG_LOOKS.length + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };

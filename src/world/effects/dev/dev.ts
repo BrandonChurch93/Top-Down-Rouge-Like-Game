@@ -104,6 +104,8 @@ import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../gl
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft, listed } from '../weapons';
+import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
+import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
 import { pyreRing } from '../pyre';
 import { BELL_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
@@ -987,6 +989,25 @@ function withReachTwins(st: State): State {
 }
 
 /**
+ * A STAND-IN STEP of the Ogre's shuffle dust for a sheet of floors (the lead's order of Dec 7, 2026, 8:42 AM MT: the look "on the darkest floor and the palest
+ * paving"; the page's ride of those levels reaches no Ogre, so no scene lists a ring of the look there). NOTHING OF THE GAME: one ring of the Pyre Nova's look
+ * is shown to the scene's DRAW in a copy of the state on the tick it was laid alone, and on that twin the page lays THE GAME'S OWN PAINTER (../ogre.ts,
+ * shuffleDust) with an item worded as the scene words its own (src/scenes/level/kinds.ts, RING_SHUFFLE_DUST). The scene lists the twin with the ground looks,
+ * under the marks and the bodies. The rules' state is not written. NO BODY stands at it.
+ */
+const SHUFFLE_STAND_ID = Number.MAX_SAFE_INTEGER - 8000;
+let shuffleStood: { at: number; x: number; y: number; r: number; angle: number; facing: -1 | 1; since: number; share: number } | null = null;
+let shuffleStoodOn = true;
+/** The painter the Pyre Nova's ring had before the first stand-in: the twin's own id alone is the stand-in's, every other ring of the look goes to it. */
+let shuffleBefore: { painter: WorldPainter | null } | null = null;
+function withShuffleStand(st: State): State {
+  const s = shuffleStood;
+  if (!s || s.at !== st.clock.tick) return st;
+  const twin = { id: SHUFFLE_STAND_ID, slot: -1, weapon: PYRE_LOOK, form: 'base', from: s.since, until: s.at, phase: 'live', shape: { kind: 'ring', x: s.x, y: s.y, rInner: 0, rOuter: s.r } };
+  return { ...st, shapes: [...(st.shapes ?? []), twin] } as unknown as State;
+}
+
+/**
  * THE WING SWEEP'S LIGHT LASTING TOWARD THE WING'S SPREAD, A SHEET'S STAND-IN, NOTHING OF THE GAME (the lead's order of Dec 7, 2026, 2:32 AM MT: "ONE SHEET,
  * nothing built: the light as built beside one or two offers that let it last toward the wings spread (a longer fade of the crescents, or a second fainter
  * pass), at the gallop and standing"). No ride of the page reaches the holy line, so the page lists the wings' two boxes as the rules lay them (src/sim/
@@ -1048,7 +1069,7 @@ function withWingLast(st: State): State {
 }
 
 function shownState0(): State {
-  const real = withHoofDust(withOgreDust(withWingLast(withTellAhead(withReachTwins(need().state)))));
+  const real = withHoofDust(withShuffleStand(withOgreDust(withWingLast(withTellAhead(withReachTwins(need().state))))));
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   // `markStand`: the stand-in mark stands where it was laid from its tell's first tick to the tick before its end, live from its own `liveAt` (a film's)
   const markNow = marked && marked.on && (marked.tick === real.clock.tick || (marked.until !== undefined && real.clock.tick > marked.tick && real.clock.tick < marked.until));
@@ -1805,6 +1826,59 @@ const effectsDev = {
     const shake = (scene as LevelView).shake();
     const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
     return points.map((p) => { const dx = (p.x - cam.x - shake.x) * k, dy = (p.y - cam.y - shake.y) * k; return { px: width / 2 + dx * cos - dy * sin, py: height / 2 + dx * sin + dy * cos }; });
+  },
+  /**
+   * THE OGRE'S SHUFFLE DUST IN THE GAME, for a sheet's measure alone (the lead's order of Dec 7, 2026, 8:42 AM MT: "one still of the GAME at true size, a real
+   * step of the Siege-Breaker Ogre in a ride of land 1"): the scene's own rings of the look `shuffleDust` listed in the picture just drawn (the model's list,
+   * read only), each with its words, its age in ticks, and where his ground point and his stepping boot (../ogre.ts, shuffleBoot) fall in THIS picture by the
+   * scene's own camera and shake (pointsDrawn). Nothing is written.
+   */
+  shuffleDustSaid(): { id: number; x: number; y: number; size: number; angle: number; facing: number; stateSince: number; t: number; flags: number; age: number; atPx: { px: number; py: number }; bootPx: { px: number; py: number }; radiusPx: number }[] {
+    const st = need().state;
+    const cam = (scene as unknown as { model: { camera: { w: number; h: number } } }).model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    return (scene as unknown as { model: { out: WorldItem[] } }).model.out.filter((it) => it.kind === 'ring' && it.look === SHUFFLE_DUST_LOOK).map((it) => {
+      const boot = shuffleBoot(it.x, it.y, it.size, it.angle, it.facing);
+      const [atPx, bootPx] = effectsDev.pointsDrawn([{ x: it.x, y: it.y }, { x: boot.x, y: boot.y }]);
+      return { id: it.id, x: it.x, y: it.y, size: it.size, angle: it.angle, facing: it.facing, stateSince: it.stateSince ?? -1, t: it.t, flags: it.flags, age: st.clock.tick - (it.stateSince ?? st.clock.tick), atPx: atPx!, bootPx: bootPx!, radiusPx: it.size * k };
+    });
+  },
+  /**
+   * A STAND-IN STEP (see `withShuffleStand`): one step laid `age` ticks ago, so far off the rider (in L), of the Ogre's own body radius as his painter of the
+   * game reads it from the data (../../bodies/big/ogre.ts, ogreBody), his bearing to the rider as the scene words it, turning `way` (1 or -1), its `t` worded as the scene words a ring's
+   * at the share of the tick the picture is drawn at (`share`: the age and that share, of the cue's ticks). Shown on this tick alone; null takes it away. `on` false: the twin stands and nothing is painted on it (the sheet's twin picture). What it returns says where his
+   * ground point and his boot fall in the picture by the scene's own camera (pointsDrawn), for a measure on the drawn still.
+   */
+  shuffleStandHere(dxL: number | null, dyL = 0, age = 0, way = 1, on = true, share = 1): { tick: number; age: number; lifeTicks: number; t: number; size: number; angle: number; facing: number; atPx: { px: number; py: number }; bootPx: { px: number; py: number }; radiusPx: number } | null {
+    if (dxL === null) { shuffleStood = null; return null; }
+    const st = need().state, now = st.clock.tick;
+    const x = st.rider.pos.x + dxL, y = st.rider.pos.y + dyL, r = ogreBody(OGRE_PART).radiusL;
+    const s = shuffleStood = { at: now, x, y, r, angle: Math.atan2(st.rider.pos.y - y, st.rider.pos.x - x), facing: way < 0 ? -1 : 1, since: now - age, share };
+    shuffleStoodOn = on;
+    const before = (shuffleBefore ??= { painter: lookFor('shape', PYRE_LOOK, ANY) }).painter;
+    const game = shuffleDust(frameInfo), life = shuffleDustTicks();
+    register('shape', PYRE_LOOK, ANY, (item, sink) => {
+      if (item.id !== SHUFFLE_STAND_ID) { before?.(item, sink); return; }
+      const stood = shuffleStood;
+      if (!stood || !shuffleStoodOn) return;
+      game({ ...item, kind: 'ring', look: SHUFFLE_DUST_LOOK, x: stood.x, y: stood.y, size: stood.r, angle: stood.angle, facing: stood.facing, stateSince: stood.since, t: (stood.at - stood.since + stood.share) / life, flags: 0 }, sink);
+    });
+    const cam = (scene as unknown as { model: { camera: { w: number; h: number } } }).model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const boot = shuffleBoot(s.x, s.y, s.r, s.angle, s.facing);
+    const [atPx, bootPx] = effectsDev.pointsDrawn([{ x: s.x, y: s.y }, { x: boot.x, y: boot.y }]);
+    return { tick: now, age, lifeTicks: life, t: (age + share) / life, size: s.r, angle: s.angle, facing: s.facing, atPx: atPx!, bootPx: bootPx!, radiusPx: s.r * k };
+  },
+  /**
+   * The same picture once more with the look `shuffleDust` painted by NOTHING (a sheet's twin: a still with the dust and a still without, the same tick at
+   * the same share of it, tell what the painter laid and where), then the game's own painter named again and the picture drawn with it.
+   */
+  shuffleDustTwin(share: number): string {
+    register('ring', SHUFFLE_DUST_LOOK, ANY, () => { /* nothing */ });
+    const url = effectsDev.png(share);
+    register('ring', SHUFFLE_DUST_LOOK, ANY, shuffleDust(frameInfo));
+    effectsDev.show(share);
+    return url;
   },
   /**
    * The knight's item as the scene lists it in the picture just drawn, for the question "what draws his pale outline" (the knight's painter lays the hurt's

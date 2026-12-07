@@ -10,6 +10,7 @@ import { REDUCE_MOTION, REVIVE_FLOOR, RINGS, RINGS_PART, RINGS_PART_SETTING, RIN
 import type { RingLook } from '../../../src/world/effects/rings';
 import { HOOF_DUST_LOOK } from '../../../src/world/effects/hoof';
 import { PACK, installEffects } from '../../../src/world/effects/index';
+import { SHUFFLE_DUST_LOOK } from '../../../src/world/effects/ogre';
 import { STONE_BOUNCE_LOOK } from '../../../src/world/effects/stones';
 import { RING_LOOKS as SCENE_RING_LOOKS } from '../../../src/scenes/level/kinds';
 import part from '../../../assets-src/fx-rings/part.json';
@@ -81,9 +82,12 @@ describe('the part and its pieces', () => {
     installEffects({ paint: (pack, kind, look, form) => { if (kind === 'ring') named.push([pack, look, form].join('|')); }, frameInfo: book, ANY: '*' });
     // RESTATED Dec 6, 2026 for the Rune Stones' bounce (stone-bounce.test.ts): after the field's small lights one line more on the kind `ring`, of a look that is
     // none of RING_LOOKS on either side (src/scenes/level/kinds.ts l.1034 to l.1037)
+    // RESTATED Dec 7, 2026 for the Ogre's shuffle dust (shuffle-dust.test.ts; the lead's order of 8:42 AM MT): one line more after the bounce's, of the look
+    // RING_SHUFFLE_DUST, none of RING_LOOKS on either side either
     // RESTATED Dec 7, 2026 for the Badger's hoof-dust (hoof-dust.test.ts; the lead's order of 11:53 AM MT): one line more on the kind `ring`, after his kegs' lines,
     // of the look proposed to the scene, none of RING_LOOKS on either side either
-    expect(named).toEqual([...RING_LOOKS.map((l) => `${PACK}|${l}|*`), `${PACK}|${STONE_BOUNCE_LOOK}|*`, `${PACK}|${HOOF_DUST_LOOK}|*`]);
+    // (the two joined where main d84a114e, which holds the shuffle dust, was merged under the hoof dust: the scene builder's join, both lines kept)
+    expect(named).toEqual([...RING_LOOKS.map((l) => `${PACK}|${l}|*`), `${PACK}|${STONE_BOUNCE_LOOK}|*`, `${PACK}|${SHUFFLE_DUST_LOOK}|*`, `${PACK}|${HOOF_DUST_LOOK}|*`]);
   });
 });
 

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { addEnemy, addHazard } from '../../../src/sim/contract/index';
-import type { AnyShape, DamageClass, Enemy, Fixture, Hazard } from '../../../src/sim/contract/index';
+import type { DamageClass, Enemy, Fixture, Hazard, HazardShape } from '../../../src/sim/contract/index';
 
 export const ROOT = join(import.meta.dirname, '..', '..', '..');
 export interface PlanTable { header: string[]; id: string; rows: string[][] }
@@ -28,8 +28,8 @@ export function body(f: Fixture, x: number, y: number, over: Partial<Enemy> = {}
   });
 }
 
-/** A live hit shape of the enemies module. */
-export function hazard(f: Fixture, shape: AnyShape, cls: DamageClass = 'Hit', over: Partial<Hazard> = {}): Hazard {
+/** A live hit shape of the enemies module: any shape a hazard may have, one with a hole too (Hazard.shape is a HazardShape). */
+export function hazard(f: Fixture, shape: HazardShape, cls: DamageClass = 'Hit', over: Partial<Hazard> = {}): Hazard {
   return addHazard(f.state, {
     ownerId: -1, owner: 'enemies', attack: 'test-attack', class: cls, phase: 'live', shape,
     liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, own: {}, ...over,

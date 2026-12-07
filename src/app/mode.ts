@@ -58,16 +58,24 @@ export interface GameAsk {
    * the shipped page's own address names none, and no control of the game sets it.
    */
   standIns?: true;
+  /**
+   * The item pictures of a ride go to the card at the hand that shows them and not at the ride's telling
+   * (src/ui/paint.ts `ITEMS_AT_THE_HAND`; the lead's order of Dec 7, 2026, 4:28 AM MT, clause 1: "behind ONE
+   * named switch, OFF by default until measured"). The switch is `items=hand` in the address, in every mode,
+   * as `standins=ride` is; the word is left out where the address does not name it, and the shipped page's own
+   * address names none. Laid by G3 with the apps builder's leave of Dec 7, 2026, 5:54 AM MT.
+   */
+  itemsAtHand?: true;
 }
 
-export const GAME_QUERY = { word: 'scene', value: 'game', replay: 'replay', save: 'save', page: 'page', standIns: 'standins', ride: 'ride' } as const;
+export const GAME_QUERY = { word: 'scene', value: 'game', replay: 'replay', save: 'save', page: 'page', standIns: 'standins', ride: 'ride', items: 'items', hand: 'hand' } as const;
 
 export function parseGameAsk(search: string, mode: Mode): GameAsk {
   const params = new URLSearchParams(search);
   const asked = params.get(GAME_QUERY.word) === GAME_QUERY.value;
   const replay = mode === 'autopilot' ? params.get(GAME_QUERY.replay) : null;
   if (replay !== null && /^[a-z][a-z0-9+.-]*:|^\/\//i.test(replay)) throw new Error('A replay file is named by a path relative to the page, never by an outside address.');
-  const standIns = params.get(GAME_QUERY.standIns) === GAME_QUERY.ride ? { standIns: true as const } : {};
+  const standIns = { ...(params.get(GAME_QUERY.standIns) === GAME_QUERY.ride ? { standIns: true as const } : {}), ...(params.get(GAME_QUERY.items) === GAME_QUERY.hand ? { itemsAtHand: true as const } : {}) };
   if (mode === 'live') return { game: true, drive: 'clock', replay: null, save: true, ...standIns };
   if (mode === 'autopilot') return { game: replay !== null, drive: 'clock', replay, ...standIns };
   const kept = asked && params.get(GAME_QUERY.save) === GAME_QUERY.page;

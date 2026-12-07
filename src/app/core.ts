@@ -261,11 +261,24 @@ export interface Core {
    */
   handRest(control: { id: string; name: string }): boolean;
   /**
+   * THE REST BY THE CLOCK OF THE PAGE (the lead's order of Dec 7, 2026, 3:22 AM MT, on floor reader 6's table
+   * 28: "the hold is counted by the clock of the page"; his YES of 3:33 AM: "counted in the seconds of the
+   * pictures"): the seconds the finger of `handRest` has rested, told by the page at each picture. From the
+   * telling at which they reach `level_up_long_press_s` the fact `RunFacts.handDetail` stands, however few
+   * steps the page took meanwhile (a picture longer than `sim_max_frame_dt_s` steps less than its own time).
+   * Nothing where no finger rests or the hand takes no press. A page that tells no clock (a test, the driven
+   * drive) is counted in steps, as before.
+   */
+  handRested(seconds: number): void;
+  /**
    * The finger of `handRest` lifted. `tap`: it lifted before the rest was whole, and the press is the caller's
    * to act now. `read`: the detail stood; nothing is chosen. `none`: no finger rested (the hand closed under it).
    * The detail is gone in every case.
+   * `seconds`: the time the finger rested by the page's clock, where the page knows it: a finger lifted at or
+   * after `level_up_long_press_s` says `read`, whether or not a picture came to show the sheet ("A long press
+   * never chooses").
    */
-  handLift(): 'tap' | 'read' | 'none';
+  handLift(seconds?: number): 'tap' | 'read' | 'none';
   /**
    * WHAT HAS THE FOCUS ON THE OPEN HAND (kit/addenda/037, rule 4: "the detail strip, wherever a card or a tool
    * has the focus of a mouse, keys or a controller, on every shape"): the page tells the control its mouse is
@@ -1261,8 +1274,20 @@ export function createCore(options: CoreOptions): Core {
       if (handShut()) return 'none';
       if (overlay.banishAsk !== null) {
         if (control === 'run.card.banish_confirm') { ui.handMode = 'pick'; return send({ type: 'confirm' }); }
-        if (control === 'run.card.cancel' || control === 'run.card.tool_banish') { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
+        // BACK ON THE CONFIRM IS ITS CANCEL (the lead's ruling of Dec 7, 2026, 3:33 AM MT: "the confirm is the last
+        // part of the Banish pick step, so Back on it does what its CANCEL does: the panel closes, no charge is
+        // spent, the same hand stands; it never closes the hand").
+        if (control === 'run.card.cancel' || control === 'run.card.tool_banish' || control === BACK) { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
         return 'none';
+      }
+      // BACK INSIDE THE PICK STEP (game-plan/LEAD-RULINGS.md LR349 (4): "Inside the step, Back (`Esc`, controller
+      // `B`, Android Back) does what the step's `Cancel` does and nothing else; it never closes the hand (exact
+      // rules C6)"): the step's Cancel is the tool that was pressed, pressed again (the cases below). On the
+      // hand that waits for nothing Back does nothing, as it did.
+      if (control === BACK) {
+        if (ui.handMode === 'pick') return 'none';
+        ui.handMode = 'pick';
+        return 'screen';
       }
       const card = HAND_CARD.exec(control);
       if (card) {
@@ -1805,8 +1830,18 @@ export function createCore(options: CoreOptions): Core {
     resting = { on, steps: 0 };
     return true;
   }
-  function handLift(): 'tap' | 'read' | 'none' {
+  /**
+   * The rest by the page's clock (`Core.handRested`): whole at the setting's seconds, whatever the steps say.
+   * The count in steps (`restStep`) stays beside it for a page that tells no clock; it never runs ahead of the
+   * clock by more than the picture the finger landed in, since a picture steps at most its own time.
+   */
+  function handRested(seconds: number): void {
+    if (resting === null || !restable(sim === null ? null : sim.state)) return;
+    if (seconds >= restData().longPressS) ui.handDetail = resting.on;
+  }
+  function handLift(seconds?: number): 'tap' | 'read' | 'none' {
     if (resting === null) return 'none';
+    if (seconds !== undefined) handRested(seconds);
     const read = (ui.handDetail ?? null) !== null;
     resting = null;
     ui.handDetail = null;
@@ -2127,6 +2162,7 @@ export function createCore(options: CoreOptions): Core {
     },
     setRideDevice(device) { deviceTold = device; },
     handRest,
+    handRested,
     handLift,
     handFocus,
     setControllerLost(lost) {
