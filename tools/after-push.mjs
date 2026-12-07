@@ -14,10 +14,18 @@
 //   node tools/after-push.mjs <main> --ride              prints, then rides each folder of the list that
 //                                                        the quick check did not ride, each a run of its own
 //   node tools/after-push.mjs <main> --ride <folder> ... prints, then rides those folders of the list alone
+//   node tools/after-push.mjs <main> --ride packs        prints, then rides the proof build of the packs alone
 //
 // <main> is the landed main by its sha or its name. Every line of the step itself is led by `after-push: `.
-// It writes no file in the repo. A ride ends GREEN (exit code 0) or RED (exit code 1) with the folders
-// that were red; it speaks of no push, since the push is behind it.
+// It writes no tracked file; the proof build writes under out/work/packs/, as `npm run packs` does. A ride
+// ends GREEN (exit code 0) or RED (exit code 1) with the folders that were red; it speaks of no push, since
+// the push is behind it.
+//
+// THE PROOF BUILD OF THE PACKS (the lead's yes by mail, Dec 7, 2026, 4:57 AM MT: "node tools/packs.mjs added
+// to the step after a push and not to the quick check"). The case: the gate on main 6315bbcc read M13 FAIL
+// at 4:53 AM, `npm run packs` exit code 1: a plugin laid for every build threw on the proof build's two
+// entries. No run of npm test builds the proof build (its tests skip themselves with the switch off), so
+// only the gate had found it, hours after the landing. `--ride` now ends with `node tools/packs.mjs`.
 //
 // HOW A FOLDER IS FOUND. The diff is of the two commits' trees (git diff --name-only --no-renames, from
 // where the head and <main> part), never of the working tree. A path of src/ gives the folder of tests that
@@ -30,10 +38,15 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { hostOf } from './lib/gate-host.mjs';
+import { PACKS } from './packs.mjs';
 import { commandOf, PRE_PUSH, testFilesOf, verdictOf } from './pre-push.mjs';
 
 /** The step's own names. `named` is how many loose paths a line names before it says how many more. */
-export const AFTER_PUSH = { ride: '--ride', src: 'src', tests: 'tests', named: 5 };
+export const AFTER_PUSH = {
+  ride: '--ride', src: 'src', tests: 'tests', named: 5,
+  /** The proof build of the packs: the word that names it after `--ride`, and its command. */
+  packs: { word: 'packs', name: 'the proof build of the packs', tool: 'tools/packs.mjs', command: 'node tools/packs.mjs' },
+};
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -125,20 +138,57 @@ export function linesOf(r) {
   if (r.unmapped.length > 0) lines.push(`of src with no folder of tests of its own: ${named(r.unmapped)}`);
   if (r.loose.length > 0) lines.push(`of tests in no folder that holds a file of tests: ${named(r.loose)}`);
   const toRide = r.folders.filter((f) => !f.quick);
-  lines.push(`TO RIDE: ${plural(toRide.length, 'folder')}, ${plural(toRide.reduce((n, f) => n + f.files, 0), 'test file')}`);
+  lines.push(`TO RIDE: ${plural(toRide.length, 'folder')}, ${plural(toRide.reduce((n, f) => n + f.files, 0), 'test file')}` +
+    `${proofRides(r, []) ? `; and ${AFTER_PUSH.packs.name} (${AFTER_PUSH.packs.command}), which no run of the tests builds` : ''}`);
   return lines;
 }
 
 /**
+ * Whether a ride ends with the proof build of the packs.
+ * PICK (the lead's yes by mail of Dec 7, 2026, 4:57 AM MT names the command and the step, and not which
+ * moved paths call for it): it rides wherever the round moved any path at all, since the red of that night
+ * came by pipeline/ and vite.config.ts and by no path of src/packs or of tests/packs; where folders are
+ * named after `--ride` it rides only by its own word among them. Easy to undo: ask `r.src > 0` here.
+ * @param {{ paths: number }} r the reading of the diff @param {string[]} asked the words after `--ride`
+ */
+export function proofRides(r, asked) {
+  return asked.length > 0 ? asked.includes(AFTER_PUSH.packs.word) : r.paths > 0;
+}
+
+/**
+ * The line of the proof build's ride, and whether it passed: exit code 0 over a record that says PASS.
+ * @param {{ code: number | null, seconds: number, record: { state?: unknown, why?: unknown } | null, fault: string | null }} m
+ *   `record`: what tools/packs.mjs wrote (PACKS.record), null where it was not read
+ * @returns {{ ok: boolean, line: string }}
+ */
+export function proofOf(m) {
+  const P = AFTER_PUSH.packs;
+  const said = m.record !== null && typeof m.record === 'object' && typeof m.record.state === 'string';
+  const ok = m.code === 0 && said && m.record.state === 'PASS';
+  const why = said ? `${typeof m.record.why === 'string' ? m.record.why : 'no why'}` : null;
+  if (ok) return { ok, line: `${P.name}: rode ${m.seconds} s; passed (${why})` };
+  return { ok, line: `${P.name}: rode ${m.seconds} s; red: ${P.command} exit code ${m.code ?? 'none'}${m.fault ? ` (${m.fault})` : ''}; ` +
+    `${said ? `${m.record.state}: ${why} (${PACKS.record})` : `its record ${PACKS.record} was not read`}` };
+}
+
+/**
  * The last line of a ride. @param {{ folder: string, seconds: number, verdict: { ok: boolean, lines: string[] } }[]} rides
+ * @param {{ ok: boolean, line: string } | null} [proof] the proof build's end (proofOf), null where it did not ride
  * @returns {{ ok: boolean, last: string }}
  */
-export function closingOf(rides) {
-  if (rides.length === 0) return { ok: true, last: 'NOTHING TO RIDE: the round moved no folder of tests beyond the quick check\'s' };
+export function closingOf(rides, proof = null) {
+  const name = AFTER_PUSH.packs.name;
+  if (rides.length === 0) {
+    if (proof === null) return { ok: true, last: 'NOTHING TO RIDE: the round moved no folder of tests beyond the quick check\'s' };
+    return { ok: proof.ok, last: proof.ok ? `GREEN: ${name} passed` : `RED: ${name} red` };
+  }
   const red = rides.filter((r) => !r.verdict.ok).map((r) => r.folder);
-  return red.length === 0
-    ? { ok: true, last: `GREEN: the ${plural(rides.length, 'folder')} the round moved passed` }
-    : { ok: false, last: `RED: ${red.length} of ${plural(rides.length, 'folder')} red (${red.join(', ')})` };
+  const passed = `the ${plural(rides.length, 'folder')} the round moved passed`;
+  if (red.length === 0) {
+    if (proof !== null && !proof.ok) return { ok: false, last: `RED: ${name} red; ${passed}` };
+    return { ok: true, last: `GREEN: ${passed}${proof === null ? '' : `, and ${name}`}` };
+  }
+  return { ok: false, last: `RED: ${red.length} of ${plural(rides.length, 'folder')} red (${red.join(', ')})${proof === null ? '' : `; ${name} ${proof.ok ? 'passed' : 'red'}`}` };
 }
 
 /** The hour in Mountain Time, as the lead's mails say it. */
@@ -195,13 +245,15 @@ export function main(argv) {
     say(`PRINTED ALONE, nothing ridden. To ride them: node tools/after-push.mjs ${main} ${AFTER_PUSH.ride}`);
     return 0;
   }
-  const strangers = asked.filter((folder) => !r.folders.some((f) => f.folder === folder));
+  const named = asked.filter((word) => word !== AFTER_PUSH.packs.word);
+  const strangers = named.filter((folder) => !r.folders.some((f) => f.folder === folder));
   if (strangers.length > 0) {
     say(`REFUSED: ${strangers.join(', ')} ${strangers.length === 1 ? 'is no folder' : 'are no folders'} of the list above: nothing ridden`);
     return 1;
   }
-  const toRide = asked.length > 0 ? asked : r.folders.filter((f) => !f.quick).map((f) => f.folder);
-  if (toRide.length === 0) {
+  const toRide = asked.length > 0 ? named : r.folders.filter((f) => !f.quick).map((f) => f.folder);
+  const withProof = proofRides(r, asked);
+  if (toRide.length === 0 && !withProof) {
     say(closingOf([]).last);
     return 0;
   }
@@ -234,6 +286,18 @@ export function main(argv) {
     }
     return { folder, seconds, verdict: verdictOf({ folder: under, code: run.status, report, root, onDisk: testFilesOf(root, folder) ?? [], fault }) };
   });
+  // The proof build of the packs, last: the command the gate's M13 calls, held to its exit code and its record.
+  let proof = null;
+  if (withProof) {
+    const P = AFTER_PUSH.packs;
+    const from = Date.now();
+    say(`riding ${P.name} (the gate's M13), begun ${hourOf(new Date(from))}: ${P.command}`);
+    rmSync(join(root, PACKS.record), { force: true });
+    const run = spawnSync(process.execPath, [join(root, P.tool)], { cwd: root, env, stdio: ['ignore', 'inherit', 'inherit'] });
+    let record = null;
+    try { record = JSON.parse(readFileSync(join(root, PACKS.record), 'utf8')); } catch { record = null; }
+    proof = proofOf({ code: run.status, seconds: Math.round((Date.now() - from) / 1000), record, fault: run.error ? run.error.message : run.signal ? `ended by ${run.signal}` : null });
+  }
   const ended = new Date();
   rmSync(dir, { recursive: true, force: true });
   say(`began ${hourOf(began)}, ended ${hourOf(ended)} (${Math.round((ended.getTime() - began.getTime()) / 1000)} s), on ${head}`);
@@ -242,7 +306,8 @@ export function main(argv) {
     const why = (ride.verdict.lines.at(-1) ?? '').replace(/^REFUSED: /, '').replace(/: no push$/, '').replace(/; no push$/, '');
     say(`${ride.folder}: rode ${ride.seconds} s; ${ride.verdict.ok ? 'passed' : `red: ${why}`}`);
   }
-  const closing = closingOf(rides);
+  if (proof !== null) say(proof.line);
+  const closing = closingOf(rides, proof);
   say(closing.last);
   return closing.ok ? 0 : 1;
 }
