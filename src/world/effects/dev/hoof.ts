@@ -36,6 +36,10 @@
 // wear, game-plan/BALANCE-feel.md l.214): the same kicks, the same place, size and time, the pieces of assets-src/fx-hoof/firm (firm.py: the outline of each
 // cut piece grown outward by code, in its own colour, to `edge_dark_L` at the laid size; no take).
 //
+// B, THE KICK AS BUILT (the lead's ruling of Dec 7, 2026, 11:53 AM MT on the film of H: "BUILD IT ... Then ONE film as before, with the growth and the eased
+// going"): the game's own painter of the look `hoofDust` (../hoof.ts) handed the item a stride would be, the frames those of the part `fx-hoof` in the pack
+// the page is given (assets-src/fx-hoof/part.json packed by the packer's own script; no scratch piece). Nothing of the look is written here.
+//
 // What a stride would say as an item of the scene (the page hands the same): where the stride fell (his place on the ground), his radius, the way he rode, and
 // `t`, the share of the puff's life gone. The life is handed in by the page, which reads it by name (one stride of the gallop's painted keys, the knight's
 // painter's own plan): no number of the game is typed here. What stands in HOOF_DUST is the LOOK alone: shares, each a PICK of the sheet. Nothing here reads a
@@ -45,11 +49,13 @@ import type { FrameBook } from '../steel';
 import { OGRE_DUST, ogreDust } from './ogre';
 import type { OgreStep } from './ogre';
 import RIG from '../../rider/rig.json';
+import type { WorldItem } from '../../../contracts/world';
+import { HOOF_DUST_LOOK, hindHoof as builtHindHoof, hoofDust as builtHoofDust, hoofKickAt as builtKickAt } from '../hoof';
 
 /** A stride as an item would say it: the tick it fell, his place on the ground on that tick, his radius, the unit way he rode. */
 export type HoofStride = { tick: number; x: number; y: number; r: number; hx: number; hy: number };
 /** The sheet's two offers. P: the ruled puff by the knight's radius. O: one small ring of hoof-dust. */
-export type HoofDustWay = 'P' | 'O' | 'Q' | 'R' | 'U' | 'K' | 'F' | 'H';
+export type HoofDustWay = 'P' | 'O' | 'Q' | 'R' | 'U' | 'K' | 'F' | 'H' | 'B';
 
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
@@ -98,7 +104,12 @@ export function hoofKickOf(book: FrameBook, s: HoofStride): { n: number; scale: 
   return { n: 1 + Math.min(HOOF_KICK.kinds - 1, Math.floor(shareOf(s.tick, 5) * HOOF_KICK.kinds)), scale: (horseLong() * HOOF_KICK.wide) / first.wL };
 }
 /** F: what is laid of a stride at the share `t` of the stride: the frame, where its root lies, its breadth and height in L, the side it is thrown from, how much of it is left. Null: nothing. */
-export function hoofKickAt(book: FrameBook, s: HoofStride, t: number, firm = false): { frame: string; x: number; y: number; w: number; h: number; side: number; left: number; ax: number; ay: number } | null {
+export function hoofKickAt(book: FrameBook, s: HoofStride, t: number, firm: boolean | 'B' = false): { frame: string; x: number; y: number; w: number; h: number; side: number; left: number; ax: number; ay: number } | null {
+  if (firm === 'B') {
+    // B: what the game's painter lays, said by the hoof (the root's place) whatever line the piece is held by
+    const side = s.hx < 0 ? -1 : 1, k = builtKickAt(book, s.x, s.y, side, s.tick, t);
+    return k ? { frame: k.frame, x: k.x, y: s.y + builtHindHoof()[1], w: k.w, h: k.h, side: k.side, left: k.left, ax: k.ax, ay: k.ay } : null;
+  }
   const K = HOOF_KICK;
   if (!(t >= 0) || t >= K.goneBy) return null;
   const of = hoofKickOf(book, s);
@@ -140,6 +151,11 @@ export function hoofRingLong(t: number): number {
 export function hoofDust(book: FrameBook, way: HoofDustWay, s: HoofStride, t0: number, sink: WorldSink): void {
   const t = clamp01(t0);
   if (!(s.r > 0) || t >= 1) return;
+  if (way === 'B') {
+    const item = { kind: 'ring', id: 0, x: s.x, y: s.y, x2: 0, y2: 0, size: s.r, size2: 0, angle: 0, arc: 0, facing: s.hx < 0 ? -1 : 1, look: HOOF_DUST_LOOK, form: '', t: t0, value: 0, flags: 0, stateSince: s.tick } as unknown as WorldItem;
+    builtHoofDust(book)(item, sink);
+    return;
+  }
   if (way === 'F' || way === 'H') {
     // the take is painted for a horse riding to the right (the kick thrown back to the left, its root at the lower right): mirrored for a horse drawn looking left
     const k = hoofKickAt(book, s, t0, way === 'H');

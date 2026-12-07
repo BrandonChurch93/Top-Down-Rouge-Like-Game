@@ -55,3 +55,10 @@ The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (Op
 - THE FILM: 1818x458, 60 pictures a second, 10.83 s, 2,709,154 B: the ride once at true speed, then once at a quarter; four panes, each a part of its window's cut at 100 percent. It is SOFTER than the game (the cap of 3,000,000 B): MEASURED by reading it back, see `proof/kick-film-measures.json`. Six makes, one kept: the first three (a larger picture; true speed twice; the encoder's own sharing of the bytes) and the fifth (no picture built from the one after it) stood softer or no sharper and were deleted, none sent; the sixth is the fourth's recipe made again by the script as committed.
 - WHAT A FRESH EYE WOULD FAULT: `faults/kick-film.txt`.
 
+## The kick BUILT (Dec 7, 2026; the lead's order of 11:53 AM MT; a working picture, Brandon has not seen it)
+
+- THE PART: `part.json` (part `fx-hoof`, pack `la1`): the six pieces of `firm/`, each by its root of `firm/index.json`, from `original/t1_hoof_kick.png`; size 247 px (the first kick's young piece as cut, `pieces/index.json`) for 0.601965 L = the horse's length of the knight's rig x `HOOF_KICK.wide` x `HOOF_KICK.room` (src/world/effects/hoof.ts). `tests/world/effects/hoof-dust.test.ts` holds the file to those names. The packer makes the frames; this folder commits no pack.
+- THE PAINTER: `src/world/effects/hoof.ts`, the ring of the look `hoofDust` (a word proposed to the scene). The growth, the three kinds and the going are there, as ruled; no second take.
+- THE MEGABYTES (MEASURED by packing twice to scratch folders, webp): +25,513 B of files, +32,768 B of picture memory once loaded, the la1 pack alone.
+- To read the pack's bytes again: `node pipeline/art/pack.mjs --out <scratch folder>` with and without `part.json` in this folder, and the la1 line of each.
+

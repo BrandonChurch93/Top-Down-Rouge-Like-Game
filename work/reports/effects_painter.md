@@ -1,5 +1,50 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 12:29 PM MT: THE BADGER'S HOOF-DUST BUILT, rev 1 (the lead's order of 11:53 AM: the kick H with the growth and the eased going; over 22d5345e)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ORDER (lead, 11:53 AM): "(1) THE GROWTH: YES to your pick, by code, the young piece grown toward the size of the opened one over its three pictures, the root and the lower edge kept. (2) THE THREE KINDS: they stay as painted ... (3) ... ease the going over four pictures inside the same twelve. (4) BUILD IT: ONE sha over your head, red first where a rule can hold it (no kick while he stands by the rules; no kick laid over a warning stronger than ruled; nothing past the reach of the piece), the part.json for the packer, the megabytes it adds said; the word for a stride: propose it in one line to the scene builder and to me ... it rides the first round after both are in, not T57."
+
+WHAT IS IN THE SHA (no take; nothing of src/sim/, of the scenes or of the packs committed)
+- `src/world/effects/hoof.ts`: the painter `hoofDust` of a ring of the look `hoofDust` (a word PROPOSED; no item of this tree carries it, so the line answers nothing until the scene hands it). One picture a stride, paint alone, laid by no adding.
+- `src/world/effects/index.ts`: one line on the kind `ring` after the kegs' four; the count one more.
+- `assets-src/fx-hoof/part.json`: part `fx-hoof`, pack `la1`, the six firm pieces by their roots, from the one take.
+- `tests/world/effects/hoof-dust.test.ts` (15) and `hoof-order.test.ts` (4 and 1 expected fail); `rings.test.ts` and `steel.test.ts` restated for the one line more.
+- `src/world/effects/dev/hoof.ts`, `dev/dev.ts`: the way `B` of the dev page (the built painter, for the film that follows).
+
+HOW IT IS BUILT
+- (1) THE GROWTH: the young piece is laid at its own size on the stride's tick and its breadth and height go evenly toward the opened piece's until the share `youngTo` (at the gallop's rate three pictures after the stride's own); it never reaches it, the opened piece comes then. Across it is held by its root (on the hind hoof of the knight's rig); down the screen by its LOWER EDGE, which stays the line the take painted under the root.
+- (2) THE THREE KINDS: as painted, one a stride by the stride's own tick.
+- (3) THE GOING, the lead's pick TAKEN (no reason to refuse it): whole to the share `thinFrom`, thinned evenly to nothing at `goneBy`. At a stride of 25 ticks (MEASURED from the rig and the plan's rate): ages 0 to 3 the young piece growing, 4 to 8 the opened piece whole, 9 to 12 left 0.8, 0.6, 0.4, 0.2, nothing from 13.
+- THE ROOM: the pack holds every piece 1.5 times larger than it is laid, so the grown young piece is not drawn larger than its file. MEASURED from the pack made: at a view of 1.00 the young piece at its largest is 0.92 of its file across on the iPad (kind 1, the third picture after the stride's), less in every other window; the opened piece 0.67. STATED by pipeline/art/PACK.md l.143: a ring only widens the view further, and the kick is laid in the Badger's ring alone. At the field's close start (0.75) it would be drawn up to 1.23 times its file on the iPad for that one picture; UNKNOWN whether a tell can fall that early; no `closer` word asked (my pick).
+
+RED FIRST AND THE CONTROLS (MEASURED)
+- `hoof-dust.test.ts` failed whole before `hoof.ts` existed (no module); 15 passed after.
+- Five wrong builds, each made and run, each red, the file restored after: the old going (thinned from 0.4) -> THE GOING red; no growth -> THE GROWTH red; grown about the root instead of the lower edge -> THE GROWTH and THE REACH red; laid past the file -> THE GROWTH and THE REACH red; never gone (goneBy 1) -> THE GOING and NO KICK WHILE HE STANDS red.
+- `hoof-order.test.ts`: the bed is the rules' own Keg Lob (the rider riding, then standing); "no kick born on a tick the rules count him standing", "the kick under every danger mark, every body and the rider" run on the scene's list and on lists made by hand (the rules bite there: a kick born standing, a kick over a warning, each red by hand). On this tree the scene lists no kick: ONE expected fail (`it.fails`) says so and turns to `it` when the scene hands the item. WHAT A PAINTER CANNOT HOLD: that no item is BORN while he stands is the scene's; the painter's share is that a kick is gone by its own share before the next stride, whatever comes after.
+
+MEASURED on this tree
+- `npx tsc --noEmit -p .`: 0 errors.
+- `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/effects/ --testTimeout 240000`: 43 files, 745 passed, 0 failed, 0 skipped, 6 expected fail (5 before, and the one above).
+- `node tools/build.mjs`: exit 0.
+- THE MEGABYTES, by packing twice to scratch folders (`node pipeline/art/pack.mjs --out`, webp; neither committed): the la1 pack 1819 -> 1825 frames, 30 sheets both; files 32,626,792 -> 32,649,878 B (+23,086 B) and its pack.json +2,427 B: +25,513 B in all (0.024 MB); picture memory once loaded 151,816,336 -> 151,849,104 B (+32,768 B, 0.031 MB). No other pack moves.
+- src/data/MANIFEST.json: NOT moved. No stored ride moves (no item of any ride carries the look).
+
+THE WORD FOR A STRIDE, PROPOSED (one line to the scene builder and to the lead): a ring of the look `hoofDust` for each stride of the knight's gallop that falls while a throw's tell of the Badger's Keg Lob is on and the rules count no standing tick (`HoldStillOwn.still` 0, card l.93); `x`, `y` his ground place on the stride's tick, never moved; `size` his radius; `facing` as his own item says on that tick; `stateSince` the stride's tick; `t` the share gone of one stride; `flags` 0; listed under the danger marks and under the bodies, over the floor (as shuffleDust); none born from the tick the rules count him standing.
+
+PICKS (each marked in the code)
+- `HOOF_KICK` (hoof.ts l.47 to l.58): wide 0.42 of the horse's length (the sheet ruled 10:43 AM), room 1.5, youngTo 0.16, thinFrom 0.32, goneBy 0.52 (the film ruled 11:53 AM, (1) and (3)); the plan names no measure of the puff (LA1-borderland-keep.md l.93).
+- The lower edge held by the take's own line under the root (hoof.ts, hoofKickAt; 11:53 AM, (1)).
+- Reduce motion: the same lay (no ruling names the kick; it is the rule's own cue, card l.245). Flashing reduced and off: the same lay (GAME-PLAN-settings.md l.36; paint, no light).
+- part.json size.L 0.601965 = the horse's length x wide x room (its pick text says the lines).
+
+NOT DONE
+- The film of the built kick (next, way B of the dev page). The scene's item. The join with 36397b64 (taken for T57): this sha is over 22d5345e, which does not hold it; index.ts's count line, rings.test.ts, steel.test.ts and this report meet it at the round's merge and are joined by hand, every entry kept.
+- Brandon has not seen the take; it stays a working picture.
+
+Takes: none new, 37 in all. Free disk: 1,754 MB at 12:27 PM.
+
 ## Dec 7, 2026, 11:05 AM MT: THE FILM OF THE HOOF-DUST KICK H, BESIDE THE GAME AS IT IS (the lead's ruling of 10:43 AM; a draft on the dev page, nothing built)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

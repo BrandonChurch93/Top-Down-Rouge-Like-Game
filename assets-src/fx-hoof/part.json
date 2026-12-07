@@ -1,0 +1,66 @@
+{
+  "part": "fx-hoof",
+  "pack": "la1",
+  "size": {
+    "px": 247,
+    "L": 0.601965,
+    "pick": "No line of the plan gives the hoof-dust's size (game-plan/boss-cards/LA1-borderland-keep.md l.93: \"a small ring of hoof-dust puffs under the horse with every stride\"). The lead's ruling of Dec 7, 2026, 10:43 AM MT took the kick H of the sheet: the first kick's young piece as it was cut from the take (pieces/index.json, kick-1-young, 247 px across) is laid 0.42 of the horse's own length across (src/world/effects/hoof.ts, HOOF_KICK.wide; the length is the knight's rig's, src/world/rider/rig.json, from the dock to the muzzle on the gallop's first key, 0.9555 L). His ruling of 11:53 AM MT, (1), grows the young piece toward the size of the opened one, so the pack holds every piece 1.5 times larger than it is laid (HOOF_KICK.room) and the grown piece is never drawn larger than its file: 247 px stand for 0.9555 x 0.42 x 1.5 = 0.601965 L. tests/world/effects/hoof-dust.test.ts reads the three and fails if this line parts from them."
+  },
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "kick-1-young",
+      "file": "firm/kick-1-young.png",
+      "from": "original/t1_hoof_kick.png",
+      "anchor": [
+        194,
+        188
+      ]
+    },
+    {
+      "name": "kick-2-young",
+      "file": "firm/kick-2-young.png",
+      "from": "original/t1_hoof_kick.png",
+      "anchor": [
+        210,
+        195
+      ]
+    },
+    {
+      "name": "kick-3-young",
+      "file": "firm/kick-3-young.png",
+      "from": "original/t1_hoof_kick.png",
+      "anchor": [
+        231,
+        220
+      ]
+    },
+    {
+      "name": "kick-1-late",
+      "file": "firm/kick-1-late.png",
+      "from": "original/t1_hoof_kick.png",
+      "anchor": [
+        295,
+        239
+      ]
+    },
+    {
+      "name": "kick-2-late",
+      "file": "firm/kick-2-late.png",
+      "from": "original/t1_hoof_kick.png",
+      "anchor": [
+        313,
+        266
+      ]
+    },
+    {
+      "name": "kick-3-late",
+      "file": "firm/kick-3-late.png",
+      "from": "original/t1_hoof_kick.png",
+      "anchor": [
+        330,
+        282
+      ]
+    }
+  ]
+}
