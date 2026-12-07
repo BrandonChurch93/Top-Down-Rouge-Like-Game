@@ -66,7 +66,9 @@ try {
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
     for (const floor of floors) {
       const steps = typeof a.steps === 'string' || typeof a.steps === 'number' ? String(a.steps).split(',').map(Number) : [0];
-      for (const [shot, ask] of [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]]) {
+      const crowd = Math.max(0, Math.round(Number(a.crowd ?? 0)));
+      const shots = crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
+      for (const [shot, ask] of shots) {
         const asked = { land: floor.land, level: floor.level, lay: 'edge', pack: 'none', marks: 'live', still: true, place: floor.place, ...ask };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
@@ -78,9 +80,9 @@ try {
         // The window looks at the knight's place: a place of the world in pixels of the still.
         const toPx = (b) => b ? { x0: width / 2 + (b.x0 - floor.place.x) * px, y0: height / 2 + (b.y0 - floor.place.y) * px, x1: width / 2 + (b.x1 - floor.place.x) * px, y1: height / 2 + (b.y1 - floor.place.y) * px } : null;
         if (!boxes.rider) throw new Error(`${file}: the view says no box of the knight`);
-        if (boxes.laid.length !== 1) throw new Error(`${file}: the view says ${boxes.laid.length} boxes of bodies, not the hound's one`);
+        if (boxes.laid.length !== 1 + crowd) throw new Error(`${file}: the view says ${boxes.laid.length} boxes of bodies, not ${1 + crowd}`);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
+        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), cover: boxes.cover ? boxes.cover.map(toPx) : null, at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
         console.log(`edge still: ${file} ${width}x${height}, ${loaded.hazards} hazards (${loaded.makers} of a body), ${cost.draws} draws ${cost.indices} indices, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }

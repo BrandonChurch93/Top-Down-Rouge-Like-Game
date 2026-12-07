@@ -9,6 +9,10 @@
 # no pixel changed stops the sheet; the counts are written on the sheet. It also says how far the farthest
 # changed pixel of the whole still lies from the nearer of the two boxes.
 # The boxes are the VIEW's own (FACTS.json: read from the page after the picture was drawn).
+# --crowd: the sheet of the LIST of boxes (the same order, row (2): "both lines are to be left out of the box
+# of EVERY body laid in the picture and of every health mark"), from stills made with --crowd: two cells a
+# still, each about a foe of the crowd and his health mark; the farthest changed pixel is measured from the
+# nearest of ALL the boxes the view says (the knight's, the maker's and the list's).
 import argparse
 import json
 import math
@@ -21,6 +25,10 @@ BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 # The sheet's own: how many times a cell is enlarged; half a cell's side in L of the world; the gaps in px.
 TIMES = 3
 HALF_L = 0.62
+# Of --crowd: half a cell's side in L; how far above a foe's feet its middle lies, in L; which two foes of the crowd, counted from 0.
+CROWD_HALF_L = 0.8
+CROWD_UP_L = 0.3
+CROWD_CELLS = (1, 4)
 GAP = 10
 EDGE = 18
 INK = (20, 20, 24)
@@ -78,6 +86,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--word", default="")
     ap.add_argument("--note", action="append", default=[])
+    ap.add_argument("--crowd", action="store_true")
     a = ap.parse_args()
     fb = json.load(open(a.before + "/FACTS.json"))
     fa = json.load(open(a.after + "/FACTS.json"))
@@ -88,7 +97,7 @@ def main():
     measured = []
     for window in WINDOWS:
         for name in ("pale", "dark"):
-            k = (name, window, "cut")
+            k = (name, window, "crowd" if a.crowd else "cut")
             if k not in before or k not in after:
                 continue
             sb, sa = before[k], after[k]
@@ -102,16 +111,28 @@ def main():
             hound = (sa["at"][1]["x"], sa["at"][1]["y"])
             r = math.hypot(hound[0] - mid[0], hound[1] - mid[1])
             # The knight's end toward the hound, and the hound's end toward the knight.
-            kc = crossings(mid, r, sa["rider"])
-            mc = crossings(mid, r, sa["maker"])
-            if not kc or not mc:
-                sys.exit(f"edge sheet: {k}: the outline does not cross both boxes ({len(kc)} and {len(mc)} places)")
-            rider_mid = ((sa["rider"]["x0"] + sa["rider"]["x1"]) / 2, (sa["rider"]["y0"] + sa["rider"]["y1"]) / 2)
-            kp = min(kc, key=lambda p: math.hypot(p[0] - hound[0], p[1] - hound[1]))
-            mp = min(mc, key=lambda p: math.hypot(p[0] - rider_mid[0], p[1] - rider_mid[1]))
-            half = round(HALF_L * px)
+            boxes = [sa["rider"], sa["maker"]]
+            if a.crowd:
+                if not sa.get("cover"):
+                    sys.exit(f"edge sheet: {k}: the view of the AFTER still says no list of boxes")
+                if sb.get("cover") != sa["cover"]:
+                    sys.exit(f"edge sheet: {k}: the two stills do not agree on the list of boxes: the lay moved between the trees")
+                boxes += sa["cover"]
+                foes = sa["at"][3:]
+                places = [(f"foe {i + 1} of {len(foes)} and his health mark", (foes[i]["x"], foes[i]["y"] - CROWD_UP_L * px)) for i in CROWD_CELLS]
+                half = round(CROWD_HALF_L * px)
+            else:
+                kc = crossings(mid, r, sa["rider"])
+                mc = crossings(mid, r, sa["maker"])
+                if not kc or not mc:
+                    sys.exit(f"edge sheet: {k}: the outline does not cross both boxes ({len(kc)} and {len(mc)} places)")
+                rider_mid = ((sa["rider"]["x0"] + sa["rider"]["x1"]) / 2, (sa["rider"]["y0"] + sa["rider"]["y1"]) / 2)
+                kp = min(kc, key=lambda p: math.hypot(p[0] - hound[0], p[1] - hound[1]))
+                mp = min(mc, key=lambda p: math.hypot(p[0] - rider_mid[0], p[1] - rider_mid[1]))
+                places = [("the knight", kp), ("the maker", mp)]
+                half = round(HALF_L * px)
             cells = []
-            for word, p in (("the knight", kp), ("the maker", mp)):
+            for word, p in places:
                 box = (round(p[0]) - half, round(p[1]) - half, round(p[0]) + half, round(p[1]) + half)
                 cb, ca = ib.crop(box), ia.crop(box)
                 changed = sum(1 for v in ImageChops.difference(cb, ca).convert("L").getdata() if v)
@@ -130,8 +151,8 @@ def main():
                     if v:
                         total += 1
                         x, y = bb[0] + i % w + 0.5, bb[1] + i // w + 0.5
-                        far = max(far, min(out_of(sa["rider"], x, y), out_of(sa["maker"], x, y)))
-            measured.append(f"{name} floor, {WINDOWS[window]}: {cells[0][3]} px changed in the knight's cell, {cells[1][3]} in the maker's; {total} in the whole still, the farthest {far:.1f} px ({far / px:.3f} L) from the nearer box; the card: {sb['draws']} draws {sb['indices']} indices before, {sa['draws']} draws {sa['indices']} indices after")
+                        far = max(far, min(out_of(b, x, y) for b in boxes))
+            measured.append(f"{name} floor, {WINDOWS[window]}: {cells[0][3]} px changed in {'the first cell' if a.crowd else "the knight's cell"}, {cells[1][3]} in {'the second' if a.crowd else "the maker's"}; {total} in the whole still, the farthest {far:.1f} px ({far / px:.3f} L) from the nearer box; the card: {sb['draws']} draws {sb['indices']} indices before, {sa['draws']} draws {sa['indices']} indices after")
             rows.append((f"{name.upper()} FLOOR ({sa['floor']}), {WINDOWS[window]} {sa['width']}x{sa['height']}, {px:.1f} px to one L", cells, half * 2))
     if not rows:
         sys.exit("edge sheet: no pair of stills")
@@ -140,13 +161,16 @@ def main():
     width = EDGE * 2 + 4 * widest * TIMES + 4 * widest + 8 * GAP
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     notes = [
-        "HELD: the picture is held still (the Screen shake handed as none). HAND-SET (dev/edge-lay.ts): the knight, a hound on the outline of his own live disk (its maker), one cut of the Greatsword over both. The boxes are the VIEW's own.",
+        "HELD: the picture is held still (the Screen shake handed as none). HAND-SET (dev/edge-lay.ts): the knight, a hound on the outline of his own live disk (its maker), one cut of the Greatsword over both"
+        + (", and a crowd of elite hounds on the same outline, each with his health mark. " if a.crowd else ". ") + "The boxes are the VIEW's own.",
         f"BEFORE: {a.note[0] if a.note else 'the painter before the cure'}. AFTER: {a.note[1] if len(a.note) > 1 else 'this tree'}. Drawn in {fa.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
-        f"Each end: BEFORE and AFTER at {TIMES * 100} percent (every pixel a square), then the same two at TRUE SIZE. A cell is {HALF_L * 2:.2f} L square about the place the outline leaves the box.",
+        f"Each end: BEFORE and AFTER at {TIMES * 100} percent (every pixel a square), then the same two at TRUE SIZE. A cell is {(CROWD_HALF_L if a.crowd else HALF_L) * 2:.2f} L square about {'a foe of the crowd and his health mark' if a.crowd else 'the place the outline leaves the box'}.",
         "MEASURED by this script before it wrote the sheet (a pair with no pixel changed stops it):",
     ] + measured + ([a.word] if a.word else [])
     wrapped = [wrap(probe, n, f_text, width - EDGE * 2) for n in notes]
     title = "Dusk Knight - a mark's edge lines at the knight's and the maker's box, before and after the fade"
+    if a.crowd:
+        title = "Dusk Knight - a mark's edge lines over a crowd and its health marks, before and after the list of boxes"
     while probe.textlength(title, font=f_title) > width - EDGE * 2:
         f_title = font(f_title.size - 1, True)
     head_h = 46 + sum(len(w) * 20 + 6 for w in wrapped) + 8

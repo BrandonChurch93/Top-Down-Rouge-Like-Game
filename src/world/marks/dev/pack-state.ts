@@ -237,6 +237,8 @@ export interface Asked {
   fade?: number;
   /** Of the lay `edge` alone (dev/edge-lay.ts): false, no cut of the Greatsword is laid over the mark; left out, one is. */
   cut?: boolean;
+  /** Of the lay `edge` alone (dev/edge-lay.ts): so many elite hounds more on the mark's outline, each with his health mark; left out, none. */
+  crowd?: number;
   /**
    * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
    * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
@@ -587,9 +589,9 @@ export function packState(asked: Asked, aspect: number): PackState {
     const mid = asked.place ?? { x: 0, y: 0 };
     state.view.x = mid.x;
     state.view.y = mid.y;
-    const laid = layEdge(state, mid, tick, (x, y) => placeHound(state, x, y), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)) });
+    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd });
     // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
-    return { state, tick, at: [mid, laid.maker, laid.middle] };
+    return { state, tick, at: [mid, laid.maker, laid.middle, ...laid.crowd] };
   } else if (asked.lay === 'snag') {
     const card = snagCard();
     const mid = asked.place ?? { x: 0, y: 0 };

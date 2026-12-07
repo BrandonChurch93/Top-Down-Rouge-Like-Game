@@ -22,7 +22,11 @@ import { paintNumbers } from '../numbers';
  * place, up the screen; the tick the disk went live before the still, in ticks (past the first tick's
  * accent); how long the cut and the disk stand on, in ticks.
  */
-export const EDGE_LAY = { radius: 1.3, up: 0.3, makerTurn: 0.16, liveFor: 12, on: 60 } as const;
+export const EDGE_LAY = { radius: 1.3, up: 0.3, makerTurn: 0.16, liveFor: 12, on: 60, crowdFrom: 0.14, crowdStep: 0.1, crowdMost: 6 } as const;
+// THE CROWD (the lead's order of Dec 7, 2026, 3:12 AM MT, row (2): "both lines are to be left out of the box
+// of EVERY body laid in the picture and of every health mark"): `crowd` more hounds, elite ones (an elite
+// wears a health mark), stand on the same outline, the first `crowdFrom` of a turn beyond the maker and each
+// `crowdStep` on, at most `crowdMost` (the outline holds no more beside the knight). The lay's own.
 
 const DEG = Math.PI / 180;
 const TURN = Math.PI * 2;
@@ -33,14 +37,14 @@ export function cutTicks(): number {
   return Math.max(1, Math.round((proseNumber('w_greatsword_cut1_hit_to_s') - proseNumber('w_greatsword_cut1_hit_from_s')) * hz));
 }
 
-export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { radius: number; dir: number; half: number } }
+export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { radius: number; dir: number; half: number }; crowd: Vec[] }
 
 /**
  * Lay the disk, the hound's mark, and the cut on the tick `tick`. `place`: the knight's feet. `body` lays
  * the hound at a place and gives him back. `cut` false: no weapon's look (the lines lie on themselves).
  * `since`: how many ticks of the cut's own time are run at the still.
  */
-export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number) => Enemy, ask: { marks: boolean; cut: boolean; since: number }): EdgeLaid {
+export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number }): EdgeLaid {
   state.rider.pos = { ...place };
   state.rider.prev = { ...place };
   const outline = EDGE_LAY.radius + paintNumbers().outsetL;
@@ -49,6 +53,13 @@ export function layEdge(state: State, place: Vec, tick: number, body: (x: number
   const a = -EDGE_LAY.makerTurn * TURN;
   const maker = { x: middle.x + Math.cos(a) * outline, y: middle.y + Math.sin(a) * outline };
   const hound = body(maker.x, maker.y);
+  const crowd: Vec[] = [];
+  for (let k = 0; k < Math.min(EDGE_LAY.crowdMost, Math.max(0, Math.round(ask.crowd ?? 0))); k++) {
+    const t = -(EDGE_LAY.makerTurn + EDGE_LAY.crowdFrom + k * EDGE_LAY.crowdStep) * TURN;
+    const at = { x: middle.x + Math.cos(t) * outline, y: middle.y + Math.sin(t) * outline };
+    body(at.x, at.y, true);
+    crowd.push(at);
+  }
   if (ask.marks) {
     addHazard(state, {
       ownerId: hound.id, owner: 'enemies', attack: 'edge lay disk', class: 'Hit', phase: 'live',
@@ -65,5 +76,5 @@ export function layEdge(state: State, place: Vec, tick: number, body: (x: number
       shape: { kind: 'sector', x: place.x, y: place.y, rInner: 0, rOuter: radius, dir, halfAngle: half },
     });
   }
-  return { middle, maker, outline, cut: { radius, dir, half } };
+  return { middle, maker, outline, cut: { radius, dir, half }, crowd };
 }

@@ -293,16 +293,22 @@ const packDev = {
    * sink's two words the edges of a mark are cut by), in L of the world, and each enemy's by his id; null
    * where the view says none.
    */
-  boxes(): { rider: { x0: number; y0: number; x1: number; y1: number } | null; laid: { id: number; x0: number; y0: number; x1: number; y1: number }[] } {
+  boxes(): { rider: { x0: number; y0: number; x1: number; y1: number } | null; laid: { id: number; x0: number; y0: number; x1: number; y1: number }[]; cover: { x0: number; y0: number; x1: number; y1: number }[] | null } {
     if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
-    const view = scene as unknown as { riderBox(): { x0: number; y0: number; x1: number; y1: number } | null; laidBox(id: number): { x0: number; y0: number; x1: number; y1: number } | null };
+    const view = scene as unknown as { riderBox(): { x0: number; y0: number; x1: number; y1: number } | null; laidBox(id: number): { x0: number; y0: number; x1: number; y1: number } | null; coverBox?(i: number): { x0: number; y0: number; x1: number; y1: number } | null };
     const r = view.riderBox();
     const laid: { id: number; x0: number; y0: number; x1: number; y1: number }[] = [];
     for (const e of shown.enemies) {
       const b = view.laidBox(e.id);
       if (b) laid.push({ id: e.id, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 });
     }
-    return { rider: r ? { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 } : null, laid };
+    // The list of the bodies' and the health marks' boxes (WorldSink.coverBox, as the view says it after the picture); null: this view has no such door.
+    let cover: { x0: number; y0: number; x1: number; y1: number }[] | null = null;
+    if (typeof view.coverBox === 'function') {
+      cover = [];
+      for (let i = 0, b = view.coverBox(i); b; i += 1, b = view.coverBox(i)) cover.push({ x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 });
+    }
+    return { rider: r ? { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 } : null, laid, cover };
   },
   /** Nothing: what a call into the page costs by itself. */
   nothing(): number { return 0; },
