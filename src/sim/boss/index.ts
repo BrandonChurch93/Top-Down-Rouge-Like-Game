@@ -112,6 +112,11 @@ export type BossOwn = {
   /**
    * The turn it keeps round a solid that stands in its walk (wayRound): 1 or -1, 0 when it keeps none; the
    * solid's id, -1 with none; and whether it has turned to that solid's other side, the first being shut.
+   * The -1 is no id's sign read: a barrier of the real field has an id under zero, its first -1
+   * (src/sim/field/barriers.ts, nextId). `roundOf` is asked for a solid only while `round` is not 0, and
+   * `round` is set off 0 on the one line that follows the writing of the met solid's id into `roundOf`; where
+   * the turn is dropped `round` is 0 again. tests/sim/boss/kept-turn.test.ts holds it: a walk past a solid of
+   * id -1 is tick for tick the walk past one of an id over zero.
    */
   round: number;
   roundOf: number;
@@ -954,7 +959,12 @@ function sightLines(shape: SolidShape, from: Vec, radius: number): Edge[] {
   return lines;
 }
 
-/** The id the boss's own body stands under in the way-out check's list of solids: no prop's (a prop's is 0 or more). */
+/**
+ * The id the boss's own body stands under in the way-out check's list of solids. It is NOT an id no solid
+ * has: a barrier of the real field has an id under zero, its first -1 (src/sim/field/barriers.ts, nextId).
+ * No reader of that list asks a solid's id; of the three stand-ins here the class is 'small', and a list
+ * with one of them in it is never handed to wayRound, the one reader of this file that finds a solid by id.
+ */
 const BODY_AS_SOLID = -1;
 /**
  * The id of a solid that is to be raised, in the list the way-out check reads (role.ts, Frame.wayOut, its last
