@@ -1,0 +1,276 @@
+// THE EDGE LINES LESS THE BOXES, PIXEL BY PIXEL (the row of Dec 7, 2026: "the slivers of 1 to 3 px on tight
+// bends and the single pixels along a cut side, counted in a test of my folder, red first"; the lead's word
+// of 2:13 PM MT: YES; his rule of Dec 5, 2026, 2:20 AM MT: "a figure of a builders own probe is STATED until
+// a test holds it"). No picture is read: the parts are asked place by place (raster.ts), at the middles of
+// the device pixels of two windows.
+//
+// (1) THE SINGLE PIXELS ALONG A CUT SIDE. THE FAULT (STATED: dev stills of Dec 7, 2026, a software GPU; on a
+//     real one UNKNOWN): while a body's box cuts a straight side of a mark, single pixels far up that side,
+//     far from the body, stand a line's colour off the picture with the lines not listed, at places that
+//     change with the body's step (the dots of the dev strips' edge row: 2 to 9 pieces of 40 px or fewer a
+//     step on the walk over the sides).
+//     THE CAUSE (STATED; no test can hold a rasteriser): the edges' listing lays the two lines over the
+//     ground's own lines. A piece no box reaches is laid as it came, number for number: the same pixels as
+//     the ground's line under it. Of a piece a box cuts, the stretches left whole are laid as SHORTER boxes
+//     as broad as the piece: another part on the same sides, whose long sides the rasteriser rounds its own
+//     way, so some pixel whose middle lies on a side is painted by the listing and not by the ground's line.
+//     And the stretch is another box at every step of the body.
+//     THE LAW (1): A WHOLE STRETCH OF A CUT STRAIGHT PIECE LIES INSIDE THE LINE AS IT CAME BY THE LAP ON
+//     EITHER SIDE ACROSS (numbers.ts, STRIP.lap of a device pixel: the lap the whole stretches already reach
+//     along the line), about the same middle, and by no more. So where the ground's own line lies under
+//     the listing no pixel is painted that the ground's line does not paint, whatever the rounding; over a
+//     weapon's shape the line is narrower by a quarter of a device pixel.
+//     PICK (no line of the plan names a hairline of the listing; kit/FAULTS.md, "flicker or pop"): the lap.
+//     To undo: lay the stretches `over` as broad as before in edge-fade.ts (fadedLine, `inside`).
+//     NOT ASKED, AND SAID: a ring's whole stretches (a `sector` and straight boxes: what the scene's made
+//     shape rounds off a ring is the scene's, UNKNOWN here); the fades (they are no whole strength).
+//
+// (2) THE SLIVER WHERE TWO STRAIGHT RUNS OF A FADE MEET ON A BEND (edge-fade.ts, the file's head: "Two
+//     straight boxes that meet on a bend lie over one another ... by a sliver beside their ends and are
+//     nowhere apart (arcRun): KNOWN"). The report said "about 1 to 3 px" (STATED). COUNTED HERE: the device
+//     pixels whose middle two runs of one colour lie on, how many of them hang together at one meeting, how
+//     much stronger such a pixel stands than the stronger run alone, and that no pixel deep in the line is
+//     left bare between two runs. The ceilings are this test's own, set over what it counted on the day
+//     (computer / upright phone: at most 36 / 48 pixels a lay, 11 / 15 at one meeting): a count that grows
+//     past one is a red to look at, not a law of the game. The strength is arithmetic's: two runs of the
+//     strengths a and b lie together as 1 - (1 - a)(1 - b), over the stronger alone by no more than a
+//     quarter of the scale.
+//     NO CURE HERE: a box cannot be cut askew; a mitre would be one part more a meeting and a line, laid
+//     over its neighbours by the lap, which is the sliver again. Named in the report as a fault of the kind
+//     "visible seam or edge", the lead's to rule.
+//
+// The sizes and places here are the test's own and reach no picture of the game.
+import { describe, expect, it, vi } from 'vitest';
+import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
+import { cardOf, paintNumbers } from '../../../src/world/marks/index';
+import { ACCENT_TICKS, STRIP } from '../../../src/world/marks/numbers';
+import { hazard } from '../../../src/world/marks/paint';
+import { inPart, item, recorder, strengthAt, type Part } from './raster';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
+
+// The windows the fault was found in: device pixels to one L and device pixels to a point (STATED: the dev
+// stills' FACTS.json, `pxPerL`, the computer and the upright phone; line-join.test.ts names the same).
+const WINDOWS: [string, number, number][] = [['the computer', 106.66666666666667, 1], ['the upright phone', 128.5889229720473, 3]];
+// The test's own: the tick a strike went live and a moment well after it; how near two numbers are one;
+// half the breadth and half the height of a walking body's box (L); where a mark stands.
+const LIVE_AT = 500;
+const LATER = LIVE_AT + ACCENT_TICKS + 7;
+const SAME = 1e-9;
+const BODY = { halfWide: 0.39, halfHigh: 0.26 } as const;
+const AT = { x: 10.3, y: 8.1 } as const;
+const LIVE: Partial<WorldItem> = { form: 'live', t: 1, liveAt: LIVE_AT };
+const N = paintNumbers();
+
+type Sink = { -readonly [K in keyof WorldSink]: WorldSink[K] };
+
+/** The parts of the edges' listing of a mark in a window, less this box (null: none). */
+function edges(mark: WorldItem, px: number, points: number, box: LaidBox | null): Part[] {
+  const got = recorder(points / px, LATER);
+  const sink = got.sink as Sink;
+  sink.flashing = 'on';
+  Object.assign(sink, { riderBox: () => box, coverBox: () => null, pixelL: 1 / px });
+  hazard({ ...mark, line: true, edges: true } as WorldItem, sink);
+  return got.parts;
+}
+const bodyAt = (x: number, y: number): LaidBox => ({ x0: x - BODY.halfWide, y0: y - BODY.halfHigh, x1: x + BODY.halfWide, y1: y + BODY.halfHigh });
+const same = (a: Part, b: Part): boolean => a.shape === b.shape && a.x === b.x && a.y === b.y && a.sx === b.sx && a.sy === b.sy && a.rot === b.rot && a.colour === b.colour && a.alpha === b.alpha && a.p0 === b.p0 && a.p1 === b.p1;
+const wholeBox = (p: Part): boolean => p.shape === 'box' && p.alpha === 1;
+
+describe('a whole stretch of a cut straight piece lies inside the line as it came, by the lap on either side (law 1)', () => {
+  // Marks with straight sides longer than a body: a lane, a cone, a lane with round ends.
+  const MARKS: Record<string, WorldItem> = {
+    'a lane with square ends': item('hazard', { look: 'capsule.Heavy', ...AT, x2: AT.x + 1.6, y2: AT.y + 0.6, size: 0.3, ...LIVE }),
+    'a cone': item('hazard', { look: 'sector.Hit', ...AT, size: 1.5, angle: 0.5, arc: 0.6, ...LIVE }),
+    'a lane with round ends': { ...item('hazard', { look: 'capsule.Hit', ...AT, x2: AT.x + 1.6, y2: AT.y + 0.6, size: 0.3, ...LIVE }), mark: 'boltLine' } as WorldItem,
+  };
+  // The test's own: where along a straight piece the body's middle stands, as shares of its length from its middle.
+  const ALONG = [-0.3, -0.11, 0.07, 0.26] as const;
+
+  /** The straight pieces of a line's colour as they came: the whole lay's boxes of it, the longest first. */
+  const piecesOf = (whole: readonly Part[], colour: number): Part[] => whole.filter((p) => wholeBox(p) && p.colour === colour).sort((a, b) => Math.abs(b.sx) - Math.abs(a.sx));
+  /** Where a place lies against a part: along its length and across it, from its middle (L). */
+  const against = (p: Part, x: number, y: number): { along: number; across: number } => {
+    const dx = x - p.x;
+    const dy = y - p.y;
+    return { along: dx * Math.cos(p.rot) + dy * Math.sin(p.rot), across: -dx * Math.sin(p.rot) + dy * Math.cos(p.rot) };
+  };
+
+  for (const [window, px, points] of WINDOWS) {
+    for (const [name, mark] of Object.entries(MARKS)) {
+      it(`${name}, on ${window}: every whole stretch a box leaves of a side is narrower than the side by the lap on either side, about the same middle`, () => {
+        const lap = STRIP.lap / px;
+        const whole = edges(mark, px, points, null);
+        let stretches = 0;
+        for (const colour of [N.edge, N.palette.bright]) {
+          const pieces = piecesOf(whole, colour);
+          expect(pieces.length, 'the mark has straight pieces of this colour').toBeGreaterThan(0);
+          const side = pieces[0]!;
+          for (const share of ALONG) {
+            const cut = edges(mark, px, points, bodyAt(side.x + Math.cos(side.rot) * side.sx * share, side.y + Math.sin(side.rot) * side.sx * share));
+            // The side itself is laid no more as it came: the box cuts it.
+            expect(cut.some((p) => same(p, side)), 'the box cuts the side').toBe(false);
+            let mine = 0;
+            for (const p of cut) {
+              if (!wholeBox(p) || p.colour !== colour || whole.some((w) => same(w, p))) continue;
+              // A stretch of the side: turned as the side, its middle on the side (a ring's whole stretches
+              // are straight boxes too, about other middles: not asked, the file's head).
+              const at = against(side, p.x, p.y);
+              if (Math.abs(Math.sin(side.rot - p.rot)) > SAME || Math.abs(at.across) > Math.abs(side.sy) / 2 || Math.abs(at.along) > Math.abs(side.sx) / 2 + Math.abs(p.sx)) continue;
+              mine++;
+              expect(Math.abs(at.across), 'about the same middle').toBeLessThanOrEqual(SAME);
+              expect(Math.abs(p.sy), 'inside by the lap on either side').toBeLessThanOrEqual(Math.abs(side.sy) - 2 * lap + SAME);
+              expect(Math.abs(p.sy), 'and by no more').toBeGreaterThanOrEqual(Math.abs(side.sy) - 2 * lap - SAME);
+            }
+            expect(mine, 'the box leaves a whole stretch of the side').toBeGreaterThan(0);
+            stretches += mine;
+          }
+        }
+        expect(stretches, 'whole stretches were asked').toBeGreaterThan(0);
+      });
+    }
+  }
+
+  it('a guard: with no box every piece is laid as it came, and a sink that says no device pixel lays the stretches as broad as the pieces', () => {
+    const [, px, points] = WINDOWS[0]!;
+    const mark = MARKS['a lane with square ends']!;
+    const whole = edges(mark, px, points, null);
+    const side = piecesOf(whole, N.edge)[0]!;
+    // No pixel said: no lap is known, and nothing is drawn in.
+    const got = recorder(points / px, LATER);
+    const sink = got.sink as Sink;
+    sink.flashing = 'on';
+    Object.assign(sink, { riderBox: () => bodyAt(side.x, side.y), coverBox: () => null });
+    hazard({ ...mark, line: true, edges: true } as WorldItem, sink);
+    const stretches = got.parts.filter((p) => wholeBox(p) && p.colour === N.edge && Math.abs(Math.sin(p.rot - side.rot)) <= SAME && !whole.some((w) => same(w, p)));
+    expect(stretches.length).toBeGreaterThan(0);
+    for (const p of stretches) expect(Math.abs(p.sy)).toBeCloseTo(Math.abs(side.sy), 9);
+  });
+});
+
+describe('the sliver where two straight runs of a fade meet on a bend: counted, pixel by pixel (KNOWN; the ceilings are the test\'s own)', () => {
+  // Marks with a bend: a ring, a ring with its gap, a disk, a small disk.
+  const MARKS: Record<string, WorldItem> = {
+    'a ring': item('hazard', { look: 'ring.Heavy', ...AT, size: 1.5, size2: 0.6, ...LIVE }),
+    'a ring with its gap': item('hazard', { look: 'sector.Heavy', ...AT, size: 2.4, size2: 1.3, angle: 2.2, arc: 2.75, ...LIVE }),
+    'a disk': item('hazard', { look: 'circle.Hit', ...AT, size: 0.9, ...LIVE }),
+    'a small disk': item('hazard', { look: 'circle.Hit', ...AT, size: 0.3, ...LIVE }),
+  };
+  // The test's own: where round the rim the body stands (radians) and how far outside it (L); how far a
+  // pixel's neighbours are asked (device pixels) along the rim and across it; how near a box a bare pixel
+  // is the box's own (device pixels).
+  const TURNS = [0, 0.7, 2.9, 4.4] as const;
+  const OFF = [0, 0.3, 0.6] as const;
+  const BESIDE = 1.5;
+  const DEEP = 1.2;
+  const BOXES = 2;
+  // The ceilings (the file's head): the most device pixels of one lay that two runs of one colour lie on,
+  // and the most of them that hang together at one meeting.
+  const MOST = { lay: 60, meeting: 16 } as const;
+  // Arithmetic's: 1 - (1 - a)(1 - b) stands over the greater of a and b by no more than a quarter.
+  const QUARTER = 1 / 4;
+
+  const faded = (p: Part): boolean => p.shape !== 'tri' && (p.shape === 'fade' || p.alpha < 1);
+  const strengthOf = (parts: readonly Part[], x: number, y: number): number => {
+    let bare = 1;
+    for (const p of parts) bare *= 1 - strengthAt(p, x, y);
+    return 1 - bare;
+  };
+
+  interface Count { lay: number; meeting: number; over: number; bare: number; fades: number }
+  /** One lay counted: the pixels two runs lie on, the greatest group of them, the greatest strength over the stronger run, the pixels left bare deep in the line. */
+  function count(mark: WorldItem, px: number, points: number, turn: number, off: number): Count {
+    const card = cardOf(mark);
+    const rim = card.r + N.outsetL + off;
+    const box = bodyAt(card.x + rim * Math.cos(turn), card.y + rim * Math.sin(turn));
+    const cut = edges(mark, px, points, box);
+    const whole = edges(mark, px, points, null);
+    const fades = cut.filter(faded);
+    const got: Count = { lay: 0, meeting: 0, over: 0, bare: 0, fades: fades.length };
+    if (fades.length === 0) return got;
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (const p of fades) {
+      const r = Math.hypot(p.sx, p.sy) / 2;
+      x0 = Math.min(x0, p.x - r);
+      x1 = Math.max(x1, p.x + r);
+      y0 = Math.min(y0, p.y - r);
+      y1 = Math.max(y1, p.y + r);
+    }
+    const twice = new Set<string>();
+    for (let i = Math.floor(x0 * px); i <= Math.ceil(x1 * px); i++) {
+      for (let j = Math.floor(y0 * px); j <= Math.ceil(y1 * px); j++) {
+        const x = (i + 0.5) / px;
+        const y = (j + 0.5) / px;
+        // The runs on this pixel, a colour each: a run's flat box and its fade lie about one middle.
+        const runs = new Map<number, Map<string, number>>();
+        for (const p of fades) {
+          if (!inPart(p, x, y)) continue;
+          const mine = runs.get(p.colour) ?? new Map<string, number>();
+          runs.set(p.colour, mine);
+          const key = `${p.x} ${p.y} ${p.rot}`;
+          mine.set(key, 1 - (1 - (mine.get(key) ?? 0)) * (1 - strengthAt(p, x, y)));
+        }
+        for (const mine of runs.values()) {
+          if (mine.size < 2) continue;
+          twice.add(`${i} ${j}`);
+          const each = [...mine.values()];
+          got.over = Math.max(got.over, 1 - each.reduce((a, b) => a * (1 - b), 1) - Math.max(...each));
+        }
+        // Bare: nothing of the cut lay where the whole line lies, off the box, a line on either side along
+        // the rim and the whole line on either side across it.
+        if (strengthOf(cut, x, y) > 0 || !(strengthOf(whole, x, y) > 0)) continue;
+        if (x > box.x0 - BOXES / px && x < box.x1 + BOXES / px && y > box.y0 - BOXES / px && y < box.y1 + BOXES / px) continue;
+        const r = Math.hypot(x - card.x, y - card.y);
+        const a = Math.atan2(y - card.y, x - card.x);
+        const at = (parts: readonly Part[], far: number, way: number): number => strengthOf(parts, card.x + far * Math.cos(way), card.y + far * Math.sin(way));
+        const d = BESIDE / px / r;
+        if (at(cut, r, a - d) > 0 && at(cut, r, a + d) > 0 && at(whole, r - DEEP / px, a) > 0 && at(whole, r + DEEP / px, a) > 0) got.bare++;
+      }
+    }
+    got.lay = twice.size;
+    // The pixels that hang together (eight neighbours): the greatest group.
+    const left = new Set(twice);
+    for (const first of twice) {
+      if (!left.delete(first)) continue;
+      const stack = [first];
+      let n = 0;
+      while (stack.length > 0) {
+        const [ci, cj] = stack.pop()!.split(' ').map(Number) as [number, number];
+        n++;
+        for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) if (left.delete(`${ci + di} ${cj + dj}`)) stack.push(`${ci + di} ${cj + dj}`);
+      }
+      got.meeting = Math.max(got.meeting, n);
+    }
+    return got;
+  }
+
+  for (const [window, px, points] of WINDOWS) {
+    it(`on ${window}: no pixel deep in a line is left bare between two runs; the pixels laid twice are no more than the ceilings, and none stands over the stronger run by more than a quarter`, () => {
+      let lays = 0;
+      let most = 0;
+      for (const [name, mark] of Object.entries(MARKS)) {
+        for (const turn of TURNS) {
+          for (const off of OFF) {
+            const got = count(mark, px, points, turn, off);
+            if (got.fades === 0) continue;
+            lays++;
+            most = Math.max(most, got.lay);
+            const at = `${name}, the body at ${turn} round the rim and ${off} L outside it`;
+            expect(got.bare, at).toBe(0);
+            expect(got.lay, at).toBeLessThanOrEqual(MOST.lay);
+            expect(got.meeting, at).toBeLessThanOrEqual(MOST.meeting);
+            expect(got.over, at).toBeLessThanOrEqual(QUARTER + SAME);
+          }
+        }
+      }
+      // A guard: fades were laid on most of the lays, and the sliver is there to count.
+      expect(lays).toBeGreaterThan((Object.keys(MARKS).length * TURNS.length * OFF.length) / 2);
+      expect(most).toBeGreaterThan(0);
+    });
+  }
+});
