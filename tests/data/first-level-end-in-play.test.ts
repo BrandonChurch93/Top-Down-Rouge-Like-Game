@@ -73,7 +73,7 @@ describe('the first level comes to its end where the data says, in play', () => 
   const seconds = (ticks: number): string => (ticks / ticksOf(1)).toFixed(1);
 
   /** The one ride, kept: every event, each with the wave clock of its step; the end; the gold; the least and the most the gold was multiplied by. */
-  interface Ride { events: Stamped[]; end: RunEnd | null; gold: Gold; least: number; most: number }
+  interface Ride { events: Stamped[]; end: RunEnd | null; gold: Gold; least: number; most: number; stored: Map<number, number> }
   let kept: Ride | null = null;
   function ride(): Ride {
     if (kept) return kept;
@@ -81,6 +81,8 @@ describe('the first level comes to its end where the data says, in play', () => 
     const state = sim.state;
     const answers = new EveryTickRider(SEED);
     const events: Stamped[] = [];
+    // The gold each chest stores, read on the step it is dropped (exact rules D1: rolled and kept at the drop).
+    const stored = new Map<number, number>();
     // The cap: the fights and the overlays move no wave clock, so the steps outrun the level's length, and
     // never threefold.
     const cap = ticksOf(level.lengthS) * 3;
@@ -91,12 +93,18 @@ describe('the first level comes to its end where the data says, in play', () => 
     let most = least;
     for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
       const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
-      for (const e of report.events) events.push({ e, wave: state.clock.wave });
+      for (const e of report.events) {
+        events.push({ e, wave: state.clock.wave });
+        if (e.type === 'chestDropped') {
+          const chest = state.field.chests.find((c) => c.id === e.id);
+          if (chest) stored.set(e.id, chest.baseGold);
+        }
+      }
       const by = land * state.build.derived.goldMult;
       if (by < least) least = by;
       if (by > most) most = by;
     }
-    kept = { events, end: state.run.end, gold: state.gold, least, most };
+    kept = { events, end: state.run.end, gold: state.gold, least, most, stored };
     return kept;
   }
 
@@ -141,6 +149,40 @@ describe('the first level comes to its end where the data says, in play', () => 
     console.log(`first level whole, seed ${SEED}: ${closed} chests left closed paid ${line} gold at the clear`);
     expect(line).toBeGreaterThanOrEqual(closed * Math.min(...settingNumbers('chest_gold')) * least);
     if (closed === 0) expect(line).toBe(0);
+  }, RUNS_THE_LOOP_MS);
+
+  it('stores in each chest the gold of its count, and pays that for one opened and for one left closed', () => {
+    const { events, gold, least, most, stored } = ride();
+    // BALANCE.md l.400 and l.1007: `chest_gold` is the gold of a chest of 1, 3, 5, the counts of `chest_odds`.
+    const golds = settingNumbers('chest_gold');
+    const counts = Object.keys(S['chest_odds']!.value as Record<string, number>).map(Number).sort((a, b) => a - b);
+    expect(counts.length).toBe(golds.length);
+    const dropped = of(events, 'chestDropped');
+    const opened = of(events, 'chestOpened');
+    expect(dropped.length).toBeGreaterThan(0);
+    expect(opened.length).toBeGreaterThan(0);
+    // No Runner is fought on this level, so no chest is a war chest: each stores one of the three.
+    for (const d of dropped) expect(golds, `chest ${d.e.id} stores ${stored.get(d.e.id)}`).toContain(stored.get(d.e.id));
+    // Exact rules D2 (l.49): the first chest opened in the first run holds `first_chest_rank_count`, counted
+    // at the opening; every other holds the count its stored gold is the gold of.
+    opened.forEach((o, i) => {
+      if (i === 0 && start.firstRun) expect(o.e.count).toBe(settingNumber('first_chest_rank_count'));
+      else expect(golds[counts.indexOf(o.e.count)], `chest ${o.e.id} of ${o.e.count}`).toBe(stored.get(o.e.id));
+    });
+    const ids = new Set(opened.map((o) => o.e.id));
+    const sumOf = (which: (id: number) => boolean): number =>
+      dropped.filter((d) => which(d.e.id)).reduce((sum, d) => sum + stored.get(d.e.id)!, 0);
+    const inHand = sumOf((id) => ids.has(id));
+    const onGround = sumOf((id) => !ids.has(id));
+    console.log(`first level whole, seed ${SEED}: chests stored ${dropped.map((d) => stored.get(d.e.id)).join(', ')} gold; opened ${opened.map((o) => `${o.e.count} for ${stored.get(o.e.id)}`).join(', ')}`);
+    // Each collected chest pays what it stored (BALANCE.md l.400), with any overflow gold over it; each left
+    // closed pays what it stored, once, at the clear (exact rules D9, l.63).
+    for (const c of of(events, 'chestCollected')) expect(c.e.gold).toBeGreaterThanOrEqual(stored.get(c.e.id)!);
+    expect(of(events, 'chestCollected').length).toBe(opened.length);
+    expect(gold.lines['chest_gold'] ?? 0).toBeGreaterThanOrEqual(inHand * least);
+    expect(gold.lines['chest_gold'] ?? 0).toBeLessThanOrEqual(inHand * most);
+    expect(gold.lines['chest_gold_at_end'] ?? 0).toBeGreaterThanOrEqual(onGround * least);
+    expect(gold.lines['chest_gold_at_end'] ?? 0).toBeLessThanOrEqual(onGround * most);
   }, RUNS_THE_LOOP_MS);
 
   it('drops no more chests than the level has elites and fights before its last', () => {
