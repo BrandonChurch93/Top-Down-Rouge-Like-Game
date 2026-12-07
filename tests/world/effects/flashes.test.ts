@@ -5,13 +5,13 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
-import { arcsOfTheData, cursePainter, deathPainter, mutationLines, sunderLifeTicks, swingPaintedForL, weaponLines, wingArcDeg } from '../../../src/world/effects/index';
+import { arcsOfTheData, cursePainter, deathFacts, deathPainter, mutationLines, sunderLifeTicks, swingPaintedForL, weaponLines, wingArcDeg } from '../../../src/world/effects/index';
 import { MUTATION_BLIGHT, MUTATION_HOLY, MUTATION_STORM, PUFF, ROT_BURST, SPARKS, WINGS, rotBurst, sporePuff, stormSparks, wingsOf } from '../../../src/world/effects/mutations';
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { BELL_PART, CENSER, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART } from '../../../src/world/effects/open';
 import { PART as STEEL_PART } from '../../../src/world/effects/steel';
 import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/effects/steel';
-import { LIFE_S } from '../../../src/scenes/level/standin-style';
+import { deathBurstTicks } from '../../../src/scenes/level/kinds';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { eliteClipTable, regularClipTable } from '../../../src/world/bodies/plan';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
@@ -364,10 +364,44 @@ describe('the rot\'s burst at a death', () => {
     expect(rot.length).toBeGreaterThan(plain.length);
     expect(rot.slice(plain.length).every((p) => p.frame === `${CURSE_PART}/strike`)).toBe(true);
   });
-  it('lasts no longer than the death: the scene shows a burst no longer than the shortest death of the plan\'s Clip table (game-plan/ENEMIES-behaviours.md l.629), so the last picture of the burst is no later than the body\'s', () => {
+  it('lasts no longer than the death, where the scene shows the burst LONGER than it: a death\'s burst lives the plan\'s Steel fade (game-plan/ENEMIES-behaviours.md l.63, `steel_blood_fade_s`; src/scenes/level/kinds.ts, deathBurstTicks), past the shortest death of the plan\'s Clip table (l.629); the one who names the painter says the share of that life the death takes, and the rot lays nothing from the death\'s last tick on, tick for tick as when the burst lived the death alone', () => {
     const shortest = Math.min(ticksOf(regularClipTable().deathS), ticksOf(eliteClipTable().deathS));
+    const life = deathBurstTicks();
     expect(shortest).toBeGreaterThan(0);
-    expect(ticksOf(LIFE_S.burst)).toBeLessThanOrEqual(shortest);
+    expect(life).toBe(ticksOf(settingNumber('steel_blood_fade_s')));
+    expect(life).toBeGreaterThan(shortest);
+    const share = deathFacts().clipShare;
+    expect(share).toBeCloseTo(shortest / life, 12);
+    let laidAny = 0;
+    for (const box of BOXES) {
+      const turned = rotBurst(book, bright, () => box, share), was = rotBurst(book, bright, () => box);
+      for (const flashing of [undefined, 'reduced', 'off']) {
+        for (let n = 0; n <= life; n++) {
+          const got = run(turned, burst({ t: n / life }), 0, flashing);
+          if (n >= shortest) { expect(got, `tick ${n}`).toEqual([]); continue; }
+          const want = run(was, burst({ t: n / shortest }), 0, flashing);
+          expect(got.map((p) => p.frame), `tick ${n}`).toEqual(want.map((p) => p.frame));
+          got.forEach((p, k) => {
+            laidAny++;
+            const w = want[k]!;
+            for (const key of ['x', 'y', 'sx', 'sy', 'rot', 'alpha', 'ax', 'ay'] as const) expect(p[key], `tick ${n}, ${key}`).toBeCloseTo(w[key], 9);
+            expect(p.add).toBe(w.add);
+          });
+        }
+      }
+    }
+    expect(laidAny).toBeGreaterThan(0);
+    // as the game names it (deathPainter): from the death's last tick on a body the blight burst from lays what a plain death lays, the spray alone
+    const game = deathPainter(book, () => BOXES[0]!);
+    const SPRAY = [`${STEEL_PART}/blood-1`, `${STEEL_PART}/blood-2`, `${STEEL_PART}/grit`];
+    let late = 0;
+    for (let n = shortest; n < life; n++) {
+      const laid = run(game, burst({ t: n / life }));
+      expect(laid.filter((p) => !SPRAY.includes(p.frame)).map((p) => p.frame), `tick ${n}`).toEqual([]);
+      late += laid.length;
+    }
+    expect(late).toBeGreaterThan(0);
+    expect(run(game, burst({ t: 1 }))).toEqual([]);
   });
 });
 

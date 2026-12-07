@@ -20,6 +20,9 @@ import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effe
 import { SWING_KIND } from '../../../src/world/effects/swing';
 import { RALLY_LOOK } from '../../../src/world/effects/banner';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
+import { deathBurstTicks } from '../../../src/scenes/level/kinds';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+import { eliteClipTable, regularClipTable } from '../../../src/world/bodies/plan';
 import { LOOK, PART, guardSpark, hitSpark, shareOf, steelDeath } from '../../../src/world/effects/steel';
 import part from '../../../assets-src/fx-steel/part.json';
 
@@ -105,6 +108,54 @@ describe('the death of a body by Steel', () => {
     }
   });
 
+  it('where the scene shows the burst LONGER than the death (the plan\'s Steel fade, `steel_blood_fade_s`, game-plan/ENEMIES-behaviours.md l.63: src/scenes/level/kinds.ts, deathBurstTicks): the dust, the splinters, the flash and the embers are over by the death\'s end, tick for tick as when the burst lived the death alone; the spray flies and parts by the death and fades over the WHOLE life, to nothing at its end (no pool)', () => {
+    const shortest = Math.min(ticksOf(regularClipTable().deathS), ticksOf(eliteClipTable().deathS));
+    const life = deathBurstTicks();
+    expect(life).toBe(ticksOf(settingNumber('steel_blood_fade_s')));
+    expect(life).toBeGreaterThan(shortest);
+    const share = deathFacts().clipShare;
+    expect(share).toBeCloseTo(shortest / life, 12);
+    const SPRAY = ['blood-1', 'blood-2', 'grit'];
+    /** The pieces whose strength the longer life changes: the spray's fading piece, with blood and without. */
+    const FADES = ['blood-2', 'grit'];
+    const SEEN = 1e-9;
+    const pieceOf = (x: Laid): string => x.frame.slice(PART.length + 1);
+    let cases = 0;
+    for (const s of [on, off]) for (const form of ['regular', 'elite', 'giant']) for (const id of [LIT, DARK]) {
+      const turned = steelDeath(every, s, paintedForL(), deathFacts()), was = steelDeath(every, s, paintedForL(), { ...deathFacts(), clipShare: 1 });
+      const fading: number[] = [];
+      for (let n = 0; n <= life; n++) {
+        const got = sink(); turned(item({ id, form, t: n / life }), got.sink);
+        const shown = got.laid.filter((x) => x.alpha > SEEN);
+        const strength = Math.max(0, ...shown.filter((x) => FADES.includes(pieceOf(x))).map((x) => x.alpha));
+        fading.push(strength);
+        if (n >= shortest) { expect(shown.filter((x) => !SPRAY.includes(pieceOf(x))).map(pieceOf), `${form} ${id} tick ${n}`).toEqual([]); continue; }
+        const want = sink(); was(item({ id, form, t: n / shortest }), want.sink);
+        const before = want.laid.filter((x) => x.alpha > SEEN || FADES.includes(pieceOf(x)));
+        const now = got.laid.filter((x) => x.alpha > SEEN || FADES.includes(pieceOf(x)));
+        expect(now.map(pieceOf), `${form} ${id} tick ${n}`).toEqual(before.map(pieceOf));
+        now.forEach((x, k) => {
+          const w = before[k]!;
+          for (const key of ['x', 'y', 'sx', 'sy', 'rot'] as const) expect(x[key], `${form} ${id} tick ${n} ${pieceOf(x)} ${key}`).toBeCloseTo(w[key], 9);
+          expect(x.add).toBe(w.add);
+          if (FADES.includes(pieceOf(x))) expect(x.alpha, `${form} ${id} tick ${n} ${pieceOf(x)}`).toBeGreaterThanOrEqual(w.alpha - SEEN);
+          else expect(x.alpha, `${form} ${id} tick ${n} ${pieceOf(x)}`).toBeCloseTo(w.alpha, 9);
+        });
+        cases++;
+      }
+      const end = sink(); turned(item({ id, form, t: 1 }), end.sink);
+      expect(end.laid).toEqual([]);
+      // a giant's, a lord's and a part's death lays no spray here (theirs comes at the end of their own death)
+      if (form === 'giant') { expect(Math.max(...fading)).toBe(0); continue; }
+      // the spray is still seen at the death's end and on the last tick before the life's end, and from the death's end on it only thins
+      expect(fading[shortest]!, `${form} ${id}`).toBeGreaterThan(0);
+      expect(fading[life - 1]!, `${form} ${id}`).toBeGreaterThan(0);
+      for (let n = shortest + 1; n <= life; n++) expect(fading[n]!, `${form} ${id} tick ${n}`).toBeLessThan(fading[n - 1]!);
+      expect(fading[life]).toBe(0);
+    }
+    expect(cases).toBeGreaterThan(0);
+  });
+
   it('the flash ends early and the spray fades from the share the look names', () => {
     const late = sink();
     death(on)(item({ t: LOOK.flashEnds + 0.01 }), late.sink);
@@ -176,7 +227,9 @@ describe('the sparks', () => {
 });
 
 describe('what a death reads of its item (kit/REQUESTS.md R15, R16)', () => {
-  const death = steelDeath(every, on, paintedForL(), deathFacts());
+  // the shares of this block are shares of the DEATH (clipShare 1: the burst lives the death alone); what the longer life the scene
+  // shows since Dec 7, 2026 does to them is held in the block above, tick for tick
+  const death = steelDeath(every, on, paintedForL(), { ...deathFacts(), clipShare: 1 });
   const TURN = Math.PI * 2;
   /** The spray thrown the blow's way: the last piece of blood laid (whole at first, flown apart after). */
   const main = (l: Laid[]): Laid => l.filter((x) => /blood-[12]$/.test(x.frame)).at(-1)!;

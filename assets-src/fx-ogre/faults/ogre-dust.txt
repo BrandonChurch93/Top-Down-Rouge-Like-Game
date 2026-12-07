@@ -1,0 +1,48 @@
+THE OGRE'S SHUFFLE DUST, THREE OFFERS: WHAT A FRESH EYE WOULD FAULT (no picture gets a number until the comparison sets exist; the kinds are kit/FAULTS.md's).
+The two proof sheets of this folder (the computer and the upright phone at true size, level 1.3, land 1's grass, main 82bb6099). Nothing is built.
+
+OF ALL THREE
+ 1. ONE THING READS AS ANOTHER. The rules walk him on while he turns (the step is heard in his state `move`): nine ticks after the second step he stands a
+    body's breadth from the dust, and at fifteen the dust lies alone on the grass behind him. Seen so it is a pale patch on the ground, not the dust of
+    HIS step. Under the first step, where he stands, it reads as his.
+ 2. DOES NOT MATCH THE APPROVED PICTURE. The plan's pose is "a fast shuffle step, dust under the boot" (LA1-borderland-keep.md l.41). The body shows no
+    lifted or planted boot on the step, and the draft only guesses where the stepping boot is (a share of his radius to the side he turns to): on the first
+    step the dust lies between his boots under the club's head, on the second beside the rear boot. The dust says a step the body does not show.
+ 3. EMPTY OR UNFINISHED AREA. The dust is laid under the bodies, so at its birth (three ticks on) his legs and kilt hide most of it: the tick the sound
+    falls on is the tick the least is seen.
+ 4. MOTION: not judged. These are stills; whether the puff floats or pops at its end is UNKNOWN until it moves in a film.
+ 5. Shown on one floor alone (land 1's grass, mid light). On a paler floor (paving, sand) the pale cloud would thin and on a darker one stand out harder:
+    neither is shown.
+
+A, THE KEPT PIECE ALONE (fx-steel/dust-1 then dust-2, as the game lays them at a death, here stronger)
+ 6. FLAT MATERIAL, and all but unseen: the piece is the grass's own tan. At three ticks it is a faint smudge under his heel; at nine a grey-tan stain.
+    A player who is not looking for it does not see it. It is the least a warning of the three.
+
+B, A PALE CLOUD UNDER THE PIECE, AND CLODS (my pick of the three)
+ 7. VISIBLE EDGE. The cloud is the code's own discs; many thin ones soften it, but at three ticks the first discs still show a round hard edge.
+ 8. ONE THING READS AS ANOTHER. The clods are five dark specks: at true size they read as pebbles or droppings by his boot more than as earth thrown.
+ 9. Of the three it alone reads as dust kicked up at a glance (nine ticks on, both windows).
+
+C, THE PALE CLOUD ALONE
+10. ONE THING READS AS ANOTHER, and FLAT: a pale round plate. It reads as a pool of light or a puddle, not as dust.
+
+NOT SHOWN, AND WHY
+ - The keg's kept puffs (fx-keg/puff-1, puff-2, puff-soft, in land 1's pack) were looked at and not laid: they are a powder burst's dark smoke, and under
+   a boot would read as a small blast.
+ - A truer puff of dust (a soft-edged pale piece with its own shape) would want a take: none is made, none is asked without the lead's word.
+
+THE ROW IT WOULD ASK OF THE SCENE, in the scene builder's words (nothing is asked before the lead's look; MEASURED by rg on this tree: nothing of
+src/scenes, src/world or src/ui reads the event `bossBeat` today)
+ (1) On the rules' event `bossBeat` (src/sim/contract/events.ts l.240) whose `moment` is `B016` (src/sim/boss/breaker-la1.ts l.114), the scene lists a short
+     show `ogre_shuffle_dust` on its own clock, on the ground: UNDER the marks and under the bodies. It says: `x`, `y` the body's shown place on the
+     event's tick (the show STAYS there; he walks on), `size` the body's radius, `angle` his bearing to the rider on that tick, the turn's way (the sign
+     by which his bearing moved on that tick), `stateSince` the event's tick, and `t` the share of its life gone. Its life is the step's own cue's length
+     by name (`soundCues.B016.length_s` of src/data/sound.json: 24 ticks today, computed, typed nowhere), so the picture and the sound end together.
+ (2) QUESTIONS for the lead, each with my pick:
+     (a) Which offer. MY PICK: B, and nothing built until a film shows it move; its faults 7 and 8 are cured only by a take (a soft pale puff), which I
+         do not ask now.
+     (b) Does the dust stay where the step fell or ride with him. MY PICK: it stays (dust does not walk); fault 1 is then the rules' own (he walks while
+         he turns), and is said to the lead, not painted over.
+     (c) Under `graphics_quality` Reduced. MY PICK: the cloud is kept whole (the plan calls the steps the warning of Wrong Foot: game-plan/sound/cues.tsv,
+         B016); the clods alone are dropped.
+     (d) The Powder Badger's hoof-dust (the mapper's row O1463). MY PICK: the same puff, smaller by his radius, after this one is ruled; no sheet now.
