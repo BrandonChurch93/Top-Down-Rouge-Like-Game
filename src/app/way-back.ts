@@ -35,6 +35,18 @@ export interface WayBack {
 }
 
 export function createWayBack(): WayBack {
-  // DECLARED, NOT YET DONE (the red rev): no picture is taken, none is held.
-  return { next: () => null, held: () => false };
+  /** The picture before drew a run's field. */
+  let field = false;
+  let held = false;
+  return {
+    next({ riding, entering, waits }) {
+      const back = !riding && waits && (held || field);
+      field = riding && !entering;
+      if (back && !held) { held = true; return 'take'; }
+      if (back) return 'keep';
+      if (held) { held = false; return 'drop'; }
+      return null;
+    },
+    held: () => held,
+  };
 }
