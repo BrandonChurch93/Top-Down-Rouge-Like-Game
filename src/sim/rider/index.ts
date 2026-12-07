@@ -59,7 +59,30 @@ interface RiderOwn {
   bumped?: Bump[];
   /** The start's safety (addendum 042; startSafety): it stands while this key does; absent at every other time. */
   startSafe?: true;
+  /**
+   * THE LET-GO (letGo, remember): his last steps 5, the newest last, at most rider_stop_s + 1 of them. Absent
+   * while every one of them was at rest, so a rider who stands holds none and a standing state hashes as it
+   * did before the look back.
+   */
+  rode?: Rode[];
 }
+
+/**
+ * One step 5 of his as the let-go looks back at it: the way he rode on it, of length 1 (a step at rest is a
+ * way of no length), and the side his steering had last shown by the end of it: 1 or -1, the side of the
+ * last sideways input past facing_flip_deadzone since his last steps began, or no side (NO_SIDE) where none
+ * has passed it yet. The side is the steering's own and not `rider.facing`: a side told (R102) writes
+ * nothing here, so a ride with a side told is, but for his facing, the same ride with none told
+ * (tests/sim/rider/face-told.test.ts, R102 (c)).
+ */
+interface Rode {
+  x: number;
+  y: number;
+  f: 1 | -1 | typeof NO_SIDE;
+}
+
+/** No side of the two: the steering has shown none (Rode.f). A mark of the code, not a number of the game. */
+const NO_SIDE = 0;
 
 /** Per cent: a unit (a setting written in per cent is a share of a hundred). */
 const PER_CENT = 100;
@@ -1460,6 +1483,72 @@ function layHoof(state: State, ctx: Ctx): void {
  *    whole step at the place tells what he rides into there against it, as after any other tick.
  * The view's centre is written by the camera as in every step 5, about where he stands on that tick.
  */
+/** True of a step at rest: a way of no length (Rode). */
+function atRest(step: Rode): boolean {
+  return step.x === 0 && step.y === 0;
+}
+
+/**
+ * THE LET-GO (the lead's ruling of Dec 6, 2026, 9:19 PM MT, read against game-plan/GAME-PLAN-systems.md
+ * l.92, "Facing is the last direction ridden; he keeps it while standing still": "T IS THE WORKING RULE ...
+ * At a let-go the way kept is the one he had rider_stop_s before his last sample; a tap from a standstill is
+ * kept as built; no new number"). A thumb rolls as it lifts and a stick let go swings past its middle
+ * (tests/sim/rider/lift-measure.test.ts), so his last samples are no way he meant.
+ *
+ * Called on a step with no steering, before anything of the step reads his heading. Where his last step was
+ * steered, this is the let-go: his heading is the one of the step `back` steps before that last one. Where
+ * he was at rest on that step, or had no such step (the run's first ride, the first ride after a carry), it
+ * stays as built, the way of his last sample, so a tap turns him. The steps are his own steps 5, one sample
+ * a step: a tick with no step 5 (the settling) is not counted.
+ *
+ * It gives the side his steering had shown by that step where it turned him back and his last steps had
+ * shown another since, and NO_SIDE in every other case; `remember` carries it on.
+ *
+ * PICK (the ruling says "the way kept" and GAME-PLAN-systems.md l.92 names one facing; the ruling does not
+ * say which way he comes to rest): the way kept is his heading whole, the private pair, so rider.dir, his
+ * velocity through the stop and his rear hoof point stay one fact (tests/sim/rider/dir.test.ts, (g)): he
+ * comes to rest along the way he keeps, and a reader of his velocity and a reader of rider.dir never hear
+ * two ways. To undo: write rider.dir here and leave the pair.
+ * PICK (game-plan/BALANCE-feel.md l.263 and kit/addenda/036, rule 4, flip his picture where the sideways
+ * input passes facing_flip_deadzone and say nothing of a let-go): the side his picture shows goes back
+ * with the way: where his last steps flipped it, it is again the side his steering had shown by that step.
+ * Where they flipped nothing he keeps the side he has, also one a telling left him (R102 (e)). A side told
+ * rules after it, as ever (move). What it does not reach: a ride that had passed facing_flip_deadzone to
+ * no side since he last stood (straight up or down) and whose last steps pass it: the side before is known
+ * to `rider.facing` alone, which a telling writes too, so his picture flips there as built and the way is
+ * kept. To undo: give NO_SIDE and drop the line of `facing`.
+ */
+function letGo(r: State['rider'], own: RiderOwn, back: number): Rode['f'] {
+  const rode = own.rode;
+  if (rode === undefined) return NO_SIDE;
+  const last = rode[rode.length - 1]!;
+  if (atRest(last)) return NO_SIDE;
+  const then = rode[rode.length - 1 - back];
+  if (then === undefined || atRest(then)) return NO_SIDE;
+  own.dirX = then.x;
+  own.dirY = then.y;
+  if (then.f === NO_SIDE || then.f === last.f) return NO_SIDE;
+  r.facing = then.f;
+  return then.f;
+}
+
+/**
+ * The let-go's memory, written at the end of a step 5: this step joins his last steps, the oldest past
+ * rider_stop_s + 1 goes, and so does every step at rest with no ridden step before it (a step that is not
+ * there reads as one at rest: letGo). Nothing is left of it once he has stood that long.
+ * `side`: the side this step's steering shows (past facing_flip_deadzone), or the side a let-go gave him
+ * back; with neither (NO_SIDE) the step carries on the side of the step before it.
+ */
+function remember(own: RiderOwn, steered: boolean, side: Rode['f'], back: number): void {
+  const rode = own.rode ?? [];
+  const before = rode.length > 0 ? rode[rode.length - 1]!.f : NO_SIDE;
+  const f = side !== NO_SIDE ? side : before;
+  rode.push(steered ? { x: own.dirX, y: own.dirY, f } : { x: 0, y: 0, f });
+  while (rode.length > 0 && (rode.length > back + 1 || atRest(rode[0]!))) rode.shift();
+  if (rode.length > 0) own.rode = rode;
+  else delete own.rode;
+}
+
 function carriedStep(state: State, ctx: Ctx): void {
   const r = state.rider;
   const carry = r.carry!;
@@ -1993,6 +2082,10 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     }
     // The door that moves the knight: while a carry stands the step is the carry's alone.
     if (r.carry !== undefined) {
+      // PICK (the lead's ruling of Dec 6, 2026, 9:19 PM MT, and GAME-PLAN-systems.md l.92 say nothing of a
+      // carry): the let-go looks back at nothing across a carry: a carried step is no ride of his, so the
+      // first ride after one is kept as built, as a run's first is. To undo: drop this line.
+      delete own.rode;
       carriedStep(state, ctx);
       return;
     }
@@ -2001,20 +2094,25 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const tx = r.steer.x / STEER_GRID;
     const ty = r.steer.y / STEER_GRID;
     const len = hypot(tx, ty);
+    const accelTicks = ctx.ticks(ctx.data.number('rider_accel_s'));
+    const stopTicks = ctx.ticks(ctx.data.number('rider_stop_s'));
     // With no input he stands still (SYS l.91). The heading turns at once (rider_turn_instant, FEEL l.263).
+    // The side this step's steering shows, or the one a let-go gives him back (Rode.f).
+    let side: Rode['f'] = NO_SIDE;
     if (len > 0) {
       own.dirX = tx / len;
       own.dirY = ty / len;
+    } else {
+      // Where this is the step he lets go, he keeps the way he had rider_stop_s before his last sample.
+      side = letGo(r, own, stopTicks);
     }
     // THE FACING AS A DIRECTION (the lead's ruling of Dec 5, 2026, 10:10 PM MT; GAME-PLAN-systems.md l.92;
     // src/sim/contract/types.ts, Rider.dir): the state tells the last direction ridden, of length 1, as
     // rider.dir. It is the private pair, written here and at the start alone: kept at a standstill (the pair
-    // moves only where he steers) and through a carry (the carry's step returns above). The weapons and the
-    // scene read rider.dir; no reader reads the pair.
+    // moves only where he steers, and once more on the step he lets go: letGo) and through a carry (the
+    // carry's step returns above). The weapons and the scene read rider.dir; no reader reads the pair.
     r.dir.x = own.dirX;
     r.dir.y = own.dirY;
-    const accelTicks = ctx.ticks(ctx.data.number('rider_accel_s'));
-    const stopTicks = ctx.ticks(ctx.data.number('rider_stop_s'));
     const fullUnits = accelTicks * stopTicks;
     const target = speedShareOfTilt(ctx, Math.min(1, len)) * fullUnits;
     if (own.speedUnits < target) own.speedUnits = Math.min(target, own.speedUnits + stopTicks);
@@ -2051,8 +2149,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     // The picture flips left or right only when the sideways input passes facing_flip_deadzone; else he
     // keeps the last facing ridden, also standing still (FEEL l.263; SYS l.92).
     const flip = ctx.data.number('facing_flip_deadzone');
-    if (tx > flip) r.facing = 1;
-    else if (tx < -flip) r.facing = -1;
+    if (tx > flip) r.facing = side = 1;
+    else if (tx < -flip) r.facing = side = -1;
     // R102 (the contract's Rider.faceTold, R101; SYS l.93, D4: "the mouse or right stick sets the facing for
     // forward weapons only ... When the right stick is let go, facing follows the riding direction again"):
     // where the player tells a side, that side is his facing, riding or standing, whichever way he rides;
@@ -2064,6 +2162,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     // passes facing_flip_deadzone, as l.92 has it of a rider who stands. To undo: turn him to his heading's
     // side on the tick the key goes.
     if (r.faceTold !== undefined) r.facing = r.faceTold;
+    remember(own, len > 0, side, stopTicks);
     afterStep(state, ctx, len > 0, wasRiding, faced);
     // The logical camera rectangle of the rules (BALANCE-feel.md l.398 to l.404) is the rectangle really
     // shown, in the field and at a ring: the field camera of l.172 to l.175 runs here (the manager's ruling

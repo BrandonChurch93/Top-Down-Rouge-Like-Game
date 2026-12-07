@@ -19,7 +19,9 @@
 //      point lies behind him along it, so he comes to rest along the way he keeps;
 //  (h) nothing is looked back at across a carry;
 //  (i) a rider who has stood for more than rider_stop_s steps holds no more in his own part than at the start,
-//      so the look back moves no hash of a standing state.
+//      so the look back moves no hash of a standing state;
+//  (j) a let-go whose last steps flipped no side leaves him the side he has, also one a telling left him
+//      (tests/sim/rider/face-told.test.ts, R102 (e): "he keeps the side he has until he rides sideways past it").
 // No number of the game is typed: the times are settings, the directions sums of the steering's own grid.
 import { describe, expect, it, vi } from 'vitest';
 import { hypot } from '../../../src/core/math';
@@ -231,6 +233,28 @@ describe('the let-go: the way he keeps is the one he had rider_stop_s before his
       hold(f, turn, 1);
       hold(f, REST, STOP + 1);
       expect(keys(f)).toEqual(atStart);
+    }
+  });
+
+  it('(j) a let-go whose last steps flipped no side leaves him the side he has, also one a telling left him', () => {
+    const sideways = STEERS.find((s) => sideOf(s) !== undefined)!;
+    const up = STEERS.find((s) => s.x === 0 && s.y < 0)!;
+    const down = STEERS.find((s) => s.x === 0 && s.y > 0)!;
+    const other = -sideOf(sideways)! as Rider['facing'];
+    for (const n of SHORT) {
+      const f = fixture();
+      // He rides to a side, then straight up, with the other side told; the telling is taken away as he rides.
+      hold(f, sideways, WHILE);
+      f.state.rider.faceTold = other;
+      hold(f, up, WHILE);
+      delete f.state.rider.faceTold;
+      hold(f, up, WHILE, () => expect(f.state.rider.facing).toBe(other));
+      // His last steps swing straight down: no side is passed.
+      hold(f, down, n);
+      hold(f, REST, WHILE, () => {
+        expect(f.state.rider.facing, `${n} steps down`).toBe(other);
+        expect(dirOf(f), `${n} steps down`).toEqual(wayOf(up));
+      });
     }
   });
 });

@@ -1,3 +1,120 @@
+## Dec 6, 2026, 9:47 PM MT: T IS BUILT (the lead's ruling of 9:19 PM): at a let-go he keeps the way he had rider_stop_s before his last sample
+
+Branch `agent/rider-field-o447`, two commits over 51173862 (the RED, then the cure with this report). MANIFEST
+not moved. Never rebased, never forced. Free disk 3507 MB (MEASURED, `df -m`, 9:46 PM). For the round after
+T55: IT MOVES EVERY STORED RIDE (below).
+
+THE RULING (the lead, 9:19 PM, read against GAME-PLAN-systems.md l.92): "T IS THE WORKING RULE, your pick. At a
+let-go the way kept is the one he had rider_stop_s before his last sample; a tap from a standstill is kept as
+built; no new number."
+
+WHAT IS BUILT (src/sim/rider/index.ts alone: `letGo`, `remember`, `Rode`, the key `rode` of his own part)
+- His step 5 keeps his last rider_stop_s + 1 steps (4 + 1 at the data's value): the way of each and the side
+  his steering had last shown. On the step he lets go (no steering now, steering on his last step) his heading
+  is the one of the step rider_stop_s before his last sample. Where he was at rest on that step, or had none
+  (a run's first ride, the first after a carry), it is the last sample's, as before: a tap turns him.
+- The memory is in the state (a replay and a save are the state). It is gone once he has stood rider_stop_s + 1
+  steps, so a standing state holds no new key; a state taken while he rides, or within those steps of it, holds it.
+- No number is new: rider_stop_s and facing_flip_deadzone are the two it reads.
+
+THE PICKS (3, each marked in src/sim/rider/index.ts; the first is the one to look at) AND ONE READING
+1. HE COMES TO REST ALONG THE WAY HE KEEPS. The ruling says "the way kept" and not which way he glides to his
+   stop. I turn his heading whole, the private pair: rider.dir, his velocity through the stop and his rear hoof
+   point stay one fact (dir.test.ts (g) stands untouched), so a reader of his velocity (the Flanker, the
+   director) and a reader of rider.dir never hear two ways. What it costs: after a roll his stop glide (at most
+   rider_stop_s steps, falling speed) goes the kept way and not the roll's, so his place moves by that much.
+   To undo: write rider.dir alone in letGo (then dir.test.ts (g) and let-go.test.ts (g) are turned).
+2. THE SIDE HIS PICTURE SHOWS GOES BACK WITH THE WAY (BALANCE-feel.md l.263 and addendum 036 rule 4 say nothing
+   of a let-go): where his last steps flipped it, it is again the side his steering had shown by that step; else
+   he keeps the side he has, also one a telling left him (R102 (e)). A side told rules after it.
+3. NOTHING IS LOOKED BACK AT ACROSS A CARRY: the first ride after one is kept as built.
+4. A READING, said in letGo's words and no pick: "rider_stop_s before his last sample" is counted in his own
+   steps 5, one sample a step; a tick with no step 5 (the settling) is not counted.
+
+NOT REACHED BY PICK 2 (STATED, by the code; no test holds it): a ride that has passed facing_flip_deadzone to no
+side since he last stood (straight up or down, also a run's first ride) and whose last steps pass it: his
+picture flips as before T; the way is kept. The side before is known to rider.facing alone, which a telling
+writes too, and a memory of it would break R102 (c) (a ride with a side told is, but for his facing, the same
+ride). The cure, if wanted: one more word of the contract (the side ridden), the contract builder's.
+
+THE TESTS
+- RED FIRST (commit 98d094bd, MEASURED on 51173862's src, committed 9:26 PM): tests/sim/rider/let-go.test.ts, 9 clauses,
+  5 failed ((a) a short turn is not kept, (d) the look back through a rest, (e) the side, (f) a side told, (g)
+  one fact), 4 passed ((b) a longer turn kept, (c) a tap and a first ride, (h) a carry, (i) nothing held
+  standing): the four that stand as built. Clause (j) (a let-go that flipped no side leaves a telling's side)
+  joined with the cure and was never red: it guards pick 2 against the simpler rule.
+- tests/sim/rider/lift-measure.test.ts: the real step is now held to T's own sum to the bit in all 8,976 lifts
+  (clause 1); "BEFORE T" is the sum of the old law (held to the real step at 51173862); W, S, T+ stay sums.
+  Clauses (2), (3), (5) read BEFORE T where they read the step; (4), (5), (6) also hold the real step to T.
+  The sum's own start was mended (a let-go inside a run's first rider_stop_s steps: at rest before, so kept).
+- No other test of mine was touched: dir.test.ts and face-told.test.ts pass as they stood.
+
+THE MEASURE, BEFORE T AND AS BUILT (MEASURED: `LIFT_TABLE=/tmp/o-box/lift-table-T.md npx vitest run
+tests/sim/rider/lift-measure.test.ts`, 7 passed; each cell the median / the most in degrees / lifts over 30
+degrees; the scripts are my picks, as in the entry below, and an ALL line is a count of scripts, not of real lifts)
+
+| the lifts | n | BEFORE T | AS BUILT (T) | W | S | T+ |
+|---|---|---|---|---|---|---|
+| TOUCH, ALL | 4800 | 5.2 / 180.0 / 440 (9.2 %) | 2.2 / 44.1 / 72 (1.5 %) | 5.8 / 180.0 / 557 (11.6 %) | 2.2 / 180.0 / 92 (1.9 %) | 2.6 / 180.0 / 164 (3.4 %) |
+| TOUCH, ALL, held to the way he HELD before the thumb came loose | 4800 | 8.9 / 180.0 / 790 (16.5 %) | 0.0 / 180.0 / 38 (0.8 %) | 9.5 / 180.0 / 900 (18.8 %) | 0.0 / 37.7 / 18 (0.4 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| CONTROLLER, ALL | 4032 | 76.1 / 180.0 / 2298 (57.0 %) | 1.5 / 180.0 / 276 (6.8 %) | 76.1 / 180.0 / 2298 (57.0 %) | 1.5 / 180.0 / 336 (8.3 %) | 2.1 / 180.0 / 408 (10.1 %) |
+| CONTROLLER, ALL, held to the way he HELD before the thumb came loose | 4032 | 179.9 / 180.0 / 2548 (63.2 %) | 0.0 / 180.0 / 204 (5.1 %) | 179.9 / 180.0 / 2548 (63.2 %) | 0.0 / 60.2 / 144 (3.6 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| TAPS, ALL | 72 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 180.0 / 32 (44.4 %) | 0.0 / 0.0 / 0 (0.0 %) |
+| FLICKS, ALL | 72 | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 180.0 / 32 (44.4 %) | 0.0 / 0.0 / 0 (0.0 %) | 0.0 / 180.0 / 32 (44.4 %) | 90.0 / 180.0 / 64 (88.9 %) |
+
+- TOUCH: over 30 degrees from the way he rode, 440 (9.2 %) before, 72 (1.5 %) now, the most 44.1; from the way
+  he HELD, 790 (16.5 %) before, 38 (0.8 %) now: the 38 are rolls of 6 ticks, longer than the look back.
+- CONTROLLER: from the way he held, 2,548 (63.2 %) before, 204 (5.1 %) now: sticks loose longer than 4 ticks.
+- THE COST, as measured in the table of 9:17 PM: a tap from a standstill still turns him (0 of 72 lost); a flick
+  out of a ride of 4 ticks (67 ms) or less is lost (32 of 72 scripts: those of 1 to 4 ticks).
+- ONE FIGURE MOVED AGAINST 9:17 PM: the controller's BEFORE T line reads 2,298 over 30 degrees from the way he
+  rode, where it read 2,306. The sum is the same; "the way he rode" is his own places, and through a stick's
+  way back across its middle he now glides the way he held (pick 1). The lines held to the way he HELD are equal.
+
+THE 16 STORED RIDES (MEASURED by replay: `node tools/replay.mjs <file>`, each alone, 9:43 to 9:46 PM; none
+recorded anew): ALL 16 MOVE, each at its second checkpoint, and every end differs.
+replays/: la1-1-all-seed-0, la1-1-death-revive, la1-1-death, la1-1-none-seed-0, la1-5-all-seed-0.
+judged/: la1-1-none-seed-20261202 (ipad, phone-sideways, phone-upright, wide), la1-1-none-seed-20261203
+(phone-upright, wide), la1-10-all-seed-20261203-ipad, la1-5-none-seed-20261202 (ipad, phone-sideways,
+phone-upright, wide).
+- In three the first hand itself comes at another step (la1-1-none-seed-0: 432 to 433; la1-1-none-seed-20261203-
+  phone-upright: 557 to 556; la1-10-all-seed-20261203-ipad: 498 to 532): the play moved, not the key alone.
+  In the other thirteen the second checkpoint is at the same step with another hash; whether the first
+  difference there is the new key or the play is UNKNOWN (not measured), and it does not matter to the count.
+- The played ends (a death in all that end) are NO MEASURE of the game: stored inputs ride blind once the
+  world differs. Each of the 11 judged rides lets go 36 to 378 times, 19 to 253 of them with a turn in the 4 ticks before
+  (STATED: counted from the files' steer inputs by a script of mine, no test).
+
+THE READERS, READ AGAINST "THE WAY KEPT" (STATED: read in the code on this tree; no test of mine rides them)
+- THE BLADE ON THE GROUND (src/scenes/level/aim.ts, the contract's wayForward): it points rider.dir, so it turns
+  with a roll for its steps (at most 4, 67 ms) and is back on the kept way on the step he lets go, and stays.
+- THE FORWARD WEAPONS (src/sim/weapons/frame.ts, wayForward): the same; a weapon that fires inside the roll's
+  steps still strikes the roll's way. T does not reach that: the samples are not known to be a roll until he lets go.
+- THE OPTION OF l.93 (the right stick or the mouse): the told side is no part of rider.dir and T does not touch
+  it. Nothing of it is kept at a let-go: "When the right stick is let go, facing follows the riding direction
+  again", so the way forward is rider.dir, the kept way, at once. A right stick that swings past
+  gamepad_deadzone tells the other side for the ticks of its swing and then none (src/app/inputs/face.ts,
+  faceOfStick): a flicker of the page's, not kept, not measured, not mine.
+- THE PACK FLANKER (src/sim/enemies/elites/play.ts l.155 to l.164; src/sim/enemies/index.ts, riderLine) and THE
+  DIRECTOR'S HEADING (src/sim/director/index.ts, heading): his velocity while he moves, else rider.dir (the
+  director and riderLine: wayForward). By pick 1 his velocity lies along the kept way from the step he lets
+  go, so both read the kept way from that step on, standing and through the stop. Without pick 1 they would
+  read the roll's way through the stop and the kept way after it.
+
+MEASURED on this tree, alone on the machine, niced (9:32:05 to 9:46:00 PM, /tmp/o-box/rt9.log)
+- `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field`: 96 files passed, 2,038 passed, 1 expected fail (the standing
+  one of way-out-door.test.ts), 0 failed, 0 skipped, 655.40 s.
+- `npm run build`: exit 0.
+- The replay of the 16 stored rides: 16 of 16 differ (above).
+
+NOT RUN: the whole `npm test`; every test folder but tests/sim/rider and tests/sim/field (the weapons', the
+enemies', the director's, the scenes', the bots', tests/sim/integration: each that plays a stored ride will be
+red until its owner records it on the join; tests/sim/integration/stored-rides.test.ts is one by its own
+words); `npm run bots`; the page in a browser; a still of the blade at a let-go.
+UNKNOWN: what a real thumb does (no ride of a hand is in the repo); how the lost flick of 67 ms or less feels;
+how the stop glide of pick 1 looks after a roll.
+
 ## Dec 6, 2026, 9:17 PM MT: THE LIFT, MEASURED (the lead's order of 8:51 PM): a table and a test alone, no rule built
 
 Branch `agent/rider-field-o447`, over 0c7bcf23 (taken for T55). MANIFEST not moved. Never rebased, never forced.
