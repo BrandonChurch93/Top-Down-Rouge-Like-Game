@@ -28,7 +28,11 @@
 //      gave (the event `riderHealed`), in the order told; with the start's keptAlive a hit leaves him no
 //      lower than the contract's floor (or where he stood, if lower); a maximum that rose raised his health
 //      by as much; what is left over is the regeneration of one step at the most, and nothing where his
-//      build holds none: so his health moves by nothing the loop does not tell;
+//      build holds none: so his health moves by nothing the loop does not tell. On a step the wave clock
+//      moved (the loop's step 2 to 11 ran, src/sim/loop/sim.ts) with his regeneration unchanged and not
+//      held (the contract's isRegenHeld), what is left over IS one step's regeneration, or what he lacked
+//      where that is less ("never exceeds missing HP"); and no such step on which he lacked health and
+//      held regeneration passes with his health unmoved;
 //   3. no heal gives more than he lacked; his health never stands over his maximum, and with keptAlive never
 //      at nothing; his maximum stands from `knight_health` to `knight_health` x `max_health_mult_cap`, his
 //      Armour within `armour_cap`, his regeneration within `regen_cap_per_s`;
@@ -48,6 +52,7 @@ import { readFileSync } from 'node:fs';
 import { expect } from 'vitest';
 import { settings } from '../../src/data/index';
 import settingsProvenance from '../../src/data/provenance/settings.json';
+import { isRegenHeld } from '../../src/sim/contract/index';
 import type { SimEvent, State } from '../../src/sim/contract/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { PICKUP } from '../../src/sim/field/index';
@@ -83,6 +88,12 @@ export interface KnightStep {
   maxBefore: number; maxAfter: number;
   /** His build's Armour and regeneration a second, as the step left them. */
   armour: number; regenPerS: number;
+  /** His regeneration a second as the step found it. */
+  regenBefore: number;
+  /** Whether the wave clock moved on the step: the loop's steps 2 to 11 ran, the regeneration among them. */
+  ran: boolean;
+  /** Whether what mends by time was held (the contract's isRegenHeld) before the step or after it. */
+  mendHeld: boolean;
   /** The weapons his build carried after the step. */
   weapons: readonly string[];
   told: Told[];
@@ -93,13 +104,23 @@ export class KnightWatch {
   readonly steps: KnightStep[] = [];
   /** Steps on which nothing of his health moved. */
   quiet = 0;
+  /** Of them: steps on which the wave clock moved, he lacked health, his build held regeneration and nothing held it. */
+  owed: number[] = [];
   readonly first: { hp: number; max: number; derivedMax: number };
+  /** The same after the first step of the ride, and whether a hit was told in it; null before it. */
+  afterFirst: { hp: number; max: number; derivedMax: number; hit: boolean } | null = null;
   private hp = 0;
   private max = 0;
+  private wave = 0;
+  private regen = 0;
+  private held = false;
   constructor(private readonly state: State) {
     this.first = { hp: state.rider.hp, max: state.rider.maxHp, derivedMax: state.build.derived.maxHp };
   }
-  before(): void { this.hp = this.state.rider.hp; this.max = this.state.rider.maxHp; }
+  before(): void {
+    this.hp = this.state.rider.hp; this.max = this.state.rider.maxHp;
+    this.wave = this.state.clock.wave; this.regen = this.state.build.derived.regenPerS; this.held = isRegenHeld(this.state);
+  }
   after(events: readonly SimEvent[]): void {
     const told: Told[] = [];
     for (const e of events) {
@@ -107,11 +128,18 @@ export class KnightWatch {
       if (e.type === 'riderHealed') told.push({ kind: 'heal', amount: e.amount, source: e.source });
     }
     const r = this.state.rider;
-    if (told.length === 0 && r.hp === this.hp && r.maxHp === this.max) { this.quiet += 1; return; }
     const d = this.state.build.derived;
+    if (this.afterFirst === null) this.afterFirst = { hp: r.hp, max: r.maxHp, derivedMax: d.maxHp, hit: told.some((t) => t.kind === 'hit') };
+    const ran = this.state.clock.wave !== this.wave;
+    const mendHeld = this.held || isRegenHeld(this.state);
+    if (told.length === 0 && r.hp === this.hp && r.maxHp === this.max) {
+      this.quiet += 1;
+      if (ran && !mendHeld && r.hp > 0 && r.hp < r.maxHp && d.regenPerS > 0 && this.regen > 0) this.owed.push(this.state.clock.tick);
+      return;
+    }
     this.steps.push({
       tick: this.state.clock.tick, hpBefore: this.hp, hpAfter: r.hp, maxBefore: this.max, maxAfter: r.maxHp,
-      armour: d.armour, regenPerS: d.regenPerS, weapons: this.state.build.weapons.map((w) => w.item), told,
+      armour: d.armour, regenPerS: d.regenPerS, regenBefore: this.regen, ran, mendHeld, weapons: this.state.build.weapons.map((w) => w.item), told,
     });
   }
 }
@@ -121,14 +149,20 @@ export interface KnightTally {
   hits: number;
   /** Hits that took less than they carried, by his Armour; by the cap of a Crushing one. */
   lessened: number; capped: number;
+  /** Of the lessened: hits his Armour would have taken under the plan's share of, which took the share. */
+  shared: number;
   /** Hits that left him at the floor of a ride kept alive. */
   held: number;
   /** Heals and their sum, by the kind of their source. */
   heals: Map<string, { count: number; sum: number; mostInWindow: number }>;
   /** Steps on which his health rose by regeneration alone, and the most one step gave. */
   regenSteps: number; regenMost: number;
+  /** Of them: steps asked to the number (the wave clock moved, his regeneration unchanged and not held); and of those, steps that gave what he lacked, less than a step's. */
+  regenExact: number; regenFilled: number;
   /** Steps on which his maximum rose. */
   raised: number;
+  /** How far his maximum stood under his build's before the first step (the first step raises it). */
+  startedUnder: number;
   floor: number;
   /** The rolling windows of the two caps, in seconds. */
   windows: { mutation: number; kill: number };
@@ -181,15 +215,25 @@ export function askKnight(watch: KnightWatch, keptAlive: boolean): KnightTally {
   const crushingCap = number('crushing_cap_share');
   const windows = { mutation: windowOf(MUTATION_CAP), kill: windowOf(KILL_CAP) };
   const mutationSource = mutationId('');
-  const tally: KnightTally = { hits: 0, lessened: 0, capped: 0, held: 0, heals: new Map(), regenSteps: 0, regenMost: 0, raised: 0, floor, windows, least: Infinity };
+  const tally: KnightTally = { hits: 0, lessened: 0, capped: 0, shared: 0, held: 0, heals: new Map(), regenSteps: 0, regenMost: 0, regenExact: 0, regenFilled: 0, raised: 0, startedUnder: 0, floor, windows, least: Infinity };
   const heal = (kind: string, amount: number): void => {
     const h = tally.heals.get(kind) ?? { count: 0, sum: 0, mostInWindow: 0 };
     h.count += 1; h.sum += amount;
     tally.heals.set(kind, h);
   };
-  // He starts whole, at the maximum his build holds.
+  // He starts whole, and from the first step on at the maximum his build holds. Before it the game lets his
+  // maximum stand where the state was made and follows his build in the first tick (the rider's own PICK,
+  // src/sim/rider/index.ts, init: "he starts on the derived stats as they stand and follows them from the
+  // first tick on (followMaxHp), so a start with Health ranks rides at full health of the larger pool"):
+  // that rise is asked as every rise is, below, and told in the tally (startedUnder).
   expect(watch.first.hp, 'his health before the first step').toBe(watch.first.max);
-  expect(watch.first.max, 'his maximum before the first step').toBe(watch.first.derivedMax);
+  if (watch.afterFirst !== null) {
+    expect(watch.afterFirst.max, 'his maximum after the first step').toBe(watch.afterFirst.derivedMax);
+    if (!watch.afterFirst.hit) expect(watch.afterFirst.hp, 'his health after the first step, no hit told in it').toBe(watch.afterFirst.max);
+  } else {
+    expect(watch.first.max, 'his maximum, of a ride of no step').toBe(watch.first.derivedMax);
+  }
+  tally.startedUnder = watch.first.derivedMax - watch.first.max;
   const least = number('knight_health');
   const most = least * number('max_health_mult_cap');
   expect(watch.first.max).toBeGreaterThanOrEqual(least);
@@ -220,6 +264,7 @@ export function askKnight(watch: KnightWatch, keptAlive: boolean): KnightTally {
         expect(t.taken, `${where}: a hit that takes under nothing`).toBeGreaterThanOrEqual(0);
         tally.hits += 1;
         if (uncapped < t.raw) tally.lessened += 1;
+        if (uncapped < t.raw && t.raw - s.armour < t.raw * share) tally.shared += 1;
         if (asked < uncapped) tally.capped += 1;
         const left = hp - t.taken;
         const stands = Math.max(Math.min(hp, floor), left);
@@ -253,7 +298,15 @@ export function askKnight(watch: KnightWatch, keptAlive: boolean): KnightTally {
     expect(over, `${where}: his health stands at ${s.hpAfter}; the hits and the heals told leave ${hp} of ${s.hpBefore}`).toBeGreaterThan(-NEAR);
     expect(over, `${where}: his health stands at ${s.hpAfter}; the hits and the heals told leave ${hp} of ${s.hpBefore}, and one step's regeneration is ${regen}`).toBeLessThanOrEqual(regen + NEAR);
     if (over > NEAR) { tally.regenSteps += 1; if (over > tally.regenMost) tally.regenMost = over; }
+    // To the number, where the loop's regeneration surely ran and nothing changed or held it.
+    if (s.ran && !s.mendHeld && s.regenBefore === s.regenPerS && hp > 0) {
+      const lacked = Math.max(0, s.maxAfter - hp);
+      const owed = Math.min(regen, lacked);
+      expect(Math.abs(over - owed), `${where}: the hits and the heals told leave ${hp} of a maximum of ${s.maxAfter}; one step's regeneration is ${regen}, so ${owed} is owed, and his health stands at ${s.hpAfter}`).toBeLessThan(NEAR);
+      if (owed > NEAR) { tally.regenExact += 1; if (lacked < regen) tally.regenFilled += 1; }
+    }
   }
+  expect(watch.owed, `steps of the wave clock on which he lacked health, his build held regeneration, nothing held it, and his health did not move (their ticks)`).toEqual([]);
   // Each cap over its rolling window: the heals of its kind in the window that ends at each of them.
   for (const [kind, c] of Object.entries(capped)) {
     const cap = number(c.cap);
@@ -274,7 +327,7 @@ export function askKnight(watch: KnightWatch, keptAlive: boolean): KnightTally {
 /** The tally in words, for a test's print. */
 export function knightTold(t: KnightTally): string {
   const heals = [...t.heals].map(([kind, h]) => `${h.count} of a ${kind} giving ${h.sum.toFixed(2)}${h.mostInWindow > 0 ? ` (at the most ${h.mostInWindow} in a window)` : ''}`).join(', ') || 'none';
-  return `${t.hits} hits took what the plan's formula gives (${t.lessened} lessened by Armour, ${t.capped} by the cap of a Crushing one, ${t.held} leaving him at the floor ${t.floor}); `
-    + `heals: ${heals}; windows of ${t.windows.mutation} s and ${t.windows.kill} s; ${t.regenSteps} steps of regeneration (at the most ${t.regenMost}); `
-    + `${t.raised} rises of his maximum; his health at the least ${t.least}`;
+  return `${t.hits} hits took what the plan's formula gives (${t.lessened} lessened by Armour, ${t.shared} of them to the plan's share, ${t.capped} by the cap of a Crushing one, ${t.held} leaving him at the floor ${t.floor}); `
+    + `heals: ${heals}; windows of ${t.windows.mutation} s and ${t.windows.kill} s; ${t.regenSteps} steps of regeneration (at the most ${t.regenMost}; ${t.regenExact} asked to the number, ${t.regenFilled} of them filling what he lacked); `
+    + `${t.raised} rises of his maximum${t.startedUnder !== 0 ? ` (before the first step it stood ${t.startedUnder} under his build's)` : ''}; his health at the least ${t.least}`;
 }

@@ -14,7 +14,12 @@
 //     line of a clear is paid (`clear_bonus`, `first_clear_bonus`), and no chest left closed pays (G3: "A
 //     non-Victory exit does not pull in loose gold or unopened chests");
 //   he is not asked to rise: the game's first start has bought no revive (G1, l.93: the prompt is shown
-//     "If a charge remains").
+//     "If a charge remains");
+//   his health to the hit he falls by (G1, l.93: "An unrevived final lethal hit goes to the death moment and
+//     Defeat"; watched and asked by tests/data/knight-asked.ts, which says at its head what is asked of every
+//     step): every hit takes what the plan's formula gives, his health moves by nothing but the hits and the
+//     heals told, and a knight who falls falls by a hit, on the tick the run's end names, with his health at
+//     nothing and not under it; no step of the ride comes after.
 //
 // THE SAME ON THE FIRST LEVEL OF THE LAND AFTER AND OF THE LAST LAND, where gold is worth more (game-plan/BALANCE.md l.412: "Every
 // amount is multiplied by the land's gold factor `1 + 0.25 x (land - 1)` (`land_gold_step`)"; G3: "Apply the
@@ -45,6 +50,7 @@ import type { EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/c
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { buildModules, createSim } from '../../src/sim/index';
 import { EveryTickRider } from '../sim/integration/bed';
+import { KnightWatch, askKnight, knightTold } from './knight-asked';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
@@ -63,7 +69,7 @@ const FELL: EndRoute = 'death';
 
 /** An event with what gold was multiplied by on its step: the land's factor and the rider's Gold gain. */
 interface Stamped { e: SimEvent; by: number }
-interface Ride { seed: number; stamped: Stamped[]; events: SimEvent[]; end: RunEnd | null; gold: Gold; wave: number; earned: Record<string, number>; far: number; tilt: string }
+interface Ride { seed: number; stamped: Stamped[]; events: SimEvent[]; end: RunEnd | null; gold: Gold; wave: number; earned: Record<string, number>; far: number; tilt: string; knight: KnightWatch }
 
 const S = settings as unknown as Record<string, { value: unknown } | undefined>;
 const data = buildData();
@@ -91,14 +97,18 @@ describe.each([home.land, home.land + 1, Math.max(...rosters.map((l) => l.number
       // The farthest he came from where he started, in L: that he rides is asked, not taken on trust.
       const from = { x: state.rider.pos.x, y: state.rider.pos.y };
       let far = 0;
+      // The knight's own health, watched step by step (tests/data/knight-asked.ts).
+      const knight = new KnightWatch(state);
       for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
         earned = { ...state.gold.lines };
+        knight.before();
         const turn = (state.clock.tick / ticksOf(ROUND_S)) * 2 * Math.PI;
         const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: Math.round(Math.cos(turn) * tilt.grid), y: Math.round(Math.sin(turn) * tilt.grid) }]);
+        knight.after(report.events);
         far = Math.max(far, Math.hypot(state.rider.pos.x - from.x, state.rider.pos.y - from.y));
         for (const e of report.events) stamped.push({ e, by: land * state.build.derived.goldMult });
       }
-      return { seed, stamped, events: stamped.map((x) => x.e), end: state.run.end, gold: state.gold, wave: state.clock.wave, earned, far, tilt: tilt.name };
+      return { seed, stamped, events: stamped.map((x) => x.e), end: state.run.end, gold: state.gold, wave: state.clock.wave, earned, far, tilt: tilt.name, knight };
     }));
     return kept;
   }
@@ -169,6 +179,35 @@ describe.each([home.land, home.land + 1, Math.max(...rosters.map((l) => l.number
     }
     // Asked of the game's first land; a later land may fell him before he picks anything up.
     if (level.land === home.land) expect(asked).toBeGreaterThan(0);
+  }, RUNS_THE_LOOP_MS);
+
+  it('moves his health by nothing but the hits and the heals it tells, and fells him by a hit, on the tick the end names, with his health at nothing', () => {
+    let fell = 0;
+    let hits = 0;
+    for (const r of rides()) {
+      // The account is asked by tests/data/knight-asked.ts (askKnight); this knight is not kept alive.
+      const tally = askKnight(r.knight, false);
+      hits += tally.hits;
+      expect(tally.hits, `seed ${r.seed}, ${r.tilt}`).toBe(r.events.filter((e) => e.type === 'riderHit').length);
+      const last = r.knight.steps[r.knight.steps.length - 1];
+      if (r.end?.route !== FELL) {
+        // A knight who did not fall stands over nothing to the end.
+        expect(tally.least, `seed ${r.seed}, ${r.tilt}`).toBeGreaterThan(0);
+        continue;
+      }
+      fell += 1;
+      expect(last, `seed ${r.seed}, ${r.tilt}: no step touched his health`).toBeDefined();
+      // He falls on the step that ends the run, by a hit, and stands at nothing: not under it.
+      expect(last!.tick, `seed ${r.seed}, ${r.tilt}`).toBe(r.end.tick);
+      expect(last!.hpAfter, `seed ${r.seed}, ${r.tilt}`).toBe(0);
+      expect(last!.hpBefore, `seed ${r.seed}, ${r.tilt}`).toBeGreaterThan(0);
+      expect(last!.told[last!.told.length - 1]?.kind, `seed ${r.seed}, ${r.tilt}: what the last step told last`).toBe('hit');
+      // And at nothing on no step before it.
+      for (const s of r.knight.steps.slice(0, -1)) expect(s.hpAfter, `seed ${r.seed}, ${r.tilt}, tick ${s.tick}`).toBeGreaterThan(0);
+      if (r.seed === SEEDS[0]) console.log(`first level of land ${level.land}, ${r.tilt}, seed ${r.seed}: the knight: ${knightTold(tally)}`);
+    }
+    expect(fell).toBeGreaterThan(0);
+    expect(hits).toBeGreaterThan(0);
   }, RUNS_THE_LOOP_MS);
 
   it('asks no knight to rise who has no charge', () => {
