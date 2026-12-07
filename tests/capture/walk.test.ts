@@ -2,7 +2,7 @@
 // src/ui/layouts/ as they stand. The whole walk runs in the machine's Chromium (`npm run walk`), not here.
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { LAYOUTS, NOT_IN_PLAN, againstPlan, composedCounts, composedScreens, layoutNames, planScreens, readLayoutName, stillName, walkSteps } from '../../tools/lib/walk-list.mjs';
 import { pngSize, windowNames, windowsAsked } from '../../tools/lib/game-page.mjs';
 import { contactSheet, main, textAsked, wordsAsked } from '../../tools/walk.mjs';
@@ -10,6 +10,15 @@ import { at } from '../../tools/lib.mjs';
 import uiRules from '../../src/data/ui/rules.json';
 import showcase from '../../config/showcase.json';
 import packageJson from '../../package.json';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests read files of the tree (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 for such a
+ * test, none on the runner's own limit; the gate's red of Dec 6, 2026, 7:46 PM MT on walk-holds.test.ts,
+ * 10,943 ms in the whole run and 1,540 ms alone).
+ */
+const READ_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 const names = layoutNames();
 const [firstPct, ...otherPcts] = names.textPcts;

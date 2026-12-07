@@ -208,8 +208,8 @@ describe('what is held of the commit before a ride, by the gate and by the maker
       expect(Object.keys(held).sort()).toEqual(['fault', 'm7', 'marks', 'named', 'reads']);
       expect(held.fault).toBeNull();
       expect(held.m7.fault).not.toBeNull();
-      expect(held.reads.map((r: { row: { step: string } }) => r.row.step)).toEqual(['M3', 'M3', 'M2', 'LEVELS', 'HELD', 'M1', 'M1', 'M1']);
-      // A repo that holds none of the three readers of npm test: each row says so, and none is thrown.
+      expect(held.reads.map((r: { row: { step: string } }) => r.row.step)).toEqual(['M3', 'M3', 'M2', 'LEVELS', 'HELD', 'M1', 'M1', 'M1', 'M1']);
+      // A repo that holds none of the four readers of npm test: each row says so, and none is thrown.
       for (const r of held.reads.filter((x: { row: { step: string } }) => x.row.step === 'M1')) expect(r.row.fault, r.row.key).toContain('could not be read');
       // The code of this repo names no file: the note of what is not written out says so, and is the last line.
       expect(held.named).toEqual({ named: 0, absent: [], fault: null });
@@ -264,7 +264,7 @@ describe('the note of the gate\'s end on what its steps read from git', () => {
 
 /** The names a row of the register may be held by: the keys of the list and the two lists beside it (holdForRides). */
 const KEYS = [
-  ...gitReadList({ planCommit: PLAN, sources, parts, tables, checks, tests: { itemsIndex: null, rampBlobs: null, layouts: null } }).map((r) => r.key),
+  ...gitReadList({ planCommit: PLAN, sources, parts, tables, checks, tests: { itemsIndex: null, rampBlobs: null, layouts: null, mutations: null } }).map((r) => r.key),
   'm7', 'marks',
 ];
 
@@ -272,10 +272,13 @@ describe('the rows of the list for what a test of npm test reads from the commit
   const INDEX = 'research/round7/compose/art/art_index.json';
   const BLOB = '0123456789abcdef0123456789abcdef01234567';
   const LAYOUTS = 'research/round7/compose/layouts';
-  const rows = gitReadList({ planCommit: PLAN, sources, parts, tables, checks, tests: { itemsIndex: INDEX, rampBlobs: [BLOB], layouts: LAYOUTS } }).filter((r) => r.step === 'M1');
+  /** The three files of the planning the mutation pictures' script names in its READS. */
+  const PLANNING = [INDEX, 'research/round7/compose/dk/art.py', 'research/round7/compose/art/artlib.py'];
+  const rows = gitReadList({ planCommit: PLAN, sources, parts, tables, checks, tests: { itemsIndex: INDEX, rampBlobs: [BLOB], layouts: LAYOUTS, mutations: PLANNING } }).filter((r) => r.step === 'M1');
 
   it('holds the planning\'s index by the path the items\' recipe names, the blobs the kit\'s ramps name, and the folder of the planning\'s layouts', () => {
-    expect(rows.map((r) => r.key)).toEqual(['items-index', 'kit-ramps', 'layouts']);
+    expect(rows.map((r) => r.key)).toEqual(['items-index', 'kit-ramps', 'layouts', 'mutation-planning']);
+    expect(rows[3]).toMatchObject({ rev: 'HEAD', paths: PLANNING });
     expect(rows[0]).toMatchObject({ rev: 'HEAD', paths: [INDEX] });
     expect(rows[1]).toMatchObject({ paths: [], blobs: [BLOB] });
     expect(rows[2]).toMatchObject({ rev: 'HEAD', paths: [LAYOUTS] });
@@ -283,27 +286,28 @@ describe('the rows of the list for what a test of npm test reads from the commit
   });
 
   it('says a fault in each row whose word could not be read, and has no such row where none is asked', () => {
-    const none = gitReadList({ planCommit: PLAN, sources, parts, tables, checks, tests: { itemsIndex: null, rampBlobs: null, layouts: null } }).filter((r) => r.step === 'M1');
-    expect(none.map((r) => r.fault)).toEqual([expect.stringContaining('index.path'), expect.stringContaining('gloss_from.blob'), expect.stringContaining('SOURCE')]);
+    const none = gitReadList({ planCommit: PLAN, sources, parts, tables, checks, tests: { itemsIndex: null, rampBlobs: null, layouts: null, mutations: null } }).filter((r) => r.step === 'M1');
+    expect(none.map((r) => r.fault)).toEqual([expect.stringContaining('index.path'), expect.stringContaining('gloss_from.blob'), expect.stringContaining('SOURCE'), expect.stringContaining('READS')]);
     expect(gitReadList({ planCommit: PLAN, sources, parts, tables, checks }).filter((r) => r.step === 'M1')).toEqual([]);
   });
 
   it('gives every row a key of its own', () => {
     expect(new Set(KEYS).size).toBe(KEYS.length);
-    expect(KEYS).toEqual(['sources', 'checks', 'parts', 'levels', 'held', 'items-index', 'kit-ramps', 'layouts', 'm7', 'marks']);
+    expect(KEYS).toEqual(['sources', 'checks', 'parts', 'levels', 'held', 'items-index', 'kit-ramps', 'layouts', 'mutation-planning', 'm7', 'marks']);
   });
 
-  it('reads the three words from the files their readers take them from, as texts, in a folder of its own making', () => {
+  it('reads the four words from the files their readers take them from, as texts, in a folder of its own making', () => {
     const dir = mkdtempSync(join(tmpdir(), 'git-test-reads-'));
     try {
       const put = (path: string, text: string) => { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), text); };
-      expect(testReadsOf(dir)).toEqual({ itemsIndex: null, rampBlobs: null, layouts: null });
+      expect(testReadsOf(dir)).toEqual({ itemsIndex: null, rampBlobs: null, layouts: null, mutations: null });
       put(PHASE2.reads.items, 'export const ROOT = 1;\nexport const ITEMS = { part: \'a/items\', recipe: \'a/items/recipe.json\', out: \'public/assets/items\' };\n');
       put('a/items/recipe.json', JSON.stringify({ index: { path: INDEX, sha256: 'x' }, items: [] }));
       put(PHASE2.reads.kit, '// a kit\nexport const SRC = \'a/kit\';\n');
       put(`a/kit/${PHASE2.reads.rows}`, JSON.stringify({ rows: { 'bar.fill.gold': { kind: 'ramp', gloss_from: { file: 'c.py', blob: BLOB } }, 'bar.fill.red': { kind: 'ramp', gloss_from: { file: 'c.py', blob: BLOB } }, plain: { kind: 'ramp' }, odd: { gloss_from: { blob: 'no name of a blob' } } } }));
       put(PHASE2.reads.screens, `export const SOURCE = '${LAYOUTS}';\n`);
-      expect(testReadsOf(dir)).toEqual({ itemsIndex: INDEX, rampBlobs: [BLOB], layouts: LAYOUTS });
+      put(PHASE2.reads.mutations, `const READS = {\n  table: { file: 'src/data/tables.json', at: ['tables'] },\n  index: { path: '${PLANNING[0]}', rule: '${PLANNING[2]}' },\n  composed: { path: '${PLANNING[1]}', reads: /a/ },\n  writer: { path: '${PLANNING[2]}', reads: /b/ },\n};\nconst AFTER = { path: 'not/of/the/reads.txt' };\n`);
+      expect(testReadsOf(dir)).toEqual({ itemsIndex: INDEX, rampBlobs: [BLOB], layouts: LAYOUTS, mutations: PLANNING });
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 

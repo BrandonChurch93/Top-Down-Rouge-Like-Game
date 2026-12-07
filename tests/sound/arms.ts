@@ -17,6 +17,7 @@ import { STEER_GRID, buildModules, createSim, ticksOf } from '../../src/sim/inde
 import type { InputBody, Modules, RunStart, SimEvent, Slot, State, WeaponsModule } from '../../src/sim/index';
 import { weapons } from '../../src/sim/weapons/index';
 import { BED_SEEDS, EveryTickRider, level, start } from '../sim/integration/bed';
+import { rideBegun } from './read';
 
 export { level, start };
 
@@ -102,6 +103,7 @@ export class AtRider {
 
 /** How long an arm is ridden: the level's own length, or `seconds` of it where a shorter ride is asked for. */
 export function armRide(arm: Arm, seconds: number = level.lengthS, way: Way = 'away'): ArmRide {
+  rideBegun();
   const modules: Modules = { ...buildModules(), weapons: carrying(arm) };
   const seed = BED_SEEDS[0];
   const begun: RunStart = arm.form === 'fusion' ? start : { ...start, loadout: { ...start.loadout, starter: arm.item } };

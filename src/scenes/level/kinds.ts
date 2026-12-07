@@ -170,6 +170,15 @@ export interface DrawItem {
    */
   ash: number | undefined;
   /**
+   * kind enemy, on a figure of a row alone (row-figures.ts; Hazard.figures, src/sim/contract/types.ts; the
+   * lead's ruling of Dec 6, 2026, 3:19 PM MT: "washed pale and see-through, no rim, no bar"): how strong the
+   * figure is laid, over 0 and under 1. The scene thins every part laid for the item to it and lays the
+   * plan's pale neutral over its pictures itself (table.ts, layItem, paleBy): a painter draws the body
+   * whole, walking, and reads nothing for it. Undefined on every other item. Not a word of
+   * src/contracts/world.ts.
+   */
+  pale: number | undefined;
+  /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
    * its death (`mutation_blight`: the Blight's strike at a death, the manager's BUILD-47, point 4); absent on
@@ -332,6 +341,20 @@ export interface DrawItem {
    */
   gates: readonly RingGate[] | undefined;
   /**
+   * kind arenaWall alone (src/contracts/world.ts, WorldItem.solids; wall-solids.ts): the solids of the map
+   * that keep their place and reach the band of the wall, each the five numbers of its own item, in the
+   * field's order. Undefined where none reaches and on every other kind. The scene's own list, used again
+   * from picture to picture: a reader reads it and never keeps or writes it.
+   */
+  solids: readonly { readonly x: number; readonly y: number; readonly size: number; readonly x2: number; readonly y2: number }[] | undefined;
+  /**
+   * kinds hazard and warning, on an item listed for a hazard of the state (src/contracts/world.ts,
+   * WorldItem.seen; src/sim/contract/types.ts, Hazard.seen): 'spent' from the tick the hazard's own word
+   * says 'spent' (seenSpent) to the end of its strike: the strike is shown still and hurts no more.
+   * Undefined on a hazard that hurts or can hurt still and on every other kind; never 'hurting'.
+   */
+  seen: 'spent' | undefined;
+  /**
    * kind shot (shot-flights.ts; the effects' painter's ask by the mapper's row O1398): the bow's mouth, the
    * place the scene first saw the missile leave from, in L. With it `angle` says the missile's way (in
    * radians as a sector's `dir`; the way of its last step where it stands for a tick) and `flown` the
@@ -440,10 +463,10 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
@@ -1069,14 +1092,22 @@ export function shortShowTicks(): number {
  * tests/world/effects/rings.test.ts, and a word added on one side alone turns it red): it is a look of its
  * own on the kind `ring`, as RING_GOING and RING_COMING are; a painter is named for it by
  * ('ring', RING_STONE_BOUNCE). To undo: the word into RING_LOOK_WORDS on the day the effects' list has it.
- * (2) The stone's new way is NOT at hand: the event carries a place and no way (src/sim/contract/events.ts,
- * weaponFired), and the scene does not guess which of the stones in flight bounced; `angle` is 0. A need of
- * the contract, listed in the report. (3) It is listed among the scene's own marks, where every ring that
+ * (2) The stone's new way is the event's own `way` where the rules tell one (T55; src/sim/contract/events.ts,
+ * weaponFired.way, which came of this need): `angle` that way and `size2` WAY_TOLD; where the event tells none
+ * (a return on a lone target), `angle` 0 and `size2` WAY_NOT_TOLD: the scene does not guess which of the
+ * stones in flight bounced. `stateSince` is the rules' tick of the bounce. (3) It is listed among the scene's own marks, where every ring that
  * is no take's is (over the knight). (4) Its size is the scene's loose length, a spark's.
  */
 export const RUNE_STONES_LOOK = 'rune_stones';
 export const RUNE_STONES_BOUNCE = 'bounce' satisfies WeaponBeat;
 export const RING_STONE_BOUNCE = 'stoneBounce';
+/**
+ * WHETHER `angle` TELLS A WAY, in `size2` of a ring of the look `stoneBounce` (src/contracts/world.ts, the
+ * sentence at that look: "`size2` 1 where `angle` is told, `size2` 0 and `angle` 0 where it is not. So a
+ * painter reads `size2` before `angle`"): the contract's two words, no number of the game.
+ */
+export const WAY_TOLD = 1;
+export const WAY_NOT_TOLD = 0;
 
 /**
  * WHEN A SMALL HEALTH BAR IS LIFTED OVER A RAISED POSE, AND HOW (the lead's ruling of Dec 6, 2026, 4:21 AM MT,
@@ -1578,6 +1609,12 @@ export const SWORD_LOOK = 'greatsword';
  * reads it (the lead's bound of Dec 6, 2026, 10:37 AM MT).
  */
 export const SHAPE_REACH = 'reach';
+
+/**
+ * The rules' phase of a weapon's shape that warns and cannot hit yet (src/sim/contract/types.ts,
+ * WeaponShape.phase), as the item's `state` says it. A shape in it has no reach twin (model.ts, shapes).
+ */
+export const SHAPE_TELL = 'tell' satisfies WeaponShape['phase'];
 
 /**
  * The knight's weapons' shapes that are listed A SECOND TIME, ON THE GROUND UNDER THE DANGER MARKS, each by

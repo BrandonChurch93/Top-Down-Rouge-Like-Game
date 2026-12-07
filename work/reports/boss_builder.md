@@ -1,5 +1,296 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 74: CROSSED GRAFT'S SEAM IS SAID AMONG THE FIGHT'S GROUNDS (R26's writer; O275, O1834), A RULE MOVER; MAIN 6315bbcc MERGED (Dec 6, 2026, 9:04 PM MT)
+
+THE HEAD: agent/boss-39, ONE sha over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (T54 landed; fetched by its
+full sha after the free space was said to the lead: 2.1 GB, under 4 GB). The commits over main, in order:
+- 95dadf1c: the merge of main into 317d79ea (J 73). Against main it differs by this report alone.
+- 7ef665ad: RED FIRST, tests alone. tests/sim/boss/breaker-la2.test.ts (5 new cases, the 14 old kept) and
+  tests/sim/boss/grounds.test.ts (new, 4 cases).
+- cae84ff4: the code and the ride. src/sim/boss/grounds.ts (new), src/sim/boss/breaker-la2.ts,
+  tests/sim/boss/breaker-la2-ride.test.ts (new).
+- this report.
+src/data/MANIFEST.json is NOT moved. No file outside src/sim/boss/, tests/sim/boss/ and this report is moved.
+
+WHAT IT HOLDS.
+- src/sim/boss/grounds.ts: the fight's writer of the contract's key BossFight.grounds (R26): `groundAt(fight,
+  id)`, `showGround(fight, ground)` (a ground shown again under its id stands in its own place),
+  `hideGround(fight, id)` (the key is deleted with the last ground: never an empty list).
+- src/sim/boss/breaker-la2.ts: the seam of Crossed Graft is a ground. `SEAM_KIND` = 'seam', `SEAM_STATES` =
+  ['crossed', 'returned'], `SEAM_ID`. Shown in `after`, on the tick the seam is locked: a capsule of the
+  seam's two ends with r 0, `since` the lock's tick, `until` the fill's end, `side` the rider's side at the
+  lock (LA2-blackwood-weald.md l.32 "light the nearer side's ticks first"; left out where he stands on the
+  line itself: "Absent: no side is told"), no `state` (the first state). `state` and `stateSince` are said in
+  `beat` on the tick of each crossing: 'crossed' at the first (l.33 "the far ticks turn into return arrows"),
+  'returned' at the return. Taken out, the key with it: in `resolved` (the step of the tick `until`), in
+  `rose` (a Rise again), in a new seam `over` (the Sentinel's death) and in `begin`.
+- GraftOwn (fight.own['breaker.la2']) is as it was: no rule reads the ground, the ground reads the rule.
+
+A RULE MOVER, of the hash alone: BossFight.grounds is hashed where given, so the state's hash moves on the
+ticks a seam is shown (the fill of Crossed Graft, the Breaker of land 2) and on no other tick. No event, no
+number, no body's place and no stream of the rng is moved (STATED: the diff of breaker-la2.ts adds writes of
+the key alone). THE STORED RIDES: MEASURED by a read of `start.level` in every .json of replays/ and judged/
+(16 files: LA1.1 ten, LA1.5 five, LA1.10 one): none starts in land 2, so none meets Crossed Graft;
+tests/capture/players-ride.test.ts is in the list below, green. `npm run replay` is NOT RUN.
+
+MEASURED, Dec 6, every run niced and ALONE (beside a run only reads: rg, sed, python reads, and the writing
+of the new ride test's file, which the run then under way had not listed):
+- RED FIRST on the tree of 7ef665ad (committed 8:34 PM MT): `nice npx vitest run tests/sim/boss/breaker-la2.test.ts
+  tests/sim/boss/grounds.test.ts`: the 5 new cases of breaker-la2 red of 5, the 14 old green; grounds.test.ts
+  failed whole on the module it asks for.
+- THE SAME TWO FILES on the code: 2 files, 23 passed (19 and 4), 0 failed.
+- MUTANTS of breaker-la2.ts against breaker-la2.test.ts, one at a time, the file put back after each (cmp):
+  10 of 10 red. `resolved` keeps the ground; `rose` keeps it; the death keeps it; the first crossing unsaid;
+  the return unsaid; no side; the side turned; never shown; `until` one tick late; `stateSince` one tick
+  early.
+- THE RIDE, `nice npx vitest run tests/sim/boss/breaker-la2-ride.test.ts` (8:48 PM MT, /tmp/g164.log): 1
+  file, 1 passed, 48.07 s. The real loop (createSim on buildModules), LA2.7 (the level of land 2 that has the
+  Breaker earliest in its list: fight 0), the bed's every-tick rider, the bed's two seeds, keptAlive the one
+  switch: `groundStrays(state.boss, tick)` and the bed's `eventFaults` find no fault on any step; the seam's
+  ground stands exactly while a seam is shown and is that seam. PRINTED by the run, held by the test only as
+  "more than none": 104 seams shown (73 on seed 20261202, 31 on seed 20261203); the states come to: 'crossed'
+  and 'returned'. TWO MUTANTS against the ride, both red: `resolved` keeps the ground ("tick 13540: a ground
+  stands and no seam is shown"); the return unsaid.
+- THE LISTS ON cae84ff4 (the tree of this head less this report), `nice npx vitest run tests/sim/boss
+  tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`
+  (8:52 to 9:04 PM MT; /tmp/g165.log): 284 files: 280 passed, 0 failed, 4 skipped; 4,727 passed, 0 failed, 37
+  skipped, 11 todo (4,775); 751.65 s; exit 0.
+- `nice npx tsc --noEmit` on cae84ff4: exit 0. `nice npm run build` on cae84ff4: exit 0 (/tmp/g163.log).
+- THE SAME LISTS ON THE MERGED MAIN 95dadf1c (8:20 to 8:32 PM MT; /tmp/g161.log): 282 files: 278 passed, 0
+  failed, 4 skipped; 4,717 passed, 37 skipped, 11 todo; 730.24 s; tsc exit 0.
+- Free disk after it: 1.8 GB (under 3 GB, said; the lead's floor of 1.2 GB kept; no new clone or tree).
+NOT RUN: the whole `npm test` (the lead's word of 3:36 AM); `npm run replay`; the marks measure (this rev
+lays no hazard and moves no mark).
+
+PICKS (2, both in comments of src/sim/boss/breaker-la2.ts, with the file and the line):
+1. `SEAM_ID` (the comment at l.61): every seam of the fight says the one id 0, the loops told apart by
+   `since` (types.ts FightGround `id` "a whole number its owner gives"; LA2 l.32 "Once after B3 recovery":
+   never two seams at once). Undo: a count of fills in GraftOwn.
+2. `seamGround` (the comment at l.95): the ground stands for the fill alone, not through the hold the return
+   earns (LA2 l.33, l.34: the ticks, the arrows and the roots are the fill's; the hold is the Sentinel's
+   pose). Undo: `until` moved to the hold's end in `resolved`, the ground taken out in `closed`.
+
+THE MAPPER'S TWO UNKNOWNS ON O1154 (his mail of 6:14 PM), STATED from this file and MEASURED by ancestry:
+- "the Bridge's reading moved by the merge": J 48 (a) below: the Bridge's 6.80 s was a fault of J 47 against
+  the gates, mended in 01968be2. `git merge-base --is-ancestor 01968be2 6315bbcc`: under main.
+- "the scan of all lands committed": J 48 (b): tests/sim/boss/still-knight-lands.test.ts and
+  still-knight-giants.test.ts, da8e5a04 (thinned for a whole run in 8823bee9 and 3ac379a0, the whole lattice
+  behind STILL_KNIGHT=all). `git merge-base --is-ancestor da8e5a04 6315bbcc`: under main. Both files are in
+  the folder list above.
+
+NOT DONE:
+- The scene's reading of the key (the mapper's O1835) is the scene builder's: told to him in one line (kind
+  'seam', a capsule of r 0, states absent, 'crossed', 'returned' with stateSince, side the rider's at the
+  lock, id 0 for every seam).
+- O1828 (a stun in a signature's own beat, land 2): my next row. O1826, O1827, O1512: open.
+- O1300 (the Quake's hole of LA7): the contract builder handed his flip 12d5bc7b for T55 at 8:49 PM (his
+  mail); not taken by the lead when this was written, so nothing of it is built here. When I write the hole,
+  the five `wholeOf` lines of my helpers (marks-seen.ts, marks-window.ts, beat-travel-mouth.test.ts) are mine
+  to turn.
+- The Powder Ring sha of the boss roles builder: none named to me yet; the marks and my folder are measured
+  on it when it is.
+
+## J 73: THE KEGS OF THE POWDER RING, READ; MY LISTS ON THE MERGED MAIN d76bc4f5 (Dec 6, 2026, 5:03 PM MT)
+
+THE HEAD: agent/boss-39 2b4fb33ad2eb825f471f5d180793d9fcec794761, the merge of main
+d76bc4f5fa369c3bba11f42389b0def180772ee1 (T53 landed; fetched by its full sha) into faf2f50e. Against main it
+differs by this report alone (MEASURED when merged: `git diff --name-only d76bc4f5 HEAD`). No file of src/ or
+tests/ is moved by me in this rev: NO RULE MOVES, src/data/MANIFEST.json is not moved.
+
+MEASURED on 2b4fb33a, Dec 6, the run ALONE (beside it only reads: rg, sed, one python read, one `gh api` read
+of work/OWED.md at agent/phase2-map), niced:
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts` (4:50 to 5:01 PM MT; /tmp/g159.log): 273 files: 270 passed, 0 failed,
+  3 skipped; 4,575 passed, 0 failed, 31 skipped, 11 todo (4,617); 682.51 s. The 24 reds of J 72 (the stored
+  rides of an old data set) are gone on this head.
+- `nice npx tsc --noEmit`: exit 0. `nice npm run build`: exit 0 (/tmp/g160.log).
+- Free disk after it: 2.1 GB (under 3 GB, said; no new clone or tree).
+NOT RUN: the whole `npm test` (the lead's word of 3:36 AM); the marks measure on this head (it reads nothing
+this merge moved of mine; its last figures are J 72's, on 1d699623).
+
+THE KEGS (the lead's question of 3:24 PM; answered by mail at 4:51 PM; RULED by the lead at 4:52 PM).
+- THE PROBE, STATED (a scratch test of mine in tests/sim/boss/, removed, never committed; no test holds its
+  figures): judged/la1-5-none-seed-20261202-wide.json played step by step through src/sim/index (createSim,
+  buildModules, buildData) to step 13518 (clock tick 13378). On that step the Powder-Badger begins the tell
+  of POWDER RING (card Bo3; four hazards 185 to 188, circles of r 1.5 L, liveAt 13510), not a Keg Lob. The
+  ring: r 6 L, locked. He stands 5.38 L from its middle. His four kegs' middles lie 3.26 L (185), 7.73 L
+  (186), 6.80 L (187) and 4.92 L (188) from it: 187 is 0.80 L past the wall (its circle reaches in and is
+  drawn cut), 186 is 1.73 L past it (nothing of it reaches in: no circle). These are the two of the still.
+- THE PLAN (game-plan/ENEMIES-bosses.md, read): l.375 a Keg Lob's rings fall "each where the rider is at the
+  moment of its throw" (so a lobbed keg is always inside a locked ring); l.395 Powder Ring "When: last of the
+  loop; any range"; l.397 "four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier straight
+  ahead, behind, left and right ... it cowers there clear of its four blasts"; l.127 "No attack lands from
+  outside the ring"; l.154 the clipping. Of a wall inside the plus the plan says nothing.
+- THE RULES (src/sim/boss/bombardier.ts, the roles' builder's, read): `startRing` l.1024 to l.1034 lays the
+  four places at body.pos + awayL along the aim and its three turns with no look at the ring's wall; `lock`
+  (l.600) asks the rider's way out alone.
+- WHOSE: the boss roles builder's row (bombardier.ts and its tests). Nothing of mine holds it; I built
+  nothing.
+- MY PICK, RULED YES by the lead (4:52 PM): "the plus stays whole and its middle is drawn in: before the tell
+  he walks toward the rings middle until he stands no farther from it than the rings r less the cards away
+  (6 less 2.5 = 3.5 L, both read from the data), then tells; the loops order stands." Not each keg drawn in
+  alone: a keg drawn in from 6.80 or 7.73 L lands on his own stand, against l.397. The lead ordered the row of
+  the roles' builder with these words.
+
+MY ROWS OF THE MAPPER'S LIST (work/OWED.md rev 149 of 3:59 PM at agent/phase2-map, read by `gh api`, no
+fetch; it names six rows of mine that wait on nothing). STATED from this report's own sections:
+- O1154 and O1207: built in J 47 and J 48 (the still knight; a run a solid stops ends on its rim), on main.
+- O679: the three built cases tested in J 38, the condition's tests named in J 53.
+- O974: J 39's limits rode in with J 39's later heads (on main).
+- O1512: the step cut by a rise and the real loop with the module's own door: tested in J 57 (on main); "a
+  stored ride on the join": the riders recorded the stored rides anew in T53 (the lead's mail of 3:35 PM),
+  not read by me ride by ride: UNKNOWN whether one of them carries a land's rule.
+- O1300 (the Quake's cut at one made angle) is the ONE OPEN ROW, AND IT WAITS ON THE CONTRACT: my pick of
+  J 42 stands ("one made angle comes with ... the Quake as a HoledShape, where the cut is made once").
+  MEASURED by reading main d76bc4f5: src/sim/contract/types.ts holds `HoledShape` (l.951) and `HazardShape`
+  (l.964), but `Hazard.shape` is still `AnyShape` ("Laid BESIDE AnyShape and read by nothing yet"), so a
+  hazard cannot carry the hole yet. Asked of the lead in the hand-in's line, with my pick.
+
+PICKS: 0 new. NOT DONE: nothing built in this rev; O1300 (waits, above); the whole `npm test`.
+
+## J 72: MY FULL MEASURE ON THE FIRST HEAD OF T53, trial/t53 1d699623 (Dec 6, 2026, 3:09 PM MT)
+
+THE ORDER: the lead's mail of 2:41 PM ("trial/t53 = 1d69962390fcda9e4e4d4a4ccc46800800ee3726 (tree
+6a9e82bf1178665a216b400b76bf7c0f443b0833 ...) YOUR ORDER: your full measure on this head, alone, niced; each
+red by file and test; the hours of your run from clock reads").
+
+THE HEAD: fetched by its full sha (commits and trees alone, then 1,134 blobs of my sparse paths by oid; said
+to the lead before the fetch, free disk 2.7 GB then). MEASURED: `git rev-parse HEAD^{tree}` on it is
+6a9e82bf1178665a216b400b76bf7c0f443b0833, the tree the lead named. My J 71 61912407 lies under it; the report
+commit c02d1956 does not (a report alone). It was measured DETACHED in my one work tree, as it stands, with
+no line of mine on it; agent/boss-39 was not merged with it and holds this report alone above c02d1956.
+NO CODE AND NO TEST IN THIS REV.
+
+THE HOURS, from clock reads: fetch 2:41 PM; tsc 2:42:05 to 2:42:17 PM; the marks measure 2:42:17 to about
+3:01 PM (seen ended at 3:01:22); the folder and the quick list 3:01:28 to about 3:08 PM (seen ended at
+3:08:35); the build 3:08:40 to 3:09:07 PM. In all 2:41 to 3:09 PM, 28 minutes. Every run niced; each ALONE
+but the measure's two processes, which ran side by side as in J 67 to J 70.
+
+MEASURED on 1d699623:
+- `nice npx tsc --noEmit` exit 0.
+- The full marks measure, the J 67 command in two processes (`BOSS_MARKS_MEASURE=all
+  BOSS_MARKS_WINDOWS=phone-upright,phone-sideways BOSS_MARKS_NEAR_L=1.0 BOSS_MARKS_CAP_WHATIF=1.35 nice npx
+  vitest run tests/sim/boss/marks-in-window.measure.test.ts` and the same with `ipad,wide`): 19 passed of 19
+  in each, 0 failed; 1,138.84 s and 1,121.97 s (/tmp/g156a.log, /tmp/g156b.log).
+- ITS TABLES MOVED against J 70's on the landed main (`diff /tmp/g132/all7.md /tmp/g132/all8.md` 152 lines;
+  `diff /tmp/g132/marker7.md /tmp/g132/marker8.md` 26 lines): T53 moved rules the rides read. The clauses
+  hold as before:
+  - CLAUSE (1), counted strikes (reached his body + passed within 1.0 L, of all): upright phone 160 + 234 of
+    1,224 (was 158 + 234 of 1,216); sideways phone 225 + 277 of 1,242 (217 + 278 of 1,231); iPad 623 + 1,105
+    of 4,004 (623 + 1,109 of 4,007); computer 558 + 1,170 of 3,723 (556 + 1,167 of 3,718). With a warning
+    shorter than its tell: 0 on every window. With no part of the mark seen before, or no mark: 0 on every
+    window. MEASURE-UNWARNED: none.
+  - CLAUSE (2), marks' steps with no part in the window: upright phone 9,208 of 87,791 (was 9,196 of
+    87,239); sideways phone 0 of 85,763; iPad 0 of 242,223; computer 0 of 226,938. The five cards of the
+    upright phone that hold them: Pike Wall 8,325 of 27,520 (nearest 5.61 L), Gate Thrust 569 of 32,481
+    (6.30 L), Powder Ring 169 of 3,408 (5.92 L; was 157, 5.64 L), Rookery Call 45 of 606 (5.94 L), Swoop 100
+    of 1,628 (5.72 L). The nearest of all 5.61 L from his body's rim, against the reach 3.5 L.
+  - THE MARKER'S STEPS (share 0.33, reach 3.5 L, read from the data): upright phone 1,486 of 87,791 (hidden
+    by the share or more 21,107; with its own chevron 285); sideways phone 365 of 85,763; iPad 611 of
+    242,223; computer 0 of 226,938 (was 128: the Bombardier's Fuse Roll on the computer no longer comes
+    under it).
+  - The rides by seed: 86 rows of card and window on seed 20261202, 11 on 20261203, 2 on 20261204, 1 on
+    20261205 (the Runner's Caltrop Spill on the iPad; it rode 20261207 before).
+- The folder and the quick list (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`, /tmp/g157.log): 273 files:
+  269 passed, 1 failed, 3 skipped; 4,546 passed, 24 failed, 36 skipped, 11 todo; 420.07 s.
+  EVERY FILE OF tests/sim/boss/ PASSED; tests/sound/owed.test.ts and enemy-hit-kind passed.
+- `nice npm run build` exit 0. Free disk after it 2.1 GB.
+
+THE 24 REDS, ALL OF ONE FILE, tests/capture/players-ride.test.ts (the capture builder's): the stored rides
+are refused as made on another data set ("refused (ReplayDataSetError): This replay was made o..." in the
+log; three guard cases end on "There is no window \"null\" in the config", which follows from the same
+refusal: STATED, read in the log, not traced). The lead's mail names the cure for the second head ("the
+stored and judged rides recorded anew"). By test:
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261202-ipad.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261202-phone-sideways.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261202-phone-upright.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261202-wide.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261203-phone-upright.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-1-none-seed-20261203-wide.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-5-none-seed-20261202-ipad.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-5-none-seed-20261202-phone-sideways.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-5-none-seed-20261202-phone-upright.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > judged/la1-5-none-seed-20261202-wide.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-1-all-seed-0.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-1-death-revive.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-1-death.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-1-none-seed-0.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > every stored ride is a player's ride > replays/la1-5-all-seed-0.json passes the guard, played whole
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > RED FIRST: a start that holds no tray's foot where its window's view has one is no player's ride, and is not played
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a cap row that is not the window's is named
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a file that plays again otherwise than its checkpoints is named
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a ride with the knight kept alive is a test's, not a player's
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a start under another kind of bar than the level's first is no player's start
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a start whose view is no window's of the config is named with the nearest window and what differs
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > a view input the bar's rule does not give on that step is named with its step
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > passes a stored ride cut at a checkpoint, and names its window
+  - tests/capture/players-ride.test.ts > the guard of a player's ride > with a bar's rule that owes a view on a step: the file without it lacks it, the file with it passes, the file with another does not
+
+NOT DONE: the whole `npm test` NOT RUN (the trial's). Nothing of mine is owed on this head by this measure.
+
+## J 71: A MARK LAID AS SEVERAL HAZARDS IS ONE MARK TO THE LOOK (PIECE_OF): ONE TELL, ONE STRIKE, ONE END (Dec 6, 2026, 12:04 PM MT)
+
+THE ASK: the boss roles builder's mail of 11:48 AM (the Courtier's Lure Bolts, the lead's YES to him of
+11:42 AM: the arc laid as several capsules; "a bolt of n pieces would say n tells on one tick and n
+strikes", and `enemy_la7_lantern_courtier|Tracking Burst|tell` and `|strike` are keyed cues). THE LEAD'S
+WORD to me, 11:54 AM: "YOUR PICK YES: build the one line in sayMarks for the pieces of a mark (one tell, one
+strike, one end), red first, on agent/boss-39 above 76f20b8b, hand it as J 71; the cut takes J 70 if J 71
+is not measured in time".
+
+THE HEAD: agent/boss-39 = 76f20b8b (J 70, the landed main 7e5612b0 in it) and on it ONE rev,
+61912407117f861425a55075ef00645635da9afa, then this report. TWO FILES: src/sim/boss/beats.ts,
+tests/sim/boss/beats.test.ts. src/data/MANIFEST.json, work/PICKS.md, tests/sound/owed.json: not touched. No
+file of another touched.
+
+WHAT IT HOLDS:
+- beats.ts l.210, `PIECE_OF` (= 'pieceOf'): the word of Hazard.own by which a file says that a hazard is a
+  further piece of a mark it laid as several hazards; its value is the id of the mark's FIRST hazard, which
+  carries no word. The name is the one the boss roles builder asked.
+- beats.ts l.232, sayMarks folds the pieces into one mark: it stands while ANY of its hazards stands; it is
+  live from the look that finds the first of them live, whichever piece that is; its beats are said under
+  the first of its hazards that stands (the state's list is in id order), so the tell carries the first
+  hazard's place and liveAt. One 'tell', one 'strike', one hazardEnded.
+- WHERE I TURNED HIS PICK: he offered a piece that is merely hushed, the end then said when the FIRST piece
+  is over, "a few ticks before the last", or a second word `pieceLast`. Folding needs no second word and
+  says the end with the last piece.
+- A mark whose first hazard is gone stays live, if it was, while a further piece still in its tell stands:
+  no second strike. This holds only for a hazard that carries the word; a hazard that is its own mark reads
+  as it always did (the same lines as before for it).
+- NO FILE WRITES THE WORD YET (MEASURED: `rg -n "PIECE_OF|pieceOf" src` names beats.ts, and in
+  lords/baron.ts a function of that name that is no word of a hazard): the rev moves nothing that is sent
+  today. The pieces themselves, their shared hit (Hazard.group), the way out and the drawing are the boss
+  roles builder's.
+- beats.test.ts, six new cases, values read off the state: (1) one tell under the first hazard with its
+  liveAt, the memory holds one mark and is plain values; (2) one strike on the look that finds the first
+  live, none as the others go live; (3) a further piece live before the first says the one strike; (4) no
+  end while a piece stands, no second strike from a piece still in its tell after the first is gone, ONE
+  end with the last, as hit or not as the look is told; (5) two marks of pieces are two marks, and a hazard
+  with no number under the word is its own; (6) a piece in `silent` says nothing and holds no mark up. The
+  file's watch of every middle boss (two loops of each fight) now folds pieces the same way, so that the
+  bolts do not turn it red when they come.
+
+PICK, 1 NEW (beats.ts l.227, in the comment, with game-plan/boss-cards/LA7-gloaming-glade.md l.76 and
+events.ts, hazardEnded "a lasting thing is gone"): the end of a mark of pieces is said when the LAST piece is
+gone, not the first; the plan names no moment for it. To undo: end it with its first hazard.
+
+MEASURED on 61912407 (the working tree it was committed from, unchanged between the runs and the commit):
+- RED FIRST, the tests before the code: `nice npx vitest run tests/sim/boss/beats.test.ts -t "ONE mark to
+  the look"`: 5 failed, 1 passed, 32 skipped of 38 (case 6 holds before the code too: `silent` was there).
+- `nice npx tsc --noEmit` exit 0, before the runs and again after the build;
+  `nice npx vitest run tests/sim/boss/beats.test.ts` 38 passed of 38.
+- The folder and the quick list, ALONE (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`, /tmp/g154.log): 266 files:
+  265 passed, 0 failed, 1 skipped; 4,522 passed, 0 failed, 22 skipped, 11 todo; 592.11 s. 6 more than
+  J 70's 4,516: the six new cases. The stored rides of players-ride play again as stored.
+- `nice npm run build` exit 0. Free disk 2.7 GB.
+
+NOT DONE: the whole `npm test` NOT RUN (the lead's word of 3:36 AM). The marks measure NOT RIDDEN again on
+this rev: STATED, it reads no attackBeat and no hazardEnded (`rg -n "attackBeat|hazardEnded"` over
+marks-in-window.measure.test.ts, marks-seen.ts and marks-window.ts finds nothing), so J 70's figures on
+3550731f stand for it. The case on the real loop, "one tell and one strike a bent bolt", is the boss roles
+builder's, a `todo` of his until he merges this sha.
+
 ## J 70: THE LANDED MAIN 7e5612b0 (ROUND T52) MERGED INTO agent/boss-39 AND MEASURED AGAIN; MY HAND-IN FOR T53 (Dec 6, 2026, 11:49 AM MT)
 
 THE ORDERS: the lead's mails of 10:11 AM ("merge the landed main when the landing is said and mail that sha"),

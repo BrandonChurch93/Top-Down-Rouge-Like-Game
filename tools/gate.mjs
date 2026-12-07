@@ -85,7 +85,8 @@ export const PHASE2 = {
   // The readers of npm test that read from the commit what their clone did not write out (tools/lib/git-hold.mjs,
   // the rows of M1): each file names, in a constant of its own, where what it reads is said. `rows`: the file of
   // the kit's rows under the folder the kit's builder names (the ramps' test reads it by the same two names).
-  reads: { items: 'pipeline/art/items.mjs', kit: 'pipeline/art/ui_kit.mjs', rows: 'kit.json', screens: 'src/ui/carry-screen.mjs' },
+  // `mutations`: the mutation pictures' script, whose READS names the files of the planning it reads.
+  reads: { items: 'pipeline/art/items.mjs', kit: 'pipeline/art/ui_kit.mjs', rows: 'kit.json', screens: 'src/ui/carry-screen.mjs', mutations: 'pipeline/mutation-pictures.mjs' },
   // The riders' ride of every level: `npm run levels`, bots/levels.mjs (the manager's answer of Dec 3, 2026, 1:16 AM MT, BUILD-19, 2: the ride
   // has a name of its own, since `probe` is the measurement page of kit/05-ARCHITECTURE.md l.136; the riders' mail of 1:46 AM MT). Its table is
   // committed at `table`; the gate has the run write its own to `out`, so that no tracked file is written here (kit/05-ARCHITECTURE.md l.139).
@@ -532,11 +533,11 @@ export async function holdGitReads(root, cfg, fetch = true) {
 }
 
 /**
- * What three readers of npm test name of the commit (the rows of M1 of gitReadList), each read from the file
+ * What four readers of npm test name of the commit (the rows of M1 of gitReadList), each read from the file
  * its reader takes it from. The readers' files are read as texts and are not loaded: the gate's first minutes
  * run no code of the game. Each is null where its file or its word could not be read.
  * @param {string} root
- * @returns {{ itemsIndex: string | null, rampBlobs: string[] | null, layouts: string | null }}
+ * @returns {{ itemsIndex: string | null, rampBlobs: string[] | null, layouts: string | null, mutations: string[] | null }}
  */
 export function testReadsOf(root) {
   const R = PHASE2.reads;
@@ -551,7 +552,11 @@ export function testReadsOf(root) {
   const src = constOf(textOf(R.kit), 'SRC');
   const rows = src ? jsonOf(`${src}/${R.rows}`)?.rows : null;
   const blobs = rows && typeof rows === 'object' ? [...new Set(Object.values(rows).map((r) => r?.gloss_from?.blob).filter((b) => typeof b === 'string' && /^[0-9a-f]{40,64}$/.test(b)))] : null;
-  return { itemsIndex: typeof index === 'string' && index ? index : null, rampBlobs: blobs, layouts: constOf(textOf(R.screens), 'SOURCE') };
+  // The mutation pictures: `READS` of the script names each file of the planning by a `path` (its index, the
+  // composing's script, the cache's writer); its test reads the first of them by the recipe the script makes.
+  const reads = /^const READS = \{\n([\s\S]*?)\n\};/m.exec(textOf(R.mutations) ?? '')?.[1] ?? null;
+  const planning = reads === null ? [] : [...new Set([...reads.matchAll(/\bpath: (['"])([^'"\n]+)\1/g)].map((m) => m[2]))];
+  return { itemsIndex: typeof index === 'string' && index ? index : null, rampBlobs: blobs, layouts: constOf(textOf(R.screens), 'SOURCE'), mutations: planning.length > 0 ? planning : null };
 }
 
 /**

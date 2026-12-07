@@ -14,8 +14,12 @@
 // 044 set anew, is read from that addendum's own line and must be REFUSED by the same measure: that is what
 // addendum 044 cured, and what a setting moved back would bring again.
 //
-// NOT HELD HERE: the easing the second screens helper lays over the stage's shares where he draws the words
-// (src/ui/binders, his): when his function stands on a head this folder may read, it is asked here by name too.
+// THE EASING OF THE DRAWN WORDS is the second screens helper's (src/ui/binders/hand-parts.ts, `wordsEased`, his
+// PICK W1: it bends the stage's even words where he draws them; named to this folder by him, Dec 6, 2026,
+// 12:45 PM MT). The lead's word of 12:16 PM names it: "the strike is the step at which the easing of the words by
+// the helper first stands at the second scale". So the same measure is asked of his function too: the stage's
+// words of each step are handed to it as he hands them, and the strike of what it gives back is held to the
+// sparks' step. A bend that moves the strike off the sparks' step goes red here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -24,8 +28,10 @@ import type { Moment } from '../../../src/app/hand-moment/index';
 import { partsOf } from '../../../src/app/hand-moment/parts';
 import type { PartsData } from '../../../src/app/hand-moment/parts';
 import { stageOf } from '../../../src/app/hand-moment/stage';
+import type { Words } from '../../../src/app/hand-moment/stage';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
+import { wordsEased } from '../../../src/ui/binders/hand-parts';
 import { READS_MOMENT_DATA_MS } from './patience';
 
 /** This file reads the data of the settings and an addendum as text: carried files. */
@@ -47,11 +53,17 @@ const LENGTH = ticksOf(settingNumber('level_up_input_opens_s'));
 const entrance = (step: number): Moment<Card> => ({ name: 'entrance', step, steps: LENGTH, since: step });
 const stepsOfEntrance = Array.from({ length: LENGTH }, (_, step) => step);
 
+/** How the words of a step are bent where they are drawn: the stage's own, even; or the helper's easing of them. */
+type Bend = (words: Words) => Words;
+const even: Bend = (words) => words;
 /** The words' size on each step of the moving entrance; null where no words stand. */
-const sizes = (): (number | null)[] => stepsOfEntrance.map((step) => stageOf(entrance(step), false, stageData()).words?.scale ?? null);
+const sizes = (bend: Bend = even): (number | null)[] => stepsOfEntrance.map((step) => {
+  const { words } = stageOf(entrance(step), false, stageData());
+  return words === null ? null : bend(words).scale;
+});
 /** THE STRIKE: the first step on which the words stand at the largest size they reach. */
-function strike(): number {
-  const seen = sizes();
+function strike(bend: Bend = even): number {
+  const seen = sizes(bend);
   const largest = Math.max(...seen.filter((size): size is number => size !== null));
   return seen.indexOf(largest);
 }
@@ -83,6 +95,22 @@ describe('the strike of the words and the sparks (kit/addenda/044, rule 3)', () 
     expect(Math.abs(first - strike())).toBeLessThanOrEqual(ONE_STEP);
     expect(partsOf(entrance(first), NONE, false, d).sparks!.share).toBe(NONE);
     for (let step = NONE; step < first; step += ONE_STEP) expect(partsOf(entrance(step), NONE, false, d).sparks).toBeNull();
+  });
+
+  it('the helper\'s easing of the drawn words (`wordsEased`) first stands at the second scale within one step of the first spark, and nowhere larger', () => {
+    const scales = stageData().headingScales;
+    const seen = sizes(wordsEased);
+    const at = strike(wordsEased);
+    expect(at).toBeGreaterThan(NONE);
+    expect(at).toBeLessThan(LENGTH - ONE_STEP);
+    // The strike is the second scale itself, met on a step: the easing settles each leg on its size.
+    expect(seen[at]).toBe(scales[SECOND]);
+    for (const size of seen) if (size !== null) expect(size).toBeLessThanOrEqual(scales[SECOND]!);
+    expect(seen[at - ONE_STEP] ?? NONE).toBeLessThan(seen[at]!);
+    expect(seen[at + ONE_STEP]!).toBeLessThan(seen[at]!);
+    expect(Math.abs(sparksStep(d) - at)).toBeLessThanOrEqual(ONE_STEP);
+    // His bend keeps the stage's own strike step: the case of the older figure below stands for both.
+    expect(strike(wordsEased)).toBe(strike());
   });
 
   it('refuses the older figure, the line of addendum 037 that 044 set anew: struck with the words\' first step, the sparks were out of step with the strike', () => {

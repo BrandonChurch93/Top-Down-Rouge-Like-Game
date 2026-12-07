@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, pairWords, paintedClear, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type Inked, type PlateWords } from './strip-words';
+import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -174,7 +174,17 @@ export interface Scroll {
   lead?: string;
 }
 
-export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[] }
+/**
+ * A DEPTH OF THE PICTURE (`LayoutElement.depth`, set by a binder): where in `items` the element of that name
+ * stands. `at`: the place in the order where the depth begins, before everything laid at it (`at_depth`) and
+ * before the element's own; `from` to `to`: the element's own items and its children's, `to` not among them;
+ * `rect`: its box in the window, as drawn. A mark (an element with a depth and nothing to draw) has `from`
+ * and `to` alike. A painter seats a guest at `at` (src/ui/paint.ts `Painter.guest`).
+ */
+export interface Depth { name: string; at: number; from: number; to: number; rect: Rect }
+
+/** `depths`: the depths a binder named, in the order met; the key is absent where none was named. */
+export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[]; depths?: Depth[] }
 
 export interface ComposeOptions {
   /** A run is on: the layout's own picture of the field (a stand-in of the composing) is left out; the scene is under it. */
@@ -1020,15 +1030,36 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A plate whose row of the register names how many times its word's size it stands high is laid so, its top edge kept
   // (the lead's rulings of Dec 6, 2026, 7:21 AM MT on the strip "Escaping"; src/ui/strip-words.ts `tallPlates`): the figure is the row's `words_tall`, read here and typed nowhere.
   const tallOf = (el: LayoutElement): number | null => (rowOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 })?.row as { words_tall?: number } | undefined)?.words_tall ?? null;
-  // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, about its own middle
-  // (the lead's order of Dec 6, 2026, 12:03 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
+  // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, upward alone (its foot kept, the piece over it giving the rows)
+  // (the lead's orders of Dec 6, 2026, 12:03 and 2:20 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
   const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
   const tall = tallPlates(tallKinds(slotsClear(carried), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
-  const plated = platedWords(
+  const platedAs = platedWords(
     tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
     (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
   );
+  // Then a boss's name and its plate: the plate as wide as the name and the carry's margin, a name too wide for the bar on two lines on a bar-wide plate
+  // one line higher, what hangs under the plate moved with its foot (the lead's ruling of Dec 6, 2026, 5:41 PM MT; src/ui/strip-words.ts `namePlates`).
+  /** The lines a trial box is told so that the breaker wraps the words in it: more than one. */
+  const WRAPPED = 2;
+  const wideOf = (el: LayoutElement): { said: string; wide: number; size: number; weight: number; line: number } | null => {
+    const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    if (said === null || el.size === undefined || measure === null) return null;
+    const size = sizeAt(el, platedAs);
+    return { said, wide: measure(said, size), size, weight: textPaint(el.style).weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+  };
+  const named = namePlates(platedAs, wideOf);
+  // Then the got-away notice and its plate: the plate as wide as its sentence and the carry's margin, a sentence too wide for the bar on the lines the record's breaker
+  // makes of it on a bar-wide plate as high as its lines, the bar moved with its foot (the lead's order of Dec 6, 2026, 7:30 PM MT; src/ui/strip-words.ts `noticePlates`).
+  const plated = noticePlates(named, (el) => {
+    const of = wideOf(el);
+    if (of === null) return null;
+    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width (two lines told, so the words wrap).
+    const linesIn = (room: number): number => (of.wide <= room ? 1 : (linesTold({ ...el, box: [0, 0, room, of.line * WRAPPED], lines: WRAPPED, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said]).length);
+    return { ...of, linesIn };
+  });
   const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
   // The strip's rooms end where the PAINT ends (the lead's rule of Dec 6, 2026, 1:48 AM MT; `paintedClear`): the part as the register lays it on its box.
   const paintedIn = (el: LayoutElement, box: Rect, on?: string) => paintedClear(layPart(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box), box, clearIn(el, box), on);
@@ -1061,8 +1092,34 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const drawn = layPart(COMMITTED, { part, pt: 1 }, { x: 0, y: 0, width: side, height: side });
     return drawn.kind === 'whole' ? drawn.width : side;
   };
-  const file = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
+  const lined = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
+  // Then the pictures before a plate's words stand with the words, as one group, in the middle of the plate, and a word on more lines
+  // than one by its ink up and down (the lead's order of Dec 6, 2026, 4:12 PM MT on the mount's plate; `plateGroups`): the lines are the breaker's.
+  const linesIn = (el: LayoutElement): GroupLines | null => {
+    const said = saidOf(el);
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    if (said === null || el.size === undefined || measure === null) return null;
+    const [size, weight] = [sizeAt(el, lined), textPaint(el.style).weight];
+    const lines = linesTold(el, lined, said) ?? [said];
+    const starts = lines.map((line) => wordInk(line, size, weight)?.left ?? 0);
+    const ends = lines.map((line) => measure(line, size) - (wordInk(line, size, weight)?.right ?? 0));
+    return { lines, starts, ends, size, weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+  };
+  // A picture is drawn where its file is told below (an item's own file, whole): every other is the stand-in plate alone and no ink of a group.
+  const file = plateGroups(lined, linesIn, (el) => el.picture !== undefined && el.fit === FIT_WHOLE && el.crop === undefined && itemOf(el.picture) !== null);
   const items: Item[] = [];
+  /** The depths a binder named (`LayoutElement.depth`), and what waits to be laid at one (`at_depth`), in the file's order. */
+  const depths: Depth[] = [];
+  const putOff: { to: string; lay: () => void }[] = [];
+  /** The element laid now from `putOff`: it is not put off again. */
+  let laidLate: LayoutElement | null = null;
+  /** Lay what waits for the depth of this name; every one that still waits, where no name is given (the file's end). */
+  const meet = (name: string | null): void => {
+    for (let i = 0; i < putOff.length;) {
+      if (name === null || putOff[i]!.to === name) putOff.splice(i, 1)[0]!.lay();
+      else i += 1;
+    }
+  };
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
@@ -1098,6 +1155,15 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   }
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
+    // LAID AT A DEPTH (`at_depth`, a binder's): not here, but where the depth of that name begins; `meet` lays it.
+    if (el.at_depth !== undefined && laidLate !== el) {
+      putOff.push({ to: el.at_depth, lay: () => { laidLate = el; walk(el, origin, k, alpha, top, within, above); } });
+      return;
+    }
+    laidLate = null;
+    // A DEPTH BEGINS HERE (`depth`, a binder's): what waited for it is laid first, then the element's own.
+    const depthAt = items.length;
+    if (el.depth !== undefined) meet(el.depth);
     const first = items.length;
     // A line has no box of its own: it is placed by the record's box of its two points (lineOf).
     const drawnLine = lineOf(el);
@@ -1130,6 +1196,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     }
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
+    const depth: Depth | null = el.depth === undefined ? null : { name: el.depth, at: depthAt, from: first, to: first, rect };
+    if (depth !== null) depths.push(depth);
     // A control a binder turned off asks the kit's dead state: its dead plate and the dead label's ink, whole.
     // What it holds stays dim (half: the STAND-IN of the state's grey, which no item carries yet), but the
     // words that are part of its label (`as_label`, SCHEMA.md l.59), which are drawn as the label is.
@@ -1498,9 +1566,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     // and so does the box of a control inside a turned piece (NOT BUILT: a turned hit box; the one role the
     // carried files give inside a turned piece is `read`, a card that is read).
     if (el.rotate !== undefined && el.rotate !== 0) tellTurn(items, first, el.rotate, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
+    if (depth !== null) depth.to = items.length;
   }
 
   for (const el of file.elements) if (!spentFade(el, file.elements)) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+  // What waited for a depth no element named: last of all.
+  meet(null);
   readFaces(items, plainFaces);
   // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
   const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
@@ -1551,5 +1622,5 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const row = rowOf(COMMITTED, icon.piece)?.row;
     return row === undefined || row.bleed !== undefined || row.turned === true || seat.includes(icon.piece.part) ? null : iconWidth(COMMITTED, icon.piece, icon.h);
   });
-  return { items, controls, scrolls };
+  return depths.length > 0 ? { items, controls, scrolls, depths } : { items, controls, scrolls };
 }
