@@ -1351,8 +1351,8 @@ export function warning(it: WorldItem, sink: WorldSink): void {
 
 /**
  * The row `warning` by hand, with the keys of a neutral patch's harmless fade laid (numbers.ts, FADE; the
- * mapper's row O1883): for the tests and the dev page, while `FADE.inGame` is false (a sheet to the lead
- * first). Nothing of the game calls it.
+ * mapper's row O1883): for the tests and the dev page, whatever `FADE.inGame` says (true since the lead's
+ * ruling of Dec 7, 2026, 2:33 AM MT: the game's row lays the same). Nothing of the game calls it.
  */
 export function fadeByHand(it: WorldItem, sink: WorldSink): void {
   warningOf(it, sink, true);

@@ -1051,7 +1051,9 @@ export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 // unhook, fold and become flat leaf scraps"; l.544: "3 / 1 / 3 overlay keys"; l.55: "At cutoff, remove the
 // damage mark and leave only a harmless cosmetic fade if the card needs one"; GAME-PLAN-settings.md l.138:
 // "Harmless cues are not grown". No approved picture shows the fade.
-// PICK FADE (mine until ruled; a sheet to the lead first, NOTHING IS WIRED):
+// PICK FADE (the lead looked at its sheet and ruled on Dec 7, 2026, 2:33 AM MT: the keys stand with two
+// cures, IN PLACE and FLAT AND DULL below, and "lay it again and wire it as ONE sha over the scenes
+// c97c7aa1"; WIRED):
 //   `keys`: the keys of the fade in their order, as many as the card's third count of its Frames to draw
 //     (tests/world/marks/fade-keys.test.ts reads the count from the data), each worn for the same share of
 //     the fade: a STEP and no tween, as the plan words keys. Each of the cue's arcs (CUE) becomes one piece,
@@ -1077,9 +1079,10 @@ export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 //     and every piece is near twice as long as broad or more (the test holds the least).
 //   `broad`: a leaf's breadth at its middle, in the cue's line widths (the spark's lozenge is as broad:
 //     SPARK.broad). It is as it was on the sheet the lead looked at, less its pale core.
-//   `inGame`: whether the game's own row lays the keys. FALSE. THE ONE FLAG: true, and a neutral patch on a
-//     whole circle that carries `keptUntil` wears the keys from its `endAt` on; false, it is laid as it
-//     stood (the scene's O1898 alone: "more is shown than slows, for the ticks of the fade, never less").
+//   `inGame`: whether the game's own row lays the keys. TRUE (the lead's ruling above). THE ONE FLAG: true,
+//     and a neutral patch on a whole circle that carries `keptUntil` wears the keys from its `endAt` on
+//     (the scene's O1898 lists it so: src/scenes/level/patch-fades.ts); false, it is laid as it stood
+//     live for the ticks of the fade.
 // To undo: this row, `fadeKey` and the door `fadeByHand` of paint.ts, and the test.
 export const FADE = {
   keys: [
@@ -1088,7 +1091,7 @@ export const FADE = {
     { long: 0.5, line: 1 / 2, leaf: true, core: false },
   ],
   broad: 1.3,
-  inGame: false,
+  inGame: true,
 } as const;
 
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
