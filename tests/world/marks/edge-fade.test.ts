@@ -918,7 +918,7 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
     for (const colour of [N.edge, N.palette.bright]) expect(cut.filter((p) => p.shape === 'sector' && p.colour === colour).length).toBe(1);
   });
 
-  it('a lane, the sink saying a device pixel\'s length: each whole stretch reaches under the fade beside it by the lap and lies inside its line by the lap on either side, and nothing else moves', () => {
+  it('a lane, the sink saying a device pixel\'s length: each whole stretch reaches under the fade beside it by the lap, stretch and fade lie inside the line by the lap on either side, and nothing else moves', () => {
     // The lines are as broad with the pixel said as without: the two listings differ by the lap alone
     // (along: out under the fade; across: inside the line as it came, edge-fade-pixels.test.ts, law 1).
     expect(widths(N, POINT_L, true, POINT_L)).toEqual(W);
@@ -932,10 +932,18 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
     const over = lapped(mark, box);
     expect(over.length).toBe(bare.length);
     let grown = 0;
+    let narrowed = 0;
     over.forEach((p, i) => {
       const b = bare[i]!;
       if (Math.abs(p.sx - b.sx) <= SAME) {
-        expect(p).toEqual(b);
+        // A fade, or a flat step of one: as it was but for its breadth, drawn in by the lap on either side
+        // about the same middle (edge-fade-pixels.test.ts, law 2). Every other part as it was.
+        if (wholeBox(p) || (p.shape !== 'fade' && p.shape !== 'box')) expect(p).toEqual(b);
+        else {
+          expect({ ...p, sy: 0 }).toEqual({ ...b, sy: 0 });
+          expect(Math.abs(b.sy) - Math.abs(p.sy)).toBeCloseTo(LAP * 2, 9);
+          narrowed++;
+        }
         return;
       }
       grown++;
@@ -961,8 +969,9 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
       expect(inPart(b, x, y)).toBe(false);
       expect(over.some((f) => f.shape === 'fade' && f.colour === p.colour && inPart(f, x, y))).toBe(true);
     });
-    // Two stretches a line, two lines.
+    // Two stretches a line, two lines; and their fades.
     expect(grown).toBe(4);
+    expect(narrowed).toBeGreaterThanOrEqual(4);
   });
 
   it('a closed ring, the same: every straight part of its whole stretch is longer by the lap at each end, about the same middle', () => {

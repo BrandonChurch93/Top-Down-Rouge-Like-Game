@@ -36,8 +36,10 @@
 // would bare it), and the rims, and the side the two lines share, are the ground's alone. Over a weapon's
 // look each line is so a quarter of a device pixel narrower, and between two lines a quarter of a device
 // pixel shows that look over the ground's line. With no device pixel said the lap is nothing and a stretch
-// is as broad as its piece, under the later strokes too. A ring's whole stretches are not drawn in (not
-// asked).
+// is as broad as its piece, under the later strokes too. A FADE OF A STRAIGHT PIECE, and each flat step of
+// one, is drawn in the same way: so the dark fade and the pale one beside it share their side but for a
+// quarter of a device pixel (said to the lead: his word was "one shared straight side"). A ring's whole
+// stretches and fades are not drawn in (not asked), nor the shapes of a join.
 // BESIDE THE MARK'S OWN CUT (a hole, a wall: the sink given cuts) a `fade` would be laid whole (hole.ts,
 // cut), so there a run is laid in `steps` flat boxes, which the cut cuts (law 9).
 // A JOIN (the lead's word of Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"): where the
@@ -438,7 +440,8 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       for (const { run, s0, s1 } of runs) {
         for (let k = 0; k < strokes.length; k++) {
           const over = faded[k]![i];
-          if (over) fadeOn(sink, run, over, strokes[k]!.colour, s0, s1, ask.steps);
+          // On a straight piece inside the bare part by the lap, as the whole stretch beside it (the file's head).
+          if (over) fadeOn(sink, run, p.kind === 'bar' ? inside(over, ask.lap) : over, strokes[k]!.colour, s0, s1, ask.steps);
         }
       }
     }
