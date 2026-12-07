@@ -113,6 +113,14 @@ export interface Ride {
   under: number[];
   /** The longest time between two attacks, in seconds: no tell, strike or recovery of the boss in it. */
   idleS: number;
+  /** The places of the boss's loop, counted on the ride: the bag's step at its most, and one. */
+  steps: number;
+  /**
+   * Of one time between two attacks, the ticks in which a low solid of the Breaker's own lay in the field,
+   * at the most; and the ticks in which none lay, at the most: once it was gone, or with none laid.
+   */
+  lowTicks: number;
+  clearTicks: number;
   /** What a tell began without, in words; none where every tell had its counted way out. */
   faults: string[];
   /** How far from his place the game's shove and its hits had him at the most. */
@@ -147,12 +155,14 @@ export function still(w: Field, knight: Vec, recast?: (f: BossFixture) => void, 
     tickWithHits(f);
   }
   if (f.state.boss!.stage !== 'fight') throw new Error(`${w.level}: the fight never started`);
-  const ride: Ride = { tells: [], under: [], idleS: 0, faults: [], moved: 0 };
+  const ride: Ride = { tells: [], under: [], idleS: 0, steps: 0, lowTicks: 0, clearTicks: 0, faults: [], moved: 0 };
   // The low solids are a Breaker's signature's own: a giant's fight of the same land has none.
   const sign = own(f).kind === 'breaker' ? breakerSign(breakerSigns(), w.land) : null;
   const first = own(f).loop;
   let loops = LOOPS;
   let idle = 0;
+  let idleLow = 0;
+  let idleClear = 0;
   let before = own(f).phase;
   for (let i = 0; i < limit && own(f).loop < first + loops; i++) {
     look();
@@ -166,9 +176,19 @@ export function still(w: Field, knight: Vec, recast?: (f: BossFixture) => void, 
     const low = sign?.seams.low?.(f.state.boss!) ?? [];
     const at = f.state.rider.pos;
     if ((f.state.field.barriers ?? []).some((b) => low.includes(b.id) && solidGap(b.shape, at.x, at.y, BODY) < 0)) ride.under[loop] = (ride.under[loop] ?? 0) + 1;
-    if (BETWEEN.has(o.phase)) idle += 1;
-    else if (o.phase !== 'entry') idle = 0;
+    if (BETWEEN.has(o.phase)) {
+      idle += 1;
+      if ((f.state.field.barriers ?? []).some((b) => low.includes(b.id))) idleLow += 1;
+      else idleClear += 1;
+    } else if (o.phase !== 'entry') {
+      idle = 0;
+      idleLow = 0;
+      idleClear = 0;
+    }
     ride.idleS = Math.max(ride.idleS, idle / f.data.stepHz);
+    ride.lowTicks = Math.max(ride.lowTicks, idleLow);
+    ride.clearTicks = Math.max(ride.clearTicks, idleClear);
+    ride.steps = Math.max(ride.steps, o.step + 1);
     if (o.phase === 'tell' && before !== 'tell') {
       ride.tells[loop] = (ride.tells[loop] ?? 0) + 1;
       // The way out its check counted, and where it lies.
@@ -228,6 +248,13 @@ export interface Tally {
   more: number;
   /** The first place of a loop counted in `bareClear` or of a place counted in `twice`, in words. */
   cause: string;
+  /** The places of the boss's loop, counted on the rides (Ride.steps), at the most. */
+  steps: number;
+  /** Ride.lowTicks and Ride.clearTicks at the most, and the knight's place of each. */
+  lowTicks: number;
+  clearTicks: number;
+  lowAt: Vec | null;
+  clearAt: Vec | null;
 }
 
 /**
@@ -237,7 +264,7 @@ export interface Tally {
  * solid lying on him (bareClear) and whether two such loops ran one after the other (twice). `after`: still's.
  */
 export function measure(w: Field, places: readonly Vec[], after = false): Tally {
-  const tally: Tally = { places: 0, bare: 0, mute: 0, faults: 0, moved: 0, farthest: 0, idleS: 0, at: null, worst: '', under: 0, bareClear: 0, twice: 0, more: 0, cause: '' };
+  const tally: Tally = { places: 0, bare: 0, mute: 0, faults: 0, moved: 0, farthest: 0, idleS: 0, at: null, worst: '', under: 0, bareClear: 0, twice: 0, more: 0, cause: '', steps: 0, lowTicks: 0, clearTicks: 0, lowAt: null, clearAt: null };
   for (const knight of places) {
     const ride = still(w, knight, undefined, after);
     if (ride === null) continue;
@@ -261,6 +288,15 @@ export function measure(w: Field, places: readonly Vec[], after = false): Tally 
     }
     if (ride.moved > EPS_L) tally.moved += 1;
     tally.farthest = Math.max(tally.farthest, ride.moved);
+    tally.steps = Math.max(tally.steps, ride.steps);
+    if (ride.lowTicks > tally.lowTicks) {
+      tally.lowTicks = ride.lowTicks;
+      tally.lowAt = knight;
+    }
+    if (ride.clearTicks > tally.clearTicks) {
+      tally.clearTicks = ride.clearTicks;
+      tally.clearAt = knight;
+    }
     if (ride.idleS > tally.idleS) {
       tally.idleS = ride.idleS;
       tally.at = knight;

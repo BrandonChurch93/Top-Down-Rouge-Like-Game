@@ -1,5 +1,95 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 83: THE LEAD'S TWO CLAUSES ON LAND 8'S DRUM: THE WAIT HELD IN ITS TWO PARTS BY THE KIT'S NUMBERS; J 49's TIMES SET RIGHT (Dec 7, 2026, 4:51 AM MT)
+
+THE HEAD: agent/boss-j83, ONE sha over J 81 (321c4565, TAKEN by the lead's mail of 4:25 AM), apart from
+J 82 (agent/boss-39, a mover of stored rides) so that it can be taken without it: dd64b495 (the tests) and
+this report. TESTS ALONE: `git diff --stat 321c4565 dd64b495` names 2 files, both tests of my piece
+(tests/sim/boss/still-knight-lands.test.ts, tests/sim/boss/still-knight-measure.ts). No source file, no
+rule, no stored ride, not src/data/MANIFEST.json. Never rebased, never forced.
+
+CLAUSE 1 (the lead, 4:25 AM: "the bound in your test is made from the numbers of the kit (the life of the
+drum and the longest way to the next tell), no figure of the game typed in the test: say in one line that
+it is so, or make it so red first").
+- IT WAS NOT SO: J 81's test held no time at all (its head said "No time is held"), and typed none.
+- IT IS SO NOW (dd64b495). A time between two attacks is held in its two parts, in ticks, each under a
+  bound made of numbers read by name (still-knight-lands.test.ts, `waitBounds`, l.80):
+  - with the low solid lying in the field: `titan.drum_life_s` less the Smash's recovery (the kit's
+    `breaker.smash.recoveryS`). The drum is laid as the Smash's strike ends, the recovery follows, and the
+    measure counts a wait from the recovery's end;
+  - with none lying (once it is gone, or none laid): one whole loop of places rested for: for each place
+    but the last the rest that takes its place and the loop's own rest, at the last the rest and the
+    opening (the land's rest of `boss_rest_by_land_s`, `boss_opening_s`; the count of places read on the
+    ride, the bag's step).
+  The measure (still-knight-measure.ts) gains `Ride.steps`, `Ride.lowTicks`, `Ride.clearTicks` and the
+  Tally's the same with the knight's place of each. The control test holds the first bound MET TO THE TICK
+  (`toBe`), and the second met by a wait longer than nothing.
+- "RED FIRST" COULD NOT BE HAD HONESTLY: the rules already keep both bounds, so the hold was green at its
+  birth. Its red is the mutants', MEASURED (`python3 /tmp/j82/mut83.py`, each against
+  `still-knight-lands.test.ts -t "LA8|control"` on the thin lattice, /tmp/j82/mut83.log), 7 of 7 RED:
+  W1 the drum lies half again as long (5 failed; 10.80 s against 6.80 s). W2 a quarter again as long
+  (5 failed; 8.80 s). W3 a rest in an attack's place three rests long (4 failed; 6.60 s against 5.85 s).
+  W4 the opening twice as long as the kit has it (4 failed; 5.10 s against 4.75 s, 6.20 s against 5.85 s).
+  W5 the Smash recovers half as long (5 failed; 7.40 s). W6 the measure counts no tick with the solid
+  lying (1 failed, the control). W7 the measure counts no tick with none lying (1 failed, the control).
+  ONLY THE NEW HOLDS BITE W2 AND W5: every red line of theirs in the log is a new hold's ("a wait with its
+  low solid lying", the control's "to be 408"); and W2 passed the first draft of this rev (J 81's holds and
+  one bound of the two parts' sum), MEASURED, which is why the bound was cut in two.
+- MEASURED on dd64b495, THE WHOLE LATTICE OF LAND 8, ALONE (`STILL_KNIGHT=all nice npx vitest run
+  tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`, /tmp/j82/all8.log): 5 passed, 17 skipped,
+  187.90 s.
+  | fight | places | longest wait | with the drum lying, bound | with none lying, bound |
+  | --- | --- | --- | --- | --- |
+  | LA8.3 fight 2, the Breaker, Courtyard, 3 places a loop | 1,345 | 8.95 s | 6.80 s, 6.80 s | 3.10 s, 4.75 s |
+  | LA8.6 fight 1, the Breaker, Courtyard, 3 places | 1,345 | 8.95 s | 6.80 s, 6.80 s | 3.10 s, 4.75 s |
+  | LA8.8 fight 0, the stronger, Bridge, 4 places | 293 | 7.50 s | 6.80 s, 6.80 s | 4.20 s, 5.85 s |
+  | LA8.9 fight 1, the stronger, Courtyard, 4 places | 1,345 | 11.15 s | 6.80 s, 6.80 s | 4.35 s, 5.85 s |
+  The other counts are J 81's to the figure (80, 80, 0, 11 places with a bare loop; 0 and 0 in the two holds).
+- THE LEAD'S READING ("8.95 s and 11.15 s I take to be the life of the drum and what follows it until the
+  next tell ... say so if it is otherwise"): IT IS SO BUT FOR ITS START. The wait is counted from the end
+  of the Smash's recovery, 1.2 s after the drum is laid, so the drum's part is 6.80 s and not 8.0 s:
+  8.95 s = 6.80 s + 2.15 s and 11.15 s = 6.80 s + 4.35 s.
+  What follows the drum, STATED from one scratch trace of each place (not kept): at LA8.3 (12.36, -17.64)
+  the drum is gone 1.05 s before an opening ends, then the Charge's place is rested for (two rests) and the
+  Smash is told; at LA8.9 (-16.64, 13.36) it is gone 0.15 s before a rest ends, then the loop's rest, the
+  Twin's place rested for and the opening, the Charge's place rested for (two rests), and the Smash is told.
+  UNKNOWN: why the Charge's and the Twin's places are rested for there with no drum lying (my reading, not
+  traced: the Titan at the wall has no run); it is the part J 81 named "the stricter cause does not hold".
+- A LOOSE WORD OF MINE in the test's printed line: "held under 6.80 s" where the hold is "at the most"
+  (`toBeLessThanOrEqual`). The hold is right; the word is left, so that the sha stays the measured one.
+
+CLAUSE 2 ("where the 7.85 and 10.05 s of J 49 stand in your report or in a comment, set them right with
+the reason you gave me").
+- IN A COMMENT: none. `rg "7\.85|10\.05" src/sim/boss tests/sim/boss` names no line (read before this rev).
+- IN THIS REPORT: 5 notes "[SET RIGHT Dec 7, 2026 (J 83 ...)]", one under each place the two times stand
+  for land 8's still knight: the flag's whole lattice on T44's union; J 50; J 49 (one note for its item's
+  three mentions); J 48 (the table's row); J 47 (the finding's paragraph, where the times BEFORE the mend
+  are named UNKNOWN the same way). Each says: cut short by the ride's end; 8.95 s and 11.15 s uncut on
+  c5e09c9d (J 81, MEASURED); the uncut time on that section's own tree was never measured. Nothing of the
+  old text is taken out. J 81's own lines (its thin band's 7.85 s is of the uncut measure, on the band) stand.
+
+MEASURED ON dd64b495 (the lists ALONE, niced; the whole npm test NOT RUN, the lead's rule of Dec 6, 3:36 AM):
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`: 290 files: 284 passed, 1 failed, 5 skipped; tests 4,984 passed,
+  1 failed, 40 skipped, 13 todo (5,038); 764.35 s. The same counts as J 81 (no test is new: holds were
+  added to tests that stood).
+- THE ONE RED is J 75's known one, as on J 81: players-ride, judged/la1-1-none-seed-20261202-wide.json,
+  118 of 121 checkpoints equal, checkpoint 119, step 44579 (world tick 43869), recorded 532fe1334b73636c,
+  played 5391d85ed4ce3c6f. It waits on T56's recording. No test of this rev is in it.
+- `nice npx tsc --noEmit`: 0. `nice npm run build`: 0, 987 files in dist.
+- `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: 6 of index.ts in the code and not in the file
+  (l.107, l.765, l.1446, l.1470, l.1644, l.2560): J 81's 6, NONE NEW.
+- Free disk: 6,396 MB.
+
+PICKS: none new.
+
+NOT DONE:
+- agent/boss-39 (J 82) does not hold this sha yet: I merge it there after this mail (a merge commit with
+  the trailer, the report's top closed by hand), and say the merge's sha with J 84.
+- Owed by the lead's mail of 4:28 AM, next, over J 82: the Twin's second run gets a test of its own; where
+  in each of the three red rides the Charge is stopped, probed.
+- Why a place is rested for with no drum lying at the two places above: not traced.
+
 ## J 82: O1827, A BREAKER'S CHARGE THAT A SOLID STOPS ENDS ON THE SOLID'S RIM, RED FIRST; A MOVER OF STORED RIDES (Dec 7, 2026, 4:25 AM MT)
 
 THE HEAD: agent/boss-39. Over J 81 (321c4565): 12d42b9c (the red, a test alone), 31db536f (the rule and
@@ -3393,6 +3483,7 @@ still-knight.test.ts, left out by the name) (74). Duration 837.91 s. Free disk 7
 - Places with a loop in which nothing was told: 0 in 44 fights; LA8.3 and LA8.6 74 each, LA8.9 2: land 8's
   known finding, the same counts as on 3ac379a0 and 770c1f1a (ruled then: "it stands as built"). The longest
   time between two attacks 10.05 s (LA8.9), as before.
+  [SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s here were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut.]
 - The lattices are whole, by their sizes: 14 fights of 1,345 places (a Courtyard), 24 of 169 (a giant's
   field), 9 Bridges of 293 to 299 places.
 - NO RED: so no place and no owner to name, and nothing that blocks T44's landing: on this lattice no knight
@@ -3994,6 +4085,7 @@ skipped (the roles' part of still-knight.test.ts, left out by the name), 1,973.5
   giants 169 places each, 0 bare, 2.30, 2.00, 2.00 s.
 - THE OTHER LANDS, as in J 49: 44 of the 47 fights with no bare loop; land 8's known finding (ruled, "it
   stands as built"): LA8.3 and LA8.6 74 places with a bare loop each, LA8.9 2; longest 10.05 s.
+  [SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s here were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut.]
 
 ### LAND 1 THIN: the three conditions of 2:36 PM
 
@@ -4102,6 +4194,7 @@ but reads of files and one mail (/tmp/g63.log):
   (-13.64, -12.64); LA7.9 4.40 to 5.60 s) and never above the band's own 6.40 s.
   AGAINST THE THIN ROW: LA8.9's 2 bare places and its 10.05 s, and LA8.8's 7.50 s, are not on it (thin: LA8.9
   0 bare 7.50 s, LA8.8 3.10 s); land 8 is printed and not held, so no held line is lost by it.
+  [SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s in this item (the whole lattice's and the band's of 1 L) were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut.]
 - THE THIN SCANS' READINGS (8823bee9, /tmp/thin1.log, 1:04:33 to 1:05:28 PM, the two files side by side: 21 s
   + 53 s, 43 tests green): giants 21 fights, 25 places each, 0 bare, 0 faults, longest 2.00 to 2.53 s; the
   Breakers of lands 2 to 7: 0 bare, 0 faults, longest 3.20 to 6.40 s (LA3.8); LA8.3 and LA8.6: 19 of 36
@@ -4183,6 +4276,8 @@ The two new files add about 404 s of two cores to every whole run (MEASURED alon
 | Breakers, land 1, whole lattice | 3 | 1,345 / 295 / 296 | 0 | 0 | 4.80 / 3.60 / 5.20 s |
 | Breakers, lands 2 to 7, walls' band of 1 L | 16 | 280 a Courtyard, 52 a Bridge | 0 | 0 | 3.20 to 6.40 s (6.40 s: LA3.8, Bridge) |
 | Breakers, land 8, walls' band (the drum) | 4 | 280 / 52 | LA8.3 and LA8.6 74; LA8.9 2; LA8.8 0 | 0 | 7.85 s; 10.05 s; 7.50 s |
+
+[SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s in the table's last row were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut.]
 
 So 24 of 24 giants (J 47 said 23 of 24: LA2.1 is the mended one). The whole lattice of the Breakers of lands
 2 to 8 was MEASURED only as a scratch: before the merge on J 47 (in J 47's section), and again on 01968be2 for
@@ -4362,6 +4457,7 @@ longest time between two attacks 7.85 s; LA8.9 (stronger): 2 places, 10.05 s; LA
 7.50 s. BEFORE the mend, the same tree: 68 places and 13.70 s (LA8.3, LA8.6); 9 places and 17.00 s
 (LA8.9); 0 and 5.30 s (LA8.8). So the mend shortens the longest time on the Courtyard there, lengthens it on the Bridge, and does not
 empty the loops (74 places against 68 on LA8.3).
+[SET RIGHT Dec 7, 2026 (J 83, the lead's clause of 4:25 AM MT): land 8's 7.85 s and 10.05 s in this paragraph were CUT SHORT: the ride ended with its count of loops in the middle of the wait. On c5e09c9d the old measure still read 7.85 s and 10.05 s and the ride gone on a loop reads 8.95 s (LA8.3, LA8.6) and 11.15 s (LA8.9), MEASURED (J 81); the uncut time on this section's own tree was never measured. LA8.8's 7.50 s is not cut. The times BEFORE the mend (13.70 s, 17.00 s) are of the same old measure and may be cut the same way: UNKNOWN.]
 THE CAUSE, READ from one place's trace (the knight at (-17.64, -10.64), LA8.3) and not from the other
 places, nor for LA8.9:
 the Titan's Overhead Smash knocks its drum to the far edge of the Smash (LA8-dawnreach-terrace.md l.56),
