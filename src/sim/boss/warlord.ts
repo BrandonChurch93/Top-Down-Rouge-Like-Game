@@ -46,11 +46,11 @@
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, DataId, Enemy, HazardFigure, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
-import { rad } from './kit';
+import { bodyIdOf, rad } from './kit';
 import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
@@ -449,6 +449,43 @@ const MUSTER_SIDES: readonly number[] = [1, -1];
 function leftOf(aim: number): Vec {
   const u = unitOf(aim);
   return { x: u.y, y: -u.x };
+}
+
+/** The look of one of the land's guards: the catalogue's id of its body, and that body's radius. */
+interface GuardLook {
+  body: DataId;
+  radius: number;
+}
+
+const lookCache = new WeakMap<SimData, Map<number, GuardLook[]>>();
+
+/**
+ * The looks of a land's guards, in the order of the guards' behaviours (GUARDS): the land's regular body of
+ * each, as a helper of that behaviour is found (index.ts, helperOn: the roster's body of the behaviour, the
+ * catalogue's id by its shown name), with the body radius of its health class (the settings
+ * enemy_<class>_body_radius_L, as src/sim/enemies/bodies.ts reads a regular's). A behaviour of which the
+ * land has no body, or whose class the data gives no radius, is left out. Read once for a data set and a
+ * land; no part of the hashed state.
+ */
+function guardLooks(data: SimData, land: number): GuardLook[] {
+  let byLand = lookCache.get(data);
+  if (!byLand) {
+    byLand = new Map();
+    lookCache.set(data, byLand);
+  }
+  const kept = byLand.get(land);
+  if (kept) return kept;
+  const roster = data.tables.rosters.find((l) => l.number === land);
+  const looks: GuardLook[] = [];
+  for (const behaviour of GUARDS) {
+    const body = roster?.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
+    const size = body?.fields['Stats']?.classes?.['health']?.class;
+    const radius = size ? namedOrNull(data, `enemy_${size.toLowerCase()}_body_radius_L`) : null;
+    if (!body || radius === null) continue;
+    looks.push({ body: bodyIdOf(data, land, body.name), radius });
+  }
+  byLand.set(land, looks);
+  return looks;
 }
 
 /** The Warlord, on the frame's hand. */
@@ -884,6 +921,64 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
+   * The figures of one side of the row that show on a tick, the row's front that far along the march
+   * (O1774; the contract's key Hazard.figures, the lead's yes of Dec 6, 2026, 3:19 PM MT to the scene
+   * builder's muster row; l.522 "Six spectral guards form side by side in one straight row along the wall
+   * behind the Warlord, at right angles to the march", l.524 "the row of six spectral guards in the land's
+   * guard looks", "The guards stand evenly spaced outside the gap ...; where the round wall cuts the row
+   * short, those beyond the wall do not show. ... They are a formation effect, not helpers, and they do not
+   * count toward the cap"). In their order from the aisle outward. For the picture alone: no rule reads it,
+   * no helper is called, what hurts is the hazard's shape (rowOf) as before.
+   * PICK (l.522, l.524 say "six" and the data's view of W4 holds no count): as many as the Warlord's guards
+   * at full count, `perGuard` of each of his three kinds, six at the helper cap of six (l.105, l.477 "two
+   * Ogre-Knights, two Boar Raiders, two Gargoyle Hounds"). To undo: a datum of the card's Tell, read here.
+   * PICK (l.524 "evenly spaced outside the gap" names no share of the six for a side): the row's line is
+   * the ring's whole width less the gap; the six are shared between the two sides as their floors across
+   * the march are long, to the nearest whole guard (the left side's count rounded, the right side the
+   * rest), and each side's guards stand evenly over their own floor, half a space of theirs from the
+   * aisle's edge and half a space from the wall: so all six show where the row is widest, and no guard
+   * stands in the aisle. To undo: one space for both sides (the line's length by six), counted outward
+   * from each edge of the aisle, where a side's last guard may stand in the wall at every place of the march.
+   * PICK (l.524 "the land's guard looks" names no order): the kinds in turn along the row from the march's
+   * left end to its right, in the order of GUARDS, so each stands twice among six. To undo: `p` below.
+   * PICK (l.522 "along the wall behind the Warlord", "1.2 L deep from front to back"; l.524 names no line
+   * of the guards within the row's depth): they stand on the row's middle line; through the tell, and in
+   * the strike until the row's front has gone the card's depth from the start wall, on the middle line of
+   * the row as it stands whole at that wall. To undo: `along` below is the hazard's own middle (rowOf).
+   * PICK (l.524 "those beyond the wall do not show" names no measure of beyond): a figure shows where its
+   * whole body, by the radius of its look, lies inside the round wall. To undo: the radius is nothing.
+   */
+  function figuresOf(state: State, ctx: Ctx, fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): HazardFigure[] {
+    const ring = fight.ring!;
+    const m = kit.muster;
+    const looks = guardLooks(ctx.data, state.meta.level.land);
+    const count = kit.perGuard * kit.guards.length;
+    // Each side's floor across the march: from the aisle's edge, no nearer than the other wall, to its wall.
+    const floors = MUSTER_SIDES.map((s) => Math.max(0, ring.r - Math.max(s * gap + m.gapL / 2, -ring.r)));
+    const whole = floors[0]! + floors[1]!;
+    if (looks.length === 0 || count <= 0 || whole <= 0) return [];
+    const left = Math.round((count * floors[0]!) / whole);
+    const k = MUSTER_SIDES.indexOf(side);
+    const mine = k === 0 ? left : count - left;
+    if (mine <= 0) return [];
+    const edge = ring.r - floors[k]!;
+    const space = floors[k]! / mine;
+    const along = Math.max(front, m.deepL - ring.r) - m.deepL / 2;
+    const figures: HazardFigure[] = [];
+    for (let turn = 0; turn < mine; turn++) {
+      const out = edge + (turn + 1 / 2) * space;
+      // The place's turn along the whole row, from the march's left end.
+      const p = k === 0 ? left - 1 - turn : left + turn;
+      const look = looks[p % looks.length]!;
+      const room = ring.r - look.radius;
+      if (room < 0 || room * room < along * along + out * out) continue;
+      const at = ringPoint(fight, aim, along, side * out);
+      figures.push({ body: look.body, x: at.x + 0, y: at.y + 0 });
+    }
+    return figures;
+  }
+
+  /**
    * Card W4, Muster Line (l.519 to l.528): a row from wall to wall behind the Warlord, at right angles to the
    * march, with one gap. The gap's middle lies warlord.muster.gap_offset_L along the row from the rider's
    * place, to the left of the march in odd loops and to the right in even ones (LR29). If the way-out check
@@ -931,6 +1026,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       addHazard(state, {
         ownerId: body.id, owner: 'boss', attack: m.name, class: m.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {},
         tellAt: tick, mark: sideMark(fight, kit, aim, gap, MUSTER_SIDES[k]!, -ring.r, tick),
+        // The row forms at the start wall in the tell (l.522): each side's guards that show there.
+        figures: figuresOf(state, ctx, fight, kit, aim, gap, MUSTER_SIDES[k]!, -ring.r),
       }).id,
     );
   }
@@ -1544,6 +1641,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
             if (!hazard) return;
             hazard.shape = rowOf(fight, kit, own.aim, own.gap, side, front);
             if (hazard.mark !== undefined) hazard.mark = sideMark(fight, kit, own.aim, own.gap, side, back, hazard.mark.from);
+            // The guards march with the row (l.524): those that show on this tick, written anew.
+            hazard.figures = figuresOf(state, ctx, fight, kit, own.aim, own.gap, side, front);
           });
         }
         break;

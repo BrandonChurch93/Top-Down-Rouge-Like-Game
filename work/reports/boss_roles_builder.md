@@ -343,6 +343,121 @@ J2b's wall 4f9d19ee and his figures 6961e14e are NOT in this head: each is read 
 NOT RUN: the whole npm test (the lead's word of T51); the built page in a browser; any head over main beyond
 6315bbcc. Free disk: 2,694 MB at 8:55 PM (under 3 GB, said to the lead at 5:57 PM: no new clone, no new tree).
 
+## J2b: W4 MUSTER LINE, EACH SIDE SAYS THE FIGURES OF ITS ROW: `Hazard.figures` written by the rules (O1774; Dec 6, 2026, 6:43 PM MT)
+
+Signed J2b. The mapper's row O1774, the lead's yes of 5:41 and 5:56 PM MT ("Your next row O1774 YES, after J2
+answers on the merge of the contract 700a5c41"), his word of 4:06 PM MT ("merge the contract's 700a5c41 ... not
+72f16450"). THIS BLOCK'S MERGE BRINGS THE CONTRACT'S `700a5c4185c5dd01faf980f7dcf51eff7f3aad3e` ONTO
+`agent/boss-2b`, over the wall's pushed `4f9d19ee`: I told J2 at 5:55 PM MT that I merge it locally and drop
+it at his word. His answer was not with me when this block was written (his head `e7070d8e`, read at 6:43 PM MT, holds
+neither the contract's sha nor the wall): the three commits and this block stand on my clone and are pushed
+only at his yes on that merge. For J2's read and run; not a hand-in until he names it.
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `809ea0c72f23c6c293c89037c3e9f16b9b96c82f` | the merge of the contract's `700a5c4185c5dd01faf980f7dcf51eff7f3aad3e` (`Hazard.figures`, `HazardFigure`, `figureStrays`; none of the seat's paths) |
+| `db96a22c9faf93cbc5e26b893af11d54c9215aa7` | RED: `tests/sim/boss/warlord-muster-figures.test.ts` (new, 1 test) |
+| `56af7027cabd681a432071acaa0f975346d8d45b` | the cure: `src/sim/boss/warlord.ts` (`figuresOf`, `guardLooks`; two lines of callers) |
+
+- **What the rules say now.** Each of the two hazards of a Muster Line carries `figures` from the first tick
+  of its tell (`startMuster`) and has it written anew on each tick of the march (beside its shape and its
+  mark): the guards of ITS side that show on that tick, in their order from the aisle outward. A figure is
+  `{ body, x, y }`: the catalogue's id of the land's regular body of the guard's behaviour (found as a helper
+  of that behaviour is found, `index.ts` `helperOn`), and its ground point. An empty list where none of a
+  side shows. No other hazard says the key.
+- **For the picture alone** (l.524 "They are a formation effect, not helpers, and they do not count toward
+  the cap"): no rule reads the key, no helper is called, nothing is spawned, what hurts is the hazard's shape
+  (`rowOf`) as before. `rowOf`'s order is unchanged (x0, y0 the gap's end): the scene builder's band reads it.
+- **No new key of the role's bag.** The looks are read once for a data set and a land (`guardLooks`, a cache
+  beside the kit's, no part of the state); the places are reckoned on each tick from the bag's `aim` and `gap`.
+
+### PICKS (each said in the code over `figuresOf` with its undo)
+
+1. **Six.** l.522 and l.524 say "six"; the data's view of card W4 holds `Tell.gap_L` and `Tell.step_L` and
+   no count. The count is `perGuard` of each of the Warlord's three kinds, six at the helper cap of six
+   (l.105, l.477). To undo: a datum of the card's Tell (a row for the data builder), read in `figuresOf`.
+2. **How the six are shared between the two sides** (l.524 "evenly spaced outside the gap" names no share).
+   The row's line is the ring's whole width less the gap. Each side's floor across the march runs from the
+   aisle's edge to its wall; the six are shared as the two floors are long, to the nearest whole guard (the
+   left side's count rounded, the right side the rest), and each side's guards stand evenly over their own
+   floor, half a space of theirs from the aisle's edge and half a space from the wall. So all six show where
+   the row is widest and no guard stands in the aisle; the space differs between the two sides (with the
+   aisle 2.5 L left of the ring's middle: one guard on 2.45 L, five on 7.45 L, 1.49 L apart). To undo: one
+   space for both sides (the line's length by six) counted outward from each edge of the aisle; then a
+   side's last guard may stand in the wall at every place of the march and five show at most.
+3. **The kinds in turn along the whole row from the march's left end to its right**, in the order of the
+   role's `GUARDS` (Swarmer, Pack Flanker, Heavy Shieldbearer; land 1: Boar Raider, Gargoyle Hound,
+   Ogre-Knight), so each stands twice among six (l.524 "in the land's guard looks" names no order).
+4. **Where they stand within the row's depth**: on its middle line. Through the tell, and in the strike
+   until the row's front has gone the card's depth from the start wall, on the middle line of the row as it
+   stands whole at that wall, 0.6 L inside it (l.522 "along the wall behind the Warlord", "1.2 L deep from
+   front to back"); the hazard's own shape grows from the wall on those first ticks, the figures do not jump.
+5. **Beyond the wall** (l.524 "those beyond the wall do not show" names no measure): a figure shows where
+   its WHOLE BODY lies inside the round wall, by the data's body radius of its look's health class
+   (`enemy_<class>_body_radius_L`, as `src/sim/enemies/bodies.ts` reads a regular's). So at the start wall
+   in the tell only the two or three nearest the march's middle line show, and the row fills as it comes to
+   the ring's middle. To undo: the radius is nothing (its ground point inside the wall).
+6. **A spent row keeps its last list** until the frame sweeps it (MEASURED by the test's first run: a spent
+   hazard of the row with an empty list). The scene builder reads none on a spent hazard (his 869a69d7).
+
+### MEASURED
+
+All on my clone, two cores, `nice -n 15`; clocks by `TZ=America/Boise date`.
+
+| What | Command | Clock (MT) | Result |
+|---|---|---|---|
+| RED on `db96a22c` (the test, warlord.ts without the cure) | `npx vitest run tests/sim/boss/warlord-muster-figures.test.ts` | 6:05:33 to 6:05:35 PM | exit 1; 1 failed of 1: "tick 367: side 1 says its figures: expected undefined to be defined" |
+| The cure, its test and the mark's | the same with `tests/sim/boss/warlord-muster-mark.test.ts` | 6:06:16 to 6:06:52 PM | exit 0; 2 files of 2, 2 tests of 2 |
+| Types | `npx tsc --noEmit -p .` | before each commit | exit 0 |
+| The boss folder on `56af7027` | `npx vitest run tests/sim/boss` | 6:22:56 to 6:29:35 PM | exit 0; 278 files passed, 4 skipped (282); 4,680 tests passed, 41 skipped, 12 todo (4,733). Beside the wall's `3153611e` (277 files, 4,679 passed): one file and one test more, this block's |
+| The quick list on `56af7027` | `work/INTEGRATION.md` l.1059's eight paths | 6:29:35 to 6:42:56 PM | exit 0; 163 files passed (163); 1,413 tests passed, 38 skipped, 4 todo (1,455). Beside the wall's (160 files, 1,394 passed): 3 files and 19 tests more, the contract's merge |
+| The build on `56af7027` | `npm run build` | 6:42:56 to 6:43:10 PM | exit 0; 942 files in dist/ |
+
+- **The test's own ride** (the stronger Warchief of land 1, 9,000 ticks, the rider put at nine places of the
+  ring loop by loop): 12 Muster Lines, 855 tell ticks and 2,475 live ticks; 12,687 figures listed, 1,587 of
+  them in the tell; all six show on 956 ticks; 7,293 places of a tick shown by no figure, each beyond the
+  wall with its body; 594 side-ticks with no place of the row; 3,858 ticks of the card with no helper
+  called and nothing spawned; `figureStrays` none on every tick.
+- **THE SIX RIDES, before and after** (the lead's word of 4:06 PM MT; temp tests of mine, never committed;
+  F = `db96a22c` with the contract merged and warlord.ts without the cure, 6:07:20 to 6:15:07 PM MT;
+  G = `56af7027`, 6:15:08 to 6:22:55 PM MT; E = the wall's `3153611e`). EVERY RIDE IS THE SAME ON E, F AND G:
+  its end, its last tick, its counts and its hash at the last tick.
+
+| Ride | End (E = F = G) | Hash at the last tick (E = F = G) |
+|---|---|---|
+| still recorder LA1.9 seed 20261202, wide | 56,022 steps, 3 Muster Lines, last tick 55,396 | `877b80aa4849d096` |
+| still recorder LA1.9 seed 20261202, phone upright | 55,514 steps, 3 Muster Lines, last tick 54,908 | `2346fd9f356f05e8` |
+| warlord-ride short plain LA1.6 seed 20261202 | the knight fell, 625 ticks of fight, last tick 805 | `1df4ccc2f41a78f2` |
+| warlord-ride short strong LA1.9 seed 20261202 | the knight fell, 1,165 ticks of fight, last tick 1,345 | `3adfadddfd008bd0` |
+| toppling, plain LA1.6 seed 20261202 | the Warchief died, 5,579 ticks of fight, 8 topples, last tick 54,298 | `72860edf617012db` |
+| toppling, strong LA1.9 seed 20261202 | the knight fell, 2,374 ticks of fight, 2 topples, last tick 51,905 | `18957e81485983c5` |
+
+- Free disk 7,123 MB at 6:43 PM MT; status clean after the chain; no fetch but the contract's sha by its
+  full name (5:55 PM MT, 7,125 MB free before it).
+
+### NOT RUN
+
+- The whole `npm test`, `npm run replay`, the built page: not run. No picture was read: what the scene draws
+  of the figures is the scene builder's (his reader `agent/scene-t55` 869a69d7, land 1 alone today).
+- The hash on a tick where a row stands: NOT MEASURED (STATED by the contract: hashed where given). The six
+  rides end with no row standing.
+- The lands 2 to 8: the looks are read by the land's roster; MEASURED for land 1 alone (the test's fixture).
+- The stored rides: quiet by skips on this data set (as in the wall's block); none recorded.
+
+## J2b: THE STILL SHEET OF W4 ON MAIN d76bc4f5 (the lead's order of 4:55 PM MT; sent to him 5:54 PM MT; nothing committed)
+
+Signed J2b. Two sheets, the tell and the march, each before (main `d76bc4f5`) and after (main with the
+warlord.ts of `9793012e`, the mark's cure), wide and phone upright, sent to the lead as attachments; no file of
+the repo moved. MEASURED: the ride recorded anew on main, LA1.9 seed 20261202, before 5:40:31 to 5:44:20 PM MT
+and after 5:47:03 to 5:50:47 PM MT, 2 of 2 each, the same ride (hashes wide `86c80ae2e9b55fcf`, phone
+`d18a78444e996300`); the stills at ticks 53,716 (tell) and 53,870 (march) wide, 51,920 and 52,074 on the phone;
+the ring locked from 53,248 and 51,452. The tell before and after differs in 4,249 of 2,073,600 px (wide) and
+149 of 3,013,524 (phone); the march differs plainly (after: the floor ahead marked, clear behind). SEEN: on
+the phone about a third of the ring lies beyond the window's right edge. The lead's look is owed (his word of
+5:56 PM MT).
+
 ## J2: THE STANDARD'S FALL AND THE HEAVE'S FACING (J2b's c4c9bd0a, 0626ef28) READ AND RUN, joined over main d76bc4f5; the measure of e386b3a3 (the lead's words of Dec 6, 2026, 4:46 and 5:29 PM MT; written 5:32 PM MT)
 
 Signed J2. The code head of this block is the merge `93d4835824a91ee97cfadd68ba528937b9d40a79`: the seat's
@@ -402,6 +517,7 @@ bombardier-la5 2, bombardier-la6 2 (one of them the Cannon Warden's band), bomba
 fixtures lay the Bombardier by the wall, so it now walks in before the ring. Each is to be seated anew with
 its check kept; the signature files' tests are their owners' and are asked of them. All of it STATED until
 the red and the cure are committed and run.
+
 
 ## J2b: THE STANDARD AT THE RING'S WALL: the other side for the wall, but never onto the rider (LA1 l.151 first; O1810; Dec 6, 2026, 5:37 PM MT)
 
