@@ -46,6 +46,7 @@ import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
 import { readRegularMovePoseRate, RegularMovePoseRateError } from './regularmoveposerate.mjs';
+import { readLandRuleNames, LandRuleNameError } from './landrulenames.mjs';
 import { readLawful, checkLawful } from './lawful.mjs';
 import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
@@ -526,6 +527,21 @@ export function buildData(root, opt = {}) {
     } catch (e) { if (e instanceof RegularMovePoseRateError) throw new BuildError(`view regularMovePoseRate: ${e.message}`); throw e; }
     views.values.regularMovePoseRate = r.value;
     views.provenance.regularMovePoseRate = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // The text key of the name of a land's rule, by land (views.landRuleNames): the run of keys the row of a blank
+  // gives in the plan's table of blanks; what fills the blank of the Land view's "Land rule" line.
+  const landRuleNames = (() => {
+    let r;
+    try {
+      r = readLandRuleNames(
+        Object.keys(words.placeholders).map((name) => ({ name, ...words.provenance[`{${name}}`] })),
+        allStrings, (key) => allStringsProv[key], levels.values.lands);
+    } catch (e) { if (e instanceof LandRuleNameError) throw new BuildError(e.message); throw e; }
+    views.values.landRuleNames = r.value;
+    views.provenance.landRuleNames = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -1016,6 +1032,7 @@ export function buildData(root, opt = {}) {
   counts.touchStickPlace = touchStickPlace.counts;
   counts.hitFlashMost = hitFlashMost.counts;
   counts.regularMovePoseRate = regularMovePoseRate.counts;
+  counts.landRuleNames = landRuleNames.counts;
   counts.stylesAdded = stylesAdded.count;
   const wordOverrideRows = wordOverrides.map((key) => ({ key, ...words.provenance[key].overridden, plan_file: words.provenance[key].file, plan_line: words.provenance[key].line }));
   return { files, manifest, counts, notParsed, overrides, wordOverrideRows, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, lawfulCards: { path: lawfulCardsName, rows: lawfulCardRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
