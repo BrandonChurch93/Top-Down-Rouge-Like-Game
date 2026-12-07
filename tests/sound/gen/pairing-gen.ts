@@ -245,6 +245,8 @@ function signatureOf(name: string, land: number): string | undefined {
 
 /** A row of a landing that is not the landing of the kit card it names (B221). */
 const NOT_THE_STOMP = /\bnot the landing of the stomp itself\b/;
+/** A row of a tell that names a loop of the body's whole stay: "the flight loop from entry on" (B137). */
+const FROM_ENTRY = /\bloop from entry on\b/;
 
 /** The signature a row names first, before a bracket that holds the rest ("Sun-Mirror Flank (third shot of M2)"). */
 function signatureFirst(tail: string): string | undefined {
@@ -586,6 +588,22 @@ export function makePairing(): Made {
           const signature = signatureOf(card, Number(m[2]));
           if (!signature) throw new Error(`${id}: "${card}" of LA${m[2]} has no signature in the data`);
           out = [pair('attackBeat', key(body.id, signature, 'strike'))];
+        } else if (tell && FROM_ENTRY.test(when)) {
+          // "tell of S1 and tell of S4: the flight loop from entry on; the cut is the moment the loop stops, at
+          // the lock of the S1 tell (and of each lane of S4)" (B137, game-plan/sound/cues.tsv l.449; game-plan/
+          // SOUND.md l.720): a loop that sounds from the body's entry and is cut at a tell. The rules say a
+          // lane's lock on the first tick of its tell, before the tell (src/sim/boss/skylord.ts, laneLocks): a
+          // loop started at the tell is ended and started on one tick and is never cut.
+          // HIS RULING (the lead's mail of Dec 6, 2026, 1:04 PM MT): "START: her entry (enemySpawned.body of her
+          // body), as the wing loops of the two other Skylords start; the two tell lines go ... RETURN: attackBeat
+          // strike of the Swoop and of the Cross Swoop ... ENDS unchanged."
+          // PICK (game-plan/SOUND.md l.720 names the cut and no return of the loop; game-plan/ENEMIES-bosses.md
+          // l.468: a dive follows each tell; l.721, B138, the whistle of the tell "after the wings stop ...
+          // carried on into the dive"): the wings beat again at the strike of each lane, the tick its dive
+          // begins. To undo: the two lines of the strike.
+          // The entry stands last: the maker of the ends reads the starts in their order
+          // (tests/sound/gen/ends-gen.ts), and so the loop's ends stay line for line as they stood.
+          out = [...each('attackBeat', attacksIn(tell[1]!).map((a) => key(body.id, a)), ['strike']), pair('enemySpawned.body', body.id)];
         } else if (tell) out = each('attackBeat', attacksIn(tell[1]!).map((a) => key(body.id, a)), ['tell']);
         else if (strike) out = each('attackBeat', attacksIn(strike[2]!).map((a) => key(body.id, a)), ['strike']);
         else if (recovery) out = each('attackBeat', attacksIn(recovery[1]!).map((a) => key(body.id, a)), ['recovery']);

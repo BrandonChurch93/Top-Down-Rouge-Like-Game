@@ -17,9 +17,13 @@
 //  - THE REVIVE PROMPT: none. No enemy's small bar is listed under it (model.ts, barsHidden: the prompt's own
 //    order), the knight lies fallen with no health left, and an empty groove under him says nothing the
 //    prompt does not. To undo: the overlay's test.
-//  - THE LEVEL-UP HAND (and a chest's panel): listed, as it stood. The field stands still under the panel,
-//    and a bar that went out when the panel opened and came back when it closed would blink at every level.
-//    To undo: a test of the overlay's kind beside the Revive's.
+//  - THE LEVEL-UP HAND: listed, as it stood. The field stands still under the panel, and a bar that went out
+//    when the panel opened and came back when it closed would blink at every level. To undo: a test of the
+//    overlay's kind beside the Revive's.
+//  - A CHEST'S PANEL: none, since the lead's ruling of Dec 6, 2026, 1:00 PM MT (point 1: "the bar and the
+//    facing mark rest under the panel of the chest alone, the level-up hand as it stands"): on the upright
+//    phone they showed through the dim right under the reward card. No pick of mine any more but the stages
+//    (model.ts, mountBarHidden: every stage of the chest's overlay).
 // The sheet's page can still lay it UNDER the bodies (model.ts, mountBarDev): the way the ruling turned down,
 // kept so that the sheet can be made again.
 //

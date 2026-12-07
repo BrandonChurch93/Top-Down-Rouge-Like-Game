@@ -1122,6 +1122,12 @@
     "unitInValue": "s",
     "value": 0.2
   },
+  "chest_show_ground_black": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.85",
+    "value": 0.85
+  },
   "clear_bonus": {
     "cell": "150, 200",
     "kind": "number",

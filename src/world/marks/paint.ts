@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -21,7 +21,7 @@ import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
 import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
-import { beamFront, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
+import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { grain, trail } from './trail';
 import { wallsOf } from './wall-cut';
@@ -771,13 +771,26 @@ function sweepOf(it: WorldItem, card: Card): Sweep | null {
   if (ask === null) return null;
   if (ask.beam) {
     // A beam (sweep.ts): only where its breadth is handed beside the word, and in its strike its middle line too.
+    // Where the fan cannot hold it, or its strike's line lies outside the fan: the cone as without the word.
     const beam = beamPart(it);
-    return beam === null || (it.form === 'live' && beam.angle === null) ? null : { ask, part: null, beam };
+    return beam === null || !beamHolds(card, beam, it.form === 'live') ? null : { ask, part: null, beam };
   }
   if (it.form !== 'live') return { ask, part: null, beam: null };
   // The strike: only where the part the blade has crossed is handed beside the whole fan (sweep.ts, sweepStrike).
   const part = sweepPart(it);
   return part === null ? null : { ask, part, beam: null };
+}
+
+/**
+ * THE PRINT OF A BEAM'S FAN (sweep.ts, the beam, THE FAN; shapes.ts, Card `pad`): the card an item's mark is
+ * laid on. Of a cone that wears a beam (sweepOf) the plan's cone with its two sides moved out by half the
+ * beam's breadth and round about its point: the wash, the two edges and the second listing's pale line all
+ * follow it, in the tell from its first tick and in the strike. Every other item's card as it came.
+ */
+function printed(it: WorldItem, card: Card): Card {
+  if (card.kind !== 'wedge') return card;
+  const sweep = sweepOf(it, card);
+  return sweep && sweep.beam ? { ...card, pad: beamPad(sweep.beam) } : card;
 }
 
 /**
@@ -827,6 +840,9 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
 function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
+  // The core's colour over the rest, for the part crossed of a swept cone's strike that keeps the tell's fill (sweep.ts; numbers.ts, SWEEP.liveOf, sweepLiveOver): made where it is asked alone, and where it adds to the rest.
+  const over = live && sweep && sweep.ask.kept ? sweepLiveOver(n) : 0;
+  const atFull = over > 0 ? layer(sink, n.palette.core, over) : undefined;
   const pale = layer(sink, n.palette.bright, 1);
   const line = w.pale;
   const around = line + w.surround * 2;
@@ -855,8 +871,10 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // cannot hold it, the crescent as every cone without the word wears it.
     if (sweep && sweep.beam) {
       // A beam (sweep.ts): its stripe in the edge's place and no fill; in the strike the core on the beam alone.
-      if (live ? sweep.beam.angle !== null && beamStrike(card, sweep.beam.angle, core, sweep.beam.wide, pale, w) : beamFront(card, p, dark, pale, w, sweep.ask, sweep.beam.wide)) return;
-    } else if (sweep && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
+      // The tell's stripe and its surround at the share of their strength the look asks (numbers.ts, SWEEP.stripeOf; in the game, SWEEP.stripeInGame).
+      const stripe = live || sweep.ask.stripe === 1 ? { dark, pale } : faded(sweep.ask.stripe);
+      if (live ? sweep.beam.angle !== null && beamStrike(card, sweep.beam.angle, core, sweep.beam.wide, pale, w) : beamFront(card, p, stripe.dark, stripe.pale, w, sweep.ask, sweep.beam.wide)) return;
+    } else if (sweep && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale, atFull) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
     const r = coneShare(p) * stop;
     const half = card.half - n.coneSideRad;
     if (half <= 0) return;
@@ -867,7 +885,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   // A swept edge on a cone with a hole (sweep.ts, the Horned Warden's W2): the edge crosses the band between
   // the hole and the reach and the pocket is never filled; where the cone cannot hold it (wider than a half
   // turn), or where its strike hands no part crossed, the mark as every such cone without the word wears it.
-  if (sweep && !sweep.beam && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
+  if (sweep && !sweep.beam && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale, atFull) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
   const painted = card.r + n.outsetL;
   const most = card.r + under;
   if (live) {
@@ -1085,7 +1103,7 @@ const NO_CUT: Cutter[] = [];
  * the line begins.
  */
 function dangerOf(it: WorldItem, sink: WorldSink): void {
-  const card = cardFor(it);
+  const card = printed(it, cardFor(it));
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
@@ -1146,7 +1164,7 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
       if (h) box = lessOf(sidesOf(h));
     }
   }
-  const card = cardFor(it);
+  const card = printed(it, cardFor(it));
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
