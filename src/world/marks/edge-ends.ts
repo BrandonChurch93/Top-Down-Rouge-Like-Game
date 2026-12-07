@@ -46,8 +46,9 @@ const TURN = Math.PI * 2;
 // How near two numbers of a way are one (a share of the piece's length), and how near a whole turn is one.
 const SAME = 1e-9;
 // How many times a stretch is halved to find a place in it (where the way comes to the fade's length, where
-// another box becomes the nearest): to the last bit of a number.
-const HALVINGS = 44;
+// another box becomes the nearest): a stretch between two asked places is no longer than the fade, and the
+// place is found to less than a billionth of that length.
+const HALVINGS = 32;
 // How many times over the places where another box becomes the nearest are sought between two asked places.
 const KINK_ROUNDS = 3;
 // How many places a fade's length is asked at between the places where the way may bend.
@@ -103,16 +104,25 @@ function endOf(p: EdgePiece, end: 0 | 1): { x: number; y: number } {
 
 /** Whether the straight way from ax, ay to bx, by passes through the inside of a box (its sides are not its inside). */
 function through(b: LaidBox, ax: number, ay: number, bx: number, by: number): boolean {
+  // Across the picture, then down it: the share of the way within the box's two sides of each (no list is
+  // made: this is asked at every place of every line).
   let t0 = 0;
   let t1 = 1;
-  const axes: readonly [number, number, number, number][] = [[ax, bx - ax, b.x0, b.x1], [ay, by - ay, b.y0, b.y1]];
-  for (const [from, d, lo, hi] of axes) {
-    if (d === 0) {
-      if (from <= lo || from >= hi) return false;
-      continue;
-    }
-    const u = (lo - from) / d;
-    const v = (hi - from) / d;
+  const dx = bx - ax;
+  if (dx === 0) {
+    if (ax <= b.x0 || ax >= b.x1) return false;
+  } else {
+    const u = (b.x0 - ax) / dx;
+    const v = (b.x1 - ax) / dx;
+    t0 = Math.max(t0, Math.min(u, v));
+    t1 = Math.min(t1, Math.max(u, v));
+  }
+  const dy = by - ay;
+  if (dy === 0) {
+    if (ay <= b.y0 || ay >= b.y1) return false;
+  } else {
+    const u = (b.y0 - ay) / dy;
+    const v = (b.y1 - ay) / dy;
     t0 = Math.max(t0, Math.min(u, v));
     t1 = Math.min(t1, Math.max(u, v));
   }
@@ -331,7 +341,12 @@ const own = (s: number, len: number, same: number): number => (s <= same ? 0 : s
 /** How far the straight way from ax, ay to bx, by lies from a box: nothing where it passes through it or touches it. */
 function apart(b: LaidBox, ax: number, ay: number, bx: number, by: number): number {
   if (through(b, ax, ay, bx, by)) return 0;
-  let least = Math.min(Math.hypot(Math.max(b.x0 - ax, 0, ax - b.x1), Math.max(b.y0 - ay, 0, ay - b.y1)), Math.hypot(Math.max(b.x0 - bx, 0, bx - b.x1), Math.max(b.y0 - by, 0, by - b.y1)));
+  // The squares are compared and one root is drawn at the end (the work of this file's hottest place).
+  const ex = ax < b.x0 ? b.x0 - ax : ax > b.x1 ? ax - b.x1 : 0;
+  const ey = ay < b.y0 ? b.y0 - ay : ay > b.y1 ? ay - b.y1 : 0;
+  const fx = bx < b.x0 ? b.x0 - bx : bx > b.x1 ? bx - b.x1 : 0;
+  const fy = by < b.y0 ? b.y0 - by : by > b.y1 ? by - b.y1 : 0;
+  let least = Math.min(ex * ex + ey * ey, fx * fx + fy * fy);
   const dx = bx - ax;
   const dy = by - ay;
   const l2 = dx * dx + dy * dy;
@@ -339,9 +354,11 @@ function apart(b: LaidBox, ax: number, ay: number, bx: number, by: number): numb
     const cx = (c & 1) === 1 ? b.x1 : b.x0;
     const cy = (c & 2) === 2 ? b.y1 : b.y0;
     const u = l2 > 0 ? Math.min(1, Math.max(0, ((cx - ax) * dx + (cy - ay) * dy) / l2)) : 0;
-    least = Math.min(least, Math.hypot(cx - ax - dx * u, cy - ay - dy * u));
+    const px = cx - ax - dx * u;
+    const py = cy - ay - dy * u;
+    least = Math.min(least, px * px + py * py);
   }
-  return least;
+  return Math.sqrt(least);
 }
 
 /**
@@ -407,14 +424,50 @@ function stretchesOf(p: EdgePiece, b: LaidBox, g: number, reach: number): Span[]
 
 /** A box that stands near a piece, with the stretches of the piece it may be near on. */
 interface NearBox { readonly box: LaidBox; readonly spans: Span[] }
-/** A piece as the ways are asked of it: its length, its frame, what is covered of it, the boxes near it. */
-interface Asked { readonly len: number; readonly frame: Frame; readonly taken: Span[]; readonly near: NearBox[] }
+/**
+ * A piece as the ways are asked of it: its length, its frame, what is covered of it, the boxes near it; and
+ * the piece in `rooms` of the length `room` each, the first at its first end: of each room the near boxes
+ * (their numbers, in order) with a stretch that reaches into it. A place is asked of the boxes of its room
+ * alone, so the work grows with the crowd and not with its square.
+ */
+interface Asked { readonly len: number; readonly frame: Frame; readonly taken: Span[]; readonly near: NearBox[]; readonly room: number; readonly rooms: number[][] }
+
+/** The rooms of a piece `len` long, each `room` long, with the near boxes that reach into each. */
+function roomsOf(len: number, room: number, near: readonly NearBox[]): number[][] {
+  const count = Math.max(1, Math.ceil(len / room));
+  const rooms: number[][] = Array.from({ length: count }, () => []);
+  near.forEach((n, i) => {
+    for (const [a, b] of n.spans) {
+      const last = Math.min(count - 1, Math.floor(b / room));
+      for (let k = Math.max(0, Math.floor(a / room)); k <= last; k++) {
+        const in_ = rooms[k]!;
+        if (in_[in_.length - 1] !== i) in_.push(i);
+      }
+    }
+  });
+  return rooms;
+}
 /** A joint's reach along a piece: the way `level` at the piece's way `at`, longer by as much as a place lies off it. */
 interface Feed { readonly at: number; readonly level: number }
 /** A place asked: its way along the piece, its way (the file's head), and what gave it. */
 interface At { readonly s: number; way: number; readonly by: number }
 
-const within = (spans: readonly Span[], s: number): boolean => spans.some(([a, b]) => s >= a && s <= b);
+/** Whether a way lies in one of a few spans (a box's stretches: one, two round a ring's end). */
+function within(spans: readonly Span[], s: number): boolean {
+  for (let i = 0; i < spans.length; i++) if (s >= spans[i]![0] && s <= spans[i]![1]) return true;
+  return false;
+}
+/** Whether a way lies in one of the spans of a list in order and apart (the covered stretches): by halving. */
+function taken(spans: readonly Span[], s: number): boolean {
+  let lo = 0;
+  let hi = spans.length;
+  while (lo < hi) {
+    const m = (lo + hi) >> 1;
+    if (spans[m]![1] < s) lo = m + 1;
+    else hi = m;
+  }
+  return lo < spans.length && spans[lo]![0] <= s;
+}
 
 /**
  * THE WAY of a place of a piece (the file's head): how far the line's breadth across it lies from the
@@ -422,11 +475,11 @@ const within = (spans: readonly Span[], s: number): boolean => spans.some(([a, b
  * (a box's number among the near ones; a joint's reach as a number under -1; -1: covered, or nothing near).
  */
 function wayAt(q: Asked, feeds: readonly Feed[], s: number): { way: number; by: number } {
-  if (within(q.taken, s)) return { way: 0, by: -1 };
+  if (taken(q.taken, s)) return { way: 0, by: -1 };
   let way = Infinity;
   let by = -1;
   let section: [number, number, number, number] | null = null;
-  for (let i = 0; i < q.near.length; i++) {
+  for (const i of q.rooms[Math.min(q.rooms.length - 1, Math.max(0, Math.floor(s / q.room)))]!) {
     const n = q.near[i]!;
     if (!within(n.spans, s)) continue;
     section ??= q.frame.across(s);
@@ -455,9 +508,11 @@ function rampsOf(q: Asked, marks: readonly number[], feeds: readonly Feed[], fad
   const whole = fade * (1 - SAME);
   const at = (s: number): At => ({ s, ...wayAt(q, feeds, s) });
   let pts: At[] = [];
-  for (const s of [0, ...marks.filter((m) => m > same && m < q.len - same).sort((a, b) => a - b), q.len]) {
-    if (pts.length === 0 || s - pts[pts.length - 1]!.s > same) pts.push(at(s));
-  }
+  // In order (as numbers: a typed list sorts so), each place once.
+  const order = Float64Array.from(marks).sort();
+  pts.push(at(0));
+  for (const s of order) if (s > same && s < q.len - same && s - pts[pts.length - 1]!.s > same) pts.push(at(s));
+  if (q.len - pts[pts.length - 1]!.s > same) pts.push(at(q.len));
   /** Halve the stretch from `a` to `b` to the place where `first` stops holding (it holds at `a`). */
   const found = (a: number, b: number, first: (s: number) => boolean): number => {
     let lo = a;
@@ -507,7 +562,7 @@ function rampsOf(q: Asked, marks: readonly number[], feeds: readonly Feed[], fad
   }
   const f = pts.map((p) => (p.way >= whole ? 1 : p.way / fade));
   // A stretch between two asked places is a fade's where it is not covered and not whole.
-  const fades = pts.map((p, i) => i + 1 < pts.length && !(f[i]! >= 1 && f[i + 1]! >= 1) && !within(q.taken, (p.s + pts[i + 1]!.s) / 2));
+  const fades = pts.map((p, i) => i + 1 < pts.length && !(f[i]! >= 1 && f[i + 1]! >= 1) && !taken(q.taken, (p.s + pts[i + 1]!.s) / 2));
   // Whether a stretch rises, falls or does neither: a run does one of the three.
   const turn = (i: number): number => (Math.abs(f[i + 1]! - f[i]!) <= SAME ? 0 : Math.sign(f[i + 1]! - f[i]!));
   const ramps: Ramp[] = [];
@@ -556,7 +611,8 @@ export function edgeEnds(pieces: readonly EdgePiece[], boxes: readonly LaidBox[]
       const spans = stretchesOf(p, box, g, fade);
       if (spans.length > 0) near.push({ box, spans });
     }
-    return { len: lengthOf(p), frame: frameOf(p, g), taken: local[i]!, near };
+    const len = lengthOf(p);
+    return { len, frame: frameOf(p, g), taken: local[i]!, near, room: fade, rooms: roomsOf(len, fade, near) };
   });
   if (asked.every((q) => q.near.length === 0) && !joints.some((j) => j.taken || (typeof j.gap === 'number' && j.gap >= 0 && j.gap < fade))) return out;
   // The joints' reach along the pieces of their lines: the way of a joint is the least of its ends' ways
@@ -587,14 +643,17 @@ export function edgeEnds(pieces: readonly EdgePiece[], boxes: readonly LaidBox[]
     if (q.near.length > 0 || feeds[i]!.length > 0) {
       const marks: number[] = q.taken.flat();
       const step = fade / FINE;
+      const reached: Span[] = [];
       for (const n of q.near) {
         for (const s of q.frame.marksOf(n.box)) if (within(n.spans, s)) marks.push(s);
         for (const [a, b] of n.spans) {
           marks.push(a, b);
-          // Even steps along the stretch, counted from the piece's first end: the same places whatever the box.
-          for (let k = Math.ceil(a / step); k * step < b; k++) marks.push(k * step);
+          reached.push([a, b]);
         }
       }
+      // Even steps along the stretches the boxes reach, counted from the piece's first end: the same places
+      // whatever the box, and each once however many boxes reach it.
+      for (const [a, b] of merged(reached, 0)) for (let k = Math.ceil(a / step); k * step < b; k++) marks.push(k * step);
       for (const f of feeds[i]!) marks.push(f.at - (fade - f.level), f.at, f.at + (fade - f.level));
       for (const r of rampsOf(q, marks, feeds[i]!, fade)) if (r.to - r.from > same) mine.ramps.push(r);
     }
