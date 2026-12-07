@@ -139,60 +139,65 @@
  },
  "thirdSheet": "UP, NO HAND-OVER IS NEEDED: the level layer with the hood over it (row 1) keeps his face, the bow at its full size and its five heads at every step to 90 up, and nothing pops because it is one layer. The second take of the up aim (row 2) has four heads again and a slimmer bow, and its crank is a stick behind him from 30 to 60 up: the painter's pick is row 1, the up layer not used. AT 75 AND 90 UP the bow stands above his hood in both rows; in row 1 it is the whole bow held up over his head, both arms behind the hood. DOWN, the hand-over at 45: the second take reads at 45 and 60; at 75 and 90 the bow lies across his shins, its heads at his boots. The jump there is small and eased; what still pops is the crank (the level layer's stands behind his elbow, the painted layer has none) until the crank is a layer of its own.",
  "crank": {
-  "why": "The lead's ruling of Dec 5, 2026, 4:34 AM MT asks the crank's own layer, one take. PICK, mine, named to the lead: NO take. The handle is painted on the level layer already (t1_arms.png); turn-crank.py lifts it by the polygon below and lays it back as a handle that turns about that shaft looks from the side: its arm squashed across the shaft's own line (whole, half, half the other way, whole the other way) and its grip, which lies along the shaft and so keeps its thickness, moved with the arm's end. The four pictures are four frames of the level layer (bow-1 as painted, bow-2, bow-3, bow-4), so there is no seam between a crank and a bow; a turn shows them 1, 2, 3, 4, 3, 2. To undo: one take of a crank painted in its phases. The down layer shows no crank, as it was painted (t2_aim_down.png).",
+  "why": "The lead's ruling of Dec 5, 2026, 4:34 AM MT asks the crank's own layer, one take. PICK, mine, named to the lead: NO take. The handle is painted on the level layer already (t1_arms.png); turn-crank.py lifts it by the outlines below and lays it back as a handle that turns about that shaft looks from the side: its arm squashed across the shaft's own line (whole, half, half the other way, whole the other way) and its grip, which lies along the shaft and so keeps its thickness, moved with the arm's end and, while the arm is past the line, mirrored in it with the knuckle's disc; the shaft stays as painted. The four pictures are four frames of the level layer (bow-1 as painted, bow-2, bow-3, bow-4), so there is no seam between a crank and a bow; a turn shows them 1, 2, 3, 4, 3, 2. To undo: one take of a crank painted in its phases. The down layer's handle: `crankDown`.",
   "arm": [
    [
-    558,
-    546
+    562.5,
+    560
    ],
    [
-    583,
-    546
+    582.5,
+    560
    ],
    [
-    588,
-    584
+    582.5,
+    589
    ],
    [
-    594,
+    581,
+    597
+   ],
+   [
+    562.5,
     598
-   ],
-   [
-    592,
-    614
-   ],
-   [
-    560,
-    618
-   ],
-   [
-    558,
-    584
    ]
   ],
   "grip": [
    [
-    524,
-    546
+    526,
+    551
    ],
    [
-    558,
-    546
+    585,
+    551
    ],
    [
-    558,
-    584
+    585,
+    568.2
    ],
    [
-    524,
-    584
+    566,
+    575
+   ],
+   [
+    561,
+    577
+   ],
+   [
+    548,
+    582
+   ],
+   [
+    526,
+    586
    ]
   ],
-  "gripMiddle": [
-   551,
-   565
+  "joint": [
+   574,
+   572
   ],
-  "said": "the arm's outline, the grip's outline and the middle of the grip's own length, the knuckle where the arm meets the shaft and a second point of the shaft's line, on the keys' canvas, picked by eye on a grid of twenty pixels laid over layers/bow.png",
+  "discRadius": 12,
+  "said": "the grip's outline (the grip with the collar the arm enters), the arm's outline, the joint of grip and arm, the knuckle where the arm meets the shaft, the radius of the knuckle's disc and a second point of the shaft's line, on the keys' canvas, picked by eye on a grid of two pixels laid over layers/bow.png. The grip's border with the arm runs along the shaft's own direction through the joint. CUT AGAIN on Dec 7, 2026 by the down layers' means: the first outlines held the arm and the knuckle as one piece with the shaft's first ring, so the squash opened a gap in the shaft at the second place, and the grip was cut straight through its collar and moved unmirrored, so it stood cut off at the third (seen on the source at four and six times; tests/world/bodies/big/crank-shaft.test.ts measures the shaft).",
   "knuckle": [
    577,
    602
@@ -277,57 +282,62 @@
   "why": "The stronger form's crank, as the plain form's (`crank`): no take; turn-crank.py lifts the handle off layers/dreadbow.png by the outlines below and lays it back in the four places of its turn.",
   "arm": [
    [
-    545,
-    570
+    543,
+    596
    ],
    [
-    572,
-    570
+    570,
+    588
    ],
    [
-    580,
-    600
+    572.5,
+    611
    ],
    [
-    590,
-    618
+    571.5,
+    616
    ],
    [
-    590,
-    644
-   ],
-   [
-    548,
-    644
-   ],
-   [
-    546,
-    612
+    550,
+    625
    ]
   ],
   "grip": [
    [
-    498,
-    570
+    494,
+    571
    ],
    [
-    545,
-    570
+    570,
+    571
    ],
    [
-    545,
-    612
+    570,
+    590.1
    ],
    [
-    498,
-    612
+    547,
+    600.5
+   ],
+   [
+    530,
+    608
+   ],
+   [
+    520,
+    614
+   ],
+   [
+    494,
+    614
    ]
   ],
-  "gripMiddle": [
-   522,
-   591
+  "joint": [
+   557,
+   596
   ],
-  "said": "the arm's outline, the grip's outline and the middle of the grip's own length, the knuckle where the arm meets the shaft and a second point of the shaft's line, on the keys' canvas, picked by eye on a grid of five pixels laid over layers/dreadbow.png",
+  "discRadius": 13,
+  "said": "as `crank`: the grip's outline with its collar, the arm's outline, the joint, the knuckle, the radius of its disc and a second point of the shaft's line, on the keys' canvas, picked by eye on a grid of two pixels laid over layers/dreadbow.png; cut again on Dec 7, 2026 with the plain form's, for the same two faults",
   "knuckle": [
    566,
    627

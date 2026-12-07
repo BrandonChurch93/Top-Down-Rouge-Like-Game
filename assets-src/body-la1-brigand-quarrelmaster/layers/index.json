@@ -223,7 +223,7 @@
   "touchesTheSheetsEdge": false
  },
  "crank": {
-  "handlePixels": 2045,
+  "handlePixels": 1848,
   "shaftDeg": -19.2,
   "frames": {
    "bow-1": {
@@ -234,17 +234,17 @@
    "bow-2": {
     "file": "layers/bow-2.png",
     "across": 0.5,
-    "differs": 2665
+    "differs": 1963
    },
    "bow-3": {
     "file": "layers/bow-3.png",
     "across": -0.5,
-    "differs": 2830
+    "differs": 2918
    },
    "bow-4": {
     "file": "layers/bow-4.png",
     "across": -1,
-    "differs": 3315
+    "differs": 3177
    }
   },
   "turn": [
@@ -257,7 +257,7 @@
   ]
  },
  "dreadCrank": {
-  "handlePixels": 3027,
+  "handlePixels": 2620,
   "shaftDeg": -24.4,
   "frames": {
    "dreadbow-1": {
@@ -268,17 +268,17 @@
    "dreadbow-2": {
     "file": "layers/dreadbow-2.png",
     "across": 0.5,
-    "differs": 3999
+    "differs": 2908
    },
    "dreadbow-3": {
     "file": "layers/dreadbow-3.png",
     "across": -0.5,
-    "differs": 4275
+    "differs": 4261
    },
    "dreadbow-4": {
     "file": "layers/dreadbow-4.png",
     "across": -1,
-    "differs": 4867
+    "differs": 4583
    }
   },
   "turn": [
