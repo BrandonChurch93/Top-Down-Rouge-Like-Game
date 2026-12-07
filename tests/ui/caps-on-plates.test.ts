@@ -158,6 +158,9 @@ function faceMid(plate: Thing): number {
 
 /** The words of such groups in the middle of a plate of the kit, counted; and those of them that are not marked. */
 let grouped = 0;
+/** The plates whose figure may carry a mark (src/ui/tail-plates.json `stacks.figures`: a stat's plate); and the marked words of their cells, a label over its figure in a box of its own. */
+const FIGURES = new Set(Object.keys((tailPlates as unknown as { stacks: { figures: Record<string, string> } }).stacks.figures));
+let celled = 0;
 const ungrouped: string[] = [];
 const bare: string[] = [];
 const crowded: string[] = [];
@@ -214,6 +217,13 @@ const named = new Set<string>();
 const unflat = new Set<string>();
 const shapes = new Set<string>();
 let marked = 0;
+let lone = 0;
+const unlone: string[] = [];
+/** Every marked word on a plate of the kit, and every twin alone on its screen's file: its screen, its window's shape, its plate's box, its size as drawn and its baseline's row. */
+type Rect = { x: number; y: number; width: number; height: number };
+interface Stood { screen: string; shape: string; plate: Rect; base: number; size: number }
+const litWords: Stood[] = [];
+const loneTwins: (Stood & { told: string })[] = [];
 let files = 0;
 
 beforeAll(async () => {
@@ -256,6 +266,9 @@ beforeAll(async () => {
           continue;
         }
         marked += 1;
+        // A WORD OF A CELL OF A STAT'S PLATE (more words than two on a plate whose figure may carry a mark) is marked in its own box, on no plate alone, a dash with the figures
+        // of its row: counted here and judged by tests/ui/stacked-words.test.ts ("THE CELLS OF A STAT'S PLATE", "A FIGURE AND THE PICTURE BESIDE IT").
+        if (plate !== null && plate.kind !== 'text' && plate.piece !== undefined && FIGURES.has(plate.piece.part) && beside.length >= HALF) { celled += 1; continue; }
         if (!LETTER.test(item.text)) { dashes.push(told); continue; }
         if (plate !== null && hasWell(plate) && items.slice(on + 1, n).some((it) => it.kind !== 'text' && inside(it, plate) && holds(it.rect, item.rect))) overFill += 1;
         if (!onPlate || plate === null || plate.piece === undefined) { bare.push(told); continue; }
@@ -348,7 +361,17 @@ beforeAll(async () => {
         const fit = (item as { fit?: number }).fit ?? 1;
         const like = onPlates.find((w) => w.item.weight === item.weight && Math.abs(w.item.sizePx * ((w.item as { fit?: number }).fit ?? 1) - item.sizePx * fit) <= HAIR && Math.abs(w.plate.rect.width - plate.rect.width) <= HAIR
           && Math.abs(w.plate.rect.height - plate.rect.height) <= HAIR && Math.abs(w.item.rect.y - w.plate.rect.y - (item.rect.y - plate.rect.y)) <= HAIR && Math.abs(w.item.rect.height - item.rect.height) <= HAIR);
-        if (like === undefined) { if (item.caps === true) { marked += 1; bare.push(told); } continue; }
+        // A TWIN WITH NO LIT LIKE PLATE ON ITS SCREEN (the chest's spent Redraw, its lit plate another moment of the screen): with no letter that has a tail it keeps its mark, its
+        // capitals in the middle of its box, where the word of its lit plate stands when that word is alone on it (a word with no tail is held by its middle alone); with one it is left.
+        if (like === undefined) {
+          if (!TAILS.test(item.text)) {
+            lone += 1;
+            if (item.caps === true) marked += 1; else unlone.push(told);
+            const face = FACES[String(item.weight)];
+            if (face !== undefined) loneTwins.push({ screen, shape: file.shape, plate: plate.rect, base: Math.round(midY(item.rect) + (face.caps * item.sizePx * fit) / HALF) - ((item as { lift?: number }).lift ?? 0), size: item.sizePx * fit, told });
+          } else if (item.caps === true) { marked += 1; bare.push(told); }
+          continue;
+        }
         twins += 1;
         const face = FACES[String(item.weight)];
         if (item.caps !== true || face === undefined) { twinless.push(`${told}: not marked, beside "${like.item.text}" on a plate of its size`); continue; }
@@ -357,6 +380,7 @@ beforeAll(async () => {
         const apart = Math.abs(base - plate.rect.y - (like.base - like.plate.rect.y));
         if (apart >= WHOLE_PX - HAIR) twinless.push(`${told}: its baseline ${(base - plate.rect.y).toFixed(1)} px under its box's top, that of "${like.item.text}" ${(like.base - like.plate.rect.y).toFixed(1)} px under its plate's`);
       }
+      for (const lit of onPlates) litWords.push({ screen, shape: file.shape, plate: lit.plate.rect, base: lit.base, size: lit.item.sizePx * ((lit.item as { fit?: number }).fit ?? 1) });
       // Row by row: one baseline; and the plate's line by the word of the row whose tail would hang nearest the foot.
       for (const [key, row] of rowsOf) {
         if (!key.startsWith(`${screen}/${name} `)) continue;
@@ -470,6 +494,28 @@ describe('a word is set up and down by its capitals only where it stands alone i
     expect(told(twinless)).toEqual(told([]));
   }, CAPS_MS);
 
+  it('a twin with no lit like plate on its screen and no letter with a tail keeps its mark: its capitals in the middle of its box, where its lit plate\'s word stands in the screen\'s other moment', () => {
+    console.log(`caps-on-plates: words on an empty twin with no lit like plate on their screen, with no tail: ${lone}; not marked: ${unlone.length}`);
+    expect(lone).toBeGreaterThan(0);
+    expect(told(unlone)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('such a twin stands on the line of its lit plate\'s word: in another file of its screen, in the same window, a marked word of its size stands on a plate of the kit in the twin\'s box, on the same row', () => {
+    const same = (a: Rect, b: Rect): boolean => Math.abs(a.x - b.x) <= HAIR && Math.abs(a.y - b.y) <= HAIR && Math.abs(a.width - b.width) <= HAIR && Math.abs(a.height - b.height) <= HAIR;
+    const astray: string[] = [];
+    let found = 0;
+    for (const twin of loneTwins) {
+      const lit = litWords.filter((w) => w.screen === twin.screen && w.shape === twin.shape && Math.abs(w.size - twin.size) <= HAIR && same(w.plate, twin.plate));
+      if (lit.length === 0) { astray.push(`${twin.told}: no lit plate in its box in another file of its screen`); continue; }
+      found += 1;
+      const off = lit.find((w) => Math.abs(w.base - twin.base) >= WHOLE_PX - HAIR);
+      if (off !== undefined) astray.push(`${twin.told}: its baseline on row ${twin.base}, its lit plate's word on row ${off.base}`);
+    }
+    console.log(`caps-on-plates: twins alone on their file whose lit plate stands in their box in another file of their screen: ${found} of ${loneTwins.length}; off its line: ${astray.length}`);
+    expect(found).toBeGreaterThan(0);
+    expect(told(astray)).toEqual(told([]));
+  }, CAPS_MS);
+
   it('one plate at two moments: in one window the words of one size and kind (with a tail; with none, in the middle; with none, lifted with a word of its row) on one plate stand as far under the plate\'s top, to the rows the plate itself falls on', () => {
     const mixed = [...both.values()].filter((k) => k.judged !== '' && k.kept !== '');
     console.log(`caps-on-plates: a plate and letters' size that hold a word with a tail at one moment and a word with none, in the middle, at another (the lead's ruling of 9:11 AM MT): ${mixed.length}${mixed.slice(0, SHOWN).map((k) => `\n  ${k.judged} and ${k.kept}`).join('')}`);
@@ -524,6 +570,11 @@ describe('a word is set up and down by its capitals only where it stands alone i
 
   it('NOTHING WORSE THAN MAIN on a plate too low for its letters: a tail short of its 2 clear rows hangs no lower than on the line main draws the word on', () => {
     expect(told(lower)).toEqual(told([]));
+  }, CAPS_MS);
+
+  it('the words of the cells of a stat\'s plate (the pause\'s four) are marked each in its own box: counted here, judged by stacked-words.test.ts', () => {
+    console.log(`caps-on-plates: marked words of the cells of a stat's plate: ${celled}`);
+    expect(celled).toBeGreaterThan(0);
   }, CAPS_MS);
 
   it('a word with no letter and no figure (a dash) is not marked: it has no capital to stand by, and keeps the file\'s own line', () => {
