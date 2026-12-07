@@ -1452,7 +1452,7 @@ function cuePiece(c: CueLine, x: number, y: number, ux: number, uy: number, a: n
  * base, the one that points out first (the cut knows a triangle: hole.ts, cut), each base `lap` beyond the
  * middle on its own sides' lines, so that no bare line lies across the lozenge; its two points stand.
  */
-function cueLozenge(c: CueLine, x: number, y: number, a: number, from: number, to: number, half: number, lap: number): void {
+function cueLozenge(c: CueLine, x: number, y: number, a: number, from: number, to: number, half: number, lap: number, core = true): void {
   const ux = Math.cos(a);
   const uy = Math.sin(a);
   const mid = (from + to) / 2;
@@ -1466,17 +1466,19 @@ function cueLozenge(c: CueLine, x: number, y: number, a: number, from: number, t
   const q = (to - from) / 2;
   if (!(q > 0) || !(half > 0)) return;
   lay(c.outer, q, half);
+  // `core` false: flat, the dark colour alone (a fade's last key: numbers.ts, FADE).
+  if (!core) return;
   // The same lozenge drawn in by the dark edge at right angles to each side.
   const side = Math.hypot(half, q);
   lay(c.inner, q - (c.dark * side) / half, half - (c.dark * side) / q);
 }
 
 /** A piece of a cue's line on a circle, its middle at the radius `r`. */
-function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: number): void {
+function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: number, core = true): void {
   if (!(r > 0)) return;
   const short = c.dark / r;
   arcLine(c.outer, x, y, r, from, to, c.wide);
-  arcLine(c.inner, x, y, r, from + short, to - short, c.wide - c.dark * 2);
+  if (core) arcLine(c.inner, x, y, r, from + short, to - short, c.wide - c.dark * 2);
 }
 
 /**
@@ -1496,8 +1498,8 @@ function fadeKey(card: { readonly x: number; readonly y: number; readonly r: num
   if (!(r > 0) || !(long > 0)) return;
   for (let i = 0; i < CUE.arcs; i++) {
     const mid = CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + (CUE.arcDeg * RAD) / 2;
-    if (key.leaf) cueLozenge(c, card.x + Math.cos(mid) * r, card.y + Math.sin(mid) * r, mid + HALF, -long / 2, long / 2, (c.wide * FADE.broad) / 2, lap);
-    else cueArc(c, card.x, card.y, r, mid - long / r / 2, mid + long / r / 2);
+    if (key.leaf) cueLozenge(c, card.x + Math.cos(mid) * r, card.y + Math.sin(mid) * r, mid + HALF, -long / 2, long / 2, (c.wide * FADE.broad) / 2, lap, key.core);
+    else cueArc(c, card.x, card.y, r, mid - long / r / 2, mid + long / r / 2, key.core);
   }
 }
 

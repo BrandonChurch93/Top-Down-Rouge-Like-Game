@@ -1055,11 +1055,12 @@ export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 //   `keys`: the keys of the fade in their order, as many as the card's third count of its Frames to draw
 //     (tests/world/marks/fade-keys.test.ts reads the count from the data), each worn for the same share of
 //     the fade: a STEP and no tween, as the plan words keys. Each of the cue's arcs (CUE) becomes one piece,
-//     under the middle of the arc it came from, in the cue's own two colours at full strength (the fade is
+//     under the middle of the arc it came from, in the cue's own colours at full strength (the fade is
 //     told by shape; no strength under 1, as on every neutral cue):
 //       `long`  the piece's length, a share of the live arc's;
 //       `line`  the breadth of the piece's line and of its dark edge, a share of the cue's;
-//       `leaf`  the piece is a lozenge that lies along the circle (a flat leaf scrap) and no arc.
+//       `leaf`  the piece is a lozenge that lies along the circle (a flat leaf scrap) and no arc;
+//       `core`  the piece keeps the cue's pale colour within its dark edge.
 //     Key 1, "tips unhook": the arc has lost a quarter of its length, an eighth at each tip. Key 2,
 //     "fold": shorter, and its line two thirds as broad. Key 3, "flat leaf scraps": a lozenge where the
 //     folded piece lay, pointed at both ends, its line half as broad.
@@ -1067,21 +1068,24 @@ export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 //     PLACE, each on the radius it stood at, so the ring does not read as drawing in on the knight"): the
 //     middle of every piece of every key stands on the radius of the live line's middle; no key carries a
 //     radius of its own (a spot's arcs draw in to say that something comes: SPOT).
+//     FLAT AND DULL (his second cure: "key 3 flat and dull, no pale core, so the scraps do not read as
+//     small gems or pickups"): the last key is the cue's dark colour alone. PICK: the dull colour is the
+//     cue's own dark edge colour (NEUTRAL.outer), at full strength as every key; no colour is added.
 //     The cue's line is broad on so small a circle (three dark edges on a radius of some seven), and the
 //     first look of the keys shortened the arcs at their full breadth: they stood as blocks (the lead on
 //     the spark, Dec 6, 2026, 6:58 AM MT: "reads as dominoes"). So the line thins as the piece shortens
 //     and every piece is near twice as long as broad or more (the test holds the least).
 //   `broad`: a leaf's breadth at its middle, in the cue's line widths (the spark's lozenge is as broad:
-//     SPARK.broad; a piece no broader than the line would keep no pale within its dark edge).
+//     SPARK.broad). It is as it was on the sheet the lead looked at, less its pale core.
 //   `inGame`: whether the game's own row lays the keys. FALSE. THE ONE FLAG: true, and a neutral patch on a
 //     whole circle that carries `keptUntil` wears the keys from its `endAt` on; false, it is laid as it
 //     stood (the scene's O1898 alone: "more is shown than slows, for the ticks of the fade, never less").
 // To undo: this row, `fadeKey` and the door `fadeByHand` of paint.ts, and the test.
 export const FADE = {
   keys: [
-    { long: 0.75, line: 1, leaf: false },
-    { long: 0.6, line: 2 / 3, leaf: false },
-    { long: 0.5, line: 1 / 2, leaf: true },
+    { long: 0.75, line: 1, leaf: false, core: true },
+    { long: 0.6, line: 2 / 3, leaf: false, core: true },
+    { long: 0.5, line: 1 / 2, leaf: true, core: false },
   ],
   broad: 1.3,
   inGame: false,
