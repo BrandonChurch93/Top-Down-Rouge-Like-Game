@@ -918,8 +918,9 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
     for (const colour of [N.edge, N.palette.bright]) expect(cut.filter((p) => p.shape === 'sector' && p.colour === colour).length).toBe(1);
   });
 
-  it('a lane, the sink saying a device pixel\'s length: each whole stretch reaches under the fade beside it by the lap, and nothing else moves', () => {
-    // The lines are as broad with the pixel said as without: the two listings differ by the lap alone.
+  it('a lane, the sink saying a device pixel\'s length: each whole stretch reaches under the fade beside it by the lap and lies inside its line by the lap on either side, and nothing else moves', () => {
+    // The lines are as broad with the pixel said as without: the two listings differ by the lap alone
+    // (along: out under the fade; across: inside the line as it came, edge-fade-pixels.test.ts, law 1).
     expect(widths(N, POINT_L, true, POINT_L)).toEqual(W);
     const mark = SHAPES['a lane with square ends']!;
     const card = cardOf(mark);
@@ -939,8 +940,9 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
       }
       grown++;
       expect(wholeBox(p)).toBe(true);
-      butPlace(p, b);
+      butPlace({ ...p, sy: 0 }, { ...b, sy: 0 });
       expect(p.sx - b.sx).toBeCloseTo(LAP, 9);
+      expect(Math.abs(b.sy) - Math.abs(p.sy)).toBeCloseTo(LAP * 2, 9);
       // The end that moved: the place half the lap beyond the stretch's end lies in a fading box of its colour.
       const moved = Math.hypot(p.x - b.x, p.y - b.y);
       expect(moved).toBeCloseTo(LAP / 2, 9);

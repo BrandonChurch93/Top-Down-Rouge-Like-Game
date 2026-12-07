@@ -26,6 +26,13 @@
 // its numbers) and straight boxes for what is left to either side; a stretch that holds no step of the
 // ladder is straight boxes alone. At full strength a part may lie over its neighbour: a straight stretch
 // reaches the part beside it on its whole breadth and the lap more, so no hairline stands open.
+// A WHOLE STRETCH OF A CUT STRAIGHT PIECE LIES INSIDE THE LINE AS IT CAME, by the lap on either side across
+// (`inside`): the same line lies whole on the ground under it (the scene lays a mark's lines once on the
+// ground and once more above the weapons), and a shorter box about another middle is another shape to the
+// drawer, whose side falls on a pixel the whole line's side does not: single pixels along the side that
+// change with every step of the body that cuts the line. Drawn in by the lap, the stretch's side lies clear
+// inside the whole line's, and the rim is the ground's alone. With no device pixel said the lap is nothing
+// and the stretch is as broad as its piece. A ring's whole stretches are not drawn in (not asked).
 // BESIDE THE MARK'S OWN CUT (a hole, a wall: the sink given cuts) a `fade` would be laid whole (hole.ts,
 // cut), so there a run is laid in `steps` flat boxes, which the cut cuts (law 9).
 // A JOIN (the lead's word of Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"): where the
@@ -227,6 +234,11 @@ function arcRun(p: Extract<EdgePiece, { kind: 'arc' }>, a: number, b: number, in
   const ex = Math.cos(am);
   const ey = Math.sin(am);
   return { ox: p.x, oy: p.y, tx: -ey, ty: ex, ex, ey, c, t0: -c * (in0 ? p.inner : p.outer) * th, t1: c * (in1 ? p.inner : p.outer) * th, rot: am + Math.PI / 2 };
+}
+
+/** A breadth drawn in by `lap` on either side; as it came where it is no broader than twice the lap. */
+function inside(over: Across, lap: number): Across {
+  return lap > 0 && over[1] - over[0] > lap * 2 ? [over[0] + lap, over[1] - lap] : over;
 }
 
 /** A box on a run, from the way `t0` to `t1` along it and over the breadth `over` across it. */
@@ -451,16 +463,18 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       const far0 = joinWhole && joins(i, 0) ? beyond[k]![i]![0] : 0;
       const far1 = joinWhole && joins(i, 1) ? beyond[k]![i]![1] : 0;
       const left = leftOf(ends[i]!.cut, len, closed);
+      // A straight stretch of a cut piece: inside the line as it came (the file's head).
+      const within = inside(over, ask.lap);
       if (p.kind === 'bar') {
-        if (far0 > 0 && !(left.length > 0 && left[0]![0] <= 0)) boxOn(sink, 'box', barRun(p, 0, len), -far0, 0, over, s.colour, 1);
-        if (far1 > 0 && !(left.length > 0 && left[left.length - 1]![1] >= len)) boxOn(sink, 'box', barRun(p, 0, len), len, len + far1, over, s.colour, 1);
+        if (far0 > 0 && !(left.length > 0 && left[0]![0] <= 0)) boxOn(sink, 'box', barRun(p, 0, len), -far0, 0, within, s.colour, 1);
+        if (far1 > 0 && !(left.length > 0 && left[left.length - 1]![1] >= len)) boxOn(sink, 'box', barRun(p, 0, len), len, len + far1, within, s.colour, 1);
       }
       for (const [a, b] of left) {
         // An end of the stretch that is no end of the piece lies at a fade's strong end.
         const out0 = a > 0 || closed;
         const out1 = b < len || closed;
         if (p.kind === 'bar') {
-          boxOn(sink, 'box', barRun(p, a, b), a - (out0 ? ask.lap : a <= 0 ? far0 : 0), b + (out1 ? ask.lap : b >= len ? far1 : 0), over, s.colour, 1);
+          boxOn(sink, 'box', barRun(p, a, b), a - (out0 ? ask.lap : a <= 0 ? far0 : 0), b + (out1 ? ask.lap : b >= len ? far1 : 0), within, s.colour, 1);
           continue;
         }
         const mid = (p.outer + p.inner) / 2;
