@@ -41,8 +41,9 @@ import { parsePaint } from '../ui/compose';
 import { BACK, createCore, SETTINGS } from './core';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
-import { PadReader } from './inputs/gamepad';
+import { PAD, PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
+import { LiftChoice } from './lift-choice';
 import { frameClock, onePicture } from './frame-clock';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
@@ -179,6 +180,10 @@ const S_PER_MIN = 60;
 const BYTES_A_DOT = 4;
 const LIVE = LIVE_SCREENS;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
+/** The control of a card of the hand, by its place: the id a number key sends (src/app/inputs/intents.ts, `quick`). */
+const cardOf = (position: number): string => `card:${position}`;
+/** The controller's Confirm button among the presses that wait for their lift (`lifts`): no key's code is this word. */
+const PAD_CONFIRM = 'pad.confirm';
 
 /** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
 function readInsets(): Insets {
@@ -366,6 +371,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * that stood. Null: none is.
    */
   let pick: { pointer: number; id: string; screen: string; along: number | undefined } | null = null;
+  // THE KEYS AND THE CONTROLLER'S BUTTON ON A CARD OF THE OPEN HAND choose at their lift, as the mouse does
+  // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
+  // card"; the lead's ruling of Dec 7, 2026, 3:33 AM MT: "A key chooses at its lift, on the card that had the
+  // focus at its press; a repeat chooses nothing; a key already down when the gate opens is no press until it
+  // has lifted and is pressed anew ... The same for a controller button"). The presses that wait: `liftCard`,
+  // `liftOf`, under.
+  const lifts = new LiftChoice();
   /**
    * The finger pressed on a button of the Banish prompt and not yet lifted (the lead's ruling of Dec 6, 2026,
    * 9:25 PM MT: CANCEL and BANISH answer at the lift, not at the finger down): its pointer. Null: none is.
@@ -1115,6 +1127,43 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     refresh();
     takeIntent(core, focus, controlsNow(), i);
   }
+  /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
+  function handKey(): string {
+    const overlay = core.state()?.run.overlay ?? null;
+    return `${screenKey()}/${overlay !== null && overlay.kind === 'hand' ? overlay.handNo : ''}`;
+  }
+  /**
+   * The card a Confirm or a number key lands on, where it is a card of a hand that takes a press (`onHandCard`,
+   * the mouse's own asking); else null, and the press is taken at once as it was: a tool, a button of a menu,
+   * and a card before the hand takes presses, which the rules refuse (037 l.110). So a key that went down
+   * before the gate opened is kept nowhere, and its lift chooses nothing.
+   * PICK (the ruling names "the card that had the focus at its press"; a number key names its card itself,
+   * game-plan/GAME-PLAN-settings.md l.276 to l.295): a number key held waits on the card of its number, and
+   * the focus stays where it was.
+   */
+  function liftCard(i: Intent): { id: string; name: string } | null {
+    if (i.kind !== 'confirm' && i.kind !== 'quick') return null;
+    refresh();
+    const all = controlsNow();
+    const id = i.kind === 'confirm' ? focus.peek(core.screen(), all) : cardOf(i.position);
+    const on = all.find((c) => c.id === id && c.enabled && !c.unseen);
+    return on !== undefined && onHandCard(on) ? on : null;
+  }
+  /**
+   * The key or the button lifted: the card it was pressed on is chosen, where the same hand still stands and
+   * still takes a press on that card. Every other press that waited is dropped: one choice a hand.
+   */
+  function liftOf(source: string): void {
+    if (!lifts.holds(source)) return;
+    refresh();
+    const id = lifts.lift(source, handKey());
+    if (id === null || !core.pressed()) return;
+    const on = controlsNow().find((c) => c.id === id && c.enabled && !c.unseen);
+    if (on === undefined || !onHandCard(on)) return;
+    lifts.clear();
+    focus.press(core.screen(), on.id);
+    core.act(on.id);
+  }
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
@@ -1124,6 +1173,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
     if (!found) {
       padAim = null;
+      lifts.drop(PAD_CONFIRM);
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
     }
@@ -1133,7 +1183,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
-    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) intent(i);
+    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) {
+      // The Confirm button on a card of the open hand waits for its lift (`lifts`, above).
+      const card = liftCard(i);
+      if (card !== null) lifts.press(PAD_CONFIRM, card.id, handKey()); else intent(i);
+    }
+    if (lifts.holds(PAD_CONFIRM) && found.buttons[PAD.a]?.pressed !== true) liftOf(PAD_CONFIRM);
   }
 
   function steerFromKeys(): void {
@@ -1246,11 +1301,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const held = keys.press(e.code);
     const steers = g === 'ride' && held;
     const i = keyIntent(e.code, g, e.shiftKey);
-    if (i !== null) intent(i);
+    // Enter, Space or a number key on a card of the open hand waits for its lift (`lifts`, above).
+    const card = i === null ? null : liftCard(i);
+    if (card !== null) lifts.press(e.code, card.id, handKey());
+    else if (i !== null) intent(i);
     if (steers || i !== null) e.preventDefault();
     steerFromKeys();
   };
-  const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); };
+  const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); };
   const toCanvas = (e: MouseEvent): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
@@ -1500,6 +1558,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     drag = null;
     taps.drop();
     pick = null;
+    lifts.clear();
     answer = null;
     if (rest !== null) { rest = null; core.handLift(); }
     mouse.held = false;

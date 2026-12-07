@@ -51,7 +51,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
-import { config } from '../../tools/lib.mjs';
+import { config, readJson } from '../../tools/lib.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
@@ -64,6 +64,9 @@ const HASTE = 30;
 const AFTER = 4;
 /** The times a part is tried again where the page paused itself under the finger (software drawing). */
 const TRIES = 3;
+/** The time of the long press, in ms: the setting `level_up_long_press_s` (kit/addenda/037, rule 4), read from the data. */
+const MS_A_SECOND = 1000;
+const LONG_MS = readJson('src/data/settings.json').level_up_long_press_s.value * MS_A_SECOND;
 const FIRST_CARD = 'card:0';
 const TOOL = 'run.card.tool_reroll';
 const WINDOW = 'phoneUpright';
@@ -172,6 +175,7 @@ try {
       detail: ui.handDetail ?? null,
       paused: state !== null && state.run.pause !== null,
       pictures: window.__handFinger.pictures,
+      now: performance.now(),
     };
   });
   /** A pointer of the finger, on the middle of a control as the page lays it and `slide` of its width aside. */
@@ -181,8 +185,10 @@ try {
     if (!k || !canvas) return false;
     const r = canvas.getBoundingClientRect();
     const at = { clientX: r.left + r.width * (k.x + k.width / 2 + slide * k.width) / canvas.width, clientY: r.top + r.height * (k.y + k.height / 2) / canvas.height };
-    (type === 'pointerdown' ? canvas : window).dispatchEvent(new PointerEvent(type, { pointerId: pointer, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, button: 0, ...at }));
-    return true;
+    const event = new PointerEvent(type, { pointerId: pointer, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, button: 0, ...at });
+    (type === 'pointerdown' ? canvas : window).dispatchEvent(event);
+    // The stamp the browser gave the event, in ms of the page's clock (never 0: the page has stood a while).
+    return event.timeStamp;
   }, { type, id, slide, pointer: FINGER });
   /** The picture the game draws, by its hash; written where stills are asked for. */
   const still = async (word) => {
@@ -208,7 +214,8 @@ try {
       if (!await atRest()) return null;
       const before = await read();
       const plain = await still(`${word}-before`);
-      if (!await finger('pointerdown', id)) return { before, fault: `the page lays no control ${id}` };
+      const down = await finger('pointerdown', id);
+      if (!down) return { before, fault: `the page lays no control ${id}` };
       // Read a picture after the landing, so a press taken at the landing shows as the choice it began.
       await pictures(1);
       const landed = await read();
@@ -226,7 +233,7 @@ try {
       await pictures(AFTER);
       const after = await read();
       if (stood && told.detail === null && told.paused) continue;
-      return { before, landed, told, lifted, after, plain, shown };
+      return { before, landed, told, lifted, after, plain, shown, landedMs: landed.now - down };
     }
     return { fault: `the page paused itself under the finger ${TRIES} times` };
   };
@@ -262,8 +269,10 @@ try {
   // 1 to 3. A finger rests on a card.
   const card = began === true ? await restOn(FIRST_CARD, 'card') : null;
   const same = (a, b) => a.hand === b.hand && a.cards === b.cards && a.charges === b.charges;
-  say(card !== null && card.fault === undefined && card.landed.part === 'rest' && same(card.before, card.landed) && card.landed.detail === null,
-    `${name}: a finger landed on ${FIRST_CARD} chooses nothing at its landing (${JSON.stringify(card?.fault ?? { part: card?.landed.part, hand: card?.landed.hand, detail: card?.landed.detail })})`);
+  // The rest is counted by the page's clock (tests/app/hand-rest-clock.test.ts): on a page whose picture after the
+  // landing came the long press's time later, the sheet's fact stands at that reading already, and rightly.
+  say(card !== null && card.fault === undefined && card.landed.part === 'rest' && same(card.before, card.landed) && (card.landed.detail === null || card.landedMs >= LONG_MS),
+    `${name}: a finger landed on ${FIRST_CARD} chooses nothing at its landing, and no sheet stands before level_up_long_press_s (${JSON.stringify(card?.fault ?? { part: card?.landed.part, hand: card?.landed.hand, detail: card?.landed.detail, readAfterMs: Math.round(card?.landedMs ?? 0) })})`);
   say(card !== null && card.fault === undefined && JSON.stringify(card.told.detail) === JSON.stringify({ card: 0 }) && card.told.part === 'rest' && same(card.before, card.told),
     `${name}: resting, the fact says the card and the hand stands at rest as it was (${JSON.stringify(card?.told?.detail ?? null)}, ${card?.told?.part}, ${card ? card.told.pictures - card.landed.pictures : '-'} pictures after the landing)`);
   say(card !== null && card.fault === undefined && typeof card.plain === 'string' && typeof card.shown === 'string' && !card.plain.startsWith('fault') && !card.shown.startsWith('fault') && card.plain !== card.shown,
@@ -467,7 +476,8 @@ try {
       return ((ui.handMoment ?? null) !== null && ui.handMoment.name === 'choice') || s === null || s.run.overlay === null;
     });
     tap = { before, chose, after: await read() };
-    if (lift !== null) lift.chosen = await page.evaluate((from) => window.__handFinger.chosen.slice(from), lift.chosenBefore);
+    // The watch notes the card of a choice at the picture after it began: one is waited for.
+    if (lift !== null) { await pictures(1); lift.chosen = await page.evaluate((from) => window.__handFinger.chosen.slice(from), lift.chosenBefore); }
   }
   if (byLift) {
     const at = lift === null ? null : /^card:(\d+)$/.exec(lift.card ?? '');
