@@ -1,5 +1,95 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 74: CROSSED GRAFT'S SEAM IS SAID AMONG THE FIGHT'S GROUNDS (R26's writer; O275, O1834), A RULE MOVER; MAIN 6315bbcc MERGED (Dec 6, 2026, 9:04 PM MT)
+
+THE HEAD: agent/boss-39, ONE sha over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (T54 landed; fetched by its
+full sha after the free space was said to the lead: 2.1 GB, under 4 GB). The commits over main, in order:
+- 95dadf1c: the merge of main into 317d79ea (J 73). Against main it differs by this report alone.
+- 7ef665ad: RED FIRST, tests alone. tests/sim/boss/breaker-la2.test.ts (5 new cases, the 14 old kept) and
+  tests/sim/boss/grounds.test.ts (new, 4 cases).
+- cae84ff4: the code and the ride. src/sim/boss/grounds.ts (new), src/sim/boss/breaker-la2.ts,
+  tests/sim/boss/breaker-la2-ride.test.ts (new).
+- this report.
+src/data/MANIFEST.json is NOT moved. No file outside src/sim/boss/, tests/sim/boss/ and this report is moved.
+
+WHAT IT HOLDS.
+- src/sim/boss/grounds.ts: the fight's writer of the contract's key BossFight.grounds (R26): `groundAt(fight,
+  id)`, `showGround(fight, ground)` (a ground shown again under its id stands in its own place),
+  `hideGround(fight, id)` (the key is deleted with the last ground: never an empty list).
+- src/sim/boss/breaker-la2.ts: the seam of Crossed Graft is a ground. `SEAM_KIND` = 'seam', `SEAM_STATES` =
+  ['crossed', 'returned'], `SEAM_ID`. Shown in `after`, on the tick the seam is locked: a capsule of the
+  seam's two ends with r 0, `since` the lock's tick, `until` the fill's end, `side` the rider's side at the
+  lock (LA2-blackwood-weald.md l.32 "light the nearer side's ticks first"; left out where he stands on the
+  line itself: "Absent: no side is told"), no `state` (the first state). `state` and `stateSince` are said in
+  `beat` on the tick of each crossing: 'crossed' at the first (l.33 "the far ticks turn into return arrows"),
+  'returned' at the return. Taken out, the key with it: in `resolved` (the step of the tick `until`), in
+  `rose` (a Rise again), in a new seam `over` (the Sentinel's death) and in `begin`.
+- GraftOwn (fight.own['breaker.la2']) is as it was: no rule reads the ground, the ground reads the rule.
+
+A RULE MOVER, of the hash alone: BossFight.grounds is hashed where given, so the state's hash moves on the
+ticks a seam is shown (the fill of Crossed Graft, the Breaker of land 2) and on no other tick. No event, no
+number, no body's place and no stream of the rng is moved (STATED: the diff of breaker-la2.ts adds writes of
+the key alone). THE STORED RIDES: MEASURED by a read of `start.level` in every .json of replays/ and judged/
+(16 files: LA1.1 ten, LA1.5 five, LA1.10 one): none starts in land 2, so none meets Crossed Graft;
+tests/capture/players-ride.test.ts is in the list below, green. `npm run replay` is NOT RUN.
+
+MEASURED, Dec 6, every run niced and ALONE (beside a run only reads: rg, sed, python reads, and the writing
+of the new ride test's file, which the run then under way had not listed):
+- RED FIRST on the tree of 7ef665ad (committed 8:34 PM MT): `nice npx vitest run tests/sim/boss/breaker-la2.test.ts
+  tests/sim/boss/grounds.test.ts`: the 5 new cases of breaker-la2 red of 5, the 14 old green; grounds.test.ts
+  failed whole on the module it asks for.
+- THE SAME TWO FILES on the code: 2 files, 23 passed (19 and 4), 0 failed.
+- MUTANTS of breaker-la2.ts against breaker-la2.test.ts, one at a time, the file put back after each (cmp):
+  10 of 10 red. `resolved` keeps the ground; `rose` keeps it; the death keeps it; the first crossing unsaid;
+  the return unsaid; no side; the side turned; never shown; `until` one tick late; `stateSince` one tick
+  early.
+- THE RIDE, `nice npx vitest run tests/sim/boss/breaker-la2-ride.test.ts` (8:48 PM MT, /tmp/g164.log): 1
+  file, 1 passed, 48.07 s. The real loop (createSim on buildModules), LA2.7 (the level of land 2 that has the
+  Breaker earliest in its list: fight 0), the bed's every-tick rider, the bed's two seeds, keptAlive the one
+  switch: `groundStrays(state.boss, tick)` and the bed's `eventFaults` find no fault on any step; the seam's
+  ground stands exactly while a seam is shown and is that seam. PRINTED by the run, held by the test only as
+  "more than none": 104 seams shown (73 on seed 20261202, 31 on seed 20261203); the states come to: 'crossed'
+  and 'returned'. TWO MUTANTS against the ride, both red: `resolved` keeps the ground ("tick 13540: a ground
+  stands and no seam is shown"); the return unsaid.
+- THE LISTS ON cae84ff4 (the tree of this head less this report), `nice npx vitest run tests/sim/boss
+  tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`
+  (8:52 to 9:04 PM MT; /tmp/g165.log): 284 files: 280 passed, 0 failed, 4 skipped; 4,727 passed, 0 failed, 37
+  skipped, 11 todo (4,775); 751.65 s; exit 0.
+- `nice npx tsc --noEmit` on cae84ff4: exit 0. `nice npm run build` on cae84ff4: exit 0 (/tmp/g163.log).
+- THE SAME LISTS ON THE MERGED MAIN 95dadf1c (8:20 to 8:32 PM MT; /tmp/g161.log): 282 files: 278 passed, 0
+  failed, 4 skipped; 4,717 passed, 37 skipped, 11 todo; 730.24 s; tsc exit 0.
+- Free disk after it: 1.8 GB (under 3 GB, said; the lead's floor of 1.2 GB kept; no new clone or tree).
+NOT RUN: the whole `npm test` (the lead's word of 3:36 AM); `npm run replay`; the marks measure (this rev
+lays no hazard and moves no mark).
+
+PICKS (2, both in comments of src/sim/boss/breaker-la2.ts, with the file and the line):
+1. `SEAM_ID` (the comment at l.61): every seam of the fight says the one id 0, the loops told apart by
+   `since` (types.ts FightGround `id` "a whole number its owner gives"; LA2 l.32 "Once after B3 recovery":
+   never two seams at once). Undo: a count of fills in GraftOwn.
+2. `seamGround` (the comment at l.95): the ground stands for the fill alone, not through the hold the return
+   earns (LA2 l.33, l.34: the ticks, the arrows and the roots are the fill's; the hold is the Sentinel's
+   pose). Undo: `until` moved to the hold's end in `resolved`, the ground taken out in `closed`.
+
+THE MAPPER'S TWO UNKNOWNS ON O1154 (his mail of 6:14 PM), STATED from this file and MEASURED by ancestry:
+- "the Bridge's reading moved by the merge": J 48 (a) below: the Bridge's 6.80 s was a fault of J 47 against
+  the gates, mended in 01968be2. `git merge-base --is-ancestor 01968be2 6315bbcc`: under main.
+- "the scan of all lands committed": J 48 (b): tests/sim/boss/still-knight-lands.test.ts and
+  still-knight-giants.test.ts, da8e5a04 (thinned for a whole run in 8823bee9 and 3ac379a0, the whole lattice
+  behind STILL_KNIGHT=all). `git merge-base --is-ancestor da8e5a04 6315bbcc`: under main. Both files are in
+  the folder list above.
+
+NOT DONE:
+- The scene's reading of the key (the mapper's O1835) is the scene builder's: told to him in one line (kind
+  'seam', a capsule of r 0, states absent, 'crossed', 'returned' with stateSince, side the rider's at the
+  lock, id 0 for every seam).
+- O1828 (a stun in a signature's own beat, land 2): my next row. O1826, O1827, O1512: open.
+- O1300 (the Quake's hole of LA7): the contract builder handed his flip 12d5bc7b for T55 at 8:49 PM (his
+  mail); not taken by the lead when this was written, so nothing of it is built here. When I write the hole,
+  the five `wholeOf` lines of my helpers (marks-seen.ts, marks-window.ts, beat-travel-mouth.test.ts) are mine
+  to turn.
+- The Powder Ring sha of the boss roles builder: none named to me yet; the marks and my folder are measured
+  on it when it is.
+
 ## J 73: THE KEGS OF THE POWDER RING, READ; MY LISTS ON THE MERGED MAIN d76bc4f5 (Dec 6, 2026, 5:03 PM MT)
 
 THE HEAD: agent/boss-39 2b4fb33ad2eb825f471f5d180793d9fcec794761, the merge of main
