@@ -940,6 +940,63 @@ WAY = {'moves': (0.43, 0.63), 'low_move': 0.31, 'jamb_px': 24, 'jamb_from_px': 4
 
 WAY_READ = {'stripe': 0.06}     # how a stripe of shade is read back (way_through)
 
+# THE THRESHOLD WORN (row O1362 of work/OWED.md, the lead's mail of Dec 5, 2026, 12:15 AM MT: "the walls threshold
+# of the gates cut: toned toward the walls own stone and its near edge broken"). None: the kept pieces, as `--check`
+# proves. An offer for a sheet sets it (offer_threshold.py, which writes under out/ alone). PICK, none a number of
+# the game, the values in offer_threshold.py:
+#  - 'toward': the share of the way from the threshold's own middle hue, saturation and light to those of the
+#    wall's stone beside the way (the two piers' faces), on every px of the threshold;
+#  - 'grain': what a px darker than the threshold's middle light keeps of that, times this (the walk's top keeps
+#    LOWER['top']['dark_kept'] of the face's; over 1 gives the flags their stains back);
+#  - 'bite_px', 'bite_wide_px', 'wide_part', 'bite_share', 'inset_px', 'salt': the near edge broken, where it is
+#    seen (the upper gate; the lower gate's iron stands on it): two hashed waves along the edge, their knots
+#    'bite_wide_px' apart (the narrow one, the wide one), the wide one 'wide_part' of their sum; the share
+#    'bite_share' of the edge is bitten, at most 'bite_px' deep, none within 'inset_px' of a pier; in a bite lies
+#    the ground in the wall's own shade.
+WORN = None
+
+
+def toned_to(flags, wall, pick):
+    """The threshold's flags moved toward the wall's own stone (WORN): `wall` the piers' faces beside the way."""
+    f = flags.reshape(-1, 4)
+    h, s_, v = hsv(f[:, :3])
+    w = wall.reshape(-1, 4)
+    wh, ws_, wv = hsv(w[w[:, 3] >= SOLID][:, :3])
+    mine, theirs = classes(h, s_, v)[0], classes(wh, ws_, wv)[0]
+    assert mine.sum() > 100 and theirs.sum() > 100, (int(mine.sum()), int(theirs.sum()))
+    fm = [float(np.median(a[mine])) for a in (h, s_, v)]
+    wm = [float(np.median(a[theirs])) for a in (wh, ws_, wv)]
+    t = pick['toward']
+    d = v - fm[2]
+    vv = (fm[2] + d * np.where(d < 0, pick['grain'], 1.0)) * (wm[2] / fm[2]) ** t
+    out = f.copy()
+    out[:, :3] = np.clip(rgb_of((h + (wm[0] - fm[0]) * t) % 360.0, np.clip(s_ * (wm[1] / max(fm[1], 1e-3)) ** t, 0, 1), np.clip(vv, 0, 1)) + 0.5, 0, 255).astype(np.uint8)
+    return out.reshape(flags.shape), {'the_thresholds_middle_hue_sat_light': [round(x, 3) for x in fm], 'the_walls_stone_beside_the_way': [round(x, 3) for x in wm], 'stone_px': [int(mine.sum()), int(theirs.sum())]}
+
+
+def bites_of(wide, pick):
+    """How deep the near edge is bitten at each column of the way (WORN): px of the take, 0 where it is whole.
+    Two hashed waves along the edge, straight from knot to knot (a chip's sides are straight, not round), the wide
+    one the stretches, the narrow one their teeth; the columns where their sum stands highest are bitten, the
+    share pick['bite_share'] of the edge, the highest the deepest."""
+    inset, (w0, w1), most = pick['inset_px'], pick['bite_wide_px'], pick['bite_px']
+    xs = np.arange(wide, dtype=np.float32)
+
+    def wave(period, key):
+        knots = np.asarray([share_of(pick['salt'], key, i) for i in range(int(wide / period) + 3)], np.float32)
+        at = xs / period + share_of(pick['salt'], key, 'at')
+        i = at.astype(int)
+        return knots[i] + (knots[i + 1] - knots[i]) * (at - i)
+
+    n = pick['wide_part'] * wave(w1, 'wide') + (1.0 - pick['wide_part']) * wave(w0, 'narrow')
+    q = float(np.quantile(n[inset:wide - inset], 1.0 - pick['bite_share']))
+    e = np.round(most * np.clip((n - q) / max(float(n[inset:wide - inset].max()) - q, 1e-6), 0.0, 1.0)).astype(int)
+    e[:inset] = 0; e[wide - inset:] = 0
+    on = e > 0
+    starts = np.nonzero(on & ~np.r_[False, on[:-1]])[0]
+    ends = np.nonzero(on & ~np.r_[on[1:], False])[0]
+    return e, [{'columns_px': [int(a), int(b) + 1], 'deep_px': int(e[a:b + 1].max())} for a, b in zip(starts, ends)]
+
 
 def flags_of(run, rows, moves, deep, pick):
     """The flags of a top from the run's flags course (`rows`: its first row and the row after its last), laid as
@@ -969,6 +1026,10 @@ def way_through(base, flags, g, line_rgb, open_from, iron_far):
     assert flags.shape[1] == x_r - x_l and (flags[..., 3] >= SOLID).all(), flags.shape
     out[open_from:far, x_l:x_r] = 0
     out[far:hgt, x_l:x_r] = flags
+    worn_is = None
+    if WORN is not None:
+        n_w, top_w = p['jamb_from_px'], max(g['low_top'], open_from)
+        out[far:hgt, x_l:x_r], worn_is = toned_to(flags, np.concatenate([base[top_w:hgt, x_l - n_w:x_l], base[top_w:hgt, x_r:x_r + n_w]], axis=1), WORN)
     out[far:hgt, x_l:x_r, 3] = 255
     # THE ONE SOFT SHADE: from the far edge toward the viewer, leaning as the walls' shades do; the left pier's
     # beside it; the near edge is the step down to the ground.
@@ -982,11 +1043,25 @@ def way_through(base, flags, g, line_rgb, open_from, iron_far):
     ImageDraw.Draw(wedge).polygon([(x_l, hgt), (x_l + j, far - 1), (x_l + j + lean, hgt)], fill=255)
     wedge = np.asarray(wedge.filter(ImageFilter.GaussianBlur(p['shade_soft_px'])), np.float32) / 255.0 * p['pier_shade']
     shade = np.maximum(band, wedge)
-    for k in range(p['edge_px']): shade[hgt - 1 - k] = np.maximum(shade[hgt - 1 - k], p['edge_dark'] * (1.0 - k / p['edge_px']))
+    bites = None
+    if WORN is not None and iron_far:
+        # THE NEAR EDGE BROKEN: the step's dark follows the bites; what lies in a bite is laid after the shade.
+        bites, bitten = bites_of(x_r - x_l, WORN)
+        cols = np.arange(x_l, x_r)
+        for k in range(p['edge_px']): shade[hgt - 1 - bites - k, cols] = np.maximum(shade[hgt - 1 - bites - k, cols], p['edge_dark'] * (1.0 - k / p['edge_px']))
+        worn_is = {**worn_is, 'bites': bitten, 'columns_bitten_px': int((bites > 0).sum()), 'of_px': int(x_r - x_l), 'deepest_px': int(bites.max())}
+    else:
+        for k in range(p['edge_px']): shade[hgt - 1 - k] = np.maximum(shade[hgt - 1 - k], p['edge_dark'] * (1.0 - k / p['edge_px']))
     shade[:far] = 0; shade[:, :x_l] = 0; shade[:, x_r:] = 0
     rgb = np.asarray(SHADE['rgb'], np.float32)
     bare = out[far:hgt, x_l:x_r, :3].astype(np.float32).sum(axis=2)
     out[..., :3] = np.clip(out[..., :3] * (1.0 - shade[..., None]) + rgb * shade[..., None] + 0.5, 0, 255).astype(np.uint8)
+    if bites is not None:
+        # In a bite lies the ground in the wall's own shade (SHADE; under SOLID, so that no bitten px is the wall).
+        gone = (np.arange(hgt)[:, None] > hgt - 1 - bites[None, :])
+        part = out[:, x_l:x_r]
+        part[gone, :3] = SHADE['rgb']
+        part[gone, 3] = min(int(SHADE['alpha'] * 255 + 0.5), SOLID - 1)
     # Read back from the made threshold (before the sides and the iron lie on it): how much of its light each px lost;
     # the row that lost most and the row that lost least (the near edge's step left out); and, along the row at half
     # its depth between the sides, how many stretches lost WAY_READ['stripe'] more than that row's middle (stripes).
@@ -1016,7 +1091,8 @@ def way_through(base, flags, g, line_rgb, open_from, iron_far):
     gi = {**g, 'x_l': x_l + j, 'x_r': x_r - j, 'sill_top': far + 1} if iron_far else {**g, 'sill_top': hgt - 1}
     out, bars = gate_bars(out, gi)
     return out, bars, {'threshold_rows_src_px': [int(far), int(hgt)], 'deep_src_px': int(deep), 'iron_columns_src_px': [int(gi['x_l']), int(gi['x_r'])], 'iron_foot_row_src_px': int(gi['sill_top']),
-                       'iron_at': 'the far side' if iron_far else 'the near face', 'open_rows_src_px': [int(open_from), int(far)], 'sides': sides, 'shade': shade_is}
+                       'iron_at': 'the far side' if iron_far else 'the near face', 'open_rows_src_px': [int(open_from), int(far)], 'sides': sides, 'shade': shade_is,
+                       **({} if worn_is is None else {'worn': worn_is})}
 
 
 def upper_way(base, passes, g, row0, ledge_top, line_rgb):
