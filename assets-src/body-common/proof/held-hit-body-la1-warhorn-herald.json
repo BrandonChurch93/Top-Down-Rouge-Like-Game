@@ -1,0 +1,340 @@
+{
+ "tree": "7ee7ca4363574bbe724ea42f9cec8212d246df6a, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "part": "body-la1-warhorn-herald",
+ "seed": 20261202,
+ "level": "LA1.4",
+ "starter": "longbow",
+ "rider": "meet",
+ "from": 5,
+ "within": 600,
+ "tries": 40,
+ "boxL": 1.6,
+ "nearWhiteFrom": 230,
+ "seenOver": 15,
+ "cases": [
+  {
+   "window": "wide",
+   "word": "on",
+   "hit": {
+    "tick": 6758,
+    "id": 230,
+    "key": "idle-1",
+    "weapon": "greatsword",
+    "until": 6766,
+    "flash": true,
+    "tried": 5,
+    "pxPerL": 100.55807247555327
+   },
+   "handedWithTheFlash": true,
+   "flashesAtBody": [
+    "white"
+   ],
+   "stills": {
+    "free": {
+     "file": "heldhit-body-la1-warhorn-herald-wide-on-free.png",
+     "sha256": "940b0b807136c8ef9812c743a41fdfb6395afdf7eab0f0c32dbf03b87e11a325",
+     "tick": 6767,
+     "box": [
+      1145,
+      532,
+      161,
+      161
+     ],
+     "meanL": 39.1,
+     "nearWhitePct": 0.0
+    },
+    "held": {
+     "file": "heldhit-body-la1-warhorn-herald-wide-on-held.png",
+     "sha256": "afa272641275dc00aa3d5b5bcd1babd64f48f312536007ea8d8ed5caba80facc",
+     "tick": 6761,
+     "box": [
+      1106,
+      528,
+      161,
+      161
+     ],
+     "meanL": 51.0,
+     "nearWhitePct": 1.8
+    },
+    "hit": {
+     "file": "heldhit-body-la1-warhorn-herald-wide-on-hit.png",
+     "sha256": "1da2f30b3f55380f31864d0e87d14eedcd3ec000403bc242a612bb1bcf4998d6",
+     "tick": 6758,
+     "box": [
+      1086,
+      526,
+      161,
+      161
+     ],
+     "meanL": 74.4,
+     "nearWhitePct": 34.1
+    },
+    "withheld": {
+     "file": "heldhit-body-la1-warhorn-herald-wide-on-withheld.png",
+     "sha256": "a0e7dad9ad87be24e06adf17c0799bbd4590f4ec83e4f593c426b3978937eaa2",
+     "tick": 6758,
+     "box": [
+      1086,
+      526,
+      161,
+      161
+     ],
+     "meanL": 48.5,
+     "nearWhitePct": 1.1
+    }
+   },
+   "flashLaidPx": {
+    "differ": 3721,
+    "seen": 3300
+   },
+   "hitBesideHeldPx": {
+    "differ": 25879,
+    "seen": 14060
+   }
+  },
+  {
+   "window": "wide",
+   "word": "reduced",
+   "hit": {
+    "tick": 6758,
+    "id": 230,
+    "key": "idle-1",
+    "weapon": "greatsword",
+    "until": 6766,
+    "flash": true,
+    "tried": 5,
+    "pxPerL": 100.55807247555327
+   },
+   "handedWithTheFlash": true,
+   "flashesAtBody": [
+    "white"
+   ],
+   "stills": {
+    "free": {
+     "file": "heldhit-body-la1-warhorn-herald-wide-reduced-free.png",
+     "sha256": "55f226d0eedadf2404880176d98b8d5ca18893f79e92ef7de2ddf0dd7ae39963",
+     "tick": 6767,
+     "box": [
+      1145,
+      532,
+      161,
+      161
+     ],
+     "meanL": 39.1,
+     "nearWhitePct": 0.0
+    },
+    "held": {
+     "file": "heldhit-body-la1-warhorn-herald-wide-reduced-held.png",
+     "sha256": "fdacc3fcdd8636a7c2bae7032398159569667abbeef7de00c3bab3b17bdcb2aa",
+     "tick": 6761,
+     "box": [
+      1106,
+      528,
+      161,
+      161
+     ],
+     "meanL": 46.9,
+     "nearWhitePct": 0.0
+    },
+    "hit": {
+     "file": "heldhit-body-la1-warhorn-herald-wide-reduced-hit.png",
+     "sha256": "9d6e40b4711f9c8c8634f3ca06be02724d52d3b5385d83fd7f726eb9a698ec76",
+     "tick": 6758,
+     "box": [
+      1086,
+      526,
+      161,
+      161
+     ],
+     "meanL": 56.0,
+     "nearWhitePct": 0.0
+    },
+    "withheld": {
+     "file": "heldhit-body-la1-warhorn-herald-wide-reduced-withheld.png",
+     "sha256": "75975fa05b5acc347082f4796ada271e0edcbed03cc76906c6a80e4b1da84be3",
+     "tick": 6758,
+     "box": [
+      1086,
+      526,
+      161,
+      161
+     ],
+     "meanL": 45.7,
+     "nearWhitePct": 0.0
+    }
+   },
+   "flashLaidPx": {
+    "differ": 3548,
+    "seen": 3225
+   },
+   "hitBesideHeldPx": {
+    "differ": 25914,
+    "seen": 14088
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "word": "on",
+   "hit": {
+    "tick": 4113,
+    "id": 143,
+    "key": "idle-1",
+    "weapon": "mutation_steel",
+    "until": 4143,
+    "flash": true,
+    "tried": 1,
+    "pxPerL": 126.25954834761733
+   },
+   "handedWithTheFlash": true,
+   "flashesAtBody": [
+    "white"
+   ],
+   "stills": {
+    "free": {
+     "file": "heldhit-body-la1-warhorn-herald-phoneUpright-on-free.png",
+     "sha256": "5ff84c3684d30273deb8b452a72cc8608c2b5bb17bbdb07ebedcc2ce4af6f974",
+     "tick": 4146,
+     "box": [
+      821,
+      1314,
+      202,
+      202
+     ],
+     "meanL": 46.3,
+     "nearWhitePct": 2.0
+    },
+    "held": {
+     "file": "heldhit-body-la1-warhorn-herald-phoneUpright-on-held.png",
+     "sha256": "67d1cf0189ccd0f2a402943fac4198850f904b468564672ae0749f3623deae24",
+     "tick": 4116,
+     "box": [
+      665,
+      1117,
+      202,
+      202
+     ],
+     "meanL": 53.6,
+     "nearWhitePct": 2.0
+    },
+    "hit": {
+     "file": "heldhit-body-la1-warhorn-herald-phoneUpright-on-hit.png",
+     "sha256": "d5f042dfe05caa65c2d098e4b18e54f18c7d27a3cf498257969b14fdb909e984",
+     "tick": 4113,
+     "box": [
+      647,
+      1099,
+      202,
+      202
+     ],
+     "meanL": 75.0,
+     "nearWhitePct": 33.2
+    },
+    "withheld": {
+     "file": "heldhit-body-la1-warhorn-herald-phoneUpright-on-withheld.png",
+     "sha256": "ab9b153cd09563b240fc85dda09191749f5f702e56def0ce021e942577fd59ea",
+     "tick": 4113,
+     "box": [
+      647,
+      1099,
+      202,
+      202
+     ],
+     "meanL": 49.0,
+     "nearWhitePct": 0.7
+    }
+   },
+   "flashLaidPx": {
+    "differ": 5895,
+    "seen": 5209
+   },
+   "hitBesideHeldPx": {
+    "differ": 40650,
+    "seen": 22294
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "word": "reduced",
+   "hit": {
+    "tick": 4118,
+    "id": 143,
+    "key": "idle-1",
+    "weapon": "censer",
+    "until": 4143,
+    "flash": true,
+    "tried": 3,
+    "pxPerL": 126.25210488445771
+   },
+   "handedWithTheFlash": true,
+   "flashesAtBody": [
+    "white"
+   ],
+   "stills": {
+    "free": {
+     "file": "heldhit-body-la1-warhorn-herald-phoneUpright-reduced-free.png",
+     "sha256": "72a72d156ba53a87a34af41d360e25db93447408e1c9db8732a0d73fafa126c9",
+     "tick": 4144,
+     "box": [
+      808,
+      1303,
+      202,
+      202
+     ],
+     "meanL": 40.3,
+     "nearWhitePct": 0.0
+    },
+    "held": {
+     "file": "heldhit-body-la1-warhorn-herald-phoneUpright-reduced-held.png",
+     "sha256": "e1d200d4cc9589ddf9b12cb5d6640db3c7d171b580f609b6528040274d9e75f0",
+     "tick": 4121,
+     "box": [
+      695,
+      1147,
+      202,
+      202
+     ],
+     "meanL": 52.0,
+     "nearWhitePct": 0.2
+    },
+    "hit": {
+     "file": "heldhit-body-la1-warhorn-herald-phoneUpright-reduced-hit.png",
+     "sha256": "b57ac7a761e26151f970e1eb7f2523fc51bb3c3a5fa1d63a827209d44619f1de",
+     "tick": 4118,
+     "box": [
+      677,
+      1128,
+      202,
+      202
+     ],
+     "meanL": 59.2,
+     "nearWhitePct": 0.6
+    },
+    "withheld": {
+     "file": "heldhit-body-la1-warhorn-herald-phoneUpright-reduced-withheld.png",
+     "sha256": "71bd7f204605a8f79b60cbda28708c1ce13ebe8cbfac6ffa9141deecd1803337",
+     "tick": 4118,
+     "box": [
+      677,
+      1128,
+      202,
+      202
+     ],
+     "meanL": 51.0,
+     "nearWhitePct": 0.2
+    }
+   },
+   "flashLaidPx": {
+    "differ": 5588,
+    "seen": 4627
+   },
+   "hitBesideHeldPx": {
+    "differ": 40584,
+    "seen": 16408
+   }
+  }
+ ],
+ "sheet": "Dusk Knight - A hit on a Warhorn Herald the ice holds, the body free, held, hit, and the hit with its flash held back by the page, Flashing on and reduced, computer and upright phone, main d76bc4f5 - 3085x3297.jpg"
+}
