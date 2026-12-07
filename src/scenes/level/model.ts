@@ -12,7 +12,7 @@ import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entr
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -115,10 +115,16 @@ interface Effect {
   overR: number;
   /** A burst: the form of the body that died. A spark: the form of the body it struck ('' where the hit had no body). Else ''. */
   form: string;
-  /** A spark and a burst: the direction of the blow, in radians. Else 0. */
+  /** A spark and a burst: the direction of the blow, in radians. The ring of a stone's bounce: the stone's new way where told (wayTold). Else 0. */
   angle: number;
   /** A burst: the mutation line whose circle the rules laid about the fallen body on the tick of its death (lineAbout). Else absent. */
   line?: string;
+  /**
+   * The ring of a stone's bounce (kinds.ts, RING_STONE_BOUNCE): whether the rules' event told the stone's new
+   * way (then `angle` is that way), and the rules' tick of the bounce. Absent on every other mark.
+   */
+  wayTold?: boolean;
+  since?: number;
   /**
    * A number whose body is on the field (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "while its
    * body lives a numbers foot starts at the pills top over the BODYS own place, never the blows"): the body's
@@ -1699,10 +1705,21 @@ export class SceneModel {
         // The shield's flash of the Unbroken Charge (kinds.ts, CHARGE_BLOCK): from the tick of the fusion's
         // beat `block`. No other beat and no other weapon's block is read.
         // A Rune Stone's bounce (kinds.ts, RING_STONE_BOUNCE: the effects' painter's ask of Dec 6, 2026, 2:47
-        // AM MT): one ring at the event's place for a spark's life. Its `angle` stays 0: the event tells no
-        // way, and the scene does not guess which stone it was.
+        // AM MT): one ring at the event's place for a spark's life.
+        // ITS WAY (T55; the lead's yes of Dec 6, 2026, 5:41 PM MT; src/contracts/world.ts, the sentence at
+        // the look `stoneBounce`): `angle` the event's own `way` and `size2` told where the rules tell one
+        // (src/sim/contract/events.ts, weaponFired.way: the stone's NEW way); where they tell none, `angle` 0
+        // and not told: the scene makes no way up, and does not guess which stone it was.
+        // ITS TICK (the same sentence, "`stateSince` the bounce's tick"; the effects' painter's line of 5:48
+        // PM MT): the event's own tick, the rules' count.
+        // PICK (the sentence names "the bounce's tick" and no count; the ring AGES on the gate's count, Effect.born,
+        // which is the rules' own while the world runs): `stateSince` is the rules' tick of the event, as every
+        // other `stateSince` of a thing of the rules is, and `t` goes on telling the ring's age. To undo: `born`.
         if (e.weapon === RUNE_STONES_LOOK && e.beat === RUNE_STONES_BOUNCE) {
-          this.add('ring', RING_STONE_BOUNCE, e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+          const fx = this.add('ring', RING_STONE_BOUNCE, e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+          fx.since = e.tick;
+          fx.wayTold = e.way !== undefined;
+          if (e.way !== undefined) fx.angle = e.way;
           break;
         }
         if (e.weapon !== CHARGE_LOOK || e.beat !== CHARGE_BLOCK) break;
@@ -5082,7 +5099,9 @@ export class SceneModel {
     // 2:43 PM MT: "set the bit on every `ring` item while the option is on (also `spark` and `burst`)").
     it.flags = this.reduceMotion && STILLED.includes(fx.kind) ? fx.flags | FLAG.reduceMotion : fx.flags;
     // A number: how far it starts over its body. A spark: the radius of the body it struck (onEvent, enemyHit).
-    it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : 0;
+    // The ring of a stone's bounce: whether its `angle` tells a way (kinds.ts, WAY_TOLD), and the bounce's tick.
+    it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : fx.wayTold === undefined ? 0 : fx.wayTold ? WAY_TOLD : WAY_NOT_TOLD;
+    if (fx.since !== undefined) it.stateSince = fx.since;
     it.form = fx.form;
     it.angle = fx.angle;
     if (fx.line !== undefined) it.state = fx.line;

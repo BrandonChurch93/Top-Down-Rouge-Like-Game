@@ -83,7 +83,7 @@ describe('the Rune Stones\' two lines', () => {
         expect(got[0]!.x, `age ${age}`).toBe(pos.x);
         expect(got[0]!.y, `age ${age}`).toBe(pos.y);
         expect(got[0]!.t, `age ${age}`).toBeCloseTo(age / life, 9);
-        // The stone's new way is not at hand (the event carries none): 0.
+        // This event tells no way: 0 (the way of one that tells it: test (C)).
         expect(got[0]!.angle, `age ${age}`).toBe(0);
       } else {
         expect(got, `age ${age}: the ring is gone`).toEqual([]);
@@ -169,9 +169,14 @@ describe('the Rune Stones\' two lines', () => {
     // Two beds: no foe (every turn is at the box's edge and tells a way), and one lone foe ahead (the stone's
     // return on a lone target tells none: the weapons' builder's PICK, src/sim/weapons/rune_stones.ts).
     const seen = { told: 0, notTold: 0 };
+    const regular = bed().state.enemies.find((e) => e.form === 'regular')!.body;
     for (const lone of [false, true]) {
       const fx = weaponFixture(RUNE_STONES_LOOK, row.rank, row.form);
-      if (lone) still(fx, forward(fx).x * REACH_HALF, forward(fx).y * REACH_HALF);
+      if (lone) {
+        // The weapons' still body has a name of that bed alone: the scene is given a body of the bestiary to list.
+        const foe = still(fx, forward(fx).x * REACH_HALF, forward(fx).y * REACH_HALF);
+        foe.body = regular;
+      }
       const model = new SceneModel();
       const turn = bound(fx);
       const step = (): void => {

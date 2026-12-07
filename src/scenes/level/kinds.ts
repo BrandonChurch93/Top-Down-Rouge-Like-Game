@@ -1092,9 +1092,10 @@ export function shortShowTicks(): number {
  * tests/world/effects/rings.test.ts, and a word added on one side alone turns it red): it is a look of its
  * own on the kind `ring`, as RING_GOING and RING_COMING are; a painter is named for it by
  * ('ring', RING_STONE_BOUNCE). To undo: the word into RING_LOOK_WORDS on the day the effects' list has it.
- * (2) The stone's new way is NOT at hand: the event carries a place and no way (src/sim/contract/events.ts,
- * weaponFired), and the scene does not guess which of the stones in flight bounced; `angle` is 0. A need of
- * the contract, listed in the report. (3) It is listed among the scene's own marks, where every ring that
+ * (2) The stone's new way is the event's own `way` where the rules tell one (T55; src/sim/contract/events.ts,
+ * weaponFired.way, which came of this need): `angle` that way and `size2` WAY_TOLD; where the event tells none
+ * (a return on a lone target), `angle` 0 and `size2` WAY_NOT_TOLD: the scene does not guess which of the
+ * stones in flight bounced. `stateSince` is the rules' tick of the bounce. (3) It is listed among the scene's own marks, where every ring that
  * is no take's is (over the knight). (4) Its size is the scene's loose length, a spark's.
  */
 export const RUNE_STONES_LOOK = 'rune_stones';
