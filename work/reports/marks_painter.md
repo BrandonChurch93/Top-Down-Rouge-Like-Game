@@ -4,6 +4,120 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 117: THE SINGLE PIXELS ALONG A CUT SIDE CURED BY THE LAP ACROSS; THE SLIVER ON A BEND COUNTED; DEV ALONE (Dec 7, 2026; written 3:32 PM MT, clock read)
+
+The row I named with MARKS 115 ("the slivers of 1 to 3 px on tight bends and the single pixels along a cut
+side, counted in a test of my folder, red first"); the lead's word of 2:13 PM MT: YES, on its own branch over
+1db8eb28; his word of 3:05 PM MT: "MARKS 117 stays dev alone on agent/world-marks-slivers and rides nowhere
+without my word; mail it when it has a sheet at true size of before and after on both windows, with your
+count." Branch agent/world-marks-slivers over MARKS 115 1db8eb28a8287f99031b5fc81ad386cefd597ecd. Main
+d84a114e (T57) is NOT merged here (MARKS 118 e161af19, TAKEN, is the head that holds it; this branch stands
+beside it, not over it). The sections MARKS 116 and MARKS 118 of this report live on their own branches.
+
+THE REVS, each with the trailer (the hand-in is the last, this commit):
+- 15d02b03ab RED: tests/world/marks/edge-fade-pixels.test.ts: law 1 (a whole stretch of a cut straight piece
+  lies inside the line by the lap across) on a lane with square ends, a cone and a lane with round ends, at
+  the computer's and the upright phone's device pixels; the sliver on a bend counted.
+- 27a444383a the first cure. WRONG, and said: each stretch was drawn inside its WHOLE piece, so the dark
+  stretch still lay under the pale one, and the pale one drawn in bared it. STATED (my stills of the walk
+  over the sides, the computer, step 0): 28 pixels pale in the picture with the lines not listed stood dark
+  as built; the strip script's short pieces of the edge went from 201 to 530 over the 48 steps.
+- 05feea05a2 RED again: law 1 asks the BARE part of a line (what no later line covers).
+- ecedf82b8e the second cure (short pieces 201 to 146; stray pixels 539 to 321, the rest at the fades).
+- b2bfae63ed RED: law 2, the fades of a cut straight piece too.
+- 5b88e98404c0e198538ac13ed69111c961f09bef the cure of law 2.
+- this commit: dev/edge-stray-sheet.py, three proofs and this section. No painter or test moves in it.
+
+THE CAUSE (STATED; no test can hold a rasteriser): the edges' listing lays the two lines over the ground's
+own lines. A piece no box reaches is laid as it came, number for number: the same pixels as the ground's line
+under it. Of a piece a box cuts, the stretches left whole were laid as SHORTER boxes as broad as the piece:
+another part on the same sides, whose long sides the rasteriser rounds its own way, so single pixels whose
+middle lies on a side were painted by the listing and not by the ground's line, far up the side and far from
+the body, at places that change with the body's step.
+
+THE LAWS AS BUILT (src/world/marks/edge-fade.ts alone: the helper `inside`; numbers.ts, STRIP.lap, the lap
+the whole stretches already reach along the line; nothing typed anew):
+- (1) a whole stretch of a cut straight piece, and the boxes beyond its ends, lie inside the BARE part of the
+  line as it came by the lap on either side across, and by no more.
+- (2) a fade of a cut straight piece, and every flat step of one, lies inside the bare part by the lap too.
+- only where a device pixel is said (a sink with no pixelL lays as before); arcs, rings and the shapes of a
+  join (`tri`) are untouched.
+PICK (no line of the plan or the kit names a hairline of the listing; kit/FAULTS.md, "flicker or pop" and
+"visible seam or edge"): the lap across. To undo: lay the stretches and fades `over` as broad as before in
+edge-fade.ts (fadedLine, `inside`).
+
+MEASURED ON THIS TREE (5b88e984's painter and tests; each run alone and niced, nothing beside it; free space
+11 GB at 3:31 PM MT):
+- the LIST: 193 files, 3,386 passed, 0 failed, 0 skipped (168 s). It holds tests/world/marks whole, with the
+  new file's 9 tests. tsc exit 0. The build exit 0 (dist 996 files, 153 MB by du).
+- NOT RUN: the whole npm test (the lead's rule of Dec 6, 3:36 AM MT); no ride played or stored; no still on
+  a real GPU (UNKNOWN); the LIST over main d84a114e (this branch does not hold it).
+- A time red met once on the way, on the first cure's tree, in the folder's run: edge-fade-worst.test.ts,
+  "37 bodies ... OVER_SQUARE_MS": faded 5.95 ms against the square one's 2.46, the limit 4.46; run again
+  alone green (11 passed; the time not printed). It did not come back in the LIST above.
+
+THE COUNT (MEASURED by dev/edge-stray-sheet.py on dev stills, a software GPU; a figure of my own probe, so
+STATED until a test holds it; the test holds the laws place by place, not these pictures). The lay: HELD,
+HAND-SET (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch, the knight in the notch, one cut of the
+Greatsword held at one step of its own time, one plain hound walking the way `side`, 48 steps. A STRAY pixel:
+the listing less the boxes paints it and the listing of the whole lines changes nothing there.
+- the script stops unless the two folders are ONE SCENE: the picture with the listing not laid and the
+  picture with the lines uncut are the same in both at all 48 steps, pixel for pixel; and unless the steps
+  shown differ as built (computer 73, 85, 72, 73 px at the steps -8, 0, 10, 24; upright phone 93, 113, 90,
+  95) and the counts differ.
+- computer (106.7 px to one L): 539 stray pixels before (8 to 16 a step; 99 new against the step before; 462
+  off by more than a quarter of the scale), 0 after at every step.
+- upright phone (128.6 px to one L): 590 before (9 to 16 a step; 168 new; 476 strong), 0 after.
+- the strip script's own counts over the same 48 steps, before to after (computer / upright phone): pieces
+  of the edge of 40 px or fewer 201 to 3 / 297 to 3; pixels that jump by more than a tenth of the scale
+  from a step to the next 168 to 38 / 292 to 50; edge pixels changing step to step 916 to 820 / 1,359 to
+  1,195.
+
+THE PRICE (MEASURED by the same script; STATED likewise): pixels in which the picture after differs from the
+picture before and that were no stray pixel: computer 3,240 over the 48 steps (58 to 91 a step), upright
+phone 4,077 (70 to 104). ALL of them lie where a weapon's look lies over the line; in 2,712 / 3,189 of them
+the picture after is the picture with the listing not laid (the weapon's look shows where the line stood);
+301 / 507 moved by more than a quarter of the scale. So over a weapon's look each line is narrower by a
+quarter of a device pixel a side, and between the dark and the pale a quarter of a device pixel shows the
+look.
+
+WHAT A FRESH EYE WOULD FAULT (the three sheets looked at whole: the two at true size in crops of 1,000 px,
+shown to me at 100 percent; the 400 percent sheet shown at about 365):
+- before, at true size: the stray pixels are not seen in the picture without the map; they are single
+  pixels on the lines' sides ("visible seam or edge", slight;
+  in motion "flicker or pop": NOT WATCHED as a film).
+- after: lighter single pixels on the lines' rims and between dark and pale under the weapon's look ("visible
+  seam or edge", slight; the price above). At 400 percent before and after are not told apart by eye.
+- the squares of the maps are all one red in the file (counted); a reduced view shows some of them dark.
+- stays as ruled and is in both halves: the pale line over the hound while the dark stops at his box; the
+  line dim beside a body.
+
+THE SLIVER WHERE TWO STRAIGHT RUNS OF A FADE MEET ON A BEND, COUNTED (MEASURED by edge-fade-pixels.test.ts):
+pixels laid twice a lay at most 36 on the computer and 48 on the upright phone, at one meeting 11 and 15;
+such a pixel stands over the stronger run alone by less than a quarter of the scale; no pixel deep in the
+line is left bare between two runs. The test's own ceilings: 60 a lay, 16 a meeting. The report's old "about
+1 to 3 px" was too small. NO CURE (a box cannot be cut askew; a mitre is the sliver again); the lead's ruling
+of 2:55 PM MT: it stays.
+
+STATED, a probe of the walk ACROSS (stills since thrown away): the steps -3 to -2 and 20 to 21 that the strip
+named move 161 and 155 px whose strength goes 0.045 to 0.001 and 0.005 to 0.042 (nothing an eye meets); the
+step 7 to 8 moves 181 px from 0.000 to 0.132: the box's frame jump, Q1, ruled LEAVE IT.
+
+QUESTION TO THE LEAD, with my pick: where a device pixel is said, the dark and the pale of a cut straight
+piece no longer share a side by a quarter of a device pixel (his word of 5:44 AM MT: "the dark box as broad
+as the dark line alone, the pale box beside it, one shared straight side"). PICK: keep the cure (strays 539
+and 590 to 0), the price being the lighter single pixels under a weapon's look.
+
+PROOFS (assets-src/marks/proof/, made by dev/edge-stray-sheet.py, HELD said on each):
+- Dusk Knight - marks 117 the single pixels along a cut side, before and after, computer, HELD - 1436x1484.png
+- Dusk Knight - marks 117 the single pixels along a cut side, before and after, upright phone, HELD - 1552x1556.png
+- Dusk Knight - marks 117 the single pixels along a cut side, before and after, computer, step 0 at 400 percent, HELD - 5564x1266.png
+
+NOT DONE: arcs', rings' and the join's shapes against the ground's line (not drawn in; what the scene's made
+shape rounds off a ring is UNKNOWN here); a ladder for bars; the same count on a lane, a cone, with elites,
+on a pale floor; a film; a real GPU; and the older rows below. Takes: 0 made, 0 kept.
+
+
 ## MARKS 115: THE POP CURED BY THE NEAREST-BOX LAW; THE LAYING'S TIME CURED; ONE FILM, AS BUILT BESIDE THE CURE (Dec 7, 2026; written 1:40 PM MT, clock read)
 
 The lead's order of Dec 7, 11:01 AM MT: "THE POP ... BUILD IT, YOUR PICK. The strength of a place by the nearest
