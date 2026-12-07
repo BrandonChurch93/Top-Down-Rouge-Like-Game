@@ -133,8 +133,16 @@ interface Keep {
   strikes: { tick: number; from: number; attack: string; under: string }[];
   /** What the contract's guard said of the bodies, a line a fault (sentStrays). */
   strays: string[];
-  /** On the first tick after it: the living guards that still carried `goTo` or `harmlessUntil`, or a hold. */
+  /**
+   * On the first tick after it: the living guards that still carried `goTo` or `harmlessUntil`, or a hold
+   * past the turn's (the tick after the guard's next step: ENEMIES-bosses.md l.485 "Only one guard attack
+   * is allowed at a time", `turnOf` of warlord.ts; before the turns, Dec 7, 2026, any hold past that
+   * tick), the guards free at their next step, and how many the turn says are: one where guards live and
+   * no card of a guard is under way, none where one is.
+   */
   kept: number;
+  freed: number;
+  turn: number;
   /** After it, before the Warlord's next tell: the cards its guards began, and the guards that came nearer the knight than they stood at its last tick. */
   cardsAfter: number;
   cameOn: number[];
@@ -165,8 +173,10 @@ function keepsOf(strong: boolean, seed: number, still: boolean): Keep[] {
         // its own step of this tick is the first after the tell, none of it.
         for (const e of guards) {
           if (e.act?.state === 'tell' && e.act.since === tick) now.cardsAfter += 1;
-          if ('goTo' in e || 'harmlessUntil' in e || (e.holdAttackUntil !== undefined && e.holdAttackUntil > tick)) now.kept += 1;
+          if ('goTo' in e || 'harmlessUntil' in e || (e.holdAttackUntil !== undefined && e.holdAttackUntil > tick + 2)) now.kept += 1;
+          if (e.holdAttackUntil === undefined || !(tick + 1 < e.holdAttackUntil)) now.freed += 1;
         }
+        now.turn = guards.length > 0 && !guards.some((e) => e.act !== undefined && e.act.state !== 'move') ? 1 : 0;
         out.push(now);
         last = now;
         now = null;
@@ -185,7 +195,7 @@ function keepsOf(strong: boolean, seed: number, still: boolean): Keep[] {
       if (guards.length === 0) return false;
       if (out.length >= KEEPS) return true;
       last = null;
-      now = { attack: own.attack, from: tick, to: tick, guards: [], guardTicks: 0, unsaid: 0, offPlace: 0, touching: 0, begun: [], nearer: 0, stood: 0, farther: 0, crowded: 0, touches: [], strikes: [], strays: [], kept: 0, cardsAfter: 0, cameOn: [] };
+      now = { attack: own.attack, from: tick, to: tick, guards: [], guardTicks: 0, unsaid: 0, offPlace: 0, touching: 0, begun: [], nearer: 0, stood: 0, farther: 0, crowded: 0, touches: [], strikes: [], strays: [], kept: 0, freed: 0, turn: 0, cardsAfter: 0, cameOn: [] };
     }
     now.to = tick;
     const after = new Map<number, { at: Vec; to: Vec; walked: boolean }>();
@@ -270,6 +280,8 @@ describe('the guards keep their distance in the Warlord\'s own tells, in a ridde
         expect(k.offPlace, what).toBe(0);
         expect(k.touching, what).toBe(0);
         expect(k.kept, what).toBe(0);
+        // The turn after the tell: one guard is free at its next step, none where a card is under way.
+        expect(k.freed, what).toBe(k.turn);
         expect(k.strays, what).toEqual([]);
         // The walk (the enemies', on the role's word): no step of a walking guard leaves the place its
         // step read farther, but where it gives way to a body pressed on it.

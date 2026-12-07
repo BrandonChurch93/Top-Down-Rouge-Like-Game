@@ -1412,12 +1412,25 @@ describe('the Warlord\'s own seams', () => {
     expect(named!.takenMult).toBeUndefined();
     expect(other!.takenMult).toBe(share);
     expect(named!.holdAttackUntil).toBe(at + f.ctx.ticks(T.short));
-    expect(other!.holdAttackUntil).toBeUndefined();
+    // A guard the stagger does not name carries no hold of the pause. Since the turns of the guards
+    // (ENEMIES-bosses.md l.485 "Only one guard attack is allowed at a time"; `turnOf` of warlord.ts) what
+    // it may carry is the turn's alone, the tick after its next step and no further: of the guards not
+    // named one is free, and the paused guard takes no turn.
+    const rest = () => o.guards.filter((g) => g.id !== named!.id).map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    expect(other!.holdAttackUntil === undefined || other!.holdAttackUntil === at + 2).toBe(true);
+    expect(rest().filter((e) => e.holdAttackUntil === undefined)).toHaveLength(1);
+    expect(rest().filter((e) => e.holdAttackUntil !== undefined && e.holdAttackUntil !== at + 2)).toEqual([]);
     ticks(f, f.ctx.ticks(T.short) - 1);
     expect(o.paused).toHaveLength(1);
     tick(f);
     expect(o.paused).toEqual([]);
-    expect(named!.holdAttackUntil).toBeUndefined();
+    // The pause's hold is off the named guard: it carries none, or the turn's while it waits its turn, and
+    // of all the guards one is free.
+    const ended = f.state.clock.tick;
+    const all = () => o.guards.map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    expect(named!.holdAttackUntil === undefined || named!.holdAttackUntil === ended + 2).toBe(true);
+    expect(all().filter((e) => e.holdAttackUntil === undefined)).toHaveLength(1);
+    expect(all().filter((e) => e.holdAttackUntil !== undefined && e.holdAttackUntil !== ended + 2)).toEqual([]);
     expect(o.noGlow).toEqual(ids);
     until(f, () => o.phase !== 'beat', 'the stand\'s end');
     expect(o.noGlow).toEqual([]);
@@ -1613,10 +1626,12 @@ describe('the Warlord\'s own seams', () => {
     expect(stood).toBeGreaterThan(1);
     expect(own(f).played['B2']).toBe(1);
     const left = f.state.clock.tick;
-    for (const e of guards()) {
-      expect(said(e)).toEqual([false, false, false]);
-      expect(e.holdAttackUntil === undefined || !(left + 1 < e.holdAttackUntil)).toBe(true);
-    }
+    for (const e of guards()) expect(said(e)).toEqual([false, false, false]);
+    // The hold of the walk is off: at the guards' next step one guard is free, and each other is held by
+    // the turn alone, to the tick after that step and no further (ENEMIES-bosses.md l.485 "Only one guard
+    // attack is allowed at a time"; `turnOf` of warlord.ts).
+    expect(guards().filter((e) => e.holdAttackUntil === undefined || !(left + 1 < e.holdAttackUntil))).toHaveLength(1);
+    expect(guards().filter((e) => e.holdAttackUntil !== undefined && left + 1 < e.holdAttackUntil && e.holdAttackUntil !== left + 2)).toEqual([]);
   });
 
   it('a beat\'s guardsTo: a Rise again in the beat and the Warlord\'s death in it each take the place and the harmless touch off its guards at once (Enemy.goTo, Enemy.harmlessUntil; OWED O297)', () => {

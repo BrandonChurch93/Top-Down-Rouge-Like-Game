@@ -696,19 +696,46 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
     expect(guards.every((g) => g.takenMult === undefined && g.holdAttackUntil === undefined)).toBe(true);
   });
 
-  it('guards begin no attack in the Warlord\'s own tells: each living guard holds to the tell\'s end, and the hold is taken off after it (l.485; Enemy.holdAttackUntil)', () => {
+  /**
+   * The holds a set of guards carries on this tick, by whose they are: `free`, none at all, so a card may
+   * begin at the guard's next step; `turn`, the turn's (l.485 "Only one guard attack is allowed at a time";
+   * `turnOf` of warlord.ts): the tick after that step and no further; `other`, any hold beside these.
+   * Where no card of a guard is under way and no hold of the bag's stands, one guard is free and every
+   * other carries the turn's.
+   */
+  const holds = (f: F, guards: readonly Enemy[]) => {
+    const now = f.state.clock.tick;
+    return {
+      free: guards.filter((g) => g.holdAttackUntil === undefined).map((g) => g.id),
+      turn: guards.filter((g) => g.holdAttackUntil === now + 2).map((g) => g.id),
+      other: guards.filter((g) => g.holdAttackUntil !== undefined && g.holdAttackUntil !== now + 2).map((g) => g.id),
+    };
+  };
+  /** True when no hold of a tell, a pause or a grace stands on these guards: one is free, the others wait their turn. */
+  const turnAlone = (f: F, guards: readonly Enemy[]) => {
+    const h = holds(f, guards);
+    return h.other.length === 0 && h.free.length === 1 && h.turn.length === guards.length - 1;
+  };
+
+  it('guards begin no attack in the Warlord\'s own tells: each living guard holds to the tell\'s end, and the hold of the tell is taken off after it: what stands then is the turn\'s alone (l.485; Enemy.holdAttackUntil)', () => {
     const f = fixture();
     until(f, () => own(f).guards.length > 0, 'the first guards');
     const o = own(f);
     const guards = () => o.guards.map((g) => f.state.enemies.find((e) => e.id === g.id)!);
     untilPhase(f, 'rest');
     tick(f);
-    expect(guards().every((g) => g.holdAttackUntil === undefined)).toBe(true);
+    // Before the turns (Dec 7, 2026): no guard carried a hold in a rest. Now none carries a hold of a
+    // tell: one guard is free and each other waits its turn, a step.
+    expect(holds(f, guards()).other).toEqual([]);
+    expect(turnAlone(f, guards())).toBe(true);
     untilPhase(f, 'tell', 'roar');
     expect(guards().length).toBeGreaterThan(0);
     expect(guards().every((g) => g.holdAttackUntil === o.until)).toBe(true);
     until(f, () => o.phase !== 'tell', 'the tell\'s end');
-    expect(guards().every((g) => g.holdAttackUntil === undefined)).toBe(true);
+    // The hold of the tell is off every guard on the tick the tell ended.
+    expect(guards().every((g) => g.holdAttackUntil !== o.until)).toBe(true);
+    expect(holds(f, guards()).other).toEqual([]);
+    expect(turnAlone(f, guards())).toBe(true);
   });
 
   it.todo('a hasted guard moves one speed step faster (l.502): the rally\'s link is the enemies\' own bag; the contract has no word by which a boss lays it (CONTRACT 3, E7 (a), words only)');
@@ -762,9 +789,13 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
         expect(away(place, knight)).toBeCloseTo(keep, 9);
         expect(e.harmlessUntil).toBe(now + 1);
         expect(harmlessAt(e, now)).toBe(true);
-        expect(e.holdAttackUntil).toBe(o.until);
+        // The hold of the tell, to its end. On the tell's last tick the guards' next step is the first
+        // after it: the guard whose turn it is carries the tell's hold still, which refuses nothing there,
+        // and each other the turn's, a step past the tell's end (l.485, `turnOf`).
+        expect(e.holdAttackUntil === o.until || (now + 1 === o.until && e.holdAttackUntil === o.until + 1)).toBe(true);
         expect('pausedUntil' in e).toBe(false);
       }
+      expect(guards().filter((e) => e.holdAttackUntil === o.until)).toHaveLength(now + 1 === o.until ? 1 : guards().length);
       // A pair of its own: no two guards are handed one pair.
       const pairs = guards().map((e) => e.goTo);
       expect(new Set(pairs).size).toBe(pairs.length);
@@ -778,10 +809,10 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
       return false;
     }, 'the tell\'s end');
     expect(stood).toBeGreaterThan(1);
-    for (const e of guards()) {
-      expect(said(e)).toEqual([false, false]);
-      expect(e.holdAttackUntil).toBeUndefined();
-    }
+    for (const e of guards()) expect(said(e)).toEqual([false, false]);
+    // The hold of the tell is off every guard: one is free and each other waits its turn (l.485, `turnOf`).
+    expect(guards().every((e) => e.holdAttackUntil !== o.until)).toBe(true);
+    expect(turnAlone(f, guards())).toBe(true);
   });
 
   it('a guard whose side of the knight ends at the ring\'s wall nearer than warlord.guard_keep_L is sent to the wall, where its body meets it, and no farther (l.485; the ring is the fight\'s ground)', () => {
@@ -837,16 +868,143 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
     let stood = 0;
     until(f, () => {
       if (o.phase !== 'tell') return true;
+      const now = f.state.clock.tick;
       for (const e of guards()) {
         expect(said(e)).toEqual([false, false]);
-        expect(e.holdAttackUntil).toBe(o.until);
+        // The hold of the tell, to its end; on its last tick the turn's on each guard but the one whose
+        // turn it is, a step past the tell's end (l.485, `turnOf`).
+        expect(e.holdAttackUntil === o.until || (now + 1 === o.until && e.holdAttackUntil === o.until + 1)).toBe(true);
       }
+      expect(guards().filter((e) => e.holdAttackUntil === o.until)).toHaveLength(now + 1 === o.until ? 1 : guards().length);
       stood += 1;
       return false;
     }, 'the tell\'s end');
     expect(stood).toBeGreaterThan(1);
   });
 
-  it.todo('only one guard attack is allowed at a time (l.485): the plan names no order of the guards\' turns; whose card is under way a boss can read (Enemy.act, E15) and a turn it can give by the hold (Enemy.holdAttackUntil)');
+  // THE TURNS OF THE GUARDS (l.485 "Only one guard attack is allowed at a time"; the lead's rulings of
+  // Dec 7, 2026, 4:44 AM and 4:50 AM MT). What was a todo here ("the plan names no order of the guards'
+  // turns") is held in two halves: the words the role writes, here, on guards whose cards the test writes
+  // as their owner tells them (Enemy.act, E15; the fixture's enemies are the contract's stubs and tell
+  // none); that the guards of a ridden game begin their cards one at a time, in the real loop, in
+  // tests/sim/boss/warlord-guards-turns.test.ts.
+  /** A card under way on a guard, as its owner tells it (Enemy.act): the state named, from this tick. */
+  const card = (f: F, e: Enemy, state: 'move' | 'tell' | 'strike' | 'recover') => {
+    const now = f.state.clock.tick;
+    // The role reads the state alone: the card's end is a tick of the test's.
+    e.act = { state, since: now, until: now + 1, card: 'a card of the test', dir: { x: 1, y: 0 } };
+  };
+  /** The living guards after the bag's order, in a rest long enough to be read. */
+  const turned = (f: F) => {
+    const k = kept(f);
+    expect(k.guards().length).toBeGreaterThan(2);
+    return k;
+  };
+
+  it('only one guard attack is allowed at a time (l.485): while no card of a guard is under way one guard is free at each step, every other is held at its next step and no further, and the turn passes down the bag\'s order, a guard a step, round to the first again', () => {
+    const f = fixture();
+    const { o, guards } = turned(f);
+    const order = guards().map((e) => e.id);
+    const had: number[] = [];
+    for (let i = 0; i < order.length * 2 + 1 && o.phase === 'rest' && guards().length === order.length; i++) {
+      const h = holds(f, guards());
+      expect(h.other).toEqual([]);
+      expect(h.free).toHaveLength(1);
+      expect(h.turn).toHaveLength(order.length - 1);
+      had.push(h.free[0]!);
+      tick(f);
+    }
+    // More than a round was read: each guard had the turn, and each turn went to the next of the bag.
+    expect(had.length).toBeGreaterThan(order.length);
+    expect(new Set(had.slice(0, order.length)).size).toBe(order.length);
+    for (let i = 1; i < had.length; i++) expect(had[i]).toBe(order[(order.indexOf(had[i - 1]!) + 1) % order.length]);
+    expect(JSON.parse(JSON.stringify(o))).toEqual(o);
+  });
+
+  it('while the card of a guard is under way no guard is free, in its tell, its strike and its recovery alike, the guard of the card included; on the tick the card is told no more the turn goes on to the guard after the one that last had it (l.485; Enemy.act, E15)', () => {
+    const f = fixture();
+    const { guards } = turned(f);
+    const order = guards().map((e) => e.id);
+    const last = holds(f, guards()).free[0]!;
+    const [first] = guards();
+    for (const state of ['tell', 'strike', 'recover'] as const) {
+      card(f, first!, state);
+      tick(f);
+      const h = holds(f, guards());
+      expect(h.free, state).toEqual([]);
+      expect(h.other, state).toEqual([]);
+      expect(h.turn, state).toEqual(order);
+    }
+    // A body that walks (the word 'move', or no word at all) has no card under way.
+    card(f, first!, 'move');
+    tick(f);
+    expect(holds(f, guards()).free).toEqual([order[(order.indexOf(last) + 1) % order.length]]);
+    delete first!.act;
+    tick(f);
+    expect(holds(f, guards()).free).toEqual([order[(order.indexOf(last) + 2) % order.length]]);
+  });
+
+  it('a guard that stands still at its next step (a Freeze or a stun, Enemy.stunUntil) is passed over, both as a card under way and for the turn: the turn passes on among the others at the next step and never names it; from the step its card runs on no guard is free, so no third card begins beside two (l.485; BALANCE-build.md l.94, LR80)', () => {
+    const f = fixture();
+    const { guards } = turned(f);
+    const [still, ...others] = guards();
+    card(f, still!, 'tell');
+    const told = { ...still!.act! };
+    // It stands still for a round of the others and a step: the weapons' word, written as they write it.
+    const thaw = f.state.clock.tick + others.length + 3;
+    still!.stunUntil = thaw;
+    const had: number[] = [];
+    while (f.state.clock.tick + 2 < thaw) {
+      tick(f);
+      const h = holds(f, guards());
+      // The next step of the guards is the tick after this one: the still guard stands still at it.
+      expect(f.state.clock.tick + 1).toBeLessThan(still!.stunUntil);
+      expect(h.free).toHaveLength(1);
+      expect(h.free[0]).not.toBe(still!.id);
+      expect(h.other).toEqual([]);
+      had.push(h.free[0]!);
+    }
+    // At the next step after the freeze the turn had passed on, and within as many steps as other guards
+    // live each of them had it.
+    expect(had.length).toBeGreaterThanOrEqual(others.length);
+    expect(new Set(had.slice(0, others.length)).size).toBe(others.length);
+    // The role wrote nothing on the card: it is not broken off (the body's owner runs it on at the thaw).
+    expect(still!.act).toEqual(told);
+    // A second guard's card begun in the freeze: under way beside the still one.
+    card(f, others[0]!, 'tell');
+    // The tick before the thaw: at the guards' next step the still card runs on. No guard is free.
+    tick(f);
+    expect(f.state.clock.tick + 1).toBe(thaw);
+    expect(holds(f, guards()).free).toEqual([]);
+    // The second card ends: the thawed card is under way alone, and still no guard is free.
+    delete others[0]!.act;
+    tick(f);
+    expect(holds(f, guards()).free).toEqual([]);
+    // The thawed card ends: the turn is given again.
+    delete still!.act;
+    tick(f);
+    expect(holds(f, guards()).free).toHaveLength(1);
+  });
+
+  it('a still guard that has no card under way takes no turn while it stands still, and a guard that falls takes no turn from the one behind it (l.485; `turnOf`)', () => {
+    const f = fixture();
+    const { guards } = turned(f);
+    const order = guards().map((e) => e.id);
+    // The guard whose turn comes next stands still: the turn goes past it to the one after.
+    const now = holds(f, guards()).free[0]!;
+    const next = guards().find((e) => e.id === order[(order.indexOf(now) + 1) % order.length])!;
+    const after = order[(order.indexOf(now) + 2) % order.length]!;
+    next.stunUntil = f.state.clock.tick + f.ctx.ticks(n(f, 'status_freeze_s'));
+    tick(f);
+    expect(holds(f, guards()).free).toEqual([after]);
+    next.stunUntil = 0;
+    // The guard that has the turn falls: the turn goes on to the one behind it, not back to the first.
+    const fallen = guards().find((e) => e.id === after)!;
+    fallen.gone = true;
+    tick(f);
+    const left = guards().map((e) => e.id);
+    expect(left).not.toContain(after);
+    expect(holds(f, guards()).free).toEqual([order[(order.indexOf(after) + 1) % order.length]]);
+  });
   it.todo('no guard may cut off the rider\'s way out (l.485): the plan names no measure of a way out cut off; no number is typed for it');
 });
