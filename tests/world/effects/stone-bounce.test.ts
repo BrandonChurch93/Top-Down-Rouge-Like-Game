@@ -208,6 +208,33 @@ describe('the flash of a bounce', () => {
   });
 });
 
+describe('a ring that tells no tick of its bounce', () => {
+  // MEASURED Dec 6, 2026 on the dev page's stills over main d76bc4f5 (0 px of a flash): the scene's ring carries no `stateSince` (src/scenes/level/model.ts l.4709
+  // to l.4726, effect(): none is written), though the contract words one (src/contracts/world.ts l.160). RED before the cure: nothing was laid.
+  const untold = (t: number, over: Partial<WorldItem> = {}, word: Word = {}): Laid => { const s = sink(BORN + 3, word); theLine()(ring({ stateSince: undefined, t, ...over }), s.sink); return s.laid; };
+  it('goes by the share of the ring\'s own life the scene tells (`t`): whole at 0 as on a told first tick, smaller and weaker as it grows, not laid at 1', () => {
+    expect(untold(0).pics.map((p) => ({ ...p, rot: 0 }))).toEqual(bounce(0).pics.map((p) => ({ ...p, rot: 0 })));
+    let last = untold(0).pics;
+    for (const t of [0.2, 0.5, 0.9]) {
+      const now = untold(t).pics;
+      expect(now.length).toBe(2);
+      expect(near(now[0]!.sx, untold(0).pics[0]!.sx * (1 - STONE_FLASH.drawsIn * t))).toBe(true);
+      expect(near(now[1]!.alpha, STONE_FLASH.glow * (1 - t))).toBe(true);
+      expect(now[0]!.sx).toBeLessThan(last[0]!.sx);
+      last = now;
+    }
+    expect(untold(1).order).toEqual([]);
+  });
+  it('is the same picture for the same ring, stands by its place and not by a tick, and keeps the laws of Flashing, of Reduce Motion and of the tick of the new way', () => {
+    expect(untold(0.3)).toEqual(untold(0.3));
+    expect(untold(0.3, { x: AT.x + 1.37 }).pics[0]!.rot).not.toBe(untold(0.3).pics[0]!.rot);
+    expect(untold(0.3, {}, { flashing: 'off' }).order).toEqual([]);
+    expect(untold(0.3, {}, { flashing: 'reduced' }).pics.map((p) => p.add)).toEqual([false]);
+    expect(untold(0.6, { flags: REDUCE_MOTION }).pics[0]!.sx).toBe(untold(0).pics[0]!.sx);
+    expect(untold(0.3, { size2: 1, angle: 1 }).order).toEqual([STRIKE, STRIKE, BOLT]);
+  });
+});
+
 describe('the tick of the new way', () => {
   it('is not laid where the scene tells no way (`size2` 0, as on main d76bc4f5), whatever `angle` says', () => {
     for (const angle of [0, 1, -2]) expect(bounce(0, { angle, size2: 0 }).order).toEqual([STRIKE, STRIKE]);
