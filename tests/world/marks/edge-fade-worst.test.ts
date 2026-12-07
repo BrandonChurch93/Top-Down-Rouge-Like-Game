@@ -17,6 +17,13 @@
 // boxes close the line and the parts FALL); and OVER THE BAND, the same bodies in rows across the whole band,
 // as a crowd stands on a mark. A body's box is this test's own (as edge-fade-cost.test.ts has it).
 //
+// THE NEAREST-BOX LAW (the lead's order of Dec 7, 2026, 11:01 AM MT; edge-ends.ts): a body beside a line
+// dims it now, where before only a body ON it cut it; so the tables below were recorded anew that day:
+// along the outline under a cap 26-28 parts became 40-46, over the band 40-44 became 182-200 under the
+// caps of 220 and more (150 over: 156 became 160), the dearest crowd along the outline 186 (38 bodies)
+// became 182 (37), and the crowd ruled on 152 became 166. The lead's ruling of 12:26 PM MT: "That rise is
+// named in the status as the price of the cure."
+//
 // HELD: the counts of the day, part for part (the report: the square cut as counted for MARKS 108; the fade
 // since the cure of Dec 7, 2026, 5:20 AM MT, the fading box of src/world/marks/edge-fade.ts, MARKS 111:
 // before it the fade was the steps of box-fade.ts, 300 to 356 parts along the outline under a cap, 1,063 to
@@ -116,8 +123,10 @@ const TIMES_SQUARE = 2;
 // Since the nearest-box law every body beside a line is asked at every place of it: MEASURED on a page of
 // the day, the view's own drawing with 24 along the rim went from 3.87 to 6.46 ms, and the laying alone
 // here from under 1 ms to 6. How many milliseconds more than the square laying of the same crowd the faded
-// one may take, the crowd being the one ruled on and the dearest. A guard of the test's own machine.
-const OVER_SQUARE_MS = 1;
+// one may take, the crowd being the one ruled on and the dearest. A guard of the test's own machine: red at
+// 3.4 and 5.6 over (the red rev, ceiling 1), and after the cure of the time 0.4 to 1.6 over from run to run
+// (the first runs of a code are its slowest, and nine are timed), so the ceiling stands at 2.
+const OVER_SQUARE_MS = 2;
 /** The middle time of `TIMED` runs of a piece of work, in milliseconds of the test's own machine. */
 function middle(work: () => void): number {
   const took: number[] = [];

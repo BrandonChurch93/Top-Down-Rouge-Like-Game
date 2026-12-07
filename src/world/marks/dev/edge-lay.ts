@@ -75,11 +75,24 @@ export const CLOSING_LAY = { heading: 'B5. The Toll Returns, The Drowned Baron',
 // onto the join and on into the mark. `up`: the same places the other way, out of the mark onto the tip from
 // under it. `across`: from the left across the join itself, his box on it at the middle. `side`: from the
 // left across the two sides above the join, his box clear of the join's kite. The lay's own.
+// THE WAYS BESIDE A LINE (the lead's order of Dec 7, 2026, 11:01 AM MT: "one body passing BESIDE a rim
+// without touching it"; 11:53 AM: "the flat side of a body leaving a rim square on; the nearest place of a
+// box inside a ring passing from a corner to a side"). `aside`: how far right of the place his feet stand at
+// the middle of the walk, in L. `lean`: by how many halves of the notch the mark is turned, so that with 1
+// one side of the notch stands upright from the place (the knight and the cut turn with it). `under`: from
+// the left under the join, inside the mark, his box clear of the join: the nearest place of his box to the
+// join passes from a corner to its top side and on to the other corner (a disk with a notch, no ring: the
+// same passing). `square`: from the left across the upright side above the join: the flat sides of his box
+// meet the line and leave it square on. `beside`: down the screen beside the upright side, inside the mark,
+// his box clear of the line all the way.
 export const CLOSING_WAYS = {
-  down: { turn: 0.25, under: CLOSING_LAY.feetUnder },
-  up: { turn: -0.25, under: CLOSING_LAY.feetUnder },
-  across: { turn: 0, under: CLOSING_LAY.feetUnder },
-  side: { turn: 0, under: -0.45 },
+  down: { turn: 0.25, under: CLOSING_LAY.feetUnder, aside: 0, lean: 0 },
+  up: { turn: -0.25, under: CLOSING_LAY.feetUnder, aside: 0, lean: 0 },
+  across: { turn: 0, under: CLOSING_LAY.feetUnder, aside: 0, lean: 0 },
+  side: { turn: 0, under: -0.45, aside: 0, lean: 0 },
+  under: { turn: 0, under: 0.58, aside: 0, lean: 0 },
+  square: { turn: 0, under: -0.45, aside: 0, lean: 1 },
+  beside: { turn: 0.25, under: -0.3, aside: -0.5, lean: 1 },
 } as const;
 export type ClosingWay = keyof typeof CLOSING_WAYS;
 
@@ -87,7 +100,8 @@ export type ClosingWay = keyof typeof CLOSING_WAYS;
 function layClosing(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, walk: number, cut: boolean, since: number, way: ClosingWay): EdgeLaid {
   const reach = enemyCardNumber(CLOSING_LAY.heading, 'Strike', 'radius_L');
   const notch = enemyCardNumber(CLOSING_LAY.heading, 'When', 'angle_deg') * DEG;
-  const dir = CLOSING_LAY.notchTurn * TURN;
+  const { turn, under, aside, lean } = CLOSING_WAYS[way];
+  const dir = CLOSING_LAY.notchTurn * TURN + (lean * notch) / 2;
   const outset = paintNumbers().outsetL;
   // The grown sides meet out along the notch from the disk's middle by the outset over the sine of half the notch.
   const out = outset / Math.sin(notch / 2);
@@ -103,10 +117,9 @@ function layClosing(state: State, place: Vec, tick: number, body: (x: number, y:
   });
   const hz = settingNumber('sim_step_hz');
   const step = (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')) / hz;
-  const { turn, under } = CLOSING_WAYS[way];
   const toward = { x: Math.cos(turn * TURN), y: Math.sin(turn * TURN) };
   const gone = step * (walk - (CLOSING_LAY.closingOver - 1) / 2);
-  const feet = { x: place.x + toward.x * gone, y: place.y + under + toward.y * gone };
+  const feet = { x: place.x + aside + toward.x * gone, y: place.y + under + toward.y * gone };
   const walker = body(feet.x, feet.y);
   walker.prev = { x: feet.x - toward.x * step, y: feet.y - toward.y * step };
   walker.vel = { x: toward.x * step * hz, y: toward.y * step * hz };

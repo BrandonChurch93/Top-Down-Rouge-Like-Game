@@ -84,10 +84,13 @@ try {
       const closings = [];
       // --closing-from F: the first step of the N (0 where it is left out); under nothing, the hound is still above the place: such a still is named with an m before its step.
       const closingFrom = a['closing-from'] === undefined ? 0 : Math.round(Number(a['closing-from']));
-      // --closing-way W: which way the hound walks (dev/edge-lay.ts, CLOSING_WAYS: down, up, across, side); left out, down the notch. The way is written into FACTS.json.
+      // --closing-way W: which way the hound walks (dev/edge-lay.ts, CLOSING_WAYS: down, up, across, side, under, square, beside); left out, down the notch. The way is written into FACTS.json.
       const closingWay = typeof a['closing-way'] === 'string' ? a['closing-way'] : 'down';
-      if (!['down', 'up', 'across', 'side'].includes(closingWay)) throw new Error(`edge still: --closing-way ${closingWay} is no way of the closing lay`);
-      for (let w = closingFrom; w < closingFrom + closing; w++) for (const show of [null, 'off', 'whole']) closings.push([`closing-${w < 0 ? 'm' : ''}${String(Math.abs(w)).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], closing: true, closingWay, walk: w }, show]);
+      // --closing-shows built[,off,whole]: which of the three stills of a step are made (left out, all three; a film asks the picture as built alone).
+      const closingShows = (typeof a['closing-shows'] === 'string' ? a['closing-shows'].split(',') : ['built', 'off', 'whole']).map((w) => (w === 'built' ? null : w));
+      for (const w of closingShows) if (w !== null && w !== 'off' && w !== 'whole') throw new Error(`edge still: --closing-shows ${w} is no still of a step`);
+      if (!['down', 'up', 'across', 'side', 'under', 'square', 'beside'].includes(closingWay)) throw new Error(`edge still: --closing-way ${closingWay} is no way of the closing lay`);
+      for (let w = closingFrom; w < closingFrom + closing; w++) for (const show of closingShows) closings.push([`closing-${w < 0 ? 'm' : ''}${String(Math.abs(w)).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], closing: true, closingWay, walk: w }, show]);
       const shots = closing > 0 ? closings : worst >= 0 ? worsts : walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
       const bodies = closing > 0 ? 1 : 1 + (walk > 0 ? 3 : crowd);
       for (const [shot, ask, show = null] of shots) {
