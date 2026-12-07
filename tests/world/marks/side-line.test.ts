@@ -15,9 +15,17 @@
 //   - no place of the line lies outside the paint (the mark's own shape grown by the plan's growth);
 //   - every place of that band that lies inside the paint carries the line.
 // A place nearer the paint's edge than a tenth of a screen pixel is not asked.
+//
+// ADDED with the cure (Dec 6, 2026; no red of their own: the two ways of hole.ts, sideLines, that the game's
+// four cases above do not reach), on the line laid by itself, sizes the test's own:
+//   - a line broader than its stretch is long beyond the slant: the same law (the slanted corner is laid alone);
+//   - a rim that grazes the line (the side itself in the paint, the line's inner edge nowhere): one box, as
+//     long as the side lies in the paint, ending square, as every stretch did before.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
+import { sideLines, type Hole as SeenHole } from '../../../src/world/marks/hole';
+import type { Card, Lay } from '../../../src/world/marks/index';
 import { paintNumbers, STRIP } from '../../../src/world/marks/numbers';
 import { cardOf, hazard, widths } from '../../../src/world/marks/paint';
 import { READ_LIMIT_MS } from './limits';
@@ -132,4 +140,68 @@ describe("the ivory line of a seen strip's sides ends as the mark's paint ends",
       }
     }
   }
+});
+
+/** The line of a hole's sides laid by itself (hole.ts, sideLines), as parts. */
+function lineOf(hole: SeenHole, card: Card, grown: number, wide: number): Part[] {
+  const { sink, parts } = recorder();
+  const lay: Lay = (shape, x, y, sx, sy, rot, p0, p1) => sink.add(shape, x, y, sx, sy, rot, 0xffffff, 1, p0, p1);
+  sideLines(lay, hole, card, grown, wide);
+  return parts;
+}
+
+describe("the ivory line of a seen strip's sides: the two ways the game's cases do not reach", () => {
+  // The test's own: a hole along x about the origin, and how near an edge a place is not asked.
+  const hole: SeenHole = { x: 0, y: 0, ux: 1, uy: 0, half: 6, wide: 1 };
+  const NEAR = 0.002;
+  const FINE = 0.004;
+
+  it('a line broader than its stretch is long beyond the slant: no place of it outside the paint, none of its band inside the paint without it', () => {
+    // A thin lane across the hole's sides at half a right angle; the line seven tenths of an L broad.
+    const card: Card = { kind: 'lane', x: -3, y: -3, x2: 3, y2: 3, r: 0.2, square: false };
+    const grown = 0.1;
+    const band = 0.7;
+    const parts = lineOf(hole, card, grown, band);
+    // The slanted corner alone, as two triangles, at each end of each side: no triangle runs back under a box.
+    expect(parts.filter((q) => q.shape === 'box').length).toBe(2);
+    expect(parts.filter((q) => q.shape === 'tri').length).toBe(8);
+    const line = reader(parts);
+    const wrong: string[] = [];
+    let inside = 0;
+    let beyond = 0;
+    for (const side of [-1, 1]) {
+      for (let v = hole.wide - band + FINE / 2; v < hole.wide; v += FINE) {
+        for (let u = -hole.half + FINE / 2; u < hole.half; u += FINE) {
+          const d = outside(card, u, side * v) - grown;
+          if (Math.abs(d) <= NEAR) continue;
+          const laid = line(u, side * v) > 0;
+          if (d < 0) inside++;
+          else beyond++;
+          if (laid !== d < 0) wrong.push(`${laid ? 'the line' : 'no line'} ${u.toFixed(3)} along, ${v.toFixed(3)} across on the side ${side}, ${d.toFixed(4)} from the paint's edge`);
+        }
+      }
+    }
+    expect(inside).toBeGreaterThan(1000);
+    expect(beyond).toBeGreaterThan(1000);
+    expect(wrong.length, wrong.slice(0, 3).join('; ')).toBe(0);
+  });
+
+  it('a rim that grazes the line: one box as long as the side itself lies in the paint, ending square', () => {
+    // A disk whose paint reaches a twentieth of an L over one side of the hole, the line a tenth broad.
+    const r = 2;
+    const grown = 0.5;
+    const over = 0.05;
+    const card: Card = { kind: 'round', x: 0.7, y: hole.wide + r + grown - over, r, hole: 0 };
+    const parts = lineOf(hole, card, grown, 0.1);
+    expect(parts.length).toBe(1);
+    const box = parts[0]!;
+    expect(box.shape).toBe('box');
+    // The chord of the paint's edge along the side.
+    const reach = r + grown;
+    const chord = 2 * Math.sqrt(reach * reach - (reach - over) * (reach - over));
+    expect(box.sx).toBeCloseTo(chord, 4);
+    expect(box.sy).toBeCloseTo(0.1, 9);
+    expect(box.x).toBeCloseTo(0.7, 4);
+    expect(box.y).toBeCloseTo(hole.wide - 0.05, 9);
+  });
 });

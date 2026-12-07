@@ -4,6 +4,94 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 90: THE IVORY SIDE LINE ENDS AS THE MARK'S PAINT ENDS, WHERE THE RIM CROSSES IT ASLANT; A SHEET FIRST, NOTHING WIRED (Dec 6, 2026; written 8:51 PM MT, clock read)
+
+The lead, 6:57 PM MT: "NEXT, red first: the side line of the T-join at the rim and the closing wedge, as you
+name them. The crescent of dark line beyond the far end of the stone is listed with that row"; 8:42 PM MT: "YOUR
+PICK YES: the side line of the T-join at the rim, red first, a sheet first; then the lap of a lines pieces at
+each meeting." Branch `agent/world-marks-strip-end`, over MARKS 88 5eed7351. In no round: a sheet.
+
+THE FAULT, MEASURED by the red: the ivory line of a seen strip (LA7-gloaming-glade.md l.53) lies inside the
+strip along each long side, as wide as the mark's pale line. `hole.ts`, `sideLines` laid it as boxes that end
+SQUARE where the side itself leaves the paint. Where the rim crosses the side aslant, the paint's edge crosses
+the line's inner edge at another place: at one end the square corner stood out of the paint, at the other the
+line stopped short and left a notch.
+
+- RED 46e0c87355dc1a1df1f9d69e4f4d209d10603a98: `tests/world/marks/side-line.test.ts`, new. 16 clauses: four
+  marks (V1's fan with a strip past its round rim, V1's fan with a strip across its straight side, a band of a
+  ring with its gap, a disk with a strip that passes its middle by), in the tell and in the strike, on the
+  computer and on the upright phone. The law: no place of the line outside the paint; no place of the line's
+  band inside the paint without it; a place nearer the edge than a tenth of a screen pixel is not asked.
+  MEASURED 8:35 PM MT, the file alone: 16 failed of 16 (24 to 160 places bare inside the paint, 0 to 108
+  outside it, up to 2.17 px from the edge). tsc 0.
+- CURE 0b2600cbdc28c23e9594e9525ec4c0c64e747ff6: `hole.ts`, `sideLines`: each stretch is one box as long as
+  both edges of the line lie in the paint, and at an end aslant ONE triangle with two equal sides: its point
+  where the longer edge leaves the paint, one side along the slant, the other back under the box. No two
+  pieces lie side by side (no bare pixel between them). `stretches` is the old search, taken out by name.
+  Where the two edges do not lie in the paint in the same stretches (a rim that grazes the line), each
+  stretch ends square as before. Between the line's two edges a round rim parts from the straight end by its
+  rise over that chord: STATED far under a screen pixel; the 16 clauses hold it within a tenth of one.
+- AN EDIT OF A TEST AFTER ITS RED, said plainly: `tests/world/marks/hole.test.ts`, the law "each long side
+  carries the ivory line where the mark is painted beside it" asked the paint ON THE SIDE and the line in
+  its middle. With the cure six of its clauses were red (MEASURED, the marks list of 8:37 to 8:40 PM MT:
+  176 files, 3,105 passed, 6 failed: a ring with its gap with a strip that passes the middle by, and a
+  lane with square ends with a box over the middle, each in three forms; "a line at 1.975 along the side
+  1, 0.011 outside the paint"). It now asks the paint at the line's own middle. Words, margins and places stand.
+- TWO CLAUSES ADDED WITH NO RED OF THEIR OWN (the rev that holds this section, side-line.test.ts): the two ways of the cure
+  that the four marks do not reach, on the line laid by itself: a line broader than its stretch is long (the
+  slanted corner alone, as two triangles: 2 boxes and 8 triangles, the same law), and a rim that grazes the
+  line (one box as long as the chord, ending square). 18 of 18.
+
+MEASURED on the tree of the rev that holds this section, each alone, niced, nothing beside it: the marks list 8:47 to 8:50 PM MT, 176 files,
+3,113 passed, 0 failed, 0 skipped; tsc 0; build 0. On the cure's tree 0b2600cb: the marks list
+8:42 to 8:45 PM MT, 176 files, 3,111 passed, 0 failed, 0 skipped; tsc 0; build 0. The whole npm test: NOT RUN.
+Free space 14,968 MB. The real GPU: UNKNOWN (stills drawn in software). Takes 0 made, 0 kept.
+
+THE SHEET (`assets-src/marks/proof/Dusk Knight - marks ivory side line at the rim before and after HELD - 1656x2278.png`,
+74,799 B), made by `dev/seen-hole-sheet.py --near 14`, which PROVES each row's two stills differ: HELD stills of
+the dev lay (`dev/sweep-still.mjs --lands LA2 --windows wide,phoneUpright --cards V1,V5,W2 --set kept --nolord
+--held --stone through`), before = hole.ts of 46e0c873, after = the cure. MEASURED px that differ: V1's tell at
+97 percent on the computer 2; V5's strike on the computer 2; V1's tell on the upright phone 3; W2's strike on
+the upright phone 2; every one bare before and painted after, none the other way. Of the 66 stills of each
+run, every still with a mark differs by 2 or 3 px and the six floors by none (MEASURED, a count over both folders).
+LOOKED AT whole at 55 percent, and its first row and its last two rows at 100 percent.
+
+HOW LARGE THE FAULT IS IN THE GAME, said plainly: SMALL. The plan's one strip lies on the line from the lord
+through the stone (LA7 l.53; src/sim/boss/breaker-la7.ts l.222 on), so a round rim about the lord crosses its
+sides at about 11 degrees (STATED: the seen half width over the rim's radius): 2 or 3 px a still. The test's
+steeper cases (a strip across a straight side: to 2.17 px) have no still, and no card of the game lays one
+(STATED by reading; the Quake's gap beside the strip would: not looked for).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md), on the sheet:
+- visible seam or edge: AFTER, at 1,793 percent, the line's last row stands two px beyond the row under it:
+  the slanted end is drawn as a step of the pixel grid, as the dark line's own edge beside it is.
+- visible seam or edge: the dark line and the pale line of the rim end on the strip's side with a stepped edge
+  under the ivory (before and after alike; the cut's edge, not this row's).
+- one thing reads as another: on the upright phone the ivory, three px wide, is broader than the rim's pale
+  line it meets and reads as the stronger of the two at the join (before and after alike; the widths are the
+  plan's by name).
+- at 100 percent nobody sees the change: 2 or 3 px. The sheet shows it at 311 to 1,793 percent.
+
+THE CRESCENT (the lead, 6:57 PM MT: "listed with that row"): NOT BUILT, and my PICK is to leave it. MARKS 87
+found it to be true danger (the rules hit behind the strip's end: shapes.ts, touchesHoled). What is left is a
+look: a seen strip whose END falls inside the rim's two lines leaves a sliver of the dark line beyond it. The
+plan's strip runs "from the stone's far side to the toadstool ring" (LA7 l.53), so it ends at the wall; the
+sliver comes only where the wall stands within the paint's growth of the band's outer edge (STATED by
+reading src/sim/boss/breaker-la7.ts; not run, no test, no still).
+
+PICKS: (1) the line's law is "the band of its width inside the seen strip, less what lies outside the paint"
+(LA7 l.53 names the line, no end of it; settings l.132 the growth). To undo: `sideLines` lays `square` for
+every stretch of `outer`. (2) the old law of hole.test.ts asked at the line's own middle (above). (3) the
+crescent left as it is (above).
+
+NOT DONE: the lap of a line's pieces at each meeting (single bare px beside the dark line; the open wedge's
+tip kite too): my next row, red first on drawn stills of the `closing` dev lay; a still of a strip across a
+straight side; the crescent; a line across a seen strip's near end; the tell's front on a closing wedge; a
+closing wedge with a CLOSED hole beyond the foot (STATED); the T-joins of the cut's unlapped translucent
+layers (W2 with the stone, STATED); one bare px in V1's wash with the old stone on the upright phone
+(STATED); 21 to 112 px of the rim far from the strip that changed in MARKS 87's sheet (cause unread).
+Not wired: nothing of MARKS 87, 88 or 90 is in a main; each waits on the lead's look or ruling.
+
 ## MARKS 88: A CLOSING WEDGE WITH AN OPEN HOLE IS LAID BESIDE ITS ISLAND (Dec 6, 2026; written 8:29 PM MT, clock read)
 
 The lead's order of 6:57 PM MT: "NEXT, red first: the side line of the T-join at the rim and the closing wedge,
