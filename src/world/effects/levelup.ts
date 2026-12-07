@@ -109,6 +109,13 @@ export const LEVEL_UP = {
      * the blend `max`): drawn as added light, sparks that cross summed past the letters (MEASURED on the films' stills, the computer, step 18).
      */
     light: 0.9,
+    /**
+     * How long a spark keeps its light: of its life's share `age` gone, 1 - age to this power is left. 1 would be an even fall of light from
+     * the strike; over 1 the light is held and falls late, to nothing at the life's end (no pop). The lead's YES of Dec 6, 2026, 1:47 PM MT to
+     * my pick on the films' stills (the fall "READS CUT SHORT": the sparks were thin before they had fallen): "the sparks keep their light
+     * longer, one setting". My PICK, 3: at half its life a spark wears seven eighths of its light, at four fifths about a half.
+     */
+    hold: 3,
   },
   rays: {
     count: 11,
@@ -326,7 +333,7 @@ export function levelUpSparks(sparks: { share: number; most: number } | null, wo
     const way = Math.atan2(vy, vx);
     const size = sp.size * (1 - 0.45 * age);
     const tail = Math.max(size, Math.hypot(vx, vy) * Math.min(flown, k.tail));
-    const middle = corner(lights, x, y, k.light * Math.pow(1 - age, 0.8), 1);
+    const middle = corner(lights, x, y, k.light * (1 - Math.pow(age, k.hold)), 1);
     const rim = SPARK_ROUND.map((turn) => {
       const far = turn === Math.PI ? tail : size;
       return corner(lights, x + far * Math.cos(way + turn), y + far * Math.sin(way + turn), 0, 0);
