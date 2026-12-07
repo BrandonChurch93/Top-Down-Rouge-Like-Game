@@ -163,6 +163,24 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     }
   }, G2_READS_FILES_MS);
 
+  it('THE STAGE CARD IS THE ONE THE DOOR NAMES: the sheet reads the id the door tells with the stage, and works out none of its own from the element and the stage', () => {
+    // The door gives the stage's id (src/sim/cards/told.ts, `MountTold`: "the id its card's text keys hold"). A
+    // door of this test's own that names, with an element and a stage, the id of ANOTHER stage: the sheet says
+    // the name and the line of the id it was told, and not those the element and the stage would give.
+    const all = Object.entries(LINES).flatMap(([element, stages]) => stages.map((id, n) => ({ element, stage: n + ONE, id })));
+    all.forEach((own, n) => {
+      const other = all[(n + ONE) % all.length]!;
+      for (const h of hands) {
+        const { sheet } = sheetOf(h, { card: NONE }, () => ({ mount: { element: own.element, stage: own.stage, id: other.id }, ready: false }));
+        const at = `${h.at} ${own.id} told ${other.id}`;
+        const told = saidIn(sheet!);
+        expect([at, told.includes(words(stageName(other.id))), told.includes(words(stageLine(other.id))), told.includes(words(stageName(own.id))), told.includes(words(stageLine(own.id)))]).toEqual([at, true, true, false, false]);
+        expect([at, told.includes(words(STAGE_WORD, { n: own.stage }))]).toEqual([at, true]);
+      }
+    });
+    expect(all.length).toBeGreaterThan(ONE);
+  }, G2_READS_FILES_MS);
+
   it('A SHEET ENDS ON A BORDER: its top and its foot cut through no card, no tool, no strip and no line of words of the hand under it; it hides no line of words but a card\'s, a tool\'s or the strip\'s; and where the sheet begun at its card and as tall as its lines cuts nothing, it stands so', () => {
     // The lead's fault (3) of Dec 6, 2026, 1:23 PM MT: "on the upright phone the sheet over the first card ends
     // through the name of the second card [...]: the sheet ends on a border of a card or between two cards,
