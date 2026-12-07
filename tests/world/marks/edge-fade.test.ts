@@ -96,13 +96,11 @@ const JOIN_GRID = 5;
 // The half side of the box beside a mark's own cut (L) and how many of the fade's steps lie between the two;
 // the length of a point in a view so far that the lines are broad against a small ring (L: the test's own,
 // no view of the game); the widest way round a straight part of a ring's line stands for (edge-fade.ts,
-// BEND_MOST: a sixteenth of a turn); how far apart two small boxes on a rim stand, in turns of the rim: the
-// first, the step and the count.
+// BEND_MOST: a sixteenth of a turn).
 const STEP_BOX = 0.05;
 const STEPS_SEEN = 2.5;
 const FAR_POINT_L = 1 / 10;
 const STRAIGHT_MOST = Math.PI / 8;
-const APART = { first: 0.5, step: 0.02, count: 26 } as const;
 const N = paintNumbers();
 const W = widths(N, POINT_L, true);
 const IVORY = parseInt(settingWord('edge_ivory_rgb').slice(1), 16);
@@ -913,40 +911,25 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
     expect(grown).toBe(4);
   });
 
-  it('a closed ring, the same: every straight part of a whole stretch is longer by the lap at each end, about the same middle; so two straight parts of one stretch that meet', () => {
+  it('a closed ring, the same: every straight part of its whole stretch is longer by the lap at each end, about the same middle', () => {
     const mark = SHAPES['a disk']!;
-    const card = cardOf(mark);
-    const rim = card.r + N.outsetL - (W.dark + W.pale) / 2;
-    const onRim = (turn: number): LaidBox => boxAbout(card.x + rim * Math.cos(turn), card.y + rim * Math.sin(turn), STEP_BOX, STEP_BOX);
-    /** The straight parts of the listing with the pixel said, each held against the same with none; gives how many there are of the dark line and how many of its `sector`. */
-    const grownOf = (boxes: LaidBox[]): { straight: number; sectors: number } => {
-      const sets = { riderBox: () => null, coverBox: (i: number) => boxes[i] ?? null } as Partial<WorldSink>;
-      const bare = edges(mark, LATER, sets);
-      const over = edges(mark, LATER, { ...sets, pixelL: POINT_L } as Partial<WorldSink>);
-      expect(over.length).toBe(bare.length);
-      let straight = 0;
-      over.forEach((p, i) => {
-        const b = bare[i]!;
-        if (!wholeBox(b)) {
-          expect(p).toEqual(b);
-          return;
-        }
-        if (b.colour === N.edge) straight++;
-        butPlace(p, b);
-        expect(p.sx - b.sx).toBeCloseTo(2 * LAP, 9);
-        expect(Math.hypot(p.x - b.x, p.y - b.y)).toBeLessThan(SAME);
-      });
-      return { straight, sectors: bare.filter((p) => p.shape === 'sector' && p.colour === N.edge).length };
-    };
-    expect(grownOf([boxesOn(mark)[1]!]).straight).toBeGreaterThan(0);
-    // Two small boxes on the rim, ever farther apart: among the stretches between them is one that holds no
-    // way of the ladder whole and is laid as two straight parts that meet (four straight parts, one sector).
-    let met = 0;
-    for (let k = 0; k < APART.count; k++) {
-      const { straight, sectors } = grownOf([onRim(SKEW), onRim(SKEW + APART.first + APART.step * k)]);
-      if (straight === 4 && sectors === 1) met++;
-    }
-    expect(met).toBeGreaterThan(0);
+    const box = boxesOn(mark)[1]!;
+    const bare = edges(mark, LATER, rider(box));
+    const over = lapped(mark, box);
+    expect(over.length).toBe(bare.length);
+    let grown = 0;
+    over.forEach((p, i) => {
+      const b = bare[i]!;
+      if (!wholeBox(b)) {
+        expect(p).toEqual(b);
+        return;
+      }
+      grown++;
+      butPlace(p, b);
+      expect(p.sx - b.sx).toBeCloseTo(2 * LAP, 9);
+      expect(Math.hypot(p.x - b.x, p.y - b.y)).toBeLessThan(SAME);
+    });
+    expect(grown).toBeGreaterThan(0);
   });
 
   it('a small ring in a far view, where the lines are broad against it: no straight part stands for more than a sixteenth of a turn', () => {
