@@ -4,6 +4,91 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 99: THE BIGGEST ROUND RIMS READ BY THE SAME PROBE: F1'S FAN ON THREE WINDOWS AND THE GREAT BARREL'S WHOLE CIRCLE; ONE SHEET, HELD; NO CODE OF THE GAME (Dec 6, 2026; written 11:20 PM MT, clock read)
+
+My own row (MARKS 98's list), said YES by the lead at 11:08 PM MT: "the fan at 755 px and the 64 chords of
+the disk read by the same probe, a sheet, no code." Branch `agent/world-marks-upright-strip`, over MARKS
+98's c9ffa826 (not rewritten); it rides in no round. A dev script mended (python), one picture, this report.
+
+WHAT I TAKE BACK FIRST: "the fan at 755 px" was a figure of mine, and NO STILL MEETS IT. No fan filmed is
+755 px. What is filmed is below. And "the 64 chords of the disk" is not what a whole circle shows: its
+outline is the ring's 96 chords (below).
+
+THE SCRIPT, src/world/marks/dev/rim-ring-sheet.py (mended, no new file):
+- it now reads ONE whole round mark alone (--whole and --floor, no --cut): the circle is laid by least
+  squares through the mark's dark outer line, a ray that leaves the window is skipped, and --out with
+  --title makes a rim sheet of it; --inner-px reads a dark line inside the mark too.
+- the path of MARKS 98 (cut beside uncut) is not moved: MEASURED, the two sheets of MARKS 98 made again
+  are the committed ones BYTE FOR BYTE (cmp), and the printed lines are the same.
+- as before it proves the stills differ before it writes, and types no number of the game.
+
+THE FANS (STATED, a builder's probe, dev/rim-facet.py of MARKS 96, on stills of the GAME by the lords
+builder's probe /tmp/v1_hit.mjs, in no sha; SwiftShader; the GPU stays UNKNOWN):
+- F1's fan on the upright phone (96.44 px a length): the dark outer line at 665 to 678 px from the apex
+  as read; a wave every 7.10 to 7.25 degrees, 0.53 px high. This is the crop of MARKS 97.
+- F1's fan on the iPad (78.83 px a length), filmed anew 11:07 to 11:08 PM MT (CARD=F1, ipad, LA5.10,
+  the last fight, no steer; exit 0): the line at 543 to 555 px; a wave every 7.10 to 7.25 degrees, 0.43
+  px high.
+- F1's fan on the wide window (MARKS 96): the line at 441 to 450 px; 0.34 px high.
+- so the wave grows with the fan, and the upright phone's F1 is THE BIGGEST FAN FILMED. A sector out to
+  the arena's rim (lord_arena_radius_L, read by name) would be bigger: F6 Avalanche Gate and F7 Crown of
+  Rime were asked of the probe on the upright phone, LA5.10, a standing rider: both answered "never: the
+  tell" (exit 1). NOT FILMED. B2 Bog Gates is a smaller fan than F1.
+
+THE WHOLE CIRCLE (by reading src/scenes/level/shapes.ts, the scene's file, not mine: STATED): a stored
+`disc` has 24 corners (l.121), `discBig` 72 (l.123); a ring made at the moment has 96 chords, and the same
+maker with an inner radius of nothing has 64 (l.169). My paint.ts l.944 lays a whole circle's FILL as
+`discBig`; its two edge lines are rings.
+- THE STILL (MEASURED that it was made: dev/barrel-still.mjs --lands LA5 --windows phoneUpright, 11:12 PM
+  MT, exit 0): the Great Barrel's ring in its tell, HELD (the marks' dev page of a pack, a state set by
+  hand, the page stands still), 128.59 px a length. PROVED (MEASURED, by the script before it wrote): the
+  still with the mark and the bare floor differ, 761,623 px.
+- THE READ (STATED): the dark outer line at r 506.48 px; 2,859 of 3,600 rays read (the rest leave the
+  window); the strongest wave comes every 3.75 degrees and is 0.09 px high (a chord of 3.75 degrees at
+  that radius sags 0.27 px). 3.75 degrees is a 96th of a turn: THE OUTLINE OF A WHOLE CIRCLE IS THE
+  RING'S 96 CHORDS, not the disk's 72 or 64.
+- the fill under it: at 400 percent, at four places of the rim, the fill lies flush under the two lines;
+  no gap of bare floor between fill and line was seen. NOT READ by the probe (it reads lines).
+- the tell's front (two dark lines at about 266 to 269 and 274 to 277 px): smooth at 400 percent to my
+  eye. The probe's read of it is NOT CLEAN, the rider and the barrel cross it (it swings from 1.77 px
+  inside to 7.02 px outside; its strongest wave 11.65 degrees, 0.28 px): I draw nothing from it.
+- the `live` still is refused by the script: no dark line stands in the burst. NOT READ.
+
+THE SHEET (1240x724), committed under assets-src/marks/proof/ and mailed:
+`Dusk Knight - marks whole circle at 506 px the Great Barrel ring rim on the upright phone HELD - 1240x724.png`
+(53,323 B): the rim at the page's own size, and three places of it a twelfth of a turn apart, each px
+four across. LOOKED AT by me whole at 100 percent, after its last making.
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): of the mark, nothing: the line is one even curve, its steps
+are the px's own. Of the sheet: an empty area right of the upper picture (the sheet's own, no part of
+the game).
+
+WHAT IT MEANS FOR THE ROW OF THE RIM PX (MARKS 96, RED, waits on the scene's one line, LOW): the wave is
+a thing of SECTORS alone (7.5 degrees, up to 0.53 px on the biggest fan filmed); the one whole circle I
+laid, wider than any fan filmed, shows a tenth of a px. Nothing new to cure.
+
+THE LIST (MEASURED, alone on this machine, niced, 11:16:46 to 11:19:23 PM MT; nothing beside it):
+176 files; 3,028 passed, 3 failed, 0 skipped; 154.62 s. The reds, the same three as MARKS 96 to 98:
+- tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the players' way
+  ... is listed": the trial head's own (death-white.mjs with no row), NOT MINE, cured by fe30b362 in the
+  second T55 head.
+- tests/world/marks/rim-fine.test.ts, clauses 2 and 3: red BY DESIGN until the scene's line stands.
+NOT RUN: tsc and the build (no TypeScript moved since MARKS 98); the whole npm test (the ruling of 3:36
+AM MT); a real GPU; any film. Free space 14 GB.
+
+PICKS: none new. Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 5,390 at 11:20 PM MT.
+
+THE WORD `edges` (the lead's row of 10:03 PM MT): named to me by the contract builder at 11:13 PM MT, in
+6da2950b8c7aaf48bb48eabd4a687a2d3e60b74f (agent/contract-edges, not main). Read by me with no pack (gh
+api, raw): src/contracts/world.ts l.691 `maker`, l.722 `edges`, l.1085 `laidBox`, l.1104 `riderBox`.
+Nothing of it is built in this rev. My pick and the question are in the mail of this rev.
+
+NOT DONE (carried, no order now): the row of 10:03 PM MT (the edges over the weapons' effects); the
+second T55 head under MARKS 95 when it is named; the rim px's ONE green sha (waits on the scene's line)
+and the read of the phase after it; a sector out to the arena's rim filmed (F6, F7 never told); the fill
+of a whole circle read by a probe; the cut-ring sheet on the wide window and other lands; and every row
+of MARKS 98's list below.
+
+
 ## MARKS 98: A RING CUT BY A HOLE, ITS FAR RIM BESIDE THE UNCUT RING'S, ON THE UPRIGHT PHONE: TWO SHEETS, HELD, AND THE SCRIPT THAT PROVES AND READS THEM (Dec 6, 2026; written 11:06 PM MT, clock read)
 
 My own row (MARKS 96's list: "a still of a cut ring's far rim beside the uncut one's"), said YES by the lead
