@@ -192,21 +192,26 @@ def sheet():
              'stages': {which: said for which, (_, said) in stages.items()}, 'windows': {}}
     rows = []
     for w in SHOWN:
-        sizes = {(stages[which][0][(w, 'black')]['width'], stages[which][0][(w, 'black')]['height']) for which, _ in STAGES}
-        if len(sizes) != 1:
-            stop(f'{w}: the stages\' stills are not of one size ({sorted(sizes)}): they cannot be cut at one place')
+        # The stills of two parts are not of one size (each is its own body's room): every stage is cut about ITS BODY'S
+        # GROUND POINT (the still's `place`), by the widest reach of the four bodies from it and as much clear floor as
+        # every still holds beyond that reach, so that the four cuts are of one size and each body stands at one place.
         masks = {which: body_of(stages[which][0], w) for which, _ in STAGES}
-        reach = None
-        for m in masks.values():
-            reach = m if reach is None else (reach | m)
-        xs, ys = np.where(reach.any(axis=0))[0], np.where(reach.any(axis=1))[0]
-        x0, x1 = max(0, int(xs.min()) - 6 * GAP), min(reach.shape[1], int(xs.max()) + 1 + 6 * GAP)
-        y0, y1 = max(0, int(ys.min()) - 4 * GAP), min(reach.shape[0], int(ys.max()) + 1 + 5 * GAP)
+        at = {which: (round(stages[which][0][(w, 'black')]['place']['x']), round(stages[which][0][(w, 'black')]['place']['y'])) for which, _ in STAGES}
+        left = right = up = down = 0
+        for which, m in masks.items():
+            xs, ys = np.where(m.any(axis=0))[0], np.where(m.any(axis=1))[0]
+            left, right = max(left, at[which][0] - int(xs.min())), max(right, int(xs.max()) + 1 - at[which][0])
+            up, down = max(up, at[which][1] - int(ys.min())), max(down, int(ys.max()) + 1 - at[which][1])
+        room = lambda which: (at[which][0] - left, masks[which].shape[1] - at[which][0] - right, at[which][1] - up, masks[which].shape[0] - at[which][1] - down)
+        clear = [min(room(which)[i] for which, _ in STAGES) for i in range(4)]
+        if min(clear) < 0:
+            stop(f'{w}: a still does not hold the widest body\'s reach about its ground point ({clear})')
+        box = {which: (at[which][0] - left - clear[0], at[which][1] - up - clear[2], at[which][0] + right + clear[1], at[which][1] + down + clear[3]) for which, _ in STAGES}
         st0 = stages['today'][0][(w, 'black')]
         facts['windows'][w] = {'pxPerL': st0['pxPerL'], 'zoom': st0['zoom'], 'frames': {which: stages[which][0][(w, 'black')]['frames'] for which, _ in STAGES},
                                'body': {which: lightness(stages[which][0][(w, 'black')], masks[which]) for which, _ in STAGES}, 'differ': []}
         for floor in ('palest', 'darkest'):
-            cuts = {which: Image.open(stages[which][0][(w, floor)]['path']).convert('RGB').crop((x0, y0, x1, y1)) for which, _ in STAGES}
+            cuts = {which: Image.open(stages[which][0][(w, floor)]['path']).convert('RGB').crop(box[which]) for which, _ in STAGES}
             for a, b in (('regular', 'today'), ('today', 'third'), ('third', 'twothirds')):
                 differ.must_differ(cuts[a], cuts[b], f'{w}, {floor}: {a} and {b}')
                 facts['windows'][w]['differ'].append({'floor': floor, 'of': [a, b], 'differPx': differ.measure(cuts[a], cuts[b])[0]})
