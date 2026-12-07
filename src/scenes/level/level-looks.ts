@@ -8,7 +8,7 @@
 // level (model.ts, pictureOf).
 // A REGULAR FROM THE LEVEL OF THE TOUGHER TIER ON IS LISTED TWICE, the first picture and then the further one
 // (the lead's order of Dec 7, 2026, 9:40 AM MT, and his yes of 9:44 AM MT: "both rows of a regular listed from
-// the tougher level on"): a body's item says the picture by the body's own word (kinds.ts, bornTougher), and
+// the tougher level on"): a body's item says the picture by the body's own word (Enemy.tougher; model.ts, pictureOf), and
 // on such a level the tougher forms come in beside plain ones (game-plan/ENEMIES-behaviours.md l.717 to
 // l.719), so both can stand on the field at once and neither sheet may go to the card in mid play. Under
 // that level the rules bear no tougher regular: the first picture alone.

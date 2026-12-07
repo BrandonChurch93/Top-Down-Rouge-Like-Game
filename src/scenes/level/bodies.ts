@@ -6,7 +6,7 @@
 import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Departure, Enemy, EnemyAct, EnemyForm, EnemyPose, PartStand, State } from '../../sim/contract/index';
-import { STATUS_FROZEN, bornTougher } from './kinds';
+import { STATUS_FROZEN } from './kinds';
 import { RATIO } from './standin-style';
 
 const CLASS_COLUMN = 'Enemy class';
@@ -252,7 +252,7 @@ interface Memo {
   radius: number;
   body: string;
   form: Enemy['form'];
-  /** Whether it was born of the tougher tier (kinds.ts, bornTougher): its own word, kept with what is kept of it. */
+  /** Whether it was born of the tougher tier (Enemy.tougher, the rules' word of the body): kept with what is kept of it. */
   tougher: boolean;
   /** Whether the rules showed it held in ice (Enemy.shown, STATUS_FROZEN of kinds.ts) at the tick it was last seen alive. */
   frozen: boolean;
@@ -327,7 +327,7 @@ export interface DeadBody {
   radius: number;
   body: string;
   form: Enemy['form'];
-  /** Whether it was born of the tougher tier (kinds.ts, bornTougher): the word it had while it lived. */
+  /** Whether it was born of the tougher tier (Enemy.tougher): the word it had while it lived. */
   tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
@@ -364,7 +364,7 @@ export interface BlastBody {
   radius: number;
   body: string;
   form: Enemy['form'];
-  /** Whether it was born of the tougher tier (kinds.ts, bornTougher): the word it had while it lived. */
+  /** Whether it was born of the tougher tier (Enemy.tougher): the word it had while it lived. */
   tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
@@ -399,7 +399,7 @@ export interface AshBody {
   radius: number;
   body: string;
   form: Enemy['form'];
-  /** Whether it was born of the tougher tier (kinds.ts, bornTougher): the word it had while it lived. */
+  /** Whether it was born of the tougher tier (Enemy.tougher): the word it had while it lived. */
   tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
@@ -489,7 +489,7 @@ export class BodyMoments {
       radius: known ? known.radius : body!.radius,
       body: known ? known.body : body!.body,
       form,
-      tougher: known ? known.tougher : bornTougher(body!),
+      tougher: known ? known.tougher : body!.tougher === true,
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
@@ -564,14 +564,14 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: bornTougher(e), frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
       m.radius = e.radius;
       m.body = e.body;
       m.form = e.form;
-      m.tougher = bornTougher(e);
+      m.tougher = e.tougher === true;
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       m.air = e.pose === POSE_ALOFT;

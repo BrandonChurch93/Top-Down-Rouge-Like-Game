@@ -29,10 +29,8 @@ const REGULAR = 'regular';
 const WORDS = [false, true] as const;
 /** The body's own word of its tier, as the rules lay it at its spawn (Enemy.tougher: true, or absent = plain). */
 function bear(e: Enemy, tougher: boolean): void {
-  // STAND-IN CAST until the contract's word is under this branch (the contract builder's rev of Dec 7, 2026).
-  const body = e as Enemy & { tougher?: true };
-  if (tougher) body.tougher = true;
-  else delete body.tougher;
+  if (tougher) e.tougher = true;
+  else delete e.tougher;
 }
 
 const data = buildData();

@@ -6,7 +6,7 @@ import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
 import { stepHz } from '../../sim/contract/ticks';
 import riderRig from '../../world/rider/rig.json';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, Enemy, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -251,7 +251,7 @@ export interface DrawItem {
   /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as (src/contracts/world.ts,
    * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A regular born of the tougher
-   * tier (its own word, bornTougher): the further one (FURTHER_PICTURE). A lord: the fight's phase from
+   * tier (the body's own word, Enemy.tougher): the further one (FURTHER_PICTURE). A lord: the fight's phase from
    * the second on. The stand-ins read it not at all (the lead's order of Dec 3, 2026, 8:33 PM MT: "the page
    * draws the first picture until a painter has a further one (no stand-in tint of your own for it)").
    */
@@ -544,19 +544,6 @@ export const FURTHER_PICTURE = FIRST_PICTURE + 1;
 export function tougherFromLevel(): number {
   return settingNumber('tier2_from_level');
 }
-/**
- * WHETHER A BODY IS OF THE TOUGHER TIER: ITS OWN WORD (the lead's order of Dec 7, 2026, 9:40 AM MT: "pictureOf
- * reads the own word of each body (Enemy.tougher, absent = plain) and no longer the number of the level ...; a
- * body born plain stays drawn plain to its end, a body born tougher stays tougher"; game-plan/
- * ENEMIES-behaviours.md l.717 to l.719, the tougher forms come in one learned role at a time beside plain
- * ones, and l.643, l.645, a living body keeps what it was born as). The rules write the word at the spawn and
- * never after; the scene reads it here and nowhere else, and what it keeps of a body that has left the
- * state's list (bodies.ts, gate-leaving.ts) keeps the word with it.
- */
-export function bornTougher(e: Enemy): boolean {
-  return (e as Enemy & { tougher?: true }).tougher === true;
-}
-
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,

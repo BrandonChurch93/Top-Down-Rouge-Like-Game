@@ -27,7 +27,6 @@
 // every body near a bound, and reads no role's name; the beat says which one left. A body the beat names
 // that the scene did not see at the tick before (a state it was not ticked with) is not shown.
 import { stepSeconds } from '../../sim/contract/index';
-import { bornTougher } from './kinds';
 import type { Bounds, Enemy, State } from '../../sim/contract/index';
 
 /** A body near a bound, as it stood at a tick. */
@@ -35,7 +34,7 @@ interface Place {
   tick: number;
   x: number; y: number; radius: number;
   body: string; form: Enemy['form']; facing: -1 | 1; gold: boolean; since: number;
-  /** Whether it was born of the tougher tier (kinds.ts, bornTougher). */
+  /** Whether it was born of the tougher tier (Enemy.tougher). */
   tougher: boolean;
   /** The speed the rules moved it at, in L a second. */
   speed: number;
@@ -49,7 +48,7 @@ export interface GateLeaver {
   x: number; y: number; px: number; py: number;
   dx: number; dy: number;
   radius: number; body: string; form: Enemy['form']; facing: -1 | 1; gold: boolean; since: number;
-  /** Whether it was born of the tougher tier (kinds.ts, bornTougher): the word it had while it stood on the state's list. */
+  /** Whether it was born of the tougher tier (Enemy.tougher): the word it had while it stood on the state's list. */
   tougher: boolean;
   speed: number;
   /** The whole way, from where he stood to a radius past the line, and how much of it is gone at the tick before and at this one. */
@@ -120,7 +119,7 @@ export class GateLeavers {
       p.radius = e.radius;
       p.body = e.body;
       p.form = e.form;
-      p.tougher = bornTougher(e);
+      p.tougher = e.tougher === true;
       p.gold = e.carriesGold;
       p.since = e.onScreenTick;
       p.speed = speed;
@@ -145,7 +144,7 @@ export class GateLeavers {
     if (inside > reach) return false;
     let p = this.places.get(e.id);
     if (!p) {
-      p = { tick: -1, x: 0, y: 0, radius: 0, body: e.body, form: e.form, tougher: bornTougher(e), facing: 1, gold: false, since: -1, speed: 0, dx: 0, dy: 0, inside: 0 };
+      p = { tick: -1, x: 0, y: 0, radius: 0, body: e.body, form: e.form, tougher: e.tougher === true, facing: 1, gold: false, since: -1, speed: 0, dx: 0, dy: 0, inside: 0 };
       this.places.set(e.id, p);
     }
     p.dx = dx;

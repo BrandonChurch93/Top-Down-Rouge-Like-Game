@@ -13,7 +13,7 @@ import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, Ha
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
-  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, bornTougher, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
+  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import { hazardLookParts } from './kinds';
@@ -2947,15 +2947,18 @@ export class SceneModel {
   /**
    * The picture of a body inside its Bestiary entry (src/contracts/world.ts, WorldItem.picture; OWED O722):
    * undefined = the first.
-   *  - A regular born of the tougher tier: the further picture. `tougher` is THE BODY'S OWN WORD (kinds.ts,
-   *    bornTougher; the lead's order of Dec 7, 2026, 9:40 AM MT: "pictureOf reads the own word of each body
-   *    (Enemy.tougher, absent = plain) and no longer the number of the level ...; a body born plain stays
-   *    drawn plain to its end, a body born tougher stays tougher"): read off the living body on the state's
-   *    list, and off what the scene kept of one that has left it (a dying one, one at its blast, one in the
-   *    ash, one gone through a gate), which keeps the word it had. The level's number is asked nowhere.
+   *  - A regular born of the tougher tier: the further picture. `tougher` is THE BODY'S OWN WORD
+   *    (src/sim/contract/types.ts, Enemy.tougher, read bare: true or absent; the lead's order of Dec 7,
+   *    2026, 9:40 AM MT: "pictureOf reads the own word of each body (Enemy.tougher, absent = plain) and no
+   *    longer the number of the level ...; a body born plain stays drawn plain to its end, a body born
+   *    tougher stays tougher"): read off the living body on the state's list, and off what the scene kept
+   *    of one that has left it (a dying one, one at its blast, one in the ash, one gone through a gate),
+   *    which keeps the word it had. The level's number is asked nowhere.
    *    PICK (src/contracts/world.ts says "a regular" and names no other body; the plan's line of the
    *    tougher forms, game-plan/GAME-PLAN-systems.md l.521, names no form either): the form `regular`
-   *    alone; an elite, a named elite, a giant, a helper, an event's body, a child and a part say nothing.
+   *    alone; an elite, a named elite, a giant, a helper, an event's body, a child and a part say nothing,
+   *    THE WORD OR NOT (the rules lay the word on an event's body, on the flock and on a tougher Splitter's
+   *    child too, types.ts at Enemy.tougher: those are drawn as their first picture, as before this word).
    *    To undo: one more form in the test of this line.
    *  - A lord's body (the fight's own, the fight's role the lord's): the fight's phase from the second on
    *    (BossFight.phase; absent = the first).
@@ -3918,7 +3921,7 @@ export class SceneModel {
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
-      it.picture = this.pictureOf(e.form, e.id, fight, bornTougher(e));
+      it.picture = this.pictureOf(e.form, e.id, fight, e.tougher === true);
       // WHERE A BOSS'S BODY IS (the lead's row of Dec 5, 2026, 6:57 PM MT, on the bodies' builder's ask: "a
       // boss's item says where its body is (the body's own word: air, out, or nothing for the ground) and
       // the step that word began"): the owner's word as it stands, and the scene's memory of its first tick.
