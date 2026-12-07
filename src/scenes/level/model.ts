@@ -1161,6 +1161,14 @@ export class SceneModel {
     return this.numbers;
   }
 
+  /**
+   * The steps of the app's loop since the step that ended the run, as the app counts them (view.ts,
+   * setSinceEnd); null where none is told.
+   */
+  setSinceEnd(steps: number | null): void {
+    if (steps !== null && !(steps >= 0 && Number.isFinite(steps))) throw new Error(`setSinceEnd: the steps since the end are a number of zero or more, or null; got ${steps}.`);
+  }
+
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;
