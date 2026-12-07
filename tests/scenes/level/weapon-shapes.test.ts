@@ -265,10 +265,12 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
           expect(Math.sin(it.angle) * Math.hypot(s.hx, s.hy)).toBeCloseTo(s.hy, 12);
         }
       }
-      // Over the bodies, the knight and the shots; under every mark of the scene's own.
+      // Over the bodies, the knight and the shots; under every mark of the scene's own, and under the edges
+      // of every danger mark (kinds.ts, DrawItem.edges: "draw marks above weapon effects", ENEMIES-lords.md l.31).
       const first = list.findIndex((it) => it.kind === 'shape');
       const last = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'shape');
       for (const [i, it] of list.entries()) {
+        if (it.kind === 'hazard' && it.edges === true) { expect(i, 'a mark\'s edges').toBeGreaterThan(last); continue; }
         if (['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'enemy', 'health', 'rider', 'shot'].includes(it.kind)) expect(i, it.kind).toBeLessThan(first);
         if (['trace', 'spark', 'burst', 'ring', 'number'].includes(it.kind)) expect(i, it.kind).toBeGreaterThan(last);
       }

@@ -14,6 +14,7 @@ import { hazardLook, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
+import { modelLessEdges } from './less-edges';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 
 const R = riderRadius();
@@ -22,7 +23,7 @@ const SPAN = ticksOf(LIFE_S.number);
 interface Bed { state: State; model: SceneModel; x: number; y: number }
 function bed(): Bed {
   const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
-  return { state, model: new SceneModel(), x: state.rider.pos.x, y: state.rider.pos.y };
+  return { state, model: modelLessEdges(), x: state.rider.pos.x, y: state.rider.pos.y };
 }
 /** A hazard of the test: a tell of SPAN ticks from this tick, then a strike of SPAN ticks. */
 function lay(b: Bed, shape: Shape, once: boolean, more: Partial<Hazard> = {}): Hazard {

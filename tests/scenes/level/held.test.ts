@@ -41,7 +41,7 @@ import { isLordFight, lordOwn } from '../../../src/sim/boss/lords/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { deadBodyListedTicks } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ENEMY_FORMS, bodyLook } from '../../../src/scenes/level/kinds';
+import { ENEMY_FORMS, bodyLook, deathBurstTicks } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
@@ -195,17 +195,20 @@ describe('held(look, form): the scene says from its memory whether it still hold
       model.tick(state, [{ type: 'enemyKilled', tick: state.clock.tick, id: e.id, body: e.body, form, weapon: null, credit: true, pos: { ...e.pos } }]);
       const ticks = deadBodyListedTicks(form);
       expect(ticks, form).toBeGreaterThan(ticksOf(LIFE_S.burst));
+      // The burst at the death names the look too, and lives the plan's Steel fade (kinds.ts, deathBurstTicks):
+      // the look is held to the later end of the two.
+      const both = Math.max(ticks, deathBurstTicks());
       let heldFor = 0;
-      while (model.held(look, form) && heldFor <= ticks) {
+      while (model.held(look, form) && heldFor <= both) {
         heldFor++;
         state.clock.tick++;
         model.tick(state, []);
       }
-      expect(heldFor, `${form}: held from the record for the dead body's length`).toBe(ticks);
+      expect(heldFor, `${form}: held from the record for the dead body's length, and no shorter than the burst's`).toBe(both);
       lengths.push(`${form} ${ticks}`);
       longest = Math.max(longest, ticks);
     }
-    console.log(`held: a dead body is held from its record, in ticks: ${lengths.join(', ')}; a burst alone ${ticksOf(LIFE_S.burst)}`);
+    console.log(`held: a dead body is held from its record, in ticks: ${lengths.join(', ')}; a burst alone ${deathBurstTicks()}`);
     // The longest is the form of a lord and a boss, and it is the lord's dying where that is the longer (bodies.ts, the PICK).
     expect(deadBodyListedTicks('boss')).toBe(longest);
     expect(longest).toBeGreaterThanOrEqual(ticksOf(settingNumber('lord_death_s')));
@@ -222,12 +225,12 @@ describe('held(look, form): the scene says from its memory whether it still hold
     state.clock.tick++;
     model.tick(state, [{ type: 'enemyKilled', tick: state.clock.tick, id: e.id, body: e.body, form: e.form, weapon: null, credit: true, pos: { ...e.pos } }]);
     let heldFor = 0;
-    while (model.held(look, e.form) && heldFor <= ticksOf(LIFE_S.burst)) {
+    while (model.held(look, e.form) && heldFor <= deathBurstTicks()) {
       heldFor++;
       state.clock.tick++;
       model.tick(state, []);
     }
-    expect(heldFor, 'a burst alone: its own life').toBe(ticksOf(LIFE_S.burst));
+    expect(heldFor, 'a burst alone: its own life').toBe(deathBurstTicks());
   }, TEST_MS);
 
   it('the cross-fade of a cut holds every look and form for its own ticks, and no longer', () => {

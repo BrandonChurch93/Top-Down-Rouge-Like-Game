@@ -137,7 +137,10 @@ export interface WorldItem {
    */
   readonly angle: number;
   readonly arc: number;
-  /** 1: it looks to the right; -1: to the left. */
+  /**
+   * 1: it looks to the right; -1: to the left. On a ring of the look `shuffleDust` (see `look`): the sign of
+   * the body's turn, not a side.
+   */
   readonly facing: 1 | -1;
   /**
    * The row inside the kind. enemy: the body's id of the data (`enemy_la1_boar_raider`). hazard:
@@ -162,6 +165,20 @@ export interface WorldItem {
    * quarter turn down the screen), where the scene can reckon it: `size2` 1 where `angle` is told, `size2`
    * 0 and `angle` 0 where it is not. So a painter reads `size2` before `angle`: a way straight to the
    * right and no way told read the same in `angle`.
+   * ring, the look `shuffleDust` (the effects' painter's row of Dec 7, 2026, 7:10 AM MT, by the lead's
+   * rulings of 5:57 AM and 6:47 AM MT): the dust of one shuffle step of the Ogre
+   * (game-plan/boss-cards/LA1-borderland-keep.md l.37), an item of its own for each event `bossBeat` of
+   * the rules whose moment is the step's cue `B016` (src/sim/boss/breaker-la1.ts), listed from that tick
+   * for the length of that cue in the data's sound list and then dropped; UNDER the danger marks and under
+   * the bodies, over the floor. `x`, `y` the body's ground point on the step's tick, never moved after;
+   * `size` his radius; `angle` his bearing to the rider on that tick, in radians as atan2(dy, dx) on the
+   * state's ground; `facing` the sign of his turn on that tick, 1 as the angle grows (clockwise as the
+   * player sees it), -1 the other way, and no side he looks to; `stateSince` the step's tick; `t` the
+   * share of its life gone; `flags` 0, with Reduce motion on too, and the same item under every word of
+   * Flashing (the cloud is whole: paint, no light). Each step its own item with its own `id`: more than
+   * one may lie at once. The sign is the scene's reckoning from the state's places of the tick and of the
+   * tick before (the event tells none); tests/scenes/level/shuffle-dust.test.ts holds it against the
+   * rules' own count on a real ride.
    */
   readonly look: string;
   /**
@@ -207,11 +224,19 @@ export interface WorldItem {
    * change before that one, absent where there was none and wherever `since` is absent: the facing before
    * this one had lasted `since - sinceBefore` ticks when it ended, so a turn begun inside an unfinished flip
    * can start where that flip stood. On every other kind it is absent.
+   * `sweepAt` (the lead's row of Dec 7, 2026, 5:29 AM MT; the knight's painter's name): the tick of his last
+   * sweep of the Wings of Light, a tick as `hitAt` is: the tick of the last rules' event `weaponFired` whose
+   * weapon is `mutation_holy` on a tick on which the rules list a box of that look begun on that tick (the
+   * line fires at the Radiant Glory's flash too, which lays circles and is no sweep); absent before the
+   * first; earlier by the gate's ticks the world has stood since it, as its light's ticks are (see `shape`),
+   * so that `sink.now` less it is the sweep's age on the scene's clock. Told under every word of Flashing. On
+   * every other kind it too is absent.
    */
   readonly speed?: number | undefined;
   readonly since?: number | undefined;
   readonly sinceBefore?: number | undefined;
   readonly hitAt?: number | undefined;
+  readonly sweepAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
    * kind rider: the tick a whole flip to his facing would have begun for him to stand where he stands now
@@ -342,6 +367,20 @@ export interface WorldItem {
   readonly pose?: string | undefined;
   readonly poseSince?: number | undefined;
   /**
+   * The ticks a body's crank still spins (kind enemy; the giants' painter's ask, the lead's row of Dec 7,
+   * 2026, 6:56 AM MT; the name is the contract builder's): on a living body of a fight that keeps the Crank
+   * Wind (game-plan/boss-cards/LA1-borderland-keep.md l.65: "after every Fan Volley the crank handle spins by
+   * itself with a fast ratchet clatter and a glint on the gear, for `quarrel.crank_wind_s`"), `spin` is the
+   * rules' own count, crankWindOwn(fight).left (src/sim/boss/marksman-la1.ts: "The ticks the crank still
+   * spins, this one counted"), on every tick on which crankSpins(fight) is true: the Fan Volley's recovery
+   * and the rest after it, which the words `state` and `card` do not tell from a rest after a Tracking Burst.
+   * A count of the rules' own ticks and no tick of the scene's clock: it does not run on while the world
+   * stands, and the window's whole length is the setting's, so the share gone is the painter's to reckon.
+   * Absent where the crank does not spin, on a body of every other fight, on a dead body and on every other
+   * kind.
+   */
+  readonly spin?: number | undefined;
+  /**
    * HOW A BOSS'S PART STANDS (kind enemy, the form `part`; T51, the lead's ruling of Dec 6, 2026, 12:48 AM MT
    * on the giants' painter's finding of Dec 5, 11:02 PM MT: the rules held the Warchief's standard toppled
    * and its picture stood upright, no word saying how the part stands). It is the rules' word, Enemy.stand
@@ -402,14 +441,33 @@ export interface WorldItem {
    * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
    * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
    * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * THE LIGHT OF THE WING SWEEP (the lead's row of Dec 7, 2026, 5:29 AM MT): with Flashing on, the two boxes
+   * of the look `mutation_holy` are not kept as every shape of one tick is: from the sweep's tick (the
+   * rider's `sweepAt`) they are listed on every step before the knight's wing begins to close (the steps of
+   * the rider's cue of the wing less its closing share, read from the rider's rig: kinds.ts, wingOpenSteps),
+   * each listed anew on each picture as the rules would lay it there: from the knight's shown place out
+   * across his way of that step, as long and as wide as the rules laid it; the rules' `id`, `form` and
+   * `value`; `state` live; `stateSince` the sweep's tick, `until` the step the wing begins to close, on which
+   * it is listed no more, `t` the share of that life gone (0 on the sweep's tick, under 1 on its last
+   * picture); `endAt` and `keptUntil` absent. It lies on the ground under the danger marks and is not of the
+   * ground looks' capped layer. It runs out on the gate's ticks where the world stands: `stateSince` and
+   * `until` are then earlier by the gate's ticks the world has stood since the sweep, as `sweepAt` is. Under
+   * Flashing reduced and off nothing of this is listed: the boxes are given as every shape of one tick.
    * WHILE THE WORLD STANDS (a hand, a pause, a chest: the gate's tick goes on, the world's does not, and
-   * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT) the scene runs a
-   * show of the rules and every kept shape out on the gate's ticks: `stateSince`, `until`, `endAt` and
-   * `keptUntil` are then EARLIER than the rules' ticks by the gate's ticks the world has stood since the
-   * scene first saw the show, and `t` by the same count, so that `sink.now` less `endAt` and `sink.now`
-   * less `stateSince` read as if the world's time had gone on; a show that ran out under a stand is listed
-   * kept (`t` 1, `endAt`, `keptUntil`) though the rules still list it, then no more, and does not come back
-   * when the world goes on. A show is a shape that says so (WeaponShape.show of
+   * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT, turned by his
+   * order of Dec 7, 2026, 2:23 AM MT: "a look of a shape stands by the WORLD's ticks while the world
+   * stands under a hand, a pause or a chest, and goes on from where it stood") a show of the rules WITH
+   * LIFE LEFT (its `until` ahead of the world's tick) stands with the world: at every step of the stand
+   * it is given as the rules say it, as on the step the world stopped, and when the world goes on it is
+   * listed on every tick the rules list it and goes on from where it stood. The scene runs out on the
+   * gate's ticks a show ON ITS LAST TICK when the world stops, every show after a run's end and every
+   * kept shape (which show runs is the scene's word: kinds.ts, SHOW_RUNS_OUT_WHEN): of these
+   * `stateSince`, `until`, `endAt` and `keptUntil` are then EARLIER than the rules' ticks by the gate's
+   * ticks the world has stood since the show began to run (a kept shape's: since it left the rules'
+   * list), and `t` by the same count, so that `sink.now` less `endAt` and `sink.now` less `stateSince`
+   * read as if the world's time had gone on; a show that ran out so is listed kept (`t` 1, `endAt`,
+   * `keptUntil`), then no more: on its last tick the rules list it no more once the world goes on, so
+   * nothing of it comes back. A show is a shape that says so (WeaponShape.show of
    * src/sim/contract/types.ts) and, where it does not say the word, a shape of no flight whose told life
    * is under the scene's short time (kinds.ts, shortShowTicks). A thing that stands in the world (a
    * flight, a shape of a longer told life, one whose end the rules rewrite each tick) is given as the rules
@@ -417,13 +475,25 @@ export interface WorldItem {
    */
   readonly shape?: string | undefined;
   /**
-   * kind shape, on a kept shape alone (kit/REQUESTS.md R94; see `shape`): the last tick the scene lists it.
+   * kind shape, on a kept shape (kit/REQUESTS.md R94; see `shape`): the last tick the scene lists it.
    * `endAt` is the last tick it was in the RULES' list; this is the end of the time the scene lists it on,
    * whichever length of the scene's that is, so a painter reads a kept shape's life from the item and knows
    * no length of the scene's: the share of its kept time that is spent is `sink.now` less `endAt` over
    * `keptUntil` less `endAt`, 0 at `endAt` and 1 at `keptUntil`. Never before `endAt`; where the two are
    * one tick the kept time has no length and is spent whole (a reader divides by nothing). Absent while the
-   * shape is in the rules' list, and on every other kind.
+   * shape is in the rules' list, and on every other kind but one:
+   * kind warning, on a land rule's patch in its harmless fade (the lead's word of Dec 7, 2026, 3:22 AM
+   * MT; the mapper's row O1898, built by the scene's builder: src/scenes/level/patch-fades.ts; the plan,
+   * game-plan/ENEMIES-behaviours.md l.543, the Briar Snag's card, Recovery: "0.30 s harmless fade"). The
+   * scene lists such a patch on, where and as it stood in its last live picture, from the tick the rules
+   * ended it, which stands in `endAt` as on every mark (there the FIRST tick the rules list it no more),
+   * through the ticks of its card's Recovery. `keptUntil` is here the FIRST tick the scene lists it no
+   * more, not the last it does: so the share of the fade that is spent reads the same way, `sink.now`
+   * less `endAt` over `keptUntil` less `endAt`, and is 0 at its first kept picture and under 1 at its
+   * last. Absent on a patch the rules still list, on a patch the rules took off before its `endAt` (it
+   * was dropped and has no fade: the scene's pick, in patch-fades.ts), and on a mark whose card names no
+   * such fade. A painter that does not read the word lays the patch as it stood at its last live tick:
+   * more is shown than slows, never less.
    */
   readonly keptUntil?: number | undefined;
   /**
@@ -711,6 +781,10 @@ export interface WorldItem {
    * painter's, by two askings of the sink: `riderBox()` for the knight and `laidBox(maker)` for the body
    * that made the mark (a lord's fan has its apex in his body). Where the sink has no `riderBox` the
    * painter lays NOTHING of an item with `edges`.
+   * NOR OVER A FOE OR A HEALTH MARK (the lead's ruling of Dec 7, 2026, 3:12 AM MT, row (a)): a third
+   * asking, `coverBox(i)` walked from 0 until null, gives the box of every body laid in the picture and of
+   * every health mark, and both edges are left out of each; where the sink has no `coverBox` the painter
+   * lays NOTHING of an item with `edges`, as with `riderBox`.
    * Absent: on every other listing of a hazard and on every other kind; there is no false. Which marks are
    * listed so, and in which pictures, is the scene's to say: while its switch is off no item says it.
    * PICK (the order: "WorldItem.edges, or line as edges; your pick, say which"; ENEMIES-lords.md l.31 names
@@ -895,11 +969,17 @@ export interface WorldItem {
  * The unit shapes of the scene's stand-in art, all white (the colour is the part's tint). disc: a round of
  * radius 1. annulus: outer radius 1, `p0` its inner share. sector: outer radius 1 towards angle 0, `p0` its
  * half angle in radians, `p1` its inner share. The scene may add a name; it drops none without a mail.
+ * fade: a box as `box` lies, one long (x) and one wide (y) about its middle, whose strength falls evenly
+ * from the part's `alpha` at its NEAR end (x = -1/2) to nothing at its FAR end (x = +1/2); one colour (the
+ * part's tint); turned and scaled as every shape, so `sx` is its length and a negative `sx` turns the fall
+ * about. ONE part of the picture. No `p0`, no `p1`. (The scene's builder's sentence of Dec 7, 2026, 5:38 AM
+ * MT, asked by the marks' painter, MARKS 109: the faded ends of a mark's rim, one part an end in place of
+ * three steps; the lead's row of Dec 7, 5:20 AM MT.)
  */
 export type WorldShape =
   | 'disc' | 'discBig' | 'half' | 'edge' | 'edgeThin' | 'dash' | 'arena' | 'box' | 'tri' | 'diamond' | 'tile0' | 'tile1' | 'tile2'
   | 'd0' | 'd1' | 'd2' | 'd3' | 'd4' | 'd5' | 'd6' | 'd7' | 'd8' | 'd9'
-  | 'annulus' | 'sector';
+  | 'annulus' | 'sector' | 'fade';
 
 /**
  * Where a painter (and a row of the scene) lays its parts. The parts are drawn in the order they were laid,
@@ -1102,6 +1182,35 @@ export interface WorldSink {
    * The box is the sink's own, used again at the next asking: read it, do not keep it.
    */
   riderBox?(): LaidBox | null;
+  /**
+   * The box on the ground about every picture laid SO FAR in this picture for ONE item of the kind enemy
+   * or of the kind health: the i-th of them, counted from 0, in the order they were laid; null past the
+   * last. A painter walks i from 0 until null (the lead's ruling of Dec 7, 2026, 3:12 AM MT, row (a), as
+   * the scene's builder mailed it at 3:20 AM MT: "both lines left out of the box of EVERY body laid in the
+   * picture and of every health mark, so over a foe stands only what addendum 029 ruled"; asked by the
+   * marks' painter for a hazard's `edges`; built on the view's side by the scene's builder, to his
+   * wording of 3:20 AM MT). The edges are laid after the last weapon's shape, so over every body and every
+   * health mark; addendum 029 (kit/addenda/029-the-pale-line-of-a-danger-mark.md, rules 3 and 5) lets the
+   * pale line alone stand over a body and nothing of a mark over a health bar, and that line is the
+   * listing with `line`, not this one.
+   * As `laidBox` answers: the sink's PICTURES alone (what `picture` laid for that item, not the coded
+   * shadow nor any other shape of `add`), and only what was laid before the asking; an item drawn by the
+   * stand-in's shapes alone has no box and is not counted. As the scene lists a hazard's item with
+   * `edges` after the last weapon's shape, every box is whole by then.
+   * One box an item, not one a body: a body laid by two items has two boxes, and a health mark has its
+   * own. The mount's bar is of the kind health and is among them. The knight is not among them:
+   * `riderBox` stays his word.
+   * This picture's box alone, of a mark's maker too: the grown box of a maker whose mark stands is asked
+   * by `laidBox(maker)` as before (PICK, the scene's builder's, of 3:20 AM MT; the ruling names no kept
+   * box: easiest to undo, and the maker's cut does not move. To undo: answer the grown box for a maker).
+   * WHY A NUMBER IN AND NO COUNT BESIDE IT: the walk ends at the first null, so a painter holds no count
+   * that could part from the boxes, and the sink keeps no list for a reader.
+   * null: i is past the last such item laid in this picture (or under 0, or no whole number). Absent: the
+   * one who lays cannot say, and the marks' painter then lays NOTHING of an item with `edges`.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture.
+   * The box is the sink's own, used again at the next asking: read it, do not keep it.
+   */
+  coverBox?(i: number): LaidBox | null;
 }
 
 /**

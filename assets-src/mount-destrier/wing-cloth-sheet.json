@@ -1,0 +1,42 @@
+{
+ "note": "The words of the look's sheet. `{...}` is filled by wing-cloth-look.py from what it laid; a word left unfilled stops the script.",
+ "title": "THE FOLDED WING TOLD FROM A SADDLE CLOTH, A LOOK: five ways at true size and at {times} percent",
+ "intro": [
+  "A LOOK: nothing cut, nothing wired, no take. Laid by a script in the rig as the painter lays it (the wing over the mane, under the cape and the knight), NOT drawn by the game; the floor does not run under him. Facing right. The fault looked at is the painter's own of the BACK cut: folded, at true size, the wing reads as a second saddle cloth (one thing reads as another).",
+  "WHY IT READS AS CLOTH (my eye): the cloth is red with a gold hem; the cut shades the wing's lower feathers gold and closes them into one edge, so the wing ends in a gold hem too."
+ ],
+ "ways": {
+  "today": [
+   "TODAY",
+   "the cut as it stands"
+  ],
+  "line": [
+   "LINE",
+   "a darker, wider shade where the wing meets the flank (the lead's guess)"
+  ],
+  "tips": [
+   "TIPS",
+   "the take's half-open wing drawn smaller: tips apart, no hem (the lead's guess)"
+  ],
+  "pale": [
+   "PALE",
+   "the gold shade of the lower feathers taken down (the painter's)"
+  ],
+  "all": [
+   "ALL THREE",
+   "tips apart, pale, with the darker shade: MY PICK"
+  ]
+ },
+ "window": "{name}, {px} px a L",
+ "floor": "{word} floor of land 1 ({piece}): the halt and the gallop at true size, then {close} at {times} percent (nearest pixel)",
+ "keys": {
+  "halt-1": "the halt",
+  "gallop-1": "the gallop"
+ },
+ "foot": [
+  "PROVEN by the script: TODAY's frames equal the stored frames of the cut; in every window, on both floors and both keys, every way's cell differs from the cell without a wing and from every other way's.",
+  "WHICH I WOULD CUT: ALL THREE. TIPS changes the shape (a lower edge of feathers apart, not a hem); PALE takes the gold of a hem off the wing; LINE alone does least and is kept only to lift the pale wing off the brown flank.",
+  "WHAT A FRESH EYE WOULD FAULT IN MY PICK: at the halt half of the folded wing stands behind the knight's leg (parts pass through each other); folded and half-open are now one piece at two sizes, so the first step of the beat is a growth and not an unfolding (motion that stutters); the wing is paler than the take and than the cut the lead took (does not match the approved picture); the darker shade under it can read as a hole in the flank at the halt (one thing reads as another); the root still has no joint (empty or unfinished area); at true size on the wide screen the tips are a few pixels each (blurry where it should be sharp).",
+  "NOT SHOWN, NOT MEASURED: the iPad and the sideways phone, facing left, the far wing, the wing in its beat, the white flash of a hit, how much of the cloth's star each way covers."
+ ]
+}

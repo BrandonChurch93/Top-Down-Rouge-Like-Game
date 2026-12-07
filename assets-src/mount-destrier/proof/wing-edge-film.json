@@ -1,0 +1,30 @@
+{
+ "file": "Dusk Knight - The true wing's beat at the gallop at true speed, LOOK 2, wide screen - 890x1356.mp4",
+ "bytes": 4475414,
+ "size": [
+  890,
+  1356
+ ],
+ "framesASecond": 60,
+ "frames": 360,
+ "seconds": 6.0,
+ "sweepEveryS": 6.0,
+ "beatLengthS": 0.7,
+ "beatBeginsAtS": 2.0,
+ "beatShares": [
+  0.25,
+  0.5,
+  0.25
+ ],
+ "gallopKeysASecond": 14.0,
+ "framesOfEachWing": {
+  "folded": 318,
+  "opening": 21,
+  "spread": 21
+ },
+ "posesLaid": 30,
+ "window": "wide screen",
+ "pxPerL": 106.564,
+ "stated": "laid by the script after the order of src/world/rider/index.ts (the key, the mane, the tail and the cape of each tick), not drawn by the game; the floor does not run under him; the beat's shares are a pick, no line of the plan times the picture",
+ "kept": "not committed: a film is scratch (out/work/wing/) and goes with the mail"
+}

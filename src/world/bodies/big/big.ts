@@ -179,6 +179,12 @@ export interface BigMoment {
    * or attack"): it stands in one key with no motion of the code's (`alive`, below). Absent: it is not held.
    */
   readonly held?: boolean | undefined;
+  /**
+   * The ticks the rules still count of a spin of the body's crank, this one counted (the Quarrelmaster's Crank
+   * Wind: src/sim/boss/marksman-la1.ts, `crankWindOwn(fight).left` on every tick `crankSpins(fight)` is true).
+   * Absent: the rules count none. A count of the rules' ticks, no tick of a clock.
+   */
+  readonly spin?: number | undefined;
 }
 
 /**
@@ -190,7 +196,13 @@ export interface BigMoment {
 export const STRONGER_PICTURE = 2;
 
 export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): BigMoment {
-  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
+  // THE CAST OF `spin` (the request of Dec 7, 2026: the giants' painter's line of the Quarrelmaster's crank, the
+  // lead's ruling of 6:56 AM MT, "your door reads it off the item by a cast until the contract holds it"; the
+  // lead's row for kit/REQUESTS.md: the item of a body whose fight keeps the Crank Wind says the ticks its crank
+  // still spins). The contract builder's word of 7:00 AM MT: the name is `spin`, `readonly spin?: number |
+  // undefined` on WorldItem, in his sha 6974e573, which this tree does not hold. THE CAST GOES when the tree
+  // holds the contract's word (work/OWED.md, the giants' painter's row): `item.spin` is then read as it stands.
+  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown; spin?: unknown };
   return {
     id: item.id,
     state: typeof more.state === 'string' ? more.state : undefined,
@@ -204,6 +216,8 @@ export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): Bi
     picture: item.picture,
     // a caller that names no bit of a hold asks none (the Captain of ../battlement.ts): its body plays as before
     held: (item.flags & heldFlag) !== 0,
+    // a whole count above none; anything else is no word
+    spin: typeof more.spin === 'number' && Number.isInteger(more.spin) && more.spin > 0 ? more.spin : undefined,
   };
 }
 

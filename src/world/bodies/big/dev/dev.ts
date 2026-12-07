@@ -58,6 +58,7 @@ import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '..
 import { partKeys } from '../plan';
 import { proseNumber } from '../../../../data/views';
 import { RING_WALL } from '../../../floors/look';
+import { CRANK_WIND_KEY, crankSpins, crankWindOwn } from '../../../../sim/boss/marksman-la1';
 import type { PartName } from '../plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -182,6 +183,23 @@ function aimFromRules(item: WorldItem): WorldItem {
   const d = e?.act?.dir;
   return d && (d.x !== 0 || d.y !== 0) ? { ...item, angle: Math.atan2(d.y, d.x) } : item;
 }
+
+/**
+ * The count of the Quarrelmaster's Crank Wind as the rules say it, in the word the scene's item is to carry (the
+ * lead's ruling of Dec 7, 2026, 6:56 AM MT; the contract builder's name of 7:00 AM MT, `spin`): the ticks the
+ * rules still count, `crankWindOwn(fight).left`, on every tick `crankSpins(fight)` is true, absent otherwise
+ * (src/sim/boss/marksman-la1.ts, read and never written). THE TREE'S SCENE TELLS NONE YET: a picture made so
+ * shows the painter with the rules' count, and is no claim of what the game shows at play. Where the item
+ * already says a count the scene's own word stands.
+ */
+function spinFromRules(item: WorldItem): WorldItem {
+  const fight = calls.gameState()?.boss ?? null;
+  if ((item as { spin?: unknown }).spin !== undefined || fight === null || fight.enemyId !== item.id || fight.own[CRANK_WIND_KEY] === undefined || !crankSpins(fight)) return item;
+  SPUN = crankWindOwn(fight).left;
+  return { ...item, spin: SPUN } as WorldItem;
+}
+/** The count the page last handed (`spinFromRules`), for painted(); null on an item it handed none. */
+let SPUN: number | null = null;
 
 /**
  * The rules' own word of an elite's attack (src/sim/enemies/elites/play.ts, the hand's bag `ai.elite`): its
@@ -375,13 +393,14 @@ function says(mode: 'off' | 'item' | 'rules'): void {
   const aimed = mode === 'rules' && !ELITE && layered(GIANT);
   paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => {
     asked += 1;
-    const handed = aimed ? aimFromRules(item) : item;
+    SPUN = null;
+    const handed = aimed ? spinFromRules(aimFromRules(item)) : item;
     // the key the body's own code names for the item its painter is handed now (BigBody.poseAt, or bigPoseAt where it has none: the call the painter itself makes)
     const told = mode !== 'rules' || ELITE ? null : fromRules(handed);
     const named: { frame: string; over?: { frame: string } | undefined } | null = !told ? null : GIANT.poseAt ? GIANT.poseAt(told, sink.now ?? 0) : bigPoseAt(GIANT.clips, told, sink.now ?? 0);
     // an elite's key the same way: the call his painter makes (./elite.ts, elitePoseAt) of the moment it is handed
     const elites = mode === 'rules' && ELITE ? elitePoseAt(ELITE.clips, eliteFromRules(handed), sink.now ?? 0).frame : null;
-    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null };
+    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN };
     painter(handed, sink);
     // under `rules`: a dead boss's part, at its last place with the tick he died (the scene lists it no more)
     if (mode === 'rules' && item.deadAt !== undefined && PART) {
@@ -399,7 +418,7 @@ function says(mode: 'off' | 'item' | 'rules'): void {
 }
 
 /** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
-let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null } | null = null;
+let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null } | null = null;
 const painted = (): typeof last => last;
 
 /** Whether Reduce Motion is on in the game as it stands (src/app/game.ts, reduceMotion: the option, `auto` reading the device), and the word of `flashing` it draws by. */
