@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""THE TOUGHER FORM IN THE REAL LEVEL: the record and the sheet (the mapper's rows O1438 and O1426; the bodies' NOT RUN
-of Dec 6, 2026, 12:56 PM MT: "the real level at a level of the tougher tier").
+"""THE TOUGHER FORM IN THE REAL LEVEL, BODY BY BODY: the record and the one sheet (the mapper's rows O1438 and O1426;
+the lead's order of Dec 7, 2026, 3:28 PM MT: "your proof that a tougher body is drawn with its further picture in the
+game on the computer and the upright phone at true size, one sheet").
 
-Reads what src/world/bodies/dev/tougher-level.mjs wrote under out/work/bodies/tougher-level/: two levels of land 1
-played by the rules in the bodies' page with the game's own lines, the last level before the setting
-`tier2_from_level` and the level it names, the part of every frame the register's painter laid for a regular with a
-further picture, and a still of each such regular at 100 percent in both levels.
+Reads what src/world/bodies/dev/tougher-level.mjs wrote under out/work/bodies/tougher-level/<window>/ for the
+computer (wide) and the upright phone: levels of land 1 played by the rules in the bodies' page with the game's own
+lines, the last level before the setting `tier2_from_level` and from the level it names upward; for each regular with
+a further picture, BY THE WORD OF THE BODY each drawn item names (Enemy.tougher), the `picture` the item carried and
+the part of every frame the register's painter laid, and a still at 100 percent of a body without the word and of one
+with it.
 
 The script STOPS, and writes nothing, where
-  - the measure was not made on a clean tree,
-  - no regular with a further picture was met in both levels (one the levels never showed is named `notMet` in the
-    record and on the sheet, and is not measured), or one was met and not drawn,
-  - in the level of the tougher tier a draw did not carry the further picture, or a frame of the first part was laid,
-  - in the level before it a draw carried a picture, or a frame of the tougher part was laid,
+  - a measure was not made on a clean tree, or the two windows are not of one tree, seed and ride,
+  - a drawn picture did not agree with the word of its body (THE GATE), or an item named no body of the state,
+  - a body with the word laid a frame of the first part, or one without it a frame of the tougher part,
+  - in the level before the setting's a body carried the word,
+  - no regular with a further picture was met with the word in a window (one never met is named `notMet` in the
+    record and on the sheet with the reason, and is not measured),
   - the two stills of one regular, set side by side, are one and the same picture (differ.py).
 
 Writes assets-src/body-common/proof/tougher-level.json (tests/world/bodies/tougher-level.test.ts holds it) and one sheet.
 
-  python3 assets-src/body-common/tougher-level-proof.py
+  python3 assets-src/body-common/tougher-level-proof.py [--bed "<what the tree is, beyond its main>"] [--fault "<line>"]
 """
 import hashlib, json, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -28,22 +32,19 @@ sys.path.insert(0, HERE)
 import sheet as S
 import differ as D
 
-# --name <word>: another measure than the first (the Crossbowman's, whose record a test holds): it reads
-# out/work/bodies/tougher-level-<word>/ and writes proof/tougher-level-<word>.json and a sheet of its own.
-NAME = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv else None
-WHO = {None: 'Crossbowman', 'herald': 'Warhorn Herald'}[NAME]
-ROWS = {None: "the mapper's rows O1438 and O1426", 'herald': "the mapper's row O1816; the lead's word of Dec 6, 2026, 5:20 PM MT: \"The Herald by another seed or a longer ride\""}[NAME]
-OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'tougher-level' + ('' if NAME is None else '-' + NAME))
-RECORD = 'tougher-level' + ('' if NAME is None else '-' + NAME) + '.json'
+OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'tougher-level')
+RECORD = 'tougher-level.json'
 PROOF = os.path.join(HERE, 'proof')
-STEM = f"Dusk Knight - The tougher form in the real level, a regular {WHO} in the level before the tougher tier and in the first level of it, at 100 percent and enlarged"
+STEM = "Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the computer and the upright phone"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # what the measure stands on of the bodies' own: a change of it after the measure makes its test red
 SOURCES = ['src/world/bodies/index.ts']
+# the two windows of the order, by the names of config/showcase.json, in the sheet's order
+WINDOWS = {'wide': 'the computer (wide)', 'phoneUpright': 'the upright phone'}
 LARGE = 3          # the enlarged cell: each pixel of the still this many times, no smoothing
 PAD, GAP = 10, 16
-GROUND, WORDS = (24, 24, 26), (236, 236, 236)
-WINDOWS = {'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone', 'wide': 'wide', 'ipad': 'iPad'}
+GROUND, WORDS, MARK = (24, 24, 26), (236, 236, 236), (236, 236, 236)
+NAMES = {'enemy_la1_brigand_crossbowman': 'Brigand Crossbowman', 'enemy_la1_warhorn_herald': 'Warhorn Herald'}
 
 
 def sha(path):
@@ -54,102 +55,170 @@ def stop(why):
     sys.exit(f'STOPPED, nothing written: {why}')
 
 
-def main():
-    said = json.load(open(os.path.join(OUT, 'TOUGHER-LEVEL.json')))
+def name_of(look):
+    return NAMES.get(look, look)
+
+
+def gate(where, look, n, first_only):
+    """THE GATE of one look in one level: every drawn picture agrees with the word of its body."""
+    if n['disagree'] or n['noBody']:
+        stop(f"{where}: {look}: {n['disagree']} draw(s) whose picture is not the word's, {n['noBody']} whose item names no body")
+    a, b = n['plain'], n['tougher']
+    if a['draws'] and (list(a['pictures']) != ['none'] or a['parts'].get(n['further'], 0) != 0 or a['parts'].get(n['first'], 0) == 0):
+        stop(f"{where}: {look} without the word: pictures {a['pictures']}, frames by part {a['parts']}: the first part alone was awaited")
+    if b['draws'] and (list(b['pictures']) != [str(n['picture'])] or b['parts'].get(n['first'], 0) != 0 or b['parts'].get(n['further'], 0) == 0):
+        stop(f"{where}: {look} with the word: pictures {b['pictures']}, frames by part {b['parts']}: the tougher part alone was awaited")
+    if first_only and b['draws']:
+        stop(f"{where}: {look}: {b['draws']} draw(s) of a body with the word in the level before the setting's")
+
+
+def window(key):
+    """One window's measure: its facts for the record, its rows for the sheet, its words for the legend."""
+    path = os.path.join(OUT, key, 'TOUGHER-LEVEL.json')
+    if not os.path.exists(path):
+        stop(f"no measure of {WINDOWS[key]}: node src/world/bodies/dev/tougher-level.mjs --window {key}")
+    said = json.load(open(path))
     if 'no uncommitted file' not in said['tree']:
-        stop(f"the measure is not of a clean tree: {said['tree']}")
-    first, tougher = said['levels']['first'], said['levels']['tougher']
-    lines = tougher['lines']
-    if not lines or [l['look'] for l in first['lines']] != [l['look'] for l in lines]:
-        stop('the two levels do not name the same regulars with a further picture')
-    facts, differ, rows, not_met = {}, {}, [], {}
+        stop(f"{key}: the measure is not of a clean tree: {said['tree']}")
+    if said['window'] != key or said['word'] != 'Enemy.tougher':
+        stop(f"{key}: the measure is of the window {said['window']} and the word {said.get('word')}")
+    first, levels = said['levels']['first'], said['levels']['tougher']
+    where = lambda lv: f"{key} {lv['level']}"
+    if first['wordHeld'] is not None:
+        stop(f"{where(first)}: a body carried the word at tick {first['wordHeld']['tick']}: the level is before the setting's")
+    disagreements = 0
+    for lv in (first, *levels):
+        for look, n in lv['said'].items():
+            gate(where(lv), look, n, lv is first)
+            disagreements += n['disagree']
+    still = lambda s: {k: s[k] for k in ('level', 'word', 'look', 'form', 'id', 'tick', 'waveS', 'sha256', 'side', 'radiusPx', 'pxPerL')} | {'file': os.path.basename(s['file'])}
+    note = lambda n: {k: n[k] for k in ('plain', 'tougher', 'disagree', 'noBody')}
+    looks, not_met, differ, rows, counts = {}, {}, {}, [], []
     font = ImageFont.load_default(size=17)
-    for line in lines:
-        look, a, b = line['look'], first['said'][line['look']], tougher['said'][line['look']]
-        # a regular the levels never showed is NAMED, not measured: the record and the legend say so
-        unmet = [{'level': lv['level'], 'withinS': said['within'], 'rideStoodAtTick': r['tick'], 'runEnded': r['end'], 'heldThen': r['held']}
-                 for lv in (first, tougher) for r in lv['rides'] if r['look'] == look and r['found'] is None]
-        if unmet:
-            not_met[look] = unmet
+    for line in first['lines']:
+        look = line['look']
+        lv = next((l for l in levels if any(s['look'] == look and s['word'] == 'tougher' for s in l['stills'])), None)
+        if lv is None:
+            # a regular no level showed with the word is NAMED, not measured: the record and the legend say why
+            not_met[look] = [{'level': l['level'], 'withinS': u['withinS'],
+                              'why': f"no living regular of him carrying the word stood well inside the view (the ride stood at tick {u['rideStoodAtTick']}, the wave's clock at {u['waveS']:.1f} s"
+                                     + (f", the run ended: {u['runEnded']}" if u['runEnded'] else '') + f"; the level then held {u['heldThen']} such, forms of him {u['formsThen'] or 'none'})"}
+                             for l in levels for u in l['notFound'] if u['look'] == look and u['word'] == 'tougher']
+            if not not_met[look]:
+                stop(f"{key}: {look}: no level shows him with the word and none says why")
             continue
-        for tier, lv, n in (('first', first, a), ('tougher', tougher, b)):
-            if n['draws'] == 0 or not any(s['look'] == look for s in lv['stills']):
-                stop(f"{lv['level']}: {look} was met and not drawn, or no still of him was cut")
-        if list(a['pictures']) != ['none'] or a['parts'].get(line['further'], 0) != 0 or a['parts'].get(line['first'], 0) == 0:
-            stop(f"{first['level']}: {look}: pictures {a['pictures']}, frames by part {a['parts']}: the first part alone was awaited")
-        if len(b['pictures']) != 1 or 'none' in b['pictures'] or b['parts'].get(line['first'], 0) != 0 or b['parts'].get(line['further'], 0) == 0:
-            stop(f"{tougher['level']}: {look}: pictures {b['pictures']}, frames by part {b['parts']}: the tougher part alone was awaited")
-        sa = next(s for s in first['stills'] if s['look'] == look)
-        sb = next(s for s in tougher['stills'] if s['look'] == look)
-        ia, ib = Image.open(os.path.join(ROOT, sa['file'])).convert('RGB'), Image.open(os.path.join(ROOT, sb['file'])).convert('RGB')
+        b = next(s for s in lv['stills'] if s['look'] == look and s['word'] == 'tougher')
+        a = next((s for s in lv['stills'] if s['look'] == look and s['word'] == 'plain'), None)
+        elsewhere = None
+        if a is None:
+            a = next((s for s in first['stills'] if s['look'] == look and s['word'] == 'plain'), None)
+            if a is None:
+                stop(f"{key}: {look}: no body of him without the word stood well inside the view in {lv['level']} nor in {first['level']}")
+            u = next(u for u in lv['notFound'] if u['look'] == look and u['word'] == 'plain')
+            elsewhere = (f"no living regular of him without the word stood well inside the view in {lv['level']} in {u['withinS']} s of the rules' clock "
+                         f"(the ride stood at tick {u['rideStoodAtTick']}; the level then held {u['heldThen']} such): his plain still is of {first['level']}")
+        n = lv['said'][look]
+        if n['tougher']['draws'] == 0:
+            stop(f"{where(lv)}: {look} was met with the word and not drawn")
+        if lv['wordHeld'] is None:
+            stop(f"{where(lv)}: {look} was met with the word and the ride saw no body carry it")
+        ia, ib = Image.open(os.path.join(ROOT, a['file'])).convert('RGB'), Image.open(os.path.join(ROOT, b['file'])).convert('RGB')
         if ia.size != ib.size:
-            stop(f"{look}: the two stills are of two sizes, {ia.size} and {ib.size}: the view's scale differs between the levels")
-        D.must_differ(ia, ib, f"{look}, {first['level']} beside {tougher['level']}")
-        differ[look] = D.measure(ia, ib)[1]
-        facts[look] = {'first': a, 'tougher': b}
-        cells = [(ia, f"{first['level']}: {line['first']}, 100 percent"), (ib, f"{tougher['level']}: {line['further']}, 100 percent"),
-                 (ia.resize((ia.width * LARGE, ia.height * LARGE), Image.NEAREST), f"{first['level']}, each pixel {LARGE} times"),
-                 (ib.resize((ib.width * LARGE, ib.height * LARGE), Image.NEAREST), f"{tougher['level']}, each pixel {LARGE} times")]
+            stop(f"{key}: {look}: the two stills are of two sizes, {ia.size} and {ib.size}")
+        D.must_differ(ia, ib, f"{key}, {look}, plain of {a['level']} beside tougher of {b['level']}")
+        differ[f'{key} {look}'] = D.measure(ia, ib)[1]
+        looks[look] = {'level': lv['level'], 'said': note(n), 'firstWord': {'tick': b['tick'], 'waveS': b['waveS'], 'id': b['id']}, 'wordFirstHeld': lv['wordHeld'],
+                       'beside': b['beside'], 'heldThen': b['heldThen'], 'stills': {'plain': still(a), 'tougher': still(b)}} | ({'plainElsewhere': elsewhere} if elsewhere else {})
+        field = Image.open(os.path.join(ROOT, b['field']['file'])).convert('RGB')
+        fx, fy = round(b['px'] - b['field']['x']), round(b['py'] - b['field']['y'])
+        # the field with a mark OUTSIDE the picture: a tick above and one to the left, at his column and his row
+        framed = Image.new('RGB', (field.width + 14, field.height + 14), GROUND)
+        framed.paste(field, (14, 14))
+        fd = ImageDraw.Draw(framed)
+        fd.polygon([(14 + fx - 6, 1), (14 + fx + 6, 1), (14 + fx, 12)], fill=MARK)
+        fd.polygon([(1, 14 + fy - 6), (1, 14 + fy + 6), (12, 14 + fy)], fill=MARK)
+        cells = [(ia, f"{a['level']}, no word: {line['first']}"), (ib, f"{b['level']}, the word: {line['further']}"),
+                 (ia.resize((ia.width * LARGE, ia.height * LARGE), Image.NEAREST), f"without the word, each pixel {LARGE} times"),
+                 (ib.resize((ib.width * LARGE, ib.height * LARGE), Image.NEAREST), f"with the word, each pixel {LARGE} times"),
+                 (framed, f"{b['level']}, tick {b['tick']}: the field round the body with the word (the two ticks), 100 percent")]
         probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+        head = f"{WINDOWS[key].upper()} {said['width']}x{said['height']}: a regular {name_of(look)}, the first two cells at 100 percent"
         widths = [max(im.width, int(probe.textlength(t, font=font)) + 4) for im, t in cells]
-        h = max(im.height for im, _ in cells) + 26
-        row = Image.new('RGB', (sum(widths) + GAP * (len(cells) - 1), h), GROUND)
+        h = max(im.height for im, _ in cells) + 52
+        row = Image.new('RGB', (max(sum(widths) + GAP * (len(cells) - 1), int(probe.textlength(head, font=font)) + 4), h), GROUND)
         draw, x = ImageDraw.Draw(row), 0
+        draw.text((0, 2), head, font=font, fill=WORDS)
         for (im, t), w in zip(cells, widths):
-            draw.text((x, 2), t, font=font, fill=WORDS)
-            row.paste(im, (x, 26))
+            draw.text((x, 28), t, font=font, fill=WORDS)
+            row.paste(im, (x, 52))
             x += w + GAP
         rows.append(row)
-    if not rows:
-        stop(f"no regular with a further picture was met in both levels: {not_met}")
+        t, p = n['tougher'], n['plain']
+        counts.append(f"{name_of(look)} in {lv['level']}: with the word {t['draws']} draws, picture {list(t['pictures'])[0]}, frames by part {t['parts']}; without it {p['draws']} draws"
+                      + (f", no picture, frames by part {p['parts']}" if p['draws'] else '') + f"; draws whose picture is not the word's: {n['disagree']}. "
+                      f"The level's first body with the word at tick {lv['wordHeld']['tick']} (the wave's clock at {lv['wordHeld']['waveS']:.1f} s), {lv['wordHeld']['plainHeld']} living regulars without it then; "
+                      f"his own first well inside the view at tick {b['tick']} (the wave's clock at {b['waveS']:.1f} s), regulars of every look then: in the view {b['beside']['plain']} without the word and {b['beside']['tougher']} with it, in the level {b['heldThen']['plain']} and {b['heldThen']['tougher']}"
+                      + (f". HIS PLAIN STILL IS OF ANOTHER LEVEL: {elsewhere}" if elsewhere else ''))
+    if not looks:
+        stop(f"{key}: no regular with a further picture was met with the word: {not_met}")
+    first_said = {look: note(n) for look, n in first['said'].items() if n['plain']['draws'] > 0}
+    words = [f"{WINDOWS[key].upper()}, MEASURED: " + ' | '.join(counts) + f". In {first['level']}, ridden to tick {first['rideStoodAtTick']}: no body carried the word; "
+             + '; '.join(f"{name_of(look)} {n['plain']['draws']} draws, no picture, frames by part {n['plain']['parts']}" for look, n in first_said.items()) + '.']
+    if not_met:
+        words.append(f"{WINDOWS[key].upper()}, NOT MET, NOT MEASURED: " + '; '.join(f"{name_of(look)}: " + ', '.join(f"in {u['level']} within {u['withinS']} s {u['why']}" for u in us) for look, us in not_met.items()) + '. His tougher part in the real level stays owed in this window.')
+    fact = {'width': said['width'], 'height': said['height'], 'capRow': said['capRow'],
+            'first': {'level': first['level'], 'wordHeld': first['wordHeld'], 'rideStoodAtTick': first['rideStoodAtTick'], 'said': first_said},
+            'looks': looks, 'notMet': not_met, 'levelsRidden': [first['level'], *[l['level'] for l in levels]]}
+    return said, fact, disagreements, differ, rows, words
+
+
+def main(bed):
+    got = {key: window(key) for key in WINDOWS}
+    saids = [g[0] for g in got.values()]
+    for k in ('tree', 'seed', 'ride', 'within', 'after', 'stepHz', 'tier2FromLevel', 'browser', 'drawing', 'page'):
+        if len({json.dumps(s[k]) for s in saids}) != 1:
+            stop(f"the two windows' measures are not of one {k}: {[s[k] for s in saids]}")
+    said = saids[0]
+    rows = [r for g in got.values() for r in g[4]]
     body = Image.new('RGB', (max(r.width for r in rows) + 2 * PAD, sum(r.height for r in rows) + GAP * (len(rows) - 1) + 2 * PAD), GROUND)
     y = PAD
     for r in rows:
         body.paste(r, (PAD, y))
         y += r.height + GAP
-    window = WINDOWS.get(said['window'], said['window'])
-    counts = '; '.join(f"{look}: {first['level']} {f['first']['draws']} draws, frames by part {f['first']['parts']}; {tougher['level']} {f['tougher']['draws']} draws, picture {list(f['tougher']['pictures'])[0]}, frames by part {f['tougher']['parts']}" for look, f in facts.items())
     words = [
-        f"THE REAL LEVEL ({ROWS}): land 1 as the game draws it, two levels started by the rules themselves in the bodies' page with the game's own lines, seed {said['seed']}, the page's rider, the knight kept alive, {window} {said['width']}x{said['height']}. No judged ride of a level of the tougher tier stands in judged/: the ride is the page's own.",
-        f"The setting tier2_from_level is {said['tier2FromLevel']}: {first['level']} is the last level before it, {tougher['level']} the first of the tougher tier. Each level was ridden from its start to the first tick such a regular stands well inside the view; that tick and the {said['after']} steps after it were drawn, and a note round the register's own painter wrote down the part of every frame it laid for him.",
-        f"MEASURED: {counts}.",
-        *([f"THE RIDE: the page's rider goes at the giant or boss of a fight's ring, so that the fight is won and the wave's clock goes on (--ride meet): on the slow round of the first measure a level stands in its first fight's ring and the {WHO}, who rides one late row of the minute pattern alone in these two levels, never comes (the first try of this measure, on the slow round, seeds 20261203 to 20261206, 600 s each of the tougher level: no form of him in the level at the ride's end; that try was stopped and wrote no record: STATED from its log)."] if said.get('ride') == 'meet' else []),
-        *([f"THE SEED: the first seed tried did not show a living regular of him well inside the view in both levels; the seeds tried, in this order, each for {said['within']} s of the rules' clock, the tougher level first: "
-           + '; '.join(f"{t['seed']}: " + ', '.join(f"{lv} " + (f"met at tick {m['tick']}" if m['tick'] is not None else f"NOT met (forms of him then: {m['formsThen'] or 'none'})") for lv, m in t['met'].items()) for t in said['seedsTried'])
-           + f". The first seed on which both levels show him is {said['seed']}: the sheet is of that seed and of no other."] if len(said.get('seedsTried') or []) > 1 else []),
-        *([f"NOT MET, NOT MEASURED: {'; '.join(f'{look}: ' + ', '.join(f'''in {u['level']} no living regular of him stood well inside the view in {u['withinS']} s of the rules' clock (the level then held {u['heldThen']} of him)''' for u in us) for look, us in not_met.items())}. His tougher part in the real level stays owed: another seed or a longer ride."] if not_met else []),
-        "Each still is that first tick, cut at 100 percent, four of his radii to each side: the two of a row are not the same pose and not the same place of the level. The script stops where a frame of the wrong part is laid in either level, and where the two stills of a row are one picture.",
+        f"THE REAL LEVEL (the mapper's rows O1438 and O1426; the lead's order of Dec 7, 2026, 3:28 PM MT): land 1 as the game draws it, levels started by the rules themselves in the bodies' page with the game's own lines, seed {said['seed']}, the page's rider (he goes at a fight's giant or boss, so that the wave's clock goes on), the knight kept alive, each level ridden once for at most {said['within']} s of the rules' clock. No judged ride of a level of the tougher tier stands in judged/: the ride is the page's own.",
+        *([f"THE TREE IS A PROOF BED: {bed}."] if bed else []),
+        f"THE WORD: a body is tougher by its own word (Enemy.tougher, written at its spawn; the director's tier turns one learned role a block of the minute pattern). The setting tier2_from_level is {said['tier2FromLevel']}: the level before it and the levels from it on were ridden. On the first tick a living body of the look stood well inside the view, without the word and with it, that tick and the {said['after']} steps after it were drawn, and a note round the register's own painter wrote down, by the word of the body each item names, the picture the item carried and the part of every frame laid.",
+        *[w for g in got.values() for w in g[5]],
+        "Each still is that first tick, cut at 100 percent of the game's window, four of his radii to each side: the two of a row are not the same pose and not the same place. The script stops where a drawn picture does not agree with the word of its body, where a frame of the wrong part is laid, and where the two stills of a row are one picture.",
         "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word, no measure): see the bodies' report of this sheet.",
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it.",
         STATUS,
     ]
-    return said, first, tougher, facts, differ, not_met, body, words, window
+    return said, got, body, words
 
 
-def write(said, first, tougher, facts, differ, not_met, body, words, window, fault=None):
+def write(said, got, body, words, bed, fault=None):
     if fault:
         words = [w if not w.startswith('WHAT A FRESH EYE') else fault for w in words]
     if said['tree'] != S.tree().removeprefix('TREE: '):
         words = [*words[:-1], f"THE STILLS are of the tree {said['tree']}; the sheet is laid from them by the tree named below.", words[-1]]
-    out = S.legend(body, f"THE TOUGHER FORM IN THE REAL LEVEL: a regular {WHO} in {first['level']} and in {tougher['level']}, {window}", words)
+    out = S.legend(body, "THE TOUGHER FORM IN THE REAL LEVEL, BODY BY BODY: a regular without the word and one with it, on the computer and the upright phone", words)
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
-    file = f"{STEM}, {window}, {S.main_of()} - {out.width}x{out.height}.jpg"
+    file = f"{STEM}, {S.main_of()}{' with the join' if bed else ''} - {out.width}x{out.height}.jpg"
     size = S.write(out, os.path.join(PROOF, file))
-    still = lambda s: {k: s[k] for k in ('look', 'form', 'id', 'tick', 'sha256', 'side', 'radiusPx', 'pxPerL')} | {'file': os.path.basename(s['file'])}
-    level = lambda lv: {'level': lv['level'], 'said': {k: v for k, v in lv['said'].items() if k in facts}, 'stills': [still(s) for s in lv['stills'] if s['look'] in facts]}
     record = {
-        'tree': said['tree'], 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'],
+        'tree': said['tree'], **({'bed': bed} if bed else {}), 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'],
         'sources': {f: sha(os.path.join(ROOT, f)) for f in SOURCES},
-        'seed': said['seed'], 'stepHz': said['stepHz'], 'tier2FromLevel': said['tier2FromLevel'], 'window': said['window'], 'width': said['width'], 'height': said['height'],
-        'capRow': said['capRow'], 'within': said['within'], 'after': said['after'], 'levels': {'first': level(first), 'tougher': level(tougher)}, 'stillsDiffer': differ, 'notMet': not_met, 'sheet': file,
+        'seed': said['seed'], 'stepHz': said['stepHz'], 'tier2FromLevel': said['tier2FromLevel'], 'word': said['word'], 'ride': said['ride'], 'within': said['within'], 'after': said['after'],
+        'windows': {key: g[1] for key, g in got.items()},
+        'disagreements': sum(g[2] for g in got.values()),
+        'stillsDiffer': {k: v for g in got.values() for k, v in g[3].items()},
+        'sheet': file,
     }
-    if said.get('seedsTried'):
-        record['seedsTried'], record['only'] = said['seedsTried'], said.get('only')
-    if said.get('ride'):
-        record['ride'] = said['ride']
     json.dump(record, open(os.path.join(PROOF, RECORD), 'w'), indent=1)
     open(os.path.join(PROOF, RECORD), 'a').write('\n')
     print(f'WROTE {file} ({size} bytes) and {RECORD}')
@@ -158,4 +227,6 @@ def write(said, first, tougher, facts, differ, not_met, body, words, window, fau
 if __name__ == '__main__':
     # --fault "<the line of what a fresh eye would fault>": the painter's word, written after the sheet was looked at whole
     fault = sys.argv[sys.argv.index('--fault') + 1] if '--fault' in sys.argv else None
-    write(*main(), fault=fault)
+    # --bed "<words>": what the measured tree is beyond the main its name says (a join made for the proof)
+    bed = sys.argv[sys.argv.index('--bed') + 1] if '--bed' in sys.argv else None
+    write(*main(bed), bed, fault=fault)
