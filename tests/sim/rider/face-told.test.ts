@@ -50,10 +50,20 @@ const turns = (f: Fixture): object[] => f.ctx.takeEvents().filter((e) => e.type 
   const { tick: _tick, ...rest } = e as SimEvent & { tick?: number };
   return rest;
 });
-/** Him but for his facing and the told side. */
+/**
+ * Him but for his facing and the told side, and but for those two as the let-go's memory keeps them: each of
+ * his last steps remembers the side his picture showed and the side told on it (src/sim/rider/index.ts,
+ * Rode; the lead's ruling of Dec 7, 2026, 3:58 AM MT), which are his facing and the told side again. The
+ * ways of those steps, and every other key of his own part, stay in.
+ */
 function rest(f: Fixture): unknown {
   const { facing: _facing, faceTold: _told, ...others } = f.state.rider;
-  return JSON.parse(JSON.stringify(others));
+  const all = JSON.parse(JSON.stringify(others)) as { own: { rode?: { f?: number; t?: number }[] } };
+  for (const step of all.own.rode ?? []) {
+    delete step.f;
+    delete step.t;
+  }
+  return all;
 }
 
 describe('R102 (a): where a side is told, his facing is that side', () => {
@@ -122,6 +132,7 @@ describe('R102 (b): riderTurned is sent once when the told side flips him', () =
 
 describe('R102 (c): nothing else of him changes', () => {
   it('a ride of every heading with a side told is, but for his facing, the same ride with none told, on every tick', () => {
+    let kept = 0;
     for (const side of [START, OTHER]) {
       const f = fixture();
       const bare = fixture();
@@ -133,9 +144,12 @@ describe('R102 (c): nothing else of him changes', () => {
           expect(rest(f)).toEqual(rest(bare));
           expect(f.state.view).toEqual(bare.state.view);
           expect(f.state.rider.facing).toBe(side);
+          // The ways of his last steps are compared above, and there were some to compare.
+          kept += ((f.state.rider.own as unknown as { rode?: unknown[] }).rode ?? []).length;
         }
       }
     }
+    expect(kept).toBeGreaterThan(0);
   });
 });
 
