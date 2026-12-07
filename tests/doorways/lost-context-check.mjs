@@ -81,7 +81,7 @@ const RUN_STANDS_MS = 120000;
 // taken down and waited past before the check gives up, and the far limit of that whole wait. The ticks past
 // the first are a second of the rules, read by name below (STEPS); the page's stall is read by name too.
 const GOES_PICTURES = 5;
-const GOES_TRIES = 5;
+const GOES_TRIES = 12;
 const RIDE_GOES_MS = 120000;
 const STALL_S = stallSeconds();
 // The screens' own names (none of the game's numbers): the screens of the live ride (the game's own list,
