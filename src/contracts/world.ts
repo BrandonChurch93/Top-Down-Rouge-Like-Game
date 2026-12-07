@@ -350,6 +350,20 @@ export interface WorldItem {
   readonly pose?: string | undefined;
   readonly poseSince?: number | undefined;
   /**
+   * The ticks a body's crank still spins (kind enemy; the giants' painter's ask, the lead's row of Dec 7,
+   * 2026, 6:56 AM MT; the name is the contract builder's): on a living body of a fight that keeps the Crank
+   * Wind (game-plan/boss-cards/LA1-borderland-keep.md l.65: "after every Fan Volley the crank handle spins by
+   * itself with a fast ratchet clatter and a glint on the gear, for `quarrel.crank_wind_s`"), `spin` is the
+   * rules' own count, crankWindOwn(fight).left (src/sim/boss/marksman-la1.ts: "The ticks the crank still
+   * spins, this one counted"), on every tick on which crankSpins(fight) is true: the Fan Volley's recovery
+   * and the rest after it, which the words `state` and `card` do not tell from a rest after a Tracking Burst.
+   * A count of the rules' own ticks and no tick of the scene's clock: it does not run on while the world
+   * stands, and the window's whole length is the setting's, so the share gone is the painter's to reckon.
+   * Absent where the crank does not spin, on a body of every other fight, on a dead body and on every other
+   * kind.
+   */
+  readonly spin?: number | undefined;
+  /**
    * HOW A BOSS'S PART STANDS (kind enemy, the form `part`; T51, the lead's ruling of Dec 6, 2026, 12:48 AM MT
    * on the giants' painter's finding of Dec 5, 11:02 PM MT: the rules held the Warchief's standard toppled
    * and its picture stood upright, no word saying how the part stands). It is the rules' word, Enemy.stand
