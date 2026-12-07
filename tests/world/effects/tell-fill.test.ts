@@ -1,0 +1,147 @@
+// THE TELL BEFORE THE HIT (the lead's row of Dec 6, 2026, 5:41 PM MT): "The weapons builder builds a tell (one
+// show each, no hit moved by a tick) for the weapons that hand nothing before the hit today ... Their look is
+// yours, the reach fill as ruled for the Greatsword (fill 0.5, no line) as the start. When his sha is named:
+// ONE sheet of each shape on the palest and the darkest floor ... before any is switched on in the game."
+// So: ONE painter of a tell's shape, of the reach's own picks (src/world/effects/reach.ts, REACH), laid for
+// the shape the rules list; it is named on NO line of the register until the weapons builder's sha is named
+// and the lead has looked at the sheet.
+import { describe, expect, it, vi } from 'vitest';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
+import { REACH, greatswordReach, tellFill } from '../../../src/world/effects/reach';
+import { installEffects } from '../../../src/world/effects/index';
+
+// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
+const OWN_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: OWN_LIMIT_MS });
+
+const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'base', t: 0, value: 0, flags: 0, state: 'tell', ...over } as WorldItem);
+type Shape = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number | undefined; p1: number | undefined };
+type Laid = { shapes: Shape[]; pictures: string[] };
+function run(painter: WorldPainter, it0: WorldItem, word: Partial<WorldSink> = {}): Laid {
+  const laid: Laid = { shapes: [], pictures: [] };
+  const sink = {
+    now: 100,
+    add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number) => { laid.shapes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); },
+    picture: (frame: string) => { laid.pictures.push(frame); },
+    ...word,
+  } as unknown as WorldSink;
+  painter(it0, sink);
+  return laid;
+}
+/** The strength where every layer lies over the others: one less the product of what each lets through. */
+const stacked = (l: Shape[]): number => 1 - l.reduce((through, s) => through * (1 - s.alpha), 1);
+const near = (a: number, b: number, by = 1e-9): boolean => Math.abs(a - b) <= by;
+
+const WEDGE = { shape: 'sector', x: 3, y: -2, size: 2.5, angle: 0.7, arc: 0.9 } as const;
+const ROUND = { shape: 'circle', x: -1, y: 4, size: 1.8 } as const;
+const LANE = { shape: 'capsule', x: 2, y: 1, x2: 2 + 6 * Math.cos(0.4), y2: 1 + 6 * Math.sin(0.4), size: 0.45 } as const;
+const laneLong = Math.hypot(LANE.x2 - LANE.x, LANE.y2 - LANE.y);
+
+describe('the tell of a wedge (the Greatsword, the Crimson Oath, the Frost Horn)', () => {
+  it('is the Greatsword\'s own fill, whole: layer for layer what greatswordReach lays for the same wedge with all its light left', () => {
+    const tell = run(tellFill(), item(WEDGE));
+    const cut = run(greatswordReach(() => 1), item(WEDGE));
+    expect(tell.shapes.length).toBe(REACH.layers);
+    expect(tell).toEqual(cut);
+  });
+  it('stands at the ruled strength where its layers all lie, in the cut\'s pale steel, and lays no picture', () => {
+    const tell = run(tellFill(), item(WEDGE));
+    expect(near(stacked(tell.shapes), REACH.alpha)).toBe(true);
+    expect(new Set(tell.shapes.map((s) => s.colour))).toEqual(new Set([REACH.colour]));
+    expect(new Set(tell.shapes.map((s) => s.shape))).toEqual(new Set(['sector']));
+    expect(tell.pictures).toEqual([]);
+  });
+});
+
+describe('the tell of a round (the Pyre Nova, the Frostfire Maelstrom, a dive at a foe)', () => {
+  it('is the same fill all the way round: every layer on the round\'s own middle, none wider than the rules\' round, the widest reaching its rim', () => {
+    const tell = run(tellFill(), item(ROUND));
+    expect(tell.shapes.length).toBe(REACH.layers);
+    for (const s of tell.shapes) {
+      expect(s.shape).toBe('sector');
+      expect([s.x, s.y]).toEqual([ROUND.x, ROUND.y]);
+      expect(s.p0).toBeGreaterThanOrEqual(Math.PI);
+      expect(s.sx).toBeLessThanOrEqual(ROUND.size + 1e-9);
+      expect(s.sx).toBeGreaterThanOrEqual(ROUND.size * (1 - REACH.softR) - 1e-9);
+      expect(s.colour).toBe(REACH.colour);
+    }
+    expect(near(Math.max(...tell.shapes.map((s) => s.sx)), ROUND.size)).toBe(true);
+    expect(near(stacked(tell.shapes), REACH.alpha)).toBe(true);
+  });
+  it('is what the fill lays for a cut all the way round of that radius', () => {
+    expect(run(tellFill(), item(ROUND))).toEqual(run(greatswordReach(() => 1), item({ ...ROUND, shape: 'sector', arc: Math.PI })));
+  });
+});
+
+describe('the tell of a lane (the Saint\'s Ray, the Eye of Dawn, a beam of the Cathedral)', () => {
+  it('is a pale band along the whole lane: boxes on the lane\'s line, turned its way, none wider than the lane, the widest its whole width', () => {
+    const tell = run(tellFill(), item(LANE));
+    expect(tell.shapes.length).toBe(REACH.bandLayers);
+    const ux = (LANE.x2 - LANE.x) / laneLong, uy = (LANE.y2 - LANE.y) / laneLong;
+    for (const s of tell.shapes) {
+      expect(s.shape).toBe('box');
+      expect(near(s.rot, 0.4)).toBe(true);
+      expect(s.colour).toBe(REACH.colour);
+      expect(s.sy).toBeLessThanOrEqual(2 * LANE.size + 1e-9);
+      // its middle on the lane's line, and its near end on the lane's near end
+      const dx = s.x - LANE.x, dy = s.y - LANE.y;
+      expect(Math.abs(dx * uy - dy * ux)).toBeLessThan(1e-9);
+      expect(near(dx * ux + dy * uy, s.sx / 2)).toBe(true);
+    }
+    expect(near(Math.max(...tell.shapes.map((s) => s.sy)), 2 * LANE.size)).toBe(true);
+    expect(near(stacked(tell.shapes), REACH.alpha * REACH.band)).toBe(true);
+  });
+  it('lays no paint outside the rules\' lane: each box\'s far corners stand on the lane\'s round end or before it, and the longest reaches past the lane\'s far point', () => {
+    const tell = run(tellFill(), item(LANE));
+    for (const s of tell.shapes) {
+      const beyond = s.sx - laneLong;           // how far the box's far end lies past the lane's far point
+      expect(Math.hypot(Math.max(beyond, 0), s.sy / 2)).toBeLessThanOrEqual(LANE.size + 1e-9);
+    }
+    expect(Math.max(...tell.shapes.map((s) => s.sx))).toBeGreaterThan(laneLong);
+  });
+});
+
+describe('the bounds of a tell', () => {
+  it('is no danger mark: no rim, no line, no red, nothing but the pale steel, on every shape', () => {
+    for (const shape of [WEDGE, ROUND, LANE]) {
+      const tell = run(tellFill(), item(shape));
+      for (const s of tell.shapes) {
+        expect(['sector', 'box']).toContain(s.shape);
+        expect(s.colour).toBe(REACH.colour);
+        expect(s.p1 ?? 0).toBe(0);              // no inner radius: a fill, not a ring
+        expect(s.alpha).toBeLessThanOrEqual(1 / 30 + 1e-9);   // no layer is a step that reads as a line
+      }
+      expect(stacked(tell.shapes)).toBeLessThanOrEqual(REACH.alpha + 1e-9);
+    }
+  });
+  it('reads no word of the player and no tick: the same under every Flashing word, with Reduce Motion, and at any tick', () => {
+    for (const shape of [WEDGE, ROUND, LANE]) {
+      const plain = run(tellFill(), item(shape));
+      for (const word of [{ flashing: 'reduced' }, { flashing: 'off' }, { now: 9_999 }, { now: undefined }] as Partial<WorldSink>[]) expect(run(tellFill(), item(shape), word)).toEqual(plain);
+      expect(run(tellFill(), item({ ...shape, flags: 4096, t: 0.9, stateSince: 3, until: 5 }))).toEqual(plain);
+    }
+  });
+  it('lays nothing for a shape of no size, for a lane of no length, for a wedge of no angle, and for a shape it does not know', () => {
+    expect(run(tellFill(), item({ ...WEDGE, size: 0 })).shapes).toEqual([]);
+    expect(run(tellFill(), item({ ...WEDGE, arc: 0 })).shapes).toEqual([]);
+    expect(run(tellFill(), item({ ...ROUND, size: 0 })).shapes).toEqual([]);
+    expect(run(tellFill(), item({ ...LANE, x2: LANE.x, y2: LANE.y })).shapes).toEqual([]);
+    expect(run(tellFill(), item({ ...ROUND, shape: 'ring' })).shapes).toEqual([]);
+    expect(run(tellFill(), item({ ...ROUND, shape: undefined })).shapes).toEqual([]);
+  });
+  it('is switched on nowhere in the game: installEffects names it on no line (it waits on the weapons builder\'s sha and the lead\'s look at the sheet)', () => {
+    const named: WorldPainter[] = [];
+    const n = installEffects({ paint: (_pack: string, _kind: string, _look: string, _form: string, painter: WorldPainter) => { named.push(painter); }, frameInfo: () => null, ANY: '*' } as never);
+    expect(named.length).toBe(n);
+    expect(n).toBeGreaterThan(0);
+    let fills = 0;
+    for (const p of named) {
+      for (const shape of [WEDGE, ROUND, LANE]) {
+        let laid: Laid = { shapes: [], pictures: [] };
+        try { laid = run(p, item(shape)); } catch { continue; }
+        if (laid.shapes.length > 0 && laid.shapes.every((s) => s.colour === REACH.colour)) fills++;
+      }
+    }
+    expect(fills).toBe(0);
+  });
+});
