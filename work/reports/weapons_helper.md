@@ -2,6 +2,99 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE RIME GLAIVE WRITES `WeaponShape.sinceTurn`: THE STRAIGHT WAY FROM THE RELEASE, THEN FROM ITS TURN (Dec 7, 2026, 9:37 AM MT)
+
+FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED by playing them: 17 of 17 play whole equal to their checkpoints
+on this tree). src/data/MANIFEST.json: NOT MOVED. No ride stored by me. It is a mover of the hash of any ride on
+which a Rime Glaive flies; the rides T57 records on c7b52d26 are not on my tree and are NOT PLAYED by me.
+
+The lead's yes of Dec 7, 8:42 AM MT (the writer next, red first, ONE sha over 10cec985; he lends
+src/sim/weapons/rime_glaive.ts for this one writer; one low line went to the weapons builder at 8:43 AM MT before
+I touched it). The code is 34c45a22dc6a0f219a56163dde6c5a28e280813b; this report is one commit on top and moves
+no code; the head is named in my mail.
+
+### WHAT IS IN IT (over 10cec985, 3 files)
+
+| file | what |
+|---|---|
+| src/sim/weapons/rime_glaive.ts | the writer: each glaive keeps the place its way last turned (`tx`, `ty`) and its shape says the straight way from there on every tick it is listed. No rule, no hit, no flight is moved |
+| tests/sim/weapons/rime_glaive_since_turn.test.ts | new, 14 tests: six rules on the first row and the evolved one (rule (5) on each of the two walled levels) |
+| work/reports/weapons_helper.md | this file |
+
+### THE RULE AS BUILT (the lead's pick of 8:42 AM MT, point 3)
+
+- THE RELEASE: the knight's place at the throw. On the way out the word is the straight length from there.
+- THE TURN: the far end, where the throw runs out, or a wall's face where the glaive's middle meets it
+  (frame.ts, wallStop). One line in the one branch that begins the back leg. On the way back the word is the
+  straight length from that place.
+- THE BENDS of the way back toward a riding knight are no turns: the place is not moved.
+- EACH GLAIVE says its own: the row's second (Winter's Crescent, thrown the opposite way, its own throw) and
+  Quiver's.
+- A glaive a barrier ends, and a glaive caught, has no shape on that tick (as before) and says nothing.
+
+### PICK (marked `PICK` at its line in rime_glaive.ts, with its undo)
+
+THE TICK OF THE THROW AND OF THE TURN. The lead's line has "nought on the tick of the release and of the turn";
+the contract's own sentence has the length of the straight way, nought where the shape STANDS on its turn or
+its release. A glaive flies on within the tick it is thrown and within the tick it turns, so on those ticks it
+does not stand there. MY PICK: its shape says the piece flown since: one step on the tick of the throw; under
+one step on the tick of the turn (nought only where the throw ran out exactly with the step). It is the Rune
+Stones' pick 1 and 3 of the section below, kept the same for both weapons. Why not nought: the scene reads a
+nought as "not told" (finding 1 of the section below), so a nought would draw the old trace on those two ticks.
+To undo: say nought at `show` on the tick `born` and on the tick the turn's line runs.
+
+### THE ANGLE (the lead's ask, point 4): OVER 20 DEGREES. RULED 8:50 AM MT: IT STANDS AS BUILT.
+
+PRINTED by rule (4) of the new test on running it; the test holds only that the angle is over nought, so no
+test holds these figures. The ride: a lone still foe half the row's throw ahead, the knight riding straight
+across the glaive's way at the build's mount speed from the tick of the throw. The angle is between the
+glaive's way on a tick (toward the knight's place of that tick) and the straight line from its far end to its
+place.
+
+| row | glaive | turn at tick | last tick flown | greatest angle | over 20 degrees |
+|---|---|---|---|---|---|
+| Rank 1 | 1 | 34 | 84 | 33.77 at tick 84 | from tick 68: the last 17 of 50 ticks of the way back |
+| Evolved | 1 | 32 | 71 | 36.46 at tick 71 | from tick 62: the last 10 of 39 |
+| Evolved | 2 (the opposite way) | 24 | 52 | 35.46 at tick 52 | from tick 46: the last 7 of 28 |
+
+The greatest of each row is the test's own print (`RIME GLAIVE, ...`); the per tick rows (the first tick over
+20, the counts, the second glaive) are my probe's, a print laid in the test by hand and taken out again, in no
+commit: STATED until a test holds them. The angle grows evenly from under 1 degree after the turn (about 10 at
+half the way back): it is the last third of the chase. Mailed to the lead at 8:47 AM MT with MY PICK: let it
+stand as built (a bend counted as a turn past some angle needs a number the plan does not hold; the word is
+the straight line and tells no lie; a bent trace is the look's to draw). THE LEAD'S RULING of 8:50 AM MT: "YES, it stands
+as built ... the look of the glaive as it is on main (src/world/effects/glaive.ts l.150) draws its trace on
+the way out alone, where the way is straight, and each sliver lasts 18 ticks (traceTicks l.68); so the bend of
+the back leg meets no trace today. The angle stays a printed measure and no bar. If the look ever draws a
+trace on the way back, the bend is the effects painters to draw and mine to rule then." (STATED his; I read
+no line of src/world for it.)
+
+### MEASURED (all on head 34c45a22, the code's own commit, over 10cec985 over main c1274b26)
+
+| what | command | result |
+|---|---|---|
+| red first, the test alone (commit bd425558) | `npx vitest run tests/sim/weapons/rime_glaive_since_turn.test.ts` | 14 of 14 red, each by the word's absence |
+| the new file with the writer | the same command | 14 of 14 green, exit 0 |
+| the test's teeth: four made faults of the writer, each laid and undone | the same command on each | the turn keeps the release: rows (3) (4) (5) red, 8 of 14; every bend a turn: rows (3) (4) (5) red, 8 of 14; nought on the throw: rows (2) to (6) red, 12 of 14; the first glaive's place for all: 5 of 14 red (rows (3) and (6) on both rows, (4) on the evolved) |
+| my folder | `nice npx vitest run tests/sim/weapons` | exit 0; 111 files, 3,340 tests: 3,339 passed, 0 failed, 1 skipped (the old OWED skip of blight_curse.real.test.ts); 8:47:27 to 9:07:14 AM MT |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0; 177 files, 1,780 tests: 1,739 passed, 0 failed, 37 skipped, 4 todo; 9:07:14 to 9:18:32 AM MT |
+| the stored rides, played | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0; 29 of 29 passed, 0 failed; every one of the 17 stored rides (6 of replays/, 11 of judged/) passes the guard, played whole; 9:18:32 to 9:35:52 AM MT |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0, no line of output |
+| the build | `nice npm run build` | exit 0 (dist/ 996 files, 157,868,382 B; removed after, it is in no commit); tsc and build 9:35:52 to 9:36:38 AM MT |
+| the new file at the start view of 1.00 | `/tmp/lay1.sh` (field_zoom_start 1.00, undone after, never committed), then the file | 14 of 14 green, 8:47:18 AM MT (the folder run is at the data's 0.75) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+THE WHOLE `npm test`: NOT RUN (the lead's rule). tests/scenes, tests/world: NOT RUN (not my folders).
+STATED: `rime_glaive` is in no stored ride's list of weapons (the table of the section below, my probe of
+8:11 AM MT on 8c08e4d3), which is why none moves; the glaive's kept place (`tx`, `ty`, the slot's own state)
+and the shape's word are hashed (hash.ts, rules 1 and 9), so a ride on which a glaive flies would hash anew.
+
+### OPEN
+
+- UNKNOWN: how the trace looks in the game with the word (no look reads it yet; no still made).
+- The scene's nought (finding 1 of the section below) stands for this weapon too: on a tick a throw runs out
+  exactly with the step the word is nought.
+
 ## THE RUNE STONES WRITE `WeaponShape.sinceTurn`: HOW FAR EACH STONE HAS FLOWN SINCE ITS WAY LAST TURNED (Dec 7, 2026, 8:28 AM MT)
 
 FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED: 17 of 17 play whole equal to their checkpoints; none of them
