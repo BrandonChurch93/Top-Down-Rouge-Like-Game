@@ -1,5 +1,192 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T55, THE ROW BEFORE THE CUT: WHO WROTE THE 44 PLACES OF OWNER UNKNOWN, AND WHAT THE 12 SKIPS AND THE 22 EXPECTED FAILS WOULD HOLD (Dec 6, 2026; written 5:38 PM MT)
+
+The lead's order of 5:29 PM MT. No code of src, no mail to an owner, no change of tests/tools/skips.list.ts: this
+entry is the one file of the commit, a child of 18061cc0 (the list is refilled on the landed T54 main, and the
+owners below are carried into it then). src/data/MANIFEST.json does not move. Disk said first: 4,283 MB free
+before, 4,280 MB after (MEASURED, df -m /); no new clone, no fetch of a branch.
+
+### How the writer of a line was found
+
+- GitHub's blame by `gh api graphql` answered HTTP 403: not used.
+- MEASURED: `GIT_NO_LAZY_FETCH=1 git log --format=%H HEAD -- <file>` for the 26 files that hold the 44 places
+  (trees alone, no blob): 129 versions. Each version read with no pack by
+  `gh api -H "Accept: application/vnd.github.raw" repos/.../contents/PATH?ref=SHA` (129 reads, 0 faults, 3 MB
+  under /tmp). `skipsIn` of tools/skips.mjs ran on each, newest first; THE WRITER of a place is the oldest
+  commit of the unbroken run of versions that hold it with the same call and the same title. All 44 have one:
+  27 commits.
+- A LIMIT OF THE METHOD, STATED: the versions of a file are read as one line by date, not by the graph. One of
+  the 27 is a merge (a2fdf53b) and I read both its parents: the words of that todo were written in the roles'
+  builder's 8bc59882 and laid at their place in the boss builder's file by his merge. The other 26 are plain
+  commits; I did not walk the graph of each.
+- Every commit of the repo has one author's name, so THE AGENT is read from the record, in four strengths:
+  A: the writer commit itself writes that agent's work/reports file (MEASURED, git diff-tree, 5 places).
+  B: that agent's report lists the commit as a rev of its own; I read each naming line (MEASURED by rg, 18).
+  C: the nearest first-parent ancestor, 2 to 4 steps down (MEASURED: the commits between are merges or the
+     same line's own), writes that agent's report (6: Signs B on agent/signs-b is the scaffold builder's by
+     his report's l.3 too; CARRY 1 stands 2 steps over 574f60b7, a commit of the screens' and app's report).
+  D: by another file's word, STATED, the weakest (15): see the three notes under the table.
+- NOT DONE: no owner was asked (the order). No place is left UNKNOWN; 15 of 44 rest on D and want the owner's
+  or the lead's yes before the list calls them settled.
+
+### The 44, by owner: contract_builder 13, lords_builder 5, screens_helper_2 5, boss_roles_builder 4, screens_app_builder 4, boss_builder 3, sandbox_prober 3, scaffold_builder 3, cards_chests_builder 1, knight_painter 1, rider_field_builder 1, screens_helper_3 1
+
+| place under tests/ | call | writer | owner | by |
+|---|---|---|---|---|
+| `app/hand-moment/stage.test.ts` l.451 | it.todo | 71c1ef8a | cards_chests_builder | D |
+| `doorways/hand-paint.test.ts` l.173 | it.fails | 6292364d | sandbox_prober | B |
+| `doorways/hand-paint.test.ts` l.177 | it.fails | 6292364d | sandbox_prober | B |
+| `doorways/hand-paint.test.ts` l.181 | it.fails | 6292364d | sandbox_prober | B |
+| `sim/boss/beat.test.ts` l.1467 | it.todo | 397a4299 | boss_roles_builder | A |
+| `sim/boss/beat.test.ts` l.1506 | it.todo | a0503367 | boss_roles_builder | B |
+| `sim/boss/lords/lord-ride-by-play.test.ts` l.366 | it.runIf | 4b5d6eac | lords_builder | B |
+| `sim/boss/lords/lord-ride-by-play.test.ts` l.432 | it.runIf | 4b5d6eac | lords_builder | B |
+| `sim/boss/lords/lord-ride-by-play.test.ts` l.447 | it.runIf | 4b5d6eac | lords_builder | B |
+| `sim/boss/lords/lord-ride-by-play.test.ts` l.458 | it.runIf | 4b5d6eac | lords_builder | B |
+| `sim/boss/lords/ride-suite.ts` l.366 | it.skipIf | 4e4deb45 | lords_builder | A |
+| `sim/boss/marks-in-window.measure.test.ts` l.511 | describe.runIf | 62a1714f | boss_builder | B |
+| `sim/boss/run-stop.test.ts` l.112 | it.todo | 4994c935 | boss_builder | B |
+| `sim/boss/runner-la7.test.ts` l.457 | it.todo | 19d1859d | scaffold_builder | C |
+| `sim/boss/runner-la7.test.ts` l.479 | it.todo | 19d1859d | scaffold_builder | C |
+| `sim/boss/runner-wall-what.test.ts` l.231 | it.skipIf | cd42ec7a | boss_roles_builder | B |
+| `sim/boss/skylord-block-what.test.ts` l.230 | it.skipIf | 5843f180 | boss_roles_builder | B |
+| `sim/boss/skylord-la7.test.ts` l.359 | it.todo | 45430704 | scaffold_builder | C |
+| `sim/boss/still-knight.test.ts` l.602 | it.todo | a2fdf53b (a merge) | boss_builder | B, see below |
+| `sim/integration/fight.ts` l.24 | it.runIf | 8c29cb5f | contract_builder | D |
+| `sim/integration/fight.ts` l.29 | it.runIf | 8c29cb5f | contract_builder | D |
+| `sim/integration/fight.ts` l.42 | it.runIf | 92386de6 | contract_builder | D |
+| `sim/integration/run-wall.test.ts` l.28 | it.runIf | 92386de6 | contract_builder | D |
+| `sim/integration/stored-rides.test.ts` l.97 | it.skipIf | 1d835617 | contract_builder | D |
+| `sim/integration/suite.ts` l.69 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.87 | describe.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.120 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.123 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.127 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.133 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.137 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/integration/suite.ts` l.141 | it.runIf | 912671b2 | contract_builder | D |
+| `sim/rider/prev-at-rest.test.ts` l.151 | it.fails | 38058250 | rider_field_builder | B |
+| `ui/binders/hud-figures.test.ts` l.127 | it.fails | 0f9b68c6 | screens_helper_2 | B |
+| `ui/binders/results-figures.test.ts` l.216 | it.fails | e1160a23 | screens_helper_2 | B |
+| `ui/binders/results-short-total.test.ts` l.250 | it.fails | 4a2e43dd | screens_helper_2 | A |
+| `ui/binders/wallet-room.test.ts` l.209 | it.fails | a6caed27 | screens_helper_2 | A |
+| `ui/binders/words-with-gold.test.ts` l.93 | it.fails | 7c5021fe | screens_helper_2 | B |
+| `ui/carry-screen.test.ts` l.57 | it.skip | fd5b3ff9 | screens_app_builder | D |
+| `ui/carry.test.ts` l.81 | it.skip | ae02495e | screens_app_builder | C |
+| `ui/carry.test.ts` l.114 | it.skip | ae02495e | screens_app_builder | C |
+| `ui/carry.test.ts` l.124 | it.skip | ae02495e | screens_app_builder | C |
+| `ui/ink-middle.test.ts` l.210 | it.fails | 460ba6cb | screens_helper_3 | B |
+| `world/rider/double-turn.test.ts` l.114 | ctx.skip | 9c0c7d12 | knight_painter | A |
+
+THE THREE NOTES OF D:
+- contract_builder, 13. The bed (tests/sim/integration/): work/INTEGRATION.md l.3 says "Kept by agent A (the
+  contract, the loop, the bed) on the branch agent/integration"; 8c29cb5f writes that file itself; none of the
+  89 commits of the folder writes a file of work/reports (MEASURED), and /root/contract_builder keeps no report
+  there. stored-rides.test.ts l.97 (1d835617): work/reports/capture_replay_builder.md l.648 says the test "was
+  turned by its owner (the contract's builder's 1d835617)", STATED there by the lead. That agent A is
+  /root/contract_builder is my reading of the name.
+- cards_chests_builder, 1 (app/hand-moment/stage.test.ts l.451, 71c1ef8a): no report names the commit. The next
+  commit of the same folder came in by ce058ff6, whose subject reads "Merge the cards and chests builder's
+  bf1a49a1 (agent/signs-a-paint-044)"; work/reports/screens_app_builder.md l.14 calls the moment's list "the
+  cards builder's OWED list"; work/OWED.md l.1035 names the branch agent/signs-a-hand-moment.
+- screens_app_builder, 1 of his 4 (ui/carry-screen.test.ts l.57, fd5b3ff9, "The carry frame"): no report names
+  the commit; work/reports/screens_helper_3.md l.5705 to l.5710 says the holder of origin/agent/screens mended
+  the frame twice (6b372530, 574e4f5c, the next two versions of this file), and agent/screens-tNN are the
+  branches of the screens' and app's report.
+
+### What each of the 12 skips would hold if it ran (STATED: read, not run)
+
+Nine are `it.skip` chosen by the host on the line itself (`(cond ? it : it.skip)`), three are `ctx.skip()`
+inside a test that asks the scene first. None is a test switched off by hand.
+
+- tools/pre-push-fixture/ride.test.ts l.18 (tools_builder): that the fixture was not asked to play an unfit
+  host; skipped only where DUSK_PRE_PUSH_FIXTURE is `host`, which the test of pre-push sets on purpose.
+- ui/binders/chest-lesson.test.ts l.172 (screens_helper_2): `node src/ui/carry-first-chest-lesson.mjs --check`
+  does not throw: the kept plates of the first chest's lesson equal the planning's source. Skipped where the
+  source is not on hand.
+- ui/carried-blanks.test.ts l.142 (screens_app_builder): each copy with a blank filled is its source with the
+  value laid and no other line changed, the source read from the commit. Skipped where there is no .git.
+- ui/carry-screen.test.ts l.57 (screens_app_builder): `node src/ui/carry-screen.mjs <screens> --check` says
+  "0 copies differ" for every screen carried by its folder. Skipped where neither research/ nor .git is there.
+- ui/carry.test.ts l.81 (screens_app_builder): every carried layout is byte for byte its source, the planning's
+  in research/round7/compose/layouts or, where named not approved, the build's in pipeline/compose/layouts.
+  Skipped where research/ is not checked out.
+- ui/carry.test.ts l.114 (screens_app_builder): where both sources hold a file of one name, the copy is the
+  planning's and is not named not approved. Skipped where research/ is not checked out.
+- ui/carry.test.ts l.124 (screens_app_builder): a whole carry into a folder aside leaves pipeline/compose/,
+  research/, references/, game-plan/ and prompts/ as git had them. Skipped where there is no .git.
+- world/kit/ui_kit.lay.test.ts l.181 (kit_builder), once a row of the table: the row is measured in each of
+  its cells on the drawn stills: a finite offset and a sentence for every cell. Skipped where no browser.
+- world/kit/ui_kit.lay.test.ts l.191 (kit_builder), the same line's third arm: the row's rule holds in every
+  cell. Skipped where no browser; with one it is `it` for a cured row and `it.fails` for the others (below).
+- world/rider/double-turn.test.ts l.114 (knight_painter): a third turn taken inside the second, and rows of
+  five turns 1 to 5 ticks apart, show no jump of width and no picture of no width on any tick. Skips itself
+  where the scene's item carries no `turnFrom` (given since SCENE 27, main 2b954df4, by the test's own note).
+- world/rider/hurt.test.ts l.76 (knight_painter): with Reduce Motion on the rider holds one steady width for
+  the whole safety, thrown by reduce_motion_rider_hit_jolt_L alone. Skips itself until the scene sets the bit
+  reduceMotion in the item's flags (R63).
+- world/rider/hurt.test.ts l.96 (knight_painter): the hurt look ends on the tick the scene names (`endAt`):
+  still at least edge_dark_L one tick before, 0 on it. Skips itself until the scene's rider carries endAt.
+
+### What each of the 22 expected fails would hold if it passed (STATED: read, not run)
+
+An `it.fails` is ridden on every run and is green while its body is red; the line says what the body asks.
+Two are controls and are never to be lifted; the other twenty wait for a cure, a ruling or another builder.
+
+- doorways/hand-paint.test.ts l.173 (sandbox_prober): in the kept row of the built page's count, the picture a
+  hand opens in holds no picture worked out in script and laid on a card. Its title: 2 to 4 today.
+- doorways/hand-paint.test.ts l.177 (sandbox_prober): the textures made in that picture are within their line.
+  Its title: 39 to 45 today.
+- doorways/hand-paint.test.ts l.181 (sandbox_prober): the texts written on a canvas in that picture are within
+  their line. Its title: 186 to 218 today.
+- sim/rider/prev-at-rest.test.ts l.151 (rider_field_builder), once a hold: after the settling steps with the
+  gate closed, the rider's prev equals his pos. Its title: wanted by the lead's word, not so today.
+- sim/rider/way-out-door.test.ts l.113 (rider_field_builder): every door wider than his padded body is found
+  by the way out's squares at every place of the sweep (today those narrower than half a step are missed).
+- sim/rider/way-out-door.test.ts l.134 (rider_field_builder): a door as wide as the plan's least open route
+  between two solids is found at every place, at both speeds.
+- ui/binders/hud-figures.test.ts l.127 (screens_helper_2): a level of three digits and gold and kills of six,
+  at the size of their row, are never wider than their boxes of the HUD.
+- ui/binders/results-figures.test.ts l.216 (screens_helper_2): KILLS of five digits is never wider than its
+  box at the largest Text size (passes when the files lay the value under its label, by its own note).
+- ui/binders/results-short-total.test.ts l.250 (screens_helper_2): at Text 100 in the iPad's window with a
+  total of seven digits the list of six does not scroll. RULED by the lead Dec 6, 8:25 AM MT: left as it is.
+- ui/binders/wallet-room.test.ts l.209 (screens_helper_2): the wallet's pill grown to the most a wallet keeps
+  meets no word and no control on any carried file (today it meets two owed places: the header's title on the
+  upright phone, Main's lettering on the sideways phone).
+- ui/binders/words-with-gold.test.ts l.93 (screens_helper_2): with a figure as long as the most a wallet
+  keeps, no words that wrap and hold a gold figure are drawn smaller than composed (the cure is a line more
+  in the box, by its own note).
+- ui/ink-middle.test.ts l.210 (screens_helper_3): the middle of the capitals' height of every one-line word on
+  a plate is within half a point of the middle of its plate. Laid today for a word alone on a plate.
+- world/effects/glaive.test.ts l.183 (effects_painter): the glaive is never drawn larger than the frame the
+  pack makes of it at the least of field_zoom_start_choices in the sharpest window with the starting Area.
+  Waits for Brandon's pick of a start under field_zoom_start.
+- world/effects/hatchets.test.ts l.198 (effects_painter): the same of the hatchets; the same wait.
+- world/effects/great-order.test.ts l.92 (effects_painter): a list of the scene holds the standing barrel on a
+  tick of the tell. Waits for the scene to hand the item.
+- world/effects/strays-order.test.ts l.82 (effects_painter): while a Camp Looter sprints in his burst a list
+  of the scene holds a stray coin (kit/REQUESTS.md, coin_stray). Waits for the scene.
+- world/effects/mutations.test.ts l.262 (effects_painter): A CONTROL: with every stamp laid whole the shared
+  place would be under the cap. It cannot be: the test proves the cap's assertion bites. Never lifted.
+- world/kit/ui_kit.test.ts l.766 (kit_builder): A CONTROL: the kit's whole building ends with no fault inside
+  CONTROL_MS. Only the limit can fail it: the test proves a test's own limit bites. Never lifted.
+- world/kit/ui_kit.lay.test.ts l.191 (kit_builder), once a row of the table not yet cured, with a browser:
+  the row's rule holds in every cell of the drawn stills; the title carries today's figure of the row.
+- world/marks/sweep-beam-wired.test.ts l.174 (marks_painter): at every tick of the strike the scene lists one
+  ground mark: live, the word of the sweep's beam, the whole fan the tell laid, the rules' breadth and the
+  beam's own way beside it. Waits for the lords to print sweep.beam with the widened print.
+- world/marks/sweep-beam-wired.test.ts l.198 (marks_painter): at every tick of the strike the painter lays the
+  core once on every place the rules' beam hurts at and on none it does not. The same wait.
+- world/marks/sweep-beam-wired.test.ts l.218 (marks_painter): at every tick of the tell the scene lists one
+  ground mark in its tell, with the beam's word and the breadth the rules' beam will hurt in, and no missile.
+  The same wait.
+
+NOT RUN in this row: npm test, tsc, the build, pre-push and skips --check (no file of code or of a test moved;
+the figures of 18061cc0 stand as measured there). The owners in brackets in the two lists are the kept list's
+as filled at 18061cc0 (the folder's namesake) or the table's above.
+
 ## T55: THE KEPT LIST OF SKIPS, tools/skips.mjs (Dec 6, 2026; written 5:20 PM MT)
 
 The lead's order of 5:12 PM MT. FIRST, THE ANSWER: no tool and no test of main d76bc4f5 holds a kept list of
