@@ -4,6 +4,112 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 82: A BENT BOLT'S ONE FILL, ONE HEAD LINE AND CLOSED END, READ OFF boltTold AND boltOver; A SHEET FIRST, NOTHING WIRED (Dec 6, 2026; written 5:29 PM MT, clock read)
+
+The lead's order of 5:03 PM MT: "the reader of boltTold and boltOver (a bolts one fill and closed end), red
+first on a dev lay, BOLT_ONE.inGame left off, a sheet to me first."
+
+BRANCH `agent/world-marks-bolt-told`, and what it sits on (none of it landed in main d76bc4f5 when written):
+706a6a3a (the lords builder's child with my kept strike, handed 4:59 PM) + a merge of 7ef74ef0 (MARKS 81) +
+a merge of 8be4552e (MARKS 72, the pieces as one line; two conflicts cured: the import of paint.ts holds
+both BOLT_ONE and sweepLiveOver; this report holds both) + a merge of the contract builder's e05eb983
+(the words WorldItem.boltTold, boltOver, seen; fetched by its full sha with 15,325 MB free) = edd1859a3.
+Then the red b375073fc, the cure 9e6c45bb3, the sheets and this report. NOT A ROUND'S PIECE until the
+lead has looked (his word: a sheet to him first), and it rides after the heads it sits on.
+
+THE RED (b375073fc, 5:15 PM MT): tests/world/marks/bolt-told.test.ts, 14 clauses. MEASURED on the painter
+of MARKS 72: 9 failed, 5 passed (the five: the test's own law, the lever, the lines that wear no one fill,
+the strike, the cost); tests/world/marks/bolt-one.test.ts 12 passed beside it.
+ONE EDIT OF THE TEST AFTER THE RED, said plainly: in the clause "THE CLOSED END wears the pale line above
+the bodies (R123) ..." the last comparison leaves the head's own surround box out of BOTH sides, for a
+tell that has run whole lays a surround of no length, or none, by rounding. No other clause was touched.
+
+THE LAW (src/world/marks/bolt-one.ts, boltFront and boltShare; src/world/marks/paint.ts, boltLay and boltOf):
+- The thing has ONE head. It stands at the share boltTold of the painted length of the whole line,
+  measured along the pieces' middle lines from the mouth's painted end to the tip's.
+- Behind the head every piece lays its fill whole (within its own cut at its joints: once on every
+  place, the law of MARKS 72); ahead of it none. The piece the head stands in lays the pale head line
+  with its dark surround, square across its own way.
+- AT A BEND the head turns about the inner corner of the fill (on the bisector of the joint), evenly
+  with the way run, from square across the earlier piece to square across the later; the half of the
+  turn before the bisector is the earlier piece's, the other half the later's.
+- The wash is of ONE strength on every piece: the thing's (boltTold), not the piece's own t.
+- THE CLOSED END (boltOver): the piece the count names is the first that stands; it is not cut at its
+  joint toward the mouth, so its round end is whole with its dark edge, wash, fill and pale line.
+  With one piece or more over, the share is read as whole.
+- Only a tell wears it, only by the name boltLine.one or the lever BOLT_ONE.inGame. THE LEVER IS OFF:
+  the game paints as before. A strike is the whole capsule, as before.
+- The three words are read off the type with no cast: the contract's own test of the name
+  (tests/sim/contract/world-bolt-path.test.ts) was RED in my first list run (1 failed of 2,905: the cast
+  of MARKS 72 `{ boltPath?: unknown }`, forbidden once the word is typed); cured before the commit.
+
+PICKS (mine, each held by a clause of bolt-told.test.ts; the plan names none of them):
+1. A share outside 0 to 1 is held to 0 or 1, as an item's own t is; one that is no number is no word and
+   the piece is painted as before the number (MARKS 72). (src/contracts/world.ts l.779, the word's sentence.)
+2. A count that is no whole number from 0 to the list's pieces is no word: none is over. (world.ts l.793.)
+3. A piece before the count, listed on the ground all the same, is painted WHOLE and not hidden: no part
+   of a danger mark is hidden (BUILD-57, the lead's rule).
+4. A line that cannot be parted at a joint, or whose two turns would meet on one piece, wears no one
+   fill: every piece as before the number. No rule of the game makes such a line today (STATED).
+5. With pieces over, the share is read as whole (the scene's writer says 1 there: agent/scene-t55 1e5da35b,
+   src/scenes/level/model.ts, read by gh api, not merged here).
+6. numbers.ts BOLT_ONE.slack, the smallest step of the reader's own sums: a number of the painter's
+   arithmetic, not of the game.
+
+MEASURED (Dec 6, MT, each run alone and niced, nothing beside it):
+- 5:24 to 5:26 PM, the list (tests/world/marks, standins, outside-rides, tests/sim/contract,
+  aura-clear-of-bar, no-clock, engine-math, tools/mark-floor): 169 files, 2,905 passed / 0 failed /
+  0 skipped, 136.5 s. The first list run of 5:21 PM: 2,904 passed / 1 failed (the clause named above).
+- tsc 0 (5:23 PM, after the last edit of code). npm run build 0 (5:26 PM; dist/ 944 files).
+- The two bolt files alone: 26 passed (bolt-told 14, bolt-one 12). The most parts of a piece in any
+  state asked: 136 (the clause's bound: 500).
+- 40 stills (5:27 PM, made again from the committed code; dev/bolt-still.mjs --told, lands LA5 and LA2,
+  windows computer 1920x1080 and upright phone 1179x2556), drawn in software (SwiftShader), browser
+  159.0.8154.6. The real GPU: UNKNOWN.
+- 4 sheets by dev/bolt-told-sheet.py, which PROVES every two pictures set side by side differ before it
+  writes (rows.py refuse_equal); all four written, so all proved. The sheets' bytes are the same as those
+  of the first making at 5:19 PM (238,069; 268,457; 442,323; 470,387).
+- Free space 15,312 MB at 5:27 PM.
+
+THE SHEETS (assets-src/marks/proof/, each under 3 MB; NOTHING STRIKES on the page, so no picture of it is
+shaken, and the sheet says so; the list and the two numbers are handed BY HAND, which the sheet says too):
+- Dusk Knight - bolt one fill and closed end palest floor computer - 2350x2868.png
+- Dusk Knight - bolt one fill and closed end darkest floor computer - 2350x2868.png
+- Dusk Knight - bolt one fill and closed end palest floor upright phone - 1944x4404.png
+- Dusk Knight - bolt one fill and closed end darkest floor upright phone - 1944x4404.png
+Rows: each piece its own fill (MARKS 72) beside the one fill at 35 percent; the head at the first bend
+(39), three tenths (61) and seven tenths (68) round the second, sharper bend; each its own beside the one
+at 85; the first piece flown with boltOver 0 beside boltOver 1; four cuts made 3 times larger.
+
+LOOKED AT BY ME: all four whole, made smaller (each at between a third and a half of its size), and at full size the 3 times row of the palest computer page and row 2 of the darkest.
+SEEN: one fill from the mouth, one head line, one wash; the head turning about the inner corner at both
+bends; the closed end round with its outline.
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- empty or unfinished area: with the first piece flown and boltOver still 0 (what the scene says while
+  that piece is live), the rest begins at a FLAT cut with no outline. boltOver 1 cures it; see QUESTION.
+- visible seam or edge: at 3 times larger a row of single faint pixels along a joint's parting line in
+  the wash. Not seen by me at the game's size.
+- one thing reads as another: on the darkest floor (land 2) the filled part and the part not yet filled
+  stand close in tone at the game's size; the head line carries the reading there. The fill and the wash
+  are the landed lane's own strengths; nothing of them is changed here.
+- on the upright phone page the rider stands over the second bend: the page's own place, not the game's.
+- motion that stutters or floats: UNKNOWN. The outer end of the turning head sweeps faster than its
+  inner end, most at the sharp bend; no film and no ride was made.
+
+QUESTION FOR THE LEAD, with my pick: while the first piece is live (flown; a shot, not on the ground) the
+scene's boltOver is still 0 (bolt-paths.ts overOf counts the pieces that stand no more in the state), so
+for those ticks the next piece's end is flat and open; the same for each later piece. MY PICK: boltOver
+counts, from the first, the pieces that are no longer in their tell (live or gone): a change of the
+word's sentence (contract builder) and of the writer (scene builder); the painter needs none.
+
+NOT RUN / NOT DONE: the whole npm test (the lead's rule of 3:36 AM); no ride of the game (the lever is
+off and the scene's writer 1e5da35b is not merged here: the numbers are handed by hand); no film;
+boltLine.track is not joined with the one line; the look of a spent strike (WorldItem.seen) waits on the
+lead's order; T-joins; the closing wedge with an open hole.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes: 5,039 at the writing.
+
+
 ## MARKS 81: WHICH OLDER SHEETS CARRY THE SHAKE OF THE DEV PAGE; AND TWO HAND-OFFS (Dec 6, 2026; written 5:02 PM MT, clock read)
 
 Branch `agent/world-marks-shake`: MARKS 79 e01af674, the tools 1668e75dc96793b310255efe5d23f90619b494cf, main
