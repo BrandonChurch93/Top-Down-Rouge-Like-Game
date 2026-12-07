@@ -1,11 +1,14 @@
 // ADDENDUM 046 ON THE REAL LOOP (kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md; row O1854 of
 // work/OWED.md, marked for the first ten minutes of level 1: "a player lets go of the steer in the first
 // seconds of every ride"). The rule is the rider's and his own files hold it (tests/sim/rider/let-go.test.ts,
-// lift-measure.test.ts) on a fixture whose one module is the rider. What no file held, and what the addendum
-// names UNKNOWN ("The readers. STATED by the builder, read in code and not measured"): the other half of the
-// plan's line, game-plan/GAME-PLAN-systems.md l.92, "Facing is the last direction ridden; he keeps it while
-// standing still. Forward weapons use it", where every module is the real one: that after a thumb's roll
-// the knight's own weapon strikes the way he rode and not the way of the roll.
+// lift-measure.test.ts) on a fixture whose one module is the rider. What no file held is the other half of
+// the plan's line, game-plan/GAME-PLAN-systems.md l.92, "Facing is the last direction ridden; he keeps it
+// while standing still. Forward weapons use it", where every module is the real one: that after a thumb's
+// roll the knight's own weapon strikes the way he rode and not the way of the roll. And the addendum names
+// UNKNOWN "The readers. STATED by the builder, read in code and not measured on the page: the Pack Flanker
+// and the director's heading read his speed, else `rider.dir`": what those two read is held here (his
+// velocity, and the contract's wayForward of the state); that they read nothing else is STATED, read in
+// src/sim/enemies/index.ts (riderLine) and src/sim/director/index.ts (heading), and not asked of them here.
 // Held here on the bed's first level, each ride beside its TWIN, the knight who rode the same way for the
 // same steps, never rolled, and let go on the same step. One clause a test:
 //   rule 1, "On the tick the steering falls silent after a ride, rider.dir is set to the way he had
@@ -18,6 +21,9 @@
 //     id, to the bit;
 //   rule 4, "He comes to rest along the way he keeps ... So no reader hears two ways": from his let-go on
 //     his velocity is the twin's to the bit;
+//   The readers, "read his speed, else rider.dir, and so read the kept way from the let-go tick on": from
+//     his let-go on the contract's wayForward of the state is the twin's to the bit, and is the turn's way
+//     where the turn was kept;
 //   rule 5, "The side his picture shows goes back with the way": from his let-go on his side is the twin's,
 //     on every ride with a part sideways;
 //   THE RED CONTROL, the rider's clause (b), "a turn of more than rider_stop_s steps is kept, as built": the
@@ -34,7 +40,7 @@
 // seed is the bed's first, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { NO_TICK, STEER_GRID, ZOOM_NONE, ticksOf } from '../../../src/sim/index';
+import { NO_TICK, STEER_GRID, ZOOM_NONE, ticksOf, wayForward } from '../../../src/sim/index';
 import type { InputBody, RunStart, State } from '../../../src/sim/index';
 import * as bed from './bed';
 import { BED_SEEDS, bedRun, start } from './bed';
@@ -76,7 +82,7 @@ const VIEWS: readonly (readonly [string, RunStart])[] = [
 ];
 
 /** What one step of a ride showed, read before the step that follows it. */
-interface Seen { tick: number; dir: string; vel: string; facing: number }
+interface Seen { tick: number; dir: string; vel: string; facing: number; fwd: string }
 /** A weapon's shape as it was first seen. */
 interface Born { id: number; from: number; weapon: string; form: string; kind: string; aim: string }
 /** What a ride of this file met. */
@@ -95,7 +101,8 @@ function rideOf(view: string, st: RunStart, way: Steer, turn: Steer | null, roll
   let newest = NONE;
   const rider = new LiftRider(way, RIDE, turn, roll, (state) => {
     const r = state.rider;
-    steps.push({ tick: state.clock.tick, dir: `${r.dir.x},${r.dir.y}`, vel: `${r.vel.x},${r.vel.y}`, facing: r.facing });
+    const fwd = wayForward(state);
+    steps.push({ tick: state.clock.tick, dir: `${r.dir.x},${r.dir.y}`, vel: `${r.vel.x},${r.vel.y}`, facing: r.facing, fwd: `${fwd.x},${fwd.y}` });
     for (const s of state.shapes) {
       if (s.id <= newest) continue;
       newest = s.id;
@@ -182,6 +189,21 @@ describe('addendum 046 on the real loop: after a roll of no more than rider_stop
   it('rule 4: from his let-go on his velocity is the twin\'s to the bit, so he comes to rest along the way he keeps', () => {
     const NOT_KEPT = rides().notKept;
     for (const { name, lift, twin } of NOT_KEPT) expect(after(lift).map((s) => `${s.tick}: ${s.vel}`), name).toEqual(after(twin).map((s) => `${s.tick}: ${s.vel}`));
+  });
+
+  it('the readers: from his let-go on the way forward that the Pack Flanker\'s line and the director\'s heading read of a standing knight is the twin\'s, and the turn\'s where the turn was kept', () => {
+    const { notKept: NOT_KEPT, kept: KEPT } = rides();
+    for (const { name, lift, twin } of NOT_KEPT) expect(after(lift).map((s) => `${s.tick}: ${s.fwd}`), name).toEqual(after(twin).map((s) => `${s.tick}: ${s.fwd}`));
+    // He stands at the end of the ride, so the two read the way forward there and not his speed.
+    for (const { name, lift, twin } of [...NOT_KEPT, ...KEPT]) {
+      const last = after(lift).length - ONCE;
+      expect(after(lift)[last]!.vel, name).toBe(`${NONE},${NONE}`);
+      expect(after(twin)[last]!.vel, name).toBe(`${NONE},${NONE}`);
+    }
+    for (const { name, lift, twin } of KEPT) {
+      const last = after(lift).length - ONCE;
+      expect(after(lift)[last]!.fwd, name).not.toBe(after(twin)[last]!.fwd);
+    }
   });
 
   it('rule 5: from his let-go on the side his picture shows is the twin\'s', () => {
