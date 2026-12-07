@@ -1438,6 +1438,18 @@ try {
     const pxL = (idx.bow.pivot[1] - idx.canvas.footY) / made.pivotL[1];
     const from = (pt, pivot) => [(pt[0] - pivot[0]) / pxL, (pt[1] - pivot[1]) / pxL];
     const points = { plain: from(lay.crank.knuckle, idx.bow.pivot), stronger: lay.dreadCrank && idx.dreadBow && idx.dreadBow.pivot ? from(lay.dreadCrank.knuckle, idx.dreadBow.pivot) : undefined };
+    // THE GRIP IN EACH PICTURE OF THE TURN (the film's form G): as turn-crank.py moves it, across the shaft's line by (across - 1) times its middle's distance
+    // from that line; its lesser breadth off its own outline. Read from the same files, by the made part's frame names (the turn's own list).
+    const gripsOf = (c, pivot, turn) => {
+      const u = [c.shaftTo[0] - c.knuckle[0], c.shaftTo[1] - c.knuckle[1]], n = Math.hypot(u[0], u[1]), nx = -u[1] / n, ny = u[0] / n;
+      const d = (c.gripMiddle[0] - c.knuckle[0]) * nx + (c.gripMiddle[1] - c.knuckle[1]) * ny, out = {};
+      c.turn.forEach((nth, i) => { const acr = c.across[nth - 1]; out[turn[i]] = from([c.gripMiddle[0] + (acr - 1) * d * nx, c.gripMiddle[1] + (acr - 1) * d * ny], pivot); });
+      return out;
+    };
+    const breadthOf = (c) => { const xs = c.grip.map((q) => q[0]), ys = c.grip.map((q) => q[1]); return Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / pxL; };
+    points.grips = { ...gripsOf(lay.crank, idx.bow.pivot, made.crankTurn), ...(points.stronger && made.stronger ? gripsOf(lay.dreadCrank, idx.dreadBow.pivot, made.stronger.crankTurn) : {}) };
+    points.gripBreadthL = breadthOf(lay.crank);
+    if (points.stronger) points.strongerGripBreadthL = breadthOf(lay.dreadCrank);
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -1447,6 +1459,57 @@ try {
         const log = await w.page.evaluate(() => window.effectsDev.crankLog());
         writeFileSync(`${OUT}/crank-scan-${name}.json`, JSON.stringify({ window: name, seed, level: typeof a.level === 'string' ? a.level : null, end: got.end, points, canvasPxPerL: pxL, ...log }));
         console.log(`effects still: ${name}: ${log.ticks.length} ticks of the crank heard to tick ${log.tick} (${got.end}); a fight's body stood from tick ${log.stoodAt} (${log.card})`);
+        await w.context.close();
+        continue;
+      }
+      // --crank film:<from>:<count> --crankbox x,y,w,h: THE FILM OF C (the lead's ruling of Dec 7, 2026, 6:53 AM MT, (f)): one ride of the page; from the tick
+      // named, each tick the pictures `bare` (this main: no glint), `C`, `G` (the second form) and `twin` (the handle half a turn on, no glint), and under the
+      // player's `flashing` off `bareoff`, `Coff`, `Goff`; each CUT to the box named at its own size (dev.ts, pngCut) as <out>/crankfilm-<window>/<what>-NNNN.png.
+      // With no box: the facts alone, from which the box is picked. On the first tick the cut is proved against the whole picture's px (whole-C-0000.png).
+      if (a.crank.startsWith('film:')) {
+        const [from, count] = a.crank.slice(5).split(':').map(Number);
+        const box = typeof a.crankbox === 'string' ? a.crankbox.split(',').map(Number) : null;
+        const dir = `${OUT}/crankfilm-${name}`;
+        if (box) { rmSync(at(dir), { recursive: true, force: true }); mkdirSync(at(dir), { recursive: true }); }
+        let got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [from - 1]);
+        const before = await w.page.evaluate(() => window.effectsDev.crankLog());
+        let hpWas = before.all.length ? before.all[before.all.length - 1].hp : null;
+        const said = [];
+        for (let i = 0; i < count && got.end === 'reached'; i++) {
+          got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
+          const shot = await w.page.evaluate(([b, pts, prove]) => {
+            const d = window.effectsDev, out = { seen: {} };
+            for (const o of ['C', 'G', 'twin', 'bare', 'Coff', 'Goff', 'bareoff']) {
+              const off = o.endsWith('off'), way = o === 'bare' || o === 'bareoff' || o === 'twin' ? null : o.slice(0, 1);
+              d.sceneMotion(false, off ? 'off' : null);
+              d.crankGlintAs(way, pts, o === 'twin');
+              if (b) out[o] = d.pngCut(1, b[0], b[1], b[2], b[3]); else d.show(1);
+              if (o === 'C' || o === 'G' || o === 'bare') out.seen[o] = d.crankSeen();
+              if (b && prove && o === 'C') out.wholeC = d.png(1);
+            }
+            d.sceneMotion(false, null); d.crankGlintAs(null, pts, false);
+            out.knight = d.riderNow();
+            const log = d.crankLog(); out.last = log.all.length ? log.all[log.all.length - 1] : null;
+            return out;
+          }, [box, points, i === 0]);
+          const n = String(i).padStart(4, '0');
+          if (box) {
+            for (const o of ['C', 'G', 'twin', 'bare', 'Coff', 'Goff', 'bareoff']) writeFileSync(at(`${dir}/${o}-${n}.png`), pngBytes(shot[o]));
+            if (shot.wholeC) writeFileSync(at(`${dir}/whole-C-${n}.png`), pngBytes(shot.wholeC));
+          }
+          const last = shot.last, sc = shot.seen.C, sg = shot.seen.G;
+          said.push({ frame: i, tick: got.tick, step: got.step, rules: last ? { left: last.left, spins: last.spins, phase: last.phase, attack: last.attack } : null,
+            hp: last ? last.hp : null, hpFell: last && hpWas !== null ? Math.round((hpWas - last.hp) * 1000) / 1000 : null,
+            spinSaid: sc.said ? sc.said.spinSaid : null, spent: sc.said ? sc.said.spentTicks : null, laidC: sc.said ? sc.said.laid : null, laidG: sg.said ? sg.said.laid : null,
+            frameShown: sc.said ? sc.said.frame : null, turn: sc.said ? sc.said.turn : null, scale: sc.said ? sc.said.scale : null, glint: sg.said ? sg.said.glint : null,
+            knucklePx: sc.knucklePx, feetPx: sc.feetPx, gripPx: sg.said && sg.said.grip ? { px: Math.round((shot.knight.px + (sg.said.grip.x - shot.knight.x) * shot.knight.pxPerL) * 100) / 100, py: Math.round((shot.knight.py + (sg.said.grip.y - shot.knight.y) * shot.knight.pxPerL) * 100) / 100 } : null,
+            knight: { px: shot.knight.px, py: shot.knight.py } });
+          if (last) hpWas = last.hp;
+        }
+        await w.page.evaluate(() => { window.effectsDev.sceneMotion(false, null); window.effectsDev.crankOff(); });
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
+        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, starter: typeof a.starter === 'string' ? a.starter : null, from, box, wholeOfFirst: box ? 'whole-C-0000.png' : null, pxPerL: got.pxPerL, perSecond: got.hz ?? null, wholeTicks: before.wholeTicks, points, canvasPxPerL: pxL, by, pictures: said }));
+        console.log(`effects still: ${dir}: ${said.length} ticks from ${from}${box ? ', seven pictures a tick, cut to ' + box.join(',') : ', facts alone'}`);
         await w.context.close();
         continue;
       }

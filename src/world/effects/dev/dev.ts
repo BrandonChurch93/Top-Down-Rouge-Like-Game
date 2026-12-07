@@ -682,10 +682,13 @@ function withHoofDust(st: State): State {
  * the body's own source files: no number is typed here). THE TWIN of a measure: the same body drawn with the handle half a turn on and no glint; where it and
  * the game's picture differ is the handle's own sweep AS DRAWN, against which a sheet's script reads the glint's place.
  */
-type CrankPoints = { plain: readonly number[]; stronger?: readonly number[] };
-interface CrankTick { tick: number; left: number; spins: boolean; phase: string; attack: string }
+type CrankPoints = { plain: readonly number[]; stronger?: readonly number[]; grips?: Record<string, readonly number[]>; gripBreadthL?: number; strongerGripBreadthL?: number };
+/** `hp`, `bx`, `by`: the fight's body after the step (a film's scan: the tick his health fell, a hit of the knight's landed); `rx`, `ry` the knight; `view` the rules' view (x, y, w, h). Read, never written. */
+interface CrankTick { tick: number; left: number; spins: boolean; phase: string; attack: string; hp: number; bx: number; by: number; rx: number; ry: number; view: number[] }
 const CRANK_TWIN_TURN = 0.5;
 const crankTicks: CrankTick[] = [];
+/** Every tick of the fight (see `watchCrank`): for a film's scan alone. */
+const crankAll: CrankTick[] = [];
 let crankWatchedAt = -1;
 let crankWay: CrankGlintWay | null = null;
 let crankTwin = false;
@@ -706,10 +709,17 @@ function crankNow(st: State): { left: number; spins: boolean; phase: string; att
 }
 function watchCrank(st: State): void {
   const now = st.clock.tick;
-  if (now < crankWatchedAt) crankTicks.length = 0;
+  if (now < crankWatchedAt) { crankTicks.length = 0; crankAll.length = 0; }
   crankWatchedAt = now;
   const c = crankNow(st);
-  if (c && (c.left > 0 || c.spins)) crankTicks.push({ tick: now, ...c });
+  // a film's scan (the lead's ruling of Dec 7, 2026, 6:53 AM MT, (f): "a real fight with the knight's hits landing on him inside the window"): from two
+  // seconds before a window to two after it, every tick with his health, so that the ticks it fell are read off the log
+  const body = st.boss ? st.enemies.find((e) => e.id === st.boss!.enemyId) : undefined;
+  if (c && body) {
+    const v = st.view;
+    crankAll.push({ tick: now, ...c, hp: body.hp, bx: body.pos.x, by: body.pos.y, rx: st.rider.pos.x, ry: st.rider.pos.y, view: [v.x, v.y, v.w, v.h] });
+  }
+  if (c && body && (c.left > 0 || c.spins)) { const last = crankAll[crankAll.length - 1]!; crankTicks.push(last); }
 }
 const turnedBy = (x: number, y: number, a: number): [number, number] => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 function crankWrap(item: WorldItem, sink: WorldSink): void {
@@ -728,6 +738,7 @@ function crankWrap(item: WorldItem, sink: WorldSink): void {
   const laid = at.picture === STRONGER_PICTURE ? strongerLaid(plain, l, (name) => !!frameInfo(`${body.part}/${name}`)) : plain;
   const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
   let place: { x: number; y: number } | null = null, frame: string | null = null;
+  let grip: { x: number; y: number; breadthL: number } | null = null;
   if (laid.bow) {
     const strong = laid.bow.strong === true;
     const bow = bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of, strong);
@@ -738,14 +749,23 @@ function crankWrap(item: WorldItem, sink: WorldSink): void {
       const [sx, sy] = turnedBy((s[0] + bow.dx) * scale, (s[1] + bow.dy) * scale * tall, pose.tilt);
       const [kx, ky] = turnedBy((pts[0] ?? 0) * scale, (pts[1] ?? 0) * scale, bow.rot);
       place = { x: item.x + (sx + kx) * item.facing, y: item.y + sy + ky };
+      // the form G: the grip's middle in the picture of the turn the body shows on this tick (the still job reads each from the body's own source files)
+      const gp = crankPoints?.grips?.[bow.frame], breadthL = strong ? crankPoints?.strongerGripBreadthL : crankPoints?.gripBreadthL;
+      if (gp && breadthL !== undefined) {
+        const [gx, gy] = turnedBy((gp[0] ?? 0) * scale, (gp[1] ?? 0) * scale, bow.rot);
+        grip = { x: item.x + (sx + gx) * item.facing, y: item.y + sy + gy, breadthL };
+      }
     }
   }
   const whole = crankWhole();
-  const spin: CrankSpin | null = c && c.spins && place ? { x: place.x, y: place.y, scale, spent: Math.max(0, whole - c.left), whole, perSecond: ticksOf(1), mostPerS: settingNumber('chest_flashes_most_per_s') } : null;
+  // THE SCENE'S WORD (src/contracts/world.ts, WorldItem.spin: "the rules' own count ... on every tick on which crankSpins(fight) is true"): the draft reads
+  // the window off the item, as a painter of the game would; the rules' own count is kept beside it in what the page says, for a film's proof that the two agree.
+  const saidSpin = item.spin;
+  const spin: CrankSpin | null = saidSpin !== undefined && saidSpin > 0 && place ? { x: place.x, y: place.y, scale, spent: Math.max(0, whole - saidSpin), whole, perSecond: ticksOf(1), mostPerS: settingNumber('chest_flashes_most_per_s'), grip: grip ?? undefined } : null;
   if (spin && crankWay) crankGlint(frameInfo, crankWay, spin, sink);
   crankSaid = {
     id: item.id, x: item.x, y: item.y, size: item.size, facing: item.facing, state: at.state ?? null, clip: pose.clip, key: pose.key, bodyKey: laid.body, frame, turn: laid.bow ? laid.bow.turn : null,
-    rad: laid.bow ? laid.bow.rad : null, scale, knuckle: place, rules: c, wholeTicks: whole, spentTicks: spin ? spin.spent : null, laid: spin && crankWay ? crankWay : null, glint: spin ? crankGlintFacts(frameInfo, spin) : null,
+    rad: laid.bow ? laid.bow.rad : null, scale, knuckle: place, grip, spinSaid: saidSpin ?? null, rules: c, wholeTicks: whole, spentTicks: spin ? spin.spent : null, laid: spin && crankWay ? crankWay : null, glint: spin ? crankGlintFacts(frameInfo, spin) : null,
   };
 }
 /** The ticks since the pop went off (`own.at`: the tick of the death for a Sapper the rider felled, the chain's delay later for a link; MEASURED on a ride: the page's clock after the step of a death reads the death's own tick). */
@@ -2620,9 +2640,9 @@ const effectsDev = {
     return { tick: st.clock.tick, pxPerL: k, said: crankSaid, knucklePx: kn ? px(kn.x, kn.y) : null, feetPx: crankSaid ? px(Number(crankSaid['x']), Number(crankSaid['y'])) : null, rules: crankNow(st) };
   },
   /** THE TICKS THE RULES' CRANK SPUN OR HAD TICKS LEFT, as the page heard them while it rode (see `watchCrank`), and the fight's card. */
-  crankLog(): { tick: number; end: unknown; stoodAt: number; card: string | null; wholeTicks: number; ticks: CrankTick[] } {
+  crankLog(): { tick: number; end: unknown; stoodAt: number; card: string | null; wholeTicks: number; ticks: CrankTick[]; all: CrankTick[] } {
     const st = need().state;
-    return { tick: st.clock.tick, end: st.run.end, stoodAt: bossStoodAt, card: st.boss ? st.boss.card : null, wholeTicks: crankWhole(), ticks: crankTicks };
+    return { tick: st.clock.tick, end: st.run.end, stoodAt: bossStoodAt, card: st.boss ? st.boss.card : null, wholeTicks: crankWhole(), ticks: crankTicks, all: crankAll };
   },
   /**
    * THE HOOF-DUST OF A SHEET (see `withHoofDust`): the offer the page lays on every stride that fell through a throw's tell while he rode, from the next
