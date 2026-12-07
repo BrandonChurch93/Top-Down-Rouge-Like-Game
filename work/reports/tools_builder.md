@@ -1,5 +1,39 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T57 REV 3 (FOR THE ROUND AFTER T56): REV 2 WITH THE LANDED MAIN OF T56 MERGED UNDER IT (Dec 7, 2026; written 7:28 AM MT)
+
+ONE sha over main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (round T56, landed 7:16 AM MT), held by a merge
+(e5768683, parents rev 2 3291b1e3 and that main, the trailer in its message; no conflict; fetched by its
+full sha with blob:none). No line of the work moved in the merge. Against that main the sha moves 10 paths,
+all mine (MEASURED, git diff --name-only --no-renames): tools/gate.mjs, tools/lib/gate-host.mjs,
+tools/lib/gate2.mjs, tools/pre-push.mjs, tools/after-push.mjs, the four files of tests/tools/ of revs 1
+and 2, and this report. src/data/MANIFEST.json does NOT move by this sha (the round T56 moved it: the head
+now says 136ea754261b); no stored ride moves; none recorded. The sha, and the figures on its own tree,
+stand in the mail; the figures below are of the tree one commit before it, e5768683 (this entry alone is
+laid over it).
+
+- MEASURED on e5768683, alone (ps read before), 7:19 to 7:23 AM MT: `nice npx tsc --noEmit -p .` exit 0;
+  `node tools/pre-push.mjs` exit 0 PASS, 143 s (tests/tools 34 files, 691 passed, 0 failed, 0 skipped, 74 s;
+  tests/sim/contract 96 files, 724 passed, 26 s; the guards 4 files, 42 passed, 42 s; the data set
+  136ea754261b EQUAL to 17 stored rides, replays/ 6, judged/ 11); `node tools/skips.mjs --check` exit 0,
+  136 rows PASS (the round T56 laid the list's new row; none of mine); the print of after-push against
+  c1274b26 exit 0 (10 paths moved, 0 of src); `nice npm run build` exit 0, 96 s, 0 paths not relative, 0
+  outside addresses that could be loaded.
+- THE STEP AFTER A PUSH, WHOLE AND GREEN, for the first time (two NOT DONEs of rev 2 closed). MEASURED on
+  e5768683, alone, 7:24 to 7:28 AM MT: `node tools/after-push.mjs c1274b26... --ride` exit 0 in 218 s: "the
+  tests the quick check leaves: rode 88 s; passed" (1 file, 1 test), "the proof build of the packs: rode
+  130 s; passed (56 tests in 9 files: 56 passed, 0 failed, 0 did not run)", "GREEN: the tests the quick
+  check leaves and the proof build of the packs passed". So the proof build (the gate's M13 command) is
+  GREEN on this main's tree: the boot-list red of 82bb6099 is cured by the round T56. No folder of tests
+  rode: the sha moves no path of src.
+- build-same rode 88 s here against 16 s on 82bb6099's tree (6:44 AM): the build itself went from 42 s to
+  96 s with the round T56. Why, UNKNOWN: not traced, not mine.
+- THE DISK. 3,325 MB free before the fetch; 3,036 MB after the merge's checkout (289 MB of blobs); 2,999 MB
+  after the run, UNDER the 3,072 MB of the rule. I removed dist/ of my own build (153 MB) before the ride
+  of the step, and out/work/packs/dist (the proof build's, as before) after it: nothing else.
+- NOT DONE: a whole npm test; a whole gate; a ride of a real folder of tests by the step (no path of src
+  moved).
+
 ## T57 REV 2 (FOR THE ROUND AFTER T55): THE QUICK CHECK LEAVES build-same TO THE STEP AFTER A PUSH; THE GATE'S PRINT READ (Dec 7, 2026; written 6:50 AM MT)
 
 ONE sha that holds rev 1 (96d3c436) and so main 82bb6099 by the same merge; main is not merged again. Two
