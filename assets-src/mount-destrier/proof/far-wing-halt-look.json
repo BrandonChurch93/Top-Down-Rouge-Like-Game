@@ -1,0 +1,462 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/far-wing-halt-look.py. A LOOK laid by a script, not the game: the far wing at the halt while the sweep's beat is whole. Nothing is cut and nothing is wired. `farBeat`: what the beat adds to the far wing in that cell (L right, L down, degrees clockwise); `farTone`: the share of the far tone its colour is multiplied by; `farShowsPx`: how many pixels of the cell the far wing changes (the same rig without it beside); `fromAsBuiltPx`: how many pixels differ from the cell as built with the beat whole.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "packPxPerL": 131.312,
+ "key": "halt-1",
+ "windows": {
+  "phoneUpright": {
+   "name": "upright phone",
+   "pxPerL": 128.58777552565698,
+   "drawnOfThePack": 0.979,
+   "floors": [
+    "wear a",
+    "paving c p4"
+   ],
+   "rows": [
+    {
+     "floor": "the palest floor",
+     "cell": "AS BUILT, at rest",
+     "whole": 0,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1475,
+     "fromAsBuiltPx": 5708
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "AS BUILT, the beat whole: the fault",
+     "whole": 1,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 803,
+     "fromAsBuiltPx": 0
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "the far wing turned HALF as far and moved half as far",
+     "whole": 1,
+     "farBeat": [
+      -0.05,
+      0,
+      -20.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1247,
+     "fromAsBuiltPx": 1629
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "the far wing NOT moved by the beat",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      0.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1673,
+     "fromAsBuiltPx": 2449
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "the far wing turned the OTHER way, up",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      20.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1894,
+     "fromAsBuiltPx": 2685
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "as built, the far wing in the PLAIN far tone",
+     "whole": 1,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 1.0,
+     "farShowsPx": 804,
+     "fromAsBuiltPx": 408
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "not moved, in the plain far tone",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      0.0
+     ],
+     "farTone": 1.0,
+     "farShowsPx": 1669,
+     "fromAsBuiltPx": 2445
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "a SMALL beat: not moved, turned a little down",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      -10.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1419,
+     "fromAsBuiltPx": 2080
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "AS BUILT, at rest",
+     "whole": 0,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1458,
+     "fromAsBuiltPx": 5687
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "AS BUILT, the beat whole: the fault",
+     "whole": 1,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 795,
+     "fromAsBuiltPx": 0
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "the far wing turned HALF as far and moved half as far",
+     "whole": 1,
+     "farBeat": [
+      -0.05,
+      0,
+      -20.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1226,
+     "fromAsBuiltPx": 1609
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "the far wing NOT moved by the beat",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      0.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1662,
+     "fromAsBuiltPx": 2430
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "the far wing turned the OTHER way, up",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      20.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1884,
+     "fromAsBuiltPx": 2667
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "as built, the far wing in the PLAIN far tone",
+     "whole": 1,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 1.0,
+     "farShowsPx": 796,
+     "fromAsBuiltPx": 408
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "not moved, in the plain far tone",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      0.0
+     ],
+     "farTone": 1.0,
+     "farShowsPx": 1660,
+     "fromAsBuiltPx": 2428
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "a SMALL beat: not moved, turned a little down",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      -10.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1405,
+     "fromAsBuiltPx": 2057
+    }
+   ],
+   "leastApartPx": 408,
+   "leastApartOnTheDarkestPx": 408
+  },
+  "wide": {
+   "name": "wide screen",
+   "pxPerL": 106.56397613266097,
+   "drawnOfThePack": 0.812,
+   "floors": [
+    "wear a",
+    "paving c p4"
+   ],
+   "rows": [
+    {
+     "floor": "the palest floor",
+     "cell": "AS BUILT, at rest",
+     "whole": 0,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1005,
+     "fromAsBuiltPx": 3888
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "AS BUILT, the beat whole: the fault",
+     "whole": 1,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 557,
+     "fromAsBuiltPx": 0
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "the far wing turned HALF as far and moved half as far",
+     "whole": 1,
+     "farBeat": [
+      -0.05,
+      0,
+      -20.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 848,
+     "fromAsBuiltPx": 1107
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "the far wing NOT moved by the beat",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      0.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1130,
+     "fromAsBuiltPx": 1667
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "the far wing turned the OTHER way, up",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      20.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1297,
+     "fromAsBuiltPx": 1840
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "as built, the far wing in the PLAIN far tone",
+     "whole": 1,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 1.0,
+     "farShowsPx": 557,
+     "fromAsBuiltPx": 296
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "not moved, in the plain far tone",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      0.0
+     ],
+     "farTone": 1.0,
+     "farShowsPx": 1133,
+     "fromAsBuiltPx": 1670
+    },
+    {
+     "floor": "the palest floor",
+     "cell": "a SMALL beat: not moved, turned a little down",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      -10.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 958,
+     "fromAsBuiltPx": 1422
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "AS BUILT, at rest",
+     "whole": 0,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 997,
+     "fromAsBuiltPx": 3874
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "AS BUILT, the beat whole: the fault",
+     "whole": 1,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 551,
+     "fromAsBuiltPx": 0
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "the far wing turned HALF as far and moved half as far",
+     "whole": 1,
+     "farBeat": [
+      -0.05,
+      0,
+      -20.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 830,
+     "fromAsBuiltPx": 1084
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "the far wing NOT moved by the beat",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      0.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1123,
+     "fromAsBuiltPx": 1654
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "the far wing turned the OTHER way, up",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      20.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 1292,
+     "fromAsBuiltPx": 1829
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "as built, the far wing in the PLAIN far tone",
+     "whole": 1,
+     "farBeat": [
+      -0.1,
+      0,
+      -40.0
+     ],
+     "farTone": 1.0,
+     "farShowsPx": 550,
+     "fromAsBuiltPx": 295
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "not moved, in the plain far tone",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      0.0
+     ],
+     "farTone": 1.0,
+     "farShowsPx": 1129,
+     "fromAsBuiltPx": 1660
+    },
+    {
+     "floor": "the darkest floor",
+     "cell": "a SMALL beat: not moved, turned a little down",
+     "whole": 1,
+     "farBeat": [
+      0,
+      0,
+      -10.0
+     ],
+     "farTone": 0.72,
+     "farShowsPx": 947,
+     "fromAsBuiltPx": 1406
+    }
+   ],
+   "leastApartPx": 296,
+   "leastApartOnTheDarkestPx": 295
+  }
+ },
+ "sheets": [
+  {
+   "file": "proof/Dusk Knight - The far wing at the halt while the sweep's beat is whole, a LOOK laid by a script, upright phone - 2302x1963.jpg",
+   "bytes": 1638847,
+   "quality": 92
+  },
+  {
+   "file": "proof/Dusk Knight - The far wing at the halt while the sweep's beat is whole, a LOOK laid by a script, wide screen - 1918x1819.jpg",
+   "bytes": 1339006,
+   "quality": 92
+  }
+ ]
+}

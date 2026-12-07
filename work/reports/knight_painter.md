@@ -1,5 +1,27 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 7, 2026, 9:52 AM MT (the clock read before this was written): A LOOK ON STILLS AT THE LEAD'S NAMED FAULT AT THE HALT (the dark far wing as the pale one's shade); NO TAKE, NOTHING CUT, NOTHING WIRED
+
+By the lead's word of Dec 7, 9:50 AM MT (`Go on to the halt (the dark far wing as the shade of the pale one), a look on stills, no take`), which came while the look was being laid: it was begun from my own list at 9:45 AM MT. The same mail: my pick on the wing that beats YES (not now; if ever, one picture more, the top, and a film by the game's page before any cut); the two sheets of 96f87e75 are owed his look and not ruled. Branch `agent/knight-far-wing-halt`, one commit over 96f87e75 (the look at a wing that beats, handed in, not ruled). Main is not merged again.
+
+- `src/data/MANIFEST.json`: NOT MOVED against main c1274b26 (MEASURED: the diff of that path is empty). NO FRAME OF A PACK changes, no `part.json`, no rig, no line of `src/` or of a test.
+- WHAT THIS SHA HOLDS: `assets-src/mount-destrier/far-wing-halt-look.py` (new), its picks `far-wing-halt-marks.json` (new), its record `proof/far-wing-halt-look.json`, two sheets (JPEG quality 92): `assets-src/mount-destrier/proof/Dusk Knight - The far wing at the halt while the sweep's beat is whole, a LOOK laid by a script, upright phone - 2302x1963.jpg` (1,638,847 B) and `assets-src/mount-destrier/proof/Dusk Knight - The far wing at the halt while the sweep's beat is whole, a LOOK laid by a script, wide screen - 1918x1819.jpg` (1,339,006 B); a RECIPE section; this report.
+- THE SHEETS: the key `halt-1`, eight cells, true size on the palest and the darkest floor and 200 percent: (1) as built at rest; (2) as built, the beat whole: the fault; (3) the far wing turned and moved half as far; (4) not moved; (5) turned the other way, up; (6) as built in the plain far tone; (7) not moved, plain tone; (8) a small beat. The near wing and the ring as built in every cell. The script PROVES the first two cells are the rig as built, every two cells differ and no cell cuts the rig off.
+- WHAT I SAW AT TRUE SIZE (no picture is given a number): the fault is the beat's, not the picture's. As built the far wing lies under the pale one and only its dark edge shows. Not moved (4) it stands whole between the pale wing and the helm and reads as a second wing. A small beat (8) hides half of it again. Up (5) it crowds the helm and the plume. The plain tone (6) makes the fringe paler and cures nothing.
+- MY PICK AT TRUE SIZE: (4), the far wing not moved by the beat at the halt (as the rig holds it at the gallop), the tone as built; (8) if the far wing must beat. NOT MADE: the offer was ruled into the rig as marked.
+- WHAT A FRESH EYE WOULD FAULT (the sheet holds the list whole): one thing reads as another (seen whole in the darker tone the far wing reads as a brown wing); parts pass through each other ((5) behind the plume; its root under the cape in every cell); motion UNKNOWN from stills; flat material (one flat tone, no light from the ring); (4) is a beat of one wing at the halt.
+- PICKS (`assets-src/mount-destrier/far-wing-halt-marks.json`): l.3 to l.72 `cells`; l.77 `boxL`; l.83 `times`; l.84 `leastPx`. No number of the game.
+- STATED, held by no test: the record's `farShowsPx` and `fromAsBuiltPx`.
+- MEASURED on this tree: `npx vitest run tests/world/rider/ tests/scenes/level/wing-sweep.test.ts tests/sim/contract/world-sweep-at.test.ts tests/sim/cards/outside-rides.test.ts tests/data/assets-rows.test.ts tests/tools/status.test.ts`: 44 files, 476 passed, 0 failed, 0 skipped (the eleven Vane proof sheets my sparse tree does not hold written out of HEAD for the run and removed after); `npx tsc --noEmit -p .`: no error.
+- NOT RUN: the whole npm test (the lead's order); the build (no line of `src/` changes).
+- NOT DONE: no film; the second key of the halt and the rearing keys; no cell of the stop between the gaits; no test holds the look's figures.
+- UNKNOWN: how two wings that turn by different amounts in the same ticks read in motion.
+- TAKES: none (this folder 19 made in all).
+- THE DISK: 2,051 MB free at this hand-in (MEASURED, df); the look's scratch is deleted by the script.
+- MY OWN LIST: empty of rows I may begin without a word: what stands open is the lead's (the HAND-SET row 4417527a and the two looks 96f87e75 and this one, not ruled).
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
 ## Dec 7, 2026, 9:44 AM MT (the clock read before this was written): A LOOK AT A WING THAT TRULY BEATS AT HOLY STAGE 3; ONE TAKE (wing take 4), NOTHING CUT, NOTHING WIRED
 
 By the lead's word of Dec 7, 9:17 AM MT (`THE LOOK at a wing that truly beats at stage 3: YES, words pushed before any take, nothing cut`), said again at 9:35 AM MT. Branch `agent/knight-wing-beats`, over 4417527a (handed in, not ruled): the words alone as 1b192328, pushed before the take; this commit over it. Main is not merged again.

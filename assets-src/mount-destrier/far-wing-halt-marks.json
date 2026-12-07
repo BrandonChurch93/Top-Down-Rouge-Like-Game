@@ -1,0 +1,93 @@
+{
+ "note": "THE PICKS OF assets-src/mount-destrier/far-wing-halt-look.py: a LOOK on stills, no take, at the lead's named fault of the stage-3 beat at the halt (`the dark far wing reads as the shade of the pale one`). Nothing is cut, nothing is wired. Every figure below is MY PICK for the look and no number of the game. A cell: its words; how far the beat is (0 at rest, 1 whole); what the beat adds to the far wing where it is whole (`asBuilt`: the rig's own; else L to the right, L down, degrees clockwise); the far wing's tone (`asBuilt`: the tone darker of the cut; `plain`: the far tone of the second look; else a share of the far tone).",
+ "cells": [
+  [
+   "AS BUILT, at rest",
+   0,
+   "asBuilt",
+   "asBuilt"
+  ],
+  [
+   "AS BUILT, the beat whole: the fault",
+   1,
+   "asBuilt",
+   "asBuilt"
+  ],
+  [
+   "the far wing turned HALF as far and moved half as far",
+   1,
+   [
+    -0.05,
+    0,
+    -20
+   ],
+   "asBuilt"
+  ],
+  [
+   "the far wing NOT moved by the beat",
+   1,
+   [
+    0,
+    0,
+    0
+   ],
+   "asBuilt"
+  ],
+  [
+   "the far wing turned the OTHER way, up",
+   1,
+   [
+    0,
+    0,
+    20
+   ],
+   "asBuilt"
+  ],
+  [
+   "as built, the far wing in the PLAIN far tone",
+   1,
+   "asBuilt",
+   "plain"
+  ],
+  [
+   "not moved, in the plain far tone",
+   1,
+   [
+    0,
+    0,
+    0
+   ],
+   "plain"
+  ],
+  [
+   "a SMALL beat: not moved, turned a little down",
+   1,
+   [
+    0,
+    0,
+    -10
+   ],
+   "asBuilt"
+  ]
+ ],
+ "windows": [
+  "phoneUpright",
+  "wide"
+ ],
+ "boxL": [
+  -1.05,
+  -1.5,
+  1.1,
+  0.1
+ ],
+ "times": 2,
+ "leastPx": 12,
+ "verdict": "THE FAULT IS THE BEAT'S, NOT THE PICTURE'S. As built (2) the beat moves and turns the far wing so far that it comes to lie under the pale one and only its dark lower edge is seen: a shade or a dirty fringe, as the lead named it. Where the beat moves it less it stays above the pale wing and is read as a second wing. Turned and moved half as far (3) it is still mostly hidden. NOT moved (4) it stands whole between the pale wing and the helm and the two open like a pair, but then it is a wing that does not beat. A SMALL beat (8), not moved and turned a little down, lets it beat, but at true size half of it is behind the pale wing again and it shows as a dark tuft above it: a smaller gain than (4). Turned the other way, up (5), it rises behind the plume and crowds the rider's head. In the plain far tone (6, 7) it reads more as the pale wing's fellow and less as a brown wing; but where it lies under the pale one (6) the lighter tone does not cure the fault, the fringe is only paler. MY PICK AT TRUE SIZE: (4), the far wing not moved by the beat at the halt, as the rig already holds it at the gallop, the tone as built (the tone was ruled for the rest, and a tone that changes with the beat would be a new wire); (8) if the far wing must beat. Either would be a change of the far wing's beat at the halt in holy-three-rig-marks.json and of no picture. NOT MADE: the offer was ruled into the rig as marked and no second offer was asked.",
+ "faults": [
+  "one thing reads as another: (2) the far wing's dark edge under the pale wing reads as its shade (the lead's named fault); (4), (5), (8) seen whole in the darker tone it reads as a brown or leathern wing rather than the pale wing's fellow in shade.",
+  "parts pass through each other: (5) the far wing stands behind the plume and the helm; in every cell its root lies under the cape, so it is joined to the horse nowhere the eye can see.",
+  "motion that stutters or floats: UNKNOWN from stills and named so: in (8) the two wings would turn by different amounts in the same ticks; whether that reads as a pair beating is not shown here.",
+  "flat or plastic material: the far wing is one flat tone; the ring of light beside it puts no light on it.",
+  "empty or unfinished area: (4), (7) a far wing that does not beat is a beat of one wing at the halt, the fault the lead named at the gallop."
+ ]
+}
