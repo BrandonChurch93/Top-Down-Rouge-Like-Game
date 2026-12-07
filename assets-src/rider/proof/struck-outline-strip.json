@@ -1,0 +1,281 @@
+{
+ "sheet": "assets-src/rider/proof/Dusk Knight - Knight struck dead under Flashing off, the first eight pictures of the death moment before and after the outline of the hurt on the struck pose, on the palest and the darkest floor of land 1, computer true size - 2482x1682.jpg",
+ "bytes": 1544126,
+ "sha256": "b149d7c4a538cda19b3d53f08ac0a42eb3a53a11ff3a897b42bf7d248834e281",
+ "rides": [
+  {
+   "name": "palest",
+   "replaySha256": "ea7d0119cd3d541a73641ccd24a142f7c248a95f095af96c63338f55f0a3f466",
+   "endStep": 4227,
+   "share": 0,
+   "cell": [
+    785,
+    368,
+    1073,
+    656
+   ],
+   "shapePx": 8699,
+   "whitePictures": 3,
+   "onBeforeAfterPx": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reducedBeforeAfterPx": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rows": [
+    {
+     "n": 1,
+     "white": true,
+     "offBeforeAfterPx": 8972,
+     "box": [
+      833,
+      443,
+      1023,
+      609
+     ],
+     "palerPx": 7086,
+     "palerBefore": 103.5,
+     "palerAfter": 194.8,
+     "darkerPx": 1886,
+     "darkerBefore": 129.3,
+     "darkerAfter": 104.7,
+     "inShapePx": 1080
+    },
+    {
+     "n": 2,
+     "white": true,
+     "offBeforeAfterPx": 8972,
+     "box": [
+      833,
+      443,
+      1023,
+      609
+     ],
+     "palerPx": 7086,
+     "palerBefore": 103.5,
+     "palerAfter": 194.8,
+     "darkerPx": 1886,
+     "darkerBefore": 129.3,
+     "darkerAfter": 104.7,
+     "inShapePx": 1080
+    },
+    {
+     "n": 3,
+     "white": true,
+     "offBeforeAfterPx": 8972,
+     "box": [
+      833,
+      443,
+      1023,
+      609
+     ],
+     "palerPx": 7086,
+     "palerBefore": 103.5,
+     "palerAfter": 194.8,
+     "darkerPx": 1886,
+     "darkerBefore": 129.3,
+     "darkerAfter": 104.7,
+     "inShapePx": 1080
+    },
+    {
+     "n": 4,
+     "white": false,
+     "offBeforeAfterPx": 0
+    },
+    {
+     "n": 5,
+     "white": false,
+     "offBeforeAfterPx": 0
+    },
+    {
+     "n": 6,
+     "white": false,
+     "offBeforeAfterPx": 0
+    },
+    {
+     "n": 7,
+     "white": false,
+     "offBeforeAfterPx": 0
+    },
+    {
+     "n": 8,
+     "white": false,
+     "offBeforeAfterPx": 0
+    }
+   ],
+   "sha256": {
+    "before": [
+     "09c16c5435f0f097cf6deff9b4850415f39d61feaac97e565faddb0cd82d1821",
+     "09c16c5435f0f097cf6deff9b4850415f39d61feaac97e565faddb0cd82d1821",
+     "09c16c5435f0f097cf6deff9b4850415f39d61feaac97e565faddb0cd82d1821",
+     "9f7f6ee5da37486ab80a3b71d980b0f96815e715d77dc8c96cbf6fa754eb8e36",
+     "8dc14c7e639036b8af5da52c07bf178102d3f10918933ee27984f81b3ed72a55",
+     "2d8fd8d0e289339a1701a8842e0f6512cf6285e0f189397c5c555b21f091ef7f",
+     "89478be43673fefa2dd4490819bad0538a0e5a6480f75d80cf5f10d604eae4c9",
+     "8cb6fe4dc299840ca2d9227869a9fc303af27ad3e7553d4f12cc2eb21be27f84"
+    ],
+    "after": [
+     "6777ee1faec9eead8c6be84a7ec94c58193f98874dfcbedd66a295c972d535f9",
+     "6777ee1faec9eead8c6be84a7ec94c58193f98874dfcbedd66a295c972d535f9",
+     "6777ee1faec9eead8c6be84a7ec94c58193f98874dfcbedd66a295c972d535f9",
+     "9f7f6ee5da37486ab80a3b71d980b0f96815e715d77dc8c96cbf6fa754eb8e36",
+     "8dc14c7e639036b8af5da52c07bf178102d3f10918933ee27984f81b3ed72a55",
+     "2d8fd8d0e289339a1701a8842e0f6512cf6285e0f189397c5c555b21f091ef7f",
+     "89478be43673fefa2dd4490819bad0538a0e5a6480f75d80cf5f10d604eae4c9",
+     "8cb6fe4dc299840ca2d9227869a9fc303af27ad3e7553d4f12cc2eb21be27f84"
+    ]
+   }
+  },
+  {
+   "name": "darkest",
+   "replaySha256": "b244af6a5a039887bacc2abcc7ce0e33306803fb9efe2af84ee0c7cf70ff4001",
+   "endStep": 4095,
+   "share": 0,
+   "cell": [
+    798,
+    321,
+    1086,
+    609
+   ],
+   "shapePx": 7846,
+   "whitePictures": 3,
+   "onBeforeAfterPx": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reducedBeforeAfterPx": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rows": [
+    {
+     "n": 1,
+     "white": true,
+     "offBeforeAfterPx": 8594,
+     "box": [
+      846,
+      416,
+      1039,
+      582
+     ],
+     "palerPx": 6942,
+     "palerBefore": 102.2,
+     "palerAfter": 184.7,
+     "darkerPx": 1652,
+     "darkerBefore": 119.9,
+     "darkerAfter": 94.8,
+     "inShapePx": 906
+    },
+    {
+     "n": 2,
+     "white": true,
+     "offBeforeAfterPx": 8594,
+     "box": [
+      846,
+      416,
+      1039,
+      582
+     ],
+     "palerPx": 6942,
+     "palerBefore": 102.2,
+     "palerAfter": 184.7,
+     "darkerPx": 1652,
+     "darkerBefore": 119.9,
+     "darkerAfter": 94.8,
+     "inShapePx": 906
+    },
+    {
+     "n": 3,
+     "white": true,
+     "offBeforeAfterPx": 8594,
+     "box": [
+      846,
+      416,
+      1039,
+      582
+     ],
+     "palerPx": 6942,
+     "palerBefore": 102.2,
+     "palerAfter": 184.7,
+     "darkerPx": 1652,
+     "darkerBefore": 119.9,
+     "darkerAfter": 94.8,
+     "inShapePx": 906
+    },
+    {
+     "n": 4,
+     "white": false,
+     "offBeforeAfterPx": 0
+    },
+    {
+     "n": 5,
+     "white": false,
+     "offBeforeAfterPx": 0
+    },
+    {
+     "n": 6,
+     "white": false,
+     "offBeforeAfterPx": 0
+    },
+    {
+     "n": 7,
+     "white": false,
+     "offBeforeAfterPx": 0
+    },
+    {
+     "n": 8,
+     "white": false,
+     "offBeforeAfterPx": 0
+    }
+   ],
+   "sha256": {
+    "before": [
+     "9aa74d6f1eae675c06d975d18b25d278e71e57a9a4fd88fb0ab90416b3e06004",
+     "9aa74d6f1eae675c06d975d18b25d278e71e57a9a4fd88fb0ab90416b3e06004",
+     "9aa74d6f1eae675c06d975d18b25d278e71e57a9a4fd88fb0ab90416b3e06004",
+     "c82ca094dcf93452a04ffb8def05eb6a28c58ae757141e68baf8ae9de8887806",
+     "14d59650708e8b65be0ccdf2ca628c11f283475e5c7f8310bd682e6c78d2ad92",
+     "c7098519c966185f10eeb0d80e84929451ed0234ac37adc7b2b9215948b24fa2",
+     "0e0ae765fac85930f66b263903962bdbe6b6756a2b1a57d1d4ee2c9d677fa440",
+     "ddd3465a326519463a7ef83211ec8d8b100ac3eab0512a08679b54942fea42be"
+    ],
+    "after": [
+     "bec2d3a187d7d0ea7ee42403e64046d0d0dd6759c2849685419f0cf30c0d7ece",
+     "bec2d3a187d7d0ea7ee42403e64046d0d0dd6759c2849685419f0cf30c0d7ece",
+     "bec2d3a187d7d0ea7ee42403e64046d0d0dd6759c2849685419f0cf30c0d7ece",
+     "c82ca094dcf93452a04ffb8def05eb6a28c58ae757141e68baf8ae9de8887806",
+     "14d59650708e8b65be0ccdf2ca628c11f283475e5c7f8310bd682e6c78d2ad92",
+     "c7098519c966185f10eeb0d80e84929451ed0234ac37adc7b2b9215948b24fa2",
+     "0e0ae765fac85930f66b263903962bdbe6b6756a2b1a57d1d4ee2c9d677fa440",
+     "ddd3465a326519463a7ef83211ec8d8b100ac3eab0512a08679b54942fea42be"
+    ]
+   }
+  }
+ ]
+}

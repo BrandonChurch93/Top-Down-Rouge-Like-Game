@@ -38,6 +38,13 @@ export interface HandParts {
   sparks: { share: number; most: number } | null;
   /** The rays behind the words: turning, standing still (Reduce Motion), or null where none stand. */
   rays: 'turning' | 'still' | null;
+  /**
+   * GOES ROUND (kit/addenda/044): the share of one turn of the rays that is gone; null where they stand still
+   * or are not. Absent where the one who counts the moment does not say it: read as null.
+   */
+  raysTurn?: number | null;
+  /** GOES ROUND (kit/addenda/044): the share of one breath of the newest pip's halo that is gone; null where none breathes. Absent: read as null. */
+  pipBreath?: number | null;
   /** STAYS. The roll of the level's figure: 0 the figure before, 1 the new level's. */
   roll: number;
   /** The cards in their visible order: the hand's in an entrance and at rest, the cards BEFORE it in a choice and a swap. */
@@ -95,3 +102,22 @@ export interface HandMomentNow {
   /** The words and the strip's centre on this frame. */
   stage: HandStage;
 }
+
+/**
+ * THE DEPTHS OF THE MOMENT'S PAINT (kit/addenda/037, rule 11; kit/addenda/044, rule 5: the ring over the field
+ * at the knight's place, the rays and the sparks behind the words, the sweep on the words, the halo behind the
+ * newest pip), by the names the hand's binder lays them under (src/ui/binders/level_up.ts `layPaint`,
+ * `LayoutElement.depth`) and the app seats the effects painter's four Containers at (src/app/game.ts,
+ * src/app/level-up-show.ts `LevelUpShowLayers`). `words` is the heading itself as drawn; `rest` and `strike`
+ * are its box at rest and where its fall begins; `pip` each card's newest pip.
+ */
+export const HAND_DEPTHS = {
+  ring: 'level up paint: ring',
+  behindWords: 'level up paint: behind the words',
+  overWords: 'level up paint: over the words',
+  behindPip: 'level up paint: behind the newest pip',
+  words: 'level up paint: the words',
+  rest: 'level up paint: the words at rest',
+  strike: 'level up paint: the words at the strike',
+  pip: 'level up paint: the newest pip',
+} as const;
