@@ -30,6 +30,8 @@ const M = JSON.parse(readFileSync(resolve('assets-src/body-ice/proof/phial-measu
     now: { madeAnew: boolean; ofThisTree: boolean; case: string; window: string; heldInView: number; inView: number; ride: string; freeze: string };
     everMeasured: { madeAnew: boolean; ofThisTree: boolean; heldInView: number; inView: number; window: string; ride: string; freeze: string; recordTree: string; from: string; statedByTheLead: string };
     weakerThanEverMeasured: boolean;
+    countedBy: string;
+    mostHeldInAll: { case: string; window: string; heldInAll: number; heldInView: number; inView: number; ride: string };
   };
 };
 /** The order's own word: "more than a tenth of the frame". PICK (bodies builder): read as the time of one picture of the level against the same picture with the colour alone. No number of the game. */
@@ -115,6 +117,19 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     expect(h.everMeasured.recordTree.slice(0, 40)).not.toBe(M.tree.slice(0, 40));
     // no reader may take this record's heaviest case for the worst of the game while it holds fewer
     expect(h.weakerThanEverMeasured).toBe(h.now.heldInView < h.everMeasured.heldInView);
+  });
+
+  // The lead's ruling of Dec 7, 2026, 12:39 PM MT: "heaviest.now by held in view ..., as the 94 is counted; say in the
+  // record that the sideways case holds more in all ... and fewer in view". So the record says by which count its
+  // heaviest case is the heaviest, and names beside it the real case that holds the most bodies in all, with both counts.
+  it('THE COUNT IS NAMED: the heaviest case is the heaviest by the bodies held IN VIEW; the real case that holds the most IN ALL is named beside it with both its counts, so that neither is taken for the other', () => {
+    const h = M.heaviest;
+    expect(h.countedBy).toBe('held in view');
+    const most = [...REAL].reduce((best, name) => (M.cases[name]!.held.all > M.cases[best]!.held.all ? name : best));
+    const c = M.cases[most]!;
+    expect(h.mostHeldInAll).toEqual({ case: most, window: c.window, heldInAll: c.held.all, heldInView: c.held.inView, inView: c.inView, ride: c.ride });
+    expect(h.mostHeldInAll.heldInAll).toBeGreaterThanOrEqual(M.cases[h.now.case]!.held.all);
+    expect(h.mostHeldInAll.heldInView).toBeLessThanOrEqual(h.now.heldInView);
   });
 
   it('THE DRAW CALLS: the fifth way on every held body adds one picture a held baked body and two draw calls a picture; the trial costs the same', () => {
