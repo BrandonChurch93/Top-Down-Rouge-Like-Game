@@ -9,6 +9,7 @@
 // a weapon's shape yet (CONTRACT 3's `state.shapes`, granted for SCENE 18): until it does the painters are
 // proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { flareLaid } from './flare';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
@@ -40,12 +41,16 @@ function thrown(t: number): number {
   const u = 1 - clamp01(t);
   return 1 - u * u * u;
 }
-/** A piece laid twice, as the Greatsword's cut is: as paint at `body` of its alpha, then as light, added, at `glow`. */
+/**
+ * A piece laid twice, as the Greatsword's cut is: as paint at `body` of its alpha, then as light, added, at `glow`.
+ * Under the player's `flashing` reduced and off the light is NOT LAID and the paint stays at its strength
+ * (game-plan/GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and 7:09 PM MT; flare.ts).
+ */
 function twice(sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, body: number, glow: number): void {
   if (alpha <= 0) return;
   const a = alpha > 1 ? 1 : alpha;
   if (body > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, a * body, f.ax, f.ay, false);
-  if (glow > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, a * glow, f.ax, f.ay, true);
+  if (glow > 0 && flareLaid(sink)) sink.picture(name, x, y, sx, sy, rot, WHITE, a * glow, f.ax, f.ay, true);
 }
 /** A turn that is the place's own: two blasts side by side do not show one picture the same way up. The numbers are a hash's, not the game's. */
 function turnOf(x: number, y: number): number {

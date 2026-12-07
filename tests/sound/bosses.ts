@@ -10,6 +10,7 @@ import type { LevelId, RunStart, SimEvent, Vec } from '../../src/sim/index';
 import { bossFixture, hit, rideTo, tick, warn } from '../sim/boss/helpers';
 import { start } from '../sim/integration/bed';
 import type { BossFixture } from '../sim/boss/helpers';
+import { rideBegun } from './read';
 
 /** How long a ride with no blow lasts, in seconds of ticks: the script's own. */
 const RIDE_S = 180;
@@ -87,6 +88,7 @@ const bossOf = (f: BossFixture) => (f.state.boss ? f.state.enemies.find((e) => e
  * opening's end, then a blow of all its health on every tick until it is dead (or as long again).
  */
 export function bossRide(row: BossRow, rider: Rider, end: End): BossRide {
+  rideBegun();
   const f = bossFixture({ level: row.level });
   warn(f, row.fight);
   const length = f.ctx.ticks(RIDE_S);

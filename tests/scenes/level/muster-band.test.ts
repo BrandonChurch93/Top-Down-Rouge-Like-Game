@@ -16,7 +16,7 @@
 // Not a test of the view: the bed is laid at a view of 1 by name (ZOOM_NONE). Every number is read from the
 // data or from the made state; the lengths are the test's own, in shares of the ring's radius and in ticks,
 // and are no number of the game.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { kitCard } from '../../../src/data/index';
 import { ZOOM_NONE, addHazard, shapeBox } from '../../../src/sim/contract/index';
 import type { Hazard, HazardMark, State } from '../../../src/sim/contract/index';
@@ -24,6 +24,8 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { hazardLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../../../src/scenes/level/muster-band';
+import { ANY, lookFor, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (a named number of its own). */
@@ -194,6 +196,121 @@ describe('the Muster Line\'s row is seen where it hurts (card W4; the lead\'s ru
     for (const share of SHARES) {
       const list = m.model.list(m.state, share);
       for (const h of m.sides) expect(itemsOf(list, h).map((o) => [o.kind, o.mark]), `side ${h.id}, the picture at ${share}`).toEqual([['hazard', h.mark!.kind]]);
+    }
+  }, TEST_MS);
+});
+
+// THE BAND AS THE EFFECTS' PAINTER'S PICTURE (the scene's five answers to him of Dec 6, 2026, 4:16 PM MT, and
+// his ask of 4:50 PM MT for the side): where a painter answers the kind `burst`, the look 'muster.band' and
+// the form 'live', the band is listed for it IN PLACE OF the plain capsule: the capsule's two ends (the
+// first the gap's, the second the wall's) and its radius, the march's way in `angle`, the share of the march
+// done in `t`, and in `value` the side: 1 or -1, so that the way out from the gap is
+// (-sin(angle), cos(angle)) * value, on every band, a disc's too (where the rules cut a side's capsule to a
+// disc its two ends are one place and say no way).
+describe('the Muster Line\'s band as a picture of the effects\' painter (kind burst, look muster.band)', () => {
+  let painted = false;
+  const paint = (): void => {
+    register(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM, () => undefined);
+    painted = true;
+  };
+  afterEach(() => {
+    if (painted) unregister(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM);
+    painted = false;
+  });
+  /** The way out from the gap as the item says it. */
+  const outOf = (o: DrawItem): [number, number] => [-Math.sin(o.angle) * o.value, Math.cos(o.angle) * o.value];
+
+  it('the names are the ones said to the painter', () => {
+    expect([MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM]).toEqual(['burst', 'muster.band', 'live']);
+    expect(lookFor(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM)).toBeNull();
+  });
+
+  // The effects' painter's finding of Dec 6, 2026, 5:04 PM MT: the effects name the death's painter for the
+  // kind `burst` in every look and every form, so the register answers 'muster.band' with the death's
+  // painter on every tree with the effects installed. That line is no band's painter.
+  it('RED FIRST: a painter named for EVERY look of the kind (the death\'s) is no painter of the band: the plain capsule stands; the band\'s own line beside it is', () => {
+    const every = (): undefined => undefined;
+    register(MUSTER_BAND_KIND, ANY, ANY, every);
+    try {
+      expect(lookFor(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM)).toBe(every);
+      const m = made('live');
+      for (const h of m.sides) expect(itemsOf(m.model.list(m.state, 0), h).map((o) => [o.kind, o.mark]), `side ${h.id}`).toEqual([['hazard', h.mark!.kind], ['hazard', undefined]]);
+      paint();
+      for (const h of m.sides) expect(itemsOf(m.model.list(m.state, 0), h).map((o) => [o.kind, o.mark]), `side ${h.id}`).toEqual([['hazard', h.mark!.kind], [MUSTER_BAND_KIND, undefined]]);
+    } finally {
+      unregister(MUSTER_BAND_KIND, ANY, ANY);
+    }
+  }, TEST_MS);
+
+  it('RED FIRST: with a painter each live side is its printed mark and ONE band of the painter\'s in place of the plain capsule: ends, radius, the march\'s way, the share of the march, the side', () => {
+    paint();
+    const m = made('live');
+    for (const share of SHARES) {
+      const list = m.model.list(m.state, share);
+      m.sides.forEach((h, k) => {
+        const what = `side ${h.id}, the picture at ${share}`;
+        expect(itemsOf(list, h).map((o) => [o.kind, o.mark]), what).toEqual([['hazard', h.mark!.kind], [MUSTER_BAND_KIND, undefined]]);
+        const band = bandsOf(list, h)[0]!;
+        const s = h.shape;
+        const box = h.mark!.shape;
+        if (s.kind !== 'capsule' || box.kind !== 'box') throw new Error('the made row is no capsule, or its mark no box');
+        expect([band.x, band.y, band.x2, band.y2, band.size], what).toEqual([s.x0, s.y0, s.x1, s.y1, s.r]);
+        expect([band.look, band.form], what).toEqual([MUSTER_BAND_LOOK, MUSTER_BAND_FORM]);
+        // The march's way is the printed mark's own: its box runs along the march.
+        expect(band.angle, what).toBe(Math.atan2(box.hy, box.hx));
+        // The share of the march done, from the tick it went live to its end, at this picture.
+        expect(band.t, what).toBe(Math.min(1, Math.max(0, (m.state.clock.tick + share - h.liveAt) / (h.endAt - h.liveAt))));
+        expect([band.liveAt, band.endAt], what).toEqual([h.liveAt, h.endAt]);
+        // The side: 1 or -1, and by it the way out from the gap is the way from the first end to the second.
+        expect(band.value, what).toBe(SIDES[k]);
+        const out = outOf(band);
+        const length = Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
+        expect(length, what).toBeGreaterThan(0);
+        expect(out[0], what).toBeCloseTo((s.x1 - s.x0) / length);
+        expect(out[1], what).toBeCloseTo((s.y1 - s.y0) / length);
+      });
+      // Over every mark's fill and under every body, as the plain band is.
+      const bands = m.sides.map((h) => list.indexOf(bandsOf(list, h)[0]!));
+      const marks = list.map((o, i) => (o.kind === 'hazard' && o.mark !== undefined ? i : -1)).filter((i) => i >= 0);
+      const bodies = list.map((o, i) => (o.kind === 'enemy' || o.kind === 'rider' ? i : -1)).filter((i) => i >= 0);
+      expect(Math.min(...bands), `the picture at ${share}`).toBeGreaterThan(Math.max(...marks));
+      expect(Math.max(...bands), `the picture at ${share}`).toBeLessThan(Math.min(...bodies));
+    }
+  }, TEST_MS);
+
+  it('RED FIRST: a side the rules cut to a disc (its two ends one place) says its side all the same, by its printed mark', () => {
+    paint();
+    const m = made('live');
+    m.sides.forEach((h) => {
+      const s = h.shape as { x0: number; y0: number; r: number };
+      h.shape = { kind: 'capsule', x0: s.x0, y0: s.y0, x1: s.x0, y1: s.y0, r: s.r };
+    });
+    m.model.tick(m.state, []);
+    const list = m.model.list(m.state, 0);
+    m.sides.forEach((h, k) => {
+      const band = bandsOf(list, h)[0]!;
+      expect(band.kind, `side ${h.id}`).toBe(MUSTER_BAND_KIND);
+      expect([band.x, band.y], `side ${h.id}`).toEqual([band.x2, band.y2]);
+      expect(band.value, `side ${h.id}`).toBe(SIDES[k]);
+      // The way out from the gap points from the ring's middle line to this side's floor.
+      const box = h.mark!.shape as { x: number; y: number };
+      const ring = ringOf(m.state);
+      const out = outOf(band);
+      expect(out[0] * (box.x - ring.x) + out[1] * (box.y - ring.y), `side ${h.id}`).toBeGreaterThan(0);
+    });
+  }, TEST_MS);
+
+  it('the painter gone, the plain capsule stands again; in the tell and spent no band of the painter\'s', () => {
+    paint();
+    const m = made('live');
+    expect(m.sides.map((h) => bandsOf(m.model.list(m.state, 0), h)[0]!.kind)).toEqual([MUSTER_BAND_KIND, MUSTER_BAND_KIND]);
+    unregister(MUSTER_BAND_KIND, MUSTER_BAND_LOOK, MUSTER_BAND_FORM);
+    painted = false;
+    expect(m.sides.map((h) => bandsOf(m.model.list(m.state, 0), h)[0]!.kind)).toEqual(['hazard', 'hazard']);
+    paint();
+    for (const phase of ['tell', 'spent'] as const) {
+      const other = made(phase);
+      for (const h of other.sides) expect(bandsOf(other.model.list(other.state, 0), h), phase).toEqual([]);
     }
   }, TEST_MS);
 });
