@@ -1,5 +1,146 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T57 (FOR THE ROUND AFTER T55): THE GATE'S LINE M1 SAYS THE TESTS THAT FAILED AS MARKED; THE STEP AFTER A PUSH RIDES THE PROOF BUILD OF THE PACKS; A VIEW SET IN PART SAYS WHAT IT LACKS; THE TWO ROWS OF THE GATE; THE ROWS OF T55; THE QUICK CHECK'S COST (Dec 7, 2026; written 5:08 AM MT)
+
+ONE sha over the landed main of T55, 82bb60995024b81c7349015be89c2c66b506280a, held by a merge (the trailer in
+its message, 73ad1a7b). Four files of tools/ move (tools/gate.mjs, tools/lib/gate-host.mjs,
+tools/lib/gate2.mjs, tools/after-push.mjs), three of tests/tools/, and this report. No file of src;
+src/data/MANIFEST.json does not move. The sha, and the figures on its own tree, stand in the mail; the figures
+below are of the tree one commit before it, 2eba255c (this entry alone is laid over it).
+
+MEASURED on 2eba255c, alone (ps read before: nothing of the build's tools beside), Dec 7, 5:03 to 5:07 AM MT:
+`nice npx tsc --noEmit -p .` exit 0, 27 s; `node tools/pre-push.mjs` exit 0, 149 s, PASS (tests/tools 35
+files, 683 passed, 0 failed, 0 skipped, 92 s; tests/sim/contract 92 files, 675 passed, 23 s; the guards 4
+files, 42 passed, 32 s; the data set 0d23a57c1cc6 EQUAL to 16 stored rides); `node tools/skips.mjs --check`
+exit 0, 135 rows PASS; `node tools/after-push.mjs 82bb6099...` (print alone) exit 0: 7 paths moved, 0 of src,
+3 of tests, 4 of tools; `nice npm run build` exit 0, 46 s, 0 paths not relative, 0 outside addresses that
+could be loaded. NOT DONE: a whole npm test (no file of src moved); a whole gate; a GREEN ride of the proof
+build. PICKS of this rev: 1 (tools/after-push.mjs l.148).
+
+### (D) The step after a push ends with the proof build of the packs (the lead's yes of Dec 7, 4:57 AM MT)
+
+- THE CASE: the gate on main 6315bbcc read M13 FAIL at 4:53 AM, hours after the landing. No run of npm test
+  builds the proof build (its tests skip themselves with the switch off), so only the gate could find it.
+- tools/after-push.mjs: `--ride` ends with `node tools/packs.mjs`, the command the gate's M13 calls, held to
+  its exit code AND to its record out/work/packs/packs.json (exit 0 over a record that is not PASS is red).
+  `--ride packs` rides it alone; `--ride <folder> packs` rides both. The print names it in TO RIDE ("; and
+  the proof build of the packs (node tools/packs.mjs), which no run of the tests builds"); the last line
+  names it ("GREEN: the 2 folders the round moved passed, and the proof build of the packs", "RED: the proof
+  build of the packs red; the 2 folders the round moved passed"). Not in the quick check, as ruled.
+  tools/packs.mjs is untouched; its name of the record is read from it (PACKS.record), not typed twice.
+- PICK 1 of this rev (tools/after-push.mjs l.148, `proofRides`): the yes names the command and the step, not
+  which moved paths call for it. It rides wherever the round moved ANY path, since that night's red came by
+  pipeline/ and vite.config.ts and by no path of src/packs or tests/packs; where folders are named after
+  `--ride` it rides only by its own word. To undo: ask `r.src > 0` in that one function.
+- RED c2e1dd21 (with the word of (E)): tests/tools/after-push.test.ts and tests/tools/gate2.test.ts, 2 files
+  failed, 7 failed, 98 passed of 105 (5:02 AM). Cure 2eba255c: 105 passed.
+- MEASURED for real, alone, 5:03 AM, on c2e1dd21 with the cure in the working tree, over main 82bb6099's
+  tree: `node tools/after-push.mjs 82bb6099... --ride packs` exit 1 after 12 s, "the proof build of the
+  packs: rode 12 s; red: node tools/packs.mjs exit code 1; FAIL: the proof build ended with exit code 1
+  (out/work/packs/packs.json)", "RED: the proof build of the packs red". The cause printed above it: "Error:
+  boot-list: the build has 2 entries; the list is made for one page". So M13 is red on main 82bb6099 too
+  (MEASURED now, no longer STATED) until the sheets builder's cure lands. A GREEN ride of it: NOT MEASURED.
+- The mapper's row O1934 (the step not ridden on a real folder): the proof build is now ridden once for
+  real; a real folder of tests still is not. O1933 is answered by (B) below. O1932 stands as it was.
+
+### (E) A view set in part says what it lacks; the JUDGED red of the gate (the lead, Dec 7, 4:59 AM MT)
+
+- The gate on 6315bbcc said "1 fault: 1 view set in part: screens-menus.clip (level, second)". The config
+  row `units.screens-menus.views.clip` holds a ride of judged/ and a length, with level null and second
+  null. STATED, by read: `viewStands` (tools/lib/gate2.mjs l.1244) is right by kit/07-QUALITY-BAR.md l.97 to
+  call it set in part. The capture builder read the cause as his and cures his side; the gate's rule is
+  untouched. The order of a trace (4:56 AM) was withdrawn at 4:59 AM, the trace stopped, its one test edit
+  put back.
+- ONE WORD changed, said in my line of 5:00 AM ("it rides in T57 red first unless you say no"; no no came):
+  the brackets read as what the view HOLDS. Now: "1 view set in part: screens-menus.clip (lacks level,
+  second)". tools/lib/gate2.mjs, the one line of readJudged; no state moves.
+
+### The host and the disk
+
+- Free disk: 3,363 MB at 5:03 AM, 3,331 MB after the run of 5:03 to 5:07 AM (the bound said to me: stop
+  under 1,500 MB). The checkout of the movers' joined head 86ef8dca for the withdrawn trace cost 789 MB of
+  blobs (its fetch by sha with blob:none, 1 MB); I am back on my branch.
+- The merge of 82bb6099 with GIT_NO_LAZY_FETCH=1 stopped for one missing blob (6ca5fd3f) and left one file
+  deleted in the tree; put back by `git checkout -- .`, then a plain merge with nothing riding beside:
+  73ad1a7b, clean, the trailer in its message.
+- The first push of fe158d40 (Dec 6, 11:28 PM) was answered 503 by the host; the second passed.
+
+### (C) The two rows of the gate (the lead's order of Dec 6, 11:19 PM MT; ruled 11:25 PM)
+
+- ROW 1, `NOT MEASURED ON THIS HOST`. The scaffold builder's gate on main 6315bbcc printed it for M1: npm test
+  exit 0, 0 failed, and 2 skipped tests of tests/ui/carry.test.ts (l.81, l.114) whose titles say "skipped
+  where research/ is not checked out". STATED, by read: the kind is right as built. tools/lib/gate-host.mjs
+  names it (NOT_MEASURED), finds such a skipped test by its title's own words (HOST_SKIP, a marked PICK) and
+  turns a PASS over one into it (boundOf); the summary counts it neither pass nor fail and reads the phase
+  NOT GREEN, "not measured on this host: M1". It stands on the lead's ruling of Dec 6, 3:48 AM MT ("an unfit
+  host never turns a step green").
+- WHAT A SPARSE HOST CHECKS OUT: the one line `/research/round7/compose/layouts/`. MEASURED: 3,914 files,
+  100,522,968 bytes (95.87 MB) in tree 1113ff35 of 6315bbcc (gh api git/trees, recursive, not truncated: no
+  pack), 104 MB on disk. The whole folder and not a part: src/ui/carry-screen.mjs reads a screen's folder
+  from the tree wherever one stands. No fetch: the gate's read-list row `layouts` holds every blob of the
+  folder before npm test (MEASURED in my clone: holdBlobs asked 3,914, missing 0; on his host STATED).
+- MEASURED on 99e4d564 (the same layouts tree), Dec 6, 11:23 to 11:24 PM MT: the line added with
+  GIT_NO_LAZY_FETCH=1, `npx vitest run tests/ui/carry.test.ts`: 1 file, 10 passed, 0 skipped; my sparse list
+  then put back as it was. NOT MEASURED: a whole M1 with the folder out. RULED 11:25 PM: the gate's host
+  takes the line at the NEXT gate; the two tests stay as they are.
+- ROW 2, THE COUNT. The M1 line said "30630 tests passed"; the gate's own report by name held 30,665 passed
+  of 30,824 (143 skipped, 16 todo). No test is lost. The line took its count from the PRINT of npm test
+  (tools/gate.mjs l.1346 of 6315bbcc); the runner's print leaves out of "passed" each test marked it.fails
+  that failed as marked and names it apart, "N expected fail"; its report by name counts each as passed.
+  MEASURED on one file with both reporters at once (tests/ui/ink-middle.test.ts): print "Tests  2 passed | 1
+  expected fail (3)", report passed 3 of 3. The sum closes: 30,630 + 35 + 143 + 16 = 30,824.
+  The 35 is STATED: it is the sum's remainder and no eye has read "35 expected fail" in the print. The scaffold
+  builder owes me the print's two lines ("Test Files", "Tests") at his gate's end; they were not here when
+  this was written.
+- THE CURE (the lead's yes of 11:25 PM), red first: the words of the print's counts are made by
+  `printWords` of tools/lib/gate-host.mjs and laid in M1 by tools/gate.mjs: ", N tests passed, M failed as
+  marked (it.fails; the report by name counts them passed)", and of a red run ", F failed" as before. A print
+  with none marked reads to the letter as it did. `printCounts` counts them too (`asMarked`). No state of any
+  line moves. RED dc750e98: tests/tools/gate-host.test.ts 4 failed, 25 passed of 29. Cure fe158d40.
+
+### (A) The rows of T55 (99e4d5644df5b22a5d858cd6e793d6be4019a347, one commit over the joined head 83d12456; TAKEN Dec 6, 10:19 PM MT; in this main)
+
+- The trial of T55 stopped at its pre-push by 3 reds of tests/tools: the walk of the readers of git (two
+  readers of the mutation pictures with no row) and the list of skips (a todo of mark-none).
+- tools/lib/git-hold.mjs: rows of GIT_READERS for pipeline/mutation-pictures.mjs and
+  tests/data/mutation-pictures.test.ts (calls 1, held by `mutation-planning`); a new row of the read list,
+  `mutation-planning` (step M1, HEAD), whose paths tools/gate.mjs reads from `READS` of the script itself
+  (the planning's index, its composing script and its cache's writer): no path typed twice.
+- tests/tools/skips.list.ts: a row for the it.todo of tests/sim/enemies/mark-none.test.ts (owner
+  enemies_builder, by his mail of 10:09 PM; lifts: none, only a lead's order giving a giant to the enemies'
+  module); the row of tests/sim/rider/prev-at-rest.test.ts (it.fails) taken out: listed and gone.
+- MEASURED on it alone, 10:13 to 10:15 PM MT: tsc 0; skips --check 0; tests/tools 35 files, 675 tests, 671
+  passed, 4 failed: the four of the parts register, which the trial's own step writes anew before its
+  pre-push (the lead, 10:19 PM: not mine, not a fault of the tree). The trial's pre-push passed on it at
+  10:30 PM (the lead's word, STATED).
+
+### (B) The answer owed (the lead, Dec 6, 8:42 PM MT): which of build-same.test.ts (41 s) and pre-push.test.ts (27 s) could ride the guards' run alone
+
+- MEASURED on b83a273d, tests/tools alone, 73 s: tests/tools/build-same.test.ts 40.9 s, ONE test (it bundles
+  the site twice, by the real and by a linked node_modules); tests/tools/pre-push.test.ts 26.5 s, all of it
+  its beforeAll (the script started on its fixtures); its tests are 2 to 8 ms each. These two are why
+  tests/tools went from 46 s to over 100 s: the mapper's row O1933 asks for this.
+- STATED: on the bare call the quick check rides tests/tools AND the guards, so a file moved from the one
+  list to the other rides the same call: 0 s saved by the move itself.
+- build-same.test.ts could leave the quick check: it reads the build alone, and only vite.config.ts,
+  package.json, package-lock.json and what the bundle takes in can move it. It saves 41 s a call if it rides
+  in the step after a push and in the whole run, not before every push. My pick to offer, not built.
+- pre-push.test.ts stays: it tests the tool that is riding, and a broken quick check is found nowhere else
+  before a push.
+- tests/tools as a whole rides at every joining: its walks (the readers of git, the skips, the parts) are
+  the ones other builders' pieces turn red, as in the trial of T55.
+
+### A red of the gate on main 6315bbcc that is not the gate's: M13 (said to the lead Dec 7, 4:56 AM MT)
+
+- The scaffold builder's gate printed M13 FAIL at 4:53 AM: "npm run packs exit code 1, not built: 28 names
+  with no test", with a dist written. MEASURED in my clone, alone, 4:55 AM, on fe158d40: `node
+  src/packs/build/build.mjs --packs on --out out/work/packs/dist` ends with exit 1 after 12 s, "[plugin
+  boot-list] Error: boot-list: the build has 2 entries; the list is made for one page"
+  (pipeline/art/boot-list.mjs l.264, in writeBundle, after every file is written). The proof build has two
+  entries by design. The gate reads right (tools/packs.mjs l.62, l.88). The same blob (baad67e5) stands on
+  main 82bb6099, and the same red rode there at 5:03 AM: see (D). Not mine to cure: the lead ordered it from
+  the sheets builder at 4:56 AM, tools/packs.mjs to stay as it is.
+
 ## T56 (FOR THE CUT OF T55): THE QUICK CHECK HOLDS THE CONTRACT, THE GUARDS AND THE DATA SET; THE STEP AFTER A PUSH; THE LIST OF SKIPS REFILLED (Dec 6, 2026; written 8:26 PM MT)
 
 ONE sha over the landed main of T54, 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8, held by a merge (838ec485, the
