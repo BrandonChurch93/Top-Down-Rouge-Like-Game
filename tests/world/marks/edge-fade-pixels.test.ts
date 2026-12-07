@@ -28,8 +28,16 @@
 //     in the picture with the lines not listed and dark as built).
 //     PICK (no line of the plan names a hairline of the listing; kit/FAULTS.md, "flicker or pop"): the lap.
 //     To undo: lay the stretches `over` as broad as before in edge-fade.ts (fadedLine, `inside`).
-//     NOT ASKED, AND SAID: a ring's whole stretches (a `sector` and straight boxes: what the scene's made
-//     shape rounds off a ring is the scene's, UNKNOWN here); the fades (they are no whole strength).
+//     THE FADES TOO (law 2; STATED: the same stills with the whole stretches cured, the computer, 48 steps:
+//     of the pixels that stand off the picture with the lines not listed where the whole lines' listing
+//     changes nothing, 321 were left of 539, 296 of them within 40 px of the knight's box, at the fades): A
+//     FADE OF A CUT STRAIGHT PIECE, AND EVERY FLAT STEP OF ONE, LIES INSIDE THE BARE PART OF ITS LINE BY THE
+//     LAP ON EITHER SIDE as the whole stretch beside it does. So the dark fade and the pale one share no
+//     side any more by a quarter of a device pixel (the lead's word of Dec 7, 2026, 5:44 AM MT, "the dark
+//     box as broad as the dark line alone, the pale box beside it, one shared straight side", is bent by
+//     that much where a device pixel is said: SAID TO THE LEAD with the hand-in, his to rule).
+//     NOT ASKED, AND SAID: a ring's whole stretches and fades (a `sector` and straight boxes: what the
+//     scene's made shape rounds off a ring is the scene's, UNKNOWN here); the shapes of a join (`tri`).
 //
 // (2) THE SLIVER WHERE TWO STRAIGHT RUNS OF A FADE MEET ON A BEND (edge-fade.ts, the file's head: "Two
 //     straight boxes that meet on a bend lie over one another ... by a sliver beside their ends and are
@@ -87,7 +95,7 @@ const bodyAt = (x: number, y: number): LaidBox => ({ x0: x - BODY.halfWide, y0: 
 const same = (a: Part, b: Part): boolean => a.shape === b.shape && a.x === b.x && a.y === b.y && a.sx === b.sx && a.sy === b.sy && a.rot === b.rot && a.colour === b.colour && a.alpha === b.alpha && a.p0 === b.p0 && a.p1 === b.p1;
 const wholeBox = (p: Part): boolean => p.shape === 'box' && p.alpha === 1;
 
-describe('a whole stretch of a cut straight piece lies inside the bare part of its line as it came, by the lap on either side (law 1)', () => {
+describe('a whole stretch of a cut straight piece and a fade of it lie inside the bare part of the line as it came, by the lap on either side (laws 1 and 2)', () => {
   // Marks with straight sides longer than a body: a lane, a cone, a lane with round ends.
   const MARKS: Record<string, WorldItem> = {
     'a lane with square ends': item('hazard', { look: 'capsule.Heavy', ...AT, x2: AT.x + 1.6, y2: AT.y + 0.6, size: 0.3, ...LIVE }),
@@ -127,7 +135,7 @@ describe('a whole stretch of a cut straight piece lies inside the bare part of i
 
   for (const [window, px, points] of WINDOWS) {
     for (const [name, mark] of Object.entries(MARKS)) {
-      it(`${name}, on ${window}: every whole stretch a box leaves of a side lies inside the side's bare part by the lap on either side, and by no more`, () => {
+      it(`${name}, on ${window}: every whole stretch a box leaves of a side, and every fade of it, lies inside the side's bare part by the lap on either side, and by no more`, () => {
         const lap = STRIP.lap / px;
         const whole = edges(mark, px, points, null);
         let stretches = 0;
@@ -142,17 +150,21 @@ describe('a whole stretch of a cut straight piece lies inside the bare part of i
             // The side itself is laid no more as it came: the box cuts it.
             expect(cut.some((p) => same(p, side)), 'the box cuts the side').toBe(false);
             let mine = 0;
+            let fading = 0;
             for (const p of cut) {
-              if (!wholeBox(p) || p.colour !== colour || whole.some((w) => same(w, p))) continue;
+              if ((p.shape !== 'box' && p.shape !== 'fade') || p.colour !== colour || whole.some((w) => same(w, p))) continue;
               // A stretch of the side: turned as the side, its middle on the side (a ring's whole stretches
               // are straight boxes too, about other middles: not asked, the file's head).
               const at = against(side, p.x, p.y);
               if (Math.abs(Math.sin(side.rot - p.rot)) > SAME || Math.abs(at.across) > Math.abs(side.sy) / 2 || Math.abs(at.along) > Math.abs(side.sx) / 2 + Math.abs(p.sx)) continue;
-              mine++;
-              expect(at.across - Math.abs(p.sy) / 2, 'inside the bare part by the lap on the one side, and by no more').toBeCloseTo(bare[0] + lap, CLOSE);
-              expect(at.across + Math.abs(p.sy) / 2, 'inside the bare part by the lap on the other side, and by no more').toBeCloseTo(bare[1] - lap, CLOSE);
+              const what = wholeBox(p) ? 'a whole stretch' : 'a fade';
+              if (wholeBox(p)) mine++;
+              else fading++;
+              expect(at.across - Math.abs(p.sy) / 2, `${what} inside the bare part by the lap on the one side, and by no more`).toBeCloseTo(bare[0] + lap, CLOSE);
+              expect(at.across + Math.abs(p.sy) / 2, `${what} inside the bare part by the lap on the other side, and by no more`).toBeCloseTo(bare[1] - lap, CLOSE);
             }
             expect(mine, 'the box leaves a whole stretch of the side').toBeGreaterThan(0);
+            expect(fading, 'and a fade of it').toBeGreaterThan(0);
             stretches += mine;
           }
         }
