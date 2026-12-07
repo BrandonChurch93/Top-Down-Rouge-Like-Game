@@ -2,6 +2,19 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 8:33 PM MT: HAND-IN FOR T55: 019ad5ff610d553390a3aff49f2d6e7a6114a730 (main 6315bbcc merged into a8da4efb)
+
+- THE LEAD (8:19 PM, STATED): round T54 is landed as main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8; merge it, hand in one sha by 9:35 PM for T55; the trailer check before every push; then O1500's strip on this main.
+- THE SHA: 019ad5ff610d553390a3aff49f2d6e7a6114a730 on origin agent/signs-a-pure-doors (ls-remote MEASURED), a merge of main 6315bbcc into a8da4efba50dcc97428cdd5081989e279ffe9a58, no conflict; tree 393a48c1905663d5f2d876b107c40ae4e53238b1.
+- MEASURED on its own tree, alone on my machine, niced, 8:19:48 to 8:32:53 PM: `npx tsc --noEmit -p .` exit 0; my quick list 335 files passed, 4 skipped, 6,051 tests passed, 37 skipped, 12 todo, 0 failed; `npm run build` exit 0 (0 paths not relative, 0 outside addresses); the 11 mutants of src/sim/cards/told.ts and src/sim/chests/after.ts over tests/sim/cards and tests/sim/chests: 11 of 11 red, tree clean after.
+- THE TRAILER CHECK (MEASURED): `git log 6315bbcc..HEAD` with the lead's format, 17 lines, 0 with an empty middle field, the merge included.
+- src/data: tree 14058454 on the sha and on main (MEASURED by rev-parse); src/data/MANIFEST.json does not move.
+- NOT RUN: the whole npm test; the 14 stage-fact mutants on this tree (last MEASURED on 9b23475d).
+- PICKS: none new. Standing: chestTold tells none and does not throw for a change not ready (exact-rules l.61, D8); the kept probe pins no digest.
+- DISK: 3,858 MB free before the fetch (said to the lead, under 4 GB), 3,690 MB after the runs (MEASURED).
+- MAILED: the lead (the hand-in) and the second helper (the sha I owed him), 8:33 PM.
+- NEXT: O1500's strip on main 6315bbcc.
+
 ## Dec 6, 2026, 6:57 PM MT: a8da4efb TAKEN in the place of 9b23475d; my next row is O1500's strip, begun at the landed main's name
 
 - THE LEAD (6:53 PM, STATED): a8da4efb TAKEN for the round after T54 in the place of 9b23475d (it holds it whole); the outside line in tests/app/card-share.test.ts stands; 549dfb27 is in the landing head aa73b7e9 (cut 6:46 PM). At his name of the landed main: merge it into a8da4efb, measure again (tsc, the quick list, build, the mutants), hand in ONE sha. c2d19355 rides J2's head.
