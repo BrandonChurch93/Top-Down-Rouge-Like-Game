@@ -1,8 +1,9 @@
 // The boss's body in the rider's sums of where a heading takes him (the lead's ruling of Dec 7, 2026, 4:11 AM
 // MT: "(2) THE BOSS BODY: where a heading takes him is where a boss body leaves him, as bots/solids.ts does for
 // the field solids ... behind a switch of its own, OFF as the default ... red first, on the policy alone"). The
-// switch is MindOptions.bossBody (bots/policy.ts), off when absent, and on in every rider a file of bots/ makes
-// (RIDES_WITH; his ruling of 5:20 AM MT). What it answers (work/reports/
+// switch is MindOptions.bossBody (bots/policy.ts), off when absent, and off in every rider a file of bots/ makes
+// (RIDES_WITH, empty by his ruling of 6:39 AM MT: on the join's rules he cleared LA1.5 less often with it on).
+// What it answers (work/reports/
 // riders_builder.md, RIDERS-AZ): he took the gap in the middle of the Powder Badger's four rings for clear
 // ground and the body that fills it for nothing, rode a ring he had read at the Badger and was held at its body
 // inside the ring (game-plan/ENEMIES-bosses.md, card Bo3: "There is no room beside it that a rider can count
@@ -75,11 +76,15 @@ describe('the boss\'s body: where a heading takes him is where the body leaves h
   }, LOOP_MS);
 
   // The lead's ruling of Dec 7, 2026, 5:20 AM MT: "(2) bossBody: GOES ON for every rider the tables are made by
-  // ... ONE more sha over bd54a2cc that turns it on where the riders are made, red first".
-  it('is on in every rider a file of bots/ makes: each makes him with RIDES_WITH, which turns this switch on and no other', () => {
-    expect(RIDES_WITH).toEqual({ bossBody: true });
-    expect(makeMind({ ...RIDES_WITH, data, seed: 1, score, recipes, modelWay: false, lord: false }).bossBody).toBe(true);
-    expect(makeMind({ ...RIDES_WITH, data, seed: 1, score, recipes, modelWay: false, lord: false }).keptArc).toBe(false);
+  // ... ONE more sha over bd54a2cc that turns it on where the riders are made, red first"; turned by his ruling
+  // of 6:39 AM MT: "A switch is on for the riders the tables are made by only where the same twenty, on the
+  // rules that land, do not fall under the row with it off ... RIDES_WITH empty, the switch kept and off".
+  it('every rider a file of bots/ makes is made with RIDES_WITH, which is empty: this switch and every other is off in him', () => {
+    expect(RIDES_WITH).toEqual({});
+    const made = makeMind({ ...RIDES_WITH, data, seed: 1, score, recipes, modelWay: false, lord: false });
+    expect(made.bossBody).toBe(false);
+    expect(made.keptArc).toBe(false);
+    expect(made.aimArc).toBe(false);
     const dir = resolve(__dirname, '../../bots');
     const count = (text: string, word: string): number => text.split(word).length - 1;
     const makers = readdirSync(dir)

@@ -26,7 +26,7 @@ export const SKILL_STREAM = 'bots.skill';
 /**
  * What the rider does, for the head of the table: the table says which rider its rows are of.
  */
-export const RIDER_NOTE = 'The rider of these rows (bots/policy.ts, the mends of Dec 2, 2026 after the first table): he rides for the nearest loose thing no body stands over; with nothing loose in sight he rides back to the nearest thing he left (the ground holds no more than `gem_merge_over` gems, and past it a kill\'s XP joins a gem already lying, however far); after a hit that landed he rides out through the bodies while the grace of that hit runs (BALANCE-feel.md l.251; the manager\'s word of 8:05 PM MT); every loose thing in sight pulls him, so a pile outweighs one gem; with nothing free to gather he fights an elite in sight, standing inside his first weapon\'s reach of it, and else rides round the crowd that stands over the gems. By the mends of Dec 3, 2026: a mark that carries an effect and never hurts is no attack to him; a food, a horn, a keg or a phial is his goal until he touches it, and a thing that lies nearer than his look ahead he rides onto; inside a locked ring a thing his look ahead cannot come to is no goal, and he rides round the boss. By the lead\'s ruling of Dec 7, 2026: the place a heading takes him to is where the body of the fight\'s boss leaves him, as a solid of the field does (the switch bossBody, on in every ride of bots/; till then he reckoned his way through that body and was held at its rim). The rider of the first table (bots/out at c314eb5) did none of these but the first.';
+export const RIDER_NOTE = 'The rider of these rows (bots/policy.ts, the mends of Dec 2, 2026 after the first table): he rides for the nearest loose thing no body stands over; with nothing loose in sight he rides back to the nearest thing he left (the ground holds no more than `gem_merge_over` gems, and past it a kill\'s XP joins a gem already lying, however far); after a hit that landed he rides out through the bodies while the grace of that hit runs (BALANCE-feel.md l.251; the manager\'s word of 8:05 PM MT); every loose thing in sight pulls him, so a pile outweighs one gem; with nothing free to gather he fights an elite in sight, standing inside his first weapon\'s reach of it, and else rides round the crowd that stands over the gems. By the mends of Dec 3, 2026: a mark that carries an effect and never hurts is no attack to him; a food, a horn, a keg or a phial is his goal until he touches it, and a thing that lies nearer than his look ahead he rides onto; inside a locked ring a thing his look ahead cannot come to is no goal, and he rides round the boss. He reckons his way through the body of a fight\'s boss, which the rules hold him at the rim of (the switch bossBody, which reckons that body as a solid of the field, is built and OFF in every ride of bots/ by the lead\'s ruling of Dec 7, 2026: with it on he cleared LA1.5 less often). The rider of the first table (bots/out at c314eb5) did none of these but the first.';
 
 /** The health class word of an elite, as the contract's Enemy.hpClass holds it. */
 export const ELITE_CLASS = 'Elite';
@@ -237,9 +237,15 @@ export interface MindOptions {
  * rode into a body the fight names as solid, a fault of the rider and not of the level; no number of the game
  * moves"). Each maker spreads it into its own makeMind: a table, a record of the campaign and a stored ride are
  * of one rider. A mind made with no word of a switch has it off (makeMind): the scenes of the policy's tests say
- * which they ride with. keptArc is not here: it stays off as worded (the same ruling). To undo: an empty object.
+ * which they ride with. keptArc is not here: it stays off as worded (the same ruling).
+ * EMPTY since the lead's ruling of Dec 7, 2026, 6:39 AM MT ("A switch is on for the riders the tables are made
+ * by only where the same twenty, on the rules that land, do not fall under the row with it off ... RIDES_WITH
+ * empty, the switch kept and off"): on the rules of the join the twenty first rides of LA1.5 cleared 13 times
+ * with bossBody off and 5 with it on (work/reports/riders_builder.md, RIDERS-BD). bossBody stays a switch of
+ * the mind, off; every maker still spreads this object, whatever it holds. To put it on again: `{ bossBody:
+ * true }`, in a round that stores the rides anew.
  */
-export const RIDES_WITH = { bossBody: true } as const satisfies Partial<MindOptions>;
+export const RIDES_WITH = {} as const satisfies Partial<MindOptions>;
 
 export function makeMind(options: MindOptions): Mind {
   return {
