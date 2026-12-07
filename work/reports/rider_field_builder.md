@@ -1,3 +1,43 @@
+## Dec 6, 2026, 11:21 PM MT: THE O902 STRIP (the lead's order of 10:49 PM): a giant's warning through the lock on the computer and the upright phone, after the cure; a side branch, never to land
+
+Side branch `agent/rider-field-o902-strip`, c31cc0b63d4ee4a1167bfd1fcef23df5ead9e026, one commit over
+e414482a (the sha the lead took at 11:07 PM, which stands untouched). MANIFEST not moved. Free disk 3315 MB
+(MEASURED, 11:19 PM). Its files, all under tests/sim/rider/still/o902/: four strips (JPEG, 2.69, 2.70, 2.78 and
+2.83 MB), a proof.json a strip, the script o902-strip.py, the throwaway ride, a README. No film is kept.
+
+HOW (MEASURED, each run by me on the tree of e414482a, 11:03 to 11:19 PM MT, one run at a time)
+- The ride: the judged start of LA1.1 of the window, the bed's rider on every step, kept alive, to 60 steps
+  past the first lock: the first giant (Giant Boar Raider, r 6, the warning from 5:00). Seeds of the bed's
+  rider tried until both kinds were had in both windows: 20261202, 20261203 (wide), 20261203, 20261204 (phone).
+  The stored judged rides could NOT be played from their own inputs on this tree (they part at T, as said).
+- The pictures: `npm run view -- --replay <ride> --tick <the warning's first step> --clip 3.6 --fps 10
+  --keep-frames --no-still --window wide|phoneUpright`: 36 of the game's own pictures a strip, every sixth
+  step, from the warning's first step to 30 steps past the lock.
+- The proof: the script takes the sha256 of every picture and ends with 1 where two neighbours are equal. All
+  four ended with 0: 35 of 35 pairs differ in each.
+
+THE FIGURES WRITTEN ON THE STRIPS (the ride's own rows; STATED, no test holds them)
+| strip | ring off him, most | knight on the glass, a step, warning | his own ride | picture over the ground, warning | from the lock |
+| computer, slide (1920 px wide) | 1.70 L | 2.37 px | 5.45 px | 5.83 px | 8.66 px a step for 12 steps, then 0 |
+| computer, open | 0.00 L | 1.91 px | 5.36 px | 6.19 px | 2.15 px, then 0 |
+| upright phone, slide (1179 px wide) | 2.32 L | 2.66 px | 6.43 px | 8.28 px | 5.88 px (it follows him) |
+| upright phone, open | 0.00 L | 2.95 px | 6.57 px | 8.85 px | 6.44 px (it follows him) |
+
+SEEN (each strip looked at whole, and cells of each at full size)
+- Computer: in every picture of the warning the knight is at the picture's middle and the faint ring is whole
+  in the picture. In the slide strip the ring stands visibly beside him and the picture does not go after
+  it. At the lock the giant stands inside, the picture goes over to the ring's middle within two pictures (12
+  steps) and rests; the risen wall is whole in the picture.
+- Upright phone: the knight is at the middle through the warning. The ring is 12 L across in a window 12.2 L
+  wide, so wherever it slides a side of it is cut by the picture's edge (seen from 0.46 L off him on), and its
+  top lies under the name plate. From the lock the picture does not rest on the centre: it follows him side
+  to side (the blended axis of BALANCE-feel.md l.176 for a ring wider than the window, not touched by the
+  cure; STATED by the code's own words), so 12 to 30 steps past the lock the ring's far side and a part of
+  the giant are out of the picture and the edge arrow points at him.
+
+UNKNOWN: how it reads in motion (a strip is ten pictures a second, no film was kept); a lord's and the Runner's
+warning; the iPad and the sideways phone.
+
 ## Dec 6, 2026, 11:03 PM MT: ONE SHA OVER THE T55 TRIAL HEAD: T, the O902 cure, the trial head 9909ab68 merged under, the contract builder's 4b88ec4a, and O297'S LINE (a body its boss holds harmless lands no touch)
 
 Branch `agent/rider-field-o447`. Over ac9ae0c7 (the O902 cure, the entry below): two merges, the RED of O297,
