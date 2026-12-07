@@ -1232,6 +1232,57 @@ try {
       await w.context.close();
     }
   }
+  // THE QUARRELMASTER'S CRANK GLINT, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's order of Dec 7, 2026, 5:57 AM MT; dev.ts, watchCrank, crankWrap; dev/crank.ts).
+  // --crank scan:<to> rides to that tick and writes every tick the rules' crank spun or had ticks left (crank-scan-<window>.json).
+  // --crank 14000[,..] makes five stills of each tick of one ride: `bare` (this main: no glint), the sheet's offers `A`, `B`, `C`, and `twin` (the measure's
+  // twin: the handle half a turn on, no glint); with --crankcalm also `bareoff` and `off` (this main, and the offer C, under the player's `flashing` off). The knuckle's place on the weapon
+  // is read here from the bodies' painter's own files (the keys' canvas px of layers.json and layers/index.json, the px of a L from the made pivot of
+  // src/world/bodies/big/layers.json), so no number of it is typed.
+  if (typeof a.crank === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const by = 'the dev page on a real fight: the rules\' own window of the crank (read, never written); the glint is the draft painter of dev/crank.ts laid after the body\'s own painter of the game (dev.ts, crankWrap); nothing of it in the game';
+    const PART = 'body-la1-brigand-quarrelmaster', src = at(`assets-src/${PART}`);
+    const lay = JSON.parse(readFileSync(`${src}/layers.json`, 'utf8')), idx = JSON.parse(readFileSync(`${src}/layers/index.json`, 'utf8'));
+    const made = JSON.parse(readFileSync(at('src/world/bodies/big/layers.json'), 'utf8')).parts[PART];
+    const pxL = (idx.bow.pivot[1] - idx.canvas.footY) / made.pivotL[1];
+    const from = (pt, pivot) => [(pt[0] - pivot[0]) / pxL, (pt[1] - pivot[1]) / pxL];
+    const points = { plain: from(lay.crank.knuckle, idx.bow.pivot), stronger: lay.dreadCrank && idx.dreadBow && idx.dreadBow.pivot ? from(lay.dreadCrank.knuckle, idx.dreadBow.pivot) : undefined };
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      if (a.crank.startsWith('scan:')) {
+        const to = Number(a.crank.slice(5));
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [to]);
+        const log = await w.page.evaluate(() => window.effectsDev.crankLog());
+        writeFileSync(`${OUT}/crank-scan-${name}.json`, JSON.stringify({ window: name, seed, level: typeof a.level === 'string' ? a.level : null, end: got.end, points, canvasPxPerL: pxL, ...log }));
+        console.log(`effects still: ${name}: ${log.ticks.length} ticks of the crank heard to tick ${log.tick} (${got.end}); a fight's body stood from tick ${log.stoodAt} (${log.card})`);
+        await w.context.close();
+        continue;
+      }
+      const ticks = a.crank.split(',').map(Number).sort((x, y) => x - y);
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, points, canvasPxPerL: pxL, mode: by };
+        for (const what of ['bare', 'A', 'B', 'C', 'twin', ...(a.crankcalm ? ['bareoff', 'off'] : [])]) {
+          const shot = await w.page.evaluate(([o, pts]) => {
+            const d = window.effectsDev;
+            d.sceneMotion(false, o === 'off' || o === 'bareoff' ? 'off' : null);
+            d.crankGlintAs(o === 'bare' || o === 'bareoff' || o === 'twin' ? null : o === 'off' ? 'C' : o, pts, o === 'twin');
+            const counts = d.show(1);
+            return { url: d.png(1), unpainted: counts.unpainted, seen: d.crankSeen(), knight: d.riderNow() };
+          }, [what, points]);
+          const file = save(`crank-${name}-t${t}-${what}.png`, shot.url);
+          facts.push({ ...base, file, what, unpainted: shot.unpainted, seen: shot.seen, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        }
+        await w.page.evaluate(() => { window.effectsDev.sceneMotion(false, null); window.effectsDev.crankOff(); });
+      }
+      writeFileSync(`${OUT}/crank-${name}.json`, JSON.stringify(facts));
+      await w.context.close();
+    }
+  }
   // --kegsride scan:<to> rides to that tick and writes every ring and rolling keg the page saw of his bag (kegsride-scan-<window>.json);
   // --kegsride 13000[,..] makes three stills of each tick: `bare` (this main: the rules' rings and lane, no keg), `kegs` (the draft's kegs) and `alone` (each keg's own picture and nothing else of it: what a size is measured on).
   if (typeof a.kegsride === 'string') {

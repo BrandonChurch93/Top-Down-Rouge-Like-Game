@@ -75,6 +75,15 @@ import { BOMBARDIER_KEY } from '../../../sim/boss/bombardier';
 import { soundCues } from '../../../data/index';
 import { ogreBoot, ogreDust, ogreDustPieces } from './ogre';
 import type { OgreDustWay } from './ogre';
+import { crankGlint, crankGlintFacts } from './crank';
+import type { CrankGlintWay, CrankSpin } from './crank';
+import { CRANK_WIND_KEY, crankSpins } from '../../../sim/boss/marksman-la1';
+import { MARKSMAN_KEY } from '../../../sim/boss/marksman';
+import { QUARRELMASTER_PART, aimMarginRad, aimOf, bigMomentOf, bowAt, layeredPainter, layeredPoseAt, quarrelmasterBody, shoulderOf, strongerLaid } from '../../bodies/big/index';
+import type { LayeredBody } from '../../bodies/big/index';
+import { DOWN_FRAME, STRONGER_DOWN_FRAME } from '../../bodies/big/layered';
+import { STRONGER_PICTURE } from '../../bodies/big/big';
+import { FLAG } from '../../index';
 import { PROP as FIELD_PROP } from '../../../sim/field/index';
 import type { BombardierOwn } from '../../../sim/boss/bombardier';
 import type { KegBlast, KegFlight, KegRoll, KegView } from './kegs';
@@ -588,6 +597,81 @@ function withOgreDust(st: State): State {
     twins.push({ id, slot: -1, weapon: PYRE_LOOK, form: 'base', from: s.tick, until: now, phase: 'live', shape: { kind: 'ring', x: s.x, y: s.y, rInner: 0, rOuter: s.r } });
   }
   return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
+}
+/**
+ * THE QUARRELMASTER'S CRANK GLINT OF A SHEET (dev/crank.ts; the lead's order of Dec 7, 2026, 5:57 AM MT; nothing of the game). The page reads the rules' own
+ * window (src/sim/boss/marksman-la1.ts: `crankSpins`, the ticks left under the fight's own key) and never writes it. The scene of this main says no word of
+ * the spin on his item, so the page stands in for it: his body's painter of the game is wrapped (the scene's own item, the body's own picture first), and
+ * after it the draft's glint is laid where the handle's knuckle lies, reckoned as the bodies' painter lays the weapon (../../bodies/big/layered.ts,
+ * layeredPainter: the shoulder of the key, the weapon turned about it; the knuckle's place on the weapon is handed in by the still job, which reads it from
+ * the body's own source files: no number is typed here). THE TWIN of a measure: the same body drawn with the handle half a turn on and no glint; where it and
+ * the game's picture differ is the handle's own sweep AS DRAWN, against which a sheet's script reads the glint's place.
+ */
+type CrankPoints = { plain: readonly number[]; stronger?: readonly number[] };
+interface CrankTick { tick: number; left: number; spins: boolean; phase: string; attack: string }
+const CRANK_TWIN_TURN = 0.5;
+const crankTicks: CrankTick[] = [];
+let crankWatchedAt = -1;
+let crankWay: CrankGlintWay | null = null;
+let crankTwin = false;
+let crankPoints: CrankPoints | null = null;
+let crankInner: WorldPainter | null = null;
+let crankLook: { look: string; form: string } | null = null;
+let crankBody: LayeredBody | null = null;
+let crankSaid: Record<string, unknown> | null = null;
+const crankWhole = (): number => ticksOf(settingNumber('quarrel.crank_wind_s'));
+function crankNow(st: State): { left: number; spins: boolean; phase: string; attack: string } | null {
+  const fight = st.boss;
+  const own = fight ? (fight.own as Record<string, unknown>)[CRANK_WIND_KEY] as { left?: number } | undefined : undefined;
+  if (!fight || own === undefined) return null;
+  const bag = (fight.own as Record<string, unknown>)[MARKSMAN_KEY] as { phase?: unknown; attack?: unknown } | undefined;
+  let spins = false;
+  try { spins = crankSpins(fight); } catch { spins = false; }
+  return { left: Number(own.left ?? 0), spins, phase: String(bag?.phase ?? ''), attack: String(bag?.attack ?? '') };
+}
+function watchCrank(st: State): void {
+  const now = st.clock.tick;
+  if (now < crankWatchedAt) crankTicks.length = 0;
+  crankWatchedAt = now;
+  const c = crankNow(st);
+  if (c && (c.left > 0 || c.spins)) crankTicks.push({ tick: now, ...c });
+}
+const turnedBy = (x: number, y: number, a: number): [number, number] => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+function crankWrap(item: WorldItem, sink: WorldSink): void {
+  const body = (crankBody ??= quarrelmasterBody(QUARRELMASTER_PART));
+  if (crankTwin) {
+    layeredPainter({ ...body, lay: (pose, at, aim, now) => { const laid = body.lay(pose, at, aim, now); return laid.bow ? { ...laid, bow: { ...laid.bow, turn: laid.bow.turn + CRANK_TWIN_TURN } } : laid; } }, frameInfo)(item, sink);
+    return;
+  }
+  crankInner?.(item, sink);
+  const st = need().state, fight = st.boss;
+  if (!fight || fight.enemyId !== item.id) return;
+  const c = crankNow(st), l = body.layers, now = sink.now ?? st.clock.tick;
+  const at = bigMomentOf(item, FLAG.open, FLAG.stunned);
+  const pose = layeredPoseAt(body, at, now);
+  const plain = body.lay(pose, at, aimOf(item.angle, item.facing, aimMarginRad()), now);
+  const laid = at.picture === STRONGER_PICTURE ? strongerLaid(plain, l, (name) => !!frameInfo(`${body.part}/${name}`)) : plain;
+  const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
+  let place: { x: number; y: number } | null = null, frame: string | null = null;
+  if (laid.bow) {
+    const strong = laid.bow.strong === true;
+    const bow = bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of, strong);
+    frame = bow.frame;
+    const pts = strong ? crankPoints?.stronger : crankPoints?.plain;
+    if (pts && bow.frame !== DOWN_FRAME && bow.frame !== STRONGER_DOWN_FRAME) {
+      const s = shoulderOf(l, laid.body), tall = 1 + pose.squash;
+      const [sx, sy] = turnedBy((s[0] + bow.dx) * scale, (s[1] + bow.dy) * scale * tall, pose.tilt);
+      const [kx, ky] = turnedBy((pts[0] ?? 0) * scale, (pts[1] ?? 0) * scale, bow.rot);
+      place = { x: item.x + (sx + kx) * item.facing, y: item.y + sy + ky };
+    }
+  }
+  const whole = crankWhole();
+  const spin: CrankSpin | null = c && c.spins && place ? { x: place.x, y: place.y, scale, spent: Math.max(0, whole - c.left), whole, perSecond: ticksOf(1), mostPerS: settingNumber('chest_flashes_most_per_s') } : null;
+  if (spin && crankWay) crankGlint(frameInfo, crankWay, spin, sink);
+  crankSaid = {
+    id: item.id, x: item.x, y: item.y, size: item.size, facing: item.facing, state: at.state ?? null, clip: pose.clip, key: pose.key, bodyKey: laid.body, frame, turn: laid.bow ? laid.bow.turn : null,
+    rad: laid.bow ? laid.bow.rad : null, scale, knuckle: place, rules: c, wholeTicks: whole, spentTicks: spin ? spin.spent : null, laid: spin && crankWay ? crankWay : null, glint: spin ? crankGlintFacts(frameInfo, spin) : null,
+  };
 }
 /** The ticks since the pop went off (`own.at`: the tick of the death for a Sapper the rider felled, the chain's delay later for a link; MEASURED on a ride: the page's clock after the step of a death reads the death's own tick). */
 const popAgo = (p: PopSeen, now: number): number => now - p.at;
@@ -1261,6 +1345,7 @@ const effectsDev = {
       watchKegs(sim.state);
       watchPops(sim.state);
       watchSteps(sim.state, report.events);
+      watchCrank(sim.state);
       const spreads: { x: number; y: number }[] = [];
       for (const e of report.events) {
         if (e.type === 'enemyKilled') {
@@ -2340,6 +2425,41 @@ const effectsDev = {
       return { tick: s.tick, age: st.clock.tick - s.tick, t: (st.clock.tick - s.tick) / life, way: s.way, body: { ...px(s.x, s.y), rPx: Math.round(s.r * k * 100) / 100 }, boot: px(b.x, b.y) };
     });
     return { way, lifeTicks: life, piecesL: ogreDustPieces(frameInfo), live };
+  },
+  /**
+   * THE CRANK'S GLINT OF A SHEET (see `crankWrap`): the offer the page lays on the Quarrelmaster's crank while the rules spin it, from the next picture on;
+   * null: none (the game as it is). `points`: the knuckle's place on the weapon from its anchor, in L of the picture's own space as painted (the plain form's
+   * and the stronger form's), read by the still job from the body's source files. `twin`: the measure's twin (the handle half a turn on, no glint).
+   */
+  crankGlintAs(way: CrankGlintWay | null, points: CrankPoints | null = null, twin = false): { look: string; form: string } {
+    const st = need().state, e = st.boss ? st.enemies.find((x) => x.id === st.boss!.enemyId) : undefined;
+    if (!crankInner) {
+      if (!e) throw new Error('No body of a fight stands at this tick');
+      const look = String(e.body), form = String(e.form), inner = lookFor('enemy', look, form);
+      if (!inner) throw new Error(`No painter of ${look} (${form})`);
+      crankInner = inner; crankLook = { look, form };
+      register('enemy', look, form, crankWrap);
+    }
+    crankWay = way; crankTwin = twin === true; crankSaid = null;
+    if (points) crankPoints = points;
+    return crankLook ?? { look: '', form: '' };
+  },
+  /** The game's own painter of his body back, and no glint. */
+  crankOff(): void {
+    if (crankInner && crankLook) register('enemy', crankLook.look, crankLook.form, crankInner);
+    crankInner = null; crankLook = null; crankWay = null; crankTwin = false; crankSaid = null;
+  },
+  /** What the wrap laid in the picture last shown (read after `show`): his item, his pose, the weapon's picture, the knuckle's place in L and as a point of this window, the rules' window. */
+  crankSeen(): { tick: number; pxPerL: number; said: Record<string, unknown> | null; knucklePx: { px: number; py: number } | null; feetPx: { px: number; py: number } | null; rules: ReturnType<typeof crankNow> } {
+    const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): { px: number; py: number } => ({ px: Math.round((width / 2 + (x - v.x) * k) * 100) / 100, py: Math.round((height / 2 + (y - v.y) * k) * 100) / 100 });
+    const kn = crankSaid ? (crankSaid['knuckle'] as { x: number; y: number } | null) : null;
+    return { tick: st.clock.tick, pxPerL: k, said: crankSaid, knucklePx: kn ? px(kn.x, kn.y) : null, feetPx: crankSaid ? px(Number(crankSaid['x']), Number(crankSaid['y'])) : null, rules: crankNow(st) };
+  },
+  /** THE TICKS THE RULES' CRANK SPUN OR HAD TICKS LEFT, as the page heard them while it rode (see `watchCrank`), and the fight's card. */
+  crankLog(): { tick: number; end: unknown; stoodAt: number; card: string | null; wholeTicks: number; ticks: CrankTick[] } {
+    const st = need().state;
+    return { tick: st.clock.tick, end: st.run.end, stoodAt: bossStoodAt, card: st.boss ? st.boss.card : null, wholeTicks: crankWhole(), ticks: crankTicks };
   },
   /** THE OGRE'S SHUFFLE STEPS the page heard so far (see `watchSteps`): the tick a fight's body first stood, the fight's card, and every step. */
   stepsLog(): { tick: number; end: unknown; stoodAt: number; card: string | null; boss: null | { id: number; x: number; y: number; r: number; state: string }; steps: StepSeen[] } {
