@@ -20,11 +20,19 @@ import { feetOf, floor } from '../../../src/world/floors/layout';
 import { PILLAR_SHADOW, SHADOW_STEPS } from '../../../src/world/floors/look';
 import solids from '../../../src/world/floors/solids.json';
 import things from '../../../src/world/floors/things.json';
-import { PILLAR, startCourtyard } from './dev/courtyard-ride';
+import { PILLAR, onShadow, pillarsOf, rideOntoShadow, rideToFoeOnShadow, rideToward, startCourtyard, wayIn } from './dev/courtyard-ride';
+import type { CrowdWay, StartView } from './dev/courtyard-ride';
 import { RIDE_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
-const SEED = (JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')) as { seed: number }).seed;
+const SHOWCASE = JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')) as { seed: number; windows: Record<string, { width: number; height: number }> };
+const SEED = SHOWCASE.seed;
+const DEV = join(ROOT, 'tests', 'world', 'floors', 'dev');
+/** The rider's ways of the stills of a body on the shadow, and the crowd's closer ring the foe's still rides (courtyard-still.mjs --on-shadow). */
+const ON_WAY = JSON.parse(readFileSync(join(DEV, 'courtyard-on-shadow.json'), 'utf8')) as { capS: number; side: number; offL: number; nearL: number; seconds: number; inner: number };
+const CROWD_WAY = JSON.parse(readFileSync(join(DEV, 'courtyard-crowd-closer.json'), 'utf8')) as CrowdWay;
+/** The window those stills are made in. */
+const PHONE = 'phoneUpright';
 /** The rows of the pillars' class as the painter reads them (src/world/floors/solids.ts: a pillar wears the row of its id). */
 const ROWS = solids.solids.filter((s) => s.class === PILLAR);
 
@@ -80,6 +88,64 @@ describe('the pillars\' shadows lie with the ground, under every mark and every 
     expect(discs(p.shape.x + w / 2 + half * 0.9, w)).toHaveLength(SHADOW_STEPS);
     expect(discs(p.shape.x + w / 2 + half * 1.1, w)).toHaveLength(0);
   });
+
+  it('where a pillar\'s shadow reaches into the view the rules hold that pillar: no shadow is seen with no pillar over it, at the start and after a ride toward an outer pillar', { timeout: RIDE_MS }, () => {
+    const sim = startCourtyard(1, SEED, 'computer', 'one');
+    const check = (): number => {
+      const v = sim.state.view;
+      let seen = 0;
+      for (const p of pillarsOf(sim.state)) {
+        const reach = ROWS[p.id % ROWS.length]!.bodyL / 2 * PILLAR_SHADOW.wide;
+        if (Math.abs(p.x - v.x) > v.w / 2 + reach || Math.abs(p.y - v.y) > v.h / 2 + reach) continue;
+        seen++;
+        expect(p.inField, `pillar ${p.id}`).toBe(true);
+      }
+      return seen;
+    };
+    expect(check()).toBeGreaterThan(0);
+    const outer = pillarsOf(sim.state).length - 1;
+    rideToward(sim, [outer], 0.8, 20);
+    expect(check()).toBeGreaterThan(0);
+  });
+
+  // THE STILLS OF A BODY ON THE SHADOW (the lead's ruling of 11:18 AM MT, condition 2): their rides, by the
+  // rider's ways of dev/courtyard-on-shadow.json, in the window the stills are made in. A still is made at the
+  // data's start of the field; the ride is held at a view of 1 BY NAME too (the closer view's rule).
+  for (const view of ['data', 'one'] as StartView[]) {
+    const aspect = SHOWCASE.windows[PHONE]!.width / SHOWCASE.windows[PHONE]!.height;
+    const half = (): { rx: number; ry: number } => { const rx = ROWS[0]!.bodyL / 2 * PILLAR_SHADOW.wide; return { rx, ry: rx * things.shadow.hL / things.shadow.wL }; };
+
+    it(`the knight's ride onto a pillar's shadow (the start of the field: ${view}) ends with him alive, his feet on the oval and outside the pillar's own round, the whole oval in the view`, { timeout: RIDE_MS }, () => {
+      const sim = startCourtyard(aspect, SEED, 'computer', view);
+      const { rx, ry } = half();
+      const id = 1;
+      const { round, on } = rideOntoShadow(sim, id, ON_WAY.side, ON_WAY.offL, ON_WAY.nearL, ON_WAY.seconds, rx, ry, ON_WAY.inner);
+      expect(round.end).toBe('onShadow');
+      expect(sim.state.run.end).toBeNull();
+      expect(on.knight && on.whole).toBe(true);
+      expect(on.knightAt).toBeLessThanOrEqual(ON_WAY.inner);
+      const p = pillarsOf(sim.state).find((q) => q.id === id)!;
+      expect(Math.hypot(sim.state.rider.pos.x - p.x, sim.state.rider.pos.y - p.y)).toBeGreaterThan(p.r);
+      // the ride reads what stands: the same ride again comes to the same place
+      const again = startCourtyard(aspect, SEED, 'computer', view);
+      expect(rideOntoShadow(again, id, ON_WAY.side, ON_WAY.offL, ON_WAY.nearL, ON_WAY.seconds, rx, ry, ON_WAY.inner).round).toEqual(round);
+    });
+
+    it(`the ride to a foe on a pillar's shadow (the start of the field: ${view}) stops inside its cap with the knight alive and off the oval, a foe's feet on it, the whole oval in the view`, { timeout: RIDE_MS }, () => {
+      const sim = startCourtyard(aspect, SEED, 'computer', view);
+      const { rx, ry } = half();
+      const way = wayIn(CROWD_WAY, PHONE);
+      expect(rideToward(sim, [way.pillar], way.share, way.seconds).end).toBe('reached');
+      const { round, on } = rideToFoeOnShadow(sim, way.pillar, way.ring, ON_WAY.capS, rx, ry, ON_WAY.inner);
+      expect(round.end).toBe('stopped');
+      expect(round.clockS).toBeLessThan(ON_WAY.capS);
+      expect(sim.state.run.end).toBeNull();
+      expect(on.whole && !on.knight).toBe(true);
+      expect(on.foes.length).toBeGreaterThan(0);
+      for (const f of on.foes) expect(f.at).toBeLessThanOrEqual(ON_WAY.inner);
+      expect(onShadow(sim.state, way.pillar, rx, ry, ON_WAY.inner)).toEqual(on);
+    });
+  }
 
   it('a ground that is no walled square gets no such shadow: the open field, a Bridge, a ground with no word', { timeout: SUMS_MS }, () => {
     expect(laidBy(item).filter((s) => s.what === DISC)).toEqual([]);

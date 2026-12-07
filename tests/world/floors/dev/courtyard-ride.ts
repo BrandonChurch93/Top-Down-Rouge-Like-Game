@@ -291,6 +291,66 @@ export function rideToMark(sim: Sim, id: number, first: Ring, ring: Ring, second
   return { first: before, round, mark };
 }
 
+/**
+ * A BODY ON A PILLAR'S SHADOW (the lead's ruling of Dec 7, 2026, 11:18 AM MT, condition 2: "one still with a foe
+ * standing in the shadow and one with the knight in it, at true size, so I see that a body on a shadow reads
+ * right"). The shadow is the plan's oval about the pillar's middle, `rx` and `ry` its half sides (the caller's,
+ * from the look). A body stands ON it where its own middle, the place of its feet, lies inside the oval drawn in
+ * to `inner` of its half sides (the caller's: 1 the whole oval; less, clear of its soft rim) and inside the view.
+ * `whole`: the whole oval lies inside the view. `nearest` says how far in the nearest body's feet stand, as a
+ * share of the oval's half sides (0 its middle, 1 its rim). Nothing here is a number of the game, and the state
+ * is read and not changed.
+ */
+export interface OnShadow { pillar: number; x: number; y: number; rx: number; ry: number; inner: number; whole: boolean; knight: boolean; knightAt: number; foes: { id: number; x: number; y: number; at: number }[] }
+export function onShadow(state: State, id: number, rx: number, ry: number, inner: number): OnShadow {
+  const p = pillarsOf(state).find((q) => q.id === id);
+  if (!p) throw new Error(`the Courtyard has no pillar ${id}`);
+  const v = state.view;
+  const at = (q: { x: number; y: number }): number => Math.hypot((q.x - p.x) / rx, (q.y - p.y) / ry);
+  const seen = (q: { x: number; y: number }): boolean => Math.abs(q.x - v.x) < v.w / 2 && Math.abs(q.y - v.y) < v.h / 2;
+  const on = (q: { x: number; y: number }): boolean => at(q) <= inner && seen(q);
+  return {
+    pillar: id, x: p.x, y: p.y, rx, ry, inner,
+    whole: Math.abs(p.x - v.x) + rx < v.w / 2 && Math.abs(p.y - v.y) + ry < v.h / 2,
+    knight: on(state.rider.pos), knightAt: at(state.rider.pos),
+    foes: state.enemies.filter((e) => on(e.pos)).map((e) => ({ id: e.id, x: e.pos.x, y: e.pos.y, at: at(e.pos) })),
+  };
+}
+/**
+ * The ride to a foe on the shadow: the ring `ring` by the pillar `id` (rideRound) until a foe stands on the
+ * pillar's shadow, the knight does not and the whole shadow is in the view, or `seconds` of the rules' clock.
+ */
+export function rideToFoeOnShadow(sim: Sim, id: number, ring: Ring, seconds: number, rx: number, ry: number, inner: number, each: Step = NO_STEP): { round: Ridden; on: OnShadow } {
+  const round = rideRound(sim, id, ring, seconds, each, (state) => { const q = onShadow(state, id, rx, ry, inner); return q.whole && q.foes.length > 0 && !q.knight; });
+  return { round, on: onShadow(sim.state, id, rx, ry, inner) };
+}
+/**
+ * The ride of the knight onto the shadow: first to a place beside the pillar `id` on its own line across the
+ * screen (`side` -1 its left, 1 its right; `offL` from the pillar's middle; reached where he is within `nearL`
+ * of it), then straight at the pillar until his middle lies on the shadow, or `seconds` of the rules' clock.
+ * Ends 'onShadow', 'clock' or 'runOver'.
+ */
+export function rideOntoShadow(sim: Sim, id: number, side: number, offL: number, nearL: number, seconds: number, rx: number, ry: number, inner: number, each: Step = NO_STEP): { round: Ridden; on: OnShadow } {
+  const hz = settingNumber('sim_step_hz');
+  const p = pillarsOf(sim.state).find((q) => q.id === id);
+  if (!p) throw new Error(`the Courtyard has no pillar ${id}`);
+  const beside = { x: p.x + side * offL, y: p.y };
+  let end = 'stepCap', leg = 0;
+  for (let steps = 0; steps < 2 * seconds * hz; steps++) {
+    if (sim.state.run.end !== null) { end = 'runOver'; break; }
+    const q = onShadow(sim.state, id, rx, ry, inner);
+    if (q.knight && q.whole) { end = 'onShadow'; break; }
+    if (sim.state.clock.tick >= seconds * hz) { end = 'clock'; break; }
+    const at = sim.state.rider.pos;
+    if (leg === 0 && Math.hypot(beside.x - at.x, beside.y - at.y) < nearL) leg = 1;
+    const goal = leg === 0 ? beside : p;
+    const left = Math.hypot(goal.x - at.x, goal.y - at.y) || 1;
+    const steer: InputBody[] = [{ type: 'steer', x: Math.round(((goal.x - at.x) / left) * STEER_GRID) + 0, y: Math.round(((goal.y - at.y) / left) * STEER_GRID) + 0 }];
+    each(sim.state, sim.step(overlayInputs(sim.state) ?? steer).events);
+  }
+  return { round: ridden(sim, end), on: onShadow(sim.state, id, rx, ry, inner) };
+}
+
 /** A state for ONE drawing with no hazard of the rules in it (so no danger mark is listed): a new object beside the state, as partOf's. */
 export function noMarks(state: State): State {
   return { ...state, hazards: [] };

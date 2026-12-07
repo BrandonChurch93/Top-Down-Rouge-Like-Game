@@ -23,11 +23,12 @@ import { LANDS, paintGround } from '../../../../src/world/floors/index';
 import { PAINTED_L, PART, TILE_L, decalsBy, feetOf, keepShare, tiles } from '../../../../src/world/floors/layout';
 import type { FloorPart } from '../../../../src/world/floors/layout';
 import { DECALS, PILLAR_SHADOW, SOLID_SHADOW } from '../../../../src/world/floors/look';
-import { SOLIDS } from '../../../../src/world/floors/solids';
+import { SOLIDS, pillarShadows } from '../../../../src/world/floors/solids';
 import { SHADOW_FRAME } from '../../../../src/world/floors/things';
 import frames from '../../../../src/world/floors/frames.json';
-import { PARTS, PILLAR, noMarks, partOf, pillarsOf, rideToCrowd, rideToMark, rideToward, startCourtyard } from './courtyard-ride';
-import type { Crowd, CrowdWay, MarkAcross, Part, PillarAt, Ridden, Ring } from './courtyard-ride';
+import things from '../../../../src/world/floors/things.json';
+import { PARTS, PILLAR, noMarks, onShadow, partOf, pillarsOf, rideOntoShadow, rideToCrowd, rideToFoeOnShadow, rideToMark, rideToward, startCourtyard } from './courtyard-ride';
+import type { Crowd, CrowdWay, MarkAcross, OnShadow, Part, PillarAt, Ridden, Ring } from './courtyard-ride';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -48,7 +49,13 @@ let door: WorldDoor | null = null;
  * (tests/world/floors/pillar-slabs.test.ts holds the painter to it). It is named for the one drawing and the
  * game's own painter is named again after it; the run's state is read and not changed.
  */
-const groundBefore: WorldPainter = (item, sink) => paintGround({ ...item, bounds: undefined } as WorldItem, sink);
+const groundBefore: WorldPainter = (item, sink) => {
+  paintGround({ ...item, bounds: undefined } as WorldItem, sink);
+  // The pillars' shadows are the ground's to lay since the ruling of Dec 7, 2026, 11:18 AM MT, where it carries the
+  // legal ground: laid here as the game lays them, so that this lay differs from the game's in its paving alone.
+  const feet = feetOf((item as WorldItem & { readonly bounds?: Parameters<typeof feetOf>[0] }).bounds);
+  if (feet) pillarShadows(sink, feet, item.x, item.y, item.x2, item.y2);
+};
 /** One drawing with another painter of the ground; the game's own is named again after it. */
 function laidBy<T>(painter: WorldPainter, draw: () => T): T {
   for (const land of LANDS) register('ground', land, ANY, painter);
@@ -151,9 +158,11 @@ function rowsWithMore(): { one: typeof DECALS; two: typeof DECALS; offer: typeof
 const TUFTS: { today: Tuft[]; offer: Tuft[]; others: number } = { today: [], offer: [], others: 0 };
 const groundTufts: WorldPainter = (item, sink) => {
   const held: Parameters<WorldSink['picture']>[] = [];
+  // The pillars' shadows, which the ground lays after all its floor (solids.ts, pillarShadows): kept apart and laid after the lay as they came.
+  const shadows: Parameters<WorldSink['picture']>[] = [];
   const through = new Proxy(sink, {
     get(target, prop) {
-      if (prop === 'picture') return (...call: Parameters<WorldSink['picture']>): void => { held.push(call); };
+      if (prop === 'picture') return (...call: Parameters<WorldSink['picture']>): void => { (call[0] === SHADOW_FRAME ? shadows : held).push(call); };
       const v: unknown = Reflect.get(target, prop);
       return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
     },
@@ -209,6 +218,7 @@ const groundTufts: WorldPainter = (item, sink) => {
   if (rest(today) !== rest(offer)) throw new Error('The offer moves a picture that is no tuft');
   const [, , , , , , tint, , ...more] = held[0]!;
   for (const p of offer) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, tint, p.alpha, ...more);
+  for (const call of shadows) sink.picture(...call);
   const tufts = (parts: readonly FloorPart[]): Tuft[] => parts.filter((p) => TUFT.test(p.frame)).map((p) => ({ frame: p.frame, x: p.x, y: p.y, sx: p.sx, sy: p.sy, rot: p.rot, alpha: p.alpha }));
   TUFTS.today = tufts(today);
   TUFTS.offer = tufts(offer);
@@ -251,26 +261,29 @@ function need(): Sim {
 }
 
 /**
- * THE PILLARS' SHADOW AT ANOTHER WIDTH, AN OFFER FOR A SHEET (the floors' builder's row of Dec 7, 2026, 10:07 AM MT:
- * on the sheet of the pillars' repeat a pillar stands with no shadow that reads). The game's own painter of the
- * class 'pillar' (src/world/floors/solids.ts) is run with a sink that hands every call on as it is but the contact
- * shadow's (things.ts, shadowOf: the frame SHADOW_FRAME): that one is laid at the same place, turn, tint and
- * strength with both its sides times `wide` over the game's own share (look.ts, PILLAR_SHADOW.wide since the
- * lead's ruling of Dec 7, 2026, 10:39 AM MT; SOLID_SHADOW.wide before it), so the
- * shadow's shape and softness are the game's and only its width moves. Where the soft shadow's frame is in no pack
- * the game lays discs and this hands them on unchanged (the page then throws: the sheet is of the packed game).
- * For one drawing; the run's state is read and not changed. SHADOWS says what the last drawing laid.
+ * THE PILLARS' SHADOW AT ANOTHER WIDTH, OR NOT LAID, FOR A SHEET (the floors' builder's row of Dec 7, 2026,
+ * 10:07 AM MT; the lead's rulings of 10:39 and 11:18 AM MT). The pillars' shadows are laid by the GROUND's painter
+ * (src/world/floors/index.ts, paintGround; solids.ts, pillarShadows), flat with the ground and under every mark
+ * and every body. The game's own ground painter is run with a sink that hands every call on as it is but the
+ * contact shadow's (things.ts, shadowOf: the frame SHADOW_FRAME, which nothing else of the ground wears): that
+ * one is laid at the same place, turn, tint and strength with both its sides times `wide` over the game's own
+ * share (look.ts, PILLAR_SHADOW.wide), so the shadow's shape and softness are the game's and only its width
+ * moves; at a width of 0 nothing is laid for it. Where the soft shadow's frame is in no pack the game lays discs
+ * and this hands them on unchanged (the page then throws: the sheet is of the packed game). For one drawing
+ * (laidBy); the run's state is read and not changed. SHADOWS says what the last drawing laid, each with the id
+ * of the pillar the plan pins there.
  */
 interface Shadow { readonly id: number; readonly x: number; readonly y: number; readonly wL: number; readonly hL: number; readonly alpha: number }
 let SHADOWS: Shadow[] = [];
-function pillarShadow(games: WorldPainter, wide: number): WorldPainter {
+function groundShadow(wide: number): WorldPainter {
   const k = wide / PILLAR_SHADOW.wide;
   return (item, sink) => {
-    let seen = false, other = false;
+    let seen = false;
+    const feet = pillarsOf(need().state);
     const picture: WorldSink['picture'] = (frame, x, y, sx, sy, rot, tint, alpha, ...more) => {
-      if (frame !== SHADOW_FRAME) { other = true; sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ...more); return; }
+      if (frame !== SHADOW_FRAME) { sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ...more); return; }
       seen = true;
-      SHADOWS.push({ id: item.id, x, y, wL: sx * k, hL: sy * k, alpha });
+      SHADOWS.push({ id: feet.find((f) => f.x === x && f.y === y)?.id ?? -1, x, y, wL: sx * k, hL: sy * k, alpha });
       if (k === 0) return;                                        // no shadow at all: nothing is laid for it
       sink.picture(frame, x, y, sx * k, sy * k, rot, tint, alpha, ...more);
     };
@@ -281,8 +294,8 @@ function pillarShadow(games: WorldPainter, wide: number): WorldPainter {
         return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
       },
     });
-    games(item, through);
-    if (other && !seen) throw new Error('The pillar\'s painter laid no soft shadow: the shadow\'s frame is in no pack held');
+    paintGround(item, through);
+    if (!seen) throw new Error('The ground\'s painter laid no soft shadow: the shadow\'s frame is in no pack held, or the ground carries no Courtyard');
   };
 }
 
@@ -393,18 +406,18 @@ const courtyardDev = {
     return { url, today: TUFTS.today, offer: TUFTS.offer, others: TUFTS.others, rows: { today: row(DECALS), offer: row(MORE.length > 0 ? rowsWithMore().offer : TUFTS_OFFER) } };
   },
   /**
-   * The same picture with THE PILLARS' SHADOW AS WIDE AS `wide` (pillarShadow above): `part` as pngBefore's. Through the
+   * The same picture with THE PILLARS' SHADOW AS WIDE AS `wide` (groundShadow above): `part` as pngBefore's. Through the
    * door only. It gives the picture, the width the game lays today and each shadow the drawing laid (in L).
    */
   pngShadow(alpha: number, part: string, id: number, wide: number): { url: string; today: number; wide: number; laid: Shadow[] } {
-    const games = lookFor('solid', PILLAR, '');
-    if (!games || lookFor('ground', '', '') !== paintGround) throw new Error('The pillar has not the floors\' painter: call courtyardDev.world first');
+    if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
     SHADOWS = [];
-    register('solid', PILLAR, ANY, pillarShadow(games, wide));
-    try {
-      const url = part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id);
-      return { url, today: PILLAR_SHADOW.wide, wide, laid: SHADOWS };
-    } finally { register('solid', PILLAR, ANY, games); }
+    const url = laidBy(groundShadow(wide), () => part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id));
+    return { url, today: PILLAR_SHADOW.wide, wide, laid: SHADOWS };
+  },
+  /** The width of the pillar's shadow as the game lays it (look.ts, PILLAR_SHADOW.wide). */
+  shadowWide(): number {
+    return PILLAR_SHADOW.wide;
   },
   /** The width of every other solid's shadow (look.ts, SOLID_SHADOW.wide): the pillar's own until the ruling of Dec 7, 2026. For `--shadow solids`. */
   solidsShadow(): number {
@@ -438,25 +451,41 @@ const courtyardDev = {
   /**
    * THE MARK ON THE SHADOW, IN FOUR DRAWINGS OF ONE STATE (for the measure of assets-src/floor-la1/proof_pillar_cut.py,
    * read from the drawn pictures): the whole as the game draws it; the same with no hazard listed (noMarks: no
-   * danger mark); and both once more with the pillars' shadow not laid (pillarShadow, 0). Through the door only.
+   * danger mark); and both once more with the pillars' shadow not laid (groundShadow, 0). Through the door only.
    * `laid` says each shadow the game's own drawing laid (in L).
    */
   pngMark(alpha: number): { whole: string; bare: string; wholeNoShadow: string; bareNoShadow: string; laid: Shadow[]; today: number } {
-    const games = lookFor('solid', PILLAR, '');
-    if (!games || lookFor('ground', '', '') !== paintGround) throw new Error('The pillar has not the floors\' painter: call courtyardDev.world first');
+    if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
     const state = need().state;
     const draw = (s: typeof state): string => { scene.setDiagnostic('none'); scene.draw(s, alpha); stage.renderer.render(top); finish(stage); return canvas.toDataURL('image/png'); };
-    try {
-      SHADOWS = [];
-      register('solid', PILLAR, ANY, pillarShadow(games, PILLAR_SHADOW.wide));
-      const whole = draw(state);
-      const laid = SHADOWS;
-      const bare = draw(noMarks(state));
-      register('solid', PILLAR, ANY, pillarShadow(games, 0));
-      const wholeNoShadow = draw(state);
-      const bareNoShadow = draw(noMarks(state));
-      return { whole, bare, wholeNoShadow, bareNoShadow, laid, today: PILLAR_SHADOW.wide };
-    } finally { register('solid', PILLAR, ANY, games); }
+    SHADOWS = [];
+    const [whole, laid] = laidBy(groundShadow(PILLAR_SHADOW.wide), () => [draw(state), SHADOWS] as const);
+    const bare = laidBy(groundShadow(PILLAR_SHADOW.wide), () => draw(noMarks(state)));
+    const wholeNoShadow = laidBy(groundShadow(0), () => draw(state));
+    const bareNoShadow = laidBy(groundShadow(0), () => draw(noMarks(state)));
+    return { whole, bare, wholeNoShadow, bareNoShadow, laid: [...laid], today: PILLAR_SHADOW.wide };
+  },
+  /** The half sides of a pillar's shadow as the game lays it, in L (solids.json's body of the pillar's first row; look.ts, PILLAR_SHADOW; things.json, the plan's oval). */
+  shadowHalf(): { rx: number; ry: number } {
+    const row = SOLIDS.find((r) => r.class === PILLAR);
+    if (!row) throw new Error('no picture of the pillar is made');
+    const rx = row.bodyL * PILLAR_SHADOW.wide / 2;
+    return { rx, ry: rx * things.shadow.hL / things.shadow.wL };
+  },
+  /** Who stands on the shadow of pillar `id` now (courtyard-ride.ts, onShadow). */
+  onShadow(id: number, inner: number): OnShadow {
+    const h = courtyardDev.shadowHalf();
+    return onShadow(need().state, id, h.rx, h.ry, inner);
+  },
+  /** THE RIDE TO A FOE ON THE PILLAR'S SHADOW (courtyard-ride.ts, rideToFoeOnShadow): the ring until a foe's feet stand on it and the knight's do not. */
+  rideToFoeOnShadow(id: number, ring: Ring, seconds: number, inner: number): { round: Ridden; on: OnShadow } {
+    const h = courtyardDev.shadowHalf();
+    return rideToFoeOnShadow(need(), id, ring, seconds, h.rx, h.ry, inner, (state, events) => scene.tick(state, events));
+  },
+  /** THE RIDE OF THE KNIGHT ONTO THE PILLAR'S SHADOW (courtyard-ride.ts, rideOntoShadow). */
+  rideOntoShadow(id: number, side: number, offL: number, nearL: number, seconds: number, inner: number): { round: Ridden; on: OnShadow } {
+    const h = courtyardDev.shadowHalf();
+    return rideOntoShadow(need(), id, side, offL, nearL, seconds, h.rx, h.ry, inner, (state, events) => scene.tick(state, events));
   },
   /** The side of the base tile in L as the game lays it, and as pngDense lays it. */
   tileL(): { today: number; dense: number } {
