@@ -121,7 +121,7 @@ describe('the death of a body by Steel', () => {
     const pieceOf = (x: Laid): string => x.frame.slice(PART.length + 1);
     let cases = 0;
     for (const s of [on, off]) for (const form of ['regular', 'elite', 'giant']) for (const id of [LIT, DARK]) {
-      const turned = steelDeath(every, s, paintedForL(), { ...deathFacts(), clipShare: share! }), was = steelDeath(every, s, paintedForL(), deathFacts());
+      const turned = steelDeath(every, s, paintedForL(), deathFacts()), was = steelDeath(every, s, paintedForL(), { ...deathFacts(), clipShare: 1 });
       const fading: number[] = [];
       for (let n = 0; n <= life; n++) {
         const got = sink(); turned(item({ id, form, t: n / life }), got.sink);
@@ -226,7 +226,9 @@ describe('the sparks', () => {
 });
 
 describe('what a death reads of its item (kit/REQUESTS.md R15, R16)', () => {
-  const death = steelDeath(every, on, paintedForL(), deathFacts());
+  // the shares of this block are shares of the DEATH (clipShare 1: the burst lives the death alone); what the longer life the scene
+  // shows since Dec 7, 2026 does to them is held in the block above, tick for tick
+  const death = steelDeath(every, on, paintedForL(), { ...deathFacts(), clipShare: 1 });
   const TURN = Math.PI * 2;
   /** The spray thrown the blow's way: the last piece of blood laid (whole at first, flown apart after). */
   const main = (l: Laid[]): Laid => l.filter((x) => /blood-[12]$/.test(x.frame)).at(-1)!;

@@ -24,8 +24,7 @@ import { proseNumber, settingNumber, settingNumbers } from '../../../data/index'
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
-import { LIFE_S } from '../../../scenes/level/standin-style';
-import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
+import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, deathBurstTicks, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
 import { isGround, isShot } from '../../../scenes/level/footprint';
 import { hazardsOf, inMark, markOver } from '../../../scenes/level/in-mark';
 import type { DrawItem } from '../../../scenes/level/kinds';
@@ -38,7 +37,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unre
 import type { WorldDoor } from '../../index';
 import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
-import { bodyBoxOf, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
+import { bodyBoxOf, deathClipShare, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
 import { QUARREL as GAME_QUARREL } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
@@ -950,7 +949,7 @@ function reRot(): void {
     });
     return;
   }
-  const splash = rotBurst(frameInfo, effects, bodyBoxOf);
+  const splash = rotBurst(frameInfo, effects, bodyBoxOf, deathClipShare());
   const under = (sink: WorldSink): void => {
     if (rotLaid) return;
     rotLaid = true;
@@ -985,7 +984,7 @@ const effectsDev = {
   /** See `RotMode`. Answers the mode that stands. */
   rot(mode: RotMode): RotMode { rotMode = mode; reRot(); return rotMode; },
   /**
-   * The deaths the page stood the rot in for whose burst the scene still shows at this tick (standin-style.ts, LIFE_S.burst), each with its place
+   * The deaths the page stood the rot in for whose burst the scene still shows at this tick (src/scenes/level/kinds.ts, deathBurstTicks: the rot itself is laid for the death's share of it, index.ts, deathClipShare), each with its place
    * as a point of this window, the body's radius in pixels and THE BOX the burst is held in, in pixels of this
    * window: STATED by the bodies' painter's function where it answers (src/world/bodies/index.ts, deathBoxL, the
    * narrower side taken for both), the disc of the body's radius where it answers null (`by`).
@@ -999,7 +998,7 @@ const effectsDev = {
     const shake = (scene as LevelView).shake();
     const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
     const out: { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number]; whole: [number, number, number, number]; under?: { laid: number; stale: number } }[] = [];
-    const ticks = ticksOf(LIFE_S.burst);
+    const ticks = deathBurstTicks();
     for (const d of rotAt.values()) {
       if (st.clock.tick - d.tick >= ticks || st.clock.tick < d.tick) continue;
       const dx = (d.x - cam.x - shake.x) * k, dy = (d.y - cam.y - shake.y) * k;

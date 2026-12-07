@@ -25,7 +25,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareLaid } from './flare';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
-import { shareOf } from './steel';
+import { clipShareOf, shareOf } from './steel';
 import { listed } from './weapons';
 import frostPlaces from './frost.json';
 import type { FrameBook, SettingsOf } from './steel';
@@ -538,10 +538,13 @@ export const ROT_BURST = {
  * UNDER THE LIVING BODIES is the scene's (R108 of kit/REQUESTS.md): this painter lays the splash where the scene
  * lists the death's burst.
  */
-export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf): WorldPainter {
+export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf, clipShare?: number): WorldPainter {
+  // `clipShare` (steel.ts, DeathFacts.clipShare): the share of the burst's shown life the death takes; the rot runs
+  // over that share and lays nothing after it ("last no longer than the death", O1056)
+  const share = clipShareOf(clipShare);
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.state !== MUTATION_BLIGHT) return;
-    const t = clamp01(item.t);
+    const t = clamp01(clamp01(item.t) / share);
     if (t >= 1) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
