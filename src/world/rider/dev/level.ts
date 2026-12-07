@@ -19,7 +19,7 @@ import { levelId } from '../../../sim/contract/data';
 import { stepHz } from '../../../sim/contract/ticks';
 import { FLAG, install, lookFor, packOf, register } from '../../index';
 import type { WorldDoor } from '../../index';
-import { CAPE, FLASH_LINE, FROST, SAFETY_RING, installRider, lanceAt, poseAt, riderPlan } from '../index';
+import { CAPE, FLASH_LINE, FROST, HOLY, SAFETY_RING, installRider, lanceAt, poseAt, riderPlan } from '../index';
 import type { Look, Proof } from '../index';
 import type { WorldItem } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
@@ -74,7 +74,7 @@ scene.setReduceMotion(reduceScene);
  * the game's world stands still in the death moment.
  * ?flashing=reduced|off: the setting, on a tree whose scene raises `flash` under every value (Proof).
  */
-const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null, gallop: false, halt: false, facing: null as 1 | -1 | null, way: null as number | null, bladeAt: null as { x: number; y: number } | null };
+const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null, gallop: false, halt: false, facing: null as 1 | -1 | null, way: null as number | null, bladeAt: null as { x: number; y: number } | null, holy: null as number | null, swept: null as number | null, hit: null as 'flash' | 'hurt' | null };
 /** The rider's own item as the painter was last given it, and the sink's tick then: what `show` asks the lance's point with. */
 let given: { item: WorldItem; now: number } | null = null;
 const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
@@ -101,7 +101,12 @@ const proof: Proof = {
     return out;
   },
   sinceEnd: () => moment.fall ?? undefined,
+  // THE WING'S SWEEP BY THE PAGE'S HAND (riderLevel.wing): the scene says the tick of the Holy line's last sweep in no
+  // field of his item (asked for kit/REQUESTS.md), so the page tells the painter how many ticks ago it was
+  sweepAt: (now) => (moment.swept === null ? undefined : now - moment.swept),
 };
+/** How many ticks before the picture the page's own hit is said to have been (riderLevel.wing, `hurt`): a sheet's pick, no number of the game. */
+const HURT_AGO = 2;
 function altered(from: WorldItem, now: number): WorldItem {
   // `place`: his picture alone is laid at another place of the field (the rules' rider stays where he is)
   let item = moment.at === null ? from : { ...from, x: moment.at.x, y: moment.at.y };
@@ -114,6 +119,12 @@ function altered(from: WorldItem, now: number): WorldItem {
     item = { ...item, speed: item.speed * Math.max(1 - left * left, 1 / 1024) };
   }
   if (frostWord !== '') item = { ...item, look: frostWord };
+  // `wing`: THE HOLY STAGE BY THE PAGE'S HAND (the replays of this tree's proofs took no mutation): his item made to say
+  // that stage of the Holy line among the words of its look, as the scene writes it (src/scenes/level/mount-look.ts);
+  // and A HIT BY THE PAGE'S HAND for the wing's white shape: the bit `flash`, or a hit two ticks ago (the hurt's outline)
+  if (moment.holy !== null) item = { ...item, look: [...item.look.split(' ').filter((word) => word !== '' && !word.startsWith(HOLY)), `${HOLY}${moment.holy}`].join(' ') };
+  if (moment.hit === 'flash') item = { ...item, flags: item.flags | FLAG.flash };
+  if (moment.hit === 'hurt') item = { ...item, hitAt: now - HURT_AGO };
   // `gallop`: A SHEET'S POSE BY THE PAGE'S HAND: his item made to say the whole riding speed, so the painter lays the
   // gallop of this tick where the rules have him stand. The rules are not touched.
   if (moment.gallop) item = { ...item, speed: riderPlan().rideSpeed };
@@ -425,6 +436,16 @@ const riderLevel = {
     const sim = need();
     moment.at = { x: sim.state.rider.pos.x + sim.state.view.w * widths, y: sim.state.rider.pos.y };
   },
+  /**
+   * THE NEAR WING ON A SHEET, BY THE PAGE'S HAND: `stage`, the Holy stage his item is made to say (null: what the scene
+   * says); `since`, how many ticks ago the wing's sweep is said to have been (null: none, the wing at rest); `hit`,
+   * the bit `flash` or a hit two ticks ago (the hurt's outline), null: neither. The rules are not touched.
+   */
+  wing(stage: number | null, since: number | null, hit: 'flash' | 'hurt' | null): void {
+    moment.holy = stage;
+    moment.swept = since;
+    moment.hit = hit;
+  },
   /** The offer's sheet of a turn whose cape and tail follow for `ticks` ticks (null: none); see `moment.follow` above. */
   follow(ticks: number | null): void {
     moment.follow = ticks;
@@ -514,6 +535,23 @@ const riderLevel = {
   png(alpha: number): string {
     riderLevel.show(alpha);
     return canvas.toDataURL('image/png');
+  },
+  /**
+   * One picture cut round him, as a PNG data address: the piece of the canvas from `box[0]`, `box[1]` to `box[2]`,
+   * `box[3]` in L from where his picture stands, at the canvas's own pixels (nothing scaled). For a sheet of many
+   * small stills: the whole pictures are never written.
+   */
+  cut(alpha: number, box: number[]): { url: string; x: number; y: number; w: number; h: number; pxPerL: number; state: string | null } {
+    const got = riderLevel.show(alpha);
+    const r = got.rider;
+    const x = Math.round(r.x + box[0]! * r.pxPerL), y = Math.round(r.y + box[1]! * r.pxPerL);
+    const w = Math.round((box[2]! - box[0]!) * r.pxPerL), h = Math.round((box[3]! - box[1]!) * r.pxPerL);
+    const piece = document.createElement('canvas');
+    piece.width = w; piece.height = h;
+    const pen = piece.getContext('2d');
+    if (!pen) throw new Error('no 2d canvas for the cut');
+    pen.drawImage(canvas, x, y, w, h, 0, 0, w, h);
+    return { url: piece.toDataURL('image/png'), x, y, w, h, pxPerL: r.pxPerL, state: got.pose === null ? null : got.pose.state };
   },
   /** The same as a JPEG, for the pictures of a clip. */
   jpeg(alpha: number, quality: number): string {

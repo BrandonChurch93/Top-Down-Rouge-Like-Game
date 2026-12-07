@@ -366,7 +366,7 @@
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "d4e5fbe5d5c2d1a44e43f729c3b40a6014ed1044e4c083946c5c72dec545c889",
+  "dataSetHash": "136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -426,7 +426,7 @@
     "provenance/tables.json": "3ef15ff5a74738db813cf7f3a4ee2250429b2148155053c24783cdfe55c29b05",
     "provenance/text.json": "6185d6a3ac68e4459c616c0e3f1c67ecb9ca22f1cfd01051cb94fbba1b63fd23",
     "provenance/ui.json": "46476ea1c679d9f740ca6e5b8141a71610f5cf7535b8b6c95d9105c09da2a006",
-    "provenance/views.json": "a3b6a49d88fca405c8a3bc2309f0b19aeb558d0f2c6b9566cb635b5bc2f44d65",
+    "provenance/views.json": "09ce765bba0eb5d9ccb07c1251be0a899840e936a092492ca8c9da845587e097",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
@@ -442,7 +442,7 @@
     "ui/screens_menus.json": "1ec89e8b3972facb66aa68aec73fb4aca6fb661b289ef119e73b706491a9d35a",
     "ui/screens_run.json": "41c4eee25d261fbb41d2f6183e71307869176ca30f9c1373269380c5e30aa334",
     "ui/styles.json": "db3bd1f2695c0c558f133f08f70f2166a07fda630fdf5631be0c76072c8e907f",
-    "views.json": "d6a57c0981be4e41357ac546b028e0972ec4c8ed7318cdc99a29d8c3d8818b97",
+    "views.json": "b2e4c212beabf88be1f3c7601d716355d26e35a9263d9d13dc705decf718e27d",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
   "indexTsSha256": "91c13c10b38521179a9da2bb2b9dee64ad9d2d48ce8816dbc81d670a431532bd",
@@ -460,7 +460,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "246ae7b61d11165918a712cc23c3f53c19fd17b749981fad14652e69be77f948",
+  "provenanceHash": "c9c581f4f3360582176fbcf3d6e131c7b3dd1238c3d47ec5c4dbb07151dc812e",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,

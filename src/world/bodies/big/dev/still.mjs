@@ -46,6 +46,10 @@
 //                                      their rest (`--beside-state` another state): bodies the rules do not place there
 //                                      a named elite beside takes `id:dx:dy:state:card:share`: `rest`, `move`, or `tell`,
 //                                      `strike`, `recover` of the card at that place among his cards, held at that share
+//   --wall on                       under the painter told by the rules, a LYING part of a boss is handed two words
+//                                      more by the page (dev.ts, wall): the side away from the rider and how far the
+//                                      ring's wall stands on that side. No rules and no scene write them on this tree:
+//                                      such a picture shows the painter at the wall and is no claim at play
 //   --out out/work/x                another folder under out/ for what it writes
 //   --pack committed                no pack is made of assets-src/: the page enters the packs the tree holds
 //                                      (public/assets/, the sheets' painter's, as the game itself enters them)
@@ -124,6 +128,8 @@ const clipFace = a.interface !== 'off';
 // `--hold off`: the page hands the painter no word of a hold (dev.ts, hold): a held body as it was drawn before
 // the ruling of Dec 6, 2026 ("A HELD GIANT HOLDS HIS KEY"), for a sheet of before beside after.
 const HOLD = a.hold !== 'off';
+// `--wall on`: the page hands a lying part the wall's two words (dev.ts, wall)
+const WALL = a.wall === 'on';
 const clipBox = typeof a['clip-box'] === 'string' ? (([size, left, above]) => { const [w, h] = size.split('x').map(Number); return { w, h, left: Number(left), above: Number(above) }; })(a['clip-box'].split(':')) : null;
 if (clipBox && !(clipBox.w > 0 && clipBox.h > 0 && clipBox.left >= 0 && clipBox.above >= 0)) { console.error(`big still: --clip-box takes WxH:left:above in px, not "${a['clip-box']}"`); process.exit(1); }
 const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
@@ -207,6 +213,7 @@ try {
     // the packs that stand in the folder the page is given: a land the packer passes by has none, and the page names it
     const loaded = await page.evaluate(([b, more, standing]) => window.bigDev.load(b, more, standing), [PACK_URL, MORE, standingPacks(at(PACK_DIR))]);
     if (!HOLD) console.log(`big still: ${name}: the hold's word is NOT handed to the painter (--hold off): ${await page.evaluate(() => window.bigDev.hold(false))}`);
+    if (WALL) console.log(`big still: ${name}: the wall's words (fall, room) ARE HANDED to a lying part by the page (--wall on), no claim at play: ${await page.evaluate(() => window.bigDev.wall(true))}`);
     if (loaded.absent.length) console.log(`big still: packs of big bodies that do not stand in ${PACK_DIR} and are not entered: ${loaded.absent.join(', ')}`);
     const info = await page.evaluate(([f]) => window.showcase.loadReplay(f), [file]);
     // the fight asked: step to its warning (a fight stands, its number is the one asked)
@@ -341,8 +348,9 @@ try {
       facts.push({ file: out, window: name, body: giant.id, width: s.width, height: s.height, pxPerL, zoom, perRow: PER_ROW, cellW: s.cellW, cellH: s.cellH, labels: moments.map((m) => m.label), frames: s.frames, sha256 });
     }
     console.log(`big still: ${name}: strips of ${moments.length} moments at 1x and 4x of ${giant.id}`);
-    if (clipS > 0 && name === 'wide') {
-      const dir = `${OUT}/clip`;
+    // (the clip of the wide window, or of the one window named: a ride begun in that window's own shape)
+    if (clipS > 0 && (name === 'wide' || names.length === 1)) {
+      const dir = name === 'wide' ? `${OUT}/clip` : `${OUT}/clip-${name}`;
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const from = begun.step - Math.round(leadS * 60);
@@ -379,7 +387,7 @@ try {
           }
           // the words the page handed a boss's part (dev.ts, partFromRules; under a painter told by the rules alone), where it handed any
           const p0 = w0 && w0.part;
-          const part = p0 && (p0.state || p0.deadAt !== null) ? `; part: ${[p0.state ? `state ${p0.state}` : '', p0.until !== null ? 'until' : '', p0.deadAt !== null ? 'deadAt' : ''].filter(Boolean).join(', ')}` : '';
+          const part = p0 && (p0.state || p0.deadAt !== null) ? `; part: ${[p0.state ? `state ${p0.state}` : '', p0.until !== null ? 'until' : '', p0.deadAt !== null ? 'deadAt' : '', p0.fall !== null ? `fall ${p0.fall}` : '', p0.room !== null ? `room ${Math.round(p0.room * 1000) / 1000}` : ''].filter(Boolean).join(', ')}` : '';
           // the key the body's code named for the item its painter was handed in this frame (dev.ts, painted); null where it was not painted
           const l0 = window.bigDev.painted();
           // with the sink's own `now` of that call: a frame in which the body was not painted carries the `now` of the frame before
@@ -407,7 +415,7 @@ try {
   }
   if (probeS <= 0 && keysS === 0) {
     const pack = JSON.parse(readFileSync(at(`${PACK_DIR}/la1/pack.json`), 'utf8'));
-    writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], nth: NTH, seen: seenSaid, topStrip: SEEN ? TOP : null, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
+    writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, wall: WALL, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], nth: NTH, seen: seenSaid, topStrip: SEEN ? TOP : null, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   }
   console.log(`big still: ${version}, ${drawing}`);
 } finally {

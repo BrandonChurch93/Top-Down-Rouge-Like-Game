@@ -436,5 +436,31 @@
   "fleckCrownRise": 0.6,
   "fleckHelm": 0.84,
   "fleckOverMost": 0.05
+ },
+ "wing": {
+  "states": [
+   "folded",
+   "opening",
+   "spread"
+  ],
+  "word": "holy",
+  "fromStage": 2,
+  "cue": "X023",
+  "beat": [
+   [
+    "opening",
+    0.25
+   ],
+   [
+    "spread",
+    0.5
+   ],
+   [
+    "opening",
+    0.25
+   ]
+  ],
+  "rest": "folded",
+  "cueS": 0.7
  }
 }

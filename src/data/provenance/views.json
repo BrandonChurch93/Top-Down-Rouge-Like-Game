@@ -15238,6 +15238,20 @@
             "words": "a toppled standard never falls on the rider"
           }
         ]
+      },
+      "warchief.standard_lie_reach_strong_L": {
+        "file": "pipeline/picks.where.tsv",
+        "laid": {
+          "how": "a number laid by an order: the figures of the row's own value cell; no line of the plan gives it and the plan lends none"
+        },
+        "line": 7,
+        "plan": [
+          {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "line": 153,
+            "words": "The taller standard is a larger target"
+          }
+        ]
       }
     }
   },
