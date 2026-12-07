@@ -69,9 +69,22 @@ export const WORST_LAY = { card: 'B3', worstTurn: 0.5, worstRows: 6 } as const;
 // above the place and walks toward it (the walk INTO the join), and the mark is as long live at each such
 // step as at the step 0 (from the step 0 on its time runs with the clock, as it did).
 export const CLOSING_LAY = { heading: 'B5. The Toll Returns, The Drowned Baron', notchTurn: -0.25, knightOver: 0.7, closingOver: 16, feetUnder: 0.42 } as const;
+// THE HOUND'S WAYS across the place (MARKS 114's sheets walked him down the notch alone): `turn`, where he
+// walks, in turns from the screen's right, down the screen; `under`, how far under the place his feet stand
+// at the middle of the walk, in L (above it where it is under nothing). `down`: as it was, out of the notch
+// onto the join and on into the mark. `up`: the same places the other way, out of the mark onto the tip from
+// under it. `across`: from the left across the join itself, his box on it at the middle. `side`: from the
+// left across the two sides above the join, his box clear of the join's kite. The lay's own.
+export const CLOSING_WAYS = {
+  down: { turn: 0.25, under: CLOSING_LAY.feetUnder },
+  up: { turn: -0.25, under: CLOSING_LAY.feetUnder },
+  across: { turn: 0, under: CLOSING_LAY.feetUnder },
+  side: { turn: 0, under: -0.45 },
+} as const;
+export type ClosingWay = keyof typeof CLOSING_WAYS;
 
 /** Lay the disk with a notch, the meeting of its grown sides at `place` (see CLOSING_LAY). */
-function layClosing(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, walk: number, cut: boolean, since: number): EdgeLaid {
+function layClosing(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, walk: number, cut: boolean, since: number, way: ClosingWay): EdgeLaid {
   const reach = enemyCardNumber(CLOSING_LAY.heading, 'Strike', 'radius_L');
   const notch = enemyCardNumber(CLOSING_LAY.heading, 'When', 'angle_deg') * DEG;
   const dir = CLOSING_LAY.notchTurn * TURN;
@@ -90,10 +103,13 @@ function layClosing(state: State, place: Vec, tick: number, body: (x: number, y:
   });
   const hz = settingNumber('sim_step_hz');
   const step = (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')) / hz;
-  const y = place.y + CLOSING_LAY.feetUnder + step * (walk - (CLOSING_LAY.closingOver - 1) / 2);
-  const walker = body(place.x, y);
-  walker.prev = { x: place.x, y: y - step };
-  walker.vel = { x: 0, y: step * hz };
+  const { turn, under } = CLOSING_WAYS[way];
+  const toward = { x: Math.cos(turn * TURN), y: Math.sin(turn * TURN) };
+  const gone = step * (walk - (CLOSING_LAY.closingOver - 1) / 2);
+  const feet = { x: place.x + toward.x * gone, y: place.y + under + toward.y * gone };
+  const walker = body(feet.x, feet.y);
+  walker.prev = { x: feet.x - toward.x * step, y: feet.y - toward.y * step };
+  walker.vel = { x: toward.x * step * hz, y: toward.y * step * hz };
   // The cut, as the lay below lays it: about the knight, its middle looking at the place; its time held over the walk.
   const now = tick + walk;
   if (cut) {
@@ -102,7 +118,7 @@ function layClosing(state: State, place: Vec, tick: number, body: (x: number, y:
       shape: { kind: 'sector', x: stand.x, y: stand.y, rInner: 0, rOuter: radius, dir: dir + TURN / 2, halfAngle: half },
     });
   }
-  return { middle, maker: stand, outline: reach + outset, cut: { radius, dir: dir + TURN / 2, half }, crowd: [{ x: place.x, y }] };
+  return { middle, maker: stand, outline: reach + outset, cut: { radius, dir: dir + TURN / 2, half }, crowd: [feet] };
 }
 
 /** Lay the worst rim about `place` (see WORST_LAY). */
@@ -156,8 +172,8 @@ export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { rad
  * the hound at a place and gives him back. `cut` false: no weapon's look (the lines lie on themselves).
  * `since`: how many ticks of the cut's own time are run at the still.
  */
-export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean; elite?: boolean; closing?: boolean }): EdgeLaid {
-  if (ask.closing === true) return layClosing(state, place, tick, body, Math.round(ask.walk ?? 0), ask.cut, ask.since);
+export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean; elite?: boolean; closing?: boolean; closingWay?: ClosingWay }): EdgeLaid {
+  if (ask.closing === true) return layClosing(state, place, tick, body, Math.round(ask.walk ?? 0), ask.cut, ask.since, ask.closingWay ?? 'down');
   if (ask.worst !== undefined) return layWorst(state, place, tick, body, Math.max(0, Math.round(ask.worst)), ask.over === true, ask.elite === true);
   state.rider.pos = { ...place };
   state.rider.prev = { ...place };

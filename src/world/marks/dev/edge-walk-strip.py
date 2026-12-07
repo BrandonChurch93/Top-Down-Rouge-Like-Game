@@ -51,8 +51,15 @@ WALK_WORD = (
 CLOSING_WORD = (
     "HELD: the window does not move (the Screen shake handed as none). HAND-SET (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch by the numbers of "
     "the Toll Returns' card, NOT the lord's own mark and no lord in it; the knight in the notch; one cut of the Greatsword over the place where the "
-    "two grown sides meet (the join), its time held; one plain hound walking down across the join at the data's walking speed."
+    "two grown sides meet (the join), its time held; one plain hound walking {way} at the data's walking speed."
 )
+# The hound's ways of the closing lay (dev/edge-lay.ts, CLOSING_WAYS), as FACTS.json names them; stills with no way are of the walk down.
+WAYS = {
+    "down": "down the notch across the join",
+    "up": "up out of the mark onto the tip from under it, and on into the notch",
+    "across": "from the left across the join itself, his box on it at the middle of the walk",
+    "side": "from the left across the two sides above the join",
+}
 INK = (20, 20, 24)
 PAPER = (244, 242, 236)
 STAYS = (20, 20, 24)
@@ -104,6 +111,11 @@ def main():
     a = ap.parse_args()
     facts = json.load(open(a.dir + "/FACTS.json"))
     stills = [s for s in facts["stills"] if s["window"] == a.window and s.get("walk") is not None]
+    # A strip is of ONE way of the hound (stills that name none are of the walk down).
+    ways = sorted({s.get("way") or "down" for s in stills})
+    if len(ways) != 1 or ways[0] not in WAYS:
+        sys.exit(f"walk strip: the stills are of the ways {ways}: a strip is of one way, no strip is written")
+    way = ways[0]
     names = []
     for s in stills:
         if s["name"] not in names:
@@ -206,14 +218,14 @@ def main():
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     s0 = rows[0][6]
     notes = [
-        f"{CLOSING_WORD if a.lay == 'closing' else WALK_WORD} {WINDOWS.get(a.window, a.window)} {s0['width']}x{s0['height']}, {s0['pxPerL']:.1f} px to one L, {'TRUE SIZE' if a.zoom == 1 else f'AT {a.zoom}00 PERCENT (each pixel {a.zoom} by {a.zoom}, nothing smoothed)'}{'' if a.first is None and a.last is None else f', the steps {steps_word(a)} (the counts are of all the steps)'}. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
+        f"{CLOSING_WORD.format(way=WAYS[way]) if a.lay == 'closing' else WALK_WORD} {WINDOWS.get(a.window, a.window)} {s0['width']}x{s0['height']}, {s0['pxPerL']:.1f} px to one L, {'TRUE SIZE' if a.zoom == 1 else f'AT {a.zoom}00 PERCENT (each pixel {a.zoom} by {a.zoom}, nothing smoothed)'}{'' if a.first is None and a.last is None else f', the steps {steps_word(a)} (the counts are of all the steps)'}. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
         "Each floor, two rows, a column a step of the game's clock: ABOVE the picture as built; UNDER it THE EDGE read from the drawn pictures (every pixel in which the picture differs from the same with the edges' listing not laid): black where it stood at the step before too, red where it came, blue where it went.",
         "MEASURED by this script before it wrote the strip (two steps that are one picture, or a step with no edge, stop it):",
     ] + measured + ([a.word] if a.word else [])
     wrapped = [wrap(probe, n, f_text, width - EDGE * 2) for n in notes]
     title = "Dusk Knight - a mark's edge lines as a crowd walks across the rim, step by step, HELD"
     if a.lay == "closing":
-        title = "Dusk Knight - a closing wedge's edge lines as a hound walks across the join, step by step, HELD"
+        title = f"Dusk Knight - a closing wedge's edge lines as a hound walks {WAYS[way].split(',')[0]}, step by step, HELD"
     while probe.textlength(title, font=f_title) > width - EDGE * 2:
         f_title = font(f_title.size - 1, True)
     head_h = 46 + sum(len(w) * 20 + 6 for w in wrapped) + 8

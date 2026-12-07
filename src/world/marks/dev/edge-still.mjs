@@ -84,7 +84,10 @@ try {
       const closings = [];
       // --closing-from F: the first step of the N (0 where it is left out); under nothing, the hound is still above the place: such a still is named with an m before its step.
       const closingFrom = a['closing-from'] === undefined ? 0 : Math.round(Number(a['closing-from']));
-      for (let w = closingFrom; w < closingFrom + closing; w++) for (const show of [null, 'off', 'whole']) closings.push([`closing-${w < 0 ? 'm' : ''}${String(Math.abs(w)).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], closing: true, walk: w }, show]);
+      // --closing-way W: which way the hound walks (dev/edge-lay.ts, CLOSING_WAYS: down, up, across, side); left out, down the notch. The way is written into FACTS.json.
+      const closingWay = typeof a['closing-way'] === 'string' ? a['closing-way'] : 'down';
+      if (!['down', 'up', 'across', 'side'].includes(closingWay)) throw new Error(`edge still: --closing-way ${closingWay} is no way of the closing lay`);
+      for (let w = closingFrom; w < closingFrom + closing; w++) for (const show of [null, 'off', 'whole']) closings.push([`closing-${w < 0 ? 'm' : ''}${String(Math.abs(w)).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], closing: true, closingWay, walk: w }, show]);
       const shots = closing > 0 ? closings : worst >= 0 ? worsts : walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
       const bodies = closing > 0 ? 1 : 1 + (walk > 0 ? 3 : crowd);
       for (const [shot, ask, show = null] of shots) {
@@ -102,7 +105,7 @@ try {
         if (!boxes.rider) throw new Error(`${file}: the view says no box of the knight`);
         if (worst < 0 && boxes.laid.length !== bodies) throw new Error(`${file}: the view says ${boxes.laid.length} boxes of bodies, not ${bodies}`);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, show, walk: ask.walk ?? null, worst: ask.worst ?? null, over: ask.over ?? null, bodiesDrawn: boxes.laid.length, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), cover: boxes.cover ? boxes.cover.map(toPx) : null, at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
+        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, show, walk: ask.walk ?? null, way: ask.closingWay ?? null, worst: ask.worst ?? null, over: ask.over ?? null, bodiesDrawn: boxes.laid.length, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), cover: boxes.cover ? boxes.cover.map(toPx) : null, at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
         console.log(`edge still: ${file} ${width}x${height}, ${loaded.hazards} hazards (${loaded.makers} of a body), ${cost.draws} draws ${cost.indices} indices, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
