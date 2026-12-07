@@ -2,7 +2,7 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
-## Dec 7, 2026, 8:53 AM MT: 06eda607 TAKEN; one row of the outside-rides list lent to the knight's painter; one row owed to work/OWED.md
+## Dec 7, 2026, 8:52 AM MT: 06eda607 TAKEN; one row of the outside-rides list lent to the knight's painter; one row owed to work/OWED.md
 
 - THE LEAD (8:23 AM, STATED): 06eda607d2d5c788eb44ed9491fce1216f2acf84 is TAKEN for the round after T56 in place of 2b9d2321 (checked by him: main c1274b26 under it, 3 commits over main, each with the trailer, one path against main). The bound (b) stays as built, a WORKING bound; no tighter number now. Telling the open from a wall by the places alone: YES. The layout of the round moves to about 10:20 AM; the line for a hand-in to ride it is 10:00 AM.
 - OWED BY MY PEN, by the lead's order of 8:23 AM, in my NEXT sha and not in 06eda607: ONE row in work/OWED.md naming what (b) does not catch (the shove halved; the pace set to the soft pace alone; both MEASURED mine at 8:05 AM).
