@@ -2,6 +2,22 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 7:59 AM MT: the rides of the bots' riders in tests/data ride on through a list of seeds (code 69a4e42c0 on d75668331; no data moved, no file of the game touched)
+
+**WHY.** The red of 7:26 AM (above) was a ride's luck, not a rule of the game, and a trial in a fresh clone would have met it. Three of my files ride the bots' own riders (bots/policy.ts decide), whose rides move with every cure of the game: each of their asks "of use" stood on one seed.
+
+**WHAT.** Each such file names its own list of seeds. Every ask rides the first; an ask (or, for the Runner, a level) whose ride brought it nothing to ask rides on, a seed at a time, and is red only when no seed of the list brought it anything. The rule's own asks are made of every ride ridden.
+
+- `tests/data/food-in-play.test.ts`, seeds 3, 1, 2: "a Roast Haunch was taken" and "one was taken while he missed `food_heal`" ride on. MEASURED on this tree: seed 3 brings 5 meals, each the whole 30 (he had 15.0, 1.0, 31.0, 23.0, 57.8 of 100); seed 1 one; seeds 2 and 4 take meals at 80 of 100 or more and get 20.0, 6.5, 4.5, 2.3, 0.0: the lesser of `food_heal` and what he missed, as the plan's row has it (BALANCE-build.md l.122). Scratch (not committed, removed): the list [2, 4, 3] passed by riding on twice; the list [2, 4] failed "expected 0 to be greater than 0", as it should.
+- `tests/data/caught-runner-in-play.test.ts`, seeds 1, 2, 3: a level whose ride lost the boss that leaves, or left its war chest unopened or uncollected in the seconds after, is ridden again on the seed after; a boss that died with NO war chest dropped is ridden no further (that is the rule asked, and stays red). MEASURED: seed 1 catches it on all three levels (14.8, 20.3, 18.9 s). Scratch: with the first seed forced "lost", each level rode on to seed 2 and 15 passed (caught 17.3, 18.7, 26.6 s; the same gold); with the knight steered AWAY from the boss, all three seeds lost it on all three levels and 15 failed, as it should.
+- `tests/data/tactical-items-in-play.test.ts`: the Phial's and the Horn's ask ride on as the Keg's does (while no Phial met a regular body, no Horn a gem). NOT shown riding on: I found no seed that brings a Phial or a Horn nothing; the loop is the Keg's, shown at 7:39 AM.
+
+**NOT GIVEN A LIST, and why:** first-level-end, three-fight-level and gold-runner ride a knight who stands and answers every hand by one fixed rule (no mind of the bots): their rides moved by nothing in this round (the same figures as before the merge, MEASURED in the list). first-level-defeat and first-level-beats and rider-hit-push ride several seeds already.
+
+**MEASURED on this tree, own list alone (nothing beside it), 7:53:24 to 7:57:59 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 549 passed, 0 failed, 0 skipped (the list 7:53:43 to 7:57:34; caught-runner 111.0 s, tactical-items 113.5 s, food 62.5 s inside it: no ride more than before). Pipeline tests 288 of 288. src/data untouched (MANIFEST not moved, data set 136ea754…bdf6ab7). The whole `npm test` NOT run (the lead's rule).
+
+**NOT DONE:** a seed list is no proof against every move: three seeds that all bring nothing are a red still, and then the list is read again by hand.
+
 ## Dec 7, 2026, 7:40 AM MT: the landed main c1274b26 (round T56) merged under my work; one red of mine on the merged tree, cured; nine hand readings set right (code ea99d4f10 over the merge 2a06f1e33; no data moved)
 
 **THE MERGE.** Main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (tree 8119653c, MEASURED by `git rev-parse`), fetched by its sha alone with 3,384 MB free (said to the lead before the fetch; 3,094 MB after the merge), merged under 259009eb with a merge commit (2a06f1e33, trailer on it), no rebase, no conflict. `src/data/` on this branch is main's own to the byte (`git diff c1274b26 -- src/data` empty, MEASURED): **src/data/MANIFEST.json NOT MOVED by me**, data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, 1,357 settings, 0 that differ from the plan plus the overrides, 0 between two places of the plan (`node pipeline/data.mjs`, MEASURED).
