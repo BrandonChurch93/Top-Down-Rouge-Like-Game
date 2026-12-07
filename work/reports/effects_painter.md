@@ -1,5 +1,42 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 3:23 PM MT: THE CRANK GLINT, THE FILM OF OFFER C BESIDE ONE OTHER FORM, before any build (a scratch, branch agent/world-effects-crank-film; nothing wired)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE RULING (the lead, 6:53 AM MT, (f)): "one film of C before any build ... a real fight with the knights hits landing on him inside the window ...; computer and upright phone at true size; Flashing on, then off. (3) beside C ONE other form of your pick that no hit of the game wears ... Nothing wired for the crank before my word on the film." And 1:49 PM: "the cranks film of C goes on." And 2:56 PM: "Take your own next row and name it in your next mail": THIS ROW, O1461, the crank's glint.
+
+WHAT THE SCRATCH HOLDS (over 5d7d1b52, which holds main d84a114e with the scene's `spin` and the giants' handle turning through the whole window)
+- `src/world/effects/dev/crank.ts`: the form G, THE GRIP'S GLEAM (my PICK of the one other form): no star; three rounds of paint, pale brass, on the handle's grip in the picture of the turn the body shows; steady, dying over the window's last share; the same under every word of `flashing`. Its shares are PICKS of the look in CRANK_GLINT (`bead` and those beside it); no number of the game typed.
+- `src/world/effects/dev/dev.ts`: the draft now reads the window off his item (`item.spin`, src/contracts/world.ts l.370 to l.382) and no longer off the rules; the rules' count is kept beside it in what the page says. The grip's place in each picture of the turn handed in by the still job. The log of a fight's ticks with his health (`crankAll`), read and never written.
+- `src/world/effects/dev/still.mjs`: `--crank film:<from>:<count> --crankbox x,y,w,h`: seven pictures a tick cut from the window at their own size; the grip's place in each picture of the turn and its breadth read from assets-src/body-la1-brigand-quarrelmaster/layers.json as turn-crank.py moves it (never typed).
+- `assets-src/fx-crank/crank_glint_film.py`, `proof/crank-glint-film-measures.json`, the strip under proof/, `faults/crank-glint-film.txt`. The film is in out/work/mail (mailed, not committed).
+
+THE RIDE (MEASURED on the rules' state, read by the page)
+- With the page's own first weapon NO hit of the knight's landed inside any window: 14 windows of the fight to tick 21000 on both the computer and the upright phone, his health fell on 97 ticks of the fight and on none inside a window (the knight stood 2.5 to 10 L off).
+- With the Longbow as the first weapon (`--starter longbow`, the dev page's own door): 11 windows to tick 21000, hits inside 8 of them. THE FILM'S: ticks 16272 to 16331, one WHOLE window of 60 ticks. His health falls on the window's ticks 3 (20), 38 (14), 55 (20) on the computer and 3 (20), 24 (18), 55 (30) on the upright phone, with smaller falls of 0.12 to 0.14 between (a lasting harm's). The two windows are two rides of the page and differ in their hits.
+- `item.spin` equals the rules' count on all 60 ticks of the window and is absent on the 16 ticks about it, in both windows.
+
+MEASURED BY THE SCRIPT before the film was written (76 ticks a window, both windows; it stops if one fails)
+- THE CUT: the first cut is the whole window's picture in its box, pixel for pixel.
+- ONE RIDE: C and G are the game as it is outside their own box (C within 28.9 px of the knuckle on the computer; G within 9.5 px of the grip) and whole on every tick the crank does not spin; the same under Flashing off.
+- THEY DIFFER: C from the game as it is on every tick of the window (109 to 376 px on the computer, 147 to 540 on the phone); G (124 to 135; 185 to 194); C from G.
+- THE PLACE: the offset measured, 0 wanted: C's middle 1.01 px at the most from the knuckle's px the page said (0.90 on the phone); G's middle 0.39 px from the grip's (0.59); G's middle 1.22 px at the most from the nearest px of the handle AS DRAWN (1.48), the twin's handle half a turn on.
+- THE SIZE: C's light 42 x 32 px at the most (50 x 39), the piece's file 123 x 98; G 13 x 13 px (16 x 16).
+- FLASHING OFF: C lays the steady glint alone, as paint (greatest change 31 to 506 of 765; under ON 559 between twinkles, 732 on one); G changes the same px by the same on 56 of 60 ticks (54 on the phone; on the others the game's own picture under it differs: the scene's flash of a struck body, 8 ticks after each hit under ON, none under off).
+- THE FILM: 1350x426, 17.40 s, 2,831,315 B, 60 pictures a second; Flashing on, then off; under each the window twice at true speed, then once at a quarter. Panes: computer the game as it is, C, G; upright phone C, G. Read back, its px at the forms stand 13 to 15 of 255 off the stills' (worst 19): SOFT. A first making with the phone's panes standing still (416x738 each) stood 17 to 20 off and was not kept; the phone's panes now RIDE WITH HIM (said in the film's own words).
+- THE STRIP: 1136x1452, 2,381,915 B: the same pictures unsoftened at the window's ticks 2, 9, 16, 29, 39, 49, 57.
+
+MEASURED on this tree (start 3:21:38 PM, end 3:22:49 PM): tsc exit 0; vitest (tests/engine-math.test.ts, tests/no-clock.test.ts, tests/world/effects/) 44 files, 764 passed, 0 failed, 0 skipped, 5 expected fail; node tools/build.mjs exit 0. src/data/MANIFEST.json not moved. No ride stored. No test of mine covers the dev page's draft (it is not of the game).
+
+WHAT A FRESH EYE WOULD FAULT (whole in assets-src/fx-crank/faults/crank-glint-film.txt): C: its twinkle and a hit's burst stand on him together on the window's first ticks (one thing reads as another); weak as paint under Flashing off. G: 13 px, no pulse, lost where the bow lies across his body (small, unfinished); it hops some 6 px with the handle's four pictures thirty times a second (flicker: UNKNOWN to me, I cannot watch a film run). The film: soft; silent (the ratchet is not mine). NOT SHOWN: a window an opening ends, the stronger form, the aim-down layer, the iPad, the sideways phone, Flashing reduced.
+
+PICKS (2): `src/world/effects/dev/crank.ts` CRANK_GLINT `bead` and the five beside it (the look of G; game-plan/boss-cards/LA1-borderland-keep.md l.65 names "a glint on the gear" and no look); `assets-src/fx-crank/crank_glint_film.py` the film's picks (LEAD, TAIL, the panes, AT, the phone's pane riding).
+QUESTIONS, each with my pick, nothing built on any: (a) C or G: my pick C. (b) A second film of a window an opening ends: my pick no, not before the word on this one.
+THE DISK: 1,928 MB free at the start; 1,067 MB at the least (the film's stills, 757 MB, removed after the film); 2,298 MB now. No fetch.
+NOT DONE: nothing wired; the film not watched running by me; the trip 5c34df2c not merged over main (not asked yet).
+TAKES: none new (37 in all).
+
 ## Dec 7, 2026, 2:48 PM MT: THE SCENE BUILDER'S JOIN bc2d23c7 OF MY FOUR FILES READ: YES; and ONE test of mine restated on it (branch agent/world-effects-hoof-order, one child of bc2d23c7)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
