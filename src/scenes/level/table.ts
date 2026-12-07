@@ -12,7 +12,7 @@ import { lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
-import { gateWidthL, shotLiftL, shotShadow } from './kinds';
+import { SHAPE_REACH, gateWidthL, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
 import { isBarrierFoot, isWallFoot } from './wall-foot';
@@ -928,6 +928,11 @@ function shapeEdge(it: DrawItem, s: PartSink, w: number, colour: number, alpha: 
  * mark's line. A stand-in's look: no rule and no order moved. It ends with the weapons' painted shapes.
  */
 function weaponShape(it: DrawItem, s: PartSink): void {
+  // A shape's second listing as its reach on the ground (kinds.ts, SHAPES_REACH_UNDER_THE_MARKS).
+  // PICK (the ask of the row is a painted look of the effects' painter; no ruling names a stand-in of it):
+  // the stand-in lays nothing for it, its line over the bodies being the place the weapon hits already. To
+  // undo: drop this line.
+  if (it.state === SHAPE_REACH) return;
   const n = COLOUR.weapon.length;
   const colour = COLOUR.weapon[((Math.trunc(it.value) % n) + n) % n]!;
   const strength = it.state === 'live' && it.endAt === undefined ? 1 : 0.5;

@@ -158,6 +158,16 @@ export function inPaintedMark(it: DrawItem, x: number, y: number, outset: number
   return inPaintLeft(it, x, y, outset);
 }
 
+/**
+ * How far (x, y) lies from the paint of the hazard item `it`, in L: its distance to the card's shape less the
+ * outset, 0 inside the paint (kit/addenda/041, rule 4: "the nearest paint of the mark"). A cut at the walls
+ * and a hole are NOT read here: the answer is the gap to the paint of the whole card, which is never more
+ * than the gap to what is left of it (hidden-mark.ts asks the places left where the item says a cut or a hole).
+ */
+export function paintGapL(it: DrawItem, x: number, y: number, outset: number = markOutsetL()): number {
+  return Math.max(0, toCard(it, x, y) - outset);
+}
+
 /** inPaintedMark's second half, for a place already known to lie within `outset` of the card: the cut and the hole. */
 function inPaintLeft(it: DrawItem, x: number, y: number, outset: number): boolean {
   const shape = hazardLookParts(it.look).shape;

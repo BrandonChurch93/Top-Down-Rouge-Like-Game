@@ -54,6 +54,8 @@ const stun = typeof a.stun === 'string' ? Number(a.stun) : 0;
 const weaveAt = typeof a.weave === 'string' ? Number(a.weave) : -1;
 /** --halt 1500: from that tick the page's rider stands still (dev.ts, halt): another ride from then on, said in the facts. */
 const haltAt = typeof a.halt === 'string' ? Number(a.halt) : -1;
+/** --meet 900: from that tick the page's rider rides at the bodies nearest him (dev.ts, meet): another ride from then on, said in the facts. */
+const meetAt = typeof a.meet === 'string' ? Number(a.meet) : -1;
 const more = typeof a.more === 'string' ? a.more.split(',').map(Number).filter((t) => t > tick).sort((x, y) => x - y) : [];
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const blood = a.blood !== 'off';
@@ -123,6 +125,7 @@ async function open(name) {
     await page.evaluate(([w]) => window.effectsDev.want(w), [want]);
     await page.evaluate(([t]) => window.effectsDev.weave(t), [weaveAt]);
     await page.evaluate(([t]) => window.effectsDev.halt(t), [haltAt]);
+    await page.evaluate(([t]) => window.effectsDev.meet(t), [meetAt]);
     // --level 1.4: the page's own rider on land 1's level 4, kept alive by the contract's test switch (dev.ts, startRun): not a ride of a stored replay
     const lvl = typeof a.level === 'string' ? a.level.split('.').map(Number) : null;
     // --zoom 0.75: the ride starts at that row of `field_zoom_start_choices` (RunStart.fieldZoomStart): the closer view
@@ -130,7 +133,7 @@ async function open(name) {
     // --starter rime_glaive: the ride begins with that weapon in the place of the first ride's (dev.ts, startRun)
     const starter = typeof a.starter === 'string' ? a.starter : null;
     await page.evaluate(([s, f, l, z, st]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined, st ?? undefined), [seed, field ? field.width / field.height : null, lvl, zoom, starter]);
-    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}`;
+    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}${meetAt >= 0 ? `, from tick ${meetAt} steered at the bodies nearest him (dev.ts, meet)` : ''}`;
   }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
@@ -1437,6 +1440,82 @@ try {
       await w.context.close();
     }
   }
+  // --reach greatsword --starter greatsword --reachfrom 900 --reachages 1,4,8,11 [--reachnear 2.5 --reachcrowd 6] [--reachstate today|ground|none] [--reachalpha 0]:
+  // WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT), A BLOW OF A REAL RIDE: the page's own rider with that weapon from the start; from
+  // the tick named the ride goes on a tick at a time until the RULES list a shape of the weapon they did not list the tick before (a blow begins) while --reachcrowd bodies
+  // or more stood in it the tick before and --reachleft or more still live in it (dev.ts, blowNow: aimed, ahead; a flying shape's lane is carried on to --reachnear L) and no older shape of the weapon is listed (--reachphase tell: and the new shape is of that phase); the picture is then drawn at each of --reachages STEPS of the rules (dev.ts, rideOn: a step is a tick of the world but while a hand of cards holds the world still, when the scene's own clock runs the show on; the json says how many of the steps the world stood)
+  // after it, as <out>/reach-<window>-<look>-<state>-a<age>.png. The blow is found by the state alone, so every state of the sheet finds the same one (the
+  // sheet's script checks the tick). `today`: the game's painters. `none`: a painter that lays nothing for the weapon's shapes (the bare twin a sheet's script reads
+  // the paint against). `ground`: the page's stand-in for the scene's ordered row of the Greatsword's reach (dev.ts, reach: a twin of the sector listed on the ground under the marks, handed to the game's own painter of the fill); the Lance's band needs none. The states of the first sheet's trial code (`trial`, `thin`, `over`, `strong`; assets-src/fx-greatsword/reach-trial.patch) are refused: this tree holds the build.
+  // Every state draws at the same ticks the same number of times, so the scene's shake is the same in all of them. <out>/reach-<window>-<look>-<state>.json says each.
+  if (typeof a.reach === 'string') {
+    const look = a.reach;
+    const ages = (typeof a.reachages === 'string' ? a.reachages : '1,4,8').split(',').map(Number).sort((x, y) => x - y);
+    const nearL = typeof a.reachnear === 'string' ? Number(a.reachnear) : 2.5;
+    const crowd = typeof a.reachcrowd === 'string' ? Number(a.reachcrowd) : 6;
+    const state = typeof a.reachstate === 'string' ? a.reachstate : 'today';
+    const alpha = typeof a.reachalpha === 'string' ? Number(a.reachalpha) : 0;
+    const phase = typeof a.reachphase === 'string' ? a.reachphase : '';
+    const left = typeof a.reachleft === 'string' ? Number(a.reachleft) : 0;
+    const from = typeof a.reachfrom === 'string' ? Number(a.reachfrom) : 600;
+    const within = typeof a.reachwithin === 'string' ? Number(a.reachwithin) : 3600;
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const has = await w.page.evaluate(() => typeof window.effectsDev.reach === 'function');
+      if ((state !== 'today' && state !== 'none' && state !== 'ground') || !has) { failed = true; console.error(`effects still: ${name}: the state "${state}" is not of this tree (today, ground, none)`); await w.context.close(); continue; }
+      const switches = has ? await w.page.evaluate(([m]) => window.effectsDev.reach(m), [state === 'none' ? 'today' : state]) : null;
+      if (state === 'none') await w.page.evaluate(([l]) => window.effectsDev.blowHidden(l), [look]);
+      let got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      // --reachfilm 300: no blow is looked for; from the tick named the ride goes on that many STEPS and every step is one picture, as
+      // <out>/reachfilm-<window>-<look>-<state>/NNNN.png (the caller sets them to a film at the rules' ticks a second; no film is committed).
+      // <out>/reachfilm-<window>-<look>-<state>.json says each picture's tick and step and the weapon's shapes the rules list at it.
+      if (typeof a.reachfilm === 'string') {
+        const frames = Number(a.reachfilm);
+        const dir = `${OUT}/reachfilm-${name}-${look}-${state}`;
+        rmSync(at(dir), { recursive: true, force: true });
+        mkdirSync(at(dir), { recursive: true });
+        const said = [];
+        for (let i = 0; i < frames && got.end === 'reached'; i++) {
+          got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
+          const shot = await w.page.evaluate(([al, l, n]) => { const d = window.effectsDev; const url = d.png(al); const b = d.blowNow(l, n); return { url, shapes: b.shapes }; }, [alpha, look, nearL]);
+          writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
+          said.push({ frame: i, tick: got.tick, step: got.step, shapes: shot.shapes });
+        }
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
+        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, from, frames: said.length, perSecond: got.hz ?? null, pxPerL: got.pxPerL, pictures: said }, null, 1) + '\n');
+        console.log(`effects still: ${dir}: ${said.length} pictures, one a step, from tick ${from}`);
+        await w.context.close();
+        continue;
+      }
+      let before = new Set((await w.page.evaluate(([l, n]) => window.effectsDev.blowNow(l, n), [look, nearL])).ids);
+      let begun = null, begunStep = 0;
+      const passed = [];
+      for (let t = from + 1; t <= from + within && got.end === 'reached'; t++) {
+        got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        const now = await w.page.evaluate(([l, n]) => window.effectsDev.blowNow(l, n), [look, nearL]);
+        const fresh = now.ids.filter((id) => !before.has(id));
+        if (fresh.length && fresh.length === now.ids.length && (!phase || now.shapes.every((x) => x.phase === phase))) {
+          if (now.aimed >= crowd && now.ahead >= left) { begun = now; begunStep = got.step; break; }
+          passed.push([now.tick, now.aimed, now.ahead, now.near]);
+        }
+        before = new Set(now.ids);
+      }
+      if (!begun) { failed = true; console.error(`effects still: ${name}: no blow of ${look} began aimed at ${crowd} bodies within ${nearL} L from tick ${from} in ${within} ticks (${got.end}); blows passed [tick, bodies of the tick before in it, living bodies in it, bodies near]: ${JSON.stringify(passed.slice(-400))}`); await w.context.close(); continue; }
+      const said = [];
+      for (const age of ages) {
+        got = await w.page.evaluate(([x]) => window.effectsDev.rideOn(x), [begunStep + age - got.step]);
+        const shot = await w.page.evaluate(([al, l, n]) => { const d = window.effectsDev; const url = d.png(al); return { url, drawn: d.blowsDrawn([l, 'pyre_nova']), rules: d.blowNow(l, n), rider: d.riderNow(), bodies: d.bodies() }; }, [alpha, look, nearL]);
+        const file = `${OUT}/reach-${name}-${look}-${state}-a${age}.png`;
+        const bytes = pngBytes(shot.url);
+        writeFileSync(at(file), bytes);
+        said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), age, tick: got.tick, step: got.step, stood: begunStep + age - got.step === 0 ? age - (got.tick - begun.tick) : null, drawn: shot.drawn, rules: shot.rules, rider: shot.rider, bodies: shot.bodies });
+        console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}  step ${got.step}, ${age - (got.tick - begun.tick)} of the ${age} steps since the blow the world stood  (the blow began at ${begun.tick} aimed at ${begun.aimed} bodies of the tick before, ${begun.ahead} of the living in it, ${begun.near} within ${nearL} L)`);
+      }
+      writeFileSync(at(`${OUT}/reach-${name}-${look}-${state}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, alpha, by: 'a blow of the ride itself: the rules\' own shapes, nothing laid by the page but, in the state ground, the twin of the Greatsword\'s sector on the ground under the marks (dev.ts, withReachTwins: the stand-in for the scene\'s row)', from, nearL, crowd, began: begun, passed, pxPerL: got.pxPerL, stills: said }, null, 1) + '\n');
+      await w.context.close();
+    }
+  }
   // --keys 2250:frost1,2400:frost2,2550:pulse --after 2,5: THE BUILT KEYS IN THE BUILT GAME, one ride a window: at each tick named the page shows the scene
   // the shape named (dev.ts: pulseHere for `pulse`, flashHere for every other word) and the picture is drawn at each of --after ticks later, as
   // <out>/keys-<window>-t<tick>-<what>-a<after>.png. --bare: the same ride and the same pictures with NOTHING laid (<...>-bare.png): the still a
@@ -1633,6 +1712,51 @@ try {
       }
       // --pops true: every pop of a Dead Fuse the page saw of the ride up to the tick (to find one, and a chain, for a film)
       if (a.pops) console.log(`effects still: ${name}: pops of a Dead Fuse up to tick ${tick}: ${JSON.stringify((await w.page.evaluate(() => window.effectsDev.pops())).map((p) => `${p.id} at ${p.at} seen ${p.seen}${p.link ? ' link' : ''} r ${p.r} px ${p.px},${p.py}${p.inView ? '' : ' out'}`))}`);
+      // --lonepop "dx,dy;dx,dy" [--lonepopagos 1,6,13] [--lonepopid 0]: A CLEAN LONE POP (the lead's order of Dec 6, 2026, 8:14 AM MT: "a clean lone pop at 100 and
+      // 300 percent on the palest and the darkest floor (a ride of your own making, the marks painter's dashes off), so that "empty" is judged on a picture"): at the
+      // tick, for each place (so many L from the knight) and each age in ticks, one picture with a STAND-IN pop (dev.ts, popHere: the game's own painter, the card's
+      // own radius, no Sapper of the ride and no spark of the marks' painter) and one picture of the same tick with none, both at the tick's END, where the picture
+      // stands on the state's own places. READ BACK FROM THE DRAWN PICTURES: the pixels that differ and their box; on the age the flash is at its largest, the middle
+      // of the pixels the pop made over FLASH_OVER lighter (the flash's own disc) against the place it was laid at (0 wanted); and the bare floor's mean lightness in
+      // the pop's disc. <out>/lone-<window>.json says all of it. Not of a ride: said there.
+      if (typeof a.lonepop === 'string') {
+        const { decodePng } = await import('../../../../tools/lib/png.mjs');
+        const places = a.lonepop.split(';').map((q) => q.split(',').map(Number));
+        const agos = (typeof a.lonepopagos === 'string' ? a.lonepopagos : '1,6,13').split(',').map(Number);
+        const popId = typeof a.lonepopid === 'string' ? Number(a.lonepopid) : 0;
+        const FLASH_OVER = 60;
+        const lum = (d, j) => 0.2126 * d[j] + 0.7152 * d[j + 1] + 0.0722 * d[j + 2];
+        await w.page.evaluate(() => { window.effectsDev.tellDeadFuses(); window.effectsDev.popsCleared(); });
+        const bareUrl = await w.page.evaluate(() => window.effectsDev.png(1));
+        const bareBytes = pngBytes(bareUrl), bare = decodePng(bareBytes).data;
+        const bareFile = `${OUT}/lone-${name}-t${tick}-bare.png`;
+        writeFileSync(at(bareFile), bareBytes);
+        const say = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick, pxPerL: got.pxPerL, by: 'the dev page: a stand-in pop in a copy of the state (dev.ts, popHere), painted by the game\'s painter; not of a ride', flashOver: FLASH_OVER, bare: { file: bareFile, sha256: createHash('sha256').update(bareBytes).digest('hex') }, places: [] };
+        for (let i = 0; i < places.length; i++) {
+          const [dx, dy] = places[i];
+          const row = { place: i, dxL: dx, dyL: dy, stills: [] };
+          for (const ago of agos) {
+            const shot = await w.page.evaluate(([dx, dy, ago, id]) => { const d = window.effectsDev; const laid = d.popHere(dx, dy, ago, id); const url = d.png(1); d.popsCleared(); return { laid, url }; }, [dx, dy, ago, popId]);
+            const bytes = pngBytes(shot.url), on = decodePng(bytes).data;
+            let differs = 0, x0 = w.width, y0 = w.height, x1 = -1, y1 = -1, n = 0, sx = 0, sy = 0, floor = 0, floorN = 0;
+            const { px: cx, py: cy, rPx } = shot.laid;
+            for (let p = 0, j = 0; p < w.width * w.height; p++, j += 4) {
+              const x = p % w.width, y = (p - x) / w.width;
+              if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= rPx * rPx) { floor += lum(bare, j); floorN++; }
+              if (on[j] === bare[j] && on[j + 1] === bare[j + 1] && on[j + 2] === bare[j + 2]) continue;
+              differs++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+              if (lum(on, j) - lum(bare, j) > FLASH_OVER) { n++; sx += x + 0.5; sy += y + 0.5; }
+            }
+            const file = `${OUT}/lone-${name}-t${tick}-p${i}-a${ago}.png`;
+            writeFileSync(at(file), bytes);
+            row.floorLightness = floorN ? Math.round((floor / floorN) * 100) / 100 : null;
+            row.stills.push({ ago, laid: shot.laid, file, sha256: createHash('sha256').update(bytes).digest('hex'), differsPx: differs, box: differs ? [x0, y0, x1, y1] : null, flashPx: n, flashMiddle: n ? [Math.round((sx / n) * 100) / 100, Math.round((sy / n) * 100) / 100] : null, flashOffLaidPx: n ? [Math.round((sx / n - cx) * 100) / 100, Math.round((sy / n - cy) * 100) / 100] : null });
+            console.log(`effects still: ${file}  a stand-in pop ${ago} ticks old at ${cx},${cy} r ${rPx} px; differs from the bare still on ${differs} px${n ? `; the flash's middle ${(sx / n - cx).toFixed(2)},${(sy / n - cy).toFixed(2)} px off the place laid (${n} px)` : ''}; the bare floor's lightness in its disc ${row.floorLightness}`);
+          }
+          say.places.push(row);
+        }
+        writeFileSync(at(`${OUT}/lone-${name}.json`), JSON.stringify(say, null, 1) + '\n');
+      }
       // --heap <ticks>: THE HEAP OF A CHAIN OF DEAD FUSES, MEASURED ON THE DRAWN PICTURES (the lead's order of Dec 6, 2026, 6:58 AM MT: "ONE still at the heap's
       // brightest step with the share of the window it covers MEASURED, and one where a danger mark in its tell lies under the heap ... say by the marks' own
       // judge whether the mark is still read"). On each of so many ticks from the tick, of ONE ride, four pictures of the same tick: with the pops and the

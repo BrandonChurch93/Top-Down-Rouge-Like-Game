@@ -78,10 +78,30 @@ const RIG = rigJson as unknown as {
   haltTurn: { tail: number; swing: number; cape: number };
   /** The death moment: the horse's rearing keys, the knight's two keys of the fall, and how they play (rig-marks.json, `fall.play`). */
   rear: string[]; fall: string[];
-  fallPlay: { horse: [number, string][]; fly: number; land: number[]; arc: number; turn: number[] };
+  fallPlay: FallPlay;
   /** The painter's picks of the look, each Brandon's lever (rig-marks.json, `look`). */
   look: Look;
 };
+/**
+ * How the death moment plays (rig-marks.json, `fall.play`, where each is told): the painter's eye, no number of
+ * the game. Every share is a share of the fall, which is the death moment less the white's length before it.
+ */
+export interface FallPlay {
+  /** The shares at which the rear is full, the horse begins to come down, and its fore hooves are on the ground. */
+  rise: number; hang: number; down: number;
+  /** While it stands reared: the share of the full rear it gives and takes again, and how often. */
+  sway: number; swayBeats: number;
+  /** The pairs of shares between which the second standing key is laid after the landing (the head dips, a hind hoof lifts), and the share at which mane and tail hang still. */
+  dip: number[][]; settle: number;
+  /** From which share of the full rear's turn each key of the horse is laid (`halt`: the first standing key). */
+  keys: [number, string][];
+  /** The hind hoof each key is turned about, in L from the rider's place on the ground, for a rider looking right. */
+  hoof: Record<string, number[]>;
+  /** How many keys of the mane and of the tail are laid until they hang still; the tail's swing in swings and as a multiple of the halt's. */
+  maneKeys: number; tailKeys: number; tailBeats: number; tailSwing: number;
+  /** The knight's flight: the share at which he has landed, where (L), the lift of the arc (L), the turn from and to. */
+  fly: number; land: number[]; arc: number; turn: number[];
+}
 /** The painter's picks of the look (rig-marks.json, `look`, where each is told). */
 export interface Look {
   flashCap: number;
@@ -293,6 +313,13 @@ export interface RiderPose {
    * rider's place, for a rider looking right) turned by `rot`. Null at every other time.
    */
   fall: { key: string; at: number[]; rot: number } | null;
+  /**
+   * The death moment: the turn of the horse's key about `pivot`, its hind hoof (L from the rider's place, for a
+   * rider looking right), clockwise on the screen, so up at the front is under nothing. 0 and the rider's place
+   * at every other time.
+   */
+  turn: number;
+  pivot: readonly number[];
 }
 
 /**
@@ -416,30 +443,87 @@ export function flecksAt(since: number, now: number, ringL: number | undefined, 
 }
 
 /**
+ * How far a key of the horse stands turned up from the first standing key, in radians, clockwise on the screen
+ * for a rider looking right (so a rearing key's is under nothing): the turn of the line from its dock to its
+ * withers, read off the rig's joins. Nothing for a key that is no key of the rear.
+ */
+export function bodyTurn(key: string): number {
+  const of = RIG.states[key], stand = RIG.states[RIG.halt[0]!];
+  if (!of || !stand || !RIG.rear.includes(key)) return 0;
+  const line = (j: Join): number => Math.atan2(j.withers[1]! - j.dock[1]!, j.withers[0]! - j.dock[0]!);
+  return line(of) - line(stand);
+}
+
+/** A point turned about another by `turn`, clockwise on the screen (y down). */
+function turnedAbout(at: readonly number[], pivot: readonly number[], turn: number): number[] {
+  if (turn === 0) return [at[0]!, at[1]!];
+  const x = at[0]! - pivot[0]!, y = at[1]! - pivot[1]!, cos = Math.cos(turn), sin = Math.sin(turn);
+  return [pivot[0]! + x * cos - y * sin, pivot[1]! + x * sin + y * cos];
+}
+
+/** What the fall lays at a moment: the horse's key and its turn about its hind hoof, the hair, and the knight's key. */
+export interface Fall {
+  /** The key of the horse, turned by `turn` about `pivot` (L from the rider's place, for a rider looking right). */
+  state: string; turn: number; pivot: readonly number[];
+  mane: string; tail: string; tailRot: number;
+  /** The knight's key of the fall, where it is laid and how it is turned. */
+  key: string; at: number[]; rot: number;
+}
+
+/**
  * The death moment (kit/addenda/012-sizes-and-lengths.md, rule 4: it lasts `death_moment_s` from the tick of
  * the lethal hit with no revive left, or from the press of Fall; game-plan/SOUND.md M013, M014: the horse
  * rears, the knight falls from the saddle). The item says that it is: `state` 'down' (the scene's word, agreed
  * Dec 3, 2026: only once the run has ended by a death). Its age is `sinceEnd`, the sink's ticks of the gate
  * since the run's end (the lead's ruling of Dec 3, 2026, R79): the world stands still in the moment
- * (work/manager/BUILD-31.md, item 3 (a)), so `sink.now` stands too and times nothing here. The share of the
- * moment that is spent picks the horse's key and where the knight is: thrown from the saddle of the first
- * rearing key along an arc to the ground behind the horse, then lying there. Where the sink gives no
- * `sinceEnd`, and when the moment is spent: its last picture (PICK: a rear that never comes down would read
- * as a stuck picture, kit/FAULTS.md "motion that stutters or floats"). How it plays is the painter's eye
- * (rig-marks.json, `fall.play`), no number of the game.
+ * (work/manager/BUILD-31.md, item 3 (a)), so `sink.now` stands too and times nothing here.
+ * HOW IT PLAYS (the lead's rulings of Dec 6, 2026, 9:32 and 9:34 AM MT, on the scene builder's film of the real
+ * page: of the moment a third moved, the horse dropped in two one-picture jumps, and the white shape lay on a
+ * horse already reared):
+ *  - FOR THE WHITE'S LENGTH (`flashTicks`, the data's `flash_hit_pulse_s`) NO FALL IS TOLD: null. Horse and
+ *    knight stay in the pose of the tick he was struck in (`poseAt` lays it), the white shape on it; the rear
+ *    begins after it. The moment's length does not move: the fall has what is left of it.
+ *  - THE HORSE is one turn of its body about its hind hooves, read off one curve over the share of the fall
+ *    that is spent: up to the full rear fast off the ground and slow into the top (`rise`), standing reared
+ *    and swaying a little (to `hang`), down slow at first and fast onto the ground (to `down`), then standing:
+ *    the head dips on the second standing key (`dip`), mane and tail swing out (to `settle`). The key laid is
+ *    the one whose own turn is nearest under the curve (`keys`), turned by what is missing about its own hind
+ *    hoof (`hoof`): the in-betweens are the keys themselves, turned, and no picture of the rear jumps.
+ *  - THE KNIGHT flies as he did: thrown from the saddle of the standing key along an arc to the ground behind
+ *    the horse over `fly` of the fall, then lying there.
+ * Where the sink gives no `sinceEnd`, and when the moment is spent: its last picture (PICK: a rear that never
+ * comes down would read as a stuck picture, kit/FAULTS.md "motion that stutters or floats"). How it plays is
+ * the painter's eye (rig-marks.json, `fall.play`), no number of the game.
  */
-export function fallAt(item: WorldItem, sinceEnd: number | undefined, deathTicks: number): { state: string; key: string; at: number[]; rot: number } | null {
+export function fallAt(item: WorldItem, sinceEnd: number | undefined, deathTicks: number, flashTicks = 0): Fall | null {
   if (item.state !== 'down') return null;
+  if (sinceEnd !== undefined && sinceEnd < flashTicks) return null;
   const play = RIG.fallPlay;
-  const t = sinceEnd === undefined || !(deathTicks > 0) ? 1 : Math.min(Math.max(sinceEnd / deathTicks, 0), 1);
-  let horse = play.horse[0]![1];
-  for (const [from, key] of play.horse) if (t >= from) horse = key;
-  const state = horse === 'halt' ? RIG.halt[0]! : horse;
+  const span = deathTicks - flashTicks;
+  const t = sinceEnd === undefined || !(span > 0) ? 1 : Math.min(Math.max((sinceEnd - flashTicks) / span, 0), 1);
+  // the share of the full rear that stands at this share of the fall
+  let up = 0;
+  if (t < play.rise) { const x = 1 - t / play.rise; up = 1 - x * x; }
+  else if (t < play.hang) { const x = (t - play.rise) / (play.hang - play.rise), wave = Math.sin(x * play.swayBeats * TURN * HALF); up = 1 - play.sway * wave * wave; }
+  else if (t < play.down) { const x = (t - play.hang) / (play.down - play.hang); up = 1 - x * x; }
+  let horse = play.keys[0]![1];
+  for (const [from, key] of play.keys) if (up >= from) horse = key;
+  const standing = horse === 'halt';
+  const dipped = play.dip.some((d) => t >= d[0]! && t < d[1]!);
+  const state = standing ? (dipped ? RIG.halt[RIG.halt.length - 1]! : RIG.halt[0]!) : horse;
+  const turn = up > 0 ? up * bodyTurn(RIG.rear[RIG.rear.length - 1]!) - bodyTurn(state) : 0;
+  // the hair: the mane flies and the tail swings until they hang still, the swing dying from the last dip on
+  const mane = t < play.settle ? RIG.mane[pingPong((t / play.settle) * play.maneKeys, RIG.mane.length)]! : RIG.mane[0]!;
+  const tail = t < play.settle ? RIG.tail[pingPong((t / play.settle) * play.tailKeys, RIG.tail.length)]! : RIG.tail[0]!;
+  const last = play.dip.length ? play.dip[play.dip.length - 1]![0]! : play.down;
+  const dying = t < last ? 1 : (play.settle - t) / (play.settle - last);
+  const tailRot = RIG.haltTurn.tail + (t < play.settle ? Math.sin((t / play.settle) * play.tailBeats * TURN) * RIG.haltTurn.swing * play.tailSwing * dying : 0);
+  const horseIs = { state, turn, pivot: play.hoof[state] ?? [0, 0], mane, tail, tailRot };
   const s = play.fly > 0 ? Math.min(t / play.fly, 1) : 1;
-  if (s >= 1) return { state, key: RIG.fall[RIG.fall.length - 1]!, at: [play.land[0]!, play.land[1]!], rot: 0 };
-  const from = RIG.states[RIG.rear[0]!]!.seat;
+  if (s >= 1) return { ...horseIs, key: RIG.fall[RIG.fall.length - 1]!, at: [play.land[0]!, play.land[1]!], rot: 0 };
+  const from = RIG.states[RIG.halt[0]!]!.seat;
   return {
-    state, key: RIG.fall[0]!,
+    ...horseIs, key: RIG.fall[0]!,
     at: [from[0]! + (play.land[0]! - from[0]!) * s, from[1]! + (play.land[1]! - from[1]!) * s - play.arc * ARC_PEAK * s * (1 - s)],
     rot: play.turn[0]! + (play.turn[1]! - play.turn[0]!) * s,
   };
@@ -477,8 +561,9 @@ export interface Muzzle {
  *    What has already left the muzzle is the asker's and stays where it is in the world; this answers only where
  *    the muzzle is now. (For a flip of any ticks the point follows the squashed width, as the horse does.)
  *  - A hit throws his picture and the point with it (`rider_hit_recoil_L`); his place on the ground stays.
- *  - IN THE DEATH MOMENT (`state` 'down'): the point of the key the horse is laid on, the rearing keys while he
- *    rears, high over his place and little ahead of it, then the standing key's. The rules fire nothing then.
+ *  - IN THE DEATH MOMENT (`state` 'down'): for the white's length the point as on the tick he was struck in;
+ *    then the point of the key the horse is laid on, turned with that key about its hind hoof: high over his
+ *    place and little ahead of it while he rears, then the standing key's. The rules fire nothing then.
  *  - Null for the item of the safety's ring (`form` SAFETY_RING), which lays no horse.
  * The rules root the breath's sector at his place on the ground (src/sim/weapons/mutation.ts, `frost`). They
  * aimed it by his facing alone when this was written; since Brandon's word of Dec 5, 2026, 9:31 PM MT a forward
@@ -489,8 +574,9 @@ export interface Muzzle {
 export function muzzleAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Muzzle | null {
   if (item.form === SAFETY_RING) return null;
   const pose = poseAt(item, now, p, undefined, sinceEnd);
-  const at = muzzleOf(pose.state);
-  if (!at) return null;
+  const own = muzzleOf(pose.state);
+  if (!own) return null;
+  const at = turnedAbout(own, pose.pivot, pose.turn);
   return { x: item.x + pose.dx + at[0]! * pose.width, y: item.y + pose.dy + at[1]!, side: pose.width < 0 ? -1 : 1, key: pose.state };
 }
 
@@ -534,8 +620,9 @@ export interface Lance {
  *    the point stands on his other side at the same height on that one tick: a jump of twice its reach ahead.
  *    (For a flip of any ticks the point follows the squashed width, as his key does.)
  *  - A hit throws his picture and the point with it (`rider_hit_recoil_L`); his place on the ground stays.
- *  - Null IN THE DEATH MOMENT (`state` 'down'): he is out of the saddle, his key with the lance is not laid (the
- *    lance falls with him in the fall's own keys), and the rules fire nothing then.
+ *  - IN THE DEATH MOMENT (`state` 'down'): for the white's length the point as on the tick he was struck in
+ *    (he sits as he sat); then null: he is out of the saddle, his key with the lance is not laid (the lance
+ *    falls with him in the fall's own keys). The rules fire nothing then.
  *  - Null for the item of the safety's ring (`form` SAFETY_RING), which lays no knight.
  * The rules root the lance's lane at his place on the ground (src/sim/weapons/knight_lance.ts). They aimed it
  * by his facing alone when this was written; since Brandon's word of Dec 5, 2026, 9:31 PM MT a forward weapon
@@ -604,8 +691,13 @@ export function aimAt(item: WorldItem, now: number, dir: { readonly x: number; r
 }
 
 export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number): RiderPose {
-  const down = (item.flags & world.FLAG.down) !== 0;
-  const fall = fallAt(item, sinceEnd, p.deathTicks);
+  const fall = fallAt(item, sinceEnd, p.deathTicks, p.flashTicks);
+  // THE WHITE'S LENGTH OF THE DEATH MOMENT (the lead's ruling of Dec 6, 2026, 9:34 AM MT: `horse and knight stay in
+  // the pose of the tick he was struck in for the white's length, the rear begins after it`): the item says the
+  // moment and no fall is told yet. The world's tick stands, so the keys read by `now` below are those of the
+  // tick he was struck in, the throw of that hit with them; he is not laid as the standing figure at no health.
+  const struck = item.state === 'down' && fall === null;
+  const down = !struck && (item.flags & world.FLAG.down) !== 0;
   const halted = down || fall !== null || m.speed === 0;
   const seconds = now / stepHz();
   let state: string, mane: string, tail: string, cape: string, tailRot = 0, capeRot = 0;
@@ -613,13 +705,13 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
     const still = down || fall !== null;
     const step = still ? 0 : seconds * p.haltRate;
     state = fall ? fall.state : RIG.halt[Math.floor(step) % RIG.halt.length]!;
-    mane = RIG.mane[0]!;
-    tail = RIG.tail[pingPong(step, RIG.tail.length)]!;
+    mane = fall ? fall.mane : RIG.mane[0]!;
+    tail = fall ? fall.tail : RIG.tail[pingPong(step, RIG.tail.length)]!;
     cape = RIG.capeHang[pingPong(step + 1, RIG.capeHang.length)]!;
     // the tail is turned down and the cape is the painted hanging one; both swing a little by the tick, so a
     // halt is never a still picture
     const swing = still ? 0 : Math.sin(seconds * p.haltRate / RIG.halt.length * TURN) * RIG.haltTurn.swing;
-    tailRot = RIG.haltTurn.tail + swing;
+    tailRot = fall ? fall.tailRot : RIG.haltTurn.tail + swing;
     capeRot = -swing;
   } else {
     const step = seconds * p.gallopRate;
@@ -676,14 +768,14 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
     }
   }
   // a rider at no health has no safety to show
-  const aura = down || fall ? 0 : auraLight(item, m.steady, now);
+  const aura = down || struck || fall ? 0 : auraLight(item, m.steady, now);
   // PICK (rule 7 of kit/addenda/012-sizes-and-lengths.md, l.42: the outline is of `the safety which that hit
   // starts`; the hit that felled him starts none, and through the safety of a rise no hit lands,
   // game-plan/GAME-PLAN-exact-rules.md l.95, G2): while the aura stands it is the safety's picture, and no
   // outline of a hit is laid over it (seen on a rise by the rules: a white line of a hit round a rising
   // knight for the hit's safety). To undo: `|| aura > 0`.
-  const hurt = down || fall || aura > 0 ? 0 : hurtWidth(m, now, p.hurt);
-  return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy, hurt, aura, fall: fall ? { key: fall.key, at: fall.at, rot: fall.rot } : null };
+  const hurt = down || struck || fall || aura > 0 ? 0 : hurtWidth(m, now, p.hurt);
+  return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy, hurt, aura, fall: fall ? { key: fall.key, at: fall.at, rot: fall.rot } : null, turn: fall ? fall.turn : 0, pivot: fall ? fall.pivot : [0, 0] };
 }
 
 /**
@@ -828,14 +920,17 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // whole fall). There the white shape is timed by the sink's ticks since the end: laid for
     // `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96) and not a tick more; where the sink says no such ticks,
     // not at all. PICK (BUILD-31 3 (c) and the lead's ruling of `sinceEnd` name no flash in the fall).
-    const spent = pose.fall !== null && !(sinceEnd !== undefined && sinceEnd < p.flashTicks);
+    // For that length the pose tells no fall (`poseAt`: he stays as he was struck, the lead's ruling of Dec 6,
+    // 2026, 9:34 AM MT), so the white lies on the pose he was struck in; once a fall is told the white is spent.
+    const struck = item.state === 'down' && pose.fall === null;
+    const spent = pose.fall !== null;
     // The same bit where no hit can be told by the world's ticks (seen on a rise by the rules, the scene's rev
     // 05e31912). Under the revive prompt the world stands too, and he was a pale white ghost for as long as
     // the prompt stood; no clock of the sink runs there, so no white shape is laid on a rider at no health.
     // Through the safety of a rise no hit lands (src/sim/contract/types.ts l.294; GAME-PLAN-exact-rules.md l.95, G2), and the bit is the felling hit's,
     // left over for the ticks it had not run: he rose as a flat white figure. PICK (no line of the plan names
     // a flash under the prompt or on a rise): none is laid while the prompt stands or the aura does.
-    const noHit = ((item.flags & world.FLAG.down) !== 0 && pose.fall === null) || pose.aura > 0;
+    const noHit = ((item.flags & world.FLAG.down) !== 0 && pose.fall === null && !struck) || pose.aura > 0;
     const said = spent || noHit ? 0 : flashShare(item.flags);
     const lit = proof.flashing === 'off' ? 0 : proof.flashing === 'reduced' && said > 0 ? RIG.look.flashCap : said;
     const w = pose.width;
@@ -876,7 +971,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const seat = [join.seat[0]!, join.seat[1]! - join.rise];
     const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
-    const here = [0, 0];
+    // THE DEATH MOMENT: the horse's key is turned about its hind hoof (`fallAt`); its place, its poll and its dock
+    // go round that hoof with it, the mane turns with the neck, the tail hangs from the turned dock by its own turn.
+    const here = turnedAbout([0, 0], pose.pivot, pose.turn);
+    const poll = turnedAbout(join.poll, pose.pivot, pose.turn), dock = turnedAbout(join.dock, pose.pivot, pose.turn);
+    const maneRot = join.maneRot + pose.turn;
     // THE FROST: the frame of the highest rank that is cut at or under the item's, for the key the horse is laid
     // on; '' where the item names none or none is cut. Laid as a layer of its own straight over the horse's (its
     // key, its edge and the horse's light after a rise), under the mane: it holds the union's one edge already
@@ -913,10 +1012,10 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
           shape(part, key, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, rot, tint, share, add, whole);
         }
       };
-      lay(MOUNT, pose.tail, join.dock, pose.tailRot);
-      lay(MOUNT, `horse-${pose.state}`, here, 0);
-      if (frost !== '') lay(MOUNT, frost, here, 0, false);
-      lay(MOUNT, pose.mane, join.poll, join.maneRot);
+      lay(MOUNT, pose.tail, dock, pose.tailRot);
+      lay(MOUNT, `horse-${pose.state}`, here, pose.turn);
+      if (frost !== '') lay(MOUNT, frost, here, pose.turn, false);
+      lay(MOUNT, pose.mane, poll, maneRot);
       lay(KNIGHT, pose.cape, collar, pose.capeRot);
       lay(KNIGHT, 'knight', seat, join.lean);
     };
@@ -937,11 +1036,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       }
     };
     const rig: [string, string, readonly number[], number, boolean][] = [
-      [MOUNT, pose.tail, join.dock, pose.tailRot, true],
-      [MOUNT, `horse-${pose.state}`, here, 0, true],
+      [MOUNT, pose.tail, dock, pose.tailRot, true],
+      [MOUNT, `horse-${pose.state}`, here, pose.turn, true],
     ];
-    if (frost !== '') rig.push([MOUNT, frost, here, 0, false]);
-    rig.push([MOUNT, pose.mane, join.poll, join.maneRot, true]);
+    if (frost !== '') rig.push([MOUNT, frost, here, pose.turn, false]);
+    rig.push([MOUNT, pose.mane, poll, maneRot, true]);
     if (pose.fall) {
       // the death moment: the knight out of the saddle, with his cape and his lance in the key
       rig.push([KNIGHT, pose.fall.key, pose.fall.at, pose.fall.rot, true]);

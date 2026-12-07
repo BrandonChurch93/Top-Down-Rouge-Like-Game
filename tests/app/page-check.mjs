@@ -2063,6 +2063,11 @@ try {
         const tag = `${name}: refused, a device of ${small} px against sheets of up to ${largest} px`;
         const p = await open({ side: small });
         const before = await p.stands();
+        // THE WARMING'S OWN ASK (the lead's ruling of Dec 6, 2026, 6:58 AM MT; src/app/world.ts `warm`, called when
+        // the Title stands): the land's list asked before any press. What a player needs of it (the lead, Dec 6,
+        // 2026, 10:58 AM MT): "the pack asked no more than once by the warming and no more than the old count by
+        // the press".
+        const warmed = p.asks.filter((pack) => pack !== 'common').length;
         const clicked = await p.click(RIDE);
         // The plate stands when its form has come and its controls are laid.
         const plated = await p.until((id) => window.game.screen().id === id && window.game.controls().some((c) => c.enabled), 30000, PLATE);
@@ -2072,7 +2077,7 @@ try {
         say(JSON.stringify(at.controls) === JSON.stringify([AGAIN, 'back']), `${tag}: the plate's controls are TRY AGAIN and the way back, no third: ${JSON.stringify(at.controls)}`);
         // The land's pack was asked for twice by the one press (the second asking with no word), the common pack as often as it did not stand.
         const land = p.asks.filter((pack) => pack !== 'common').length;
-        say(land === 2, `${tag}: the land's pack was asked for twice by the one press: ${JSON.stringify(p.asks)}`);
+        say(warmed <= 1 && land - warmed === 2, `${tag}: the land's pack was asked for twice by the one press, and no more than once by the warming before it (${warmed}): ${JSON.stringify(p.asks)}`);
         if (stills) await p.page.screenshot({ path: `${out}/refused--${name}--plate.png` });
         // TRY AGAIN asks again, as often as pressed; the plate stays.
         const again = await p.click(AGAIN);
@@ -2195,11 +2200,13 @@ try {
         const tag = `${name}: refused, a device that takes every sheet`;
         const p = await open();
         const before = await p.stands();
+        // The warming's own ask, before the press (above).
+        const warmed = p.asks.filter((pack) => pack !== 'common').length;
         const clicked = await p.click(RIDE);
         const rides = await p.until(() => (window.game.state()?.clock.tick ?? 0) > 0, 30000);
         const at = await p.stands();
-        say(clicked && rides && at.world.painted === true && !at.seen.includes(PLATE) && at.runs === before.runs + 1 && at.world.faults.length === 0 && p.asks.filter((pack) => pack !== 'common').length === 1,
-          `${tag}: the ride begins painted, the land's pack asked for once: ${JSON.stringify({ clicked, rides, screen: at.screen, painted: at.world.painted, runs: [before.runs, at.runs], seen: at.seen, asks: p.asks })}`);
+        say(clicked && rides && at.world.painted === true && !at.seen.includes(PLATE) && at.runs === before.runs + 1 && at.world.faults.length === 0 && warmed <= 1 && p.asks.filter((pack) => pack !== 'common').length - warmed === 1,
+          `${tag}: the ride begins painted, the land's pack asked for once by the press and no more than once by the warming before it (${warmed}): ${JSON.stringify({ clicked, rides, screen: at.screen, painted: at.world.painted, runs: [before.runs, at.runs], seen: at.seen, asks: p.asks })}`);
         say(p.faults.length === 0, `${tag}: page faults: ${p.faults.length}${p.faults.length ? ` ${p.faults.join(' | ').slice(0, 300)}` : ''}`);
         await p.context.close();
       }
@@ -2214,8 +2221,11 @@ try {
           `${tag}: the ride begins on its stand-ins, said by the page's own list: ${JSON.stringify({ clicked, rides, screen: at.screen, painted: at.world.painted, seen: at.seen, faults: at.world.faults })}`);
         await p.context.close();
       }
-      // 5. OWED: with the round after's packs of at most 2048 px the same device rides painted.
-      const NARROW = 2048;
+      // 5. OWED: with the round after's packs of at most the shipped side the same device rides painted. The side
+      // is the data's (src/data/settings.json `shipped_picture_side_max_px`, the data builder's row of Dec 6,
+      // 2026, 10:12 AM MT), read by its name: no number of the game is typed here.
+      const NARROW = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8')).shipped_picture_side_max_px?.value;
+      if (typeof NARROW !== 'number') throw new Error('src/data/settings.json holds no number shipped_picture_side_max_px');
       if (largest <= NARROW) {
         const tag = `${name}: refused, a device of ${NARROW} px against sheets of up to ${largest} px`;
         const p = await open({ side: NARROW });
@@ -2770,9 +2780,17 @@ try {
           await g.draw();
           return { riding: g.state() !== null, tick: g.state()?.clock.tick ?? null, family: g.layout().family };
         }, RIDE);
-        const came = (await Promise.all(got.splice(0))).filter((r) => r !== null && r.phase === 'start');
+        const all = (await Promise.all(got.splice(0))).filter((r) => r !== null);
+        const came = all.filter((r) => r.phase === 'start');
         const forms = came.filter((r) => layoutFile.test(r.url));
-        return { begun, files: came.length, bytes: came.reduce((sum, r) => sum + r.bytes, 0), forms: forms.length, formBytes: forms.reduce((sum, r) => sum + r.bytes, 0), table: came.filter((r) => /face-table[^/]*\.js$/.test(r.url)).length, kinds: kindsOf(came.filter((r) => !layoutFile.test(r.url))) };
+        // THE WIDTHS' TABLE HAS COME BEFORE THE RIDE'S FIRST STEP, ONCE (K1's whole run on T52's second head,
+        // Dec 6, 2026, 11:10 AM MT: four lines "and the widths' table (0)"). What a player needs is the table
+        // on the page before the net can go, asked no more than once: since T52 the Title's own words are
+        // measured by it (src/ui/compose.ts, the one-line words), so it is asked at the Title and no more at
+        // the press. The count is of every answer from the page's opening to the first step, and the line says
+        // where it was asked.
+        const tables = all.filter((r) => /face-table[^/]*\.js$/.test(r.url));
+        return { begun, files: came.length, bytes: came.reduce((sum, r) => sum + r.bytes, 0), forms: forms.length, formBytes: forms.reduce((sum, r) => sum + r.bytes, 0), table: tables.length, tableAt: tables.map((r) => r.phase), kinds: kindsOf(came.filter((r) => !layoutFile.test(r.url))) };
       };
       /** What stands, drawn: the screen, what is laid, the controls that take a press. */
       const stands = () => run(async () => {
@@ -2817,7 +2835,7 @@ try {
       const p = await open(name);
       const start = await p.begin();
       say(start.begun.riding === true && start.forms > 0 && start.table === 1,
-        `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table (${start.table}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
+        `${name}: net: (1) before the ride's first step the page asks the site for ${start.forms} layouts of ${start.begun.family}, ${start.formBytes} bytes, and the widths' table has come once from the page's opening on (${start.table}, asked at ${JSON.stringify(start.tableAt)}); in all ${start.files} files, ${start.bytes} bytes, from the press of RIDE to the first step (the files that are no layouts, [files, bytes] by kind: ${JSON.stringify(start.kinds)}): ${JSON.stringify(start.begun)}`);
       // THE RIDE'S FIRST STEP IS TAKEN WITH THE NET THERE. At it the level after is fetched ahead (row (a), the
       // lead's ruling of Dec 5, 2026, 9:10 PM MT: "ahead is called at the rides first step, not at the lands
       // answer"), so those files are asked for after the press BY DESIGN; before the ruling they were asked for

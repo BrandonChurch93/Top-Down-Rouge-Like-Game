@@ -1,5 +1,172 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T53: THE ROW OF `over` IN mark-floor --check, AND THE BOUND OF THE HOST'S NOTES (Dec 6, 2026; written 1:55 PM MT)
+
+The lead's order of 1:33 PM MT. On main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52), merged by a fast
+forward. Touches tools/ and tests/tools/ alone: no file of src/, and src/data/MANIFEST.json does not move.
+
+### 1. mark-floor --check: a row that names `over` (52ae7775)
+
+The marks' painter's request, ruled YES by the lead at 8:36 AM MT (kit/REQUESTS.md, the row after R199).
+
+- `over` is the path of a PNG or a list of paths (the painter's yes of 1:35 PM MT). Each still is counted by
+  `readThroughOf(on = over, off = marked, offBare = bare, { rim, bright, law })` of
+  `src/world/marks/dev/read-through.mjs`; the floor (0.75) and the run are the reader's own.
+- The row says a line more a still (the reader's own `readThroughLine`), fails on the pair's faults and the
+  count's together, and its record holds `over` and `readThrough` (a list, an entry a still: file, sha256,
+  pairs, read, share, run, passed, faults, line). A row with no `over` is judged as before.
+- A throw of the reader (stills of unlike sizes) is the row's fault by the still's name, no crash. A still of
+  `over` that is not there reads NOT GREEN with `made`, as the pair's. An `over` that names no still: FAIL.
+- The gate's FLOOR line says of such a row "read through X% of the edge's pairs at the least over N stills".
+- BORROWED: the reader, by import, loaded only by `--check` (lent: nothing). It is on no main yet: the
+  painter's MARKS 67, 53f92b12b37a737718528bb884295e61abe4da33 (blob 82bf1920, the same as at MARKS 54),
+  taken for T53. Either lands first: no row names `over` until the painter adds his.
+- PICK (tools/mark-floor.mjs l.32): a row that names `over` on a tree without the reader FAILS by name.
+- RED FIRST (MEASURED): `npx vitest run tests/tools/mark-floor.test.ts` 11 failed, 16 passed before the
+  code; 27 passed after.
+- MEASURED with the painter's own file (copied in, run, taken out, never committed): `node
+  tools/mark-floor.mjs --check --list <a list of my making>`: a still equal to `marked` "32 of 32 pairs read
+  through at 3:1, 100.0% (at least 75.0%)" PASS; a still with 22 of the edge's 32 rows greyed "10 of 32 pairs
+  read through at 3:1, 31.3%" FAIL; exit 1. A figure of a probe of mine, held by no test: the tests ride a
+  stand-in reader (and the true one where the tree holds it).
+
+### 2. The bound of the host's notes (the lead's ruling of 3:48 AM MT)
+
+"NOTES ONLY, with ONE BOUND: an unfit host never turns a step green. A step the host cannot measure
+truthfully is printed NOT MEASURED ON THIS HOST and counts as not passed in a closing gate; nothing is
+skipped silently; the host notes stand in the record's last lines. If today's code can pass a step BECAUSE
+the host is unfit, name the step and mend it."
+
+- THE STEP NAMED: **M1** (and DEEP, by the same reading). A test that does not run where the clone does not
+  hold what it reads is `skipped`, the run's exit code stays 0, the line read PASS and said nothing of it.
+  MEASURED in the two gates of 06f459f6 (/tmp/g/proof2/whole/phase-2.log l.12531 to l.12533, and the
+  by-records log l.12675): "26553 read ...; 126 did not run", 111 skipped and 15 todo, and two of the
+  skipped are `tests/ui/carry.test.ts > the carried layouts > ... (skipped where research/ is not checked
+  out)`. BOTH GATES PASSED M1 OVER THEM, the whole-length one too.
+- THE MEND: `boundOf` (tools/lib/gate-host.mjs). A PASS of M1 or DEEP over a skipped test whose own words say
+  the host ("skipped where", "skipped without", "not checked out") reads NOT MEASURED ON THIS HOST, by name.
+  It is red in the last line of every phase, named apart ("not measured on this host: M1"), exit code 1. M1's
+  line says how many tests did not run whatever its state. A red line stands as it reads.
+- THE CONSEQUENCE, for the lead: on today's tree M1 reads NOT MEASURED ON THIS HOST in every clone without
+  research/round7/compose/layouts. STATED from a probe of mine on the kept report of 06f459f6 (26,553 tests):
+  `boundOf('PASS', tests)` gives that state and names the two tests. A closing gate needs a host that holds
+  that folder, or the test's owner reads it from the commit by name.
+- PICK (tools/lib/gate-host.mjs l.269): the host's skips are told by the tests' own words; vitest's report
+  gives a skipped test no reason. A test that skips for the host and does not say so is counted, not found.
+- THE RECORD'S LAST LINES: `host` stays the last key of phase-N.json and now holds `words`: the three notes
+  of the first minutes, each red's kind, the end, and the bound's line; the same are the last lines of
+  phase-N.log (`tailOf`).
+- THE OTHER NOTES, read in the code (STATED, not run): a disk under the rule or full, gc on, work beside the
+  gate can only fail a run or pass a time limit; where a step reads a record of its own command the gate
+  removes the record before the command (tools/gate.mjs, the eight calls of rmSync after l.1250), so a
+  record that was not written is red; PLAY and LANDS read a record made elsewhere and hold it against the
+  fresh build's sum. Not read line by line beyond these. They stay notes.
+- NOT TOUCHED, said so: NOT CHECKED (M1, the approved pictures a clone could not check; the state is of
+  src/core/config.mjs) is the same kind of thing under an older name; it is red already. A seam of M12 proved
+  by a line that reads NOT MEASURED ON THIS HOST reads FAIL with the line's state in its words. The working
+  tree with uncommitted paths is said in M1's line and fails nothing in a whole-length gate (a record of a
+  dirty tree fails): no host note, asked below.
+- RED FIRST (MEASURED): `npx vitest run tests/tools/gate-host.test.ts tests/tools/gate2.test.ts
+  tests/tools/gate.test.ts`: 10 failed, 147 passed before the code; 157 passed after.
+
+### MEASURED on the head, alone on this machine
+
+- `npx tsc --noEmit -p .` exit 0. `npx vitest run tests/tools`: 29 files, 610 passed, 0 failed, 0 skipped.
+  `npm run build` exit 0 (dist 3,785 files, 0 outside addresses). `npx vitest run tests/config.test.ts
+  tests/world/marks/screens.test.ts tests/capture/playproof.test.ts` (the tests outside tests/tools that
+  import my readers): 3 files, 55 passed.
+- `npm run picks -- --check`: 2 picks in the code and not in the file (tools/lib/gate-host.mjs l.269,
+  tools/mark-floor.mjs l.32); 49 rows on another line (an import line added to tools/lib/gate2.mjs).
+- NOT RUN: the whole `npm test` (no file of src/ is touched); the gate, of any phase: no whole-length gate
+  has ridden with M15's search, the list, the host notes or this bound.
+
+### QUESTIONS, each with my pick
+
+- Q1. A whole-length gate on a tree with uncommitted paths says so in M1's line and may pass. My pick: leave
+  it (the line says it; `equal` already refuses a dirty tree on either side).
+- Q2. NOT CHECKED of M1 printed as NOT MEASURED ON THIS HOST too? My pick: no (red already; its state is
+  made in src/core/config.mjs, not mine).
+
+## T53: THE PROOF AGAIN OF THE GATE BY RECORDS, ON THE LANDED MAIN OF T50 06f459f6: MADE, EQUAL (Dec 6, 2026, 3:44 AM to 1:32 PM MT; written 1:36 PM MT)
+
+The lead's order of 3:29 AM MT, his rulings of 3:48 and 3:59 AM. Both gates on commit
+06f459f606e86668a4520d2e1f8d8023a53359e4, tree 39d414a0642819849200ab859e0285e62a125784.
+
+### The line (MEASURED: `node tools/gate-record.mjs equal <whole> <by records>`, exit 0)
+
+"gate-record: PASS  the gate by records (made Dec 6, 2026, 1:31 PM MT, sha256
+bc9cf580090d818bb2df4c487fb32ecc5319ccc98ab06b60ee1452325582142d) against the whole-length gate (made Dec 6,
+2026, 1:03 PM MT, sha256 060ceb752eea04983bd6c948434ec523deae1e282320d74a130f401a00c4c1af): 40 lines, 27
+held by a record, 0 differences"
+
+Read again by a count of my own, apart from that tool (MEASURED): both files name the commit, both not
+dirty, the same sum of dist; 40 lines each; 0 differ in name or in state (39 PASS, M12.15 NOT DUE, in
+both); 12 lines are equal to the letter; 28 differ in their seconds and in the words HELD BY A RECORD.
+
+### The whole-length side (the scaffold builder's; STATED by his mail of 1:05 PM MT)
+
+- PASS, exit 0, 0 red of 40 lines. One shell, `export GIT_NO_LAZY_FETCH=1`, each niced 5: `npm run
+  build`; `node tools/walk.mjs`; `node tools/playproof.mjs --lands`; `npm run gate -- --phase 2
+  --play-record /tmp/g/play.json`. Launched 4:11:27 AM; the gate's command 4:35:34 AM to 1:03:59 PM (8 h 28
+  min). Tree clean before and after.
+- His phase-2.json: 29,775 bytes; its sha256 MEASURED here equal to the one he mailed.
+
+### The records side (mine; MEASURED, detached and clean on the commit before and after each run)
+
+| run | hours (MT) | what it rode | record sha256 |
+|---|---|---|---|
+| tests | 3:44:26 to 5:36 AM | npm test exit 0, 4,611.5 s, 26,410 tests passed; the sound's deep rides exit 0, 1,069.4 s; the lords' exit 0, 759.0 s | 2a9492f2ef19a261edfaca3a65a63d11838a5a55ec8799e8f1fb00777fc5b6df |
+| replay | 6:11:32 to 7:03:14 AM | npm run replay; node tools/determinism.mjs --replays-only | cf91f70cf1987f3c813ea084c3b947bfc942b0ed9cf96308ddbf4b7ef817336a |
+| held | 7:03:14 to 7:30:58 AM | the riders' second table | d1a271f82be72d5047cee2fb4cff2fcc5c13befad49586b05b7e319a6d15257d |
+| programs | 7:30:58 to 8:59:26 AM | node tests/ui/programs-page-check.mjs --window=all | fef544b9a5840ef001704bfd8755bcc5246e7e7875f2c57d75fe32493020f93c |
+| levels | 8:59:26 to 11:19:37 AM | npm run levels | be30cd0ae4511aa798f6f72f23cc16cea3abc9901ab803f8225b37ae69a50ef2 |
+
+- The gate by records: PASS, exit 0, 0 red of 40 lines. Build, walk and lands 11:19:57 to 11:45:01 AM
+  (each exit 0); `npm run gate -- --phase 2 --play-record /tmp/g/play.json --tests-record ...
+  --replay-record ... --levels-record ... --held-record ... --programs-record ...` 11:45:01 AM to 1:31:56
+  PM (1 h 47 min). Its phase-2.json: 37,516 bytes.
+- Both gates read ONE play record, the capture builder's of this build: 68,721 bytes, sha256
+  44c4c33aff10ddf6e1be3dc08e5bf068072b0a0784a71a4422531556cd4572be (mailed by him 4:19 AM, by the scaffold
+  builder 4:21 AM; the two copies equal).
+- ALONE, with these said: one `git rev-parse` at 4:58 AM that fetched a commit (inside the tests record);
+  `git config maintenance.auto false` at 10:13 AM (inside levels); reads of logs, df, du and copies of
+  mailed files, seconds each.
+- THROWN AWAY, both times named: a replay record begun 5:38:24 AM was stopped by hand at 6:07 AM, 29 min
+  in, for the lead's order of 6:06 AM (the head first), and ridden again whole from 6:11:32 AM. The tests
+  record's script was held by hand in the gap after it (5:36:43 to 5:38:20 AM, tsc and tests/tools on the
+  first head of T51); no run of the record was beside that.
+- The files of both sides are kept in /tmp/g/proof2 on my machine until the phase closes (the lead's word
+  of 1:33 PM); none is in the repo.
+
+### What it proves, and what not
+
+- The gate by records, as it stood in the code of 06f459f6, is equal line for line to a whole-length gate
+  on that tree: the rule of the records gate is met ONCE, for that code.
+- It is NOT a proof for the gate as changed in T51 (M15's search of the files not checked out, the list
+  of things read, the host notes). That proof is owed when a phase is to close (the lead's ruling of 3:59
+  AM and 1:33 PM).
+
+### A forecast the lead asked for (STATED, from this proof's lengths on this machine of 4 cores)
+
+- With the five records made along a round, the gate by records on the next round's main takes about
+  2 h 15 min from start to end: 25 min of build, walk and lands, then 1 h 47 min of the gate's own
+  command. The whole-length gate took 8 h 52 min on the scaffold builder's machine (24 min and 8 h 28
+  min).
+- The five records themselves are 7 h 28 min of one machine one after another (tests 1 h 52 min, replay
+  52 min, held 28 min, programs 1 h 28 min, levels 2 h 20 min), or 2 h 20 min on five machines side by
+  side, each alone. A record holds for one commit and one tree: a main that moves after them wants them
+  again.
+
+### Met on the way
+
+- THE WALK'S DISK: `node tools/walk.mjs` on 06f459f6 wrote out/work/walk of 3,749 MB (1,119 files): free
+  disk fell from 5,594 MB to 1,845 MB (said to the lead 11:45 AM). Cleared after the gate by his leave;
+  free 5,553 MB after. What it took before T50: UNKNOWN (not kept).
+- T51's three heads, tests/tools and tsc, MEASURED in gaps: 586bae19: 28 files, 2 failed (parts-rule,
+  parts-screens: of the join, cured by the lead on the second head); f009e439 and ebe45feb: 28 files, 583
+  passed, 0 failed, 0 skipped, tsc 0.
+- T52: nothing of mine rode it (mailed 7:53 AM).
+
 ## T51: THE WHOLE RUN ON 91d6ba1d; THE PICKS' THREE REVS; THE HOST NOTES; M15 SEARCHES THE FILES NOT CHECKED OUT, AND THE LIST OF THINGS READ (Dec 5, 10:11 PM to Dec 6, 2026, 3:45 AM MT; written 3:33 AM MT, Dec 6, 2026)
 
 One sha for T51: branch `agent/gate-t51`, the landed main 06f459f6 merged into the four revs below. Tools

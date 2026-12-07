@@ -1,7 +1,7 @@
 // The Warchief's standard in his fist (src/world/bodies/big/carried.ts): through the tell and the strike of the
 // Rallying Roar the rules hold the standard at his place, and his painter lays the standard's planted keys behind
-// his body, hung by the pole on the fist his keys clench; the part's painter, laid right after him, is told and
-// lays nothing. The fists and the grip are MEASURED on the pictures, and the pictures are read here.
+// his body, hung by the pole on the fist his keys clench; the part's painter, laid after him, is told and
+// lays nothing, and laid before him it lays nothing by its item's own word that he holds it. The fists and the grip are MEASURED on the pictures, and the pictures are read here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -296,6 +296,60 @@ describe('the part\'s painter is told, and lays nothing in the picture in which 
     const rested = calls.length;
     standardPainter(standard, book)(partItem(), sink);
     expect(calls.length).toBeGreaterThan(rested);
+  });
+});
+
+// THE SCENE LAYS THE PART BEFORE HIM (src/scenes/level/model.ts, heldParts: "Such a part takes its boss's height
+// in the order and the place right before him", on main since de2507cb0): his word comes too late for a part
+// laid first, and both were drawn (SEEN Dec 6, 2026, on a clip of his Roar made from main 7e5612b0: a planted
+// standard in full colour beside the one in his fist). The part's own word, as the rules write it (Enemy.stand,
+// src/sim/boss/warlord.ts, sayStand: 'held' from the tick a Roar's or a Muster Line's tell begins to the tick
+// its strike ends), says it without him.
+describe('the part laid BEFORE him, as the scene lays it: one standard in every picture', () => {
+  const heldPart = (over: Record<string, unknown> = {}): WorldItem => partItem({ stand: { how: 'held', since: T0 }, ...over });
+  /** The part first, then him, on one sink: what the part laid, and what he laid of the standard. */
+  const order = (part: WorldItem, him: WorldItem, now: number): { part: Call[]; his: Call[] } => {
+    const { calls, sink } = sinkOf(now);
+    standardPainter(standard, book)(part, sink);
+    const n = calls.length;
+    warchiefPainter(body, standard, book)(him, sink);
+    return { part: calls.slice(0, n), his: ofStandard(calls.slice(n)) };
+  };
+
+  it('through every tick of the tell and the strike of the Roar and of the Muster Line the part lays nothing, and he lays it', () => {
+    for (const a of [roar, muster]) {
+      for (let t = 0; t < a.tell.ticks; t++) {
+        const got = order(heldPart(), telling(a), T0 + t);
+        expect(got.part, `${a.names[2]} tell ${t}`).toHaveLength(0);
+        expect(got.his.length, `${a.names[2]} tell ${t}`).toBeGreaterThan(0);
+      }
+      for (let t = 0; t < a.strike.ticks; t++) {
+        const got = order(heldPart(), striking(a), T0 + t);
+        expect(got.part, `${a.names[2]} strike ${t}`).toHaveLength(0);
+        expect(got.his.length, `${a.names[2]} strike ${t}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('planted, lying or with no word the part is laid, before him or after', () => {
+    const rest = itemOf({ state: 'rest', stateSince: T0, until: T0 + clips.rest.ticks, speed: 0 });
+    for (const stand of [undefined, { how: 'planted', since: T0 }, { how: 'lie', since: T0 }]) {
+      const got = order(partItem({ stand }), rest, T0 + 5);
+      expect(got.part.length, String(stand?.how)).toBeGreaterThan(0);
+      expect(got.his, String(stand?.how)).toHaveLength(0);
+    }
+  });
+
+  it('a boss who died with it in his hands holds it through the hitstop; from its end the part falls with him', () => {
+    const died = tellAt(3) + 1, stop = clips.times.deathHitstop;
+    for (const now of [died, died + stop - 1]) {
+      const got = order(heldPart({ deadAt: died }), telling(roar, { deadAt: died }), now);
+      expect(got.part, String(now - died)).toHaveLength(0);
+      expect(got.his.length, String(now - died)).toBeGreaterThan(0);
+    }
+    const after = order(heldPart({ deadAt: died }), telling(roar, { deadAt: died }), died + stop);
+    expect(after.part.length).toBeGreaterThan(0);
+    expect(after.his).toHaveLength(0);
   });
 });
 

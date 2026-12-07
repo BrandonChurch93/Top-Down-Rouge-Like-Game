@@ -100,7 +100,7 @@ describe('`chevrons`: the word of a lane whose tell is travelling chevrons, writ
       'Its maker writes it in place of \'lane\', on the lanes the plan gives way A alone',
       'A lane of way B (the Heavy Ram, a boss\'s Stampede lane) keeps \'lane\', and the Crow Sweep keeps \'stampede\'',
       'A reader that asks a mark whether it is a lane takes \'chevrons\' with \'lane\' (src/scenes/level/footprint.ts, CUT_BEHIND)',
-      'Nobody writes it in this cut',
+      'WRITER of \'chevrons\':',
     ]) expect(said, bound).toContain(bound);
   });
 });

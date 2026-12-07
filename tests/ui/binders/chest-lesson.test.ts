@@ -14,9 +14,15 @@
 //   3. What the app asks (the moment the lesson is asked is the app's): `firstChestLesson` answers the lesson
 //      on the moving parts and null in each case of 2; a plate is carried for every family and Text size.
 //   4. The record of the carried plates equals its source (skipped where the source's files are not on hand).
+//   5. The script that carries the plates asks the remote for nothing (the lead's order of Dec 6, 2026, 3:07 PM
+//      MT, on the red of tests/tools/git-reads.test.ts: "the same guard as the test"; tools/lib/git-hold.mjs,
+//      "the named paths alone, no lazy fetch"): every call of git it makes carries GIT_NO_LAZY_FETCH.
 // No number of the game and no English is typed: the chest is the one the rules open on a first ride.
 import '../fit/limit-loop';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
@@ -47,6 +53,8 @@ const PEAK: ShowPart = 'peak';
 const MOVING: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'peak'];
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+/** A file's mode: its owner may read, write and run it, the others read and run (a tool's number, none of the game). */
+const OWNER_RUNS = 0o755; // eslint-disable-line @typescript-eslint/no-magic-numbers
 /** Whether the commit on hand holds the source's files without asking for them (a sparse clone may not). */
 const SOURCE_ON_HAND = ((): boolean => {
   try {
@@ -163,6 +171,28 @@ describe('the first chest\'s lesson on the show', () => {
 
   (SOURCE_ON_HAND ? it : it.skip)('THE RECORD equals its source: the plates as the planning composed them, by src/ui/carry-first-chest-lesson.mjs --check (skipped where the source is not on hand)', () => {
     expect(() => execFileSync('node', ['src/ui/carry-first-chest-lesson.mjs', '--check'], { cwd: ROOT, stdio: 'pipe' })).not.toThrow();
+  }, G2_READS_FILES_MS);
+
+  it('THE SCRIPT ASKS THE REMOTE FOR NOTHING: every call of git it makes carries GIT_NO_LAZY_FETCH, read by a git of this test\'s own on its PATH; a file it cannot read it names', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'g2-lesson-'));
+    try {
+      const log = join(dir, 'calls.txt');
+      // A git that writes the guard it was given and its words, and gives nothing: the script reads no file by it.
+      writeFileSync(join(dir, 'git'), `#!/bin/sh\necho "\${GIT_NO_LAZY_FETCH:-} $*" >> "${log}"\nexit ${String(FIRST)}\n`);
+      chmodSync(join(dir, 'git'), OWNER_RUNS);
+      // The script is started with no guard of its own: what a call carries, the script gave it.
+      const { GIT_NO_LAZY_FETCH: _none, ...env } = process.env;
+      const ran = spawnSync(process.execPath, ['src/ui/carry-first-chest-lesson.mjs', '--check'], { cwd: ROOT, stdio: 'pipe', env: { ...env, PATH: `${dir}${delimiter}${process.env.PATH ?? ''}` } });
+      const calls = existsSync(log) ? readFileSync(log, 'utf8').split('\n').filter((line) => line !== '') : [];
+      const bare = calls.filter((line) => !line.startsWith(`${String(FIRST)} `));
+      console.log(`chest-lesson: the carrying script made ${calls.length} call(s) of git (none where the tree holds the source), ${bare.length} without the guard${calls.length > 0 ? `; the first: ${calls[0]!}` : ''}`);
+      expect(bare, bare.join('\n')).toEqual([]);
+      // Where it did call, this git gave it nothing: it ends in a fault and names the file it could not read.
+      if (calls.length > 0) {
+        expect(ran.status).not.toBe(0);
+        expect(ran.stderr.toString()).toContain(`${CHEST_MOMENTS.reveal}_${FAMILIES[0]}.json:`);
+      }
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   }, G2_READS_FILES_MS);
 
   it('NO PLATE: a lesson seen, a later chest, no lesson facts, no word of the show, the calm frame, the summary', () => {

@@ -2,6 +2,228 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## T53: THE COMET FLAIL TAKES THE QUIVER ON ITS FIREBALL (the lead's ruling of 11:54 AM MT, Dec 6, 2026)
+
+Written at 12:59 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No PICK new of mine: the one reading in it is the lead's, named below. No number typed; no setting added.
+
+### The ruling
+
+From game-plan/BALANCE-weapons.md l.1239 ("Comet Flail as Flail for the comet and Fireball for the blast"), l.266 (the Flail: "Projectile count does nothing (two balls stay two)"), l.358 (the Fireball: "Projectile count as above") and l.346 (w_fireball_quiver_rule: "before evolving, each Quiver extra throws one more ball at the next densest spot at `quiver_extra_hit_share`; after evolving, each extra adds one child blast on a diagonal"). The lead's words: "the comet takes nothing from the Quiver; the fireball hurled each full circle takes it by the Fireball's rule before evolving: each Quiver extra hurls one more ball at the next densest spot within the fusion's own reach, at quiver_extra_hit_share."
+
+THE LEAD'S READING, named as he asked: that the before-evolving form of the rule holds for the fusion (it hurls one ball and has no child blasts). To undo: drop the loop in comet_flail.ts and the two names from its row.
+
+### What is built (commit 0ebbe741a5e245d1f0eca801bf3ad23486e1b22e, on f66eab64)
+
+- src/sim/weapons/comet_flail.ts: after the circle's own ball, one more ball for each of build.derived.extraCount, at `densestSpot(f, radius, used)` (the same search, so the same reach, aim_reach_densest_L), at the share build.derived.more.quiverHitShare. The same lines as the Fireball's own tick before evolving. The comet's swing is untouched.
+- Its `reads` row gains extraCount and more.quiverHitShare. The cards and chests builder's table (the Comet Flail reads the Quiver) now agrees with the weapon; my finding of 10:51 against his table is closed by the ruling.
+- tests/sim/weapons/fusions.test.ts: three tests under "Comet Flail ... and the Quiver", one clause each, each with a named limit of its own (CASE_MS, 60,000).
+
+### MEASURED
+
+- Red first, `npx vitest run tests/sim/weapons/fusions.test.ts tests/sim/weapons/reads.test.ts` with the tests and the row and before the code: 2 failed, 15 passed. The reds: "each Quiver extra hurls one more ball at the next densest spot, at quiver_extra_hit_share" (expected 0 to be 2: the next foe took no ball) and the row's measure in reads.test.ts (the row named two figures the weapon did not get). After the code: 17 passed.
+- "the comet takes nothing from the Quiver" is green before the code and after (it holds what stays). Shown red by a cut, the swing given `1 + f.d.extraCount` balls: 1 failed, 11 passed; put back.
+- "an extra's ball is hurled within the fusion's own reach and no further" is green before and after. NOT shown red: I found no cut of one line that hurls beyond the reach.
+- `npx tsc --noEmit`: exit 0.
+- My folder alone at 0.75, `npx vitest run tests/sim/weapons`, 12:26:09 to 12:42:00: 95 files, 3,005 passed, 0 failed, 1 skipped (3,002 + the three new). The lead's notice of the disk names 12:28 to 12:31; this run stood through it with no word of space.
+- My folder alone with the ONE line 1.00 laid over src/data/settings.json (line 2740; committed nowhere, put back, the tree clean after), 12:42:06 to 12:57:56: 95 files, 3,005 passed, 0 failed, 1 skipped.
+- `npm run build`: exit 0 (built in 11.07 s).
+- Nothing ran beside either folder run.
+
+### STATED (read, not run)
+
+- With one group only in reach, an extra's ball lands on the next spot of the grid beside the first, over the same foes: `densestSpot` skips the spots already used and nothing else. That is the Fireball's rule as it stands since it was built, and the fusion now does the same.
+- Nothing outside src/sim/weapons and tests/sim/weapons names comet_flail but data, text and layouts (rg over src, tests, tools).
+
+### NOT RUN
+
+- The whole `npm test`, and every folder but mine.
+- The cards and chests builder's test of his table against the rows (tests/sim/cards/unread.test.ts is on his head ee757c74, not in my tree).
+- Any ride (npm run bots, the play proof). A recorded ride with the Quiver and the Comet Flail carried together would differ from now on, by the ruling; whether a kept record of another seat holds such a build is UNKNOWN.
+- The new tests under addendum 042 (they step the weapons alone on the fixture and lay no hit on the rider: STATED).
+
+## T53: MAIN OF T52 MERGED IN, AND THE GRID'S RED UNDER ADDENDUM 042 CURED (the lead's notice of 11:16 AM MT, Dec 6, 2026)
+
+Written at 12:23 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME (it moved with main's merge, 7e5612b0, and by nothing of mine). No PICK new. No number of the rules moved; no file of src changed by this section's work.
+
+### The commits
+
+- 46d95daa5e6dc002ab228d000b7bff75684371ad: the merge of origin/main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52 landed) into 0f4f16add479604f5b1e5ceba9c54c8e64807232. It merged by itself; no path of my folders in conflict. A merge, no rebase, no force; the trailer is on it.
+- aaeda445fdc0ebceee11b80238f4c4b61e3114fc: the cure. Two files, both tests of mine: tests/sim/weapons/made_loop.ts (`standOutStart`) and tests/sim/weapons/made_7e_grid.test.ts (rev f: one call in `ride`, a paragraph in the head). No assertion cut, none loosened; `expect(UNREACHED).toEqual([])` stands.
+- This report's commit on top holds the report alone.
+
+### The red (the rider and field builder's finding of 11:07 AM MT)
+
+Addendum 042, rule 1: a knight who has never steered takes no hurt in a level's first teach_ride_caption_s seconds. The grid lays the Steel line's pulse by a made hit on the rider (`m.modules.rider.hurt`); the pulse comes "on a hit that takes the rider's health". Under 042 that hit is turned away before a rider who never steered, no pulse comes, and a state a body shows only inside the window is beyond every bed.
+
+- MEASURED red, on his tree 2639947f8b938126bad39eb17cc688ca3722afd9 (042 on the main of T51), the grid alone, 11:08:19 to 11:12:52: 1 failed, 640 passed (641); 638 cells; NOT REACHED (2): push by the Steel pulse on the Splitter in 'recovery' and on the Burrower in 'recovery'.
+- NOT RUN: the same red on the merged head without the cure (the red is shown on his older tree only).
+
+### The cure, and why it is his second way and not the lead's default
+
+The lead's word: "yours to cure by your pick of his two ways; if you have no reason for the other, give the test one step of steer before the ride, so that it measures what it measured". I built the step of steer first and MEASURED it. It does not measure what the grid measured, so I took the other way.
+
+| the grid alone, on the merged head | tests | cells | not reached | cells on another bed | pushes on the push's own point | cells moved against the head without a cure |
+|---|---|---|---|---|---|---|
+| no cure (verbose, 11:25 to 11:34 beside the row below) | 643 passed | 640 | 0 | 109 | 8 | (the base) |
+| one step of steer, then the stick let go (way 1) | 643 passed | 640 | 0 | 101 | 0 | 18 |
+| the window stood out on the start's point (way 2, TAKEN), 11:37:15 to 11:42:47 | 643 passed | 640 | 0 | 109 | 8 | 0 |
+| way 2 with the rider builder's src/sim/rider/index.ts of 71575c19 (042 over this main) laid over uncommitted and put back, 11:43:37 to 11:49:04 | 643 passed | 640 | 0 | 109 | 8 | 0 |
+
+"Cells moved" is a compare of all 643 test names (each names its step, its bed and whether the push stood on its own point) between two verbose runs.
+
+WHY WAY 1 MOVES 18 CELLS (MEASURED by a probe outside the repo, /tmp/reads/own.test.ts; STATED until a test holds it). One step of steer leaves the knight 1/75 L (0.01333) off the round point (0, 0) of the start. A Flier that comes down on him, or a Burrower that comes up under him, then stands 1.7e-18 L off his point, the last bit of a float sum, and not on it. Before a knight at (0, 0) the same body stands on his very point, distance 0 exactly. So with way 1 the eight cells of "a push from the body's very point" (frame.ts, push, the PICK of BALANCE-build.md l.112; the helper's finding 8 of Dec 4) turn into whole pushes on the grid's own bed, ten more cells of the Flier's recovery and the Burrower's tell and recovery come home from the late beds, and the grid holds no cell of the own point at all. All 18 are the Flier's 'recovery' and the Burrower's 'tell' and 'recovery' under the six pushes.
+
+WAY 2 AS BUILT: `standOutStart(m)` steps the loop ctx.ticks(settingNumber('teach_ride_caption_s')) times with no input, on the bed that holds no body yet, and throws if the knight has left his point or a body has come. `ride` calls it before the body is put; the steps of a ride are counted from there. The test's hand reaches into no part of the rider's own. On a tree without 042 it is that many still steps (MEASURED by a probe: 300 steps, 15 to 39 ms; nothing of the state moves but the clock, run.gateTick and the events mutationStage and checkpoint).
+
+WHAT IT COSTS: the grid alone 259 s without the cure, 329 s with it (324 s under 042): about 70 s more. The folder: 884 s at 10:35 before the merge, 966 s now (the merge is in that difference too).
+
+A THIRD WAY, TRIED AND DROPPED before the lead's word: four beds more, appended last, of a rider who touches the stick once. Green on my tree, one cell moved to the new bed; never run under 042. Not in any commit.
+
+### A FINDING for the lead (the plan's or mine, his to rule; no fault of a first ten minutes)
+
+The PICK "a body on the source's very point is asked no push" (frame.ts l.1227, BALANCE-build.md l.112 names no way for it) guards in play only a knight who has not moved since the run began. Once he has ridden a step, the body that lands on him is one last bit of a float off his point, takes the whole push, and its way is the sign of that bit (along +x in the probe). MEASURED by the probe only; STATED until a test holds it. It is the same in every run of a seed. My pick: leave it (any way off the knight is a way, and the plan names none); to hold it, a test of the real loop with a ridden knight would be the first row. tests/sim/weapons/push_share.test.ts holds the PICK itself on the fixture; the grid holds it in the real loop on eight cells, which is why I kept them.
+
+### MEASURED on aaeda445 (each run alone on this machine; beside the two folder runs I read source and wrote drafts under /tmp, and ran nothing)
+
+- `npx tsc --noEmit`: exit 0.
+- My folder at 0.75, `npx vitest run tests/sim/weapons`, 11:49:43 to 12:05:52: 95 files, 3,002 passed, 0 failed, 1 skipped.
+- My folder with the ONE line 1.00 laid over src/data/settings.json (line 2740 now, it was 2728 before the merge; committed nowhere, put back, the tree clean after), 12:06:13 to 12:22:15: 95 files, 3,002 passed, 0 failed, 1 skipped.
+- `npm run build`: exit 0 (built in 11.75 s).
+- The grid under 042: the table's last row.
+
+### NOT RUN
+
+- The whole `npm test` on the merged head (the plan-values check, and vitest outside tests/sim/weapons). The lead's notice names 10 FAIL of the page check as known reds of main; I ran none of it.
+- The rider builder's own tests (tests/sim/rider/start-safe.test.ts, tests/sim/field/loop.test.ts) and my folder as a whole under 042: under 042 I ran the grid alone.
+- The cards and chests builder's tests against the reads rows.
+- No ride (npm run bots, the play proof): not in the order.
+
+### UNKNOWN
+
+- Whether another test of mine goes red under 042 beyond the one he named: he mailed one; I ran one.
+
+### NOT DONE, and next
+
+- The Comet Flail and the Quiver: ruled by the lead at 11:54 AM MT (the comet takes nothing; the circle's fireball takes the Quiver by the Fireball's rule before evolving). Not in this sha. It is the next row, red first, and is mailed as a sha of its own if it is green and measured.
+- "042" for the rise of a results screen: I read my report, my test names and my file names; none says it.
+
+## T53: WHAT A WEAPON READS IS SAID ON ITS WeaponDef (the lead's row of 9:32 AM MT, Dec 6, 2026)
+
+Written at 11:07 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME.
+
+The order: "put what a weapon reads on its WeaponDef, so his table can go. Name the shape to him first; no number of the rules moves". The shape was named to the cards and chests builder at 10:27 before a line was written; no "no" came.
+
+### What is built (commit 58be5269804103694b80e09fa463cad92cf2591f)
+
+- src/sim/weapons/frame.ts: `export type Figure` (a key of build.derived; a key of `more` as `more.<key>`: the cards builder's own type, letter for letter), `export const FRAME_READS` (damageMult, attackRateMult, critChancePct) and ONE new required field of WeaponDef: `reads: readonly Figure[]`.
+- One row on each of the 24 definitions (the file's last statement, nothing else of a weapon's file touched; no import line moved, so the helper's work on five of those files merges clean unless he changed that one line).
+- tests/sim/weapons/reads.test.ts, five tests, one clause each.
+- No number of the rules, no field of the state, no event, no hashed key: a list of names on a definition.
+
+### How a row is held
+
+1. BY A MEASURE: the weapon carried alone at the rank cap, every relic of the data beside it at the cap, still bodies on a lattice about the knight, build.derived wrapped so that every key the rules get while step 7 runs is noted. The row is those keys, no more and no fewer, over the base and the evolved form (a fusion: its one form).
+2. BY THE TEXT, from below: a figure the weapon's own file names is in its row.
+3. BY THE TEXT, from above: a row holds no figure the text cannot reach (own file, a helper it calls, a kin's file it imports from).
+4. The frame's list is the figures frame.ts names, and every row holds it.
+5. Every row names figures of build.derived, each once.
+
+### MEASURED
+
+- Red first: `npx vitest run tests/sim/weapons/reads.test.ts` before the rows: 4 failed, 1 passed (the fifth, the fence from above, cannot fail on an empty row). After: 5 passed.
+- Each clause shown red again by a cut, and green when put back: Greatsword without areaMult (test 3 red); Comet Flail with extraCount (3 red, the text fence green: the text over-reads there); Blight Curse with armour (3 and the fence from above red); Lance without mountSpeed (3 and the fence from below red); FRAME_READS without critChancePct (4 red); a figure named twice (5 and 3 red).
+- The measure is the same at 5, 10 and 20 s, at rank 1 and at the cap, base and evolved (a probe outside the repo, /tmp/reads/probe.test.ts; STATED for the spans the test does not run: the test runs 10 s at the cap).
+- `npx tsc --noEmit`: exit 0.
+- The new test with the one line 1.00 laid over src/data/settings.json and put back: 5 passed.
+- My folder alone at 0.75, nothing beside it: `npx vitest run tests/sim/weapons`, 10:35:33 to 10:50:17: 95 files, 3,002 passed, 0 failed, 1 skipped.
+- My folder alone with the one line 1.00 laid over src/data/settings.json (committed nowhere, put back, the tree clean after), nothing beside it, 10:51:16 to 11:06:52: 95 files, 3,002 passed, 0 failed, 1 skipped.
+- `npm run build`: exit 0 (built in 11.85 s).
+
+### A FINDING for the cards and chests builder (mailed to him 10:51)
+
+His table says the Comet Flail reads extraCount and more.quiverHitShare. MEASURED: it gets neither. It imports `blastsAt` and `burst` from the Fireball's file; the Fireball reads the count and the share in its own tick, which the Comet does not call. His reading of the text says "reads" wherever a weapon imports from a kin's file. With the rows a Quiver's card beside a Comet Flail alone is unread; his pair test will show that one pair red when he merges, and the expect is his to move. UNKNOWN: whether the plan means the Comet Flail to take the Quiver; the code does not, and no number moved here.
+
+Two rows carry more than his table: knight_lance and unbroken_charge read mountSpeed (the Lance's PICK of WPN l.193, the couch read against the mount's speed). The other 21 rows are his table's.
+
+### PICKS
+
+None new. (The bed's own sizes, 4 cells aside and 10 s, are named in the test and are no number of the game; the lattice's step is rider_body_radius_L of the data.)
+
+### NOT RUN / NOT DONE
+
+- The whole `npm test` and the other folders' tests: NOT RUN. The cards' tests against the rows: NOT RUN (his file is not on my tree).
+- The merge of main after T52's landing: NOT DONE at this writing; the hand-in sha follows it.
+- `WEAPON_FIGURES` (the union of the rows) is not built: offered to him, not asked.
+
+## THE EFFECTS PAINTER'S TRIAL WEIGHED, and ONE CORRECTION of my reading below (his ask of 10:22 AM MT; Dec 6, 2026)
+
+Written at 10:26 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No build, no file of the game written; this commit is the report alone.
+
+CORRECTION (my reading of 09:26, the Hatchets' row): the 2.7 L2 of paint where nothing hits is MEASURED and stands; that it is "flame trail" was my reading of it, not measured, and it is WRONG. Measured now, one volley, paint at 0.25 or more: the hatchet's own picture lays 1.87 L2 outside the hit (it is lifted 0.19 up the glass along the whole flight), the flame 0.36, the shadow 0.00. With the tongue alone the flame's part is the same 0.36. What stands outside the hit is the lift, not the trail.
+
+### What was weighed (MEASURED)
+
+- "today" a817a5afa63e7aec0f0c5bafabe2a727e02fd444 and the trial 0ab759ed4eec7647e9a7fc40cb8c95b49734a7d8 of origin agent/world-effects, each checked out detached in my clone, tree clean, and left again. The same script as below (/tmp/reach/reach.test.ts, 1 passed each run), rank 1 base, 12 s; the trial's switches set on its own object at the run, no file touched: as it stands, `strong: true`, `hatchets: 'thin'`.
+- The weigher now gives five strengths in one pass (/tmp/reach/an2.py: seen at 0.05, 0.10, 0.15, 0.25, 0.50), the share within 1.0 L of the knight, and the ticks of paint after the last live tick with the share of the last hit they cover.
+- His tree's own common pack (main's, blob 57dd215b) holds no fx-hatchet frame, so on his tree the Hatchets' painter lays nothing. The Hatchets were weighed with the pack of trial/t52 797e7172 (blob 53d1f9e5) held in its place. The Greatsword's, the Lance's, the Horn's and the Stones' calls are identical under both packs (the dumps compared).
+
+### Greatsword: seen share of the hit a tick, mean (today / trial 0.16 / strong 0.32)
+
+| Seen at | whole wedge | within 1.0 L of him |
+|---|---|---|
+| 0.05 | 0.50 / 1.00 / 1.00 | 0.01 / 1.00 / 1.00 |
+| 0.10 | 0.43 / 0.93 / 1.00 | 0.00 / 0.96 / 1.00 |
+| 0.15 | 0.38 / 0.87 / 0.95 | 0.00 / 0.93 / 0.96 |
+| 0.25 | 0.30 / 0.40 / 0.86 | 0.00 / 0.00 / 0.93 |
+| 0.50 | 0.14 / 0.19 / 0.28 | 0.00 / 0.00 / 0.00 |
+
+Mean opacity over the hit a tick: 0.18 / 0.30 / 0.41. Paint outside the wedge at 0.10 or more: 0.00 L2 in all three. Ticks drawn: as today. The fill is whole from the first live tick (the least tick at 0.15: 0.85).
+
+### Lance (today / trial)
+
+The live ticks are as today (seen 0.39 / 0.29 / 0.15 at 0.10 / 0.25 / 0.50). Ticks of paint after the last live tick: at 0.10, 2 / 4; at 0.25, 1 / 4; at 0.50, 0 / 3. The share of the lane those ticks paint: at 0.25, 0.05 / 0.06 (0.02 to 0.09); at 0.10, 0.18 / 0.15. So the picture is up 12 ticks of the lane's 14 where it was 9, and what holds is a line that covers a twentieth of the lane. STATED (his note): the scene keeps a shape 6 ticks, so 8 needs the scene's row.
+
+### Hatchets (today / inside / thin; the T52 head's pack)
+
+Front of the paint minus front of the hit: -0.33 to -0.15 / -0.15 to 0.00 / the same as inside. Seen share a tick at 0.25: 0.45 / 0.46 / 0.46. Paint outside the hit over the 12 s: 2.70 / 2.70 / 2.70 L2 (the lift, see the correction). Calls of the flame's frame: 5292 / 1512 / 3672.
+
+### Not touched by the trial
+
+Frost Horn and Rune Stones: identical to today.
+
+## A READING, no build: the reach of the forward weapons at rank 1 against what is drawn (the lead's order of 9:13 AM MT; Dec 6, 2026)
+
+Written at 09:26 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. Read on the head trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06 (tree 810cb2678973854ca7ef8126934790d49d2be636), tree clean, no file of the repo written by the script. This commit is the report alone over 7422de14.
+
+### How it was read (MEASURED unless marked)
+
+- Script 1, /tmp/reach/reach.test.ts (outside the repo; run by path with a config of its own: `npx vitest run --config /tmp/reach/vitest.config.ts /tmp/reach/reach.test.ts`, 1 passed): per weapon a bed of tests/sim/weapons/helper.ts (`weaponFixture(id, 1, 'base')`, the view the data starts at, 0.75), 12 s of step 7 alone; after every tick `SceneModel.tick` and `SceneModel.list`, each item of the kind `shape` laid by `layItem` into a sink that writes down every `add` and `picture`. The painters are the game's own (`weaponLines(frameInfo)` without WAITS_ON_A_LOOK, the pack public/assets/common/pack.json held by `hold`). No foe on the bed for the weapons that aim by the way forward; one still body 0.8 x aim_reach_nearest_L ahead for the Longbow and the Glaive.
+- Script 2, /tmp/reach/an.py: on a grid of 0.025 L, the live hit shapes of a tick against the paint of that tick. A picture's paint is the frame's own alpha, decoded from public/assets/common/common-0.webp (PIL), times the call's alpha, laid over each other; "seen" is 0.25 or more (the script's own number; 0.10 and 0.50 run beside it).
+- The same dump at view 1.00 (the one line of the bed changed in a copy of the script, no file of the repo): identical for all ten weapons, so every length below holds at both views; at 0.75 a length is 1/0.75 as large on the glass.
+- NOT RUN / UNKNOWN: the knight's own body and sword arm (the rider's painter) were not laid, only the weapons' shapes; no still was made and nothing was judged by eye; tints, `add` and `cutFoot` were not weighed; the edge of a real window against a reach was not measured (the bed's view is 13.5 L square at 0.75); Effect brightness at its default.
+
+### One line a weapon (lengths in L; 60 ticks a second)
+
+| Weapon | Hit shape (rules) | Drawn | Seen share of the hit, a tick (0.10 / 0.25 / 0.50) | Reach, drawn minus hit |
+|---|---|---|---|---|
+| Greatsword (the starter: catalogue order[0], STATED) | a wedge of 110 degrees from his middle (rInner 0) to 2.00, whole at once for 9 ticks, its middle 45 degrees left, then 45 degrees right of the way forward, by turns | an arc band from 1.0 to 1.9, sweeping in over the first 2 ticks; 9 ticks | 0.43 / 0.30 / 0.14; over both cuts 0.61 / 0.47 / 0.34 | rim -0.10 to -0.03; NOTHING drawn within 1.0 of him (1.74 of 6.97 L2 of the two cuts); nothing drawn outside the wedge |
+| Knight's Lance | a lane from -0.30 to 2.50 ahead, 0.60 across; told 6 ticks, live 8 ticks | nothing in the tell (the painter's PICK, weapons.ts notTell); the thrust 8 ticks and 1 tick of after-light | 0.39 / 0.29 / 0.15; whole 0.35 | tip -0.03; across: the middle 0.2 is 67% painted, the next 0.1 each side 29%, the outer 0.1 each side 6% |
+| Cinder Hatchets | three capsules of radius 0.25 (0.50 across), a fan that is 1.79 aside at the range 6.25; 36 ticks | a picture 0.43 x 0.38 at the tick's START place, lifted 0.19 up the glass; a shadow 0.52 x 0.27 on that place; a flame trail; 42 ticks | 0.49 / 0.45 / 0.20; whole 0.79 | front -0.33 to -0.15 (one step of 0.167 behind and lifted); 2.7 L2 of trail drawn where nothing hits (hit 8.43 L2) |
+| Frost Horn | a wedge of 60 degrees to 3.00; 15 ticks | the gust to 3.01, 15 ticks and 3 of after-light | 0.91 / 0.76 / 0.29; whole 0.88 | +0.03; 0.02 L2 outside. READS TRUE |
+| Rune Stones | a circle of radius 0.25 (0.50 across) that flies to 5.23 either way (the box) | a picture 0.34 x 0.35 lifted 0.19; a shadow 0.52 x 0.27 on its place | 0.72 / 0.69 / 0.30 | front 0.00; the stone is drawn 0.34 across for a hit 0.50 across |
+
+Beside them, not forward by aim: Saint's Ray has no painter and is drawn by the scene's stand-in, the rules' own box (drawn minus hit 0.00); the Longbow's arrow tip is 0.03 short of the hit's front (hit radius 0.12); the Flail's ball is 0.04 past its hit circle.
+
+### The three worst, and my pick of a cure for each (none of the three files is mine)
+
+1. GREATSWORD. A new player sees a thin arc at arm's length and is hit-true only at the rim: the inner 1.0 L that also hits shows nothing, and nothing says that a cut covers one side only. PICK: the painter lays the rules' own wedge (the item's size, angle and arc; the unit shape `sector` is in WorldShape) as a faint fill under the cut for the ticks the shape is live. No number of the rules moves. To undo: one call.
+2. KNIGHT'S LANCE. The lane is in force for 14 ticks and a picture is up for 9, a third of the lane's width. PICK: the after-light (fx-lance/after, the whole lane's length) holds as long as the thrust was live, in place of one tick; nothing is drawn before the blow, so LR290 (1) stands. Second choice, the lead's own words of Dec 3, 2:35 PM ("as a tell or not at all"): the tell as a faint lane.
+3. CINDER HATCHETS (a far third; the Stones are close behind). PICK: the painter reads the capsule's far end, as the arrow's line does (arrowOf), so the picture's front is the hit's front, and the shadow stays under it.
+
+### What is not done
+
+No build, no test, no change of a file of the game: a reading. The T53 hand-in (the test of the second pick, 7422de14, with main merged) waits on the landing notice.
+
 ## THE WAY OF A BOUNCE: the Rune Stones tell the way a stone leaves a bounce by (weaponFired.way; T52 CUT; Dec 6, 2026)
 
 Written at 08:38 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. ONE sha: the head of origin agent/weapons, code 384ef209fbabd6ab3d940f3edf202bd9c505ea34 and this report on it. It holds by merge: main fe55e8f662cc799016622cd89effe24964f967b4 (T51 landed), the contract's T52 head 62420992ce1b7cccd53c4ffcb503878b03b1719c (the key `way` on weaponFired; tsc 0 with the marks painter's row 2b9ccc01), the helper's T52 head 6513e2bdee8ac036e613bfad4a3273502ee558e4 (the Rune Stones turn at a map wall's inner face, whole and untouched).

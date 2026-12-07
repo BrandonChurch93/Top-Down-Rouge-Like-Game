@@ -26,10 +26,26 @@
  *    row is not read again.
  *  - AN EDGE MARKER STOOD FOR IT: asked by the caller of the page's own functions (src/ui/edge-marker.ts,
  *    entryChevrons for that one hazard; bossMarker), counted apart.
+ *
+ * THE EDGE MARKER OF A HIDDEN DANGER MARK (kit/addenda/041, rule 4: it shows "On every step on which the
+ * mark's hidden share is `hidden_hazard_marker_share` or more AND the nearest paint of the mark lies within
+ * `hidden_hazard_marker_reach_L` of the knight's place"; rule 2: "The lanes of the plan's list keep their
+ * chevrons and get no second marker"). Counted where a marker is given (hiddenMarker reads the two settings
+ * from the data): the steps a mark was hidden by the share or more, those of them within the reach of his
+ * place and with no chevron of their own (the marker's steps), and those within it with one. The hidden
+ * share is read of the window the caller gives (marks-window.ts, hiddenShare).
  */
 import type { AnyShape, Hazard, SimEvent, State } from '../../../src/sim/index';
-import { gapTo, partIn, warningMark } from './marks-window';
+import { gapTo, hiddenShare, partIn, warningMark } from './marks-window';
 import type { Rect } from './marks-window';
+
+/** When the edge marker of a hidden danger mark shows (addendum 041): the least share of the mark's paint hidden, and the farthest its nearest paint may lie from the knight's place, in L. */
+export interface Marker { share: number; reachL: number }
+
+/** The marker's two settings, read from the data by their names: typed in no file of the measure. */
+export function hiddenMarker(data: { number(key: 'hidden_hazard_marker_share' | 'hidden_hazard_marker_reach_L'): number }): Marker {
+  return { share: data.number('hidden_hazard_marker_share'), reachL: data.number('hidden_hazard_marker_reach_L') };
+}
 
 /** One hazard, followed. Ticks; -1 where a thing has not happened. */
 interface Track {
@@ -82,6 +98,10 @@ export interface AttackSeen {
   neitherGap: number;
   /** Of ALL its marks' steps, in the window or out: those on which an attack-entry chevron stood for it. */
   chevronSteps: number;
+  /** Addendum 041, where a marker is given: its marks' steps hidden by the share or more; of those, within the reach of his place with no chevron of its own (the marker would show), and within it with one (it keeps its chevron). */
+  hidden: number;
+  markerSteps: number;
+  markerChevron: number;
   /** The steps of its tells on which no mark showed at all (none written to show, or not yet). */
   bareSteps: number;
   /** (a) Its strikes; the tells taken off before they struck. */
@@ -109,7 +129,7 @@ export interface AttackSeen {
 }
 
 const newAttack = (): AttackSeen => ({
-  markSteps: 0, unseen: 0, unseenChevron: 0, unseenBoss: 0, unseenNeither: 0, unseenGap: Infinity, neitherGap: Infinity, chevronSteps: 0, bareSteps: 0,
+  markSteps: 0, unseen: 0, unseenChevron: 0, unseenBoss: 0, unseenNeither: 0, unseenGap: Infinity, neitherGap: Infinity, chevronSteps: 0, hidden: 0, markerSteps: 0, markerChevron: 0, bareSteps: 0,
   strikes: 0, lifted: 0, reached: 0, passed: 0, tellsAll: [], toLiveAll: [], shortAll: 0, neverAll: 0, bareAll: 0, tells: [], toLive: [], toNear: [], never: 0, neverReached: 0, unwarned: [], bare: 0, short: 0,
 });
 
@@ -131,8 +151,8 @@ export class Seen {
   readonly attacks = new Map<string, AttackSeen>();
   private readonly open = new Map<number, Track>();
 
-  /** `bodyR` is the knight's body's radius; `nearL` the length a strike may pass him by and be counted, or null for those that reached him alone. */
-  constructor(private readonly bodyR: number, private readonly nearL: number | null) {}
+  /** `bodyR` is the knight's body's radius; `nearL` the length a strike may pass him by and be counted, or null for those that reached him alone; `marker` says when the edge marker of a hidden mark shows, or null where that is not counted. */
+  constructor(private readonly bodyR: number, private readonly nearL: number | null, private readonly marker: Marker | null = null) {}
 
   private of(attack: string): AttackSeen {
     let a = this.attacks.get(attack);
@@ -178,6 +198,13 @@ export class Seen {
         t.last = { tick, mark, win, knight: { x: knight.x, y: knight.y } };
         const entry = chevron(h);
         if (entry) a.chevronSteps += 1;
+        if (this.marker !== null && hiddenShare(mark, win) >= this.marker.share) {
+          a.hidden += 1;
+          if (gapTo(mark, knight.x, knight.y) <= this.marker.reachL) {
+            if (entry) a.markerChevron += 1;
+            else a.markerSteps += 1;
+          }
+        }
         if (partIn(mark, win)) {
           if (t.seenAt < 0) t.seenAt = tick;
           continue;
