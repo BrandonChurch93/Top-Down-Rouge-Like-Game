@@ -4,6 +4,123 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 86: THE DARK EDGE LINE REACHES UNDER THE PALE LINE: NO BARE FLOOR BETWEEN THE TWO (Dec 6, 2026; written 6:55 PM MT, clock read)
+
+THE T-JOINS ROW (the lead, 6:16 PM MT: "T-joins red first on a dev lay, a sheet first: yes"; 6:34 PM MT: "YES:
+the cure as the T-joins row, red first, a sheet to me first; your pick ... stands as the working way. Say on
+the sheet whether any mark of the first ten minutes of land 1 has such a radius"). A SHEET, IN NO ROUND:
+nothing here rides before his look.
+
+BRANCH `agent/world-marks-line-join`, on top of MARKS 85's 2bf2618c (so on MARKS 84's and 83's too; main is
+not merged here). Three revs: the red 3b7f9ab72, the cure cb0f658c6, and this one (the sheet's tool, the
+sheet, this report).
+
+THE FAULT (found while looking at the T-joins on held dev stills; one line to the lead at 6:30 PM MT under
+the rule of the first ten minutes). Kind: visible seam or edge. Single pixels of bare floor BETWEEN the dark
+and the pale edge line of a danger mark's round rim.
+- UNCUT, MEASURED on held dev stills, a software GPU: V1 Gate Sweep 7 px on the computer, 5 px on the upright
+  phone, in each of its 10 stills a window; W2 2 px in each; V5 none.
+- CUT by the dev page's hand-set stone, MEASURED the same way: V1 on the upright phone 11 px in each still
+  (6 more than uncut), V5 1 px, W2 3 px on the phone and 5 on the computer.
+- TWO CAUSES, both held by the red test now:
+  (1) a ring's inner side is kept in steps (src/world/marks/shapes.ts, `share`, SHARE_STEPS), so the dark
+  line's inner side lay up to a step's half outside the pale line's outer side for about half of all radii;
+  (2) a cut lays a line's round side straight where the cutter meets it (src/world/marks/hole.ts): the pale
+  line was met by the stone and cut, the dark line beside it was not and stayed a true arc: a bare lens.
+
+LAND 1, THE FIRST TEN MINUTES (asked for the sheet, and said on it): YES, STATED. A probe of my own, not
+kept (a test file written, run once at 6:46 PM MT and removed): two rides of LA1.1 on the bed's rider
+(tests/sim/integration/bed.ts, EveryTickRider, kept alive, seeds 20261202 and 20261203), every hazard's
+radius read at every step, and for each radius whether the dark line's stepped inner side lies outside the
+pale line's outer side, by the painter's own `widths` and `share`. Of the 13 kinds of hazard met, 11 have
+such a radius: at every step the Ogre's Overhead Smash (a disk of 2 L), the Stampede lane (1 L), the Landing
+ring (0.24 L), the Hook and the Raking Pair (0.75 L); on some of their steps the Quake Stomp, the Warcry
+Rally, the Breaker Charge, the event's Ring, the Cut-in and the Crossing Pair. Clean: Heavy Cleave (2.5 L),
+Giant Hook (1.9 L). NOT DRAWN, any of them: whether a bare pixel shows on each is UNKNOWN (the gap is far
+under a pixel; a pixel shows it where its middle falls in it). The data says a regular's Hook and Cut-in wear
+no ground mark (src/data/enemy-cards.json, `ground_mark_for_regular = none`). MEASURED by the red test: a
+disk of 2 L, the Overhead Smash's size, left the hairline on both windows.
+
+RED FIRST: tests/world/marks/line-join.test.ts, 94 clauses. MEASURED 6:34 PM MT at 3b7f9ab72, the file
+alone: 76 failed, 18 passed. THE LAW it holds, on the computer's and the upright phone's scale, in the tell
+and in the strike, for V1's fan, V5's fan, W2's fan with its hole, a disk, a ring, a ring with its gap, a
+lane with round ends and a lane with square ends:
+- the dark line lies under the outer half of the pale line, all round (red for all 8 marks);
+- no bare hairline to either side of the line where the two meet (red for V1, the disk, the ring with its gap
+  and W2; green at the writing for V5, the ring and both lanes);
+- the same of a spent strike (paintSpent);
+- with the dev page's stone on V1, V5 and W2, the strip turned three ways: every place of the two lines' band
+  that the stone leaves lies under a line (all 12 red).
+Two guards, green at the red: each mark wears both lines where the painter is said to lay them and the
+places asked lie all round it; on V1 the stone takes a part of the pale line straight where the dark line
+beside it is a true arc. THE TEST WAS MENDED BEFORE ITS RED WAS COMMITTED, not after: its first run, not
+committed, had its own first guard red (the ring with its gap: the test's places beside the gap's ends), so
+that case's sizes were changed, the hairline was asked to both sides of the meeting line, and no place is
+asked on the meeting line itself. No edit of it after the red.
+
+THE CURE (cb0f658c6): src/world/marks/paint.ts, `darkWide(w)` = the dark edge and half the pale line: the
+width of the dark stroke of a danger mark (paintDanger), of a patch (paintPatch) and of a spent strike
+(paintSpent), and the widest bar of a cut (barOf). The pale line is laid over it at full strength, so no
+pixel of a mark changes but the bare ones. No new number.
+PICK (the lead's YES of 6:34 PM MT as the working way; GAME-PLAN-settings.md l.137 orders the lines "dark
+edge, pale edge" and no line of the plan says how the two meet): to the pale line's middle, where the wash and
+the core end too (paint.ts, paintDanger, `under`). To undo: `darkWide` gives `w.dark`.
+src/world/marks/dev/rim.ts lays the same width (tests/world/marks/rim.test.ts asks the dev page's rim part
+for part with the painter's; the test is not edited, the scene builder's lines 120 to 121 stand).
+A TEST EDITED, said plainly: tests/world/marks/bolt-one.test.ts, "ONE outline": the band of places it does
+not ask was the dark line's width; it is the dark line as laid now. A place that deep in another piece lies
+in that piece's own outline, under its pale line; the clause asks as much as before of every place deeper.
+
+MEASURED 6:39 to 6:42 PM MT at cb0f658c6, alone on the machine, niced: the list (tests/world/marks,
+tests/scenes/level/standins.test.ts, tests/sim/cards/outside-rides.test.ts, tests/sim/contract,
+tests/scenes/level/aura-clear-of-bar.test.ts, tests/no-clock.test.ts, tests/engine-math.test.ts,
+tests/tools/mark-floor.test.ts) 173 files, 3,024 passed, 0 failed, 0 skipped; tsc 0; build 0. The third rev
+adds a python tool, a picture and this report: no code of the game, nothing run on it but the tool.
+
+THE SHEET (held: every still of the set is held still; the sheet says so):
+`assets-src/marks/proof/Dusk Knight - marks two edge lines seam before after HELD - 2156x1690.png`
+(271,592 B; looked at whole, reduced, and its head and first row at true size). Made by
+src/world/marks/dev/line-seam-sheet.py (new), which PROVES the two stills of every row differ before it
+writes a sheet, and counts. Four rows of V1, before 3b7f9ab72 and after cb0f658c6, the same 120 stills made
+by dev/sweep-still.mjs (--lands LA2 --windows wide,phoneUpright --cards V1,V5,W2 --set kept --nolord, with
+and without --stone):
+- the computer, no stone: 7 px differ, 7 bare before and painted after, 0 the other way;
+- the upright phone, no stone: 5, 5, 0;
+- the upright phone, the stone: 11, 11, 0;
+- the computer, the stone, the strike half run: 3 px differ, 2 bare before and painted after, 1 THE OTHER WAY.
+Over all 120 stills (a figure of the tool and of a loop of my own beside it, STATED): 100 differ, V5's 20
+uncut stills are the same picture px for px; no px changes colour; the one px that was painted and is bare
+after is the same px (1140, 573) in each of V1's 10 stills with the stone on the computer.
+THAT ONE PX: it lies at the far end of the stone's strip, where the strip's end crosses the rim. By the
+still's own facts its middle lies 0.1 px INSIDE the strip (2.989 L along the aim; the strip ends at 2.990 L),
+which is within what my reading of the still is good for (about 0.2 px): STATED. Before, the dark line was
+not met by the cutter there and stayed whole over the strip's end; now it is met and cut as the pale line
+is. The test holds every place outside the strip beyond the cut's lap.
+
+A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- visible seam or edge: on rows 3 and 4 the hand-set stone's far end crosses the rim, and beyond it a
+  crescent of the dark line floats alone with the pale line thinning to single pixels at its two ends. That
+  is the T-join and the closing wedge themselves, NOT cured here (below);
+- one thing reads as another: the bare ringed px that are left in every still (32 and 34 in the two uncut V1
+  stills of the sheet, after) are not of the lines: looked at six of them, they are the floor's own darkest joint px
+  under the thin wash of the tell, which the wash does not change by a whole step of a byte: STATED;
+- at true size the cured px are single pixels: the sheet shows them only enlarged.
+
+NOT DONE, NOT ASKED OR LEFT:
+- THE T-JOIN ITSELF (the strip's ivory side line where it meets the rim) and THE CLOSING WEDGE WITH AN OPEN
+  HOLE: looked at, no red yet, no cure. Next row.
+- the neutral ring (paint.ts, its two strokes): its paint may be less than full strength, where a lap would
+  show twice: left as it is, not measured;
+- the print of a beam (shapes.ts, printStroke) and sweep.ts: the same `stroke`, no case in the test;
+- a still of the game: none; the real GPU: UNKNOWN;
+- the whole npm test: NOT RUN (the rule of 3:36 AM MT);
+- nothing is wired or switched: the cure is the painter's own geometry and is live in every danger mark of
+  this head, so it is a change of the game's picture by single pixels once it rides: said so that the look
+  decides it.
+
+FREE SPACE at the writing: 15,096 MB.
+
+
 ## MARKS 85: THE PAINTERS READ `path`, `cast` AND `gates` AS THE ITEM'S OWN WORDS, NO CAST (Dec 6, 2026; written 6:15 PM MT, clock read)
 
 A row of my own list, named in the mail of MARKS 84; the lead's YES at 6:12 PM MT: "your next row yes: the cast
