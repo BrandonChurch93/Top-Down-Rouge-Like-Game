@@ -2,6 +2,137 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE TELL OF A DIVE, AT THE FOE (the tells row, my half) (Dec 6, 2026, 6:51 PM MT)
+
+THE ONE SHA: the head of agent/helper-ring, this report's commit, whose one parent is the measured
+3dd82d2a74cdf183cd1b4acd8fac4ccefb3aa970. It goes to the WEAPONS BUILDER (his line of 5:46 PM: "I merge your
+sha into mine; one sha goes to the lead through me"), not to the lead as a hand-in of its own. The chain over
+my T54 hand-in aac0cdd52d0c16bdc2480a273dec66fc58288c21 (itself over main d76bc4f5), no rebase, no force,
+the trailer once on every commit:
+- 17cc7877648a43cb1626237c0af2300541482966 the carrier (hits_before.ts, its file, its test)
+- 6653682d9e563311e680c5a25a9ffef52dd80dec dive_tell.test.ts, red first (in my mail to the builder of 6:15 PM
+  I wrote this sha wrongly as "4c...": it is 6653682d)
+- 63fd13f768dacb74852fb456bbfe6412ff65fbf5 the cure, src/sim/weapons/storm_falcons.ts
+- 27434c6d7d06000178a4c630f0afe4cf19aef9d9 contract3.test.ts, two cases turned
+- 3dd82d2a74cdf183cd1b4acd8fac4ccefb3aa970 tests/sound/hunt.ts, the reader of the Hunt's dives turned
+The landed T54 main is NOT merged: the lead has not named it yet (trial/t54 e962ba75 is no main and is not
+merged here). The carried rows are written on aac0cdd5, the tree before the tell.
+
+THE ORDER: the lead, 5:41 PM MT ("a tell, one show each, for the weapons that hand nothing before the hit ...
+and a show at the foe for the dives of the Falcons, Eagles and the Wild Hunt"); the weapons builder, 5:46 PM
+MT (my files: storm_falcons.ts, the_wild_hunt.ts only if needed; the shape as the Lance has it; the carrier
+first, shared by both of us).
+
+WHAT IT HOLDS, a row a line:
+- src/sim/weapons/storm_falcons.ts, `flock` (so the Storm Falcons, the Storm Eagles and the Wild Hunt, whose
+  dives are this one flock; the_wild_hunt.ts is NOT touched): after the dive's own `show`, while the strike
+  has not opened (`d.until < 0`), a shape of its own `tell<falcon>@<born>`: a circle of the dive's own strike
+  radius (d.radius) AT THE FOE d.target as he stands on this tick, from d.born, phase `tell` for its whole
+  life, said again every tick; gone on the tick the strike opens. No line of frame.ts or shapes.ts, no new
+  setting, no number typed. The dive's own shape `dive...` stands as it was, to the tick.
+- tests/sim/weapons/hits_before.ts, hits_before.json, hits_before.test.ts (THE CARRIER, shared with the
+  builder): `rideHits(id, form)`, every enemyHit of a made ride as [tick, foe, damage] in order; the file
+  holds them as written on the tree before the tell; the test holds the ride's hits now equal to the carried
+  ones, and the same ride made twice equal. Rows of mine: storm_falcons base (15 hits on 14 bodies),
+  storm_falcons evolved (40 on 14), the_wild_hunt fusion (99 on 24). The builder adds a row by one line of
+  `ROWS` and writes it with `HITS_BEFORE_WRITE=<ids|all> HITS_BEFORE_TREE=<full sha> npx vitest run
+  tests/sim/weapons/hits_before.test.ts` (the writer is registered only when the word is set; other rows stay
+  to the byte; a row that is not carried throws by its name).
+- tests/sim/weapons/dive_tell.test.ts (15 tests: the three flocks, five each): THE KEEP, the dive's own shape
+  on every tick as it was; on the made ride one tell at the foe as he stands from the dive's first tick to
+  the tick before its strike opens, the strike's radius, gone when the strike opens, nothing else said; a foe
+  that runs, the tell goes with him; a foe gone while the bird rises; a foe gone while it flies.
+- tests/sim/weapons/contract3.test.ts (the builder's file, in his lend; told him at 6:15 PM), two cases: they
+  counted every `tell` or fresh circle of a flock as a dive. Now a helper `atFoe` parts the tell from the
+  dive's own shape, and the Hunt's case holds as many tells at the foe as dives begun.
+- tests/sound/hunt.ts (OUTSIDE MY FOLDERS; by the lead's ruling of 6:16 PM and the sound builder's yes of
+  6:22 PM, within his five bounds), `huntRide` and its note alone: see THE SOUND below.
+
+PICKS (the plan is silent; marked `PICK` in the code or the test, built on them, no "no" has come):
+1. A foe gone before the strike: the tell lies at the place the dive keeps for him (d.tx, d.ty), where the
+   dive still strikes (the flock's own older PICK, BALANCE-weapons.md l.137: the dive goes on to where the
+   target last stood). The kept place is read, never written by the tell: while the bird rises it is the
+   foe's place of the dive's first tick.
+2. The carrier's ride (hits_before.ts): rank = rank_cap for every form; the bed at a view of 1 BY NAME
+   (BED_VIEW); the knight stands; 24 still ordinary bodies on eight ways at 1/4, 2/4 and 3/4 of
+   aim_reach_strongest_L; the span is the ticks of run_checkpoint_s; no elite; a foe is carried as his place
+   in the crowd; its limit HITS_MS is the builder's ">= 60,000 ms", a bound of the test and no number of
+   the game.
+
+RED FIRST, MEASURED (6653682d, the tests on the src before the cure; `npx vitest run
+tests/sim/weapons/dive_tell.test.ts`, 5:50-5:52 PM): 1 file, 15 tests: 12 failed, 3 passed (the three KEEPS).
+On 63fd13f7 (the cure): 15 passed, 0 failed. STATED: the red's words were not kept in a file.
+
+THE SOUND (the blocker of 6:14 PM, ruled 6:16 PM). With the tell, tests/sound/hunt.test.ts went red,
+MEASURED on 27434c6d (`npx vitest run tests/sound/hunt.test.ts tests/sound/arms.test.ts`, 6:10-6:13 PM): 2 failed,
+10 passed: "asks for W044 at each dive's start ..." (888 faults, "tick 63: 2 dives begin, 0 arrows leave,
+W044 is asked for 1 times") and its red control ("expected 888 to be 1776"). THE CAUSE: tests/sound/hunt.ts
+`huntRide` read every new circle of the Hunt as a dive; the tell is a second circle of the same first tick.
+THE LEAD'S ASK ("count a dive by the circles that are NOT of phase tell rather than by halves of a count")
+READ TO ITS GROUND: the shape carries the phase, but on the first tick BOTH circles are of phase `tell` (the
+dive's own is a tell while the bird rises; the builder's line keeps it so), so the first tick cannot part
+them. Their lives do: the dive's own circle leaves phase `tell` when the bird flies, the tell never does.
+THE TURN: a dive is a circle of the Hunt seen OUT OF PHASE `tell`, counted at the tick it stands from
+(shape.from: W044 stays held at the dive's start). A circle that never leaves the phase counts for nothing,
+so a dive that lost its tell is a dive still. ONE place is read by the pair, a named constant with its rule
+(DIVE_SAYS): the dives the ride's end cuts in their rise, all circles of that first tick still standing on
+the last step; no whole count, or a circle that ended in phase tell with no dive of its tick, throws by name.
+Nothing of hunt.test.ts, arms.ts, any other file of tests/sound, or src/sound.
+MEASURED on 3dd82d2a (`npx vitest run tests/sound/hunt.test.ts tests/sound/arms.test.ts`, 6:18-6:20 PM, the
+code as committed but for the note's words): 2 files, 12 passed, 0 failed; the ride's line unchanged: "888
+dives begin on 888 ticks, 1690 arrows leave on 845 ticks ... W044 asked for 888 times, W076 845 times; faults
+0". THE CONTROL, MEASURED 6:32-6:33 PM: the same reader on a working tree with the tell switched off (one
+condition of storm_falcons.ts, then put back by `git checkout`): hunt.test.ts 5 passed, the same line: the
+reader holds with the tell and without it. STATED (my own probe of 6:51 PM, a line printed and taken out
+again; no test holds it): in this ride the reader sees 1,776 circles of the Hunt, 888 of them out of phase
+tell, and NO dive cut in its rise by the ride's end, so the pair's branch is not walked by this ride.
+
+MEASURED ON EXACTLY 3dd82d2a (clean tree; two cores):
+- `npx tsc --noEmit -p .`: exit 0 (6:33 PM).
+- `npm run build`: exit 0 (6:33 PM).
+- my own files and the ones I turned, at field_zoom_start 0.75 (the data as it is) and at 1.00 (laid in the
+  working tree, then put back): the ten files of the T54 section, hits_before.test.ts, dive_tell.test.ts,
+  contract3.test.ts, tests/sound/hunt.test.ts: 14 files, 618 tests, 618 passed, 0 failed at each (6:34-6:36
+  PM).
+- THE QUICK LIST (`npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts
+  tests/sim/rider/walls-clip.test.ts`, niced, ALONE on the machine): 6:36:24-6:50:18 PM, exit 0: 157 files,
+  1,402 tests: 1,361 passed, 0 failed, 37 skipped, 4 todo. It holds tests/sound whole (hunt, arms and the
+  rest) and tests/bots/replays.test.ts.
+MEASURED ON 27434c6d (3dd82d2a differs from it by tests/sound/hunt.ts alone):
+- the weapons folder (`npx vitest run tests/sim/weapons`, niced, 6:13:49-6:32:16 PM, exit 0): 106 files,
+  3,190 tests: 3,189 passed, 0 failed, 1 skipped (blight_curse.real.test.ts, "OWED: the real enemies note no
+  departure yet", not mine). NOT ALONE: the two short runs of tests/sound and a tsc ran beside it.
+MEASURED ON 63fd13f7 (the src is the same to the byte on 3dd82d2a):
+- `node tools/replay.mjs replays/*.json judged/*.json` (5:52:49-6:02:45 PM): 15 of 15 rides equal. So no
+  stored or judged ride of today moves (the tool's figure; that none of them carries a flock is my reading of
+  it, STATED).
+- the weapons folder on it (5:52:35-6:10:16 PM, the replay beside it): 106 files, 3,190 tests: 3,187 passed,
+  2 failed, 1 skipped. The two were the contract3 cases, turned in 27434c6d.
+
+NOT RUN, by name: the whole `npm test`; the built page checks; any ride of a bot; the scene's tests
+(tests/scenes), the capture's, the ui's.
+
+KNOWN RED: none that I measured. UNKNOWN: whether a test outside the quick list and the weapons folder reads
+a flock's circles as the sound's reader did (tests/scenes/level/weapon-shapes.test.ts and the like read
+shapes; NOT RUN).
+
+FOR THE ROUND, STATED:
+- src/data/MANIFEST.json does NOT move.
+- THE HASHES: shapes are hashed when not empty (src/sim/contract/hash.ts l.172), so every ride that carries
+  the Falcons, the Eagles or the Hunt moves from the first tick a tell stands. The 15 stored and judged rides
+  of today are equal (15 of 15, above). The lead's word of 6:16 PM: the rides are recorded anew in the round
+  the tells land, by the capture and the riders builders.
+- THE SCENE: a rising dive now says two circles of phase `tell` (its own at the falcon, the tell at the
+  foe), and WeaponShape carries no name to part them; the scene's owner should know it before the round.
+- It lands together with the builder's half of the tells row (one sha through him).
+- Files outside my folders: tests/sound/hunt.ts (the lead's ruling, the sound builder's yes); in the
+  builder's lend but his file: tests/sim/weapons/contract3.test.ts.
+
+THE FIGURE OWED FROM THE T54 SECTION BELOW (it said "comes by mail"; mailed 5:32 PM, ledgered by the lead
+5:41 PM): THE QUICK LIST, MEASURED on f8a06617 alone on the machine, 5:17:58-5:32:13 PM, exit 0: 157 files,
+1,402 tests: 1,361 passed, 0 failed, 37 skipped, 4 todo.
+
 ## T54 HAND-IN: THE SNARES AT A LOCKED RING'S WALL (Dec 6, 2026, 5:31 PM MT)
 
 THE ONE SHA: the head of agent/helper-ring, this report's commit, whose one parent is the measured
