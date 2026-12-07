@@ -120,6 +120,25 @@ describe('WeaponShape.sinceTurn: how far a shape in flight has flown since its t
     expect(said, words).toContain(`BALANCE-weapons.md l.${line}`);
   });
 
+  it('the sentence and the README say who owes the word: a circle in flight; a capsule in flight says none, its two ends tell its way', () => {
+    const said = sentenceOfWeaponShape();
+    for (const words of ['a shape in flight laid as a CIRCLE at its place owes the word on every tick it is listed', 'a shape in flight laid as a CAPSULE', 'says none: its two ends tell its way on the tick']) expect(said, words).toContain(words);
+    const readme = fs.readFileSync(path.join(ROOT, 'src/sim/contract/README.md'), 'utf8');
+    const from = readme.indexOf('### How far a shape in flight has flown since its turn');
+    expect(from, 'the section of the word in the README').toBeGreaterThan(-ONE);
+    const section = readme.slice(from, readme.indexOf('\n### ', from + ONE)).replace(/`/g, '');
+    for (const words of ['WHO OWES THE WORD', 'laid as a circle at its place owes it on every tick it is listed', 'laid as a capsule', 'says none, since its two ends tell its way on the tick']) expect(section, words).toContain(words);
+  });
+
+  it('the guard lets a capsule in flight that says none, beside a circle in flight that says the word (as it stood: no rule moved)', () => {
+    const { state } = makeFixture({});
+    const stone: Flown = { ...shapeOf(state, true), sinceTurn: R };
+    const at = state.rider.pos;
+    const arrow: Flown = { ...shapeOf(state, true), id: stone.id + ONE, shape: { kind: 'capsule', x0: at.x, y0: at.y, x1: at.x + R, y1: at.y, r: R } };
+    expect('sinceTurn' in arrow).toBe(false);
+    expect(sinceTurnStrays([stone, arrow])).toEqual([]);
+  });
+
   it('the bed asks sinceTurnStrays of the shapes of every ride', () => {
     const bed = fs.readFileSync(path.join(ROOT, 'tests/sim/integration/bed.ts'), 'utf8');
     expect(bed).toMatch(/sinceTurnStrays\(state\.shapes\)/);
