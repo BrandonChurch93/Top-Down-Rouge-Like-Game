@@ -15,7 +15,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, buildModules, harmlessAt, pausedAt, sentTo, ticksOf } from '../../../src/sim/index';
 import type { Enemy, InputBody, Modules, State } from '../../../src/sim/index';
-import { BED_SEEDS, BODY_L, COMPASS, bedRun } from './bed';
+import { BED_SEEDS, BODY_L, bedRun } from './bed';
 import type { BedRun } from './bed';
 import { rideLimit } from './limits';
 
@@ -24,11 +24,11 @@ rideLimit();
 const KEYS = ['goTo', 'harmlessUntil', 'pausedUntil'] as const;
 /** The ride's length in calls: the time between two checkpoints of live play, so the ride holds one at least beside its start's. */
 const CALLS = ticksOf(settingNumber('run_checkpoint_s'));
-/** His steer: the first way of the bed's compass, to the right. */
-const RIGHT = COMPASS[0]!;
 /** A count that has not begun, and a count's step: no numbers of the game. */
 const NONE = 0;
 const ONE = 1;
+/** His steer: to the right, at a whole tilt (the steer's grid is STEER_GRID wide). */
+const RIGHT = [STEER_GRID, NONE] as const;
 
 interface Laid { modules: Modules; count: () => number }
 
