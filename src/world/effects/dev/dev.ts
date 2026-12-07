@@ -616,9 +616,32 @@ function reachLineOf(item: WorldItem, sink: WorldSink, dir: number, half: number
  * would carry: the tell's shape, its place as the scene shows the twin's, the state `tell`. WHERE a tell lies among the bodies and the marks is the scene's row
  * to come; this shows my pick of it (under every mark and every body). Taken out when the weapons builder's shapes and the scene's row stand.
  */
-type TellWords = { look: string; shape: 'sector' | 'circle' | 'box'; x: number; y: number; x2: number; y2: number; size: number; angle: number; arc: number };
+type TellWords = { look: string; shape: 'sector' | 'circle' | 'box'; x: number; y: number; x2: number; y2: number; size: number; angle: number; arc: number; trial?: 'half' | 'rim' };
 const tellTwins = new Map<number, TellWords>();
 const tellPainter = tellFill();
+/**
+ * A TRIAL OF THE ROUND, A SHEET'S ALONE, NOTHING OF THE GAME (my pick of Dec 6, 2026, 6:27 PM MT, mailed to the lead with the first sheets: the whole round
+ * at the Greatsword's 0.5 reads as fog over a sixth of the picture). Two other ways of the SAME painter's layers, made by a sink that stands between the
+ * painter and the picture: `half`, every layer at `TELL_TRIAL.half` of its strength; `rim`, every layer an annulus of its own outer radius whose inner
+ * share is dealt evenly from `rimFrom` to `rimTo`, so that the middle is clear and the fill stands whole from `rimTo` of the radius out to the soft rim.
+ * PICKS, all three (no plan line gives a tell a look): to be judged on the sheet, none ruled.
+ */
+const TELL_TRIAL = { half: 0.5, rimFrom: 0.45, rimTo: 0.8 } as const;
+function tellTrial(way: 'half' | 'rim', sink: WorldSink): WorldSink {
+  let i = 0;
+  const n = REACH.layers;
+  return new Proxy(sink, {
+    get(target, key) {
+      if (key !== 'add') { const v = Reflect.get(target, key) as unknown; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v; }
+      return (shape: Parameters<WorldSink['add']>[0], x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void => {
+        if (way === 'half') { target.add(shape, x, y, sx, sy, rot, colour, alpha * TELL_TRIAL.half, p0, p1); return; }
+        const inner = TELL_TRIAL.rimFrom + ((TELL_TRIAL.rimTo - TELL_TRIAL.rimFrom) * (i % n)) / Math.max(1, n - 1);
+        i++;
+        target.add('annulus', x, y, sx, sy, 0, colour, alpha, inner);
+      };
+    },
+  });
+}
 
 function withReachTwins(st: State): State {
   if (!reachStoodIn) return st;
@@ -1389,6 +1412,9 @@ const effectsDev = {
         if (what === 'tellOath') layTell(what, { look: 'greatsword', shape: 'sector', ...here, size: settingNumber('w_greatsword_radius_L_evolved'), angle: face + TURN / 2, arc: TURN / 2 });
         if (what === 'tellHorn') layTell(what, { look: 'frost_horn', shape: 'sector', ...here, size: first('w_horn_length_L'), angle: face, arc: (first('w_horn_angle_deg') * DEG) / 2 });
         if (what === 'tellPyre') layTell(what, { look: PYRE_LOOK, shape: 'circle', ...here, size: Math.min(first('w_pyre_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0 });
+        // the trial of the round (see `tellTrial`)
+        if (what === 'tellPyreHalf') layTell(what, { look: PYRE_LOOK, shape: 'circle', ...here, size: Math.min(first('w_pyre_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0, trial: 'half' });
+        if (what === 'tellPyreRim') layTell(what, { look: PYRE_LOOK, shape: 'circle', ...here, size: Math.min(first('w_pyre_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0, trial: 'rim' });
         if (what === 'tellMaelstrom') layTell(what, { look: 'frostfire_maelstrom', shape: 'circle', ...here, size: Math.min(settingNumber('f_frostfire_radius_L'), settingNumber('w_pyre_radius_cap_L')), angle: 0, arc: 0 });
         if (what === 'tellDive') layTell(what, { look: 'storm_falcons', shape: 'circle', x: near.x, y: near.y, x2: near.x, y2: near.y, size: settingNumber('w_falcons_strike_radius_L'), angle: 0, arc: 0 });
         if (what === 'tellRay') beam('saints_ray', face, first('w_ray_length_L'), settingNumber('w_ray_width_L') / 2);
@@ -1523,7 +1549,7 @@ const effectsDev = {
       register('shape', PYRE_LOOK, ANY, (item, sink) => {
         const w = tellTwins.get(item.id);
         // the place as the scene shows the twin's (between two ticks it follows him as the scene moves it), the rest the tell's own words
-        if (w) tellPainter({ ...item, look: w.look, shape: w.shape, x: item.x, y: item.y, x2: item.x + (w.x2 - w.x), y2: item.y + (w.y2 - w.y), size: w.size, size2: 0, angle: w.angle, arc: w.arc, state: TELL } as WorldItem, sink);
+        if (w) tellPainter({ ...item, look: w.look, shape: w.shape, x: item.x, y: item.y, x2: item.x + (w.x2 - w.x), y2: item.y + (w.y2 - w.y), size: w.size, size2: 0, angle: w.angle, arc: w.arc, state: TELL } as WorldItem, w.trial ? tellTrial(w.trial, sink) : sink);
       });
     }
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, events as never);
