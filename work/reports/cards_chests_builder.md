@@ -2,6 +2,13 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 3:59 AM MT: T55 landed (read); one row of outside-rides lent to the marks' painter; two WAITS comments of mine owed after J2's sha
+
+- THE LEAD (12:53 AM, STATED): round T55 is main 82bb60995024b81c7349015be89c2c66b506280a; the next is the movers round, joined by the lead; a piece not handed in yet is ONE sha over this main; no stored rides recorded by an owner. Nothing of it is fetched by me yet (disk 3,284 MB free at my last reading, under 4 GB: said before a fetch).
+- THE MARKS' PAINTER (3:58 AM, STATED): his new dev lay src/world/marks/dev/edge-lay.ts is red in tests/sim/cards/outside-rides.test.ts l.155 for want of a row. MY ANSWER (3:58 AM): his pick (a): I LENT him that one row of tests/sim/cards/outside-rides.list.ts by name (sets ['place'], between cut.ts and entry-lay.ts), to commit under his own sha; nothing else of the file. STATED: his file read at fd6e20a16417cbb59bb9f8f907c684c135e72fda by the API, no fetch: its one write of the list's kinds is state.rider.pos (l.48). NOT RUN by me. One line to the lead.
+- OWED BY ME, said by J2 (2:53 AM, STATED): when his a001a4c30cc51c16e211ed8bd723ea5ca40c0e51 lands (O297, the round after the movers round), two WAITS comments of mine are stale: src/sim/boss/warlord-la3.ts l.44 to l.47 and src/sim/boss/warlord-la4.ts l.38 to l.40 ("nothing is written on a guard"): from that sha the role writes goTo, harmlessUntil and pausedUntil on its guards; what still waits is the reader of harmlessAt for a body's touch. I mend the comments in my next rev of those files over the main that holds his sha; no seam moves.
+- WAITING ON: the lead's word on the O1865 sheets; for O1758 the helper's and the sheets' builder's sha; for O1856 the apps' builder's fact.
+
 ## Dec 7, 2026, 12:30 AM MT: a YES to the apps' builder for one line of my wiring test; the second T55 head read; nothing committed of code
 
 - THE LEAD (11:33 PM Dec 6, STATED): the second T55 head is trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52, not main; where my sha holds 9909ab68 under, I merge the second head under at my next hand-in, one sha. No answer needed; none of it is fetched (disk 3,284 MB free).
