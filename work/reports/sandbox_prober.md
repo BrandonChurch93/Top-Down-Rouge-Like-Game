@@ -2,6 +2,82 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 6, 2026, 11:05 PM MT: THE T55 TRIAL HEAD 9909ab68 MERGED UNDER THE REPORT; THE PLAYED ROW MADE AGAIN (it was stale by 3 tenths in two windows); the hand-paint check on main and on the head
+
+THE LEAD'S ORDER of 10:31 PM: "fetch the head by its full sha ... where a piece of yours for the round after
+stands over main 6315bbcc, merge this head under it (never rebase, never force), run your own list, and mail me
+ONE sha with: whether the merge touched a file of your piece, your measures with their hours, and whether a
+stored ride moves. Make no stored ride anew ... YOURS BESIDE: your check on this head, and
+tests/doorways/hand-paint-check.mjs on main 6315bbcc and on this head, both results in one mail."
+
+THE PIECE: this report alone (the trial head already holds this branch up to 3bc2c8ed, the peak row with it).
+The red commit 86b14f90 is not in it: it rides in the sheets builder's one sha (the lead's ruling of 10:11 PM).
+
+THE SHAS, in their order on `agent/packs-t53`:
+- `91732da98ccdc3bfd414a0503fb52ab69ddb5658`: the merge of trial/t55 `9909ab68e4cf39ee658bd6d89d853088275ffc59`
+  under c660fdfc. It merged by itself. It touched NO file of the piece and none under src/app/doorways,
+  src/packs, tests/doorways or tests/packs (856 paths, among them pipeline/PICTURE-MEMORY.tsv and package.json,
+  one script line). Its tree differs from the head's by `work/reports/sandbox_prober.md` alone (62 lines), so a
+  measure on it is a measure of the head's code, tests and data.
+- `7d4ddefddde5f60db9d1858db293af10a7bdacd3`: a commit of its own after the merge: the played row written by
+  the played ride and the ledger made again (pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv).
+- this commit: the report.
+
+MEASURED on 91732da9's tree, alone, one at a time, niced (Chromium 159.0.8154.6, SwiftShader):
+
+| what | hours (PM MT) | result |
+|---|---|---|
+| tsc | 10:35:29 to 10:35:50 | exit 0 |
+| the quick list | 10:35:50 to 10:36:21 | 34 files, 228 passed, 0 failed, 3 expected fail |
+| build | 10:36:21 to 10:36:49 | exit 0, 987 files, 151,854,489 B |
+| the ledger `--check` | 10:36:49 to 10:36:50 | PASS: peak 285.3 MB of 300; played ipad 112.3 MB, 243.0 of 290 |
+| the lost-context check (the head's own, 21 clauses) | 10:36:50 to 10:37:46 | exit 0, 21 PASS |
+| the hand-paint check | 10:37:46 to 10:38:31 | exit 1, FAIL (3): see below |
+| the played ride `--write` | 10:38:31 to 11:01:18 | exit 0, 110 PASS; ONE FILE MOVED: the played row |
+
+THE PLAYED ROW WAS STALE ON THE HEAD. What a ride holds beside its land at its heaviest moment, bytes:
+
+| window | the head's row | measured | apart | at |
+|---|---|---|---|---|
+| wide | 105,784,544 | 106,070,700 | 286,156 | pause/pause_build (the row: end_run_confirm/end_run_confirm) |
+| ipad | 112,284,900 | 112,587,436 | 302,536 | chest/chest_open (the same) |
+| phoneUpright | 117,056,724 | 117,097,116 | 40,392 | leave_prompt/leave_prompt (the same) |
+| phoneSideways | 114,140,372 | 114,180,764 | 40,392 | end_run_confirm/end_run_confirm (the same) |
+
+Wide and ipad are a tenth of a MB or more over the row. WORKED OUT, NOT RUN: the played ride without `--write`
+would be red on the head by those two lines ("the heavy ride holds no tenth of a MB more beside its land than
+the ledger's row says"); I did not ride it a second time without the word. THE MEND, as ruled: `--write` and
+the ledger made again, no hand's edit (11:02 PM, `node src/app/doorways/picture-memory.mjs`, then `--check`
+PASS): ipad 112.6 MB beside its land, 243.3 MB of the tripwire of 290 MB (243.0 before); the forecast lines move
+by the same 0.3 MB; the ledger's peak stands at 285.3 MB of 300 MB. Which piece of the cut added the 0.3 MB is
+UNKNOWN (not looked for); wide's heaviest moment moved to the Pause's build.
+
+MEASURED AGAIN on the tree with the two files moved (7d4ddefd's): tsc exit 0 (11:02:26 to 11:02:47 PM); the quick
+list 34 files, 228 passed, 0 failed, 3 expected fail (to 11:03:19 PM); build exit 0, 987 files, 151,854,489 B
+(to 11:03:44 PM).
+
+THE HAND-PAINT CHECK (`node tests/doorways/hand-paint-check.mjs`, no `--write`: that waits for the new Level Up),
+on main 6315bbcc (its own tree and build, 10:32:32 to 10:33:50 PM) and on the head (91732da9's tree, hours
+above). Both exit 1, `hand-paint: FAIL (3)`, the same three lines red; the first hand opens at the same step
+in both (wide 471, ipad 539, phoneUpright 474, phoneSideways 473). Wide, ipad, phoneUpright, phoneSideways:
+
+| line | main 6315bbcc | the T55 head | |
+|---|---|---|---|
+| pictures worked out in script and laid on the card (of 0) | 2, 2, 4, 2 | 2, 2, 4, 2 | FAIL both |
+| textures made (of 20) | 44, 44, 43, 38 | 46, 45, 46, 41 | FAIL both, 1 to 3 more |
+| texts written on a canvas (of 100) | 218, 203, 187, 186 | 226, 211, 195, 194 | FAIL both, 8 more each |
+| draws (of 30, 42, 46, 38) | 19, 23, 26, 21 | 22, 26, 28, 24 | PASS both, 2 or 3 more |
+| the picture after it: textures, layings, texts (of 0) | 0, 0, 0, 0 | 0, 0, 0, 0 | PASS both |
+
+So the head's first hand costs more than main's on every counted line that moved, and none less. The three reds
+are the known ones that wait for the new Level Up; the row file was not written.
+
+NO STORED RIDE MOVED and none was made: nothing under replays/ or judged/ is touched by these commits.
+src/data/MANIFEST.json not moved by me. NOT RUN: npm test (readers 1 to 4 ride it on the head), the stand-in
+check, the draw cost, the page check, the played ride without `--write`, the red lost-context check of 86b14f90
+on this head. Free disk 3,877,662,720 B (11:03 PM), under 4 GB since the head's files were checked out
+(4,349,644,800 B after the fetch); two scratch folders of out/work were deleted before the fetch.
+
 ## Dec 6, 2026, 10:11 PM MT: THE LOST-CONTEXT CHECK HOLDS THAT THE LAND COMES BACK: a third page, RED BY DESIGN, handed to the sheets builder alone (row A); a finding beside it
 
 ASKED by the sheets builder, his Q1 of 9:52 PM: "not one flat colour passes with the floor alone or with the kit
