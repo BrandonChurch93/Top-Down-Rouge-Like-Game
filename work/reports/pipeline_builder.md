@@ -2,6 +2,64 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 6, 2026, 9:23 PM MT: A COMMENT IS NO READER: the two unread lists read the code without its comments; 582e0f98414e2c0d4ec1e35fc954fa82a8a71d92 (my own row, for the round after T55; the data set is NOT moved)
+
+What was wrong: `node pipeline/settings-unread.mjs` and `node pipeline/words-unread.mjs` read each file of the code with its comments. A name that a line of prose spoke of counted as "named in the game's code", so a setting whose reader was never built, or was taken out, stood as read. Found on `level_up_long_press_s`: the list said its hand reading "may go" because a file of the code named it, and the file named it in a comment alone.
+
+What is new (pipeline/ only):
+
+- `pipeline/lib/nocomment.mjs`: `withoutComments(text)` gives the text with each comment as spaces (every line keeps its number and its length) and `told`, false where the marks of the file do not close (then the whole text is read and the list names the file). It knows a quote, a template with its holes, a pattern between strokes, `x!` and `n++` before a stroke, a first line `#!`. No parser.
+- `pipeline/nocomment-check.mjs`: the measure of that reader against the parser the build uses (`parseSync` of `rolldown/experimental`). A measure, no gate, no test stands on it.
+- `pipeline/tests/nocomment.test.mjs`, 6 tests. RED FIRST at 9:05:23 PM MT on the missing module. NOT red first: the lines for `side! /` and `n++ /`; they were written after the measure showed a file whose marks did not close for the first reader (tests/sim/boss/lords/archon-cards.test.ts).
+- `pipeline/lib/wordsunread.mjs`: `howNamed` and `howRead` read the code without comments and give `comment: [files]` for a name no line names; `notTold(files)`.
+- Both lists: one row more in the table, one section more ("Named by a comment of the code and by no line of it"), the files not told under "Read".
+- `pipeline/settings-unread.read.tsv`: 35 rows more (139), 3 rows of the snares follow their lines (l.113 to l.134, l.106 to l.127), the note of `level_up_long_press_s` says what stands now. `pipeline/words-unread.read.tsv`: 2 rows more, the 19 rows of `card.mutation.stage` and the 18 `card.mutation.mutation_*.line` go (128): lines of code of src/ui/binders/hand-detail.ts name them now. Each line number was found by the words of the line with a script, none typed.
+- `pipeline/README.md`: one paragraph.
+
+MEASURED on 582e0f98's own tree (staged whole before the runs, committed after with no change), alone, 9:19:43 to 9:22:25 PM MT:
+
+- `node --test pipeline/tests/`: 277 tests, 277 pass, 0 fail, 0 skipped (271 before).
+- `node pipeline/nocomment-check.mjs src tools tests bots pipeline`: 3,129 files; the same comments as the build's parser in 3,129; 0 differ; 0 not told; 0 the parser reads with a fault.
+- `npm run data:check` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 85 files, 406 passed, 0 failed, 0 skipped.
+- The data set: 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0, as before; no file of src/data/ is in the commit.
+- The whole `npm test`: NOT RUN (the lead's rule).
+
+WHAT THE LISTS SAY NOW (MEASURED, both made on the same tree at 9:16 to 9:18 PM MT):
+
+| | before | now |
+|---|---|---|
+| settings named in a file of the game's code | 983 | 936 |
+| in a carried file and no code | 22 | 25 |
+| by its two parts | 9 | 1 |
+| by a template with a hole | 124 | 127 |
+| by its three pieces | 115 | 128 |
+| only in a view of the data | 44 | 70 |
+| only in the plan's record | 41 | 48 |
+| by no file of the game | 18 | 21 |
+| keys whole in the game's code | 260 | 255 |
+| keys by no file | 7 | 7 |
+
+47 settings and 5 keys were named in the code by a comment alone. (My line of 9:04 PM said 55 settings: that was the first count, made before the reader knew a pattern between strokes; 47 is the measured one.) Hand readings: settings 139 of 139, 0 no longer stand, 0 without a reading; words 128 of 128, 0 and 0.
+
+WHAT THE 35 SETTINGS ARE, by what the hand reading found (each row names its file, its line and the words of the line):
+
+- read by the game in a way the letters do not show (22): the 4 `<runner>.unreachable_max_s`, the 6 `<runner>.spill.coins|pouches`, `fox.cart_thump.coins`, `owl.drop.obstacle_length_L`, `giant.pounce.travel_s`, `column_release_L` (by place on a card, a marked PICK of its builder), `card_weights`, `elite_times_s`, `ev_gold_runner_times_s`, `gamblers_bones_chest_shift`, `splitter_children`, `war_chest_odds`, `f_stormward_count`, `language`.
+- read under another name (2): `lord_arrival_s` (the same 900 s as `lord_level_length_s`; at what time the lord's fight starts I did not read), `w_curse_pest_window_s` (its value is the words "the Rot timer": the row's `rot_s`).
+- the model's alone (3): `land_rule_damage_share` (BALANCE.md l.267, "the model's scope, not a rule of play"; no line of the game calls its view), `weapon_rank_mult`, `weapon_evolved_mult` (BALANCE-build.md l.30, "those are the model's budgets").
+- a rule of words, built as words under a comment and read by no line (8): `aim_hold_when_empty`, `aim_strongest_rule`, `weapon_anim_scale_rule`, `rider_turn_instant`, `w_bulwark_block_rule`, `w_glaive_pierce`, `w_lance_couch_pierce`, `w_mire_place_rule`. NOT MEASURED by a run that each is built rightly: the reading is of the lines.
+- not built (the row that stood before): `level_up_long_press_s`.
+
+THREE FINDINGS FOR OTHER HANDS (none of the first ten minutes of a first ride, by my reading):
+
+1. `level_up_long_press_s` (addendum 037 rule 4, the sheet over a card a finger rests on). On main 6315bbcc a comment of src/ui/binders/hand-detail.ts names it and no line reads it; `handDetail()` is called by its test alone; no file under src/ gives the fact `ui.handDetail`. MEASURED by the list and by `rg` over the code without comments. The branches agent/screens-2-detail-strip and agent/screens-2-hand-sheet stand on origin (STATED by their names; not read).
+2. `menu.abandon.receipt` ("Run abandoned. {amount} gold kept.", GAME-PLAN-text.md l.370, "Main menu after Confirm from Resume"). The plan's composed moment `after_abandon` of the Main menu holds it (src/data/ui/screens_menus.json); src/ui/layouts/CARRY.json holds no `"after_abandon"`; a comment of src/ui/binders/abandon_confirm.ts says the receipt is the Main menu's to show, and no line of the code names the key. No row of work/OWED.md rev 151 names it (MEASURED by `rg`).
+3. `menu.land.event_rule` ("Land rule: {rule}", l.440, levels 2 and 3 in LA2 to LA8). src/ui/binders/land_view.ts shows no featured event on those levels by a marked PICK: "needs the rule's name, which no view of the data gives". The plan gives the fill (GAME-PLAN-text.md l.82: "Land rule name (`menu.codex.rule_la2` to `_la8`)") and text.json holds the seven keys. No view of the data gives a land's rule name yet: MY ROW, next (a view that names its file and line; it moves the data set, so for the round after T55).
+
+A KNOWN LIMIT, unchanged: a reading by pieces can be chance. `boss_helper_cap` is placed "by its pieces" in src/scenes/level/dev/dev.ts and is really read by `bossHelperCap('Bombardier')` (src/sim/boss/bombardier.ts): the list says "named", never "used rightly".
+
+PICKS: none new in code. NOT DONE: the view of the land rule's name; the eight rules of words are not measured by a run; addendum 022's row (ruled no for now); the gold of LA1; `dreadlie-1`.
+
 ## Dec 6, 2026, 8:52 PM MT: MU rev 2, ONE SHA FOR T55 (the lead's order of 8:42 PM): d2c9fdb174c76b533f4c1b88fa1c22ef6498ad4e, the mutation pictures over main 6315bbcc with the lead's 18 rows; rights and marks green
 
 What it is: d2c9fdb1 = MU rev 1 (e4bfeb86) + main 6315bbcc (by f1228401, merge 5d756213) + the lead's rows 77e532e6d17f0fcf1cc0b670abc00e87177d07ba (merge 2879010c, no conflict; ASSETS.md alone) + one commit of mine. The closer props (4d93822a) are NOT in it, by the lead's word. src/data is not moved: data set 0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0, 99 files. This report commit sits over it and changes this file alone.
