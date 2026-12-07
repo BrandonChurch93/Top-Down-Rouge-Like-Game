@@ -210,9 +210,12 @@ describe('the Greatsword: each side cut reads the facing once, on the first step
           f.state.rider.pos.x += way.x * far;
           f.state.rider.pos.y += way.y * far;
         });
-        for (let s = c.from; s <= c.until; s++) {
-          const was = listed(p, s);
-          const arc = listed(t, s);
+        // The cut, and before it its tell (the wind-up's show, phase `tell`; the weapons builder's, the lead's
+        // ruling of Dec 6, 2026, 5:41 PM MT): the tell lies on the aim the cut keeps, and goes with him.
+        for (let s = c.wind + 1; s <= c.until; s++) {
+          const phase = s < c.from ? 'tell' : 'live';
+          const was = listed(p, s, phase);
+          const arc = listed(t, s, phase);
           if (was.kind !== 'sector' || arc.kind !== 'sector') throw new Error('the Greatsword lists a cut that is no sector');
           const at = t.steps[s]!.at;
           expect(at.x === p.steps[s]!.at.x && at.y === p.steps[s]!.at.y, `step ${s}: the knight has moved`).toBe(false);
@@ -254,9 +257,12 @@ describe('the Greatsword: each side cut reads the facing once, on the first step
 /**
  * THE THREE THAT STAY AS BUILT. One body stands behind the knight and none ahead of him: with no turn the
  * attack hits nothing. With a half turn before the fire of a step of the hit span, the shape listed on that
- * very step is the unturned ride's turned half a turn about him, and the body is hit on that very step.
+ * very step is the unturned ride's turned half a turn about him, and the body is hit on that very step. And
+ * the wind-up's tell (the Lance's and the Charge's own; the Horn's, the weapons builder's, by the lead's
+ * ruling of Dec 6, 2026, 5:41 PM MT: "where the place can still move in the wind-up the show goes with it"):
+ * a half turn in the wind-up turns it on that very step, and the strike that follows lies on the turned facing.
  */
-function everyStep(id: string, r: CheckRow, behind: number, wound: boolean): void {
+function everyStep(id: string, r: CheckRow, behind: number): void {
   const bed = (): { fx: WeaponFixture; body: number } => {
     const fx = weaponFixture(id, r.rank, r.form);
     const way = forward(fx);
@@ -285,36 +291,34 @@ function everyStep(id: string, r: CheckRow, behind: number, wound: boolean): voi
     }
   });
 
-  if (wound) {
-    it(`${r.label}: the wind-up's tell is listed where the lane lies on each step: a half turn in the wind-up turns it on that very step`, () => {
-      const p = ride(bed().fx);
-      const tell = spans(p, 'tell')[0]!;
-      const live = spans(p, 'live')[0]!;
-      for (let on = tell.from; on <= tell.until; on++) {
-        const { fx, body } = bed();
-        const t = ride(fx, turnOn(on));
-        for (let s = tell.from; s <= tell.until; s++) {
-          if (s < on) expect(listed(t, s, 'tell'), `turned on ${on}, step ${s}`).toEqual(listed(p, s, 'tell'));
-          else expect(turnedHalf(listed(p, s, 'tell'), listed(t, s, 'tell'), t.steps[s]!.at), `turned on ${on}, step ${s}`).toBe(true);
-        }
-        // The thrust that follows lies on the turned facing: the body behind him is hit as the hit span opens.
-        expect(t.steps.findIndex((s) => s.hits.includes(body)), `turned on ${on}`).toBe(live.from);
+  it(`${r.label}: the wind-up's tell is listed where the strike lies on each step: a half turn in the wind-up turns it on that very step`, () => {
+    const p = ride(bed().fx);
+    const tell = spans(p, 'tell')[0]!;
+    const live = spans(p, 'live')[0]!;
+    for (let on = tell.from; on <= tell.until; on++) {
+      const { fx, body } = bed();
+      const t = ride(fx, turnOn(on));
+      for (let s = tell.from; s <= tell.until; s++) {
+        if (s < on) expect(listed(t, s, 'tell'), `turned on ${on}, step ${s}`).toEqual(listed(p, s, 'tell'));
+        else expect(turnedHalf(listed(p, s, 'tell'), listed(t, s, 'tell'), t.steps[s]!.at), `turned on ${on}, step ${s}`).toBe(true);
       }
-    });
-  }
+      // The strike that follows lies on the turned facing: the body behind him is hit as the hit span opens.
+      expect(t.steps.findIndex((s) => s.hits.includes(body)), `turned on ${on}`).toBe(live.from);
+    }
+  });
 }
 
 describe('the Knight\'s Lance reads the facing on every step (BALANCE-weapons.md l.125; as built, the lead, Dec 7, 2026)', () => {
   // The knight stands: every attack is a jab. The body stands at half the jab's length behind him.
-  for (const r of checkRows('knight_lance')) everyStep('knight_lance', r, rowSetting('w_lance_jab_length_L', r) / 2, true);
+  for (const r of checkRows('knight_lance')) everyStep('knight_lance', r, rowSetting('w_lance_jab_length_L', r) / 2);
 });
 
 describe('the Unbroken Charge reads the facing on every step (he rides it; as built, the lead, Dec 7, 2026)', () => {
   // The fusion keeps the Lance's jab at its last rank's length (unbroken_charge.ts); the knight stands: a jab.
   const lengths = settings['w_lance_jab_length_L'].value as number[];
-  everyStep('unbroken_charge', fusionRow('unbroken_charge'), lengths.at(-1)! / 2, true);
+  everyStep('unbroken_charge', fusionRow('unbroken_charge'), lengths.at(-1)! / 2);
 });
 
 describe('the Frost Horn reads the facing on every step (BALANCE-weapons.md l.131; as built, the lead, Dec 7, 2026)', () => {
-  for (const r of checkRows('frost_horn')) everyStep('frost_horn', r, rowSetting('w_horn_length_L', r) / 2, false);
+  for (const r of checkRows('frost_horn')) everyStep('frost_horn', r, rowSetting('w_horn_length_L', r) / 2);
 });
