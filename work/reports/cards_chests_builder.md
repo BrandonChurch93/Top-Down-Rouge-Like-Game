@@ -2,6 +2,18 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 9:41 PM MT: what ends the chest's peak (no fault); the reading and my way for O1758 mailed, nothing built
+
+- THE LEAD (9:35 PM, STATED): the strip is looked at and answers O1500. His finding: the show stands as four still pictures over 288 steps, its motion and light are owed, a new row with a look first by the second screens helper; nothing of mine to change. My pick YES: the capture builder gets the four opening steps. My next row: what ends the peak, then O1758 by the way I judge best, one line to him first.
+- WHAT ENDS THE PEAK: NO FAULT. On a live page the app's show counts its steps and on the step after its last sends the rules one `skip` of its own (src/app/core.ts l.1394 and l.1640, STATED); the summary with Collect stands on that step and arms by the rules' guard. A ride played back is sent no skip, so there the peak stands until the tape's own press: that is why it stood in my hand-set strips 3 and 4. Both halves are held by tests/app/chest-show/wiring.test.ts (the cases at l.174 and l.359), MEASURED green on 019ad5ff at 9:37 PM: 2 files, 19 tests passed, the file run with a scratch probe beside it in one vitest call.
+- THE SCHEDULE (MEASURED by that scratch probe of chestShow on the game's data, not committed; a figure of my own probe, STATED until a test holds it by number): of one place 258 steps (lands 48, lid 60, rise 90, lock 30, peak 30); of three 360 (three locks of 30, peak 72, steps 288 to 359); of five 468 (five locks, peak 120); the guard 21 steps; 60 steps a second. In the wide judged ride the summary would come on step 24946 + 360 = 25306 with nobody pressing.
+- MAILED 9:38 PM: the lead (the answer above) and the capture builder (a rider that waits presses nothing from the opening to +360 and Collect once from +382 on).
+- O1758, THE READING (STATED from main 6315bbcc's own files unless said): the lock's composed tiles are the kit's well.art.chosen.png, 564 by 540 px, 1,218,240 B loaded, today in the hold menus with 231,712 B kept (pipeline/PICTURE-MEMORY.tsv l.330; the px MEASURED from the file's header). Moved to the base the peak rises by 986,528 B, 281.1 MB to about 282.1 MB of 300 (l.367; my arithmetic, no ledger made anew). The reason of the ruling of Dec 6, 4:21 AM (the join over the 297 line) is gone.
+- MY WAY, mailed 9:41 PM: way (a), carry chest_lock_in as composed, as one piece with the second helper's row of the show: CARRY.json, its twelve files, his turned count and his two skipped cases are his; the hold's move is the kit's or the sheets' builder's; mine, red first over their sha, is a test that each lock stands on its own file on the core, then the two unskipped cases, the picture-memory check and a still of each lock in the four windows MEASURED on the join. No line outside mine is touched without leave.
+- WAITING ON: the lead's yes or another way for O1758.
+- NOT RUN: the whole npm test; the quick list (no code changed since 019ad5ff).
+- DISK: 3,572 MB free (MEASURED 9:40 PM). The main clone stands on 019ad5ff, clean (the scratch probe removed, `git status --short` empty, MEASURED).
+
 ## Dec 6, 2026, 9:21 PM MT: O1500's strip mailed (the first chest of the judged ride, played and driven); 019ad5ff TAKEN FOR T55
 
 - THE LEAD (8:42 PM, STATED): 019ad5ff610d553390a3aff49f2d6e7a6114a730 is TAKEN FOR T55; the strip's sheet to him, it rides no round before his look.
