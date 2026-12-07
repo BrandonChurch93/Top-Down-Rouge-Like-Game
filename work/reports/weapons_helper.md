@@ -2,6 +2,46 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE SCENES MEASURED, AND THE PAIR'S BRANCH WALKED (Dec 6, 2026, 7:18 PM MT)
+
+By the lead's word of 6:53 PM MT on 0caa079c5378e6970f8e8cd16d9f7b8d11f16d74 (the section below). THE ONE SHA:
+the head of agent/helper-ring, this report's commit, whose one parent is the measured
+2686806bcddf97ec3b5bf3332db744a3048f51c2 (0caa079c + one commit: tests/sound/hunt.ts and the new test). The
+weapons builder merged 0caa079c at 7:05 PM (his 0023b993); this head is two commits on top of it, for him.
+
+1. THE UNKNOWN OF THE SECTION BELOW, CLOSED BY MEASURE. `nice npx vitest run tests/scenes` on 0caa079c,
+   ALONE on the machine (no other run beside it), 6:53:48-7:00:53 PM, exit 0: 172 files, 903 tests: 900
+   passed, 0 FAILED, 3 skipped (bar-eases.test.ts, one measure; warning-seen.test.ts, two measures: skipped
+   by their own files, not by me). No red, so no file and line to name. STATED: while it ran, two files of
+   mine lay uncommitted in the working tree (tests/sound/hunt.ts, tests/sim/weapons/hunt_rise_cut.test.ts);
+   `rg` finds no file of tests/scenes or src that reads either.
+2. THE SCENE BUILDER TOLD (6:54 PM, one mail): from a dive's first step two circles of phase tell with one
+   `from` and one r, the dive's own at the falcon and the new tell at the foe; they differ by place on the
+   first step, later by phase and flight.
+3. THE PAIR'S BRANCH WALKED: tests/sim/weapons/hunt_rise_cut.test.ts (2 tests). huntRide takes an optional
+   count of steps (`endAfter`) that ends the same ride by hand; the sound's own tests give none. The test
+   finds the shortest ride that holds a `fire` of the Hunt (a search by halves, bounded by the ticks of
+   run_checkpoint_s; the beat is read by the TEST, never by the reader), so the ride ends on the tick its
+   first dive begins, the bird rising; it holds that the reader reads that dive at that tick, once, as the
+   long ride reads it, and nothing one step earlier. RED, MEASURED 7:01 PM as a CONTROL in the working tree
+   (the branch was built before the test, so no commit is red): with the pair's line of huntRide switched
+   off, 1 failed, 1 passed, word for word "expected [] to deeply equal [ [ 63, 1 ] ]"; put back: 2 passed.
+   So the STATED of the section below (no test walks the pair) is now held by a test.
+
+MEASURED ON EXACTLY 2686806b (clean tree):
+- `npx tsc --noEmit -p .`: exit 0 (7:02 PM). `npm run build`: exit 0 (7:18 PM).
+- my files and the ones I turned, with tests/sound WHOLE (the fourteen of tests/sim/weapons: the ten of the
+  T54 section, hits_before, dive_tell, contract3, hunt_rise_cut; and the folder tests/sound), at
+  field_zoom_start 0.75 and at 1.00 (laid in the working tree, then put back): 36 files, 841 tests, 841
+  passed, 0 failed at each (7:02-7:18 PM).
+NOT RUN on 2686806b, by name: the quick list and the weapons folder (measured on 3dd82d2a and 27434c6d, the
+section below; 2686806b differs from 3dd82d2a by hunt.ts's optional count and the new test file, and by the
+report); tests/scenes (measured on 0caa079c, above); the whole `npm test`; the built page checks.
+KNOWN RED: none measured. MANIFEST.json does not move. Files outside my folders: tests/sound/hunt.ts
+(`huntRide` alone, the sound builder's yes of 6:22 PM; he is told of the optional count).
+FROM THE WEAPONS BUILDER, 7:05 PM, STATED (his measure, not mine): the 15 stored and judged rides all start
+with the Greatsword, so with HIS tells 0 of 15 stay equal (end facts equal); with mine alone 15 of 15 did.
+
 ## THE TELL OF A DIVE, AT THE FOE (the tells row, my half) (Dec 6, 2026, 6:51 PM MT)
 
 THE ONE SHA: the head of agent/helper-ring, this report's commit, whose one parent is the measured
