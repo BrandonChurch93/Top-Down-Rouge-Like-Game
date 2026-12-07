@@ -4,7 +4,7 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
-## MARKS 111: THE CURE: EACH CUT END OF A MARK'S EDGE LINES IS ONE FADING BOX ALONG THE LINE; LAW 8 GREEN; THE ROW AND THE TWO HELD STRIPS ANEW (Dec 7, 2026; written 7:50 AM MT, clock read)
+## MARKS 111: THE CURE: EACH CUT END OF A MARK'S EDGE LINES IS ONE FADING BOX ALONG THE LINE; LAW 8 GREEN; THE ROW AND THE TWO HELD STRIPS ANEW (Dec 7, 2026; written 7:50 AM MT, amended 7:53 AM MT, each a clock read)
 
 The lead's mails: 5:20 AM MT ("RULED: THE CURE IS THE FADING BOX, your pick, red first, as soon as the scene has
 the shape ... one part an end in place of the three steps ... WITH THE CURE say: the count of parts and the ms of
@@ -157,7 +157,7 @@ rows of any sheet, the phone's steps 0 to 3. WHAT A FRESH EYE WOULD FAULT, by ki
 - NOT SHOWN by these strips: an end over a weapon's bright cut between two bodies standing closer than two fades
   (there the line between them never reaches full strength: see PICKS (a)); a lane, a cone, a ring, a holed mark.
 
-PICKS, each to undo by the place named (the plan names no fade of a mark's line: numbers.ts, EDGE_FADE, l.1097).
+PICKS, each to undo by the place named (the plan names no fade of a mark's line: numbers.ts, EDGE_FADE, l.1129, its words from l.1104; read anew on the merged tree).
 - (a) THE FADE IS MEASURED ALONG THE LINE from the places a box covers; two fades that meet between two boxes
   meet in the middle, so between two bodies closer than two fade lengths the line never reaches full strength
   (so it was with the steps, which took the nearest box's distance). A box that covers no place of a line fades
