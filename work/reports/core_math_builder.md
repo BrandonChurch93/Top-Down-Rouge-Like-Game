@@ -1,5 +1,87 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 47: O1556: each ride of the deaf list is a test of its own under the sound's named limit, and nothing is ridden where the file is read (Dec 6, 2026; written 7:28 PM MT, the clock read)
+
+The order. The map's row O1556 (OWED rev 152): "The deaf list's test rides where its file is read, outside any
+test, so no test's time limit covers its rides: it was the last file standing of a whole run for about eighteen
+minutes". My mail of 6:54 PM named it as my next row with my pick. The lead, 6:54 PM: "O1556 YOUR PICK YES: each
+ride of the deaf list a test of its own under SOUND_TEST_LIMIT_MS, nothing ridden at the read; deaf.json and
+every count of kinds unchanged; say the new count of tests of the file in the hand-in. Red first where it can be
+(a test that fails while a ride is ridden at the read)."
+
+Commits over SOUND 46 5ab1d208: 69a238ef (RED), fe63579c (GREEN), and this report. tests/sound/deaf.test.ts
+only: no file of src, no file of another owner; src/data/MANIFEST.json not moved by me; no line of the pairing
+moved; deaf.json, owed.json, owed-calls.json and pairing-ahead.json unmoved. No merge: main is d76bc4f5 still
+(git ls-remote, 7:28 PM), which this head holds; trial/t54 e962ba75 is not merged, by the lead's word.
+
+WHAT IT HOLDS:
+- At the read the file makes a PLAN of its rides (level, way, kept or not, seed), by the switches set, and rides
+  none. Each plan is a test of its own, "rides <level> <way>...", under SOUND_TEST_LIMIT_MS (tests/sound/limits.ts,
+  the file's one limit): it rides, prints the ride's line as before, and holds what the first test held of each
+  ride (it rode, a kept knight did not fall, the sound heard some of it and not all).
+- RED FIRST, the new test "nothing is ridden where the file is read": the file counts its rides and reads the
+  count before its first test begins (a beforeAll that reads one number). On 69a238ef it found 16.
+- A test after the rides: every ride of the plan was ridden by its own test, in the plan's order, and the file
+  rode none beside them.
+- The tests that read all the rides (the counts, the watch of SOUND 45, the seeds, the away rider, the red
+  controls, the lists, the tool that writes deaf.json) stand after the rides and ask for them through one door,
+  which throws by name if a ride is missing: "Run tests/sound/deaf.test.ts whole, not one test by its name."
+  What is made of all the rides (the kinds sent, what is heard, the strange words) is made once, when first
+  asked for, inside a test.
+- No ride, no rider, no level, no seed and no switch moved: the same rides in the same order. The first test's
+  name says "plans" where it said "rides"; its counts of the plan are as they stood.
+
+THE NEW COUNT OF TESTS OF THE FILE: its rides and 17 (the 15 that stood, and the two new ones). With no switch,
+16 rides: 33 tests (it was 15). With SOUND_DEEP=1, 64 rides: 81 tests. The quick list: 273 tests (it was 255).
+
+MEASURED (each run alone on this machine, niced, but where I say otherwise):
+- RED on 69a238ef, tests/sound/deaf.test.ts alone, 6:56:10 to 7:02:04 PM: 1 failed, 15 passed, 352.03 s: "16
+  rides were ridden before the first test of the file began, under no test's limit of time: expected 16 to be
+  +0". Beside it: a write of the green change to a file outside the clone; the count stands, the time is no
+  measure.
+- THE HANDED TREE fe63579c, one chain 7:02:58 to 7:27:39 PM: tsc 0; the quick list (tests/sound, tests/engine-math.test.ts,
+  tests/no-clock.test.ts) 25 files passed, 273 passed, 0 failed, 0 skipped, 344.01 s; npm run build 0; the deep
+  file (SOUND_DEEP=1) 81 passed, 0 failed, 64 rides, 1,091.79 s. Free disk 4.4 GB; git status clean. The chain began on the working tree seven
+  seconds before its commit; the commit holds that tree byte for byte (git status clean at the chain's end).
+  Beside it: reads of its log and a write of this draft outside the clone. This report is the one file that
+  differs from the measured tree.
+- EVERY COUNT OF KINDS UNCHANGED: the file's last line ("sound deaf: 439 kinds of signal on 16 rides ... 304
+  heard, 135 deaf ... 22 listed ...") is byte for byte the line of the red run, which rode as SOUND 46 did (one
+  md5 of the two lines). The deep line: 1,205 kinds on 64 rides, 784 heard, 421 deaf, 22 listed (SOUND 46: 1,205 kinds, 784 heard, 421 deaf, 22 listed).
+
+NOT RUN:
+- The whole npm test (the lead's rule).
+- SOUND_KEPT=1, SOUND_REST=1, SOUND_REST_KEPT=1, SOUND_SEED=1, SOUND_KEPT_AWAY=1 on this head. A KEPT RIDE IS NOW
+  UNDER A LIMIT IT NEVER STOOD UNDER: 240,000 ms a ride. STATED from SOUND 45's run (2,829.61 s for 16 rides and
+  24 kept ones, no time of one ride printed): a kept ride is about 100 s of one core, alone on the machine.
+  Whether the longest of them, or one in a run that is not alone, passes the limit is UNKNOWN. I ride the kept
+  rides of all 80 levels next (SOUND_KEPT=1 SOUND_REST_KEPT=1) with each test's time printed, and say the
+  longest.
+- THE TOOL (SOUND_DEAF_WRITE=1): about four hours (STATED). deaf.json is as it stood.
+
+STATED / UNKNOWN:
+- STATED, a probe of mine that no test holds (a file made, run and removed, vitest 5.1.2): a test that blocks
+  past its limit with no await is failed by vitest when it returns ("Test timed out in 200ms", after 607 ms). So
+  a ride is held by its limit though it never yields; it is not cut short at the limit.
+- THE SAME FAULT IN THREE MORE FILES OF MINE, STATED (read, their own head notes say it: "ridden as the file is
+  read ... no test's clock runs on the rides"): tests/sound/owed.test.ts (the middle bosses), tests/sound/
+  arms.test.ts (the weapons), tests/sound/hunt.test.ts l.93 (one ride, in the body of a describe). The row and
+  the ruling name the deaf list alone. My pick: the same cure for the three, red first, as my next rev.
+- Stale rows of the map, said to the lead and to the mapper at 6:54 PM: O1655 (R017's second end stands since
+  SOUND 35) and O1617 (B221 and E073's sender stand).
+- The helper's turn of tests/sound/hunt.ts (3dd82d2a on agent/helper-ring) is read by me, not run, and is not on
+  this head; my five bounds are kept as he says.
+
+PICKS: none new (53, counted by git grep on this head). The ruling is quoted where it is built.
+
+NOT DONE:
+- owed.test.ts, arms.test.ts, hunt.test.ts ride at the read (above; my next rev).
+- O362's open parts as SOUND 46 lists them: a kept ride on a second seed; the away rider kept on the 56
+  unsampled levels; a seed that is none of the bed's.
+- O361 waits on the scene (B247, B668); O694's six senders on their owners; O1482's sender on the app.
+- No Level Up cue (Brandon chooses its look first). sound_skipped_fade_ms is read by nothing. The ride of
+  9338cc8b (the lock's sender) when it stands on a head I hold. ElevenLabs is 0: nothing was played.
+
 ## SOUND 46: O362's last part: the levels are ridden on the bed's second seed, and the sampled levels by the rider who keeps away, kept alive, each under a switch of its own (Dec 6, 2026; written 6:51 PM MT, the clock read)
 
 The order. The standing row of my reports since SOUND 42: "O362's last part: a second seed, and the rider who
