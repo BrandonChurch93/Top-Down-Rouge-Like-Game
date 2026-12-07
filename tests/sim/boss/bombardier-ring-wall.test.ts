@@ -289,11 +289,14 @@ describe('the kegs of the Powder Ring lie inside a locked ring (ENEMIES-bosses.m
     const asked: { next: string; tick: number }[] = [];
     const f = seamed({ beat: (state, _c, _f, _b, at_) => { asked.push({ next: at_.next, tick: state.clock.tick }); return null; } });
     const mid = middle(f);
+    // The strides of the walk: the ticks it moved in the rest before the ring (this kit rides nowhere else).
     let walked = 0;
     let lastWalk = -1;
+    let was: { at: Vec; rest: boolean } | null = null;
     const r = ride(f, () => mid, 1, () => {
+      if (was !== null && was.rest && far(was.at, f.body.pos) > 0) walked += 1;
+      was = { at: { x: f.body.pos.x, y: f.body.pos.y }, rest: own(f).phase === 'rest' && own(f).step === RING_STEP - 1 };
       if (!walking(f)) return;
-      walked += 1;
       lastWalk = f.state.clock.tick;
       expect(own(f)).toMatchObject({ phase: 'rest', attack: '', step: RING_STEP - 1 });
       expect(f.fight.open).toBe(false);
