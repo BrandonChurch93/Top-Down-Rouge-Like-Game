@@ -78,6 +78,8 @@ interface Laid {
   pinned: boolean;
   /** In px: the size the name is drawn at, the size its file sets it at, the family's floor of text. */
   drawnPx: number; fullPx: number; floorPx: number;
+  /** In px, as the carried file lays them: how high its plate is, and how far under its plate's top its bar begins. */
+  carriedHigh: number; carriedBar: number;
 }
 const laid: Laid[] = [];
 /** By window: the clear room of every carried plate of one line, at each end, in the file's units, with its file. */
@@ -188,6 +190,7 @@ beforeAll(async () => {
           pinned: file.elements.every((el) => !boxed(el) || el === plate || el === word || el.pin === pin
             || !(el.box[0] >= bar.box[0]! - SUM_PX && el.box[0] + el.box[2] <= bar.box[0]! + bar.box[2]! + SUM_PX && el.box[1] + el.box[3] / HALF > plate.box[1]! + plate.box[3]!)),
           drawnPx: sizePx * fit, fullPx: size * unit, floorPx: FLOORS[file.shape]!.text_min * unit,
+          carriedHigh: plate.box[3]! * unit, carriedBar: (bar.box[1]! - plate.box[1]!) * unit,
         });
       }
     }
@@ -282,12 +285,13 @@ describe('a boss\'s name and its plate: the plate runs with the name; a name too
     expect(few(off)).toEqual(few([]));
   }, WIDE_MS);
 
+  // READ ANEW with the lead's order of Dec 7, 2026, 10:39 AM MT (my own clause; it measured the bar against the file composed with its own sample, and a sample set smaller now stands on one line too): against the carried file's own boxes.
   it('a name of one line on a file the carry lays for two lines stands on a plate of one line, and the bar comes up a line', () => {
-    const own = new Map(laid.filter((l) => l.sample).map((l) => [l.file, l]));
-    const back = laid.filter((l) => own.get(l.file)!.plate.height > oneHigh(l.shape) + SUM_PX && l.wide * (leastPx(l) / l.fullPx) <= room(l) - SUM_PX);
+    const back = laid.filter((l) => l.carriedHigh > oneHigh(l.shape) + SUM_PX && l.wide * (leastPx(l) / l.fullPx) <= room(l) - SUM_PX);
     expect(back.length).toBeGreaterThan(0);
-    const off = back.filter((l) => l.lines !== 1 || Math.abs(l.plate.height - oneHigh(l.shape)) > SUM_PX || !(l.barDown < -SUM_PX))
-      .map((l) => `${l.file} ${l.name}: ${l.lines} lines, plate ${px(l.plate.height)} high for ${px(oneHigh(l.shape))}, bar ${px(l.barDown)} down`);
+    expect(back.some((l) => l.sample)).toBe(true);
+    const off = back.filter((l) => l.lines !== 1 || Math.abs(l.plate.height - oneHigh(l.shape)) > SUM_PX || Math.abs((l.carriedBar - (l.bar.y - l.plate.y)) - (l.carriedHigh - oneHigh(l.shape))) > SUM_PX)
+      .map((l) => `${l.file} ${l.name}: ${l.lines} lines, plate ${px(l.plate.height)} high for ${px(oneHigh(l.shape))} (the carry's ${px(l.carriedHigh)}), bar ${px(l.bar.y - l.plate.y)} under the plate's top (the carry's ${px(l.carriedBar)})`);
     expect(few(off)).toEqual(few([]));
   }, WIDE_MS);
 
