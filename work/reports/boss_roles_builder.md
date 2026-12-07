@@ -146,6 +146,41 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: MAIN d84a114e (ROUND T57) MERGED UNDER THE SEAT'S HEAD, all measured anew; the one stored ride the seat moves (the lead's word of Dec 7, 2026, 2:13 PM MT; written 4:28 PM MT)
+
+Branch `agent/boss-2`. `a3d0dbd00e9d324253878082b1f766fb7e4b3e90` = the tidy `686ec311` (over the proof
+`ff394cad`, over `9bdcbc22`, taken for the round after T57) with the landed main
+`d84a114ef638213131950148c2f37b699f84ab89` merged under it; no conflict, the merge closed by itself, this
+file among it. Over main it holds 14 paths (READ by `git diff --name-only`): `src/sim/boss/bombardier.ts`,
+`src/sim/boss/warlord.ts`, eleven files of `tests/sim/boss` and this report. `src/data/MANIFEST.json` not
+moved. Nothing of the sign cure (agent/boss-sign, `0c9ad377`) is under it: the two touch no file in common
+but this report, where each laid its block at the same line under the open rows (as J2b's `60fc5684` did): a
+join of them meets that one conflict, in this file alone, and takes every block.
+
+**MEASURED on `a3d0dbd0` (this report's parent; the report adds this file alone), one chain, each alone,
+niced 15, nothing beside it on the machine but one `git push` of this branch at the chain's start (with
+GIT_NO_LAZY_FETCH=1) and my polls of the logs.**
+
+| What | From, to (PM MT, Dec 7) | Result |
+| --- | --- | --- |
+| `npx tsc --noEmit -p .` | 3:34:02 to 3:34:15 | exit 0 |
+| `npx vitest run tests/sim/boss` | 3:34:15 to 3:46:17 | exit 0; 298 files: 293 passed, 5 skipped; 4,973 tests passed, 40 skipped, 10 todo |
+| the quick list | 3:46:17 to 4:06:17 | exit 0; 205 files passed; 1,954 passed, 37 skipped, 4 todo |
+| `npx vitest run tests/sim/enemies` | 4:06:17 to 4:10:33 | exit 0; 185 files passed; 5,634 passed, 1 skipped, 1 todo |
+| `npm run build` | 4:10:33 to 4:11:11 | exit 0; 996 files, 158,166,593 B |
+| `node tools/replay.mjs` (plain, once) | 4:11:12 to 4:27:31 | exit 1: 16 of 17 stored rides equal at every checkpoint and at the end |
+
+**The one ride the seat moves.** `judged/la1-10-all-seed-20261203-ipad.json`: first at checkpoint 63 of 187,
+livePlay step 19,272 (world tick 18,743): recorded hash `1f9c05c27cfc5ee1`, played `c4a1edb300879ff7`. Its
+end is the stored end: clear at tick 59,721, 61,083 steps, end hash `b478f77f00e69adf`, the same as on main
+(MEASURED on main `d84a114e` 3:14:07 to 3:30:15 PM: 17 of 17). The other sixteen are equal at every
+checkpoint. LA1.10 holds the Warlord of land 1 (READ of `src/data/levels.json`); the seat's work is in
+`warlord.ts` and `bombardier.ts`. It is the same ride and the same first checkpoint J2b names for his
+`60fc5684` over the older main. Nothing stored by me: the lead records it once on his join.
+
+**NOT RUN.** The whole `npm test`, `npm run verify`, `npm run bots`, the replay twice or at all rates, the
+folders outside the lists above. Free 1,369 MB (the build's `dist` taken off after its measure).
+
 ## J2: THE TIDY OF THE STANDARD: a toppled standard is no target from the toppling hit's own tick (LA1 l.148, l.149; the lead's ruling of Dec 7, 2026, 10:10 AM MT, row 4, and word of 11:53 AM MT; written 1:48 PM MT)
 
 Signed J2. Head `3a28b8e23ce8d37ef04650c2be151052f658ceef`, three commits over THE PROOF
