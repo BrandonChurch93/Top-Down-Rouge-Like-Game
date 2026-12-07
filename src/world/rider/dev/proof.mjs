@@ -55,7 +55,9 @@
 //                                               blade on the ground along the way, and the blade alone (level.ts, `pose`, `way`); for assets-src/rider/lance-turn-sheet.py
 //     --floor ... --place ... --sides           each piece twice more, at the gallop by the page's hand, looking right and looking left (level.ts, `pose`):
 //                                               right-<i>.png, left-<i>.png: HIS TWO PAINTED SIDES on one piece of the floor
-//     --wing <step> --holy <stage> --place "dx,dy;dx,dy" --box "x0,y0,x1,y1" [--window <key>] [--limit 600] [--ages 200]
+//     --wing <step> --holy <stage> --place "dx,dy;dx,dy" --box "x0,y0,x1,y1" [--window <key>] [--limit 600] [--ages 200] [--slow "s,s"] [--sweep <every>]
+//       (--slow: the stills of the Holy stage after the wing's too, assets-src/mount-destrier/holy-game.sh: both
+//        facings on one tick at each gait, and a stop step by step, his item made to have lost each share of its speed)
 //                                               no still into --out: THE NEAR WING DRAWN BY THE GAME (level.ts, `wing`, `cut`), my own ride stepped to <step>,
 //                                               the stick let go for good, then on a step at a time until every key of the gallop and of the halt was laid by the page's hand (`pose`):
 //                                               on each key and each piece of the floor his picture cut round him (--box, in L from his place) without the
@@ -539,6 +541,45 @@ try {
         await page.evaluate(() => window.riderLevel.pose('gallop', 1));
         for (const hit of ['flash', 'hurt']) for (const st of [STATES[0], STATES[1], STATES[STATES.length - 1]]) await cutOne(`${i}-${hit}-${st[0]}`, i, hit, step, st, hit);
       }
+      // --slow: both facings on this one tick at each gait, without the stage and with it; then THE STOP STEP BY STEP,
+      // his item made to have lost each share of the riding speed (the painter's own turn between the gaits), and the halt
+      const slow = a.slow === undefined ? [] : String(a.slow).split(',').map(Number);
+      if (!slow.every((v) => Number.isFinite(v) && v >= 0 && v < 1)) throw new Error('--slow "<share lost>,<share lost>": each from 0 to under 1');
+      if (slow.length) for (const i of places.keys()) {
+        await put(i);
+        for (const [side, facing] of [['right', 1], ['left', -1]]) for (const how of ['gallop', 'halt']) {
+          await page.evaluate(([h, f]) => window.riderLevel.pose(h, f), [how, facing]);
+          for (const st of STATES.slice(0, 2)) await cutOne(`${i}-side-${side}-${how}-${st[0]}`, i, `side-${side}-${how}`, step, st);
+        }
+        for (const [n, lost] of slow.entries()) {
+          await page.evaluate((l) => window.riderLevel.pose('gallop', 1, l), lost);
+          for (const st of STATES.slice(0, 2)) await cutOne(`${i}-slow-${n}-${st[0]}`, i, 'slow', step, st).then(async (g) => { shots[shots.length - 1].lost = lost; shots[shots.length - 1].slack = await page.evaluate(() => window.riderLevel.show(0).pose.slack); return g; });
+        }
+        await page.evaluate(() => window.riderLevel.pose('halt', 1));
+        for (const st of STATES.slice(0, 2)) await cutOne(`${i}-slow-${slow.length}-${st[0]}`, i, 'slow', step, st);
+      }
+      // --sweep <every>: THE SWEEP'S BEAT STEP BY STEP on this one tick, at each gait, looking right: his item made to
+      // say a sweep that many ticks ago (the item's own `sweepAt`, by the page's hand), at the stage asked. The ticks
+      // are read from the rig's beat: every <every>th from the sweep's tick to the first whole one after the beat's
+      // first share (the wing has opened), the last before its last share begins, every <every>th through that share
+      // (the wing closes) and the first after the cue
+      const every = a.sweep === undefined ? 0 : Number(a.sweep);
+      if (!Number.isInteger(every) || every < 0) throw new Error('--sweep <every>: a whole number of ticks');
+      const sweep = [];
+      if (every > 0) {
+        const opened = beat[1].since, closing = beat[beat.length - 1].since;
+        for (let t = 0; t < opened; t += every) sweep.push(t);
+        sweep.push(opened, closing - 1);
+        for (let t = closing; t < over; t += every) sweep.push(t);
+        sweep.push(over);
+      }
+      if (sweep.length) for (const i of places.keys()) {
+        await put(i);
+        for (const how of ['gallop', 'halt']) {
+          await page.evaluate((h) => window.riderLevel.pose(h, 1), how);
+          for (const since of sweep) await cutOne(`${i}-sweep-${how}-${since}`, i, `sweep-${how}`, step, [`since-${since}`, stage, since]);
+        }
+      }
       // through the fall: the ages of the death moment by the page's hand until both rearing keys were laid
       await page.evaluate(() => { window.riderLevel.wing(null, null, null); window.riderLevel.pose(null, null); });
       const reared = new Set();
@@ -555,7 +596,7 @@ try {
       }
       await page.evaluate(() => { window.riderLevel.fall(null); window.riderLevel.wing(null, null, null); window.riderLevel.place(null, 0); });
       const fact = { made: `node src/world/rider/dev/proof.mjs ${process.argv.slice(2).join(' ')}`, window: w.name, key, width, height, replay, base: packBase, treeData: loaded.treeData, sameData: loaded.sameData, hz: loaded.hz,
-        step: stood.step, enemies: stood.enemies, lastStep: step, stage, box, places, cueTicks: cue, beat, over, keys: Object.fromEntries(seen), reared: [...reared], asked, shots, errors, outside };
+        step: stood.step, enemies: stood.enemies, lastStep: step, stage, box, places, slow, sweep, cueTicks: cue, beat, over, keys: Object.fromEntries(seen), reared: [...reared], asked, shots, errors, outside };
       writeFileSync(at(`${dir}/wing.json`), JSON.stringify(fact, null, 2) + '\n');
       console.log(`proof: the wing in ${w.name}: ${shots.length} cuts on ${seen.size} keys and ${reared.size} of the fall, steps ${stood.step} to ${step}, in ${dir}`);
       if (errors.length || outside.length || reared.size < rigWing.rear.length) { failed = true; console.error(`proof: FAULT in the wing of ${key}: ${errors.join(' | ')} ${[...reared].join(', ')}`); }

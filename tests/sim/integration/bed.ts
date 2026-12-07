@@ -834,6 +834,29 @@ export class ScriptedRider implements BedRider {
 }
 
 /**
+ * The knight who never steers (kit/addenda/042-no-hurt-before-the-first-steer.md, rule 1: "a press that is
+ * no move ... does not end the window"): he answers a hand, a chest and the prompt as the other riders of
+ * the bed do, and sends nothing else. `hold`, where it is given, is the knight who took hold on the
+ * level's first step and let go: the steer is sent once, at his first asking with no overlay open, a steer
+ * of nought at the next, and nothing ever after.
+ */
+export class StandRider implements BedRider {
+  private readonly answers = new Answers();
+  private asked = 0;
+
+  constructor(private readonly hold: (InputBody & { type: 'steer' }) | null = null) {}
+
+  inputs(state: State): InputBody[] {
+    const answer = this.answers.answer(state);
+    if (answer !== null || this.hold === null) return answer ?? [];
+    this.asked += 1;
+    if (this.asked === 1) return [this.hold];
+    if (this.asked === 2) return [{ type: 'steer', x: 0, y: 0 }];
+    return [];
+  }
+}
+
+/**
  * The riders' kind of input: a new steering every tick. The rider wanders by a draw of his own stream and
  * turns away from the bodies that come near, as a player who reads the screen would. A solid in his way
  * he rides round, and he does not ride on into a corner of a solid and a ring's wall (clearSteer).

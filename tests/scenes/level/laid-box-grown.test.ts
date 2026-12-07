@@ -122,6 +122,9 @@ describe('the box of a mark\'s maker: every picture since its mark first stood, 
 
       const scene = new viewModule.LevelView();
       scene.markLine = true;
+      // The line's asking alone: the edges, a third listing that asks the same box, are laid off by name
+      // (mark-edges-view.test.ts holds what the sink answers them).
+      scene.markEdges = false;
       scene.resize(px.width, px.height);
       scene.tick(state, dev.events);
       const spot = state.rider.pos;

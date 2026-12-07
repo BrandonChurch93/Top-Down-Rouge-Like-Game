@@ -55,6 +55,7 @@ import sys  # noqa: E402
 sys.path.insert(0, MOUNT)
 import frostcut  # noqa: E402  (assets-src/mount-destrier/frostcut.py: the frost's frames)
 import wingcut   # noqa: E402  (assets-src/mount-destrier/wingcut.py: the near wing's frames)
+import holycut   # noqa: E402  (assets-src/mount-destrier/holycut.py: the three pictures of Holy stage 3)
 LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
 SOLID = 127  # half of a byte: the paint that counts as a shape when the sheets are cut apart
 
@@ -689,6 +690,24 @@ def main():
             wing_more.append((f'flash-wing-{state}-horse-{name}', f'wing/flash-{state}-horse-{name}.png', anchor, wing_take))
             wing_index[f'wing-{state}-horse-{name}'] = dict(sheet=wing_take_rel, box=wing_taken[state]['box'], scale=round(1 / wing_measures[state][name]['takePxAKeyPx'], 5),
                                                              sheetSha256=sha(os.path.join(MOUNT, wing_take)))
+    # ---- HOLY STAGE 3: the raised near wing, the far wing and the rayed ring, ONE PICTURE EACH, laid by the rig
+    # (assets-src/mount-destrier/holycut.py; the lead's rulings of Dec 7, 2026, 6:01 AM MT and 6:44 AM MT). Whole
+    # keys: their white shapes are made at the draw and no `flash-` frame of them is written.
+    holy_pics, holy_game, holy_measures = holycut.cut(MOUNT, (rgb('edge_dark_rgb'), value('edge_dark_L'), value('edge_dark_inside_L')), horse_px, wing_rig)
+    shutil.rmtree(os.path.join(MOUNT, 'holy'), ignore_errors=True)
+    holy_more = []
+    for name, (im, anchor, take) in holy_pics.items():
+        save(im, MOUNT, 'holy', f'{name}.png')
+        holy_more.append((name, f'holy/{name}.png', anchor, take))
+        holy_measures[name].update(file=f'holy/{name}.png', sha256=sha(os.path.join(MOUNT, 'holy', f'{name}.png')), takeSha256=sha(os.path.join(MOUNT, take)))
+    with open(os.path.join(MOUNT, 'holy', 'index.json'), 'w') as f:
+        json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each of the three pictures of Holy stage 3: the tool\'s untouched take it is cut from and that take\'s sha256.',
+                       keys={name: dict(sheet=os.path.relpath(os.path.join(MOUNT, take), ROOT).replace(os.sep, '/'), sheetSha256=sha(os.path.join(MOUNT, take))) for name, _file, _anchor, take in holy_more}), f, indent=1)
+        f.write('\n')
+    with open(os.path.join(MOUNT, 'proof', 'holy-cut.json'), 'w') as f:
+        json.dump(dict(note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/holycut.py). MEASURED on the three pictures of Holy stage 3 as written: `px`, the picture\'s size; `anchor`, the point the rig lays and turns it by; `paintL`, how wide and how high its paint stands, in L; `paintPx`, the pixels of its paint; the ring besides: the rays picked, the band\'s width and the ring\'s width and height with its rays, in L, as the look measured them. `game`: where the rig lays each on every key of the horse (rig.json, `wing.raised`).',
+                       pxPerL=horse_px, pictures=holy_measures, game=holy_game), f, indent=1)
+        f.write('\n')
     with open(os.path.join(MOUNT, 'wing', 'index.json'), 'w') as f:
         json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each frame of the near wing (and its white shape `flash-`): the tool\'s untouched take the wing is cut from, that take\'s sha256, the wing\'s box on the take and how much it was scaled.', keys=wing_index), f, indent=1)
         f.write('\n')
@@ -824,7 +843,7 @@ def main():
 
     # ---- what the pack and the code read
     line = 'game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; '
-    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames], more=aura_pieces(horse_px) + frost_more + wing_more,
+    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames], more=aura_pieces(horse_px) + frost_more + wing_more + holy_more,
                pick=line + f'{horse_px} px is the standing horse (key {hm["markKey"]}) from rump to muzzle on the tool\'s sheet, measured by assets-src/rider/build-rig.py; mane and tail are scaled to it there.')
     write_part(RIDER, 'rider', knight_px, rider_frames, rider_index, with_edge=[f[0] for f in rider_frames],
                pick=line + f'the knight stands {knight_l:.3f} L from helm to foot on the approved KN1-1 (rig-marks.json, approved), which is {km["footY"] - km["helmTop"][1]} px on the tool\'s sheet, so {knight_px:.1f} px are 1 L; measured by assets-src/rider/build-rig.py, which scales the cape to it.')
@@ -884,7 +903,9 @@ def main():
         look={k: v for k, v in MARKS['look'].items() if k != 'note'},
         # the beat's length is the cue's own (game-plan/SOUND.md, row X023), read by its name out of the data and never typed
         wing=dict(states=wing_marks['pieces'], **wing_marks['game'],
-                  cueS=json.load(open(os.path.join(ROOT, 'src/data/sound.json')))['cues'][wing_marks['game']['cue']]['length_s']),
+                  cueS=json.load(open(os.path.join(ROOT, 'src/data/sound.json')))['cues'][wing_marks['game']['cue']]['length_s'],
+                  # the stage after the wing's: three pictures laid by the rig (holycut.py)
+                  raised=holy_game),
     )
     with open(os.path.join(ROOT, 'src/world/rider/rig.json'), 'w') as f:
         json.dump(rig, f, indent=1)

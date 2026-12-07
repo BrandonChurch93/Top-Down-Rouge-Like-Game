@@ -8,11 +8,11 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { atan2 } from '../../core/math';
-import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -37,7 +37,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
-import { AURA_BAR_GAP_L, AURA_MARK, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, WING_LOOK, WING_SHAPE, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -50,6 +50,7 @@ import { wallCut } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterSide, musterWay } from './muster-band';
+import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
@@ -415,6 +416,8 @@ export class SceneModel {
   private readonly wallSolidsMade: WallSolid[] = [];
   /** The figures of the rows in this picture (row-figures.ts), the highest first; used again from picture to picture. */
   private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1 }[] = [];
+  /** The land rules' patches that fade after their live time (patch-fades.ts; the mapper's row O1898): the scene's own copies, moved once a tick. */
+  private readonly patchFades = new PatchFades();
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
   /** The rolling kegs of the picture being listed, the highest first (the array's objects are used again; how many are in use is the picture's own count). */
@@ -440,19 +443,27 @@ export class SceneModel {
   private readonly shortShow = shortShowTicks();
   /**
    * How many ticks a shape that left the rules' list is listed on: the scene's short time (SHAPE_KEPT_S); a
-   * mutation line's circle of one tick, a burst's life less its own tick, so that it is listed on the very
-   * ticks the burst of a death of its tick is (kit/REQUESTS.md R91, the lead's ruling of Dec 4, 2026, 7:51 AM
-   * MT, the effects' painter's ask: "the blight's stain on the floor lasts as long as the splash on the dying
-   * body"). Counted on the scene's own clock, as the burst's life is: where the world stands at a gate both
-   * run on by the gate's ticks (shapes, "a short show of the rules").
+   * mutation line's circle of one tick, the flash's own life less its own tick (kit/REQUESTS.md R91, the
+   * lead's ruling of Dec 4, 2026, 7:51 AM MT, the effects' painter's ask: the circle listed `LIFE_S.burst`).
+   * THE LEAD'S RULING OF Dec 7, 2026, 3:12 AM MT: "keptAfter gives a one-tick circle of a line LIFE_S.burst
+   * less one again": since the death's burst lives the plan's Steel fade (deathBurst, below) the circle had
+   * followed it, and every line's flash (the Storm's strike, the breath, the pulse), which its painter plays
+   * over the kept time (keptUntil), showed longer and ran slower. The two lives are apart now: R91's own
+   * sentence, "the blight's stain on the floor lasts as long as the splash on the dying body", is no longer
+   * so (the stain ends first); the Blight's burst at a death is drawn from the `burst` item and is not cut.
+   * Counted on the scene's own clock, as the burst's life is: where the world stands at a gate both run on
+   * by the gate's ticks (shapes, "a short show of the rules").
    */
   /**
-   * True for a SHORT SHOW of the rules: a weapon's shape that the scene lets run out on its own clock where
-   * the world stands (the effects' painter's ask of Dec 6, 2026, 1:13 AM MT, on the knight's stroke caught on
-   * the step a level is earned and hung behind the cards for the whole hand; the lead's ruling of 1:12 AM MT:
-   * "the scene lets a short show of the rules run out on its own clock while the hand is open"). Its `t`
-   * goes on by the gate's ticks, it ends, it is kept its kept time and is listed no more; when the world goes
-   * on it does not come back, and one the hand closed on halfway goes on from where the picture left it.
+   * True for a SHORT SHOW of the rules: a weapon's shape that the scene MAY let run out on its own clock
+   * where the world stands (the effects' painter's ask of Dec 6, 2026, 1:13 AM MT, on the knight's stroke
+   * caught on the step a level is earned and hung behind the cards for the whole hand; the lead's ruling of
+   * 1:12 AM MT: "the scene lets a short show of the rules run out on its own clock while the hand is open").
+   * WHICH SHOW RUNS, AND WHEN, is the word of kinds.ts (SHOW_RUNS_OUT_WHEN; the lead's order of Dec 7, 2026,
+   * 2:23 AM MT: a show that ran out under a hand still struck when the world went on, with no picture):
+   * today one on its last tick when the world stops, and every one after a run's end; a show with life left
+   * stands with the world and goes on from where it stood. Where it runs, its `t` goes on by the gate's
+   * ticks, it ends, it is kept its kept time and is listed no more.
    * A show is one whose END THE RULES HAVE TOLD and whose whole life is short (kinds.ts, shortShowTicks):
    *  - its `until` lies ahead of the world's tick, or it was such a show a tick ago and its `until` stands
    *    (its last tick); or it is a mutation line's circle of one tick (isLineFlash, R91, a reading the scene
@@ -478,6 +489,46 @@ export class SceneModel {
     if (sh.until - sh.from >= this.shortShow) return false;
     return sh.until > now || wasOne || isLineFlash(it);
   }
+  /**
+   * A SWEEP OF THE WINGS (kinds.ts, WING_LOOK, PICK (a)): the Holy line's event `weaponFired` on a tick on
+   * which the rules list a box of the look begun on that tick. Asked after the events and the shapes of a
+   * tick are read; a tick the scene is told again while the world stands sweeps once.
+   */
+  private wingSwept(state: State, now: number): void {
+    const wing = this.wing;
+    if (wing.fired !== now || wing.tick === now) return;
+    let n = 0;
+    const way = wayForward(state);
+    for (const sh of state.shapes ?? NO_SHAPES) {
+      const s = sh.shape;
+      if (sh.weapon !== WING_LOOK || s.kind !== WING_SHAPE || sh.from !== now) continue;
+      if (n === 0) wing.boxes.length = 0;
+      n++;
+      // Out to which side of his way it lies: across is a quarter turn from the way forward (mutation.ts, holy).
+      const out = s.hx * -way.y + s.hy * way.x;
+      wing.boxes.push({ id: sh.id, slot: sh.slot, form: sh.form, half: Math.hypot(s.hx, s.hy), wide: s.w, side: out < 0 ? -1 : 1 });
+      wing.swept.add(sh.id);
+    }
+    if (n === 0) return;
+    wing.tick = now;
+    wing.born = now + this.stoodBefore;
+  }
+  /**
+   * What the scene's own clock is ahead of the world's tick for the last sweep: the gate's ticks the world
+   * has stood since it (kinds.ts, WING_LOOK, PICK (c)). `stood` is what the world has stood by the picture
+   * in hand. To undo the pick: return 0.
+   */
+  private wingOff(stood: number): number {
+    return stood - (this.wing.born - this.wing.tick);
+  }
+  /** True where the wing's light is listed by the row: with Flashing on alone (kinds.ts, WING_LOOK, PICK (d)). */
+  private wingLit(): boolean {
+    return this.flashing === FLASHING.on;
+  }
+  /** True for a shape of the rules that is a box of a sweep, where the row lists the light in its place. */
+  private isSweptBox(id: number): boolean {
+    return this.wingLit() && this.wing.swept.has(id);
+  }
   private keptAfter(it: DrawItem): number {
     // The Charge's shield is not kept on (kinds.ts, CHARGE_ARMED): it ends on the first tick the rules list it no more.
     if (isChargeShield(it)) return 0;
@@ -493,6 +544,18 @@ export class SceneModel {
    * fusion, by the marks' own count (stoodBefore), or -1; the rules' own tick of it, its slot and the slot's form.
    */
   private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
+  /**
+   * THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the rules' tick of the
+   * last event `weaponFired` of the Holy line (`fired`, -1: none), and the last SWEEP: its tick by the
+   * marks' own count (`born`, as the Charge's block is counted), the rules' own tick of it (`tick`, -1:
+   * none), and the two boxes as the rules laid them on that tick: the rules' id, slot and form of each, its
+   * half length and its half width, and the side of his way it lies out to. `swept`: the rules' ids of the
+   * boxes of every sweep the scene still keeps as seen (shapesSeen), the last one's and an earlier one's a
+   * second sweep overtook: none of them is listed as the rules laid it while the row lists the light.
+   */
+  private readonly wing = { fired: -1, born: -1, tick: -1, boxes: [] as WingBox[], swept: new Set<number>() };
+  /** How many steps the wing's light is listed: the steps the knight's wing is open (kinds.ts, wingOpenSteps). */
+  private readonly wingLife = wingOpenSteps();
   /** The words of the mount's mutation in the knight's item (mount-look.ts; kit/REQUESTS.md R120). */
   private readonly mountLook = new MountLook();
   /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
@@ -572,6 +635,8 @@ export class SceneModel {
    * the game never turns it. A dev page and a test do, to set the two pictures side by side.
    */
   markEdges: boolean = MARK_EDGES_LISTED;
+  /** Whether a land rule's patch that ran out is listed on through its fade (kinds.ts, PATCH_FADE_LISTED): a test takes it off or on by name. */
+  patchFade: boolean = PATCH_FADE_LISTED;
   /**
    * Whether a mark's line is handed the map's walls that cut it (lineCutOf; the lead's ruling of Dec 6, 2026,
    * 12:02 AM MT): the game never turns it. A dev page and a test do, for the picture as it was before the
@@ -761,6 +826,12 @@ export class SceneModel {
     ring: ticksOf(LIFE_S.ring),
     number: ticksOf(LIFE_S.number),
   };
+  /**
+   * The ticks the burst at a death lives: the plan's Steel fade by the data's name (kinds.ts,
+   * deathBurstTicks), one life for every form. `life.burst` above is the stand-in's own figure and stays in
+   * the chest ring's sum and in the kept time of a line's circle of one tick (keptAfter).
+   */
+  private readonly deathBurst = deathBurstTicks();
   /** The word of the player's Damage numbers (setDamageNumbers); the setting's start until it is handed. */
   private numbers = damageNumbersWord();
   private readonly loose = pickupSize();
@@ -961,6 +1032,11 @@ export class SceneModel {
     this.gateAtWorldTick = 0;
     this.stoodBefore = 0;
     this.chargeBlock.born = -1;
+    this.wing.fired = -1;
+    this.wing.born = -1;
+    this.wing.tick = -1;
+    this.wing.boxes.length = 0;
+    this.wing.swept.clear();
     this.riderHitAt = -1;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
@@ -975,6 +1051,7 @@ export class SceneModel {
     this.zoomStood = true;
     this.hazardSeen.clear();
     this.kegRolls.clear();
+    this.patchFades.reset();
     this.clips.clear();
     this.clipTick = -1;
     this.clipSolids = undefined;
@@ -1288,6 +1365,8 @@ export class SceneModel {
       } else kept.flown = roll.flown;
     }
     for (const [id, kept] of this.kegRolls) if (kept.tick !== now) this.kegRolls.delete(id);
+    // The land rules' patches as they stand after this tick: one that ran out begins its fade (patch-fades.ts).
+    this.patchFades.see(state);
     this.followBodies(state);
     this.stackNumbers(state, flashTick);
     // A body that perished at its own live blast (Departure.blast, T48; O1608): kept for its card's strike
@@ -1473,20 +1552,25 @@ export class SceneModel {
       let seen = this.shapesSeen.get(sh.id);
       const follows = seen !== undefined && seen.tick === now - 1;
       const again = seen !== undefined && seen.tick === now;
-      const fresh = seen === undefined;
       if (!seen) {
-        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, runs: false, base: 0, left: -1 };
+        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1 };
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
       const px = it.x;
       const py = it.y;
       shapeInto(it, sh);
-      if (fresh || !again) {
-        // A short show of the rules (shapes): its end is told and its whole life is short. Its clock begins
-        // at what the world has stood by now; a shape whose end the rules move begins anew at each move.
-        const runs = this.isShortShow(sh, it, now, seen.runs && seen.until === sh.until);
+      {
+        // A short show of the rules (shapes): its end is told and its whole life is short. WHETHER IT RUNS
+        // OUT on the scene's clock where the world stands is the word of kinds.ts (SHOW_RUNS_OUT_WHEN; the
+        // lead's order of Dec 7, 2026, 2:23 AM MT): with life left in the world it stands with the world;
+        // on its last tick, or after a run's end, it runs. Its clock begins at what the world has stood by
+        // the step it begins to run; a shape whose end the rules move begins anew at each move. Asked at
+        // every step the scene is told of, a held one too: a run may end on a step the world does not move in.
+        const show = this.isShortShow(sh, it, now, seen.show && seen.until === sh.until);
+        const runs = show && showRunsOut(sh.until <= now, state.run.end !== null);
         if (!runs || !seen.runs || seen.until !== sh.until) seen.base = this.stoodBefore + this.stoodFor(state);
+        seen.show = show;
         seen.runs = runs;
         seen.until = sh.until;
       }
@@ -1501,8 +1585,9 @@ export class SceneModel {
       }
       seen.tick = now;
     }
+    this.wingSwept(state, now);
     for (const [id, seen] of this.shapesSeen) {
-      if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) this.shapesSeen.delete(id);
+      if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) { this.shapesSeen.delete(id); this.wing.swept.delete(id); }
       // What the world had stood when the shape left the rules' list: its kept time is counted from there.
       else if (seen.tick < now && seen.left < 0) seen.left = this.stoodBefore;
     }
@@ -1650,7 +1735,7 @@ export class SceneModel {
         this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
         // The burst's item names the body that died, as the body's own item does: its id of the data in
         // `look`, its form in `form` (kit/REQUESTS.md R16), and the direction of the blow in `angle` (R15).
-        const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
+        const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
         fx.angle = blowAngle(state, e.pos.x, e.pos.y);
         // The line whose strike this death is (the manager's BUILD-47, point 4: "the strike at a death is the
@@ -1743,6 +1828,9 @@ export class SceneModel {
           if (e.way !== undefined) fx.angle = e.way;
           break;
         }
+        // The Holy line fired (kinds.ts, WING_LOOK): whether it was a sweep of the wings is told by the
+        // shapes of the same tick (tick, wingSwept): the line fires at a Radiant Glory's flash too.
+        if (e.weapon === WING_LOOK) { this.wing.fired = e.tick; break; }
         if (e.weapon !== CHARGE_LOOK || e.beat !== CHARGE_BLOCK) break;
         const b = this.chargeBlock;
         b.born = e.tick + this.stoodBefore;
@@ -2870,9 +2958,9 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
+    it.line = undefined; it.noCap = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -3255,6 +3343,12 @@ export class SceneModel {
     const marks = this.marks;
     marks.length = 0;
     for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) marks.push(h);
+    // A land rule's patch that ran out, listed on through its card's harmless fade (patch-fades.ts; the
+    // mapper's row O1898): the scene's own copy of its hazard as it last stood, among the marks of this
+    // tick, so in the place of the list it had while it lived (a mark that hurts nobody: under the others).
+    // Only at the tick the scene was last ticked with: a state shown by hand has no fade behind it.
+    const fades = this.patchFade ? this.patchFades.fading(now) : NO_FADES;
+    for (const k of fades) marks.push(k.h);
     // A mark with an effect that is no solid (kinds.ts, WARNING_NEUTRAL: the Captain's bone-gold aura among
     // them) is laid before every other: game-plan/ENEMIES-elites.md l.43, "under all danger marks".
     // PICK (that line speaks of the Captain's aura alone, and a hazard does not name its footprint's family
@@ -3310,7 +3404,9 @@ export class SceneModel {
     this.fenceOf(state);
     for (const h of marks) {
       const from = this.out.length;
-      this.hazard(h, now, a, false, state.enemies);
+      const it = this.hazard(h, now, a, false, state.enemies);
+      // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
+      for (const k of fades) if (k.h === h) it.keptUntil = k.until;
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
       if (this.markEdges) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') edged.push(i);
     }
@@ -4003,6 +4099,9 @@ export class SceneModel {
       r.angle = this.riderHitAngle;
       r.endAt = this.riderHitSafeUntil;
     }
+    // His last wing sweep (kinds.ts, DrawItem.sweepAt; the lead's row of Dec 7, 2026, 5:29 AM MT, (2)): its
+    // tick, earlier by what the world has stood since, as its light's ticks are (shapes).
+    if (this.wing.tick >= 0) r.sweepAt = this.wing.tick - this.wingOff(this.stoodBefore + this.stoodFor(state));
     // His fall and the safety after a rise, by the three fields a body says its act by (the lead's ruling
     // of Dec 3, 2026, 12:37 PM MT: "NO new field where the three that stand can say it"; src/contracts/world.ts,
     // `state`, kit/REQUESTS.md R75). Each is read from the rules' state at every picture, so a list drawn
@@ -4314,6 +4413,8 @@ export class SceneModel {
     const stood = this.stoodBefore + this.stoodFor(state);
     for (const sh of state.shapes ?? NO_SHAPES) {
       if (!ofThis(sh.weapon, sh.shape.kind)) continue;
+      // A box of the wing sweep is listed by the row alone (below; kinds.ts, WING_LOOK).
+      if (this.isSweptBox(sh.id)) continue;
       // THE TELL OF A KNIGHT'S WEAPON HAS NO REACH TWIN (ROW B of the lead's mails of Dec 6, 2026, 6:34 PM and
       // 7:19 PM MT: "a tell listed once, on its own layer, no reach twin"): while it warns it is listed once,
       // where its first listing stands, with the rules' own phase; the reach is listed from its strike on.
@@ -4325,10 +4426,15 @@ export class SceneModel {
       if (blocking && sh.phase === CHARGE_ARMED && sh.weapon === CHARGE_LOOK && sh.shape.kind === CHARGE_SHIELD_SHAPE) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
-      // A short show of the rules runs on by the scene's own clock: `off` is what that clock is ahead of the
-      // world's tick for it. One that has run out and spent its kept time is listed no more, though the
-      // rules list it still.
-      const off = kept && seen.runs ? stood - seen.base : 0;
+      // A short show of the rules that RUNS (kinds.ts, SHOW_RUNS_OUT_WHEN: on its last tick, or after a run's
+      // end) runs on by the scene's own clock: `off` is what that clock is ahead of the world's tick for it.
+      // One that has run out and spent its kept time is listed no more, though the rules list it still (on
+      // its last tick they list it no more once the world goes on). A show with life left has no `off`: it
+      // is listed as the rules say it, at every step the world stands and on every tick after.
+      // AFTER A RUN'S END the scene may be told no step (the app takes none of the rules, model.ts,
+      // stoodFor): a show the scene last saw standing runs from that last step, by the same word.
+      const runs = kept && (seen.runs || (seen.show && showRunsOut(sh.until <= now, state.run.end !== null)));
+      const off = runs ? stood - seen.base : 0;
       const ended = off > 0 && now > sh.until - off;
       if (ended && now - (sh.until - off) > this.keptAfter(seen!.item)) continue;
       const it = this.item('shape', sh.id, 0, 0, 0);
@@ -4374,6 +4480,7 @@ export class SceneModel {
     }
     for (const [id, seen] of this.shapesSeen) {
       if (seen.tick >= now || !ofThis(seen.item.look, seen.item.shape)) continue;
+      if (this.isSweptBox(id)) continue;
       const from = seen.item;
       // A tell that left the rules' list before it struck: kept as it was last listed, with no reach twin.
       if (reach && from.state === SHAPE_TELL) continue;
@@ -4416,6 +4523,38 @@ export class SceneModel {
       it.angle = aimAngle(state);
       it.facing = 1;
       it.t = clamp01((blockAge + a) / this.life.spark);
+    }
+    // THE LIGHT OF THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the two
+    // boxes of the last sweep, from its tick to the last step before the knight's wing begins to close, each
+    // listed anew on every picture as the rules would lay it there: from the knight's shown place out across
+    // his way of this step, as long and as wide as the rules laid it on the sweep's tick. On the ground
+    // under the marks, after the Pyre Nova's ring, and outside the ground looks' cap (`noCap`).
+    const wing = this.wing;
+    if (!reach && layer === SHAPE_LAYER.underMarks && wing.tick >= 0 && this.wingLit()) {
+      const off = this.wingOff(stood);
+      const age = now - wing.tick + off;
+      if (age >= 0 && age < this.wingLife) {
+        const way = wayForward(state);
+        for (const b of wing.boxes) {
+          // Half its length out across his way: its middle from him, and its far short side from its middle.
+          const hx = -way.y * b.side * b.half;
+          const hy = way.x * b.side * b.half;
+          const it = this.item('shape', b.id, rx + hx, ry + hy, b.wide);
+          it.x2 = it.x + hx; it.y2 = it.y + hy;
+          it.angle = Math.atan2(hy, hx);
+          it.look = WING_LOOK;
+          it.form = b.form;
+          it.value = b.slot;
+          it.shape = WING_SHAPE;
+          it.state = SHAPE_LIVE;
+          it.facing = 1;
+          // The scene's clock laid back into the world's count, as a show's that runs is (above).
+          it.stateSince = wing.tick - off;
+          it.until = it.stateSince + this.wingLife;
+          it.t = clamp01((age + a) / this.wingLife);
+          it.noCap = true;
+        }
+      }
     }
   }
 
@@ -4870,10 +5009,15 @@ export class SceneModel {
       }
     } else {
       it.look = hazardLook(shape, h.class);
-      // The body that laid it (kinds.ts, DrawItem.maker; R123): the rules' owner where a body of the row
-      // enemy made it (src/sim/contract/types.ts, Hazard.ownerId: "The enemy that made it (its id), or -1
-      // for one of the field"); none on a boss's mark.
-      if (!shot && h.owner === 'enemies' && h.ownerId >= 0) it.maker = h.ownerId;
+      // The body that laid it (kinds.ts, DrawItem.maker; R123; src/contracts/world.ts, WorldItem.maker, turned
+      // for the edges by the lead's order of Dec 6, 2026, 10:03 PM MT: "maker on a bosss and a lords mark
+      // (Hazard.ownerId names the body)"): the rules' own reading, makerOf (src/sim/contract/maker.ts), which
+      // is the mark's ownerId wherever it names a body, whichever module owns the mark; none where no body
+      // made it (the field's).
+      if (!shot) {
+        const maker = makerOf(h);
+        if (maker !== null) it.maker = maker;
+      }
     }
     it.t = this.toldShare(h, printed, now, alpha);
     // A spawn mark turns in place over its tell and stands turned through its strike (entry-marks.ts).
@@ -5243,11 +5387,27 @@ function isLineFlash(it: DrawItem): boolean {
   return it.shape === 'circle' && it.until !== undefined && it.until === it.stateSince && isMutationLine(it.look);
 }
 
+/**
+ * Whether a short show of the rules runs out on the scene's own clock where the world stands, by the word of
+ * kinds.ts (SHOW_RUNS_OUT_WHEN): `spent` is true of it on its last tick; `ended` after a run's end.
+ */
+function showRunsOut(spent: boolean, ended: boolean): boolean {
+  if (SHOW_RUNS_OUT_WHEN === SHOW_RUNS_OUT.always) return true;
+  if (ended) return true;
+  return SHOW_RUNS_OUT_WHEN === SHOW_RUNS_OUT.spent && spent;
+}
+
+/** A box of the last wing sweep as the rules laid it on the sweep's tick (model.ts, wing; kinds.ts, WING_LOOK). */
+interface WingBox { id: number; slot: number; form: string; half: number; wide: number; side: 1 | -1 }
+
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
-  /** The rules' `until` of it at `tick`, and whether it is a short show of the rules (SceneModel.isShortShow). */
-  until: number; runs: boolean;
+  /**
+   * The rules' `until` of it at `tick`; whether it is a short show of the rules (SceneModel.isShortShow); and
+   * whether it RUNS OUT on the scene's own clock where the world stands (kinds.ts, SHOW_RUNS_OUT_WHEN).
+   */
+  until: number; show: boolean; runs: boolean;
   /** What the world had stood, in the gate's ticks, when its show's clock began; and when it left the rules' list, -1 while it is in it. */
   base: number; left: number;
 }

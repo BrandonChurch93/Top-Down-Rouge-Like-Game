@@ -1537,6 +1537,33 @@
         339.0
       ],
       "from": "original/t1_wing.png"
+    },
+    {
+      "name": "raised-wing",
+      "file": "holy/raised-wing.png",
+      "anchor": [
+        283.39,
+        34.18
+      ],
+      "from": "original/t1_wing.png"
+    },
+    {
+      "name": "far-wing",
+      "file": "holy/far-wing.png",
+      "anchor": [
+        196.35,
+        129.48
+      ],
+      "from": "original/t2_wing.png"
+    },
+    {
+      "name": "rayed-ring",
+      "file": "holy/rayed-ring.png",
+      "anchor": [
+        70.59,
+        37.84
+      ],
+      "from": "original/t3_halo.png"
     }
   ]
 }
