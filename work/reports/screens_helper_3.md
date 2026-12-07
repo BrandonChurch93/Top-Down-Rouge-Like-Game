@@ -14,7 +14,7 @@ THE RULE AS BUILT (src/ui/line-break.ts `platedWords`, lent; tables in src/ui/na
 - ONE LINE at full size where the name (or the kind word's row, if wider) and two sides are no wider than the room; the plate as wide as that asks, taken up to the half unit, never shorter than the bar (`least`: 625, 400, 296, 199, held by the test to the carried bars), never wider than the room, about the file's middle.
 - THE iPad ALONE (`step`): else one line at the kind word's size, read from the file's kind word, where that holds.
 - ELSE TWO LINES at full size on the taller plate, as wide as the room, the same top and middle; what hangs under moves down as before.
-- ADDED BY A RED OF AN OLD CLAUSE (tests/ui/warning-plate.test.ts "the kind word is one size in a window"): the plate is never too narrow for the kind word at its size in the room the register names for it. One name meets it: DREAD GREAT ROC on the upright phone, plate 257 units where the name alone asks 252.5.
+- ADDED BY A RED OF AN OLD CLAUSE (tests/ui/warning-plate.test.ts "the kind word is one size in a window"): the plate is never too narrow for the kind word at its size in the room the register names for it. One name meets it: DREAD GREAT ROC on the upright phone, plate 257 units (MEASURED by the red: "its plate is 257.0 wide, the rule's 252.3", the rule then without this clause and the side not yet on the half unit; with the side on the half unit the name alone would ask 252.5 by my sum, STATED).
 
 MEASURED (tests/ui/warning-room.test.ts, 6 clauses, 3,072 layings = 128 names in 24 files): names on one line of 128: computer 114, iPad 97 (33 of them a step down), sideways phone 110, upright phone 110; on two lines: computer 14, iPad 31, sideways 18, upright 18. The planner's module states for the iPad 64 at 30, 33 at 26, 31 on two lines, and for the upright phone 110 and 18: the same. Before the cure the smallest name stood at 0.800 of its size; now none under its size but the iPad's 33 at the kind word's size (0.867).
 
@@ -25,6 +25,8 @@ MY OWN OLD CLAUSES MOVED (written by me in T50, no other owner's): tests/ui/warn
 STILLS (not committed): out/work/g3/bn3, three names (GIANT BOAR RAIDER, GIANT BATTERING RAMMER, DREAD GIANT DUNE SCORPION), Text 100 and 150, four windows, before (line-break.ts of 1e7a891a = main 6315bbcc's banner) and after (774e8139). Four sheets `banner_<window>_main-6315bbcc_1e7a891a-to-774e8139.png`, made by a script that proves each pair differs; a pair that is the same still pixel for pixel is shown once and labelled so (the iPad's and the sideways phone's GIANT BOAR RAIDER: the plate was the bar's width and stays). LOOKED AT by me, all four. Text 100 and 150 are the same picture of the banner in every pair (the name and the kind word do not grow with Text size).
 
 NOT DONE: no reader has measured it again; the kit's row for two lines on the taller banner is his.
+
+A WHOLE RUN BEFORE THE JOINED HEAD (MEASURED, 9:21:38 to 9:39:11 PM MT, on d65b6736 = this branch with the T55 hand-in 88849a65 merged in): tsc 0, build 0, vitest tests/ui + tests/app 332 files: 331 passed, 0 failed, 1 skipped; 4,325 tests passed, 6 expected fail, 7 skipped, 1 todo; free 3,773 MB. Beside it: file reads (rg, git log, git ls-files) for an answer to G2 and that one mail; nothing run. It is not the hand-in's run: the hand-in is one sha over the landed main of T55, measured again.
 
 ## Dec 6, 2026, 8:54 PM MT: the table of parts made again for the kit's cap.stick (the ONE sha for T55, in the place of 1e7a891a)
 
