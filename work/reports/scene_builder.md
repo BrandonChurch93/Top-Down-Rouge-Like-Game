@@ -4,7 +4,7 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
-## THE KEG'S SHADOW UNDER THE BODIES (the lead's ruling of Dec 7, 4:20 PM MT; written Dec 7, 4:58 PM MT by my clock)
+## THE KEG'S SHADOW UNDER THE BODIES (the lead's ruling of Dec 7, 4:20 PM MT; written Dec 7, 4:57 PM MT by my clock)
 
 THE HAND-IN: 6014d002a6d703d73b8b0e371cde44fa50e1fd4a on scene-hoof, ONE row over the scene head b41cfdef (between
 them the report commits dbffb3f7 and c532635e, this file alone). Red first: its parent 9922056999bba1680f1883fc72d365f42e9a5651.
