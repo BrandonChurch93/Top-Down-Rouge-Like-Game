@@ -21,7 +21,9 @@
 //   4. the light the field keeps at rest is the setting's (`level_up_field_light`, read by name);
 //   5. a press on a card at rest is taken and the choice is told; through the choice the rules take no step,
 //      and Pause pressed in it is not taken;
-//   6. after the choice the hand is gone, the moment is told no more, and the ride goes on unpaused.
+//   6. after the choice the hand is gone, the moment is told no more, and the ride goes on unpaused (a Pause
+//      the page lays itself on a stalled picture is resumed by the watch and told; `--stall` holds a picture
+//      there to prove it).
 // Last line: `hand-page: PASS` or `hand-page: FAIL`; exit code 0 only on PASS.
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config, readJson } from '../../tools/lib.mjs';
@@ -33,6 +35,12 @@ const REST_MS = 100;
 const AFTER = 5;
 /** The steps the watch asks of the page's core on each picture before the first hand opens. */
 const HASTE = 30;
+// `--stall`: THE PICTURE AFTER THE CHOICE IS HELD by the watch itself, as a machine that draws in software now
+// and then holds one (seen once in the whole check of trial/t53's second head, Dec 6, 2026, 4:39 PM MT: the
+// page paused itself there and line 6 went red). The hold is the check's own, long past any stall the plan
+// names (game-plan/BALANCE-feel.md l.412); the proof says whether the page paused itself on it.
+const STALL = process.argv.includes('--stall');
+const STALL_MS = 3000;
 const FIRST_CARD = 'card:0';
 const FIELD_LIGHT = 'level_up_field_light';
 
@@ -76,6 +84,11 @@ const WATCH_SCRIPT = `(() => {
         if (name === 'rest' && W.pressed.rest === undefined) W.pressed.rest = { at: W.rows.length - 1, took: g.pressControl('${FIRST_CARD}') };
         if (name === 'choice' && W.pressed.choice === undefined) W.pressed.choice = { at: W.rows.length - 1, took: g.pressControl('pause') };
         if (W.pressed.rest !== undefined && hand === null) { W.after += 1; if (W.after > ${AFTER}) W.done = true; }
+        if (${STALL} && W.pressed.rest !== undefined && hand === null && W.held === undefined) {
+          W.held = W.rows.length - 1;
+          const from = performance.now();
+          while (performance.now() - from < ${STALL_MS}) { /* the picture is held */ }
+        }
       }
     } catch (e) { W.faults.push(String(e && e.message ? e.message : e).slice(0, 200)); }
     requestAnimationFrame(look);
@@ -151,8 +164,16 @@ try {
   const lastChoice = choice.length > 0 ? rows.lastIndexOf(choice[choice.length - 1]) : -1;
   const after = lastChoice >= 0 ? rows.slice(lastChoice + 1) : [];
   const gone = after.filter((r) => r.hand === null);
-  say(gone.length > 1 && gone.every((r) => r.moment === null && !r.paused) && gone[gone.length - 1].tick > gone[0].tick,
-    `${name}: after the choice the hand is gone, no moment is told and the ride goes on (${gone.length} pictures, ${brief(gone[0])} to ${brief(gone[gone.length - 1])})`);
+  // A picture the machine stalled pauses the ride by the plan's own rule (game-plan/BALANCE-feel.md l.412); that
+  // Pause is the page's own (`self`), the watch resumes it, and it is no fault of the moment: it is counted and
+  // told. A Pause that is not the page's own, or one that still stands at the last picture, is red.
+  const own = gone.filter((r) => r.paused && r.self);
+  say(gone.length > 1 && gone.every((r) => r.moment === null && (!r.paused || r.self)) && !gone[gone.length - 1].paused && gone[gone.length - 1].tick > gone[0].tick,
+    `${name}: after the choice the hand is gone, no moment is told and the ride goes on (${gone.length} pictures, ${brief(gone[0])} to ${brief(gone[gone.length - 1])}; ${own.length} of them paused by the page itself on a stalled picture and resumed)`);
+  if (STALL) {
+    say(told.held !== undefined && own.length > 0 && told.resumed > 0,
+      `${name}: --stall: the picture after the choice was held ${STALL_MS} ms by the watch; the page paused itself on it (${own.length} pictures) and the watch resumed it (${told.resumed} times)`);
+  }
   say(faults.length === 0 && told.faults.length === 0, `${name}: the page threw nothing (${JSON.stringify([...faults, ...told.faults].slice(0, 3))})`);
   await context.close();
 } finally {
