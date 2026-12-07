@@ -6,7 +6,7 @@ yes."). NOTHING OF THE GAME MOVES BY THIS SHEET: the cut is the tree's own kept 
 out/ alone.
 
   python3 assets-src/walls-la1/offer_threshold.py --as-it-was out/work/floors/threshold-was
-  node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --gate --own-view --lower --packed --out out/work/floors/gate/cut-lower
+  node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --gate --own-view --lower --out out/work/floors/gate/cut-lower
   node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --gate --own-view --lower --packed --offer out/work/floors/threshold-was --out out/work/floors/gate/was-lower
   python3 assets-src/walls-la1/proof49.py out/work/floors/gate out/work/floors/threshold-was "<the main, in words>" assets-src/walls-la1/forty-ninth-sheet-faults.txt
 
