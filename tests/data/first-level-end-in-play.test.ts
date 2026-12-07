@@ -1,0 +1,194 @@
+// THE FIRST LEVEL TO ITS END, MEASURED IN PLAY against the data's own views and settings.
+//
+// tests/data/first-level-beats-in-play.test.ts rides the game's first level to the warning of its first
+// fight. This test rides it whole, once, and asks of everything the plan lays by a time or a count whether
+// the whole game brings it where the data says. The wave clock stands still through a fight
+// (game-plan/ENEMIES-behaviours.md l.697: "Pause the wave clock, spawn queue and elite attack clocks"), so
+// after the first fight a time of the plan is a time of the wave clock and no longer of the world's:
+//   the fights (`boss_times_s`, by the level's own list of the data, `data.level(id).fights`): each one's
+//     warning is sent with the wave clock on its time and names its card, in the list's order; each is
+//     killed, and the kill of the last alone says it is the last;
+//   the chests of the fights (the same line: "Middle boss kills each pay a chest", "The clear pays its
+//     bonus, not a closing chest"): a boss's chest is dropped on the tick of every kill but the last;
+//   the elites (`elite_times_s`; the view `eliteTimesS`): each arrives with the wave clock on its time, in
+//     order, and no other does;
+//   the quarter marks (`quarter_bonus_marks`; the view `quarterBonusMarksS`): each is reached with the wave
+//     clock on its time, and the run counts as many;
+//   the events (`ev_<kind>_first_s`, `ev_min_gap_s`, `ev_boss_clear_s`, game-plan/BALANCE.md l.323 to
+//     l.330): none starts before its kind's first time on the wave clock, none nearer the one before it than
+//     the gap on the world's clock, none inside the clear time before the warning still to come;
+//   the end and its gold (game-plan/BALANCE.md l.391 to l.403, "Where gold comes from, land 1"): the run
+//     ends as a clear; the gold banked is the sum of the run's gold lines and is what the end says; the line
+//     `quarter_bonus` is the setting times the marks, `clear_bonus` and `first_clear_bonus` are their
+//     settings (a new player's first clear), `boss_gold_pile` is the setting times the fights; each times
+//     the land's gold factor (`land_gold_step`, l.412: "Every amount is multiplied by the land's gold factor
+//     ... Gold gain multiplies everything collected in the run") and the rider's Gold gain, which the ride
+//     reads at every step and which stood at one from end to end on Dec 7, 2026;
+//   the chests left closed (game-plan/GAME-PLAN-exact-rules.md l.63, D9: "At final clear a chest that never
+//     opened pays its stored base chest gold"): the line of it is what the run's gold says was so paid, and
+//     no less than the least gold of a chest (`chest_gold`) for each chest dropped and never opened.
+//
+// THE BED: the game's own first start (`firstRideStart`), kept alive (CONTRACT 3, RunStart.keptAlive: a test
+// rider's start: this knight would have fallen many times over, and the beats are what is asked, not his
+// life), the real modules. He gives no steer and his weapons cut what comes to him; an overlay is answered
+// as the test bed's rider does (tests/sim/integration/bed.ts, EveryTickRider). One seed, the test's own: a
+// whole level is some forty thousand ticks.
+//
+// NOT held here, MEASURED on Dec 7, 2026 and printed by the test: how long each fight takes a knight who
+// stands (the giant about 25 s; the last boss 92 s on this seed), the gold banked (1,056 on this seed), the
+// cards and the chests he opens. A knight who steers. What a screen shows. SEEN, not judged: the event that
+// was due on the first fight's own time starts on the tick the boss dies, inside the breath after a boss
+// (`post_boss_dip_s`, which the plan lays on the minimum and the flow, not on events).
+// No number of the game is typed.
+import { describe, expect, it } from 'vitest';
+import { eliteTimesS, quarterBonusMarksS, settingNumber, settingNumbers, settings } from '../../src/data/index';
+import { buildData, firstRideStart } from '../../src/sim/contract/index';
+import type { EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/contract/index';
+import { ticksOf } from '../../src/sim/contract/ticks';
+import { buildModules, createSim } from '../../src/sim/index';
+import { EveryTickRider } from '../sim/integration/bed';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
+const RUNS_THE_LOOP_MS = 240_000;
+/** The seed ridden: the test's own, no number of the game. */
+const SEED = 1;
+/** The contract's word for a level won (src/sim/contract/types.ts, EndRoute): tsc holds it to that list. */
+const WON: EndRoute = 'clear';
+
+type Of<T extends SimEvent['type']> = Extract<SimEvent, { type: T }>;
+/** An event with the wave clock as it stood when the event was sent. */
+interface Stamped<E extends SimEvent = SimEvent> { e: E; wave: number }
+const of = <T extends SimEvent['type']>(events: readonly Stamped[], type: T): Stamped<Of<T>>[] =>
+  events.filter((s): s is Stamped<Of<T>> => s.e.type === type);
+
+const S = settings as unknown as Record<string, { value: unknown } | undefined>;
+
+describe('the first level comes to its end where the data says, in play', () => {
+  const data = buildData();
+  const start = { ...firstRideStart(data), keptAlive: true } as RunStart;
+  const level = data.level(start.level);
+  const fights = level.fights;
+  const seconds = (ticks: number): string => (ticks / ticksOf(1)).toFixed(1);
+
+  /** The one ride, kept: every event, each with the wave clock of its step; the end; the gold; the least and the most the gold was multiplied by. */
+  interface Ride { events: Stamped[]; end: RunEnd | null; gold: Gold; least: number; most: number }
+  let kept: Ride | null = null;
+  function ride(): Ride {
+    if (kept) return kept;
+    const sim = createSim(start, SEED, 'computer', buildModules());
+    const state = sim.state;
+    const answers = new EveryTickRider(SEED);
+    const events: Stamped[] = [];
+    // The cap: the fights and the overlays move no wave clock, so the steps outrun the level's length, and
+    // never threefold.
+    const cap = ticksOf(level.lengthS) * 3;
+    // What a gold amount is multiplied by at earning (src/sim/field/index.ts, credit): the land's factor
+    // and the rider's Gold gain, read at every step.
+    const land = 1 + settingNumber('land_gold_step') * (state.meta.level.land - 1);
+    let least = land * state.build.derived.goldMult;
+    let most = least;
+    for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
+      const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
+      for (const e of report.events) events.push({ e, wave: state.clock.wave });
+      const by = land * state.build.derived.goldMult;
+      if (by < least) least = by;
+      if (by > most) most = by;
+    }
+    kept = { events, end: state.run.end, gold: state.gold, least, most };
+    return kept;
+  }
+
+  it('ends as a clear, and banks the sum of its gold lines', () => {
+    const { events, end, gold } = ride();
+    expect(end).not.toBeNull();
+    expect(end!.route).toBe(WON);
+    const ended = of(events, 'runEnded');
+    expect(ended.length).toBe(1);
+    expect(ended[0]!.e.route).toBe(end!.route);
+    const sum = Object.values(gold.lines).reduce((a, b) => a + b, 0);
+    console.log(`first level whole, seed ${SEED}: a clear at ${seconds(end!.tick)} s of the world's clock, ${gold.banked} gold banked (${Object.entries(gold.lines).map(([k, v]) => `${k} ${v}`).join(', ')}); ${of(events, 'handOpened').length} cards, ${of(events, 'chestOpened').length} chests opened of ${of(events, 'chestDropped').length} dropped`);
+    expect(gold.banked).toBeGreaterThan(0);
+    expect(gold.banked).toBe(sum);
+    expect(end!.bankedGold).toBe(gold.banked);
+    expect(ended[0]!.e.bankedGold).toBe(gold.banked);
+  }, RUNS_THE_LOOP_MS);
+
+  it('pays the quarter marks, the clear, the first clear and the fights by their settings', () => {
+    const { gold, least, most } = ride();
+    console.log(`first level whole, seed ${SEED}: gold was multiplied by ${least} at the least and ${most} at the most`);
+    /** The line is the raw gold times what gold was multiplied by: exact where that never moved. */
+    const pays = (line: string, raw: number): void => {
+      expect(raw, line).toBeGreaterThan(0);
+      expect(gold.lines[line], line).toBeGreaterThanOrEqual(raw * least);
+      expect(gold.lines[line], line).toBeLessThanOrEqual(raw * most);
+    };
+    const marks = quarterBonusMarksS(level.lengthS);
+    expect(gold.quarters).toBe(marks.length);
+    pays('quarter_bonus', marks.length * settingNumber('quarter_bonus'));
+    pays('clear_bonus', settingNumber('clear_bonus'));
+    pays('first_clear_bonus', settingNumber('first_clear_bonus'));
+    pays('boss_gold_pile', fights.length * settingNumber('boss_gold_pile'));
+  }, RUNS_THE_LOOP_MS);
+
+  it('pays each chest left closed at the clear, once, apart from the coins', () => {
+    const { events, gold, least } = ride();
+    const closed = of(events, 'chestDropped').length - of(events, 'chestOpened').length;
+    const line = gold.lines['chest_gold_at_end'] ?? 0;
+    expect(gold.chestGoldAtEnd).toBe(line);
+    expect(closed).toBeGreaterThanOrEqual(0);
+    console.log(`first level whole, seed ${SEED}: ${closed} chests left closed paid ${line} gold at the clear`);
+    expect(line).toBeGreaterThanOrEqual(closed * Math.min(...settingNumbers('chest_gold')) * least);
+    if (closed === 0) expect(line).toBe(0);
+  }, RUNS_THE_LOOP_MS);
+
+  it('warns of each fight with the wave clock on its time, kills each, and drops a boss\'s chest at every kill but the last', () => {
+    const { events } = ride();
+    const warnings = of(events, 'bossWarning');
+    const kills = of(events, 'bossKilled');
+    expect(fights.length).toBeGreaterThan(1);
+    expect(warnings.map((w) => ({ fight: w.e.fight, card: w.e.card, wave: w.wave }))).toEqual(fights.map((f, i) => ({ fight: i, card: f.card, wave: ticksOf(f.atS) })));
+    expect(kills.map((k) => ({ fight: k.e.fight, card: k.e.card, last: k.e.last }))).toEqual(fights.map((f, i) => ({ fight: i, card: f.card, last: f.last })));
+    console.log(`first level whole, seed ${SEED}: ${fights.map((f, i) => `${f.card} warned at ${seconds(warnings[i]!.e.tick)} s and killed at ${seconds(kills[i]!.e.tick)} s of the world's clock (${seconds(kills[i]!.e.tick - warnings[i]!.e.tick)} s)`).join('; ')}`);
+    // The source of a chest is the contract's word for a fight's (ChestSource): the kill's own tick tells it.
+    const chestTicks = of(events, 'chestDropped').map((c) => c.e.tick);
+    for (const [i, k] of kills.entries()) {
+      const atKill = chestTicks.filter((t) => t === k.e.tick).length;
+      expect(atKill, `${k.e.card}`).toBe(fights[i]!.last ? 0 : 1);
+    }
+  }, RUNS_THE_LOOP_MS);
+
+  it('brings each elite and each quarter mark with the wave clock on its time, and no other', () => {
+    const { events } = ride();
+    expect(of(events, 'eliteArrived').map((e) => e.wave)).toEqual(eliteTimesS(level.level).map((s) => ticksOf(s)));
+    expect(of(events, 'quarterReached').map((q) => q.wave)).toEqual(quarterBonusMarksS(level.lengthS).map((s) => ticksOf(s)));
+  }, RUNS_THE_LOOP_MS);
+
+  it('starts no event before its kind\'s first time, nearer the one before it than ev_min_gap_s, or inside ev_boss_clear_s before the warning to come', () => {
+    const { events } = ride();
+    const started = of(events, 'eventStarted');
+    const warnings = of(events, 'bossWarning');
+    expect(started.length).toBeGreaterThan(0);
+    console.log(`first level whole, seed ${SEED}: events (wave clock): ${started.map((s) => `${s.e.kind} ${seconds(s.wave)}`).join(', ')}`);
+    const firstOf = new Map<string, number>();
+    for (const s of started) if (!firstOf.has(s.e.kind)) firstOf.set(s.e.kind, s.wave);
+    let asked = 0;
+    for (const [kind, wave] of firstOf) {
+      // The kind's own first time, by the setting named after it; a kind the plan gives no such time is not asked.
+      const first = S[`ev_${kind}_first_s`]?.value;
+      if (typeof first !== 'number') continue;
+      asked += 1;
+      expect(wave, kind).toBeGreaterThanOrEqual(ticksOf(first));
+    }
+    expect(asked).toBeGreaterThan(1);
+    const gap = ticksOf(settingNumber('ev_min_gap_s'));
+    for (let i = 1; i < started.length; i += 1) {
+      expect(started[i]!.e.tick - started[i - 1]!.e.tick, `${started[i - 1]!.e.kind} then ${started[i]!.e.kind}`).toBeGreaterThanOrEqual(gap);
+    }
+    const clear = ticksOf(settingNumber('ev_boss_clear_s'));
+    for (const s of started) {
+      // The warning still to come when the event starts: the first one sent after it.
+      const next = warnings.find((w) => w.e.tick > s.e.tick);
+      if (next) expect(next.wave - s.wave, `${s.e.kind} at ${seconds(s.wave)} s`).toBeGreaterThanOrEqual(clear);
+    }
+  }, RUNS_THE_LOOP_MS);
+});
