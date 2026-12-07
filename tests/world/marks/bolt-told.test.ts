@@ -425,7 +425,10 @@ describe('a bent bolt that says how far its tell has run wears ONE fill and ONE 
     const { boltPath: _none, ...bare } = piece(LINE, LAST, {}, { t: 1 }) as WorldItem & { boltPath?: unknown };
     const whole = paint(bare as WorldItem);
     expect(same(washes(alone), washes(whole))).toBe(true);
-    expect(same(darks(alone), darks(whole).filter((p) => p.shape !== 'box' || Math.abs(p.sx - (w.pale + w.surround * 2)) > 1e-12))).toBe(true);
+    // Its dark edge the same, the head's own surround left out of both: a tell that is run lays one of no length, or none, by the rounding of a sum.
+    const edges = (parts: readonly Part[]): Part[] => darks(parts).filter((p) => p.shape !== 'box' || Math.abs(p.sx - (w.pale + w.surround * 2)) > 1e-12);
+    expect(edges(alone).length).toBeGreaterThan(0);
+    expect(same(edges(alone), edges(whole))).toBe(true);
   });
 
   it('a count that is no whole number from 0 to the list\'s pieces is no word: none over; and a piece before the number, listed all the same, is painted whole, as with no list', () => {

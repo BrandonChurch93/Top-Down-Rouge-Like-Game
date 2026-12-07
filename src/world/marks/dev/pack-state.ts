@@ -110,8 +110,13 @@ export interface Asked {
    * ground (0 where left out). `share` is the share of the first piece's tell that is run; `word` false:
    * no list is handed to the painter: each piece whole, as the game draws them today (the page reads it,
    * not the state: dev/bolt-hand.ts). Marks `none`: the floor and the rider alone.
+   * `told`: the page hands every piece the contract's two numbers of the one line by hand too (the scene
+   * of this head writes neither): `boltTold`, the share of the first piece's tell (`share`; 1 where a
+   * piece is flown), and `boltOver`, `over` (0 where left out): how many of the first pieces are over.
    */
   flown?: number;
+  told?: boolean;
+  over?: number;
   /**
    * Of the lay `lane` alone: the look of the chevrons the page hands each lane in its tell (dev/chevron-hand.ts,
    * chevronWordOf: `two`, `two.open`, `two.filled`, `train`, `train.open`, `train.filled`, `train.threes`,

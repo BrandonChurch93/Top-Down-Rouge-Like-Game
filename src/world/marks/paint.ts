@@ -19,7 +19,7 @@ import { allOf, bandsOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, 
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
-import { boltShare } from './bolt-one';
+import { boltFront, boltShare, type BoltFront } from './bolt-one';
 import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
@@ -263,8 +263,10 @@ function formOf(it: WorldItem, card: Card): Form {
  * `sweep`: a cone's tell wears a swept edge in place of the crescent, and its strike the fill of the part
  * its blade has crossed, asked so (sweepOf; sweep.ts).
  * `teeth`: a lane's tell wears teeth over its fill, asked so (teethOf; teeth.ts).
+ * `bolt`: a piece of a bent bolt's tell wears its share of the one fill and of the one head line in place of
+ * the band of its own, asked so (boltOf; bolt-one.ts, boltFront).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, bolt: BoltFront | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -276,7 +278,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
   // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
   if (shade) blockShade(card, shade, sink);
-  front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
+  front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, bolt);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
@@ -727,6 +729,17 @@ function oneOf(it: WorldItem, card: Card, grown: number): Cutter[] {
 }
 
 /**
+ * A piece's share of the one fill and of the one head line of a bent bolt (bolt-one.ts, boltFront): of a
+ * tell that is asked to be painted as its share of the one line (oneOf: by name, or by the lever) and that
+ * says how far the thing's tell has run (the contract's WorldItem.boltTold). Null for every other, and in
+ * the strike: the lane's own band by its own `t`, as before the number.
+ */
+function boltOf(it: WorldItem, card: Card, n: PaintNumbers, w: Widths): BoltFront | null {
+  if (it.form === 'live' || !(BOLT_ONE.inGame || it.mark === ONE_BY_NAME)) return null;
+  return boltFront(it, card, n.outsetL, n.outsetL - w.dark - w.pale / 2);
+}
+
+/**
  * Whether an item's tell wears the Bolt's track (track.ts): it is a lane, in its tell, and a Bolt line that
  * is asked to: by name, or by its plain word once the lever says the track is in the game.
  */
@@ -851,7 +864,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, bolt: BoltFront | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   // The core's colour over the rest, for the part crossed of a swept cone's strike that keeps the tell's fill (sweep.ts; numbers.ts, SWEEP.liveOf, sweepLiveOver): made where it is asked alone, and where it adds to the rest.
@@ -869,6 +882,12 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // The Bolt's track (track.ts): the band stands and the track alone tells the time; where the card can
     // hold none the line wears way B's band.
     if (track && !live && laneTrack(card, p, layer(sink, n.palette.bright, trackGhost()), dark, pale, trackSurroundL())) return;
+    // A piece of a bent bolt that says the thing's share (bolt-one.ts, boltFront): its share of the one fill
+    // and of the one head line, and no band of its own.
+    if (bolt && !live) {
+      boltLay(card, bolt, sink, n, w, under, core, dark, pale);
+      return;
+    }
     laneFront(card, p, live, core, dark, pale, w, under);
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
     // The teeth (teeth.ts): over the fill and its head, under the two edge lines; where the lane can hold
@@ -993,7 +1012,7 @@ const END_SLICES = 32;
  * the painted length (GAME-PLAN-settings.md l.135), with the pale line at the head. Inside a round end the
  * band is laid in slices that end inside the round.
  */
-function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boolean, core: Lay, dark: Lay, pale: Lay, w: Widths, under: number): void {
+function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boolean, core: Lay, dark: Lay, pale: Lay, w: Widths, under: number, headAt?: number): void {
   const big = card.r + under;
   if (big <= 0) return;
   const { len, turn, reach } = laneFrame(card);
@@ -1003,7 +1022,8 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
   // whose rectangle says its own reach (shapes.ts, laneFrame).
   const out = reach + under;
   // The head, along the lane from the card's first end: from the painted back end to the painted far end.
-  const head = live ? len + out : -out + p * (len + out * 2);
+  // `headAt`: the head where another says it (boltLay: the head of a line of several pieces), along the lane.
+  const head = headAt !== undefined ? headAt : live ? len + out : -out + p * (len + out * 2);
   const slices = (from: number, to: number, centre: number): void => {
     const each = Math.max(big / END_SLICES, w.point);
     for (let a = from; a < to; a += each) {
@@ -1042,6 +1062,30 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
   const at = head - w.pale / 2;
   dark('box', card.x + ux * at, card.y + uy * at, w.pale + w.surround * 2, across, turn);
   pale('box', card.x + ux * at, card.y + uy * at, w.pale, across, turn);
+}
+
+/**
+ * A piece's share of the ONE fill and of the ONE head line of a bent bolt (bolt-one.ts, boltFront; the
+ * contract's WorldItem.boltTold). The fill is the lane's own, laid with no head line of its own: whole, up to
+ * a head that stands square across the piece, or whole less what lies ahead of a head that turns at one of
+ * its joints (a cut over the sink's own, as a hole's). The head's line is the lane's too, the pale line with
+ * its dark surround behind the head, laid where the line says it: through the piece's own sink, which cuts
+ * it to the piece's share, so the pieces it touches lay it once together.
+ */
+function boltLay(card: Extract<Card, { kind: 'lane' }>, bolt: BoltFront, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, core: Lay, dark: Lay, pale: Lay): void {
+  if (bolt.fill === 'full') laneFront(card, 1, true, core, dark, pale, w, under);
+  else if (bolt.fill === 'head') laneFront(card, 1, true, core, dark, pale, w, under, bolt.at);
+  else if (bolt.fill === 'turn' && bolt.ahead) {
+    const lap = lapOf(sink);
+    const less = cutSink(sink, bolt.ahead, w.pale * STRIP.rimOff, lap, lap * STRIP.lapMost, barOf(w));
+    laneFront(card, 1, true, layer(less, n.palette.core, n.coreStrength), dark, pale, w, under);
+  }
+  const line = bolt.line;
+  if (!line) return;
+  const x = line.x - Math.cos(line.turn) * (w.pale / 2);
+  const y = line.y - Math.sin(line.turn) * (w.pale / 2);
+  dark('box', x, y, w.pale + w.surround * 2, line.across, line.turn);
+  pale('box', x, y, w.pale, line.across, line.turn);
 }
 
 /**
@@ -1130,9 +1174,11 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
   if (!share) return;
   const about = cast ? middleOf(cast.discs) : null;
+  // A piece of a bent bolt that says the thing's share wears the thing's, in its wash and in its fill (boltOf).
+  const bolt = patch ? null : boltOf(it, card, n, w);
   const paint = (into: WorldSink): void => {
     if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it));
+    else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), bolt);
   };
   // A piece of a bent bolt lays its share of the one line alone (bolt-one.ts).
   const one = oneOf(it, card, n.outsetL);

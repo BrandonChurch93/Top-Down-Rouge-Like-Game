@@ -1163,7 +1163,10 @@ export const TRACK = {
 //   `meetL`: how near two ends are one end, in L: a piece is found on its list where each of its two ends
 //     lies no farther than this from a place of it. A painter's own tolerance (a millionth of an L, the
 //     rounding of the scene's two sums), no number of the game.
-export const BOLT_ONE = { word: 'one', inGame: false as boolean, meetL: 1e-6 } as const;
+//   `slack`: how far outside a piece's fill a place still counts as on its outline, a share of the fill's
+//     half breadth: the rounding of the sums that find where the head's line ends at a bend (bolt-one.ts,
+//     leaves). A painter's own tolerance, no number of the game.
+export const BOLT_ONE = { word: 'one', inGame: false as boolean, meetL: 1e-6, slack: 1e-9 } as const;
 
 let trackSurround: number | undefined;
 /** How far the dark surround lies beside the lit stretch, in L: the data's `bolt_lit_surround_L` (l.156), read once. */

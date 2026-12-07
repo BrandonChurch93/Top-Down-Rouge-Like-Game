@@ -95,7 +95,9 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
   // A bolt's list by hand (dev/bolt-hand.ts): asked of the lay `bolt` alone, and not with `word` false.
-  boltsOver(asked.lay === 'bolt' && asked.word !== false ? at.slice(0, BOLT_PLACES).flatMap((p) => [p.x, p.y]) : null);
+  // With `told` the contract's two numbers too: the share of the first piece's tell, whole where a piece is flown.
+  const boltShare = (asked.flown ?? 0) > 0 ? 1 : Math.min(1, Math.max(0, asked.share ?? 0));
+  boltsOver(asked.lay === 'bolt' && asked.word !== false ? at.slice(0, BOLT_PLACES).flatMap((p) => [p.x, p.y]) : null, asked.lay === 'bolt' && asked.told === true ? { boltTold: boltShare, boltOver: asked.over ?? 0 } : null);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // `still`: the picture held still (dev/cut.ts, MARKS 60): the player's Screen shake handed as none; a dev
@@ -184,6 +186,10 @@ const packDev = {
   /** How many cones the page handed the painter with the word of the sweep since it began (dev/sweep-hand.ts). */
   sweepsHanded,
   boltsHanded,
+  /** Of the lay `bolt` (dev/bolt-lay.ts): half the bolt's breadth and how far a mark is painted beyond its card, in L: the stills' script finds the shares at which the one fill's head turns at a joint. */
+  boltFacts(): { half: number; outset: number } {
+    return { half: kitCardNumber('M1', 'Tell', 'wide_L') / 2, outset: settingNumber('mark_paint_outset_L') };
+  },
   /** Of the lay `sweep` (dev/sweep-lay.ts): the card's name, the rules' ticks in a second, how many its tell and its strike last, and its near edge as a share of its reach (0: no hole). */
   sweepCard(which: SweepWhich): { name: string; hz: number; tell: number; strike: number; turn: number; hole: number; wide: number; back: number; reach: number; disk: number; wedge: number; diskOff: number; headOn: number } {
     const hz = settingNumber('sim_step_hz');

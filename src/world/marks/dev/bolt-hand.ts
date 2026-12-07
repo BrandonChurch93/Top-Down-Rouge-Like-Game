@@ -7,11 +7,15 @@
 // each round-ended piece in its tell with the one line's name and the list. The item the scene lists a
 // second time for the mark's pale line (`line`) is a piece in its tell too and goes the same way. Every
 // other item goes as it came. No file of the game reads this one.
+// THE TWO NUMBERS OF THE ONE LINE (src/contracts/world.ts, WorldItem.boltTold and WorldItem.boltOver): the
+// scene of this head writes neither, so where the page asks it they are handed by hand too, the same two
+// on every piece, as the contract says the scene will write them.
 import type { WorldItem, WorldPainter } from '../../../contracts/world';
 import { BOLT_ONE, TRACK } from '../numbers';
 import { overOwnMark } from './own-mark';
 
 let list: readonly number[] | null = null;
+let words: { boltTold: number; boltOver: number } | null = null;
 let built: WorldPainter | null = null;
 let handed = 0;
 
@@ -19,15 +23,16 @@ const over: WorldPainter = (it, sink) => {
   if (built === null) return;
   if (list !== null && it.form === 'tell' && it.look.startsWith('capsule')) {
     if (!it.line) handed++;
-    built({ ...it, mark: `${TRACK.word}.${BOLT_ONE.word}`, boltPath: list } as unknown as WorldItem, sink);
+    built({ ...it, mark: `${TRACK.word}.${BOLT_ONE.word}`, boltPath: list, ...(words ?? {}) } as unknown as WorldItem, sink);
     return;
   }
   built(it, sink);
 };
 
-/** From now on hand every piece its list (`null`: the game as built, each piece whole). To be called once the door was. */
-export function boltsOver(to: readonly number[] | null): void {
+/** From now on hand every piece its list (`null`: the game as built, each piece whole), and with it the line's two numbers (`null`: neither). To be called once the door was. */
+export function boltsOver(to: readonly number[] | null, numbers: { boltTold: number; boltOver: number } | null = null): void {
   list = to;
+  words = to === null ? null : numbers;
   // One view stands on a mark's line at a time (dev/own-mark.ts): put only where a list is asked.
   if (to === null) return;
   const stands = overOwnMark(over);
