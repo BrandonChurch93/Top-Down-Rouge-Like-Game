@@ -1,3 +1,25 @@
+## THE OTHER READERS OF THE SCENE'S LIST THAT COULD COUNT A MARK BY ID AND KIND (the lead's ask of 11:24 AM MT; Dec 7, 2026, 11:26 AM MT by my clock)
+
+Mailed at 11:26 AM MT. Found by `rg` over src, tests, tools and pipeline for `.list(`, `model.out`,
+`kind === 'hazard'` and `edges`, less src/scenes/level and tests/scenes/level. Nothing built.
+
+- YES: tests/sim/boss/role-corners.measure.test.ts l.230 (the same filter by id and kind as bombardier-la8
+  l.742). It prints "N items of M hazards" and asserts nothing on N; a measure file, skipped in a run
+  (MEASURED skipped on 7b5a080c). The boss roles builder's pen: `it.edges !== true`.
+- NO (STATED, read): tests/sim/boss/lords/live-shape.measure.test.ts l.170 (find); tests/world/marks/role-lanes
+  l.237 (find); slabs l.119 and line-holed l.99 (leave out `line`; the edges' listing carries `line` and
+  `edges`, model.ts lineOf); ring-fence-wired l.141 (walks every listing, expects no count); cross-swoop,
+  teeth-wired, sweep-beam-wired, box-row, tick-cover (each holds `edges !== true` since MARKS 103).
+- NO (MEASURED passed on 7b5a080c): tests/sim/integration/box-readers.test.ts l.180 (`some`), the five tests
+  of tests/world/rider (the item of kind rider alone), tests/world/marks whole in the quick list at both views.
+- NO (STATED, rg): the rules read state.hazards; src/world/rider/index.ts names no hazard;
+  tools/lib/judged-ride.mjs l.764 counts state.hazards; tests/capture, tests/app/*.mjs, tools/walk.mjs and
+  tools/playproof.mjs name neither model.out nor a kind of the list.
+- NO (STATED): one painter on the kind hazard (src/world/marks/index.ts l.79), which knows `edges`
+  (paint.ts l.1326). Dev pages: src/world/marks/dev/tick-cover.ts and hazardsOf (in-mark.ts l.360) leave out
+  `line`; src/world/effects/dev/dev.ts inMarkMask makes a mask; src/world/bodies/dev/ice-turn.mjs a set of ids.
+- NOT READ: the unlanded heads of the other builders.
+
 ## THE RED OF bombardier-la8 ON THE FIRST CUT OF T57: my answer to the lead's order of 11:17 AM MT (Dec 7, 2026, 11:22 AM MT by my clock)
 
 Mailed at 11:21 AM MT. Nothing built, no test of tests/sim/boss changed, nothing pushed onto another branch.
