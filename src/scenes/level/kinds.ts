@@ -143,8 +143,9 @@ export interface DrawItem {
    * one: here it is the FIRST tick the scene lists it no more, `endAt` and the ticks of the card's
    * Recovery. So the share of the fade that is spent is `sink.now` less `endAt` over `keptUntil` less
    * `endAt`, as on a kept shape, from 0 at its first picture to under 1 at its last. Undefined on a patch
-   * the rules still list, and on a mark that has no such fade. A NEED of the contract, said in the report:
-   * src/contracts/world.ts gives the word to a kept shape alone.
+   * the rules still list, on a patch the rules took off before its `endAt` (dropped: no fade; patch-fades.ts),
+   * and on a mark that has no such fade. The contract says the word of the kind warning too
+   * (src/contracts/world.ts, WorldItem.keptUntil; the lead's word of Dec 7, 2026, 3:22 AM MT).
    */
   keptUntil: number | undefined;
   /**
@@ -1091,7 +1092,8 @@ export function isChargeShield(it: { look: string; shape?: string | undefined })
  * the plan does): 0.1 s, the life of the scene's own trace of a hit, which stood for a weapon's swing until
  * the shapes came. A number of the scene's drawing, not of the game: no rule reads it.
  * One sort of shape is listed longer (kit/REQUESTS.md R91; model.ts, keptAfter): a mutation line's circle of
- * one tick, on the very ticks a burst born on its tick is (standin-style.ts, LIFE_S.burst).
+ * one tick, the ticks of standin-style.ts LIFE_S.burst in all (not the life of a death's burst,
+ * deathBurstTicks: the lead's ruling of Dec 7, 2026, 3:12 AM MT).
  */
 export const SHAPE_KEPT_S = 0.1;
 
@@ -1138,6 +1140,33 @@ export function isShapeKeptItsLife(look: string, shape: string | undefined): boo
 export function shortShowTicks(): number {
   return ticksOf(settingNumber('card_input_delay_s'));
 }
+
+/**
+ * WHEN A SHOW OF THE RULES RUNS OUT ON THE SCENE'S OWN CLOCK UNDER A STOPPED WORLD (the lead's order of Dec
+ * 7, 2026, 2:23 AM MT, on the weapons builder's measure: the Frost Horn's gust, live from tick 12733 to
+ * 12747, ran its look out under a hand opened on tick 12737, and when the world went on the rules listed it
+ * ten ticks more, where it still struck, with no picture: "a look of a shape stands by the WORLD's ticks
+ * while the world stands under a hand, a pause or a chest, and goes on from where it stood"). The three
+ * words:
+ *  - `always`: as it stood before the order (the ruling of Dec 6, 2026, 1:12 AM MT): every show runs out
+ *    by the gate's ticks from the step the world stops, and does not come back;
+ *  - `spent`: a show WITH LIFE LEFT in the world (its `until` ahead of the world's tick) stands with the
+ *    world and goes on from where it stood; one ON ITS LAST TICK when the world stops runs out by the
+ *    gate's ticks, and so does every show after a run's END;
+ *  - `never`: no show runs out but after a run's end: one on its last tick hangs for the whole stand.
+ * PICK (the order says "a look of a shape stands" and names no show on its last tick; the rulings of Dec 6,
+ * 2026, 2:10 and 2:34 AM MT, T51, src/sim/contract/types.ts at WeaponShape.show: "a show of ONE step ...
+ * could not be told from a standing thing's first step by its ticks alone, so it hung through the stand";
+ * the order's fault is a look gone while its shape still strikes): `spent`. A show on its last tick is
+ * listed by the rules no more when the world goes on and strikes no more, so nothing of it is left to "go
+ * on from where it stood", and running it out keeps the cure of T51 whole (a burst of one step does not hang
+ * behind the cards). And after a run's end the world never goes on (the order names a hand, a pause and a
+ * chest; the lead's ruling of Dec 6, 2026, 6:08 PM MT has every mark run out after the end). To undo: the
+ * word below; `never` is the order to the letter, `always` the state before it.
+ */
+export const SHOW_RUNS_OUT = { always: 'always', spent: 'spent', never: 'never' } as const;
+export type ShowRunsOut = (typeof SHOW_RUNS_OUT)[keyof typeof SHOW_RUNS_OUT];
+export const SHOW_RUNS_OUT_WHEN: ShowRunsOut = SHOW_RUNS_OUT.spent;
 
 /**
  * THE RUNE STONES' TWO LINES (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, in the scene's order by
@@ -2056,8 +2085,8 @@ export function isKnight(it: { readonly kind: string; readonly form: string }): 
 }
 
 /**
- * The ticks the burst at a death lives, and the kept circle of a mutation line's one tick beside it a tick
- * less (R91): the plan's Steel fall, "`steel_blood_fade_s` 0.50 s; no pools, stains or limbs"
+ * The ticks the burst at a death lives (not the kept circle of a mutation line's one tick, which keeps the
+ * stand-in's figure: model.ts, keptAfter): the plan's Steel fall, "`steel_blood_fade_s` 0.50 s; no pools, stains or limbs"
  * (game-plan/ENEMIES-behaviours.md l.63, the table of the falls, the row Steel, the column Remnant), read by
  * the data's name (the lead's ruling of Dec 7, 2026, 12:31 AM MT: "the sprays life is read from the datas name
  * and not typed"; before it the stand-in's own LIFE_S.burst stood here, which stays the stand-in's figure in

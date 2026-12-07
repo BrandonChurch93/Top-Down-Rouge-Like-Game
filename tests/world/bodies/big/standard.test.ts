@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
-import { settingNumber } from '../../../../src/data';
+import { pickNumber, settingNumber, views } from '../../../../src/data';
 import { PART_FORM } from '../../../../src/sim/boss/role';
 import { buildData } from '../../../../src/sim/contract/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
@@ -18,8 +18,9 @@ import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { BODIES, FURTHER, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
-import { partKeys } from '../../../../src/world/bodies/big/plan';
-import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardLieScale, standardMomentOf, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
+import { hitPulseRgb, partKeys } from '../../../../src/world/bodies/big/plan';
+import { RING_WALL } from '../../../../src/world/floors/look';
+import { STANDARD_PART, rippleOf, standardBody, standardKeyAt, standardLieInside, standardLieScale, standardMomentOf, standardPainter, standardRestTurn, standardRoom, standardTipsL, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { partPaintedTopL, partReach } from '../../../../src/world/bodies/big/top';
 import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 import { STRONGER_PICTURE, deathTicks } from '../../../../src/world/bodies/big/big';
@@ -162,7 +163,7 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     const run = (flashing: string | undefined, over: Record<string, unknown>, now = 0, word = true): Call[] => { const s = sinkOf(now, flashing, word); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...over }), s.sink); return s.calls; };
     const on = run(undefined, {});
     expect(on).toHaveLength(4);
-    expect(on[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, 0xffffff, 1, 0.5, 0.875] });
+    expect(on[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, hitPulseRgb(), 1, 0.5, 0.875] });
     const reduced = run('reduced', { hitAt: 0 });
     expect(reduced[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, tint.rgb, tint.alpha, 0.5, 0.875] });
     expect(run('reduced', { hitAt: 0 }, tint.ticks)).toHaveLength(3);
@@ -232,6 +233,27 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     // planted, or a word it does not know: as it stands with no word; held up: nothing, he lays it (./carried.test.ts)
     for (const state of ['stand', 'planted', '']) expect(lay({ state, stateSince: 5 }, 40), state).toEqual(lay({}, 40));
     expect(lay({ state: 'held', stateSince: 5 }, 40)).toEqual([]);
+  });
+
+  // THE ONE DATUM OF THE LYING POLE (the lead's ruling of Dec 6, 2026, 3:56 PM MT: "you measure it on your cut picture at
+  // the game size ... and ask the data builder for the one row with that figure; the rules read the row; no number is typed
+  // in the rules or in your painter"; the row's own source: "A test of the giants' painter's folder holds the row against
+  // the picture's reach"). The picture's reach is the toppled key's farthest corner out from its foot, key and dark edge,
+  // as tops.json holds it of the files (./tops.mjs); the row is that figure rounded to the decimals it is written with.
+  it('the row warchief.standard_lie_reach_L of the data is the toppled key\'s reach from its foot, and never short of it', () => {
+    const ROW = 'warchief.standard_lie_reach_L';
+    const reach = Math.max(...partReach(P).keys['lie-1']!.map((corner) => corner[1]!));
+    const written = (views.picks.values as Record<string, { value: string }>)[ROW]!.value;
+    const step = 10 ** -(written.split('.')[1] ?? '').length;
+    expect(reach).toBeGreaterThan(0);
+    expect(pickNumber(ROW)).toBe(Number(written));
+    // the rules choose the side of the fall by it: it says no less than the picture reaches, and less than one step of its own writing more
+    expect(pickNumber(ROW)).toBeGreaterThanOrEqual(reach);
+    expect(pickNumber(ROW) - reach).toBeLessThan(step);
+    // red control: the stronger form's toppled key reaches past the row, so a row held against another key is red
+    expect(Math.max(...partReach(P).keys['dreadlie-1']!.map((corner) => corner[1]!)) - pickNumber(ROW)).toBeGreaterThan(step);
+    // red control: the key's height over its foot is not its reach
+    expect(Math.max(...partReach(P).keys['lie-1']!.map((corner) => corner[0]!))).toBeLessThan(pickNumber(ROW) - step);
   });
 
   it('is one thing that falls: the toppled key reaches as far from its foot as the planted key stands tall, its edge and its hit\'s shape with it', () => {
@@ -419,11 +441,13 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     const T0 = body.hold, run = (over: Record<string, unknown>, now: number): Call[] => { const s = sinkOf(now); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...worded(over) }), s.sink); return s.calls; };
     const falling = run({ state: 'lie', stateSince: T0 }, T0 + 2);
     expect(falling).toHaveLength(4);
-    expect(falling[3]).toEqual({ ...falling[1]!, by: 'shapeOf' });
+    // the picture's own numbers, but for its colour: the pulse's (addendum 047, `HitFlash_rgb`)
+    const pulsed = (c: Call): Call => ({ ...c, by: 'shapeOf', numbers: c.numbers.map((n, i) => (i === 5 ? hitPulseRgb() : n)) });
+    expect(falling[3]).toEqual(pulsed(falling[1]!));
     expect(rot(falling[3]!)).toBeGreaterThan(0);
     const lying = run({ state: 'lie' }, 0);
     expect(lying).toHaveLength(3);
-    expect(lying[2]).toEqual({ ...lying[0]!, by: 'shapeOf' });
+    expect(lying[2]).toEqual(pulsed(lying[0]!));
   });
 
   // THE SIDE IT FALLS TO (the contract's word WorldItem.stand.fall, 1 to the right and -1 to the left as `facing`
@@ -549,5 +573,282 @@ describe('the standard\'s toppled key as it is cut', () => {
     // cut of the sheet of Dec 6, 2026 the two edges part by one whole pixel, the bound: the toppled tip's last column
     // is paint by the edge's level and the planted top's last row is under it.)
     expect(Math.abs(flat[1] - up[0])).toBeLessThanOrEqual(px + 1e-6);
+  });
+});
+
+// THE LYING POLE AT THE RING'S WALL (the floor reader's line of Dec 6, 2026, 5:38 PM MT: "where the other side would
+// lay the pole over the rider, stand.fall is away from him and the lying pole reaches out through the ring's wall:
+// the pole's picture wants cutting at the wall"; the lead, 6:13 PM MT: "the measure of the lying pole of the
+// standard cut at the wall of the ring, red first, in your folder"). The measure alone: how much of the toppled key,
+// as the painter lays it, lies inside the wall. No picture is cut by it: the sink cuts a picture from its foot alone.
+describe('the standard\'s lying pole at the ring\'s wall: the measure of what lies inside', () => {
+  const T0 = 100;
+  const lying = (over: Record<string, unknown> = {}, item: Record<string, unknown> = {}): WorldItem => itemOf({ ...item, stand: { how: 'lie', since: T0, fall: 1, ...over } });
+  // the toppled key as the painter lays it by this book: from its foot on the rim of the item's circle, as far as the planted key stands tall
+  const flat = book(`${P}/lie-1`)!, reach = flat.wL * (1 - flat.ax) * standardLieScale(body, book), foot = body.radiusL;
+
+  it('reads the room of a lying part alone: the L from the item\'s place to the wall on the side it fell to', () => {
+    expect(standardRoom(lying({ room: 2 }))).toBe(2);
+    expect(standardRoom(lying({ room: 0 }))).toBe(0);
+    // no word, or a word that is no length: no wall is said
+    expect(standardRoom(lying())).toBeNull();
+    for (const room of [-1, Number.NaN, Number.POSITIVE_INFINITY, '2']) expect(standardRoom(lying({ room })), String(room)).toBeNull();
+    // a part that stands or is held lies nowhere
+    for (const how of ['planted', 'held']) expect(standardRoom(itemOf({ stand: { how, since: T0, room: 2 } })), how).toBeNull();
+    expect(standardRoom(itemOf())).toBeNull();
+  });
+
+  it('measures the pole whole where no wall is said or the wall stands past its tip', () => {
+    expect(reach).toBeGreaterThan(0);
+    const whole = { footL: foot, reachL: reach, insideL: reach, share: 1 };
+    expect(standardLieInside(body, book, lying())).toEqual(whole);
+    expect(standardLieInside(body, book, lying({ room: foot + reach }))).toEqual(whole);
+    expect(standardLieInside(body, book, lying({ room: foot + 10 * reach }))).toEqual(whole);
+    // red control: a wall a hair before the tip cuts
+    expect(standardLieInside(body, book, lying({ room: foot + reach * 0.999 })).share).toBeLessThan(1);
+  });
+
+  it('measures what lies between its foot and the wall, by the share of its reach, and nothing where the wall stands at its foot or nearer', () => {
+    for (const share of [0.9, 0.5, 0.25, 0.04]) {
+      const got = standardLieInside(body, book, lying({ room: foot + reach * share }));
+      expect(got.share, String(share)).toBeCloseTo(share, 12);
+      expect(got.insideL, String(share)).toBeCloseTo(reach * share, 12);
+      expect(got.reachL).toBe(reach);
+      expect(got.footL).toBe(foot);
+    }
+    for (const room of [foot, foot / 2, 0]) expect(standardLieInside(body, book, lying({ room })), String(room)).toEqual({ footL: foot, reachL: reach, insideL: 0, share: 0 });
+    // the same to either side: the room is on the side it fell to, whichever that is and whichever it faces
+    for (const fall of [1, -1]) for (const facing of [1, -1]) expect(standardLieInside(body, book, lying({ fall, room: foot + reach / 2 }, { facing })).share, `${fall} ${facing}`).toBeCloseTo(0.5, 12);
+  });
+
+  it('measures the pole at the size the item is drawn: a larger standard has its foot farther out and reaches farther', () => {
+    const twice = standardLieInside(body, book, lying({ room: 2 * (foot + reach / 2) }, { size: 2 * body.radiusL }));
+    expect(twice.footL).toBeCloseTo(2 * foot, 12);
+    expect(twice.reachL).toBeCloseTo(2 * reach, 12);
+    expect(twice.share).toBeCloseTo(0.5, 12);
+    // red control: the same room on the standard at its own size is past the half
+    expect(standardLieInside(body, book, lying({ room: 2 * (foot + reach / 2) })).share).toBeGreaterThan(0.5);
+  });
+
+  it('measures the part\'s own toppled key by the kept reach of its pictures, and lays every picture as before the measure where the book holds no stake of the wall', () => {
+    // tops.json, read from the pictures: the toppled key's reach out from its foot, in L
+    const kept = partReach(P).keys['lie-1']![0]![1];
+    const px = wholePart(P).size.L / wholePart(P).size.px;
+    const real: FrameBook = (name) => (name === `${P}/lie-1` ? { wL: kept, hL: 1, ax: 0, ay: 1 } : name === `${P}/stand-${body.ripple[0]}` ? { wL: 1, hL: kept, ax: 0.5, ay: 1 } : null);
+    const half = standardLieInside(body, real, lying({ room: body.radiusL + kept / 2 }));
+    expect(half.reachL).toBeCloseTo(kept, 9);
+    expect(half.insideL).toBeCloseTo(kept / 2, 9);
+    expect(kept).toBeGreaterThan(100 * px);
+    // the measure cuts no picture: by a book that holds no stake of the wall, an item with the room lays what the
+    // same item lays without it, call for call (by a book that holds them it rests on their tips: the block below)
+    const bare: FrameBook = (name) => (name.startsWith(`${RING_WALL.part}/`) ? null : book(name));
+    const lay = (item: WorldItem, now: number): Call[] => { const { calls, sink } = sinkOf(now); standardPainter(body, bare)(item, sink); return calls; };
+    for (const now of [T0, T0 + 1, T0 + body.fall, T0 + 2 * body.fall + 1]) {
+      expect(lay(lying({ room: foot + reach / 4 }), now), String(now)).toEqual(lay(lying(), now));
+      expect(lay(lying(), now).length, String(now)).toBeGreaterThan(0);
+    }
+  });
+});
+
+// THE STANDARD AT THE WALL (the lead's ruling of Dec 6, 2026, 6:36 PM MT, on the look's fourth panel: "no cut;
+// where the lying key would cross the line of the wall, the planted key tips toward the wall only until the pole
+// rests on the tips of the stakes, cloth and skull over the wall ... Elsewhere the lying key as today. It must
+// still fall away from the rider (l.151) ... hold it with a test"). The word `room` is handed here by the test:
+// no rules and no scene write it on the tree this was written on.
+describe('the standard at the ring\'s wall: where the lying pole would cross the wall it rests on the tips of the stakes', () => {
+  const T0 = 100, QUARTER = Math.PI / 2, quick = body.fall, X = 3;
+  const stake = (i: number): string => `${RING_WALL.part}/${RING_WALL.frames.stake}${i}`;
+  // twelve stakes of unequal heights over their feet, as the wall's are
+  const heights = Array.from({ length: RING_WALL.stakes }, (_, i) => 0.7 + 0.02 * i);
+  const walled: FrameBook = (name) => {
+    if (!name.startsWith(`${RING_WALL.part}/`)) return book(name);
+    const i = heights.findIndex((_, k) => stake(k) === name);
+    return i < 0 ? null : { wL: 0.14, hL: heights[i]! / 0.9, ax: 0.5, ay: 0.9 };
+  };
+  const bare: FrameBook = (name) => (name.startsWith(`${RING_WALL.part}/`) ? null : book(name));
+  const tips = heights.reduce((a, b) => a + b, 0) / heights.length - RING_WALL.sinkL / 2;
+  const flat = book(`${P}/lie-1`)!, reach = flat.wL * (1 - flat.ax) * standardLieScale(body, book), foot = body.radiusL;
+  const lying = (over: Record<string, unknown> = {}, item: Record<string, unknown> = {}): WorldItem => itemOf({ ...item, stand: { how: 'lie', since: T0, fall: 1, ...over } });
+  const lay = (item: WorldItem, now: number, held: FrameBook = walled): Call[] => { const { calls, sink } = sinkOf(now); standardPainter(body, held)(item, sink); return calls; };
+  const rot = (c: Call): number => c.numbers[4]!;
+  const keyOf = (calls: Call[]): Call => calls.find((c) => c.frame !== SHADOW_FRAME)!;
+  /** The ticks of a fall, a rest, a bounce and a long lying. */
+  const TICKS = [0, 1, 2, Math.floor(quick / 2), quick - 1, quick, quick + 1, quick + Math.floor(quick / 2), 2 * quick, 2 * quick + 1, 3 * quick, 100_000];
+  /** The rooms: at its foot and nearer, a little past it, further, a hair before the lying pole's tip. */
+  const NEAR = [foot + 0.1, foot + 0.3, foot + 0.47, foot + 1, foot + 2];
+
+  it('reads how high the pole rests from the wall\'s own stakes: the middle of their uneven tips, and nothing where the book holds no stake', () => {
+    expect(tips).toBeGreaterThan(0);
+    expect(standardTipsL(walled)).toBeCloseTo(tips, 12);
+    expect(standardTipsL(bare)).toBeNull();
+    // one stake of the twelve not in the book: no height is said
+    for (const lost of [0, RING_WALL.stakes - 1]) expect(standardTipsL((name) => (name === stake(lost) ? null : walled(name))), String(lost)).toBeNull();
+    // red control: taller stakes, a higher rest
+    expect(standardTipsL((name) => { const f = walled(name); return f && name.startsWith(`${RING_WALL.part}/`) ? { ...f, hL: f.hL * 2 } : f; })!).toBeGreaterThan(tips);
+    // the game's own wall (the pack on disk): lower than the pole stands tall, so the pole can rest on it
+    const pack = (JSON.parse(readFileSync(join(ROOT, 'public/assets', keys.pack, 'pack.json'), 'utf8')) as { frames: Record<string, { wL: number; hL: number; ax: number; ay: number }> }).frames;
+    const real: FrameBook = (name) => pack[name] ?? null;
+    const up = real(`${P}/stand-${body.ripple[0]}`)!;
+    expect(standardTipsL(real)).not.toBeNull();
+    expect(standardTipsL(real)!).toBeGreaterThan(0);
+    expect(standardTipsL(real)!).toBeLessThan(up.hL * up.ay / 2);
+  });
+
+  it('says no rest where the lying key crosses no wall: no room said, a wall at its tip or past it, a part that stands or is held, a book with no stake', () => {
+    expect(standardRestTurn(body, walled, lying())).toBeNull();
+    for (const room of [foot + reach, foot + reach + 0.001, foot + 10 * reach]) expect(standardRestTurn(body, walled, lying({ room })), String(room)).toBeNull();
+    for (const how of ['planted', 'held']) expect(standardRestTurn(body, walled, itemOf({ stand: { how, since: T0, room: foot + 0.3 } })), how).toBeNull();
+    expect(standardRestTurn(body, bare, lying({ room: foot + 0.3 }))).toBeNull();
+    // red control: the same room by the book that holds the stakes
+    expect(standardRestTurn(body, walled, lying({ room: foot + 0.3 }))).not.toBeNull();
+    // and there it lies as today, call for call
+    for (const t of TICKS) {
+      expect(lay(lying({ room: foot + reach }), T0 + t), `tick ${t}`).toEqual(lay(lying(), T0 + t));
+      expect(lay(lying({ room: foot + 0.3 }), T0 + t, bare), `tick ${t}, no stake`).toEqual(lay(lying(), T0 + t, bare));
+    }
+  });
+
+  it('rests where the pole, turned about its foot on the rim of the side it fell to, meets the tips: the nearer the wall the less it tips, upright where the wall stands at its foot', () => {
+    let last = 0;
+    for (const room of NEAR) {
+      const rest = standardRestTurn(body, walled, lying({ room }))!;
+      // the pole passes over the tips at the wall's line
+      expect(Math.tan(rest), String(room)).toBeCloseTo((room - foot) / tips, 9);
+      expect(rest).toBeGreaterThan(last);
+      expect(rest).toBeLessThan(QUARTER);
+      last = rest;
+    }
+    // a wall so far that the pole's tip comes down before it reaches over the tips: the tip leans against the stakes
+    const far = foot + reach - 0.01, leant = standardRestTurn(body, walled, lying({ room: far }))!;
+    expect(Math.hypot(far - foot, tips)).toBeGreaterThan(reach);
+    expect(Math.sin(leant)).toBeCloseTo((far - foot) / reach, 9);
+    expect(leant).toBeGreaterThan(last);
+    expect(leant).toBeLessThan(QUARTER);
+    // one rule on both sides of that place: no jump
+    const join = Math.sqrt(reach * reach - tips * tips);
+    expect(standardRestTurn(body, walled, lying({ room: foot + join - 1e-7 }))!).toBeCloseTo(standardRestTurn(body, walled, lying({ room: foot + join + 1e-7 }))!, 6);
+    // the wall at its foot or nearer: it cannot tip
+    for (const room of [foot, foot / 2, 0]) expect(standardRestTurn(body, walled, lying({ room })), String(room)).toBe(0);
+    // the same to either side, whichever it faces
+    for (const fall of [1, -1]) for (const facing of [1, -1]) expect(standardRestTurn(body, walled, lying({ fall, room: foot + 0.3 }, { facing })), `${fall} ${facing}`).toBe(standardRestTurn(body, walled, lying({ room: foot + 0.3 })));
+    // a larger standard: its foot farther out and its pole longer; the wall's stakes as tall as they are
+    const twice = standardRestTurn(body, walled, lying({ room: 2 * foot + 0.3 }, { size: 2 * body.radiusL }))!;
+    expect(Math.tan(twice)).toBeCloseTo(0.3 / tips, 9);
+  });
+
+  it('tips as today until the pole meets the tips, then rests there in a planted key that holds still, the skull bouncing once off the stakes; it never shows the toppled key and never comes under the tips', () => {
+    for (const room of NEAR) {
+      const item = lying({ room }), rest = standardRestTurn(body, walled, item)!;
+      const land = quick * Math.sqrt(rest / QUARTER);
+      let lifted = 0, still: string | null = null;
+      for (const t of [...TICKS, Math.ceil(land), Math.ceil(land) + 1, Math.ceil(land) + quick - 1, Math.ceil(land) + quick]) {
+        const c = lay(item, T0 + t), what = `room ${room}, tick ${t}`;
+        // falling: what a standard with no wall lays on that tick, call for call (it faces the side it falls to: no foot slides)
+        if (t < land) { expect(c, what).toEqual(lay(lying(), T0 + t)); continue; }
+        expect(c.map((k) => k.frame), what).toEqual([SHADOW_FRAME, c[1]!.frame, c[1]!.frame.replace(`${P}/`, `${P}/edge-`)]);
+        expect(c[1]!.frame.startsWith(`${P}/stand-`), what).toBe(true);
+        const key = c[1]!, edge = c[2]!;
+        expect(key.frame.includes('/lie-'), what).toBe(false);
+        // the cloth holds still from the tick it landed
+        still ??= key.frame;
+        expect(key.frame, what).toBe(still);
+        // its foot on the rim of the side it fell to, its edge with it
+        expect(key.numbers[0], what).toBeCloseTo(X + foot, 12);
+        expect(edge.numbers[0], what).toBe(key.numbers[0]);
+        expect(rot(edge), what).toBe(rot(key));
+        // at the rest, or lifted off the stakes by the bounce: never further down, never past upright
+        expect(rot(key), what).toBeLessThanOrEqual(rest);
+        expect(rot(key), what).toBeGreaterThanOrEqual(Math.max(0, rest - QUARTER / 10));
+        if (t - land > 0 && t - land < quick) { if (rot(key) < rest) lifted += 1; } else if (t - land >= quick) expect(rot(key), what).toBe(rest);
+        // the pole over the wall's line: never under the tips
+        if (rot(key) > 0 && reach * Math.sin(rot(key)) >= room - foot) expect((room - foot) / Math.tan(rot(key)), what).toBeGreaterThanOrEqual(tips - 1e-9);
+        // a leaning thing casts the shadow of what stands of it
+        expect(c[0]!.numbers[6]!, what).toBeCloseTo(lay(itemOf(), T0 + t)[0]!.numbers[6]! * (1 - rot(key) / QUARTER), 12);
+      }
+      expect(lifted, `room ${room}`).toBeGreaterThan(0);
+    }
+    // no tick of its fall said: it rests, as a lying one lies
+    const c = lay(itemOf({ stand: { how: 'lie', fall: 1, room: foot + 0.3 } }), 5000);
+    expect(rot(keyOf(c))).toBe(standardRestTurn(body, walled, lying({ room: foot + 0.3 })));
+    expect(keyOf(c).frame.includes('/stand-')).toBe(true);
+  });
+
+  it('is heaved upright from where it rests: from the rest on the first tick of the heave, less turned each tick, upright in the ticks of his stamp as a lying one is', () => {
+    const raise = 2 * quick + 40, until = T0 + raise, from = until - 2 * quick;
+    for (const room of NEAR) for (const facing of [1, -1]) {
+      const item = lying({ room, until }, { facing }), rest = standardRestTurn(body, walled, item)!;
+      let last = rest + 1e-9;
+      for (let now = from; now < until - quick; now++) {
+        const key = keyOf(lay(item, now)), what = `room ${room}, facing ${facing}, tick ${now - from} of the heave`;
+        if (now === from) expect(rot(key), what).toBe(rest);
+        expect(key.frame.includes('/stand-'), what).toBe(true);
+        expect(rot(key), what).toBeLessThan(last);
+        expect(rot(key), what).toBeGreaterThan(0);
+        // its foot goes back from the rim it fell to toward the rim it faces, by the share of the rest it has still turned
+        expect(key.numbers[0], what).toBeCloseTo(X + foot * (facing + (1 - facing) * rot(key) / rest), 9);
+        last = rot(key);
+      }
+      // the stamp: upright, as a standard with no wall, call for call
+      for (let now = until - quick; now <= until; now++) expect(lay(item, now), `tick ${now}`).toEqual(lay(lying({ until }, { facing }), now));
+      // and it rested until the heave
+      expect(rot(keyOf(lay(item, from - 1)))).toBe(rest);
+    }
+  });
+
+  // THE CARD, game-plan/boss-cards/LA1-borderland-keep.md l.151: a toppled standard never falls on the rider. The
+  // rules name the side (`stand.fall`, away from him); the painter tips to that side alone, and the wall's word
+  // only shortens the turn: no room, however small, turns the pole to the rider's side or past upright toward him.
+  it('still falls away from the rider at the wall: by every room it turns to the side its word names and to no other, its foot between its two rims, its tip never on the rider\'s side of its foot', () => {
+    const raise = 4 * quick + 40;
+    const rooms = [undefined, 0, foot / 2, foot, ...NEAR, foot + reach - 0.01, foot + reach, foot + 2 * reach];
+    let seen = 0, leant = 0;
+    for (const rider of [1, -1]) for (const facing of [1, -1]) for (const room of rooms) for (const heaved of [false, true]) {
+      const fall = -rider;
+      const item = itemOf({ facing, stand: { how: 'lie', since: T0, fall, ...(room === undefined ? {} : { room }), ...(heaved ? { until: T0 + raise } : {}) } });
+      const ticks = heaved ? Array.from({ length: raise + 2 }, (_, t) => t) : TICKS;
+      for (const t of ticks) {
+        const c = lay(item, T0 + t), what = `rider ${rider}, facing ${facing}, room ${room}, tick ${t}${heaved ? ' of a heave' : ''}`;
+        expect(c.length, what).toBeGreaterThan(0);
+        const key = keyOf(c), lies = key.frame.includes('/lie-');
+        // the turn: toward the side it falls to, or none; the skull's bounce off the ground alone lifts a LYING key, whose picture lies to that side whole
+        if (lies) expect(Math.sign(key.numbers[2]!), what).toBe(fall);
+        else expect(rot(key) * fall, what).toBeGreaterThanOrEqual(0);
+        // the pole's tip, by the turn of a planted key about its foot: on the foot's line or on the far side of it from the rider
+        if (!lies) expect(Math.sin(rot(key)) * rider, what).toBeLessThanOrEqual(0);
+        // the foot: on its own circle, never past the rim it faces or the rim it falls to
+        expect(Math.abs(key.numbers[0]! - X), what).toBeLessThanOrEqual(foot + 1e-9);
+        // down or at rest for good: on the rim of the side it fell to, wherever the rider stood
+        if (!heaved && t >= 2 * quick && (lies || rot(key) !== 0)) expect(key.numbers[0], what).toBeCloseTo(X + fall * foot, 9);
+        if (!lies && rot(key) !== 0) leant += 1;
+        seen += 1;
+      }
+      // and the rider on the other side with the same wall's word is the mirror of it: the room chooses no side
+      const other = itemOf({ facing: -facing, stand: { how: 'lie', since: T0, fall: -fall, ...(room === undefined ? {} : { room }), ...(heaved ? { until: T0 + raise } : {}) } });
+      for (const t of TICKS) {
+        const a = lay(item, T0 + t).filter((k) => k.frame !== SHADOW_FRAME), b = lay(other, T0 + t).filter((k) => k.frame !== SHADOW_FRAME);
+        expect(b.map((k) => k.frame), `mirror ${rider} ${facing} ${room} ${t}`).toEqual(a.map((k) => k.frame));
+        b.forEach((k, i) => { expect(k.numbers[0]! - X).toBeCloseTo(-(a[i]!.numbers[0]! - X), 9); expect(rot(k)).toBeCloseTo(-rot(a[i]!), 12); expect(k.numbers[2]).toBeCloseTo(-a[i]!.numbers[2]!, 9); });
+      }
+    }
+    expect(seen).toBeGreaterThan(1000);
+    expect(leant).toBeGreaterThan(100);
+  });
+
+  it('rests on, as strong as its dead boss, where it rested when he died; a standard that stood when he died reads no room', () => {
+    const room = foot + 0.3, rest = standardRestTurn(body, walled, lying({ room }))!;
+    const dead = T0 + 4 * quick, d = body.death;
+    for (const u of [0, 1, Math.floor(d.fall / 2), d.fall - 1]) {
+      const c = lay(lying({ room }, { deadAt: dead }), dead + d.hitstop + u);
+      if (body.strengthAt(u) <= 0) { expect(c).toEqual([]); continue; }
+      const key = keyOf(c);
+      expect(key.frame.includes('/stand-'), String(u)).toBe(true);
+      expect(rot(key), String(u)).toBe(rest);
+      expect(key.numbers[6], String(u)).toBeCloseTo(body.strengthAt(u), 12);
+    }
+    // through the hitstop: the picture of the tick he died
+    expect(lay(lying({ room }, { deadAt: dead }), dead + 1)).toEqual(lay(lying({ room }), dead));
+    // NOT CURED, held here so that the cure is seen: a planted standard of a dead boss falls with no word of the wall
+    const stood = (over: Record<string, unknown>) => lay(itemOf({ deadAt: dead, stand: { how: 'planted', since: T0, ...over } }), dead + d.hitstop + d.down);
+    expect(stood({ room })).toEqual(stood({}));
   });
 });

@@ -1,11 +1,11 @@
 {
- "tree": "9627f7df41611dbbb0371b3bcee6412ec506b40a, no uncommitted file of src/ or assets-src/",
+ "tree": "86875d31a3cd47a200396ff077560f26f3bb0cb5, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
  "sources": {
-  "src/world/bodies/plan.ts": "789a37d57bc28b16ce7087c7dc971733068e91fe3430e57c6cbb6fd1c2471f5d",
-  "src/world/bodies/index.ts": "189c3aae4b6dc6d002a4fdefa23a0a254dea02a035db7c232516e6b611a02bce",
+  "src/world/bodies/plan.ts": "f1b4dc1dc85b1034b25e94bb9c8cfea952f223e34793fcb58bb46337613629d9",
+  "src/world/bodies/index.ts": "d9997e1f450d062bbe17d20905da89f73ff82343415a63356df67ee9fbe0482f",
   "src/world/bodies/big/index.ts": "460b3b0671948b29ebb8460f79af8fb052036bd45b03f43e9b8dfc81643fbe6d"
  },
  "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",

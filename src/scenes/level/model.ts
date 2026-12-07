@@ -12,7 +12,7 @@ import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entr
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -443,19 +443,27 @@ export class SceneModel {
   private readonly shortShow = shortShowTicks();
   /**
    * How many ticks a shape that left the rules' list is listed on: the scene's short time (SHAPE_KEPT_S); a
-   * mutation line's circle of one tick, a burst's life less its own tick, so that it is listed on the very
-   * ticks the burst of a death of its tick is (kit/REQUESTS.md R91, the lead's ruling of Dec 4, 2026, 7:51 AM
-   * MT, the effects' painter's ask: "the blight's stain on the floor lasts as long as the splash on the dying
-   * body"). Counted on the scene's own clock, as the burst's life is: where the world stands at a gate both
-   * run on by the gate's ticks (shapes, "a short show of the rules").
+   * mutation line's circle of one tick, the flash's own life less its own tick (kit/REQUESTS.md R91, the
+   * lead's ruling of Dec 4, 2026, 7:51 AM MT, the effects' painter's ask: the circle listed `LIFE_S.burst`).
+   * THE LEAD'S RULING OF Dec 7, 2026, 3:12 AM MT: "keptAfter gives a one-tick circle of a line LIFE_S.burst
+   * less one again": since the death's burst lives the plan's Steel fade (deathBurst, below) the circle had
+   * followed it, and every line's flash (the Storm's strike, the breath, the pulse), which its painter plays
+   * over the kept time (keptUntil), showed longer and ran slower. The two lives are apart now: R91's own
+   * sentence, "the blight's stain on the floor lasts as long as the splash on the dying body", is no longer
+   * so (the stain ends first); the Blight's burst at a death is drawn from the `burst` item and is not cut.
+   * Counted on the scene's own clock, as the burst's life is: where the world stands at a gate both run on
+   * by the gate's ticks (shapes, "a short show of the rules").
    */
   /**
-   * True for a SHORT SHOW of the rules: a weapon's shape that the scene lets run out on its own clock where
-   * the world stands (the effects' painter's ask of Dec 6, 2026, 1:13 AM MT, on the knight's stroke caught on
-   * the step a level is earned and hung behind the cards for the whole hand; the lead's ruling of 1:12 AM MT:
-   * "the scene lets a short show of the rules run out on its own clock while the hand is open"). Its `t`
-   * goes on by the gate's ticks, it ends, it is kept its kept time and is listed no more; when the world goes
-   * on it does not come back, and one the hand closed on halfway goes on from where the picture left it.
+   * True for a SHORT SHOW of the rules: a weapon's shape that the scene MAY let run out on its own clock
+   * where the world stands (the effects' painter's ask of Dec 6, 2026, 1:13 AM MT, on the knight's stroke
+   * caught on the step a level is earned and hung behind the cards for the whole hand; the lead's ruling of
+   * 1:12 AM MT: "the scene lets a short show of the rules run out on its own clock while the hand is open").
+   * WHICH SHOW RUNS, AND WHEN, is the word of kinds.ts (SHOW_RUNS_OUT_WHEN; the lead's order of Dec 7, 2026,
+   * 2:23 AM MT: a show that ran out under a hand still struck when the world went on, with no picture):
+   * today one on its last tick when the world stops, and every one after a run's end; a show with life left
+   * stands with the world and goes on from where it stood. Where it runs, its `t` goes on by the gate's
+   * ticks, it ends, it is kept its kept time and is listed no more.
    * A show is one whose END THE RULES HAVE TOLD and whose whole life is short (kinds.ts, shortShowTicks):
    *  - its `until` lies ahead of the world's tick, or it was such a show a tick ago and its `until` stands
    *    (its last tick); or it is a mutation line's circle of one tick (isLineFlash, R91, a reading the scene
@@ -489,7 +497,7 @@ export class SceneModel {
     if (isShapeKeptItsLife(it.look, it.shape) && it.state === SHAPE_LIVE && it.stateSince !== undefined && it.until !== undefined) {
       return Math.max(0, it.until - it.stateSince + 1);
     }
-    return isLineFlash(it) ? this.deathBurst - 1 : this.shapeKept;
+    return isLineFlash(it) ? this.life.burst - 1 : this.shapeKept;
   }
   /**
    * The Unbroken Charge's block (kinds.ts, CHARGE_BLOCK): the tick of the rules' last beat `block` of the
@@ -767,9 +775,9 @@ export class SceneModel {
     number: ticksOf(LIFE_S.number),
   };
   /**
-   * The ticks the burst at a death lives, and a line's kept circle of one tick beside it a tick less (R91): the
-   * plan's Steel fade by the data's name (kinds.ts, deathBurstTicks), one life for every form. `life.burst`
-   * above is the stand-in's own figure and stays in the chest ring's sum alone.
+   * The ticks the burst at a death lives: the plan's Steel fade by the data's name (kinds.ts,
+   * deathBurstTicks), one life for every form. `life.burst` above is the stand-in's own figure and stays in
+   * the chest ring's sum and in the kept time of a line's circle of one tick (keptAfter).
    */
   private readonly deathBurst = deathBurstTicks();
   /** The word of the player's Damage numbers (setDamageNumbers); the setting's start until it is handed. */
@@ -1487,20 +1495,25 @@ export class SceneModel {
       let seen = this.shapesSeen.get(sh.id);
       const follows = seen !== undefined && seen.tick === now - 1;
       const again = seen !== undefined && seen.tick === now;
-      const fresh = seen === undefined;
       if (!seen) {
-        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, runs: false, base: 0, left: -1 };
+        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1 };
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
       const px = it.x;
       const py = it.y;
       shapeInto(it, sh);
-      if (fresh || !again) {
-        // A short show of the rules (shapes): its end is told and its whole life is short. Its clock begins
-        // at what the world has stood by now; a shape whose end the rules move begins anew at each move.
-        const runs = this.isShortShow(sh, it, now, seen.runs && seen.until === sh.until);
+      {
+        // A short show of the rules (shapes): its end is told and its whole life is short. WHETHER IT RUNS
+        // OUT on the scene's clock where the world stands is the word of kinds.ts (SHOW_RUNS_OUT_WHEN; the
+        // lead's order of Dec 7, 2026, 2:23 AM MT): with life left in the world it stands with the world;
+        // on its last tick, or after a run's end, it runs. Its clock begins at what the world has stood by
+        // the step it begins to run; a shape whose end the rules move begins anew at each move. Asked at
+        // every step the scene is told of, a held one too: a run may end on a step the world does not move in.
+        const show = this.isShortShow(sh, it, now, seen.show && seen.until === sh.until);
+        const runs = show && showRunsOut(sh.until <= now, state.run.end !== null);
         if (!runs || !seen.runs || seen.until !== sh.until) seen.base = this.stoodBefore + this.stoodFor(state);
+        seen.show = show;
         seen.runs = runs;
         seen.until = sh.until;
       }
@@ -4347,10 +4360,15 @@ export class SceneModel {
       if (blocking && sh.phase === CHARGE_ARMED && sh.weapon === CHARGE_LOOK && sh.shape.kind === CHARGE_SHIELD_SHAPE) continue;
       const seen = this.shapesSeen.get(sh.id);
       const kept = seen !== undefined && seen.tick === now;
-      // A short show of the rules runs on by the scene's own clock: `off` is what that clock is ahead of the
-      // world's tick for it. One that has run out and spent its kept time is listed no more, though the
-      // rules list it still.
-      const off = kept && seen.runs ? stood - seen.base : 0;
+      // A short show of the rules that RUNS (kinds.ts, SHOW_RUNS_OUT_WHEN: on its last tick, or after a run's
+      // end) runs on by the scene's own clock: `off` is what that clock is ahead of the world's tick for it.
+      // One that has run out and spent its kept time is listed no more, though the rules list it still (on
+      // its last tick they list it no more once the world goes on). A show with life left has no `off`: it
+      // is listed as the rules say it, at every step the world stands and on every tick after.
+      // AFTER A RUN'S END the scene may be told no step (the app takes none of the rules, model.ts,
+      // stoodFor): a show the scene last saw standing runs from that last step, by the same word.
+      const runs = kept && (seen.runs || (seen.show && showRunsOut(sh.until <= now, state.run.end !== null)));
+      const off = runs ? stood - seen.base : 0;
       const ended = off > 0 && now > sh.until - off;
       if (ended && now - (sh.until - off) > this.keptAfter(seen!.item)) continue;
       const it = this.item('shape', sh.id, 0, 0, 0);
@@ -5270,11 +5288,24 @@ function isLineFlash(it: DrawItem): boolean {
   return it.shape === 'circle' && it.until !== undefined && it.until === it.stateSince && isMutationLine(it.look);
 }
 
+/**
+ * Whether a short show of the rules runs out on the scene's own clock where the world stands, by the word of
+ * kinds.ts (SHOW_RUNS_OUT_WHEN): `spent` is true of it on its last tick; `ended` after a run's end.
+ */
+function showRunsOut(spent: boolean, ended: boolean): boolean {
+  if (SHOW_RUNS_OUT_WHEN === SHOW_RUNS_OUT.always) return true;
+  if (ended) return true;
+  return SHOW_RUNS_OUT_WHEN === SHOW_RUNS_OUT.spent && spent;
+}
+
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
-  /** The rules' `until` of it at `tick`, and whether it is a short show of the rules (SceneModel.isShortShow). */
-  until: number; runs: boolean;
+  /**
+   * The rules' `until` of it at `tick`; whether it is a short show of the rules (SceneModel.isShortShow); and
+   * whether it RUNS OUT on the scene's own clock where the world stands (kinds.ts, SHOW_RUNS_OUT_WHEN).
+   */
+  until: number; show: boolean; runs: boolean;
   /** What the world had stood, in the gate's ticks, when its show's clock began; and when it left the rules' list, -1 while it is in it. */
   base: number; left: number;
 }
