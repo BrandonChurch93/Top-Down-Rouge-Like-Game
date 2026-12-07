@@ -25,8 +25,8 @@ export interface Blast {
   taken: number[];
   /** The tick it was cast, and its own number for the scene (frame.ts, nameOf). */
   cast: number; n: number;
-  // `quiver`: true, only on a blast of the Fireball's Quiver extras (asQuiver, below; read by isQuiver): the
-  // cap of the Quiver's hits on one foe holds for it. No other blast carries the key.
+  // `quiver`: true, only on a blast of the Quiver's extras, the Fireball's or the Comet Flail's (asQuiver,
+  // below; read by isQuiver): the cap of the Quiver's hits on one foe holds for it. No other blast carries the key.
 }
 
 /** True for a blast of the Quiver's extras. */
@@ -41,10 +41,10 @@ const isQuiver = (b: Blast): boolean => b['quiver'] === true;
  * Quivers extras of one cast a foe takes at most ONE hit at the share, from the first extra in spawn order
  * that holds it; the later extras pass that foe by and still hit every other foe they hold. The first balls
  * whole hit is untouched, and so are the evolved weapons own four outer blasts". The mark stands on the
- * Quiver's blasts alone, so a cast without the Quiver is written as it was. The Comet Flail's blasts carry no
- * mark (comet_flail.ts; the ruling: "Nothing built on any other weapon before my word").
+ * Quiver's blasts alone, so a cast without the Quiver is written as it was. Shared with the Comet Flail, whose
+ * extra balls take this rule by the lead's ruling of Dec 7, 2026, 1:43 PM MT (comet_flail.ts).
  */
-function asQuiver(blasts: Blast[]): Blast[] {
+export function asQuiver(blasts: Blast[]): Blast[] {
   return blasts.map((b) => ({ ...b, quiver: true }));
 }
 
@@ -102,9 +102,12 @@ export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, 
  * before it (tests/sim/weapons/fireball_quiver_spots.test.ts).
  * PICK ("the densest again, the search as built", where the Mire's own "densest again" is its first spot
  * once more): the search as it was built, the densest spot no ball of the cast has taken, so that a lone foe
- * takes the balls it took before the ruling. To undo: `?? first` in place of the second search.
+ * takes the balls it took before the ruling. To undo: `?? first` in place of the second search. The lead's
+ * word on it, Dec 7, 2026, 1:43 PM MT: "YES as a working pick: the fallback is the search as built (the next
+ * densest spot of BALANCE-weapons.md l.346), not the densest again of the Mire".
+ * Shared with the Comet Flail, with its own blast radius (comet_flail.ts).
  */
-function quiverSpots(f: Fire, first: Vec, radius: number): Vec[] {
+export function quiverSpots(f: Fire, first: Vec, radius: number): Vec[] {
   const used: Vec[] = [first];
   const gap = planWord('w_mire_place_gap_radii') * radius;
   for (let i = 0; i < f.d.extraCount; i++) {
