@@ -7914,6 +7914,59 @@
     },
     "setting": "land_rule_damage_share"
   },
+  "landRuleNames": {
+    "blank": "rule",
+    "byLand": {
+      "LA2": {
+        "key": "menu.codex.rule_la2",
+        "land": "LA2",
+        "number": 2
+      },
+      "LA3": {
+        "key": "menu.codex.rule_la3",
+        "land": "LA3",
+        "number": 3
+      },
+      "LA4": {
+        "key": "menu.codex.rule_la4",
+        "land": "LA4",
+        "number": 4
+      },
+      "LA5": {
+        "key": "menu.codex.rule_la5",
+        "land": "LA5",
+        "number": 5
+      },
+      "LA6": {
+        "key": "menu.codex.rule_la6",
+        "land": "LA6",
+        "number": 6
+      },
+      "LA7": {
+        "key": "menu.codex.rule_la7",
+        "land": "LA7",
+        "number": 7
+      },
+      "LA8": {
+        "key": "menu.codex.rule_la8",
+        "land": "LA8",
+        "number": 8
+      }
+    },
+    "order": [
+      "LA2",
+      "LA3",
+      "LA4",
+      "LA5",
+      "LA6",
+      "LA7",
+      "LA8"
+    ],
+    "run": "`menu.codex.rule_la2` to `_la8`",
+    "without": [
+      "LA1"
+    ]
+  },
   "landRuleTargets": {
     "levels": {
       "from": 4,
