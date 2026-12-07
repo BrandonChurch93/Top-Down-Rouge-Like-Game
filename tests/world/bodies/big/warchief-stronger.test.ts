@@ -49,7 +49,7 @@ interface Frame { name: string; file: string; anchor?: [number, number]; canvas?
 interface Part { size: { px: number; L: number }; anchor: [number, number]; frames: Frame[]; looks: { sets: Record<string, string[]> }[] }
 interface Canvas { width: number; height: number; footX: number; footY: number }
 interface Index { canvas: Canvas; keys: Record<string, { box: [number, number, number, number]; canvas?: Canvas }> }
-interface Spec { canvases?: Record<string, Canvas> }
+interface Spec { canvases?: Record<string, Canvas>; reach?: Record<string, string> }
 const read = <T>(part: string, file: string): T => JSON.parse(readFileSync(`assets-src/${part}/${file}`, 'utf8')) as T;
 const clipOf = (key: string): string => key.slice(0, key.lastIndexOf('-'));
 
@@ -93,8 +93,9 @@ describe('the stronger Warchief\'s keys', () => {
         }
         if (own) {
           larger += 1;
-          // a larger canvas is for a clip the stronger form alone shows: no key of the plain form moved
-          expect(name === P ? strongerKey(key) : strongerStandardKey(key), key).toBe(true);
+          // a larger canvas is for a clip the stronger form alone shows, or for a toppled key cut to the planted key's
+          // reach (keys.json `reach`, cut-keys.py of the standard): no other key of the plain form moved
+          expect((name === P ? strongerKey(key) : strongerStandardKey(key)) || spec.reach?.[key] !== undefined, key).toBe(true);
           expect(own.width >= index.canvas.width && own.height >= index.canvas.height, key).toBe(true);
         }
       }

@@ -74,19 +74,24 @@
 // the stop edge inside the fan"; l.389: "A 0.75 L wide fixed-length beam sweeps the marked angle at steady
 // pace; only the beam hurts"). Asked by the word of the beam after the sweep's (numbers.ts, SWEEP.asBeam)
 // with the beam's breadth handed beside it (`part.wide`), on a cone with no hole narrower than a half turn:
-//   - THE FAN is the rules' (src/sim/boss/lords/sovereign.ts, borealSweep, READ): the cone of the beam's whole
-//     sweep, "its two straight edges half a beam's width outside the beam's first and last middle lines ...
-//     the same cone drawn from a point behind the foot". So the foot the beam turns about lies half the
-//     breadth over the sine of the fan's half angle up the fan's middle from its apex, and the beam is as
-//     long as the fan's reach less that way;
+//   - THE FAN is the plan's cone (the contract builder's mails of Dec 6, 2026, 11:58 AM and 12:03 PM MT;
+//     src/sim/contract/marks.ts, inBeamPrint and markPadOf): the beam turns about the fan's own POINT, a
+//     capsule whose middle line runs from half its breadth to the reach less half its breadth, from one side
+//     of the fan to the other, the sides themselves included. So half of it hurts outside the cone at each
+//     side and round about the point, and THE MARK IS THE PRINT (the lead's order of 11:59 AM MT: "the printed
+//     fan is the plan s cone widened by half of part.wide a side and round about its point, the rim not moved
+//     out"): its wash, its two edges and its pale line are laid on the print's grown outline from the tell's
+//     first tick (shapes.ts, Card `pad`; paint.ts, printed), so what the tell prints covers every place the
+//     live beam hurts. (Before this the fan was read as the rules' wider cone about the whole sweep, LORD 59,
+//     and the foot lay up its middle.)
 //   - THE TELL: one stripe in the thin edge's place, in the shape the rules' beam hurts in (its breadth,
 //     from the foot to its length, round at both ends inside that length: src/sim/boss/lords/geometry.ts,
 //     lane, READ; GAME-PLAN-settings.md l.154, the Bolt's track: "two ends are round, a half circle of the
 //     track's width, and the surround follows round them"), `Bright interior motion` at full strength in the
 //     front's dark surround (l.137; l.146 "Do not widen the hitbox": the card's breadth, not grown), each
 //     laid once on every place (shapes.ts, fill). Its middle line turns about the foot from the card's entering
-//     side's to its far side's at a steady pace (no slide: its outer side lies on the card's side at the
-//     first frame and at the end, inside the painted fan). NO fill is laid behind it;
+//     side's to its far side's at a steady pace (no slide: its middle line lies on the card's side at the
+//     first frame and at the end, half of it outside the plan's cone and inside the print). NO fill is laid behind it;
 //   - THE STRIKE: the whole fan's wash and rim (the mark's own painter) and the core at its whole strength
 //     once on the beam's own shape where the rules hold it (`part.angle`, its middle line): only the beam hurts.
 //     PICK (no line says what the live beam's ground wears): the strike's look of the thin edge's, on the
@@ -120,9 +125,13 @@ interface Lines { readonly pale: number; readonly surround: number }
  * beam's stripe in the edge's place and no fill (the head of this file). `stepped`: Reduce Motion is on
  * (GAME-PLAN-settings.md l.103): the edge and its fill stand at the last of the data's steps the tell has
  * reached (numbers.ts, chevronStep). `head`: the strike lays the core on the head's wedge alone (numbers.ts,
- * SWEEP.asHead).
+ * SWEEP.asHead). `stripe`: the share of their strength a beam's stripe and its surround are laid at in the
+ * tell: the share of the look the game wears (numbers.ts, SWEEP.stripeInGame), or of a look asked by name
+ * for a sheet (SWEEP.stripeOf). `kept`: the strike keeps the tell's last fill on the whole fan and lays the
+ * part crossed at full over it (numbers.ts, SWEEP.asKept): the look the game wears (SWEEP.strikeInGame), or
+ * a look asked by name.
  */
-export interface SweepAsk { readonly turn: 1 | -1; readonly filled: boolean; readonly stepped: boolean; readonly beam: boolean; readonly head: boolean }
+export interface SweepAsk { readonly turn: 1 | -1; readonly filled: boolean; readonly stepped: boolean; readonly beam: boolean; readonly head: boolean; readonly stripe: number; readonly kept: boolean }
 
 const HALF = Math.PI / 2;
 const QUARTER = Math.PI / 4;
@@ -142,15 +151,22 @@ export function sweepAsk(mark: string | undefined, stepped: boolean): SweepAsk |
   let filled: boolean = SWEEP.filled;
   let beam = false;
   let head = false;
+  let stripe: number = SWEEP.stripeOf[SWEEP.stripeInGame];
+  let kept: boolean = SWEEP.strikeInGame === 'kept';
   for (const part of rest) {
     if (part === SWEEP.asAgainst) turn = -1;
     else if (part === SWEEP.asBeam) beam = true;
     else if (part === SWEEP.asHead) head = true;
     else if (part === SWEEP.asBare) filled = false;
     else if (part === SWEEP.asFilled) filled = true;
+    else if (part === SWEEP.asSoft) stripe = SWEEP.stripeOf.soft;
+    else if (part === SWEEP.asSofter) stripe = SWEEP.stripeOf.softer;
+    else if (part === SWEEP.asFull) stripe = SWEEP.stripeOf.full;
+    else if (part === SWEEP.asKept) kept = true;
+    else if (part === SWEEP.asCrossed) kept = false;
     else return null;
   }
-  return { turn, filled, stepped, beam, head };
+  return { turn, filled, stepped, beam, head, stripe, kept };
 }
 
 /** Where the edge stands: how far outside the entering side (`lam`), the angle crossed (`span`), how far outside the far side (`mu`). */
@@ -345,8 +361,14 @@ export function sweepPart(it: unknown): SweepPart | null {
  * place of the crescent a cone's strike wears. Says whether it laid it: false where the fill is not asked,
  * where the cone can hold none, or where the part does not begin at the side the blade enters at (the
  * strike is then laid as without the word).
+ * THE LOOK THAT KEEPS THE TELL'S FILL (numbers.ts, SWEEP.asKept; the lead's order of Dec 6, 2026, 3:19 PM MT:
+ * "the part swept takes the live colour at full, the rest stays at the strength of the last tick of the
+ * tell, and the fill does NOT fall back at the tick the danger begins"): where it is asked and `full` is
+ * handed (the core's colour at full strength), the core is laid first on the WHOLE painted fan, the tell's
+ * last fill piece for piece, and `full` over it on the part crossed, the pieces the look of today lays
+ * there. Each of the two once on every place; no made shape that the tell has not.
  */
-export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepPart, core: Lay, under: number, w: Lines, ask: SweepAsk, pale?: Lay): boolean {
+export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepPart, core: Lay, under: number, w: Lines, ask: SweepAsk, pale?: Lay, full?: Lay): boolean {
   const { x, y, r, half, dir } = card;
   if (!(half > 0) || !(half <= HALF) || !(r > 0) || !Number.isFinite(x + y + dir + r + under) || !(under >= 0)) return false;
   if (ask.head) {
@@ -383,7 +405,13 @@ export function sweepStrike(card: Extract<Card, { kind: 'wedge' }>, part: SweepP
   }
   const hide = SWEEP.hideOf * (w.pale / 2 + w.surround);
   const { each, count } = slices(r, half, under, hide, SWEEP.hideOf * (w.pale / 2));
-  fillTo(core, card, under, ask.turn, { lam: 0, span: whole ? 2 * half : 2 * part.arc, mu: whole ? under : 0 }, hide, each, count);
+  const crossed: Stand = { lam: 0, span: whole ? 2 * half : 2 * part.arc, mu: whole ? under : 0 };
+  if (ask.kept) {
+    // The rest: the tell's last fill, the whole painted fan; over it the part crossed, where a layer is
+    // handed for it (none where the rest's own strength is already the part's: numbers.ts, sweepLiveOver).
+    fillTo(core, card, under, ask.turn, { lam: 0, span: 2 * half, mu: under }, hide, each, count);
+    if (full) fillTo(full, card, under, ask.turn, crossed, hide, each, count);
+  } else fillTo(core, card, under, ask.turn, crossed, hide, each, count);
   return true;
 }
 
@@ -402,14 +430,38 @@ export function beamPart(it: unknown): BeamPart | null {
   return { wide, angle: typeof angle === 'number' && Number.isFinite(angle) ? angle : null };
 }
 
-/** The foot a beam turns about and its length, in a fan the rules laid about its whole sweep; null where the fan can hold none (nor a beam shorter than it is broad). */
+/**
+ * The foot a beam turns about and its length (the head of this file, THE FAN): the fan's own point and its
+ * reach; null where the fan can hold none: one with a hole, one no narrower than a half turn, nor a beam
+ * shorter than it is broad.
+ */
 function beamIn(card: Extract<Card, { kind: 'wedge' }>, wide: number): { fx: number; fy: number; long: number } | null {
   const { x, y, r, half, dir } = card;
-  if (!(half > 0) || !(half < HALF) || !(r > 0) || !(wide > 0) || !Number.isFinite(x + y + dir + r + wide)) return null;
-  const back = wide / 2 / Math.sin(half);
-  const long = r - back;
-  if (!(long > wide)) return null;
-  return { fx: x + Math.cos(dir) * back, fy: y + Math.sin(dir) * back, long };
+  if (!(half > 0) || !(half < HALF) || !(r > 0) || card.hole > 0 || !(wide > 0) || !Number.isFinite(x + y + dir + r + wide)) return null;
+  if (!(r > wide)) return null;
+  return { fx: x, fy: y, long: r };
+}
+
+/** Whether a beam's middle line lies between the fan's two sides, the sides themselves included (BEGINS). */
+function between(card: Extract<Card, { kind: 'wedge' }>, angle: number): boolean {
+  if (!Number.isFinite(angle)) return false;
+  let off = angle - card.dir;
+  off -= Math.round(off / (Math.PI * 2)) * Math.PI * 2;
+  return Math.abs(off) <= card.half + BEGINS;
+}
+
+/**
+ * Whether a fan wears a beam as its item hands it: the fan can hold it and, in the strike, its middle line
+ * is handed and lies between the fan's two sides. Where it does the mark is the PRINT (beamPad); where it
+ * does not, the cone as without the word.
+ */
+export function beamHolds(card: Extract<Card, { kind: 'wedge' }>, beam: BeamPart, live: boolean): boolean {
+  return beamIn(card, beam.wide) !== null && (!live || (beam.angle !== null && between(card, beam.angle)));
+}
+
+/** How far the print of a beam's fan reaches past the fan's two sides and round behind its point: half the beam's breadth (shapes.ts, Card, `pad`). */
+export function beamPad(beam: BeamPart): number {
+  return beam.wide / 2;
 }
 
 /** The beam at a middle line as a lane's card: the capsule whose round ends lie inside its length (geometry.ts, lane). */
@@ -443,10 +495,7 @@ export function beamFront(card: Extract<Card, { kind: 'wedge' }>, p: number, dar
  */
 export function beamStrike(card: Extract<Card, { kind: 'wedge' }>, angle: number, core: Lay, wide: number, pale?: Lay, w?: Lines): boolean {
   const beam = beamIn(card, wide);
-  if (beam === null || !Number.isFinite(angle)) return false;
-  let off = angle - card.dir;
-  off -= Math.round(off / (Math.PI * 2)) * Math.PI * 2;
-  if (Math.abs(off) > card.half + BEGINS) return false;
+  if (beam === null || !between(card, angle)) return false;
   const live = capsule(beam, angle, wide);
   fill(core, live, 0);
   // THE BOUND (the head of this file): the pale line of a live lane inward from the beam's own outline, over the core.

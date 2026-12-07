@@ -63,10 +63,21 @@ function borealSweep(code: string, heading: string): LordCard {
       // by the picture as a missile with nothing on the ground (the lead's ruling of Dec 3, 2026, 7:59 AM MT,
       // point 2; the marks painter's finding of Dec 6, 2026, 7:25 AM MT; the lead's rulings of 8:41 and 8:56
       // AM MT). What hurts on a live tick stays Hazard.shape, the beam alone (l.389 "only the beam hurts").
-      // PICK (l.32 "Cone marks V1/V5/W2/F1 ... use a crescent"; the contract names no word of its own for a
-      // fan a beam crosses yet: the contract builder's R-SWEEP-3 is not ruled): the family is the contract's
-      // `cone`, as the Archon's First Light prints (archon.ts). To undo or to change the word: this line.
-      h.mark = { kind: 'cone', shape: { ...fan }, from: c.state.clock.tick };
+      // THE WORD (the lead's yes to R-SWEEP-3 of Dec 6, 2026, 10:16 AM MT; the contract's DANGER_MARK_KINDS,
+      // src/sim/contract/types.ts): a fan a beam turns across. The contract asks of that word (frontStrays)
+      // that the mark carry the beam's whole breadth from the lock (HazardMark.wide), that the fan begin at
+      // its point (rInner nought), and that the live beam be the rules' lane from the fan's point, drawn in
+      // at both ends (WAY A, the lead's ruling of 11:54 AM MT): geometry.ts, lane, as the strike lays it.
+      // THE PRINTED FAN (the lead's ruling of 11:59 AM MT: "mark.shape is the plan's cone as its card states
+      // it; the print is that cone widened by half of mark.wide a side, the painter's row, held by a test
+      // against inBeamPrint"; l.387 "80-degree Cone to 6.5 L", l.389 "sweeps the marked angle"): the plan's
+      // own cone from his front foot to the beam's reach. Half the beam's breadth hurts past its two sides
+      // and about its point; `wide` says how far, and the painter widens the print by it.
+      // PICK (the contract does not rule Hazard.shape in the tell): the hazard's own shape in the tell stays
+      // the wider cone above, so what the rules call told still holds every place the beam can hurt.
+      // To undo or to change the word: these lines.
+      const printed: Shape = { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: reach, dir: mid, halfAngle: half };
+      h.mark = { kind: 'sweep.beam', shape: printed, from: c.state.clock.tick, wide };
       return of;
     },
     strike(c, t, of) {
@@ -385,7 +396,16 @@ function avalancheGate(code: string, heading: string): LordCard {
       const of = c.ctx.ticks(strikeS);
       const placements = [turn, -turn, 0].map((g) =>
         banks(mid, mid + g).map(([dir, halfAngle]): Shape => ({ kind: 'sector', x: ring.x, y: ring.y, rInner: inner, rOuter: outer, dir, halfAngle })));
-      for (const s of placements[firstLegal(c, strikeAt, placements)]!) lay(c, this, s, strikeAt, of);
+      // Each bank is PRINTED, whole, from this tick to the front's last live tick (l.28 "Marks never track
+      // after lock"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
+      // frame"; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the strike rewrites the hazard's own shape
+      // into the front, and a hazard with no printed footprint is drawn from the shape that hurts, so the told
+      // banks left the ground the tick the front began (LORD 59, MEASURED). The word is the contract's of a
+      // fan whose front travels inside it (T53, DANGER_MARK_KINDS).
+      for (const s of placements[firstLegal(c, strikeAt, placements)]!) {
+        const h = lay(c, this, s, strikeAt, of);
+        h.mark = { kind: 'cone.front', shape: { ...h.shape }, from: c.state.clock.tick };
+      }
       return of;
     },
     strike(c, t, of) {

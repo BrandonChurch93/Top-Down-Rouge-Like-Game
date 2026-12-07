@@ -21,9 +21,12 @@
 //   - the steps; those with a speed of 0; those in which the rules hold the body (Enemy.stunUntil above the tick:
 //     a Freeze or a stun);
 //   - the steps a flinch key is named, and of them: held by the rules; its body meeting the rider's (the giant's
-//     walk stops there, src/sim/boss/index.ts, walk); neither;
+//     walk stops there, src/sim/boss/index.ts, walk); neither; a pose of the body's own that stands on a flinch
+//     key (the Quarrelmaster's jam) is no flinch and is counted apart, by the name of its clip;
 //   - THE DYING: the body's last step alive, then its death's hitstop as the scene lays a dead body (layDead:
-//     speed 0, the last hit's tick, `deadAt`, no state): the ticks of the hitstop that name a flinch key.
+//     speed 0, the last hit's tick, `deadAt`, no state; and the bit of the hold where it died inside a Freeze,
+//     the rules having shown it frozen on its last tick alive, src/scenes/level/bodies.ts, DeadBody.frozen: so
+//     its hitstop stands in the held key as in the game): the ticks of the hitstop that name a flinch key.
 // What it does NOT say: whether the body stood inside the window on a step (the page's record says that), and
 // the part of a tick the scene draws between two steps (--share). Of a body of two layers (./layered.ts, the
 // Quarrelmaster) the key counted is its body's layer as `lay` names it; the dev page's record holds another word
@@ -66,6 +69,7 @@ try {
   const MAKERS = [
     ['src/world/bodies/big/giant.ts', 'giantBody'], ['src/world/bodies/big/ogre.ts', 'ogreBody'], ['src/world/bodies/big/fox.ts', 'foxBody'],
     ['src/world/bodies/big/badger.ts', 'badgerBody'], ['src/world/bodies/big/warchief.ts', 'warchiefBody'], ['src/world/bodies/big/quarrelmaster.ts', 'quarrelmasterBody'],
+    ['src/world/bodies/big/flanker.ts', 'flankerGiantBody'], ['src/world/bodies/big/charger.ts', 'chargerGiantBody'],
   ];
   const BODIES = new Map();
   for (const [file, make] of MAKERS) { const b = (await rules.load(file))[make](); BODIES.set(b.id, b); }
@@ -102,12 +106,12 @@ try {
       if (dead !== null && cur.body) {
         const hitstop = cur.body.clips.times.deathHitstop;
         for (let n = dead.at; n < dead.at + hitstop; n++) {
-          const frame = poseOf(cur.body, { id: cur.id, open: false, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at }, n).frame;
+          const frame = poseOf(cur.body, { id: cur.id, open: false, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at, held: dead.frozen && !FREE }, n).frame;
           dying.ticks += 1; dying.keys[frame] = (dying.keys[frame] ?? 0) + 1;
           if (clipOf(frame) === 'flinch') dying.flinch += 1;
         }
       }
-      fights.push({ id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt }, dying, words: cur.words });
+      fights.push({ id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt, insideAFreeze: dead.frozen }, dying, words: cur.words });
       cur = null;
     };
     for (let s = 1; s <= replay.steps; s++) {
@@ -121,17 +125,19 @@ try {
         // it is in the list no more, or its health is spent: it died on this tick where the rules say a death of it
         const killed = sent.some((ev) => (ev.type === 'enemyDied' || ev.type === 'enemyKilled' || ev.type === 'bossDied' || ev.type === 'bossDefeated') && (ev.id === cur.id || ev.enemy === cur.id || ev.enemyId === cur.id));
         const spent = e !== null && e.id === cur.id && e.hp <= 0;
-        cur.died = killed || spent ? { at: now, hitAt: hitAt.get(cur.id), since: cur.since } : null;
+        cur.died = killed || spent ? { at: now, hitAt: hitAt.get(cur.id), since: cur.since, frozen: cur.frozen } : null;
         cur.ends = sent.filter((ev) => /died|killed|defeat|escap|clear/i.test(ev.type)).map((ev) => ev.type);
         close();
       }
       if (!alive || fight === null) continue;
       if (cur === null) {
         const look = kinds.bodyLook(e.body).id;
-        cur = { id: e.id, look, body: BODIES.get(look) ?? null, words: {}, from: s, to: s, died: null, since: undefined };
+        cur = { id: e.id, look, body: BODIES.get(look) ?? null, words: {}, from: s, to: s, died: null, since: undefined, frozen: false };
       }
       cur.to = s;
       cur.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
+      // (what the scene remembers of it for its death: the rules showed it frozen on this tick, bodies.ts)
+      cur.frozen = e.shown !== undefined && e.shown.includes(kinds.STATUS_FROZEN);
       if (cur.body === null) continue;
       const act = e.act ?? null;
       const word = fight.pose !== undefined && fight.pose !== '' ? fight.pose : act ? act.state : undefined;
@@ -157,7 +163,11 @@ try {
         if ((later.over ? `${later.frame} + ${later.over.frame}` : later.frame) !== shown) w.heldKeyShakes += 1;
         cur.heldBefore = { word, step: s, key: shown };
       }
-      if (clipOf(pose.frame) === 'flinch') {
+      if (clipOf(pose.frame) === 'flinch' && pose.clip !== undefined && pose.clip !== 'flinch') {
+        // a pose of the body's own that stands on a flinch key (the Quarrelmaster's jam, quarrelmaster.ts, jamPose:
+        // the fumble): the body's code names the pose's clip, and it is no flinch
+        (w.ownPoseOnAFlinchKey ??= {})[pose.clip] = (w.ownPoseOnAFlinchKey[pose.clip] ?? 0) + 1;
+      } else if (clipOf(pose.frame) === 'flinch') {
         w.flinch += 1;
         w.flinchKeys[pose.frame] = (w.flinchKeys[pose.frame] ?? 0) + 1;
         if (speed > 0) w.flinchWhileMoving += 1;
@@ -183,8 +193,9 @@ try {
       console.log(`  ${f.look} (steps ${f.fromStep} to ${f.toStep}): a flinch key named in ${total} steps alive`);
       for (const [word, w] of Object.entries(f.words)) {
         console.log(`    ${word}: ${w.steps} steps; speed 0 in ${w.stood}; held by the rules in ${w.held}${w.held ? ` (the key changed from the held step before in ${w.heldKeyChanges}, is another at the share ${SECOND_SHARE} in ${w.heldKeyShakes})` : ''}; a flinch key in ${w.flinch}${w.flinch ? ` (${Object.entries(w.flinchKeys).map(([k, n]) => `${k} ${n}`).join(', ')}; held ${w.flinchHeld}; meeting the rider's body ${w.flinchMeetsTheRider}; standing, neither ${w.flinchNeither}; MOVING ${w.flinchWhileMoving}; first at steps ${w.firstFlinchSteps.join(', ')}${w.firstNeither ? `; the first standing, neither: step ${w.firstNeither.step}, ${w.firstNeither.roomToTheRiderL.toFixed(3)} L of room to the rider's body, ${w.firstNeither.fromTheRingsMiddleL === null ? 'no ring' : `${w.firstNeither.fromTheRingsMiddleL.toFixed(3)} L from the ring's middle`}` : ''})` : ''}`);
+        if (w.ownPoseOnAFlinchKey) console.log(`      of them a pose of its own stands on a flinch key, and is no flinch: ${Object.entries(w.ownPoseOnAFlinchKey).map(([k, n]) => `${k} ${n}`).join(', ')}`);
       }
-      console.log(f.died === null ? '    the dying: it did not die in this ride' : `    the dying: died at tick ${f.died.tick}, its last hit ${f.died.lastHitTicksBefore === null ? 'none' : `${f.died.lastHitTicksBefore} ticks before`}; the hitstop's ${f.dying.ticks} ticks name ${Object.entries(f.dying.keys).map(([k, n]) => `${k} ${n}`).join(', ')}: a flinch key in ${f.dying.flinch}`);
+      console.log(f.died === null ? '    the dying: it did not die in this ride' : `    the dying: died at tick ${f.died.tick}${f.died.insideAFreeze ? ' INSIDE A FREEZE (its hitstop is asked held, as the scene lays it)' : ''}, its last hit ${f.died.lastHitTicksBefore === null ? 'none' : `${f.died.lastHitTicksBefore} ticks before`}; the hitstop's ${f.dying.ticks} ticks name ${Object.entries(f.dying.keys).map(([k, n]) => `${k} ${n}`).join(', ')}: a flinch key in ${f.dying.flinch}`);
     }
     if (drawn) console.log(`  against the drawn record ${KEYS}: ${drawnBy.size} painted steps, ${compared} of them of a body alive in a fight and held against it, the key differs in ${differ}${differ ? ` (by the scene's word: ${Object.entries(differBy).map(([k, n]) => `${k} ${n}`).join(', ')})` : ''}${firstDiffer.length ? `: ${JSON.stringify(firstDiffer)}` : ''}`);
   }

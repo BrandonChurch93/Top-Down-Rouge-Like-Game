@@ -87,13 +87,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { attackCards, kitCards, levels, views } from '../../src/data/index';
 import { ATTACK_BEATS, ENEMY_BEATS, LAID_STATUSES, buildModules, createSim, levelId, ticksOf } from '../../src/sim/index';
 import type { EndRoute, LevelId, RunStart } from '../../src/sim/index';
-import { KEY_JOIN, TRIGGERS, TRIGGER_NAMES, eliteLines, ends, newMemory, pairing, signalsOf, signalsOfStart } from '../../src/sound/index';
+import { KEY_JOIN, TRIGGERS, TRIGGER_NAMES, eliteLines, ends, movesOf, newMemory, pairing, signalsOf, signalsOfStart } from '../../src/sound/index';
 import type { Pair, Signal, TriggerName } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
 import { BED_SEEDS, EveryTickRider, data, start } from '../sim/integration/bed';
 import { AtRider } from './arms';
 import type { Way } from './arms';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { UndoneWatch, undoneLine } from './undone';
+import type { Undone } from './undone';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
@@ -137,6 +139,8 @@ interface LandRide {
   sent: number;
   /** One signal of each kind, in the order the kinds first came. */
   kinds: Signal[];
+  /** The loops whose end found nothing and whose start came after it on that tick (tests/sound/undone.ts). */
+  undone: Undone[];
 }
 
 /**
@@ -157,14 +161,22 @@ function landRide(level: LevelId, way: Way, kept = false): LandRide {
       if (!kinds.has(kindOf(signal))) kinds.set(kindOf(signal), signal);
     }
   };
-  hear(signalsOfStart(memory, begun));
+  // The moves of each moment are heard beside the kinds, as the sound's own count takes them (src/sound/count.ts).
+  const watch = new UndoneWatch();
+  const first = signalsOfStart(memory, begun);
+  hear(first);
+  watch.begin(movesOf(first));
   const cap = ticksOf(data.level(level).lengthS);
   let ticks = 0;
   while (ticks < cap && sim.state.run.end === null) {
-    for (const event of sim.step(rider.inputs(sim.state)).events) hear(signalsOf(event, memory));
+    for (const event of sim.step(rider.inputs(sim.state)).events) {
+      const signals = signalsOf(event, memory);
+      hear(signals);
+      watch.take(event.tick, movesOf(signals));
+    }
     ticks += 1;
   }
-  return { level, way, kept, cap, ticks, end: sim.state.run.end === null ? null : sim.state.run.end.route, sent, kinds: [...kinds.values()] };
+  return { level, way, kept, cap, ticks, end: sim.state.run.end === null ? null : sim.state.run.end.route, sent, kinds: [...kinds.values()], undone: watch.faults() };
 }
 
 /** The first level of each land, by the data. */
@@ -317,6 +329,11 @@ describe('the first level of every land, and under the switch the levels the pla
       expect(ride.kinds.length - deaf, `${ride.level} ${ride.way}: no signal of the ride is heard`).toBeGreaterThan(0);
       expect(deaf, `${ride.level} ${ride.way}: every signal of the ride is heard, so the ride proves nothing here`).toBeGreaterThan(0);
     }
+  });
+
+  it('no end of a loop finds it not sounding and is followed by its start on that tick, on any ride (tests/sound/undone.ts)', () => {
+    const faults = rides.flatMap((ride) => ride.undone.map((fault) => undoneLine(`${ride.level} ${ride.way}${ride.kept ? ', kept alive' : ''}`, fault)));
+    expect(faults, faults.join('\n')).toEqual([]);
   });
 
   it('the three lists of levels are every level of the data, none twice: no level is left that no switch rides', () => {
