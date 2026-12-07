@@ -193,11 +193,12 @@ export interface Asked {
    * `marks` 'tell' at the `share` of its tell run, or 'live': its strike with `spent` of the strike's time
    * run, the fan the rules hold live then). `edge`, read by the page and not the state (dev/sweep-hand.ts):
    * the look of the swept edge the page hands the cone in its tell, `bare` or `filled`; left out, the lever's.
+   * Of a beam's cone: the look of its stripe, `full`, `soft` or `softer` (numbers.ts, SWEEP.stripeOf); any other, the game's.
    * With `word` false the cone is handed as the game hands it today (the crescent; with a hole, the fill from
    * the hole outward).
    */
   sweep?: SweepWhich;
-  edge?: 'bare' | 'filled';
+  edge?: 'bare' | 'filled' | 'full' | 'soft' | 'softer';
   /**
    * Of the lay `sweep`: `lord` true, the lord whose cone it is stands with his front foot at the apex
    * (dev/sweep-lay.ts, layLord). Read by the page and not the state (dev/sweep-hand.ts): `part` true, the
@@ -233,6 +234,10 @@ export interface Asked {
   stone?: boolean;
   part?: boolean;
   reduce?: boolean;
+  /** Of the lay `sweep`, read by the page (dev/sweep-hand.ts): the look of the strike asked by name, `kept` or `crossed` (numbers.ts, SWEEP.asKept); left out, the lever's. */
+  strike?: 'kept' | 'crossed';
+  /** Read by the page: true, the picture is held still (the player's Screen shake handed as none, as dev/cut.ts: a strike that hits the rider shakes and rolls the picture, and a sheet that sets a tell beside a strike at one box needs both where the state holds them); left out, the scene's own. */
+  still?: boolean;
   /**
    * Of the lay `teeth` alone (dev/teeth-lay.ts: Castellan Vane's V3 Pike Wall, its two rows across the gate
    * line with nothing else of danger; the rider stands in the gap; `marks` 'tell' at the `share` of its tell

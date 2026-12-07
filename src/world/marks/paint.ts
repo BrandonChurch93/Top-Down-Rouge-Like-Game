@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -840,6 +840,9 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
 function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
+  // The core's colour over the rest, for the part crossed of a swept cone's strike that keeps the tell's fill (sweep.ts; numbers.ts, SWEEP.liveOf, sweepLiveOver): made where it is asked alone, and where it adds to the rest.
+  const over = live && sweep && sweep.ask.kept ? sweepLiveOver(n) : 0;
+  const atFull = over > 0 ? layer(sink, n.palette.core, over) : undefined;
   const pale = layer(sink, n.palette.bright, 1);
   const line = w.pale;
   const around = line + w.surround * 2;
@@ -868,8 +871,10 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // cannot hold it, the crescent as every cone without the word wears it.
     if (sweep && sweep.beam) {
       // A beam (sweep.ts): its stripe in the edge's place and no fill; in the strike the core on the beam alone.
-      if (live ? sweep.beam.angle !== null && beamStrike(card, sweep.beam.angle, core, sweep.beam.wide, pale, w) : beamFront(card, p, dark, pale, w, sweep.ask, sweep.beam.wide)) return;
-    } else if (sweep && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
+      // The tell's stripe and its surround at the share of their strength the look asks (numbers.ts, SWEEP.stripeOf; in the game, SWEEP.stripeInGame).
+      const stripe = live || sweep.ask.stripe === 1 ? { dark, pale } : faded(sweep.ask.stripe);
+      if (live ? sweep.beam.angle !== null && beamStrike(card, sweep.beam.angle, core, sweep.beam.wide, pale, w) : beamFront(card, p, stripe.dark, stripe.pale, w, sweep.ask, sweep.beam.wide)) return;
+    } else if (sweep && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale, atFull) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
     const r = coneShare(p) * stop;
     const half = card.half - n.coneSideRad;
     if (half <= 0) return;
@@ -880,7 +885,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   // A swept edge on a cone with a hole (sweep.ts, the Horned Warden's W2): the edge crosses the band between
   // the hole and the reach and the pocket is never filled; where the cone cannot hold it (wider than a half
   // turn), or where its strike hands no part crossed, the mark as every such cone without the word wears it.
-  if (sweep && !sweep.beam && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
+  if (sweep && !sweep.beam && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale, atFull) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
   const painted = card.r + n.outsetL;
   const most = card.r + under;
   if (live) {

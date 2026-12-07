@@ -86,6 +86,15 @@ const under = n.outsetL - w.dark - w.pale / 2;
 const isWash = (p: Part): boolean => p.colour === n.palette.fill && p.alpha < 1 - EPS;
 const isPale = (p: Part): boolean => p.colour === n.palette.bright && Math.abs(p.alpha - 1) < EPS;
 const isDark = (p: Part): boolean => p.colour === n.edge && Math.abs(p.alpha - 1) < EPS;
+/**
+ * The share of its strength a beam's tell lays its stripe and the stripe's surround at IN THE GAME (the
+ * lead's ruling of Dec 6, 2026, 2:14 PM MT: "SOFTER, 0.3: YES ... BUILD IT as the look of the game for the
+ * tell of every beam (no word of a builder needed)"; numbers.ts, SWEEP.stripeInGame names the look and
+ * SWEEP.stripeOf its share). NaN where the painter does not say it yet.
+ */
+const TELL_STRIPE: number = ((s) => (s.stripeOf && s.stripeInGame !== undefined ? s.stripeOf[s.stripeInGame] : undefined) ?? Number.NaN)(SWEEP as unknown as { stripeOf?: Record<string, number>; stripeInGame?: string });
+/** The tell's stripe: at the game's share of its strength. */
+const isStripe = (p: Part): boolean => p.colour === n.palette.bright && Math.abs(p.alpha - TELL_STRIPE) < EPS;
 const isCore = (p: Part): boolean => p.colour === n.palette.core;
 /** A part but for its strength. */
 const form = (p: Part): string => [p.shape, p.x, p.y, p.sx, p.sy, p.rot, p.colour, p.p0, p.p1].map((v) => (typeof v === 'number' ? v.toFixed(9) : v)).join(' ');
@@ -259,13 +268,13 @@ describe("the print of a beam's fan: the tell covers every place the live beam h
       });
       it(`${name}, "${word}": at every tick of the tell the stripe is the rules' beam about the fan's POINT, from one side of the fan to the other, and lies inside the print whole`, () => {
         const r = b.wide / 2;
-        // What stands still through the tell is the print's two edges: the rest of what is laid at full strength is the stripe.
+        // What stands still through the tell is the print's two edges; the stripe is the pale that moves, at the game's share of its strength.
         const late = new Set(laid(row(b, 0.9, word)).map(key));
         const still = new Set(laid(row(b, 0.1, word)).map(key).filter((k) => late.has(k)));
         for (let k = 0; k <= TELL_TICKS; k += 3) {
           const t = k / TELL_TICKS;
           const line = lineAt(b, turn, t);
-          const stripe = laid(row(b, t, word)).filter((p) => isPale(p) && !still.has(key(p)));
+          const stripe = laid(row(b, t, word)).filter((p) => isStripe(p) && !still.has(key(p)));
           expect(stripe.length, `tick ${k}`).toBeGreaterThan(0);
           let on = 0;
           for (const [x, y] of places(b, 0.09)) {

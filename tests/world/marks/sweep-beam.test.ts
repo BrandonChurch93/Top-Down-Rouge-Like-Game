@@ -132,8 +132,17 @@ function beside(it: WorldItem, b: Beam, word: string): Part[] {
 const n = paintNumbers();
 const w = widths(n, POINT_L, true);
 const isPale = (p: Part): boolean => p.colour === n.palette.bright && Math.abs(p.alpha - 1) < EPS;
-const isDark = (p: Part): boolean => p.colour === n.edge && Math.abs(p.alpha - 1) < EPS;
 const isCore = (p: Part): boolean => p.colour === n.palette.core;
+/**
+ * The share of its strength a beam's tell lays its stripe and the stripe's surround at IN THE GAME (the
+ * lead's ruling of Dec 6, 2026, 2:14 PM MT: "SOFTER, 0.3: YES ... BUILD IT as the look of the game for the
+ * tell of every beam (no word of a builder needed)"; numbers.ts, SWEEP.stripeInGame names the look and
+ * SWEEP.stripeOf its share). NaN where the painter does not say it yet.
+ */
+const TELL_STRIPE: number = ((s) => (s.stripeOf && s.stripeInGame !== undefined ? s.stripeOf[s.stripeInGame] : undefined) ?? Number.NaN)(SWEEP as unknown as { stripeOf?: Record<string, number>; stripeInGame?: string });
+/** The tell's stripe and its surround: at the game's share of their strength. */
+const isStripe = (p: Part): boolean => p.colour === n.palette.bright && Math.abs(p.alpha - TELL_STRIPE) < EPS;
+const isSurround = (p: Part): boolean => p.colour === n.edge && Math.abs(p.alpha - TELL_STRIPE) < EPS;
 
 /** The beam's middle line at a share of its sweep. */
 const lineAt = (b: Beam, turn: 1 | -1, p: number): number => b.dir - turn * b.half + turn * 2 * b.half * p;
@@ -185,14 +194,14 @@ describe("a swept cone's beam: the words", () => {
 describe("a swept cone's beam: the stripe of the tell", () => {
   for (const [name, b] of Object.entries(BEAMS)) {
     for (const [word, turn] of WAYS) {
-      it(`${name}, "${word}": one stripe in the shape of the rules' beam, round at both ends, bright at full strength and laid once, over its dark surround, turning about the foot at a steady pace`, () => {
+      it(`${name}, "${word}": one stripe in the shape of the rules' beam, round at both ends, bright at the game's share of its strength (numbers.ts, SWEEP.stripeInGame) and laid once, over its dark surround at that share, turning about the foot at a steady pace`, () => {
         const c = cardOf(b);
         const r = b.wide / 2;
         for (let k = 0; k <= 10; k++) {
           const t = k / 10;
           const parts = beside(row(b, t, word), b, word);
-          const pale = parts.filter(isPale);
-          const dark = parts.filter(isDark);
+          const pale = parts.filter(isStripe);
+          const dark = parts.filter(isSurround);
           expect(pale.length).toBeGreaterThan(0);
           expect(dark.length).toBeGreaterThan(0);
           expect(pale.length + dark.length).toBe(parts.length);
@@ -210,7 +219,7 @@ describe("a swept cone's beam: the stripe of the tell", () => {
       it(`${name}, "${word}": at the first frame its middle line lies on the card's entering side, at the end on the card's far side, half its breadth outside the plan's cone`, () => {
         const c = cardOf(b);
         for (const [t, side] of [[0, -turn], [1, turn]] as [number, number][]) {
-          const pale = beside(row(b, t, word), b, word).filter(isPale);
+          const pale = beside(row(b, t, word), b, word).filter(isStripe);
           // A place at the middle of the card's straight side, and across it: `off` out of the fan.
           const line = c.dir + side * c.half;
           const at = (off: number): [number, number] => [c.x + (Math.cos(line) * c.r) / 2 + Math.cos(line + (side * Math.PI) / 2) * off, c.y + (Math.sin(line) * c.r) / 2 + Math.sin(line + (side * Math.PI) / 2) * off];

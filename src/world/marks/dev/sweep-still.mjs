@@ -33,6 +33,21 @@
 //   nonotch-NN     the same, no notch handed
 //   live-NN        the strike NN hundredths run, as the rules lay it and the game draws it today
 //   strike-NN      the same tick, the cone handed as the whole fan with the words and the head's wedge beside it
+// With --set stripe (a beam's cone: --cards F1; the lead's bound of Dec 6, 2026, 12:03 PM MT: "show today
+// beside the edge at two lower strengths"):
+//   floor          no mark at all
+//   today-NN       the tell NN hundredths run (50, 100), the stripe as the game lays it (numbers.ts, SWEEP.stripeInGame: the softer look, since the lead's ruling of 2:14 PM MT that day)
+//   full-NN        the same tick, the stripe and its surround at full strength, by name: the look of before
+//   soft-NN        the same tick, the stripe and its surround at the first lower strength (numbers.ts, SWEEP.stripeOf)
+//   softer-NN      the same tick, at the second
+//   strike-NN      the strike NN hundredths run (0, 50): the live beam, which no look of the stripe touches
+// With --set kept (the lead's order of Dec 6, 2026, 3:19 PM MT: the strike that keeps the tell's fill, a look
+// by name, numbers.ts, SWEEP.asKept; the lord stands at the apex in every one):
+//   floor          no mark at all
+//   filled-NN      the tell NN hundredths run (97, 100), the edge with its fill
+//   crossed-NN     the strike NN hundredths run (0, 25, 50, 100), handed as the whole fan with the word and the
+//                  part crossed beside it, in the look of today by name
+//   kept-NN        the same tick, in the look that keeps the tell's fill
 // --nolord: no lord stands at the apex in the set `look` (a card laid on another lord's land).
 // --only filled-25,filled-50: of the set's shots, these alone (the floor is always shot).
 // --lord: the lord stands at the apex in the sheet's set too. --shares 0,3,97,100: the sheet's set at those
@@ -61,7 +76,7 @@ const PAGE = '/src/world/marks/dev/pack.html';
 const SHARES = typeof a.shares === 'string' ? a.shares.split(',').map(Number) : [0, 25, 50, 75, 100];
 const SPENT = [0, 50, 100];
 const SET = typeof a.set === 'string' ? a.set : 'sheet';
-if (!['sheet', 'look', 'clip', 'chain'].includes(SET)) { console.error(`sweep still: there is no set "${SET}": sheet, look, clip, chain`); process.exit(1); }
+if (!['sheet', 'look', 'clip', 'chain', 'stripe', 'kept'].includes(SET)) { console.error(`sweep still: there is no set "${SET}": sheet, look, clip, chain, stripe, kept`); process.exit(1); }
 const LORD = (SET !== 'sheet' || Boolean(a.lord)) && !a.nolord;
 const ONLY = typeof a.only === 'string' ? a.only.split(',') : null;
 const nn = (pc) => String(pc).padStart(2, '0');
@@ -83,6 +98,24 @@ if (SET === 'sheet') {
   for (const pc of [25, 70, 95]) {
     SHOTS.push([`plain-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', lord: true }]);
     SHOTS.push([`reduce-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', reduce: true, lord: true }]);
+  }
+}
+if (SET === 'stripe') {
+  for (const pc of [50, 100]) {
+    SHOTS.push([`today-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', lord: true }]);
+    SHOTS.push([`full-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'full', lord: true }]);
+    SHOTS.push([`soft-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'soft', lord: true }]);
+    SHOTS.push([`softer-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'softer', lord: true }]);
+  }
+  for (const pc of [0, 50]) SHOTS.push([`strike-${nn(pc)}`, { marks: 'live', pack: 'none', spent: pc / 100, edge: 'filled', part: true, lord: true }]);
+}
+if (SET === 'kept') {
+  // Every picture of this set is held still (pack-state.ts, `still`): a strike that hits the rider shakes the picture.
+  SHOTS[0][1].still = true;
+  for (const pc of [97, 100]) SHOTS.push([`filled-${nn(pc)}`, { marks: 'tell', pack: 'none', share: pc / 100, edge: 'filled', lord: true, still: true }]);
+  for (const pc of [0, 25, 50, 100]) {
+    SHOTS.push([`crossed-${nn(pc)}`, { marks: 'live', pack: 'none', spent: pc / 100, edge: 'filled', part: true, strike: 'crossed', lord: true, still: true }]);
+    SHOTS.push([`kept-${nn(pc)}`, { marks: 'live', pack: 'none', spent: pc / 100, edge: 'filled', part: true, strike: 'kept', lord: true, still: true }]);
   }
 }
 if (SET === 'chain') {
