@@ -4,6 +4,9 @@
 # made on two trees of the painter with the same words:
 #   python3 -B src/world/marks/dev/edge-stray-sheet.py --before <stills> --after <stills> --window <name>
 #       --shown "<steps>" --out "<path with WxH>" [--before-word "..."] [--after-word "..."] [--zoom Z]
+#       [--title "..."]
+# The two folders may be stills of a walk too (dev/edge-still.mjs --walk N, EDGE_LAY: MARKS 120, a cut ring
+# before and after law 3); the sheet says the lay the stills name.
 # HELD and HAND-SET as the strip's stills are (dev/edge-walk-strip.py, dev/edge-lay.ts, CLOSING_LAY).
 #
 # WHAT IS READ FROM THE DRAWN PICTURES, never from the state. A STRAY PIXEL of a step: a pixel in which the
@@ -15,7 +18,8 @@
 # THE PRICE of the later folder: the pixels in which its picture as built differs from the earlier one's and
 # that were no stray pixel there; how many of them lie where the whole lines' listing shows (a weapon's look
 # over the line), how many are the picture with the listing not laid (that look shows where the line was),
-# and how many moved by more than a quarter of the scale.
+# how many are the picture with the lines uncut (the cut lines lie there as the whole ones do), and how many
+# moved by more than a quarter of the scale.
 # IT PROVES before it writes: that the two folders are stills of ONE scene (every `off` and every `whole`
 # picture of the one is the other's, pixel for pixel: the trees differ in the listing less the boxes alone);
 # that at every step shown the picture as built differs between the two; that the two counts differ. Else
@@ -227,6 +231,7 @@ def main():
     ap.add_argument("--before-word", default="BEFORE")
     ap.add_argument("--after-word", default="AFTER")
     ap.add_argument("--zoom", type=int, default=1)
+    ap.add_argument("--title", help="with --before and --after: the words of the sheet's title after the game's name")
     a = ap.parse_args()
     if a.one:
         one(a)
@@ -265,7 +270,7 @@ def main():
         if differ[t] == 0:
             sys.exit(f"stray sheet: the step {t}: the picture as built is one picture in both folders: no sheet is written")
     # THE PRICE: what the later folder changes beside the stray pixels.
-    price, paid, under, bared, dear = {}, [], 0, 0, 0
+    price, paid, under, bared, dear, uncut = {}, [], 0, 0, 0, 0
     for t in steps:
         d = np.abs(before[t]["built"] - after[t]["built"]).max(axis=2)
         m = (d > 0) & ~m0[t]
@@ -274,6 +279,7 @@ def main():
         under += int((m & (np.abs(before[t]["whole"] - before[t]["off"]).max(axis=2) > 0)).sum())
         bared += int((m & (np.abs(after[t]["built"] - after[t]["off"]).max(axis=2) == 0)).sum())
         dear += int((m & (d > STRONG * 255)).sum())
+        uncut += int((m & (np.abs(after[t]["built"] - after[t]["whole"]).max(axis=2) == 0)).sum())
     # PROOF 3: the counts differ.
     if each0 == each1:
         sys.exit("stray sheet: the two folders hold the same count at every step: no sheet is written")
@@ -310,8 +316,12 @@ def main():
     line = lambda name, each, new, strong: (
         f"{name}: {sum(each)} stray pixels over the {len(steps)} steps ({min(each)} to {max(each)} a step; each: {' '.join(map(str, each))}); "
         f"NEW against the step before: {sum(new)} over {len(new)} steps (most {max(new)}); differing by more than a quarter of the scale: {sum(strong)}.")
+    # The lay the stills say: a walk of dev/edge-still.mjs --walk N (EDGE_LAY), else the closing lay and its way.
+    lay = (f"HAND-SET (dev/edge-lay.ts, EDGE_LAY): a hound's danger disk, the knight and the hound on its outline, one cut of the Greatsword held at one step of its own time, three plain hounds walking in over the outline, {len(steps)} steps of the clock of the game. "
+           if first.get("way") is None and first.get("walk") is not None else
+           f"HAND-SET (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch, the knight in the notch, one cut of the Greatsword held at one step of its own time, one plain hound walking the way `{way}`. ")
     notes = [
-        f"HELD: the window does not move. HAND-SET (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch, the knight in the notch, one cut of the Greatsword held at one step of its own time, one plain hound walking the way `{way}`. "
+        f"HELD: the window does not move. {lay}"
         f"{WINDOWS.get(a.window, a.window)} {first['width']}x{first['height']}, {first['pxPerL']:.1f} px to one L, {'TRUE SIZE' if a.zoom == 1 else f'AT {a.zoom}00 PERCENT (each pixel {a.zoom} by {a.zoom}, nothing smoothed)'}. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
         "A row a step. From the left: the picture BEFORE; its map; the picture AFTER; its map. A map: grey, every pixel the edges' listing changes; RED in a red square, each STRAY pixel: the listing less the boxes paints it, and the listing of the whole lines changes nothing there (no weapon's look lies over the line: the ground's own line shows).",
         "MEASURED by this script before it wrote the sheet (it stops if the two folders are not one scene, if a step shown is one picture in both, or if the counts are the same):",
@@ -319,10 +329,10 @@ def main():
         line(a.before_word, each0, new0, strong0),
         line(a.after_word, each1, new1, strong1),
         f"THE PRICE (BLUE on the map AFTER, a pixel each, no square): {sum(paid)} pixels over the {len(steps)} steps ({min(paid)} to {max(paid)} a step) in which the picture AFTER differs from the picture BEFORE and that were no stray pixel; "
-        f"{under} of them lie where the whole lines' listing shows (a weapon's look over the line); in {bared} of them the picture AFTER is the picture with the listing not laid (that look shows where the line stood); {dear} moved by more than a quarter of the scale.",
+        f"{under} of them lie where the whole lines' listing shows (a weapon's look over the line, and single pixels off it where the whole lines do not lie on the ground's own to the pixel); in {uncut} of them the picture AFTER is the picture with the lines UNCUT (the cut lines lie there as the whole ones do); in {bared} the picture AFTER is the picture with the listing not laid (what lies under shows where the line stood); {dear} moved by more than a quarter of the scale.",
     ]
     wrapped = [wrap(probe, n, f_text, width - EDGE * 2) for n in notes]
-    title = f"Dusk Knight - the single pixels along a cut side of a mark's edge lines, before and after, {WINDOWS.get(a.window, a.window)}, HELD"
+    title = f"Dusk Knight - {a.title or 'the single pixels along a cut side of a marks edge lines, before and after'}, {WINDOWS.get(a.window, a.window)}, HELD"
     while probe.textlength(title, font=f_title) > width - EDGE * 2:
         f_title = font(f_title.size - 1, True)
     head_h = 46 + sum(len(x) * 20 + 6 for x in wrapped) + 8 + 22
