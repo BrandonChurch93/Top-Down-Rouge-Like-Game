@@ -96,8 +96,8 @@ MEASURED on 4a744fbb, the lists ALONE, niced (the whole npm test NOT RUN, by the
   l.765, l.1446, l.1470, l.1644, l.2560); 5 in the file and no more in the code.
 - Free disk 6,408 MB.
 
-WHAT MOVES. STATED: the stored rides are of land 1 by their names (11 judged rides, la1-*); none is of
-land 7. A Quake with no strip lays the same numbers as before (the same sums; held by the lists: 15 of 16
+WHAT MOVES. The 16 stored rides the list plays are of land 1 by their names (MEASURED by the run's own
+lines: 5 of replays/ and 11 of judged/, each la1-*); none is of land 7. STATED: A Quake with no strip lays the same numbers as before (the same sums; held by the lists: 15 of 16
 rides to the bit, the 16th red where it was). The bag keeps its key `pieces`, always empty (PICK, l.107),
 so that no ride's state moves by a key.
 
