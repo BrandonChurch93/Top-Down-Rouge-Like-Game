@@ -2,6 +2,39 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 4:02 AM MT: the Powder Keg, the Stillwater Phial and the Rallying Horn in play (code 00c7bb73f on a0baa20f; no data moved by this rev)
+
+**`tests/data/tactical-items-in-play.test.ts`, a new file, 6 tests, two rides (118.9 s in the list; each ride its own test, about 60 s):** the three tactical items in the whole game against BALANCE-build.md l.118 (one snapshot of the view on contact), l.123 (Horn), l.124 (Keg), l.125 (Phial). The bed is the bots' riders of no upgrade and of every upgrade (read, not changed), kept alive, the first level to its end. The items' words are the field's own list (PICKUP), the forms the contract's (EnemyForm, typed so that tsc holds them). Held:
+
+- **the Keg:** every body that is no elite, giant, boss or part, that can be aimed at and lay well inside the view before the step, is gone after it; no body killed by no weapon on that step lay well outside the view; an elite well inside takes one hit named the keg's, of the lesser of its most health times the first share of `keg_large_hit_by_class` and that pair's cap (more only up to the cap, and one hit at the least is that amount itself);
+- **the Phial:** every regular body well inside the view after the step neither moves nor attacks (the contract's `Enemy.stunUntil`) for `phial_freeze_s` at the least; the field's event of the freeze's end comes `phial_freeze_s` of the world's clock after a touch, once for each touch no later touch overtook, and no end comes at another time;
+- **the Horn:** every gem well inside the view before the step is off the ground within the test's own 3 s of the world's clock;
+- **the caps:** never more Kegs, Phials or Horns lying than `keg_field_cap`, `phial_field_cap`, `horn_field_cap`.
+
+"Well inside" and "well outside" are the view of the step before drawn in or out by the test's own 1 L: the view moves with the knight inside the step. FIRST I ASKED IT OF THE VIEW AS IT STOOD, with no margin, on a scratch probe: exact for the rider of no upgrade (23 of 23, 51 of 51, 45 of 45 killed and none else), and off by 1 to 3 bodies at the edge for the faster rider of every upgrade (3 of 36 not killed at 372.7 s; 1 killed that lay just out at 299.2 s). That is the step's own motion, not a fault I can name: the plan's "one camera-viewport snapshot on contact" is the view at the contact, and my reading is the view one step before.
+
+**MEASURED, seed 1 (the test's own print):**
+
+| | rider of no upgrade | rider of every upgrade |
+|---|---|---|
+| Kegs taken, at | 3: 188.8, 422.6, 468.1 s | 5: 223.6, 299.2, 303.9, 372.7, 469.9 s |
+| ordinary bodies well inside, all killed | 21, 44, 33 | 15, 23, 9, 25, 23 |
+| the Keg's hits on an elite | 66.066 of 550.550, 83.265 of 693.875 (0.12 of each) | none met |
+| Phials taken, at | 2: 49.5, 519.2 s | 2: 51.7, 490.6 s |
+| regular bodies well inside, the least stopped | 9, 40; 2.0 s | 8, 36; 2.0 s |
+| ends of the freeze told | 2, each 2.0 s after its touch | 2, each 2.0 s after its touch |
+| Horns taken, at | none | 4: 283.0, 492.1, 499.8, 535.1 s |
+| gems well inside, off the ground after | | 54, 81, 50, 94; 0.8, 0.7, 0.7, 0.7 s |
+| most lying at once (caps 2, 2, 2) | 2 Kegs, 1 Phial, 1 Horn | 2 Kegs, 2 Phials, 1 Horn |
+
+**Scratch copies on seeds 2 and 3 (not committed, removed), said as they came:** seed 3: 6 passed (an elite hit 86.190 of 718.250; 14 Horns, every one's gems off the ground in 0.5 to 0.8 s; 8 Phials, each 2.0 s). Seed 2: 5 passed and 1 FAILED, on the test's own ask that the rides be of use ("expected 0 to be greater than 0": no Keg met an elite on seed 2), not on a rule of the game; every Keg, Phial and Horn of seed 2 that was asked a rule passed it. So the file stands on its seed (1), as its header says.
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): with the second pair of `keg_large_hit_by_class` asked of an elite, "expected 0 to be greater than 0" (no hit is that pair's own); with a Keg's touch read as a Horn's, "the Horn of 188.8 s: expected 2430 to be less than or equal to 180" (without a Horn the gems in view lie 40 s and more: the Horn's ask does tell a Horn).
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:57:48 to 4:02:11 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 549 passed, 0 failed, 0 skipped (the list ran 3:58:03 to 4:01:44 AM: 3 min 41 s, where it ran 2 min 36 s two revs ago; the two new files ride 3 rides of about 60 s each); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE, said plainly:** the giant's, the boss's and the lord's pair of the Keg (none met one); Rot on a Keg's hit; the Phial on an elite (the plan's half) and on a hard body (`phial_hard_body_slow`); that a gem outside the screen is not pulled; the XP of a pulled gem; the reserved places of the caps; `drop_chances` (the views hold the shares; no ride counts them); stored rides not played.
+
 ## Dec 7, 2026, 3:44 AM MT: the Roast Haunch in play on the first level (code a58c7a9b4 on b55559af; no data moved by this rev)
 
 **`tests/data/food-in-play.test.ts`, a new file, 3 tests, one ride (64.6 s alone):** the food of the whole game against BALANCE.md l.69 (`knight_health`), l.76 (`food_every_s`), l.77 (`food_heal`) and BALANCE-build.md l.122 ("`food_heal` = 30 HP of missing health, not a percent ... One opportunity every `food_every_s` = 70 wave s ... `food_field_cap` = 3 reserved+loose"). The bed is the plan's rider with no upgrade, by the riders' own start and mind (bots/riders.ts, bots/policy.ts, read and not changed), kept alive, the first level ridden to its end: he is the rider who is hit, so he misses health when he takes food. Held:
