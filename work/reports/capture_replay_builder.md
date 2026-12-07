@@ -7,6 +7,34 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE JUDGED RIDER WAITS THROUGH THE SHOW OF THE FIRST CHEST OF A RIDE (d6e3fbc8, for the movers' round); written Dec 7, 2026, 12:10 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead's 9:35 PM of Dec 6: "(b) on that recording the judged rider WAITS THROUGH THE SHOW OF THE FIRST CHEST of each ride (he presses Collect 20 steps after the chest opens today, so no judged ride shows the lid, the burst or the peak) ...; at later chests he presses as today." The cards and chests builder's 9:38 PM: on a live ride the app itself sends the rules one `skip` on the step its show ends; on a tape played back it sends none.
+
+**The sha:** d6e3fbc8093fe79ad94e20bf64e39829c78ddbaa on agent/capture-chest-wait (pushed 12:10 AM), one commit over ab6d126e (which holds main 6315bbcc by a merge and is taken for T55), tree 154fddfd5f630aae78f54b3799c3f84a3a563b5f, trailer on (the check read: 4 commits over main, none empty). Three files: tests/capture/chest-wait.test.ts (new), tools/lib/judged-ride.mjs, tools/judged.mjs. NO stored ride, no view and no line of config/showcase.json is moved by it; src/data/MANIFEST.json not moved.
+
+**What it does.**
+- `recordRide` takes `waitsFirstChest` (off unless asked; `--ride` and the play proof ride as today) and hands the riders `waitingRun`: the rules' run with one thing done to what `step` is handed. A ride under Node has no app, so it plays the app's part for that one chest by the app's own player of the show (src/app/chest-show/player.ts, begun on the call the chest opens in, asked once before each later call, never under Pause): while the first chest stands on its reveal no press of the rider's reaches the rules, and on the call the player tells its end the `skip` goes in with the rider's inputs once the rules' guard is over. From there the rider presses as today. No step of the show is typed: the lengths are the schedule's.
+- `node tools/judged.mjs --set` records the list's rides with the wait and refuses a ride that, played again from its file, does not show it (`firstChestSeen`, `firstChestFault`). `--check` names a ride of the list that does not wait. The README's head says the wait in one sentence.
+
+**PICKS** (each in a comment in the code; game-plan/ holds no line of the judged rider, the order of 9:35 PM is the source):
+1. Only the part of the show begun at the chest's opening is waited, not a part begun after a choice. It touches no ride today: the rider always takes the first change (bots/policy.ts, answerChest), after which the app begins no further part of the chest's show. To undo: begin the player again at a `chestChoice`.
+2. A first chest that opens with no reveal (Quick Chests) is still "the first": no chest of such a ride is waited on.
+3. Flashing is told to the player as not on, the chest's gold as none: neither moves a step of the show (held by the test for Flashing).
+4. A ride of the list that does not wait is a FAULT of `--check`, so the rides stored before the order fail it until the one recording on the movers' join. To undo: three lines of tools/judged.mjs.
+
+**MEASURED on the tree 154fddfd (the local commit 6b31e6d14 holds the same tree; the amend changed its message alone), real node_modules, each run ALONE:**
+- Red first, Dec 6, 9:59 to 10:00 PM, the first form of the test against the code of before: 11 failed, 3 passed ("expected 21 to be 360"). The check's part (firstChestSeen, firstChestFault, the Pause case) was written with its code and has no red of its own.
+- tests/capture whole: 30 files, 561 passed, 11:49:03 PM to 12:00:17 AM, 672.7 s. tests/capture/chest-wait.test.ts is 20 of them; its real ride took 106 s on the earlier run of the file alone (limit 480,000 ms).
+- tsc 0. `npm run build` 0. Whole npm test NOT RUN.
+- `node tools/judged.mjs --check` on this tree's own build, 12:00:17 to 12:09:45 AM: FAIL, AS MEANT, with 7 lines and nothing else: 37 views found again, 6 of 6 screens, 1 of 1 clips, and each of the 7 stored rides that opens a chest named as not waiting (the four rides of LA1.5 end before a chest). Four first chests are due 360 steps (the four windows of LA1.1 seed 20261202, three places, no change ready), three are due 108 (LA1.1 seed 20261203 wide and phone upright, LA1.10 iPad: a change stands ready, so the first part ends at the lid and the choice follows); all seven stood 21.
+
+**A trial (in no commit; `node tools/judged.mjs --set sample --trial out/work/chest-wait-trial`, alone, Dec 6, 10:20:21 to 10:29:36 PM, on the form before the Pause case): PASS.** LA1.1 seed 20261202 in three windows, each a clear, each 339 steps longer than its stored ride (wide 45383 against 45044, iPad 46210 against 45871, phone upright 46538 against 46199), one `skip` in each tape at the call of the opening + 360 (wide tick 25305). Every view after the chest moves 5.65 s later; sample still4 (chestOpening, the middle of the first chest's reveal) moves from second 419.617 to 422.45 and now falls 180 steps into a reveal of 360. STATED (my probe out/work/hound/guard-probe.mjs, held by no test): the three trial rides pass the guard of a player's ride.
+
+**For the lead to rule:** the rule `chestOpening` takes the MIDDLE of the reveal. With the wait that is step 180 of 360, in the rise (lands 48, lid 60, rise 90, three locks of 30, peak 72, by the cards and chests builder's line): after the lid, before the first lock, 108 steps before the peak. If the still should show the peak or the lid, the rule wants a word; it stays the middle until then.
+
+**A slip of mine:** the trailer check was typed against a stale local origin/main and printed some thousands of lines; read again against 6315bbcc.
+
 ## THE RED OF THE T55 TRIAL HEAD IN players-ride: ONE STORED RIDE, RECORDED ANEW (f169399d over 9909ab68); written Dec 6, 2026, 11:31 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 The lead's 10:46 PM: tests/capture/players-ride.test.ts red on trial/t55 9909ab68e4cf39ee658bd6d89d853088275ffc59 (tree af3f8ad4), the case of judged/la1-10-all-seed-20261203-ipad.json. My own run (the waiting rider's, below) was stopped for it.
