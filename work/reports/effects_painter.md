@@ -19,7 +19,7 @@ THE RIDE (MEASURED on the rules' state, read by the page)
 
 MEASURED BY THE SCRIPT before the film was written (76 ticks a window, both windows; it stops if one fails)
 - THE CUT: the first cut is the whole window's picture in its box, pixel for pixel.
-- ONE RIDE: C and G are the game as it is outside their own box (C within 28.9 px of the knuckle on the computer; G within 9.5 px of the grip) and whole on every tick the crank does not spin; the same under Flashing off.
+- ONE RIDE: C and G are the game as it is outside their own box (C within 32.8 px of the knuckle on the computer, 38.9 on the phone; G within 9.5 px of the grip, 10.8 on the phone) and whole on every tick the crank does not spin; the same under Flashing off.
 - THEY DIFFER: C from the game as it is on every tick of the window (109 to 376 px on the computer, 147 to 540 on the phone); G (124 to 135; 185 to 194); C from G.
 - THE PLACE: the offset measured, 0 wanted: C's middle 1.01 px at the most from the knuckle's px the page said (0.90 on the phone); G's middle 0.39 px from the grip's (0.59); G's middle 1.22 px at the most from the nearest px of the handle AS DRAWN (1.48), the twin's handle half a turn on.
 - THE SIZE: C's light 42 x 32 px at the most (50 x 39), the piece's file 123 x 98; G 13 x 13 px (16 x 16).
