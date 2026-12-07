@@ -1,0 +1,173 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/wing-between.py packs. PROOFS, NOTHING WIRED: the shared pack packed anew in scratch (out/work/rider/between/) from this tree's parts, with the pictures between half open and spread added. `memoryBytes`: width times height times 4 of every sheet of the pack (the packer's own pack.json). `adds`: against `today`.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "take": "original/t3_wing.png",
+ "takeSha256": "c8c4b0cbaed14f946db5cc64083dd6f315a0a7c56770eb984674b3a3e667558b",
+ "pack": "common",
+ "ways": {
+  "today": {
+   "frames": 298,
+   "wingFrames": 60,
+   "sheets": [
+    {
+     "width": 2048,
+     "height": 1924,
+     "fileBytes": 4234226
+    }
+   ],
+   "memoryBytes": 15761408
+  },
+  "one": {
+   "frames": 318,
+   "wingFrames": 80,
+   "sheets": [
+    {
+     "width": 2048,
+     "height": 1960,
+     "fileBytes": 4312130
+    }
+   ],
+   "memoryBytes": 16056320,
+   "adds": {
+    "frames": 20,
+    "memoryBytes": 294912,
+    "fileBytes": 77904
+   }
+  },
+  "two": {
+   "frames": 338,
+   "wingFrames": 100,
+   "sheets": [
+    {
+     "width": 2048,
+     "height": 1996,
+     "fileBytes": 4387142
+    }
+   ],
+   "memoryBytes": 16351232,
+   "adds": {
+    "frames": 40,
+    "memoryBytes": 589824,
+    "fileBytes": 152916
+   }
+  },
+  "film": {
+   "frames": 298,
+   "wingFrames": 60,
+   "sheets": [
+    {
+     "width": 2048,
+     "height": 1920,
+     "fileBytes": 4229068
+    }
+   ],
+   "memoryBytes": 15728640
+  }
+ },
+ "cut": {
+  "between1": {
+   "piece": "between1",
+   "share": 0.73,
+   "wingPaintPx": [
+    9511,
+    9527
+   ],
+   "framePx": [
+    29484
+   ]
+  },
+  "between2": {
+   "piece": "between2",
+   "share": 0.68,
+   "wingPaintPx": [
+    10229,
+    10249
+   ],
+   "framePx": [
+    30523
+   ]
+  }
+ },
+ "films": {
+  "note": "NOT COMMITTED (scratch under out/work/rider/film/; they go with the mail). Every picture is the game's own of one tick of the recorded ride, cut round him; on a tick of the beat the game's painter laid the frame its own name asks for, and on the scratch pack `film` the pictures between stand under the half-open and the spread frame's names. NOTHING IS WIRED.",
+  "window": "wide screen",
+  "pxPerL": 105.1213380726671,
+  "outsideTheBeatMostPixelsThatDiffer": 158,
+  "outsideTheBeatMostLevelsOff": 2,
+  "inTheBeatLeastPixelsApart": 1107,
+  "picturesASecond": 60,
+  "treeData": "0d23a57c1cc65eafdbd40a57d83fac3b7252afe4ff979494cf3593eadd0f8ec0",
+  "beat": {
+   "half": 0,
+   "spread": 11,
+   "back": 32,
+   "over": 42
+  },
+  "ways": {
+   "none": {
+    "order": [
+     "opening"
+    ],
+    "ticksOfABeat": {
+     "opening": 21,
+     "spread": 21
+    },
+    "file": "Dusk Knight - The wing's beat at the gallop with no picture between (the cut as it stands), PROOF, drawn by the game at true size and 300 percent, wide screen - 1256x756.mp4",
+    "bytes": 5085043,
+    "size": [
+     1256,
+     756
+    ],
+    "pictures": 230,
+    "seconds": 3.83
+   },
+   "one": {
+    "order": [
+     "opening",
+     "between1"
+    ],
+    "ticksOfABeat": {
+     "opening": 11,
+     "between1": 10,
+     "spread": 21
+    },
+    "file": "Dusk Knight - The wing's beat at the gallop with one picture between, PROOF, drawn by the game at true size and 300 percent, wide screen - 1256x756.mp4",
+    "bytes": 5087736,
+    "size": [
+     1256,
+     756
+    ],
+    "pictures": 230,
+    "seconds": 3.83
+   },
+   "two": {
+    "order": [
+     "opening",
+     "between1",
+     "between2"
+    ],
+    "ticksOfABeat": {
+     "opening": 7,
+     "between1": 7,
+     "between2": 7,
+     "spread": 21
+    },
+    "file": "Dusk Knight - The wing's beat at the gallop with two pictures between, PROOF, drawn by the game at true size and 300 percent, wide screen - 1256x756.mp4",
+    "bytes": 5091089,
+    "size": [
+     1256,
+     756
+    ],
+    "pictures": 230,
+    "seconds": 3.83
+   }
+  }
+ },
+ "sheet": {
+  "file": "proof/Dusk Knight - The two pictures between half open and spread, PROOFS drawn by the game, true size and 300 percent, wide screen - 2216x1170.jpg",
+  "bytes": 827442,
+  "quality": 92,
+  "tick": 2996,
+  "key": "gallop-4"
+ }
+}
