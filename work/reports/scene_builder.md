@@ -1,3 +1,70 @@
+## T55, SEVENTH REV, THE HAND-IN FOR THE ROUND AFTER T54: agent/scene-t55 at ae9e1bda00fde911d0548aedab0b79ff3b5014cd (Dec 6, 2026, 8:53 PM MT by my clock)
+
+ONE sha over main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 (T54 landed). It is rev 6 (ea0107bd: rev 5 fd68d9af and
+ROW B) merged with that main (e50cdfe9960d63c3127401756fc48df1a1ad59cb, the head the readers were given), and ONE
+child over the merge. src/data/MANIFEST.json is not moved by a commit of mine (the merge brings main's).
+
+### The child over e50cdfe9 (why the sha is not the readers')
+
+The lead's mail of 8:26 PM: the layer of a tell's one listing "stands as your working pick for this sha ... and no
+test of yours may pin the layer before that". My test of rev 6 pinned it (two expects). ae9e1bda takes them out and
+says the working pick in the comment. It differs from e50cdfe9 by two files: tests/scenes/level/
+tell-listed-once.test.ts (the two expects of the layer and their helper out; 3 tests still) and src/scenes/level/
+model.ts (two lines of COMMENT, no code). `git diff --stat e50cdfe9 ae9e1bda`: 2 files changed, 11 insertions, 17
+deletions. The readers' quarters are of e50cdfe9: on ae9e1bda the changed test file is MEASURED by me (below), the
+rest of the whole run is theirs on the parent.
+
+### The merge
+
+`git merge --no-ff --no-commit 6315bbcc...`: "Automatic merge went well", no conflict; tsc no line; commit e50cdfe9
+with the trailer. `git log 6315bbcc..HEAD --format="%h|%(trailers:...)|%s"`: no line with an empty middle field
+(MEASURED before each push). A SLIP of mine at the merge, said plainly: my check for missing blobs ran `git cat-file`
+with no GIT_NO_LAZY_FETCH and it fetched blobs one by one for about four minutes (108 MB) before I stopped it; the
+last 112 were then fetched by name in one call. Nothing of the repo was changed by it.
+
+### MEASURED
+
+- The quick list (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract
+  tests/app), each alone on the machine:
+  - as the data stands (0.75), ON e50cdfe9: 483 files, 6,074 passed, 0 failed, 3 skipped (5 expected fail, 1 todo),
+    8:24:28 to 8:38:04 PM.
+  - with 1.00 laid over src/data/settings.json and put back, ON ae9e1bda: 483 files, 6,073 passed, 0 failed, 3
+    skipped (5 expected fail, 1 todo), 8:38:53 to 8:51:34 PM.
+  - ON ae9e1bda at 0.75, the changed file and its two neighbours alone (tell-listed-once, sword-reach-ground,
+    lance-band-ground): 3 files, 9 of 9.
+  - NOT RUN: the whole quick list at 0.75 on ae9e1bda itself (its parent's stands above; the child moves one test
+    file and comments).
+- `npx tsc --noEmit -p .` on ae9e1bda: no line.
+- `nice -n 15 npm run build` on ae9e1bda: exit 0, "dist/ holds 945 files, 145719718 bytes".
+- Picks: 246 rows of my folders (rev 5 had 245: one new, model.ts shapes; the test's own PICK went out with the
+  expects). work/PICKS.md put back.
+- Free disk: 1,487 MB (8:52 PM).
+- THE WHOLE npm test: NOT RUN by me, by the lead's order of 8:26 PM (readers in quarters on e50cdfe9). STATED, the
+  readers' lines to me: quarter 1 of 4 GREEN (floor reader 1: 470 files passed, 3 skipped, 0 failed; 8,509 tests
+  passed; plan check and tsc exit 0; 8:27:00 to 8:48:39 PM); quarter 4 of 4 GREEN (floor reader 4: 471 files passed,
+  2 skipped, 0 failed; 7,059 tests passed; 8:26:36 to 8:51:07 PM). Quarters 2 and 3: UNKNOWN to me at this stamp.
+
+### What the sha holds over main 6315bbcc (all of T55; each is told in full in the sections below)
+
+1. Rev 4 (60bb07dd): the ring of a stone's bounce says the event's way; and what was in it before.
+2. Rev 5 (fd68d9af): the flash of a body and the scene's own marks run out after the end; `arc` on a flown circle;
+   O1797 held by a test on the stored ride of land 5; LevelView.ownMarks (Row A); the contract's c7f761dd whole.
+3. Rev 6 (ea0107bd): ROW B, a tell of the Greatsword's sector or the Lance's capsule is listed once with no reach
+   twin, live or kept. Its layer is a WORKING PICK the lead rules; no test holds it.
+
+### PICKS and QUESTIONS (named again)
+
+- The tell's layer (model.ts, shapes): where its first listing stands today, not the ground under the marks. The
+  lead rules it. The effects' painter is told (my mail of 8:19 PM).
+- FORMS_OF_KIND stays a PICK.
+
+### NOT DONE
+
+- The contract's step two (LaidShape.shape becomes HazardShape): not named to me by its builder.
+- FightGround (groundsOf): no order.
+- The Giant Boar Raider white for 3 pictures of every 30 (the capture builder's sighting): nothing built, by the
+  lead's word, before his figure.
+
 ## T55, SIXTH REV: agent/scene-t55 at ea0107bddf0841c6ea23b1a997cfdf51f4b2b7c2 (Dec 6, 2026, 8:19 PM MT by my clock)
 
 Over rev 5 (fd68d9af, taken at 7:19 PM for the round after T54). The lead's order of 7:19 PM: ROW B red first, and
