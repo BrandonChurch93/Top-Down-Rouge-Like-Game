@@ -1,5 +1,21 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 4:39 PM MT: Q7 CRANK GLINT rev 2: the giants' painter's a127eb80 (the level layer's turn cut again) merged under rev 1
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE SAID BACK: branch agent/world-effects-crank-level, a new branch cut at rev 1's 76dbae4c (the handed sha is not moved). Under it by the merge 25e3ded5: the giants' painter's a127eb807b6e3f82a4851014733b0da5e8df24c0 (his mail of 4:36 PM: measured code ae60bb00 over 2a449e4b; the head adds his report and three sheets). Merge, no rebase; it went by itself, no file of mine and his in one place.
+
+MEASURED on 25e3ded5: tsc exit 0; my list and his new tests/world/bodies/big/crank-shaft.test.ts beside it: 46 files, 778 passed, 0 failed, 0 skipped, 6 expected failures (the same six as rev 1); build exit 0 (dist removed). src/data/MANIFEST.json does not move (no file of src/data differs from main d84a114e). No ride stored.
+
+MEASURED by git diff: src/world/bodies/big/layers.json and layered.ts are byte for byte as at 2a449e4b, so the knuckle the glint reads is not moved. Between rev 1 and this tree nothing under src/, tests/ or public/ differs but his two new files (src/world/bodies/big/dev/crank-level-sheet.py, tests/world/bodies/big/crank-shaft.test.ts). No code of mine is changed.
+
+NO PICTURE DRAWN ANEW, and why: his six pictures of the level turn change in assets-src alone; the game's pack is Q1's and does not move in this sha, so the page draws what it drew for rev 1's strip. STATED, not measured on a still: once Q1 packs his new pictures, the glint's place stays (the book is the same) and the handle under it is drawn anew; a look then is owed by me if the lead wants one.
+
+DISK: 2,257 MB free after the fetch of a127eb80 by its full sha, 2,251 MB after the merge (the merge fetched the blobs of his changed files of my sparse set: one git call without GIT_NO_LAZY_FETCH, beside no run).
+
+NOT DONE, as rev 1: the wiring (asked of the giants' painter and of the lead; the giants' painter's pick of 4:36 PM is to write the line and drop my `.fails` in ONE sha of his over this head, on the lead's word); no picture of the stronger form or a steep aim down with the glint; iPad and sideways phone not drawn.
+
 ## Dec 7, 2026, 4:30 PM MT: Q7 CRANK GLINT rev 1: THE BUILT FORM C (O1461), over the giants' painter's 2a449e4b, red first
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
