@@ -13,14 +13,41 @@
 //   `warlord.guards_per_kind` (game-plan/ENEMIES-bosses.md l.477) against the Warlord's kit in every land: the
 //     game works it from the helpers' cap over its kinds of guard (src/sim/boss/warlord.ts, `perGuard`).
 //
+// SETTINGS THAT STAND ONLY IN THE PLAN'S RECORD (the second block below, Dec 7, 2026): of the 48 settings the
+// same list finds "named only in the plan's record in the data", these are in the game by another road, and
+// each is held to that road here:
+//   `w_greatsword_windup_s` (game-plan/BALANCE-weapons.md l.1336, "time from attack start to the first live
+//     frame") against the start of the first cut's window, which the Greatsword reads from the timing table's
+//     words (src/sim/weapons/greatsword.ts, CUTS: `w_greatsword_cut1_hit_from_s`).
+//   `breakable_avg_gold` (game-plan/BALANCE.md l.1005) against what the prop's roll comes to on average: a
+//     pouch by `breakable_gold_pouch_chance`, else one coin (src/sim/field/index.ts, the roll at a prop's
+//     spawn; game-plan/BALANCE-build.md l.130, "To realize `breakable_avg_gold` = 3").
+//   `runner_chest_min` (game-plan/BALANCE.md l.1070, "Items in a caught Runner's chest at least") against the
+//     least count of `war_chest_odds`, which the chests roll by (src/sim/chests/index.ts, warOdds).
+//   `summoner_raise_every_s` (game-plan/BALANCE.md l.1092) against the cooldown of the card each Summoner of
+//     the rosters casts as a regular body (src/sim/enemies/summoner.ts, the cooldown laid at the recovery's end).
+//   The store's prices (game-plan/BALANCE.md l.1024 to l.1028) against the price the Store shows and takes
+//     for each thing (src/ui/binders/store.ts, ITEMS: "the store reads each item's own Price"):
+//     `price_banner`, `price_card_frame`, `price_horse_cloth` for the things whose id begins with the
+//     setting's own name; `price_dye` and `price_finish_dye` for the dyes; `price_starter_weapon` for a
+//     starter that is bought; `price_found_weapon_base` and `price_found_weapon_step` for a found weapon,
+//     by the land the data says it is revealed in.
+// A thing owned from the start costs nothing and a thing an achievement or a lord opens has its own rule:
+// neither is asked here.
+//
 // NOT measured here: that a fight brings so many guards (the boss' own test holds it in play for one land,
 // tests/sim/boss/warlord.test.ts, "no more of a kind than its share"). No number of the game is typed.
 import { describe, expect, it } from 'vitest';
-import { settingNumber, settings } from '../../src/data/index';
+import { levels, proseNumber, rosters, settingNumber, settings, unlockOf, warChestOdds } from '../../src/data/index';
 import views from '../../src/data/views.json';
 import { SAVE_SETTING_NAMES } from '../../src/app/save/numbers';
 import { buildData, maxStepsPerFrame } from '../../src/sim/contract/index';
+import type { Ctx, Enemy } from '../../src/sim/contract/index';
 import { warlordKit } from '../../src/sim/boss/warlord';
+import { bodyId } from '../../src/sim/enemies/bodies';
+import { num } from '../../src/sim/enemies/reads';
+import { summonerCard } from '../../src/sim/enemies/summoner';
+import { ITEMS } from '../../src/ui/binders/store';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. These read the made data.
 const READS_MADE_DATA_MS = 60_000;
@@ -54,5 +81,84 @@ describe('a setting the game works out or reads by another name equals the plan\
     const told = lands.map((land) => ({ land, perGuard: warlordKit(data, land).perGuard, kinds: warlordKit(data, land).guards.length }));
     console.log(`warlord.guards_per_kind ${settingNumber('warlord.guards_per_kind')}: ${told.map((t) => `land ${t.land}: ${t.perGuard} of each of ${t.kinds} kinds`).join('; ')}`);
     for (const t of told) expect(t.perGuard, `land ${t.land}`).toBe(settingNumber('warlord.guards_per_kind'));
+  }, READS_MADE_DATA_MS);
+});
+
+describe('a setting that stands only in the plan\'s record equals what the game goes by', () => {
+  it('w_greatsword_windup_s is the start of the Greatsword\'s first cut', () => {
+    expect(proseNumber('w_greatsword_cut1_hit_from_s')).toBe(settingNumber('w_greatsword_windup_s'));
+  }, READS_MADE_DATA_MS);
+
+  it('breakable_avg_gold is what a standard prop\'s roll comes to on average', () => {
+    const pouch = settingNumber('breakable_gold_pouch_chance');
+    expect(pouch).toBeGreaterThan(0);
+    expect(pouch).toBeLessThan(1);
+    const mean = pouch * settingNumber('pouch') + (1 - pouch) * settingNumber('coin');
+    // The share is a fraction of the plan (2/9): the sum is the whole number but for the last place of a float.
+    expect(mean).toBeCloseTo(settingNumber('breakable_avg_gold'), 9);
+  }, READS_MADE_DATA_MS);
+
+  it('runner_chest_min is the least count the war chest\'s odds give', () => {
+    const counts = warChestOdds().map((o) => o.items);
+    expect(counts.length).toBeGreaterThan(0);
+    expect(Math.min(...counts)).toBe(settingNumber('runner_chest_min'));
+  }, READS_MADE_DATA_MS);
+
+  it('summoner_raise_every_s is the cooldown of the card every Summoner of the rosters casts', () => {
+    const data = buildData();
+    const ctx = { data } as unknown as Ctx;
+    const order = (views as unknown as { rosterRaises: { order: string[] } }).rosterRaises.order;
+    expect(order.length).toBeGreaterThan(0);
+    const told = order.map((name) => {
+      const land = rosters.find((l) => l.bodies.some((b) => b.name === name))!;
+      const e = { body: bodyId(data, land.code, name), owner: 'enemies', form: 'regular', ai: {} } as unknown as Enemy;
+      const card = summonerCard(ctx, e);
+      return { name, land: land.code, card, cooldown: num(card, 'cooldown_s') };
+    });
+    console.log(`summoner_raise_every_s ${settingNumber('summoner_raise_every_s')}: ${told.map((t) => `${t.name} (${t.land}): "${t.card}" ${t.cooldown} s`).join('; ')}`);
+    for (const t of told) expect(t.cooldown, `${t.name}: "${t.card}"`).toBe(settingNumber('summoner_raise_every_s'));
+  }, READS_MADE_DATA_MS);
+
+  /** The things of the Store that are bought for gold: a price above nothing, and no lock but a reveal. */
+  const sold = ITEMS.filter((i) => i.price !== null && i.price > 0);
+
+  it('price_banner, price_card_frame and price_horse_cloth are the prices of the things named after them', () => {
+    const told: string[] = [];
+    for (const name of ['price_banner', 'price_card_frame', 'price_horse_cloth'] as const) {
+      const things = sold.filter((i) => i.id.startsWith(`${name.slice('price_'.length)}_`));
+      told.push(`${name} ${settingNumber(name)}: ${things.length} sold`);
+      expect(things.length, name).toBeGreaterThan(0);
+      for (const i of things) expect(i.price, `${i.id} beside ${name}`).toBe(settingNumber(name));
+    }
+    console.log(told.join('; '));
+  }, READS_MADE_DATA_MS);
+
+  it('every dye that is sold costs price_dye or price_finish_dye, and each of the two is asked', () => {
+    const dyes = sold.filter((i) => i.id.startsWith(`${'price_dye'.slice('price_'.length)}_`));
+    const prices = [settingNumber('price_dye'), settingNumber('price_finish_dye')];
+    expect(dyes.length).toBeGreaterThan(1);
+    for (const i of dyes) expect(prices, `${i.id} at ${i.price}`).toContain(i.price);
+    for (const p of prices) expect(dyes.some((i) => i.price === p), `no dye is sold at ${p}`).toBe(true);
+    console.log(`dyes sold: ${prices.map((p) => `${dyes.filter((i) => i.price === p).length} at ${p}`).join(', ')}`);
+  }, READS_MADE_DATA_MS);
+
+  it('a starter that is bought costs price_starter_weapon, and a found weapon its base and a step a land', () => {
+    const weapons = sold.map((i) => ({ i, opens: unlockOf(i.id) }));
+    const starters = weapons.filter((w) => w.opens.starter);
+    const found = weapons.filter((w) => w.opens.kind === 'found' && !w.opens.starter && w.i.tab === starters[0]?.i.tab);
+    expect(starters.length).toBeGreaterThan(0);
+    expect(found.length).toBeGreaterThan(1);
+    for (const w of starters) expect(w.i.price, w.i.id).toBe(settingNumber('price_starter_weapon'));
+    const told: string[] = [];
+    for (const w of found) {
+      const land = levels.find((l) => l.code !== undefined && l.code === w.opens.land);
+      expect(land, `${w.i.id}: the land ${w.opens.land}`).toBeDefined();
+      const want = settingNumber('price_found_weapon_base') + settingNumber('price_found_weapon_step') * (land!.number - 1);
+      told.push(`${w.i.id} (${w.opens.land}) ${w.i.price}`);
+      expect(w.i.price, `${w.i.id}, revealed in ${w.opens.land}`).toBe(want);
+    }
+    // More than one land among them, or the step is not asked at all.
+    expect(new Set(found.map((w) => w.opens.land)).size).toBeGreaterThan(1);
+    console.log(`starters bought: ${starters.map((w) => `${w.i.id} ${w.i.price}`).join(', ')}; found: ${told.join(', ')}`);
   }, READS_MADE_DATA_MS);
 });
