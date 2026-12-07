@@ -1,6 +1,7 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
+import { catalogue, dataTableIds, enemyCards, fusions, hitFlashMostPerS as planHitFlashMostPerS, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
+import type { FlashingWord } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
@@ -2036,30 +2037,17 @@ export function hitFlashS(): number {
 }
 
 /**
- * The most flashes the plan lets a thing show in a second: "avoid >3 flashes/s over 20% screen" (the cell of
- * game-plan/GAME-PLAN-settings.md l.353, read from the plan's own table in the data: the number has no name
- * of its own there yet, which is asked of the lead). Read once.
- */
-let planMostFlashes: number | undefined;
-function planFlashesMostPerS(): number {
-  if (planMostFlashes === undefined) {
-    const cell = planTable('GAME-PLAN-settings').tables.flatMap((t) => t.rows.flat()).find((c) => c.includes('flashes/s'));
-    const read = cell === undefined ? null : />(\d+) flashes\/s/.exec(cell);
-    if (read === null) throw new Error('The plan\'s cell of the most flashes a second (GAME-PLAN-settings.md l.353) is not in the data');
-    planMostFlashes = Number(read[1]);
-  }
-  return planMostFlashes;
-}
-
-/**
  * The most times one body begins a flash in a second, by the word of the player's `flashing` (the manager's
  * BUILD-55, by the lead's mail of Dec 4, 2026, 9:56 AM MT: "WITH FLASHING ON A BODY BEGINS A FLASH AT MOST
  * THREE TIMES IN ANY ONE SECOND; with Flashing reduced once a second, as picked; with Flashing off never",
  * game-plan/GAME-PLAN-settings.md l.353; the Smite has no case of its own).
- *  - `on`: the plan's own most (planFlashesMostPerS).
+ *  - `on`: the plan's own most, "avoid >3 flashes/s over 20% screen" (l.353).
  *  - `reduced`: the cap the same row of the plan gives its other pulse, the boss warning's, "(up to 1/s)"
  *    (l.96): the pick the ruling keeps.
  *  - `off`: none.
+ * The three are the data's own, a number to a word of the setting (src/data, hitFlashMostPerS: the data
+ * builder's mail of Dec 6, 2026, 10:14 PM MT; before it the first was read here from the plan's cell by a
+ * pattern).
  * No word handed: the setting's start, as the model shows it (model.ts, setFlashing).
  * PICK (the ruling gives the count in a second and not how the flashes lie in it): an even rest, the second
  * shared out among the count (model.ts, flashEvery), as the one flash a second was laid before the ruling.
@@ -2069,8 +2057,20 @@ function planFlashesMostPerS(): number {
  * colours between two flashes; every hit still leaves its trace, its spark and its number.
  */
 export function hitFlashMostPerS(word: string = FLASHING.on): number {
-  if (word === FLASHING.off) return 0;
-  return word === FLASHING.reduced ? proseNumber('flash_vignette_pulse_max_per_s') : planFlashesMostPerS();
+  // a word that is none of the setting's: the setting's start, as before the data named the three
+  return planHitFlashMostPerS((FLASHING_WORDS.includes(word) ? word : FLASHING.on) as FlashingWord);
+}
+
+/**
+ * The colour of the pulse a foe's body shows when a hit lands on it (kit/addenda/047, rule 1: "The pulse a
+ * foe's body shows at a hit is drawn in `HitFlash_rgb`"; rule 2: "Every painter that lays the pulse reads the
+ * colour from the data, and none types it: ... and the scene's stand-ins"), as the number a stand-in lays.
+ * The knight's own flash is not this one (rule 4: "The knight is not ruled here"; standin-style.ts, riderFlash).
+ */
+export function hitFlashColour(): number {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('HitFlash_rgb'));
+  if (!m) throw new Error(`The scene reads no colour from HitFlash_rgb: "${settingWord('HitFlash_rgb')}"`);
+  return parseInt(m[1]!, 16);
 }
 
 // ---------------------------------------------------------------------------------------------------

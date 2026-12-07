@@ -13,7 +13,7 @@ import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from '
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
 import { figurePale } from './row-figures';
-import { SHAPE_REACH, gateWidthL, shotLiftL, shotShadow } from './kinds';
+import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
 import { isBarrierFoot, isWallFoot } from './wall-foot';
@@ -336,6 +336,8 @@ function enemy(it: DrawItem, s: PartSink): void {
   const gentle = hit && s.flashing === FLASHING.reduced;
   const flash = hit && !gentle && s.flashing !== FLASHING.off;
   const a = (it.flags & FLAG.untargetable ? ALPHA.untargetable : 1) * (gentle ? ALPHA.hitTint : 1);
+  // The pulse's colour is the data's (kit/addenda/047, rule 2: read, not typed).
+  const pulse = hitFlashColour();
   const r = it.size;
   if (it.windPart) {
     // The second item of a winding body (model.ts): its striking part alone, over the rider. On a dark rim,
@@ -351,7 +353,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     const long = r * RATIO.windPartLong * share, wide = r * RATIO.windPartWide * share;
     const turn = Math.atan2(it.windY, it.windX);
     s.add('tri', px, py, long + 2 * r * RATIO.rim, wide + 2 * r * RATIO.rim, turn, COLOUR.rim, a);
-    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : COLOUR.tell.Hit, a);
+    s.add('tri', px, py, long, wide, turn, flash ? pulse : COLOUR.tell.Hit, a);
     return;
   }
   shadow(it, s, r);
@@ -373,7 +375,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     it.y = y + it.windY * by;
     it.size = r * (1 + RATIO.windSwell * Math.abs(w));
   }
-  SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
+  SILHOUETTE[look.silhouette](it, s, look, flash ? pulse : look.colour, flash ? pulse : look.accent, a);
   if (w !== 0) {
     it.x = x;
     it.y = y;
@@ -448,9 +450,9 @@ function rider(it: DrawItem, s: PartSink): void {
   const f = it.facing;
   const a = it.flags & FLAG.down ? ALPHA.down : 1;
   const flash = (it.flags & FLAG.flash) !== 0;
-  const horse = flash ? COLOUR.flash : COLOUR.horse;
-  const dark = flash ? COLOUR.flash : COLOUR.horseDark;
-  const steel = flash ? COLOUR.flash : COLOUR.knight;
+  const horse = flash ? COLOUR.riderFlash : COLOUR.horse;
+  const dark = flash ? COLOUR.riderFlash : COLOUR.horseDark;
+  const steel = flash ? COLOUR.riderFlash : COLOUR.knight;
   shadow(it, s, half);
   // The ground ring under him: where the player's eye goes first in a crowd.
   // Separated dashes, as every harmless thing's ring (LEAD-RULINGS.md l.377, LR290 (1), (2); the lead's ruling
@@ -506,7 +508,7 @@ function rider(it: DrawItem, s: PartSink): void {
   const seatX = it.x - f * half * 0.3;
   rim(s, seatX, it.y - r * 1.15, r * 0.6, r * 0.8, r * 0.6, a);
   rim(s, seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, r * 0.6, a);
-  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.flash : COLOUR.cape, a);
+  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.riderFlash : COLOUR.cape, a);
   s.add('disc', seatX, it.y - r * 1.15, r * 0.6, r * 0.8, 0, steel, a);
   s.add('disc', seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, 0, steel, a);
   s.add('box', it.x + f * half * 0.75, it.y - r * 0.85, half * 2.4, r * 0.14, -f * 0.1, COLOUR.lance, a);
