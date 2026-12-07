@@ -1,5 +1,136 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 84: THE TWIN'S SECOND RUN HELD BY ITS OWN TEST; THE THREE RED RIDES PROBED; THE TRACE OF THE PLACES RESTED FOR WITH NO DRUM LYING (MY READING WAS WRONG); A LOOSE WORD MENDED (Dec 7, 2026, 5:19 AM MT)
+
+THE HEAD: agent/boss-39, over J 82 (33c87d95, the rule mover and mover of stored rides) with J 83
+(b55afb65) merged in: 17f85bf1 (the merge), bf165a80 (the tests of this rev), and this report. TESTS
+ALONE since J 82: `git diff --stat 33c87d95 bf165a80 -- src` names nothing. No rule moved in this rev, no
+stored ride, not src/data/MANIFEST.json. Never rebased, never forced after a push.
+SAID PLAINLY, THE MERGE: my first merge commit (bd1f114f, never pushed) held the conflict's markers in
+this report, because a step of my script failed and the commit went on. I rebuilt the report's top from
+both sides and amended the commit before any push: what was pushed is 17f85bf1 alone. My scripts now stop
+at a failed step.
+THE BRANCH STILL HOLDS J 82'S THREE REDS (the three stored rides it moves): it does not go to A.
+
+(a) THE TWIN'S SECOND RUN (the lead, 4:28 AM: "the Twins second run gets a test of its own").
+tests/sim/boss/run-stop.test.ts, "the second run of a Twin Charge stopped by a prop: it leans on the prop,
+in it by nothing": 48 ways; the first run is told from the ring's west at a knight on its middle and runs
+free; on the first run's last tick a Medium prop is put in the second way and the knight beyond it; the
+second run is told (`own.run` 1), stopped by the prop, and at the Wall Stun the Titan's rim is on the
+prop's rim within the arithmetic's own width. No number of the game typed.
+  MEASURED (before the commit, the same two files): `npx vitest run tests/sim/boss/run-stop.test.ts`:
+  5 passed. MUTANTS (/tmp/j82/mut84.py over run-stop, breaker-la8, charge-short-lane and the twin tests,
+  60 tests): 3 of 3 RED. S1 no rim at a Twin's second run's end: 1 failed (the new test). S2 none at its
+  first run's end: 1 failed. S3 none at all: 3 failed.
+
+(b) THE THREE RED RIDES (the lead, 4:28 AM: "where in each of the three red rides the Charge is stopped,
+probed and not stated, one line each (step, the solid, the lane)"). Each ride played from its file on the
+tree WITHOUT J 82's mend, by a scratch (no test holds it: STATED by the lead's rule of Dec 5). "After step
+N" = N calls of step() played when the run ended. In each the Ogre's Charge is stopped by a prop between
+the last equal checkpoint and the first that differs, the Ogre is left in the prop by about 9.31e-10 L,
+and the Wall Stun follows:
+  - judged/la1-1-none-seed-20261202-ipad.json: after step 44919 (world tick 44271); the LONG prop id 473
+    (a capsule); the lane 5.6204 L, aim 1.4798, toWall; it ends at (131.171, 47.954), in the prop by
+    9.3112e-10 L. Checkpoints 117 at step 44859 (equal), 118 at step 45459 (the first to differ).
+  - judged/la1-1-none-seed-20261202-wide.json: after step 43711 (world tick 43001); the LONG prop id 19
+    (a capsule); the lane 1.7380 L, aim -0.1359, toWall; it ends at (-10.023, 24.370), in the prop by
+    9.3133e-10 L. Checkpoints 117 at step 43379, 118 at step 43979 (before J 75's own red at 119, step
+    44579).
+  - judged/la1-1-none-seed-20261203-phone-upright.json: after step 38134 (world tick 37222); the MEDIUM
+    prop id 3 (a circle, r 1); the lane 7.0502 L, aim -2.6855, toWall; it ends at (13.064, 2.088), in the
+    prop by 9.3134e-10 L. Checkpoints 124 at step 37777, 125 at step 38377.
+
+(c) THE TRACE (the lead, 4:52 AM: "trace why at the two worst places the Charges and the Twins places are
+rested for with no drum lying; your reading (no run at the wall) is not a finding until traced").
+MY READING WAS WRONG. It is no wall. Traced tick by tick by a scratch on bf165a80 (no test holds it:
+STATED), the knight still at the two worst places, times since the fight began:
+  THE NEAR CAUSE, both places: the Titan stands against a PILLAR of the Courtyard, and the pillar cuts the
+  lane under the front that hurts (`boss_leading_edge_L`, 1 L): no run, by the lead's ruling of Dec 6,
+  9:35 PM (index.ts l.2575; ENEMIES-bosses.md l.262). A pillar is no wall, so it does not give ground
+  (leansOnWall): it walks on round the pillar in the rest.
+  LA8.3, the knight at (11.632, -17.640), pillar 5 a circle at (12.5, -12.5), r 0.55:
+  - 17.08 s and 19.63 s (the drum lying, at (11.418, -17.539), beside him): the Quake's place and the
+    Charge's fail the way out; the Titan gives ground toward the ring's middle. The ring's middle lies
+    0.959 L from pillar 5's middle, nearer than the two radii (1.15 L): it ends leaning on the pillar,
+    at (11.350, -12.499), at 20.73 s.
+  - 20.73 s (the Smash's place, he is 5.15 L off, beyond its 3.5 L: a Charge) and 21.83 s (the Quake's
+    place: no way out, the plain Charge in its place): lane 0, the body's side would pass 0.0018 and
+    0.0022 L into the pillar; no run, not given. In these two rests (1.65 s) it is to walk at him and
+    walks 0.024 L: `round` -1, `roundOf` 2, the DRUM. See F1.
+  - 22.38 s: the opening, it stands. The drum is gone at 23.33 s.
+  - 24.38 s (THE PLACE ASKED FOR, the Charge's, no drum lying): it still stands on the pillar, at
+    (11.349, -12.515); the pillar's middle is 0.0477 L along the aim and 1.149707 L beside it, the two
+    radii 1.15: the body's side would pass 0.00029 L into it, 87.6 degrees off the aim. Lane 0: no run.
+    The turn round the drum is dropped (the drum is gone), it walks at once (0.04 L a tick), and the
+    Smash is told at 25.48 s from (11.492, -15.111).
+  LA8.9, the knight at (-17.148, 12.613) after a shove, pillar 7 a circle at (-12.5, 12.5), r 0.55:
+  - 22.42 s to 24.62 s (the drum lying by him): `roundOf` 1, the DRUM, 5.8 L away: the Titan walks
+    from (-11.350, 12.483) to (-11.880, 14.965), 2.5 L square to the way at him. See F1.
+  - 24.62 s: the Quake's place fails the way out: it gives ground toward the ring's middle, back past
+    pillar 7. The drum is gone at 25.02 s.
+  - 25.72 s (THE TWIN'S PLACE, no drum lying): the Titan at (-11.364, 12.683), pillar 7 between it and
+    him (8.8 degrees off the aim, the body would be 0.97 L in it): lane 0, no run. It walks round in the
+    rest, then the opening (2 s, it stands).
+  - 28.27 s (THE CHARGE'S PLACE, no drum lying): the Titan at (-12.181, 13.629), 0.0234 L from pillar 7,
+    which lies beside the aim (62.9 degrees off, the body's side 0.106 L in it): lane 0.0484 L, under the
+    front: no run. It walks on, and the Smash is told at 29.37 s. From the drum's end to that tell 4.35 s:
+    the figure of J 83's test.
+  - The same pillar refusal with no drum ever laid: 4.77 s, the first loop's second place (he is 5.36 L
+    off, a Charge): the first Charge ended in a Wall Stun on pillar 7, which stands between them (10
+    degrees off the aim): no run; it walks round, the Quake is told at 5.87 s. The rule as ruled.
+
+SAID APART: WHAT IN THIS IS A FAULT OF THE RULE. NO CURE IS BUILT.
+  F1, A FAULT, MINE (index.ts, wayRound, l.2867; its PICK at l.2862 to l.2863: "The side is kept as the
+  turn round that solid until the goal opens"). The kept turn is walked however far the body stands from
+  the kept solid. Where the kept solid is the drum lying at the knight, the goal (the Titan's stop by him)
+  lies in the drum and cannot open while the drum lies; a Titan that gave ground and comes back to its
+  walk goes along the drum's edge from 5 L away, which is square to the way at him: at LA8.3 into pillar
+  5, where it stood for 1.65 s of rests; at LA8.9 2.5 L sideways. The plan: ENEMIES-behaviours.md l.25
+  "walks straight if clear, and otherwise keeps the nearer free side of a solid object until the goal
+  opens"; BALANCE-feel.md l.331 "lightweight local avoidance (tangent slide plus two forward feeler rays
+  at `1.2 L` ahead"; boss-cards/LA8-dawnreach-terrace.md l.58 "The Titan walks at you along that line".
+  The plan's avoidance is local, by feelers 1.2 L long; a turn kept round a solid 5 L off is not.
+  MY PICK OF A CURE (not built, on the lead's word alone): the kept turn is dropped on a tick on which
+  the kept solid lies farther from the body than the feelers' length (the kit's number); red first at
+  LA8.3's place. A rule mover; whether it moves a stored ride is UNKNOWN until it is run. Whether the
+  kept turn from afar is met in a land without the drum is UNKNOWN: with a prop the goal opens once the
+  body is round it, so there it would be a wide way round and no stand.
+  F2, NOT A FAULT OF THE RULE'S LETTER, A READING FOR THE LEAD: at 24.38 s of LA8.3 the Charge is refused
+  for a pillar that lies beside the body (87.6 degrees off the aim) and that the run would graze by
+  0.00029 L. The ruling's letter holds it ("a solid that leaves the lane shorter than that front leaves no
+  run"); runMeets already forgives the arithmetic's own width (9.3e-10 L) and no more. MY PICK: leave it;
+  with F1 cured the Titan no longer stands there.
+  F3, NOT A FAULT: giving ground toward the ring's middle parks the Titan on a pillar where the middle
+  lies in the pillar's reach (LA8.3: 0.959 L against 1.15). BUILD-55 leaves the how to the builder. MY
+  PICK: leave it.
+
+(d) THE LOOSE WORD: tests/sim/boss/still-knight-lands.test.ts prints "held to X s at the most" (it said
+"held under"), and its head says "at the most". The bound is unmoved.
+
+MEASURED ON bf165a80 (the tree of this rev; the report commit over it holds no code):
+  - THE WHOLE LATTICE OF LAND 8, ALONE, niced: `STILL_KNIGHT=all nice npx vitest run
+    tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`: 1 file passed; 5 passed, 17 skipped;
+    185.67 s. With the low solid lying 6.80 s at the most in all four (held to 6.80); with none lying
+    3.10, 3.10, 4.20, 4.35 s (held to 4.75, 4.75, 5.85, 5.85); the longest waits 8.95 (LA8.3), 8.95
+    (LA8.6), 7.50 (LA8.8), 11.15 s (LA8.9). The same figures as on J 83's tree: J 82's mend moves none.
+  - MY LISTS, ALONE, niced, after it: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+    tests/sim/contract/enemy-hit-kind.test.ts tests/capture/players-ride.test.ts`: 290 files: 284 passed,
+    1 failed, 5 skipped; 4,987 passed, 3 failed, 40 skipped, 12 todo; 759.13 s. THE THREE REDS are J 82's
+    three stored rides (tests/capture/players-ride.test.ts): 20261202-ipad (checkpoint 118 of 120, step
+    45459), 20261202-wide (118 of 121, step 43979), 20261203-phone-upright (125 of 127, step 38377).
+  - `nice npx tsc --noEmit`: 0. `nice npm run build`: 0, 987 files in dist.
+  - `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check`: the same 6 of src/sim/boss/index.ts not in the
+    lead's file (l.107, l.765, l.1446, l.1470, l.1644, l.2571). No new PICK in this rev.
+  - The trailer check over main 82bb6099: no commit with an empty field (read before each push).
+  - Free disk 6,392 MB.
+NOT RUN: the whole `npm test` (the lead's order of Dec 6, 3:36 AM).
+STATED, NOT MEASURED BY A TEST: every figure of (b) and of (c): a scratch's, kept in /tmp and not in the
+tree.
+
+NOT DONE: no cure of F1 (the lead's word first); the key `pieces` stays (index.ts l.107) until the round
+that records rides anew is called; O1512's rest; the lattice of the places with no room for each later
+land with a lunging giant.
+
 ## J 83: THE LEAD'S TWO CLAUSES ON LAND 8'S DRUM: THE WAIT HELD IN ITS TWO PARTS BY THE KIT'S NUMBERS; J 49's TIMES SET RIGHT (Dec 7, 2026, 4:51 AM MT)
 
 THE HEAD: agent/boss-j83, ONE sha over J 81 (321c4565, TAKEN by the lead's mail of 4:25 AM), apart from
