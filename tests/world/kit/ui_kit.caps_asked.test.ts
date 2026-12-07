@@ -28,14 +28,15 @@ type Row = { file: string; kind?: string; copy_of?: string };
 type Element = { part?: string; children?: Element[] };
 const made = build(ROOT) as { register: { parts: Record<string, Row>; by_code: Record<string, unknown> }; files: Map<string, Uint8Array>; faults: string[] };
 
-/** The caps the carried layouts name, each with the screens whose files do. */
-function asked(): Map<string, Set<string>> {
+/** The parts of a family the carried layouts name (every part where the family is the empty word), each with the
+ * screens whose files do. */
+function asked(family = FAMILY): Map<string, Set<string>> {
   const found = new Map<string, Set<string>>();
   const root = join(ROOT, LAYOUTS as string);
   for (const screen of readdirSync(root, { withFileTypes: true })) {
     if (!screen.isDirectory()) continue;
     const walk = (el: Element): void => {
-      if (typeof el.part === 'string' && el.part.startsWith(FAMILY)) found.set(el.part, (found.get(el.part) ?? new Set<string>()).add(screen.name));
+      if (typeof el.part === 'string' && el.part.startsWith(family)) found.set(el.part, (found.get(el.part) ?? new Set<string>()).add(screen.name));
       for (const child of el.children ?? []) walk(child);
     };
     for (const file of readdirSync(join(root, screen.name))) {
@@ -71,3 +72,24 @@ describe('every cap a carried layout asks is a row of the register', { timeout: 
     expect(told).toEqual([]);
   });
 });
+
+// AND NOT THE CAPS ALONE (KIT 95): the stick's cap had no row because the kit takes a part of a screen outside its
+// order only by name (pipeline/art/ui_kit.mjs `AHEAD`), and nothing held that every name a carried layout writes
+// is taken. Held here for every part of every carried layout: a row of the register, painted or drawn by code.
+// Green when it was written (MEASURED on the kit built with cap.stick: 0 parts with no row); it turns red on the
+// day a layout is carried that names a part the kit has not taken, before a player meets the plate.
+describe('every part a carried layout names is a row of the register', { timeout: READS_MS }, () => {
+  const parts = asked('');
+
+  it('no part that is named lacks its row', () => {
+    expect(parts.size).toBeGreaterThan(caps_count());
+    const lacking = [...parts].filter(([name]) => made.register.parts[name] === undefined && made.register.by_code[name] === undefined)
+      .map(([name, screens]) => `${name}: no row of the register; named by ${[...screens].sort().join(', ')}`);
+    expect(lacking).toEqual([]);
+  });
+});
+
+/** How many caps the carried layouts name: the parts are more than the caps alone. */
+function caps_count(): number {
+  return asked().size;
+}
