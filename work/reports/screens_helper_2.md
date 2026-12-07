@@ -306,6 +306,37 @@ of 12:19 PM MT (the stage card whole on the detail on demand). Branch `agent/scr
 sha 21aa95ce. Files of mine: `src/ui/binders/hand-parts.ts`, `src/ui/binders/hand-detail.ts` (new), their tests.
 No line of level_up.ts, compose.ts or src/app was written.
 
+#### LENT HAND REV 3, THE SHEET RESTS ON BORDERS (Dec 6, 2026, 2:13 PM MT; newest of this row, set here so that it meets no other branch's lines of this file)
+
+The lead's fault (3) of 1:23 PM MT: "on the upright phone the sheet over the first card ends through the name
+of the second card [...]: the sheet ends on a border of a card or between two cards, never through a line of
+words." Branch `agent/screens-2-hand-sheet`, a child of 424979d5. Files: `src/ui/binders/hand-detail.ts`, its test.
+RED 0a54dd23 (1 failed, 6 passed), CURE 69351724; RED c129c711 (1 failed, 6 passed: the shortest rest rose over
+the title and the ride's figures on the iPad at T150), CURE 55466751, the head's code.
+WHAT HOLDS (`rest`, `thingsAbout`): a sheet's top and foot cut through no other card (with its tags), no tool, no
+strip of the build and no line of words; it hides whole only a card, a tool or the strip, never a line of the
+title or of the ride's figures; its own card stays whole under it; it stays on the page. Where the sheet as first
+laid (begun at its card, as tall as its lines) does all that, it stands as it stood (held by the test; the
+computer's and the iPad's stills are the same pixel for pixel before and after, MEASURED by the sheet's script).
+PICK D7 (hand-detail.ts, `rest`; the lead's words name a border and a place between two cards, no line says
+which): else the SHORTEST rest stands; of two as short, the one nearest the card's top.
+MEASURED on 55466751: tests/ui/binders 89 files passed; 728 passed, 5 expected fail, 3 skipped, 0 failed (the
+third skip: chest-lesson's record against its source, the new clone held no blob of research/; the 96 blobs
+fetched, chest-lesson alone: 5 passed, 0 skipped). The four hand tests: 4 files, 36 passed. tsc 0. plan-values 0.
+build 0. NOT RUN: the whole npm test.
+STILLS (scratch, mailed): four windows, before (424979d5's hand-detail.ts) over after, the sheet over each card
+of a pick that brings a stage and the plain sheet over the first. STATED: a scratch build with the two call
+lines in level_up.ts (never committed); the fact and what the pick tells are set by the probe's hand.
+MY LIST OF FAULTS. (a) Upright phone, the second card with a stage: the sheet hides the third card too and a
+third of it is bare (78.5 of 279.5 units). (b) The first card with a stage hides the strip of the build (upright
+and sideways phone): the sheet begins under the title. (c) Upright, the last card with a stage hides the first row
+of tools whole. (d) Larger Text sizes on the phones: a plain sheet already hides a second card (the cards are
+short there); sideways T150 with a stage hides all three cards. (e) The apps builder's two, seen on the upright
+phone: the sheet's lines stand tight under the name (`New`, the element's plate, the text: no air between them),
+which is of the plain look the lead keeps for Brandon's letter; and the tool's caption lies over the last line of
+the card above it: the caption is NOT rested by this cure (PICK D6 stands), a row if the lead wants it.
+(f) Not shot: T125 and T150 (held by the test on every file of hand_standard).
+
 ROW A, THE DROP OF THE WORDS. RED 7d4f8a1c (tests/ui/binders/hand-words.test.ts, 8 of 9 failed). CURE 3415c92f:
 `handParts(elements, shares, steady, frame)` draws the frame's `stage`: the words LEVEL UP (the element of
 `run.card.title`) come down and pass through the sizes of `level_up_heading_scales` (read from the data), eased
