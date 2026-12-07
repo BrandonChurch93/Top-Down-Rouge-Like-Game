@@ -2,6 +2,20 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 6, 2026, 9:21 PM MT: O1500's strip mailed (the first chest of the judged ride, played and driven); 019ad5ff TAKEN FOR T55
+
+- THE LEAD (8:42 PM, STATED): 019ad5ff610d553390a3aff49f2d6e7a6114a730 is TAKEN FOR T55; the strip's sheet to him, it rides no round before his look.
+- THE STRIP (mailed 9:21 PM with five files: o1500-strip.md and four strips; scratch tools in /tmp/e/strip55, nothing committed, no code changed). Tree: main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8 detached, `npm run build` exit 0 (MEASURED); each run alone, niced; software drawing. Every figure below is my own probe: STATED until a test holds it.
+- PLAYED BY THE PAGE'S OWN LOOP (MEASURED, wide): `?mode=autopilot&window=wide&replay=judged/la1-1-none-seed-20261202-wide.json` plays the judged ride (seed 20261202, LA1.1) to the first chest and past Collect, 0 faults, 0 outside requests; 1,273 s wall for 25,051 steps, 20.2 steps a second where the rules step 60 (250 to 424 ms a frame, at most 6 steps a frame).
+- DROP TO COLLECT on that page (MEASURED): drop step 24869, a Level Up hand opens on the same step; hand closes 24913 (44 steps, 6.42 s); reveal 24946 (33 steps, 1.87 s); summary 24967 (21 steps, 0.94 s); field back 24988 (21 steps, 1.60 s); whole 119 steps, 10.83 s of this machine.
+- THE JUDGED RIDER CUTS THE SHOW (MEASURED by the rules' trace, four tapes): chestCollect at the opening +20 and +41 steps; only chest_lands is drawn (21 steps), then the summary. The lid, the burst and the peak are on no judged ride.
+- DRIVEN (MEASURED): the four judged rides, 9 stills a window; in wide the driven pictures of the reveal and the summary are byte for byte the played ones (sha256 74e94312fc4b, 11c836318db3).
+- HAND-SET, DRIVEN (MEASURED, four windows): the tapes with every input from the opening step on left out: chest_lands 48 steps, chest_open 60, chest_burst 180, then chest_peak_three; opening to peak 288 steps. Wide read step by step (320 steps, 69 runs of one picture): the open lid is one picture for 60 steps; the burst's first picture stands 92 steps, then the gold figure counts.
+- UNKNOWN: what ends the peak and how long it stands (it stood to the scan's end, 613 steps in wide; a replayed page gives the rules no input of its own, src/app/core.ts l.184 STATED).
+- NOT RUN: the other three windows by their own loop (toTick is refused on the clock drive); the step-by-step read in ipad and the phones; the whole npm test.
+- PICK said to the lead: a judged tape whose rider does not press in the show is the capture builder's; else my next row is O1758 on the way he names.
+- DISK: 3,573 MB free (MEASURED). The main clone is back on 019ad5ff, clean.
+
 ## Dec 6, 2026, 8:33 PM MT: HAND-IN FOR T55: 019ad5ff610d553390a3aff49f2d6e7a6114a730 (main 6315bbcc merged into a8da4efb)
 
 - THE LEAD (8:19 PM, STATED): round T54 is landed as main 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8; merge it, hand in one sha by 9:35 PM for T55; the trailer check before every push; then O1500's strip on this main.
