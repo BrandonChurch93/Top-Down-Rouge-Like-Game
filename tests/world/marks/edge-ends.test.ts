@@ -19,6 +19,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldShape } from '../../../src/contracts/world';
 import { stroke, type Card } from '../../../src/world/marks/shapes';
 import { covered, edgeEnds, lengthOf, pieceOf, type EdgePiece, type PieceEnds } from '../../../src/world/marks/edge-ends';
+import { walk as walked, type Walk } from './edge-walk';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -36,6 +37,8 @@ const STEP = 0.004;
 const ACROSS = 61;
 const JOINT = WIDE / 4;
 const SLACK_STEPS = 4;
+const HOW: Walk = { step: STEP, across: ACROSS, joint: JOINT };
+const walk = (pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pad: number): ReturnType<typeof walked> => walked(pieces, boxes, pad, HOW);
 
 const AT = { x: 10.3, y: 8.1 } as const;
 const CARDS: Record<string, Card> = {
@@ -56,72 +59,6 @@ function piecesOf(card: Card): EdgePiece[] {
     out.push(p);
   }, card, OUT, WIDE);
   return out;
-}
-
-interface Walked { piece: number; s: number; x: number; y: number; covered: boolean; way: number }
-
-/** A place of a piece's middle line at the way `s` along it, and the unit across it. */
-function placeOf(p: EdgePiece, s: number): { x: number; y: number; nx: number; ny: number; half: number } {
-  if (p.kind === 'arc') {
-    const mid = (p.outer + p.inner) / 2;
-    const a = p.from + s / mid;
-    return { x: p.x + Math.cos(a) * mid, y: p.y + Math.sin(a) * mid, nx: Math.cos(a), ny: Math.sin(a), half: (p.outer - p.inner) / 2 };
-  }
-  const ux = Math.cos(p.rot);
-  const uy = Math.sin(p.rot);
-  return { x: p.x + ux * (s - p.len / 2), y: p.y + uy * (s - p.len / 2), nx: -uy, ny: ux, half: p.wide / 2 };
-}
-
-const inBox = (b: LaidBox, x: number, y: number): boolean => x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1;
-
-/** The oracle: every piece walked, the covered places asked point by point, the ways along the line over the net of the walked places. */
-function walk(pieces: readonly EdgePiece[], boxes: readonly LaidBox[], pad: number): Walked[] {
-  const all: Walked[] = [];
-  const firstOf: number[] = [];
-  const lastOf: number[] = [];
-  pieces.forEach((p, i) => {
-    const len = lengthOf(p);
-    const n = Math.max(2, Math.ceil(len / STEP));
-    firstOf.push(all.length);
-    for (let k = 0; k <= n; k++) {
-      // The last walked place is the piece's end itself (len * n / n may fall a hair beyond it).
-      const s = k === n ? len : (len * k) / n;
-      const at = placeOf(p, s);
-      let hit = false;
-      for (let j = 0; j < ACROSS && !hit; j++) {
-        const t = (at.half + pad) * ((2 * j) / (ACROSS - 1) - 1);
-        hit = boxes.some((b) => inBox(b, at.x + at.nx * t, at.y + at.ny * t));
-      }
-      all.push({ piece: i, s, x: at.x, y: at.y, covered: hit, way: hit ? 0 : Infinity });
-    }
-    lastOf.push(all.length - 1);
-  });
-  // The net: a walked place and the next of its piece; an end of a piece and the end of another that lies on it.
-  const links: [number, number, number][] = [];
-  pieces.forEach((p, i) => {
-    for (let k = firstOf[i]!; k < lastOf[i]!; k++) links.push([k, k + 1, all[k + 1]!.s - all[k]!.s]);
-    const closed = p.kind === 'arc' && p.to - p.from >= 2 * Math.PI - 1e-9;
-    if (closed) links.push([firstOf[i]!, lastOf[i]!, 0]);
-  });
-  const ends = pieces.flatMap((_, i) => [firstOf[i]!, lastOf[i]!]);
-  for (let a = 0; a < ends.length; a++) {
-    for (let b = a + 1; b < ends.length; b++) {
-      const p = all[ends[a]!]!;
-      const q = all[ends[b]!]!;
-      if (p.piece !== q.piece && Math.hypot(p.x - q.x, p.y - q.y) < JOINT) links.push([ends[a]!, ends[b]!, 0]);
-    }
-  }
-  // The ways settle in passes over the links: the net is small.
-  for (let moved = true; moved; ) {
-    moved = false;
-    for (const [a, b, d] of links) {
-      const p = all[a]!;
-      const q = all[b]!;
-      if (p.way + d < q.way - 1e-12) { q.way = p.way + d; moved = true; }
-      if (q.way + d < p.way - 1e-12) { p.way = q.way + d; moved = true; }
-    }
-  }
-  return all;
 }
 
 /** The strength the module says at the way `s` of a piece: nothing where it is taken and no ramp holds it, a ramp's own, else whole. */
