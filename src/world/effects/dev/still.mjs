@@ -1193,6 +1193,51 @@ try {
       await w.context.close();
     }
   }
+  // THE BADGER'S HOOF-DUST, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the mapper's row O1463; dev.ts, watchStrides; dev/hoof.ts).
+  // --hoof scan:<to> rides to that tick and writes every stride of the horse the page saw in the Badger's fight and every Keg Lob's ring (hoof-scan-<window>.json).
+  // --hoof t1,t2 [--hoofways bare,P,O] makes the stills of each tick of one ride: `bare` (this main: no dust), `P` the ruled puff by the knight's radius, `O` one
+  // small ring; the facts say where each living stride fell in the picture. With --halt <tick> the page's rider steers nowhere from that tick (another ride from it on).
+  if (typeof a.hoof === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const by = 'the dev page on a real fight: the rules\' own Keg Lob and their own count of the ticks he has stood; the strides are the knight\'s painter\'s own keys by the tick; the dust is the draft painter of dev/hoof.ts on a stand-in twin shown to the scene\'s draw in a copy of the state (dev.ts, withHoofDust); nothing of it in the game';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      if (a.hoof.startsWith('scan:')) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [Number(a.hoof.slice(5))]);
+        const log = await w.page.evaluate(() => window.effectsDev.stridesLog());
+        writeFileSync(`${OUT}/hoof-scan-${name}.json`, JSON.stringify({ window: name, seed, level: typeof a.level === 'string' ? a.level : null, end: got.end, ...log }));
+        console.log(`effects still: hoof-scan-${name}.json: ${log.strides.length} strides, ${log.lobs.length} Keg Lob rings, tick ${log.tick} (${got.end})`);
+        await w.context.close();
+        continue;
+      }
+      const ticks = a.hoof.split(',').map(Number).sort((x, y) => x - y);
+      const ways = typeof a.hoofways === 'string' ? a.hoofways.split(',').map((x) => (x === 'bare' ? null : x)) : [null, 'P', 'O'];
+      const facts = [];
+      for (const t of ticks) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        for (const way of ways) {
+          const shot = await w.page.evaluate(([o]) => {
+            const d = window.effectsDev;
+            // `Qg`: Q listed in the ground looks' layer (over the marks' fill, under the bodies) in place of under the marks
+            const laid = o && o.endsWith('g') ? d.hoofDustAs(o.slice(0, -1), 'ground') : d.hoofDustAs(o);
+            const counts = d.show(1);
+            return { laid, url: d.png(1), unpainted: counts.unpainted, knight: d.riderNow(), log: d.stridesLog() };
+          }, [way]);
+          const file = save(`hoof-${name}-t${t}-${way ?? 'bare'}.png`, shot.url);
+          const log = shot.log;
+          facts.push({ ...base, file, what: way ?? 'bare', laid: shot.laid, unpainted: shot.unpainted, knight: shot.knight, card: log.card, still: log.still, told: log.told, halt: log.halt, strideTicks: log.strideTicks, lastStrides: log.strides.slice(-6), lobs: log.lobs.slice(-6) });
+          console.log(`effects still: ${file}`);
+        }
+        await w.page.evaluate(() => { window.effectsDev.hoofDustAs(null); });
+      }
+      writeFileSync(`${OUT}/hoof-${name}.json`, JSON.stringify(facts));
+      await w.context.close();
+    }
+  }
+
   // --ogrefilm <from>:<count> [--ogrebox x,y,w,h] [--ogrenobody t1,t2]: THE RULED DUST IN MOTION (the lead's mail of Dec 7, 2026, 5:57 AM MT: "ONE film of it at true
   // size, the computer and the upright phone side by side, three steps running, before any build"). One ride of the page; from the tick named, each tick two pictures:
   // `bare` (the game as it is) and `R` (dev/ogre.ts, the ruled B), each CUT to the box named at its own size (dev.ts, pngCut), as <out>/ogrefilm-<window>/<what>-NNNN.png;
