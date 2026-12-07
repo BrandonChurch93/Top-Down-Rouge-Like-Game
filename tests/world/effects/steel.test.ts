@@ -11,6 +11,7 @@ import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, dustKept, effects,
 import { KEG_KIND, KEG_LOOKS } from '../../../src/world/effects/kegs';
 import { DEAD_FUSE_KIND, DEAD_FUSE_LOOKS } from '../../../src/world/effects/deadfuse';
 import { GREAT_KIND, GREAT_LOOKS } from '../../../src/world/effects/great';
+import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../../../src/world/effects/muster';
 import { STRAY_KIND, STRAY_LOOKS } from '../../../src/world/effects/strays';
 import { RING_LOOKS } from '../../../src/world/effects/rings';
 import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effects/status';
@@ -426,7 +427,9 @@ describe('installEffects', () => {
     // and between the lights and the marks the Powder-Badger's four kegs on the kind `burst`, a line a look (kegs.test.ts)
     // then the two stray looks on the same kind (strays.test.ts); they are counted with the kegs here: one run of lines on `burst`
     // and between the kegs and the strays the Dead Fuse's two looks on the same kind (deadfuse.test.ts)
-    const kegs = [...KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`), ...DEAD_FUSE_LOOKS.map((look) => `${PACK}|${DEAD_FUSE_KIND}|${look}|${ANY}`), ...STRAY_LOOKS.map((look) => `${PACK}|${STRAY_KIND}|${look}|${ANY}`), ...GREAT_LOOKS.map((look) => `${PACK}|${GREAT_KIND}|${look}|${ANY}`)];
+    const kegs = [...KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`), ...DEAD_FUSE_LOOKS.map((look) => `${PACK}|${DEAD_FUSE_KIND}|${look}|${ANY}`), ...STRAY_LOOKS.map((look) => `${PACK}|${STRAY_KIND}|${look}|${ANY}`), ...GREAT_LOOKS.map((look) => `${PACK}|${GREAT_KIND}|${look}|${ANY}`),
+      // RESTATED Dec 6, 2026 for the Muster Line's pale band (muster.test.ts; the lead's ruling of 4:51 PM MT): one line more at the end of the run on `burst`, in the form `live` alone
+      `${PACK}|${MUSTER_BAND_KIND}|${MUSTER_BAND_LOOK}|${MUSTER_BAND_FORM}`];
     const tail = rings.length + kegs.length + marks.length + 1 + 1 + 1 + 1;
     const weapons = lines.slice(DEATH_AND_HIT_LINES, -1 - tail);
     expect(weapons.length).toBeGreaterThan(0);

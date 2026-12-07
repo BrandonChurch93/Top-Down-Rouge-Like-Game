@@ -548,6 +548,12 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and the lines answer nothing. Named for the pack every land shares, as the kegs' lines are and for the same
   // reason; where a land's pack holds no puff the burst lays nothing, where it holds no barrel the keg stands in.
   for (const look of GREAT_LOOKS) paint(PACK, GREAT_KIND, look, any, greatPainter(look, frameInfo, greatFacts, effects) as WorldPainter);
+  // The pale band of the Muster Line (muster.ts; the lead's ruling of Dec 6, 2026, 4:51 PM MT: look B, grown). The kind, the look and the form
+  // are the scene builder's words of 4:15 PM MT: on a tree before the scene lists the row no item carries them and the line answers nothing.
+  // Named in the form `live` alone, the form the scene lists. NOTE for the scene: the death's line of every look above answers this look too, so
+  // `lookFor` is never null for it; the band's own line is known by these exported words, or by a painter other than that of a look no one names.
+  // It stands at the end of the run of lines on the kind `burst` (tests/world/effects/steel.test.ts holds the order of the lines).
+  paint(PACK, MUSTER_BAND_KIND as WorldKind, MUSTER_BAND_LOOK, MUSTER_BAND_FORM, musterBand());
   // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
   // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.
   for (const look of STATUS_LOOKS) paint(PACK, STATUS_KIND as WorldKind, look, any, statusPainter(look, frameInfo));
@@ -562,11 +568,6 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // The pennant of a body the Rally stands on (status.ts; RULED 5 and 6 of the same mail). The look is the
   // scene's when it lists it; on a tree before it no item carries this look and the line answers nothing.
   paint(PACK, STATUS_KIND as WorldKind, RALLIED_LOOK, any, rallyPennant(pennantFacts()));
-  // The pale band of the Muster Line (muster.ts; the lead's ruling of Dec 6, 2026, 4:51 PM MT: look B, grown). The kind, the look and the form
-  // are the scene builder's words of 4:15 PM MT: on a tree before the scene lists the row no item carries them and the line answers nothing.
-  // Named in the form `live` alone, the form the scene lists. NOTE for the scene: the death's line of every look above answers this look too, so
-  // `lookFor` is never null for it; the band's own line is known by these exported words, or by a painter other than that of a look no one names.
-  paint(PACK, MUSTER_BAND_KIND as WorldKind, MUSTER_BAND_LOOK, MUSTER_BAND_FORM, musterBand());
   // An enemy's shot in flight (shots.ts; the lead's ruling of Dec 5, 2026, 6:15 AM MT: "YES, build arrowed ...
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.

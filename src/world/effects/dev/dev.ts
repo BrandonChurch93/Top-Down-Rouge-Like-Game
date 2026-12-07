@@ -2177,6 +2177,10 @@ const effectsDev = {
     return {
       by: "the dev page: a stand-in row of the Muster Line on open floor (no ring's wall), the rules' own capsules a side and a printed Stampede box a side; the band is the item the scene will list, handed to a trial of dev/muster.ts",
       pxPerL: k, way: opts.way, gapL: opts.gap, share: opts.share, show: opts.show, frontL: front, ringL: R, deepL: deep, aisleL: gapL, ringPx: px(ring.x, ring.y), marchTicks, tellTicks,
+      // what the register answers the scene for a burst (read here, in the page, where the packs are entered): the death's line answers a look no one names, in the
+      // form `live` too, so `lookFor` is never null for a burst; the band's own line is a painter other than that one
+      deathAnswersABurstOfNoLook: lookFor('burst' as WorldKind, 'no such look', MUSTER_BAND_FORM) !== null,
+      bandsLineIsItsOwn: lookFor(MUSTER_BAND_KIND as WorldKind, MUSTER_BAND_LOOK, MUSTER_BAND_FORM) !== lookFor('burst' as WorldKind, 'no such look', MUSTER_BAND_FORM),
       sides, marksListed: mine.map((it) => ({ kind: it.kind, id: it.id, look: it.look, form: it.form, mark: (it as unknown as { mark?: string }).mark ?? null })), trial: MUSTER_TRIAL,
     };
   },
