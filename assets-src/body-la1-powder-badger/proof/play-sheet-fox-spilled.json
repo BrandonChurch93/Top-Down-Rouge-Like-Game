@@ -1,21 +1,25 @@
 {
- "sheet": "Dusk Knight - Work In Progress - The Fox of the Plunder Riders at play, spilled, wide window, the frames of the game at 100 percent and 300 - 2640x2590.jpg",
- "bytes": 2441360,
- "main": "06f459f6 joined to sheets-t51 0b458d65",
+ "sheet": "Dusk Knight - Work In Progress - The Fox of the Plunder Riders at play, spilled, wide window, the frames of the game at 100 percent and 300 - 2640x2558.jpg",
+ "bytes": 2601597,
+ "main": "7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (this tree: 048f424e of agent/world-giants)",
  "clip": {
   "clip": "out/work/giants/fox-spilled/clip",
   "window": "wide",
   "width": 1920,
   "height": 1080,
-  "frames": 240,
+  "frames": 150,
   "perSecond": 60,
-  "fromStep": 13137,
+  "fromStep": 13424,
   "painter": "rules",
   "interface": false,
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
   "phases": [
    {
     "frame": 0,
-    "now": "entry "
+    "now": "run "
    },
    {
     "frame": 23,
@@ -27,970 +31,610 @@
    },
    {
     "frame": 137,
-    "now": "run "
+    "now": "tell R2"
    }
   ],
   "stepsTheRulesStood": 0,
   "keys": [
    {
-    "key": "entry-3",
-    "now": 12818
+    "key": "move-3 + rider-ride-1",
+    "now": 13145
    },
    {
-    "key": "entry-3",
-    "now": 12819
+    "key": "move-3 + rider-ride-1",
+    "now": 13146
    },
    {
-    "key": "entry-3",
-    "now": 12820
+    "key": "move-3 + rider-ride-1",
+    "now": 13147
    },
    {
-    "key": "entry-3",
-    "now": 12821
+    "key": "move-4 + rider-ride-1",
+    "now": 13148
    },
    {
-    "key": "entry-3",
-    "now": 12822
+    "key": "move-4 + rider-ride-1",
+    "now": 13149
    },
    {
-    "key": "entry-3",
-    "now": 12823
+    "key": "move-4 + rider-ride-1",
+    "now": 13150
    },
    {
-    "key": "entry-3",
-    "now": 12824
+    "key": "move-4 + rider-ride-1",
+    "now": 13151
    },
    {
-    "key": "entry-4",
-    "now": 12825
+    "key": "move-5 + rider-ride-2",
+    "now": 13152
    },
    {
-    "key": "entry-4",
-    "now": 12826
+    "key": "move-5 + rider-ride-2",
+    "now": 13153
    },
    {
-    "key": "entry-4",
-    "now": 12827
+    "key": "move-5 + rider-ride-2",
+    "now": 13154
    },
    {
-    "key": "entry-4",
-    "now": 12828
+    "key": "move-5 + rider-ride-2",
+    "now": 13155
    },
    {
-    "key": "entry-4",
-    "now": 12829
+    "key": "move-5 + rider-ride-2",
+    "now": 13156
    },
    {
-    "key": "entry-4",
-    "now": 12830
+    "key": "move-6 + rider-ride-2",
+    "now": 13157
    },
    {
-    "key": "entry-4",
-    "now": 12831
+    "key": "move-6 + rider-ride-2",
+    "now": 13158
    },
    {
-    "key": "entry-4",
-    "now": 12832
+    "key": "move-6 + rider-ride-2",
+    "now": 13159
    },
    {
-    "key": "entry-4",
-    "now": 12833
+    "key": "move-6 + rider-ride-2",
+    "now": 13160
    },
    {
-    "key": "entry-4",
-    "now": 12834
+    "key": "move-7 + rider-ride-2",
+    "now": 13161
    },
    {
-    "key": "entry-4",
-    "now": 12835
+    "key": "move-7 + rider-ride-2",
+    "now": 13162
    },
    {
-    "key": "entry-4",
-    "now": 12836
+    "key": "move-7 + rider-ride-2",
+    "now": 13163
    },
    {
-    "key": "entry-4",
-    "now": 12837
+    "key": "move-7 + rider-ride-2",
+    "now": 13164
    },
    {
-    "key": "entry-4",
-    "now": 12838
+    "key": "move-8 + rider-ride-2",
+    "now": 13165
    },
    {
-    "key": "entry-4",
-    "now": 12839
+    "key": "move-8 + rider-ride-2",
+    "now": 13166
    },
    {
-    "key": "entry-4",
-    "now": 12840
+    "key": "move-8 + rider-ride-2",
+    "now": 13167
+   },
+   {
+    "key": "move-8 + rider-caltrop-tell-1",
+    "now": 13168
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-1",
+    "now": 13169
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-1",
+    "now": 13170
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-1",
+    "now": 13171
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-1",
+    "now": 13172
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-1",
+    "now": 13173
    },
    {
     "key": "move-2 + rider-caltrop-tell-1",
-    "now": 12841
+    "now": 13174
+   },
+   {
+    "key": "move-2 + rider-caltrop-tell-1",
+    "now": 13175
+   },
+   {
+    "key": "move-2 + rider-caltrop-tell-1",
+    "now": 13176
+   },
+   {
+    "key": "move-2 + rider-caltrop-tell-1",
+    "now": 13177
    },
    {
     "key": "move-3 + rider-caltrop-tell-1",
-    "now": 12842
+    "now": 13178
    },
    {
     "key": "move-3 + rider-caltrop-tell-1",
-    "now": 12843
+    "now": 13179
    },
    {
     "key": "move-3 + rider-caltrop-tell-1",
-    "now": 12844
+    "now": 13180
    },
    {
     "key": "move-3 + rider-caltrop-tell-1",
-    "now": 12845
-   },
-   {
-    "key": "move-3 + rider-caltrop-tell-1",
-    "now": 12846
+    "now": 13181
    },
    {
     "key": "move-4 + rider-caltrop-tell-1",
-    "now": 12847
+    "now": 13182
    },
    {
     "key": "move-4 + rider-caltrop-tell-1",
-    "now": 12848
+    "now": 13183
    },
    {
     "key": "move-4 + rider-caltrop-tell-1",
-    "now": 12849
+    "now": 13184
    },
    {
     "key": "move-4 + rider-caltrop-tell-1",
-    "now": 12850
+    "now": 13185
    },
    {
     "key": "move-4 + rider-caltrop-tell-1",
-    "now": 12851
-   },
-   {
-    "key": "move-4 + rider-caltrop-tell-1",
-    "now": 12852
+    "now": 13186
    },
    {
     "key": "move-5 + rider-caltrop-tell-1",
-    "now": 12853
+    "now": 13187
    },
    {
     "key": "move-5 + rider-caltrop-tell-1",
-    "now": 12854
+    "now": 13188
    },
    {
-    "key": "move-5 + rider-caltrop-tell-1",
-    "now": 12855
+    "key": "move-5 + rider-caltrop-tell-2",
+    "now": 13189
    },
    {
-    "key": "move-5 + rider-caltrop-tell-1",
-    "now": 12856
-   },
-   {
-    "key": "move-5 + rider-caltrop-tell-1",
-    "now": 12857
-   },
-   {
-    "key": "move-6 + rider-caltrop-tell-1",
-    "now": 12858
-   },
-   {
-    "key": "move-6 + rider-caltrop-tell-1",
-    "now": 12859
-   },
-   {
-    "key": "move-6 + rider-caltrop-tell-1",
-    "now": 12860
-   },
-   {
-    "key": "move-6 + rider-caltrop-tell-1",
-    "now": 12861
+    "key": "move-5 + rider-caltrop-tell-2",
+    "now": 13190
    },
    {
     "key": "move-6 + rider-caltrop-tell-2",
-    "now": 12862
+    "now": 13191
    },
    {
     "key": "move-6 + rider-caltrop-tell-2",
-    "now": 12863
+    "now": 13192
+   },
+   {
+    "key": "move-6 + rider-caltrop-tell-2",
+    "now": 13193
+   },
+   {
+    "key": "move-6 + rider-caltrop-tell-2",
+    "now": 13194
    },
    {
     "key": "move-7 + rider-caltrop-tell-2",
-    "now": 12864
+    "now": 13195
    },
    {
     "key": "move-7 + rider-caltrop-tell-2",
-    "now": 12865
+    "now": 13196
    },
    {
     "key": "move-7 + rider-caltrop-tell-2",
-    "now": 12866
+    "now": 13197
    },
    {
     "key": "move-7 + rider-caltrop-tell-2",
-    "now": 12867
-   },
-   {
-    "key": "move-7 + rider-caltrop-tell-2",
-    "now": 12868
+    "now": 13198
    },
    {
     "key": "move-8 + rider-caltrop-tell-2",
-    "now": 12869
+    "now": 13199
    },
    {
-    "key": "move-8 + rider-caltrop-tell-2",
-    "now": 12870
+    "key": "move-4 + rider-caltrop-tell-2",
+    "now": 13200
    },
    {
-    "key": "move-8 + rider-caltrop-tell-2",
-    "now": 12871
+    "key": "move-4 + rider-caltrop-tell-2",
+    "now": 13201
    },
    {
-    "key": "move-8 + rider-caltrop-tell-2",
-    "now": 12872
+    "key": "move-4 + rider-caltrop-tell-2",
+    "now": 13202
    },
    {
-    "key": "move-8 + rider-caltrop-tell-2",
-    "now": 12873
+    "key": "move-4 + rider-caltrop-tell-2",
+    "now": 13203
    },
    {
-    "key": "move-8 + rider-caltrop-tell-2",
-    "now": 12874
+    "key": "move-4 + rider-caltrop-tell-2",
+    "now": 13204
    },
    {
-    "key": "move-1 + rider-caltrop-tell-2",
-    "now": 12875
+    "key": "move-5 + rider-caltrop-tell-2",
+    "now": 13205
    },
    {
-    "key": "move-1 + rider-caltrop-tell-2",
-    "now": 12876
+    "key": "move-5 + rider-caltrop-tell-2",
+    "now": 13206
    },
    {
-    "key": "move-1 + rider-caltrop-tell-2",
-    "now": 12877
+    "key": "move-5 + rider-caltrop-tell-2",
+    "now": 13207
    },
    {
-    "key": "move-1 + rider-caltrop-tell-2",
-    "now": 12878
+    "key": "move-5 + rider-caltrop-tell-2",
+    "now": 13208
    },
    {
-    "key": "move-1 + rider-caltrop-tell-2",
-    "now": 12879
+    "key": "move-5 + rider-caltrop-tell-2",
+    "now": 13209
    },
    {
-    "key": "move-2 + rider-caltrop-tell-2",
-    "now": 12880
+    "key": "move-6 + rider-caltrop-tell-2",
+    "now": 13210
    },
    {
-    "key": "move-2 + rider-caltrop-tell-2",
-    "now": 12881
+    "key": "move-6 + rider-caltrop-tell-3",
+    "now": 13211
    },
    {
-    "key": "move-2 + rider-caltrop-tell-2",
-    "now": 12882
+    "key": "move-6 + rider-caltrop-tell-3",
+    "now": 13212
    },
    {
-    "key": "move-2 + rider-caltrop-tell-2",
-    "now": 12883
+    "key": "move-6 + rider-caltrop-tell-3",
+    "now": 13213
+   },
+   {
+    "key": "move-6 + rider-caltrop-tell-3",
+    "now": 13214
+   },
+   {
+    "key": "move-7 + rider-caltrop-tell-3",
+    "now": 13215
+   },
+   {
+    "key": "move-7 + rider-caltrop-tell-3",
+    "now": 13216
+   },
+   {
+    "key": "move-7 + rider-caltrop-tell-3",
+    "now": 13217
+   },
+   {
+    "key": "move-7 + rider-caltrop-tell-3",
+    "now": 13218
+   },
+   {
+    "key": "move-7 + rider-caltrop-tell-3",
+    "now": 13219
+   },
+   {
+    "key": "move-7 + rider-caltrop-tell-3",
+    "now": 13220
+   },
+   {
+    "key": "move-8 + rider-caltrop-tell-3",
+    "now": 13221
+   },
+   {
+    "key": "move-8 + rider-caltrop-tell-3",
+    "now": 13222
+   },
+   {
+    "key": "move-8 + rider-caltrop-tell-3",
+    "now": 13223
+   },
+   {
+    "key": "move-8 + rider-caltrop-tell-3",
+    "now": 13224
+   },
+   {
+    "key": "move-8 + rider-caltrop-tell-3",
+    "now": 13225
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-3",
+    "now": 13226
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-3",
+    "now": 13227
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-3",
+    "now": 13228
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-3",
+    "now": 13229
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-3",
+    "now": 13230
+   },
+   {
+    "key": "move-1 + rider-caltrop-tell-3",
+    "now": 13231
    },
    {
     "key": "move-2 + rider-caltrop-tell-3",
-    "now": 12884
+    "now": 13232
    },
    {
     "key": "move-2 + rider-caltrop-tell-3",
-    "now": 12885
+    "now": 13233
    },
    {
-    "key": "move-3 + rider-caltrop-tell-3",
-    "now": 12886
+    "key": "move-2 + rider-caltrop-strike-1",
+    "now": 13234
    },
    {
-    "key": "move-3 + rider-caltrop-tell-3",
-    "now": 12887
+    "key": "move-2 + rider-caltrop-strike-1",
+    "now": 13235
    },
    {
-    "key": "move-3 + rider-caltrop-tell-3",
-    "now": 12888
+    "key": "move-2 + rider-caltrop-strike-1",
+    "now": 13236
    },
    {
-    "key": "move-3 + rider-caltrop-tell-3",
-    "now": 12889
+    "key": "move-3 + rider-caltrop-strike-1",
+    "now": 13237
    },
    {
-    "key": "move-3 + rider-caltrop-tell-3",
-    "now": 12890
+    "key": "move-3 + rider-caltrop-strike-1",
+    "now": 13238
    },
    {
-    "key": "move-4 + rider-caltrop-tell-3",
-    "now": 12891
+    "key": "move-3 + rider-caltrop-strike-1",
+    "now": 13239
    },
    {
-    "key": "move-4 + rider-caltrop-tell-3",
-    "now": 12892
+    "key": "move-3 + rider-caltrop-strike-1",
+    "now": 13240
    },
    {
-    "key": "move-4 + rider-caltrop-tell-3",
-    "now": 12893
+    "key": "move-3 + rider-caltrop-strike-1",
+    "now": 13241
    },
    {
-    "key": "move-4 + rider-caltrop-tell-3",
-    "now": 12894
+    "key": "move-3 + rider-caltrop-strike-1",
+    "now": 13242
    },
    {
-    "key": "move-4 + rider-caltrop-tell-3",
-    "now": 12895
+    "key": "move-4 + rider-caltrop-strike-1",
+    "now": 13243
    },
    {
-    "key": "move-4 + rider-caltrop-tell-3",
-    "now": 12896
+    "key": "move-4 + rider-caltrop-strike-1",
+    "now": 13244
    },
    {
-    "key": "move-5 + rider-caltrop-tell-3",
-    "now": 12897
+    "key": "move-4 + rider-caltrop-recovery-1",
+    "now": 13245
    },
    {
-    "key": "move-5 + rider-caltrop-tell-3",
-    "now": 12898
+    "key": "move-4 + rider-caltrop-recovery-1",
+    "now": 13246
    },
    {
-    "key": "move-5 + rider-caltrop-tell-3",
-    "now": 12899
+    "key": "move-4 + rider-caltrop-recovery-1",
+    "now": 13247
    },
    {
-    "key": "move-5 + rider-caltrop-tell-3",
-    "now": 12900
+    "key": "move-5 + rider-caltrop-recovery-1",
+    "now": 13248
    },
    {
-    "key": "move-5 + rider-caltrop-tell-3",
-    "now": 12901
+    "key": "move-5 + rider-caltrop-recovery-1",
+    "now": 13249
    },
    {
-    "key": "move-6 + rider-caltrop-tell-3",
-    "now": 12902
+    "key": "move-5 + rider-caltrop-recovery-1",
+    "now": 13250
    },
    {
-    "key": "move-6 + rider-caltrop-tell-3",
-    "now": 12903
+    "key": "move-5 + rider-caltrop-recovery-1",
+    "now": 13251
    },
    {
-    "key": "move-6 + rider-caltrop-tell-3",
-    "now": 12904
+    "key": "move-5 + rider-caltrop-recovery-1",
+    "now": 13252
    },
    {
-    "key": "move-6 + rider-caltrop-tell-3",
-    "now": 12905
+    "key": "move-5 + rider-caltrop-recovery-1",
+    "now": 13253
    },
    {
-    "key": "move-6 + rider-caltrop-tell-3",
-    "now": 12906
+    "key": "move-6 + rider-caltrop-recovery-1",
+    "now": 13254
    },
    {
-    "key": "move-7 + rider-caltrop-strike-1",
-    "now": 12907
+    "key": "move-6 + rider-caltrop-recovery-1",
+    "now": 13255
    },
    {
-    "key": "move-7 + rider-caltrop-strike-1",
-    "now": 12908
+    "key": "move-6 + rider-caltrop-recovery-1",
+    "now": 13256
    },
    {
-    "key": "move-7 + rider-caltrop-strike-1",
-    "now": 12909
+    "key": "move-6 + rider-caltrop-recovery-2",
+    "now": 13257
    },
    {
-    "key": "move-7 + rider-caltrop-strike-1",
-    "now": 12910
+    "key": "move-6 + rider-caltrop-recovery-2",
+    "now": 13258
    },
    {
-    "key": "move-7 + rider-caltrop-strike-1",
-    "now": 12911
+    "key": "move-7 + rider-caltrop-recovery-2",
+    "now": 13259
    },
    {
-    "key": "move-7 + rider-caltrop-strike-1",
-    "now": 12912
+    "key": "move-7 + rider-caltrop-recovery-2",
+    "now": 13260
    },
    {
-    "key": "move-8 + rider-caltrop-strike-1",
-    "now": 12913
+    "key": "move-7 + rider-caltrop-recovery-2",
+    "now": 13261
    },
    {
-    "key": "move-8 + rider-caltrop-strike-1",
-    "now": 12914
+    "key": "move-7 + rider-caltrop-recovery-2",
+    "now": 13262
    },
    {
-    "key": "move-8 + rider-caltrop-strike-1",
-    "now": 12915
+    "key": "move-7 + rider-caltrop-recovery-2",
+    "now": 13263
    },
    {
-    "key": "move-8 + rider-caltrop-strike-1",
-    "now": 12916
+    "key": "move-7 + rider-caltrop-recovery-2",
+    "now": 13264
    },
    {
-    "key": "move-8 + rider-caltrop-strike-1",
-    "now": 12917
+    "key": "move-8 + rider-caltrop-recovery-2",
+    "now": 13265
    },
    {
-    "key": "move-1 + rider-caltrop-recovery-1",
-    "now": 12918
+    "key": "move-8 + rider-caltrop-recovery-2",
+    "now": 13266
    },
    {
-    "key": "move-1 + rider-caltrop-recovery-1",
-    "now": 12919
+    "key": "move-8 + rider-caltrop-recovery-2",
+    "now": 13267
    },
    {
-    "key": "move-1 + rider-caltrop-recovery-1",
-    "now": 12920
+    "key": "move-8 + rider-caltrop-recovery-2",
+    "now": 13268
    },
    {
-    "key": "move-1 + rider-caltrop-recovery-1",
-    "now": 12921
+    "key": "move-8 + rider-caltrop-recovery-3",
+    "now": 13269
    },
    {
-    "key": "move-1 + rider-caltrop-recovery-1",
-    "now": 12922
+    "key": "move-1 + rider-caltrop-recovery-3",
+    "now": 13270
    },
    {
-    "key": "move-1 + rider-caltrop-recovery-1",
-    "now": 12923
+    "key": "move-1 + rider-caltrop-recovery-3",
+    "now": 13271
    },
    {
-    "key": "move-2 + rider-caltrop-recovery-1",
-    "now": 12924
+    "key": "move-1 + rider-caltrop-recovery-3",
+    "now": 13272
    },
    {
-    "key": "move-2 + rider-caltrop-recovery-1",
-    "now": 12925
+    "key": "move-1 + rider-caltrop-recovery-3",
+    "now": 13273
    },
    {
-    "key": "move-2 + rider-caltrop-recovery-1",
-    "now": 12926
+    "key": "move-1 + rider-caltrop-recovery-3",
+    "now": 13274
    },
    {
-    "key": "move-2 + rider-caltrop-recovery-1",
-    "now": 12927
+    "key": "move-2 + rider-caltrop-recovery-3",
+    "now": 13275
    },
    {
-    "key": "move-2 + rider-caltrop-recovery-1",
-    "now": 12928
+    "key": "move-2 + rider-caltrop-recovery-3",
+    "now": 13276
    },
    {
-    "key": "move-3 + rider-caltrop-recovery-1",
-    "now": 12929
+    "key": "move-2 + rider-caltrop-recovery-3",
+    "now": 13277
    },
    {
-    "key": "move-3 + rider-caltrop-recovery-2",
-    "now": 12930
+    "key": "move-2 + rider-caltrop-recovery-3",
+    "now": 13278
    },
    {
-    "key": "move-3 + rider-caltrop-recovery-2",
-    "now": 12931
+    "key": "move-2 + rider-caltrop-recovery-3",
+    "now": 13279
    },
    {
-    "key": "move-3 + rider-caltrop-recovery-2",
-    "now": 12932
+    "key": "move-2 + rider-caltrop-recovery-3",
+    "now": 13280
    },
    {
-    "key": "move-3 + rider-caltrop-recovery-2",
-    "now": 12933
+    "key": "move-3 + rider-caltrop-recovery-3",
+    "now": 13281
    },
    {
-    "key": "move-3 + rider-caltrop-recovery-2",
-    "now": 12934
+    "key": "move-3 + rider-knife-tell-1",
+    "now": 13282
    },
    {
-    "key": "move-4 + rider-caltrop-recovery-2",
-    "now": 12935
+    "key": "move-3 + rider-knife-tell-1",
+    "now": 13283
    },
    {
-    "key": "move-4 + rider-caltrop-recovery-2",
-    "now": 12936
+    "key": "move-3 + rider-knife-tell-1",
+    "now": 13284
    },
    {
-    "key": "move-4 + rider-caltrop-recovery-2",
-    "now": 12937
+    "key": "move-3 + rider-knife-tell-1",
+    "now": 13285
    },
    {
-    "key": "move-4 + rider-caltrop-recovery-2",
-    "now": 12938
+    "key": "move-4 + rider-knife-tell-1",
+    "now": 13286
    },
    {
-    "key": "move-4 + rider-caltrop-recovery-2",
-    "now": 12939
+    "key": "move-4 + rider-knife-tell-1",
+    "now": 13287
    },
    {
-    "key": "move-5 + rider-caltrop-recovery-2",
-    "now": 12940
+    "key": "move-4 + rider-knife-tell-1",
+    "now": 13288
    },
    {
-    "key": "move-5 + rider-caltrop-recovery-2",
-    "now": 12941
+    "key": "move-4 + rider-knife-tell-1",
+    "now": 13289
    },
    {
-    "key": "move-5 + rider-caltrop-recovery-3",
-    "now": 12942
+    "key": "move-4 + rider-knife-tell-1",
+    "now": 13290
    },
    {
-    "key": "move-5 + rider-caltrop-recovery-3",
-    "now": 12943
+    "key": "move-4 + rider-knife-tell-1",
+    "now": 13291
    },
    {
-    "key": "move-5 + rider-caltrop-recovery-3",
-    "now": 12944
+    "key": "move-5 + rider-knife-tell-1",
+    "now": 13292
    },
    {
-    "key": "move-5 + rider-caltrop-recovery-3",
-    "now": 12945
+    "key": "move-5 + rider-knife-tell-1",
+    "now": 13293
    },
    {
-    "key": "move-6 + rider-caltrop-recovery-3",
-    "now": 12946
-   },
-   {
-    "key": "move-6 + rider-caltrop-recovery-3",
-    "now": 12947
-   },
-   {
-    "key": "move-6 + rider-caltrop-recovery-3",
-    "now": 12948
-   },
-   {
-    "key": "move-6 + rider-caltrop-recovery-3",
-    "now": 12949
-   },
-   {
-    "key": "move-6 + rider-caltrop-recovery-3",
-    "now": 12950
-   },
-   {
-    "key": "move-7 + rider-caltrop-recovery-3",
-    "now": 12951
-   },
-   {
-    "key": "move-7 + rider-caltrop-recovery-3",
-    "now": 12952
-   },
-   {
-    "key": "move-7 + rider-caltrop-recovery-3",
-    "now": 12953
-   },
-   {
-    "key": "move-7 + rider-caltrop-recovery-3",
-    "now": 12954
-   },
-   {
-    "key": "flinch-2",
-    "now": 12955
-   },
-   {
-    "key": "flinch-2",
-    "now": 12956
-   },
-   {
-    "key": "flinch-3",
-    "now": 12957
-   },
-   {
-    "key": "flinch-3",
-    "now": 12958
-   },
-   {
-    "key": "flinch-3",
-    "now": 12959
-   },
-   {
-    "key": "move-8 + rider-ride-2",
-    "now": 12960
-   },
-   {
-    "key": "move-8 + rider-ride-2",
-    "now": 12961
-   },
-   {
-    "key": "move-1 + rider-ride-1",
-    "now": 12962
-   },
-   {
-    "key": "move-1 + rider-ride-1",
-    "now": 12963
-   },
-   {
-    "key": "move-1 + rider-ride-1",
-    "now": 12964
-   },
-   {
-    "key": "flinch-1",
-    "now": 12965
-   },
-   {
-    "key": "flinch-1",
-    "now": 12966
-   },
-   {
-    "key": "flinch-1",
-    "now": 12967
-   },
-   {
-    "key": "flinch-2",
-    "now": 12968
-   },
-   {
-    "key": "flinch-2",
-    "now": 12969
-   },
-   {
-    "key": "flinch-2",
-    "now": 12970
-   },
-   {
-    "key": "flinch-2",
-    "now": 12971
-   },
-   {
-    "key": "flinch-3",
-    "now": 12972
-   },
-   {
-    "key": "flinch-3",
-    "now": 12973
-   },
-   {
-    "key": "flinch-3",
-    "now": 12974
-   },
-   {
-    "key": "move-3 + rider-ride-1",
-    "now": 12975
-   },
-   {
-    "key": "move-3 + rider-ride-1",
-    "now": 12976
-   },
-   {
-    "key": "move-3 + rider-ride-1",
-    "now": 12977
-   },
-   {
-    "key": "move-4 + rider-ride-1",
-    "now": 12978
-   },
-   {
-    "key": "move-4 + rider-ride-1",
-    "now": 12979
-   },
-   {
-    "key": "flinch-1",
-    "now": 12980
-   },
-   {
-    "key": "flinch-1",
-    "now": 12981
-   },
-   {
-    "key": "flinch-1",
-    "now": 12982
-   },
-   {
-    "key": "flinch-2",
-    "now": 12983
-   },
-   {
-    "key": "flinch-2",
-    "now": 12984
-   },
-   {
-    "key": "flinch-2",
-    "now": 12985
-   },
-   {
-    "key": "flinch-2",
-    "now": 12986
-   },
-   {
-    "key": "flinch-3",
-    "now": 12987
-   },
-   {
-    "key": "flinch-3",
-    "now": 12988
-   },
-   {
-    "key": "flinch-3",
-    "now": 12989
-   },
-   {
-    "key": "move-6 + rider-ride-2",
-    "now": 12990
-   },
-   {
-    "key": "move-6 + rider-ride-2",
-    "now": 12991
-   },
-   {
-    "key": "move-6 + rider-ride-2",
-    "now": 12992
-   },
-   {
-    "key": "move-6 + rider-ride-2",
-    "now": 12993
-   },
-   {
-    "key": "move-6 + rider-ride-2",
-    "now": 12994
-   },
-   {
-    "key": "flinch-1",
-    "now": 12995
-   },
-   {
-    "key": "flinch-1",
-    "now": 12996
-   },
-   {
-    "key": "flinch-1",
-    "now": 12997
-   },
-   {
-    "key": "flinch-2",
-    "now": 12998
-   },
-   {
-    "key": "flinch-2",
-    "now": 12999
-   },
-   {
-    "key": "flinch-2",
-    "now": 13000
-   },
-   {
-    "key": "flinch-2",
-    "now": 13001
-   },
-   {
-    "key": "flinch-3",
-    "now": 13002
-   },
-   {
-    "key": "flinch-3",
-    "now": 13003
-   },
-   {
-    "key": "flinch-3",
-    "now": 13004
-   },
-   {
-    "key": "move-8 + rider-ride-2",
-    "now": 13005
-   },
-   {
-    "key": "move-1 + rider-ride-1",
-    "now": 13006
-   },
-   {
-    "key": "move-1 + rider-ride-1",
-    "now": 13007
-   },
-   {
-    "key": "move-1 + rider-ride-1",
-    "now": 13008
-   },
-   {
-    "key": "move-1 + rider-ride-1",
-    "now": 13009
-   },
-   {
-    "key": "flinch-1",
-    "now": 13010
-   },
-   {
-    "key": "flinch-1",
-    "now": 13011
-   },
-   {
-    "key": "flinch-1",
-    "now": 13012
-   },
-   {
-    "key": "flinch-2",
-    "now": 13013
-   },
-   {
-    "key": "flinch-2",
-    "now": 13014
-   },
-   {
-    "key": "flinch-2",
-    "now": 13015
-   },
-   {
-    "key": "flinch-2",
-    "now": 13016
-   },
-   {
-    "key": "flinch-3",
-    "now": 13017
-   },
-   {
-    "key": "flinch-3",
-    "now": 13018
-   },
-   {
-    "key": "flinch-3",
-    "now": 13019
-   },
-   {
-    "key": "move-3 + rider-ride-1",
-    "now": 13020
-   },
-   {
-    "key": "move-3 + rider-ride-1",
-    "now": 13021
-   },
-   {
-    "key": "move-4 + rider-ride-1",
-    "now": 13022
-   },
-   {
-    "key": "move-4 + rider-ride-1",
-    "now": 13023
-   },
-   {
-    "key": "move-4 + rider-ride-1",
-    "now": 13024
-   },
-   {
-    "key": "flinch-1",
-    "now": 13025
-   },
-   {
-    "key": "flinch-1",
-    "now": 13026
-   },
-   {
-    "key": "flinch-1",
-    "now": 13027
-   },
-   {
-    "key": "flinch-2",
-    "now": 13028
-   },
-   {
-    "key": "flinch-2",
-    "now": 13029
-   },
-   {
-    "key": "flinch-2",
-    "now": 13030
-   },
-   {
-    "key": "flinch-2",
-    "now": 13031
-   },
-   {
-    "key": "flinch-3",
-    "now": 13032
-   },
-   {
-    "key": "flinch-3",
-    "now": 13033
-   },
-   {
-    "key": "flinch-3",
-    "now": 13034
-   },
-   {
-    "key": "move-6 + rider-ride-2",
-    "now": 13035
-   },
-   {
-    "key": "move-6 + rider-ride-2",
-    "now": 13036
-   },
-   {
-    "key": "move-6 + rider-ride-2",
-    "now": 13037
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
-   },
-   {
-    "key": "move-7 + rider-ride-2",
-    "now": 13038
+    "key": "move-5 + rider-knife-tell-1",
+    "now": 13294
    }
   ],
   "box": {
@@ -1040,5 +684,5 @@
   "",
   "0"
  ],
- "factsSha256": "c0bb42c8d7f4907d30bd81926f9f6f447e80418dfcea74d1a5d433f381dd39d8"
+ "factsSha256": "225917062408ddf6b322aee600605e39865633f6467922531493c86fffec7213"
 }

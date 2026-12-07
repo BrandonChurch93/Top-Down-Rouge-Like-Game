@@ -28,6 +28,7 @@
 import { Application, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
+import { measuresTop } from '../../../scenes/level/measure';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, EnemyForm, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
@@ -49,10 +50,10 @@ import { PICKUP } from '../../../sim/field/index';
 import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt, poseAt } from '../clip';
 import type { Moment } from '../clip';
-import { PAINTED, bodyLines, furtherPictures, installBodies } from '../index';
+import { PAINTED, bodyLines, furtherPictures, installBodies, plainLines } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
-import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
+import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, paintedAs, thawTimes, FLASHING_OFF, FLASHING_REDUCED, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
@@ -68,13 +69,14 @@ import { LORDS as LORD_ROWS, LORD_FORM, lordBody, lordPainter } from '../lord';
  * register's own line): the giants' painter's (../big/index.ts), the boss that flies (../battlement.ts) and the
  * lords (../lord.ts), so the outline judge and the ice read them as they read the others.
  */
-const BIG_LINES: readonly BodyLine[] = [
+const BIG_LINES: readonly BodyLine[] = ([
   ...GIANT_LINES,
   { pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) },
   // THE LORDS (../lord.ts; the lead's order for T53: "Castellan Vane ... into the judge"): each by the register's own
   // line (../index.ts, bodyLines), so the outline judge lays him as the game does, at the first tick of his first phase
   ...LORD_ROWS.map((l): BodyLine => { const body = lordBody(l.id, l.part, l.land); return { pack: l.pack, look: l.id, form: LORD_FORM, painter: (frames) => lordPainter(body, frames) }; }),
-];
+  // each drawing as a body of its form, as the register's line does (../plan.ts, paintedAs: the hit of a boss)
+] as BodyLine[]).map((line): BodyLine => ({ ...line, painter: (frames) => paintedAs(line.form, line.painter(frames)) }));
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
 const PACK_BASE = '/out/work/bodies/pack/';
@@ -441,7 +443,7 @@ function paint(mode: 'off' | 'on' | 'hook' | 'bare', page: PageHands = {}): void
   // The lords (../lord.ts): the game's own painter of each, counted so that `where` says his place and the key laid.
   for (const l of LORD_ROWS) {
     if (mode === 'off') unregister('enemy', l.id, LORD_FORM);
-    else register('enemy', l.id, LORD_FORM, counted(l.part, lordPainter(lordBody(l.id, l.part, l.land), frameInfo)));
+    else register('enemy', l.id, LORD_FORM, counted(l.part, paintedAs(LORD_FORM, lordPainter(lordBody(l.id, l.part, l.land), frameInfo))));
   }
 }
 
@@ -1183,6 +1185,189 @@ function show(alpha: number): { parts: number; pool: number; dynamicShapes: numb
 function png(alpha: number): string {
   show(alpha);
   return canvas.toDataURL('image/png');
+}
+
+// ---- the flag of a hit, step by step (the lead's row of Dec 6, 2026, 2:14 PM MT: a boss that stands white) ----
+/**
+ * Play the stored ride on to `steps`, and after each step ask the scene its list (its `draw`, with no picture
+ * rendered) and note what it hands the painter of `look` and `form`: '1' the item carries the flag of a hit
+ * (FLAG.flash, the scene's: src/scenes/level/model.ts), '0' it does not, '-' no such item was handed (none lives, or
+ * the scene lists none). The painter is the game's own and is called as ever; the note is read beside it.
+ */
+function flagsThrough(steps: number, look: string, form: string): { from: number; to: number; said: string } {
+  need();
+  if (replayInputs === null) throw new Error('No stored ride is started: call bodiesDev.startReplay first');
+  const was = lookFor('enemy', look, form);
+  if (was === null) throw new Error(`No painter is registered for the enemy "${look}" of form "${form}"`);
+  let seen = '-';
+  register('enemy', look, form, (it, s) => { seen = (it.flags & FLAG.flash) !== 0 ? '1' : '0'; was(it, s); });
+  const from = replayed;
+  let said = '';
+  try {
+    while (replayed < steps) {
+      replayTo(replayed + 1);
+      seen = '-';
+      scene.setDiagnostic('none');
+      scene.draw(pictured(), 0);
+      said += seen;
+    }
+  } finally { register('enemy', look, form, was); }
+  return { from, to: replayed, said };
+}
+
+// ---- the crowd at its fullest (the lead's row of Dec 6, 2026, 2:14 PM MT: the crowd at the size of the upright phone) ----
+/**
+ * Play the stored ride on to `steps` and say at which of the steps played the most living bodies stand with their
+ * ground point in the view (the first such step), and how many. The rules are read; nothing is drawn.
+ */
+function fullestThrough(steps: number): { from: number; to: number; step: number; inView: number } {
+  const sim = need();
+  if (replayInputs === null) throw new Error('No stored ride is started: call bodiesDev.startReplay first');
+  const from = replayed;
+  let step = replayed, most = -1;
+  while (replayed < steps) {
+    replayTo(replayed + 1);
+    const v = sim.state.view;
+    const n = sim.state.enemies.filter((e) => !e.gone && e.hp > 0 && Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length;
+    if (n > most) { most = n; step = replayed; }
+  }
+  return { from, to: replayed, step, inView: most };
+}
+/** The living bodies whose ground point lies in the view at the tick the run stands at, each where the window draws it. Read, nothing written. */
+function crowdNow(): { tick: number; pxPerL: number; bodies: { id: number; look: string; form: string; px: number; py: number; radiusPx: number }[] } {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const bodies = st.enemies.filter((e) => !e.gone && e.hp > 0 && Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2)
+    .map((e) => ({ id: e.id, look: e.body, form: e.form, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k }));
+  return { tick: st.clock.tick, pxPerL: k, bodies };
+}
+
+/**
+ * THE WAYS THE PAGE CAN LAY A BOSS'S HIT, for the sheet of that row (nothing of the game is changed: a lever of this
+ * page round the painter of `look` and `form`):
+ *  - 'built': the game's own. Since the lead's ruling of Dec 6, 2026, 3:36 PM MT that is the capped pulse on a
+ *    body of the form boss with Flashing on (plan.ts, HIT_CAPPED_FORM, hitLookOf; index.ts, bodyLines).
+ *  - 'white': the whole white shape while the scene's flag stands, as it stood before that ruling: the line's
+ *    painter asked by itself, not as a body of its form (index.ts, plainLines).
+ * `bossHitSaid`: what the lever saw of the scene's flag since it was set, a step a sign ('1' the flag, '0' none).
+ */
+type BossHit = 'built' | 'white';
+let bossHitWas: { look: string; form: string; was: WorldPainter } | null = null;
+let bossHitNote = '';
+function bossHit(look: string, form: string, way: BossHit): { way: BossHit } {
+  if (bossHitWas !== null) { register('enemy', bossHitWas.look, bossHitWas.form, bossHitWas.was); bossHitWas = null; }
+  bossHitNote = '';
+  const was = lookFor('enemy', look, form);
+  if (was === null) throw new Error(`No painter is registered for the enemy "${look}" of form "${form}"`);
+  let lays = was;
+  if (way === 'white') {
+    const line = plainLines().find((l) => l.look === look && l.form === form);
+    if (!line) throw new Error(`The bodies name no line for the enemy "${look}" of form "${form}"`);
+    // the book the page's own painters read (load, above)
+    lays = line.painter(pageBook);
+  }
+  bossHitWas = { look, form, was };
+  let at = -Infinity;
+  register('enemy', look, form, (it, s) => {
+    // a step is noted once, by the tick of the sink that draws; the sink the scene measures a body's top into
+    // (src/scenes/level/measure.ts: asked outside the draw, at a moment that may not be the picture's) is not noted
+    const now = s.now;
+    if (now !== undefined && now !== at && !measuresTop(s)) {
+      at = now;
+      bossHitNote += (it.flags & FLAG.flash) !== 0 ? '1' : '0';
+    }
+    lays(it, s);
+  });
+  return { way };
+}
+function bossHitSaid(): string { return bossHitNote; }
+/**
+ * WHAT THE REGISTER'S OWN LINE LAYS OF A REGULAR WITH A FURTHER PICTURE, IN THE REAL LEVEL (the mapper's row O1438:
+ * the tougher form in the game itself, not in the page's stills). `partsOf()` lays a note round the painter the
+ * register holds for each such look as the form `regular` (../index.ts, furtherPictures): nothing of the game is
+ * changed, the painter is asked as it was with a sink that writes down the part of every frame it lays. The
+ * scene's sink that measures a body's top outside the draw (src/scenes/level/measure.ts) is not noted.
+ * `partsSaid()`: for each look, the draws noted, how many carried which `picture` ('none': the item named none)
+ * and how many frames were laid of which part.
+ */
+type PartsNote = { first: string; further: string; draws: number; pictures: Record<string, number>; parts: Record<string, number> };
+let partsWas: { look: string; form: string; was: WorldPainter }[] = [];
+let partsNote: Record<string, PartsNote> = {};
+function partsOf(): { look: string; form: string; first: string; further: string }[] {
+  for (const w of partsWas) register('enemy', w.look, w.form, w.was);
+  partsWas = [];
+  partsNote = {};
+  return furtherPictures().map((f) => {
+    const was = lookFor('enemy', f.id, f.form);
+    if (was === null) throw new Error(`No painter is registered for the enemy "${f.id}" of form "${f.form}"`);
+    const first = PAINTED.find((b) => b.id === f.id)!.part;
+    const note: PartsNote = partsNote[f.id] = { first, further: f.part, draws: 0, pictures: {}, parts: {} };
+    partsWas.push({ look: f.id, form: f.form, was });
+    // the painter keeps the words it carries for the scene
+    register('enemy', f.id, f.form, Object.assign(((it, sink) => {
+      if (measuresTop(sink)) { was(it, sink); return; }
+      note.draws++;
+      const named = it.picture === undefined ? 'none' : String(it.picture);
+      note.pictures[named] = (note.pictures[named] ?? 0) + 1;
+      const picture: WorldSink['picture'] = (frame, ...rest) => {
+        const part = frame.slice(0, Math.max(0, frame.indexOf('/')));
+        note.parts[part] = (note.parts[part] ?? 0) + 1;
+        sink.picture(frame, ...rest);
+      };
+      was(it, Object.assign(Object.create(sink) as WorldSink, { picture }));
+    }) as WorldPainter, was));
+    return { look: f.id, form: f.form, first, further: f.part };
+  });
+}
+function partsSaid(): Record<string, PartsNote> { return partsNote; }
+/**
+ * Ride on, a tick at a time, from where the run stands, until a living body of that look and form stands well
+ * inside the view (INSIDE of its width and height, as rideToFrozen's); at most `seconds` more of the rules' clock. Nothing is drawn on the way.
+ * His id and the tick, or `found: null` with where the ride stopped and how many of that look and form the level
+ * then holds (none: the level has not sent him yet).
+ */
+function rideToSeen(seconds: number, look: string, form: string): { found: { tick: number; id: number } | null; tick: number; end: string | null; held: number } {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  const his = (e: { body: string; form: string; gone: boolean; hp: number }): boolean => e.body === look && e.form === form && !e.gone && e.hp > 0;
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const st = sim.state, v = st.view;
+    const e = st.enemies.find((x) => his(x) && Math.abs(x.pos.x - v.x) < (INSIDE * v.w) / 2 && Math.abs(x.pos.y - v.y) < (INSIDE * v.h) / 2);
+    if (e) return { found: { tick: st.clock.tick, id: e.id }, tick: st.clock.tick, end: null, held: st.enemies.filter(his).length };
+  }
+  const st = sim.state;
+  return { found: null, tick: st.clock.tick, end: st.run.end === null ? null : String((st.run.end as { kind?: unknown }).kind ?? 'ended'), held: st.enemies.filter(his).length };
+}
+/**
+ * The word of the player's Flashing, handed to the page's scene as the app hands it (src/contracts/level-scene.ts,
+ * setFlashing: the scene's list and the painters' `sink.flashing`). 'on' takes the word back: the scene as the
+ * page shows it elsewhere, no word handed, which every painter reads as on. Answers false where the scene has no
+ * such word.
+ */
+function flashingIs(word: 'on' | 'reduced' | 'off'): boolean {
+  if (!scene.setFlashing) return false;
+  scene.setFlashing(word === 'on' ? null : word === 'reduced' ? FLASHING_REDUCED : FLASHING_OFF);
+  return true;
+}
+
+/** Where the living body `id` of the rules stands in the picture, in px, and its radius in px; null when it does not live. */
+function placeOf(id: number): { px: number; py: number; radiusPx: number; pxPerL: number; hp: number; tick: number } | null {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const e = st.enemies.find((x) => x.id === id && !x.gone && x.hp > 0);
+  return e ? { px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k, pxPerL: k, hp: e.hp, tick: st.clock.tick } : null;
+}
+
+/** One picture of the level, and of it the box (x, y, w, h in px of the window) as a PNG data address. */
+function cut(alpha: number, x: number, y: number, w: number, h: number): string {
+  show(alpha);
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  c.getContext('2d')!.drawImage(canvas, x, y, w, h, 0, 0, w, h);
+  return c.toDataURL('image/png');
 }
 
 // ---- the strip: the body alone, through the same painter and a sink of the page's own ----
@@ -2011,7 +2196,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToSeen, fullestThrough, crowdNow,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

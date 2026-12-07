@@ -18,7 +18,8 @@ const GROWN = 3;
 /**
  * One stored ride played with the rules alone: its steps and cap row, the most bodies in view and the step of it, the
  * ticks at which a Phial was laid, and every Freeze (the step AFTER which the bodies are held, its tick, the held
- * before and after, the held in view and the bodies in view).
+ * before and after, the held in view and the bodies in view, and `lasts`: for how many steps after that one a body is
+ * still held in view, without a break: a Freeze at a level's end is cut short by it).
  */
 export function scanRide(rules, path) {
   const { sim, data } = rules;
@@ -28,6 +29,7 @@ export function scanRide(rules, path) {
   const run = sim.createSim(file.start, file.seed, file.capRow, sim.buildModules(), { data, buildCommit: file.buildCommit ?? '' });
   const freezes = [], born = [];
   let most = { n: 0, step: 0 };
+  let open = null;
   for (let s = 0; s < file.steps; s++) {
     const st0 = run.state;
     const p0 = st0.field.pickups.filter((p) => p.kind === 'phial').length;
@@ -41,7 +43,9 @@ export function scanRide(rules, path) {
     const nv = live.filter(inView).length;
     if (nv > most.n) most = { n: nv, step: s + 1 };
     if (p1 > p0) born.push(now);
-    if (held.length > h0 + GROWN) freezes.push({ step: s + 1, tick: now, before: h0, held: held.length, heldInView: held.filter(inView).length, inView: nv, phialsBefore: p0, phials: p1 });
+    const heldInView = held.filter(inView).length;
+    if (held.length > h0 + GROWN) { open = { step: s + 1, tick: now, before: h0, held: held.length, heldInView, inView: nv, phialsBefore: p0, phials: p1, lasts: 0 }; freezes.push(open); }
+    else if (open !== null) { if (heldInView > 0) open.lasts = s + 1 - open.step; else open = null; }
   }
   return { path, steps: file.steps, capRow: file.capRow, most, born, freezes };
 }
