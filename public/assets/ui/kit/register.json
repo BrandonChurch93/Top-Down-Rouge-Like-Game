@@ -201,7 +201,9 @@
     "assets-src/ui-kit/original/takes/bar_escape_track_t1.png": "09082bd6381d9deea134468df96aabe988ad7cd492420e70289b3bd96c29cbe7",
     "assets-src/ui-kit/original/takes/bar_groove_track_t1.png": "2bcb4714d6690ecc9ab921e5b8b961092c412b64d6280f5d22c9735bb3325f73",
     "assets-src/ui-kit/original/takes/chest_closed_t1.png": "8d5c53f69f5b2d4c3447ddb015367811d6a3f7db127e075fc8aaee58e5abc01f",
+    "assets-src/ui-kit/original/takes/chest_half_t1.png": "70ffdc7fc0c4500b0214de720b4a69660e8a0d8065572e4ff88e14a35a667ce4",
     "assets-src/ui-kit/original/takes/chest_open_t1.png": "4bc8f3fa57e6279f6396dcfaa77aba6f150bbbd0f1e2ec2088ebda3e27a473d9",
+    "assets-src/ui-kit/original/takes/coin_single_t1.png": "403704f9fcfe53abb1cda299172eb76de715c4cef0bdbec7c22fe4d1a0a407cb",
     "assets-src/ui-kit/original/takes/divider_t1.png": "dec9cde8c7a0d159237bba2bc994d3d4b46796966ceddbfe4d95b2f960fc2dbb",
     "assets-src/ui-kit/original/takes/icon_castle_t2.png": "cca5f608bfa6d8b6c417558a3ed6f1354f89a5d44c8afa420b33946b107e1273",
     "assets-src/ui-kit/original/takes/icon_close_t2.png": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
@@ -212,6 +214,7 @@
     "assets-src/ui-kit/original/takes/icon_restart_t1.png": "b23b0149d54080f299bcf5309e1d5d25e09f76c7e88f1d20d612b44c2f8b4c4f",
     "assets-src/ui-kit/original/takes/icon_resume_t1.png": "476c0175c31441c5a2a1d27adc3817cda1b953a902bb430d4eac44655d5acf6f",
     "assets-src/ui-kit/original/takes/icon_seat_t1.png": "38b5b5ba005212bb5f34f23be323e0d4c950da10f5171157596075dfba7adc02",
+    "assets-src/ui-kit/original/takes/light_ray_t1.png": "fc4ab791f16ec1e64bfa24004bc5e2d0c7b248eeba46115ab68a5fb9959101df",
     "assets-src/ui-kit/original/takes/title_ipad_t3.png": "4aa921d9d369ae3fae6a06784bc1b196b9e6ed5f0201ef660944176d3b436445",
     "assets-src/ui-kit/original/takes/title_tall_t7.png": "226764af7ee2e046202282d07a5d3154c2d9be32762433bc0ce73afbc61562ac",
     "assets-src/ui-kit/original/takes/title_wide_t1.png": "9d5ec76a6f0d6d8dedede3913ef25dbd7a0d01a1dbd29f1d4c5d98b1be4e767e",
@@ -2001,6 +2004,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.round.cap.webp",
       "asked_by": [
+        "banish_confirm",
         "buy_confirm",
         "controller_lost",
         "loadout",
@@ -2457,6 +2461,44 @@
       ],
       "hold": "run"
     },
+    "chest.front.half.not_approved": {
+      "file": "kit/chest.front.half.not_approved.png",
+      "size": [
+        816,
+        674
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 816,
+        "h": 674
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 101 (the pictures: KIT 99). THE CHEST SEEN FROM THE FRONT, HALF OPEN: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:49 PM MT: \"working pictures for the treasure show (the second screens helper wires it; his meshes stand in until yours come, nothing waits on you) ... In the kits own gold, cut as the kits other pieces, not_approved in the name\"; his ruling of 11:15 PM MT on KIT 99: \"(a) YES: the rows carry not_approved in their names. (b) YES: the four rows enter the register and the pack in your next hand-in over the main after T55, red first, cut once to the widest draw\"; \"(3) a half-open lid of the chest if the painting gives one, so that the opening is not a pop from shut to open\"; his word of 11:15 PM MT: \"NO second take of the chest now: ajar reads for the few steps it stands\", and \"one foot and one body width through shut, half open and open\"). The WHOLE chest with its lid raised, not a lid alone. Made from the take by pieces/make.py: its alpha lifted, reduced once so that its body's waist is as wide as the open chest's of KIT 24, on that piece's own canvas, the body in its middle and its foot on the canvas's foot, no pixel repainted. SEEN: the lid has risen by less than half the body's height and stands level. Shipped reduced once by the trim's plan at the open chest's own scale, so that the two ship on one canvas (pipeline/art/ui_kit.trim.mjs, CUT_TO). Take 1 of one (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, KIT 99, written before the call; what a fresh eye faults is written there after it). No carried layout names it: the chest's show lays it by code (pipeline/art/ui_kit.mjs, LAID_BY_CODE). tests/world/kit/ui_kit.treasure.test.ts holds the row.",
+      "take": "original/takes/chest_half_t1.png",
+      "trimmed": {
+        "from": [
+          1098,
+          906
+        ],
+        "of": "assets-src/ui-kit/pieces/chest.front.half.not_approved.png",
+        "scale": 0.7428256070640177,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "chest/chest_burst_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 1098 x 906 px at 816 x 674: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
+      "from": "assets-src/ui-kit/original/takes/chest_half_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
+      ],
+      "hold": "run"
+    },
     "chest.front.open": {
       "file": "kit/chest.front.open.png",
       "size": [
@@ -2594,6 +2636,82 @@
       ],
       "from": "assets-src/ui-kit/original/redraw/chip.unselected.png",
       "hold": "menus"
+    },
+    "coin.edge.not_approved": {
+      "file": "kit/coin.edge.not_approved.png",
+      "size": [
+        103,
+        103
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 103,
+        "h": 103
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 101 (the pictures: KIT 99). THE TREASURE SHOW'S SINGLE COIN, EDGE ON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:49 PM MT: \"working pictures for the treasure show (the second screens helper wires it; his meshes stand in until yours come, nothing waits on you) ... In the kits own gold, cut as the kits other pieces, not_approved in the name\"; his ruling of 11:15 PM MT on KIT 99: \"(a) YES: the rows carry not_approved in their names. (b) YES: the four rows enter the register and the pack in your next hand-in over the main after T55, red first, cut once to the widest draw\"). The right figure of the take, its alpha lifted and cut to its drawn box by pieces/make.py, no pixel repainted, in the middle of a clear canvas as wide and as high as the face's (the second screens helper's ask of 10:57 PM MT: \"the coin's two pictures the same size across and centred, so that a spin is the face squeezed across and swapped for the edge at the thinnest\"). SEEN: the edge is 9 px short of the face at its top and at its foot, of 806. Shipped reduced once by the trim's plan as the face is. Take 1 of one (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, KIT 99, written before the call; what a fresh eye faults is written there after it). No carried layout names it: the chest's show lays it by code (pipeline/art/ui_kit.mjs, LAID_BY_CODE). tests/world/kit/ui_kit.treasure.test.ts holds the row.",
+      "take": "original/takes/coin_single_t1.png",
+      "trimmed": {
+        "from": [
+          802,
+          806
+        ],
+        "of": "assets-src/ui-kit/pieces/coin.edge.not_approved.png",
+        "scale": 0.1271232101864544,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "chest/chest_burst_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 802 x 806 px at 103 x 103: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
+      "from": "assets-src/ui-kit/original/takes/coin_single_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
+      ],
+      "hold": "run"
+    },
+    "coin.face.not_approved": {
+      "file": "kit/coin.face.not_approved.png",
+      "size": [
+        103,
+        103
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 103,
+        "h": 103
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 101 (the pictures: KIT 99). THE TREASURE SHOW'S SINGLE COIN, FACE ON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:49 PM MT: \"working pictures for the treasure show (the second screens helper wires it; his meshes stand in until yours come, nothing waits on you) ... In the kits own gold, cut as the kits other pieces, not_approved in the name\"; his ruling of 11:15 PM MT on KIT 99: \"(a) YES: the rows carry not_approved in their names. (b) YES: the four rows enter the register and the pack in your next hand-in over the main after T55, red first, cut once to the widest draw\"; \"(1) a single gold coin, face on and edge on (today only the stack icon.coin exists, and one face cut from it reads as a token)\"). The left figure of the take, its alpha lifted and cut to its drawn box by pieces/make.py, no pixel repainted; it is the canvas of both views. Shipped reduced once by the trim's plan to an eighth of the open chest's width as that chest ships (pipeline/art/ui_kit.trim.mjs, CUT_TO; the second screens helper's word of 10:57 PM MT, STATED: \"a coin across at most about an eighth of the chest's drawn width\"). Take 1 of one (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, KIT 99, written before the call; what a fresh eye faults is written there after it). No carried layout names it: the chest's show lays it by code (pipeline/art/ui_kit.mjs, LAID_BY_CODE). tests/world/kit/ui_kit.treasure.test.ts holds the row.",
+      "take": "original/takes/coin_single_t1.png",
+      "trimmed": {
+        "from": [
+          802,
+          806
+        ],
+        "of": "assets-src/ui-kit/pieces/coin.face.not_approved.png",
+        "scale": 0.1271232101864544,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "chest/chest_burst_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 802 x 806 px at 103 x 103: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
+      "from": "assets-src/ui-kit/original/takes/coin_single_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
+      ],
+      "hold": "run"
     },
     "divider": {
       "file": "kit/divider.webp",
@@ -4990,6 +5108,7 @@
       "asked_by": [
         "pause",
         "abandon_confirm",
+        "banish_confirm",
         "buy_confirm",
         "campaign_ending",
         "credits",
@@ -5044,6 +5163,42 @@
       "built_into": [
         "Slider",
         "Toggle"
+      ],
+      "hold": "run"
+    },
+    "light.ray.not_approved": {
+      "file": "kit/light.ray.not_approved.png",
+      "size": [
+        147,
+        1024
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 147,
+        "h": 1024
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 101 (the pictures: KIT 99). THE TREASURE SHOW'S ONE RAY OF LIGHT: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:49 PM MT: \"working pictures for the treasure show (the second screens helper wires it; his meshes stand in until yours come, nothing waits on you) ... In the kits own gold, cut as the kits other pieces, not_approved in the name\"; his ruling of 11:15 PM MT on KIT 99: \"(a) YES: the rows carry not_approved in their names. (b) YES: the four rows enter the register and the pack in your next hand-in over the main after T55, red first, cut once to the widest draw\"; \"(2) one painted ray of light, soft at its edges, to be laid many times round the open chest\"). Painted on black and cut from it by its own light by pieces/make.py (a pixel's alpha is its brightest channel less the ground's, its colour the take's divided by that), cut to its lit box, its root at the middle of its foot, upright: straight colour with its own alpha, to be laid added and turned about its root. SEEN: a spindle, widest two fifths of its way up, not a wedge. Shipped reduced once by the trim's plan to the length the second screens helper picked (pipeline/art/ui_kit.trim.mjs, CUT_TO; his word of 10:57 PM MT, STATED: \"my pick 1024 long as made and stretched\"). Take 1 of one (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, KIT 99, written before the call; what a fresh eye faults is written there after it). No carried layout names it: the chest's show lays it by code (pipeline/art/ui_kit.mjs, LAID_BY_CODE). tests/world/kit/ui_kit.treasure.test.ts holds the row.",
+      "take": "original/takes/light_ray_t1.png",
+      "trimmed": {
+        "from": [
+          208,
+          1451
+        ],
+        "of": "assets-src/ui-kit/pieces/light.ray.not_approved.png",
+        "scale": 0.7057201929703653,
+        "widest": {
+          "how": "laid by code and stretched: no layout draws it"
+        },
+        "before": {},
+        "says": "made of 208 x 1451 px at 147 x 1024: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
+      "from": "assets-src/ui-kit/original/takes/light_ray_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
       ],
       "hold": "run"
     },

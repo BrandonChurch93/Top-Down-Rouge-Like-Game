@@ -1,0 +1,162 @@
+{
+ "thunder_bell_1.5": {
+  "weapon": "thunder_bell",
+  "level": "1.5",
+  "meet": true,
+  "tick": 916,
+  "laidAt": 914,
+  "effectPx": [
+   957.68,
+   659.02
+  ],
+  "paintedPx": 33032,
+  "box": [
+   871,
+   226,
+   1005,
+   710
+  ],
+  "dxL": 0.1466,
+  "dyL": 0.699
+ },
+ "thunder_bell_1.1": {
+  "weapon": "thunder_bell",
+  "level": "1.1",
+  "meet": true,
+  "tick": 916,
+  "laidAt": 914,
+  "effectPx": [
+   923.71,
+   457.0
+  ],
+  "paintedPx": 30881,
+  "box": [
+   873,
+   240,
+   968,
+   822
+  ],
+  "dxL": -0.18,
+  "dyL": -1.1445
+ },
+ "frost_horn_1.5": {
+  "weapon": "frost_horn",
+  "level": "1.5",
+  "meet": false,
+  "tick": 986,
+  "laidAt": 984,
+  "effectPx": [
+   1076.0,
+   428.0
+  ],
+  "paintedPx": 50409,
+  "box": [
+   933,
+   266,
+   1219,
+   590
+  ],
+  "dxL": 1.1652,
+  "dyL": -1.6263
+ },
+ "frost_horn_1.1": {
+  "weapon": "frost_horn",
+  "level": "1.1",
+  "meet": false,
+  "tick": 986,
+  "laidAt": 984,
+  "effectPx": [
+   1073.5,
+   427.0
+  ],
+  "paintedPx": 52607,
+  "box": [
+   930,
+   265,
+   1217,
+   589
+  ],
+  "dxL": 1.1418,
+  "dyL": -1.6357
+ },
+ "fireball_1.5": {
+  "weapon": "fireball",
+  "level": "1.5",
+  "meet": true,
+  "tick": 972,
+  "laidAt": 970,
+  "effectPx": [
+   1050.49,
+   654.18
+  ],
+  "paintedPx": 79313,
+  "box": [
+   874,
+   482,
+   1222,
+   826
+  ],
+  "dxL": 0.7193,
+  "dyL": 0.5925
+ },
+ "fireball_1.1": {
+  "weapon": "fireball",
+  "level": "1.1",
+  "meet": true,
+  "tick": 972,
+  "laidAt": 970,
+  "effectPx": [
+   885.01,
+   546.76
+  ],
+  "paintedPx": 79319,
+  "box": [
+   723,
+   382,
+   1046,
+   710
+  ],
+  "dxL": -0.6368,
+  "dyL": -0.3831
+ },
+ "rune_stones_1.5": {
+  "weapon": "rune_stones",
+  "level": "1.5",
+  "meet": true,
+  "tick": 947,
+  "laidAt": 945,
+  "effectPx": [
+   944.4,
+   632.56
+  ],
+  "paintedPx": 1563,
+  "box": [
+   917,
+   594,
+   971,
+   646
+  ],
+  "dxL": 0.0405,
+  "dyL": 0.0865
+ },
+ "rune_stones_1.1": {
+  "weapon": "rune_stones",
+  "level": "1.1",
+  "meet": true,
+  "tick": 963,
+  "laidAt": 961,
+  "effectPx": [
+   1074.78,
+   831.06
+  ],
+  "paintedPx": 4467,
+  "box": [
+   523,
+   31,
+   1101,
+   844
+  ],
+  "dxL": 1.0995,
+  "dyL": 2.3237
+ }
+}

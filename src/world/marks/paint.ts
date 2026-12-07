@@ -8,9 +8,9 @@
 // painted inward from the grown outline. The order of painting is the plan's (l.137): wash, fill, surround,
 // pale lines, dark edge, pale edge. A painter reads the item and the sink and nothing else: no clock, no
 // chance, no state of its own.
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -266,6 +266,19 @@ export function darkWide(w: Widths): number {
 }
 
 /**
+ * THE TWO EDGE LINES of every danger mark (GAME-PLAN-settings.md l.118: "a dark outer edge and a pale inner
+ * edge painted inward"; l.137 orders them last, "dark edge, pale edge"): the dark one to the pale one's
+ * middle (darkWide), the pale one over it, both at full strength. `accent`: the strike's first frame, the
+ * dark edge laid pale where the player's flashing is on. The one place they are laid: the mark that hurts,
+ * the lingering patch, the spent strike and the edges' listing above the weapons (edgesOf) all end in it,
+ * so the lines of the last are the lines of the first.
+ */
+function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, accent: boolean): void {
+  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w));
+  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+}
+
+/**
  * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
  * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
  * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
@@ -291,8 +304,28 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
-  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w));
-  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+  edgeLines(card, sink, n, w, accent);
+}
+
+/**
+ * A SPENT STRIKE (numbers.ts, SPENT; src/contracts/world.ts, WorldItem.seen; the lead's ruling of Dec 6,
+ * 2026, 5:56 PM MT): the mark of a hazard that is seen and hurts no more. The mark's own card, whole and
+ * still: its two edge lines as `paintDanger` lays them, and nothing inside them. No wash, no front, no fill,
+ * no fuse, no shadow, no notch, no accent: nothing in it hurts now, and nothing in it moves.
+ */
+export function paintSpent(card: Card, sink: WorldSink): void {
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  edgeLines(card, sink, n, w, false);
+}
+
+/**
+ * Whether an item is painted spent: its word is the contract's (WorldItem.seen); any other is no word.
+ * The turn is hard: the item of one tick is the strike that hurts, the item of the next the shell, and
+ * nothing is laid between the two (the lead's look of MARKS 84, Dec 6, 2026, 9:50 PM MT).
+ */
+function spentAsked(it: WorldItem): boolean {
+  return it.seen === SPENT.word;
 }
 
 /** The fuse marks of a tell: how many the card counts, and how many of them are left to burn (0 to `count`, a share of one among them). */
@@ -556,8 +589,7 @@ export function paintPatch(card: Extract<Card, { kind: 'round' }>, spent: number
     arcLine(layer(sink, n.edge, 1), card.x, card.y, at, from - cap, to + cap, line + w.surround * 2);
     arcLine(layer(sink, n.palette.bright, 1), card.x, card.y, at, from, to, line);
   }
-  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w));
-  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+  edgeLines(card, sink, n, w, accent);
 }
 
 // A piece between a chord and its arc is parted no deeper than this (each step leaves a quarter of the height).
@@ -799,9 +831,18 @@ function sweepOf(it: WorldItem, card: Card): Sweep | null {
  * laid on. Of a cone that wears a beam (sweepOf) the plan's cone with its two sides moved out by half the
  * beam's breadth and round about its point: the wash, the two edges and the second listing's pale line all
  * follow it, in the tell from its first tick and in the strike. Every other item's card as it came.
+ * `spent`: the item is painted as a spent strike (spentAsked), in its tell or in its strike.
  */
-function printed(it: WorldItem, card: Card): Card {
+function printed(it: WorldItem, card: Card, spent = false): Card {
   if (card.kind !== 'wedge') return card;
+  if (spent) {
+    // A SPENT beam's fan (numbers.ts, SPENT): the print as its TELL wore it, wherever the beam's line
+    // stands and where none is handed. The strike that hurts falls back to the cone without the word there
+    // (sweepOf, beamHolds); a spent mark's outline is whole and fixed (LR279) and may not jump between the two.
+    const ask = it.mark === undefined ? null : sweepAsk(notchAsk(it.mark).rest, false);
+    const beam = ask !== null && ask.beam ? beamPart(it) : null;
+    return beam !== null && beamHolds(card, beam, false) ? { ...card, pad: beamPad(beam) } : card;
+  }
   const sweep = sweepOf(it, card);
   return sweep && sweep.beam ? { ...card, pad: beamPad(sweep.beam) } : card;
 }
@@ -1116,7 +1157,10 @@ const NO_CUT: Cutter[] = [];
  * the line begins.
  */
 function dangerOf(it: WorldItem, sink: WorldSink): void {
-  const card = printed(it, cardFor(it));
+  const first = cardFor(it);
+  // A spent strike (numbers.ts, SPENT): the mark's outline, still. A patch stays and is never spent.
+  const spent = !patchOf(it, first) && spentAsked(it);
+  const card = printed(it, first, spent);
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
@@ -1130,7 +1174,8 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   if (!share) return;
   const about = cast ? middleOf(cast.discs) : null;
   const paint = (into: WorldSink): void => {
-    if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
+    if (spent) paintSpent(card, into);
+    else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
@@ -1177,7 +1222,9 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
       if (h) box = lessOf(sidesOf(h));
     }
   }
-  const card = printed(it, cardFor(it));
+  const first = cardFor(it);
+  // A spent strike's line is the print's as its tell wore it (printed: a cone's alone; a patch is round).
+  const card = printed(it, first, spentAsked(it));
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   const tol = w.pale * STRIP.rimOff;
@@ -1198,11 +1245,88 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
 }
 
 /**
- * The row `hazard`: a danger mark in its tell or its strike; and, of the item the scene lists a second time
+ * A box of the sink (`laidBox`, `riderBox`) as a thing that cuts, read at once and not kept: added to
+ * `into` where it holds ground. False: its numbers are no numbers, and nothing is to be laid (the PICK of
+ * lineOf). A box with no width or no height holds no body and cuts nothing.
+ */
+function boxInto(b: LaidBox, into: Cutter[]): boolean {
+  if (!Number.isFinite(b.x0) || !Number.isFinite(b.y0) || !Number.isFinite(b.x1) || !Number.isFinite(b.y1)) return false;
+  const h = boxHole(b.x0, b.y0, b.x1, b.y1);
+  if (h) into.push(lessOf(sidesOf(h)));
+  return true;
+}
+
+/**
+ * THE EDGES OVER THE WEAPONS' EFFECTS (the lead's order of Dec 6, 2026, 10:03 PM MT: "the two edge lines of
+ * every danger mark are drawn above every weapon shape ... paint the dark outer and the pale inner line
+ * alone, no fill, no front, less the makers box and the knights box (never over the rider, never whole over
+ * the lords own body)"; the plan, game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never
+ * over the rider"; src/contracts/world.ts, WorldItem.edges, WorldSink.riderBox and WorldSink.laidBox): the
+ * item the scene lists ONCE MORE, after the last weapon's shape. Of it the mark's two edge lines alone are
+ * laid, the last strokes of the first listing a second time, part for part (edgeLines): the same card, the
+ * same widths, the same colours, cut by the same hole, the same walls and the same share of a cast, so the
+ * lines of a picture are the same with a weapon's shape under them and with none, and they hold no number
+ * of their own. Never the wash, the fill, the front, a fuse, a shadow nor a notch.
+ * NEVER OVER THE RIDER: a sink without `riderBox` cannot say where he is painted, and NOTHING is laid (the
+ * contract's sentence); a box, the lines less that box, by the cut of a holed mark (hole.ts).
+ * OFF THE MAKER'S PAINTED BODY: an item with a `maker` asks `laidBox` of it, and the lines are laid less
+ * that box too. Each box is the sink's own: it is read at once, before the next asking, and not kept.
+ * PICKS (the contract: "null from either: no picture laid there, yours to say"; ENEMIES-lords.md l.31 names
+ * no such case):
+ *  - `riderBox()` null (no picture of the knight laid in this picture): the lines whole. To undo: return
+ *    there.
+ *  - a maker and a sink without `laidBox`: NOTHING, as the pale line's rule 4 (addendum 029); `laidBox`
+ *    null (the maker is gone from the picture): the lines whole.
+ *  - a box whose numbers are no numbers, either one: NOTHING (lineOf's PICK).
+ *  - THE ACCENT of a strike's first tick is worn as the first listing wears it (the dark edge laid pale):
+ *    this listing lies over the first, and a dark edge here would paint the accent out of every picture.
+ *    A spent strike wears none, as under the weapons. To undo: give `false` to edgeLines.
+ *  - a hole's two sides are an edge of the mark: laid as the first listing lays them last, in the strip's
+ *    thin ivory, cut by the walls and the two boxes.
+ * A throw of either word of the sink is caught by the row's guard (index.ts), which lays nothing for it.
+ */
+function edgesOf(it: WorldItem, sink: WorldSink): void {
+  if (!sink.riderBox) return;
+  const boxes: Cutter[] = [];
+  const rider = sink.riderBox();
+  if (rider && !boxInto(rider, boxes)) return;
+  if (it.maker !== undefined) {
+    if (!sink.laidBox) return;
+    const made = sink.laidBox(it.maker);
+    if (made && !boxInto(made, boxes)) return;
+  }
+  // The card, the cuts and the accent as the first listing has them (dangerOf).
+  const first = cardFor(it);
+  const spent = !patchOf(it, first) && spentAsked(it);
+  const card = printed(it, first, spent);
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  const tol = w.pale * STRIP.rimOff;
+  const { walls, hole, all } = cutsOf(it, card.kind !== 'lane', n, tol);
+  if (!walls) return;
+  const cast = patchOf(it, card) ? castOf(it, card) : null;
+  const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
+  if (!share) return;
+  const lap = lapOf(sink);
+  const less = (cutters: Cutter[]): WorldSink => {
+    const by = boxes.length > 0 ? [...cutters, ...boxes] : cutters;
+    return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
+  };
+  edgeLines(card, less(share.length > 0 ? [...all, ...share] : all), n, w, !spent && strikesNow(it, sink));
+  if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
+}
+
+/**
+ * The row `hazard`: a danger mark in its tell or its strike; of the item the scene lists a second time
  * with `line` (R123), the mark's pale line alone, never the mark (the contract: "An item with line is never
- * painted as the mark's fill").
+ * painted as the mark's fill"); and of the item it lists last with `edges`, the mark's two edge lines alone.
  */
 export function hazard(it: WorldItem, sink: WorldSink): void {
+  // `edges` before `line`: the item with both is the edges' listing (the contract, WorldItem.edges).
+  if (it.edges) {
+    edgesOf(it, sink);
+    return;
+  }
   if (it.line) {
     lineOf(it, sink);
     return;
@@ -1226,7 +1350,7 @@ export function warning(it: WorldItem, sink: WorldSink): void {
   // is absent on every other kind, and "an item with line is never painted as the mark's fill"): an item of
   // this row that carries the word all the same lays nothing, so no warning is ever painted whole above the
   // bodies. To undo: take this line out, and the one test of line.test.ts that names it.
-  if (it.line) return;
+  if (it.line || it.edges) return;
   // The Fox's dust trail (trail.ts): no mark with a card, and nothing of a danger mark's.
   if (it.look === TRAIL.look) {
     trail(it, sink);
@@ -1267,7 +1391,7 @@ export function warning(it: WorldItem, sink: WorldSink): void {
  * kept, off). Nothing of the game calls it.
  */
 export function entryByHand(it: WorldItem, sink: WorldSink, broad: boolean): void {
-  if (it.line) return;
+  if (it.line || it.edges) return;
   const n = numbersFor(sink);
   const tol = widths(n, sink.pointL, false, sink.pixelL).pale * STRIP.rimOff;
   const { walls, all } = cutsOf(it, !ringNamed(it), n, tol);

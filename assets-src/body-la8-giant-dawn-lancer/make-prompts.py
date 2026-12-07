@@ -52,7 +52,9 @@ BODY = {
                 'ideaLine': 620, 'ideaQuote': 'the ram dropped across its feet, hands on its knees, head hung'},
     'apart': {'line': 239, 'quote': 'Painted apart: the lance (its own pivot at the hands); the helm wings; the tabard'},
     'counts': [(245, 'Tell 3', 'ram-tell'), (245, 'Strike 3', 'ram-strike'), (245, 'Recovery 3', 'ram-recovery'),
-               (248, 'Tell 4', 'wall-tell'), (248, 'Strike 2', 'wall-strike'), (248, 'Recovery 3', 'wall-recovery')],
+               # the clips of Wall Breaker are named `breaker-` as the code reads them of every giant Charger
+               # (src/world/bodies/big/charger.ts); the pieces and the takes keep the names they were booked under
+               (248, 'Tell 4', 'breaker-tell'), (248, 'Strike 2', 'breaker-strike'), (248, 'Recovery 3', 'breaker-recovery')],
     'maxFigures': 4,
     # The lead, Dec 6, 2026, 5:21 PM MT: "ONE second take each ... of the Lancer (by the card LA8-dawnreach-terrace.md:
     # a squared bronze lance whose head is a squared spike, ONE gold sun on the tabard, the helms wings swept back
@@ -68,6 +70,9 @@ BODY = {
                      "shoulders; they do not stand up above the helm. The lance stays braced across the chest in "
                      "both hands as described, its butt clear of the legs, and the whole figure with its lance and "
                      "its wings stands inside the picture with a clear empty margin on every side."},
+    # The lead, Dec 6, 2026, 5:58 PM MT, on the kept look (take 2, which paints a second sun low on the tabard): "no new
+    # take of the look; when his keys are asked, every call asks ONE sun, on the chest." So `same` and `whole`, the
+    # words of a sheet of keys alone, ask it; `who` and `gear` are the look's words too and stand as the looks were asked.
     'words': {
         'who': ("a tall, broad foot lancer in heavy armour of black obsidian plate trimmed and riveted with bronze and "
                 "tarnished gold, a closed helm with a narrow dark eye-slit and two bronze wings that sweep back from its "
@@ -75,8 +80,10 @@ BODY = {
                 "pointed rays, a broad belt with a round gold buckle, gold-trimmed gauntlets and greaves, and one huge "
                 "squared jousting lance of bronze: a thick four-sided shaft that ends in a long four-sided spike."),
         'same': ("the same tall broad build, the same black obsidian plate trimmed with bronze and gold, the same closed "
-                 "helm with its dark eye-slit and two swept-back bronze wings, the same dark navy tabard with its one "
-                 "gold sun, the same belt and round gold buckle, the same one huge squared bronze lance and colours"),
+                 "helm with its dark eye-slit and two swept-back bronze wings, the same dark navy tabard with exactly "
+                 "ONE gold sun, large, on the chest, and plain navy cloth below it down to the hem (image 1 shows a "
+                 "second, smaller sun lower on the tabard: that second sun is a mistake of image 1 and is painted in "
+                 "no pose), the same belt and round gold buckle, the same one huge squared bronze lance and colours"),
         'look': ("It is the same armoured lancer as image 1: tall and broad, in heavy plate of black obsidian trimmed and "
                  "riveted with bronze and tarnished gold, a closed helm with a narrow dark eye-slit and two feathered "
                  "bronze wings at its temples, layered pauldrons, a long dark navy tabard down the front with a gold "
@@ -102,7 +109,7 @@ BODY = {
         'whole': ("Unless a pose says where the lance is, it is braced across the chest in both hands at a slant, its "
                   "spike up and forward to the right, clear of both legs; both wings of the helm, the whole lance from "
                   "butt to point and both boots stand whole inside the picture; the dark eye-slit of the helm and the "
-                  "gold sun are painted large enough to be seen from far off."),
+                  "one gold sun on the chest are painted large enough to be seen from far off."),
     },
     'pieces': [
         P('move', 'the walk, the card\'s gait', [(239, GAIT)],
@@ -136,7 +143,11 @@ BODY = {
                        "toward the left, so that both of its wings show side by side."),
             ('rest-3', "Rest three, a stamp: the same stance with the near knee lifted and the near boot raised a "
                        "little off the ground line, about to stamp, the helm facing right again.")),
-          pick='three keys, the card\'s three poses; the sway of the tabard and the glint of the helm\'s wings between them are small motion by code.'),
+          pick='three keys, the card\'s three poses; the sway of the tabard and the glint of the helm\'s wings between them are small motion by code.',
+          again={2: "Mind this above all, since the last try got it wrong: the tabard of every figure carries exactly "
+                    "ONE gold sun, on the chest above the belt, and the long panel of the tabard that hangs below the "
+                    "belt is plain dark navy cloth with a gold-trimmed hem and nothing painted on it: no second sun, "
+                    "no star and no emblem below the belt in any figure, the first figure too."}),
         P('opening', 'the opening pose, winded', [(242, OPENING)],
           B("These two are the same winded, spent pose, breathing in and breathing out; it is open and does not guard "
             "itself, and it stands in the same place in both.",
@@ -155,7 +166,17 @@ BODY = {
                          "back, the lance held out in front in both hands, level at the chest."),
             ('flinch-3', "Flinch three: both boots set again, the lance braced across the chest once more, the helm "
                          "straight.")),
-          pick='three keys, the card\'s three poses.'),
+          pick='three keys, the card\'s three poses.',
+          again={2: "Mind this above all, since the last try got it wrong: the point of the lance in the last figure "
+                    "touched the picture's right edge. Draw all four figures a little smaller and set them closer "
+                    "together, so that an empty band at least as wide as one figure's body stays clear between the "
+                    "last lance point and the picture's right edge and between the first figure and its left edge.",
+                 3: "Mind this above all, since the last two tries got it wrong. First: the tabard of every figure carries "
+                    "exactly ONE gold sun, on the chest above the belt, and the long panel of the tabard that hangs "
+                    "below the belt is plain dark navy cloth with a gold-trimmed hem and nothing painted on it: no "
+                    "second sun, no star and no emblem below the belt in any figure, the first figure too. Second: draw "
+                    "all four figures a little smaller and set them closer together, so that an empty band at least as "
+                    "wide as one figure's body stays clear between the last lance point and the picture's right edge."}),
         P('ram-tell', 'the wind-up of the inherited Ram', [(245, RAM_TELL)],
           B("These three are the wind-up of a charge with the lance toward the right; it stays in one place, and each "
             "pose is a clearly different silhouette from the one before.",
@@ -179,7 +200,11 @@ BODY = {
                              "streaming back."),
             ('ram-strike-3', "The brake: both boots thrust out ahead and dug into the ground line, the body thrown "
                              "back against its own speed, the lance still level and reaching far ahead.")),
-          pick='three keys, the card\'s three poses ("the behaviours file\'s 3/3/3 set"); the lane is the mark\'s.'),
+          pick='three keys, the card\'s three poses ("the behaviours file\'s 3/3/3 set"); the lane is the mark\'s.',
+          again={2: "Mind this above all, since the last try got it wrong: the tabard of every figure carries exactly "
+                    "ONE gold sun, on the chest above the belt, and the long panel of the tabard that hangs below the "
+                    "belt is plain dark navy cloth with a gold-trimmed hem and nothing painted on it: no second sun, "
+                    "no star and no emblem below the belt in any figure, the first figure too."}),
         P('ram-recovery', 'the recovery of the inherited Ram', [(245, RAM_RECOVERY)],
           B("These three are the recovery after the charge; it is open, and none of the three looks like a wind-up.",
             ('ram-recovery-1', "Recovery one, the planted skid: stopped on wide-set bent legs, the lance's spike "
@@ -189,33 +214,37 @@ BODY = {
                                "the shoulders, the lance sagging in slack hands, its point on the ground line."),
             ('ram-recovery-3', "Recovery three: standing upright again, the lance lifted and braced across the "
                                "chest as in image 1.")),
-          pick='three keys, the card\'s three poses.'),
+          pick='three keys, the card\'s three poses.',
+          again={2: "Mind this above all, since the last try got it wrong: the tabard of every figure carries exactly "
+                    "ONE gold sun, on the chest above the belt, and the long panel of the tabard that hangs below the "
+                    "belt is plain dark navy cloth with a gold-trimmed hem and nothing painted on it: no second sun, "
+                    "no star and no emblem below the belt in any figure, the first figure too."}),
         P('wall-tell-a', 'the wind-up of Wall Breaker, its first two keys', [(248, WALL_TELL)],
           B("These two are the first half of the wind-up of a great charge that ends in a downward stab; it stays in "
             "one place, and each is a clearly different silhouette from the other and from the wind-up of its plain "
             "charge: the lance is never couched under the arm.",
-            ('wall-tell-1', "Wind-up one: the lance lifted high over the head in both hands at full stretch and "
+            ('breaker-tell-1', "Wind-up one: the lance lifted high over the head in both hands at full stretch and "
                             "turned over, so that it hangs at a slant above the helm with its spike pointing down "
                             "and forward to the right, the body drawn up tall."),
-            ('wall-tell-2', "Wind-up two: the lance held level high above the helm in both raised hands, its spike "
+            ('breaker-tell-2', "Wind-up two: the lance held level high above the helm in both raised hands, its spike "
                             "pointing straight ahead to the right, the body upright.")),
           pick='the card\'s four poses on two sheets of two keys (a sheet holds at most four figures with the reference pose; the lance is long).'),
         P('wall-tell-b', 'the wind-up of Wall Breaker, its last two keys', [(248, WALL_TELL)],
           B("These two are the second half of the wind-up of its great charge; it stays in one place, and the lance "
             "is held level high above the helm in both raised hands in both, its spike pointing straight ahead to the "
             "right.",
-            ('wall-tell-3', "Wind-up three, the first stamp: the near knee lifted high and the near boot raised well "
+            ('breaker-tell-3', "Wind-up three, the first stamp: the near knee lifted high and the near boot raised well "
                             "off the ground line, about to stamp."),
-            ('wall-tell-4', "Wind-up four, held, the second stamp: the near boot planted and the far knee lifted "
+            ('breaker-tell-4', "Wind-up four, held, the second stamp: the near boot planted and the far knee lifted "
                             "high with the far boot raised, the body leaning forward to the right.")),
           pick='the last two of the card\'s four poses, the two stamps.'),
         P('wall-strike', 'the strike of Wall Breaker', [(248, WALL_STRIKE)],
           B("These two are the great charge and its end, toward the right; no trail, no ring, no cracks and no dust "
             "are painted.",
-            ('wall-strike-1', "The travel: at a full run, one boot on the ground line and the other kicked up "
+            ('breaker-strike-1', "The travel: at a full run, one boot on the ground line and the other kicked up "
                               "behind, the lance carried level high above the helm in both raised hands, the "
                               "helm's wings and the tabard streaming back."),
-            ('wall-strike-2', "The impact: stopped with both boots wide on the ground line and the knees bent deep, "
+            ('breaker-strike-2', "The impact: stopped with both boots wide on the ground line and the knees bent deep, "
                               "the lance driven straight down in front of the body in both hands, upright with "
                               "its spike down and its point on the ground line, the body's whole weight bent over "
                               "it.")),
@@ -223,12 +252,12 @@ BODY = {
         P('wall-recovery', 'the recovery of Wall Breaker', [(248, WALL_RECOVERY)],
           B("These three are the recovery after the stab; it is open, and the lance stands upright in the same place "
             "in all three, its spike down and its point on the ground line.",
-            ('wall-recovery-1', "Recovery one, stuck: standing upright behind the upright lance, both hands on the "
+            ('breaker-recovery-1', "Recovery one, stuck: standing upright behind the upright lance, both hands on the "
                                 "shaft at the height of the chest, the helm tipped down to look at where it "
                                 "stands."),
-            ('wall-recovery-2', "Recovery two, the heave: leaning far back away from the lance on straight arms, "
+            ('breaker-recovery-2', "Recovery two, the heave: leaning far back away from the lance on straight arms, "
                                 "both boots braced close to its foot, pulling, the helm thrown back."),
-            ('wall-recovery-3', "Recovery three, pulled free: staggered one step back toward the left with the "
+            ('breaker-recovery-3', "Recovery three, pulled free: staggered one step back toward the left with the "
                                 "lance come away in both hands, held at a slant in front of the body with its "
                                 "spike low and just off the ground line, the body off balance and open.")),
           pick='three keys, the card\'s three poses.'),
