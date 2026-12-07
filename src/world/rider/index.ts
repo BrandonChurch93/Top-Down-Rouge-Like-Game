@@ -81,7 +81,50 @@ const RIG = rigJson as unknown as {
   fallPlay: FallPlay;
   /** The painter's picks of the look, each Brandon's lever (rig-marks.json, `look`). */
   look: Look;
+  /** The near wing (assets-src/mount-destrier/wing-cut-marks.json, `game`, with the cue's length out of the data): see `WING`. */
+  wing: Wing;
 };
+/**
+ * The near wing as the rig tells it: `states`, the states that are cut; `word`, the Holy line's word in the item's
+ * look; `fromStage`, the stage whose wing these frames are; `cue`, the name of the sweep's cue and `cueS` its length
+ * in the data; `beat`, the states a sweep plays, each with its share of that length; `rest`, the state between sweeps.
+ */
+interface Wing { states: string[]; word: string; fromStage: number; cue: string; cueS: number; beat: [string, number][]; rest: string }
+const RIG_WING = RIG.wing;
+/**
+ * THE NEAR WING AT THE DESTRIER'S SHOULDER (the Holy line's stage of the wings, Wings of Light; the lead's rulings
+ * of Dec 6, 2026, 11:45 PM MT and Dec 7, 12:28 AM MT). `HOLY`: the word of that line in the item's `look`, as the
+ * scene writes it (src/scenes/level/mount-look.ts). The wing's frames are `<MOUNT>/wing-<state>-horse-<key>` with
+ * their white shapes `flash-wing-...` (assets-src/mount-destrier/wingcut.py), one a state of the wing and a key of
+ * the horse: each holds the wing with its dark line, and its shade on the horse's own paint, where that key wears it.
+ */
+export const WING = 'wing';
+export const HOLY = RIG_WING.word;
+/** The Holy stage the rider's item tells, 0 where it tells none: read as `frostRank` reads the frost's. */
+export function holyStage(item: WorldItem): number {
+  if (item.look === '') return 0;
+  for (const word of item.look.split(' ')) {
+    if (!word.startsWith(HOLY)) continue;
+    const stage = Number(word.slice(HOLY.length));
+    if (Number.isInteger(stage) && stage > 0) return stage;
+  }
+  return 0;
+}
+/**
+ * The state of the wing `since` ticks after the tick of a sweep (undefined: none told): the beat's states, each for
+ * its share of the cue's own length (rig.json `wing`: `beat`, and `cueS`, the length of the cue `cue` as the data
+ * holds it, read by build-rig.py by the cue's name); the state of rest before the sweep and once the cue is over.
+ */
+export function wingState(since: number | undefined): string {
+  if (since === undefined || since < 0) return RIG_WING.rest;
+  const cue = RIG_WING.cueS * stepHz();
+  let to = 0;
+  for (const [state, share] of RIG_WING.beat) {
+    to += share * cue;
+    if (since < to) return state;
+  }
+  return RIG_WING.rest;
+}
 /**
  * How the death moment plays (rig-marks.json, `fall.play`, where each is told): the painter's eye, no number of
  * the game. Every share is a share of the fall, which is the death moment less the white's length before it.
@@ -845,6 +888,12 @@ export interface Proof {
   flashing?: 'reduced' | 'off';
   sinceEnd?: (now: number) => number | undefined;
   /**
+   * The tick of the Holy line's last wing sweep (the rules' `weaponFired` of the wings), undefined where none was:
+   * the rider's item has no field that says it (asked of the lead for kit/REQUESTS.md), so in the game the wing
+   * rests folded; a proof page tells it here and the wing plays its beat (`wingState`).
+   */
+  sweepAt?: (now: number) => number | undefined;
+  /**
    * A length of the squash flip that is not the data's, in ticks: the flip's own tests and a proof of the turn as
    * it was. The game gives none: since BUILD-38 the data's `facing_flip_s` is to be 0 and he is mirrored whole.
    */
@@ -996,6 +1045,17 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const name = `${FROST}-${rank}-horse-${pose.state}`;
       if (frames(`${MOUNT}/${name}`)) frost = name;
     }
+    // THE NEAR WING: where the item tells the Holy stage of the wings or a higher one (PICK: until a higher stage is
+    // cut it wears this one), the frame of the wing's state for the key the horse is laid on; '' where it tells
+    // none or none is cut. Laid as a layer of its own at the horse's place, size and turn, over the mane and under
+    // the cape and the knight: its frame holds its own dark line and its shade on the horse, and wears no edge key.
+    // PICK, as the frost: the gold light of a rise is not laid on it, which has no `rim-` frame.
+    let wing = '';
+    if (holyStage(item) >= RIG_WING.fromStage) {
+      const swept = proof.sweepAt ? proof.sweepAt(sink.now ?? 0) : undefined;
+      const name = `${WING}-${wingState(swept === undefined ? undefined : (sink.now ?? 0) - swept)}-horse-${pose.state}`;
+      if (frames(`${MOUNT}/${name}`)) wing = name;
+    }
     // every layer's own shape (its `flash-` frame, the key in white) laid RING_LAYS times round its place, `far`
     // outside it, in one colour: the stuff of the aura and of the hurt's outline, on his own picture and under it
     // THE WHITE SHAPE OF A LAYER, MADE AT THE DRAW (src/contracts/world.ts, `WorldSink.shapeOf`; the lead's order
@@ -1005,7 +1065,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // key's own name and the key's numbers and makes the shape; no pack holds a `flash-` frame of a whole key, and
     // a sink without the word, or one that names it undefined, is laid none. `whole` false: a layer whose white
     // shape is not its own alpha (the frost's: the horse-with-frost's shape less the horse's own), a stored frame
-    // of the pack laid by `picture` under every sink.
+    // of the pack laid by `picture` under every sink. The wing's is such a one too: the wing's shape where the
+    // horse's own is not whole, so that no place of the horse is whitened twice.
     const shape = (part: string, key: string, x: number, y: number, rot: number, tint: number, share: number, add: boolean | undefined, whole: boolean): void => {
       if (whole) {
         const made = sink.shapeOf ? frames(`${part}/${key}`) : null;
@@ -1027,6 +1088,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       lay(MOUNT, `horse-${pose.state}`, here, pose.turn);
       if (frost !== '') lay(MOUNT, frost, here, pose.turn, false);
       lay(MOUNT, pose.mane, poll, maneRot);
+      if (wing !== '') lay(MOUNT, wing, here, pose.turn, false);
       lay(KNIGHT, pose.cape, collar, pose.capeRot);
       lay(KNIGHT, 'knight', seat, join.lean);
     };
@@ -1042,7 +1104,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // what is laid over a layer: the hit's white shape at its share
     const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       if (lit > 0) {
-        shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, WHITE, lit, undefined, key !== frost);
+        shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, WHITE, lit, undefined, key !== frost && key !== wing);
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
       }
     };
@@ -1052,6 +1114,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     ];
     if (frost !== '') rig.push([MOUNT, frost, here, pose.turn, false]);
     rig.push([MOUNT, pose.mane, poll, maneRot, true]);
+    if (wing !== '') rig.push([MOUNT, wing, here, pose.turn, false]);
     if (pose.fall) {
       // the death moment: the knight out of the saddle, with his cape and his lance in the key
       rig.push([KNIGHT, pose.fall.key, pose.fall.at, pose.fall.rot, true]);

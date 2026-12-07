@@ -1,0 +1,232 @@
+{
+ "note": "Marks of A LOOK (foreleg-look.py): the wing and the forelegs at the gallop. Every value a PICK of the painter told by eye on the working grid (`foreleg-look.py grid`), for the look alone; no number of the game. `legs.below`: for each key of the gallop a closed line in the key's own pixels; the horse's paint and its dark line inside it are the forelegs from the elbow down (its upper side is the elbow line: from where the belly meets the near forearm, over the fork of the two forelegs, to the chest's front). `legs.reachPx`: LEGS may differ from TODAY no further than this many pixels of the game from the legs' paint. `back`: the wing mirrored about its root and swept back, at the gallop and at the halt: where its root stands from the withers of rig.json, in L, and its turn in degrees (clockwise, with the body's own turn added by the cut); `canvasPadPx`, the room the cut is given. `window`, `cutL`, `closeL`, `closeKeys`, `times`, `states`: the sheet's own cut.",
+ "states": [
+  "folded",
+  "spread"
+ ],
+ "legs": {
+  "below": {
+   "gallop-1": [
+    [
+     186,
+     153
+    ],
+    [
+     168,
+     172
+    ],
+    [
+     170,
+     200
+    ],
+    [
+     210,
+     215
+    ],
+    [
+     315,
+     215
+    ],
+    [
+     315,
+     126
+    ],
+    [
+     262,
+     126
+    ],
+    [
+     234,
+     134
+    ]
+   ],
+   "gallop-2": [
+    [
+     178,
+     150
+    ],
+    [
+     160,
+     168
+    ],
+    [
+     160,
+     198
+    ],
+    [
+     200,
+     215
+    ],
+    [
+     300,
+     215
+    ],
+    [
+     300,
+     122
+    ],
+    [
+     266,
+     122
+    ],
+    [
+     241,
+     128
+    ]
+   ],
+   "gallop-3": [
+    [
+     276,
+     157
+    ],
+    [
+     320,
+     139
+    ],
+    [
+     346,
+     122
+    ],
+    [
+     452,
+     122
+    ],
+    [
+     452,
+     266
+    ],
+    [
+     276,
+     266
+    ]
+   ],
+   "gallop-4": [
+    [
+     238,
+     166
+    ],
+    [
+     288,
+     150
+    ],
+    [
+     326,
+     136
+    ],
+    [
+     416,
+     136
+    ],
+    [
+     416,
+     294
+    ],
+    [
+     238,
+     294
+    ]
+   ],
+   "gallop-5": [
+    [
+     176,
+     175
+    ],
+    [
+     215,
+     178
+    ],
+    [
+     264,
+     166
+    ],
+    [
+     300,
+     166
+    ],
+    [
+     300,
+     311
+    ],
+    [
+     120,
+     311
+    ],
+    [
+     140,
+     205
+    ]
+   ],
+   "gallop-6": [
+    [
+     176,
+     170
+    ],
+    [
+     160,
+     192
+    ],
+    [
+     160,
+     215
+    ],
+    [
+     205,
+     232
+    ],
+    [
+     300,
+     240
+    ],
+    [
+     300,
+     140
+    ],
+    [
+     264,
+     140
+    ],
+    [
+     246,
+     150
+    ]
+   ]
+  },
+  "reachPx": 3
+ },
+ "back": {
+  "gallop": {
+   "fromWithersL": [
+    -0.02,
+    0.17
+   ],
+   "turnDeg": -6
+  },
+  "halt": {
+   "fromWithersL": [
+    0.03,
+    0.164
+   ],
+   "turnDeg": -10
+  },
+  "canvasPadPx": 140
+ },
+ "window": "wide",
+ "cutL": {
+  "back": 1.05,
+  "fore": 1.35,
+  "up": 1.5,
+  "down": 0.45
+ },
+ "closeL": [
+  -0.6,
+  -0.95,
+  0.9,
+  0.3
+ ],
+ "closeKeys": [
+  "gallop-1",
+  "gallop-3",
+  "gallop-5"
+ ],
+ "times": 3
+}

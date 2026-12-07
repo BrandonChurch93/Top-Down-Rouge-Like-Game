@@ -1,0 +1,54 @@
+{
+ "title": "The true wing at the flank, a LOOK: {window} at the closer start ({px} px a L), {which} floor of land 1 ({floor})",
+ "intro": [
+  "WORKING PICTURES, not approved, bound in no row. A LOOK: nothing is cut and nothing is wired; the wings are layers laid by a script (assets-src/mount-destrier/wing-look.py) over the painter's own lay of the rig, not by the game.",
+  "The order: the lead, Dec 6, 2026, 11:19 PM MT. The plan: game-plan/GAME-PLAN-systems.md l.334 (Holy, stage 2 Wings of Light) and l.347 (Holy's place on the mount); game-plan/SOUND.md l.381 (the cue of the wing sweep).",
+  "Two takes, both kept, each made after its words were pushed, model gpt_image_2_6_flare: original/t1_wing.png (the near wing folded, opening, spread) and original/t2_wing.png (the far wing opening and spread, and the ring).",
+  "THE BEAT, my pick: two keys a wing beside the folded one. At rest the near wing lies folded and the far wing is out of sight behind the horse (the stage's mutation picture shows none). At the sweep both flanks open together, once: folded, opening, spread, opening, folded. The fewer way is on the same pages of stills: leave out the third column and the beat is folded, opening, folded (one key a wing).",
+  "Each cell: the still at true size on the left, the same still at 300 percent beside it (nearest pixel). Facing left is the rig mirrored whole about his place, as the game turns him. The ring is the stage's halo out of take 2, laid so that stage 2 stands whole; it is not the subject of this sheet.",
+  "The order of the layers, my pick: the far wing under the whole rig; the near wing and the ring over the horse and its mane, under the cape and the knight. The wings carry no dark edge of the rig, their own amber line alone. The far wing is laid at {farShare} percent of the near wing's scale. The health mark is laid by the script as src/scenes/level/mount-bar.ts words it (as long as his shadow is wide, its top on the shadow's lower edge, over the bodies)."
+ ],
+ "muHead": "The mutation pictures the wings are taken from (round 4, clean; cut out at half size)",
+ "states": {
+  "folded": "FOLDED (stage 2 at rest)",
+  "opening": "OPENING (key 1 of the beat)",
+  "spread": "SPREAD (key 2, the top of the beat)"
+ },
+ "foot": [
+  [
+   "MEASURED by the script on the layers of these stills, both windows, both keys (proof/wing-look.json)",
+   [
+    "CLEAR OF THE RIDER: YES by the order of the layers. The wing changes {riderChanged} pixels where the rider lets nothing through; the knight, his lance and the cape lie over it. Behind the rider lie at most {nearBehind} percent of the near wing's paint, {farBehind} percent of the far wing's (his hands and the lance's shaft cross it) and {ringBehind} percent of the ring's (at the halt the lance's shaft crosses it).",
+    "CLEAR OF THE HEALTH MARK: YES. {onMark} pixels of a wing or of the ring lie on it. The lowest paint of a wing is {lowestWing} L over his place and the mark's top {markTop} L under it; the highest paint of a wing is {highestWing} L over his place, under the top of the rig at {rigTop} L.",
+    "THE FAR WING SEEN past the horse and the rider: {farSeenOpening} percent of its paint at the opening, {farSeenSpread} percent at the spread (the least and the most of the stills).",
+    "SIZES: the folded wing {foldedL} L, the spread wing {spreadL} L. By eye on the mutation pictures the wing of MU6-5 is {mu5L} L and the near wing of MU6-6 {mu6L} L (STATED).",
+    "THE WING'S LIGHT over the floor about it (the middle of what the wing changed over the middle of the floor): at least {lightPalest} times on the palest floor, {lightDarkest} times on the darkest."
+   ]
+  ],
+  [
+   "WHAT IT WOULD COST TO CUT (STATED: the pictures' own boxes at the part's cut, four bytes a pixel; no packer was run)",
+   [
+    "KEYS: {wingKeys} pictures of the wing (the folded one and {beatKeys} of the beat) and the ring's one. The fewer beat takes two off. No key of the horse is painted again: each wing is laid at a root mark and turned, so every one of the horse's {horseKeys} keys needs two root marks and the ring's place in the rig; {markedKeys} keys are marked here, by eye.",
+    "BYTES at today's cut of the part ({pxToday} px a L): the folded wing {restBytesToday}, the beat {beatBytesToday} (the fewer beat {fewerBytesToday}), the ring {ringBytesToday}; together {bytesToday}, {pctToday} percent of the common pack's sheet.",
+    "BYTES at the closer cut ({pxCloser} px a L): the folded wing {restBytesCloser}, the beat {beatBytesCloser} (the fewer beat {fewerBytesCloser}), the ring {ringBytesCloser}; together {bytesCloser}, {pctCloser} percent. Whether they fit the sheet's free room without a second sheet is UNKNOWN.",
+    "The spread key could serve stage 3 (Radiant Glory) as its raised wing: not shown, not asked."
+   ]
+  ],
+  [
+   "FAULTS a fresh eye would name, by the kinds of kit/FAULTS.md (judged at true size first)",
+   [
+    "ONE THING READS AS ANOTHER: at the top of the beat stage 2 looks like stage 3's wide wings without the rays; with the fewer beat it would not. At true size the folded wing reads as a pale cloth at the shoulder before it reads as a wing; the ring is a few pale pixels and reads as nothing.",
+    "DOES NOT MATCH THE MUTATION PICTURE: the feathers are more golden-yellow than MU6-5's ivory and the line is amber; the soft glow about MU6-5's wing and ring is all but gone; MU6-5's wing lies on the cloth below a raised neck, here the horse carries its head lower and the wing lies across the shoulder and the throat.",
+    "PARTS PASS THROUGH EACH OTHER: at the gallop the opening and the spread near wing lie over the horse's jaw and muzzle; the far wing rises behind the lance's shaft and the foot of its gold head; at the halt the lance's shaft crosses the ring.",
+    "FLICKER OR POP: the beat is three pictures a wing and the tip travels far between them; no film was made, so how it reads in time is NOT SHOWN. MOTION THAT STUTTERS OR FLOATS: only one key of the gallop and one of the halt are marked; whether the wing rides the stride is NOT SHOWN.",
+    "FLAT OR PLASTIC MATERIAL: the wing throws no shade on the horse or the cloth and takes none from the knight's leg; it lies on the horse like a cut-out. VISIBLE SEAM OR EDGE: the wings have no dark edge where all else of the rig has one; the cream tip of the spread wing on the palest earth is the weakest edge of the page.",
+    "BLURRY WHERE IT SHOULD BE SHARP: at true size on the wide screen the feathers of the folded wing run into one pale shape. PICTURE AND SOUND OUT OF STEP: not judged, no sound was laid."
+   ]
+  ]
+ ],
+ "pageIntro": [
+  "WORKING PICTURES, not approved, bound in no row. A LOOK: nothing is cut and nothing is wired. Each cell: the still at true size on the left, the same still at 300 percent beside it. The beat, my pick: folded, opening, spread, opening, folded, once; the fewer way leaves out the third column.",
+  "The order, the picks, what was measured, the cost and the faults stand once, on the page of words of this same sheet (proof/, 'the words, what was measured, the cost and the faults')."
+ ],
+ "wordsTitle": "The true wing at the flank, a LOOK: the words of the four pages of stills"
+}
