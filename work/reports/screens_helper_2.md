@@ -439,6 +439,67 @@ partial clone; it began to fetch every blob. I killed it; about 400 MB of the di
 free), no tmp_pack was left. THE LESSON: no grep of a whole tree in a partial clone; name the path.
 Also: the stamp "5:09 PM (clock read)" of my mail on the wells was reckoned, not read; the clock read 5:08 PM
 right after it.
+## THE RESULTS FOLD rev 1 (what scrolls rests on whole rows in every window), Dec 6, 2026, 5:23 PM MT (clock read)
+
+Branch `agent/screens-2-results-fold`, over my damage rows f41f30c9, with main d76bc4f5 merged in (b6cd6cff, clean,
+no file edited by hand). For the round after T54 (the lead's yes of 4:46 PM MT). Files of mine moved over
+f41f30c9, two: `src/ui/binders/results.ts`, `tests/ui/binders/results-sum-in-view.test.ts` (and this report).
+
+THE ROWS, each red first:
+1. Reader 6's first row (the lead's 4:12 PM MT: "by my rule of 8:50 AM (what scrolls rests on whole rows)"; the
+   fold cut the gold's sum through its figures and a row of the damage on the upright phone). RED 4ff0d9bd:
+   results-sum-in-view.test.ts 1 failed, 2 passed; 57 rows cut in 68 windows that scroll. CURE 79986a6d:
+   `listsAtRest` rests every window that scrolls on whole things, not the sideways phone's alone
+   (`restWhole(pane, true, true)`: things side by side, no row's frame grown where the things are not rows).
+2. The lead's yes of 3:52 PM MT to my question (b): "the picture keeps its size in a grown row". RED 4d4703b8:
+   2 failed, 2 passed; 10 faults (a picture 28 x 36 for 28 x 28 on the sideways phone). CURE in 79986a6d:
+   `tallerRow`: the words and the picture go down by the half of what the row grew and never grow.
+3. Reader 6's second row ("on the computer Defeat at 150 keeps Base pay 10 under the fold with about 60 bare rows
+   beneath the list"). RED f1c5700b: 1 failed, 4 passed; of 19 windows of the gold's lines over a sum 16 ended
+   over a bare band (3 to 52.5 units). CURE ef271967: `linesToTheSum`: where a window of the gold's lines hides a
+   line and the block of the sum stands under it, the window takes the bare room down to that block and its
+   whole lines stand apart alike in it. Base pay stays under the fold, with the fade: it does not fit whole.
+
+MEASURED on b6cd6cff (over main d76bc4f5):
+- tests/ui/binders: 90 files, 739 passed, 0 failed, 2 skipped, 5 expected fail.
+- tests/tools/git-reads.test.ts: 39 passed. tsc 0; plan-values --check 0; npm run build 0. Whole npm test NOT run.
+- by results-sum-in-view.test.ts: 0 rows cut in 68 windows that scroll, in 4 families, 72 files; 19 windows of the
+  gold's lines over a sum, 0 with a bare band; 432 rows with a picture, 73 higher than any composed, 0 faults.
+
+STILLS (scratch, not committed; Defeat outside a ring, seed 1, ended by End the run at 00:05; two states: the
+run's own, and six weapons set by my probe's hand). BEFORE is f41f30c9 built, AFTER is ef271967 built (both
+shot BEFORE the merge of main; no still of b6cd6cff). A script proves by pixels whether after differs:
+- computer Text 150: differs (2.23% own, 8.82% six). Text 100 and 125: the same still, 0 px.
+- iPad Text 150: differs (1.25%, 4.61%). Text 125: differs (1.86%).
+- upright phone Text 100: differs (7.67%). Text 125: 324 px, Text 150: 108 px (the bar's thumb alone).
+- sideways phone Text 100: differs (0.77%, 0.89%). Text 150: the same still, 0 px.
+Victory NOT SHOT (my probe does not reach it): the first clear at Text 150 and the unopened chests at 125 of
+reader 6's row are held by the test alone.
+
+MY FAULTS, looked for in every sheet:
+- upright phone Text 100: the fold now rests under the head "Damage by weapon"; no row of the damage shows
+  before a scroll, where before the first row showed with its frame's foot under the fold (its words whole).
+- iPad Text 150, six weapons: two rows show where three showed; the first row's frame grew to about one and a
+  half its height with bare room over and under its words (LR494 (2)(h): the rows grow alike).
+- iPad Text 150 and sideways phone Text 100, the run's own: two lines of the gold stand far apart (about a
+  line's height of air) where a bare band was.
+- seen in BEFORE and AFTER alike (not of this child; cause UNKNOWN): iPad Text 125, six weapons: the second row
+  stands higher than the others.
+- NOT BUILT: on the upright phone at Text 150 Defeat shows the banner and two lines of the gold in its window;
+  the record's own room, not moved.
+
+PICKS:
+- D12 (no line gives the room between the gold's lines and the sum where the lines scroll): none; the window
+  ends where the block of the sum begins, whose own top keeps its rule's room.
+- D13 (LR494 (2)(h) speaks of rows; the upright phone's window holds things that are not rows): they stand
+  apart alike and none grows.
+
+QUESTIONS, each with my pick:
+1. Upright phone Text 100: the head alone at the fold. (a) as built; (b) the head goes under the fold with its
+   rows; (c) the things over it stand closer by what the first row lacks, where it lacks less than the plan's
+   third of a row. MY PICK: (a), as the rule reads; (c) is the one a player would like best and needs your word.
+2. iPad Text 150: a frame grown by a half. MY PICK: it stands (LR494 (2)(h)); the other way is air between the
+   rows and no frame grown, on your word.
 
 ## Revs (newest on top)
 
