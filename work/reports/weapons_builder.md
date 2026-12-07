@@ -1,3 +1,75 @@
+## THE TELLS OF THE WIND-UP, group C (the lead's ruling of 5:41 PM MT, Dec 6, 2026), and the red of burrower_loop on the head of T54 (the lead's order of 6:19 PM MT)
+
+Written at 19:41:58 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No number typed; no setting added or moved; no file outside src/sim/weapons/, tests/sim/weapons/ and this report written by me.
+
+### The red of burrower_loop.test.ts on e962ba75 (TAKEN by the lead at 6:38 PM for the landing of T54)
+
+- The sha: f20e2eb0e18962dc685d52258138278f23f174b7, one commit over e962ba75c77e4f9792a787d091bdc48c9725fc5b, pushed as agent/weapons-t54-burrower. One file, tests/sim/weapons/burrower_loop.test.ts. It is NOT on this branch (wip/t54); it comes with the landed main.
+- MEASURED red first, the file alone on e962ba75, 18:20:13 to 18:26:45 MT: 6 failed, 6 passed (the six plain cases).
+- MEASURED cause, by a probe that is committed nowhere: on the head the director's first plain Burrower of LA2.5 (id 66) is met at tick 3625 behind the knight, never goes under and leaves the field alive at tick 4032 (state.departed, credit false); id 68 leaves alive at 4065; id 70 goes under at 4166 to 4238. With main's src/sim/enemies/landrule.ts put under the head, 66 goes under at 4006. The piece that moved the ride is the Briar Snag laid at a wall (b8b07608). The Burrower's rule did not move; the far removal that retires 66 and 68 is the plan's (STATED by the enemies builder: BALANCE-feel.md l.400, ENEMIES-behaviours.md l.29).
+- The cure is the staging alone: a followed plain body that leaves alive is followed no more and the next plain Burrower the director brings is met as the first was. No expect moved; the bound and the 240,000 ms stand.
+- MEASURED green on the text of f20e2eb0, the file alone: at 0.75, 18:33:47 to 18:34:50, 12 passed; with the one line 1.00 laid over settings.json (l.2746 on that head; put back), 18:34:50 to 18:35:49, 12 passed. tsc exit 0.
+- NOT RUN on f20e2eb0: the rest of my folder, `npm test` whole, `npm run build`.
+
+### The tells as built (red 73f638e6cc3cabe355f18ac4eb398059f7f34c17, code 0d8d01ac4ca83d81091edd63ca3f99d114154016, over the merged carrier of the helper 17cc7877)
+
+Each is ONE shape of its own beside the strike's, `phase: 'tell'`, with the strike's `weapon` and `form`, said on every tick of the wind-up from the knight's place and facing of THAT tick. So wherever the place can still move in the wind-up, the show goes with it: that is every one of the six, since each strike is laid from the knight on the tick it lands. A test holds it for each ("goes with the knight").
+
+| file | id of the shape | shape | from, to |
+|---|---|---|---|
+| greatsword.ts (Greatsword and Crimson Oath) | `tell<i>@<startAt>` | the cut's sector | cut 1 from the attack's first tick; each later cut from the end of the cut before; to the tick before the cut lands |
+| frost_horn.ts | `tell@<startAt>` | the cone | the attack's first tick to the tick before it lands |
+| pyre_nova.ts | `tell<no>@<at>` | a circle of the ring's last radius | the ring's own first tick, for the wind-up; the second ring from its own tick |
+| saints_ray.ts (Saints Ray and Eye of Dawn) | `tell<b>@<from>` | each beam's box where it would appear on the facing of that tick | the cast to the tick before the beams appear |
+| cathedral_of_dawn.ts | `tell<b>@<due>` | the six boxes | for ticks(w_ray_windup_s) before the flash's cooldown ends, never sooner than the tick after the flash before |
+| frostfire_maelstrom.ts | `tell@<due>` | a circle of the last radius | for ticks(w_pyre_windup_s by the attack's scale) before the cooldown ends |
+
+The dives (group E) are the helper's: his sha is merged here only when he hands it.
+
+### PICKS (each the reading easiest to undo; marked `PICK` in the file with the plan's line)
+
+1. Greatsword, cuts after the first: the tell of cut i+1 stands from the end of cut i (game-plan/BALANCE-weapons.md l.124 names one wind-up for the attack and no gap of its own between the cuts).
+2. Pyre Nova: the tell is the CIRCLE of the ring's last radius, as the Bulwark's, not the ring's band (l.130).
+3. Saints Ray and Eye of Dawn: the tell is each beam's box where it would appear, not the circle it turns through (l.139).
+4. Cathedral of Dawn: the plan gives it no wind-up of its own (l.1129, l.1239); the tell stands for the Ray's wind-up before the cooldown ends, and the first flash of a carry has none.
+5. Frostfire Maelstrom: the same reading with the Pyre's wind-up (l.1032, l.1239); ONE tell an attack, none for the fire ring (the ice ring lies on that ground).
+
+### NO HIT MOVES, held by a test for each weapon
+
+tests/sim/weapons/hits_before.test.ts (the helper's carrier, my rows added by 61544047 BEFORE the tells were written): the hits of a ride of each weapon and form, tick by tick, are equal to the rows written on the tree before the tells. Frost Horn's rows needed two more bodies ahead (`FLANKED`): its cone found one body of the crowd.
+
+- MEASURED: `npx vitest run tests/sim/weapons/contract3.test.ts` on the red 73f638e6: 20 failed, 259 passed (the twenty new cases). On the code 0d8d01ac: contract3 279 passed, hits_before 14 passed, 0 failed.
+- MEASURED on the stored and judged rides (below): the end of every one of the 15 (route, tick, banked gold, run level, kills) is equal to the stored end with the tells in.
+
+### EVERY STORED AND JUDGED RIDE MOVES: all 15 (for the capture builder to store anew)
+
+All fifteen start with the Greatsword (`start.loadout.starter` of each file), its tell is a shape, and shapes are hashed (src/sim/contract/hash.ts l.172). MEASURED, `node tools/replay.mjs` on 0d8d01ac, alone, 18:36:35 to 18:45:40 MT: 0 of 15 equal at every checkpoint; each fails first at its checkpoint 2 (the first after the first swing); the end hash of all 15 moved; the end FACTS of all 15 are equal to the stored ones. MEASURED before the tells (the weapons folder of 61544047 put under the same tree, put back after), two of the fifteen, 18:45:55 to 18:46:24: replays/la1-1-death.json and judged/la1-5-none-seed-20261202-wide.json, 2 of 2 equal at every checkpoint and at the end. The other thirteen before the tells: STATED by the helper (15 of 15 on his tree).
+
+- replays/: la1-1-all-seed-0, la1-1-death-revive, la1-1-death, la1-1-none-seed-0, la1-5-all-seed-0.
+- judged/: la1-1-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide; la1-1-none-seed-20261203-phone-upright, -wide; la1-5-none-seed-20261202-ipad, -phone-sideways, -phone-upright, -wide.
+
+The helper's tell alone moved none of them (STATED by him: no Falcon in the fifteen).
+
+### MEASURED on the row (head of the code fba687bd72b29eaffa7bd9e92faad5b1f2f61bfc: my six tells, the helper's 0caa079c and 49f00809 merged, no clash)
+
+- My folder alone at 0.75, `npx vitest run tests/sim/weapons`, on 0023b993 (before the helper's 49f00809, which adds one test file and turns tests/sound/hunt.ts), 19:05:18 to 19:22:13 MT: 107 files passed, 3,223 tests passed, 0 failed, 1 skipped. On fba687bd at 0.75, the file that merge adds and the sound's test of the Hunt: 2 files, 7 passed.
+- My folder alone with the ONE line 1.00 laid over src/data/settings.json (l.2740 on this tree; put back, committed nowhere), on fba687bd, 19:23:38 to 19:40:16 MT: 108 files passed, 3,225 tests passed, 0 failed, 1 skipped.
+- `npm run build` on fba687bd: exit 0, 19:40:29 to 19:41:00 MT. `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- THE READERS OF SHAPES OUTSIDE MY FOLDER, on 0d8d01ac (my six tells, before the helper's merges), alone, 18:46:35 to 19:02:59 MT: `npx vitest run tests/sim/contract tests/sim/cards/relics.test.ts tests/sim/enemies/glamour tests/sim/integration/contract3-fills.test.ts tests/scenes/level tests/world/effects tests/sound tests/capture/walk.test.ts tests/capture/playproof-frames.test.ts tests/bots`: 356 files, 355 passed, 1 failed; 3,137 tests: 3,127 passed, 2 failed, 5 expected fail, 3 skipped.
+- THE ONE RED THERE IS NOT OF THE TELLS: tests/scenes/level/mark-fronts.test.ts, 2 failed of 5 ("sweep.beam … its fan begins 0.36 from its point", l.137 and l.189). MEASURED: the same 2 red with the weapons folder of before the tells; 5 of 5 green with src/sim/contract of 1cc82de9 (before my merge of the contract's 36c79e42) put under the tree. So it is the contract's piece of the round after against the scene builder's test, neither path mine. A finding, mailed; nothing cut.
+- BESIDE THE RUNS, said as it was: mail written and read, text written under /tmp. No other vitest, tsc, build or fetch beside a run.
+
+### For the effects painter and the scene builder (STATED by the painter, 5:58 PM)
+
+His tellFill takes sector, circle, box and capsule. Until his lines for the Greatsword and the Frost Horn stand on the tree, the scene lists every Greatsword sector as reach whatever its phase, so a tell of those two is drawn as the blow.
+
+### NOT DONE, NOT RUN, UNKNOWN
+
+- NOT MERGED: the landed T54 main (not named to me at the writing) and the contract's c7f761dd. This sha stands over my T54 hand-in 47641ce1, Row 2 (0e84063f) and the contract's 36c79e42. On that merge the carrier is run again; a row that moves is said, not rewritten.
+- NOT RUN: `npm test` whole (about 1,800 files); the shape readers' list on fba687bd (run on 0d8d01ac; the helper's own measure of tests/scenes and tests/sound is on his tree); any bot's ride or the play proof; the built page's checks; tests/ui, tests/app, tests/world outside effects.
+- UNKNOWN: how each tell looks on the page (the painter's); whether a tell of the Cathedral or the Maelstrom should stand at all, where the plan gives them no wind-up (PICKS 4 and 5).
+- sinceTurn (the contract builder's new word, mine to write for the Rune Stones): nothing built, as he and the lead said, until the row is ordered.
+
 ## THE ESCAPING PLUNDERER AT ITS GATE, in pushEnd (the lead's order of 5:29 PM MT, Dec 6, 2026; the contract builder's word of 5:35 PM MT)
 
 Written at 18:12:23 MT (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED BY ME. No number typed; no setting added; no PICK new of mine (one PICK of mine is closed, and one of the contract's goes with the word: below).
