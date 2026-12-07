@@ -33,7 +33,7 @@ main with T54).
   of 191: recorded livePlay at step 46465 (world tick 45413) hash c9e9130b7451ef47, played livePlay at
   the same step and tick hash 58b55d4836f90810; the end differs.
 - Shown both ways, the file alone: on main 6315bbcc (8:37:06-8:49:02 PM) 28 passed, 0 failed; on 6e79e2d4
-  2 failed, 26 passed. The other four replays and the other eleven judged rides play equal.
+  2 failed, 26 passed. The other four replays and the other ten judged rides play equal (sixteen stored files in all).
 - I changed no stored file and kept no value out of a hash. By the lead's rule the capture builder stores
   them anew on the joined head; whether a judged ride stored anew is still the ride that was judged is
   the lead's and Brandon's to say, not mine.
