@@ -528,8 +528,51 @@ function kite(lay: Lay, x: number, y: number, dir: number, b: number, g: number)
   lay('tri', x + cx * (near + far / 2), y + cy * (near + far / 2), far, chord, dir + Math.PI);
 }
 
-/** A line of the width `w` inward from the outline of the shape grown by `g`. Its pieces may lie over one another. */
-export function stroke(lay: Lay, card: Card, g: number, w: number): void {
+/**
+ * A straight piece laid over its neighbours: every side of a `tri` or a `box` moved out by `lap`, so the
+ * piece as it was lies wholly inside the piece as it is laid. No corner moves further than `most`: a corner
+ * of a triangle so sharp that it would is moved out by `most` along the line that halves it, and the sides
+ * that meet there lie out by less than `lap` at that end (by `lap` at their other end, where that corner is
+ * not sharp too). Gives the place and the two scales to lay it with; the turn stays.
+ */
+export function lapped(shape: 'tri' | 'box', x: number, y: number, sx: number, sy: number, rot: number, lap: number, most: number): [number, number, number, number] {
+  if (!(lap > 0)) return [x, y, sx, sy];
+  if (shape === 'box') return [x, y, sx + Math.sign(sx) * 2 * lap, sy + Math.sign(sy) * 2 * lap];
+  const high = Math.abs(sx);
+  const base = Math.abs(sy);
+  if (!(high > 0) || !(base > 0)) return [x, y, sx, sy];
+  // Half the angle at the point, and half the angle at an end of the base.
+  const atPoint = Math.atan2(base / 2, high);
+  const atBase = (Math.PI / 2 - atPoint) / 2;
+  // Along the middle line from the piece's place: the point, out.
+  const point = high / 2 + Math.min(lap / Math.sin(atPoint), most);
+  // An end of the base, out along the line that halves its corner.
+  const out = Math.min(lap / Math.sin(atBase), most);
+  const foot = -high / 2 - out * Math.sin(atBase);
+  const half = base / 2 + out * Math.cos(atBase);
+  const along = (Math.sign(sx) * (point + foot)) / 2;
+  return [x + Math.cos(rot) * along, y + Math.sin(rot) * along, Math.sign(sx) * (point - foot), Math.sign(sy) * 2 * half];
+}
+
+/** Every straight three-sided bit laid through `lay` is laid out over its neighbours by `lap` (`lapped`); every other piece as it comes. */
+function bitsOver(lay: Lay, lap: number, most: number): Lay {
+  if (!(lap > 0)) return lay;
+  return (shape, x, y, sx, sy, rot, p0, p1) => {
+    if (shape !== 'tri') return lay(shape, x, y, sx, sy, rot, p0, p1);
+    const [gx, gy, gsx, gsy] = lapped('tri', x, y, sx, sy, rot, lap, most);
+    lay(shape, gx, gy, gsx, gsy, rot, p0, p1);
+  };
+}
+
+/**
+ * A line of the width `w` inward from the outline of the shape grown by `g`. Its pieces may lie over one another.
+ * `lap`, `most` (the cut's own: paint.ts, lapOf; numbers.ts STRIP): where the line of a closing wedge with an
+ * open hole is laid in straight bits (closedLine; the kite beside them), each bit is laid out over its
+ * neighbours by `lap`, no corner further than `most` (tests/world/marks/line-lap.test.ts): a corner of one
+ * bit lies on the middle of its neighbour's side there, and the two parted by a share of a pixel on the
+ * card. No other piece of any line is moved: every other meets its neighbour corner for corner.
+ */
+export function stroke(lay: Lay, card: Card, g: number, w: number, lap = 0, most = 0): void {
   if (!(w > 0)) return;
   if (card.kind === 'round') {
     roundStroke(lay, card.x, card.y, card.r, card.hole, g, w);
@@ -627,7 +670,7 @@ export function stroke(lay: Lay, card: Card, g: number, w: number): void {
     const ny = Math.sin(e + side * HALF);
     const mid = (from + card.r) / 2;
     const off = g - w / 2;
-    if (isle) closedLine(lay, card, g, w, isle, side);
+    if (isle) closedLine(bitsOver(lay, lap, most), card, g, w, isle, side);
     if (card.r > from) lay('box', card.x + ux * mid + nx * off, card.y + uy * mid + ny * off, card.r - from, w, e);
     lay('sector', card.x + ux * card.r, card.y + uy * card.r, g, g, e + side * QUARTER, QUARTER, corner);
     if (build === 'band') lay('sector', card.x + ux * card.hole, card.y + uy * card.hole, g, g, e + side * (Math.PI - QUARTER), QUARTER, corner);
@@ -641,7 +684,7 @@ export function stroke(lay: Lay, card: Card, g: number, w: number): void {
     const b = Math.PI - card.half;
     const thin = Math.min(w, g);
     const at = (g - thin) / Math.sin(b);
-    kite(lay, card.x - Math.cos(card.dir) * at, card.y - Math.sin(card.dir) * at, card.dir, b, thin);
+    kite(isle ? bitsOver(lay, lap, most) : lay, card.x - Math.cos(card.dir) * at, card.y - Math.sin(card.dir) * at, card.dir, b, thin);
   }
 }
 

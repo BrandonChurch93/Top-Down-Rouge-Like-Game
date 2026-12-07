@@ -295,8 +295,9 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
-  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w));
-  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+  const lap = lapOf(sink);
+  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w), lap, lap * STRIP.lapMost);
+  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale, lap, lap * STRIP.lapMost);
 }
 
 /**
@@ -308,8 +309,9 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
 export function paintSpent(card: Card, sink: WorldSink): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
-  stroke(layer(sink, n.edge, 1), card, n.outsetL, darkWide(w));
-  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+  const lap = lapOf(sink);
+  stroke(layer(sink, n.edge, 1), card, n.outsetL, darkWide(w), lap, lap * STRIP.lapMost);
+  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale, lap, lap * STRIP.lapMost);
 }
 
 /**
@@ -1296,7 +1298,7 @@ function lineOf(it: WorldItem, sink: WorldSink, byHand = false): void {
     const by = box || share.length > 0 || one.length > 0 ? [...cutters, ...share, ...one, ...(box ? [box] : [])] : cutters;
     return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
   };
-  stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+  stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale, lap, lap * STRIP.lapMost);
   if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 

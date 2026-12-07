@@ -19,7 +19,7 @@
 // that lays every piece less what a cutter takes, and `holedSink` is that sink with the hole's rectangle.
 // Met slices that follow one another round are cut as one shape, so a cut costs few pieces.
 import type { WorldItem, WorldShape, WorldSink } from '../../contracts/world';
-import { laneFrame, type Bands, type Card, type Lay } from './shapes';
+import { laneFrame, lapped, type Bands, type Card, type Lay } from './shapes';
 
 /** The hole's rectangle: its middle, the way of its length, half its length and half its width. */
 export interface Hole { readonly x: number; readonly y: number; readonly ux: number; readonly uy: number; readonly half: number; readonly wide: number }
@@ -552,31 +552,8 @@ function straight(lay: Lay, p: Poly, cutter: Cutter, lap: number, bar = 0): bool
   return true;
 }
 
-/**
- * A straight piece laid over its neighbours: every side of a `tri` or a `box` moved out by `lap`, so the
- * piece as it was lies wholly inside the piece as it is laid. No corner moves further than `most`: a corner
- * of a triangle so sharp that it would is moved out by `most` along the line that halves it, and the sides
- * that meet there lie out by less than `lap` at that end (by `lap` at their other end, where that corner is
- * not sharp too). Gives the place and the two scales to lay it with; the turn stays.
- */
-export function lapped(shape: 'tri' | 'box', x: number, y: number, sx: number, sy: number, rot: number, lap: number, most: number): [number, number, number, number] {
-  if (!(lap > 0)) return [x, y, sx, sy];
-  if (shape === 'box') return [x, y, sx + Math.sign(sx) * 2 * lap, sy + Math.sign(sy) * 2 * lap];
-  const high = Math.abs(sx);
-  const base = Math.abs(sy);
-  if (!(high > 0) || !(base > 0)) return [x, y, sx, sy];
-  // Half the angle at the point, and half the angle at an end of the base.
-  const atPoint = Math.atan2(base / 2, high);
-  const atBase = (Math.PI / 2 - atPoint) / 2;
-  // Along the middle line from the piece's place: the point, out.
-  const point = high / 2 + Math.min(lap / Math.sin(atPoint), most);
-  // An end of the base, out along the line that halves its corner.
-  const out = Math.min(lap / Math.sin(atBase), most);
-  const foot = -high / 2 - out * Math.sin(atBase);
-  const half = base / 2 + out * Math.cos(atBase);
-  const along = (Math.sign(sx) * (point + foot)) / 2;
-  return [x + Math.cos(rot) * along, y + Math.sin(rot) * along, Math.sign(sx) * (point - foot), Math.sign(sy) * 2 * half];
-}
+// `lapped`, a straight piece laid over its neighbours, lives in shapes.ts (a line's own bits wear it too) and is handed on from here.
+export { lapped };
 
 /** The pieces of a cut laid through `whole`: its straight ones laid over their neighbours by `lap` (0: side by side). */
 function over(whole: Lay, lap: number, most: number): Lay {

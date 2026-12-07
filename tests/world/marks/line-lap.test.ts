@@ -18,12 +18,16 @@
 // side lies inside the line (farther than the lap from the line's own outline), lies in ONE piece of the
 // line as laid with the lap, at least a quarter of the lap from that piece's own sides.
 // No card of the game is such a band (fill-join.test.ts, its header): the cases are closing-hole.test.ts's.
+// EDITED at the cure (Dec 6, 2026), said plainly: the red handed the lap through a named cast of `stroke`,
+// which then took four words; `stroke` now takes the lap and the most itself, and the cast is gone. No law,
+// no case and no margin changed.
 import { describe, expect, it, vi } from 'vitest';
 import { stroke, type Card, type Lay } from '../../../src/world/marks/index';
 import { paintNumbers, STRIP } from '../../../src/world/marks/numbers';
-import { darkWide, widths } from '../../../src/world/marks/paint';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { darkWide, hazard, paintDanger, paintSpent, widths } from '../../../src/world/marks/paint';
 import { READ_LIMIT_MS } from './limits';
-import { inPart, recorder, sidesOf, type Part } from './raster';
+import { inPart, item, recorder, sidesOf, type Part } from './raster';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
@@ -50,15 +54,12 @@ const BANDS: Record<string, Wedge> = {
 };
 const LINES: [string, number, number][] = [['the dark line', g, darkWide(w)], ['the pale line', g - w.dark, w.pale]];
 
-// The red's own way to hand the lap: the cure gives `stroke` its fifth and sixth word, and this is then `stroke`.
-const lapping = stroke as unknown as (lay: Lay, card: Card, g: number, w: number, lap: number, most: number) => void;
-
 /** The line's parts: with no lap named, as `stroke` lays it with four words; else with the lap and the most handed. */
 function lined(card: Card, by: number, wide: number, lap?: number): Part[] {
   const { sink, parts } = recorder();
   const lay: Lay = (shape, x, y, sx, sy, rot, p0, p1) => sink.add(shape, x, y, sx, sy, rot, 0xffffff, 1, p0, p1);
   if (lap === undefined) stroke(lay, card, by, wide);
-  else lapping(lay, card, by, wide, lap, lap * STRIP.lapMost);
+  else stroke(lay, card, by, wide, lap, lap * STRIP.lapMost);
   return parts;
 }
 
@@ -115,6 +116,42 @@ describe('the straight bits of a line are laid over their neighbours', () => {
               expect(laid.some((p) => inPart(p, x + (bit.x - x) * HAIR, y + (bit.y - y) * HAIR))).toBe(true);
             }
           }
+        }
+      });
+    }
+  }
+
+  // WHERE THE GAME LAYS THE LINES (paint.ts: paintDanger, paintSpent, and the line of an item listed a second
+  // time with `line`, lineOf): a sink that names its pixel is handed the lap, a sink that names none lays the
+  // line as it was. Added at the cure: each is a place where the cure hands the lap.
+  const same = (a: Part, b: Part): boolean => a.x === b.x && a.y === b.y && a.sx === b.sx && a.sy === b.sy && a.rot === b.rot;
+  const [BAND_NAME, BAND] = Object.entries(BANDS)[0]!;
+  const AS_ITEM: WorldItem = item('hazard', { look: 'sector.Heavy', x: BAND.x, y: BAND.y, size: BAND.r, size2: BAND.hole, angle: BAND.dir, arc: BAND.half, form: 'live', t: 1 });
+  const WAYS: [string, boolean, (sink: WorldSink) => void][] = [
+    ['a mark in its strike (paintDanger)', true, (sink) => paintDanger(BAND, 1, true, sink)],
+    ['a spent strike (paintSpent)', true, (sink) => paintSpent(BAND, sink)],
+    ['the row hazard, the mark', true, (sink) => hazard(AS_ITEM, sink)],
+    ['the row hazard, the line of an item listed with `line`', false, (sink) => hazard({ ...AS_ITEM, line: true } as WorldItem, sink)],
+  ];
+  for (const [way, both, paint] of WAYS) {
+    for (const px of [POINT_L, undefined]) {
+      it(`${way} of ${BAND_NAME}, on a sink that names ${px ? 'its pixel: the straight bits are laid with the lap' : 'no pixel: the straight bits are laid as they were'}`, () => {
+        const r = recorder(POINT_L, 0);
+        paint((px === undefined ? r.sink : { ...r.sink, pixelL: px }) as WorldSink);
+        const tris = r.parts.filter((p) => p.shape === 'tri' && p.alpha === 1);
+        const wide = widths(n, POINT_L, true, px);
+        const lap = px === undefined ? undefined : px * STRIP.lap;
+        const lines: [number, number, number][] = [[n.palette.bright, g - wide.dark, wide.pale]];
+        if (both) lines.push([n.edge, g, darkWide(wide)]);
+        for (const [colour, by, across] of lines) {
+          const want = lined(BAND, by, across, lap).filter((p) => p.shape === 'tri');
+          const got = tris.filter((p) => p.colour === colour);
+          expect(want.length).toBeGreaterThan(0);
+          expect(got.length).toBe(want.length);
+          expect(want.filter((q) => got.some((p) => same(p, q))).length).toBe(want.length);
+          // And the two ways are two: no bit laid with the lap is a bit laid without it.
+          const other = lined(BAND, by, across, px === undefined ? LAP : undefined).filter((p) => p.shape === 'tri');
+          expect(other.filter((q) => got.some((p) => same(p, q))).length).toBe(0);
         }
       });
     }
