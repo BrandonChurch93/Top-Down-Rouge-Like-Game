@@ -1,3 +1,48 @@
+## THE FOUR LOOKS OF T53 ON THE BUILT PAGE OF MAIN d76bc4f5 (Dec 6, 2026, 5:52 PM MT by my clock; no code moved)
+
+The lead's order of 5:11 PM (2) and 5:41 PM: O1797, O1798, O1799, O1801, each yes or no with the frame named.
+
+### Method (MEASURED where a command is given, else STATED)
+
+- The page: dist/ built from main d76bc4f5fa369c3bba11f42389b0def180772ee1, checked out detached in my clone, then the
+  tree put back on scene-t55 at 869a69d7. MEASURED: `nice -n 15 npm run build`, exit 0, 944 files.
+- Pictures: the page's own canvas, wide window 1920x1080, each kept picture one frame of a 60 Hz stamp.
+- O1797, O1798, O1799: `?mode=autopilot&replay=replays/<ride>.json&window=wide` on the stored rides, by
+  out/work/scene/film/look-film.mjs (ignored by git). Between the kept stretches the stamp ran as a 10 Hz screen and the
+  draws onto the screen were left out; every kept picture and the 12 ticks before it were painted in full.
+- O1801: `?mode=live`, the pointer on RIDE, the knight left standing, by out/work/scene/film/true-film.mjs
+  (LEAD_HZ=20), as at 9:29 AM.
+- The sheet (out/work/scene/film/looks-sheet.py, ignored): 2400x2444, 1,536,295 B, sha256
+  f3bbed87a6e5931cb0a10fc661811b3c608ef321090b1537013e9b68f213b614. Its script counts, for each pair of neighbouring
+  cells of a row, the pixels that differ by more than 24 of 255 and refuses to write the sheet where a pair is at 0
+  outside O1801. MEASURED: 1,707 to 135,802 px a pair; pictures 20/21 and 21/22 of the fall are at 0 (the finding).
+- EVERY FIGURE BELOW IS OF MY OWN PROBE: no test holds it. Read each as STATED until one does.
+
+### What I saw
+
+| Row | Answer | Frame | What is in it |
+|---|---|---|---|
+| O1797 | YES | tick 13480, la1-5-all-seed-0 | The Powder Ring's red warning discs (hazards 94 to 97, tell from 13422) end at the fence's white line. Probe: 42,463 px redder than tick 13419 inside the line, 0 on it (3 px each side), past it 8 specks of 34 to 132 px, two of them at the fuses of kegs 95 and 96. |
+| O1798 | YES for the Rally's ring | ticks 5446, 5466, 5497, la1-1-all-seed-0 | The Shield-Wall Rally of Captain 361 (tell 5440 to 5494, strike to 5506): the dashed ring stands open over his small bar; no dash crosses the bar in any looked frame. ONE Rally only, the Captain at the window's lower edge. |
+| O1799 | YES | tick 71, la1-1-all-seed-0 | The Greatsword's sector (rOuter 2.5 L, halfAngle 0.96, hurt on ticks 67 to 75): a pale fan with straight edges fills it and a white slash sweeps the rim. Probe: 97.0 to 98.8 percent of the sector's 55,453 px differ from tick 66 by more than 6 of 255 on each of the nine ticks; the picture lingers on ticks 76 and 77. |
+| O1801 | NO | pictures 20, 21, 22 of the death at tick 1915 | Still one flat white shape of knight and horse in the riding pose, the same picture three times (9,149 near-white px in a 260x260 cell; 28 to 41 on every other picture). The fall plays from picture 23. Ending step to Defeat: 111 pictures, 1.850 s. |
+
+### Faults seen beside the rows
+
+1. NEW, FIRST TEN MINUTES (1:31 of level 1), told to the lead at 5:52 PM: the interface's edge marker (a dark rounded
+   plate with a small arrow) is laid on the Ironclad Captain's own body while half of him is still in the window, and
+   on ticks about 5470 to 5516 of la1-1-all-seed-0 it lies across his small bar (clearest 5500 to 5511; the bar's red
+   count falls from about 905 to 1009 px to 350 to 610). My pick of owner: the screens' edge marker
+   (src/ui/edge-marker.ts, src/app/elite-cue.ts), not the scene.
+2. For O1807 (boss roles): at tick 13480 keg 95 stands OUTSIDE the fence (7.76 L from the ring's middle, the ring
+   6 L), lit and unwarned; keg 96's middle is 6.71 L out, on the fence; one keg sits on a ruin of the map.
+
+### NOT DONE
+
+- A second Rally with the Captain in the middle of the window.
+- No test holds a figure of this section. Whole npm test NOT RUN (no code moved).
+- The films are thinned to the named frames for disk (1,703 MB free after it).
+
 ## T55, THIRD REV: agent/scene-t55 at 869a69d7c8326be03becfc8e7f1b0bc43be6a4a2 (Dec 6, 2026, 5:33 PM MT by my clock)
 
 For the round after T54 (the lead's order of 4:46 PM and his yes of 4:48 PM). Over rev 2 (1e5da35b, taken for T54).
