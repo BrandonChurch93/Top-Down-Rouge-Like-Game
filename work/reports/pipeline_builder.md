@@ -2,6 +2,29 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 7, 2026, 1:17 AM MT: the first level's beats held in play (code 9a316afc on e4ba85c5; no data moved)
+
+The lead's YES of 1:13 AM ("Your next, the first-run table against play by a knight who fights: YES"). The data's first-run table (src/data/first-run.json) is a list of what the first run needs, heading by heading, not a list of beats; the beats are the views and settings it names for the spawn director and the chest. Each was measured in play first (scratch rides, not committed), then held. The data set stays 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; src/data/MANIFEST.json is not moved.
+
+**NEW tests/data/first-level-beats-in-play.test.ts (11 tests; about 31 s alone).** The game's own first start (level 1 of land 1), kept alive, the real modules, a knight who gives no steer, ridden to the tick the first fight's warning is sent; seeds 1 and 2 (the test's own).
+
+| Beat | The data's word | MEASURED, seeds 1 and 2 | Held |
+|---|---|---|---|
+| the first fight's warning | `data.level(id).fights` (boss_times_s) | 300.0 s, Giant Boar Raider | on the tick of its time, with its card |
+| elites before it | the view `eliteTimesS` | 90.0 s and 180.0 s, no other | each on its tick, no other |
+| quarter marks before it | the view `quarterBonusMarksS` | 150.0 s | on its tick |
+| the first card | no view (prose, "8 to 17 s") | 8.2 s, 9.0 s | before the first elite; the time printed, not asked |
+| the first chest | `first_chest_rank_count` | dropped and opened at 126.4 s, 117.1 s, with 3 | after the first elite, with the setting's count |
+| events | `ev_<kind>_first_s`, `ev_min_gap_s`, `ev_boss_clear_s` | stampede 120.0 s, stampede 210.0 s, ring 240.0 s | none before its kind's first time, nearer another than the gap, or inside the clear time before the warning |
+
+No gold runner came, and none is due: none runs on the first five levels of a land (kit/addenda/004, rule 4). Not red first: the game agrees with the data on every beat. Shown able to fail on a scratch copy with five lines changed (10 failed, 1 passed), not committed. No fault, no row for the mapper.
+
+**NOT measured:** a knight who steers; anything after the warning (the fight, the second half of the level); what a screen shows of any beat; the plan's "about 90 s" between stampedes (seen: 90.0 s) is not asked.
+
+**MEASURED on 9a316afc's staged tree, alone, 1:14:18 to 1:15:48 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; my list (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 100 files, 491 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole `npm test` not run, by the order.
+
+**PICKS:** none of the game; the test's own are marked in it (two seeds; a knight who stands). **NOT DONE:** nothing seen on a screen; the 16 stored rides NOT PLAYED on my tree.
+
 ## Dec 7, 2026, 1:08 AM MT: the first card and the first chest of the first level, measured in play; the last kinds of the settings' list (report alone on 7be97e17; no code, no data moved)
 
 **CORRECTS my line of 12:40 AM** ("seen, not judged: first hand at 262 to 302 s, no chest in 600 s on seeds 1 to 3, the bed's kiter"). That was the kiter's doing, not the game's: he flees and kills next to nothing. MEASURED now by scratch rides that are NOT committed (the game's first start, level 1 of land 1, kept alive, the real modules, seeds 1, 2 and 3):
