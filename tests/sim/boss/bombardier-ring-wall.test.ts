@@ -90,6 +90,8 @@ const signed = (strong: boolean, land: number): F => roleFixture(
   (frame) => bombardier(frame, [holdStill(), backdraftBloom(), falseMoorings(), chainBlast(), iceSpikeBoxIn(), crossfire(), trampleTheBuds(frame), snagTheChain()]),
   'Bombardier', strong, land,
 );
+/** The land whose card lays the Powder Ring's plus round a body that is not the role's own (the Citadel: the Hammer Warden). */
+const ROUND_ANOTHER = crossfire().land;
 
 type Way = 'stands still in the ring\'s middle' | 'stands at the ring\'s wall, across from where it starts' | 'stands at the ring\'s wall, a quarter round from where it starts'
   | 'presses it to the wall from the middle\'s side' | 'circles the ring\'s middle by the wall, at the ride speed';
@@ -97,6 +99,8 @@ const WAYS: Way[] = [
   'stands still in the ring\'s middle', 'stands at the ring\'s wall, across from where it starts', 'stands at the ring\'s wall, a quarter round from where it starts',
   'presses it to the wall from the middle\'s side', 'circles the ring\'s middle by the wall, at the ride speed',
 ];
+/** The two riders who keep a body that walks at them off the wall. */
+const OFF_THE_WALL: Way[] = ['stands still in the ring\'s middle', 'presses it to the wall from the middle\'s side'];
 
 /** Where a rider of the measure stands before each tick. */
 function putOf(f: F, way: Way): (i: number) => Vec {
@@ -185,18 +189,29 @@ describe('the kegs of the Powder Ring lie inside a locked ring (ENEMIES-bosses.m
     }
   });
 
-  it('the same with every land\'s signature on, as the game makes the role: the kegs of the card\'s plus lie inside, in the eight lands', () => {
+  it('the same with every land\'s signature on, as the game makes the role: in the eight lands it tells from no farther out than the ruling\'s length, whatever the rider does, and the kegs of the card\'s plus lie inside', () => {
     for (const land of LANDS) {
-      for (const way of ['stands still in the ring\'s middle', 'presses it to the wall from the middle\'s side'] as Way[]) {
+      for (const way of WAYS) {
         const f = signed(false, land);
         const r = ride(f, putOf(f, way));
         const what = `land ${land}, the rider who ${way}`;
-        console.log(`POWDER RING, signed, ${what}: ${r.rings.length} Powder Rings, ${r.rings.reduce((n, p) => n + p.kegs.length, 0)} rings of the attack; the farthest ${farthest(f, r).toFixed(2)} L from the middle of a ring of ${f.fight.ring!.r} L`);
+        console.log(`POWDER RING, signed, ${what}: ${r.rings.length} Powder Rings, ${r.rings.reduce((n, p) => n + p.kegs.length, 0)} rings of the attack; the farthest ${farthest(f, r).toFixed(2)} L from the middle of a ring of ${f.fight.ring!.r} L; `
+          + `it stood ${r.rings.map((p) => far(p.stood, middle(f)).toFixed(2)).join(', ')} L from the middle when it told`);
         expect(r.rings.length, what).toBeGreaterThan(0);
+        // The walk is as ruled under every signature, the Crossfire among them: the body the role walks stood no farther out than the ring's radius less the card's length when its ring locked.
+        for (const p of r.rings) expect(far(p.stood, middle(f)), `${what}, loop ${p.loop}, tick ${p.tick}: where it stood`).toBeLessThanOrEqual(reach(f) + HAIR);
+        // Where the land's card lays the plus round another body (the Citadel's, round the Hammer Warden: LA6-ashen-citadel.md l.76), the kegs are held against the two riders who keep that body off the wall; the other three are the todo below.
+        if (land === ROUND_ANOTHER && !OFF_THE_WALL.includes(way)) continue;
         for (const p of r.rings) for (const k of p.kegs) expect(far(k, middle(f)), `${what}, loop ${p.loop}, tick ${p.tick}`).toBeLessThanOrEqual(f.fight.ring!.r + HAIR);
       }
     }
   });
+
+  // NOT HELD, and said to the lead as a question (Dec 6, 2026): the Citadel's card lays the Slam's plus round
+  // the Hammer Warden (LA6-ashen-citadel.md l.76 "at 2.5 L around Hammer Warden"), who walks at the knight, so
+  // the Cannon Warden's walk in does not draw that plus in. The seam is the signature's (bombardier-la6.ts,
+  // `rings`), not this file's role.
+  it.todo('the Citadel\'s Slam, laid round the Hammer Warden: its kegs lie inside a locked ring against a knight who stands at the wall (l.127)');
 
   it('the plus stays whole and its middle is the Bombardier\'s own: the card\'s count of rings, each the card\'s length from where it stands, and it stands no farther out than the ring\'s radius less that length', () => {
     for (const way of WAYS) {
