@@ -196,4 +196,7 @@ function tick(f: Fire): void {
   f.own['marks'] = marks as Json;
 }
 
-export const blightCurse: WeaponDef = { id: 'blight_curse', key: 'curse', prefix: 'w', tick };
+export const blightCurse: WeaponDef = {
+  id: 'blight_curse', key: 'curse', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct'],
+};

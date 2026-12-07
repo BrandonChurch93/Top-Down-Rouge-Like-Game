@@ -1,0 +1,263 @@
+{
+ "tree": "TREE: 73450dfd471c41d0d38975a219a64d514c55e09d, no uncommitted file of src/ or assets-src/",
+ "sheet": "Dusk Knight - The tougher form of the Brigand Crossbowman and the Warhorn Herald beside the first, as the line lays each, main 7e5612b0 - 1937x1797.jpg",
+ "bytes": 817746,
+ "pairs": [
+  {
+   "part": "body-la1-brigand-crossbowman",
+   "window": "wide",
+   "floor": "darkest",
+   "first": [
+    116,
+    113
+   ],
+   "tougher": [
+    120,
+    114
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 106.66666666666667
+  },
+  {
+   "part": "body-la1-brigand-crossbowman",
+   "window": "ipad",
+   "floor": "darkest",
+   "first": [
+    143,
+    140
+   ],
+   "tougher": [
+    148,
+    140
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 131.37926125559483
+  },
+  {
+   "part": "body-la1-brigand-crossbowman",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "first": [
+    140,
+    137
+   ],
+   "tougher": [
+    145,
+    137
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 128.5889229720473
+  },
+  {
+   "part": "body-la1-brigand-crossbowman",
+   "window": "phoneSideways",
+   "floor": "darkest",
+   "first": [
+    140,
+    137
+   ],
+   "tougher": [
+    145,
+    137
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 128.58892297204727
+  },
+  {
+   "part": "body-la1-brigand-crossbowman",
+   "window": "wide",
+   "floor": "palest",
+   "first": [
+    116,
+    113
+   ],
+   "tougher": [
+    120,
+    114
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 106.66666666666667
+  },
+  {
+   "part": "body-la1-brigand-crossbowman",
+   "window": "ipad",
+   "floor": "palest",
+   "first": [
+    143,
+    140
+   ],
+   "tougher": [
+    148,
+    140
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 131.37926125559483
+  },
+  {
+   "part": "body-la1-brigand-crossbowman",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "first": [
+    140,
+    137
+   ],
+   "tougher": [
+    145,
+    137
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 128.5889229720473
+  },
+  {
+   "part": "body-la1-brigand-crossbowman",
+   "window": "phoneSideways",
+   "floor": "palest",
+   "first": [
+    140,
+    137
+   ],
+   "tougher": [
+    145,
+    137
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 128.58892297204727
+  },
+  {
+   "part": "body-la1-warhorn-herald",
+   "window": "wide",
+   "floor": "darkest",
+   "first": [
+    113,
+    138
+   ],
+   "tougher": [
+    114,
+    138
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 106.66666666666667
+  },
+  {
+   "part": "body-la1-warhorn-herald",
+   "window": "ipad",
+   "floor": "darkest",
+   "first": [
+    138,
+    170
+   ],
+   "tougher": [
+    141,
+    170
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 131.37926125559483
+  },
+  {
+   "part": "body-la1-warhorn-herald",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "first": [
+    136,
+    167
+   ],
+   "tougher": [
+    138,
+    166
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 128.5889229720473
+  },
+  {
+   "part": "body-la1-warhorn-herald",
+   "window": "phoneSideways",
+   "floor": "darkest",
+   "first": [
+    136,
+    167
+   ],
+   "tougher": [
+    138,
+    166
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 128.58892297204727
+  },
+  {
+   "part": "body-la1-warhorn-herald",
+   "window": "wide",
+   "floor": "palest",
+   "first": [
+    113,
+    138
+   ],
+   "tougher": [
+    114,
+    138
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 106.66666666666667
+  },
+  {
+   "part": "body-la1-warhorn-herald",
+   "window": "ipad",
+   "floor": "palest",
+   "first": [
+    138,
+    170
+   ],
+   "tougher": [
+    141,
+    170
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 131.37926125559483
+  },
+  {
+   "part": "body-la1-warhorn-herald",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "first": [
+    136,
+    167
+   ],
+   "tougher": [
+    138,
+    166
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 128.5889229720473
+  },
+  {
+   "part": "body-la1-warhorn-herald",
+   "window": "phoneSideways",
+   "floor": "palest",
+   "first": [
+    136,
+    167
+   ],
+   "tougher": [
+    138,
+    166
+   ],
+   "differ": null,
+   "differSeen": null,
+   "pxPerL": 128.58892297204727
+  }
+ ]
+}

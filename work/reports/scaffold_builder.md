@@ -1,5 +1,46 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 1:24 PM MT, Dec 6: T53 HAND-IN OF SIGNS B: 6620c329 on agent/signs-b, one test (warlord-la6, the todo of l.135), main 7e5612b0 merged
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
+
+- THE WORK: 6620c32927a70465185ac9d1941ac2a2d8d8cc0e. The todo "never triggers Cinder Fall when any called guard dies" (game-plan/boss-cards/LA6-ashen-citadel.md l.135) of tests/sim/boss/warlord-la6.test.ts is a test now, in the real loop (`createSim` with `buildModules()`, land 6's fight of the Warlord stepped to as signs-la1-loop.test.ts steps to its fights, the bed's first seed). Test only; in src/sim/boss/warlord-la6.ts the words of the WAITS list alone (no code line).
+- WHAT IT SAW: his own Call to Arms called 4 guards (Ash Thrall, Hellhound, Obsidian Knight, Ash Thrall, by their ids): 4 of 4 of form `helper`, 0 of 4 carry the land's rule, 2 of 4 are bodies whose death plays Cinder Fall as a regular (the Hellhound, the Obsidian Knight). Each killed by the enemies' own kill (`ctx.modules.enemies.kill`): 4 of 4 died, 0 pulses after each, 0 pulses of a guard through the pulse's whole tell and strike after. The twin (a regular of the Hellhound's body, put where that guard fell, killed the same way): carries the rule, 1 pulse, its own.
+- RED SEEN (a test of standing behaviour has no red commit): with the enemies' rule opened to helpers in my working tree (src/sim/enemies/landrule.ts, `carries`, one word; not committed, restored and compared byte for byte) the test is red, 1 failed, 30 passed. The enemies' file is not mine and is not touched in the commit.
+- MAIN MERGED: 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52) by git merge (fb55cdf4); origin/main read again by ls-remote just before this entry: still 7e5612b0.
+- ON 6620c329, niced, nothing beside: `npx tsc --noEmit` exit 0; my folders and the quick list (tests/sim/boss/skylord-la*, warlord-la*, breaker-la*, marksman-la7*, signs-*; tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 95 of 95 files passed, 1,886 tests: 1,882 passed, 3 expected fail (tests/doorways/hand-paint.test.ts, another owner's `it.fails` rows), 1 todo (skylord-la7 l.359, the picture's), 0 failed, 75.6 s, exit 0; `npm run build` exit 0; tree clean after.
+- NOT RUN: the whole npm test (the lead's rule of 3:31 AM), the bots, the levels, the deep rides, the replays, the walk, the page checks.
+- The time limit of the new test is named (RIDE_MS, 240,000 ms, the real loop's); it ran in 0.14 s here.
+- NOT IN THIS HEAD: the join of the Lure Bolts (agent/signs-b-b319 119aa86f, the entry below): T54 at the earliest by the lead's word.
+
+## 1:19 PM MT, Dec 6: THE JOIN OF THE LURE BOLTS IS MADE (119aa86f, NOT a hand-in: one test of the roles' builder is red by it); what of the 40 lines only the whole gate sees
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
+
+### 1. The join (J2's ask of 12:10 PM, the lead's word of 12:20 PM: T54 at the earliest)
+
+- THE HEAD: 119aa86f9002a0214235d7f15499fb7f73093cc8 on agent/signs-b-b319 (pushed). In it: main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52) by git merge (c5feef6a, through agent/signs-b fb55cdf4), the roles' builder's 90bbd25788737b397cd9a2db404f9553bfa9e00b by git merge (b9c44b75, 0 conflicts), then two commits of mine.
+- RED FIRST, 7e0136bf: one test for the one clause, tests/sim/boss/marksman-la7.test.ts, "the land's row M2 (l.76): her signature's seams answer the role's `lines` by the Lure Bolts' maker itself" (`followHerThrough().seams.lines` is `lureLines`). On 7e0136bf: 1 failed ("expected undefined to be [Function lureLines]"), 45 passed.
+- THE MEND, 119aa86f: in src/sim/boss/marksman-la7.ts the import of `lureLines` from './marksman-la7-lure' and `lines: lureLines,` in the seams of `followHerThrough()`. The signature answered no `lines` before, so nothing is chained. No file of the roles' builder edited.
+- ON 119aa86f: `npx tsc --noEmit` exit 0; tests/sim/boss, the whole folder, niced, nothing beside it (425 s): 267 files, 1 failed, 264 passed, 2 skipped; 4,549 tests, 1 failed, 4,513 passed, 23 skipped, 12 todo. tests/sim/boss/marksman-la7.test.ts: 46 passed. tests/app/save, tests/page, tests/core/context.test.ts: 12 files, 257 passed. `npm run build` exit 0. Tree clean after.
+- THE ONE RED, the roles' builder's own test, not mended by me: tests/sim/boss/marksman-shot-mouth.test.ts, "3. in every land and form with the built signatures: bolts flew, each held to the same on every tick, and no hazard of the fight strays": "AssertionError: a bolt's flown, burst, tick 1 of 2: expected 0.6949599800649666 to be close to 0.5212199850487258". Green on 7e0136bf (3 passed), red on 119aa86f: the join is its cause. Its reader takes each entry of the bag's shots as a straight bolt of its own; a piece of a bent bolt says the whole bolt's flown (marksman.ts l.553). Mailed to him word for word at 1:18 PM; his test, his mend, on his tree with this sha merged; I merge his answer and hand ONE head.
+- NOT RUN on 119aa86f: the whole npm test, the bots, the levels, the deep rides, the replays, the walk, the page checks. The committed replays (4 of replays/, 10 of judged/) are all of land 1 by their names: none plays the Courtier (read, not played).
+- WHAT THE JOIN CHANGES IN PLAY: from this head the Lantern Courtier's Tracking Burst in land 7 is three bent bolts, each several hazards (the pieces), where it was three straight lines. Every ride of land 7 that meets her may move (the riders' ride of her fight and the scene builder's word are the lead's two conditions; neither is mine).
+
+### 2. Which of the gate's 40 lines a round's trial does NOT run (the lead's ask of 1:07 PM)
+
+Taking a trial as the build, tsc and the whole npm test on the round's head (STATED, the lead's mails; I have read no script of a trial). Read from the lines' own words in phase-2.json of the gate on 06f459f6.
+
+- A trial sees these whole (their proof is tests of npm test and nothing else): M7, M8, M11, M12.3, M12.4, M12.5, M12.9, M12.10, M12.11, M12.13, M12.17, and of M1 the build and npm test themselves.
+- A trial sees HALF of these (the tests, not the program run beside them): M9 (the gate also counts the enemies' hands and the marks laid in pieces), M12.7 (lost-context-check.mjs on the built site), M12.8 (picture-memory-check.mjs and stand-in-check.mjs in the headless browser, PICTURE-MEMORY.tsv), M12.12 (hidden-page-check.mjs), M12.16 (touch-wordings.mjs), M13 (1 test of 29; the other 28 are of the proof build, npm run packs), and of M1 the 172 hashes of the approved pictures and the clean tree.
+- ONLY THE GATE SEES THESE (21 lines; I wrote 26 in the first writing of this entry and in my mail of 1:19 PM, a count typed and not counted, my fault; the sum is 11 whole + 7 half + 21 + 1 not due = 40): DEEP (the sound's deep rides, 19 min), M2 (parts --check), M3 (npm run data and the plan's check scripts), M4 (the replays twice at 30, 60, 120), M5 (bots --check, 60 rides of LA1.1), M6 (the caps of bodies), M10 (the cues fired across the rides), M12.1 and M12.2 (hostcheck: no outside address, the size under 200 MB), M12.6 (it is M4), M12.14 (the icon's picture), M15 (file sizes, keys and passwords), LEVELS (80 levels ridden), HELD (64 rides), WALK (182 screens and windows), PLAY (the play record of the build), LANDS (8 lands ridden whole on the built page), JUDGED, MARKS, FLOOR, PROGRAMS (no program made inside a ride, 85 min). M12.15 is NOT DUE.
+- So a round whose trial is green can still be red at the gate in: anything the built PAGE does (WALK, PLAY, LANDS, PROGRAMS, the five page checks of M12), anything a whole RIDE does beyond the tests' rides (LEVELS, HELD, M5, M6, M10, DEEP), the replays' ends (M4), and the data, parts and marks books (M2, M3, MARKS, JUDGED, FLOOR, M15).
+
+### 3. Next
+
+- The todo row of tests/sim/boss/warlord-la6.test.ts ("never triggers Cinder Fall when any called guard dies", l.135): the enemies' rule stands now (landrule.ts, `carries`: a helper carries no rule); a test on the real loop, test only.
+- Free of running work from 5:00 PM for the gate on the main T53 makes (the lead's order of 1:07 PM); the capture builder is asked for the play record at the landing.
+
 ## 1:06 PM MT, Dec 6: TWO WHOLE GATES TO THEIR END, BOTH PASS (0 red of 40 lines): main bb9f84f1 (T49) and main 06f459f6 (T50); the saves' field for G landed in T50
 
 Every count below is MEASURED on this machine (4 cores, 7,957 MB of memory, no graphics card, one disk of 25,189 MB of its own, Chromium alone) unless it says STATED or UNKNOWN. One clone, blobless and sparse, detached and clean on the named sha; node_modules by npm ci; the blobs fetched before and proven with GIT_NO_LAZY_FETCH=1, which stayed set for each run; gc.auto 0 (and maintenance.auto false since 10:13 AM, Dec 6). No file of the tree was mended by me in a run. The launch words were the same both times: `export GIT_NO_LAZY_FETCH=1` (nothing else exported, the environment whole), then `nice -n 5 npm run build`, `nice -n 5 node tools/walk.mjs`, `nice -n 5 node tools/playproof.mjs --lands`, `nice -n 5 npm run gate -- --phase 2 --play-record /tmp/g/play.json`.

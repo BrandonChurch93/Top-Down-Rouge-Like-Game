@@ -2,6 +2,10 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 83, on the cut of T53 (fe7c362f): the escape track painted again larger
+
+No call of a model. `bar.escape.track` is made again at 1651 x 104 from the kept take `original/takes/bar_escape_track_t1.png` by: `node pipeline/art/ui_kit.trim.mjs`, then `python3 assets-src/ui-kit/redrawn/make.py`, then `python3 assets-src/ui-kit/rims/make.py`, then `npm run kit`, then `node pipeline/art/ui_kit.base_table.mjs`; each has its `--check`. The sheet: `python3 assets-src/ui-kit/proof_escape_track.py "<the head in words>"` over stills of `node tests/world/kit/stills.mjs --source --windows ipad --out out/work/t53/{old,new} boss_bar/bar_runner_escaping`.
+
 ## What this folder holds
 
 Two pictures here were generated (Dec 3, 2026, by the lead's word of 3:26 AM MT): one take each of `icon.guide_arrow` and `icon.close`, the two icons the kit lacks. Takes made: 2. Takes kept: 0 until the lead has seen them (they are used nowhere). Everything else is the kit's own file or made by code. See Takes, at the end.
@@ -1604,6 +1608,53 @@ No take, no call. A LOOK (the lead's order of Dec 6, 2026, 12:21 AM MT, on Brand
 - The sheets (assets-src/ui-kit/proof/, WebP): `Dusk Knight - Level Up options of the card on the phone held sideways, not approved, nothing cut, main 054cb0ea - 3512x6927.webp` (2,663,816 B) and `... on the upright phone ... - 6232x4582.webp` (2,693,734 B).
 
 NOT APPROVED: every face on the sheets is a working picture; the working pick is E (the lead, 1:19 and 2:11 AM MT), Brandon's pick is awaited. NOTHING CUT: no file of the kit, of the pack or of src/ moved.
+
+## KIT 71: the tall chest ribbon, the kept ribbon made higher of its own px, and its one sheet; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. Every px of `assets-src/ui-kit/tall/section.strip.iron.tall.webp` is a px of the kit's `assets-src/ui-kit/trim/section.strip.iron.webp` moved whole rows and columns; none is mirrored, painted or blended.
+- The picture: `PYTHONDONTWRITEBYTECODE=1 python3 assets-src/ui-kit/tall/make.py` (it calls `tall/ribbon.py`; the measures are `tall/ribbon.json`'s; `--check` of it holds the file px for px). The steps of ribbon.py, each a join of two layers along the cut on which they differ least (a least cut of a graph of neighbour px; scipy's maximum_flow): the bare ribbon (the studs and their shade covered by the field of the same rows nearer the middle); its upper half and its lower half, the lower as many rows down as the ribbon grows; the middle rows from another stretch of the same ribbon (`shift` columns on), half the growth down, in two pieces that lap at the middle column; the studs with their shade, half the growth down. Needs Pillow, numpy and scipy.
+- Bound and packed: a row of `assets-src/ui-kit/binds.json`, `node pipeline/art/ui_kit.mjs --take`, `node pipeline/art/ui_kit.trim.mjs`, `python3 assets-src/ui-kit/trim/make.py`, `python3 assets-src/ui-kit/faces/make.py`, `python3 assets-src/ui-kit/faces/inset.py` (the part added by hand to `asked` of faces.json and insets.json), `node pipeline/art/ui_kit.mjs` (the pack, a commit of its own), `node pipeline/art/ui_kit.base_table.mjs`.
+- The sheet: `assets-src/ui-kit/proof_tall_ribbon.py` (its head says the steps): the four chest moments by `node tests/world/kit/stills.mjs --source --text 150` with their words and `--wordless`, as the carried layouts hold them and through the tool's trial `--lay` (every card's ribbon the tall part, grown about its own middle, nothing else moved); the script reads every ribbon's rows, PROVES the two cuts differ and that nothing differs outside the cards, and writes the sheet.
+
+NOT APPROVED: a working picture. NOT WIRED: no layout and nothing of src/ names the tall ribbon (the lead, Dec 6, 2026, 10:42 AM MT: "no wiring before I have looked").
+
+## KIT 70: the matte of Defeat's two cuts, the tall name plate's face_inset, three red rows; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made.
+- The matte: `python3 assets-src/ui-kit/pieces/make.py` (the two rows of PIECES with `matte`; `MATTE`, an eighth of the shorter side; the alpha alone, a smooth step from nothing at the outermost px), then `node pipeline/art/ui_kit.mjs --take` (kit.json's two sha256) and `node pipeline/art/ui_kit.mjs` (the pack). `--check` of each holds it.
+- The tall name plate's face_inset: `plate.boss_name.tall` added by hand to `asked` of `assets-src/ui-kit/faces/insets.json`, then `python3 assets-src/ui-kit/faces/inset.py` and `node pipeline/art/ui_kit.mjs`.
+- The red rows: the stills by `node tests/world/kit/stills.mjs --source` (with their words and `--wordless`; the four moments of TEXT_MOMENTS again with `--text 150`), read by `node tests/world/kit/lay_measure.mjs --from out/work/tests/lay`.
+
+## KIT 69: a sheet of the boss's name plate as it stands and as the tall plate; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. plate.boss_name.tall is the kit's own (KIT 53, assets-src/ui-kit/tall/make.py).
+- The steps stand at the head of `assets-src/ui-kit/proof_tall.py`: the stills tool with `--source --text 150` and `--lay`, each with its words and `--wordless`; the right-hand stills in a throwaway second tree whose composer's tables were given the tall plate's row (never committed).
+- `python3 assets-src/ui-kit/proof_tall.py sheet "world-kit 3614720a holding T52 joined head 797e7172"`: measures 40 cells, proves the cuts differ, stops where the tall plate's face lacks the rows, writes the sheet.
+
+## KIT 68: a sheet of the fallen knight on Defeat with a soft matte; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. The matte sets the alpha alone of the kit's two cuts of the picture Brandon picked.
+- `python3 assets-src/ui-kit/proof_defeat_matte.py pieces` writes the two matted cuts to out/work/matte/pieces (not committed, not in the pack).
+- The stills: in a second tree at b1a79ee9 (main fe55e8f6 with the capture builder's rides), `npm run build`, `node tools/views.mjs screens-run --only still5,still6,still7,still8 --out <folder>`, `npm run view -- --replay replays/la1-1-death.json --tick 9458 --window all --out <folder>`; once as it stands, once with the two matted files written over the pack's two and put back after.
+- `python3 assets-src/ui-kit/proof_defeat_matte.py sheet fe55e8f6 "<the commit the stills were built on, in words>"`: proves the two stills differ in every row and nowhere outside the layout's box, then writes the sheet.
+
+## KIT 67: the cure of rows (c) and (e); no picture
+
+- One line of tests/world/kit/ui_kit.lay.test.ts (`CURED`); nothing generated, no take, no model, no picture.
+
+## KIT 66: two sheets of panel.frame whole and short on whole panels; nothing generated, no take, no model
+
+- `node tests/world/kit/stills.mjs --source --windows wide,phoneUpright --out out/work/panel/<whole or short> pause/pause_stats victory/victory_first_clear`, the BEFORE with the pack's three files of d199edbc in the tree (put back after), the AFTER with the pack as it stands.
+- `python3 assets-src/ui-kit/proof_panel.py panel.frame <wide or phoneUpright> <main's sha> pause/pause_stats victory/victory_first_clear`: the panel's box of the carried layout, px for px, whole beside short; it counts the px that differ before it writes.
+- The two cuts at 3 times: cut from the same PNG stills by hand in Python (nearest px, no smoothing).
+
+## KIT 65: `face_inset` on 33 rows, panel.frame with a short run of 512; nothing generated, no take, no model
+
+- No picture was generated; no call of a picture tool was made. `face_inset` changes no picture; panel.frame is the kit's own picture, cut by script.
+- The flat face: `python3 assets-src/ui-kit/faces/inset.py` measures the rows named under `asked` in assets-src/ui-kit/faces/insets.json (by hand) and writes its `rows`; it takes the pictures from `node pipeline/art/ui_kit.faces.mjs --insets --out <folder>` (the kit's pictures as it builds them, no face and no inset laid). `--check` compares, `--say` prints the table, `--sheet <file>` draws the proof sheet. `node pipeline/art/ui_kit.mjs` then lays `face_inset` [top, bottom] on the rows of the register.
+- panel.frame: `pipeline/art/ui_kit.trim.mjs` (SHORT: kit/panel.frame.webp at 512) writes the plan, `python3 assets-src/ui-kit/trim/make.py` makes the picture (752x701), `python3 assets-src/ui-kit/faces/make.py`, `python3 assets-src/ui-kit/faces/inset.py`, `node pipeline/art/ui_kit.mjs`, `node pipeline/art/ui_kit.base_table.mjs` in that order.
+- Red first, each written to a file before its cure: assets-src/ui-kit/red/KIT 65 face_inset, the table not yet made.txt; assets-src/ui-kit/red/KIT 65 panel.frame named with a short run of 512, not yet made.txt.
+- The sheet: assets-src/ui-kit/proof/Dusk Knight - KIT 65 the flat face of 33 plates, face_inset - 1632x9446.webp, by `inset.py --sheet`.
 
 ## KIT 64: three card frames short, the two cuts of the trim check, `words_tall`, the carry row of the elements' marks; nothing generated, no take, no model
 
