@@ -1325,7 +1325,7 @@ function partsSaid(): Record<string, PartsNote> { return partsNote; }
  * His id and the tick, or `found: null` with where the ride stopped and how many of that look and form the level
  * then holds (none: the level has not sent him yet).
  */
-function rideToSeen(seconds: number, look: string, form: string): { found: { tick: number; id: number } | null; tick: number; end: string | null; held: number } {
+function rideToSeen(seconds: number, look: string, form: string): { found: { tick: number; id: number } | null; tick: number; waveS: number; end: string | null; held: number } {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
@@ -1336,10 +1336,10 @@ function rideToSeen(seconds: number, look: string, form: string): { found: { tic
     follow(sim.state);
     const st = sim.state, v = st.view;
     const e = st.enemies.find((x) => his(x) && Math.abs(x.pos.x - v.x) < (INSIDE * v.w) / 2 && Math.abs(x.pos.y - v.y) < (INSIDE * v.h) / 2);
-    if (e) return { found: { tick: st.clock.tick, id: e.id }, tick: st.clock.tick, end: null, held: st.enemies.filter(his).length };
+    if (e) return { found: { tick: st.clock.tick, id: e.id }, tick: st.clock.tick, waveS: st.clock.wave / hz, end: null, held: st.enemies.filter(his).length };
   }
   const st = sim.state;
-  return { found: null, tick: st.clock.tick, end: st.run.end === null ? null : String((st.run.end as { kind?: unknown }).kind ?? 'ended'), held: st.enemies.filter(his).length };
+  return { found: null, tick: st.clock.tick, waveS: st.clock.wave / hz, end: st.run.end === null ? null : String((st.run.end as { kind?: unknown }).kind ?? 'ended'), held: st.enemies.filter(his).length };
 }
 /** How many living bodies of a look the run holds at the tick it stands at, by their form (tougher-level.mjs: a seed that showed no regular of him says what it held). */
 function formsOf(look: string): Record<string, number> {
