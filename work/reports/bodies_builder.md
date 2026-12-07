@@ -23,7 +23,11 @@ WHAT A FRESH EYE SEES (my word after the look at the three sheets at their full 
 
 MY PICK, asked of the lead: key 1 and key 3 of take 5 stay; key 2 is not ridden as it is; the 2 takes left go to a key 2 with both feet on the ground, the weight on the rear heel, the slab's upper rim tipped forward.
 
-NOT DONE, and why: (1) THREE Ogre-Knights of one escort: the tape holds no such moment (MEASURED by a scratch scan by the rules alone, STATED: nine Shield Shoves in it, one or two Ogre-Knights in view at each). (2) THE CROWD ON THE UPRIGHT PHONE: the tape was ridden in the computer's view and the field of view is a rule; a ride of LA1.10 made on the phone is needed. (3) The tests of the part's keys on the new keys: see the measure below; NOTHING OF THIS BRANCH IS HANDED IN TO RIDE.
+NOT DONE, and why: (1) THREE Ogre-Knights of one escort: the tape holds no such moment (MEASURED by a scratch scan by the rules alone, STATED: nine Shield Shoves in it, one or two Ogre-Knights in view at each). (2) THE CROWD ON THE UPRIGHT PHONE: the tape was ridden in the computer's view and the field of view is a rule; a ride of LA1.10 made on the phone is needed. (3) The outline judge and the pack on the new keys: not run, they wait on the lead's look (the pack is Q1's).
+
+WHERE THE NEW KEYS LIE: on 5f3ecb00 they lay in the part's own folders and the quick list was RED, MEASURED: 3 files failed of 101, 4 tests failed, 1615 passed, 53 skipped (outline-judge.test.ts twice: the Ogre-Knight baked after the judge's run; tests/world/sheets/held.test.ts and passed.test.ts: the pack la1 older than its source). A red rev is not mailed: on fcf0d556 take 5 and all cut of it lie in assets-src/body-la1-ogre-knight/windup-take5/, which no manifest names, and the part's own keys, marks and manifest are take 1's again, as on main.
+
+MEASURED on fcf0d556abeadc5e3cd8245f2e480aa75a4a9932 (the full worktree, clean, niced, ALONE; over main d76bc4f5, NOT over T54's landing head, which is not named yet): tsc 0; the quick list (tests/world/bodies tests/world/sheets tests/engine-math.test.ts tests/no-clock.test.ts) 101 files passed, 1672 tests: 1619 passed, 0 failed, 53 skipped; npm run build 0. THE WHOLE npm test: NOT RUN (the lead's rule). Free disk 1.3 GB after dist/ was dropped (1.2 GB during the build).
 
 ## Dec 6, 2026, 6:44 PM MT, THE TRIAL OF ROUND T54 (trial/t54 e962ba75), the judge on its head and my own list
 
