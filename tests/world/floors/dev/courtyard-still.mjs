@@ -26,6 +26,11 @@
 //                    with the base tile laid at TILE_L times the data's start of the view (...-dense-whole,
 //                    -dense-bare), for the sheet of assets-src/floor-la1/proof_dense.py; then the whole once
 //                    more, which must be the still to the byte.
+//   --tufts          THE TUFTS NOT ALL ALIKE, an offer (courtyard.ts, pngTufts; look.ts, TUFTS_OFFER): the same state
+//                    drawn three times more: the bare field as the game lays it (...-today-bare), the whole and the
+//                    bare field with the offer's row of small stones and flowers (...-tufts-whole, -tufts-bare), for
+//                    the sheet of assets-src/floor-la1/proof_tufts.py; then the whole once more, which must be the
+//                    still to the byte. FACTS names the tufts of each lay in the still's box.
 //   --offer <folder> AN OFFER FOR A SHEET (assets-src/floor-la1/offer_base.py): assets-src/ as it is
 //                    but for the files of the offer's part found in <folder> (a folder under out/: its PNGs, and its
 //                    part.json where it brings frames more), laid under out/ by links and packed by the game's own
@@ -204,6 +209,23 @@ try {
       const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
       if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the denser lay is not the still (${again} against ${whole})`); }
       else console.log(`courtyard still: ${name}: the whole drawn again after the denser lay is the still to the byte`);
+    }
+    // The tufts not all alike, an offer: the same state, the same alpha, through the same door.
+    if (a.tufts) {
+      const id = way ? way.pillar : toward[0];
+      for (const [word, call, part] of [['today-bare', 'pngOf', 'bare'], ['tufts-whole', 'pngTufts', 'whole'], ['tufts-bare', 'pngTufts', 'bare']]) {
+        const drawn = await page.evaluate(([c, p, i]) => window.courtyardDev[c](0.5, p, i), [call, part, id]);
+        const bytes = pngBytes(typeof drawn === 'string' ? drawn : drawn.url);
+        const file = `${OUT}/courtyard-${name}${way ? CROWD : AT}-${word}.png`;
+        writeFileSync(at(file), bytes);
+        const lays = typeof drawn === 'string' ? {} : { tufts: { today: drawn.today, offer: drawn.offer, others: drawn.others, rows: drawn.rows } };
+        facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, rider: { x: got.x, y: got.y }, view: got.view, zoom: started.view.zoom, kind: `the tufts, an offer: ${word}`, ...lays, sha256: createHash('sha256').update(bytes).digest('hex') });
+        console.log(`courtyard still: ${file}  ${width}x${height}  "${word}" of tick ${got.tick}${typeof drawn === 'string' ? '' : `; ${drawn.today.length} tufts as the game lays them, ${drawn.offer.length} by the offer, ${drawn.others} other pictures of the ground`}`);
+      }
+      const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
+      const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
+      if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the offer's lay is not the still (${again} against ${whole})`); }
+      else console.log(`courtyard still: ${name}: the whole drawn again after the offer's lay is the still to the byte`);
     }
     // The paving's own px: the same state, the same alpha, through the same door, as the bare field with and without the slabs.
     if (a.paving) {

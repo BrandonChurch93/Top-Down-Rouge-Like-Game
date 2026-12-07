@@ -16,11 +16,13 @@ import { createLevelScene } from '../../../../src/scenes/level/index';
 import type { LevelView } from '../../../../src/scenes/level/view';
 import { levelId } from '../../../../src/sim/contract/data';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
-import { settingNumber } from '../../../../src/data/index';
+import { settingNumber, settingWord } from '../../../../src/data/index';
 import { ANY, install, lookFor, packOf, register } from '../../../../src/world/index';
 import type { WorldDoor } from '../../../../src/world/index';
 import { LANDS, paintGround } from '../../../../src/world/floors/index';
-import { PAINTED_L, PART, TILE_L } from '../../../../src/world/floors/layout';
+import { PAINTED_L, PART, TILE_L, decalsBy, feetOf, keepShare, tiles } from '../../../../src/world/floors/layout';
+import type { FloorPart } from '../../../../src/world/floors/layout';
+import { DECALS, TUFTS_OFFER } from '../../../../src/world/floors/look';
 import { PARTS, PILLAR, partOf, pillarsOf, rideToCrowd, rideToward, startCourtyard } from './courtyard-ride';
 import type { Crowd, CrowdWay, Part, PillarAt, Ridden } from './courtyard-ride';
 
@@ -84,6 +86,49 @@ const groundDense: WorldPainter = (item, sink) => {
     },
   });
   paintGround(item, through);
+};
+
+/**
+ * THE TUFTS NOT ALL ALIKE, AN OFFER (look.ts, TUFTS_OFFER; the lead's ruling of Dec 7, 2026, 1:35 AM MT: "the cure
+ * that costs no byte first ..., on ONE sheet before it is cut in: the same field before and after"). The game's own
+ * ground painter is run and what it would draw is held back and read: it must be, picture for picture, the lay this
+ * page asks of the layout with the game's own row (so the page's box, word of quality and feet are the game's); then
+ * the same lay with the offer's row in the game's row's place is drawn through the same sink, each picture as the
+ * game's painter hands one on. A ground with a deck is not laid by it (decalsBy lays none): there the first check
+ * fails. TUFTS says what the last drawing laid of the small stones and flowers, as the game lays them and by the
+ * offer; assets-src/floor-la1/proof_tufts.py reads the two STILLS at those places and so reads the drawn picture.
+ */
+type Tuft = Pick<FloorPart, 'frame' | 'x' | 'y' | 'sx' | 'sy' | 'rot' | 'alpha'>;
+const TUFT = new RegExp(`^${PART}/(stones|flowers)_[a-z]+$`);
+const TUFTS: { today: Tuft[]; offer: Tuft[]; others: number } = { today: [], offer: [], others: 0 };
+const groundTufts: WorldPainter = (item, sink) => {
+  const held: Parameters<WorldSink['picture']>[] = [];
+  const through = new Proxy(sink, {
+    get(target, prop) {
+      if (prop === 'picture') return (...call: Parameters<WorldSink['picture']>): void => { held.push(call); };
+      const v: unknown = Reflect.get(target, prop);
+      return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
+    },
+  });
+  paintGround(item, through);
+  const keep = keepShare(sink.quality ?? settingWord('graphics_quality'));
+  const feet = feetOf((item as WorldItem & { readonly bounds?: Parameters<typeof feetOf>[0] }).bounds);
+  const lay = (kinds: typeof DECALS): FloorPart[] => decalsBy(kinds, item.x, item.y, item.x2, item.y2, keep, tiles(item.x, item.y, item.x2, item.y2), feet);
+  const today = lay(DECALS);
+  const offer = lay(TUFTS_OFFER);
+  if (today.length !== held.length) throw new Error(`The page's lay of the game's row has ${today.length} pictures, the game's painter drew ${held.length}`);
+  today.forEach((p, i) => {
+    const [frame, x, y, sx, sy, rot, , alpha] = held[i]!;
+    if (p.frame !== frame || p.x !== x || p.y !== y || p.sx !== sx || p.sy !== sy || p.rot !== rot || p.alpha !== alpha) throw new Error(`Picture ${i} of the page's lay of the game's row (${p.frame}) is not the game's painter's (${frame})`);
+  });
+  const rest = (parts: readonly FloorPart[]): string => JSON.stringify(parts.filter((p) => !TUFT.test(p.frame)));
+  if (rest(today) !== rest(offer)) throw new Error('The offer moves a picture that is no tuft');
+  const [, , , , , , tint, , ...more] = held[0]!;
+  for (const p of offer) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, tint, p.alpha, ...more);
+  const tufts = (parts: readonly FloorPart[]): Tuft[] => parts.filter((p) => TUFT.test(p.frame)).map((p) => ({ frame: p.frame, x: p.x, y: p.y, sx: p.sx, sy: p.sy, rot: p.rot, alpha: p.alpha }));
+  TUFTS.today = tufts(today);
+  TUFTS.offer = tufts(offer);
+  TUFTS.others = today.length - TUFTS.today.length;
 };
 
 /**
@@ -214,6 +259,16 @@ const courtyardDev = {
     if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
     const url = laidBy(groundNoSlabs, () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
     return { url, ...LEFT };
+  },
+  /**
+   * The same picture with THE OFFER FOR THE TUFTS (groundTufts): `part` as pngBefore's. Through the door only. It
+   * gives the picture and the tufts of that drawing's box, as the game lays them and by the offer, with the rows.
+   */
+  pngTufts(alpha: number, part: string, id: number): { url: string; today: Tuft[]; offer: Tuft[]; others: number; rows: unknown } {
+    if (lookFor('ground', '', '') !== paintGround) throw new Error('The ground has not the floors\' painter: call courtyardDev.world first');
+    const url = laidBy(groundTufts, () => (part === 'whole' ? courtyardDev.png(alpha) : courtyardDev.pngOf(alpha, part, id)));
+    const row = (kinds: typeof DECALS): unknown => kinds.filter((k) => k.name === 'stones' || k.name === 'flowers').map((k) => ({ name: k.name, frames: k.frames, cellL: k.cellL, share: k.share, turns: k.turns, sizes: k.sizes ?? null, lean: k.lean ?? null }));
+    return { url, today: TUFTS.today, offer: TUFTS.offer, others: TUFTS.others, rows: { today: row(DECALS), offer: row(TUFTS_OFFER) } };
   },
   /** The side of the base tile in L as the game lays it, and as pngDense lays it. */
   tileL(): { today: number; dense: number } {
