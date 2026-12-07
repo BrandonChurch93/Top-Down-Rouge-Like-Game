@@ -1,0 +1,30 @@
+diff --git a/src/world/effects/greatsword.ts b/src/world/effects/greatsword.ts
+index a54c2994b..749a6d321 100644
+--- a/src/world/effects/greatsword.ts
++++ b/src/world/effects/greatsword.ts
+@@ -110,7 +110,9 @@ export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: re
+     const half = (arc * DEG) / 2;
+     const rot = round ? item.angle + sense * (swept >= 1 ? t * TURN - half : half) : item.angle;
+     const light = alpha > 1 ? 1 : alpha;
+-    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * shares.body, f.ax, f.ay, false);
++    // TRIAL (committed nowhere): two shares of the paint where the light is not laid, A under reduced and B under off, for a sheet
++    const trial = shares === SWING ? shares.body : sink.flashing === 'reduced' ? 0.5 : sink.flashing === 'off' ? 0.8 : shares.body;
++    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * trial, f.ax, f.ay, false);
+     // the light, added: a bright strike flare by the plan, not laid under `flashing` reduced or off (flare.ts); the paint above is laid whole under every word
+     if (flareLaid(sink)) sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * shares.glow, f.ax, f.ay, true);
+   };
+diff --git a/src/world/effects/mutations.ts b/src/world/effects/mutations.ts
+index d64637271..c43ff614a 100644
+--- a/src/world/effects/mutations.ts
++++ b/src/world/effects/mutations.ts
+@@ -284,7 +284,9 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
+       const x = item.x + Math.cos(a) * ring, y = item.y + Math.sin(a) * ring;
+       const rot = shareOf(id, i + 1) * TURN;
+       const sx = f.wL * grow * (i % 2 === 0 ? 1 : -1), sy = f.hL * grow;
+-      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.body, f.ax, f.ay, false);
++      // TRIAL (committed nowhere): two shares of the paint where the light is not laid, A under reduced and B under off, for a sheet
++      const trial = sink.flashing === 'reduced' ? 0.7 : sink.flashing === 'off' ? 1 : SPARKS.body;
++      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * trial, f.ax, f.ay, false);
+       // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+       if (flareLaid(sink)) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
+     }
