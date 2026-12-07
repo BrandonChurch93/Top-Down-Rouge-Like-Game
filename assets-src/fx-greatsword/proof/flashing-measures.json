@@ -1,0 +1,1554 @@
+{
+ "main": "d76bc4f5fa369c3bba11f42389b0def180772ee1",
+ "white": 230,
+ "box": [
+  1.7,
+  1.7,
+  3.2,
+  0.1
+ ],
+ "cases": {
+  "c wide": {
+   "folder": "fl_c_*",
+   "cutOverNoBlow": {
+    "on": 93.5,
+    "plan": 57.2,
+    "half": 76.0,
+    "off": 60.4
+   },
+   "cutPx": 14278,
+   "fillLift": 24.6,
+   "body": "enemy_la1_boar_raider",
+   "id": 2,
+   "radiusPx": 21.3,
+   "began": 933,
+   "step": 4,
+   "box": [
+    1080,
+    511,
+    1152,
+    581
+   ],
+   "pxPerL": 106.66,
+   "steps": {
+    "on": [
+     {
+      "step": 1,
+      "tick": 934,
+      "white": 0.4395,
+      "whiteTwin": 0.4387,
+      "whiteOfBlow": 0.0008,
+      "blowOn": 0.2224,
+      "lighter": 5.5
+     },
+     {
+      "step": 2,
+      "tick": 935,
+      "white": 0.428,
+      "whiteTwin": 0.425,
+      "whiteOfBlow": 0.003,
+      "blowOn": 0.2423,
+      "lighter": 7.8
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "white": 0.0359,
+      "whiteTwin": 0.0315,
+      "whiteOfBlow": 0.0044,
+      "blowOn": 0.347,
+      "lighter": 7.3
+     },
+     {
+      "step": 4,
+      "tick": 937,
+      "white": 0.3736,
+      "whiteTwin": 0.0258,
+      "whiteOfBlow": 0.3478,
+      "blowOn": 0.9871,
+      "lighter": 72.9
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "white": 0.369,
+      "whiteTwin": 0.0306,
+      "whiteOfBlow": 0.3385,
+      "blowOn": 0.9812,
+      "lighter": 73.4
+     },
+     {
+      "step": 6,
+      "tick": 939,
+      "white": 0.3312,
+      "whiteTwin": 0.0121,
+      "whiteOfBlow": 0.319,
+      "blowOn": 0.9869,
+      "lighter": 66.9
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "white": 0.1944,
+      "whiteTwin": 0.0095,
+      "whiteOfBlow": 0.1849,
+      "blowOn": 0.976,
+      "lighter": 52.0
+     },
+     {
+      "step": 8,
+      "tick": 941,
+      "white": 0.0347,
+      "whiteTwin": 0.0036,
+      "whiteOfBlow": 0.0312,
+      "blowOn": 0.9722,
+      "lighter": 39.2
+     }
+    ],
+    "plan": [
+     {
+      "step": 1,
+      "tick": 934,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.2601,
+      "lighter": 5.6
+     },
+     {
+      "step": 2,
+      "tick": 935,
+      "white": 0.0006,
+      "whiteTwin": 0.0006,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.2815,
+      "lighter": 6.5
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "white": 0.0016,
+      "whiteTwin": 0.0002,
+      "whiteOfBlow": 0.0014,
+      "blowOn": 0.3373,
+      "lighter": 6.3
+     },
+     {
+      "step": 4,
+      "tick": 937,
+      "white": 0.0117,
+      "whiteTwin": 0.0008,
+      "whiteOfBlow": 0.0109,
+      "blowOn": 0.9976,
+      "lighter": 49.0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "white": 0.0187,
+      "whiteTwin": 0.0032,
+      "whiteOfBlow": 0.0155,
+      "blowOn": 0.999,
+      "lighter": 47.2
+     },
+     {
+      "step": 6,
+      "tick": 939,
+      "white": 0.0315,
+      "whiteTwin": 0.0038,
+      "whiteOfBlow": 0.0278,
+      "blowOn": 0.9905,
+      "lighter": 40.9
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "white": 0.0274,
+      "whiteTwin": 0.0052,
+      "whiteOfBlow": 0.0222,
+      "blowOn": 0.9718,
+      "lighter": 31.5
+     },
+     {
+      "step": 8,
+      "tick": 941,
+      "white": 0.0161,
+      "whiteTwin": 0.0026,
+      "whiteOfBlow": 0.0135,
+      "blowOn": 0.9673,
+      "lighter": 25.8
+     }
+    ],
+    "half": [
+     {
+      "step": 1,
+      "tick": 934,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.2601,
+      "lighter": 5.6
+     },
+     {
+      "step": 2,
+      "tick": 935,
+      "white": 0.0006,
+      "whiteTwin": 0.0006,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.2815,
+      "lighter": 7.2
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "white": 0.002,
+      "whiteTwin": 0.0002,
+      "whiteOfBlow": 0.0018,
+      "blowOn": 0.3373,
+      "lighter": 6.7
+     },
+     {
+      "step": 4,
+      "tick": 937,
+      "white": 0.1107,
+      "whiteTwin": 0.0008,
+      "whiteOfBlow": 0.1099,
+      "blowOn": 0.9976,
+      "lighter": 62.3
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "white": 0.0849,
+      "whiteTwin": 0.0032,
+      "whiteOfBlow": 0.0817,
+      "blowOn": 0.9992,
+      "lighter": 59.8
+     },
+     {
+      "step": 6,
+      "tick": 939,
+      "white": 0.1665,
+      "whiteTwin": 0.0038,
+      "whiteOfBlow": 0.1627,
+      "blowOn": 0.9915,
+      "lighter": 52.4
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "white": 0.0556,
+      "whiteTwin": 0.0052,
+      "whiteOfBlow": 0.0504,
+      "blowOn": 0.9736,
+      "lighter": 39.8
+     },
+     {
+      "step": 8,
+      "tick": 941,
+      "white": 0.0198,
+      "whiteTwin": 0.0026,
+      "whiteOfBlow": 0.0173,
+      "blowOn": 0.9683,
+      "lighter": 31.5
+     }
+    ],
+    "off": [
+     {
+      "step": 1,
+      "tick": 934,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.274,
+      "lighter": 5.8
+     },
+     {
+      "step": 2,
+      "tick": 935,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.3012,
+      "lighter": 6.6
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.3478,
+      "lighter": 6.2
+     },
+     {
+      "step": 4,
+      "tick": 937,
+      "white": 0.0008,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0008,
+      "blowOn": 0.998,
+      "lighter": 59.7
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "white": 0.0006,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0006,
+      "blowOn": 1.0,
+      "lighter": 59.1
+     },
+     {
+      "step": 6,
+      "tick": 939,
+      "white": 0.0004,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0004,
+      "blowOn": 0.9927,
+      "lighter": 46.2
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.9782,
+      "lighter": 33.6
+     },
+     {
+      "step": 8,
+      "tick": 941,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.9704,
+      "lighter": 25.3
+     }
+    ]
+   },
+   "todayUnderOff": {
+    "white": 0.1694,
+    "whiteTwin": 0.0,
+    "whiteOfBlow": 0.1694,
+    "blowOn": 0.9986,
+    "lighter": 88.0
+   },
+   "ownShapes": [
+    {
+     "step": 1,
+     "id": 2,
+     "px": 1798,
+     "inBox": 0.8053,
+     "ofBox": 0.2873
+    },
+    {
+     "step": 1,
+     "id": 4,
+     "px": 798,
+     "inBox": 0.3935,
+     "ofBox": 0.0623
+    },
+    {
+     "step": 1,
+     "id": 7,
+     "px": 1601,
+     "inBox": 0.7601,
+     "ofBox": 0.2415
+    },
+    {
+     "step": 1,
+     "id": 9,
+     "px": 1601,
+     "inBox": 0.5572,
+     "ofBox": 0.177
+    },
+    {
+     "step": 1,
+     "id": 12,
+     "px": 1798,
+     "inBox": 0.3554,
+     "ofBox": 0.1268
+    },
+    {
+     "step": 1,
+     "id": 13,
+     "px": 1798,
+     "inBox": 0.5501,
+     "ofBox": 0.1962
+    },
+    {
+     "step": 1,
+     "id": 18,
+     "px": 798,
+     "inBox": 0.6203,
+     "ofBox": 0.0982
+    },
+    {
+     "step": 2,
+     "id": 2,
+     "px": 1690,
+     "inBox": 0.8077,
+     "ofBox": 0.2708
+    },
+    {
+     "step": 2,
+     "id": 7,
+     "px": 1449,
+     "inBox": 0.766,
+     "ofBox": 0.2202
+    },
+    {
+     "step": 2,
+     "id": 9,
+     "px": 1449,
+     "inBox": 0.5894,
+     "ofBox": 0.1694
+    },
+    {
+     "step": 2,
+     "id": 10,
+     "px": 1690,
+     "inBox": 0.1426,
+     "ofBox": 0.0478
+    },
+    {
+     "step": 2,
+     "id": 12,
+     "px": 1690,
+     "inBox": 0.3917,
+     "ofBox": 0.1313
+    },
+    {
+     "step": 2,
+     "id": 13,
+     "px": 1690,
+     "inBox": 0.532,
+     "ofBox": 0.1784
+    },
+    {
+     "step": 3,
+     "id": 22,
+     "px": 1444,
+     "inBox": 0.9993,
+     "ofBox": 0.2863
+    },
+    {
+     "step": 4,
+     "id": 22,
+     "px": 1470,
+     "inBox": 1.0,
+     "ofBox": 0.2917
+    },
+    {
+     "step": 5,
+     "id": 22,
+     "px": 1481,
+     "inBox": 1.0,
+     "ofBox": 0.2938
+    }
+   ]
+  },
+  "c phoneUpright": {
+   "folder": "fl_c_*",
+   "cutOverNoBlow": {
+    "on": 94.6,
+    "plan": 57.1,
+    "half": 74.8,
+    "off": 61.1
+   },
+   "cutPx": 21136,
+   "fillLift": 8.8,
+   "body": "enemy_la1_boar_raider",
+   "id": 9,
+   "radiusPx": 25.7,
+   "began": 933,
+   "step": 6,
+   "box": [
+    727,
+    1852,
+    815,
+    1937
+   ],
+   "pxPerL": 128.59,
+   "steps": {
+    "on": [
+     {
+      "step": 1,
+      "tick": 934,
+      "white": 0.4213,
+      "whiteTwin": 0.4209,
+      "whiteOfBlow": 0.0004,
+      "blowOn": 0.1443,
+      "lighter": 2.6
+     },
+     {
+      "step": 2,
+      "tick": 935,
+      "white": 0.5496,
+      "whiteTwin": 0.5239,
+      "whiteOfBlow": 0.0257,
+      "blowOn": 0.2433,
+      "lighter": 10.1
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "white": 0.0472,
+      "whiteTwin": 0.0376,
+      "whiteOfBlow": 0.0096,
+      "blowOn": 0.3056,
+      "lighter": 10.5
+     },
+     {
+      "step": 4,
+      "tick": 937,
+      "white": 0.4551,
+      "whiteTwin": 0.038,
+      "whiteOfBlow": 0.4171,
+      "blowOn": 0.9643,
+      "lighter": 76.5
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "white": 0.498,
+      "whiteTwin": 0.0222,
+      "whiteOfBlow": 0.4758,
+      "blowOn": 0.987,
+      "lighter": 85.3
+     },
+     {
+      "step": 6,
+      "tick": 939,
+      "white": 0.5025,
+      "whiteTwin": 0.0115,
+      "whiteOfBlow": 0.491,
+      "blowOn": 0.9897,
+      "lighter": 88.5
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "white": 0.3119,
+      "whiteTwin": 0.0019,
+      "whiteOfBlow": 0.31,
+      "blowOn": 0.9857,
+      "lighter": 76.5
+     },
+     {
+      "step": 8,
+      "tick": 941,
+      "white": 0.0503,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0503,
+      "blowOn": 0.9632,
+      "lighter": 53.3
+     }
+    ],
+    "plan": [
+     {
+      "step": 1,
+      "tick": 934,
+      "white": 0.0001,
+      "whiteTwin": 0.0001,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.1608,
+      "lighter": 2.7
+     },
+     {
+      "step": 2,
+      "tick": 935,
+      "white": 0.0003,
+      "whiteTwin": 0.0003,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.279,
+      "lighter": 8.2
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "white": 0.0003,
+      "whiteTwin": 0.0003,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.3044,
+      "lighter": 8.7
+     },
+     {
+      "step": 4,
+      "tick": 937,
+      "white": 0.0128,
+      "whiteTwin": 0.0007,
+      "whiteOfBlow": 0.0122,
+      "blowOn": 0.9806,
+      "lighter": 52.2
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "white": 0.0099,
+      "whiteTwin": 0.0005,
+      "whiteOfBlow": 0.0094,
+      "blowOn": 0.988,
+      "lighter": 57.1
+     },
+     {
+      "step": 6,
+      "tick": 939,
+      "white": 0.0064,
+      "whiteTwin": 0.0003,
+      "whiteOfBlow": 0.0061,
+      "blowOn": 0.9845,
+      "lighter": 55.2
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "white": 0.0017,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0017,
+      "blowOn": 0.9754,
+      "lighter": 45.7
+     },
+     {
+      "step": 8,
+      "tick": 941,
+      "white": 0.0005,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0005,
+      "blowOn": 0.9533,
+      "lighter": 34.2
+     }
+    ],
+    "half": [
+     {
+      "step": 1,
+      "tick": 934,
+      "white": 0.0001,
+      "whiteTwin": 0.0001,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.1608,
+      "lighter": 2.7
+     },
+     {
+      "step": 2,
+      "tick": 935,
+      "white": 0.0147,
+      "whiteTwin": 0.0003,
+      "whiteOfBlow": 0.0144,
+      "blowOn": 0.279,
+      "lighter": 9.4
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "white": 0.0009,
+      "whiteTwin": 0.0003,
+      "whiteOfBlow": 0.0007,
+      "blowOn": 0.3044,
+      "lighter": 9.6
+     },
+     {
+      "step": 4,
+      "tick": 937,
+      "white": 0.1793,
+      "whiteTwin": 0.0007,
+      "whiteOfBlow": 0.1786,
+      "blowOn": 0.9829,
+      "lighter": 66.5
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "white": 0.2033,
+      "whiteTwin": 0.0005,
+      "whiteOfBlow": 0.2028,
+      "blowOn": 0.9908,
+      "lighter": 73.2
+     },
+     {
+      "step": 6,
+      "tick": 939,
+      "white": 0.1865,
+      "whiteTwin": 0.0003,
+      "whiteOfBlow": 0.1862,
+      "blowOn": 0.9886,
+      "lighter": 71.2
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "white": 0.0552,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0552,
+      "blowOn": 0.9797,
+      "lighter": 58.5
+     },
+     {
+      "step": 8,
+      "tick": 941,
+      "white": 0.0028,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0028,
+      "blowOn": 0.9582,
+      "lighter": 42.5
+     }
+    ],
+    "off": [
+     {
+      "step": 1,
+      "tick": 934,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.1672,
+      "lighter": 2.8
+     },
+     {
+      "step": 2,
+      "tick": 935,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.2908,
+      "lighter": 8.3
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.3102,
+      "lighter": 8.8
+     },
+     {
+      "step": 4,
+      "tick": 937,
+      "white": 0.0088,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0088,
+      "blowOn": 0.9826,
+      "lighter": 63.1
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "white": 0.0035,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0035,
+      "blowOn": 0.9921,
+      "lighter": 70.2
+     },
+     {
+      "step": 6,
+      "tick": 939,
+      "white": 0.0007,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0007,
+      "blowOn": 0.9884,
+      "lighter": 66.1
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.9814,
+      "lighter": 51.1
+     },
+     {
+      "step": 8,
+      "tick": 941,
+      "white": 0.0,
+      "whiteTwin": 0.0,
+      "whiteOfBlow": 0.0,
+      "blowOn": 0.9547,
+      "lighter": 36.2
+     }
+    ]
+   },
+   "todayUnderOff": {
+    "white": 0.363,
+    "whiteTwin": 0.0,
+    "whiteOfBlow": 0.363,
+    "blowOn": 0.9952,
+    "lighter": 100.4
+   },
+   "ownShapes": [
+    {
+     "step": 1,
+     "id": 2,
+     "px": 1843,
+     "inBox": 1.0,
+     "ofBox": 0.2464
+    },
+    {
+     "step": 1,
+     "id": 4,
+     "px": 2698,
+     "inBox": 0.5152,
+     "ofBox": 0.1858
+    },
+    {
+     "step": 1,
+     "id": 7,
+     "px": 2698,
+     "inBox": 0.9311,
+     "ofBox": 0.3358
+    },
+    {
+     "step": 3,
+     "id": 1,
+     "px": 1127,
+     "inBox": 0.7587,
+     "ofBox": 0.1143
+    },
+    {
+     "step": 4,
+     "id": 11,
+     "px": 1821,
+     "inBox": 0.2707,
+     "ofBox": 0.0659
+    },
+    {
+     "step": 4,
+     "id": 17,
+     "px": 1821,
+     "inBox": 0.9412,
+     "ofBox": 0.2291
+    },
+    {
+     "step": 6,
+     "id": 1,
+     "px": 1398,
+     "inBox": 0.9807,
+     "ofBox": 0.1833
+    },
+    {
+     "step": 6,
+     "id": 13,
+     "px": 1398,
+     "inBox": 0.7639,
+     "ofBox": 0.1428
+    },
+    {
+     "step": 7,
+     "id": 1,
+     "px": 1335,
+     "inBox": 0.9925,
+     "ofBox": 0.1771
+    },
+    {
+     "step": 7,
+     "id": 9,
+     "px": 1155,
+     "inBox": 0.3013,
+     "ofBox": 0.0465
+    },
+    {
+     "step": 7,
+     "id": 13,
+     "px": 1335,
+     "inBox": 0.7228,
+     "ofBox": 0.129
+    },
+    {
+     "step": 8,
+     "id": 1,
+     "px": 1293,
+     "inBox": 1.0,
+     "ofBox": 0.1729
+    },
+    {
+     "step": 8,
+     "id": 13,
+     "px": 1293,
+     "inBox": 0.6257,
+     "ofBox": 0.1082
+    }
+   ]
+  },
+  "b wide": {
+   "folder": "fl_d_*",
+   "cutOverNoBlow": {
+    "on": 104.8,
+    "plan": 68.8,
+    "half": 90.1,
+    "off": 68.8
+   },
+   "cutPx": 10768,
+   "fillLift": 8.8,
+   "body": "enemy_la1_powder_badger",
+   "id": 1208,
+   "radiusPx": 48,
+   "began": 13018,
+   "step": 5,
+   "box": [
+    446,
+    412,
+    610,
+    571
+   ],
+   "pxPerL": 80,
+   "steps": {
+    "on": [
+     {
+      "step": 1,
+      "tick": 13019,
+      "white": 0.0747,
+      "whiteTwin": 0.0034,
+      "whiteOfBlow": 0.0713,
+      "blowOn": 0.4986,
+      "lighter": 21.3
+     },
+     {
+      "step": 2,
+      "tick": 13020,
+      "white": 0.1354,
+      "whiteTwin": 0.0045,
+      "whiteOfBlow": 0.1308,
+      "blowOn": 0.6705,
+      "lighter": 38.2
+     },
+     {
+      "step": 3,
+      "tick": 13021,
+      "white": 0.1364,
+      "whiteTwin": 0.0041,
+      "whiteOfBlow": 0.1323,
+      "blowOn": 0.6787,
+      "lighter": 39.4
+     },
+     {
+      "step": 4,
+      "tick": 13022,
+      "white": 0.1827,
+      "whiteTwin": 0.0043,
+      "whiteOfBlow": 0.1783,
+      "blowOn": 0.7398,
+      "lighter": 50.0
+     },
+     {
+      "step": 5,
+      "tick": 13023,
+      "white": 0.1825,
+      "whiteTwin": 0.0036,
+      "whiteOfBlow": 0.1789,
+      "blowOn": 0.7391,
+      "lighter": 49.9
+     },
+     {
+      "step": 6,
+      "tick": 13024,
+      "white": 0.1595,
+      "whiteTwin": 0.0023,
+      "whiteOfBlow": 0.1572,
+      "blowOn": 0.739,
+      "lighter": 47.6
+     },
+     {
+      "step": 7,
+      "tick": 13025,
+      "white": 0.1039,
+      "whiteTwin": 0.0017,
+      "whiteOfBlow": 0.1022,
+      "blowOn": 0.7428,
+      "lighter": 41.0
+     },
+     {
+      "step": 8,
+      "tick": 13026,
+      "white": 0.0228,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.0212,
+      "blowOn": 0.7369,
+      "lighter": 32.6
+     }
+    ],
+    "plan": [
+     {
+      "step": 1,
+      "tick": 13019,
+      "white": 0.006,
+      "whiteTwin": 0.0008,
+      "whiteOfBlow": 0.0053,
+      "blowOn": 0.499,
+      "lighter": 17.5
+     },
+     {
+      "step": 2,
+      "tick": 13020,
+      "white": 0.0175,
+      "whiteTwin": 0.0012,
+      "whiteOfBlow": 0.0163,
+      "blowOn": 0.6703,
+      "lighter": 27.9
+     },
+     {
+      "step": 3,
+      "tick": 13021,
+      "white": 0.0171,
+      "whiteTwin": 0.0013,
+      "whiteOfBlow": 0.0158,
+      "blowOn": 0.6784,
+      "lighter": 28.7
+     },
+     {
+      "step": 4,
+      "tick": 13022,
+      "white": 0.0184,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.0168,
+      "blowOn": 0.7391,
+      "lighter": 35.0
+     },
+     {
+      "step": 5,
+      "tick": 13023,
+      "white": 0.0187,
+      "whiteTwin": 0.0014,
+      "whiteOfBlow": 0.0173,
+      "blowOn": 0.7386,
+      "lighter": 34.9
+     },
+     {
+      "step": 6,
+      "tick": 13024,
+      "white": 0.0063,
+      "whiteTwin": 0.0014,
+      "whiteOfBlow": 0.0049,
+      "blowOn": 0.7374,
+      "lighter": 33.1
+     },
+     {
+      "step": 7,
+      "tick": 13025,
+      "white": 0.0043,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0028,
+      "blowOn": 0.7406,
+      "lighter": 28.8
+     },
+     {
+      "step": 8,
+      "tick": 13026,
+      "white": 0.0043,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.0027,
+      "blowOn": 0.7355,
+      "lighter": 24.2
+     }
+    ],
+    "half": [
+     {
+      "step": 1,
+      "tick": 13019,
+      "white": 0.041,
+      "whiteTwin": 0.0008,
+      "whiteOfBlow": 0.0402,
+      "blowOn": 0.499,
+      "lighter": 19.8
+     },
+     {
+      "step": 2,
+      "tick": 13020,
+      "white": 0.0867,
+      "whiteTwin": 0.0012,
+      "whiteOfBlow": 0.0855,
+      "blowOn": 0.6708,
+      "lighter": 33.9
+     },
+     {
+      "step": 3,
+      "tick": 13021,
+      "white": 0.087,
+      "whiteTwin": 0.0013,
+      "whiteOfBlow": 0.0857,
+      "blowOn": 0.6787,
+      "lighter": 34.9
+     },
+     {
+      "step": 4,
+      "tick": 13022,
+      "white": 0.1123,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.1107,
+      "blowOn": 0.7393,
+      "lighter": 43.7
+     },
+     {
+      "step": 5,
+      "tick": 13023,
+      "white": 0.1118,
+      "whiteTwin": 0.0014,
+      "whiteOfBlow": 0.1104,
+      "blowOn": 0.7387,
+      "lighter": 43.6
+     },
+     {
+      "step": 6,
+      "tick": 13024,
+      "white": 0.092,
+      "whiteTwin": 0.0014,
+      "whiteOfBlow": 0.0906,
+      "blowOn": 0.7377,
+      "lighter": 41.2
+     },
+     {
+      "step": 7,
+      "tick": 13025,
+      "white": 0.0317,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0302,
+      "blowOn": 0.7413,
+      "lighter": 34.9
+     },
+     {
+      "step": 8,
+      "tick": 13026,
+      "white": 0.0076,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.006,
+      "blowOn": 0.736,
+      "lighter": 28.4
+     }
+    ],
+    "off": [
+     {
+      "step": 1,
+      "tick": 13019,
+      "white": 0.0059,
+      "whiteTwin": 0.0008,
+      "whiteOfBlow": 0.0051,
+      "blowOn": 0.4999,
+      "lighter": 17.7
+     },
+     {
+      "step": 2,
+      "tick": 13020,
+      "white": 0.0174,
+      "whiteTwin": 0.0012,
+      "whiteOfBlow": 0.0162,
+      "blowOn": 0.6714,
+      "lighter": 28.0
+     },
+     {
+      "step": 3,
+      "tick": 13021,
+      "white": 0.0171,
+      "whiteTwin": 0.0013,
+      "whiteOfBlow": 0.0158,
+      "blowOn": 0.6791,
+      "lighter": 28.8
+     },
+     {
+      "step": 4,
+      "tick": 13022,
+      "white": 0.0183,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.0166,
+      "blowOn": 0.741,
+      "lighter": 35.1
+     },
+     {
+      "step": 5,
+      "tick": 13023,
+      "white": 0.0186,
+      "whiteTwin": 0.0014,
+      "whiteOfBlow": 0.0172,
+      "blowOn": 0.7398,
+      "lighter": 35.1
+     },
+     {
+      "step": 6,
+      "tick": 13024,
+      "white": 0.0063,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0049,
+      "blowOn": 0.7387,
+      "lighter": 33.2
+     },
+     {
+      "step": 7,
+      "tick": 13025,
+      "white": 0.0045,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.0028,
+      "blowOn": 0.7413,
+      "lighter": 28.9
+     },
+     {
+      "step": 8,
+      "tick": 13026,
+      "white": 0.0043,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.0027,
+      "blowOn": 0.7355,
+      "lighter": 24.2
+     }
+    ]
+   },
+   "todayUnderOff": {
+    "white": 0.1793,
+    "whiteTwin": 0.0014,
+    "whiteOfBlow": 0.1779,
+    "blowOn": 0.7403,
+    "lighter": 50.0
+   },
+   "ownShapes": []
+  },
+  "b phoneUpright": {
+   "folder": "fl_b_*",
+   "cutOverNoBlow": {
+    "on": 107.3,
+    "plan": 69.4,
+    "half": 91.0,
+    "off": 69.4
+   },
+   "cutPx": 15647,
+   "fillLift": 7.7,
+   "body": "enemy_la1_powder_badger",
+   "id": 1365,
+   "radiusPx": 57.9,
+   "began": 13014,
+   "step": 5,
+   "box": [
+    550,
+    877,
+    746,
+    1068
+   ],
+   "pxPerL": 96.44,
+   "steps": {
+    "on": [
+     {
+      "step": 1,
+      "tick": 13015,
+      "white": 0.0871,
+      "whiteTwin": 0.0073,
+      "whiteOfBlow": 0.0798,
+      "blowOn": 0.5083,
+      "lighter": 22.5
+     },
+     {
+      "step": 2,
+      "tick": 13016,
+      "white": 0.1373,
+      "whiteTwin": 0.008,
+      "whiteOfBlow": 0.1293,
+      "blowOn": 0.7116,
+      "lighter": 42.5
+     },
+     {
+      "step": 3,
+      "tick": 13017,
+      "white": 0.1398,
+      "whiteTwin": 0.0076,
+      "whiteOfBlow": 0.1322,
+      "blowOn": 0.6726,
+      "lighter": 38.3
+     },
+     {
+      "step": 4,
+      "tick": 13018,
+      "white": 0.178,
+      "whiteTwin": 0.0058,
+      "whiteOfBlow": 0.1721,
+      "blowOn": 0.7466,
+      "lighter": 51.6
+     },
+     {
+      "step": 5,
+      "tick": 13019,
+      "white": 0.1779,
+      "whiteTwin": 0.0051,
+      "whiteOfBlow": 0.1728,
+      "blowOn": 0.7498,
+      "lighter": 51.8
+     },
+     {
+      "step": 6,
+      "tick": 13020,
+      "white": 0.1521,
+      "whiteTwin": 0.0035,
+      "whiteOfBlow": 0.1486,
+      "blowOn": 0.7445,
+      "lighter": 48.9
+     },
+     {
+      "step": 7,
+      "tick": 13021,
+      "white": 0.0904,
+      "whiteTwin": 0.0014,
+      "whiteOfBlow": 0.089,
+      "blowOn": 0.7373,
+      "lighter": 40.6
+     },
+     {
+      "step": 8,
+      "tick": 13022,
+      "white": 0.0122,
+      "whiteTwin": 0.0018,
+      "whiteOfBlow": 0.0104,
+      "blowOn": 0.737,
+      "lighter": 31.9
+     }
+    ],
+    "plan": [
+     {
+      "step": 1,
+      "tick": 13015,
+      "white": 0.0118,
+      "whiteTwin": 0.0022,
+      "whiteOfBlow": 0.0096,
+      "blowOn": 0.5074,
+      "lighter": 18.2
+     },
+     {
+      "step": 2,
+      "tick": 13016,
+      "white": 0.0101,
+      "whiteTwin": 0.0018,
+      "whiteOfBlow": 0.0086,
+      "blowOn": 0.7111,
+      "lighter": 30.9
+     },
+     {
+      "step": 3,
+      "tick": 13017,
+      "white": 0.0202,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0188,
+      "blowOn": 0.6731,
+      "lighter": 28.0
+     },
+     {
+      "step": 4,
+      "tick": 13018,
+      "white": 0.0113,
+      "whiteTwin": 0.0011,
+      "whiteOfBlow": 0.0102,
+      "blowOn": 0.7466,
+      "lighter": 35.8
+     },
+     {
+      "step": 5,
+      "tick": 13019,
+      "white": 0.011,
+      "whiteTwin": 0.001,
+      "whiteOfBlow": 0.01,
+      "blowOn": 0.7494,
+      "lighter": 35.9
+     },
+     {
+      "step": 6,
+      "tick": 13020,
+      "white": 0.0044,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.0029,
+      "blowOn": 0.7424,
+      "lighter": 33.6
+     },
+     {
+      "step": 7,
+      "tick": 13021,
+      "white": 0.0029,
+      "whiteTwin": 0.001,
+      "whiteOfBlow": 0.0018,
+      "blowOn": 0.7343,
+      "lighter": 28.0
+     },
+     {
+      "step": 8,
+      "tick": 13022,
+      "white": 0.003,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0015,
+      "blowOn": 0.7341,
+      "lighter": 23.1
+     }
+    ],
+    "half": [
+     {
+      "step": 1,
+      "tick": 13015,
+      "white": 0.0519,
+      "whiteTwin": 0.0022,
+      "whiteOfBlow": 0.0497,
+      "blowOn": 0.5075,
+      "lighter": 20.8
+     },
+     {
+      "step": 2,
+      "tick": 13016,
+      "white": 0.0764,
+      "whiteTwin": 0.0018,
+      "whiteOfBlow": 0.0746,
+      "blowOn": 0.7113,
+      "lighter": 37.6
+     },
+     {
+      "step": 3,
+      "tick": 13017,
+      "white": 0.088,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0865,
+      "blowOn": 0.6735,
+      "lighter": 34.1
+     },
+     {
+      "step": 4,
+      "tick": 13018,
+      "white": 0.1041,
+      "whiteTwin": 0.0011,
+      "whiteOfBlow": 0.103,
+      "blowOn": 0.7478,
+      "lighter": 44.8
+     },
+     {
+      "step": 5,
+      "tick": 13019,
+      "white": 0.1037,
+      "whiteTwin": 0.001,
+      "whiteOfBlow": 0.1028,
+      "blowOn": 0.7507,
+      "lighter": 45.0
+     },
+     {
+      "step": 6,
+      "tick": 13020,
+      "white": 0.085,
+      "whiteTwin": 0.0016,
+      "whiteOfBlow": 0.0834,
+      "blowOn": 0.7436,
+      "lighter": 42.0
+     },
+     {
+      "step": 7,
+      "tick": 13021,
+      "white": 0.0217,
+      "whiteTwin": 0.001,
+      "whiteOfBlow": 0.0206,
+      "blowOn": 0.7354,
+      "lighter": 34.3
+     },
+     {
+      "step": 8,
+      "tick": 13022,
+      "white": 0.006,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0045,
+      "blowOn": 0.7346,
+      "lighter": 27.5
+     }
+    ],
+    "off": [
+     {
+      "step": 1,
+      "tick": 13015,
+      "white": 0.0114,
+      "whiteTwin": 0.0018,
+      "whiteOfBlow": 0.0096,
+      "blowOn": 0.5086,
+      "lighter": 18.3
+     },
+     {
+      "step": 2,
+      "tick": 13016,
+      "white": 0.0102,
+      "whiteTwin": 0.0019,
+      "whiteOfBlow": 0.0086,
+      "blowOn": 0.7124,
+      "lighter": 31.1
+     },
+     {
+      "step": 3,
+      "tick": 13017,
+      "white": 0.0198,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0183,
+      "blowOn": 0.6745,
+      "lighter": 28.2
+     },
+     {
+      "step": 4,
+      "tick": 13018,
+      "white": 0.0111,
+      "whiteTwin": 0.0012,
+      "whiteOfBlow": 0.0099,
+      "blowOn": 0.7486,
+      "lighter": 36.0
+     },
+     {
+      "step": 5,
+      "tick": 13019,
+      "white": 0.0108,
+      "whiteTwin": 0.001,
+      "whiteOfBlow": 0.0098,
+      "blowOn": 0.7508,
+      "lighter": 36.2
+     },
+     {
+      "step": 6,
+      "tick": 13020,
+      "white": 0.0042,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0027,
+      "blowOn": 0.7437,
+      "lighter": 33.8
+     },
+     {
+      "step": 7,
+      "tick": 13021,
+      "white": 0.0029,
+      "whiteTwin": 0.0011,
+      "whiteOfBlow": 0.0018,
+      "blowOn": 0.7351,
+      "lighter": 28.1
+     },
+     {
+      "step": 8,
+      "tick": 13022,
+      "white": 0.003,
+      "whiteTwin": 0.0015,
+      "whiteOfBlow": 0.0015,
+      "blowOn": 0.7346,
+      "lighter": 23.2
+     }
+    ]
+   },
+   "todayUnderOff": {
+    "white": 0.1722,
+    "whiteTwin": 0.001,
+    "whiteOfBlow": 0.1711,
+    "blowOn": 0.7525,
+    "lighter": 52.0
+   },
+   "ownShapes": []
+  }
+ },
+ "leastDiffer": 2002,
+ "badgerOwnShape": [
+  {
+   "step": 1,
+   "tick": 13003,
+   "px": 8418,
+   "inBox": 1.0,
+   "ofBox": 0.3228
+  },
+  {
+   "step": 2,
+   "tick": 13004,
+   "px": 8653,
+   "inBox": 1.0,
+   "ofBox": 0.3318
+  }
+ ],
+ "sheet": {
+  "file": "Dusk Knight - The Greatsword's blow under Flashing, on, reduced by the plan, reduced at half and off, a common body and the Powder-Badger, computer and upright phone at true size, a stand-in - main d76bc4f5 - 1926x2598.png",
+  "bytes": 2519081
+ }
+}

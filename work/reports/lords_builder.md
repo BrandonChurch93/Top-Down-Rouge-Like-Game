@@ -3,6 +3,202 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LORD 69: the second T55 head merged under my piece; the stored rides played (the lead's order of 11:33 PM MT)
+
+Written 11:45 PM MT, Dec 6 (clock read). NO CODE OF MINE MOVED. The merge: 66e0ebc15be07594a0f42d5a8b6c6f425b6831a1,
+parents cf5ae44b (my report-only head) and trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52 (fetched by its
+full sha; tree 8af647f6 read back equal; the first head 9909ab68 is in it; the six paths the lead named
+differ from the first head and no other). A merge commit, no conflict, never rebased, never forced.
+MEASURED by git diff: the merged tree differs from the second head in work/reports/lords_builder.md alone;
+src/sim/boss/lords and tests/sim/boss/lords are equal to LORD 66 7351bd89.
+
+MEASURED, tests/capture/players-ride.test.ts whole, alone, niced, GIT_NO_LAZY_FETCH=1
+- BEFORE the ride was recorded anew, on cf5ae44b (the first head under it), 10:58:38 to 11:09:36 PM MT: 1
+  file; 28 tests: 27 passed, 1 FAILED; 656.05 s. The one red: judged/la1-10-all-seed-20261203-ipad.json,
+  "187 of 191 checkpoints equal; checkpoint 188 of 191 ... step 59822 (world tick 58547)", the played hash
+  406cd118862ef5a1, my probe's. The other 15 stored rides passed.
+- ON 66e0ebc1 (the second head under it), 11:33:29 to 11:44:34 PM MT: 1 file passed; 28 tests: 28 PASSED,
+  0 failed, 0 skipped; 663.49 s. judged/la1-10-all-seed-20261203-ipad.json passes the guard, played whole.
+SO, said by the lead's rule of 10:58 PM: on 66e0ebc1 NO STORED RIDE MOVES by my piece: PLAYED.
+
+A WORD OF MINE MENDED. I told the capture builder at 10:56 PM that a recording anew "should move those two
+checkpoint hashes and nothing else (my expectation, NOT RUN)". Read now (the old file of 9909ab68 against
+the new): the start, the inputs, the steps, the end and every checkpoint's step, tick and reason are equal;
+ALL 191 hashes are new, since the ride's buildCommit is new (c562da046 to 9909ab68e) and stands in the
+hashed state. The expectation was wrong in that; nothing rests on it.
+NOT RUN on 66e0ebc1: tsc, my list, the four rides, the build, the readers, plan-values, the whole npm test
+(the order names players-ride; of the six paths that moved none is read by my list).
+DISK: 1,699 MB free.
+
+## A FAULT OF MINE: the stored ride judged/la1-10-all-seed-20261203-ipad.json is moved by LORD 64
+
+Written 10:57 PM MT, Dec 6 (clock read). No code; a report alone, a child of LORD 67 7b785bda.
+
+WHAT I SAID WRONG. LORD 67 (below) says "NO RIDE MOVES" and its mail "DOES A STORED RIDE MOVE: NO". That
+rested on my own 84 LORD RIDE lines alone, the printed lines of tests/sim/boss/lords/lord-ride-by-play.test.ts.
+I had played no file of judged/ or replays/. The lead's word of 10:50 PM MT: the T55 head 9909ab68 no longer
+plays that ride to its stored checkpoints (the capture builder: 187 of 191 equal, it departs before step
+59822). It is my piece. The line of LORD 67 is taken back here; its block is left as it was written.
+
+BY READING. LORD 64 writes the contract's word `seen: 'hurting'` on the hazard of V1, V5, W2 (cards.ts
+l.105, fanCard) and F1 (sovereign.ts l.85) at its laying, through frame.ts l.338 seenToItsEnd. The contract
+orders it so (src/sim/contract/types.ts l.1533: 'hurting' is "written by its maker when it lays the
+hazard"). A hazard is state and is hashed. The ride was stored at 766a09c4 (T54), before the word. It is the
+ONE stored ride that starts in a level with a lord's fight (my own pikes-what.test.ts l.14 to l.19 says so),
+so "on the iPad alone" is no clue of a view.
+
+BY A PLAY (STATED: my probe /tmp/scratch/judged_probe.mjs, no test holds it; on c3317689, LORD 66 with
+trial/t55 9909ab68; the file played by tools/lib/replay-run.mjs, a hash made at each stored checkpoint;
+two plays, 10:52:08 to 10:54:01 and 10:54:22 to 10:56:11 PM MT, the same figures)
+- 60986 steps played; the end equal: clear at tick 59711, gold 2165, level 46, kills 10961.
+- 189 of the 191 stored checkpoints equal as they stand: the first 187 (the last of them step 59222, tick
+  57947), bossDeath at step 60914 and the end at step 60986 (hash ec2eb1d200386294).
+- TWO differ: step 59822 (tick 58547): stored 68bdb23c8bbf1de1, played 406cd118862ef5a1; step 60422 (tick
+  59147): stored 8f15be3f48e95394, played efe9c80f327791f4. On each, ONE hazard of the lord stands in its
+  tell with the word: id 861 and id 864, both V5.
+- THE PROOF: with `seen` taken off that one hazard on the live state, the hash is 68bdb23c8bbf1de1 at
+  step 59822 and 8f15be3f48e95394 at step 60422, the stored ones; put back, the played ones again.
+- The first departing step: V5's mark is laid at step 59763 (tick 58488). The rider's hp is 150 on every
+  step from 59222 to 59830: no hit in that stretch.
+
+SO: the tape plays the same ride to the same end; two checkpoint hashes are new because the state holds a
+word more. My piece is a MOVER of that one stored ride. MY PICK (asked of the lead 10:56 PM): the ride is
+recorded anew on the lead's join by the capture builder; no code of mine changes, since the contract orders
+the maker to write the word at the laying.
+WHY I MISSED IT: no list of mine plays a stored ride, and I named the whole npm test NOT RUN in LORD 64, 65,
+66 and 67 as the rule of the day orders; the fault is that I answered "does a stored ride move" from a list
+that cannot know it, where the true word was UNKNOWN, NOT RUN. From now: that question is answered by a play
+of the stored rides of the lords' levels (this probe), or said UNKNOWN.
+NOT RUN: the same play on main 6315bbcc (no second tree on this disk); any test. DISK: 1,701 MB free.
+
+## LORD 67: the T55 trial head merged under my piece for the round after (the lead's order of 10:31 PM MT)
+
+Written 10:48 PM MT, Dec 6 (clock read). NO CODE OF MINE MOVED. The merge: c331768997ea59d53bb4aef110515e8cab87663b,
+parents 557c9139 (my report-only head over LORD 66 7351bd89) and trial/t55
+9909ab68e4cf39ee658bd6d89d853088275ffc59 (fetched by its full sha; tree af3f8ad4 read back equal). A merge
+commit, no conflict, never rebased, never forced.
+
+DID THE MERGE TOUCH A FILE OF MY PIECE: NO. MEASURED by git diff: the merged tree differs from the T55 head
+in ONE file, work/reports/lords_builder.md; src/sim/boss/lords and tests/sim/boss/lords are equal to LORD
+66 7351bd89 (an empty diff). My piece for the round after is that report file alone (the look and its row).
+
+MEASURED on c3317689, each alone, niced, GIT_NO_LAZY_FETCH=1
+- tsc --noEmit: exit 0 (10:32:25 to 10:32:42 PM MT).
+- my list (tests/sim/boss/lords, ridges, shards, sand-ridges, sweep-beam-wired, writers-named), 10:32:48
+  to 10:35:01 PM MT: 99 files passed, 1 skipped; 1500 passed, 0 failed, 19 skipped; 130.56 s.
+- the four whole rides (LORD_RIDE=all, lord-ride-by-play.test.ts), ALONE, 10:35:11 to 10:48:25 PM MT: 63
+  passed, 0 failed, 14 skipped, 791.72 s. NO RIDE MOVES: the 84 LORD RIDE lines are equal, line for line,
+  to those of trial/t54 (and so to LORD 65's and 66's).
+  SAID: at 10:47:56 PM I typed one read of the clock and of the ride's log while it ran, against "type
+  nothing while it runs"; it wrote nothing and the ride ended green 29 s later.
+NOT RUN: the build, the readers, plan-values, the whole npm test. No stored ride made anew.
+DISK: the merge's checkout took about 440 MB: 1701 MB free now (2,152 before the fetch). Under 3 GB,
+said; I stop under 1 GB.
+
+## THE LOOK, the lead's row of 9:50 PM MT: what draws the pale streak and the lord's pale body
+
+Written 9:57 PM MT, Dec 6 (clock read). No code; a report alone. Every figure is of my own probe
+(/tmp/scratch/v1_trace.mjs: the probe of the look with the weapons' shapes, the lord's hp and his statuses
+written a step, and a switch that empties build.weapons before the lord's fight): STATED, no test holds it.
+The tree: the same scratch join 57ba40dd (LORD 65 with the scene's ae9e1bda), never pushed.
+
+THE ONE RIDE WITH NO WEAPON IN HAND (V1, LA1.10, the computer): the lord's steps are the same (tell 86
+ridden, strike 21 steps, the hit on step 8, hp 100 to 72.568). The pictures of the two rides are EQUAL under
+the top strip on the tell's last step and the strike's steps 0, 1 and 2; from step 3 they differ only at
+the lord (his hit's show) and, on steps 9 to 19, where the streak is. Sheet: "V1 with and without the
+Greatsword - computer - true size" (steps 2, 3, 4, 9, 13, 17, 19, the two rides one above the other).
+
+(4) THE PALE STREAK IS THE GREATSWORD'S CUT. The rules' list of weapon shapes holds one shape on those
+steps: id 13, weapon greatsword, slot 0, a sector, live from tick 405 to 413, which is V1's strike steps
+9 to 17; the scene keeps it for two steps more (18 and 19). With no weapon no shape is listed and no streak
+is drawn. F1 (LA5.10): the same shape, live 405 to 413, there the strike's steps 33 to 41 (my "34 to 42"
+of the look was one step late).
+IT IS DRAWN OVER THE LORD'S MARK. The pixels at the seam, V1 strike step 13, the same pixel in the two
+rides: the mark's dark line stands at (36,8,18) with no weapon and reads (48,21,32) to (61,38,52) under
+the cut, on 226 pixels of it (step 10: 184; step 16: 73); the swept fill stands at (198,48,71) and reads
+up to (246,140,156) under the cut. WHY, read in the scene on the join: the sword's sector is listed twice
+(src/scenes/level/kinds.ts l.1620 to l.1643, SHAPES_REACH_UNDER_THE_MARKS: its reach on the ground under
+the marks; "The first listing stays where it is, over the bodies" by the lead's word quoted there, "the
+cut's arc stays over the bodies"), and that first listing is laid in the pass of model.ts l.4136, after
+the marks, the bodies and the knight. ENEMIES-lords.md l.31 says "draw marks above weapon ef[fects]". So
+by the lead's word of 9:50 PM it is a fault to list for the scene builder; it rests on the lead's own
+earlier word, so which of the two words stands is the lead's. NOT MINE TO CURE.
+
+(5) THE LORD'S PALE BODY ON STEPS 3 AND 4 IS THE HIT FLASH OF A BLEED'S TICK, not of a blow. The lord
+carries a Bleed of the Greatsword (status bleed: born tick 339, next 399, basis 9); at tick 399, the
+strike's step 3, his hp falls by 0.09 with no weapon shape listed, and he is pale on steps 3 and 4 (pale
+pixels in his box: 278 and 248 against 32 to 101 on the other steps). With no weapon there is no Bleed,
+his hp does not move and he is not pale (his box is equal in the two rides on steps 0 to 2 and differs on
+4515 pixels on step 3).
+SEEN WITH IT, the scene's, not asked: the sword's own blow of 9 at tick 405 (step 9) and the Bleed's next
+tick at 414 (step 18) show NO flash on him. My reading, read in the code and not ridden: the scene's cap
+on a body's flashes (model.ts l.1581 with kinds.ts l.2008, hitFlashMostPerS) holds back a flash that
+would begin too soon after the last, so a Bleed's small tick can take the flash a real blow would have had.
+Whether that is wanted is the lead's; no row asked.
+
+NOT RUN: F1 with no weapon in hand (its shape is read from the rules' list alone); the phones; any test.
+DISK: 2,156 MB free at 9:56 PM MT; the no-weapon ride's stills hold about 140 MB in /tmp/scratch.
+
+## THE LOOK of a lord's strike that stays after its hit: V1 and F1 filmed through a hit (the lead's order of 9:00 PM MT)
+
+Written 9:44 PM MT, Dec 6 (clock read). No code in this block; a report alone. EVERY FIGURE OF THE FILM IS OF MY
+OWN PROBE (/tmp/scratch/v1_hit.mjs, the capture mode, scene=game, the computer 1920 by 1080, the rider
+standing still): STATED, no test holds it. The tree filmed: a SCRATCH JOIN, local and never pushed
+(scratch/look65, 57ba40dd), of LORD 65 0899d9626e17d7b95719fd678410fb76ee733920 with the scene builder's
+ae9e1bda00fde911d0548aedab0b79ff3b5014cd. NOT the head of LORD 66 (the contract's 12d5bc7b is not in it).
+
+WHAT THE JOIN SHOWED RED: NOTHING. MEASURED on 57ba40dd, each alone: tsc exit 0; my list 9:07:54 to
+9:10:03 PM 99 files passed, 1 skipped, 1500 passed, 0 failed, 19 skipped; the readers to 9:26:33 PM 392
+files passed, 4203 passed, 0 failed, 40 skipped, 4 todo, 982.23 s. The merge itself had no conflict.
+
+THE SIX SHEETS (mailed; kept in /tmp/scratch/look65/sheets, not in the repo)
+- V1 through a hit - computer - true size - every step: 24 stills, the tell's last step, the strike's 21
+  steps (0 to 20), the first two of the recovery; a cut of 400 by 400 each.
+- V1 through a hit - computer - 300 percent - sheets 1 to 3 of 3: the same 24, each pixel three by three.
+- F1 through a hit - computer - true size: 20 stills: the tell's last, the strike by fours with every step
+  from 12 to 18, the last (44), the first two of the recovery; a cut of 720 by 620.
+- F1 through a hit - computer - 300 percent: steps 13 to 18, 30 and 44, round the rider.
+
+WHAT THE FILM SHOWS (STATED)
+- V1 Gate Sweep, LA1.10: tell 87 steps, strike 21. The hit lands on the strike's step 8 (tick 404: the
+  rider's hp 100 to 72.568, the hazard's word 'hurting' to 'spent'). The hazard stands live through step
+  20 and is gone on the recovery's first step. The swept part goes on widening to the whole fan.
+- F1 Boreal Sweep, LA5.10: tell 99 steps, strike 45. The hit lands on step 15 (tick 387: hp 100 to
+  60.33536); the beam goes on turning to the far edge through step 44 and is gone on the recovery's first.
+- No fault of the page in either ride (the probe's list of page errors is empty).
+
+MY OWN LIST OF FAULTS UNDER IT
+1. THE SPENT STRIKE IS PAINTED AS ONE THAT HURTS. V1: the commonest colour of the swept fill is (198,48,71)
+   on every step from 1 to 20, before the hit and after it; the rim keeps its two lines. F1: the beam's
+   (189,101,132) and the fan's (182,131,160) are the commonest of their kind on steps 8, 13, 14 (hurting)
+   and 15, 16, 20, 30, 44 (spent) alike. So for 12 steps (V1) and 29 steps (F1) the player is shown a live
+   danger that cannot hurt him. WHY: the scene writes the word on the item (WorldItem.seen, his ae9e1bda),
+   and no line of src/world/marks reads it on this join (MEASURED by git grep on the join). His contract
+   line says it: "A painter that does not read it lays the strike as one that hurts: more is warned of,
+   never less". NOT MINE TO CURE: the picture is the marks painter's. Whether a spent strike must look
+   other than a live one is the lead's to rule; my pick: yes for F1 (half a second of a beam that looks
+   deadly and is not teaches the wrong thing), V1 can ride as it is (a fifth of a second).
+2. F1: A RIDER HIT ONCE CAN RIDE THROUGH THE BEAM UNHURT while it still turns (29 steps). That is the plan
+   as written ("One damage event per card", l.34), and with fault 1 it is not told to the eye.
+3. V1: THE WHOLE PICTURE SHAKES through the strike, from its first step: the fan's left edge stands at x
+   795 on the tell's last step and between 788 and 806 on the strike's steps, the floor with it (a patch
+   of floor far from the fan moves by like amounts). Seen before the hit as well as after. Whether it is
+   meant I do not know (UNKNOWN); it is the scene's. It makes a step-by-step sheet look unsteady: the
+   cuts are of a fixed box, not followed.
+4. A PALE STREAK is drawn over the fan to the right of the rider: V1 steps 9 to about 18, F1 steps 34 to
+   42. It does not follow the hit (F1: 19 steps after it). My reading: the knight's own weapon; NOT TRACED
+   (UNKNOWN). It lies over the lord's mark.
+5. V1, strike step 0: the rim is wholly the pale line for that one step (4806 pixels of the pale colour
+   in the cut against about 1580 on the other steps); steps 3 and 4: the lord's body is pale grey. Both
+   seen, not traced (UNKNOWN whether meant).
+NOT A FAULT, said so that it is not asked again: the rider's white shape on the three steps after the hit
+and his white outline after it are the hit's own showing; the fan lies under the rider on every step.
+
+NOT RUN: the upright phone (the order names the computer); V5 and W2; a ride where the rider rides on
+after the hit; the film on LORD 66's head.
+A MEND: LORD 66's line of my list says 9:40:21 PM; the clock file says 9:40:20 PM. Mended in the block below.
+DISK: 2,279 MB free at 9:26 PM MT; the two films hold about 200 MB in /tmp/scratch.
+
 ## LORD 66: LORD 65 with the contract's 12d5bc7b merged (O1300 step two), cards.ts closed by hand; for T55
 
 Written 9:42 PM MT, Dec 6 (clock read). The lead's order of 9:22 PM MT (the dry cut of T55 found my 0899d962
@@ -20,7 +216,7 @@ MEASURED, each alone, niced, on cf6cb469
 - tsc --noEmit: exit 0.
 - The four whole rides (LA1.10), 9:27:31 to 9:40:14 PM, alone: 1 file, 63 passed, 0 failed, 14 skipped,
   760.04 s; 84 of 84 lines equal to those I measured on trial/t54 e962ba75 and on LORD 65 (diff exit 0).
-- My folders (lords, ridges, shards, sand-ridges) with sweep-beam-wired and writers-named, 9:40:21 to
+- My folders (lords, ridges, shards, sand-ridges) with sweep-beam-wired and writers-named, 9:40:20 to
   9:42:28 PM: 99 files passed, 1 skipped; 1500 passed, 0 failed, 19 skipped; 126.40 s.
 - The trailer check (git log origin/main..HEAD, origin/main set by hand to 6315bbcc): no empty middle field.
 NOT RUN on cf6cb469: the build; the readers; plan-values --check; the whole npm test.

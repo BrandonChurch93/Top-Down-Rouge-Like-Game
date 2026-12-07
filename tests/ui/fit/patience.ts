@@ -173,3 +173,31 @@ export const RIDES_LOOP_MS = 240_000;
  * never under the least of a test that reads the carried files.
  */
 export const patience = (walk: Walk): number => Math.max(READS_FILES_MS, WALK_TOOK_MS[walk] * TIMES_OVER);
+
+/**
+ * THE LIMIT OF A CASE THAT PLAYS A WHOLE STORED RIDE, A PICTURE A STEP, IS SIZED BY THE RIDE (the lead's orders of
+ * Dec 7, 2026, 4:44 and 4:50 AM MT: "a walk that plays a whole stored ride a picture a step wants a number of its
+ * own, sized by its measure"; "ONE named number of milliseconds a step and ONE function of the steps"; his ruling
+ * of Dec 3 on a walk's own number). `RIDES_LOOP_MS` stays the least: a short ride stands on it.
+ * `RIDE_STEP_TOOK_MS`: the slowest whole ride measured, in ms a step. MEASURED Dec 7, 2026, on the joined head
+ * 86ef8dca, each file alone, niced, on four cores, the iPad's window: the longest stored ride, of 46,401 steps,
+ * took 261,451 ms in tests/ui/ride-list.test.ts (floor reader 4) and 256,905 ms in tests/ui/words-made.test.ts
+ * (floor reader 3): 5.63 ms a step at the most, and both cases failed on the least limit with no assertion
+ * differing. The five shorter rides took 3.0 to 4.3 ms a step. In a crowd (three workers at once) a ride took
+ * about 1.6 times its time alone (STATED by floor reader 3).
+ * `RIDE_STEP_TIMES_OVER`: how many times over that measure a ride may take (the lead's pick: "four times over the
+ * slowest alone measure", which with the crowd leaves about two and a half times of room).
+ * THE NUMBER A STEP IS THE TWO TOGETHER: 5.63 times 4, 22.52 ms a step; the longest ride's limit 1,044,951 ms. It
+ * stands over the lead's floor of Dec 7, 5:05 AM MT: "sized on the LOADED case and not on the lone one: no less
+ * than 15 ms a step" (696,015 ms for 46,401 steps). The measures he rules on: the longest ride alone 251,170 to
+ * 261,451 ms; loaded, a ride of 39,304 steps took 258,048 ms against 153 to 156 s alone, a factor of about 1.65
+ * (MEASURED by floor reader 3 on 20350da9), so the longest ride in a whole run may want about 415 to 425 s
+ * (STATED by him, a sum). 22.52 ms a step is about 2.5 times that sum and about 4 times the lone run. G3's own
+ * run on four cores niced 15, each file alone: the longest ride 267.6 s in ride-list and 270.0 s in words-made.
+ * Numbers of these walks on a machine, none of the game.
+ */
+export const RIDE_STEP_TOOK_MS = 5.63;
+export const RIDE_STEP_TIMES_OVER = 4;
+
+/** The time limit of a case that plays a whole stored ride of so many steps, in ms, for the last argument of its `it`: never under the least of a test that rides the real loop. */
+export const ridePatience = (steps: number): number => Math.max(RIDES_LOOP_MS, Math.ceil(steps * RIDE_STEP_TOOK_MS * RIDE_STEP_TIMES_OVER));

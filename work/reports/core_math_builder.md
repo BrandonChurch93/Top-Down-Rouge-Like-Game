@@ -1,5 +1,150 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 49u: SOUND 49t over the second T55 trial head 657fe240, the deep rides on it; the kept rides' later measures written (Dec 6, 2026; written 11:59 PM MT, the clock read)
+
+The order. The lead, 11:33 PM, Dec 6: "THE SECOND T55 HEAD ...: trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52,
+tree 8af647f6e850fb1dcddfdbb18c733967aac6b264 ... It is NOT main ... YOUR ORDER: the deep rides once on it, alone,
+as ruled; say your free disk first; the result by mail with hours." And, 10:42 PM: "the later measure beside the
+earlier in your next rev, the figures unmoved, no rev for that alone."
+
+Commits over SOUND 49t c117e34d: 1189d7f7 (tests/sound/limits.ts, a comment alone: the later measures 195,875
+and 101,163 ms beside the earlier, with their run named; the two figures unmoved), c05699e5 (the merge of
+657fe240, fetched by its full sha with 3.7 GB free, said to the lead before the fetch; its tree read as
+8af647f6; automatic, no conflict), and this report. src/data/MANIFEST.json not moved by me.
+
+MEASURED:
+- THE MERGE: it holds the first head 9909ab68 (git merge-base --is-ancestor) and brought six paths, the six the
+  lead named, none of mine (git diff --cached --name-only at the merge). The merged tree differs from the
+  second head's in three paths, all mine: tests/sound/deaf.test.ts, tests/sound/limits.ts and this report.
+- THE HANDED TREE c05699e5, one chain alone on this machine, niced: 11:33:34 to 11:40:07 PM tsc 0; the quick
+  list (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files, 446 passed, 0 failed, 0
+  skipped, 352.75 s; npm run build 0. THE DEEP FILE (SOUND_DEEP=1), once, 11:40:07 to 11:58:39 PM: 82 passed, 0
+  failed, 64 rides, 1,110.53 s; 1,246 kinds, 814 heard, 432 deaf, 22 listed, none outside the list. Free disk
+  3.7 GB after it; git status clean. This report is the one file that differs from the measured tree.
+- NO STORED RIDE MOVES, LEVELS 4, 7 AND 10 AMONG THEM, and none was made anew: the 68 lines the deep file says
+  of its rides (each of the 64 rides with its ticks, end, signals and kinds) are byte for byte those of SOUND
+  49's deep run on main 6315bbcc, and the quick list's 23 lines byte for byte too (one md5 each of the two
+  logs' lines, sorted). deaf.json, owed.json, owed-arms.json, owed-calls.json as they stood.
+- The trailer check (the lead's format): 375 commits over main 6315bbcc, the trial's among them, 0 with an empty trailer; 9 over the second head, 0 empty (counted with this report's two commits).
+
+NOT RUN:
+- The whole npm test (the lead's rule; his readers run it on the trial).
+- SOUND_KEPT=1 and every other switch on this tree; the tools. The kept rides' last run is SOUND 49's, on
+  68998e4d over main 6315bbcc: the limits' comment moved since, no code of theirs.
+
+PICKS: none new (54).
+
+NOT DONE: none of this order. The rest as SOUND 47 lists it.
+
+## SOUND 49t: SOUND 49 over the T55 trial head 9909ab68 (trial/t55, not main yet) (Dec 6, 2026; written 10:49 PM MT, the clock read)
+
+The order. The lead, 10:42 PM: "the T55 trial head is trial/t55 9909ab68e4cf39ee658bd6d89d853088275ffc59 (tree
+af3f8ad4ca556c909c8a5f8a1e9bdcb4c039b688 ...; it is NOT main yet). Fetch it by its full sha, merge it under
+SOUND 49 (never rebase, never force), run your quick list, and mail me ONE sha with whether the merge touched a
+file of yours and whether a stored ride moves. Make no stored ride anew."
+
+Commits over SOUND 49 f970c32a: c5b6c348 (the merge of 9909ab68, fetched by its full sha with 4.2 GB free, its
+tree read as af3f8ad4; automatic, no conflict), and this report. src/data/MANIFEST.json not moved by me.
+
+MEASURED:
+- THE MERGE TOUCHED NO FILE OF MINE: git diff --cached --name-only at the merge named 845 paths, none of
+  src/sound, tests/sound or this report; git diff --name-only f970c32a c5b6c348 over those paths and
+  src/data/MANIFEST.json names nothing. The trial holds SOUND 47m 0077f1b1 and SOUND 48 f27e7c35 (git
+  merge-base --is-ancestor) and not SOUND 49; the merged tree differs from the trial's in three paths, all
+  SOUND 49's: tests/sound/deaf.test.ts, tests/sound/limits.ts and this report (git diff --name-only 9909ab68
+  c5b6c348).
+- THE HANDED TREE c5b6c348, one chain alone on this machine, niced, 10:42:44 to 10:49:18 PM: tsc 0; the quick
+  list (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files, 446 passed, 0 failed, 0
+  skipped, 342.89 s; npm run build 0. Free disk 3.7 GB after it; git status clean. This report is the one file
+  that differs from the measured tree.
+- NO STORED RIDE MOVES, AND NONE WAS MADE ANEW: the tests that hold tests/sound/owed.json, owed-arms.json,
+  owed-calls.json and deaf.json against the rides are green with the files as they stood; the 23 lines the
+  sound's tests say of their rides in the quick list (each first level's ride with its ticks, end, signals and
+  kinds; the owed lists; 439 kinds, 304 heard, 135 deaf, 22 listed; 6 lines of 5 of 72 middle bosses of 990
+  lines; 0 of 42 arms of 165 lines) are byte for byte those of SOUND 49's chain on main 6315bbcc (one md5 of
+  the two logs' lines, sorted).
+- The trailer check (the lead's format): 361 commits over main 6315bbcc, the trial's among them, 0 with an
+  empty trailer; 5 over the trial head, 0 empty (counted after this report's commit).
+
+NOT RUN:
+- The whole npm test (the lead's rule; his readers run it on the trial in quarters).
+- On the merged tree: the deep file (SOUND_DEEP=1), SOUND_KEPT=1 and every other switch; the tools. So "no
+  stored ride moves" is held for the first level of each land, the middle bosses, the arms and the calls, and
+  NOT for the levels beyond the first: deaf.json's words sent only there are unmeasured on this tree.
+
+PICKS: none new (54).
+
+NOT DONE: the later measures (195,875 and 101,163 ms) beside the earlier in tests/sound/limits.ts, in my next
+rev of the sounds (the lead's yes, 10:42 PM). The rest as SOUND 47 lists it.
+
+## SOUND 49: the kept rides' two named limits, a land's last level 600,000 ms and the others 300,000 ms (Dec 6, 2026; written 10:39 PM MT, the clock read)
+
+The order. The lead, 8:51 PM: "YES to a named limit of their own for the kept rides in tests/sound/limits.ts,
+since they ride only under their switches; but TWO named figures, not one for all, each about three times its
+slowest measure alone with the measure written beside it: the tenth levels (your slowest 182,751 ms) 600,000 ms;
+the other levels (your slowest 92,421 ms) 300,000 ms. In a rev of its own AFTER SOUND 48, so the red of 48 stays
+readable. No kept ride is dropped or cut short."
+
+Commits over SOUND 48 f27e7c35: ba25358f (RED), 68998e4d (GREEN), and this report. src/data/MANIFEST.json not
+moved by me. Written only in tests/sound/limits.ts, tests/sound/deaf.test.ts and this report.
+
+WHAT IT HOLDS:
+- tests/sound/limits.ts: SOUND_KEPT_LAST_LIMIT_MS = 600,000 and SOUND_KEPT_LIMIT_MS = 300,000, the ruling
+  quoted, each with its slowest measure beside it (182,751 ms and 92,421 ms) and where the measures are from.
+  SOUND_TEST_LIMIT_MS (240,000) is unmoved and is still the limit of every other test of the sound.
+- tests/sound/deaf.test.ts: limitOf(plan), the limit of a ride's own test: the sound's for a knight who may
+  fall; for a knight kept alive the longer on a land's last level, the other on any other level. Each ride's
+  test is given it (the third word of `it`), and holds inside itself that the limit it stands under is that one
+  (the runner's own task.timeout). All three kinds of kept rides take them: SOUND_KEPT, SOUND_REST_KEPT,
+  SOUND_KEPT_AWAY, and the tool.
+- A test with no ride, in every run: on every level of the data a knight who may fall has the sound's limit, a
+  kept one the limit ruled; the three figures stand in their order; a land's last level is not its first.
+- No kept ride dropped or cut short: PLANS and every list of levels are unmoved; deaf.json unmoved.
+
+MEASURED (each run alone on this machine, niced, but where I say otherwise):
+- RED, ba25358f, tests/sound/deaf.test.ts alone with no switch, 9:19:42 to 9:25:30 PM (tsc 0): 1 failed, 33
+  passed (34), 344.62 s. The one failed test is the new one, by its words: every level "kept alive: 240000 ms,
+  not 300000", the last of each land "not 600000".
+- THE HANDED TREE 68998e4d, one chain alone, 9:26:26 to 10:38:33 PM: tsc 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files, 446 passed, 0 failed, 0 skipped, 349.37 s (445 on
+  SOUND 48: the one new test) (439 kinds on 16 rides, 304 heard, 135 deaf, 22 listed: as SOUND 48); npm run build 0; the deep file (SOUND_DEEP=1) 82 passed, 0 failed, 64 rides, 1,124.88 s (1,246 kinds, 814 heard, 432 deaf, 22 listed, none outside
+  the list: as SOUND 48; 81 tests there); THE KEPT RIDES
+  (SOUND_KEPT=1, each test's time printed) 9:51:46 to 10:38:33 PM: 58 passed, 0 failed, 40 rides (16 of the first levels, 24 kept), 2,805.25 s;
+  2,202 kinds, 1,399 heard, 803 deaf, 22 listed, none outside the list. Each of the 24 kept rides held inside
+  its own test that it stood under the limit ruled for it, 600,000 ms on the 8 last levels and 300,000 ms on
+  the 16 others. THE LONGEST KEPT RIDE ON THIS TREE: LA8.10 at, kept alive, 195,875 ms (the last levels
+  128,168 to 195,875 ms); the longest of the other levels LA8.4, 101,163 ms (64,108 to 101,163 ms). Free disk 4.2 GB; git status clean. Beside it: writes of
+  this draft and reads of logs outside the clone. This report is the one file that differs from the measured
+  tree.
+- The trailer check before the push (git log 6315bbcc..HEAD, the lead's format): 16 commits over main, 0 with an empty trailer (counted after this report's commit).
+
+NOT RUN:
+- The whole npm test (the lead's rule).
+- SOUND_REST_KEPT=1 and SOUND_KEPT_AWAY=1: their rides take the new limits by the same line, held by the test
+  with no ride on every level; no ride of theirs was ridden under them. SOUND_REST, SOUND_SEED (no kept ride in
+  them); the tool (SOUND_DEAF_WRITE=1).
+
+STATED / UNKNOWN:
+- The two figures are the lead's, about three times the slowest measure of each kind in ONE run alone
+  (SOUND 47's kept run). The kept rides of the levels the review does not sample (SOUND_REST_KEPT) and the away
+  rider's have no time of that run: that 300,000 ms and 600,000 ms hold them as widely is STATED, not measured.
+- THE MEASURES BESIDE THE FIGURES IN tests/sound/limits.ts ARE SOUND 47's (182,751 and 92,421 ms, on 7f7a53e3,
+  as the ruling names them, with their run named). This rev's own kept run, on the landed main 6315bbcc, is a
+  little slower: 195,875 and 101,163 ms. The limits are 3.06 and 2.97 times those. Whether the landed main or
+  the machine moved them is UNKNOWN: one run of each. The comment is not rewritten in this sha, so that the
+  handed tree is the measured one; my pick is to write the later measure beside the earlier in the next rev of
+  the sounds, the figures unmoved.
+- The kept run's kinds (2,202; 1,399; 803) are not SOUND 47's on 7f7a53e3 (2,194; 1,390; 804): the landed main
+  stands between them, as it moved the deep rides' kinds (SOUND 47m). Not traced further.
+- vitest 5.1.2 fails a test that blocks past its limit when it returns and does not stop it (a probe of mine,
+  held by no test): a longer limit lengthens no run that was green.
+
+PICKS: 1 new (54): tests/sound/deaf.test.ts, limitOf: "the tenth levels" of the ruling read as the last
+level of each land by the data (game-plan/GAME-PLAN-systems.md l.50, "8 lands of 10 levels each"), so that no
+level's number is typed. To undo: LAST_LEVELS alone.
+
+NOT DONE: the rest as SOUND 47 lists it.
+
 ## SOUND 48: no ride where a file is read, in owed, arms, hunt, buzz and acts (the map's row O1556, the rest of it), over the landed main 6315bbcc (Dec 6, 2026; written 9:17 PM MT, the clock read)
 
 The order. The lead, 7:30 PM: "YES, the same cure red first for owed.test.ts, arms.test.ts and hunt.test.ts l.93

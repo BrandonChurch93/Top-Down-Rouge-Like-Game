@@ -46,7 +46,7 @@ import { CLIP_ROUTES, CONFIG, configWindows, kindOf, secondOfStep, stepOfSecond,
 import { ROUTE_PAGE_NEEDS, routeWalk } from './views.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { BOTS, dropMeasures, endScreen, fallMeasures, firstMomentOf, flashMeasures, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
+import { BOTS, chestShowOf, dropMeasures, endScreen, fallMeasures, firstChestFault, firstMomentOf, flashMeasures, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -172,11 +172,19 @@ export const PLAN = {
     rider: 'none',
     views: {
       still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results', clip: 'chestIntoEvolution',
-      still5: 'defeatInRing', still6: 'defeatInRing', still7: 'defeatInRing', still8: 'defeatInRing', still9: 'defeatInRing', still10: 'defeatInRing',
+      // THE DEFEAT INSIDE A RING WAITS (the lead's word of Dec 7, 2026, 2:54 AM MT, "C": "Seed 20261202 stays in
+      // every window; the four views of Defeat in a ring (screens-run still5 to still8) WAIT this round, waitsOn
+      // written back in the config ... made by your way A in the round after"): on the movers' join f53f743e the
+      // rider who has bought nothing passes the Powder-Badger's fight of the middle level on seed 20261202 (wide)
+      // and dies later outside a ring, so the seed's ride lacks the view, and by the rule of the one seed the
+      // seed would be passed over in every window. still5 to still8 (`defeatInRing`, one a window) and still9
+      // and still10 (the same rule with the list turned, on the two phones) are out of the plan; the config says
+      // on what each waits. To undo: write the six back here, each `defeatInRing`, and in `level` below, each
+      // MIDDLE_OF_LAND, and set `screens-run` again; way A is to let them ride apart (`apart`), each from the
+      // first later seed whose ride of the level in its window ends in a ring.
       still11: 'knightThrown', still12: 'knightThrown', still13: 'knightThrown', still14: 'knightThrown',
     },
     level: {
-      still5: MIDDLE_OF_LAND, still6: MIDDLE_OF_LAND, still7: MIDDLE_OF_LAND, still8: MIDDLE_OF_LAND, still9: MIDDLE_OF_LAND, still10: MIDDLE_OF_LAND,
       still11: MIDDLE_OF_LAND, still12: MIDDLE_OF_LAND, still13: MIDDLE_OF_LAND, still14: MIDDLE_OF_LAND,
     },
     clipSeconds: 20,
@@ -589,7 +597,7 @@ async function ride(units, cfg, rules, ask) {
   const land = landOf(rules.data, bots.everyLevel, level);
   const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land, (l) => bots.levelFactsOf(l, rules.data).lord);
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
-  const measures = { ...(await traceMeasures(rules)), ...(await flashMeasures(rules)), picture: await pictureMeasures(rules) };
+  const measures = { ...(await traceMeasures(rules)), ...(await flashMeasures(rules)), picture: await pictureMeasures(rules), chestShow: await chestShowOf(rules) };
   // What the rule of the knight thrown is asked with: the death moment and the call of his flight, of the data and the rig.
   const fall = { ...fallMeasures(rules, io), ...(await dropMeasures(rules)) };
   // What each window must show, over the units: [{ unit, view, rule }].
@@ -612,10 +620,14 @@ async function ride(units, cfg, rules, ask) {
   const rideOnce = async (rider, window, seed, level) => {
     const start = await windowStart(rules, cfg, window);
     const began = process.hrtime.bigint();
-    const replay = await recordRide(rules, io, { level, rider, seed, start, buildCommit: ask.buildCommit });
+    // The judged rider waits through the show of the first chest of each ride (the lead's order of Dec 6, 2026,
+    // 9:35 PM MT; tools/lib/judged-ride.mjs, waitingRun), and the ride played again from its file must say so.
+    const replay = await recordRide(rules, io, { level, rider, seed, start, buildCommit: ask.buildCommit, waitsFirstChest: true });
     const again = checkFile(rules, replay);
     if (!again.equal) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}) does not play again from its file: ${differenceWords(again)}`);
-    const { trace, state } = traceOf(rules, replay, measures);
+    const { trace, state, firstChest } = traceOf(rules, replay, measures);
+    const unwaited = firstChestFault(firstChest);
+    if (unwaited !== null) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}): ${unwaited}`);
     const end = await endScreen(rules, io, state);
     const wayOut = await wayOutOf(rules, io, state);
     const seconds = Number(process.hrtime.bigint() - began) / 1e9;
@@ -839,7 +851,7 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
   const lines = [
     '# The replays of the judged list',
     '',
-    'The replay each fixed view of the judged list comes from (kit/07-QUALITY-BAR.md l.97; the list: `npm run view -- --list`). Each is one ride of a rider of `bots/` in the window its views are judged in, with that window\'s camera rectangle and cap row. The rides are of one seed, the same in every window; a ride that is of another seed says under its line for which view and by which ruling. This file and the replays are written by one command and by nothing else:',
+    'The replay each fixed view of the judged list comes from (kit/07-QUALITY-BAR.md l.97; the list: `npm run view -- --list`). Each is one ride of a rider of `bots/` in the window its views are judged in, with that window\'s camera rectangle and cap row. At the first chest of a ride the rider waits through the chest\'s show as a player who presses nothing does: the replay holds the one skip the game itself sends as the show ends, and his Collect after it; at every later chest he presses as soon as the rules take a press. The rides are of one seed, the same in every window; a ride that is of another seed says under its line for which view and by which ruling. This file and the replays are written by one command and by nothing else:',
     '',
     '    node tools/judged.mjs --set <unit>[,<unit>]',
     '',
@@ -945,7 +957,7 @@ async function check() {
   const hz = rules.data.stepHz;
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const traces = new Map();
-  const measures = { ...(await traceMeasures(rules)), ...(await flashMeasures(rules)), picture: await pictureMeasures(rules) };
+  const measures = { ...(await traceMeasures(rules)), ...(await flashMeasures(rules)), picture: await pictureMeasures(rules), chestShow: await chestShowOf(rules) };
   const fall = { ...fallMeasures(rules, io), ...(await dropMeasures(rules)) };
   const faults = [];
   let held = 0;
@@ -997,6 +1009,13 @@ async function check() {
     // call of the check: only what the hands told is read).
     const said = new Map((existsSync(at(README)) ? rideReadings(readFileSync(at(README), 'utf8')) : []).map((r) => [`${FOLDER}/${r.name}`, r.wayOut]));
     for (const [path, played] of traces) {
+      // The wait through the first chest's show: a replay of the list is a judged rider's (firstChestFault).
+      // PICK (the lead's order of Dec 6, 2026, 9:35 PM MT, "the judged rides are recorded anew ONCE ...; on that
+      // recording the judged rider WAITS THROUGH THE SHOW OF THE FIRST CHEST of each ride"; game-plan/ holds no
+      // line of the judged rider): a ride of the list that does not wait is a fault of the check, so the rides
+      // recorded before the order fail it until that one recording. To undo: drop these three lines.
+      const unwaited = firstChestFault(played.firstChest);
+      if (unwaited !== null) faults.push(`${path}: ${unwaited}; ride it again (node tools/judged.mjs --set <unit>)`);
       const now = wayOutWords(await wayOutOf(rules, io, played.state));
       const then = said.get(path);
       if (then === undefined || wayOutWords(then) !== now) faults.push(`${path}: ${README} ${then === undefined ? 'holds no way-out reading of it' : `says "${wayOutWords(then).trim()}"`}, and the replay played again gives "${now.trim()}"`);

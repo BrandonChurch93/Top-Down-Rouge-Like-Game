@@ -1,11 +1,146 @@
 [
-  {
-    "file": "t1_look",
-    "piece": "look",
-    "take": 1,
-    "at": "Dec 6, 2026, 5:12 PM MT",
-    "model": "gpt_image_2_6_flare",
-    "kept": true,
-    "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-4 of Round 5 (there named the Giant Sun-Wheel): the same bladed wheel of blackened bronze and gold with the carved stone eye at the hub. STATED, my eye: SIX spokes and six blades, as the card says, where EN38-4 has four spokes; it stands upright on its lowest blades and is turned a little, its face an oval somewhat narrower than it is high, the rim's thickness showing on the LEFT, not on the right as asked; the eye is open with an upright gold pupil. It is turned less than the three-quarter view asked: the face is still close to round. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
-  }
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:12 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-4 of Round 5 (there named the Giant Sun-Wheel): the same bladed wheel of blackened bronze and gold with the carved stone eye at the hub. STATED, my eye: SIX spokes and six blades, as the card says, where EN38-4 has four spokes; it stands upright on its lowest blades and is turned a little, its face an oval somewhat narrower than it is high, the rim's thickness showing on the LEFT, not on the right as asked; the eye is open with an upright gold pupil. It is turned less than the three-quarter view asked: the face is still close to round. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pace",
+  "piece": "pace",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1919x820 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutintell",
+  "piece": "cutin-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2009x783 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinstrike",
+  "piece": "cutin-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2016x780 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncetell",
+  "piece": "pounce-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncerecovery",
+  "piece": "pounce-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2079x756 where 16:9 was asked; 6 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "figure 4 stands on the right edge of the canvas: 37 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2137x736 where 16:9 was asked; 4 figures stand apart; 37 solid pixels on a canvas edge."
+ },
+ {
+  "file": "t1_cutinrecovery",
+  "piece": "cutin-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "the picture came back empty: no figure on it (55,935 B) MEASURED: the tool gave 2172x724 where 16:9 was asked; 0 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_flinch",
+  "piece": "flinch",
+  "take": 2,
+  "at": "Dec 6, 2026, 6:26 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_cutinrecovery",
+  "piece": "cutin-recovery",
+  "take": 2,
+  "at": "Dec 6, 2026, 6:26 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "figure 4 stands on the right edge of the canvas: 11 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; 13 solid pixels on a canvas edge."
+ },
+ {
+  "file": "t3_cutinrecovery",
+  "piece": "cutin-recovery",
+  "take": 3,
+  "at": "Dec 6, 2026, 6:28 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ }
 ]

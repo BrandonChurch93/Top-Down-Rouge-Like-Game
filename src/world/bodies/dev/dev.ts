@@ -53,7 +53,7 @@ import type { Moment } from '../clip';
 import { PAINTED, bodyLines, furtherPictures, installBodies, plainLines } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
-import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, paintedAs, thawTimes, FLASHING_OFF, FLASHING_REDUCED, veteranRing, THAW_OF_DEATH } from '../plan';
+import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, paintedAs, reducedHitTint, thawTimes, FLASHING_OFF, FLASHING_REDUCED, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
@@ -221,8 +221,12 @@ type FlashAs = 'made' | 'stored' | 'none';
 type FlashKind = 'white' | 'wash' | 'other';
 /** The most places of one picture's flashes that are kept for a proof's crops: the page's own, no number of the game. */
 const FLASH_PLACES = 2000;
-/** No tint (the contract's `picture`: 0xffffff for none), which is the hit's white shape's colour. */
+/** No tint (the contract's `picture`: 0xffffff for none): the colour of the hit's shape before addendum 047 gave it a setting. */
 const PLAIN_TINT = 0xffffff;
+/** The colour a painter lays a hit's shape in (../plan.ts, reducedHitTint: the setting HitFlash_rgb, addendum 047): how the page tells a hit's shape from a line round a body. */
+const hitTint = (): number => reducedHitTint().rgb;
+/** Whether a shape of a flash laid in this colour is a hit's own: the pulse's colour, or no tint (a painter of the giants' painter's lays its whole shape plain until his own wiring of addendum 047). */
+const isHit = (tint: number): boolean => tint === hitTint() || tint === PLAIN_TINT;
 const noFlash = (): { made: number; stored: number; dropped: number; white: number; wash: number; other: number; at: { x: number; y: number; kind: FlashKind }[] } => ({ made: 0, stored: 0, dropped: 0, white: 0, wash: 0, other: 0, at: [] });
 let flashLaid = noFlash();
 const isFlashFrame = (name: string): boolean => name.slice(name.indexOf('/') + 1).startsWith(FLASH.prefix);
@@ -297,7 +301,7 @@ const VEIL_WAYS: readonly (readonly { add: boolean; whole: boolean }[])[] = [
 function darkEdged(name: string, tint: number): { t: Texture; lays: readonly { add: boolean; whole: boolean }[] } | null {
   const from = madeFrom(name);
   if (from === null) return null;
-  const lays = tint === PLAIN_TINT ? Array.from({ length: edgeDark.hit }, () => ({ add: true, whole: false })) : tint === iceVeil().rgb ? VEIL_WAYS[edgeDark.veil]! : [];
+  const lays = isHit(tint) ? Array.from({ length: edgeDark.hit }, () => ({ add: true, whole: false })) : tint === iceVeil().rgb ? VEIL_WAYS[edgeDark.veil]! : [];
   if (lays.length === 0 || frameInfo(from)?.baked !== true) return null;
   const t = frame(from);
   return t ? { t, lays } : null;
@@ -322,7 +326,7 @@ function laySprite(row: Container, t: Texture, name: string, x: number, y: numbe
 function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
   const { shapeOf, ...wordless } = sink;
   const note = (x: number, y: number, colour: number): void => {
-    const kind: FlashKind = colour === PLAIN_TINT ? 'white' : colour === iceVeil().rgb ? 'wash' : 'other';
+    const kind: FlashKind = isHit(colour) ? 'white' : colour === iceVeil().rgb ? 'wash' : 'other';
     flashLaid[kind]++;
     if (flashLaid.at.length < FLASH_PLACES) flashLaid.at.push({ x, y, kind });
   };
@@ -2095,6 +2099,14 @@ function ringLightAs(how: RingHow): number {
   const ring = veteranRing();
   return how === 'gold' ? eliteRim().goldRgb : how === 'half' ? mixRgb(ring.lightRgb, ring.darkRgb, HALF_UNIT) : ring.lightRgb;
 }
+/**
+ * What a sheet of the hit's colour says, every value read by its name: the hit's shape as on lays it today (plain, no tint), the
+ * two pale warm colours the plan's data holds for a line round a body (veteran_ring_light_rgb, edge_ivory_rgb; ../plan.ts), and the
+ * capped shape of reduced and of a boss (../plan.ts, reducedHitTint: its colour, its share of on's, its ticks).
+ */
+function hitColours(): { plain: number; pulse: number; ringLight: number; edgeIvory: number; capped: { rgb: number; alpha: number; ticks: number } } {
+  return { plain: PLAIN_TINT, pulse: hitTint(), ringLight: veteranRing().lightRgb, edgeIvory: edgeAndShadow().ivoryRgb, capped: reducedHitTint() };
+}
 /** What a sheet of the ring's lever says of the lines, every value the plan's by its name (../plan.ts): the colours, the widths in px, and the light line's colour under each word. */
 function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number; darkPx: number }; ring: { lightRgb: number; darkRgb: number; lightPx: number; darkPx: number; fromLevel: number }; edgeDarkRgb: number; lightAs: Record<RingHow, number> } {
   const rim = eliteRim(), ring = veteranRing();
@@ -2114,12 +2126,16 @@ function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number;
  * (its keys, an elite's rim), `e` the outline's frames; a measure's stills lay one or two of them. The stills of one list of bodies are
  * of one size whatever the lever and the parts: the room is the list's as built. A body named `veteran` carries the veteran's bit
  * on its item, as the scene sets it from the land's level of a veteran on; `ring`: the veteran ring's lever (RingHow).
+ * A body named `flash` carries the flag of a hit on its item (FLAG.flash), as the scene sets it for the hit's time. `hit`: A LEVER OF
+ * THE PAGE FOR A SHEET, NOT BUILT, nothing of the game: `flashing` the player's word handed to the painters (absent: none, which is
+ * on), `rgb` the colour the hit's own shape is laid in where a painter lays it plain (its white shape under on, and the capped shape
+ * under reduced, which is on's colour: ../plan.ts, reducedHitTint); absent, as the painters lay it. `hitLays` counts those shapes.
  */
-async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built'): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number }> {
+async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean; flash?: boolean }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built', hit: { flashing?: string; rgb?: number } | null = null): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number; hitLays: number }> {
   const bit = veteranBit();
   if (bit === 0 && bodies.some((b) => b.veteran === true)) throw new Error('the world\'s flags carry no veteran bit: no item can say a veteran');
   const ringLight = veteranRing().lightRgb, ringAs = ringLightAs(ring);
-  let ringLays = 0;
+  let ringLays = 0, hitLays = 0;
   const painters = bodies.map((b) => {
     const big = BIG_LINES.find((l) => l.look === b.look && l.form === b.form);
     const small = big ? null : BODIES.find((x) => (x.part === b.look || x.id === b.look) && x.forms.includes(b.form)) ?? null;
@@ -2133,6 +2149,7 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     now: 0, widthPx: win.widthPx, pixelL: 1 / px,
     ...(win.heightPx === undefined ? {} : { heightPx: win.heightPx }),
     ...(win.capRow === undefined ? {} : { capRow: win.capRow }),
+    ...(hit?.flashing === undefined ? {} : { flashing: hit.flashing }),
     add: (_shape: string, x: number, y: number, sx: number, sy: number) => add(x, y, Math.hypot(sx, sy) * HALF_UNIT),
     picture,
     // the word (worded): a made flash, the lines of an elite's rim and of a veteran's ring, under its flash frame's name
@@ -2140,7 +2157,7 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   } as unknown as WorldSink);
   const itemOf = (n: number, ox: number, oy: number): WorldItem => {
     const b = bodies[n]!;
-    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: b.veteran === true ? bit : 0, picture: painters[n]!.picture } as WorldItem;
+    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: (b.veteran === true ? bit : 0) | (b.flash === true ? FLAG.flash : 0), picture: painters[n]!.picture } as WorldItem;
   };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   const reach = (x: number, y: number, r: number): void => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };
@@ -2210,19 +2227,22 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     // eliteLines): the page lays the same shape at the same place in the colour the lever names, and counts what it laid so
     const ringLine = name.includes('/flash-') && tint === ringLight;
     if (ringLine) ringLays++;
+    // THE HIT'S LEVER: the hit's own shape is a flash frame laid in the pulse's colour (hitTint): the page lays it in the colour the lever names
+    const hitShape = name.includes('/flash-') && isHit(tint);
+    if (hitShape) hitLays++;
     const s = new Sprite(t);
     s.anchor.set(ax, ay);
     s.position.set(x * px, y * px);
     s.scale.set((sx * px) / t.width, (sy * px) / t.height);
     s.rotation = rot;
-    s.tint = ringLine ? ringAs : tint;
+    s.tint = ringLine ? ringAs : hitShape && hit?.rgb !== undefined ? hit.rgb : tint;
     s.alpha = alpha;
     row.addChild(s);
     if (!edge && !shadow && !name.includes('/flash-')) frames.push(name);
   }) as WorldSink['picture'];
   for (let n = 0; n < bodies.length; n++) painters[n]!.painter(itemOf(n, at.x, at.y), sinkOf(picture, () => { throw new Error('a free body laid a shape: the outline\'s still lays pictures alone'); }));
   app.renderer.render(app.stage);
-  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames, ringLays };
+  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames, ringLays, hitLays };
 }
 /** How far a body walks in one tick at its own pace of the plan, in L: its roster's gait (../plan.ts, bodyOfPlan) by the setting speed_<gait>. */
 function thawStepL(id: string, elite: boolean): number {
@@ -2246,7 +2266,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToSeen, actOf, fullestThrough, crowdNow,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToSeen, actOf, fullestThrough, crowdNow,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
