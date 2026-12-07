@@ -41,6 +41,8 @@ import type { Bounds, Hazard, Solid } from '../../../../src/sim/contract/types';
 import { createLevelScene } from '../../../../src/scenes/level/index';
 import type { LevelView } from '../../../../src/scenes/level/view';
 import { levelId } from '../../../../src/sim/contract/data';
+import { longSize } from '../../../../src/sim/field/solids';
+import { solidCapsule } from '../../../../src/sim/contract/index';
 import { ANY, enter, frameInfo, install, lookFor, register } from '../../../../src/world/index';
 import type { WorldDoor } from '../../../../src/world/index';
 import { hudTopShareOf } from '../../../../src/ui/hud-top';
@@ -352,6 +354,17 @@ const blockDev = {
     shown = null;
     return { end, ran, rider: { x: sim.state.rider.pos.x, y: sim.state.rider.pos.y } };
   },
+  /**
+   * The sizes the rules give a standing stone of each class (src/sim/field/solids.ts: the two radii by their
+   * settings; the Long solid's capsule by the contract's solidCapsule from its length and depth, lying along x here). Read only: for the
+   * stills of the stones' shadows under a mark (stone-mark-still.mjs), which lay one of each as a stand-in.
+   */
+  stoneSizes(): { small: number; medium: number; long: { half: number; r: number } } {
+    const size = longSize();
+    const lying = solidCapsule(0, 0, size.length, size.depth, 0);
+    if (lying.kind !== 'capsule') throw new Error('the rules\' Long solid is no capsule');
+    return { small: settingNumber('prop_small_radius_L'), medium: settingNumber('prop_medium_radius_L'), long: { half: Math.hypot(lying.hx, lying.hy), r: lying.r } };
+  },
   solidsAll(): { class: string; x: number; y: number; reach: number }[] {
     return (need().state.field.solids ?? []).map((s) => ({ class: s.class, x: s.shape.x, y: s.shape.y, reach: s.shape.r + (s.shape.kind === 'capsule' ? Math.hypot(s.shape.hx, s.shape.hy) : 0) }));
   },
@@ -387,7 +400,7 @@ const blockDev = {
    * A STAND-IN (see the head of the file): the scene is shown a copy of the state with a round solid of the
    * class `barrier` at each place of `lay`, wearing the piece named. `false`: the run's own state again.
    */
-  blocks(lay: { x: number; y: number; show: BlockShow; beside?: 'small' | 'medium'; long?: { hx: number; hy: number; r: number; tint: RaisedTint | 'ruin'; tall?: number } }[] | false, shadow = true, marks?: { at: { x: number; y: number }; laneL: number; ringFromL: number; tellTicks: number }, lanes?: { x: number; y: number; hx: number; hy: number; w: number; tellTicks: number }[]): { ids: number[]; r: number; marks: number } {
+  blocks(lay: { x: number; y: number; show: BlockShow; beside?: 'small' | 'medium'; long?: { hx: number; hy: number; r: number; tint: RaisedTint | 'ruin'; tall?: number } }[] | false, shadow = true, marks?: { at: { x: number; y: number }; laneL: number; ringFromL: number; tellTicks: number; only?: 'lane' | 'ring' }, lanes?: { x: number; y: number; hx: number; hy: number; w: number; tellTicks: number }[], raised = false): { ids: number[]; r: number; marks: number } {
     const st = need().state;
     worn.by.clear();
     worn.rows.clear();
@@ -418,8 +431,9 @@ const blockDev = {
       const lane = { kind: 'box' as const, x: marks.at.x - marks.laneL / 2, y: marks.at.y, hx: marks.laneL / 2, hy: 0, w: r };
       const ring = { kind: 'ring' as const, x: marks.at.x, y: marks.at.y + marks.ringFromL, rInner: marks.ringFromL - r, rOuter: marks.ringFromL + r };
       let hid = st.hazards.reduce((m, h) => Math.max(m, h.id), 0) + 1;
-      hazards.push({ ...told, id: hid++, attack: 'Swoop', shape: lane, mark: { kind: 'stampede', shape: lane, from: tick - marks.tellTicks } });
-      hazards.push({ ...told, id: hid++, attack: 'Call', shape: ring, mark: { kind: 'ring', shape: ring, from: tick - marks.tellTicks } });
+      // `only`: one of the two alone (the sheet of the lying block's shadow under a mark: a lane's end across the shadow).
+      if (marks.only !== 'ring') hazards.push({ ...told, id: hid++, attack: 'Swoop', shape: lane, mark: { kind: 'stampede', shape: lane, from: tick - marks.tellTicks } });
+      if (marks.only !== 'lane') hazards.push({ ...told, id: hid++, attack: 'Call', shape: ring, mark: { kind: 'ring', shape: ring, from: tick - marks.tellTicks } });
     }
     // `lanes`, a stand-in: a lane told over a long raised solid, as Vane's Pike Wall tells each of its rows
     // (src/sim/boss/lords/vane.ts l.49, "Tell: Stampede lane silhouette"), half told.
@@ -428,6 +442,19 @@ const blockDev = {
       const lane = { kind: 'box' as const, x: l.x, y: l.y, hx: l.hx, hy: l.hy, w: l.w };
       const hid = Math.max(st.hazards.reduce((m, h) => Math.max(m, h.id), 0), hazards.reduce((m, h) => Math.max(m, h.id), 0)) + 1;
       hazards.push({ ownerId: -1, owner: 'boss' as const, class: 'Heavy' as const, phase: 'tell' as const, liveAt: tick + l.tellTicks, endAt: tick + l.tellTicks + 1, once: false, own: {}, id: hid, attack: 'Pike Wall', shape: lane, mark: { kind: 'stampede', shape: lane, from: tick - l.tellTicks } });
+    }
+    // `raised`, a stand-in (the sheet of the lying block's shadow under a mark; the lead's order of Dec 7, 2026, 3:13
+    // PM MT): each ROUND block of `lay` is shown as the FIELD holds a block that lies, a barrier of the field's own
+    // list (src/sim/field/barriers.ts, raiseBarrier: ids falling from -1; the Skylord's word for it, `block`), and
+    // not as a solid of the level: so the scene lists it and its foot as it lists the rules' own. Read back from
+    // the drawn picture by the sheet's script. FAR: ticks enough that it does not end in the picture; the page's.
+    if (raised) {
+      const FAR = 100000;
+      const round = more.filter((m) => m.class === BARRIER && m.shape.kind === 'circle');
+      const lying = round.map((m, i) => ({ id: -1 - i, class: BARRIER, owner: 'boss', until: st.clock.tick + FAR, what: 'block', shape: m.shape }));
+      shown = { ...st, field: { ...st.field, solids: [...own, ...more.filter((m) => !round.includes(m))], barriers: [...(st.field.barriers ?? []), ...lying] }, enemies: [], hazards, boss: null } as unknown as State;
+      scene.tick(shown, []);
+      return { ids: lying.map((b) => b.id), r, marks: hazards.length };
     }
     shown = { ...st, field: { ...st.field, solids: [...own, ...more] }, enemies: [], hazards, boss: null } as State;
     scene.tick(shown, []);
