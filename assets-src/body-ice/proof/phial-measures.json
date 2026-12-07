@@ -1,5 +1,5 @@
 {
- "tree": "e9ac02b7dc3d372be1b3eb24b07250ca3e44ad00, no uncommitted file of src/ or assets-src/",
+ "tree": "75824f66fa04203b23180bd3de98ce9b6621f280, no uncommitted file of src/ or assets-src/",
  "into": 12,
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
@@ -19,6 +19,7 @@
    "seed": 0,
    "capRow": "computer",
    "step": 29710,
+   "into": 12,
    "tick": 29144,
    "freeze": "the rules' own: the Stillwater Phial touched at step 29698 (held 0 before the step, 79 after; Phials on the field 1 and 0)",
    "pxPerL": 80,
@@ -52,48 +53,48 @@
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 0.97,
+    "aCallIntoThePage": 1.009,
     "game": {
      "pictures": 120,
-     "median": 269.201,
-     "ninetyFifth": 339.564,
-     "worst": 390.045
+     "median": 281.424,
+     "ninetyFifth": 333.042,
+     "worst": 338.878
     },
     "built": {
      "pictures": 120,
-     "median": 266.083,
-     "ninetyFifth": 330.033,
-     "worst": 412.749
+     "median": 273.692,
+     "ninetyFifth": 332,
+     "worst": 406.022
     },
     "tint": {
      "pictures": 120,
-     "median": 269.756,
-     "ninetyFifth": 330.383,
-     "worst": 399.567
+     "median": 275.221,
+     "ninetyFifth": 341.6,
+     "worst": 439.323
     },
     "all": {
      "pictures": 120,
-     "median": 290.755,
-     "ninetyFifth": 358.379,
-     "worst": 414.19
+     "median": 291.528,
+     "ninetyFifth": 357.827,
+     "worst": 431.402
     },
     "shape": {
      "pictures": 120,
-     "median": 296.207,
-     "ninetyFifth": 355.691,
-     "worst": 391.277
+     "median": 302.275,
+     "ninetyFifth": 380.784,
+     "worst": 436.668
     },
     "builtOverTint": {
-     "median": 0.986,
-     "ninetyFifth": 0.999
+     "median": 0.994,
+     "ninetyFifth": 0.972
     },
     "allOverTint": {
-     "median": 1.078,
-     "ninetyFifth": 1.085
+     "median": 1.059,
+     "ninetyFifth": 1.048
     },
     "shapeOverTint": {
      "median": 1.098,
-     "ninetyFifth": 1.077
+     "ninetyFifth": 1.115
     }
    },
    "held": {
@@ -199,6 +200,7 @@
    "seed": 20261203,
    "capRow": "phone",
    "step": 36147,
+   "into": 12,
    "tick": 35296,
    "freeze": "the rules' own: the Stillwater Phial touched at step 36135 (held 0 before the step, 49 after; Phials on the field 2 and 1)",
    "pxPerL": 96.44169222903548,
@@ -232,48 +234,48 @@
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 0.928,
+    "aCallIntoThePage": 0.919,
     "game": {
      "pictures": 120,
-     "median": 427.362,
-     "ninetyFifth": 487.966,
-     "worst": 523.018
+     "median": 418.233,
+     "ninetyFifth": 487.763,
+     "worst": 529.515
     },
     "built": {
      "pictures": 120,
-     "median": 407.188,
-     "ninetyFifth": 484.611,
-     "worst": 533.977
+     "median": 422.404,
+     "ninetyFifth": 510.057,
+     "worst": 538.835
     },
     "tint": {
      "pictures": 120,
-     "median": 415.743,
-     "ninetyFifth": 477.845,
-     "worst": 536.115
+     "median": 424.716,
+     "ninetyFifth": 507.755,
+     "worst": 545.299
     },
     "all": {
      "pictures": 120,
-     "median": 421.234,
-     "ninetyFifth": 522.792,
-     "worst": 578.913
+     "median": 429.657,
+     "ninetyFifth": 503.63,
+     "worst": 551.256
     },
     "shape": {
      "pictures": 120,
-     "median": 432.252,
-     "ninetyFifth": 513.11,
-     "worst": 552.059
+     "median": 431.083,
+     "ninetyFifth": 514.091,
+     "worst": 659.056
     },
     "builtOverTint": {
-     "median": 0.979,
-     "ninetyFifth": 1.014
+     "median": 0.995,
+     "ninetyFifth": 1.005
     },
     "allOverTint": {
-     "median": 1.013,
-     "ninetyFifth": 1.094
+     "median": 1.012,
+     "ninetyFifth": 0.992
     },
     "shapeOverTint": {
-     "median": 1.04,
-     "ninetyFifth": 1.074
+     "median": 1.015,
+     "ninetyFifth": 1.012
     }
    },
    "held": {
@@ -371,6 +373,187 @@
    },
    "sheet": "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), upright phone, main 7e5612b0 - 2340x2111.jpg"
   },
+  "phoneSideways": {
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+   "seed": 20261202,
+   "capRow": "phone",
+   "step": 43035,
+   "into": 10,
+   "tick": 42387,
+   "freeze": "the rules' own: the Stillwater Phial touched at step 43025 (held 0 before the step, 99 after; Phials on the field 1 and 0)",
+   "pxPerL": 81.62984963619975,
+   "enemies": 97,
+   "inView": 95,
+   "drawCalls": {
+    "game": {
+     "draws": 27,
+     "indices": 9240,
+     "frost": 0
+    },
+    "built": {
+     "draws": 27,
+     "indices": 9240,
+     "frost": 0
+    },
+    "tint": {
+     "draws": 27,
+     "indices": 9240,
+     "frost": 0
+    },
+    "all": {
+     "draws": 215,
+     "indices": 9804,
+     "frost": 94
+    },
+    "shape": {
+     "draws": 215,
+     "indices": 9804,
+     "frost": 94
+    }
+   },
+   "timeMs": {
+    "aCallIntoThePage": 0.885,
+    "game": {
+     "pictures": 120,
+     "median": 402.464,
+     "ninetyFifth": 484.731,
+     "worst": 529.935
+    },
+    "built": {
+     "pictures": 120,
+     "median": 403.394,
+     "ninetyFifth": 508.236,
+     "worst": 613.547
+    },
+    "tint": {
+     "pictures": 120,
+     "median": 408.145,
+     "ninetyFifth": 487.585,
+     "worst": 523.888
+    },
+    "all": {
+     "pictures": 120,
+     "median": 436.42,
+     "ninetyFifth": 516.291,
+     "worst": 562.906
+    },
+    "shape": {
+     "pictures": 120,
+     "median": 424.544,
+     "ninetyFifth": 511.642,
+     "worst": 542.203
+    },
+    "builtOverTint": {
+     "median": 0.988,
+     "ninetyFifth": 1.042
+    },
+    "allOverTint": {
+     "median": 1.069,
+     "ninetyFifth": 1.059
+    },
+    "shapeOverTint": {
+     "median": 1.04,
+     "ninetyFifth": 1.049
+    }
+   },
+   "held": {
+    "all": 94,
+    "inView": 94,
+    "bakedInView": 94
+   },
+   "stills": {
+    "tint": {
+     "sha256": "6141546fedf2ea01627f0db515cd051d4ce886b17efb7c0c747b6242c8d6f1a8",
+     "addedPictures": 0,
+     "drawCalls": 27
+    },
+    "all": {
+     "sha256": "f923b6959c75fac0eeb5b887f4bd9961b3766177a284548b28b68b682be08c86",
+     "addedPictures": 94,
+     "drawCalls": 215
+    },
+    "shape": {
+     "sha256": "2e15bf2be58e0de9f37b2a221ab81b86ab92f8312f915dfba0db62be0f2f4ad8",
+     "addedPictures": 94,
+     "drawCalls": 215
+    },
+    "built": {
+     "sha256": "6141546fedf2ea01627f0db515cd051d4ce886b17efb7c0c747b6242c8d6f1a8",
+     "addedPictures": 0,
+     "drawCalls": 27
+    },
+    "floor": {
+     "sha256": "569a24051a9b276280c2ccaf6ca6d3f89f25118e6c906dc8a978a9f0cf26597c",
+     "addedPictures": 0,
+     "drawCalls": 27
+    }
+   },
+   "builtNotTintPx": 0,
+   "bodies": {
+    "palest": {
+     "id": 2480,
+     "look": "enemy_la1_boar_raider",
+     "form": "regular",
+     "part": "body-la1-boar-raider",
+     "floorLuminance": 0.3259,
+     "cutPx": [
+      1014,
+      376,
+      196,
+      196
+     ],
+     "pairsLeastPx": 28964,
+     "touchedPx": 28964,
+     "figures": {
+      "tint": {
+       "luminance": 0.1586,
+       "blueLessRed": -5.53
+      },
+      "all": {
+       "luminance": 0.1887,
+       "blueLessRed": -6.16
+      },
+      "shape": {
+       "luminance": 0.27,
+       "blueLessRed": 9.67
+      }
+     }
+    },
+    "darkest": {
+     "id": 3060,
+     "look": "enemy_la1_boar_raider",
+     "form": "regular",
+     "part": "body-la1-boar-raider",
+     "floorLuminance": 0.1885,
+     "cutPx": [
+      1060,
+      291,
+      196,
+      196
+     ],
+     "pairsLeastPx": 21848,
+     "touchedPx": 21848,
+     "figures": {
+      "tint": {
+       "luminance": 0.1458,
+       "blueLessRed": -4.36
+      },
+      "all": {
+       "luminance": 0.1769,
+       "blueLessRed": -4.87
+      },
+      "shape": {
+       "luminance": 0.2583,
+       "blueLessRed": 11.44
+      }
+     }
+    }
+   },
+   "sheet": "Dusk Knight - Ice of a Freeze by the Stillwater Phial in the real level, the veil three ways (the colour alone, the fifth way on every held body, the trial), sideways phone, main 7e5612b0 - 1990x1830.jpg"
+  },
   "cap": {
    "window": "wide",
    "width": 1920,
@@ -379,6 +562,7 @@
    "seed": 20261202,
    "capRow": "computer",
    "step": 43361,
+   "into": 0,
    "tick": 42651,
    "freeze": "A STAND-IN OF THE PAGE: every living body shown frozen in a copy of the state",
    "pxPerL": 80,
@@ -412,48 +596,48 @@
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 1.043,
+    "aCallIntoThePage": 0.959,
     "game": {
      "pictures": 120,
-     "median": 273.476,
-     "ninetyFifth": 342.742,
-     "worst": 379.542
+     "median": 280.655,
+     "ninetyFifth": 358.611,
+     "worst": 436.973
     },
     "built": {
      "pictures": 120,
-     "median": 282.499,
-     "ninetyFifth": 340.249,
-     "worst": 427.791
+     "median": 279.129,
+     "ninetyFifth": 331.505,
+     "worst": 353.315
     },
     "tint": {
      "pictures": 120,
-     "median": 279.081,
-     "ninetyFifth": 338.652,
-     "worst": 348.396
+     "median": 281.712,
+     "ninetyFifth": 355.986,
+     "worst": 408.554
     },
     "all": {
      "pictures": 120,
-     "median": 307.732,
-     "ninetyFifth": 393.308,
-     "worst": 435.296
+     "median": 310.128,
+     "ninetyFifth": 412.073,
+     "worst": 455.788
     },
     "shape": {
      "pictures": 120,
-     "median": 311.098,
-     "ninetyFifth": 386.518,
-     "worst": 426.304
+     "median": 309.22,
+     "ninetyFifth": 381.922,
+     "worst": 417.68
     },
     "builtOverTint": {
-     "median": 1.012,
-     "ninetyFifth": 1.005
+     "median": 0.991,
+     "ninetyFifth": 0.931
     },
     "allOverTint": {
-     "median": 1.103,
-     "ninetyFifth": 1.161
+     "median": 1.101,
+     "ninetyFifth": 1.158
     },
     "shapeOverTint": {
-     "median": 1.115,
-     "ninetyFifth": 1.141
+     "median": 1.098,
+     "ninetyFifth": 1.073
     }
    },
    "held": {

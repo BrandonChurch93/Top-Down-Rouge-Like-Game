@@ -217,10 +217,10 @@
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT): a ride by a rider of the plan that meets the land's lord in a later phase, and a rule that finds that phase, which tools/lib/judged-find.mjs does not hold today; the land's plan in tools/judged.mjs rides the land's first and middle levels today, and the lord stands in neither"
+          "seed": 20261203,
+          "level": "LA1.10",
+          "second": 978.483,
+          "replay": "judged/la1-10-all-seed-20261203-ipad.json"
         },
         "still4": {
           "window": "phoneUpright",
@@ -240,7 +240,7 @@
           "replay": "judged/la1-5-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 6, 2026, 3:02 PM MT on the data set 133022e5c3c7 by `node tools/judged.mjs --set land-1`, recorded again: the data set moved from de035cc18080 to 133022e5c3c7, the build moved from 0d0bf2709 to 1d6996239; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 6, 2026, 4:57 PM MT on the data set 133022e5c3c7 by `node tools/judged.mjs --set land-1`, recorded again: the data set is the one of the replays before (133022e5c3c7), the build moved from 1d6996239 to d7d912b70; every view was found again by its rule where it stood. By the lead's ruling of Dec 4, 2026, 3:27 PM MT (the land's lord in a later phase: \"a ride by a rider of the plan that meets the land's lord in a later phase\"), still3 (seed 20261203, rider all) rides apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "land-2": {
       "name": "Blackwood Weald",
@@ -885,17 +885,18 @@
           "moment": "tab_weapons"
         },
         "clip": {
-          "window": null,
+          "window": "phoneUpright",
           "shows": "from Main through the World map and the Land view into a level",
-          "seed": null,
+          "seed": 20261202,
           "level": null,
           "second": null,
-          "lengthSeconds": null,
+          "lengthSeconds": 20,
           "replay": null,
-          "waitsOn": "the capture agent: the view tool draws a clip from a replay alone, and a clip of the menus (from Main through the World map and the Land view into a level) is not built"
+          "route": "returning",
+          "ride": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 6, 2026, 3:02 PM MT on the data set 133022e5c3c7 by `node tools/judged.mjs --set screens-menus`. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 6, 2026, 4:57 PM MT on the data set 133022e5c3c7 by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is ridden by the tape of judged/la1-1-none-seed-20261202-phone-upright.json. First values: they may move until the unit's first round, not after."
     },
     "game": {
       "name": "The whole game",

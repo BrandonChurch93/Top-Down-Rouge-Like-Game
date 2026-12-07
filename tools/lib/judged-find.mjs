@@ -416,6 +416,31 @@ export const FINDERS = {
     if (!warning) throw new Error('the ride never meets a boss');
     return { step: clipAround(warning.first, warning.last, clipSteps), words: `the warning of the first boss (fight ${warning.steps[0].boss.fight + 1}, steps ${warning.first} to ${warning.last}) in the middle of the clip, the level before it and the fight after it` };
   },
+  /**
+   * "the land's lord in a later phase" (kit/07-QUALITY-BAR.md l.102, the third still of a land): the lord is
+   * the fight of more phases than one (src/sim/contract/types.ts, BossFight.phases: "Absent = 1 and 1, a boss
+   * or a giant"); a later phase is one after his first. The picture is a step of the fight itself (not his
+   * phase break, in which he is unhittable and harmless, and not his death), with the world moving and his
+   * picture whole in the view (`boss.whole` of the trace: tools/lib/judged-ride.mjs, fightWhole).
+   * PICK (the table names the phase and not the moment in it; l.97 leaves it to the Builder): the first step
+   * of the most of his marks lying on the ground as a warning, as the boss's stills take theirs (bossMarks):
+   * the phase's own attack is what tells it from the first. To undo: the score below.
+   */
+  lordLaterPhase(trace) {
+    const lord = (t) => t.boss !== null && t.boss.phases > 1;
+    if (!trace.some(lord)) throw new Error('the ride never meets a lord (a fight of more phases than one)');
+    const fought = (t) => lord(t) && t.boss.stage === 'fight' && moving(t);
+    const later = (t) => fought(t) && t.boss.phase > 1;
+    if (!trace.some(later)) {
+      const last = trace.filter(fought).at(-1);
+      throw new Error(`the ride never fights its lord in a phase after the first (${last ? `the last it fights him in is phase ${last.boss.phase} of ${last.boss.phases}` : 'it never fights him at all'})`);
+    }
+    const seen = (t) => later(t) && t.boss.whole === true;
+    if (!trace.some(seen)) throw new Error('the lord never stands whole in the view while the ride fights him in a phase after the first');
+    const found = best(trace, seen, (t) => t.bossMarks, 0);
+    if (found === null) throw new Error('the lord never lays a mark on the ground while he stands whole in the view in a phase after the first');
+    return { step: found.step, words: `the lord (fight ${found.at.boss.fight + 1}) in phase ${found.at.boss.phase} of ${found.at.boss.phases}, whole in the view, with ${found.score} of his marks on the ground, the most of his phases after the first` };
+  },
   /** "the opening", "the first minutes": the ride's first step. */
   opening(trace) {
     if (trace.length === 0) throw new Error('the ride has no step');

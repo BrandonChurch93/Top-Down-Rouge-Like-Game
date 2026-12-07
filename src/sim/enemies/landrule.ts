@@ -9,7 +9,7 @@
 //    l.263) is the same rule's and counts under the same cap.
 // A follow-up is a hazard of its own, laid by the body that carries the rule and outliving it (l.517: "Drop
 // pending or live land effects on an arena boundary or stage end, not merely because their source gets hit").
-import { addHazard, wholeOf } from '../contract/index';
+import { addHazard, clipWalls, firstHit, solidGap, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import { eliteAttackNumber, enemyCardNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
@@ -169,6 +169,7 @@ export function siteFree(state: State, footprint: HazardShape): boolean {
  * same patch: "no overlap with walls"): the contract holds one shape a hazard and no clipped one, so a patch
  * whose disk meets a solid of the field or leaves its bounds is not laid at all (l.519, "If a follow-up
  * cannot meet the tests, use the plain parent result"). To undo: lay it and clip its picture.
+ * The Briar Snag reads this no more: it is laid and clipped (leaveSnag, the lead's ruling of Dec 6, 2026).
  * NOT BUILT: "dry": the field holds no water.
  */
 export function onFloor(state: State, ctx: Ctx, at: Vec, r: number): boolean {
@@ -277,21 +278,42 @@ export function snagTimes(): { tell: number; live: number; rest: number } {
  * The patch (l.540 to l.543): a disk in its tell, then live: "no damage, but rider movement inside it uses
  * `BriarSpeedShare` 0.85 of the current movement speed"; the fade is the picture's alone.
  * The cap, the site, the land's place and the way out are layEffect's.
+ * AT A SOLID (l.540, "clipped to dry playable floor at lock"; the lead's ruling of Dec 6, 2026, 12:05 PM MT:
+ * laid and clipped, not left out): the snag is its whole disk with the contract's key of the walls
+ * (Hazard.clip 'walls', clip.ts), as the pools of this file are; who reads the key (clippedAt, clipCuts)
+ * cuts it. A solid that is no wall nor gate cuts nothing (the key's own rule).
+ * NOT BUILT, the rider's: his slow (src/sim/rider/words.ts, slowShare) reads the whole disk and no key.
+ * PICK (l.539 names the anchors, "Hook fan tip, bolt terminal ground point or Clamp box far-face midpoint",
+ * and none of them is kept out of a wall; the key cuts a shape whose centre stands inside a wall from
+ * every place, clip.ts): an anchor that stands in or on a wall or a gate is locked instead at the last
+ * place on the straight way from its carrier's feet to it where the carrier's own body stands clear of
+ * every wall (the Venom Toad's pool, l.266: "at its last legal ground point"); when that place stands in a
+ * wall too (the carrier's own feet do), no snag (l.519). To undo: leave such a snag out, or lay it at the
+ * anchor (it is then cut whole).
  */
 export function leaveSnag(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec): Hazard | null {
   if (!carriesSnags(ctx, e)) return null;
   const r = snagRadius();
-  if (!onFloor(state, ctx, at, r)) return null;
+  const walls = clipWalls(state);
+  const inWall = (p: Vec): boolean => walls.some((w) => !(solidGap(w.shape, p.x, p.y) > 0));
+  let lock = at;
+  if (inWall(at)) {
+    const hit = firstHit(walls, e.pos.x, e.pos.y, at.x, at.y, e.radius);
+    if (hit === null) return null;
+    lock = { x: hit.x, y: hit.y };
+    if (inWall(lock)) return null;
+  }
   const times = snagTimes();
   const liveAt = state.clock.tick + ctx.ticks(times.tell);
   return layEffect(state, ctx, host, e, 'LandRule.BriarSnagsCap', {
     ownerId: e.id, owner: 'enemies', attack: SNAG_RULE, class: NEUTRAL_CLASS, phase: 'tell',
-    shape: { kind: 'circle', x: at.x, y: at.y, r }, liveAt, endAt: liveAt + ctx.ticks(times.live), once: false, raw: 0,
-    effect: 'slow', share: ctx.data.number('BriarSpeedShare'), card: SNAGS,
+    shape: { kind: 'circle', x: lock.x, y: lock.y, r }, liveAt, endAt: liveAt + ctx.ticks(times.live), once: false, raw: 0,
+    effect: 'slow', share: ctx.data.number('BriarSpeedShare'), card: SNAGS, clip: 'walls',
     // The word of lingering ground (the lead's rulings of Dec 5, 2026, 7:12 and 7:14 AM MT, "the maker of
     // the hazard writes the word"; the contract's DANGER_MARK_KINDS: "a patch that slows carries it beside
-    // its effect"): the snag's own disc, from the tick it is laid. No Hazard.group: it is its cast alone.
-    mark: { kind: 'patch', shape: { kind: 'circle', x: at.x, y: at.y, r }, from: state.clock.tick },
+    // its effect"): the snag's own disc, whole (the cut is the reader's, by the key), from the tick it is
+    // laid. No Hazard.group: it is its cast alone.
+    mark: { kind: 'patch', shape: { kind: 'circle', x: lock.x, y: lock.y, r }, from: state.clock.tick },
     own: { hand: SNAG, stays: true },
   });
 }

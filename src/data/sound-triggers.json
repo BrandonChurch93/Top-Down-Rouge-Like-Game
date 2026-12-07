@@ -62,7 +62,7 @@
       "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
-      "enemySpawned.body": 32,
+      "enemySpawned.body": 33,
       "enemySpawned.form": 2,
       "evolved": 1,
       "fieldCleared": 1,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2186,
+    "lines": 2187,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -1685,12 +1685,16 @@
     ],
     "B137": [
       {
-        "key": "enemy_la3_bloodfen_mosquito_queen|Swoop|tell",
+        "key": "enemy_la3_bloodfen_mosquito_queen|Swoop|strike",
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la3_bloodfen_mosquito_queen|Cross Swoop|tell",
+        "key": "enemy_la3_bloodfen_mosquito_queen|Cross Swoop|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_bloodfen_mosquito_queen",
+        "trigger": "enemySpawned.body"
       }
     ],
     "B138": [

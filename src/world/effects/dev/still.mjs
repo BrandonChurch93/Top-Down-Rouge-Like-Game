@@ -1364,6 +1364,91 @@ try {
       }
     }
   }
+  // --bolt <tick>: A STAND-IN BOLT OF SEVERAL PIECES in flight, drawn by the game's own painter of the kind shot (dev.ts, quarrelsHere, `bolt`;
+  // nothing of the game: the scene's row and the contract's word `boltPath` are on no main yet). --boltat dx,dy (the mouth, L from the knight),
+  // --boltways a,b,c (radians) and --boltlongs l,m,n (L): the line, the page's own; --boltflown f,g,h: a still set for each length flown.
+  // The stills of each: `after` (the list handed: the tail along the line), `before` (no list: the tail as before the build), `bare` (the marks
+  // of the pieces not yet reached, no shot), `none` (neither), `over` and `overBare` (as `after` and `bare` with the mark of the piece the head
+  // is on as well): <out>/bolt-<window>-f<flown>-<what>.png and <out>/bolt-<window>.json
+  if (typeof a.bolt === 'string') {
+    const nums = (v, d) => String(typeof v === 'string' ? v : d).split(',').map(Number);
+    const mouth = nums(a.boltat, '-3.6,0.9'), ways = nums(a.boltways, '-0.12,0.5,-1.3'), longs = nums(a.boltlongs, '3,2.2,2.4'), flowns = nums(a.boltflown, '3.4');
+    const points = { release: { forward: 0, up: 0 }, sight: { forward: 0, up: 0 } };
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [Number(a.bolt)]);
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${a.bolt} was not reached (${got.end})`); await w.context.close(); continue; }
+      const facts = [];
+      // --boltfilm from,to: one picture a tick of the rules of `after` and of `before`, the head flown from `from` L to `to` L along the line at the
+      // step of the page's stand-in flights (the Skirmisher's bolt, by name; the speed of a bolt of several pieces is on no main yet):
+      // <out>/boltfilm-<window>-<after|before>-<0000>.png and <out>/boltfilm-<window>.json
+      if (typeof a.boltfilm === 'string') {
+        const [from, to] = nums(a.boltfilm, '2,6');
+        const film = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, pxPerL: got.pxPerL, from, to, stepL: 0, bolt: null, pictures: [] };
+        for (let n = 0; ; n++) {
+          const flown = from + n * film.stepL;
+          if (n > 0 && (flown > to || !(film.stepL > 0))) break;
+          for (const [what, list] of [['after', true], ['before', false]]) {
+            const opts = { shots: 'game', glint: false, bolt: { at: { dx: mouth[0], dy: mouth[1] }, ways, longs, flown, list, tell: true } };
+            const shot = await w.page.evaluate(([p, o]) => { const laid = window.effectsDev.quarrelsHere(p, o); window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1) }; }, [points, opts]);
+            film.stepL = shot.laid.stepL; if (!film.bolt) film.bolt = shot.laid.bolt;
+            const file = `${OUT}/boltfilm-${name}-${what}-${String(n).padStart(4, '0')}.png`;
+            film.pictures.push({ n, flown, what, file, sha256: save(file, shot.url) });
+          }
+        }
+        await w.page.evaluate(() => window.effectsDev.quarrelsHere(null));
+        writeFileSync(`${OUT}/boltfilm-${name}.json`, JSON.stringify(film, null, 1));
+        console.log(`effects still: ${film.pictures.length} pictures of the bolt's film, ${film.stepL} L a tick, ${from} to ${to} L flown`);
+        if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+        await w.context.close();
+        continue;
+      }
+      for (const flown of flowns) {
+        for (const [what, given] of [['after', { shots: 'game', list: true, tell: true }], ['before', { shots: 'game', list: false, tell: true }], ['bare', { shots: 'none', list: true, tell: true }], ['none', { shots: 'none', list: true, tell: false }], ['over', { shots: 'game', list: true, tell: 'all' }], ['overBare', { shots: 'none', list: true, tell: 'all' }]]) {
+          const opts = { shots: given.shots, glint: false, bolt: { at: { dx: mouth[0], dy: mouth[1] }, ways, longs, flown, list: given.list, tell: given.tell } };
+          const shot = await w.page.evaluate(([p, o]) => { const laid = window.effectsDev.quarrelsHere(p, o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), seen: window.effectsDev.quarrelsSeen(), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [points, opts]);
+          const file = `${OUT}/bolt-${name}-f${flown}-${what}.png`;
+          const sha256 = save(file, shot.url);
+          facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, pxPerL: got.pxPerL, file, sha256, what, flown, bolt: shot.laid.bolt, shots: shot.seen.shots, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}  ${shot.seen.shots.length} shots laid by the page's hand`);
+        }
+      }
+      await w.page.evaluate(() => window.effectsDev.quarrelsHere(null));
+      writeFileSync(`${OUT}/bolt-${name}.json`, JSON.stringify(facts, null, 1));
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      await w.context.close();
+    }
+  }
+  // --muster 300 --musterway 1.3 --mustergap 1.2 --mustershares 0.3,0.62 [--mustershows none,mark,today,A,B,C,Bg]: THE MUSTER LINE'S ROW, a sheet's
+  // stand-in (dev.ts, musterHere; dev/muster.ts): rides to that tick and lays the row's two sides at each share of its march, shown each way:
+  // `none` (no row), `mark` (the two printed marks alone), `today` (the plain live capsule the scene lists today), `A`, `B`, `C` (a trial's band on the capsule's own ground), `Ag`, `Bg`, `Cg` (grown by the marks' outset):
+  // <out>/muster-<window>-s<share>-<show>.png and <out>/muster-<window>.json
+  if (typeof a.muster === 'string') {
+    const nums = (v, d) => String(typeof v === 'string' ? v : d).split(',').map(Number);
+    const way = Number(typeof a.musterway === 'string' ? a.musterway : '1.3'), gap = Number(typeof a.mustergap === 'string' ? a.mustergap : '1.2');
+    const shares = nums(a.mustershares, '0.3,0.62'), shows = String(typeof a.mustershows === 'string' ? a.mustershows : 'none,mark,today,A,B,C,Bg').split(',');
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [Number(a.muster)]);
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${a.muster} was not reached (${got.end})`); await w.context.close(); continue; }
+      const facts = [];
+      for (const share of shares) {
+        for (const show of shows) {
+          const shot = await w.page.evaluate(([o]) => { const laid = window.effectsDev.musterHere(o); const counts = window.effectsDev.show(1); return { laid, url: window.effectsDev.png(1), unpainted: counts.unpainted, knight: window.effectsDev.riderNow() }; }, [show === 'none' ? null : { way, gap, share, show }]);
+          const file = `${OUT}/muster-${name}-s${share}-${show}.png`;
+          const sha256 = save(file, shot.url);
+          facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, pxPerL: got.pxPerL, file, sha256, show, share, muster: shot.laid, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        }
+      }
+      await w.page.evaluate(() => window.effectsDev.musterHere(null));
+      writeFileSync(`${OUT}/muster-${name}.json`, JSON.stringify(facts, null, 1));
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      await w.context.close();
+    }
+  }
   // --rallies 43500: rides to that tick and says the War Banner's outlines the ride laid (dev.ts, ralliesSeen): <out>/rallies-<window>.json
   if (typeof a.rallies === 'string') {
     for (const name of names) {
@@ -1465,6 +1550,11 @@ try {
       const has = await w.page.evaluate(() => typeof window.effectsDev.reach === 'function');
       if ((state !== 'today' && state !== 'none' && state !== 'ground') || !has) { failed = true; console.error(`effects still: ${name}: the state "${state}" is not of this tree (today, ground, none)`); await w.context.close(); continue; }
       const switches = has ? await w.page.evaluate(([m]) => window.effectsDev.reach(m), [state === 'none' ? 'today' : state]) : null;
+      // --reachway stronger:0.5 | line (a sheet's word, dev.ts reachWay; nothing of the game): the pictures are named <state>-<way>[-<strength>] in the place of <state>
+      const wayAsked = typeof a.reachway === 'string' ? a.reachway : 'built';
+      const [wayName, wayNum] = wayAsked.split(':');
+      const way = await w.page.evaluate(([n, x]) => window.effectsDev.reachWay(n, x), [wayName, wayNum === undefined ? undefined : Number(wayNum)]);
+      const stateAs = wayName === 'built' ? state : `${state}-${wayAsked.replace(':', '-')}`;
       if (state === 'none') await w.page.evaluate(([l]) => window.effectsDev.blowHidden(l), [look]);
       let got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
       // --reachfilm 300: no blow is looked for; from the tick named the ride goes on that many STEPS and every step is one picture, as
@@ -1472,7 +1562,7 @@ try {
       // <out>/reachfilm-<window>-<look>-<state>.json says each picture's tick and step and the weapon's shapes the rules list at it.
       if (typeof a.reachfilm === 'string') {
         const frames = Number(a.reachfilm);
-        const dir = `${OUT}/reachfilm-${name}-${look}-${state}`;
+        const dir = `${OUT}/reachfilm-${name}-${look}-${stateAs}`;
         rmSync(at(dir), { recursive: true, force: true });
         mkdirSync(at(dir), { recursive: true });
         const said = [];
@@ -1483,7 +1573,7 @@ try {
           said.push({ frame: i, tick: got.tick, step: got.step, shapes: shot.shapes });
         }
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
-        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, from, frames: said.length, perSecond: got.hz ?? null, pxPerL: got.pxPerL, pictures: said }, null, 1) + '\n');
+        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, way, switches, from, frames: said.length, perSecond: got.hz ?? null, pxPerL: got.pxPerL, pictures: said }, null, 1) + '\n');
         console.log(`effects still: ${dir}: ${said.length} pictures, one a step, from tick ${from}`);
         await w.context.close();
         continue;
@@ -1506,13 +1596,13 @@ try {
       for (const age of ages) {
         got = await w.page.evaluate(([x]) => window.effectsDev.rideOn(x), [begunStep + age - got.step]);
         const shot = await w.page.evaluate(([al, l, n]) => { const d = window.effectsDev; const url = d.png(al); return { url, drawn: d.blowsDrawn([l, 'pyre_nova']), rules: d.blowNow(l, n), rider: d.riderNow(), bodies: d.bodies() }; }, [alpha, look, nearL]);
-        const file = `${OUT}/reach-${name}-${look}-${state}-a${age}.png`;
+        const file = `${OUT}/reach-${name}-${look}-${stateAs}-a${age}.png`;
         const bytes = pngBytes(shot.url);
         writeFileSync(at(file), bytes);
         said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), age, tick: got.tick, step: got.step, stood: begunStep + age - got.step === 0 ? age - (got.tick - begun.tick) : null, drawn: shot.drawn, rules: shot.rules, rider: shot.rider, bodies: shot.bodies });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}  step ${got.step}, ${age - (got.tick - begun.tick)} of the ${age} steps since the blow the world stood  (the blow began at ${begun.tick} aimed at ${begun.aimed} bodies of the tick before, ${begun.ahead} of the living in it, ${begun.near} within ${nearL} L)`);
       }
-      writeFileSync(at(`${OUT}/reach-${name}-${look}-${state}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, switches, alpha, by: 'a blow of the ride itself: the rules\' own shapes, nothing laid by the page but, in the state ground, the twin of the Greatsword\'s sector on the ground under the marks (dev.ts, withReachTwins: the stand-in for the scene\'s row)', from, nearL, crowd, began: begun, passed, pxPerL: got.pxPerL, stills: said }, null, 1) + '\n');
+      writeFileSync(at(`${OUT}/reach-${name}-${look}-${stateAs}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, look, state, way, switches, alpha, by: 'a blow of the ride itself: the rules\' own shapes, nothing laid by the page but, in the state ground, the twin of the Greatsword\'s sector on the ground under the marks (dev.ts, withReachTwins: the stand-in for the scene\'s row)', from, nearL, crowd, began: begun, passed, pxPerL: got.pxPerL, stills: said }, null, 1) + '\n');
       await w.context.close();
     }
   }

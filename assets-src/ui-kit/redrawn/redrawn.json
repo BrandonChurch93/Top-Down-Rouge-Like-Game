@@ -57,7 +57,7 @@
           ],
           "well": [
             30,
-            15,
+            16,
             27,
             16
           ],
@@ -122,7 +122,7 @@
       "sha256": "54f9423e33971283831c948f478a0bf2f98095aad09ffeeaae9bb4eb82012390",
       "mask": {
         "file": "redrawn/bar.escape.track.well.png",
-        "sha256": "0cb784e5f71fe8e1e1b6783444c2cb9b5f037262d2c70dd3c28a5c76f8b0732e",
+        "sha256": "baa9311826dccbf657871453ce29fc30bffddcf44c08bd09f237f25a7968e6c5",
         "size": [
           1651,
           104
@@ -146,13 +146,13 @@
         ],
         "well": [
           30,
-          15,
+          16,
           27,
           16
         ],
         "dropped_px": 0,
         "closed_px": 1438,
-        "cut_px": 0
+        "cut_px": 1495
       }
     },
     "kit/bar.groove.track.png": {
@@ -213,7 +213,7 @@
             22,
             15,
             22,
-            15
+            16
           ],
           "clear_from": [
             27,
@@ -276,7 +276,7 @@
       "sha256": "663dd0a6d77e1ea104f817c921232dac5eb911a74faee6523e49a1cc1cdb3d17",
       "mask": {
         "file": "redrawn/bar.groove.track.well.png",
-        "sha256": "1be4840413473757518ebbfc49294d70e1839b08140dbf0b57834c3ee8b95604",
+        "sha256": "82d2f157deac470bd82abd57c5aefbad221e55394b8dc2f3a69918824573a3fc",
         "size": [
           1254,
           73
@@ -302,11 +302,11 @@
           22,
           15,
           22,
-          15
+          16
         ],
         "dropped_px": 0,
         "closed_px": 9,
-        "cut_px": 0
+        "cut_px": 16
       }
     },
     "kit/icon.castle.png": {

@@ -171,7 +171,7 @@ describe("F1 Boreal Sweep in a ride of the rules: the beam is a mark on the grou
     }
   });
 
-  it.fails("EXPECTED FAIL until the lords print sweep.beam with the widened print: at every tick of the strike the scene lists one mark on the ground: live, the word of the sweep's beam, the whole fan the tell laid, and beside it the rules' breadth and the beam's own way", () => {
+  it("at every tick of the strike the scene lists one mark on the ground: live, the word of the sweep's beam, the whole fan the tell laid, and beside it the rules' breadth and the beam's own way", () => {
     const seen = ride();
     const tell = seen.filter((s) => s.step === 'tell');
     const strike = seen.filter((s) => s.step === 'strike');
@@ -195,7 +195,7 @@ describe("F1 Boreal Sweep in a ride of the rules: the beam is a mark on the grou
     }
   });
 
-  it.fails("EXPECTED FAIL until the lords print sweep.beam with the widened print: at every tick of the strike the painter lays the core once on every place the rules' beam hurts at, and on none it does not: a ground mark of the rules' breadth", () => {
+  it("at every tick of the strike the painter lays the core once on every place the rules' beam hurts at, and on none it does not: a ground mark of the rules' breadth", () => {
     const strike = ride().filter((s) => s.step === 'strike');
     expect(strike.length).toBeGreaterThan(1);
     for (const s of strike) {
@@ -215,7 +215,7 @@ describe("F1 Boreal Sweep in a ride of the rules: the beam is a mark on the grou
     }
   });
 
-  it.fails("EXPECTED FAIL until the lords print sweep.beam with the widened print: at every tick of the tell the scene lists one mark on the ground, in its tell, with the word of the sweep's beam and the breadth the rules' beam will hurt in, and no missile", () => {
+  it("at every tick of the tell the scene lists one mark on the ground, in its tell, with the word of the sweep's beam and the breadth the rules' beam will hurt in, and no missile", () => {
     const seen = ride();
     const tell = seen.filter((s) => s.step === 'tell');
     const strike = seen.filter((s) => s.step === 'strike');
