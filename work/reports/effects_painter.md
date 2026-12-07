@@ -1,5 +1,17 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 1:26 AM MT: THE KNIGHT'S PALE OUTLINE IN THE FIREBALL STILLS (measured: the hurt's outline, inside the safety of a hit some steps before), THE ONE PICTURE OF THE FIREBALL IN THE THREE PALETTES (six stills at true size)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Written 1:26 AM MT Dec 7 (clock read 1:25 AM). Takes: 36 made in all (STATED), none new. Working minutes since the start (Dec 3, 2:32 AM MT): 5693. bfa44de1 TAKEN for the movers round (T56) in the place of db82857e (the lead's mail of 1:23 AM).
+
+- THE LEAD'S QUESTION (1:13 AM): "in the Fireball stills the knight wears a pale outline; say whether he is struck at that step (his struck signal) or what else draws it." MEASURED on the six stills made anew, by the scene's own item of the knight at the still's step (dev page, `riderHurt`; still.mjs facts key `riderHurt`): on the palest paving the still is step 972, his item says hitAt 951 and endAt 981, his health 77.6 of 100; on the darkest floor step 972, hitAt 956, endAt 986, health 75 of 100. So he is NOT struck at that step: he was struck 21 and 16 steps before, and the still lies inside the safety of that hit. What draws the line is the knight's painter: the hurt's outline, laid from `hitAt` to `endAt`, widest at the hit and drawing in (src/world/rider/index.ts, hurtWidth; kit/addenda/012-sizes-and-lengths.md rule 7). It is his struck signal as built, not a fault of the still; the ride is steered at the bodies nearest him from step 900 (`--meet 900`), so he is hit.
+- SEEN BESIDE IT, UNKNOWN cause, not measured further: at those stills the rules' own `rider.safetyUntil` reads 990 and 992 where the item's `endAt` says 981 and 986.
+- THE ONE PICTURE (a21442d5: assets-src/fx-bell/fireball_palettes_cut.py; proof/"Dusk Knight - The Fireball beside a danger mark in the three palettes, both floors, six stills at true size, wide, nothing built - main 82bb6099 under a21442d5 - 2058x1540.png", 2,558,518 B, a PNG, no pixel lost): two rows (the palest paving, the darkest floor), three stills each (default, red_green, blue_yellow), each 662 or 661 by 544 px at 100 percent, cut by the boxes the sheet's measures hold.
+- MEASURED by its script before it wrote: the six cuts are not equal pixel for pixel; each cut differs from its twin without the marks; each still's step is the sheet's and lies inside the safety of a hit. MEASURED beside it, once, by hand: each of the six cuts made anew is equal pixel for pixel to the cell of the sheets mailed at 1:06 AM (their renders before the JPG).
+- MEASURED on the tree of a21442d5 (dev page and a script alone over bfa44de1): tsc 0; vitest tests/world/effects tests/no-clock.test.ts: 39 files, 706 passed, 0 failed, 0 skipped, 5 expected fail. Build not run anew.
+
 ## Dec 7, 2026, 1:20 AM MT: THE RUNE STONES JOIN DIM_IN_MARK (the lead's ruling of 1:13 AM on the sheet of O1895), red first, in the ONE sha of the sparks over main 82bb6099
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
