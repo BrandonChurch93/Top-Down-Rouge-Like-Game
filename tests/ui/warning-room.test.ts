@@ -23,7 +23,6 @@
 // No word and no number of the game is typed.
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
-import rules from '../../src/data/ui/rules.json';
 import { byKey } from '../../src/ui/bind';
 import { bind } from '../../src/ui/binders/boss_warning';
 import { freshRunUi } from '../../src/ui/flow';
@@ -32,11 +31,11 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import table from '../../src/ui/name-plates.json';
 import { lineMeasure } from '../../src/ui/own-words';
 import { sizeAt } from '../../src/ui/text-size';
-import { TOUCH_FAMILIES, designBox, referenceSize, type Family, type Rect } from '../../src/ui/window-rule';
+import { TOUCH_FAMILIES, type Family, type Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { runState, warn } from './binders/boss_helpers';
 import { layoutsOf, type Held } from './fit/walk';
-import { WHOLE_PX, blockOf, composed, everyName, holds, linesOf, ready, type Named, type Word } from './warning-walk';
+import { WHOLE_PX, blockOf, composed, everyName, holds, linesOf, ready, roomAbout, type Named, type Word } from './warning-walk';
 
 /** The time the walk may take, in ms: every name is composed in every carried file of the warning. A test's patience, not a number of the game. */
 const ROOM_MS = 480_000;
@@ -60,7 +59,6 @@ const T = table as unknown as {
   least?: Record<string, Partial<Record<Family, number>> | undefined>;
   step?: Record<string, readonly string[] | undefined>;
 };
-const SHAPES = rules.shapes as unknown as Record<Family, { gap_min: number }>;
 const rectOf = (el: LayoutElement): Rect => ({ x: el.box![0]!, y: el.box![1]!, width: el.box![2]!, height: el.box![3]! });
 
 /** The file's own banner: the last piece of its top row that holds the middle of the name's box. */
@@ -71,22 +69,10 @@ function bannerOf(file: LayoutFile): LayoutElement {
   return banner;
 }
 
-/** THE ROOM of a file's banner, in the file's units: its width about the window's middle. */
+/** THE ROOM of a file's banner, in the file's units (tests/ui/warning-walk.ts `roomAbout`): the rows are those of the taller banner of the register. */
 function roomOf(file: LayoutFile, banner: LayoutElement): number {
-  const family = file.shape as Family;
-  const wide = referenceSize(family).width;
-  const design = designBox(family);
   const b = rectOf(banner);
-  const tall = plateRooms(COMMITTED, { part: banner.part! } as Piece, { x: 0, y: 0, width: b.width, height: b.height })?.taller?.height ?? b.height;
-  let reach = Math.max(design.x, wide - design.x - design.width);
-  for (const el of file.elements) {
-    if (el === banner || el.box === undefined || el.hidden === true || el.pin === undefined || el.pin === banner.pin) continue;
-    const r = rectOf(el);
-    if (r.y >= b.y + tall || r.y + r.height <= b.y) continue;
-    const from = el.pin.includes('left') ? r.x + r.width : el.pin.includes('right') ? wide - r.x : 0;
-    if (from > 0) reach = Math.max(reach, from + SHAPES[family].gap_min);
-  }
-  return wide - TWO * reach;
+  return roomAbout(file, banner, plateRooms(COMMITTED, { part: banner.part! } as Piece, { x: 0, y: 0, width: b.width, height: b.height })?.taller?.height ?? b.height);
 }
 
 /** How far the corner studs of a plate drawn from 0 reach in from an end of it: the farthest of them. */
@@ -99,6 +85,8 @@ interface Row {
   plate: { rect: Rect; piece: Piece };
   /** The file's own banner (its part and its box), the room about the window's middle, the bar's width, the studs' end from an end of the plate and the air. */
   own: { part: string; rect: Rect }; room: number; least: number; stud: number; air: number;
+  /** What the register's own rooms keep at an end of the file's plate for the name, and what the kind word at its size asks of the plate in the room the register names for it. */
+  nameSide: number; kindAsks: number;
   /** The name on one line at its full size, and at the kind word's size; the kind word's row with its two rules; the two sizes. */
   one1: number; oneStep: number; span: number; full: number; step: number;
   /** The plate made for one line more, and what the plate keeps for the name as drawn. */
@@ -164,6 +152,8 @@ describe('the banner of the boss warning: the plate runs with the name inside it
           held, one, family, name, lines, fit: blockOf(name, nameEl, lines).fit, plate, own,
           room: roomOf(held.file, banner) * u, least: (T.least?.[own.part]?.[family] ?? Number.NaN) * u,
           stud: studEnd(ownRooms.studs, own.rect.width), air: (T.clear[own.part]?.[family] ?? Number.NaN) * u,
+          nameSide: Math.max(ownRooms.name.x, own.rect.width - ownRooms.name.x - ownRooms.name.width),
+          kindAsks: kindWide(kind.text, kind.sizePx) + TWO * Math.max(ownRooms.kind.x, own.rect.width - ownRooms.kind.x - ownRooms.kind.width),
           one1: measure(one.name, full), oneStep: measure(one.name, step), span, full, step,
           taller: ownRooms.taller?.part ?? null, nameRoom: drawn.name, rulesOut,
         });
@@ -174,8 +164,12 @@ describe('the banner of the boss warning: the plate runs with the name inside it
   const said = (row: Row): string => `${row.held.name}: ${row.one.name}`;
   const told = (faults: string[]): string[] => faults.slice().sort();
   const unit = (row: Row): number => row.name.unit!;
-  /** What a name on one line at a size asks of its plate: itself or the kind word's row, and at each end the air and the studs. */
-  const asks = (row: Row, wide: number): number => Math.max(wide, row.span) + TWO * (row.air + row.stud);
+  /**
+   * What a name on one line at a size asks of its plate: itself or the kind word's row, and at each end the air and the studs
+   * (never less than the register's own room for the name keeps); and never less than the kind word at its size asks in the room
+   * the register names for it (tests/ui/warning-plate.test.ts: "the kind word is one size in a window").
+   */
+  const asks = (row: Row, wide: number): number => Math.max(Math.max(wide, row.span) + TWO * Math.max(row.air + row.stud, row.nameSide), row.kindAsks);
   const onOne = (row: Row): boolean => asks(row, row.one1) <= row.room + SAME;
   const steps = (row: Row): boolean => !onOne(row) && (T.step?.[row.own.part] ?? []).includes(row.family) && asks(row, row.oneStep) <= row.room + SAME;
   /** The width of the plate of one line: as wide as the name asks, never shorter than the bar, never wider than the room. */
