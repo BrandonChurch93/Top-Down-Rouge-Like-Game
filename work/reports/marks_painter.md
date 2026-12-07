@@ -4,6 +4,104 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 110: THE ROW WITH ELITES AND THEIR HEALTH MARKS; A FAULT OF THE FADE FOUND: IT DARKENS THE MARK'S OWN PALE LINE (Dec 7, 2026; written 5:38 AM MT, clock read)
+
+The lead's mail of 5:20 AM MT (MARKS 109 2d7d0bbd RECEIVED and TAKEN): "RULED: THE CURE IS THE FADING BOX, your
+pick, red first, as soon as the scene has the shape. ... 107, 108 and 109 join the round after only WITH that
+cure. ... No stopgap is built, it would be thrown away. YOUR NEXT (the same row with elites and their health
+marks on the rim): YES."
+
+Branch `agent/world-marks-edge-walk`, over MARKS 109 2d7d0bbd (not rewritten). No code of the game is changed:
+dev files, one proof, this report. No cure and no stopgap is built.
+
+WHAT IT HOLDS, a rev a thing.
+- ec14db042 dev: the word `elite` of the worst lay (`dev/edge-lay.ts`; `dev/pack-state.ts`; `dev/edge-cost.mjs
+  --elite`; `dev/edge-still.mjs --elite`): the hounds on the rim are elite ones, each with his health mark.
+- this rev: `dev/edge-pair-sheet.py` (one place of two or three stills at true size and enlarged; it proves
+  the stills differ before it writes), one sheet under assets-src/marks/proof/, and this report.
+- NOT IN THIS HEAD, on a branch of its own, pushed and NOT handed in: `agent/world-marks-edge-box`
+  c2c71460d, the RED clause of the fault below (tests/world/marks/edge-fade.test.ts, law 8). Its head is red
+  by design and joins nothing until the cure makes it green.
+
+THE ROW WITH ELITES (MEASURED by dev/edge-cost.mjs --elite, one run alone and niced, 30 pictures a view with the
+first left out; a tool's run, no test holds a time; this machine, software card: SwiftShader, Chromium 159; the
+GPU is UNKNOWN). HAND-SET lay, HELD window, ONE mark. Elite hounds along the outer outline of the Quake Stomp's
+band, each with his health mark: the view's list holds two boxes a body drawn and the knight's health mark (9
+boxes at 6 asked, 29 and 37 at 24). Medians of the view's drawing alone; each time holds one call into the page
+(0.86 ms computer, 0.63 ms phone, not taken off). PROVED by the tool in all four cases: the picture `faded` is
+the picture as built, pixel for pixel.
+
+| window | bodies asked (drawn in the window) | indices: no edges / whole / square / faded | the view's drawing, ms: no edges / whole / square / faded (the same picture as built) |
+|---|---|---|---|
+| computer 1920x1080 | 6 elite (4) | 10,746 / 13,842 / 14,277 / 16,449 | 3.83 / 3.40 / 4.30 / 5.06 (8.63) |
+| computer | 24 elite (14) | 13,986 / 17,082 / 18,204 / 21,750 | 4.58 / 4.31 / 5.72 / 9.98 (10.70) |
+| upright phone 1179x2556 | 6 elite (4) | 10,638 / 13,734 / 14,151 / 16,278 | 2.45 / 2.53 / 2.89 / 3.85 (4.32) |
+| upright phone | 24 elite (18) | 15,174 / 18,270 / 19,275 / 22,053 | 3.34 / 3.31 / 4.11 / 8.27 (8.33) |
+
+- Draws: 4 in every case and view.
+- WHAT IT SAYS BESIDE THE PLAIN ROW OF MARKS 109. The health marks make the fade NO DEARER: at 24 on the rim the
+  faded edges cost 5.4 ms over no edges on the computer (plain hounds 5.3) and 4.9 ms on the phone (5.1); square
+  1.1 and 0.8 ms (plain 1.4 and 1.3). The indices the fade adds over the square cut are FEWER with elites: 3,546
+  against 5,739 on the computer, 2,778 against 7,128 on the phone. Why is not looked at (a guess, STATED: an
+  elite's box is larger and the boxes of neighbours stand nearer, so less of the rim between them is a fade).
+- The spread of this machine shows in the row itself: at 6 elites on the computer the picture as built took
+  8.63 ms and the same picture by the page's read 5.06.
+- The caps were not asked with elites (no pack of the game is a cap of elites).
+
+A FAULT OF THE FADE AS BUILT (MARKS 107, 08dbfbb7), FOUND ON THIS LAY.
+- WHAT. With no weapon's look over the mark the edges' listing lies on the mark's own two lines and should
+  change nothing outside a body. It does: along every fade the OUTER HALF OF THE MARK'S PALE LINE is darker.
+- WHY (read in paint.ts and held by a red clause). The whole dark edge runs under the pale one to its middle
+  (paint.ts, darkWide: so no bare pixel shows between the two), and the pale one covers it at full strength. A
+  FADED dark part there is covered by a faded pale part alone and shows through it. On a strike's first tick,
+  when both lines are laid pale, that half is laid twice.
+- HOW MUCH (STATED: a probe of mine on the stills of dev/edge-still.mjs --worst 24 --elite, computer, 14 bodies
+  drawn; no test holds a pixel). 848 pixels differ between the picture as built and the picture with no edges'
+  listing where the square cut changes nothing; 809 of them are the pale line, darker by 19 parts in 100 (571
+  pixels: the steps of a quarter and of three quarters) or by 25 (231: the step of a half). With plain hounds
+  about 1,177 (the 1,522 of MARKS 109 less the 350 below).
+- THE RED CLAUSE (MEASURED: tests/world/marks/edge-fade.test.ts alone on c2c71460d: 6 failed, the six shapes of
+  the new clause; 34 passed, every older clause). Law 8: where the whole pale line lies, a faded stretch holds
+  ONE part, the pale line's; on a strike's first tick too.
+- A CURE BY THE STEPS WAS TRIED AND THROWN AWAY (not committed): the faded dark part laid no broader than the
+  dark line. Law 8 went green and 26 older clauses went red (MEASURED, the four edge files: 26 failed, 159
+  passed): with the steps' pieces cut straight, places between the two lines were left with no line ("no line
+  0.1300 L from a box"). So the lap cannot simply be dropped from the steps.
+- MY PICK, for the cure the lead ruled: THE FADING BOX CARRIES IT. One box a line an end: the dark one as broad
+  as the dark line alone, the pale one as broad as the pale line, the two sharing one straight side, so nothing
+  lies under the pale and no place between them is bare. Law 8 goes into the cure's red rev.
+- THE SHEET, HAND-SET and HELD: `Dusk Knight - the pale line beside a body on a rim with and without the edges
+  listing computer HELD - 2224x1036.png` (made by dev/edge-pair-sheet.py, which PROVED before it wrote: 81
+  pixels of the place differ between no listing and as built). Looked at by me at 70 percent whole and the
+  enlarged cell as built at 100 percent of the sheet (300 percent of the game).
+- WHAT A FRESH EYE WOULD FAULT ON IT (kit/FAULTS.md). At true size: nothing I can point to; the line reads the
+  same in the three cells. At 300 percent: visible seam or edge, the pale line between the two hounds is thinner
+  and duller for a stretch, then whole again. A slight fault, met wherever a body stands on a live rim.
+
+A SECOND THING SEEN IN THE SAME STILLS, NOT CURED, NOT MINE TO CURE (STATED, the same probe).
+- With the cut ends square the picture still differs from the picture with no edges' listing in 198 pixels
+  (elites) and 350 (plain hounds), all but 7 of them OUTSIDE every box the view says, up to 40 px and more from
+  the nearest: the listing's lines lie over what of a body's picture reaches beyond its box (a paw, a tail, the
+  shadow under it). This is the row of MARKS 109's NOT DONE "why off and built differ with no weapon over the
+  worst lay": that and the darkening above are the whole of it. kit/FAULTS.md: parts pass through each other
+  (a line over a paw). The box is the view's.
+
+MEASURED on this tree (the code of this head; the proof and this report since).
+- The quick LIST of the marks, alone and niced, nothing beside it: 189 files, 3295 passed / 0 failed / 0 skipped,
+  218.5 s. tsc 0, alone. Build 0, alone.
+- The whole `npm test` is NOT RUN. Stored rides NOT PLAYED. No film. No real GPU. Free space 8.2 GB.
+
+TAKES: 0 made, 0 kept.
+
+NOT DONE (new rows; the lists of MARKS 109, 108 and 107 stand under it).
+- The cure (the fading box): waits on the scene builder's sha of the shape.
+- The fault of the pale line on a lane, a cone, a ring, a holed mark, and on the upright phone (the red clause
+  holds six shapes; the stills are of one band).
+- Why the fade adds fewer indices with elites.
+- The lines over what reaches beyond a body's box: counted, not cured, nobody asked.
+
+
+
 ## MARKS 109: THE WORST RIM ON THE PAGE: THE INDICES AND THE TIME OF THE VIEW'S DRAWING, SQUARE AND FADED; THE PIECE BEHIND A WALKING HOUND (Dec 7, 2026; written 5:11 AM MT, clock read)
 
 The lead's mail of 4:48 AM MT (MARKS 108 000507c8 RECEIVED): "(b) THE COST: YES, count the indices on a dev lay of
