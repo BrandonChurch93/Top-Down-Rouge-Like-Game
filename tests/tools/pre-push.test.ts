@@ -194,17 +194,23 @@ describe('the step before a push: the test files of a folder', () => {
 
 describe('the step before a push: the script itself, on a folder of one small test', () => {
   type Ride = { code: number | null; out: string };
-  /** The script as the lead starts it, on the fixture's folder; the fixture reads what it is asked in its env. */
+  /**
+   * The script as the lead starts it, on the fixture's folder; the fixture reads what it is asked in its env.
+   * Each call carries `--data-moves`: these rides are of the fixtures, and a round that moves the data set
+   * under the stored rides (which the step refuses without that word) is not theirs to go red by.
+   */
   const ride = (asked: string | null, ...folders: string[]) => new Promise<Ride>((done) => {
     const env: Record<string, string | undefined> = { ...process.env };
     // The runner's own words to its workers are not this child's: it is a run of its own.
     for (const key of Object.keys(env)) if (key.startsWith('VITEST') || key === 'DUSK_PRE_PUSH_FIXTURE') delete env[key];
     if (asked !== null) env.DUSK_PRE_PUSH_FIXTURE = asked;
-    execFile('node', ['tools/pre-push.mjs', ...(folders.length > 0 ? folders : [FIXTURE])], { cwd: ROOT, env, maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
+    execFile('node', ['tools/pre-push.mjs', PRE_PUSH.moves, ...(folders.length > 0 ? folders : [FIXTURE])], { cwd: ROOT, env, maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
       done({ code: error ? (typeof error.code === 'number' ? error.code : null) : 0, out: `${stdout}\n${stderr}` });
     });
   });
   const mine = (r: Ride) => r.out.split('\n').filter((l) => l.startsWith('pre-push: ')).map((l) => l.slice('pre-push: '.length));
+  /** The last line of a green call: plain, or with the word that let a moved data set by. */
+  const PASSED = /^PASS: the push may go( \(--data-moves: the data set moved, \d+ stored rides? (is|are) to be stored anew\))?$/;
   let green: Ride, red: Ride, host: Ride, none: Ride, two: Ride, twoRed: Ride, twoNone: Ride;
   beforeAll(async () => {
     [green, red, host, none, two, twoRed, twoNone] = await Promise.all([
@@ -218,7 +224,9 @@ describe('the step before a push: the script itself, on a folder of one small te
     const lines = mine(green);
     expect(lines.some((l) => /^began .+ M[SD]T, ended .+ M[SD]T \(\d+ s\), on [0-9a-f]{40}/.test(l)), green.out).toBe(true);
     expect(lines).toContain(`nice npx vitest run ${FIXTURE}: exit code 0; 1 file (1 passed, 0 failed); 2 tests: 2 passed, 0 failed, 0 skipped, 0 todo`);
-    expect(lines.at(-1)).toBe('PASS: the push may go');
+    expect(lines.at(-1)).toMatch(PASSED);
+    expect(lines.some((l) => /^(the data set: the head says [0-9a-f]{12} |THE DATA SET MOVED: )/.test(l)), green.out).toBe(true);
+    expect(lines).toContain(`a ride of the folders named: the guards of ${PRE_PUSH.guards} are not ridden`);
   });
 
   it('ends with exit code 1 on a red and names it by file and test', () => {
@@ -249,7 +257,7 @@ describe('the step before a push: the script itself, on a folder of one small te
     expect(lines.some((l) => new RegExp(`^${FIXTURE}: rode \\d+ s; passed$`).test(l)), two.out).toBe(true);
     expect(lines.some((l) => new RegExp(`^${SECOND}: rode \\d+ s; passed$`).test(l)), two.out).toBe(true);
     expect(lines.findIndex((l) => l.includes(`run ${FIXTURE}:`))).toBeLessThan(lines.findIndex((l) => l.includes(`run ${SECOND}:`)));
-    expect(lines.at(-1)).toBe('PASS: the push may go');
+    expect(lines.at(-1)).toMatch(PASSED);
   });
 
   it('ends with exit code 1 where the second folder is red and the first green, and names the folder (the lead\'s order of 6:06 PM MT)', () => {
