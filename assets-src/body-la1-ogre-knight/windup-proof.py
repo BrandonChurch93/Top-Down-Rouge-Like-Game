@@ -8,6 +8,15 @@ computer, at 100 and 300 percent, alone ..., with the 0.85 s played step by step
   python3 assets-src/body-la1-ogre-knight/windup-proof.py --stage today    on a tree with the keys as they stand
   python3 assets-src/body-la1-ogre-knight/windup-proof.py --stage new      on a tree with the keys painted anew
   python3 assets-src/body-la1-ogre-knight/windup-proof.py --sheet          the sheets and the record
+  python3 assets-src/body-la1-ogre-knight/windup-proof.py --stage ruled    on a tree with the keys as the lead ruled them
+  python3 assets-src/body-la1-ogre-knight/windup-proof.py --sheet --ruled  today's keys beside the ruled, the body alone, and its record
+
+THE KEYS AS RULED (the lead, Dec 6, 2026, 7:09 PM and 7:19 PM MT): keys 1 and 3 of take 5, key 2 of take 6 (offer B: both
+feet planted, sat back on the rear heel), key 1 cut to the height of the idle; "send the windup-proof sheet by the game
+painter BEFORE Q1 packs: computer and upright phone, darkest and palest floor, the three keys at the clips true timing
+of 0.85 s beside the idle. Say on it whether key 2 is told apart from the idle at the game size on the upright phone
+without the 300 percent." With --ruled the second stage is `ruled`, the sheets of the first look stay as they lie, and
+the crowd is not made (the lead, 7:09 PM MT: the escort and the crowd "come with the judged keys, not before").
 
 A stage: the palest and the darkest place of each shown window's still of land 1's painted floor are cut
 (look-proof.py, places; out/work/bodies/FLOOR-PAINTED.json: node src/world/bodies/dev/still.mjs --seed 20261202
@@ -100,12 +109,27 @@ def stage(which):
     print(f'KEPT {n} stills of the stage `{which}` under {OUT}/{KEPT}/{which}/')
 
 
+NEW_KEYS = "THE NEW KEYS are take 5 of the wind-up (gpt_image_2_6_flare; 4 takes made of the lead's 6, the piece stands at 13), cut, edged and baked by the part's own scripts; nothing of them is in the game before the lead's look. THEIR DEPARTURE FROM THE PLAN'S WORDS: in key 2 the slab is thrown up and out in front of him, but its upper rim still leans a little back toward him, where ENEMIES-behaviours.md l.170 says the upper edge forward (three takes asked it and none gave it)."
+NEW_KEYS_RULED = ("THE KEYS AS RULED (the lead, Dec 6, 2026, 7:09 PM and 7:19 PM MT): keys 1 and 3 are take 5's, key 2 is take 6's (both feet planted, sat back on the rear heel, the slab lifted off the chest), "
+                  "key 1 is cut to the height of the idle (keys.json, toHeightOf); gpt_image_2_6_flare, 15 takes made of this body and no more; cut, edged and baked by the part's own scripts. "
+                  "NOT IN THE GAME: the pack of this sheet is this tree's own trial pack; the game's pack is Q1's and is not made. "
+                  "A PICK, NAMED: in key 2 the slab's upper rim leans back toward him, where game-plan/ENEMIES-behaviours.md l.170 says W2 angles the upper edge forward; it keeps l.36 (the body planted) and l.170's back heel. Brandon may say no.")
+
+
 GROUND, WORDS, GAP, PAD, LABEL = (22, 22, 24), (232, 228, 216), 4, 16, 18
 PROOF = os.path.join(HERE, 'proof')
 STEM = "Dusk Knight - The Ogre-Knight's wind-up of the Shield Shove, today's three keys beside the three painted anew"
 STATUS = ("Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line "
           "before Brandon's word in writing.")
-STAGES = (('today', "TODAY'S KEYS"), ('new', 'THE KEYS PAINTED ANEW'))
+RULED = '--ruled' in sys.argv
+SECOND = 'ruled' if RULED else 'new'
+STAGES = (('today', "TODAY'S KEYS"), (SECOND, 'THE KEYS AS RULED' if RULED else 'THE KEYS PAINTED ANEW'))
+ANEW = 'as ruled' if RULED else 'anew'
+if RULED:
+    STEM = "Dusk Knight - The Ogre-Knight's wind-up of the Shield Shove, today's three keys beside the three as the lead ruled them (take 5's keys 1 and 3, take 6's key 2)"
+# What a fresh eye sees of the ruled keys, written after the look at the sheets at their full size (the painter's word, no measure).
+EYE_RULED = {
+}
 # What a fresh eye sees, written after the look at the sheets at their full size (the painter's word, no measure).
 EYE = {
     'phoneUpright': "WHETHER A FRESH EYE SEES THE SHOVE COMING (the painter's word after a look at this sheet at its full size, Dec 6, 2026, 6:53 PM MT; no measure, by the kinds of kit/FAULTS.md): TODAY, no: the three keys are one stance with the slab in front, and only the clip's lean and sink move it, so the body reads as standing until it strikes. ANEW, YES THAT SOMETHING COMES, NO THAT IT IS A SHOVE: at tell 21 the outline changes plainly (the slab goes up and out, the body rocks back) and at tell 42 he drops low behind it, so the eye is warned half a second before the strike. BUT key 2 FAULTS: `one thing reads as another`, he reads as staggering back or kicking, not as loading a shove; `motion that stutters or floats`, his front foot is off the ground, where the plan keeps the body planted (ENEMIES-behaviours.md l.36); its upper rim leans back, not forward (l.170). `Flicker or pop`: the three keys are swapped hard at tell 21 and 42 with nothing between, and the strike's first key pops back to a tall standing figure. Key 1 stands 8 percent taller than today's (143 px against 132 on the upright phone). MY PICK: key 1 and key 3 of this take are right; key 2 is not ridden as it is: the 2 takes left go to a key 2 with both feet on the ground, the weight on the rear heel and the slab's upper rim tipped forward.",
@@ -192,7 +216,7 @@ def stack(rows, font):
 def alone(stages, w, facts):
     font, bold = ImageFont.load_default(size=13), ImageFont.load_default(size=16)
     cols = {which: columns(by, w) for which, (by, _) in stages.items()}
-    if [c[1:] for c in cols['today'][0]] != [c[1:] for c in cols['new'][0]]:
+    if [c[1:] for c in cols['today'][0]] != [c[1:] for c in cols[SECOND][0]]:
         stop(f'{w}: the two stages do not hold the same ticks')
     shown, firsts, key, tell = cols['today']
     # one cut for both stages: the columns the bodies of either stage reach on the flat stills, and a margin of the gap
@@ -217,7 +241,7 @@ def alone(stages, w, facts):
             rows.append((f"{name}, the {floor} place of the floor, 100 percent ({NAMES[w]}): one still of the idle; the tell, a still every {EVERY} ticks and its last, each with its key's number; the strike's first still", strip(cells, font)))
         for clip, t, word in shown:
             if clip == 'card' and t in tell:
-                a, b = (Image.open(stages[s][0][(w, clip, floor, t)]['path']) for s in ('today', 'new'))
+                a, b = (Image.open(stages[s][0][(w, clip, floor, t)]['path']) for s in ('today', SECOND))
                 differ.must_differ(a, b, f'{w}, {floor}, tell {t}: today and anew')
                 differs.append({'floor': floor, 'tick': t, 'differPx': differ.measure(a, b)[0]})
     for floor in ('darkest',):   # the harder floor for a dark body; both floors at ZOOM pass the limit of a sheet's bytes
@@ -226,25 +250,27 @@ def alone(stages, w, facts):
             by = stages[which][0]
             for t in firsts:
                 im = Image.open(by[(w, 'card', floor, t)]['path']).convert('RGB').crop((x0, y0, x1, y1))
-                cells.append((im.resize((im.width * ZOOM, im.height * ZOOM), Image.NEAREST), f"{'today' if which == 'today' else 'anew'}: key {key[t][-1]}, its first still (tell {t})"))
-        rows.append((f"Each pixel {ZOOM} times, the {floor} place: the first still of each of the three keys, today's three and then the three painted anew", strip(cells, font)))
+                cells.append((im.resize((im.width * ZOOM, im.height * ZOOM), Image.NEAREST), f"{'today' if which == 'today' else ANEW}: key {key[t][-1]}, its first still (tell {t})"))
+        rows.append((f"Each pixel {ZOOM} times, the {floor} place: the first still of each of the three keys, today's three and then the three {'as ruled' if RULED else 'painted anew'}", strip(cells, font)))
     st = stages['today'][0][(w, 'card', 'flat', tell[0])]
     m = {which: measures(by, w, tell, firsts) for which, (by, _) in stages.items()}
     facts['windows'][w] = {'pxPerL': st['pxPerL'], 'zoom': st['zoom'], 'ticksShown': [t for c, t, _ in shown if c == 'card'], 'firstStillOfEachKey': firsts, 'measured': m, 'todayAndAnewDiffer': differs}
     def line(which):
         k = m[which]['keys']
         return (f"{dict(STAGES)[which]}: the body's box at the first still of key 1, 2, 3: " + ', '.join(f"{x['widthPx']}x{x['heightPx']}" for x in k) + f" px (the idle's {m[which]['idleBox'][0]}x{m[which]['idleBox'][1]}); "
-                f"of the body's shape, changed from the idle to key 1: {100 * k[0]['changedFromIdle']:.0f} percent; from key 1 to key 2: {100 * k[1]['changedFromTellsFirst']:.0f}; from key 1 to key 3: {100 * k[2]['changedFromTellsFirst']:.0f}; "
+                f"of the body's shape, changed from the idle to key 1: {100 * k[0]['changedFromIdle']:.0f} percent" + (f", to key 2: {100 * k[1]['changedFromIdle']:.0f}, to key 3: {100 * k[2]['changedFromIdle']:.0f}" if RULED else '') + f"; from key 1 to key 2: {100 * k[1]['changedFromTellsFirst']:.0f}; from key 1 to key 3: {100 * k[2]['changedFromTellsFirst']:.0f}; "
                 f"from the tell's first still to its last: {100 * m[which]['changedFirstToLastOfTell']:.0f}")
     words = [
         f"THE BODY ALONE, as the game's own painter draws it (the bodies' page, the pack of this tree, his card's own clip with its lean and its sink), at the game's size on the {NAMES[w]}: {st['pxPerL']:.2f} px a L at the view {st['zoom']} of a level of land 1; seed {facts['seed']}. No ground mark is drawn: the plan gives a regular and a helper none (ENEMIES-behaviours.md l.168).",
-        f"MEASURED on the stills of the page's flat ground (the pixels of the body that are in one still and not in the other, as a share of those in either). {line('today')}. {line('new')}.",
-        "THE NEW KEYS are take 5 of the wind-up (gpt_image_2_6_flare; 4 takes made of the lead's 6, the piece stands at 13), cut, edged and baked by the part's own scripts; nothing of them is in the game before the lead's look. THEIR DEPARTURE FROM THE PLAN'S WORDS: in key 2 the slab is thrown up and out in front of him, but its upper rim still leans a little back toward him, where ENEMIES-behaviours.md l.170 says the upper edge forward (three takes asked it and none gave it).",
-        EYE.get(w, 'WHETHER A FRESH EYE SEES THE SHOVE COMING: not yet looked at.'),
+        f"MEASURED on the stills of the page's flat ground (the pixels of the body that are in one still and not in the other, as a share of those in either). {line('today')}. {line(SECOND)}.",
+        NEW_KEYS_RULED if RULED else NEW_KEYS,
+        (f"THE CLIP'S OWN TIMING: the stills are the card's own clip at the rules' ticks; key 1, 2 and 3 are first drawn at tick {firsts[0]}, {firsts[1]} and {firsts[2]} of the tell and the strike's first still is tick {shown[-1][1]}: a hard swap of keys, no blend (the lead's ruling of 7:09 PM MT)." if RULED else None),
+        (EYE_RULED if RULED else EYE).get(w, 'WHETHER A FRESH EYE SEES THE SHOVE COMING: not yet looked at.'),
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it: the palest and the darkest place of this window's still of it.",
         STATUS,
     ]
-    out = S.legend(stack(rows, bold), f"THE OGRE-KNIGHT'S WIND-UP OF THE SHIELD SHOVE, {NAMES[w]}: today's three keys and the three painted anew, the body alone, the tell played step by step", words)
+    words = [x for x in words if x]
+    out = S.legend(stack(rows, bold), f"THE OGRE-KNIGHT'S WIND-UP OF THE SHIELD SHOVE, {NAMES[w]}: today's three keys and the three {'as the lead ruled them' if RULED else 'painted anew'}, the body alone, the tell played step by step", words)
     file = f"{STEM}, the body alone, {NAMES[w]}, {S.main_of()} - {out.width}x{out.height}.jpg"
     return file, S.write(out, os.path.join(PROOF, file))
 
@@ -317,11 +343,11 @@ CROWD_L = {'side': 1.25, 'up': 1.6, 'down': 0.6}   # the cut of the crowd's stil
 
 def sheet():
     stages = {which: read_stage(which) for which, _ in STAGES}
-    if stages['today'][1]['keys'] == stages['new'][1]['keys']:
+    if stages['today'][1]['keys'] == stages[SECOND][1]['keys']:
         stop('the two stages hold the same three keys')
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
-        if f.startswith(STEM[:60]):
+        if f.startswith(STEM + ','):
             os.remove(os.path.join(PROOF, f))
     facts = {'made': 'assets-src/body-la1-ogre-knight/windup-proof.py --sheet', 'seed': json.load(open(os.path.join(ROOT, look.STILLS)))['seed'], 'every': EVERY, 'zoom': ZOOM,
              'stages': {which: {'tree': said['tree'], 'keys': said['keys'], 'floors': said['floors']} for which, (_, said) in stages.items()}, 'windows': {}, 'sheets': []}
@@ -329,11 +355,12 @@ def sheet():
         file, size = alone(stages, w, facts)
         facts['sheets'].append({'file': file, 'bytes': size})
         print(f'WRITTEN {file} ({size} bytes)')
-    file, size = crowd(stages, facts)
-    facts['sheets'].append({'file': file, 'bytes': size})
-    print(f'WRITTEN {file} ({size} bytes)')
-    facts['eye'] = EYE
-    json.dump(facts, open(os.path.join(PROOF, 'windup.json'), 'w'), indent=1)
+    if not RULED:
+        file, size = crowd(stages, facts)
+        facts['sheets'].append({'file': file, 'bytes': size})
+        print(f'WRITTEN {file} ({size} bytes)')
+    facts['eye'] = EYE_RULED if RULED else EYE
+    json.dump(facts, open(os.path.join(PROOF, 'windup-ruled.json' if RULED else 'windup.json'), 'w'), indent=1)
     for w, f in facts['windows'].items():
         for which, m in f['measured'].items():
             print(f'MEASURED {w}, {which}:', json.dumps(m))
