@@ -11,7 +11,15 @@
  *
  * WHAT IS HELD: after a giant's lunge that a solid stops, the body leans on the solid at its whole radius, in
  * it by nothing; and with the knight against its other side its next lunge, straight away from the solid, is
- * told with its whole length. The Breaker's Charge, stopped the same way, is NOT DONE (the todo below).
+ * told with its whole length.
+ *
+ * THE BREAKER'S CHARGE, STOPPED THE SAME WAY (the mapper's row O1827; Dec 7, 2026). Its end is asked as the
+ * lunge's is (runLane, the body's radius less the arithmetic's own width), and it left the Ogre in the prop by
+ * that width. MEASURED before the mend, on this file's second test: in the prop by 9.313e-10 L in 48 of 48
+ * ways; and with the knight against its other side, so that it could not walk, its next Charge, straight away
+ * from the prop, was rested for in 27 of the 48 (where the rounding fell so): while he stood there the Ogre
+ * charged no more, and told its Smash and its Stomp only. HELD: it leans on the prop, in it by nothing, and
+ * that next Charge is told with its whole lane.
  *
  * Every number of the game is read by name; the count of places, the turns and the tolerance are the test's.
  */
@@ -45,6 +53,15 @@ function houndFight(): { level: LevelId; fight: number } {
     if (fight >= 0) return { level: `LA1.${lv.level}` as LevelId, fight };
   }
   throw new Error('land 1 has no giant of the Pack Flanker');
+}
+
+/** The first fight of land 1 that is the plain Breaker's. */
+function ogreFight(): { level: LevelId; fight: number } {
+  for (const lv of levels.find((l) => l.number === 1)!.levels) {
+    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && x.strongerForm !== true && x.giantOf === undefined);
+    if (fight >= 0) return { level: `LA1.${lv.level}` as LevelId, fight };
+  }
+  throw new Error('land 1 has no plain Breaker');
 }
 
 function place(f: BossFixture, pos: Vec): void {
@@ -111,9 +128,65 @@ describe('a run that a solid stops ends on the solid\'s rim', () => {
     expect(stopped).toBe(WAYS);
   });
 
-  // NOT DONE (the lead's to say): the Charge's end is asked the same way (runLane) and leaves the Ogre in the
-  // prop by the same width (MEASURED: -9.313e-10 L). Its rim, built and measured on Dec 4, 2026, moved two of
-  // the nine stored rides (judged/, the Ogre of LA1.1 stopped by a prop), and no place was measured where the
-  // Ogre told nothing for it: its Smash and its Stomp need no run. Taken out again, the finding kept here.
-  it.todo('the Breaker\'s Charge stopped by a prop: it leans on the prop, in it by nothing');
+  it('the Breaker\'s Charge stopped by a prop: it leans on the prop, in it by nothing, and its next Charge, away from the prop at a knight against its other side, is told whole', () => {
+    const where = ogreFight();
+    const probe = bossFixture({ level: where.level });
+    const front = probe.data.number('boss_leading_edge_L');
+    const long = probe.data.number('breaker.charge.length_L');
+    const body = probe.data.number('rider_body_radius_L');
+    const r = probe.data.number('prop_medium_radius_L');
+    let stopped = 0;
+    for (let k = 0; k < WAYS; k++) {
+      const f = bossFixture({ level: where.level });
+      const b = enter(f, where.fight);
+      expect(own(f).kind).toBe('breaker');
+      const ring = f.state.boss!.ring!;
+      const way = (k * 2 * Math.PI) / WAYS + k / WAYS;
+      // The last tick of the entry: the loop's first place, the Charge, begins on the next.
+      until(f, () => {
+        rideTo(f, b.pos);
+        return own(f).phase === 'entry' && own(f).until - f.state.clock.tick <= 1;
+      }, 'the last tick of the entry');
+      // The Ogre on the ring's middle; a Medium prop that leaves its Charge a part of the lane, a part of its
+      // own for each way, never under the front that hurts (a lane under it is no run: charge-short-lane.test.ts);
+      // the knight beyond the prop, on the same line, clear of it.
+      const most = Math.min(long, ring.r - b.radius - 2 * r - 2 * body);
+      expect(most).toBeGreaterThan(front);
+      const room = front + ((most - front) * (k + 1)) / (WAYS + 2);
+      place(f, ring);
+      const prop = at(ring, way, room + b.radius + r);
+      f.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(prop.x, prop.y, r) }];
+      rideTo(f, at(ring, way, room + b.radius + 2 * r + body + NEAR));
+      tick(f);
+      const what = `way ${k}`;
+      expect(own(f).phase, what).toBe('tell');
+      expect(own(f).attack, what).toBe('charge');
+      expect(own(f).lane, `${what}: the prop cuts the lane`).toBeCloseTo(room);
+      expect(own(f).lane, `${what}: the prop cuts the lane`).toBeLessThan(long - NEAR);
+      stopped += 1;
+      // The run ends on the prop: the Wall Stun (BALANCE-feel.md l.326).
+      untilPhase(f, 'wallStun', 'charge');
+      // It leans on the prop: at its whole radius it is in it by nothing, and off it by nothing.
+      const gap = solidGap(f.state.field.solids[0]!.shape, b.pos.x, b.pos.y, b.radius);
+      expect(gap, `${what}: in the prop by nothing`).toBeGreaterThanOrEqual(-HAIR_L);
+      expect(gap, `${what}: on the prop`).toBeLessThanOrEqual(HAIR_L);
+      // The knight against its other side, his body a hair over its own: it walks nowhere through the rest
+      // of the loop, and its next Charge runs straight away from the prop.
+      const back = Math.atan2(b.pos.y - prop.y, b.pos.x - prop.x);
+      const knight = at(b.pos, back, b.radius + body - NEAR);
+      const stood = { x: b.pos.x, y: b.pos.y };
+      const loop = own(f).loop;
+      until(f, () => {
+        rideTo(f, knight);
+        return own(f).loop > loop && own(f).phase !== 'opening';
+      }, `${what}: the next loop's first place`);
+      expect(Math.hypot(b.pos.x - stood.x, b.pos.y - stood.y), `${what}: it walked nowhere`).toBeLessThanOrEqual(HAIR_L);
+      expect(own(f).step, what).toBe(0);
+      expect(own(f).phase, `${what}: the next Charge is told`).toBe('tell');
+      expect(own(f).attack, what).toBe('charge');
+      // Its whole lane: the Charge's length, or to the ring's wall from its front where that is nearer.
+      expect(own(f).lane, `${what}: with its whole lane`).toBeCloseTo(Math.min(long, ring.r + Math.hypot(b.pos.x - ring.x, b.pos.y - ring.y) - b.radius));
+    }
+    expect(stopped).toBe(WAYS);
+  });
 });
