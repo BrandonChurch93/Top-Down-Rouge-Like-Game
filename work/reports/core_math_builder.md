@@ -1,5 +1,41 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 49u: SOUND 49t over the second T55 trial head 657fe240, the deep rides on it; the kept rides' later measures written (Dec 7, 2026; written 11:59 PM MT, the clock read)
+
+The order. The lead, 11:33 PM, Dec 6: "THE SECOND T55 HEAD ...: trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52,
+tree 8af647f6e850fb1dcddfdbb18c733967aac6b264 ... It is NOT main ... YOUR ORDER: the deep rides once on it, alone,
+as ruled; say your free disk first; the result by mail with hours." And, 10:42 PM: "the later measure beside the
+earlier in your next rev, the figures unmoved, no rev for that alone."
+
+Commits over SOUND 49t c117e34d: 1189d7f7 (tests/sound/limits.ts, a comment alone: the later measures 195,875
+and 101,163 ms beside the earlier, with their run named; the two figures unmoved), c05699e5 (the merge of
+657fe240, fetched by its full sha with 3.7 GB free, said to the lead before the fetch; its tree read as
+8af647f6; automatic, no conflict), and this report. src/data/MANIFEST.json not moved by me.
+
+MEASURED:
+- THE MERGE: it holds the first head 9909ab68 (git merge-base --is-ancestor) and brought six paths, the six the
+  lead named, none of mine (git diff --cached --name-only at the merge). The merged tree differs from the
+  second head's in three paths, all mine: tests/sound/deaf.test.ts, tests/sound/limits.ts and this report.
+- THE HANDED TREE c05699e5, one chain alone on this machine, niced: 11:33:34 to 11:40:07 PM tsc 0; the quick
+  list (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files, 446 passed, 0 failed, 0
+  skipped, 352.75 s; npm run build 0. THE DEEP FILE (SOUND_DEEP=1), once, 11:40:07 to 11:58:39 PM: 82 passed, 0
+  failed, 64 rides, 1,110.53 s; 1,246 kinds, 814 heard, 432 deaf, 22 listed, none outside the list. Free disk
+  3.7 GB after it; git status clean. This report is the one file that differs from the measured tree.
+- NO STORED RIDE MOVES, LEVELS 4, 7 AND 10 AMONG THEM, and none was made anew: the 68 lines the deep file says
+  of its rides (each of the 64 rides with its ticks, end, signals and kinds) are byte for byte those of SOUND
+  49's deep run on main 6315bbcc, and the quick list's 23 lines byte for byte too (one md5 each of the two
+  logs' lines, sorted). deaf.json, owed.json, owed-arms.json, owed-calls.json as they stood.
+- The trailer check (the lead's format): 374 commits over main 6315bbcc, the trial's among them, 0 with an empty trailer; 8 over the second head, 0 empty (counted with this report's commit).
+
+NOT RUN:
+- The whole npm test (the lead's rule; his readers run it on the trial).
+- SOUND_KEPT=1 and every other switch on this tree; the tools. The kept rides' last run is SOUND 49's, on
+  68998e4d over main 6315bbcc: the limits' comment moved since, no code of theirs.
+
+PICKS: none new (54).
+
+NOT DONE: none of this order. The rest as SOUND 47 lists it.
+
 ## SOUND 49t: SOUND 49 over the T55 trial head 9909ab68 (trial/t55, not main yet) (Dec 6, 2026; written 10:49 PM MT, the clock read)
 
 The order. The lead, 10:42 PM: "the T55 trial head is trial/t55 9909ab68e4cf39ee658bd6d89d853088275ffc59 (tree
