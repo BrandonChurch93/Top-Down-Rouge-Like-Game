@@ -1481,15 +1481,17 @@ function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: n
 
 /**
  * A key of a neutral patch's harmless fade (numbers.ts, FADE; game-plan/ENEMIES-behaviours.md l.543: "tips
- * unhook, fold and become flat leaf scraps"): each of the cue's arcs as one piece under its own middle, at
- * the key's share of the live line's radius, of the live arc's length and of the line's breadth: an arc, or
- * a lozenge that lies along the circle. Every piece lies inside the footprint and none at its middle.
+ * unhook, fold and become flat leaf scraps"): each of the cue's arcs as one piece under its own middle, IN
+ * PLACE on the radius of the live line's middle, at the key's share of the live arc's length and of the
+ * line's breadth: an arc, or a lozenge that lies along the circle. No piece reaches further out or further
+ * in than the live cue does, and none lies at the snag's middle.
  */
 function fadeKey(card: { readonly x: number; readonly y: number; readonly r: number }, live: CueLine, key: (typeof FADE.keys)[number], lap: number): void {
   const rim = card.r - live.wide / 2;
   // The key's own line: the cue's, its breadth and its dark edge at the key's share.
   const c: CueLine = { ...live, wide: live.wide * key.line, dark: live.dark * key.line };
-  const r = rim * key.at;
+  // In place: every piece's middle on the radius of the live line's middle (numbers.ts, FADE).
+  const r = rim;
   const long = CUE.arcDeg * RAD * rim * key.long;
   if (!(r > 0) || !(long > 0)) return;
   for (let i = 0; i < CUE.arcs; i++) {

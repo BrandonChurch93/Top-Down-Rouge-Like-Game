@@ -17,7 +17,8 @@
 //    look before one is wired into the game", is so kept): FADE.inGame is true, and the game's row lays on
 //    every tick of the fade what the door by hand lays, part for part; before its end the live patch;
 //  - a key is a step and no tween: two ticks of one key lay the same parts;
-//  - every key is the cue's colours at full strength, lies inside the footprint, leaves the middle bare,
+//  - every key is the cue's colours at full strength, reaches no further out than the live cue (whose
+//    line lies along the rim; in place, the first key's outer side is the live line's), leaves the middle bare,
 //    and each of its pieces lies under the live arc it came from; the keys before the last wear the cue's
 //    two colours, THE LAST THE DARK ONE ALONE (the lead's second cure of 2:33 AM MT: "key 3 flat and dull,
 //    no pale core, so the scraps do not read as small gems or pickups");
@@ -192,7 +193,8 @@ describe('the three keys of a neutral patch\'s harmless fade (O1883; ENEMIES-beh
     }
   });
 
-  it('every key: the cue\'s colours at full strength, inside the footprint, the middle bare, every piece under the live arc it came from; the keys before the last wear both colours, the last the dark one alone (the lead: "key 3 flat and dull, no pale core")', () => {
+  it('every key: the cue\'s colours at full strength, no further out than the live cue, the middle bare, every piece under the live arc it came from; the keys before the last wear both colours, the last the dark one alone (the lead: "key 3 flat and dull, no pale core")', () => {
+    const live = cover(laid(warning, snag(), END_AT - 1));
     for (let k = 0; k < KEYS; k++) {
       const parts = laid(fadeByHand, fading(), firstOf(k));
       expect(parts.some((p) => p.colour === NEUTRAL.outer), `key ${k}`).toBe(true);
@@ -203,7 +205,7 @@ describe('the three keys of a neutral patch\'s harmless fade (O1883; ENEMIES-beh
       }
       const c = cover(parts);
       expect(c.places, `key ${k}`).toBeGreaterThan(0);
-      expect(c.far, `key ${k}: inside the footprint`).toBeLessThanOrEqual(R);
+      expect(c.far, `key ${k}: no further out than the live cue`).toBeLessThanOrEqual(live.far);
       expect(c.near, `key ${k}: the middle bare`).toBeGreaterThan(R * MIDDLE);
       // the slack: a step of the grid, as an angle at the nearest place
       const slack = (R * GRID) / c.near;

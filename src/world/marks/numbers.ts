@@ -1057,15 +1057,16 @@ export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 //     the fade: a STEP and no tween, as the plan words keys. Each of the cue's arcs (CUE) becomes one piece,
 //     under the middle of the arc it came from, in the cue's own two colours at full strength (the fade is
 //     told by shape; no strength under 1, as on every neutral cue):
-//       `at`    the radius of the piece's middle, a share of the live line's;
 //       `long`  the piece's length, a share of the live arc's;
 //       `line`  the breadth of the piece's line and of its dark edge, a share of the cue's;
 //       `leaf`  the piece is a lozenge that lies along the circle (a flat leaf scrap) and no arc.
-//     Key 1, "tips unhook": the arc has let go of the rim (a dark edge's breadth of bare floor outside
-//     it) and lost a quarter of its length. Key 2, "fold": a little further in, shorter, and its line two
-//     thirds as broad. Key 3, "flat leaf scraps": a lozenge where the folded piece lay, pointed at both
-//     ends, its line half as broad. The pieces wither where they lie and do not close on the middle (a
-//     spot's arcs draw in to say that something comes: SPOT).
+//     Key 1, "tips unhook": the arc has lost a quarter of its length, an eighth at each tip. Key 2,
+//     "fold": shorter, and its line two thirds as broad. Key 3, "flat leaf scraps": a lozenge where the
+//     folded piece lay, pointed at both ends, its line half as broad.
+//     IN PLACE (the lead's cure of the sheet of MARKS 105, Dec 7, 2026, 2:33 AM MT: "the pieces shrink IN
+//     PLACE, each on the radius it stood at, so the ring does not read as drawing in on the knight"): the
+//     middle of every piece of every key stands on the radius of the live line's middle; no key carries a
+//     radius of its own (a spot's arcs draw in to say that something comes: SPOT).
 //     The cue's line is broad on so small a circle (three dark edges on a radius of some seven), and the
 //     first look of the keys shortened the arcs at their full breadth: they stood as blocks (the lead on
 //     the spark, Dec 6, 2026, 6:58 AM MT: "reads as dominoes"). So the line thins as the piece shortens
@@ -1078,9 +1079,9 @@ export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 // To undo: this row, `fadeKey` and the door `fadeByHand` of paint.ts, and the test.
 export const FADE = {
   keys: [
-    { at: 0.82, long: 0.75, line: 1, leaf: false },
-    { at: 0.8, long: 0.6, line: 2 / 3, leaf: false },
-    { at: 0.76, long: 0.5, line: 1 / 2, leaf: true },
+    { long: 0.75, line: 1, leaf: false },
+    { long: 0.6, line: 2 / 3, leaf: false },
+    { long: 0.5, line: 1 / 2, leaf: true },
   ],
   broad: 1.3,
   inGame: false,
