@@ -2,6 +2,66 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 12:10 AM MT: O1902, THE LONGEST STEP OF THE FIRST LEVEL UP HAND'S OPENING ON MAIN 6315bbcc, four windows, in ms (a scratch measure, nothing built); and the played row held twice without `--write`
+
+THE ROW (the mapper's O1902, OWED rev 163, by the lead's mail to him of 11:22 PM; the lead's YES to me, 11:58 PM):
+"the longest step of the first Level Up hand's opening, measured on main 6315bbcc in the four windows, in
+thousandths of a second, beside the hand-paint check's own counts."
+
+HOW. A scratch, `/tmp/t54i/hand-step.mjs` (6,517 B, sha256 e79ee62e79a38642...; not in the tree), on the road
+of tests/doorways/hand-paint-check.mjs: the built page of main 6315bbcc (its own tree, built 11:58 PM Dec 6, 945
+files) in the driven drive, a fresh page a ride, Ride pressed at the title, the knight stands. The page rides
+to six steps before the hand with a picture each second; then each step is made and its picture drawn, one at
+a time, and timed by the page's own clock; after each picture the card is made to finish (a read of one dot),
+so the time holds what the card did. Six steps of the ride before the hand, the step the hand opens in, ten
+after it. No counting script lies under the page (the counts are the check's, in the entry below). Ten rides
+a window (two runs of five; the second asked for a smaller browser window, which the driven drive does not
+heed: it paints the window's own size, so the two are one measure), alone, niced, 11:59:17 PM to 12:09:44 AM.
+THE MACHINE: 4 cores, NO GRAPHICS CARD: Chromium 159.0.8154.6 paints in software (SwiftShader). Every picture
+here is slow; only what lies BETWEEN two pictures of one window says something.
+
+MEASURED, ms, the median of ten rides (least to most in brackets). A step of the rules is 16.7 ms long.
+
+| window | the step the hand opens at | the rules' step alone | a ride's step and picture just before | THE STEP THE HAND OPENS IN | the hand standing (median of the ten after) | the opening over the hand standing | the hand standing over the ride |
+|---|---|---|---|---|---|---|---|
+| wide | 471 | 3.3 | 266.2 | **531.5** (503.8 to 628.9) | 417.2 | 122.6 (83.3 to 191.1) | 148.8 |
+| ipad | 539 | 3.3 | 380.8 | **737.8** (713.1 to 810.2) | 609.3 | 115.4 (96.3 to 182.2) | 233.3 |
+| phoneUpright | 474 | 2.9 | 365.8 | **841.5** (816.0 to 956.9) | 730.6 | 112.0 (83.2 to 220.7) | 366.7 |
+| phoneSideways | 473 | 3.3 | 407.6 | **780.0** (727.1 to 903.7) | 633.6 | 138.3 (87.5 to 286.9) | 222.9 |
+
+WHAT IT SAYS.
+1. THE LONGEST STEP OF THE OPENING IS THE ONE THE HAND OPENS IN, in every window and in each of the 40 rides
+   but for single pictures after it that the software card made as long (the longest of the ten after: median
+   488.4, 705.7, 814.0, 756.5).
+2. The rules' own step is nothing in it (about 3 ms, the most 10.5): the time is the picture.
+3. The opening costs 112 to 138 ms MORE THAN THE HAND STANDING. That is the one-time work, the part the
+   hand-paint check counts (on main: 44, 44, 43, 38 textures made; 218, 203, 187, 186 texts written on a canvas;
+   55, 47, 43, 42 canvases of words laid on the card): on this machine about 7 to 8 steps of the rules.
+4. The hand standing costs 149 to 367 ms more than a ride's picture, every picture, for as long as the hand
+   stands. That is no one-time work; on a software card it is the painting of the hand's picture itself, and it
+   says nothing of a real card.
+
+WHAT IT DOES NOT SAY. Whether a player feels it: UNKNOWN. This machine has no graphics card, and the driven
+drive is not the page's own loop. The words written on canvases and the pictures laid on the card are work of
+the processor on any machine, so point 3 is the figure that may carry over; by how much on an iPad is UNKNOWN
+(no iPad here). The figures are of ten rides on one machine in one hour: STATED until a test holds them. NOT
+MEASURED: the same on the T55 head (its counts are higher: 46, 45, 46, 41 textures, 8 more texts a window); the
+page's own loop; the second hand.
+
+THE PLAYED ROW HELD TWICE (`node tests/doorways/picture-memory-check.mjs`, no `--write`, alone, niced), as the
+lead ordered at 11:07 PM and 11:33 PM:
+- on 1e87cbec: exit 0, 119 PASS, 0 FAIL, 11:07:51 to 11:30:51 PM Dec 6;
+- on the second T55 head 657fe240's tree: exit 0, 119 PASS, 0 FAIL, 11:33:47 to 11:56:46 PM Dec 6. The four row
+  lines 0 bytes apart both times. NO FETCH was made for it (the disk was under 4 GB): the three paths the head
+  has over 1e87cbec (judged/README.md, judged/la1-10-all-seed-20261203-ipad.json,
+  tests/sim/cards/outside-rides.list.ts) were read by gh api at ref 657fe240, laid in the working tree, the tree
+  proved by write-tree over a scratch index (8af647f6e850fb1dcddfdbb18c733967aac6b264, the lead's), and put back
+  after the ride.
+On 9909ab68 the lead's own trial had the same check red (exit 1 after 1800.9 s, his mail of 11:07 PM, STATED):
+the row was stale there, as worked out in the entry below.
+
+Free disk 4,098,707,456 B (12:10 AM). `dist/` holds the build of main 6315bbcc.
+
 ## Dec 6, 2026, 11:04 PM MT: THE T55 TRIAL HEAD 9909ab68 MERGED UNDER THE REPORT; THE PLAYED ROW MADE AGAIN (it was stale by 3 tenths in two windows); the hand-paint check on main and on the head
 
 THE LEAD'S ORDER of 10:31 PM: "fetch the head by its full sha ... where a piece of yours for the round after
