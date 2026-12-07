@@ -28,7 +28,12 @@ facing, y down) and radians (0 toward his facing, above 0 down the screen):
   keys           the shoulder's place in each other body key that wears the bow, as a move from the braced stance's:
                  by how far the hood's top stands from the braced stance's hood top (the middle of the highest eighth
                  of the key's paint), MEASURED here on the cut keys
-  level, down    each layer's painted aim and its mouth from the shoulder as painted (the middle bolt's tip)
+  level, down    each layer's painted aim and its mouth from the shoulder as painted (the middle bolt's tip); and
+                 `knuckleL`, where layers.json names the layer's handle (`crank`, `crankDown`, `dreadCrank`,
+                 `dreadCrankDown`): the knuckle of the crank from the shoulder as painted, the joint of the handle's
+                 arm and its shaft about which turn-crank.py turns the handle, so it stands on this one point in
+                 every place of the turn (asked by the effects painter's sheet of the crank's glint,
+                 assets-src/fx-crank/faults/crank-glint.txt; the lead's yes of Dec 7, 2026, 3:19 PM MT)
   handOver, ease, rest, kick, dip, tip   the picks of layers.json, in radians
   reachL         how far the weapon ever reaches from the shoulder: the farthest painted pixel of any of its pictures
                  from its anchor, and the dark edge outside it (the body's one top stands on it, whatever the aim)
@@ -177,11 +182,17 @@ def main():
         d = (hood_top(os.path.join(HERE, 'keys', n + '.png')) - brace_top) / px_l
         moves[n] = [round(float(d[0]), 4), round(float(d[1]), 4)]
 
-    def layer(row):
+    def layer(row, crank):
         p, tip, start = np.array(row['pivot'], float), np.array(row['mouth'], float), np.array(row['lineFrom'], float)
         along = tip - start
         m = (tip - p) / px_l
-        return {'paintedRad': round(math.atan2(along[1], along[0]), 5), 'mouthL': [round(float(m[0]), 4), round(float(m[1]), 4)]}
+        said = {'paintedRad': round(math.atan2(along[1], along[0]), 5), 'mouthL': [round(float(m[0]), 4), round(float(m[1]), 4)]}
+        # the knuckle of the crank's handle, where layers.json names the layer's handle: the outline's own point,
+        # moved by `shift` where the handle was lifted off the whole man and moved to meet the layer (turn-crank.py)
+        if crank in LSPEC:
+            k = (np.array(LSPEC[crank]['knuckle'], float) + np.array(LSPEC[crank].get('shift', [0, 0]), float) - p) / px_l
+            said['knuckleL'] = [round(float(k[0]), 4), round(float(k[1]), 4)]
+        return said
 
     # how far the weapon reaches from its anchor, whatever its angle: the farthest painted pixel of each of its
     # pictures, and past it the dark edge derive.py lays outside the paint (the plan's width, soft over a pixel)
@@ -200,7 +211,7 @@ def main():
     row = {
         'pivotL': [round(float(v), 4) for v in (np.array(pivot, float) - foot) / px_l],
         'keys': moves,
-        'level': layer(LAYERS['bow']), 'down': layer(LAYERS['bowDown']),
+        'level': layer(LAYERS['bow'], 'crank'), 'down': layer(LAYERS['bowDown'], 'crankDown'),
         'handOverRad': round(rad(LSPEC['handOverAt']['down']), 5), 'easeRad': round(rad(LSPEC['ease']['overDeg']), 5),
         'restRad': round(rad(aims['restLowDeg']), 5), 'kickRad': round(rad(aims['kickDeg']), 5),
         'dipRad': round(rad(aims['dipDeg']), 5), 'tipRad': round(rad(aims['tipDeg']), 5),
@@ -210,7 +221,7 @@ def main():
     if 'crankDown' in LAYERS:
         row['downTurn'] = [f'bowdown-{k}' for k in LAYERS['crankDown']['turn']]
     if strong:
-        row['stronger'] = {'level': layer(LAYERS['dreadBow']), 'down': layer(LAYERS['dreadBowDown']),
+        row['stronger'] = {'level': layer(LAYERS['dreadBow'], 'dreadCrank'), 'down': layer(LAYERS['dreadBowDown'], 'dreadCrankDown'),
                            'crankTurn': [f'dreadbow-{k}' for k in LAYERS['dreadCrank']['turn']]}
         if 'dreadCrankDown' in LAYERS:
             row['stronger']['downTurn'] = [f'dreadbowdown-{k}' for k in LAYERS['dreadCrankDown']['turn']]

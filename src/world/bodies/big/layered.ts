@@ -32,8 +32,13 @@ import layersJson from './layers.json';
 
 export type LayeredPart = keyof typeof layersJson.parts;
 
-/** One layer of the weapon as it was painted: the aim it was painted at, and its mouth from the shoulder, in L. */
-export interface BowLayer { readonly paintedRad: number; readonly mouthL: readonly number[] }
+/**
+ * One layer of the weapon as it was painted: the aim it was painted at, and its mouth from the shoulder, in L.
+ * `knuckleL`: the knuckle of its crank from the shoulder as painted, in L, where the layer holds a handle: the
+ * joint of the handle's arm and its shaft. The handle turns about it, so it is this one point of the picture in
+ * every place of the turn (the part's make-part.py and turn-crank.py).
+ */
+export interface BowLayer { readonly paintedRad: number; readonly mouthL: readonly number[]; readonly knuckleL?: readonly number[] | undefined }
 
 /** The pictures of one form's weapon: its level layer, its layer of a steep aim down, the frames of one turn of its crank. */
 export interface BowForm {
@@ -144,7 +149,11 @@ export function aimOf(angle: number, facing: number, margin: number): number {
  * `first`: the same layer as it was painted, which a book that does not hold `frame` shows (a pack made before
  * the layer's turn was cut shows the layer still, never a body without its bow). `steep`: the layer of a steep aim down.
  */
-export interface BowLay { readonly frame: string; readonly first: string; readonly steep: boolean; readonly rot: number; readonly dx: number; readonly dy: number; readonly mouth: readonly [number, number] }
+export interface BowLay {
+  readonly frame: string; readonly first: string; readonly steep: boolean; readonly rot: number; readonly dx: number; readonly dy: number; readonly mouth: readonly [number, number];
+  /** Where the knuckle of the crank lies from the shoulder at this aim, in L, where the layer shown says one: moved through the hand-over with the layer, as the mouth is. */
+  readonly knuckle?: readonly [number, number] | undefined;
+}
 
 /** The picture of a crank's turn at `turn` turns (its whole part dropped), or undefined where no turn is held. */
 function turnFrame(frames: readonly string[] | undefined, turn: number): string | undefined {
@@ -169,7 +178,7 @@ export function bowAt(l: Layers, rad: number, turn: number, of: number = rad, st
   const form: BowForm = strong && l.stronger ? l.stronger : l, steep = form === l ? DOWN_FRAME : STRONGER_DOWN_FRAME;
   if (of <= l.handOverRad) {
     const frame = turnFrame(form.crankTurn, turn) ?? steep;
-    return { frame, first: form.crankTurn[0] ?? steep, steep: false, rot: rad - form.level.paintedRad, dx: 0, dy: 0, mouth: turned(form.level.mouthL, rad - form.level.paintedRad) };
+    return { frame, first: form.crankTurn[0] ?? steep, steep: false, rot: rad - form.level.paintedRad, dx: 0, dy: 0, mouth: turned(form.level.mouthL, rad - form.level.paintedRad), knuckle: form.level.knuckleL && turned(form.level.knuckleL, rad - form.level.paintedRad) };
   }
   const levelMouth = turned(form.level.mouthL, l.handOverRad - form.level.paintedRad);
   const downMouth = turned(form.down.mouthL, l.handOverRad - form.down.paintedRad);
@@ -177,7 +186,8 @@ export function bowAt(l: Layers, rad: number, turn: number, of: number = rad, st
   const dx = (levelMouth[0] - downMouth[0]) * left, dy = (levelMouth[1] - downMouth[1]) * left;
   const mouth = turned(form.down.mouthL, rad - form.down.paintedRad);
   // the down layer's own turn, where the part holds one: the handle goes round on it as on the level layer
-  return { frame: turnFrame(form.downTurn, turn) ?? steep, first: steep, steep: true, rot: rad - form.down.paintedRad, dx, dy, mouth: [mouth[0] + dx, mouth[1] + dy] };
+  const knuckle = form.down.knuckleL && turned(form.down.knuckleL, rad - form.down.paintedRad);
+  return { frame: turnFrame(form.downTurn, turn) ?? steep, first: steep, steep: true, rot: rad - form.down.paintedRad, dx, dy, mouth: [mouth[0] + dx, mouth[1] + dy], knuckle: knuckle && [knuckle[0] + dx, knuckle[1] + dy] };
 }
 
 /**
@@ -291,6 +301,32 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
 export function mouthOf(l: Layers, rad: number, strong = false): readonly [number, number] {
   const s = shoulderOf(l, BRACE_FRAME), m = bowAt(l, rad, 0, rad, strong).mouth;
   return [s[0] + m[0], s[1] + m[1]];
+}
+
+/**
+ * The knuckle of the crank in the picture for an item, where the painter lays the weapon over it: what the
+ * effects' painter is told for the glint of the Crank Wind (its sheet's row, assets-src/fx-crank/faults/
+ * crank-glint.txt: "the knuckle's place told beside the bolt's mouth"; the lead's yes of Dec 7, 2026, 3:19 PM MT).
+ * Reckoned as layeredPainter lays the weapon: the shoulder of the body's key from the feet, lowered or raised by
+ * the squash and leaned about the feet with the body; the weapon hung on it, turned to its angle and mirrored
+ * with his facing, at the item's size. Undefined where no weapon is laid (a death, an opening: the key holds
+ * the weapon itself), where the body is not drawn, and where the layer shown says no knuckle.
+ */
+export function knuckleOf(body: LayeredBody, item: WorldItem, now: number, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (it) => bigMomentOf(it, FLAG.open, FLAG.stunned)): readonly [number, number] | undefined {
+  const l = body.layers, at = moment(item);
+  const pose = layeredPoseAt(body, at, now);
+  if (pose.alpha <= 0) return undefined;
+  const plain = body.lay(pose, at, aimOf(item.angle, item.facing, aimMarginRad()), now);
+  const laid = at.picture === STRONGER_PICTURE ? strongerLaid(plain, l, (name) => !!frames(`${body.part}/${name}`)) : plain;
+  if (!laid.bow || !frames(`${body.part}/${laid.body}`)) return undefined;
+  const bow = bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of, laid.bow.strong === true);
+  if (!bow.knuckle || !(frames(`${body.part}/${bow.frame}`) ?? frames(`${body.part}/${bow.first}`))) return undefined;
+  const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
+  // the weapon's anchor, as the painter lays it: the shoulder, moved by the hand-over's move, takes the squash and
+  // the lean with the body; the weapon turns about it by its own angle and takes neither
+  const s = shoulderOf(l, laid.body);
+  const [sx, sy] = turned([(s[0] + bow.dx) * scale, (s[1] + bow.dy) * scale * (1 + pose.squash)], pose.tilt);
+  return [item.x + (sx + (bow.knuckle[0] - bow.dx) * scale) * item.facing, item.y + sy + (bow.knuckle[1] - bow.dy) * scale];
 }
 
 /**
