@@ -3,6 +3,70 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-AT: WHY A STRAIGHT BOLT HE HAS READ STILL LANDS: THE WARNING IS WHOLE, THE RIDER'S STEERING IS THE SHORT ONE; IT IS IN LAND 1 TOO (Dec 6, 2026, 5:27 PM MT)
+
+The lead's order of 5:11 PM (at most 45 minutes). All figures STATED: my own probe (scratch /tmp/t53h/courtier4.mjs,
+never committed), held by no test. Two rides, four side by side, no other ride or test beside them: (a) LA7.5, the
+straight burst (the join cut in memory), riders expected and all, seeds 0 to 19, on agent/boss-2 ca0de0f7 (data
+de035cc1), 5:16:48 to 5:21:19 PM; (b) LA1.4 (the Brigand Quarrelmaster, the Marksman of land 1, first boss at 210 s;
+game-plan/ENEMIES-bosses.md l.915), riders all and none, seeds 0 to 19, on this branch (main d76bc4f5 and the report;
+data 133022e5), 5:22:55 to 5:26:16 PM. For every bolt of a Tracking Burst, tick by tick before the step: his
+distance to the told lane (under nought is inside), whether he moved, his steering, his gap to the ring's wall, and
+the other threats he had read and stood within his margin of.
+
+THE TEST RIDER IS BLIND TO A WIND-UP THAT LAYS NO MARK (RIDERS-AQ): every count of harm below holds for that rider.
+
+| Ride | Bolts; read; read and hit; unread; unread and hit | The burst's share of the health he loses in her fight | A read bolt that hit: which of the three of its burst (first; second; third) | Its tell, ticks; the tick he read it | First out of its lane by his hurt circle; beyond his margin (tick of the tell, median) | The farthest he got from the lane (median); how many ticks before it flew (median) | His distance to the lane at the last tick of the tell (median) | Turns of his steering of a right angle or more in that tell (median); two or more | Gap to the ring's wall (least in the tell, median); under 2.3 L | The next bolt laid through him in that tell |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LA1.4, rider all (20 fights, 0 deaths in hers) | 263; 221; 13; 42; 3 | 54% | 0; 10; 3 | 54; 0 to 2 | 11; 22 | 0.82 L; 18 | 0.06 L | 5; 12 of 13 | 1.14 L; 13 of 13 | 10 of 13 |
+| LA1.4, rider none (20 fights, 2 deaths in hers) | 841; 735; 31; 106; 16 | 57% | 0; 22; 9 | 54; 0 to 2 | 13; 25 | 0.72 L; 14 | 0.05 L | 5; 29 of 31 | 0.88 L; 31 of 31 | 21 of 31 |
+| LA7.5 straight, rider expected (20 fights) | 860; 733; 35; 127; 17 | 64% | 0; 28; 6 (of 34 traced) | 54; 0 to 2 | 11.5; 23 | 0.79 L; 14 | -0.03 L | 4; 33 of 34 | 1.10 L; 34 of 34 | 27 of 34 |
+| LA7.5 straight, rider all (19 fights) | 583; 493; 20; 89; 12 | 50% | 1; 14; 5 | 54; 0 to 2 | 12.5; 22 | 0.77 L; 14 | -0.01 L | 4; 19 of 20 | 1.12 L; 20 of 20 | 15 of 20 |
+
+For the read bolts that did NOT hit (205, 701, 692, 466): the farthest from the lane 1.57 to 1.67 L and still 1.48 to
+1.60 L off at the last tick of the tell; right-angle turns in the tell, median 1.
+
+### The reading
+
+- THE GAME'S WARNING IS NOT THE SHORT ONE. Each line is shown 54 ticks (0.9 s, `marksman.burst.tell_s`,
+  game-plan/ENEMIES-bosses.md l.326) before it flies; he read it on tick 0 to 2 of the 54, and his hurt circle was out
+  of the lane by tick 11 to 13. No body stood within 1.5 L of him in the tell of any of the 99 read bolts that hit;
+  he stood still in a median of 6% to 11% of the tell's ticks. Nothing held him.
+- THE RIDER'S STEERING IS THE SHORT ONE. He left the lane, got 0.72 to 0.82 L off it, and 14 to 18 ticks before it
+  flew he rode back across it: at the last tick of the tell he was on its edge again (-0.03 to 0.06 L). It is the
+  SECOND bolt of the burst in 74 of the 98 traced and the third in 23: the next line is laid through the place he
+  has reached (0.5 s later, `marksman.burst.gap_s`), the ring's wall is under 2.3 L off in all 98 (his look ahead reaches 2.0 to 2.3 L: 4.0 to 4.6 L a second over
+  0.5 s), and he
+  turns (4 to 5 turns of a right angle or more in one tell, against 1 for a read bolt that misses) and takes the way
+  back over the lane he had left.
+- ONE RIDE READ TICK BY TICK (LA7.5 straight, expected, seed 0, the bolt of tick 15711): she stands at the ring's
+  east rim, he 3.3 L from her and 0.9 L from the wall; the second lane is shown through him at 15711, he rides off
+  it; the third is shown through him at 15741, 0.7 L beside the second (all three leave her bow, so near her they
+  lie close); at 15753, 12 ticks before the second flies, he turns a right angle, back across both, and is inside
+  the second at 15764; it flies at 15765 and hits.
+- WHY, in his own rules (STATED, read in bots/policy.ts, not proved by a changed ride): placeCost charges a read
+  mark by where it lies and never by when it flies, so a lane about to fly costs what a lane just shown costs, and
+  standing beside the newest lane costs more than crossing the oldest; and his goal (to keep her in his weapons'
+  reach) and the wall turn him where the card's answer is "keep riding in one direction; each line lands where he
+  was, not where he is" (game-plan/ENEMIES-bosses.md l.330). The bent bolts of land 7 show none of it (0 of 1,940
+  read bolts hit, RIDERS-AS): why the bow of the arc spares him is NOT TRACED.
+- WHAT IT DOES TO MY TABLES: in land 1 the Tracking Burst is 54% to 57% of what he loses in the Quarrelmaster's fight,
+  and 44 of its 63 hits (13 of 16, 31 of 47) fell on a bolt he HAD read: harm of his steering, not of the share of
+  draws the plan gives him. Every table of mine with a Marksman in it (LA1.2, LA1.4, LA1.6, LA1.8) counts it. The
+  table of sixty is LA1.1, which has no Marksman.
+
+### A row for the lead to rule (NOT BUILT)
+
+RIDERS-P3-2: the rider rides back over a lane he has read and left as it is about to fly. A mend is a clock in
+placeCost (a lane he has read is charged by how soon it flies, which the rules tell: the hazard's phase and its
+ticks), or a rule that he does not cross a read lane in its last ticks. Either moves every ride (the table of sixty,
+the five stored rides, every judged ride with a mark in it), so it is not built without a ruling.
+
+### Not run
+
+Any test, tsc or build (the report alone). LA1.2, LA1.6, LA1.8. The expected rider of land 1 with a bank. The
+upright window. A changed rider (the mend above). A second seed set.
+
 ## RIDERS-AS: THE LANTERN COURTIER'S BENT BOLTS AGAINST A STRAIGHT BURST; A FAULT OF THE RIDER'S OWN READING (Dec 6, 2026, 5:06 PM MT)
 
 Asked by the second boss roles' builder (2:15 PM), ordered by the lead after the lord (3:56 PM, 4:16 PM, 4:46 PM). All
