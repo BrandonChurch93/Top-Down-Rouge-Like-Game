@@ -1,3 +1,111 @@
+## T55, FIFTH REV: agent/scene-t55 at fd68d9af31ab9a5ec55464fb5c4869e30a528af3 (Dec 6, 2026, 7:16 PM MT by my clock)
+
+Over rev 4 (60bb07dd, noted for the round after T54). The lead's orders of 6:08 PM and 6:34 PM. It holds the contract's
+c7f761ddfa4e6aaf3f3cb9b17b3e836a86f6461a merged (de3a585b; taken at 6:16 PM in place of 5f285342).
+src/data/MANIFEST.json is not moved.
+
+### What it holds
+
+1. THE FLASH OF A BODY RUNS OUT AFTER THE END (the lead's row of 6:08 PM, his yes of 6:34 PM). Red 39c32285 (2 of 3),
+   cure d8c16f57. model.ts (setSinceEnd, endSteps, stoodFor), view.ts (setSinceEnd hands its word to the model),
+   tests/scenes/level/flash-after-end.test.ts.
+   - THE CAUSE IS WHERE IT WAS READ, and one step wider: the flash and every mark of the scene's own age on the count
+     "the world's tick and what the gate has stood" (model.ts, stoodFor). On the page the app steps no rules after the
+     end, so the gate stands too, and that count stood still: the flash, the hit spark and the Greatsword's picture all
+     stood. The fall did not, because the app tells the view its own count (setSinceEnd, R79).
+   - THE CURE: the model is told the same count and reads it after an end where it is told; the greater of it and the
+     gate's, never the sum.
+   - The test: (1) by hand; (2) the gate's count and the app's are one count; (3) a real ride as the page ends it (the
+     first of seeds 1 to 12 whose standing ride ends with a white body: seed 8).
+2. `arc` ON A FLOWN CIRCLE (src/contracts/world.ts l.388 to l.392). Red a2d9d4fc (1 of 6), cure 45561972. model.ts
+   (shapeInto), tests/scenes/level/rune-stones.test.ts (E): `arc` = WeaponShape.sinceTurn on a circle whose shape says
+   flight; 0 where the rules say none, at a turn, and on a circle of no flight whatever it says. No weapon writes the
+   word yet (the weapons builder's, rune_stones.ts first), so on a ride `arc` is 0 today: STATED.
+3. O1797 HELD BY A TEST (db32fd6e): tests/scenes/level/fence-cut-ride.test.ts plays replays/la1-5-all-seed-0.json by
+   the whole game's rules; at every step a ring stands locked, the item of a round mark that passes the face carries
+   `paintCut.ring`, the fight's own, and one wholly inside carries none. No tick and no id of the ride is typed.
+   MEASURED at 0.75: 1,380 steps with such marks, 1,080 warnings past the face, 73 strikes past it, 1,371 inside, 3
+   warnings past it at one step (three of the Powder Ring's four; the fourth lies inside), 67 s. RED CONTROL, run by
+   hand: the model's line that says the fence taken out, the test fails with 2,306 faults (first: gate tick 13432,
+   hazard 92, Fuse Roll, 0.854 L past the face). It holds the word the cut is made by, not the pixels.
+4. ROW A, `LevelView.ownMarks(id, x0?, y0?, x1?, y1?)` (the lead's 6:34 PM, for the apps builder's edge marker). Red
+   d14071a0 (2 of 2; tsc 20 lines), cure fd68d9af. src/scenes/level/own-marks.ts (new), view.ts, tests/scenes/level/
+   own-marks.test.ts. Each entry `{ hazard, phase, x, y, over }`: the rules' id of the hazard; `tell` or `live`; its
+   own place as painted in the canvas's pixels (a fan's apex, a round mark's middle, a lane's first end; the shake
+   counted); whether the box asked touches THAT mark as painted. Empty: none. The name was mailed to the apps builder
+   at 6:50 PM. The test reads the place back from the drawn container itself (its toGlobal), standing and shaken, in
+   every window of Phase 1.
+5. NO CLASS added to a list another part's test reads. One new file of src/scenes/level/ (own-marks.ts).
+
+### ROW B: IS A KNIGHT'S WEAPON'S TELL LISTED TWICE TODAY (the lead's 6:34 PM; STATED, read from the code)
+
+YES, for two shapes and no other: a `sector` of the look of the Greatsword and a `capsule` of the look of the Lance.
+kinds.ts l.1635 to l.1638 (SHAPES_REACH_UNDER_THE_MARKS) names them by look and kind alone; model.ts l.3270 lists them
+once more under the marks (`this.shapes(..., SHAPE_LAYER.underMarks, true)`), and its `ofThis` (l.4255) asks the look
+and the kind and never the phase, so a shape of either in the phase `tell` is listed on its own layer with the state
+`tell` AND under the marks with the state `reach` (l.4314, l.4342). Every other weapon's shape is listed once, on its
+strike's own layer, whatever its phase. Nothing built: the order waits.
+
+### MEASURED on fd68d9af
+
+- Quick list (tests/scenes tests/no-clock.test.ts tests/world/marks tests/world/effects tests/sim/contract tests/app)
+  at the data's view 0.75: 479 files, 5,976 passed, 0 failed, 3 skipped, 5 expected fail, 1 todo (6:50 to 7:03 PM).
+- The same with field_zoom_start 1.00 laid over src/data/settings.json, committed nowhere, put back: 479 files,
+  5,975 passed, 0 failed, 3 skipped, 5 expected fail, 1 todo (7:03 to 7:15 PM). Beside the two runs I looked at the
+  sheet and read this file's old sections; no file of src or tests was touched.
+- `npx tsc --noEmit -p .`: no line. `nice -n 15 npm run build`: exit 0, 944 files, 145,798,322 B.
+- Picks: 245 rows in my folders (`node tools/picks.mjs`, PICKS.md put back), 2 new.
+- Whole npm test NOT RUN (the lead's rule: no owner runs it before handing in). Free disk 1,622 MB.
+
+### THE STRIP OF TEN AND THE STILL UNDER DEFEAT
+
+`Dusk Knight - the flash after the death, before beside after (ten pictures from the ending step, and under Defeat) - main d76bc4f5 - 3510x1288.jpg`
+(1,081,305 B, sha256 2a4ee1190b286241e331815f1957cc9a0c5ce67771046177eb6b053e38a114c3), out/work/scene/film/, by
+`python3 out/work/scene/film/flash-sheet.py` from two films of the BUILT page (out/work/scene/film/end-film.mjs:
+autopilot, the stored ride la1-1-death, death at tick 12799, Flashing on, the canvas's own pictures at true size):
+BEFORE the build of rev 4 (60bb07dd), AFTER the build of d8c16f57. The flash's code is the same in fd68d9af
+(`git diff d8c16f57 fd68d9af -- src/scenes/level` touches shapeInto, own-marks.ts and the view's new word alone).
+
+- MEASURED by the script, which refuses to write the sheet where pictures 3 to 9 after the end do not differ: pixels
+  that differ before/after by more than 24 of 255, picture k after the ending step: 0, 374, 11,891, 12,735, 12,948,
+  13,661, 14,310, 14,424, 13,796, 14,609; under Defeat (picture 131 after) 0.
+- WHAT I SEE, BEFORE: the knight is flat white on the ending step and two more, then rears. The hit wolf at the lower
+  left is a flat white shape on all ten. The Greatsword's white fan and the red hit spark stand at full strength on
+  all ten.
+- WHAT I SEE, AFTER: the wolf is white on the ending step and one more, a spark burns over him on pictures 2 to 5,
+  and from 6 he is his own grey picture. The fan plays on and is nearly gone by 9. The knight as before.
+- UNDER DEFEAT the two windows are the same (0 pixels differ): the knight lies fallen at the left, the Defeat screen
+  over the field. So the white body did NOT last under Defeat in this ride before the cure either (STATED by a probe
+  of mine: 923 near-white pixels in the wolf's box up to the last picture before Defeat is laid, 0 from then on,
+  where the field is cleared for the screen); what Brandon saw white is the 111 pictures of the fall.
+- FAULTS said plainly: one hit foe alone is in this cut (the model listed 2 white bodies of 43 at this end; the other
+  is outside the cut). The knight's own three white pictures at the end are the lethal hit's flash (O1801, no row of
+  mine). The sheet is a look, not a test: the test is flash-after-end.test.ts.
+
+### PICKS (new, 2)
+
+- model.ts, stoodFor: every mark of the scene's own that ages on that count (the flash, the sparks, the bursts, the
+  rings, the numbers, the Charge's block, a weapon's kept picture) runs out by the app's count after the end, not the
+  flash alone; the greater of the gate's count and the app's, never their sum. To undo: return `byGate`.
+- own-marks.ts (one block, the lead's "your pick of the name and the shape"): the owner is Hazard.ownerId, of a
+  boss's mark too; a live mark is one that stands, from its tell on, and says its phase; the apex is the item's own
+  place; every mark of the body is answered; danger marks alone; the canvas's own pixels; under a shake's roll the
+  box asked is the upright box of the ground about the plate's corners (more, never less).
+
+### NOT DONE
+
+- Whole npm test: NOT RUN. No ride (npm run bots) and no play proof: not ordered.
+- The tell of a knight's weapon listed once (ROW B): read only, as above.
+- FightGround (groundsOf, in the merged contract): not read by the scene; waits for the order.
+- The edge marker itself is the apps builder's; his marker on ownMarks is not measured by me.
+- T54's landed main is not merged: not named yet.
+
+### QUESTIONS, each with my pick (I build on the pick)
+
+- ownMarks counts a mark from its TELL on and says the phase. My pick: so; the marker's rule picks.
+- The merge of c7f761dd carries the contract's whole head (grounds f5874216, passesGates, the hole's readers): my
+  pick is that "c7f761dd IS TAKEN" means all of it; the scene reads none of the three yet.
+
 ## T55, FOURTH REV: agent/scene-t55 at 60bb07dd0a387cb0222185bc70749a5c1de9b86f (Dec 6, 2026, 6:23 PM MT by my clock)
 
 Over rev 3 (869a69d7, taken for the round after T54). The lead's yes of 5:41 PM and his word of 5:56 PM: "the stoneBounce
