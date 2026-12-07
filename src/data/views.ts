@@ -68,6 +68,7 @@ export type ProseValueName =
   | "flanker_lead_cap_L"
   | "flanker_lead_time_s"
   | "flanker_side_offset_L"
+  | "flanker_tougher_tier_lead_time_s"
   | "flash_hit_pulse_s"
   | "flash_vignette_pulse_max_per_s"
   | "flashes_max_per_s"
@@ -299,7 +300,8 @@ export type EnemyAttackMeasure =
   | "recovery_s"
   | "secondFanTurn_deg"
   | "strike_s"
-  | "tell_s";
+  | "tell_s"
+  | "tougher_cooldown_s";
 export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
 /** A named elite's card whose numbers the view reads by the keys of pipeline/elite-numbers.where.tsv. */
 export type EliteAttackCard =

@@ -1,5 +1,5 @@
 kind	name	field	words
-card	Hook, Swarmer	ENEMIES-behaviours.md	range_L, cooldown_s, tell_s, strike_s, reach_L, cone_deg, recovery_s, strikeClass
+card	Hook, Swarmer	ENEMIES-behaviours.md	range_L, cooldown_s, tell_s, strike_s, reach_L, cone_deg, recovery_s, strikeClass, tougher_cooldown_s
 card	Raking Pair, elite Swarmer	ENEMIES-behaviours.md	range_L, cooldown_s, tell_s, cuts, secondFanTurn_deg, strike_s, reach_L, cone_deg, recovery_s, strikeClass
 card	Cut-in, Pack Flanker	ENEMIES-behaviours.md	rangeFrom_L, range_L, cooldown_s, tell_s, strike_s, reach_L, laneWidth_L, recovery_s, strikeClass
 card	Crossing Pair, elite Pack Flanker	ENEMIES-behaviours.md	rangeFrom_L, range_L, cooldown_s, tell_s, cuts, strike_s, reach_L, laneWidth_L, recovery_s, strikeClass
@@ -32,3 +32,4 @@ words	recovery_s	Recovery	^<n> s
 words	recoveryPushShare	Recovery	<n>x guarded push per
 words	recoveryPushShare	Recovery	elite recovery push (<n>x per
 words	GuardArc_deg	body:Class words	Active <n>-degree frontal `GuardArc`
+words	tougher_cooldown_s	Changes	^Tougher tier Fodder to Light, with a <n> s recovery-to-next-tell cooldown
