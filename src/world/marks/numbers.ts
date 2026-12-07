@@ -1042,6 +1042,50 @@ export const AURA = { segments: 12, segmentDeg: 17, firstDeg: 5, from: 0.5 } as 
 // sheet 9, Dec 5, 2026, 8:19 AM MT: "a nick nobody reads").
 export const SPOT = { turn: 1 / 3, close: 0.75 } as const;
 
+// THE HARMLESS FADE OF A NEUTRAL PATCH (the mapper's row O1883, the marks' painter's since Dec 6, 2026,
+// 11:37 PM MT: "the snag's harmless fade is drawn, not ruled; you draw the three fade keys"). The scene lists
+// such a patch on after the rules ended it, where and as it stood, with `endAt` and `keptUntil` (his row
+// O1898, src/scenes/level/patch-fades.ts); the share of the fade that is spent is `sink.now` less `endAt`
+// over `keptUntil` less `endAt`.
+// THE PLAN: game-plan/ENEMIES-behaviours.md l.543, the Briar Snag's Recovery: "0.30 s harmless fade; tips
+// unhook, fold and become flat leaf scraps"; l.544: "3 / 1 / 3 overlay keys"; l.55: "At cutoff, remove the
+// damage mark and leave only a harmless cosmetic fade if the card needs one"; GAME-PLAN-settings.md l.138:
+// "Harmless cues are not grown". No approved picture shows the fade.
+// PICK FADE (mine until ruled; a sheet to the lead first, NOTHING IS WIRED):
+//   `keys`: the keys of the fade in their order, as many as the card's third count of its Frames to draw
+//     (tests/world/marks/fade-keys.test.ts reads the count from the data), each worn for the same share of
+//     the fade: a STEP and no tween, as the plan words keys. Each of the cue's arcs (CUE) becomes one piece,
+//     under the middle of the arc it came from, in the cue's own two colours at full strength (the fade is
+//     told by shape; no strength under 1, as on every neutral cue):
+//       `at`    the radius of the piece's middle, a share of the live line's;
+//       `long`  the piece's length, a share of the live arc's;
+//       `line`  the breadth of the piece's line and of its dark edge, a share of the cue's;
+//       `leaf`  the piece is a lozenge that lies along the circle (a flat leaf scrap) and no arc.
+//     Key 1, "tips unhook": the arc has let go of the rim (a dark edge's breadth of bare floor outside
+//     it) and lost a quarter of its length. Key 2, "fold": a little further in, shorter, and its line two
+//     thirds as broad. Key 3, "flat leaf scraps": a lozenge where the folded piece lay, pointed at both
+//     ends, its line half as broad. The pieces wither where they lie and do not close on the middle (a
+//     spot's arcs draw in to say that something comes: SPOT).
+//     The cue's line is broad on so small a circle (three dark edges on a radius of some seven), and the
+//     first look of the keys shortened the arcs at their full breadth: they stood as blocks (the lead on
+//     the spark, Dec 6, 2026, 6:58 AM MT: "reads as dominoes"). So the line thins as the piece shortens
+//     and every piece is near twice as long as broad or more (the test holds the least).
+//   `broad`: a leaf's breadth at its middle, in the cue's line widths (the spark's lozenge is as broad:
+//     SPARK.broad; a piece no broader than the line would keep no pale within its dark edge).
+//   `inGame`: whether the game's own row lays the keys. FALSE. THE ONE FLAG: true, and a neutral patch on a
+//     whole circle that carries `keptUntil` wears the keys from its `endAt` on; false, it is laid as it
+//     stood (the scene's O1898 alone: "more is shown than slows, for the ticks of the fade, never less").
+// To undo: this row, `fadeKey` and the door `fadeByHand` of paint.ts, and the test.
+export const FADE = {
+  keys: [
+    { at: 0.82, long: 0.75, line: 1, leaf: false },
+    { at: 0.8, long: 0.6, line: 2 / 3, leaf: false },
+    { at: 0.76, long: 0.5, line: 1 / 2, leaf: true },
+  ],
+  broad: 1.3,
+  inGame: false,
+} as const;
+
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
 // table of src/data carries a tan; research/round6/tools/mark_paint.py l.69, the palette `neutral` of the
 // fixtures the bracket was drawn with: graphite `#30343C`, off-white `#DEDFDD` and, as its third and fourth,

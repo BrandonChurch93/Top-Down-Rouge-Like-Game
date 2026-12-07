@@ -19,7 +19,10 @@
 //  - every key is the cue's two colours at full strength, lies inside the footprint, leaves the middle bare,
 //    and each of its pieces lies under the live arc it came from;
 //  - the fade is told by shape: the paint of each key is less than the one before and its farthest place
-//    nearer the middle, and the first key no longer reaches the rim's line ("tips unhook");
+//    nearer the middle, and the first key has let go of the rim ("tips unhook": a dark edge's breadth of
+//    bare floor outside it);
+//  - no piece of a key is a block (the lead's fault on the spark: "reads as dominoes"): each is at least
+//    SLENDER times as long as it is broad;
 //  - the last key is leaf scraps: lozenges (two triangles base to base), no arc;
 //  - a neutral mark that is no whole circle, or wears another form, is laid as it stood, by hand too;
 //  - an item that says half of it never throws.
@@ -48,6 +51,8 @@ const AT = { x: 1.7, y: -2.2 };
 const END_AT = 500;
 const GRID = 1 / 60;
 const MIDDLE = 1 / 4;
+/** How many times as long as broad a piece is at the least: the test's own. */
+const SLENDER = 1.75;
 const TURN = Math.PI * 2;
 const RAD = Math.PI / 180;
 
@@ -172,13 +177,13 @@ describe('the three keys of a neutral patch\'s harmless fade (O1883; ENEMIES-beh
       expect(c.places, `key ${k}`).toBeGreaterThan(0);
       expect(c.far, `key ${k}: inside the footprint`).toBeLessThanOrEqual(R);
       expect(c.near, `key ${k}: the middle bare`).toBeGreaterThan(R * MIDDLE);
-      // a line's breadth of slack at the radius of the nearest place: a piece's square end stands out by half of it
-      const slack = WIDE / c.near;
+      // the slack: a step of the grid, as an angle at the nearest place
+      const slack = (R * GRID) / c.near;
       for (const a of c.bearings) expect(underAnArc(a, slack), `key ${k}: a place at ${Math.round(a / RAD)} degrees`).toBe(true);
     }
   });
 
-  it('the fade is told by shape: each key is less paint than the one before and its farthest place nearer the middle; the first key has let go of the rim\'s line', () => {
+  it('the fade is told by shape: each key is less paint than the one before and its farthest place nearer the middle; the first key has let go of the rim', () => {
     let before = cover(laid(warning, snag(), END_AT - 1));
     // the live cue's line lies along the rim, its outer side on the footprint's
     expect(before.far).toBeGreaterThan(R - WIDE / 2);
@@ -186,7 +191,7 @@ describe('the three keys of a neutral patch\'s harmless fade (O1883; ENEMIES-beh
       const c = cover(laid(fadeByHand, fading(), firstOf(k)));
       expect(c.places, `key ${k}`).toBeLessThan(before.places);
       expect(c.far, `key ${k}`).toBeLessThan(before.far);
-      if (k === 0) expect(c.far, 'tips unhook: nothing of the first key lies on the rim\'s line').toBeLessThan(R - WIDE);
+      if (k === 0) expect(c.far, 'tips unhook: a dark edge\'s breadth of bare floor lies between the first key and the footprint\'s rim').toBeLessThan(R - w.dark);
       before = c;
     }
   });
@@ -200,6 +205,26 @@ describe('the three keys of a neutral patch\'s harmless fade (O1883; ENEMIES-beh
     expect(last.every((p) => p.shape === 'tri')).toBe(true);
     expect(last.filter((p) => p.colour === NEUTRAL.outer).length).toBe(CUE.arcs * 2);
     expect(last.filter((p) => p.colour === NEUTRAL.inner).length).toBe(CUE.arcs * 2);
+  });
+
+  it('no piece of a key is a block (the lead on the spark, Dec 6, 2026, 6:58 AM MT: "reads as dominoes"): an arc\'s dark piece is at least so many times as long as it is broad, and a leaf\'s', () => {
+    for (let k = 0; k < KEYS; k++) {
+      const dark = laid(fadeByHand, fading(), firstOf(k)).filter((p) => p.colour === NEUTRAL.outer);
+      if (dark.every((p) => p.shape === 'box')) {
+        // an arc is boxes end to end along it, each as broad as the line and as long as its outer side: the
+        // length of one arc along its middle is its share of all, less the outer side's share
+        const long = dark.reduce((sum, p) => { const r = Math.hypot(p.x - AT.x, p.y - AT.y); return sum + (p.sx * r) / (r + p.sy / 2); }, 0) / CUE.arcs;
+        for (const p of dark) expect(long / p.sy, `key ${k}`).toBeGreaterThanOrEqual(SLENDER);
+      } else {
+        // a leaf is two triangles base to base: as long as the two heights less their lap, as broad as a base
+        // where the two meet; the cover's far and near places say the same of the whole picture
+        const c = cover(dark);
+        const broad = c.far - c.near;
+        const tips = dark.map((p) => ({ x: p.x + Math.cos(p.rot) * p.sx / 2, y: p.y + Math.sin(p.rot) * p.sx / 2 }));
+        const long = Math.hypot(tips[0]!.x - tips[1]!.x, tips[0]!.y - tips[1]!.y);
+        expect(long / broad, `key ${k}`).toBeGreaterThanOrEqual(SLENDER);
+      }
+    }
   });
 
   it('a neutral mark that is no whole circle, or wears a form of its own, is laid as it stood, by hand too', () => {
