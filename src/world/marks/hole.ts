@@ -42,6 +42,26 @@ export function holeOf(it: WorldItem): Hole | null {
 }
 
 /**
+ * THE HOLE AS IT IS SEEN: the rules' box drawn in by the paint's growth on all four sides, or null where that
+ * closes it. A mark that hurts is painted where a rider's middle is in danger, its card grown by `grown`
+ * (game-plan/GAME-PLAN-settings.md l.132: "Holes and safe wedges shrink by the same amount. Where that closes
+ * a hole or a wedge (any opening narrower than 0.94 L), the footprint is painted closed there and nothing is
+ * drawn to mark the opening"; game-plan/boss-cards/LA7-gloaming-glade.md l.53: a strip 2.1 L wide, "so the
+ * clear floor the player sees, 1.16 L"). The rules hit a body that does not lie WHOLLY inside the box
+ * (src/sim/contract/shapes.ts, touchesHoled), over an end as over a side: so the ends are drawn in too.
+ * PICK (the two lines above, against the order of Dec 4, 2026, 3:17 AM MT, "nothing of the mark is painted
+ * inside the hole"): the plan. To undo: hand the hole on as it came (paint.ts, cutsOf).
+ * tests/world/marks/hole-hurt.test.ts holds it. A growth that is no length above 0: the hole as it came.
+ */
+export function seenHole(hole: Hole, grown: number): Hole | null {
+  if (!(grown > 0) || !Number.isFinite(grown)) return hole;
+  const half = hole.half - grown;
+  const wide = hole.wide - grown;
+  if (!(half > 0) || !(wide > 0)) return null;
+  return { x: hole.x, y: hole.y, ux: hole.ux, uy: hole.uy, half, wide };
+}
+
+/**
  * A box on the ground by its lesser corner and its greater, as a hole to cut by (the contract's LaidBox,
  * kit/REQUESTS.md R123: the box about a maker's pictures, which a mark's pale line never enters), or null
  * where it holds no ground: no width or no height.

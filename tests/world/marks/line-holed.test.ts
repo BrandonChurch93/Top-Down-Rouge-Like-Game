@@ -69,12 +69,14 @@ describe('the page of a holed mark under bodies (addendum 029 rule 7\'s sheet)',
     for (const p of thin) {
       const a = across(strip, p.x, p.y);
       // Clear of the strip: its body's reach ends before the strip's side, or it stands behind the strip's first end.
-      expect(a.along < 0 || a.off > strip.half + r, `the thin pack's body at (${p.x}, ${p.y})`).toBe(true);
+      // EDITED Dec 6, 2026 (MARKS 87, hole-hurt.test.ts): the strip of this file's laws is the floor SEEN bare
+      // (`seen`), the rules' box drawn in by the paint's growth on every side.
+      expect(a.along < 0 || a.off > strip.seen + r, `the thin pack's body at (${p.x}, ${p.y})`).toBe(true);
     }
     const offs = sides.map((p) => across(strip, p.x, p.y));
     for (const [i, p] of sides.entries()) {
       // On the side: the side's line runs through the body, nearer its middle than its radius.
-      expect(Math.abs(offs[i]!.off - strip.half)).toBeLessThan(r);
+      expect(Math.abs(offs[i]!.off - strip.seen)).toBeLessThan(r);
       const far = Math.hypot(p.x - ring.x, p.y - ring.y);
       expect(far).toBeGreaterThan(ring.rInner);
       expect(far).toBeLessThan(ring.rOuter);
@@ -123,12 +125,12 @@ describe('the page of a holed mark under bodies (addendum 029 rule 7\'s sheet)',
         if (p) paleSeen++;
         if (i) ivorySeen++;
         // Well inside the hole: off its sides and its ends by more than the pale line's width.
-        if (a.off < strip.half - w.pale && a.along > w.pale && a.along < Math.hypot(strip.x1 - strip.x0, strip.y1 - strip.y0) - w.pale) {
+        if (a.off < strip.seen - w.pale && a.along > n.outsetL + w.pale && a.along < Math.hypot(strip.x1 - strip.x0, strip.y1 - strip.y0) - n.outsetL - w.pale) {
           inside++;
           if (p || i) faults.push(`a line inside the hole at (${x}, ${y})`);
         }
         // The ivory lies on the hole's sides alone.
-        if (i && Math.abs(a.off - strip.half) > w.pale + w.pale) faults.push(`ivory off the hole's sides at (${x}, ${y})`);
+        if (i && Math.abs(a.off - strip.seen) > w.pale + w.pale) faults.push(`ivory off the hole's sides at (${x}, ${y})`);
       }
     }
     expect(faults).toEqual([]);

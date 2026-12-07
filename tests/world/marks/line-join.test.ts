@@ -239,6 +239,11 @@ describe('the two edge lines of a danger mark through a cut: no bare floor betwe
     const v = -dx * Math.sin(h.angle) + dy * Math.cos(h.angle);
     return Math.abs(u) < h.size2 + by && Math.abs(v) < h.size + by;
   };
+  // EDITED Dec 6, 2026 (MARKS 87, tests/world/marks/hole-hurt.test.ts): a mark that hurts is painted grown and
+  // its hole is SEEN drawn in by the paint's growth on every side (hole.ts, seenHole). The strip of this
+  // file's laws is the strip as it is seen, its far end across the pale line as before: the item carries the
+  // rules' box, larger by the growth to every side (`ruled`).
+  const ruled = (h: NonNullable<WorldItem['hole']>): NonNullable<WorldItem['hole']> => ({ ...h, size: h.size + paintNumbers().outsetL, size2: h.size2 + paintNumbers().outsetL });
   // The test's own: how far the strip is turned off the cone's middle way.
   const TURNS = [0, 0.2, -0.35] as const;
   const CUT = ["V1's fan", "V5's fan", "W2's fan with a hole"] as const;
@@ -246,7 +251,7 @@ describe('the two edge lines of a danger mark through a cut: no bare floor betwe
   it('a guard: on V1 the stone takes a part of the pale line straight where the dark line beside it is a true arc', () => {
     const [, px, points] = WINDOWS[1]!;
     const it0 = { ...MARKS["V1's fan"]!, form: 'tell', t: 0.3 } as WorldItem;
-    const got = linesOf(px, points, (sink) => hazard({ ...it0, hole: strip(it0, 0) } as WorldItem, sink));
+    const got = linesOf(px, points, (sink) => hazard({ ...it0, hole: ruled(strip(it0, 0)) } as WorldItem, sink));
     const rim = it0.size + got.outset - got.dark1;
     const x = it0.x + Math.cos(it0.angle) * (rim - got.pale1 / 8);
     const y = it0.y + Math.sin(it0.angle) * (rim - got.pale1 / 8);
@@ -265,7 +270,7 @@ describe('the two edge lines of a danger mark through a cut: no bare floor betwe
           const wrong: string[] = [];
           for (const turn of TURNS) {
             const hole = strip(it0, turn);
-            const got = linesOf(px, points, (sink) => hazard({ ...it0, hole } as WorldItem, sink));
+            const got = linesOf(px, points, (sink) => hazard({ ...it0, hole: ruled(hole) } as WorldItem, sink));
             const read = reader([...got.dark, ...got.pale]);
             // From the pale line's middle out to the dark line's, in steps of a quarter of the pale line's
             // own slack off its circle (STRIP.rimOff).

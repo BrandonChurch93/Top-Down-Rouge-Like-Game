@@ -394,8 +394,10 @@ describe('the paint of a mark stops at a wall (R95, MARKS 22)', () => {
     const mx = (hole.x + hole.x2) / 2;
     const my = (hole.y + hole.y2) / 2;
     let inWall = 0;
-    for (let u = -hole.size2 + 0.01; u <= hole.size2 - 0.01; u += STEP / 2) {
-      for (let v = -hole.size + 0.01; v <= hole.size - 0.01; v += STEP / 2) {
+    // EDITED Dec 6, 2026 (MARKS 87, hole-hurt.test.ts): the hole asked is the floor SEEN bare, the rules' box
+    // drawn in by the paint's growth on every side (hole.ts, seenHole).
+    for (let u = -hole.size2 + o + 0.01; u <= hole.size2 - o - 0.01; u += STEP / 2) {
+      for (let v = -hole.size + o + 0.01; v <= hole.size - o - 0.01; v += STEP / 2) {
         const x = mx + ux * u - uy * v;
         const y = my + uy * u + ux * v;
         expect(marks(x, y)).toBe(0);

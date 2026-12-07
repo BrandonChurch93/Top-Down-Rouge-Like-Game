@@ -219,12 +219,19 @@ export const HOLED = {
   past: 2,
 } as const;
 
-/** The strip cut out of the ring about (cx, cy): the two ends of its middle line and half its width, in L. */
-export function holedStrip(cx: number, cy: number, r: number = packRadius()): { x0: number; y0: number; x1: number; y1: number; half: number } {
+/**
+ * The strip cut out of the ring about (cx, cy): the two ends of its middle line and half its width, in L, as
+ * the rules' box (`half`), and half the width of the floor that is SEEN bare (`seen`, HOLED.half): a mark
+ * that hurts is painted grown and its hole drawn in by the paint's growth on every side (hole.ts, seenHole;
+ * tests/world/marks/hole-hurt.test.ts), so the rules' box is laid wider than the sheet's strip by the growth
+ * to each side, and the sheet's strip, with a body on each of its long sides, is what the picture shows.
+ */
+export function holedStrip(cx: number, cy: number, r: number = packRadius()): { x0: number; y0: number; x1: number; y1: number; half: number; seen: number } {
   const ring = packRing(cx, cy, r);
   const a = HOLED.bearing * Math.PI * 2;
-  const far = ring.rOuter + settingNumber('mark_paint_outset_L') + HOLED.past * r;
-  return { x0: ring.x, y0: ring.y, x1: ring.x + Math.cos(a) * far, y1: ring.y + Math.sin(a) * far, half: HOLED.half * r };
+  const grown = settingNumber('mark_paint_outset_L');
+  const far = ring.rOuter + grown + grown + HOLED.past * r;
+  return { x0: ring.x, y0: ring.y, x1: ring.x + Math.cos(a) * far, y1: ring.y + Math.sin(a) * far, half: HOLED.half * r + grown, seen: HOLED.half * r };
 }
 
 /** The places of the two bodies on the strip's long sides, in the middle of the ring's band. */

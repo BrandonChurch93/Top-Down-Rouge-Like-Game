@@ -65,6 +65,16 @@ function strip(x: number, y: number, way: number, from: number, to: number, wide
   return holeBox(x + Math.cos(way) * mid, y + Math.sin(way) * mid, (to - from) / 2, wide, way);
 }
 
+// EDITED Dec 6, 2026 (MARKS 87, tests/world/marks/hole-hurt.test.ts): a mark that hurts is painted grown, and
+// its hole is SEEN drawn in by the paint's growth on every side (hole.ts, seenHole; GAME-PLAN-settings.md
+// l.132). Every law of this file stands as it was, of the hole AS IT IS SEEN: the item of a mark that hurts
+// carries the rules' box, larger than the hole the laws ask by the growth to every side (`ruled`: every mark of
+// MARKS hurts, the event's ring too); a mark that hurts nobody is cut by the rules' box as it came (the clause
+// "a mark that hurts nobody is cut by its hole and carries no line" hands the hole as it is).
+function ruled(h: Hole): Hole {
+  return { ...h, size: h.size + o, size2: h.size2 + o };
+}
+
 const AT = { x: 10.3, y: 8.1 } as const;
 const MARKS: Record<string, WorldItem> = {
   'a ring': item('hazard', { look: 'ring.Heavy', ...AT, size: 6.2, size2: 1.1 }),
@@ -151,7 +161,7 @@ describe('a holed mark (R81)', () => {
     for (const [holeName, hole] of Object.entries(HOLES)) {
       for (const f of FORMS) {
         const whole = { ...mark, form: f.form, t: f.t } as WorldItem;
-        const holed = { ...whole, hole } as WorldItem;
+        const holed = { ...whole, hole: ruled(hole) } as WorldItem;
         const card = cardOf(whole);
 
         it(`${markName}, ${holeName}, ${f.name}: nothing of the mark is painted inside the hole`, () => {
@@ -255,7 +265,7 @@ describe('a holed mark (R81)', () => {
   it('the line is the plan\'s ivory and no colour of a danger mark', () => {
     const p = n.palette;
     expect([p.fill, p.core, p.bright, n.edge]).not.toContain(IVORY);
-    const parts = paint({ ...ring, hole: HOLES['the strip behind a stone'] } as WorldItem);
+    const parts = paint({ ...ring, hole: ruled(HOLES['the strip behind a stone']!) } as WorldItem);
     expect(parts.some((q) => q.colour === IVORY)).toBe(true);
     for (const q of parts) if (q.colour === IVORY) expect(q.alpha).toBe(1);
   });
@@ -287,7 +297,7 @@ describe('a holed mark (R81)', () => {
     const hole = HOLES['the strip behind a stone']!;
     const washes: Part[] = [];
     const wash: WorldSink['wash'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
-    const parts = paint({ ...ring, hole } as WorldItem, { wash });
+    const parts = paint({ ...ring, hole: ruled(hole) } as WorldItem, { wash });
     expect(washes.length).toBeGreaterThan(0);
     expect(parts.every((p) => p.colour !== n.palette.fill || p.alpha >= 1)).toBe(true);
     const read = reader(washes);
@@ -305,7 +315,7 @@ describe('a holed mark (R81)', () => {
     const MOST = 2500;
     for (const [markName, mark] of Object.entries(MARKS)) {
       for (const [holeName, hole] of Object.entries(HOLES)) {
-        const count = paint({ ...mark, form: 'tell', t: 0.8, hole } as WorldItem).length;
+        const count = paint({ ...mark, form: 'tell', t: 0.8, hole: ruled(hole) } as WorldItem).length;
         expect(count, `${markName}, ${holeName}`).toBeLessThan(MOST);
       }
     }
@@ -340,7 +350,7 @@ describe('the pieces of a cut where they meet, on a sink that says its device pi
     const lay = (): { groups: [string, boolean, Part[]][]; all: Part[] } => {
       const washes: Part[] = [];
       const wash: WorldSink['wash'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
-      const parts = paint({ ...whole, hole } as WorldItem, { wash, pixelL: PIXEL });
+      const parts = paint({ ...whole, hole: ruled(hole) } as WorldItem, { wash, pixelL: PIXEL });
       const groups: [string, boolean, Part[]][] = [['the wash', true, washes]];
       for (const [key, list] of byPaint(parts.filter((p) => p.colour !== IVORY))) groups.push([key, list[0]!.alpha >= 1, list]);
       return { groups, all: [...parts, ...washes] };
@@ -458,7 +468,7 @@ describe('the pieces of a cut where they meet, on a sink that says its device pi
   });
 
   it('on a sink that says no device pixel the pieces lie side by side, as they were', () => {
-    const it0 = { ...MARKS['a ring with its gap']!, form: 'tell', t: 0.8, hole: HOLES['the strip behind a stone']! } as WorldItem;
+    const it0 = { ...MARKS['a ring with its gap']!, form: 'tell', t: 0.8, hole: ruled(HOLES['the strip behind a stone']!) } as WorldItem;
     const a = paint(it0);
     const b = paint(it0, { pixelL: 0 });
     expect(b).toEqual(a);

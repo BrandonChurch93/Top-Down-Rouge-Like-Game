@@ -289,7 +289,7 @@ describe('the line of a mark that is cut (addendum 029 rule 7; WorldItem.hole an
   const holeAt = (it: WorldItem): NonNullable<WorldItem['hole']> => {
     const c = cardOf(it);
     const along = c.r + 1.5;
-    return { x: c.x - along * Math.cos(0.3), y: c.y - along * Math.sin(0.3), x2: c.x + along * Math.cos(0.3), y2: c.y + along * Math.sin(0.3), size: 0.22, size2: along, angle: 0.3 };
+    return { x: c.x - along * Math.cos(0.3), y: c.y - along * Math.sin(0.3), x2: c.x + along * Math.cos(0.3), y2: c.y + along * Math.sin(0.3), size: 0.22 + N.outsetL, size2: along, angle: 0.3 };
   };
 
   for (const [shape, base] of Object.entries(SHAPES)) {
