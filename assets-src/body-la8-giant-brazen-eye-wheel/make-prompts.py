@@ -158,7 +158,11 @@ BODY = {
                          "wider, one blade scraping the ground line, the eye wide."),
             ('flinch-3', "Flinch three: upright and level again on two blades as in image 1, the eye open and "
                          "narrowed on the right.")),
-          pick='three keys, the card\'s three poses; the sparks of the second are the effects\'.'),
+          pick='three keys, the card\'s three poses; the sparks of the second are the effects\'.',
+          again={2: "Mind this above all, since the last try got it wrong: the last figure touched the picture's "
+                    "right edge. Draw all four figures a little smaller and set them closer together, so that an "
+                    "empty band at least half as wide as one figure stays clear between the last figure and the "
+                    "picture's right edge and between the first figure and its left edge."}),
         P('cutin-tell', 'the wind-up of the inherited Cut-in', [(232, CUT_TELL)],
           B("These three are the wind-up of a charging roll toward the right; it stays in one place, and each pose is "
             "a clearly different silhouette from the one before; the sparks are not painted.",
@@ -191,7 +195,13 @@ BODY = {
                                  "tilted up, resting on one blade and close to falling, the eye rolled upward."),
             ('cutin-recovery-3', "Recovery three: upright and level again on two blades as in image 1, the eye open "
                                  "and looking to the right.")),
-          pick='three keys, the card\'s three poses.'),
+          pick='three keys, the card\'s three poses.',
+          again={2: "Mind this above all, since the last try came back as an empty picture: all four figures are "
+                    "painted, large, solid and opaque, in one row.",
+                 3: "Mind this above all, since the last try got it wrong: the last figure touched the picture's right "
+                    "edge. All four figures are painted, large, solid and opaque, in one row, a little smaller and "
+                    "closer together, so that an empty band at least half as wide as one figure stays clear between "
+                    "the last figure and the picture's right edge and between the first figure and its left edge."}),
         P('pounce-tell', 'the wind-up of Pounce Chain', [(233, POUNCE_TELL)],
           B("These three are the wind-up of a chain of charging rolls; it stays in one place, and each pose is a "
             "clearly different silhouette from the one before and from the wind-up of its single charge: here the "

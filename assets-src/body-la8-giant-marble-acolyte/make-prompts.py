@@ -190,7 +190,10 @@ BODY = {
             ('cry-tell-3', "Wind-up three, held: the sword thrust high overhead again in the near hand alone, point "
                            "up, the far arm spread wide and low with the palm open, the hood thrown back and the chest "
                            "pushed out, singing.")),
-          pick='three keys, the card\'s three poses.'),
+          pick='three keys, the card\'s three poses.',
+          again={2: "Mind this above all, since the last try got it wrong: there is ONE short-sword in every figure "
+                    "and never two. In figure 3 the only sword is the one laid flat across the top of the hood in "
+                    "both hands; nothing is held at the chest and no second sword stands in front of the body."}),
         P('cry-strike', 'the strike of Warcry Rally', [(219, CRY_STRIKE)],
           B("This one is the chanted note itself; no sound lines and no ring are painted.",
             ('cry-strike-1', "The note: standing at its full height with both arms spread wide to the sides, the sword "
