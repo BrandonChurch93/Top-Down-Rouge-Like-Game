@@ -20,7 +20,7 @@ import type { BindContext, Binder } from '../bind';
 import { bodyLines, partnerLine } from '../card-lines';
 import type { Line } from '../card-lines';
 import type { LayoutElement } from '../layouts';
-import { needOf } from '../own-words';
+import { LINE_HEIGHT, needOf } from '../own-words';
 import { hasWords } from '../words';
 
 /**
@@ -163,6 +163,80 @@ function rest(top: number, foot: number, need: number, page: Box, things: readon
     return less < -HAIR || (less <= HAIR && pair[0] > best[0]) ? pair : best;
   });
   return { y, tall: end - y };
+}
+
+/**
+ * What the hand lays where a tool's plate may come: every other tool, whole, and every row of words and every
+ * small picture of anything else (a card's, the strip's, the title's, the ride's figures; `rowsIn`). Under the layer that dims the page
+ * nothing is read, as for a sheet.
+ */
+function thingsUnderPlate(elements: readonly LayoutElement[], tool: LayoutElement, page: Box, file: BindContext['file']): Span[] {
+  let from = 0;
+  elements.forEach((el, n) => { if (shown(el) && kids(el).length === 0 && !says(el) && holds(el.box as Box, page)) from = n + 1; });
+  return elements.slice(from).filter((el) => el !== tool && shown(el)).flatMap((el) => (isTool(el) ? [spanOf(el)] : rowsIn(el, 0, 0, file, tool.box![H]!)));
+}
+/**
+ * What a thing shows that an edge may not cut, where the page shows it. Its rows of words: an element that says
+ * something takes the rows its words need in its width (src/ui/own-words.ts, `needOf`), the rows together where
+ * the composer sets them in its box (src/ui/compose.ts: at its top, at its foot, else in its middle), each as
+ * high as its letters: the leading between two rows is air, and an edge may stand in it. Where the rows are not
+ * sure, the element's whole box stands for its words: words beside an icon (the painter breaks them in the
+ * room the icon leaves), words that ask more than their box (the painter sets them smaller), and every word
+ * before the table of widths has come. A small picture (a pip, a picture beside a line), whole: one no taller
+ * than `tall`, a tool's height.
+ */
+function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file'], tall: number): Span[] {
+  const own: Span[] = [];
+  const whole = spanOf(el, x, y);
+  if (says(el)) {
+    const need = el.icon === undefined ? needOf(el, file) : null;
+    if (need === null || need.lines < 1 || need.height > whole.foot - whole.top + HAIR) own.push(whole);
+    else {
+      const air = whole.foot - whole.top - need.height;
+      const first = whole.top + (el.valign === 'top' ? 0 : el.valign === 'bottom' ? air : air / HALVES);
+      const high = need.height / need.lines;
+      const lead = Math.max(0, high - high / (el.line_height ?? LINE_HEIGHT)) / HALVES;
+      for (let n = 0; n < need.lines; n++) own.push({ left: whole.left, right: whole.right, top: first + n * high + lead, foot: first + (n + 1) * high - lead });
+    }
+  } else if (kids(el).filter(shown).length === 0 && (el.picture !== undefined || el.part !== undefined) && whole.foot - whole.top <= tall + HAIR) own.push(whole);
+  return [...own, ...kids(el).filter(shown).flatMap((k) => rowsIn(k, x + el.box![X]!, y + el.box![Y]!, file, tall))];
+}
+
+/**
+ * Where a tool's plate rests (the lead's ruling of Dec 6, 2026, 2:16 PM MT: "it rests as the sheet does, its
+ * top on a border of a line of the card above"). Laid, it ends at `foot` (over its tool's top edge) and holds
+ * `need`: its words, `words` high, and the air about them, `air` on a side; a line of them is `line` high. It
+ * may give: its foot stands where it was laid or on a border of a thing up to a line over that; its top where
+ * its lines ask, or on a border up to its words' height over that or half the air of a side under it; never off
+ * the page. Of those places it takes the one whose top and foot cut the fewest things (none, where one cuts
+ * none); of places that cut as little, the foot nearest its tool, then the top nearest where its lines ask it.
+ * PICK D8 (the ruling names the top; the foot cuts a row too where the plate is wider than its tool and lies
+ * over what stands beside it): the foot rests too, and only upward: under it the finger rests on the tool.
+ * PICK D9 (a sheet hides no line but the choice's; over the first tool of a column stand the title and the
+ * ride's figures): a plate may hide a whole row of anything.
+ * PICK D10 (the ruling names no bound; a plate over two cards, whose rows stand at different heights, or over
+ * a column of tools, finds its nearest rest that cuts nothing far off: measured, more than twice its height, or
+ * more than two tools from its own): its foot gives by a line of its words at the most, so it stays by its
+ * tool; its top by the height of its words at the most, so its air is never more than its words; within that
+ * it cuts as little as it may.
+ * PICK D11 (the same ruling; a plate that would cut a thing by a hair grew over whole rows to clear it): the
+ * plate may stand tighter about its words by half the air of a side, never more.
+ */
+function restOver(foot: number, need: number, line: number, words: number, air: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
+  const pageTop = page[Y];
+  const cuts = (edge: number): number => things.filter((t) => t.top + HAIR < edge && edge < t.foot - HAIR).length;
+  const edges = [pageTop, ...things.flatMap((t) => [t.top, t.foot])];
+  const places = [foot, ...edges].filter((f) => f <= foot + HAIR && f >= foot - line - HAIR)
+    .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + air / HALVES + HAIR && t >= f - need - words - HAIR && t >= pageTop - HAIR).map((t) => ({ t, f, cut: cuts(t) + cuts(f), off: Math.abs(t - (f - need)) })));
+  if (places.length === 0) return { y: Math.max(pageTop, foot - need), tall: need };
+  const better = (a: typeof places[number], b: typeof places[number]): boolean => {
+    if (b.cut !== a.cut) return b.cut < a.cut;
+    if (Math.abs(b.f - a.f) > HAIR) return b.f > a.f;
+    if (Math.abs(b.off - a.off) > HAIR) return b.off < a.off;
+    return b.t < a.t - HAIR;
+  };
+  const best = places.reduce((a, b) => (better(a, b) ? b : a));
+  return { y: best.t, tall: best.f - best.t };
 }
 
 /** One line of a sheet: a pattern's copy with its own words, laid at the sheet's left. */
@@ -316,8 +390,12 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
   while (laid.over && wide < page[W] && p.pad > 0) { wide = Math.min(page[W], wide + p.pad); lines = groups(); laid = stack(lines, wide, p.pad, file); }
   for (const el of lines.flat()) el.align = 'center';
   const x = kept(tool.box[X]! + (tool.box[W]! - wide) / HALVES, wide, page[X], page[W]);
-  const y = Math.max(page[Y], tool.box[Y]! - laid.height - p.pad / HALVES);
-  return { name, box: [x, y, wide, laid.height], part: CAPTION.part, role: READ, children: lines.flat() };
+  // At rest on borders of what lies under it (`restOver`); where it grew for that, its words stand together in its middle.
+  const about = thingsUnderPlate(elements, tool, page, file).filter((t) => t.left < x + wide - HAIR && x < t.right - HAIR);
+  const first = lines.flat()[0]!;
+  const { y, tall } = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, first.box![H]! / (first.lines ?? 1), laid.height - p.pad * HALVES, p.pad, page, about);
+  for (const el of lines.flat()) el.box![Y] = el.box![Y]! + (tall - laid.height) / HALVES;
+  return { name, box: [x, y, wide, tall], part: CAPTION.part, role: READ, children: lines.flat() };
 }
 
 /**
