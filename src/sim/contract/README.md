@@ -390,6 +390,7 @@ Tests: `tests/sim/contract/contract3.test.ts`. The ids are the asks' own.
 | H1 | `BoxShape { kind: 'box', x, y, hx, hy, w }`, `AnyShape`, `shapeBox(x0, y0, x1, y1, halfWidth)`. `Hazard.shape` takes the box since CONTRACT 3B (pick 7, closed) | `types.ts`, `state.ts` |
 | H2 to H10 | On a hazard, all optional: `group`, `groupUntil`, `again`, `effect`, `share`, `tellAt`, `mark` (`HazardMark`), `card`, `prev`, `gapDir`, `gapL` | `types.ts` |
 | E1, E2 | `SpawnRequest.heading?`, `parent?`; `Enemy.parent?`; the form `child` | `modules.ts`, `types.ts` |
+| E16 | `SpawnRequest.tougher?: true`, `Enemy.tougher?: true`: the word of each body, absent = plain (Dec 7, 2026; the section of that name below) | `modules.ts`, `types.ts` |
 | E3 to E7, E14, E15 | On a body, all optional: `pose` (`EnemyPose`), `facing`, `rallyUntil`, `takenMult`, `holdAttackUntil`, `shown` (`SHOWN_STATUSES`, the draw order), `act` (`EnemyAct`) | `types.ts` |
 | B15 | The form `part`: a boss's part that is a target | `types.ts` |
 | B1, B2 | `BossFight.phase?`, `phases?` (absent is 1 and 1); `BossStage` gains `break` and `dying` | `types.ts` |
@@ -1443,3 +1444,16 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - Absent on a patch the rules still list, on one the rules took off before its `endAt` (dropped, no fade: the scene's pick) and on a mark whose card names no such fade.
 - Who: the scene's builder lists the patch on (built); the marks' painter lays the fade (his row O1883). No line of theirs is moved here.
 - Held by `tests/sim/contract/world-kept-until.test.ts` (7 tests, 3 of them new). Red first: 1 of 7 (9087041f).
+
+### The word of each body: `SpawnRequest.tougher`, `Enemy.tougher` (Dec 7, 2026, 9:51 AM MT; the lead's order of 9:35 AM MT; E16, my name for the ask)
+
+The plan: `ENEMIES-behaviours.md` l.717 to l.719 (the tougher forms from level 6 on arrive by the clock, one learned role at a time beside plain ones), l.643 ("These rows govern new arrivals, not removal of prior-wave bodies") and l.645 ("Previously living bodies retain their scripts"). The fault it answers: the game read the number of the level, one word for every regular body from the level's first step (`tougher(state, ctx)` of `src/sim/enemies/reads.ts`), and the scene painted by the same number; a schedule of the director had no word to carry to the body, and the scene none to read. The enemies builder's reading and table: `work/reports/enemies_builder.md` at `40875ae1`, his entry of 9:26 AM MT. The names were settled with him by mail (his yes, 9:49 AM MT).
+
+- THE WORDS: `SpawnRequest.tougher?: true` (`modules.ts`, after `parent`) and `Enemy.tougher?: true` (`types.ts`, after `parent`). Absent = plain, as every asking and every body before them. No type more, no event, no call, no reader function: the word is read bare, `enemy.tougher === true` (the enemies builder's choice and mine).
+- NEVER `false`: the type is `true`. Plain is the word's absence, so plain has one spelling in the state and one hash.
+- WHO WRITES: who asks for the body writes the asking's word (the director; the enemies on their own spawn of a tougher parent's child). The enemies copy it to the body at the spawn, alone and never after: a body is plain or tougher from its spawn to its end.
+- WHICH BODIES: the enemies' rule says it, no list in the type. As the enemies builder words it: a body of the waves, of an event, of a file, the gold runner, the flock, a tougher Splitter's child; no elite, named elite, giant, boss, helper or part.
+- WHO READS: the enemies' rules (in the place of the level's number), the scene (which picture of a regular it names; `WorldItem.picture` stays the scene's one word to a painter, nothing of `src/contracts/world.ts` moves here) and the bodies' pictures.
+- IT IS A PART OF THE STATE: the hash moves with it. THIS CUT MOVES NOTHING: nobody writes either word yet, the contract's stub spawn copies nothing, and `tougher(state, ctx)` stands as it was. The rev that FILLS it (the enemies builder's, with the director's schedule) moves the state of the levels from 6 on, and the stored rides of those levels are made anew with that rev.
+
+How it is held: `tests/sim/contract/tougher-word.test.ts` (6 tests; red first `3d453d7d`: 1 failed of 6, and 11 lines of tsc with no such word): each word stands in its own interface as an optional `true`, once, and no flag of two values; absent on an asking and on a body, both read as plain; the stub copies nothing and the state is as with a plain asking; written, the hash moves and comes back; through a save whole; `false` is no value of either (tsc).
