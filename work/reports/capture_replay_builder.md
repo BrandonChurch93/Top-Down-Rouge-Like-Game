@@ -22,7 +22,7 @@ The lead's 9:35 PM: "Go on with the Hound of LA1.2." Nothing of it is in a commi
 - A SLIP OF MINE: the chain was first set off at 9:27 PM and never ran ("Permission denied" on the script, which I did not read until 9:44 PM); 17 minutes went by with nothing recorded. Set off again at 9:44:54 PM.
 
 **What the scouts read (STATED: probes of mine over the ride's own states, out/work/boar/span.mjs and out/work/ogre/lane.mjs, held by no test).**
-- Giant Cut-in 1: tell at world tick 18279 for 66 ticks, strike 18345 for 18 ticks, recovery to 18399. The lane 2.25 L of travel, half width 0.65 L; the hound ran 2.25 L. The knight stood 1.3 L beside the lane and was not hit.
+- Giant Cut-in 1: tell at world tick 18279 for 66 ticks, strike 18345 for 18 ticks, recovery to 18399. The lane 2.25 L of travel, half width 0.65 L; the hound ran 2.25 L. The knight stood 1.4 L from the lane's axis at the strike's first tick (0.75 L outside its edge; a first writing of this line said "1.3 L beside the lane", put right) and was not hit.
 - Pounce Chain 1: three lanes of 2.25 L, each marked 66 ticks before it goes live: marked at ticks 18615, 18642 and 18669, live at 18681, 18708 and 18735, each strike 18 ticks. Lanes 2 and 3 start where the pounce before lands and are aimed at the knight's place as they are marked. The hound's own state between two pounces is a tell of 9 ticks (a crouch at the next lane's start): the mark of that lane has then stood 57 ticks already. Recovery 18753 to 18812. The knight was not hit.
 - The view in both: 29.58 L wide (64.9 px a L), held on the ring's middle.
 
