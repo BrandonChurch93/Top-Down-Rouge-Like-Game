@@ -198,9 +198,6 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
   const OVER = settingNumber('camera_wall_overscan_L');
   const WEST = APART - HALF + OVER;
   const WALLS = { x0: WEST, y0: null, x1: WEST + HALF + HALF + HALF + HALF, y1: null };
-  /** What the watch says more, taken by name so that the file runs where it does not say it yet. */
-  type Said = { firstHeld: string };
-  type Moved = { moveMost: number; moveFastTicks: number; firstMoveFast: string; moveUnjudged: number; aimStepMost: number; aimFastTicks: number };
 
   it('the hold at a map\'s edge, the watch\'s own sum: no wall and no hold, a place inside is kept, one past a wall stands the overscan past it, a window wider than the map and both overscans stands on its middle', () => {
     const w = HALF + HALF;
@@ -236,9 +233,9 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
     const free = watched(inside).coming;
     expect([free.warnTicks, free.walledTicks, free.knightOffTicks]).toEqual([ONCE, ONCE, NONE]);
     expect(free.heldTicks).toBe(NONE);
-    expect((free as unknown as Said).firstHeld).toBe('');
+    expect(free.firstHeld).toBe('');
     // The first tick the hold is met on is said, with the knight's place and the stretch.
-    expect((coming as unknown as Said).firstHeld).not.toBe('');
+    expect(coming.firstHeld).not.toBe('');
 
     // The red control of a tick the hold does not meet: there the stretch is the knight's own place, and a
     // view off him is counted off as on a map with no wall.
@@ -327,13 +324,13 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
     const way = [warning(from, HERE), locked(from, from)];
     for (let n = STEPS - ONCE; n > NONE; n -= 1) way.push(locked(south(GAP - (STEPS - n) * GLIDE), from));
     way.push(locked(HERE, from));
-    const glided = ridden(way).coming as unknown as Moved;
+    const glided = ridden(way).coming;
     expect([glided.moveFastTicks, glided.firstMoveFast, glided.moveUnjudged]).toEqual([NONE, '', NONE]);
     expect(glided.moveMost).toBeCloseTo(GLIDE);
     expect(glided.aimStepMost).toBeCloseTo(NONE);
 
     // The red control: the view on the locked centre a tick after the lock, the whole way down in one step.
-    const jumped = ridden([warning(from, HERE), locked(from, from), locked(HERE, from)]).coming as unknown as Moved;
+    const jumped = ridden([warning(from, HERE), locked(from, from), locked(HERE, from)]).coming;
     expect([jumped.moveFastTicks, jumped.aimFastTicks]).toEqual([ONCE, NONE]);
     expect(jumped.moveMost).toBeCloseTo(GAP);
     expect(jumped.firstMoveFast).not.toBe('');
@@ -341,7 +338,7 @@ describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
     // The same jump in a tick the zoom moved in: the hold and the strip move with the zoom, and the tick is counted apart.
     const zoomed = locked(HERE, from);
     zoomed.view = { ...zoomed.view, zoom: zoomed.view.zoom + zoomed.view.zoom };
-    const apart = ridden([warning(from, HERE), locked(from, from), zoomed]).coming as unknown as Moved;
+    const apart = ridden([warning(from, HERE), locked(from, from), zoomed]).coming;
     expect([apart.moveFastTicks, apart.moveUnjudged]).toEqual([NONE, ONCE]);
   });
 

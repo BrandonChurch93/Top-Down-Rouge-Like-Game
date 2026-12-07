@@ -114,6 +114,9 @@ describe(`addendum 048, rule 3, on the real loop, seed ${seed}: a knight who sta
       console.log(`  the way of the stander's lock: ${ring.coming.aimGapAtLock} L to cross, ${rides().stander.rider.sideAtLock} L of it side to side, due in ${ring.coming.dueMost} ticks, crossed in ${ring.coming.wayTicks}, ${ring.coming.aimStepMost} L in a tick at the most; the rest: ${ring.rest.ticks} ticks, the wall cut in ${ring.rest.cutTicks}`);
       expect(ring.coming.wayTicks).toBeGreaterThan(NONE);
       expect(ring.coming.aimStepMost).toBeGreaterThan(NONE);
+      // THE CONTROL of the view's whole step (./ring-aim.ts): on this way the view moved, by its side-to-side part at the least.
+      expect(ring.coming.moveMost).toBeGreaterThanOrEqual(ring.coming.aimStepMost - ring.roundingMost);
+      expect(ring.coming.moveUnjudged).toBe(NONE);
       expect(ring.coming.wayTicks).toBeLessThanOrEqual(ring.coming.dueMost);
       expect(ring.rest.ticks).toBeGreaterThan(ring.coming.dueMost);
       expect(ring.rest.firstCut).toBe('');

@@ -50,7 +50,7 @@ export function aimClauses(run: () => BedRun): void {
     expect(ring.coming.firstAimGrew).toBe('');
     expect(ring.coming.aimGrewTicks).toBe(NONE);
     // The view's whole step, up and down as well: no farther than the glide's length in a tick of the way.
-    const whole = ring.coming as unknown as { moveMost: number; moveFastTicks: number; firstMoveFast: string };
+    const whole = ring.coming;
     console.log(`  the view's middle moved ${whole.moveMost} L in a tick of the way at the most, in any direction; farther than the glide's length in ${whole.moveFastTicks}`);
     expect(whole.firstMoveFast).toBe('');
     expect(whole.moveFastTicks).toBe(NONE);

@@ -15,8 +15,8 @@
 //     "so the ring is watched through one whole boss fight on a walled map and not through its waves
 //     alone"): to the tick the level's second fight is due at, by which the first boss is dead;
 //   THE NEXT WINDOW THAT HOLDS A STANDARD BOSS'S WHOLE OUTER RING (the plan's table of the rings across
-//     shapes, "Full outer fits?" Yes), narrower than the first, so that the hold lets the view MOVE on a
-//     way: to the first fight, through its warning and as long twice again.
+//     shapes, "Full outer fits?" Yes), narrower than the first, where the map's edge holds the view at other
+//     places: to the first fight, through its warning and as long twice again.
 // One clause a test, of each ride:
 //   the ride is whole: a walled map, its first fight's warning watched, one ring locked, a rest watched (and
 //     in the first window the boss killed, every tick from the lock to the kill a tick of the way or of the rest);
@@ -28,9 +28,15 @@
 //   the rest: the view's middle rests on the locked centre held at the map's edge, and the whole outer ring
 //     of the locked wall lies inside the HUD-clear rectangle;
 //   the bed's guards find no fault.
-// And of the file: THE CONTROLS. The hold was met, in the warning and in the rest, in a ride at the least (so
-// the clauses are held by the hold and not by a ring that locked in the map's middle); and on a way of a
-// ride at the least the view MOVED (so rule 3 is held of a view that moves and not of one that stands).
+// And of the file: THE CONTROL. The hold was met, in the warning and in the rest, in a ride at the least (so
+// the clauses are held by the hold and not by a ring that locked in the map's middle).
+// SAID PLAINLY, SEEN IN ALL FOUR RIDES: rule 3 is held here of a view that STANDS. The walls make no way.
+// Through the warning the aim is already the knight held inside the walls (rule 1), which is the place the
+// ring locks on where no prop is in reach; so at a wall the view stands on the locked centre, as the edge
+// holds it, before the lock, and the watch's count of a way (the ticks its sum gives a gap measured from the
+// knight's own place, "the same or later") passes with no step. A way on which the view moves is a prop's
+// slide, on a walled map as on an open one: held on the first level by ring-pocket-ride.test.ts, whose
+// stander's view is asked to have moved. No rider of the bed stands by a prop on this level.
 // THE VIEW: a test about the view. It reads the start from the data (./bed's `start`, whatever
 // field_zoom_start the data holds) and types no figure of a view.
 // NOT HELD HERE: rule 2 on a walled map (how far the drawn ring stands off the knight: the walls' hold of
@@ -46,7 +52,7 @@ import { NO_TICK, levelId, ticksOf, viewOf } from '../../../src/sim/index';
 import { BED_SEEDS, PocketRider, bedRun, data, start } from './bed';
 import type { BedRun } from './bed';
 import { glideLength } from './ring';
-import type { RingComing, RingFacts } from './ring';
+import type { RingFacts } from './ring';
 import { rideLimit } from './limits';
 
 rideLimit();
@@ -96,10 +102,6 @@ const RIDES: Ride[] = [
   { name: deviceOf(NARROW), row: NARROW, steps: SHORT, whole: false },
 ];
 
-/** What the watch says of the view's whole step, read by name so that the file runs where the watch does not say it yet. */
-type Moved = { moveMost?: number; moveFastTicks?: number; firstMoveFast?: string; firstHeld?: string };
-const moved = (coming: RingComing): Moved => coming as unknown as Moved;
-
 interface Ridden { rider: PocketRider; run: BedRun; ring: RingFacts }
 const ridden = new Map<string, Ridden>();
 function rideOf(ride: Ride, seed: number): Ridden {
@@ -120,7 +122,7 @@ for (const ride of RIDES) {
       it(`the ride is whole: a walled map, its first fight's warning watched, one ring locked, and a rest watched${ride.whole ? '; the boss killed, and every tick from the lock to the kill a tick of the way or of the rest' : ''}`, () => {
         const { rider, run, ring } = rideOf(ride, seed);
         const boss = run.facts.boss;
-        console.log(`  ${LEVEL} (${WALLED[SHAPE]}), the ${ride.name}'s window, seed ${seed}: a ride of ${run.steps} steps, ${ring.coming.warnTicks} ticks of a warning judged (${ring.coming.walledTicks} on a walled map), locked on tick ${rider.lockAt} with its centre ${rider.sideAtLock} L off him side to side; the way ${ring.coming.wayTicks} ticks, the rest ${ring.rest.ticks}; bosses killed ${boss.killed} (on the ticks ${boss.killTicks.join(', ')}); the hold met in ${ring.coming.heldTicks} ticks of the warning (first: ${moved(ring.coming).firstHeld}) and ${ring.rest.heldTicks} of the rest (${ring.rest.heldMost} L at the most); hits on him ${run.facts.rider.hits}`);
+        console.log(`  ${LEVEL} (${WALLED[SHAPE]}), the ${ride.name}'s window, seed ${seed}: a ride of ${run.steps} steps, ${ring.coming.warnTicks} ticks of a warning judged (${ring.coming.walledTicks} on a walled map), locked on tick ${rider.lockAt} with its centre ${rider.sideAtLock} L off him side to side; the way ${ring.coming.wayTicks} ticks, the rest ${ring.rest.ticks}; bosses killed ${boss.killed} (on the ticks ${boss.killTicks.join(', ')}); the hold met in ${ring.coming.heldTicks} ticks of the warning and ${ring.rest.heldTicks} of the rest (${ring.rest.heldMost} L at the most); hits on him ${run.facts.rider.hits}`);
         expect(run.steps).toBe(ride.steps);
         expect(ring.coming.walledTicks).toBeGreaterThan(NONE);
         expect(ring.coming.warnTicks).toBe(ring.coming.walledTicks);
@@ -135,6 +137,10 @@ for (const ride of RIDES) {
 
       it('rule 1 under the hold: through the warning the view\'s middle stands side to side where the knight held inside the walls and at the map\'s edge puts it, and he lies inside the HUD-clear rectangle', () => {
         const coming = rideOf(ride, seed).ring.coming;
+        // Every judged tick is asked the one thing: the view's middle on the stretch between the knight's own
+        // place held and his place inside the walls held. Where neither the walls nor the edge move it, that
+        // stretch is his own place alone, and the tick is asked as on a map with no wall.
+        console.log(`  the warning under the hold, the ${ride.name}'s window, seed ${seed}: ${coming.walledTicks} ticks judged, the view's middle off the stretch in ${coming.knightOffTicks}; the walls or the edge move the stretch off his own place in ${coming.heldTicks}${coming.firstHeld === '' ? '' : ` (first: ${coming.firstHeld})`}, in the other ${coming.walledTicks - coming.heldTicks} the stretch is his own place and the view stands on him to the rounding`);
         expect(coming.warnTicks).toBeGreaterThan(NONE);
         expect(coming.firstKnightOff).toBe('');
         expect(coming.knightOffTicks).toBe(NONE);
@@ -145,16 +151,16 @@ for (const ride of RIDES) {
       it('rule 3 under the hold: from the lock the view comes to the locked centre held at the map\'s edge by no more than the glide\'s length a tick, never away from it, and its middle moves no farther than the glide\'s length in a tick in any direction', () => {
         const ring = rideOf(ride, seed).ring;
         const glide = glideLength(ring.ringR);
-        console.log(`  the way under the hold, the ${ride.name}'s window, seed ${seed}: ${ring.coming.gapLocks} locks with a gap to spend (${ring.coming.aimGapAtLock} L, due in ${ring.coming.dueMost} ticks), ${ring.coming.wayTicks} ticks on the way, nearer the held centre side to side by ${ring.coming.aimStepMost} L in a tick at the most, the view's middle moved ${moved(ring.coming).moveMost} L in a tick at the most (the glide ${glide} L), faster in ${ring.coming.aimFastTicks} and ${moved(ring.coming).moveFastTicks}, away in ${ring.coming.aimGrewTicks}`);
+        console.log(`  the way under the hold, the ${ride.name}'s window, seed ${seed}: ${ring.coming.gapLocks} locks with a gap to spend (${ring.coming.aimGapAtLock} L, due in ${ring.coming.dueMost} ticks), ${ring.coming.wayTicks} ticks on the way, nearer the held centre side to side by ${ring.coming.aimStepMost} L in a tick at the most, the view's middle moved ${ring.coming.moveMost} L in a tick at the most (the glide ${glide} L), faster in ${ring.coming.aimFastTicks} and ${ring.coming.moveFastTicks}, away in ${ring.coming.aimGrewTicks}`);
         expect(ring.coming.firstAimFast).toBe('');
         expect(ring.coming.aimFastTicks).toBe(NONE);
         expect(ring.coming.aimStepMost).toBeLessThanOrEqual(glide + ring.roundingMost);
         expect(ring.coming.firstAimGrew).toBe('');
         expect(ring.coming.aimGrewTicks).toBe(NONE);
         expect(ring.coming.wayTicks).toBeLessThanOrEqual(ring.coming.dueMost);
-        expect(moved(ring.coming).firstMoveFast).toBe('');
-        expect(moved(ring.coming).moveFastTicks).toBe(NONE);
-        expect(moved(ring.coming).moveMost).toBeLessThanOrEqual(glide + ring.roundingMost);
+        expect(ring.coming.firstMoveFast).toBe('');
+        expect(ring.coming.moveFastTicks).toBe(NONE);
+        expect(ring.coming.moveMost).toBeLessThanOrEqual(glide + ring.roundingMost);
       });
 
       it('the rest: the view\'s middle rests on the locked centre held at the map\'s edge, and the whole outer ring of the locked wall lies inside the HUD-clear rectangle', () => {
@@ -174,16 +180,11 @@ for (const ride of RIDES) {
   }
 }
 
-describe(`the camera at a ring on a walled map (${LEVEL}): the hold and the way themselves`, () => {
+describe(`the camera at a ring on a walled map (${LEVEL}): the hold itself`, () => {
   const all = (): RingFacts[] => RIDES.flatMap((ride) => BED_SEEDS.map((seed) => rideOf(ride, seed).ring));
 
   it('THE CONTROL: in a ride of this file at the least the map\'s edge held the view off the knight in the warning, and off the locked centre in the rest', () => {
     expect(all().reduce((n, ring) => n + ring.coming.heldTicks, NONE)).toBeGreaterThan(NONE);
     expect(all().reduce((n, ring) => n + ring.rest.heldTicks, NONE)).toBeGreaterThan(NONE);
-  });
-
-  it('THE CONTROL: on a way of a ride of this file at the least the view moved, by more than half the glide\'s length in a tick', () => {
-    const most = all().reduce((m, ring) => Math.max(m, moved(ring.coming).moveMost ?? NONE), NONE);
-    expect(most).toBeGreaterThan(glideLength(all()[NONE]!.ringR) / TWO);
   });
 });
