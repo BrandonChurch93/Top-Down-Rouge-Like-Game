@@ -22,6 +22,8 @@ import { backOf, beamLine, headAt, layLord, laySweep, sweepCardOf } from './swee
 import type { SweepWhich } from './sweep-lay';
 import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
+import { laySnag, snagCard } from './snag-lay';
+import { layEdge } from './edge-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -93,7 +95,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -222,6 +224,34 @@ export interface Asked {
   heap?: boolean;
   washed?: boolean;
   cure?: 'pointed' | 'small';
+  /**
+   * Of the lay `snag` alone (dev/snag-lay.ts: a Briar Snag at `place`, in L of the world (left out: the
+   * world's origin), as the land rule lays it; the window looks at it): `marks` 'tell', the snag `step` ticks
+   * after it was laid; 'live' (and left out), the snag in its live time, `step` ticks after it went live;
+   * 'none', the floor alone. Read by the page and not the state (dev/snag-hand.ts): `fade`, the patch is
+   * handed on as on that tick of its harmless fade (0 its first; left out: as the game paints it, live).
+   * With `wired` true and `fade` (dev/pack.ts): NOTHING is handed; the state is the snag's last live tick
+   * (ask `step` so), the page then takes the snag off as the rules do and shows the tick `fade` ticks after
+   * its end, and the scene lists the fade itself (its row O1898).
+   */
+  fade?: number;
+  /** Of the lay `edge` alone (dev/edge-lay.ts): false, no cut of the Greatsword is laid over the mark; left out, one is. */
+  cut?: boolean;
+  /** Of the lay `edge` alone (dev/edge-lay.ts): so many elite hounds more on the mark's outline, each with his health mark; left out, none. */
+  crowd?: number;
+  /**
+   * Of the lay `edge` alone (dev/edge-lay.ts): the step of a walk of plain hounds across the mark's outline under
+   * the cut's look; the state's clock is so many ticks on and the cut's own time is held. Left out, no walkers.
+   */
+  walk?: number;
+  /**
+   * Of the lay `edge` alone (dev/edge-lay.ts, WORST_LAY): the worst rim of the game in place of the disk, with so
+   * many plain hounds along its outer outline, or with `over` in rows over its band; with `elite` the hounds are elite, each with his health mark. Left
+   * out, the disk.
+   */
+  worst?: number;
+  over?: boolean;
+  elite?: boolean;
   /**
    * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
    * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
@@ -566,6 +596,26 @@ export function packState(asked: Asked, aspect: number): PackState {
     const point = { x: apex.x - u.x * back, y: apex.y - u.y * back };
     const end = (a: number): { x: number; y: number } => ({ x: point.x + Math.cos(a) * (card.reach + back), y: point.y + Math.sin(a) * (card.reach + back) });
     return { state, tick, at: [point, rider, end(aim), end(aim - card.turn * card.full / 2), end(aim + card.turn * card.full / 2)] };
+  } else if (asked.lay === 'edge') {
+    // The cut ends of a mark's edge lines (dev/edge-lay.ts): the knight at `place`, the window on him; `marks`
+    // 'none', no disk; `cut` false, no weapon's look; `step`, the ticks of the cut's time that are run.
+    const mid = asked.place ?? { x: 0, y: 0 };
+    state.view.x = mid.x;
+    state.view.y = mid.y;
+    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true, elite: asked.elite === true } : {}) });
+    // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
+    return { state, tick: tick + Math.max(0, Math.round(asked.walk ?? 0)), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
+  } else if (asked.lay === 'snag') {
+    const card = snagCard();
+    const mid = asked.place ?? { x: 0, y: 0 };
+    // The window looks at the snag: the rider stands where the level began, in the picture or out of it.
+    state.view.x = mid.x;
+    state.view.y = mid.y;
+    if (asked.marks !== 'none') {
+      const step = Math.max(0, Math.round(asked.step ?? 0));
+      laySnag(state, card, mid, asked.marks === 'tell' ? tick - step : tick - card.tellTicks - step, tick);
+    }
+    return { state, tick, at: [mid] };
   } else if (asked.lay === 'spark') {
     const card = sparkCard();
     const mid = asked.place ?? { x: 0, y: 0 };

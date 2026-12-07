@@ -1357,7 +1357,8 @@ export function readJudged(m) {
       if (due) count.due++;
       const stands = viewStands(v, { windows: m.windows, levels: m.levels });
       if (!stands.set) {
-        if (stands.part) inPart.push(`${full} (${stands.lacks.join(', ')})`);
+        // The brackets say what the view lacks, by that word (Dec 7, 2026: "(level, second)" was read as what it holds).
+        if (stands.part) inPart.push(`${full} (lacks ${stands.lacks.join(', ')})`);
         else if (due) dueNotSet.push(`${full} (${stands.lacks.filter((w) => w !== 'window').join(', ') || stands.lacks.join(', ')})`);
         else notDue.push({ name: full, phase: built, waitsOn: typeof v?.waitsOn === 'string' && v.waitsOn !== '' ? v.waitsOn : null });
         continue;

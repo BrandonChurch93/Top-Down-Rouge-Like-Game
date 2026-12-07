@@ -11,7 +11,12 @@
 //  - only where a painter answers the regular look (a pack that holds the body); else nothing;
 //  - a spent hazard, an empty list and a hazard without the key: nothing;
 //  - LAID: every part a painter lays for it is thinned to the strength, and its picture stands under the
-//    plan's pale neutral so that what is seen of both is the strength and the pale's part the rest.
+//    plan's pale neutral so that what is seen of both is the strength and the pale's part the rest;
+//  - THE STRENGTH (the lead's ruling of Dec 7, 2026, 3:25 AM MT, on the sheet of the guards at the first step
+//    of the tell: "At 0.40 the thing that hurts reads as a smudge; at 0.60 the body reads and is still
+//    see-through, which is what l.522 asks ... The guards are the strike of an enemy, not an effect of a
+//    weapon: l.1209 binds the listed weapons"): the data's `shot_tail_alpha`, a pick until the row has a
+//    setting of its own; over what a listed weapon's effect is held to inside a mark, and under 1.
 // Not a test of the view: the bed is laid at a view of 1 by name (ZOOM_NONE). Every number is read from the
 // data or from the made state; the lengths are the test's own, in shares of the ring's radius and in ticks.
 import { afterEach, describe, expect, it } from 'vitest';
@@ -22,6 +27,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { figureStrength } from '../../../src/scenes/level/row-figures';
 import { layItem } from '../../../src/scenes/level/table';
 import type { PictureSink } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
@@ -38,6 +44,8 @@ const REGULAR = 'regular';
  */
 const AT = { deep: 1 / 10, front: 1 / 5, near: 1 / 8, far: 3 / 4, at: [1 / 4, 3 / 8, 1 / 2], span: 30 } as const;
 const SHARES = [0, 1 / 2, 1] as const;
+/** How strong a figure is laid: the data's name the lead's ruling of Dec 7, 2026, 3:25 AM MT picked for it. */
+const STRENGTH = settingNumber('shot_tail_alpha');
 
 interface Made { state: State; model: SceneModel; hazard: Hazard; body: Enemy; figures: HazardFigure[]; look: string }
 let painted: { look: string; form: string }[] = [];
@@ -96,7 +104,7 @@ describe('the figures of a row are laid as bodies of their look, washed (Hazard.
   for (const phase of ['tell', 'live'] as const) {
     it(`RED FIRST: in the ${phase} each figure is ONE body's item: its look, a regular, its place, a regular's size, walking, pale; no bar, no status mark`, () => {
       const m = made(phase);
-      const strength = settingNumber('effect_in_mark_alpha');
+      const strength = STRENGTH;
       for (const share of SHARES) {
         const list = m.model.list(m.state, share);
         const got = figuresOf(list);
@@ -120,6 +128,12 @@ describe('the figures of a row are laid as bodies of their look, washed (Hazard.
       }
     }, TEST_MS);
   }
+
+  it('RED FIRST: the strength of a figure is the data\'s shot_tail_alpha: over what a weapon\'s effect is held to inside a mark, and see-through still', () => {
+    expect(figureStrength()).toBe(STRENGTH);
+    expect(figureStrength()).toBeGreaterThan(settingNumber('effect_in_mark_alpha'));
+    expect(figureStrength()).toBeLessThan(1);
+  }, TEST_MS);
 
   it('RED FIRST: a figure faces the way of the march, the way of the hazard\'s printed mark', () => {
     for (const way of [1, -1] as const) {
@@ -146,7 +160,9 @@ describe('the figures of a row are laid as bodies of their look, washed (Hazard.
       const at = figuresOf(list).map((o) => list.indexOf(o));
       const what = `the picture at ${share}`;
       expect(at.length, what).toBe(m.figures.length);
-      const marks = list.map((o, i) => (o.kind === 'hazard' ? i : -1)).filter((i) => i >= 0);
+      // A mark's listings on the ground and its line; its edges are listed over the weapons' shapes, over every
+      // body (mark-edges.test.ts), and are no part of this order.
+      const marks = list.map((o, i) => (o.kind === 'hazard' && o.edges !== true ? i : -1)).filter((i) => i >= 0);
       expect(marks.length, what).toBeGreaterThan(0);
       expect(Math.min(...at), what).toBeGreaterThan(Math.max(...marks));
       const body = (e: Enemy): number => list.findIndex((o) => o.kind === 'enemy' && o.pale === undefined && o.id === e.id);
@@ -168,7 +184,7 @@ describe('the figures of a row are laid as bodies of their look, washed (Hazard.
   it('RED FIRST, LAID: every part a painter lays for a figure is thinned to the strength; its picture stands under the plan\'s pale neutral, the two together as strong as the strength', () => {
     const m = made('live');
     const fig = figuresOf(m.model.list(m.state, 0))[0]!;
-    const strength = settingNumber('effect_in_mark_alpha');
+    const strength = STRENGTH;
     const pale = parseInt(settingWord('neutral_cue_inner_rgb').slice(1), 16);
     expect(strength).toBeGreaterThan(0);
     expect(strength).toBeLessThan(1);

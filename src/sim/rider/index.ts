@@ -341,7 +341,7 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    lock it goes ONCE to the locked centre at the glides own length"). What was built before it (the
  *    lead's order of Dec 3, 2026, 2:08 AM MT: the rectangle on the boss's shown spot, the drawn ring, to
  *    the bit) was measured: the would-be spot of a warning is the nearest free spot, it jumps from one
- *    side of a prop to the other as he rides by, and the picture went after it in 22 of 25 warnings
+ *    side of a prop to the other as he rides by, and the picture went after it in 22 of 26 warnings
  *    (work/reports/rider_field_builder.md, O902). So now:
  *    THROUGH THE WARNING the aim is the knight, held inside the map's walls as the ring's own lock is
  *    (heldInWalls above: the boss's would-be spot with no prop in reach, to the bit; a wall is straight

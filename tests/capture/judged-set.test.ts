@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SCREEN, FOLDER, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isRouteRule, isScreenRule, landOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
 import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -51,12 +51,16 @@ const WAITS: Record<string, string[]> = {
 /**
  * The views of the Defeat inside a boss's ring that wait (the lead's word of Dec 7, 2026, 2:54 AM MT: "Seed
  * 20261202 stays in every window; the four views of Defeat in a ring (screens-run still5 to still8) WAIT this
- * round, waitsOn written back in the config ... made by your way A in the round after"): on the movers' join the
- * seed's rider passes the Powder-Badger's fight and dies later outside a ring. While they wait the plan holds no
- * view of the rule; the config still holds each with its window and its turn, and the tests below read them
- * there. When they ride again (apart): empty this list, and the tests read the plan as before.
+ * round, waitsOn written back in the config ... made by your way A in the round after"; his rulings of 9:35 AM
+ * and 10:40 AM MT: the round after T56 goes without way A too, its search found no ride for the iPad in fifteen
+ * seeds on the joined head). While they wait the plan holds no view of the rule; the config still holds each
+ * with its window and its turn, and the tests below read them there. When they ride (way A, APART from the one
+ * seed, so that the one seed stays in every window): empty this list, and the test of the plan below holds the
+ * six of IN_RING in the plan, each apart as the unit's own rider.
  */
-const IN_RING_WAITS: { unit: string; views: string[] } = { unit: 'screens-run', views: WAITS['screens-run']! };
+const IN_RING_WAITS: { unit: string; views: string[] } = { unit: 'screens-run', views: WAITS['screens-run'] ?? [] };
+/** The views of the Defeat inside a ring as the plan holds them by way A: the unit, and the six views in the config's order. */
+const IN_RING: { unit: string; views: string[] } = { unit: 'screens-run', views: ['still5', 'still6', 'still7', 'still8', 'still9', 'still10'] };
 
 describe('the plan of the units this command sets', () => {
   it('plans the units set whole and the units set in part, and no other', () => {
@@ -210,10 +214,11 @@ describe('the level a planned view rides', () => {
         expect(Object.keys(p.views), `${unit}.${view}`).toContain(view);
         expect(LEVEL_WORDS, `${unit}.${view}`).toContain(word);
         expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(word);
-        // A view of a screen rides nothing and takes no word. A view that rides apart takes the lord's word alone: the rider
-        // of the unit's other views does not reach the lord, so that view has a rider and a seed of its own.
+        // A view of a screen rides nothing and takes no word. Of the views with a word two kinds ride apart: the lord's
+        // (the rider of the unit's other views does not reach the lord, so that view has a rider and a seed of its
+        // own) and the Defeat inside a ring (way A: the one seed's ride need not end in a ring, so each has its seed).
         expect(isScreenRule(p.views[view]!), `${unit}.${view}`).toBe(false);
-        expect(apartOf(unit, view) !== null, `${unit}.${view}`).toBe(word === LORD_OF_LAND);
+        expect(apartOf(unit, view) !== null, `${unit}.${view}`).toBe(word === LORD_OF_LAND || p.views[view] === 'defeatInRing');
       }
     }
     expect(worded).toBeGreaterThan(0);
@@ -243,8 +248,18 @@ describe('the level a planned view rides', () => {
       expect(held.waitsOn, `${IN_RING_WAITS.unit}.${view}`).toEqual(expect.stringMatching(/ring/));
       return { unit: IN_RING_WAITS.unit, view, window: held.window, scroll: held.scroll };
     });
-    // They wait together or ride together: a seed whose ride lacks one is passed over in every window.
+    // They wait together or ride together.
     if (waiting.length > 0) expect(planned).toEqual([]);
+    else expect(planned.map((v) => `${v.unit}.${v.view}`)).toEqual(IN_RING.views.map((view) => `${IN_RING.unit}.${view}`));
+    // WAY A (the lead's word of Dec 7, 2026, 2:54 AM MT): each rides APART from the one seed, as the unit's own
+    // rider, so that a seed whose ride ends outside a ring is passed over for that view alone and the one seed
+    // stays in every window; and the unit names the word they are logged under.
+    for (const { unit, view } of planned) {
+      expect(apartOf(unit, view), `${unit}.${view}`).toEqual({ rider: plan[unit]!.rider });
+      expect(plan[unit]!.apartSaid, unit).toEqual(expect.stringMatching(/2:54 AM MT/));
+    }
+    // No view of the config still says that it waits on a ring.
+    for (const view of planned) expect((cfg.units[view.unit]!.views[view.view] as { waitsOn?: unknown }).waitsOn, `${view.unit}.${view.view}`).toBeUndefined();
     const inRing = [...planned, ...waiting];
     const plain = inRing.filter((v) => v.scroll === undefined);
     expect(plain.map((v) => v.window).sort()).toEqual([...windowNames].sort());
@@ -565,6 +580,21 @@ describe('the folder\'s README', () => {
     expect(entries.get(a.name)![0]).toContain('unitA still1 at second 0.25');
     expect(next).toContain('build def5678');
     expect(next).not.toContain('build abc1234');
+  });
+
+  it('leaves the line of the last recording as it stood where a run rode nothing: a set of screens and routes alone records no replay', () => {
+    const before = readmeEntries(text) as Map<string, string[]>;
+    const last = lastRecordedOf(text) as string;
+    expect(last.startsWith(LAST_RECORDED)).toBe(true);
+    expect(last).toContain('build abc1234');
+    const next = readme([], {}, hz, 'def5678', data.hash, before, last) as string;
+    expect(lastRecordedOf(next)).toBe(last);
+    expect(next).not.toContain('build def5678');
+    expect(readmeEntries(next)).toEqual(before);
+    // A run that rode a replay says its own build, whatever stood; and a README with no such line gets one.
+    expect(lastRecordedOf(readme([rideOf(aWindow)], {}, hz, 'def5678', data.hash, before, last) as string)).toContain('build def5678');
+    expect(lastRecordedOf(readme([], {}, hz, 'def5678', data.hash, before, lastRecordedOf('no such line')) as string)).toContain('build def5678');
+    expect(lastRecordedOf('no such line')).toBeNull();
   });
 });
 

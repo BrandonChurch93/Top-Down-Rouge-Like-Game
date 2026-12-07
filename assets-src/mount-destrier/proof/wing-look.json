@@ -1,0 +1,1624 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/wing-look.py. A LOOK: nothing of it is cut into the keys, part.json, the rig or the game. Marks by eye (wing-marks.json) are STATED; what is counted on the layers and the stills is MEASURED by this script.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "takes": {
+  "near": {
+   "file": "original/t1_wing.png",
+   "model": "gpt_image_2_6_flare",
+   "size": [
+    1672,
+    941
+   ],
+   "pieces": {
+    "folded": {
+     "box": [
+      36,
+      319,
+      409,
+      585
+     ],
+     "paintBoxPx": [
+      337,
+      230
+     ],
+     "paintBoxL": [
+      0.355,
+      0.242
+     ],
+     "paintPixels": 41540,
+     "softPixels": 3524,
+     "takePxPerL": 950,
+     "turnDeg": 0.0
+    },
+    "opening": {
+     "box": [
+      497,
+      316,
+      992,
+      630
+     ],
+     "paintBoxPx": [
+      459,
+      278
+     ],
+     "paintBoxL": [
+      0.483,
+      0.293
+     ],
+     "paintPixels": 69528,
+     "softPixels": 4856,
+     "takePxPerL": 950,
+     "turnDeg": 4.0
+    },
+    "spread": {
+     "box": [
+      1001,
+      305,
+      1672,
+      693
+     ],
+     "paintBoxPx": [
+      649,
+      352
+     ],
+     "paintBoxL": [
+      0.683,
+      0.371
+     ],
+     "paintPixels": 119056,
+     "softPixels": 7536,
+     "takePxPerL": 950,
+     "turnDeg": 7.0
+    }
+   }
+  },
+  "far": {
+   "file": "original/t2_wing.png",
+   "model": "gpt_image_2_6_flare",
+   "size": [
+    1672,
+    941
+   ],
+   "pieces": {
+    "opening": {
+     "box": [
+      21,
+      294,
+      460,
+      619
+     ],
+     "paintBoxPx": [
+      403,
+      289
+     ],
+     "paintBoxL": [
+      0.424,
+      0.304
+     ],
+     "paintPixels": 59843,
+     "softPixels": 4525,
+     "takePxPerL": 950.0,
+     "turnDeg": 0.0
+    },
+    "spread": {
+     "box": [
+      512,
+      238,
+      1091,
+      658
+     ],
+     "paintBoxPx": [
+      543,
+      384
+     ],
+     "paintBoxL": [
+      0.572,
+      0.404
+     ],
+     "paintPixels": 115058,
+     "softPixels": 7372,
+     "takePxPerL": 950.0,
+     "turnDeg": 0.0
+    },
+    "ring": {
+     "box": [
+      1129,
+      449,
+      1666,
+      613
+     ],
+     "paintBoxPx": [
+      501,
+      128
+     ],
+     "paintBoxL": [
+      0.21,
+      0.054
+     ],
+     "paintPixels": 34956,
+     "softPixels": 8193,
+     "takePxPerL": 2385.7,
+     "turnDeg": 0.0
+    }
+   }
+  }
+ },
+ "windows": {
+  "wide screen": 106.564,
+  "upright phone": 128.588
+ },
+ "healthMark": {
+  "scale": 0.4572,
+  "middleUnderHisPlaceL": 0.1855,
+  "wideL": 0.75
+ },
+ "layers": [
+  {
+   "window": "wide screen",
+   "pxPerL": 106.56,
+   "key": "halt-1",
+   "state": "folded",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 46,
+   "near": {
+    "pixels": 523,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 523,
+    "boxFromHisPlaceL": [
+     0.08,
+     -0.659,
+     0.436,
+     -0.424
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": null,
+   "ring": {
+    "pixels": 76,
+    "behindTheRider": 31,
+    "sharebehindTheRiderPct": 40.8,
+    "seen": 45,
+    "boxFromHisPlaceL": [
+     0.155,
+     -0.997,
+     0.361,
+     -0.94
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.372,
+   "healthMarkTopFromHisPlaceL": 0.12
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 106.56,
+   "key": "halt-1",
+   "state": "opening",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 138,
+   "near": {
+    "pixels": 874,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 874,
+    "boxFromHisPlaceL": [
+     0.08,
+     -0.668,
+     0.549,
+     -0.349
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": {
+    "pixels": 753,
+    "behindTheRider": 210,
+    "sharebehindTheRiderPct": 27.9,
+    "seen": 103,
+    "boxFromHisPlaceL": [
+     0.108,
+     -1.015,
+     0.54,
+     -0.706
+    ],
+    "onTheHealthMark": 0
+   },
+   "ring": {
+    "pixels": 76,
+    "behindTheRider": 31,
+    "sharebehindTheRiderPct": 40.8,
+    "seen": 45,
+    "boxFromHisPlaceL": [
+     0.155,
+     -0.997,
+     0.361,
+     -0.94
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.372,
+   "healthMarkTopFromHisPlaceL": 0.12
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 106.56,
+   "key": "halt-1",
+   "state": "spread",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 227,
+   "near": {
+    "pixels": 1499,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 1499,
+    "boxFromHisPlaceL": [
+     0.08,
+     -0.668,
+     0.737,
+     -0.246
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": {
+    "pixels": 1445,
+    "behindTheRider": 382,
+    "sharebehindTheRiderPct": 26.4,
+    "seen": 496,
+    "boxFromHisPlaceL": [
+     0.108,
+     -1.1,
+     0.68,
+     -0.696
+    ],
+    "onTheHealthMark": 0
+   },
+   "ring": {
+    "pixels": 76,
+    "behindTheRider": 31,
+    "sharebehindTheRiderPct": 40.8,
+    "seen": 45,
+    "boxFromHisPlaceL": [
+     0.155,
+     -0.997,
+     0.361,
+     -0.94
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.372,
+   "healthMarkTopFromHisPlaceL": 0.12
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 106.56,
+   "key": "gallop-1",
+   "state": "folded",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 5,
+   "near": {
+    "pixels": 525,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 525,
+    "boxFromHisPlaceL": [
+     0.08,
+     -0.649,
+     0.436,
+     -0.405
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": null,
+   "ring": {
+    "pixels": 68,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 68,
+    "boxFromHisPlaceL": [
+     0.221,
+     -0.828,
+     0.427,
+     -0.771
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.344,
+   "healthMarkTopFromHisPlaceL": 0.12
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 106.56,
+   "key": "gallop-1",
+   "state": "opening",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 116,
+   "near": {
+    "pixels": 873,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 873,
+    "boxFromHisPlaceL": [
+     0.08,
+     -0.649,
+     0.54,
+     -0.34
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": {
+    "pixels": 752,
+    "behindTheRider": 196,
+    "sharebehindTheRiderPct": 26.1,
+    "seen": 217,
+    "boxFromHisPlaceL": [
+     0.108,
+     -0.968,
+     0.54,
+     -0.668
+    ],
+    "onTheHealthMark": 0
+   },
+   "ring": {
+    "pixels": 68,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 68,
+    "boxFromHisPlaceL": [
+     0.221,
+     -0.828,
+     0.427,
+     -0.771
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.344,
+   "healthMarkTopFromHisPlaceL": 0.12
+  },
+  {
+   "window": "wide screen",
+   "pxPerL": 106.56,
+   "key": "gallop-1",
+   "state": "spread",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 224,
+   "near": {
+    "pixels": 1497,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 1497,
+    "boxFromHisPlaceL": [
+     0.08,
+     -0.659,
+     0.737,
+     -0.236
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": {
+    "pixels": 1450,
+    "behindTheRider": 371,
+    "sharebehindTheRiderPct": 25.6,
+    "seen": 647,
+    "boxFromHisPlaceL": [
+     0.108,
+     -1.062,
+     0.68,
+     -0.659
+    ],
+    "onTheHealthMark": 0
+   },
+   "ring": {
+    "pixels": 68,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 68,
+    "boxFromHisPlaceL": [
+     0.221,
+     -0.828,
+     0.427,
+     -0.771
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.344,
+   "healthMarkTopFromHisPlaceL": 0.12
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 128.59,
+   "key": "halt-1",
+   "state": "folded",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 49,
+   "near": {
+    "pixels": 757,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 757,
+    "boxFromHisPlaceL": [
+     0.082,
+     -0.663,
+     0.432,
+     -0.422
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": null,
+   "ring": {
+    "pixels": 98,
+    "behindTheRider": 41,
+    "sharebehindTheRiderPct": 41.8,
+    "seen": 57,
+    "boxFromHisPlaceL": [
+     0.152,
+     -0.998,
+     0.362,
+     -0.943
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.371,
+   "healthMarkTopFromHisPlaceL": 0.122
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 128.59,
+   "key": "halt-1",
+   "state": "opening",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 178,
+   "near": {
+    "pixels": 1273,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 1273,
+    "boxFromHisPlaceL": [
+     0.074,
+     -0.663,
+     0.548,
+     -0.352
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": {
+    "pixels": 1098,
+    "behindTheRider": 304,
+    "sharebehindTheRiderPct": 27.7,
+    "seen": 150,
+    "boxFromHisPlaceL": [
+     0.113,
+     -1.013,
+     0.533,
+     -0.71
+    ],
+    "onTheHealthMark": 0
+   },
+   "ring": {
+    "pixels": 98,
+    "behindTheRider": 41,
+    "sharebehindTheRiderPct": 41.8,
+    "seen": 57,
+    "boxFromHisPlaceL": [
+     0.152,
+     -0.998,
+     0.362,
+     -0.943
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.371,
+   "healthMarkTopFromHisPlaceL": 0.122
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 128.59,
+   "key": "halt-1",
+   "state": "spread",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 316,
+   "near": {
+    "pixels": 2184,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 2184,
+    "boxFromHisPlaceL": [
+     0.074,
+     -0.671,
+     0.735,
+     -0.251
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": {
+    "pixels": 2098,
+    "behindTheRider": 553,
+    "sharebehindTheRiderPct": 26.4,
+    "seen": 720,
+    "boxFromHisPlaceL": [
+     0.113,
+     -1.099,
+     0.68,
+     -0.702
+    ],
+    "onTheHealthMark": 0
+   },
+   "ring": {
+    "pixels": 98,
+    "behindTheRider": 41,
+    "sharebehindTheRiderPct": 41.8,
+    "seen": 57,
+    "boxFromHisPlaceL": [
+     0.152,
+     -0.998,
+     0.362,
+     -0.943
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.371,
+   "healthMarkTopFromHisPlaceL": 0.122
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 128.59,
+   "key": "gallop-1",
+   "state": "folded",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 4,
+   "near": {
+    "pixels": 758,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 758,
+    "boxFromHisPlaceL": [
+     0.082,
+     -0.648,
+     0.432,
+     -0.407
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": null,
+   "ring": {
+    "pixels": 92,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 92,
+    "boxFromHisPlaceL": [
+     0.214,
+     -0.827,
+     0.424,
+     -0.78
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.348,
+   "healthMarkTopFromHisPlaceL": 0.122
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 128.59,
+   "key": "gallop-1",
+   "state": "opening",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 168,
+   "near": {
+    "pixels": 1273,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 1273,
+    "boxFromHisPlaceL": [
+     0.074,
+     -0.656,
+     0.548,
+     -0.337
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": {
+    "pixels": 1093,
+    "behindTheRider": 292,
+    "sharebehindTheRiderPct": 26.7,
+    "seen": 322,
+    "boxFromHisPlaceL": [
+     0.113,
+     -0.974,
+     0.533,
+     -0.671
+    ],
+    "onTheHealthMark": 0
+   },
+   "ring": {
+    "pixels": 92,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 92,
+    "boxFromHisPlaceL": [
+     0.214,
+     -0.827,
+     0.424,
+     -0.78
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.348,
+   "healthMarkTopFromHisPlaceL": 0.122
+  },
+  {
+   "window": "upright phone",
+   "pxPerL": 128.59,
+   "key": "gallop-1",
+   "state": "spread",
+   "riderPixelsChangedByTheWing": 0,
+   "pixelsOfTheRidersSoftRimTheWingShowsThrough": 332,
+   "near": {
+    "pixels": 2180,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 2180,
+    "boxFromHisPlaceL": [
+     0.074,
+     -0.656,
+     0.735,
+     -0.236
+    ],
+    "onTheHealthMark": 0
+   },
+   "far": {
+    "pixels": 2109,
+    "behindTheRider": 542,
+    "sharebehindTheRiderPct": 25.7,
+    "seen": 946,
+    "boxFromHisPlaceL": [
+     0.113,
+     -1.06,
+     0.68,
+     -0.656
+    ],
+    "onTheHealthMark": 0
+   },
+   "ring": {
+    "pixels": 92,
+    "behindTheRider": 0,
+    "sharebehindTheRiderPct": 0.0,
+    "seen": 92,
+    "boxFromHisPlaceL": [
+     0.214,
+     -0.827,
+     0.424,
+     -0.78
+    ],
+    "onTheHealthMark": 0
+   },
+   "rigTopFromHisPlaceL": -1.348,
+   "healthMarkTopFromHisPlaceL": 0.122
+  }
+ ],
+ "stills": [
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "folded",
+   "facing": "right",
+   "pixelsTheWingChanged": 634,
+   "wingRgb": [
+    222,
+    171,
+    59
+   ],
+   "wingOverFloorLight": 1.79
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "folded",
+   "facing": "left",
+   "pixelsTheWingChanged": 633,
+   "wingRgb": [
+    221,
+    172,
+    57
+   ],
+   "wingOverFloorLight": 2.11
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "opening",
+   "facing": "right",
+   "pixelsTheWingChanged": 1416,
+   "wingRgb": [
+    201,
+    145,
+    59
+   ],
+   "wingOverFloorLight": 1.34
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "opening",
+   "facing": "left",
+   "pixelsTheWingChanged": 1414,
+   "wingRgb": [
+    201,
+    144,
+    58
+   ],
+   "wingOverFloorLight": 1.48
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "spread",
+   "facing": "right",
+   "pixelsTheWingChanged": 2544,
+   "wingRgb": [
+    225,
+    173,
+    65
+   ],
+   "wingOverFloorLight": 1.99
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "spread",
+   "facing": "left",
+   "pixelsTheWingChanged": 2545,
+   "wingRgb": [
+    225,
+    173,
+    64
+   ],
+   "wingOverFloorLight": 2.02
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "folded",
+   "facing": "right",
+   "pixelsTheWingChanged": 634,
+   "wingRgb": [
+    219,
+    172,
+    55
+   ],
+   "wingOverFloorLight": 2.45
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "folded",
+   "facing": "left",
+   "pixelsTheWingChanged": 634,
+   "wingRgb": [
+    218,
+    170,
+    55
+   ],
+   "wingOverFloorLight": 2.37
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "opening",
+   "facing": "right",
+   "pixelsTheWingChanged": 1416,
+   "wingRgb": [
+    200,
+    144,
+    57
+   ],
+   "wingOverFloorLight": 1.71
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "opening",
+   "facing": "left",
+   "pixelsTheWingChanged": 1414,
+   "wingRgb": [
+    200,
+    143,
+    57
+   ],
+   "wingOverFloorLight": 1.63
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "spread",
+   "facing": "right",
+   "pixelsTheWingChanged": 2549,
+   "wingRgb": [
+    224,
+    172,
+    64
+   ],
+   "wingOverFloorLight": 2.51
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "spread",
+   "facing": "left",
+   "pixelsTheWingChanged": 2544,
+   "wingRgb": [
+    224,
+    172,
+    64
+   ],
+   "wingOverFloorLight": 2.36
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "folded",
+   "facing": "right",
+   "pixelsTheWingChanged": 677,
+   "wingRgb": [
+    222,
+    169,
+    64
+   ],
+   "wingOverFloorLight": 1.69
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "folded",
+   "facing": "left",
+   "pixelsTheWingChanged": 677,
+   "wingRgb": [
+    222,
+    170,
+    65
+   ],
+   "wingOverFloorLight": 2.06
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "opening",
+   "facing": "right",
+   "pixelsTheWingChanged": 1335,
+   "wingRgb": [
+    229,
+    175,
+    68
+   ],
+   "wingOverFloorLight": 1.89
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "opening",
+   "facing": "left",
+   "pixelsTheWingChanged": 1336,
+   "wingRgb": [
+    229,
+    175,
+    67
+   ],
+   "wingOverFloorLight": 2.16
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "spread",
+   "facing": "right",
+   "pixelsTheWingChanged": 2486,
+   "wingRgb": [
+    238,
+    191,
+    83
+   ],
+   "wingOverFloorLight": 2.37
+  },
+  {
+   "window": "wide screen",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "spread",
+   "facing": "left",
+   "pixelsTheWingChanged": 2484,
+   "wingRgb": [
+    238,
+    191,
+    83
+   ],
+   "wingOverFloorLight": 2.46
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "folded",
+   "facing": "right",
+   "pixelsTheWingChanged": 673,
+   "wingRgb": [
+    221,
+    169,
+    62
+   ],
+   "wingOverFloorLight": 2.28
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "folded",
+   "facing": "left",
+   "pixelsTheWingChanged": 675,
+   "wingRgb": [
+    222,
+    170,
+    62
+   ],
+   "wingOverFloorLight": 2.38
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "opening",
+   "facing": "right",
+   "pixelsTheWingChanged": 1336,
+   "wingRgb": [
+    229,
+    175,
+    66
+   ],
+   "wingOverFloorLight": 2.5
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "opening",
+   "facing": "left",
+   "pixelsTheWingChanged": 1335,
+   "wingRgb": [
+    229,
+    175,
+    66
+   ],
+   "wingOverFloorLight": 2.48
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "spread",
+   "facing": "right",
+   "pixelsTheWingChanged": 2485,
+   "wingRgb": [
+    238,
+    191,
+    83
+   ],
+   "wingOverFloorLight": 3.04
+  },
+  {
+   "window": "wide screen",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "spread",
+   "facing": "left",
+   "pixelsTheWingChanged": 2486,
+   "wingRgb": [
+    238,
+    191,
+    83
+   ],
+   "wingOverFloorLight": 2.88
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "folded",
+   "facing": "right",
+   "pixelsTheWingChanged": 918,
+   "wingRgb": [
+    224,
+    173,
+    64
+   ],
+   "wingOverFloorLight": 1.84
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "folded",
+   "facing": "left",
+   "pixelsTheWingChanged": 918,
+   "wingRgb": [
+    224,
+    173,
+    64
+   ],
+   "wingOverFloorLight": 2.13
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "opening",
+   "facing": "right",
+   "pixelsTheWingChanged": 2025,
+   "wingRgb": [
+    210,
+    152,
+    60
+   ],
+   "wingOverFloorLight": 1.45
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "opening",
+   "facing": "left",
+   "pixelsTheWingChanged": 2021,
+   "wingRgb": [
+    210,
+    150,
+    59
+   ],
+   "wingOverFloorLight": 1.62
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "spread",
+   "facing": "right",
+   "pixelsTheWingChanged": 3662,
+   "wingRgb": [
+    233,
+    181,
+    67
+   ],
+   "wingOverFloorLight": 2.17
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "halt-1",
+   "state": "spread",
+   "facing": "left",
+   "pixelsTheWingChanged": 3663,
+   "wingRgb": [
+    232,
+    181,
+    66
+   ],
+   "wingOverFloorLight": 2.24
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "folded",
+   "facing": "right",
+   "pixelsTheWingChanged": 916,
+   "wingRgb": [
+    223,
+    173,
+    62
+   ],
+   "wingOverFloorLight": 2.51
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "folded",
+   "facing": "left",
+   "pixelsTheWingChanged": 917,
+   "wingRgb": [
+    223,
+    173,
+    61
+   ],
+   "wingOverFloorLight": 2.5
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "opening",
+   "facing": "right",
+   "pixelsTheWingChanged": 2021,
+   "wingRgb": [
+    209,
+    151,
+    58
+   ],
+   "wingOverFloorLight": 1.89
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "opening",
+   "facing": "left",
+   "pixelsTheWingChanged": 2023,
+   "wingRgb": [
+    209,
+    149,
+    57
+   ],
+   "wingOverFloorLight": 1.81
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "spread",
+   "facing": "right",
+   "pixelsTheWingChanged": 3660,
+   "wingRgb": [
+    232,
+    181,
+    65
+   ],
+   "wingOverFloorLight": 2.77
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "halt-1",
+   "state": "spread",
+   "facing": "left",
+   "pixelsTheWingChanged": 3665,
+   "wingRgb": [
+    232,
+    181,
+    64
+   ],
+   "wingOverFloorLight": 2.61
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "folded",
+   "facing": "right",
+   "pixelsTheWingChanged": 963,
+   "wingRgb": [
+    225,
+    176,
+    64
+   ],
+   "wingOverFloorLight": 1.78
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "folded",
+   "facing": "left",
+   "pixelsTheWingChanged": 963,
+   "wingRgb": [
+    225,
+    176,
+    64
+   ],
+   "wingOverFloorLight": 2.19
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "opening",
+   "facing": "right",
+   "pixelsTheWingChanged": 1926,
+   "wingRgb": [
+    233,
+    182,
+    65
+   ],
+   "wingOverFloorLight": 2.05
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "opening",
+   "facing": "left",
+   "pixelsTheWingChanged": 1925,
+   "wingRgb": [
+    233,
+    183,
+    64
+   ],
+   "wingOverFloorLight": 2.35
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "spread",
+   "facing": "right",
+   "pixelsTheWingChanged": 3592,
+   "wingRgb": [
+    243,
+    194,
+    83
+   ],
+   "wingOverFloorLight": 2.45
+  },
+  {
+   "window": "upright phone",
+   "floor": "wear a",
+   "which": "the palest",
+   "key": "gallop-1",
+   "state": "spread",
+   "facing": "left",
+   "pixelsTheWingChanged": 3598,
+   "wingRgb": [
+    242,
+    194,
+    83
+   ],
+   "wingOverFloorLight": 2.56
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "folded",
+   "facing": "right",
+   "pixelsTheWingChanged": 963,
+   "wingRgb": [
+    224,
+    175,
+    63
+   ],
+   "wingOverFloorLight": 2.4
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "folded",
+   "facing": "left",
+   "pixelsTheWingChanged": 963,
+   "wingRgb": [
+    224,
+    175,
+    64
+   ],
+   "wingOverFloorLight": 2.5
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "opening",
+   "facing": "right",
+   "pixelsTheWingChanged": 1925,
+   "wingRgb": [
+    233,
+    183,
+    64
+   ],
+   "wingOverFloorLight": 2.71
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "opening",
+   "facing": "left",
+   "pixelsTheWingChanged": 1924,
+   "wingRgb": [
+    233,
+    183,
+    64
+   ],
+   "wingOverFloorLight": 2.69
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "spread",
+   "facing": "right",
+   "pixelsTheWingChanged": 3597,
+   "wingRgb": [
+    242,
+    194,
+    83
+   ],
+   "wingOverFloorLight": 3.15
+  },
+  {
+   "window": "upright phone",
+   "floor": "paving c p4",
+   "which": "the darkest",
+   "key": "gallop-1",
+   "state": "spread",
+   "facing": "left",
+   "pixelsTheWingChanged": 3598,
+   "wingRgb": [
+    242,
+    194,
+    82
+   ],
+   "wingOverFloorLight": 2.99
+  }
+ ],
+ "floors": {
+  "wide screen": {
+   "the palest": {
+    "patch": "wear a",
+    "meanLight": 0.2339
+   },
+   "the darkest": {
+    "patch": "paving c p4",
+    "meanLight": 0.1976
+   }
+  },
+  "upright phone": {
+   "the palest": {
+    "patch": "wear a",
+    "meanLight": 0.2338
+   },
+   "the darkest": {
+    "patch": "paving c p4",
+    "meanLight": 0.1976
+   }
+  }
+ },
+ "mu": [
+  {
+   "name": "MU6-5 (stage 2, Wings of Light)",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-5 take 2 - Clean - 1450x1085.png",
+   "wingBoxL": [
+    0.317,
+    0.197
+   ],
+   "stated": "marks by eye"
+  },
+  {
+   "name": "MU6-6 (stage 3, Radiant Glory)",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-6 take 2 - Clean - 1450x1085.png",
+   "wingBoxL": [
+    0.681,
+    0.373
+   ],
+   "stated": "marks by eye"
+  }
+ ],
+ "cost": {
+  "stated": "the frames' own boxes at the cut, 4 bytes a pixel, a pixel of room each side; no packer was run",
+  "packMemoryBytes": 14843904,
+  "today": {
+   "pxPerL": 98.534,
+   "frames": {
+    "near folded": {
+     "px": [
+      37,
+      26
+     ],
+     "bytes": 3848
+    },
+    "near opening": {
+     "px": [
+      50,
+      31
+     ],
+     "bytes": 6200
+    },
+    "near spread": {
+     "px": [
+      70,
+      39
+     ],
+     "bytes": 10920
+    },
+    "far opening": {
+     "px": [
+      44,
+      32
+     ],
+     "bytes": 5632
+    },
+    "far spread": {
+     "px": [
+      59,
+      42
+     ],
+     "bytes": 9912
+    },
+    "far ring": {
+     "px": [
+      23,
+      8
+     ],
+     "bytes": 736
+    }
+   },
+   "bytes": 37248,
+   "shareOfThePackPct": 0.25
+  },
+  "closer": {
+   "pxPerL": 131.379,
+   "frames": {
+    "near folded": {
+     "px": [
+      49,
+      34
+     ],
+     "bytes": 6664
+    },
+    "near opening": {
+     "px": [
+      66,
+      41
+     ],
+     "bytes": 10824
+    },
+    "near spread": {
+     "px": [
+      92,
+      51
+     ],
+     "bytes": 18768
+    },
+    "far opening": {
+     "px": [
+      58,
+      42
+     ],
+     "bytes": 9744
+    },
+    "far spread": {
+     "px": [
+      78,
+      56
+     ],
+     "bytes": 17472
+    },
+    "far ring": {
+     "px": [
+      30,
+      10
+     ],
+     "bytes": 1200
+    }
+   },
+   "bytes": 64672,
+   "shareOfThePackPct": 0.44
+  }
+ },
+ "facts": {
+  "keys": 6,
+  "nearBehind": "0",
+  "farBehind": "27.9",
+  "ringBehind": "41.8",
+  "onMark": 0,
+  "riderChanged": 0,
+  "lowestWing": "0.24",
+  "markTop": "0.12",
+  "highestWing": "1.1",
+  "rigTop": "1.34",
+  "bytesToday": "37,248",
+  "pctToday": "0.25",
+  "pxToday": "98.53",
+  "bytesCloser": "64,672",
+  "pctCloser": "0.44",
+  "pxCloser": "131.38",
+  "foldedL": "0.35 by 0.24",
+  "spreadL": "0.68 by 0.37",
+  "mu5L": "0.32 by 0.2",
+  "mu6L": "0.68 by 0.37",
+  "farSeenOpening": "13.66 to 29.46",
+  "farSeenSpread": "34.32 to 44.86",
+  "restBytesToday": "3,848",
+  "beatBytesToday": "32,664",
+  "ringBytesToday": "736",
+  "restBytesCloser": "6,664",
+  "beatBytesCloser": "56,808",
+  "ringBytesCloser": "1,200",
+  "fewerBytesToday": "11,832",
+  "fewerBytesCloser": "20,568",
+  "wingKeys": 5,
+  "beatKeys": 4,
+  "horseKeys": 10,
+  "markedKeys": 2,
+  "farShare": "100",
+  "lightPalest": "1.34",
+  "lightDarkest": "1.63"
+ },
+ "pages": [
+  {
+   "file": "proof/Dusk Knight - The true wing at the flank LOOK, wide screen, the palest floor of land 1 - 2634x3060.jpg",
+   "bytes": 2187088
+  },
+  {
+   "file": "proof/Dusk Knight - The true wing at the flank LOOK, wide screen, the darkest floor of land 1 - 2634x3060.jpg",
+   "bytes": 2156469
+  },
+  {
+   "file": "proof/Dusk Knight - The true wing at the flank LOOK, upright phone, the palest floor of land 1 - 3162x3540.jpg",
+   "bytes": 2832882
+  },
+  {
+   "file": "proof/Dusk Knight - The true wing at the flank LOOK, upright phone, the darkest floor of land 1 - 3162x3540.jpg",
+   "bytes": 2793045
+  },
+  {
+   "file": "proof/Dusk Knight - The true wing at the flank LOOK, the words, what was measured, the cost and the faults - 1900x1120.png",
+   "bytes": 261020
+  }
+ ]
+}
