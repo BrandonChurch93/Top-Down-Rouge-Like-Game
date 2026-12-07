@@ -87,6 +87,25 @@ export function shapeHits(state: State, ctx: Ctx, shape: WeaponShape): boolean {
 }
 
 /**
+ * WeaponShape.sinceTurn: what a list's shapes break of the form of the word, a line a fault, each naming
+ * its shape; none where no shape says the key. A fault: a word that is no length (a number that is not
+ * finite, or no number) or a length under nought; and the word on a shape that does not say `flight`.
+ * Not asked: that the length is the true one (the turn is its weapon's own). The bed asks it of every
+ * state of every ride. It reads the list and writes nothing.
+ */
+export function sinceTurnStrays(shapes: readonly WeaponShape[]): string[] {
+  const faults: string[] = [];
+  for (const shape of shapes) {
+    const said: unknown = shape.sinceTurn;
+    if (said === undefined) continue;
+    const name = `shape ${shape.id} (${shape.weapon})`;
+    if (typeof said !== 'number' || !Number.isFinite(said) || said < 0) faults.push(`${name}: its way since its turn is ${typeof said === 'number' ? String(said) : JSON.stringify(said)}: the word is a length in L, nought or more`);
+    else if (shape.flight !== true) faults.push(`${name}: it says a way since its turn (${said}) and says no flight: the word is a shape's in flight alone`);
+  }
+  return faults;
+}
+
+/**
  * T51, WeaponShape.show: true when a shape of `now` holds the key `show` with anything but true, says it
  * is a show and a shot in flight at once, is a show listed again with a later `until` than `was` held for
  * its id, or says the word where `was` did not for its id, or no longer says it where `was` did (the word

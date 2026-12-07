@@ -995,10 +995,19 @@ function heldByBounds(state: State, ctx: Ctx, host: Host): void {
  * a flier (the walls' seam, fliersSolids) for a body that flies. Read through solidsOf, never bare.
  * THE GATE (BALANCE-feel.md l.307; the contract's GATE_PASSER and stopsGround): for the escaping Plunderer
  * whose clock is over (./plunderer.ts, passesGates), and for no other body, a gate is not among them.
+ * THE WORD OF IT (the contract's Enemy.passesGates, types.ts: "WRITTEN by the body's owner alone, in its own
+ * step, on every tick: set where it asks the gates for the body as their passer on that step, taken off
+ * (deleted, never false) where it does not"): this is the one place the word is written. Every body of this
+ * module comes through here on every tick (move's last pass over them, after the crowd's push), so the word
+ * that stands as a tick ends is this module's answer of that tick. No rule of this module reads it back.
  */
 function solidsFor(state: State, ctx: Ctx, e: Enemy, def: BodyDef): readonly Solid[] {
-  if (def.flies) return fliersSolids(solidsOf(state));
-  return passesGates(state, ctx, e) ? solidsOf(state).filter((s) => stopsGround(s, GATE_PASSER)) : solidsOf(state);
+  if (!def.flies && passesGates(state, ctx, e)) {
+    e.passesGates = true;
+    return solidsOf(state).filter((s) => stopsGround(s, GATE_PASSER));
+  }
+  delete e.passesGates;
+  return def.flies ? fliersSolids(solidsOf(state)) : solidsOf(state);
 }
 
 /**

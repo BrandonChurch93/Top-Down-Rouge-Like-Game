@@ -176,11 +176,12 @@ export function layBlobs({ root, entries, copy }) {
 /**
  * The rows of the list: who reads, at which commit, which paths. A row whose paths could not be read carries
  * the fault, and the others stand.
- * @param {{ planCommit: string | null, sources: Record<string, { atPlanCommit?: boolean }> | null, parts: Record<string, unknown> | null, tables: { LEVELS: string, HELD: string }, checks: { file: string, text: string }[] | null, tests?: { itemsIndex: string | null, rampBlobs: string[] | null, layouts: string | null } }} m
+ * @param {{ planCommit: string | null, sources: Record<string, { atPlanCommit?: boolean }> | null, parts: Record<string, unknown> | null, tables: { LEVELS: string, HELD: string }, checks: { file: string, text: string }[] | null, tests?: { itemsIndex: string | null, rampBlobs: string[] | null, layouts: string | null, mutations?: string[] | null } }} m
  *   sources: `sources` of the data's manifest; parts: what pipeline/parts.mjs exports; tables: the riders'
- *   committed tables; checks: the plan's check scripts, each with its text; tests: what three readers of
+ *   committed tables; checks: the plan's check scripts, each with its text; tests: what the readers of
  *   npm test name (the path of the planning's index in the items' recipe, the blobs the kit's ramps name, the
- *   folder of the planning's layouts), each null where its file could not be read; left out, no row of M1
+ *   folder of the planning's layouts), and a fourth (`mutations`: the paths of the planning the mutation
+ *   pictures' script names), each null where its file could not be read; left out, no row of M1
  * @returns {{ key: string, step: string, reader: string, rev: string, paths: string[], blobs?: string[], named?: boolean, fault?: string }[]}
  *   key: the row's name in the register of readers (GIT_READERS); named: the paths are what a text names, and
  *   one that is no file of the commit is no fault; blobs: the row holds blobs by their own names, and no path
@@ -211,6 +212,9 @@ export function gitReadList(m) {
     out.push({ key: 'items-index', step: 'M1', reader: 'npm test: tests/world/sheets/items.test.ts, by git show of HEAD of the planning\'s index, where the tree lacks it', rev: 'HEAD', paths: t.itemsIndex ? [t.itemsIndex] : [], ...(t.itemsIndex ? {} : { fault: 'the items\' recipe could not be read for the path of the planning\'s index (index.path)' }) });
     out.push({ key: 'kit-ramps', step: 'M1', reader: 'npm test: tests/world/kit/ui_kit.ramp.test.ts, by git cat-file of the blob a ramp\'s row names', rev: 'HEAD', paths: [], blobs: t.rampBlobs ?? [], ...(t.rampBlobs ? {} : { fault: 'the kit\'s rows could not be read for the blobs its ramps name (gloss_from.blob)' }) });
     out.push({ key: 'layouts', step: 'M1', reader: 'npm test: src/ui/carry-screen.mjs, started by tests/ui/carry-screen.test.ts and tests/ui/carry.test.ts, and src/ui/carry-first-chest-lesson.mjs, started by tests/ui/binders/chest-lesson.test.ts (its folder teach_captions/), by git cat-file of HEAD, where the tree lacks the folder', rev: 'HEAD', paths: t.layouts ? [t.layouts] : [], ...(t.layouts ? {} : { fault: 'the carrier of screens could not be read for the folder of the planning\'s layouts (SOURCE)' }) });
+    // The mutation pictures (Dec 6, 2026, the walk red on the joined tree of round T55): the script and its
+    // test read three files of the planning from the tree where they are written out, else from the commit.
+    out.push({ key: 'mutation-planning', step: 'M1', reader: 'npm test: pipeline/mutation-pictures.mjs, started by tests/data/mutation-pictures.test.ts, and that test itself, by git show of HEAD of the planning\'s index, its composing script and its cache\'s writer, where the tree lacks them', rev: 'HEAD', paths: t.mutations ?? [], ...(t.mutations ? {} : { fault: 'the mutation pictures\' script could not be read for the paths of the planning it reads (READS, each `path`)' }) });
   }
   return out;
 }
@@ -392,6 +396,9 @@ export const GIT_READERS = [
   { file: 'pipeline/art/ui_kit.mjs', not: 'the call stands in `take` (--take, the kit builder\'s own, by hand): `build` and `check`, which the tests ride, call git for no object' },
   { file: 'pipeline/compose/lay.py', not: BY_HAND },
   { file: 'pipeline/lib/build.mjs', calls: 2, held: ['sources'] },
+  // The mutation pictures' script and its test (the pipeline builder's): one line each that calls, for a file
+  // of the planning that a builder's clone does not write out (his mail of Dec 6, 2026, 10:08 PM MT).
+  { file: 'pipeline/mutation-pictures.mjs', calls: 1, held: ['mutation-planning'] },
   { file: 'pipeline/parts.mjs', calls: 2, held: ['parts'] },
   { file: 'pipeline/tests/helpers.mjs', calls: 2, held: ['sources'] },
   { file: 'src/packs/carry.mjs', not: BY_HAND },
@@ -406,6 +413,7 @@ export const GIT_READERS = [
   { file: 'src/world/marks/dev/proof.mjs', not: BY_HAND },
   { file: 'src/world/sheets/dev/closer.py', not: BY_HAND },
   { file: 'tests/app/save/old-build-check.mjs', not: BY_HAND },
+  { file: 'tests/data/mutation-pictures.test.ts', calls: 1, held: ['mutation-planning'] },
   { file: 'tests/tools/gate-keys.test.ts', not: 'a test of M15\'s search: it calls git in a repo and clones of its own making under the machine\'s temp folder, and reads texts of its own' },
   { file: 'tests/tools/git-hold.test.ts', not: OWN_REPO },
   { file: 'tests/tools/git-reads.test.ts', not: OWN_REPO },

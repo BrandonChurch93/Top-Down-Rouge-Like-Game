@@ -17,7 +17,7 @@ import { hypot } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import type { WorldItem } from '../../../src/contracts/world';
 import * as contract from '../../../src/sim/contract/index';
-import { addHazard, makeFixture } from '../../../src/sim/contract/index';
+import { addHazard, makeFixture, wholeOf } from '../../../src/sim/contract/index';
 import type { Fixture, Hazard } from '../../../src/sim/contract/index';
 import { readLimit } from '../integration/limits';
 
@@ -154,7 +154,7 @@ describe('WorldItem.boltPath: the middle line of a bolt of several pieces', () =
     expect(lengthOf(list)).toBeCloseTo(BODY * PIECES.length);
     // What a piece prints in its tell is its mark's shape where it carries one (H7): the list reads that.
     const first = made[0]!;
-    first.mark = { kind: 'lane', shape: { ...first.shape }, from: f.state.clock.tick };
+    first.mark = { kind: 'lane', shape: { ...wholeOf(first.shape) }, from: f.state.clock.tick };
     first.shape = { kind: 'circle', x: ends[0]!.x0, y: ends[0]!.y0, r: BODY };
     expect(piecePathOf(made)).toEqual(list);
   });
