@@ -36,7 +36,11 @@
 //     setting times the clock's, the level's and the land's factor, and what the first level cannot show: a
 //     level's factor that is no 1, a body of every regular class, and an elite that withdraws at a warning
 //     and returns (game-plan/ENEMIES-bosses.md l.70: "each keeping its own health") with the full health
-//     and the health it withdrew with, not grown anew.
+//     and the health it withdrew with, not grown anew;
+//   the hits on him (game-plan/BALANCE.md l.87 to l.93, l.242, l.936; asked by tests/data/hits-asked.ts,
+//     which says at its head what is asked and on which lands): every hit, whoever struck, carries its
+//     class's setting (`graze`, `hit`, `heavy`, `crushing`) times the level's and the land's step of damage
+//     (`level_dmg_step`, `land_dmg_step`), which on this level is no 1.
 //
 // THE BED: the game's own first start laid on that level, kept alive (CONTRACT 3, RunStart.keptAlive), the
 // real modules, a knight who gives no steer, an overlay answered as the test bed's rider does
@@ -60,6 +64,7 @@ import { GemWatch, askGems, gemsTold } from './gems-asked';
 import type { GemStep } from './gems-asked';
 import { HealthWatch, askHealth, healthTold } from './health-asked';
 import type { Born } from './health-asked';
+import { askHits, hitsTold } from './hits-asked';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
@@ -234,6 +239,18 @@ describe('the first level of three fights comes to its end where the data says, 
     // Every escape the ride told is asked: none fell past the end of the model's list of levels.
     expect(tally.escapes.length).toBe(of(events, 'bossEscaped').length);
     console.log(`three-fight level whole, seed ${SEED}: the gems: ${gemsTold(tally)}`);
+  }, RUNS_THE_LOOP_MS);
+
+  it('lets every hit on him carry its class\'s setting times the level\'s and the land\'s step of damage, whoever struck', () => {
+    const { events } = ride();
+    // Every hit is asked by tests/data/hits-asked.ts (askHits), which says at its head what is asked and on which lands.
+    const tally = askHits(of(events, 'riderHit').map((h) => ({ wave: h.wave, class: h.e.class, raw: h.e.raw, attack: h.e.attack })), level);
+    console.log(`three-fight level whole, seed ${SEED}: the hits: ${hitsTold(tally)}`);
+    // A knight who stands is hit: every hit the ride told is asked.
+    expect(of(events, 'riderHit').length).toBeGreaterThan(0);
+    expect([...tally.names.values()].reduce((a, b) => a + b, 0)).toBe(of(events, 'riderHit').length);
+    // Of use on this level: it is no first level of its land, so the level's step makes more than 1.
+    expect(tally.factor).toBeGreaterThan(1);
   }, RUNS_THE_LOOP_MS);
 
   it('brings each body with its class\'s health times the clock\'s, the level\'s and the land\'s factor, an elite with its share of hp_elite, and a returned elite with what it withdrew with', () => {

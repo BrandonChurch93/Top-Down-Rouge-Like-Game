@@ -37,6 +37,8 @@
 //     game-plan/ENEMIES-bosses.md l.70; kept and asked by tests/data/health-asked.ts, which says at its head
 //     what is asked of each kind of body): its class's setting times the clock's, the level's and the land's
 //     factor, an elite `hp_elite` times the share of its body's class, a returned elite what it withdrew with;
+//   the hits on him (game-plan/BALANCE.md l.87 to l.93, l.242, l.936; asked by tests/data/hits-asked.ts):
+//     every hit, whoever struck, carries its class's setting times the level's and the land's step of damage;
 //   the gems (game-plan/BALANCE.md l.947: "`xp_fodder`, `xp_light`, `xp_medium`, `xp_heavy`, `xp_elite` |
 //     1, 2, 4, 8, 30 | Experience per kill"; game-plan/BALANCE-build.md l.126: "One per eligible ordinary,
 //     Plunderer or elite death; boss or lord pays the one ring-break reward ... no helper or no-loot child
@@ -82,6 +84,7 @@ import { CURVE_FORMULA, GemWatch, LIVE, askGems, curveCost, gemsTold, levelCosts
 import type { GemStep } from './gems-asked';
 import { HealthWatch, askHealth, healthTold } from './health-asked';
 import type { Born } from './health-asked';
+import { askHits, hitsTold } from './hits-asked';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
@@ -482,6 +485,16 @@ describe('the first level comes to its end where the data says, in play', () => 
     expect(tally.settlingSteps).toBeGreaterThan(0);
     expect(tally.settled).toBeCloseTo(0, 6);
     console.log(`first level whole, seed ${SEED}: the gems: ${gemsTold(tally)}`);
+  }, RUNS_THE_LOOP_MS);
+
+  it('lets every hit on him carry its class\'s setting times the level\'s and the land\'s step of damage, whoever struck', () => {
+    const { events } = ride();
+    // Every hit is asked by tests/data/hits-asked.ts (askHits), which says at its head what is asked and on which lands.
+    const tally = askHits(of(events, 'riderHit').map((h) => ({ wave: h.wave, class: h.e.class, raw: h.e.raw, attack: h.e.attack })), level);
+    console.log(`first level whole, seed ${SEED}: the hits: ${hitsTold(tally)}`);
+    // A knight who stands is hit: every hit the ride told is asked.
+    expect(of(events, 'riderHit').length).toBeGreaterThan(0);
+    expect([...tally.names.values()].reduce((a, b) => a + b, 0)).toBe(of(events, 'riderHit').length);
   }, RUNS_THE_LOOP_MS);
 
   it('brings each body with its class\'s health times the clock\'s factor, an elite with its share of hp_elite, and a returned elite with what it withdrew with', () => {
