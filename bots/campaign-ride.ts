@@ -26,7 +26,7 @@ import { makeMind } from './policy';
 import { campaign, ownsRevive, ranksBought, riderStart } from './riders';
 import type { Campaign, CampaignRide } from './riders';
 import { median, rateInterval, readLr93 } from './stats';
-import { show } from './table';
+import { harmNotes, show } from './table';
 
 /** Where the campaign's record and the shares of an attempt are written: under out/, never committed. */
 export const CAMPAIGN_FOLDER = `${REPLAY_FOLDER}/campaign`;
@@ -296,6 +296,7 @@ export function campaignText(setup: CampaignSetup, result: CampaignResult, rules
     '',
     `Data set ${data.hash}, build ${setup.buildCommit}. ${rules}`,
     '',
+    ...harmNotes(setup.levels.map((id) => ({ id, fights: data.level(id).fights }))).flatMap((line) => [line, '']),
     `The model's campaign row of the land, the corrected copy (${model.file} l.${model.line}, ${model.value.seeds} seeds an attempt): ${model.value.ranksOnArrival} ranks on arrival, ${show(model.value.goldByLandEnd)} gold banked by the land's end; the plan's file (${plan.file} l.${plan.line}): ${plan.value.ranksOnArrival} ranks, ${show(plan.value.goldByLandEnd)} gold. The word of a row is LR93's, by the share itself; the 95% interval beside a share says how much ${setup.args.seeds} rides can show. No lever is named here.`,
     '',
     bar(['Level', 'Gold banked on arrival', 'Ranks on arrival', 'Revive', 'First attempt: clears', "The model's first attempt, corrected copy", "The plan's line, expected rider", 'Word', 'Attempts ridden', 'Share still stuck', 'At each fight of the first attempt: level, weapons held, kills (medians of the rides that came to it)']),

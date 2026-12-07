@@ -11,6 +11,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { settingFlag } from '../../../src/data/index';
 import type { Overlay, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK } from '../../../src/scenes/level/mount-bar';
@@ -71,7 +72,7 @@ describe('the health bar under the mount: the setting show_mount_health_bar reac
     expect(on.filter((it) => !isBar(it))).toEqual(listOf(model, dev.state));
   }, TEST_MS);
 
-  it('one item of the kind health, the knight\'s id, the look of the mount\'s bar, the share of his health left; over every enemy\'s body and health mark, under the knight\'s own item and under every damage number', () => {
+  it('one item of the kind health, the knight\'s id, the look of the mount\'s bar, the share of his health left; over every enemy\'s body and health mark, right over the knight\'s own item (bar-over-knight.test.ts) and under every damage number', () => {
     const dev = bed();
     const model = new SceneModel();
     model.setDamageNumbers('all');
@@ -90,12 +91,12 @@ describe('the health bar under the mount: the setting show_mount_health_bar reac
     let numbers = 0;
     items.forEach((it, i) => {
       if ((it.kind === 'enemy' && !it.windPart) || (it.kind === 'health' && !isBar(it))) lastBody = i;
-      if (it.kind === 'rider' && knight < 0) knight = i;
+      if (isKnight(it)) knight = i;
       if (it.kind === 'number') { numbers++; if (firstNumber < 0) firstNumber = i; }
     });
     expect(lastBody, 'the picture holds bodies').toBeGreaterThan(0);
     expect(at).toBeGreaterThan(lastBody);
-    expect(at).toBeLessThan(knight);
+    expect(at).toBe(knight + 1);
     expect(numbers, 'the picture holds damage numbers').toBeGreaterThan(0);
     expect(at).toBeLessThan(firstNumber);
   }, TEST_MS);

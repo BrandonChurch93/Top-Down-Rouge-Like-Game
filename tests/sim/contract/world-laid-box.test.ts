@@ -38,7 +38,7 @@ describe('WorldSink.laidBox: the box about the pictures laid so far for one body
     expect('laidBox' in bare).toBe(false);
     expect(bare.laidBox?.(BODY)).toBeUndefined();
     expect(mayLayLine(bare, { maker: BODY })).toBe(false);
-    // a boss's mark and a field's have no maker: the sink is not asked
+    // an item with no maker (a field's mark; a boss's too, before the word of Dec 6, 2026, 10:03 PM MT): the sink is not asked
     expect(mayLayLine(bare, {})).toBe(true);
   });
 
