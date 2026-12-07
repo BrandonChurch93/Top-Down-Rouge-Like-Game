@@ -1406,7 +1406,9 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     // (i) The baseline's row with the capitals in the middle of the box, as the painter rounds it.
     const base = Math.round(midOf(item.rect).y + caps / HALF);
     // ONE BASELINE IN A ROW: the words that stand so on plates of one row (the plates' rows the same, the words' boxes and letters the same).
-    const row = [plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, base, item.weight].join(' ');
+    // A TILTED PLATE STANDS ON NO ROW WITH AN UPRIGHT ONE (the lead's word of Dec 6, 2026, 6:44 PM MT on the kit builder's pick: "the middle card of the fan is no row with its tilted
+    // neighbours, its name by its middle"): a row is plates that stand level, so the plate's turn is of its row, and of its kind of like plates (`likeOf`).
+    const row = [plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, base, item.weight, plate.turn ?? 0].join(' ');
     const of = rows.get(row) ?? { words: [], lift: 0 };
     of.words.push(item);
     rows.set(row, of);
@@ -1482,9 +1484,9 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   });
   // LIKE PLATES OF ONE SCREEN SHARE ONE LINE, IN A COLUMN AS IN A ROW (the seventh reader's row 382 of Dec 6, 2026, 12:30 PM MT: "Relics moved 5 px down (T7 B9) while Weapons keeps T2 B14: two like
   // plates of one screen on two lines"; the lead's word of 12:32 PM MT: "row 382 by my ruling of 12:06 PM (Relics on the line of Weapons)"). Like plates: of one part of the kit, as high as each
-  // other, their words' boxes of one height as far under the plate's top, the letters of one drawn size and weight. They take the highest line any of them stands on, and their rows with them.
+  // other, their words' boxes of one height as far under the plate's top, the letters of one drawn size and weight, turned alike (an upright plate and a tilted one are not like). They take the highest line any of them stands on, and their rows with them.
   // A plate laid by its word's box has its own line and is left.
-  const likeOf = (m: (typeof marks)[number]): string => [m.plate.kind !== 'text' ? m.plate.piece?.part : '', m.plate.rect.height, m.word.rect.y - m.plate.rect.y, m.word.rect.height, m.size, m.word.weight].join(' ');
+  const likeOf = (m: (typeof marks)[number]): string => [m.plate.kind !== 'text' ? m.plate.piece?.part : '', m.plate.rect.height, m.word.rect.y - m.plate.rect.y, m.word.rect.height, m.size, m.word.weight, m.plate.turn ?? 0].join(' ');
   // A ROW STANDS IN BY ITS HIGHEST LIKE PLATE, AND THE PASSES ARE COUNTED. Like plates of one row share the row's lift, and their lines can fall a pixel apart (a plate's own top on a
   // part of a pixel): told mark by mark, the lower of the two chased the higher and raised it with itself without end (tests/app/hand-cards.test.ts, the Level Up hand, never came
   // back). So of each row the like plate with the highest line is read, the others of the row ride with it; and no more passes are made than there are marks.
