@@ -12,6 +12,235 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE FIVE STATUS MARKS IN THE PACK EVERY LAND LOADS, PIXEL FOR PIXEL: agent/world-sheets-marks, ONE sha over a805d062eed06d5a994c9719b385716764300ae6 (23407867, the pack and its code, the commit the whole measure ran on; then one commit of ASSETS.md's two rows and this file; the lead's order of 8:57 AM MT Dec 8 and his rulings of 9:18, 9:34 and 10:28 AM MT; written 10:51 AM MT Dec 8, clock read; 7798 working minutes since the start, 12:53 AM MT Dec 3; free 7,930 MB)
+
+### What it holds, a line a thing
+
+- **THE COST, FIRST: 65,536 B of picture memory for every land, MEASURED, not the 32,768 B of my line of 9:12 AM.** `public/assets/common/common-0.webp` 2048x1924 to 2048x1932 (15,761,408 to 15,826,944 B once loaded; 4,255,190 to 4,274,016 B in the file, 18,826 B more). NO SHEET ADDED: `common` is one sheet before and after. The ledger's peak by its own `measure()`: 298,456,529 to **298,522,065 B** on this tree (298.5 MB of 300, LA1 by LA1.10; before the screens app builder's cure, which is not in this tree). The lead granted the 65,536 B at 9:34 AM MT in the place of the 32,768 B.
+- **THE PACK `common`** (the lead's ruling of 9:18 AM: "THE PACK common: YES"): the one pack every land loads (`SHARED` of src/world/index.ts, `SHARED_PACK` of the packer). It holds five new frames, `status-mark/bleed`, `burn`, `chill`, `rot`, `shock`: 301 to 306 frames, 27 to 28 parts.
+- **THE FIVE PIXEL FOR PIXEL** (his ruling, way A): bleed 32x48, burn 48x59, chill 53x58, rot 50x52, shock 48x51, the sizes of the marks painter's cut as the lead's ledger holds it. MEASURED by tests/world/sheets/status-marks.test.ts on the sheet as it ships (the WebP read back): 0 pixels differ in each of the five (alpha anywhere, colour where the pixel shows). The proof picture says the same.
+- **THE WORD OF THE CLOSER CUT ALSO TAKES A LIST** (`pipeline/art/pack.mjs`, `startOf()`): `"closer"` names a plain number above 0 and not over 1, as before, OR a list of such numbers, whose LEAST row is taken. The part says `"closer": "field_zoom_start_choices"`; no number is typed. The part is cut at 147.066337 px a L (the pack's 98.534446 over the least start), the px a L of his cut.
+- **THE PART `assets-src/status-mark/`** (mine by his ruling): laid by `node pipeline/art/dev/status-mark.mjs` from the marks painter's list `assets-src/marks/status/pack.json` (which five, the file and the sha256 of each, the references each was cut from, his px a L). It checks each sha256 before it copies; `--check` writes nothing and says where the folder differs. His files stay the ones of record; after a recut of his: that script, then `npm run art`.
+- **WHAT THE SEVEN COPIES WEIGH AS FILES: 1,381,142 B.** The five cuts 23,402 B (bleed.png 2,845; burn.png 4,772; chill.png 6,668; rot.png 6,042; shock.png 3,075). The two references 1,357,740 B (original/st1_marks_bare.png 565,393; original/st2_marks_badge.png 792,347). With part.json (1,031 B) the folder holds 1,382,173 B, and one proof picture of 298,049 B. None of it is in the build: the packer reads a reference only for its sha256.
+- `pipeline/PICTURE-MEMORY.tsv` made anew (`node src/app/doorways/picture-memory.mjs`): the base 72.9 to 73.0 MB, the peak 298.5 MB of 300, PASS; five forecast rows a tenth of a MB more. `pipeline/art/LEVELS.tsv` and `pipeline/art/STAGES.tsv` NOT MOVED (they count a land's own sheets). `node pipeline/assets-rows.mjs --write` wrote nothing ("1080 table rows; 0 stand more than once"); ASSETS.md is not touched by me, its rows are the lead's.
+- `pipeline/art/lib/webp.mjs`: `decodeWebp()`, for the test that reads the shipped sheet. `src/world/sheets/pack.ts`: the comment of `closer` alone. `pipeline/art/PACK.md`: the table row of `size.closer` and a paragraph in "The closer view".
+- `src/data/MANIFEST.json` not moved; no stored ride moved or stored by me; `src/world/sheets/packs.json` not moved. 8f943a7d was NOT merged under: the marks painter's five cut files and his list are the same blobs on a805d062 (`git diff --stat a805d062 8f943a7d -- assets-src/marks/status assets-src/fx-status/original`: nothing).
+
+### NO OTHER PART IS CUT AT ANOTHER SIZE, AND EVERY PACK FILE BUT THOSE OF `common` IS BYTE FOR BYTE THE SAME (the lead's order of 9:18 AM, MEASURED)
+
+- sha256 of every file under public/assets before the pack and after it (`find . -type f | sort | xargs sha256sum`): 395 files before, 395 after; TWO are other bytes, `common/common-0.webp` and `common/pack.json`; the 393 others are the same to the byte (la1, la4, la5, la7, la8, items, mutations, pictures, ui).
+- In `common/pack.json`: the 27 older parts are the same records (`parts{}`, each `sizeL`, `pxPerL`, `closer`); of the 301 older frames 0 have another `w`, `h`, `wL` or `hL`; 225 lie at another place on the sheet (the packer lays the sheet anew when a part comes); `looks` and `groups` are the same.
+- The word, counted over the 75 parts of the six packs: 59 say none, 15 say `field_zoom_start` (as before), 1 says `field_zoom_start_choices` (the new part). No part named a list before: the packer refused it.
+- Held by tests: close.test.ts "cuts a part that does not say it as today, byte for byte, whatever the start" (as before) and, new, "takes the LIST of the starts by its name ... the word of the one start is not moved by the list".
+
+### MY FAULTS OF THIS PIECE, named
+
+1. THE COST. My line of 9:12 AM said 32,768 B; that was MEASURED on a dry pack of the SMALLER cut (the packer's old word, bleed 29x43). At 9:13 AM I changed the pick to pixel for pixel and wrote "about the same either way" without packing it: a guess said as a fact. The larger frames take 8 rows of the sheet, not 4. Mailed at 9:33 AM, granted at 9:34 AM.
+2. THE FIRST LOAD. The same line said "20,970 B more in the first load". WRONG: `common-0.webp` is not among the files of the first load. MEASURED (the boot mark check, three runs): the first load's bytes are the same to the byte as on a805d062. I had not looked at the boot's list before I wrote it.
+
+### THE LEAD'S QUESTION OF 9:34 AM: DOES THE LEDGER'S PEAK TAKE THE RIDE FIGURE OF page.json? YES (read in the script, and MEASURED by its sum)
+
+`src/app/doorways/picture-memory.mjs` l.467 to l.489: the peak is the base, the pictures marked over and asked, the kept bytes, the heaviest group, and `pageBytes`, which is `shown` of pipeline/PICTURE-MEMORY.page.json beside the menus and `ride` beside a land, each of its HEAVIEST window. The peak stands beside LA1, so it counts `ride` of the iPad, 11,128,852 B; the TSV says so in its rows `# page` ("in a ride 11.1 MB (ipad)") and `# peak` ("... the page's own textures and LA1 by its heaviest level LA1.10"). So the lead's arithmetic (298,522,065 less 11,128,852 plus the app builder's figure) reads the script rightly, IF the app builder's cure writes his figure into `ride` of the iPad in page.json and the iPad stays the heaviest window of `ride` (the upright phone holds 10,780,680 B there today; the peak takes the greater of the windows). NOT MEASURED by me: the joined head. The played row (`played`, the tripwire of 290 MB) moves no sum and no peak.
+
+### A THING SEEN IN THE PROOF PICTURE, not mine to change
+
+The mark of Bleed is a silver-grey drop, as the marks painter's cut file has it (the same pixels). Whether a drop for Bleed should be red is the marks painter's and the lead's; the pictures are working pictures, not approved.
+
+### THE TWO ROWS OF ASSETS.md (the lead's word of 10:28 AM MT: "WAY A. WRITE THEM. Rows 125 and 126 of ASSETS.md and nothing else of the file")
+
+WHY: tests/doorways/rights.test.ts M12.13 was red in the whole measure on 23407867: "public/assets/common/common-0.webp: its original assets-src/status-mark/original/st1_marks_bare.png has no row in ASSETS.md", and the same of st2_marks_badge.png. The check is right: the shipped sheet names the two copies as its originals, and the reader (tools/marks.mjs `rowsOf`) finds a row by a path in code marks in its File cell.
+
+WHICH REFERENCE EACH CUT IS FROM (the marks painter's list, `frames{}.from` and `originals{}`): bleed, burn, chill and rot from `st1_marks_bare.png` (ST1, the bare shapes); shock from `st2_marks_badge.png` (ST2, the badge). So the sheet names BOTH references, and each row says what is true of its own file.
+
+WHAT CHANGED: in the first cell of each row the words "not packed, laid by no line of the game" alone; "a REFERENCE set before Brandon, not approved" stays; every other cell is untouched (`git diff`: 2 lines out, 2 lines in). The first cells, word for word:
+
+Row 125: | `assets-src/fx-status/original/st1_marks_bare.png` (the tool's file, untouched; sha256 `3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db`): the status marks' reference ST1, the bare shapes; a REFERENCE set before Brandon, not approved; a copy of it, byte for byte, lies at `assets-src/status-mark/original/st1_marks_bare.png` as the mark of the frames status-mark/bleed, status-mark/burn, status-mark/chill and status-mark/rot of the pack common: those four are cut from this reference by the marks painter (his cut files in assets-src/marks/status/) and packed pixel for pixel as working pictures, not approved; the reference itself lies in no sheet; which line of the game lays the frames is the marks painter's row over a foe, ordered Dec 8, 2026 |
+
+Row 126: | `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge; a REFERENCE set before Brandon, not approved; a copy of it, byte for byte, lies at `assets-src/status-mark/original/st2_marks_badge.png` as the mark of the frame status-mark/shock of the pack common: that one is cut from this reference by the marks painter (his cut file in assets-src/marks/status/) and packed pixel for pixel as a working picture, not approved; the reference itself lies in no sheet; which line of the game lays the frame is the marks painter's row over a foe, ordered Dec 8, 2026 |
+
+MEASURED after the change (10:44 to 10:50 AM MT): tests/doorways/rights.test.ts, tests/tools, tests/data, with tests/world/sheets/status-marks.test.ts, close.test.ts and tests/world/bodies/tougher-states.test.ts: 158 files, 158 passed; 1,552 tests passed; 328.0 s.
+
+### RED FIRST, as it was
+
+- Between 9:19 and 9:23 AM MT (two clock reads, the run between them), before any code and before the part's folder: tests/world/sheets/status-marks.test.ts (new) and close.test.ts: 2 files failed; 8 tests failed, 8 passed (7 of the 8 of status-marks.test.ts, and "takes the LIST of the starts by its name and cuts at the packer's size over its LEAST row").
+- 9:24 to 9:25 AM, the code and the folder there, the pack not yet made: tests/world/sheets, tests/packs, tests/world/floors, tests/world/effects: 93 files, 6 failed, 87 passed; 11 tests failed, 1,426 passed, 5 expected fail. Of the pack: held.test.ts, passed.test.ts and 4 of status-marks.test.ts. `pack --check` exit 1, 13 faults (the new part's sources "not in pack.json").
+- OF MY CLONE in that run and in the run after the pack, NOT of the tree: 5 tests of reading.test.ts, shots.test.ts and shuffle-dust.test.ts, red because their proof files were not written out in my clone. Written out before the whole measure; all three are green in it.
+- After the pack, the two files alone, 9:34 AM: 16 tests passed. `pack --check` exit 0: 75 parts, 6 packs, 47 sheets, 3,243 frames, 60,300,426 bytes, whole; items 56 pictures, whole; the menus' 2 pictures, whole.
+
+### MEASURED on 23407867 (9:35 to 10:44 AM MT; Chromium 156.0.8078.48 at /opt/pplx-chromium/chrome, software drawing by SwiftShader, for every check that rode on a browser)
+
+| what | result |
+|---|---|
+| `tsc --noEmit -p .` | 0 |
+| `node pipeline/art/pack.mjs --check` | 0, whole (above) |
+| the ledger's peak, `measure()` | 298,522,065 B (65,536 B more than a805d062) |
+| build to /dev/shm | 0 |
+| boot mark check, three runs | 0, 58 PASS each |
+| THE FIRST LOAD'S BYTES (the same in all three runs, and the same to the byte as on a805d062) | wide 60 files 10,407,745 B; iPad 60 files 10,351,924 B; upright phone 60 files 10,237,627 B; sideways phone 60 files 10,311,217 B |
+| bitmaps-check; lost-context-check stills | 0, PASS; 0, PASS |
+| my list by vitest (the folders of a805d062's list, and tests/world/marks added, the marks painter's tests, since his frames are packed) | 894 files: 890 passed, 3 failed, 1 skipped; 13,017 tests: 12,941 passed, 3 failed, 14 expected fail, 58 skipped, 1 todo; 2,243.1 s |
+| of it: status-marks.test.ts (8 tests), close.test.ts (8 tests), held.test.ts, passed.test.ts, tests/world/marks, tests/world/bodies/big/packed.test.ts, tests/world/bodies/tougher-states.test.ts, tests/no-clock.test.ts | green |
+| `node --test pipeline/tests/drawn-over-cut.test.mjs` (run alone at 10:50 AM) | 13 passed |
+| THE PLAYED CHECK, `node tests/doorways/picture-memory-check.mjs`, no --write (10:18 to 10:42 AM) | 0: 119 PASS, 0 FAIL. iPad: the ride of LA1.10 246.7 MB in all and at its peak; the lord's Victory by Retry 248.9 MB, under 290; beside its land a ride holds 121,342,272 B, 65,536 B more than the row of pipeline/PICTURE-MEMORY.page.json (the prober's file, not made anew by me; the check passes within a tenth of a MB) |
+| the stages' probe, one run each (dev build 0) | hand, computer window: sent at `rest`; last resort: most in one picture 1, the longest sending picture 596.4 ms on the computer window and 465.7 ms on the upright phone; retry: first step 1,403.3 ms after the press. STATED, one run each, as for a805d062 |
+
+THE THREE REDS OF THE LIST on 23407867, each with its owner:
+
+1. `tests/doorways/rights.test.ts` M12.13, 1 test: MINE, the two rows of ASSETS.md; CURED in this sha by the lead's word (above), green MEASURED.
+2. `tests/world/bodies/outline-judge.test.ts`, 1 test: THE BODIES BUILDER'S (the judge, O2062), as on a805d062; ordered of him by the lead at 9:08 AM.
+3. `tests/sim/cards/outside-rides.test.ts`, 1 test: THE GIANTS PAINTER'S file `src/world/bodies/big/dev/flinch-count.mjs`, as on a805d062; the lead's word of 9:08 AM: no row from me.
+
+### NOT RUN, NOT DONE
+
+- NOT RUN: `npm test` whole (my list is 894 files of the tree's); the whole measure was not run again after the two rows of ASSETS.md (the three test sets above were); the stages' probe more than once a case; the played check with --write (the prober's file).
+- NOT DONE, not mine: the marks painter draws the row over a foe from these frames (O2099) and the scene's item (O2055); no line of the game was changed by me, so nothing on the screen changes with this sha until theirs land. The five are working pictures, not approved.
+- NOT MEASURED: the joined head with the screens app builder's cure, where the lead's line of 297 MB for Land 1 is judged.
+- No stored ride moved or stored; MANIFEST not moved; nothing installed.
+
+### PICKS
+
+1. The pack `common` (the lead: YES, 9:18 AM). `assets-src/status-mark/part.json`, written by pipeline/art/dev/status-mark.mjs.
+2. `size.px` of the part: the px a L of the marks painter's list, read by the script, with `L: 1` (assets-src/marks/status/pack.json l.5; a size of his files, no number of the game).
+3. The word `closer` reads the LEAST row of a list of starts (the lead: way A, 9:18 AM). pipeline/art/pack.mjs `startOf()`.
+4. `anchor: centre`, `alpha: asis`: his frames lie as he cut them, no pixel cleaned (PACK.md, the table of part.json).
+
+### PROOF
+
+`assets-src/status-mark/proof/Dusk Knight - The five status marks as the common pack holds them beside the marks painters cut files, at 100 percent and enlarged - 2064x2166.png` (made by `python3 pipeline/art/dev/status-mark-proof.py`; looked at: each of the five twice, his cut file and the frame out of the shipped sheet, on a dark and a pale ground, "0 pixels differ" under each).
+
+## O2047, THE PACK OF LAND 1 ANEW WITH THE POWDER-BADGER'S KEG LAID IN THE FIRST TWO KEYS OF HIS DEATH: agent/world-sheets-keg (the SECOND sha; over eb97721281f31a366b330d738cdc228e2e0750fe: f90c0063, the merge of the giants painter's 40b04d26b259d95d01be77c6a4a9e42db289d184, never rebased; 8664283f, THE PACK; and one commit of this file; the lead's order of 6:57 AM MT Dec 8; written 9:04 AM MT Dec 8, clock read; 7691 working minutes; free 7943 MB)
+
+### What it holds, a line a thing
+
+- **THE MERGE** f90c0063: 40b04d26 under my eb977212, no clash (`git merge --no-ff`, "Automatic merge went well"); 178 paths of the giants painter and the scene builder come with it, none of my folders.
+- **THE PACK** 8664283f, by `npm run art`: `public/assets/la1/la1-26.webp` (2048x1236 to 2048x1244; 1,909,040 to 1,911,414 B in the file; 10,125,312 to 10,190,848 B once loaded, 65,536 B more) and `public/assets/la1/pack.json`. MEASURED: of public/assets these two files moved and no other; 34 sheets before and after; 2,125 frames before and after; the 90 frames of body-la1-powder-badger lie anew on that one sheet; the four sources that changed are his keys/death-1.png, keys/death-2.png, edge/death-1.png, edge/death-2.png. `death-1` is 130x185 before and 157x185 now (the keg laid beside him), `edge-death-1` 131x187 to 159x187; `death-2` and `edge-death-2` keep their size, their pixels changed.
+- `pipeline/art/LEVELS.tsv` and `pipeline/PICTURE-MEMORY.tsv` made anew (`node pipeline/art/dev/levels.mjs --write`, `node src/app/doorways/picture-memory.mjs`): Land 1 whole 199,908,496 to 199,974,032 B (199.9 to 200.0 MB); the levels that load the Badger (LA1.3, LA1.5, LA1.7, LA1.9) 65,536 B more each; LA1.10, the land's heaviest, NOT MOVED (135,978,128 B). `pipeline/art/STAGES.tsv` not moved. `node pipeline/assets-rows.mjs --write`: 1,080 rows, nothing to write.
+- **THE LEDGER'S PEAK: 298,456,529 B = 298.5 MB of 300, the same to the byte as before the pack** (the Badger's sheet is in no level that makes the peak). It stands over the 297 line as it did on ff4d1634, by the lead's one round's exception; this pack adds nothing to it.
+- `src/data/MANIFEST.json` not moved; no stored ride moved or stored by me (the rides that draw the Badger dying are the capture builder's, O2063); `src/world/sheets/packs.json` not moved.
+
+### THE FAULTS OF pack --check, named
+
+- BEFORE the pack, on the merged tree f90c0063: exit 1, 4 faults, all four "the source ... has changed since the pack; run npm run art": assets-src/body-la1-powder-badger/keys/death-1.png, keys/death-2.png, edge/death-1.png, edge/death-2.png. The 22 other faults of the giants painter's own head (his measure) are not on this tree: his head lies over round T58, mine over T59.
+- AFTER: exit 0: 74 parts, 6 packs, 47 sheets, 3,238 frames, 60,281,600 bytes, whole; items 56 pictures, 3,474,018 bytes, whole; the menus' 2 pictures, 879,436 bytes, whole.
+
+### RED FIRST, as it was
+
+7:49 to 7:51 AM MT, on the merged tree before the pack: tests/world/sheets, tests/packs, tests/world/floors, tests/world/effects: 92 files, 2 failed, 90 passed; tests 2 failed, 1,444 passed, 5 expected fail: `held.test.ts` and `passed.test.ts` (the check's four faults). After the pack, 7:55 to 7:57 AM: 92 files, 92 passed; 1,446 tests passed, 5 expected fail.
+
+### MEASURED on 8664283f (7:57 to 9:03 AM MT; Chromium 156.0.8078.48 at /opt/pplx-chromium/chrome, software drawing by SwiftShader, for every check that rode on a browser)
+
+| what | result |
+|---|---|
+| `tsc --noEmit -p .` | 0 |
+| `node pipeline/art/pack.mjs --check` | 0, whole (above) |
+| the ledger's peak, `measure()` | 298,456,529 B |
+| build to /dev/shm | 0 |
+| boot mark check, three runs | 0, 58 PASS each |
+| THE FIRST LOAD'S BYTES (the same in all three runs) | wide 60 files 10,407,745 B; iPad 60 files 10,351,924 B; upright phone 60 files 10,237,627 B; sideways phone 60 files 10,311,217 B (730 B more in each window than on eb977212) |
+| bitmaps-check; lost-context-check stills | 0, PASS; 0, PASS |
+| my list by vitest (the same folders as for eb977212) | 799 files: 795 passed, 3 failed, 1 skipped; 10,353 tests: 10,277 passed, 3 failed, 14 expected fail, 58 skipped, 1 todo; 2,051.5 s |
+| of it: held.test.ts, passed.test.ts, tests/world/bodies/big/packed.test.ts (6 tests), big/badger-keg.test.ts (6 tests), big/badger.test.ts (21 tests), tests/doorways/rights.test.ts, tests/no-clock.test.ts | green |
+| THE PLAYED CHECK, `node tests/doorways/picture-memory-check.mjs`, no --write (8:37 to 9:02 AM) | 0: 119 PASS, 0 FAIL. iPad: the ride of LA1.10 246.6 MB in all and at its peak; the lord's Victory by Retry 248.9 MB, under 290; beside its land a ride holds 121.3 MB |
+| the stages' probe, one run each (dev build 0) | hand, computer window: sent at `rest`, 961.6 ms; last resort: most in one picture 1, the longest sending picture 705.1 ms on the computer window (274.0, 248.9, 705.1, 12.0) and 479.8 ms on the upright phone; retry: first step 1,379.4 ms after the press |
+
+THE THREE REDS OF THE LIST, each with its owner:
+
+1. `tests/world/bodies/outline-judge.test.ts`, 1 test: "baked after the judge's run; run the judge again: expected [ 'enemy_la1_powder_badger.boss' ] to deeply equal []". THE BODIES BUILDER'S (the judge, O2062): it is the red this pack is meant to leave until the judge runs over it.
+2. `tests/sim/cards/outside-rides.test.ts`, 1 test: "src/world/bodies/big/dev/flinch-count.mjs: place: a ride outside the players' way with no row in tests/sim/cards/outside-rides.list.ts". THE GIANTS PAINTER'S file (it came with 40b04d26; his head lies over T58, where that walk did not yet stand); the list is the cards and chests builder's. NOT MINE TO WRITE: no row was ordered of me here.
+3. `tests/world/bodies/tougher-states.test.ts`, 1 test: "the two sheets it names lie beside it". OF MY CLONE, not of the tree: the two proof pictures were not written out. With them written out, run alone after the measure: 1 file, 15 tests passed.
+
+The last resort's 705.1 ms on the computer window is one picture of one run (the sheets one a picture, 1 in each); on eb977212 the same was 248.5 and 487.5 ms in two runs. One run is no measure of a change: STATED, the machine's noise by my reading.
+
+### NOT RUN
+
+`npm test` whole; `npm run kit`; the probe's other cases and windows (they are eb977212's, above); no device. The judge and the page's rows of the picture memory are not mine (the bodies builder, the prober).
+
+## STAGED LOADING ON LA1.10, THE SENDING AT REST AND THE LAST RESORT ONE A PICTURE: agent/world-sheets-rest, ONE commit over the head on trial ff4d16342d550742bcc851db4d60902becab0d8a (the lead's ruling of 2:35 AM MT Dec 8, (2) and (3); "as one sha over this cure", 4:56 AM; "merge trial/t59 ff4d1634 under your hand-in", 6:10 AM; written 7:44 AM MT Dec 8, clock read; 7611 working minutes; free 8,410 MB)
+
+**IT STILL CHANGES NOTHING A PLAYER MEETS.** The page calls no `tend` and hands no third thing to `enter` until the screens app builder's two lines land (the lead's ruling of 2:35 AM, (4)). This sha changes the door's rule for the moment of sending, its test, its probe and its dev build, PACK.md and this file. `src/data/MANIFEST.json` is not moved, no stored ride is moved, `public/assets/` and `src/world/sheets/packs.json` are not touched (`pack --check` whole, below), `pipeline/PICTURE-MEMORY.tsv` is the head's own (the prober's rows 62c7a0ce), not made again by me.
+
+**HOW THE BASE CAME TO BE ff4d1634, said as it was.** The work was typed over the cure 0f799e40 and measured there from 4:55 AM. Its played check was red with 8 rows; I mailed them at 6:05 AM as "a fault of the head". That was wrong: my base lacked the prober's rows 62c7a0ce (the lead's answer of 6:10 AM). The measure was stopped at 6:15 AM, ff4d1634 was joined by a fast-forward (0f799e40 and 62c7a0ce are both its ancestors, `git merge-base --is-ancestor`; no file of my folders differs between 0f799e40 and ff4d1634, `git diff --stat`), and THE WHOLE MEASURE WAS RUN ANEW ON THE MERGED TREE from 6:21 AM. Every figure below marked MEASURED is of that run; the figures of the run on 0f799e40 are named STATED where they are told.
+
+### What it holds, a line a thing
+
+- **(2) THE SENDING WAITS UNTIL THE SCREEN STANDS AT REST** (`src/world/index.ts`, `tendStage`): `tend(level, state, atRest)` takes the page's word as its third thing: a Level Up hand whose input has opened, the Treasure show past its reveal, a prompt at once. Under a screen that does not rest the door sends nothing; a screen that fell before it rested sent nothing, and the sheets wait for the next screen or go by the last resort. False and absent are the same.
+- **PICK, the picture AFTER the first at rest** (the ruling's words, 2:35 AM (2): "the sending waits until the screen stands at rest"; `src/world/index.ts`, the comment over `const shown = st.rested`). What stands on the glass through a long picture is the picture drawn before it. Sent in the very first picture the page calls at rest, the sheets held the LAST FRAME OF THE SCREEN'S FILM on the glass through the long picture (STATED by the first measure's strips on 753d03b3: a hand's third card half faded in, the reveal's last frame with its Skip). So the first picture at rest is drawn and shown, and the sheets go in the next: the picture that stands still is the rested screen. A prompt rests from its first picture and sends in its second.
+- **(3) THE LAST RESORT, ONE SHEET A PICTURE** (the same function): on a running field, inside the warning's length before the lord's hour, the sheets are given back one a picture as they are decoded; what is not yet sent at the warning's first step, or with the lord at the gate, goes in that one picture (the net: no picture of him is ever missing). No work of the last resort is done while the Pause stands; it goes on at the Resume.
+- **THE TEST** (`tests/world/sheets/staged.test.ts`, 38 tests): the rows of rest (nothing under an entrance, a reveal; the picture after; a screen that falls before it rests; a prompt's second picture) and of the last resort ("no one picture of the last resort sends more than one sheet", the Pause, the lord at the gate).
+- **THE PROBE AND ITS DEV BUILD** (`tests/world/sheets/dev/staged-probe.mjs`, `staged.vite.config.mjs`; no part of the game's build): the dev build hands the page's word (the hand's moment `rest`, the chest's stage past `reveal`, a prompt true); the probe names the moment and the stage of the picture the sheets were sent in, and for the last resort every sending, the most in one picture and the length of every sending picture.
+- **PACK.md**, "The stages": the moment at rest, the picture after, the last resort one a picture, no work under the Pause, the contract `tend(level, state, atRest)` for the screens app builder's two lines.
+
+### RED FIRST, as it was
+
+- 2:39 AM MT Dec 8, on 753d03b3's source: the new rows written first, `staged.test.ts` 7 failed, 27 passed (34); one new row passed at the red already. After the code 3 failed, all three faults of my test's own lines, mended: 34 passed at 2:40 AM.
+- 4:11 AM MT (the picture after the first at rest): 7 failed, 31 passed (38); the new row of the prompt's second picture passed at the red already. After the code 1 failed, an older row whose last line told the old way; mended to two pictures: 38 passed at 4:13 AM.
+
+### MEASURED on the merged tree (ff4d1634 with this commit's five files; begun 6:21 AM MT Dec 8; Chromium 156.0.8078.48 at /opt/pplx-chromium/chrome, software drawing by SwiftShader, for every check that rode on a browser)
+
+| what | result |
+|---|---|
+| `tsc --noEmit -p .` | 0 |
+| my list by vitest (tests/page, tests/doorways with rights.test.ts, tests/world/sheets, bodies, rider, effects, floors, the root tests with tests/no-clock.test.ts, tests/data, tests/core, tests/sim/cards/outside-rides.test.ts and the rest of the list in /tmp/sj/measure.sh) | 796 files: 795 passed, 0 failed, 1 skipped; 10,248 tests: 10,175 passed, 0 failed, 14 expected fail, 58 skipped, 1 todo; 2,118.7 s |
+| `node pipeline/art/pack.mjs --check` | 0: 74 parts, 6 packs, 47 sheets, 3,238 frames, 60,279,226 bytes, whole; items 56 pictures, 3,474,018 bytes, whole; the menus' 2 pictures, 879,436 bytes, whole |
+| the ledger's peak (`src/app/doorways/picture-memory.mjs`, `measure()`) | 298,456,529 B = 298.5 MB of 300; NOT MOVED BY THIS SHA (no packed file changed); it stands over the 297 line by the lead's one round's exception (his mail of 6:10 AM), the cost being the first hand made ahead |
+| build to /dev/shm | 0 |
+| boot mark check, three runs | 0, 58 PASS each |
+| THE FIRST LOAD'S BYTES (the same in all three runs) | wide 60 files 10,407,015 B; iPad 60 files 10,351,194 B; upright phone 60 files 10,236,897 B; sideways phone 60 files 10,310,487 B |
+| `tests/world/sheets/bitmaps-check.mjs` | 0, PASS |
+| `tests/doorways/lost-context-check.mjs stills` | 0, PASS |
+| THE PLAYED CHECK, `node tests/doorways/picture-memory-check.mjs`, no --write (7:03 to 7:28 AM) | 0: 119 PASS, 0 FAIL. iPad: the ride of LA1.10 holds 246.6 MB in all and 246.6 MB at its peak; the peak through the lord's Victory by Retry 248.9 MB, under 290; beside its land a ride holds 121.3 MB |
+| the dev build of the probe to /dev/shm/staged | 0 |
+
+The four reds of my list on 0f799e40 (shuffle-dust, closer-line, tougher-states, mutation-pictures: 16 tests) were OF MY CLONE, not of the tree: proof files not written out and one blob of research/ not fetched. With them written out and fetched the four files are green in the list above.
+
+### (2) AT REST, MEASURED by the probe on the merged tree (LA1.10, seed 20261202; lengths are of this software machine, where an ordinary picture of the fight is 370 to 470 ms; they are no device's)
+
+| screen, window | runs that stood | the picture the sheets went in | its length | the Pause over it |
+|---|---|---|---|---|
+| Level Up hand, computer window | 2 of 3 | the hand's moment `rest`, 3 sheets in one picture | 853.9 ms; 456.0 ms (the strip's run) | never |
+| Level Up hand, upright phone | 4 of 7 | `rest`, 3 in one | 981.8, 924.4 (strip), 1,003.1, 1,057.9 ms | never |
+| Treasure show, computer window | 2 of 3 | the show's stage `summary`, 3 in one | 794.1 ms; 739.8 ms (strip) | never |
+| Treasure show, upright phone | 2 of 2 | `summary`, 3 in one | 912.6 ms; 1,010.4 ms (strip) | never |
+| the revive prompt, computer window | 1 of 1 | its second picture, 3 in one | 755.3 ms | never |
+
+- WITH THE STAGES OFF (`line=off`, the level loaded whole, nothing sent) the hand's longest picture on the upright phone was 928.0 and 981.4 ms (2 runs that stood of 3): the long picture under a hand is the hand's own on this machine, with the stages or without. STATED before on 753d03b3 (817 to 840 ms on the computer window), MEASURED again here on the phone.
+- The retry (computer window, `line=on`): the first step 976.1 ms after the press, 1 picture with the land waited for, the first stage stood and sent at 957.2 ms.
+- WHERE THE LONG PICTURE FALLS, SEEN in the four strips (pipeline/art/proof/): under the Treasure show the picture that stands on the glass through the long one is the summary with its COLLECT, whole (both windows). Under the hand it is the three cards whole, BUT THE FOUR BUTTONS UNDER THEM (Reroll, Hold, Banish, Skip) ARE STILL DIM in it and whole in the picture after: at the hand's moment `rest` the buttons' own lighting still runs. STATED from the strips; I did not read the page's code of that lighting. The door does what the ruling says (input opened); the page's word of rest is the screens app builder's to give in his two lines, and it can wait for the buttons too (QUESTION 1 of the mail).
+
+### (3) THE LAST RESORT, MEASURED (the stall Pause's switch off, so that the machine's own Pause does not cut the run; 2 runs a window)
+
+| window | most sheets in one picture | the sending pictures, ms | the picture of leaving | all sent after the hour | around the lord's standing | sent with the lord |
+|---|---|---|---|---|---|---|
+| computer window, run 1 | 1 | 246.6, 248.5, 231.6, 226.6 | 286.2 ms | 1,166.3 ms | 371.3 ms | 0 |
+| computer window, run 2 | 1 | 35.8, 487.5, 11.4, 227.6 | 528.7 ms | 1,098.4 ms | 398.4 ms | 0 |
+| upright phone, run 1 | 1 | 334.9, 401.7, 377.6, 330.2 | 395.6 ms | 1,517.1 ms | 389.0 ms | 0 |
+| upright phone, run 2 | 1 | 357.5, 403.5, 387.7, 368.5 | 386.9 ms | 1,602.9 ms | 382.9 ms | 0 |
+
+BEFORE (753d03b3, the section below: all in one picture at the warning's first step): 560 to 672 ms on the computer window, 760 to 779 ms on the upright phone. AFTER: the longest sending picture 248.5 and 487.5 ms on the computer window, 401.7 and 403.5 ms on the phone, the length of an ordinary picture of this machine or near it; every sheet stood 1.1 to 1.6 s after the hour, inside the warning's length (180 ticks), and nothing was left to send when the lord stood.
+
+### FOUND, not of the stages: THE GAME PAUSES ITSELF EARLY IN A RIDE ON THIS MACHINE
+
+In 5 of 16 runs of the probe with the stages on, and in 1 of 3 with the stages OFF, the game paused itself (the stall Pause; `selfPause` 0.55 to 0.73 s) at tick 3 to 62 of LA1.10, before the screen the probe waited for could stand; the run then stood under the Pause's menu. On 0f799e40 it was 4 of 12. On 753d03b3 with the first cut of this work (round T58's tree) it was 2 of 19 (counted from that measure's records, both on the upright phone). The counts are small; that it is more often on this head is NOT shown. It is this software machine's (its ordinary picture is near the stall line already); whether a device meets it is UNKNOWN. It is the kin of the pause found after the Treasure show (the lead's ruling of 2:35 AM, (4)); my reading, not measured: the first hand made ahead in a ride (the cost the lead named at 6:10 AM) lengthens an early picture over the stall line here.
+
+### SAID AS IT WAS
+
+- A lazy fetch of mine ran BESIDE the measure from 6:21 to about 6:32 AM, against my own rule: a loop that wrote out the proof files of the head was not stopped by my `pkill` and went on fetching blobs while tsc, pack --check, the build, the boot marks, bitmaps, lost-context and the first minutes of the list ran. None of those is a measure of time; all passed; the played check and every probe ran after it had ended.
+- The disk: that loop wrote out all 2,509 proof files of the head (assets-src 5.5 GB) and their blobs into .git; free fell from 9,892 MB to 5,136 MB. The written-out files are removed before the commit by my rule; the blobs stay (no gc, by the rule).
+
+### NOT RUN
+
+- `npm test` whole: my list above only. `npm run kit`: never mine.
+- The last resort with the stall Pause's switch ON on the merged tree (it ran on 753d03b3 only; noisy there by the machine's own Pauses). The iPad and the sideways phone in the probe (the played check rides all four windows; the probe rode the computer window and the upright phone).
+- No device, no hardware drawing: every length above is software drawing.
+- `node src/app/doorways/picture-memory.mjs` to write the TSV: not run, no packed file changed; the TSV is the head's.
+
+### Proof pictures (pipeline/art/proof/; the four older strips of df335070 stay beside them as the BEFORE)
+
+- `Dusk Knight - staged loading, sent at rest under a Level Up hand, computer window - 6784x592.png`
+- `Dusk Knight - staged loading, sent at rest under a Level Up hand, upright phone - 2162x812.png`
+- `Dusk Knight - staged loading, sent past the reveal of the Treasure show, computer window - 6784x592.png`
+- `Dusk Knight - staged loading, sent past the reveal of the Treasure show, upright phone - 2162x812.png`
+
 ## THE CURE OF TWO REDS ON THE HEAD ON TRIAL: THE STAGES' PROBE AND ITS DEV BUILD LEAVE src/ (agent/world-sheets-cure, ONE commit over 271d88f1ac4af04052634cacaabe3998104f5d39; the lead's order of 4:35 AM MT Dec 8; written 4:52 AM MT, clock read)
 
 **The fault was mine.** c08f1d57 (staged loading) laid a probe that times its own work, and the dev build beside it, under `src/world/sheets/dev/`. `tests/no-clock.test.ts` searches every file of `src/` for a clock of the machine; `tests/sim/cards/outside-rides.test.ts` walks every `dev` folder for a ride outside the player's way. Neither test was in the list I measured before the hand-in of 753d03b3 (my list names its folders; NOT the whole `npm test`, as that hand-in said). Both were red on the head on trial for that one reason.
