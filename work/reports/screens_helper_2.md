@@ -4,6 +4,69 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## A LEVEL WON TELLS ITS FEATURED EVENT, LR129 (Dec 8, 2026, 9:27 AM MT, clock read)
+
+The lead's ruling of Dec 8, 7:49 AM on my point 11: "a cleared level without its FEATURED EVENT row is A FAULT
+AGAINST LR129, and its cure is YOURS ... (a) a CLEARED level that has a featured event by LR129 or holds a weapon
+is shown on level_cleared_found_not_approved, the found row taken off and its room closed where the level holds
+none ... (b) a cleared level with neither (Keep Levels 2 and 3) STAYS on the plannings level_cleared ... (c) OPEN
+levels stay". NOT APPROVED: Brandon has seen none of it. It stands on the O2069 sha (c535f090), as ruled.
+
+THE COMMITS over c535f090347cf3a49bbfb43c556eeb977ff34091:
+- 28fa2819bc0bfe4941acee146972f2f5095c69b9 RED: `tests/ui/binders/land_view-event.test.ts` (new); MEASURED alone
+  4 tests, 3 failed, 1 passed: "70 faults on 78 levels won that have an event ... LA1.1 won, level_cleared: its
+  files hold no row of the event".
+- 4e1bddace2c77b483dc44ff1d67f75769d77d959 GREEN: `momentOf`, and two lines of two tests of mine.
+- this report.
+
+WHAT IS BUILT:
+- `src/ui/binders/land_view.ts`, `momentOf`: ONE condition, so (b) is kept as ruled and I did not take every
+  level won on my file. A level won is `level_cleared_found_not_approved` where it holds a weapon OR has an event
+  (`featuredKey`: the binder's reading of the plan's own table, the same that fills the row); else the planning's
+  `level_cleared`. A level to win and a locked level are as they were. Nothing else: the binder's `lay` already
+  takes the found row off and closes its room on a level that holds none, and already writes the event's words.
+- MEASURED by the test's own line: 80 levels won read; no event on LA1 level 2 and LA1 level 3 (so LR129's two,
+  found from the data and typed nowhere); an event and no weapon on 70; an event and a weapon on 8.
+- `tests/ui/binders/land_view-event.test.ts`, 4 tests: what is read; (a) every level won that has an event stands
+  on files that hold the row, one of each window and Text size, and the panel shows the head, the event's own
+  words and the line of a level won; (a) where it holds no weapon the found row is off, no rule begins the rows,
+  no two rules meet, no stretch stands emptier than the file composed its widest, the pane's box does not move;
+  (b) a level won with neither stays on the planning's moment and only such a level stands there, (c) a level to
+  win that holds no weapon stays on files that hold no found row.
+- TWO LINES OF MY OWN TESTS MOVED WITH THE RULING (said, as a test's model that moves must be):
+  `land_view-found.test.ts`, the routing clause: a level won that holds no weapon is on files that hold no found
+  row only where it has no event; `land_view-road.test.ts` l.134: the first level won is on the build's file.
+
+THE STILLS (scratch, not committed; the road's look, a save that has won levels 1 to 4 of the first land; the
+script stops where a pair that must differ does not, and where a pair that must not differ does). Level 4 won
+(its event, no weapon), before c535f090 and after, in the four windows:
+- event-wide.jpg: before no row; after FEATURED EVENT and its words between the line of a level won and BOSSES;
+  62,798 px differ.
+- event-ipad.jpg: the same; 117,390 px differ.
+- event-phoneSideways.jpg: the same; 119,193 px differ. FOR THE LEAD'S LOOK: this pane scrolled before (its bar
+  stands in both stills); with the event's block over them the third boss and LENGTH lie under the fold now.
+- event-phoneUpright.jpg: the same; 1,050,011 px differ. FOR THE LEAD'S LOOK: on the upright phone the build's
+  file composes a TALLER panel than the planning's (it was composed with room for the found row and the event),
+  so the panel begins higher; with the found row off, the rows close up and the spare room stands between LENGTH
+  and START. It is the frame Level 5 won already wears since 5856cb61.
+- level2-wide.jpg, level2-ipad.jpg, level2-phoneSideways.jpg, level2-phoneUpright.jpg: Level 2 won (no event, no
+  weapon): 0 px differ in each of the four windows, the planning's case as it was.
+
+MEASURED on 4e1bddac plus this report:
+- THE LIST (the same paths), on 4e1bddac: 372 files: 368 passed, 3 failed, 1 skipped; 4,490 tests: 4,461 passed,
+  3 failed, 21 expected to fail, 5 skipped. THE THREE REDS BY NAME, the same three as on c535f090, none of a
+  file of mine: `tests/tools/parts-screens.test.ts` and `tests/world/kit/ui_kit.owed.test.ts` (the two made
+  files of the cut), `tests/world/kit/ui_kit.lay.test.ts` row (k) (the lead: cured by KIT 119 8b6a50de, which is
+  not under this head).
+- `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0;
+  `node src/ui/carry-layouts.mjs --check` exit 0; `node tools/skips.mjs --check` exit 0. The tree clean after.
+- No file of a layout, no carry and no asked_by moved. src/data/MANIFEST.json did not move. No ride stored, none
+  moved.
+
+PICKS: none new of the game's.
+
+NOT DONE: the named row after the reveal (`menu.land.found_named`, LR418), as before, waits for the lead's word.
+
 ## THE HEAD'S ROW AND THE BUY PROMPT'S PRICE BY THEIR INK, O2069 (Dec 8, 2026, 8:41 AM MT, clock read)
 
 The lead's order of Dec 8, 6:57 AM (the two offs of screens_helper_3's WORDS-MIDDLE rev 3, 8fc9c6cf) and his
