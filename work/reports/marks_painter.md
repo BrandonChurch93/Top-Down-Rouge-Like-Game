@@ -22,6 +22,39 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 162: the rows of foes that stand close and carry THE SAME WORDS, HELD stills, one sheet, the dev page alone (6:55 AM MT, Dec 8, 2026; 7,285 working minutes; takes 0 made, 0 kept)
+
+My own next row, named in the mail of MARKS 161 (6:37 AM MT Dec 8: "the same sheet with neighbours that carry the SAME words (one weapon on a huddle), HELD, dev page alone"); no answer of the lead had come when it was built (his rule: "if I have given you no next row, name yours in one line and build it"). Built over MARKS 161 (0d67af62568a8e1c4db23beed3b95f5afff102b7), over MARKS 160 (eddf6d9c, taken), over main 17fae1689f179d3a9914e6574024154ef6e00274. Nothing of the game moves: files of `src/world/marks/dev/`, one test, one proof.
+
+WHAT IT HOLDS
+- `src/world/marks/dev/status-lay.ts`: `STATUS_CLOSE.same`, six groups of three plain hounds, every hound of a group with its neighbours' words and stacks: side by side Burn; Burn, Shock; Bleed, Burn, Shock; Chill with two pips; one behind the other Burn; Burn, Shock. `layStatusClose(..., same)` lays that list. PICK (mine; no line of the plan names a huddle): these six, since they hold one, two and three words side by side, the pips, and the one-mark column that MARKS 161 named NOT SHOWN.
+- `pack-state.ts` (Asked.close `same`), `pack.ts` (`statusClose(same)`), `status-still.mjs` (`--close same`; FACTS says `closeSame`), `status-close-sheet.py` (reads which list its stills are of; stops where a group of the list `same` carries other words; names each group's words).
+- `src/world/marks/dev/status-close-same-faults.txt`: my own look by the kinds of kit/FAULTS.md, laid on the sheet.
+- `tests/world/marks/status-close-same.test.ts` (4 clauses): the list; the lay; the words, `only`, the stacks; the lay of MARKS 161 stands.
+- The sheet: `assets-src/marks/proof/Dusk Knight - the rows of foes that stand close and carry the same words, as drawn and with the marks under another's painted, the computer and the upright phone, the widest view, look B, the blue pips, HELD - 1280x7145.png` (2,996,253 bytes: under 3 MB by little).
+
+RED FIRST. e09c4d50ad RED: the quick list of four files 22 passed / 2 failed / 0 skipped (the list there, the lay not answering `same`; the list's own clause and the guard of the lay of 161 pass under the stub). 4d309a4573 GREEN: five files (with tests/sim/cards/outside-rides.test.ts) 75 / 0 / 0. The guard's bite shown by an edit of pack-state.ts put back (`same` handed always: 4 failed / 71 passed). 4b6faeba3b: the page, the still tool, the sheet script, the sheet. A SLIP OF MINE, mended before any push: the RED commit was first made with a line "tsc exit 0" over a tree whose test did not compile (two type errors in the new test file); I mended the file, read tsc exit 0, and made that one commit anew before it left my machine (no push held it).
+
+MEASURED on the handed tree
+- THE LIST (alone, niced, nothing beside it): 227 files, 3,641 passed / 0 failed / 0 skipped, 220.65 s (161 was 226 files, 3,636: one file and five clauses more; four are the new file's; where the fifth is counted I did not look: UNKNOWN). tsc exit 0. build exit 0. Free space 5230 MB.
+- The 40 stills made anew on the committed tree (HELD, exit 0) and the sheet made anew from them: the committed sheet, 0 pixels differ (1280x7145).
+- The sheet of MARKS 161 made again by the changed script from its kept stills: the committed file byte for byte.
+- src/data/MANIFEST.json not moved. No stored ride moves (dev page alone); stored rides NOT PLAYED.
+
+WHAT THE SHEET SAYS (MEASURED from the drawn pictures; HELD; look B, the blue pips, the widest view, the grass; EVEN; computer mark 32 px and hounds 34.6 px apart, upright phone 42 px and 41.7 px)
+- SIDE BY SIDE, ONE MARK EACH (Burn; Chill with two pips): 3 of 3 drawn as alone, both windows.
+- SIDE BY SIDE, Burn and Shock on each (6 marks): 2 as alone, 2 in part, 2 by half and more, both windows: the Shock of the first hound (89% computer, 92% phone) and of the second (87%, 92%) lies under the next hound's Burn; 23% of the marks' pixels hidden. THE ROW READS Burn, Burn, Burn, Shock.
+- SIDE BY SIDE, Bleed, Burn and Shock on each (9 marks): 2 / 5 / 2, both windows (worst the Shock of the first hound, 90% / 95%); 31% / 34% hidden. The row reads Bleed, two Bleeds each on a Burn, Burn, Shock.
+- ONE BEHIND THE OTHER: no mark under another's; 66% / 64% (one mark each) and 65% / 61% (two each) of the marks' pixels in another foe's picture box.
+- WHY (STATED, a reckoning, not held by a test): a mark's place in the row and the nearest two hounds may stand are almost one length (a mark 32 px and its gap against 34.6 px between hounds on the computer), so the second mark of a hound falls on the first mark of its neighbour.
+- BY THE KINDS OF kit/FAULTS.md: ONE THING READS AS ANOTHER (three hounds that burn and are shocked read as three that burn and one that is shocked); PARTS PASS THROUGH EACH OTHER (marks on marks; marks on the foes behind). What reads right: every WORD a huddle carries is seen somewhere in its row; what is lost is how many carry it, and who. The pips of neighbours' Chills stand against each other and read as one chain, most on the phone.
+
+WHAT IT MEANS FOR THE QUESTION OF MARKS 161 (my pick there stands: no mend built before Brandon sees the two sheets): this sheet speaks for offer (b), a huddle's rows laid as ONE row with each word once, since with the same words nothing true is lost by it but the count, which the rows as drawn do not give either. NOT built.
+
+NOT DONE: no mend; stacks of Chill that differ between neighbours; elites and boars; more than three foes; motion; a pale ground; the nearest view, the iPad, the sideways phone; no test of the dev page's own wiring nor of the sheet script; nothing wired into the scenes; real GPU UNKNOWN (software, SwiftShader); the whole npm test NOT RUN; stored rides NOT PLAYED; I record nothing.
+LOOKED AT at true size, in crops of 1000 px and less: the left 1000 px of the whole sheet (head, both windows, every group), the head and the foot at their full breadth, the right of two slices of the computer's part. NOT looked at: the right-hand 280 px of the other slices (their lines are of the kinds seen to fit); the single stills one by one.
+
+
 ## MARKS 161: the rows of foes that stand close, HELD stills, one sheet, the dev page alone (6:36 AM MT, Dec 8, 2026; 7,266 working minutes; takes 0 made, 0 kept)
 
 The lead's yes of 6:10 AM MT Dec 8 ("MARKS 161 (the rows of two foes that stand close, HELD stills, one sheet, dev page alone): yes"). Built over MARKS 160 (eddf6d9c42ba67c618bd5185c0b037e58a48e833, TAKEN for the round after at 6:32 AM), which lies over main 17fae1689f179d3a9914e6574024154ef6e00274. Nothing of the game moves: every file is of `src/world/marks/dev/`, one test, one proof.
