@@ -22,6 +22,91 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 154: WHOLE PIXELS BY STEPS, RED FIRST ON THE DEV PAGE: THE TIGHT GAP OF MARKS 153 MENDED AT THE PLAN'S 16 PX, NOTHING CHANGED AT 24 PX; THE GAPS DRAWN STILL NOT EVEN TO THE PIXEL; NO SHEET MAILED; A LOOK IN NO ROUND, DEV ALONE (written 4:17 AM MT, Dec 8, 2026, clock read)
+
+My own next row, named in the mail of MARKS 153 (3:58 AM): "whole with the gaps even to the pixel, red first,
+proved at 16 and at 24". No word of the lead on MARKS 153 had come when this was written.
+
+WHAT I NAMED AND DID NOT REACH, said first: the gaps drawn are NOT even to the pixel, at 16 or at 24. What is
+built is the half of it that a rounding of places can give: each gap within half a pixel of the way's.
+
+MEASURED on the tree of a5a99579 (the last commit of code; the commit after it adds this report alone), each
+run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 222 files, 3,613 passed / 0 failed / 0 skipped, 208.58 s (out/work/marks/run/m154-list.log, exit 0).
+  Five more than MARKS 153: the 4 clauses of the new file and its one clause of tests/world/marks/limits.test.ts.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m154-build.log).
+- RED 9fee014d: 5 files, 130 passed / 4 failed (the 4 clauses of the new file, each red under the stub); tsc 0.
+  GREEN 400175a3: the quick list, 27 files, 318 passed / 0 failed / 0 skipped, 18.33 s; tsc 0.
+  The clauses bite: with `steps` made the same as `places` by hand, clauses 1 and 3 fail (then put back).
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- src/data/MANIFEST.json does not move (no difference from main 17fae168). No stored ride moves.
+- Free space: 5,554 MB after the build.
+
+WHAT IT HOLDS (src/world/marks/ and tests/world/marks/ alone; nothing wired; the game's row is not touched):
+- dev/status-bar.ts: `BAR_ROW_WHOLES = ['places', 'steps']`; `whole` of barRowPlaces and layBarRow is a yes or
+  a word. A yes or `places` is MARKS 153 as it was. `steps`: the step from each mark to the next is the nearest
+  whole number of pixels to the way's own step, so each mark is still a whole number of pixels from where it
+  stands as a row of one (the very picture in every row) and each gap is within half a pixel of the way's. A
+  word that is none, or no word, lays the row as without.
+- THE PRICE, held by the test: the roundings add up, so a mark may stand half a pixel from its place in the
+  way for each mark before it.
+- tests/world/marks/status-bar-steps.test.ts (4 clauses, LIMIT_MS 30000 of its own).
+- The plumbing of the dev page (pack-state.ts, pack.ts, status-hand.ts, status-still.mjs `--bar-steps`).
+- dev/status-bar-whole-sheet.py: `--steps` (a third row beside as now and by places, with its own proofs) and
+  `--proofs` (the proofs and their figures, no sheet). Without `--steps` it makes the sheet of MARKS 153 again
+  the same pixels: MEASURED (the two files compared pixel for pixel, 1092x2524).
+- dev/status-bar-steps-faults.txt: what a fresh eye would fault.
+
+THE FIGURES, MEASURED by the script's proofs read back from the drawn pictures (100 stills at each chip, every
+one HELD, of one bar, the three ways; logs m154-sheet.log for 24 px, m154-sheet-plan.log for 16 px), way C:
+- AT 24 px (the middle chip): by places and by steps are ONE picture in all 6 rows proved. Steps changes
+  nothing there. The gaps drawn, of the 5 rows of three marks and more: every gap of a row one number in 4 rows
+  as now, in 0 by places, in 0 by steps (a gap of 4 beside gaps of 5).
+- AT 16 px (the plan's chip): by steps 2 of the 6 rows are another picture than by places (the two rows with
+  Chill). Every gap of a row one number: 1 row of 5 as now, 3 by places, 4 by steps. The most between the least
+  and the greatest gap of a row: as now 1 px, by places 2, by steps 1. Gaps seen: as now 3 and 4; by places 2,
+  3 and 4; by steps 3 and 4. The row of five: as now 3,4,3,3; by places 3,4,3,2; by steps 3,4,3,3.
+- By steps every mark of every row is told by its own pixels, drawn as broad and as high as alone, a whole
+  number of columns off to the pixel (the very pixels no fewer than 30 in 100 at 16 px, 22 in 100 at 24 px);
+  each step within 0.482 px (16) and 0.498 px (24) of the step as now; a mark at most 0.800 px (16) and
+  0.776 px (24) from its place as now.
+- As now at 16 px, as in MARKS 153: 2 of 60 marks not told by their pixels (Shock, half a pixel off).
+
+WHY THE GAPS DRAWN ARE NOT EVEN (READ from the figures, not tested further): the way's gap is no whole number
+of pixels (STATED: barEvenGap of a chip), and a mark on a whole pixel is drawn as broad as alone, a pixel
+broader than the soft mark as now (Rot 21 and 20 at 24 px), which eats a pixel of the gap beside it. To make
+every drawn gap one number the row would have to be laid by the drawn edges of each mark alone, and it would
+then leave the way's places by more than half a pixel. NOT BUILT. My pick: not to build it; by my eye the one
+pixel is not caught at true size.
+
+THE SHEET: none mailed and none committed. At 24 px a sheet of places and steps would be twice the same picture
+(the script refuses it). The sheet that shows the difference is of 16 px on the computer, and a sheet of 16 px
+goes only by the lead's word (3:44 AM): it is made, HELD, proved, 918x3098, and lies uncommitted in
+out/work/marks/b/bar/s154-plan/. LOOKED AT by me: its head and its last two rows at true size; its two middle
+rows not.
+
+WHAT A FRESH EYE WOULD FAULT (the painter's eye on that sheet; kinds of kit/FAULTS.md):
+- visible seam or edge: at 16 px a gap of 4 px between Burn and Chill beside gaps of 3, in all three rows of
+  the sheet; at 24 px with whole a gap of 4 beside gaps of 5. Not caught at true size by my eye.
+- blurry where it should be sharp: as now at 16 px Shock is soft where it stands half a pixel off (five times
+  larger its arms are grey and a pixel thicker); on whole pixels of either word it is as alone.
+- flicker or pop, NOT SHOWN: the price of steps is in motion alone; no motion is made.
+
+PICKS (mine; dev alone):
+- `whole` stays an OFFER in both words; the working way is C as now (the lead's ruling, 3:31 AM, point 1).
+- Of the two words `steps` is the better: never a tighter gap than by places in the rows proved, and the same
+  picture where they do not differ.
+- By the chip: at 16 px on the computer (the plan's, the size of the built row by the lead's word of 3:44 AM)
+  `steps` is the best of the three pictures; at 24 px as now is (its gaps are the most even and the softness is
+  slight).
+- No third word that lays by drawn edges.
+
+NOT DONE: nothing wired; the game's row under the bar (ordered of screens_helper_3; I build nothing in src/ui);
+the iPad and the phones; motion; the row over a foe; the pips not mended (ruled); the real GPU UNKNOWN (drawn
+in software); the whole npm test NOT RUN.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes: 7,127.
+
 ## MARKS 153: THE PLACES OF A ROW UNDER A BOSS'S BAR ON WHOLE PIXELS, RED FIRST ON THE DEV PAGE; ONE HELD SHEET; THE SAME PROOFS AT THE PLAN'S 16 PX; A LOOK IN NO ROUND, DEV ALONE (written 3:57 AM MT, Dec 8, 2026, clock read)
 
 My next row, named in the mail of MARKS 152 and said YES by the lead (3:31 AM, point 5: "the places on whole
