@@ -268,7 +268,7 @@ export interface Asked {
   /** With `bar`: true, the stand-in's bar at its named low share of health (dev/status-bar.ts, BAR_LOW; MARKS 141), the fill ending to the left of the row; left out, the share the UI's layout names. */
   barLow?: boolean;
   /** With `bar`: the way of the bar's row (dev/status-bar.ts, BAR_ROW_WAYS; MARKS 143, an offer): `kept`, a place kept for each of the five; `left` (MARKS 147), the row grown from the left end of the five; `edge` (MARKS 148), the row grown from the bar's own left end; `flush` (MARKS 149), that row with what is drawn of its first mark at the bar's left edge; left out or `close`, the row as it is laid now. */
-  barWay?: 'close' | 'kept' | 'left' | 'edge' | 'flush';
+  barWay?: 'close' | 'kept' | 'left' | 'edge' | 'flush' | 'even' | 'level';
   /** With `bar`: an order of the row drawer's own by name (dev/status-bar.ts, BAR_ROW_ORDERS; MARKS 149, an offer): `calm`, Rot, Burn, Bleed, Chill, Shock; left out or `contract`, the row's own order. */
   barOrder?: 'contract' | 'calm';
   /**

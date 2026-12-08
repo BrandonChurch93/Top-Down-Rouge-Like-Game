@@ -19,7 +19,7 @@ import sideways from '../../../ui/layouts/boss_bar/bar_giant_sideways_phone.json
 import upright from '../../../ui/layouts/boss_bar/bar_giant_upright_phone.json';
 import { FAMILIES, referenceSize, type Family } from '../../../ui/window-rule';
 import { frameInfo } from '../../index';
-import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, layStatusRow, statusChipSizeL, statusFrame, statusMarkBox, statusMarkSizeL, statusPictureBox, statusPipCount, statusPipParts, statusRowFootUnder, statusRowOf, type StatusBox, type StatusMarkLook, type StatusPipLook, type StatusStacks } from '../status';
+import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, layStatusRow, statusChipSizeL, statusFrame, statusMarkBox, statusMarkSizeL, statusPictureBox, statusPipCount, statusPipMost, statusPipParts, statusRowFootUnder, statusRowOf, type StatusBox, type StatusMarkLook, type StatusPipLook, type StatusStacks } from '../status';
 
 /** What this page reads of a layout of the UI: an element's name, its box in points (left, top, breadth, height) and, of a bar's fill, its share. */
 interface Laid { readonly name?: string; readonly box?: readonly number[]; readonly amount?: number; readonly children?: readonly Laid[] }
@@ -175,9 +175,19 @@ export function barStripPaint(tone?: string): { colour: number; alpha: number } 
  * (barMarkBox) at the left edge of the stand-in's bar. A staying mark moves at the very changes it moves
  * with `edge`; where the first mark goes or a new first comes, by the whole step and the difference of the
  * two firsts' bare edges. No strip goes with it.
+ * `even` (MARKS 151, a sixth offer; the lead's YES of Dec 8, 2026, 2:35 AM MT; the fault seen on the sheets
+ * of MARKS 149: the marks stand a chip's step apart by their middles but are not as broad as each other, so
+ * the narrow drop leaves more bare room beside it than the others): the row of `flush` with one length
+ * (barEvenGap) between the ROOMS (barMarkRoom) of two neighbours. A staying mark moves at the very changes it
+ * moves with `flush`, by the room of the mark that began or ended and the one length.
+ * `level` (MARKS 151, a seventh offer; the fault seen there: each mark stands on the middle of its chip, and
+ * they are not as high as each other, so their tops stand at different depths under the bar's straight
+ * foot): `even`, and each mark lifted (barRowLift) so that the top of what is drawn of it stands at the top
+ * of its chip, one line, the row's own gap under the bar. Their feet are then less level than before.
+ * No strip goes with either.
  * An offer for the bar alone: the row over a foe is not touched. The game's row under the bar is the UI's.
  */
-export const BAR_ROW_WAYS = ['close', 'kept', 'left', 'edge', 'flush'] as const;
+export const BAR_ROW_WAYS = ['close', 'kept', 'left', 'edge', 'flush', 'even', 'level'] as const;
 export type BarRowWay = (typeof BAR_ROW_WAYS)[number];
 /**
  * AN ORDER OF THE ROW DRAWER'S OWN, BY NAME (MARKS 149, an offer on this page alone; the lead's order of Dec
@@ -214,20 +224,32 @@ export function barMarkBox(look: StatusMarkLook, pictured = false, count = 0, pi
   }
   return x0 === mark.x0 && x1 === mark.x1 && y0 === mark.y0 && y1 === mark.y1 ? mark : { x0, y0, x1, y1 };
 }
-/** RED (MARKS 151): a stub, the room of a mark is not yet built. */
+/**
+ * THE ROOM OF A MARK IN A ROW OF EVEN GAPS (MARKS 151): the box about what is drawn of it and the most pips
+ * it may carry, in the look `pip`: one breadth for a mark whatever stacks it bears, so that no mark of a row
+ * moves as Chill's stacks grow.
+ */
 export function barMarkRoom(look: StatusMarkLook, pictured = false, pip: StatusPipLook = STATUS_PIP.look): StatusBox {
-  void pip;
-  return barMarkBox(look, pictured);
+  return barMarkBox(look, pictured, statusPipMost(look), pip);
 }
-/** RED (MARKS 151): a stub, the one length is not yet built. */
+/**
+ * THE ONE LENGTH BETWEEN THE ROOMS OF TWO NEIGHBOURS IN A ROW OF EVEN GAPS (MARKS 151), in shares of the
+ * chip: the least room the chip's row (a step of a chip and the row's gap from middle to middle) leaves
+ * between two different marks of the five. PICK: no two marks stand nearer than the nearest two do in the row
+ * as it is laid now; no length is typed.
+ */
 export function barEvenGap(pictured = false): number {
-  void pictured;
-  return 0;
+  let least = Infinity;
+  for (const a of STATUS_MARK_LOOKS) for (const b of STATUS_MARK_LOOKS) if (a !== b) least = Math.min(least, 1 + STATUS_MARK.gap - barMarkRoom(a, pictured).x1 + barMarkRoom(b, pictured).x0);
+  return least;
 }
-/** RED (MARKS 151): a stub, no mark is lifted yet. */
+/**
+ * HOW FAR A MARK IS LIFTED IN A ROW WITH THE TOPS LEVEL (MARKS 151), in shares of the chip: so that the top of
+ * what is drawn of it stands at the top of its chip (a mark stands on the middle of its chip, and its box
+ * reaches as far up from there as it is high). A mark's own: it does not change with the row.
+ */
 export function barRowLift(look: StatusMarkLook, pictured = false): number {
-  void look; void pictured;
-  return 0;
+  return barMarkBox(look, pictured).y0 + 1 / 2;
 }
 /**
  * The middle, in L of the field, of each mark of `shown` under the bar, in the row's order, in a way (none,
@@ -246,6 +268,16 @@ export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthP
   if (way === 'edge') return row.map((look, i) => ({ look, x: place.left + place.size / 2 + pitch * i }));
   // `flush`: the left edge of what is drawn of the first mark, its pips with it, is the bar's (`pictured`: from the pictures).
   if (way === 'flush') return row.map((look, i) => ({ look, x: place.left - barMarkBox(row[0]!, pictured, statusPipCount(row[0]!, (stacks ?? {})[row[0]!]), pip).x0 * place.size + pitch * i }));
+  // `even`, `level`: the first as with `flush`; each next mark's room begins the one length after the room before it.
+  if (way === 'even' || way === 'level') {
+    let from = place.left;
+    return row.map((look, i) => {
+      const room = barMarkRoom(look, pictured, pip);
+      const x = from - (i === 0 ? barMarkBox(look, pictured, statusPipCount(look, (stacks ?? {})[look]), pip) : room).x0 * place.size;
+      from = x + (room.x1 + barEvenGap(pictured)) * place.size;
+      return { look, x };
+    });
+  }
   // `left`: the left end is that of the row of five, and a mark's place its number in the row shown.
   const first = place.x - (pitch * ((way === 'left' ? STATUS_MARK_LOOKS : places).length - 1)) / 2;
   return row.map((look) => ({ look, x: first + pitch * places.indexOf(look) }));
@@ -260,6 +292,8 @@ export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthP
  * each mark at its place of the row grown from the left end of the five, the strip as with `kept`; `edge`:
  * each mark at its place of the row grown from the bar's own left end, and no strip; `flush`: the same
  * with what is drawn of the first mark at the bar's left edge (by code, or from the pictures with `pictured`).
+ * `even`: that row with one length between two neighbours' rooms; `level`: `even` with each mark lifted so
+ * that the tops are one line (MARKS 151).
  * `order` (BAR_ROW_ORDERS by name; MARKS 149, an offer): the row's marks in that order, in every way; none,
  * or `contract`: the row as it is.
  * Gives whether the bar was laid and the marks of the row.
@@ -273,8 +307,9 @@ export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'w
   box(on.stand.bar, PAINT.track, PAINT.trackAlpha);
   box(on.stand.fill, PAINT.fill, 1);
   const tone = strip === true ? BAR_STRIPS[0] : BAR_STRIPS.find((name) => name === strip);
-  const kept = way === 'kept' || way === 'left' || way === 'edge' || way === 'flush';
-  const under = tone === undefined || way === 'edge' || way === 'flush' ? null : barStripBox(sink, view, kept && statusRowOf(shown).length > 0 ? STATUS_MARK_LOOKS : shown, chip);
+  const bare = way === 'edge' || way === 'flush' || way === 'even' || way === 'level';
+  const kept = way === 'kept' || way === 'left' || bare;
+  const under = tone === undefined || bare ? null : barStripBox(sink, view, kept && statusRowOf(shown).length > 0 ? STATUS_MARK_LOOKS : shown, chip);
   if (under !== null) {
     const paint = barStripPaint(tone);
     sink.add('box', under.x, under.y, under.w, under.h, 0, paint.colour, paint.alpha);
@@ -284,6 +319,7 @@ export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'w
   // Kept places, the row from a kept left end or from the bar's, and a row in an order of the drawer's own: each mark a row of one about its own place, laid by the game's own rule of a row.
   let marks = 0;
   // A sink that lays no picture lays the marks by code: the row is then set by the code's boxes.
-  for (const m of barRowPlaces(sink, view, shown, chip, way, pictured && sink.picture !== undefined, order, stacks, pip)) marks += layStatusRow(sink, [m.look], m.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
+  const drawn = pictured && sink.picture !== undefined;
+  for (const m of barRowPlaces(sink, view, shown, chip, way, drawn, order, stacks, pip)) marks += layStatusRow(sink, [m.look], m.x, place.foot - (way === 'level' ? barRowLift(m.look, drawn) * place.size : 0), place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
   return { bar: true, marks };
 }
