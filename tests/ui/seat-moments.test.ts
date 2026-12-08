@@ -8,6 +8,12 @@
 //   (iv)  on every moment: the socket and its rule inside the plate, the icon inside the socket, the rule after
 //         the socket, the word (and the line under it) after the rule and inside its plate, nothing else of
 //         the plate under the socket or the rule, no socket astray.
+//   THE ROOM AFTER THE RULE (the lead's order of Dec 8, 2026, 12:16 AM MT, on LEVEL SELECT of the sideways
+//         phone's Main Menu, which stood hard right with its last letter on the plate's rivet): "the ink's middle
+//         of a pushed word, and of the line under it, on the middle of the room between rule plus gap and the end
+//         of the plate's face, within 1 px by the painter's own figures; no ink on a rivet or stud"; "one measure
+//         over every seated button in the four windows ...: how many words move, by how much at most, none made
+//         smaller, none on a rivet". A word that room does not hold at its size is counted and named, not moved.
 // The seat is the kit's own where the committed register holds one; else a made-up one laid over the committed
 // register, so the walk is never empty. The made-up shares below are no number of the game: the kit's row
 // alone says where the seat of the game stands (src/ui/kit-register.ts `SeatWord`).
@@ -19,10 +25,11 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import manifest from '../../src/ui/layouts/MANIFEST.json';
 import { screenSums } from '../../src/ui/carry-screen.mjs';
 import { compose, type Composed, type Item } from '../../src/ui/compose';
-import { addressOf, COMMITTED, readRegister, wellOf, type KitRegister, type Piece, type SeatWord } from '../../src/ui/kit-register';
+import { addressOf, COMMITTED, lay, readRegister, wellOf, type KitRegister, type Piece, type SeatWord } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
-import { growOf, HAIR_PX, seatIn, seatOf, type SeatOf } from '../../src/ui/seat';
+import { growOf, HAIR_PX, seatIn, seatOf, wordFrom, type SeatOf } from '../../src/ui/seat';
+import { capsOf, faceEnds, paintedClear, wordInk } from '../../src/ui/strip-words';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -152,6 +159,10 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     };
   });
 
+  /** What the walk of the first clause read of the room after the rule, for the clauses after it: the faults, the words pushed, those the room holds, and those by file. */
+  let roomWalk: { faults: string[]; pushed: number; held: number; heldIn: Map<string, number> } | null = null;
+  /** The two cases of the lead's order of Dec 8, 2026, 12:16 AM MT, by their carried files (the kit builder's stills of 12:24 AM MT are of the same two moments). */
+  const ROOM_CASES = ['main_menu/early_locked_sideways_phone.json', 'main_menu/second_tab_sideways_phone.json'];
   const asked = new Set<string>();
   const kitOf = (register: KitRegister): Kit => ({ register, texture: (address) => { asked.add(address); return pixi.Texture.WHITE; }, face: () => paint.STAND_IN_FACE, stamp: () => 1, ready: Promise.resolve(), faults: () => [] });
   type Node = { label: string; x: number; y: number; width: number; height: number; children?: Node[] };
@@ -196,7 +207,14 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     const of = seatOf(register)!;
     const RULE = `${of.part}:rule`;
     const faults: string[] = [];
-    const count = { files: 0, plates: 0, lines: 0, moved: 0, smaller: 0, smallerToday: 0, under: 0, led: 0, parted: 0, edges: 0, grown: 0 };
+    const count = { files: 0, plates: 0, lines: 0, moved: 0, smaller: 0, smallerToday: 0, under: 0, led: 0, parted: 0, edges: 0, grown: 0, pushed: 0, held: 0, heldLines: 0, onRivet: 0 };
+    /** THE ROOM AFTER THE RULE: the pushed words the room to the face's end does not hold at their size (laid as before), by window and word; how far the held ones stand from where the room to their box's end laid them, how far their ink's middle (and their lines') stands from the room's, and the least ground between an ink's end and what is painted on the face at its capitals' rows (a rivet), all in px of the family's own window. */
+    const notHeld = new Map<string, number>();
+    const cases = new Map<string, number>();
+    const roomFaults: string[] = [];
+    const heldIn = new Map<string, number>();
+    const after = { moved: 0, off: 0, lineOff: 0, ground: Number.POSITIVE_INFINITY };
+    const leanOf = (text: string, size: number, weight: number): number => { const ink = wordInk(text, size, weight); return ink === null ? 0 : (ink.left - ink.right) / 2; };
     const EDGE = `${of.part}:edge`;
     const windows = new Set<string>();
     const smaller: string[] = [];
@@ -273,6 +291,42 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
         if (fit < was - FINE) { count.smaller += 1; least = Math.min(least, fit / was); smaller.push(`${name} "${item.text}" to ${(fit / was).toFixed(3)}`); }
         const own = item.rect.x + (item.rect.width - box.width) / 2;
         if (Math.abs(box.x - own) > WHOLE_PX) count.moved += 1;
+        // THE ROOM AFTER THE RULE: a word set in the middle that its own room would lay before the rule's gap is pushed; it stands in the middle between
+        // the rule plus the gap and the inner rim of the plate's face, by its ink, where that room holds it at its size.
+        const laidPlate = plate.kind !== 'text' && plate.piece !== undefined ? lay(register, plate.piece, on) : null;
+        const faceEnd = laidPlate !== null ? faceEnds(laidPlate, on)?.right ?? null : null;
+        const to = faceEnd === null ? null : Math.min(right(item.rect), faceEnd);
+        const holdsIt = (width: number): boolean => to !== null && width <= to - laid.from + FINE;
+        const pushed = item.align === 'center' && own < laid.from - FINE;
+        const here = `${held.file.shape}, "${item.text}" on ${(plate.kind !== 'text' ? plate.piece?.part : undefined) ?? ''}`;
+        if (pushed) {
+          count.pushed += 1;
+          cases.set(`${held.screen}, ${here}`, (cases.get(`${held.screen}, ${here}`) ?? 0) + 1);
+          if (!holdsIt(box.width)) {
+            const what = `${here}: ${box.width.toFixed(1)} px wide (made ${(fit * 100).toFixed(1)} percent of its size by its room), the room to the face's end ${to === null ? 'not told' : `${(to - laid.from).toFixed(1)} px`}`;
+            notHeld.set(what, (notHeld.get(what) ?? 0) + 1);
+          } else {
+            count.held += 1;
+            heldIn.set(name, (heldIn.get(name) ?? 0) + 1);
+            const lean = leanOf(item.text, item.sizePx * fit, item.weight);
+            const off = box.x + box.width / 2 + lean - (laid.from + to!) / 2;
+            after.off = Math.max(after.off, Math.abs(off));
+            if (Math.abs(off) > WHOLE_PX) roomFaults.push(`${who}: pushed by the rule, the middle of its ink stands ${off.toFixed(2)} px from the middle of the room between the rule's gap (${laid.from.toFixed(1)}) and the end of its plate's face (${to!.toFixed(1)})`);
+            after.moved = Math.max(after.moved, Math.abs(box.x - wordFrom(item.rect, laid.from, box.width, item.align)));
+            // No ink on a rivet: the ink's end is no further right than the face is clear at ANY row of the word's capitals (the rule's own reading takes the middle one of the rows; a rivet stands in a few).
+            const clear = laidPlate !== null ? paintedClear(laidPlate, on, { kind: 'plate', left: 0, right: 0 }) : null;
+            const caps = capsOf(item.sizePx * fit, item.weight);
+            const ink = wordInk(item.text, item.sizePx * fit, item.weight);
+            if (clear !== null && clear.kind === 'plate' && clear.faceAt !== undefined && caps !== null && ink !== null) {
+              const middle = mid(item.rect).y - (item.lift ?? 0);
+              let end = Number.POSITIVE_INFINITY;
+              for (let row = Math.floor(middle - caps / 2); row < middle + caps / 2; row += 1) end = Math.min(end, right(on) - clear.faceAt(row - on.y, row + 1 - on.y).right);
+              const ground = end - (box.x + box.width - ink.right);
+              after.ground = Math.min(after.ground, ground);
+              if (ground < 0) { count.onRivet += 1; roomFaults.push(`${who}: its ink ends ${(-ground).toFixed(1)} px on what is painted on the plate's face at its capitals' rows (a rivet): the face is clear to ${end.toFixed(1)}`); }
+            }
+          }
+        }
         // The line under the word, and every other word of the plate: clear of the rule.
         items.forEach((other, i) => {
           if (other === item || other.kind !== 'text' || other.icon !== undefined || plateOf(items, i, of) !== plate) return;
@@ -283,13 +337,21 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
           if (line.x + line.width > right(on) + WHOLE_PX) faults.push(`${who}: the line "${other.text}" ends outside its plate`);
           // The line goes with its word: the two stand over one another as the layout lays them (each is placed on a whole px).
           // The one of the two that is moved less went as far as its own room lets it, or it is a fault.
+          // THE ROOM AFTER THE RULE: the line under a pushed word that the room holds, laid on its word's middle: its ink's middle on the room's too.
+          if (pushed && holdsIt(box.width) && holdsIt(line.width) && other.align === 'center' && Math.abs(mid(other.rect).x - mid(item.rect).x) < FINE) {
+            count.heldLines += 1;
+            const lineOff = line.x + line.width / 2 + leanOf(other.text, other.sizePx * (fitOf.get(other.text) ?? 1), other.weight) - (laid.from + to!) / 2;
+            after.lineOff = Math.max(after.lineOff, Math.abs(lineOff));
+            if (Math.abs(lineOff) > WHOLE_PX) roomFaults.push(`${who}: the line "${other.text}" under the pushed word: the middle of its ink stands ${lineOff.toFixed(2)} px from the middle of the room after the rule`);
+          }
           const apartToday = other.rect.x + other.rect.width / 2 - (item.rect.x + item.rect.width / 2);
           const apart = line.x + line.width / 2 - (box.x + box.width / 2);
           const lineOwn = other.rect.x + (other.rect.width - line.width) / 2;
           if (Math.abs(box.x - own) > WHOLE_PX || Math.abs(line.x - lineOwn) > WHOLE_PX) count.led += 1;
           if (Math.abs(apart - apartToday) > WHOLE_PX + FINE) {
             const [less, room] = line.x - lineOwn < box.x - own ? [{ x: line.x, width: line.width }, other.rect] : [box, item.rect];
-            if (Math.abs(less.x + less.width - right(room)) <= WHOLE_PX) count.parted += 1;
+            // It went as far as the room after the rule lets it: to the end of the plate's face where that room holds it, else to its own room's end.
+            if (Math.abs(less.x + less.width - (holdsIt(less.width) ? Math.min(right(room), to!) : right(room))) <= WHOLE_PX) count.parted += 1;
             else faults.push(`${who}: the line "${other.text}" stands ${apart.toFixed(1)} px from its word's middle, ${apartToday.toFixed(1)} as laid, and the one moved less has room left`);
           }
         });
@@ -302,12 +364,33 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
       painter.destroy();
     }
     console.log(`the seat (${whose}): ${walked.length} files of ${[...windows].sort().join(', ')}; ${count.plates} buttons seated in ${count.files} files (${count.grown} grown by their plate's width, ${count.edges} rules on an edge), ${count.lines} lines under a word, ${count.led} of them moved with their word by the rule, ${count.parted} of those parted from it at their own room's end; ${count.moved} words moved from their own middle, ${count.smaller} words made smaller by the seat (the least to ${least.toFixed(3)} of its size today), ${count.smallerToday} already made smaller today; ${faults.length} faults`);
+    console.log(`the seat's room after the rule: ${count.pushed} words pushed by the rule; ${count.held} of them stand in the room between the rule's gap and the end of the plate's face (moved at most ${after.moved.toFixed(1)} px from where the room to their box's end laid them; their ink's middle at most ${after.off.toFixed(2)} px from the room's; ${count.heldLines} lines under them, at most ${after.lineOff.toFixed(2)} px; ${count.onRivet} on a rivet, the least ground to one ${Number.isFinite(after.ground) ? after.ground.toFixed(1) : 'not told'} px); ${count.pushed - count.held} are laid as before (that room does not hold them at their size)`);
+    for (const [where, n] of [...cases].sort()) console.log(`the seat's room: PUSHED ${where}: ${n} files`);
+    for (const [where, n] of [...notHeld].sort()) console.log(`the seat's room: NOT HELD ${where}: ${n} files`);
     for (const [where, size] of [...sizes].sort()) console.log(`the seat: SIZE ${where}: ${size}`);
     for (const line of smaller) console.log(`the seat: SMALLER ${line}`);
     for (const line of faults.slice(0, 40)) console.log(`the seat: FAULT ${line}`);
+    for (const line of roomFaults.slice(0, 40)) console.log(`the seat's room: FAULT ${line}`);
+    roomWalk = { faults: roomFaults, pushed: count.pushed, held: count.held, heldIn };
     expect(windows.size).toBe(4);
     expect(count.plates).toBeGreaterThan(0);
     expect(faults).toEqual([]);
+  }, SEAT_WALK_MS);
+
+  it('THE ROOM AFTER THE RULE: every word the rule pushes, that the room between the rule\'s gap and the end of its plate\'s face holds at its size, has the middle of its ink within a px of that room\'s middle, the line under it too, and no ink on a rivet (read in the walk above)', () => {
+    expect(roomWalk, 'the walk above did not end').not.toBeNull();
+    expect(roomWalk!.pushed).toBeGreaterThan(0);
+    expect(roomWalk!.held).toBeGreaterThan(0);
+    expect(roomWalk!.faults).toEqual([]);
+  }, SEAT_WALK_MS);
+
+  it('the two cases of that order are among them: the first button of the sideways phone\'s Main Menu at Text 100, on the gold plate and on the second tab\'s dead plate', () => {
+    expect(roomWalk, 'the walk above did not end').not.toBeNull();
+    for (const name of ROOM_CASES) {
+      expect(noted.some((held) => `${held.screen}/${held.name}` === name), `${name} is a file of the notes`).toBe(true);
+      expect(roomWalk!.heldIn.get(name) ?? 0, name).toBeGreaterThan(0);
+      expect(roomWalk!.faults.filter((fault) => fault.startsWith(`${name}:`)), name).toEqual([]);
+    }
   }, SEAT_WALK_MS);
 
   it('on every other carried screen (Pause, Level up, the Store, Upgrades, the confirms: the same plates with an icon and no note) no socket and no rule is drawn, and the kit is not asked for the socket\'s picture', () => {
