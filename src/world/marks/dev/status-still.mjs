@@ -70,6 +70,14 @@ if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-fo
 const BAR_CHIPS = typeof a['bar-chips'] === 'string' ? a['bar-chips'].split(',').filter((c) => ['plan', 'between', 'foe'].includes(c)) : [];
 const CHIP_ROWS = a['bar-chips-rows'] === true || a['bar-chips-rows'] === 'true' ? BAR_ROWS.filter((n) => n > 0) : [5];
 if ((a.bar === true || a.bar === 'true') && WALK === 0) for (const n of CHIP_ROWS) for (const c of BAR_CHIPS) for (const tail of ['', ...(a['bar-foes'] === true || a['bar-foes'] === 'true' ? ['-foes'] : [])]) SHOTS.push(`${PICTURES ? 'pictures' : 'marks'}-bar-${n}${tail}-chip-${c}`);
+// --bar-shown: a list of rows of a counted fight (MARKS 146; dev/boss-row-count.mjs lists them), each the words
+// the fight's body shows, joined by a plus (`shock,burn+shock,bleed+burn+rot`): for each, at each offer of
+// --bar-chips (none: the plan's chip alone), the still `<side>-shown-<row>-bar-<n>[-chip-<offer>]`, n the words
+// handed: the words go to the lay by hand (dev/pack-state.ts, Asked.barShown) in the place of the lay's own
+// first n, with no stack. A word no body of the lay shows stops the tool. With --bar-kept each also `…-kept`.
+const BAR_SHOWN = typeof a['bar-shown'] === 'string' ? a['bar-shown'].split(',').filter((r) => r.length > 0) : [];
+for (const row of BAR_SHOWN) if (!/^[a-z]+(\+[a-z]+){0,4}$/.test(row) || new Set(row.split('+')).size !== row.split('+').length) { console.error(`status still: --bar-shown "${row}" is no row of one to five words, each once, joined by a plus`); process.exit(1); }
+if ((a.bar === true || a.bar === 'true') && WALK === 0) for (const row of BAR_SHOWN) for (const c of BAR_CHIPS.length ? BAR_CHIPS : [null]) SHOTS.push(`${PICTURES ? 'pictures' : 'marks'}-shown-${row}-bar-${row.split('+').length}${c ? `-chip-${c}` : ''}`);
 // --bar-pip: the pips' look in every still of the bar (status.ts, STATUS_PIP_LOOKS), the bodies' rows and the bar's; left out, the look the code lays where none is asked.
 const BAR_PIP = typeof a['bar-pip'] === 'string' && ['plain', 'wide', 'blue'].includes(a['bar-pip']) ? a['bar-pip'] : null;
 // --bar-strip: beside each still of the row of five under the bar, at the plan's chip and at each offer of
@@ -127,6 +135,9 @@ try {
     const lay = await page.evaluate((walk) => walk ? window.packDev.statusWalk() : window.packDev.statusLay(), WALK > 0);
     // The pictures' hand-set door: the cut's list entered by the world's own loader, before a picture is asked of it.
     if (PICTURES && !(await page.evaluate(() => window.packDev.statusCut()))) throw new Error('the status marks\' cut (assets-src/marks/status/pack.json) did not stand: run node src/world/marks/dev/status-cut.mjs');
+    // A row handed by --bar-shown holds words the lay's bodies show, no other: a word mistyped would be left out without a sound.
+    const known = new Set(lay.bodies.flatMap((b) => b.shown));
+    for (const row of BAR_SHOWN) for (const word of row.split('+')) if (!known.has(word)) throw new Error(`--bar-shown "${row}": no body of the lay shows "${word}" (${[...known].sort().join(', ')})`);
     for (const floor of floors) {
       for (const step of STEPS) for (const shot of SHOTS) {
         const before = await page.evaluate(() => window.packDev.statusHanded());
@@ -139,7 +150,8 @@ try {
         const barStripTone = !barStrip ? null : /-strip-ring(-low)?(-kept)?$/.test(shot) ? 'ring' : 'track';
         const barLow = /-bar-\d.*-low(-kept)?$/.test(shot);
         const barWay = /-bar-\d.*-kept$/.test(shot) ? 'kept' : null;
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: barStripTone === 'ring' ? 'ring' : true } : {}), ...(barLow ? { barLow: true } : {}), ...(barWay ? { barWay } : {}) }) };
+        const barShown = /-shown-([a-z+]+)-bar-/.exec(shot)?.[1]?.split('+') ?? null;
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: barStripTone === 'ring' ? 'ring' : true } : {}), ...(barLow ? { barLow: true } : {}), ...(barWay ? { barWay } : {}), ...(barShown ? { barShown } : {}) }) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
@@ -154,7 +166,7 @@ try {
         // one, and not every body stands in the first one's view), and none where no word stands.
         // A still of the bar on bare ground looks higher than the grid's middle: not every body stands in its view, so its rows are not counted.
         if (barRow !== null && !barFoes ? false : shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length - (barRow === null ? 0 : 1)) throw new Error(`${file}: the page laid ${handed.rows} rows`);
-        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, barChip, barStrip, barStripTone, barLow, barWay, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, barChip, barStrip, barStripTone, barLow, barWay, barShown, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
         console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
