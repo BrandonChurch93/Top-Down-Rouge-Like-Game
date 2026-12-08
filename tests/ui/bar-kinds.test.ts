@@ -18,6 +18,7 @@ import {
 import type { BarKind } from '../../src/ui/hud-top';
 import { COMMITTED } from '../../src/ui/kit-register';
 import type { LayoutElement } from '../../src/ui/layouts';
+import { chipPx, rowFootPx } from '../../src/ui/status-row'; // O2008: the growth of the strip, read by name
 import { layoutWindow, textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { makeCore, quietField, SEED, WINDOW_NAMES, windowOf } from '../app/helpers';
@@ -123,7 +124,7 @@ describe('the kinds of the boss\'s bar', () => {
         const each = barMomentsOf(kind).map((moment) => stripBottomPx(barMomentFile(lay, BASE, moment), lay, ['row', 'boss']));
         const foot = Math.max(...each);
         expect(stripBottomPx(bossBarFile(lay, BASE, kind), lay, ['row', 'boss'])).toBe(foot);
-        expect(hudTopShare(lay, BASE, kind)).toBe(foot / lay.heightPx);
+        expect(hudTopShare(lay, BASE, kind)).toBe(rowFootPx(foot, chipPx(lay)) / lay.heightPx); // O2008 (the lead, Dec 8, 2026, 3:31 AM and 5:48 AM MT): the strip grows by the row of status marks under the foot of the block.
         if (kind !== 'bar') expect(hudTopShare(lay, BASE, kind)).toBeGreaterThan(hudTopShare(lay, BASE, 'bar'));
         for (const scale of textScales()) expect(hudTopShare(lay, scale * PCT, kind)).toBe(hudTopShare(lay, BASE, kind));
         feet.push(`${kind} ${foot} px${each.some((f) => f !== foot) ? ` (its moments ${each.join(', ')})` : ''}`);
