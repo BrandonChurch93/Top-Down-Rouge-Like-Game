@@ -10,7 +10,8 @@ import { landRuleNameKey, levels, planTable, rosters, settingNumber, strings, vi
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { growOwnWords, needOf } from '../own-words';
+import { LINE_HEIGHT, growOwnWords, needOf } from '../own-words';
+import { sizeAt } from '../text-size';
 import { words } from '../words';
 import { fightName } from './boss_warning';
 import type { Step } from '../road';
@@ -18,6 +19,7 @@ import type { Kept } from './g2/account';
 import { LANDS_KEPT, clearsOf, levelName, openLevel } from './g2/account';
 import { OPENS } from './g2/deeds';
 import findBadges from './g2/find-badges.json';
+import { panelRules } from './g2/level-panel';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 
@@ -384,9 +386,19 @@ const endOf = (pane: LayoutElement): number => Math.max(0, ...kids(pane).flatMap
  */
 function rowSpare(elements: LayoutElement[], file: BindContext['file']): number | null {
   const pane = named(elements, ROWS);
-  const over = (pane === null ? [] : kids(pane)).filter(isBoss).flatMap((el) => { const need = needOf(el, file); return need === null || el.box === undefined ? [] : [el.box[3]! - need.height]; });
+  const over = (pane === null ? [] : kids(pane)).filter(isBoss).flatMap((el) => { const need = needOf(el, file); return need === null || el.box === undefined ? [] : [el.box[3]! - need.lines * lineOf(el, file)]; });
   return over.length === 0 ? null : Math.max(0, Math.min(...over));
 }
+/** The height of one line of a boss's name: its size at the file's Text size times its line height, not rounded. */
+const lineOf = (el: LayoutElement, file: BindContext['file']): number => sizeAt(el, file) * (el.line_height ?? LINE_HEIGHT);
+/**
+ * A row's height as the planning's module sets it (research/round7/compose/screens/land_view.py l.781:
+ * `r05(one + sn * shapes.LIST_PITCH * (n - 1) + 0.249)`): up to the half unit, but for the arithmetic's own.
+ * Until Dec 8, 2026 the lines were rounded before the room was added, and a name of two lines stood half a
+ * unit lower than the module's row in some windows (seen: the computer at Text 125, 91.5 for 92).
+ */
+const ROW_UP = 0.249;
+const rowTall = (n: number): number => Math.round((n + ROW_UP) * 2) / 2;
 
 /**
  * Move what stands after a line of the pane by `by`: after the boss row `row`, the later boss rows with their
@@ -436,7 +448,7 @@ function ownRows(pane: LayoutElement, file: BindContext['file'], spare: number |
     const need = spare === null ? null : needOf(el, file);
     if (need === null) continue;
     if (need.lines > 1) el.lines = need.lines; else delete el.lines;
-    const to = need.height + spare!;
+    const to = rowTall(need.lines * lineOf(el, file) + spare!);
     if (to === tall) continue;
     el.box = el.box!.map((n, i) => (i === 3 ? to : n));
     moveAfter(pane, bossOf(el), foot, to - tall, under);
@@ -452,8 +464,11 @@ function ownRows(pane: LayoutElement, file: BindContext['file'], spare: number |
  *   what stands under it moves down). The land rule's event with its rule's name is longer than the event the
  *   files were composed for (the mapper's row O1867). It only grows.
  * - `closeBlock` of the event and of the found weapon's row, `ownRows` above.
- * - The pane ends where its rows end, or at its own foot where they end higher: as every file is composed
- *   (`content_h` is the greater of the two in each).
+ * - THE WINDOW AND THE PANEL BY THE PLAN'S OWN RULES on the rows so laid (./g2/level-panel.ts `panelRules`; the
+ *   lead's order of Dec 8, 2026, 10:03 AM MT, LR502 (4)): the upright phone's panel as high as its rows, the
+ *   edges and the rule rows give, the spare is shared at the rules, and where the rows scroll the window rests
+ *   on no letter. Until the widths have come the pane ends where its rows end, or at its own foot where they
+ *   end higher, as it did.
  * Nothing is measured until the table of widths has come; the page lays the screen again when it has
  * (`widthsOwed`). To undo: call `shownBy` alone in `laid`.
  */
@@ -465,7 +480,9 @@ function ownPane(elements: LayoutElement[], file: BindContext['file'], spare: nu
   closeBlock(pane, inEvent);
   closeBlock(pane, inFound);
   ownRows(pane, file, spare);
-  if (typeof pane.content_h === 'number') pane.content_h = Math.max(pane.box[3]!, endOf(pane));
+  // The window and the panel by the plan's own rules on the rows as laid (./g2/level-panel.ts; LR502 (4)).
+  if (spare !== null) panelRules(elements, file);
+  else if (typeof pane.content_h === 'number') pane.content_h = Math.max(pane.box[3]!, endOf(pane));
 }
 
 const laid: Binder = (elements, ctx) => {

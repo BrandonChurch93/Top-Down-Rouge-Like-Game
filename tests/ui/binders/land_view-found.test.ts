@@ -26,7 +26,7 @@ import type { LayoutElement } from '../../../src/ui/layouts';
 import { each, kids, named } from '../../../src/ui/bind';
 import { widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
-import { G2_READS_FILES_MS, boundOf, carried, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, said, rulesClosed } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -36,7 +36,7 @@ const SCREEN = screens[0];
 const FILES = carried(SCREEN);
 const NONE = [].length;
 const ONE = [SCREEN].length;
-const [TOP, TALL] = [ONE, ONE + ONE + ONE];
+const [LEFT, TOP, WIDE, TALL] = [NONE, ONE, ONE + ONE, ONE + ONE + ONE];
 const ROWS = 'level panel rows';
 const RULE = 'block rule';
 const LINE = 'found weapon line';
@@ -90,6 +90,10 @@ const FREE: Stand[] = ['open', 'cleared'];
 const viewOn = (land: string, all: number[], level: number, stand: Stand): LandView => ({ gold: NONE, land, level, cleared: STATES[stand](all, level) });
 const holdsRow = (of: Carried): boolean => HELD.includes(of);
 
+// THE RULE ROWS AND THE WINDOW ARE THE PLAN'S (the lead's order of Dec 8, 2026, 10:03 AM MT, LR502 (4)): the binder
+// sets the height of every rule row and the window's own height by the plan's rules of the panel (src/ui/binders/
+// g2/level-panel.ts; held by ./land_view-panel.test.ts). The row's own place is read with the rule rows closed
+// (g2-kit.ts `rulesClosed`), in the page's rows (`pane`) and in the file's (`was`) alike.
 interface Laid { of: Carried; what: string; land: string; level: number; holds: boolean; elements: LayoutElement[]; pane: Pane; was: Pane }
 const LAID: Laid[] = [];
 /** The panels of a level that holds a weapon, open and cleared: every file of the moment `momentOf` gives it. */
@@ -107,7 +111,7 @@ describe('the found weapon row of the land panel', () => {
           const view: LandView = { gold: NONE, land: land.code!, level, cleared: [] };
           expect(momentOf(view)).toBe(of.moment);
           const elements = boundOf(bind, SCREEN, of, view);
-          LAID.push({ of, what: `${of.name}, ${land.code} level ${level}`, land: land.code!, level, holds: HOLDS.has(levelName(land.code!, level)), elements, pane: paneOf(elements), was: paneOf(of.file.elements) });
+          LAID.push({ of, what: `${of.name}, ${land.code} level ${level}`, land: land.code!, level, holds: HOLDS.has(levelName(land.code!, level)), elements, pane: rulesClosed(paneOf(elements)), was: rulesClosed(paneOf(of.file.elements)) });
         }
       }
     }
@@ -119,7 +123,7 @@ describe('the found weapon row of the land panel', () => {
           // A file that holds no row has no pane to read the row of: the routing case below names it.
           for (const of of FILES.filter((f) => f.moment === momentOf(view) && holdsRow(f))) {
             const elements = boundOf(bind, SCREEN, of, view);
-            FREED.push({ of, stand, what: `${of.name}, ${land.code} level ${level} ${stand}`, land: land.code!, level, holds: true, elements, pane: paneOf(elements), was: paneOf(of.file.elements) });
+            FREED.push({ of, stand, what: `${of.name}, ${land.code} level ${level} ${stand}`, land: land.code!, level, holds: true, elements, pane: rulesClosed(paneOf(elements)), was: rulesClosed(paneOf(of.file.elements)) });
           }
         }
       }
@@ -175,7 +179,7 @@ describe('the found weapon row of the land panel', () => {
       if (first.box[TOP] !== began) misses.push(`${what}: ${first.name} begins at ${first.box[TOP]}, the row began at ${began}`);
       const [room, most] = [widest(roomsOf(pane)), widest(roomsOf(was))];
       if (room > most) misses.push(`${what}: an empty stretch of ${room}, the file's widest is ${most}`);
-      if (JSON.stringify(pane.box) !== JSON.stringify(was.box)) misses.push(`${what}: the pane's own box moved`);
+      if (JSON.stringify([pane.box[LEFT], pane.box[WIDE]]) !== JSON.stringify([was.box[LEFT], was.box[WIDE]])) misses.push(`${what}: the pane moved across`);
     }
     expect(misses.length, `${misses.length} faults on ${bare.length} locked panels of a level that holds no weapon; the first: ${misses[NONE]}`).toBe(NONE);
   });

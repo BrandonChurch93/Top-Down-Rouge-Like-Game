@@ -20,7 +20,7 @@ import { kids, named } from '../../../src/ui/bind';
 import { needOf, widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { G2_READS_FILES_MS, boundOf, carried, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, said, rulesClosed } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -63,8 +63,7 @@ const paneOf = (elements: LayoutElement[]): Pane => {
   const find = (els: LayoutElement[]): LayoutElement | null => { for (const el of els) { if (kids(el).some((k) => k.name === 'featured event')) return el; const in_ = find(kids(el)); if (in_ !== null) return in_; } return null; };
   return find(elements) as Pane;
 };
-const TOP = ONE;
-const TALL = ONE + ONE + ONE;
+const [LEFT, TOP, WIDE, TALL] = [NONE, ONE, ONE + ONE, ONE + ONE + ONE];
 const footOf = (el: LayoutElement): number => el.box![TOP]! + el.box![TALL]!;
 
 /** A box of the pane that is no boss row and begins over the first of them, as the file composed it. */
@@ -84,15 +83,6 @@ function closedOver(pane: Pane): number {
   const [top, foot] = [Math.min(...row.map((k) => k.box![TOP]!)), Math.max(...row.map(footOf))];
   const rule = kids(pane).filter((k) => k.name === 'block rule' && k.box![TOP]! >= foot).sort((x, y) => x.box![TOP]! - y.box![TOP]!)[NONE]!;
   return Math.min(...kids(pane).filter((k) => k.box !== undefined && k.hidden !== true && k !== rule && k.box[TOP]! >= footOf(rule)).map((k) => k.box![TOP]!)) - top;
-}
-/**
- * How far one box of such a pane stands higher: what stood over the row keeps its place (the line of a level
- * won stands over it in the build's file of a cleared level that holds a weapon), what stood under it moves up.
- */
-function closedFor(pane: Pane, el: LayoutElement): number {
-  const row = kids(pane).filter((k) => isFound(k) && k.box !== undefined);
-  if (row.length === NONE || el.box === undefined) return NONE;
-  return el.box[TOP]! < Math.min(...row.map((k) => k.box![TOP]!)) ? NONE : closedOver(pane);
 }
 
 describe('the land rule\'s name on the level panel', () => {
@@ -161,20 +151,22 @@ describe('the land rule\'s name on the level panel', () => {
           if (by > NONE) grown += ONE;
           // Its own place is kept; every box of the pane between it and the bosses stands that much lower, what
           // stands over it where it was. The boss rows and all under them are composed to the level's own names:
-          // their places and the pane's end are held by tests/ui/binders/land_view-rows.test.ts. Where the
-          // found weapon's row does not stand, all of it stands higher by the room that row closed.
-          const [pane, paneWas] = [paneOf(made), paneOf(plain)];
-          const up = closedOver(paneWas);
-          if (up > NONE) closed += ONE;
-          expect(el.box!.slice(NONE, TALL), what).toEqual(was.box!.slice(NONE, TALL).map((n, i) => (i === TOP ? n - up : n)));
+          // their places and the pane's end are held by tests/ui/binders/land_view-rows.test.ts. The height of a
+          // rule row and the window's are the plan's rules of the panel (./land_view-panel.test.ts; the lead's
+          // order of Dec 8, 2026, 10:03 AM MT): both panes are read with their rule rows closed (g2-kit.ts
+          // `rulesClosed`), which closes the room of a found weapon's row that does not stand as well.
+          const [pane, paneWas] = [rulesClosed(paneOf(made)), rulesClosed(paneOf(plain))];
+          if (closedOver(paneOf(plain)) > NONE) closed += ONE;
+          const [now, then] = [named(kids(pane), 'featured event')!, named(kids(paneWas), 'featured event')!];
+          expect(now.box!.slice(NONE, TALL), what).toEqual(then.box!.slice(NONE, TALL));
           kids(pane).forEach((k, at) => {
             const before = kids(paneWas)[at]!;
-            if (k === el || k.box === undefined || k.hidden === true || !overBosses(paneWas, before)) return;
-            const under = before.box![TOP]! >= footOf(was);
-            expect(k.box[TOP], `${what}: ${k.name}`).toBeCloseTo(before.box![TOP]! - closedFor(paneWas, before) + (under ? by : NONE));
+            if (k === now || k.box === undefined || k.hidden === true || !overBosses(paneWas, before)) return;
+            const under = before.box![TOP]! >= footOf(then);
+            expect(k.box[TOP], `${what}: ${k.name}`).toBeCloseTo(before.box![TOP]! + (under ? by : NONE));
             expect(k.box[TALL], `${what}: ${k.name}`).toBeCloseTo(before.box![TALL]!);
           });
-          expect(pane.box, `${what}: the pane's own box`).toEqual(paneWas.box);
+          expect([pane.box[LEFT], pane.box[WIDE]], `${what}: the pane's own place across`).toEqual([paneWas.box[LEFT], paneWas.box[WIDE]]);
         }
       }
     }
@@ -199,11 +191,13 @@ describe('the land rule\'s name on the level panel', () => {
         for (const lv of levelsOf(code)) {
           if (featuredKey(lv) === EVENT || featuredKey(lv) === null) continue;
           seen += ONE;
-          const [pane, paneWas] = [paneOf(paged(of, code, lv.level)), paneOf(shown(of.file.elements, code, lv.level))];
-          // What the page shows over the bosses, each box higher by the room a found weapon's row closed.
+          // Both with their rule rows closed (g2-kit.ts `rulesClosed`: the rule rows are the plan's rules of the
+          // panel, ./land_view-panel.test.ts), which closes the room of a found weapon's row that does not stand.
+          const [pane, paneWas] = [rulesClosed(paneOf(paged(of, code, lv.level))), rulesClosed(paneOf(shown(of.file.elements, code, lv.level)))];
+          // What the page shows over the bosses.
           const kept = kids(paneWas).map((k, at) => overBosses(paneWas, k) && kids(pane)[at]!.hidden !== true);
           const over = (p: Pane, up: (k: LayoutElement) => number): unknown => JSON.parse(JSON.stringify(kids(p).filter((_k, at) => kept[at]).map((k) => ({ ...k, box: k.box!.map((n, i) => (i === TOP ? n - up(k) : n)) }))));
-          expect(over(pane, () => NONE), `${of.name}, ${code} level ${lv.level}`).toEqual(over(paneWas, (k) => closedFor(paneWas, k)));
+          expect(over(pane, () => NONE), `${of.name}, ${code} level ${lv.level}`).toEqual(over(paneWas, () => NONE));
         }
       }
     }

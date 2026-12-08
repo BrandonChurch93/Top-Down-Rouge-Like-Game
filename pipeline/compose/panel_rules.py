@@ -16,6 +16,15 @@ own EDGE, GAP_MOST, RULE_MOST and GAP_GIVE, its plan() and the library's panel()
 Two figures the module holds in a line of code and under no name; they are read here from that line and the
 script stops where the line no longer says so (SHARE_AT, THIRD_AT).
 
+THE LETTERS' INK (the lead's terms of Dec 8, 2026, 10:28 AM MT: every figure from the made table, and the port
+held to the composed files): the module rests its window on no letter by the library's reading of each line's
+ink (dk/widgets.py `_text_ink`: every sign's own height over and under the baseline at the weight drawn, the
+layers a style draws under and over its letters, the device's pixel). The same reading runs in the game, so the
+table carries what it counts with: `ink.signs` (every sign the plan's words and names hold, at each weight a
+style names, by the library's own `_face_y`), `ink.layers` (by its `_layers`), the face's rise and fall, and
+each shape's pixels to a unit (`px`). Three figures `_text_ink` holds in two lines of code under no name are
+read from those lines (PARTS_AT, PIXEL_AT), and the script stops where a line no longer says so.
+
 Needs what pipeline/compose/lay.py needs (the planning's composer checked out; no picture is cut: the cache
 folder is only named). Nothing is written under research/.
 """
@@ -28,13 +37,43 @@ SAVE = 'A'                                     # the save of the moments carried
 # The two lines of level_panel() that hold a figure under no name.
 SHARE_AT = re.compile(r"if S\.name in \(([^)]*)\) and spare > 0 and rules:")           # P2C-87 (c): the shapes whose spare height is shared
 THIRD_AT = re.compile(r"y - a < \(b - a\) / (\d+) - ")                                  # P2C-147 (j): a thing shows a third or more, or nothing
+# The two lines of dk/widgets.py _text_ink() that hold a figure under no name.
+PARTS_AT = re.compile(r"lh = math\.floor\(size \* k\.get\('line_height', [\d.]+\) \* (\d+) \+ 1e-9\) / (\d+)")          # a line's height stands on this part of a unit
+PIXEL_AT = re.compile(r"up = lambda v: \(math\.ceil\(v \* size \* S\.k - 1e-6\) \+ \((\d+) if v > ([\d.]+) else 0\)\) / S\.k")   # the device's pixels more a letter's ink may take, where it has any
+
+
+def ink(w, strings):
+    """What the library reads a line's ink with: every sign of the plan's words and names at each weight a style names."""
+    import string
+    from dk import measure
+    src = inspect.getsource(w._text_ink)
+    parts = PARTS_AT.search(src); pixel = PIXEL_AT.search(src)
+    if not parts or parts.group(1) != parts.group(2) or not pixel: raise SystemExit('panel_rules.py: _text_ink() no longer holds the line of the line height\'s parts or of the pixel: read it again')
+    styles = measure._styles()['styles']
+    fonts = sorted({st['font'] for st in styles.values()})
+    if len(fonts) != 1: raise SystemExit(f'panel_rules.py: the styles name {len(fonts)} faces; the table holds one: read it again')
+    said = set(string.printable) - set(string.whitespace)
+    for key in strings.keys():
+        try: said |= set(strings.text(key))
+        except Exception: pass
+    for i in strings.names.ids(): said |= set(strings.names.name(i))
+    for ph in strings.placeholders():
+        try: said |= {ch for v in strings.values(ph) for ch in str(v)}
+        except Exception: pass
+    rise, fall, _, _ = w._face_y(fonts[0])
+    signs = {}
+    for weight in sorted({st['weight'] for st in styles.values()}):
+        read = w._face_y(fonts[0], weight)[3]
+        signs[str(weight)] = {ch: list(v) for ch in sorted(said) for v in [read(ch)] if v}
+    return {'parts': int(parts.group(1)), 'pixel': int(pixel.group(1)), 'pixel_over': float(pixel.group(2)),
+            'rise': rise, 'fall': fall, 'signs': signs, 'layers': {st: list(w._layers(st)) for st in sorted(styles)}}
 
 
 def table():
     sys.path.insert(0, HERE)
     import lay
     lay._stage(os.path.join(REPO, lay.PLANNING), os.path.join('/tmp', 'dk-compose-cache', 'real'))
-    from dk import shapes
+    from dk import shapes, strings
     from dk import widgets as w
     mod = importlib.import_module('screens.land_view')
     src = inspect.getsource(mod.level_panel)
@@ -55,11 +94,13 @@ def table():
                 'head': probe.inner.y - most.y,            # from the panel's top to its inside, under the head's rule
                 'most': [most.y, most.h],                  # the most the panel may take: its top and its height
                 'as_rows': bool(S.is_upright),             # the panel is as high as its rows (Part 2, `land_view 5`)
+                'px': S.k,                                 # the device's pixels to a unit (a letter's ink stands on them)
             }
     return {
         '_note': 'Made by pipeline/compose/panel_rules.py from the planning\'s module research/round7/compose/screens/land_view.py (level_panel) and its library; never edited by hand. Lengths in the layout\'s unit.',
         'edge': mod.EDGE, 'gap_most': mod.GAP_MOST, 'rule_most': mod.RULE_MOST, 'shown_part': int(third.group(1)),
         'give': list(mod.GAP_GIVE), 'share': [s.strip().strip("'\"") for s in share.group(1).split(',') if s.strip()],
+        'ink': ink(w, strings),
         'shapes': out,
     }
 

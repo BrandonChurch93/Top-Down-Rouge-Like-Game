@@ -21,7 +21,7 @@ import type { LayoutElement } from '../../../src/ui/layouts';
 import { each, kids, named } from '../../../src/ui/bind';
 import { widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
-import { G2_READS_FILES_MS, boundOf, carried, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, said, rulesClosed } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -30,7 +30,7 @@ const SCREEN = screens[0];
 const FILES = carried(SCREEN);
 const NONE = [].length;
 const ONE = [SCREEN].length;
-const [TOP, TALL] = [ONE, ONE + ONE + ONE];
+const [LEFT, TOP, WIDE, TALL] = [NONE, ONE, ONE + ONE, ONE + ONE + ONE];
 const ROWS = 'level panel rows';
 const RULE = 'block rule';
 const EVENT = 'featured event';
@@ -123,15 +123,18 @@ describe('the featured event of a level won', () => {
       for (const of of FILES.filter((f) => f.moment === w.moment && holdsFound(f))) {
         panels += ONE;
         const what = `${w.id} won, ${of.name}`;
-        const pane = paneOf(boundOf(bind, SCREEN, of, w.view));
-        const was = paneOf(of.file.elements);
+        // The rule rows' height and the window's are the plan's rules of the panel (./land_view-panel.test.ts):
+        // the rows are read with the rule rows closed, the page's and the file's alike (g2-kit.ts `rulesClosed`).
+        const whole = paneOf(boundOf(bind, SCREEN, of, w.view));
+        const pane = rulesClosed(whole);
+        const was = rulesClosed(paneOf(of.file.elements));
         const shown = seenIn(pane);
         if (shown.some((k) => FOUND.test(k.name))) misses.push(`${what}: the found row stands`);
         if (shown[NONE]!.name === RULE) misses.push(`${what}: a rule begins the rows`);
         if (shown.some((k, at) => k.name === RULE && shown[at + ONE]?.name === RULE)) misses.push(`${what}: two rules with nothing between`);
         const [room, most] = [widest(roomsOf(pane)), widest(roomsOf(was))];
         if (room > most) misses.push(`${what}: an empty stretch of ${room}, the file's widest is ${most}`);
-        if (JSON.stringify(pane.box) !== JSON.stringify(was.box)) misses.push(`${what}: the pane's own box moved`);
+        if (JSON.stringify([whole.box[LEFT], whole.box[WIDE]]) !== JSON.stringify([was.box[LEFT], was.box[WIDE]])) misses.push(`${what}: the pane moved across`);
       }
     }
     expect(panels).toBeGreaterThan(NONE);

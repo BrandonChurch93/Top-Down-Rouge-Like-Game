@@ -27,12 +27,19 @@
 // (src/ui/face-ink.json). No level, land, name, word or length is typed here.
 // THE LETTERS' INK is this test's own reading by the face's figures (the highest stem over the baseline, the
 // deepest hang of the words under it; a text of several lines as one thing); the planning's reading
-// (dk/widgets.py ink_lines) also counts a letter's lower layer and the device's pixel, which no table of the
-// game holds.
+// (dk/widgets.py ink_lines) also counts a letter's lower layer and the device's pixel. The binder reads the ink
+// the planning's way, by the made table (src/ui/binders/g2/level-panel.ts); this reading stays the test's own.
+// THE PORT (the lead's terms of Dec 8, 2026, 10:28 AM MT, (a) and (b)), the second group below: the binder,
+// given the level each file was composed for, lays the file as the planning's composer laid it, the same rows
+// at the same places and heights (PORT_ALLOWANCE); and the made table is what the planning's module gives, by
+// the maker's own --check, where the composer answers on the host.
+import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import styles from '../../../src/data/ui/styles.json';
 import { levels } from '../../../src/data/index';
-import { kids, named } from '../../../src/ui/bind';
+import { each, kids, named } from '../../../src/ui/bind';
 import rulesOf from '../../../src/ui/binders/g2/level-panel.json';
 import { bind, momentOf, screens } from '../../../src/ui/binders/land_view';
 import type { LandView } from '../../../src/ui/binders/land_view';
@@ -62,6 +69,8 @@ const PANEL = 'level panel';
 const ROWS = 'level panel rows';
 const FEET = ['START', 'lock line'];
 const RULE = 'block rule';
+/** What stands at the top level in the panel's head and moves with the panel's top. */
+const PADLOCK = 'locked level padlock';
 const HEAD = / head$/;
 const REWARD = /^first clear (coins|rule|reward)$/;
 const CLOCK = /^boss (\d+) clock$/;
@@ -258,7 +267,7 @@ describe('the level panel laid by the plan\'s own rules, every level of the game
         }
       }
     }
-  });
+  }, G2_READS_FILES_MS);
 
   it('reads every level in each state it can stand in, on a file of each window at each Text size, and the planning\'s own files hold every sentence by this reading', () => {
     const all = levels.reduce((sum, land) => sum + land.levels.length, NONE);
@@ -284,4 +293,58 @@ describe('the level panel laid by the plan\'s own rules, every level of the game
       expect(mine.length, counts(sentence).filter((line) => !line.includes(BEYOND)).join('; ')).toBe(NONE);
     });
   }
+});
+
+// THE PORT. What the binder's rules may stand off the composer's, in the layout's units: nothing.
+const PORT_ALLOWANCE = NONE;
+const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+const MAKER = 'pipeline/compose/panel_rules.py';
+/** Whether python3 answers here with the planning's composer and what it reads the faces with (the maker needs all of it; as tests/ui/caps-on-plates.test.ts asks for Pillow). */
+const COMPOSER = existsSync(`${ROOT}research/round7/compose/screens/land_view.py`) && spawnSync('python3', ['-c', 'import PIL, uharfbuzz, fontTools'], { encoding: 'utf8' }).status === NONE;
+
+describe('the level panel\'s rules are the planning\'s own: the port held to the files as composed', () => {
+  beforeAll(async () => { await widths(); }, G2_READS_FILES_MS);
+
+  /** The level a file was composed for, read from the file: the land its title names, the seal its ring stands on, the state its moment names. */
+  function sampleOf(of: Carried): { view: LandView; what: string } {
+    const title = [...each(of.file.elements)].find((el) => el.vars?.['land_caps'] !== undefined)!.vars!['land_caps'];
+    const land = levels.find((x) => x.name.toUpperCase() === title)!;
+    const level = Number(of.file.elements.find((el) => /^selected ring/.test(el.name))!.name.match(/\d+/)![NONE]);
+    const state = stateOfMoment(of.moment);
+    return { view: viewOf(land.code!, land.levels.map((l) => l.level), level, state), what: `${of.name}, ${land.code} level ${level} ${state}` };
+  }
+
+  it('the binder lays each of the files, for the level it was composed for, as the planning\'s composer laid it: the panel, its window, its fixed foot, the lock, every row and rule at the same place and height, the same rows hidden, the list as long', () => {
+    const misses: string[] = [];
+    let most = NONE;
+    for (const of of FILES) {
+      const { view, what } = sampleOf(of);
+      expect(momentOf(view), what).toBe(of.moment);
+      const laid = boundOf(bind, SCREEN, of, view);
+      const off = (a: LayoutElement | null, b: LayoutElement | null, name: string): void => {
+        if (a === null || b === null) { if (a !== b) misses.push(`${what}: ${name} stands in one alone`); return; }
+        if ((a.hidden === true) !== (b.hidden === true)) { misses.push(`${what}: ${name} is ${a.hidden === true ? 'hidden' : 'shown'}, composed ${b.hidden === true ? 'hidden' : 'shown'}`); return; }
+        if (a.hidden === true || b.box === undefined) return;
+        b.box.forEach((was, i) => {
+          const by = Math.abs(a.box![i]! - was);
+          most = Math.max(most, by);
+          if (by > PORT_ALLOWANCE) misses.push(`${what}: ${name} box[${i}] ${a.box![i]} for ${was}`);
+        });
+      };
+      for (const name of [PANEL, ROWS, ...FEET, PADLOCK]) off(named(laid, name), named(of.file.elements, name), name);
+      const [pane, was] = [named(laid, ROWS) as Pane, named(of.file.elements, ROWS) as Pane];
+      const long = Math.abs((pane.content_h ?? NONE) - (was.content_h ?? NONE));
+      most = Math.max(most, long);
+      if (long > PORT_ALLOWANCE) misses.push(`${what}: the list is ${pane.content_h} long for ${was.content_h}`);
+      expect(kids(pane).map((k) => k.name), what).toEqual(kids(was).map((k) => k.name));
+      kids(pane).forEach((k, at) => off(k, kids(was)[at]!, `${k.name} (${at})`));
+    }
+    console.log(`the port: ${FILES.length} files, each for its own level; the greatest difference of a place or a height: ${most}; the allowance: ${PORT_ALLOWANCE}; ${misses.length} misses`);
+    expect(misses.length, `${misses.length} places stand off the composed files; the first: ${misses[NONE]}`).toBe(NONE);
+  });
+
+  it.skipIf(!COMPOSER)('the made table of the rules\' figures is what the planning\'s module gives now: the maker\'s own --check, where python3 answers with the planning\'s composer', () => {
+    const ran = spawnSync('python3', ['-B', MAKER, '--check'], { cwd: ROOT, encoding: 'utf8' });
+    expect(`${ran.status} ${ran.stdout.trim()}`).toMatch(/^0 panel_rules\.py: /);
+  });
 });
