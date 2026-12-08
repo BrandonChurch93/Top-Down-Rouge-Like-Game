@@ -291,6 +291,12 @@ export interface Core {
    */
   handFocus(control: { id: string; name: string } | null): void;
   /**
+   * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (`RunFacts.promptCaps`): the page tells the device whose caps
+   * are drawn and the control its ring stands on; null for none (a finger). Kept while the prompt stands and
+   * dropped with it, whatever is told. It presses nothing.
+   */
+  promptCaps(caps: RunUiFacts['promptCaps']): void;
+  /**
    * The device that last steered, as the ride's lesson draws it (game-plan/SCREENS-run.md l.889: "the icon of
    * the device last used ... it changes at once when the player changes device"). The page tells it; until it
    * has, the window's own touch says which (deviceNow).
@@ -1847,6 +1853,14 @@ export function createCore(options: CoreOptions): Core {
     const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
   }
+  /** The fact of the prompt's caps stands only while the Banish prompt does (`Core.promptCaps`). */
+  function promptCaps(caps: RunUiFacts['promptCaps']): void {
+    const overlay = sim === null ? null : sim.state.run.overlay;
+    const up = overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
+    const next = up ? caps ?? null : null;
+    const was = ui.promptCaps ?? null;
+    if (next === null ? was !== null : was === null || was.by !== next.by || was.on !== next.on) ui.promptCaps = next;
+  }
   /**
    * The rest, counted once a page step; from the step it is whole (`level_up_long_press_s`, read by the
    * moment's one reader, src/app/hand-moment/data.ts `restData`) the fact says what the finger rests on.
@@ -2224,6 +2238,7 @@ export function createCore(options: CoreOptions): Core {
     handRested,
     handLift,
     handFocus,
+    promptCaps,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;

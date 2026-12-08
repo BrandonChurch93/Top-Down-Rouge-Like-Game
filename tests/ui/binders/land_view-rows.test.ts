@@ -19,7 +19,7 @@ import type { LayoutElement } from '../../../src/ui/layouts';
 import { kids, named } from '../../../src/ui/bind';
 import { needOf, widths, wordWidth } from '../../../src/ui/own-words';
 import { judge } from '../fit/measure';
-import { G2_READS_FILES_MS, boundOf, carried, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, rulesClosed, said } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -63,8 +63,15 @@ const rowFoot = (pane: Pane, name: Boxed): number => Math.max(footOf(name), ...[
 /** From where a clock is composed: its name's foot where it stands under the name, else the name's top. */
 const clockFrom = (name: Boxed, clock: Boxed, under: boolean): number => clock.box[TOP]! - (under ? footOf(name) : name.box[TOP]!);
 
-interface Laid { of: Carried; what: string; land: string; level: number; pane: Pane; was: Pane }
+// THE RULE ROWS AND THE WINDOW ARE THE PLAN'S (the lead's order of Dec 8, 2026, 10:03 AM MT, LR502 (4)): since
+// that order the binder sets the height of every rule row and the window's own height by the plan's rules of the
+// panel (src/ui/binders/g2/level-panel.ts; held by ./land_view-panel.test.ts). What this file holds, the rows'
+// own composition, is read with the rule rows closed (g2-kit.ts `rulesClosed`), in the page's rows and in the
+// file's alike; `whole` is the pane as the page lays it.
+interface Laid { of: Carried; what: string; land: string; level: number; pane: Pane; was: Pane; whole: Pane }
 const LAID: Laid[] = [];
+/** The files whose composer left room past their last row, each with how much. */
+const PAST: string[] = [];
 
 describe('the level panel\'s rows composed to the level\'s own words', () => {
   // The table of widths is a chunk of its own (src/ui/own-words.ts): nothing is measured until it has come.
@@ -75,18 +82,23 @@ describe('the level panel\'s rows composed to the level\'s own words', () => {
         const all = land.levels.map((l) => l.level);
         for (const level of all) {
           const view: LandView = { gold: NONE, land: land.code!, level, cleared: all.filter((n) => n < level) };
-          LAID.push({ of, what: `${of.name}, ${land.code} level ${level}`, land: land.code!, level, pane: paneOf(boundOf(bind, SCREEN, of, view)), was: paneOf(of.file.elements) });
+          LAID.push({ of, what: `${of.name}, ${land.code} level ${level}`, land: land.code!, level, whole: paneOf(boundOf(bind, SCREEN, of, view)), pane: rulesClosed(paneOf(boundOf(bind, SCREEN, of, view))), was: rulesClosed(paneOf(of.file.elements)) });
         }
       }
     }
-  });
+  }, G2_READS_FILES_MS);
 
   it('reads files whose panes end where their rows end or at their own foot, whose boss rows hold their sample names with less than a line over, and levels of fewer bosses than the rows', () => {
     expect(FILES.length).toBeGreaterThan(NONE);
     expect(LAID.length).toBe(FILES.length * levels.reduce((sum, land) => sum + land.levels.length, NONE));
     for (const of of FILES) {
       const pane = paneOf(of.file.elements);
-      expect(pane.content_h, of.name).toBe(Math.max(pane.box[TALL]!, endOf(pane)));
+      // A file's pane ends where its rows end or at its own foot; the composer may leave a few points past the
+      // last row where the list scrolls (the cut of the window at the list's end), less than the lowest row.
+      const past = pane.content_h! - Math.max(pane.box[TALL]!, endOf(pane));
+      expect(past, of.name).toBeGreaterThanOrEqual(NONE);
+      expect(past, of.name).toBeLessThan(Math.min(...kids(pane).flatMap((k) => (k.box === undefined || k.text_key === undefined ? [] : [k.box[TALL]!]))));
+      if (past > NONE && !PAST.some((p) => p.startsWith(of.name))) PAST.push(`${of.name} ${past}`);
       expect(names(pane).length, of.name).toBeGreaterThan(ONE);
       for (const el of names(pane)) {
         const need = needOf(el, of.file)!;
@@ -169,12 +181,14 @@ describe('the level panel\'s rows composed to the level\'s own words', () => {
     expect(misses.length, `${misses.length} faults of the rows' places; the first: ${misses[NONE]}`).toBe(NONE);
   });
 
-  it('the pane keeps its own box and ends where its rows end, or at its own foot where they end higher', () => {
+  it('the pane keeps its own place across and ends where its rows end, or at its own foot where they end higher, or less than its highest row past them (the tail of bare ground at the list\'s end, LR502 (4))', () => {
     const misses: string[] = [];
-    for (const { what, pane, was } of LAID) {
-      if (JSON.stringify(pane.box) !== JSON.stringify(was.box)) misses.push(`${what}: the pane's own box moved`);
-      const end = Math.max(pane.box[TALL]!, endOf(pane));
-      if (pane.content_h !== end) misses.push(`${what}: the pane ends at ${pane.content_h}, its rows at ${endOf(pane)}, its box is ${pane.box[TALL]} high`);
+    for (const { what, whole, of } of LAID) {
+      const was = paneOf(of.file.elements);
+      if (whole.box[LEFT] !== was.box[LEFT] || whole.box[WIDE] !== was.box[WIDE]) misses.push(`${what}: the pane moved across`);
+      const end = Math.max(whole.box[TALL]!, endOf(whole));
+      const past = whole.content_h! - end;
+      if (past < NONE || past >= Math.max(...seenIn(whole).map((k) => k.box[TALL]!))) misses.push(`${what}: the pane ends at ${whole.content_h}, its rows at ${endOf(whole)}, its box is ${whole.box[TALL]} high`);
     }
     expect(misses.length, `${misses.length} of ${LAID.length} panes do not end where their rows end; the first: ${misses[NONE]}`).toBe(NONE);
   });
