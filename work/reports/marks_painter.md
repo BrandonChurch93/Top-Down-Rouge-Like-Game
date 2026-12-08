@@ -20,6 +20,74 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 135: WHAT THE DEV PAGE'S OLD POINT DID TO THE OLDER SHEETS OF THE DANGER MARKS: NOTHING AT THE VIEW THEY WERE DRAWN AT (Dec 7, 2026; written 9:39 PM MT, clock read)
+
+THE TREE: red `b2977ec2259a6609f36c8ca77eabebb5ee2d63d7` (tests/world/marks/status-window-point.test.ts alone:
+5 passed / 2 failed / 0 skipped, red by clause: the page's line and the word `point=one`; a stub), green
+`2f4e7c839978cb897476f8bc966c8463c7e0bac2`. On the green tree, each alone and niced, nothing beside it:
+the list, TWICE: 204 files, 3,502 passed / 1 failed / 0 skipped both times; tsc exit 0; build exit 0. The whole
+`npm test` NOT RUN. Free space 7,864 MB.
+THE ONE RED, a time limit, both times the same clause: `tests/world/marks/edge-fade-worst.test.ts`, "24 bodies
+along the outer outline: the faded laying takes no more than OVER_SQUARE_MS over the square one": faded 4.09 ms
+and 3.44 ms against a bound of 3.07 ms (the square laying's 1.07 ms and the guard's 2). Run again ALONE: 11
+passed / 0 failed / 0 skipped (a pass prints no time of the clause). By the ruling no fault; but twice running
+is new (the list was whole at MARKS 133 on `97dfae38`), no file the clause reads changed here, and WHY is
+UNKNOWN (one test file more in the list changes what runs beside it: STATED, not measured). I watch it at the
+next run of the list; a third red and I come with a cure of the guard, red first.
+
+WHY THIS ROW: MARKS 132 found that the marks' dev page handed its scene no point, so that a still of an iPad's
+or a phone's window was drawn at one pixel a point; the fault shown was a status mark under its floor. The
+danger marks hold floors in points too (paint.ts, `widths`: `danger_border_min_pt`, `pale_edge_min_pt`, and
+`highlight_dark_rim_add_pt` of the setting Highlight enemy attacks), and about fifty landed proofs are stills
+of that page in an iPad's or a phone's window. Standing NOT DONE since MARKS 132: "older iPad/phone sheets of
+dev/pack.html not redrawn". The question: must they be?
+
+WHAT IS BUILT (dev alone, no code of a mark):
+- `dev/window-point.ts`, `pointAsked(search, width, height)`: the window's own point, or ONE pixel with the
+  word `point=one` in the page's address: hand-set, for a proof alone, never the start. `dev/pack.ts` hands it.
+- `--point-one` in the stills' scripts of the lays pair (`pack-still.mjs`), entry, gust, spark and status;
+  `pack-still.mjs` says the pixels a point in its facts.
+- `tests/world/marks/point-old-sheets.test.ts`, 4 clauses, none was red (it measures code that stood): with
+  Highlight at its start, which is off, a danger mark's dark edge, pale edge and surround are the same width
+  at one pixel a point as at the window's own point in EVERY judged window at the view of the setting
+  (`field_zoom_start`); there is a judged window and a wider view where they are not; and with Highlight on
+  the dark edge differs in every window of more than one pixel a point at every view.
+- `tests/world/marks/status-window-point.test.ts`: the page's line (now `pointAsked`), and two clauses of the word.
+
+MEASURED by the test: the three clauses above. Every older sheet was drawn at the view of the setting (the page
+took another view of no lay before the status lay: dev/pack-state.ts, `Asked.view`, READ) with Highlight at
+its start (no lay hands the switch: READ, `rg highlight` in dev/), so the older sheets of the danger marks
+STAND AS THE DEVICE DRAWS THEM, as far as the paint's widths go.
+STATED (my own probe of drawn stills, no test holds the count; the stills thrown away after): the same still
+at both points, compared pixel by pixel on LA1.1/LA1: the lay pair, upright phone and iPad, 18 of 18 the same
+(the facts say 1 against 3 and 2 pixels a point, so the word took); the lays entry (24) and gust (22), upright
+phone, all the same (run on the form before `pointAsked`, the same expression in the page; not run again on
+the green tree); and the control, the status lay at the widest view on the upright phone: the still with
+marks differs in 9,926 px, the bare one in 0, and on the computer both in 0. The pair and the control were run
+again on the green tree with the same counts.
+STATED by arithmetic from the data's names: where the test's third clause bites is the widest view on the
+phones (the dark edge 5.8 px against a floor of 6, the pale edge 2.9 against 3: two tenths of a pixel).
+PICK: no older sheet of a danger mark is redrawn (the plan's floors, game-plan/BALANCE-feel.md l.160, hold at
+the view they were drawn at). NOT LOOKED AT by eye: nothing here is a picture; no sheet is made.
+NOT COVERED: the lays block, barrel, chevron, patch, edge, teeth, trail, sweep and snag were not drawn at both
+points (the test's clause is of the paint's widths, which every one of them paints with; a part that reads the
+point by another road would not show: UNKNOWN); `dev/cut.html` still hands no point (standing).
+
+AND, READ FOR THE NEXT ROW (the row under a boss's bar): the boss's bar is the UI's (game-plan/
+GAME-PLAN-systems.md l.556: "Boss bar | Name, big health bar, status icons"; `hud_status_chip_pt`,
+BALANCE-feel.md l.153; `src/ui/binders/boss_bar.ts` names no status today, READ). In my folders the row can be
+a dev sheet alone: the five frames at the chip's size under a stand-in of the bar. The game's is a line for
+the UI's builder, asked of the lead after his look.
+WAY C (`dev/status-shaded.ts`, `dev/status-ways-sheet.py`) stays in the tree until Brandon picks between the
+looks: the script made a committed proof.
+
+THE LEAD'S RULING OF 9:35 PM MT on the six sheets of the pips: CORNER is the working way on the dev page; the
+rules' line of the stacks is written by him; at most two offers for the pip on pale ground, on CORNER alone
+(a wider pale middle; a Frost-blue middle), ONE sheet on the three grounds at true size, to him first, dev
+alone; then the row under a boss's bar on the dev page. `ddd2b533` stays dev alone, in no round.
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,729 working minutes at 9:39 PM MT.
+
 ## MARKS 134: CHILL'S PIPS ON THE PALE AND THE DARK GROUND AND ON THE IPAD: THREE SHEETS MORE; NO CODE OF THE MARK CHANGED (Dec 7, 2026; written 9:16 PM MT, clock read)
 
 THE TREE: as MARKS 133 (the list of 203 files, 3,496 passed / 0 failed / 0 skipped, MEASURED on `97dfae38`);
