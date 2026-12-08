@@ -988,8 +988,11 @@ const CHOSEN_WELL = 'well.art.chosen';
  * kit/REQUESTS.md: "where the show draws chest_lock_in, a tile whose part is well.art.chosen is given the name
  * well.art.chosen.lock where the register holds that row, the name exported"): the twelve files of the lock lay
  * the menus' large picture of the well inside a ride, and the kit holds a small cut for that place.
+ * The name is written WHOLE (the kit builder's pick, the lead's word of Dec 7, 2026, 9:13 PM MT: "the name of
+ * the lock written whole in chest.ts"): the kit's watches read the code for whole names and see none that is
+ * built from pieces (pipeline/art/ui_kit.mjs, "NOT SEEN BY ANY OF THIS").
  */
-export const LOCK_WELL = `${CHOSEN_WELL}.lock`;
+export const LOCK_WELL = 'well.art.chosen.lock';
 
 /**
  * A framed tile of the lock's file is given the small cut's NAME and nothing else, where the kit has cut it: its
