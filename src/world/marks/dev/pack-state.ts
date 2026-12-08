@@ -275,8 +275,8 @@ export interface Asked {
   barWhole?: boolean | string;
   /** Of the lay `status`: the way of the rows over the foes (dev/status-foe-row.ts, FOE_ROW_WAYS; MARKS 159, two offers): `even`, one length between the rooms and the row's middle over the body; `foot`, that with the feet level; left out or `step`, the game's own row. */
   foeWay?: 'step' | 'even' | 'foot';
-  /** Of the lay `status` alone (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): true, in place of the twelve bodies the groups of foes that stand as near as the rules keep them. */
-  close?: boolean;
+  /** Of the lay `status` alone (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): true, in place of the twelve bodies the groups of foes that stand as near as the rules keep them; `same` (MARKS 162), its groups of neighbours that carry the same words. */
+  close?: boolean | 'same';
   /** With `close`: the words of the body of this place in the lay's list alone; left out, of every body. */
   only?: number;
   /**

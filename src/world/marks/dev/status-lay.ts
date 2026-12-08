@@ -160,7 +160,17 @@ export const STATUS_CLOSE = {
     { col: 0, row: 1, way: 'beside', bodies: [{ shown: ['bleed', 'burn', 'rot'] }, { shown: ['chill', 'rot', 'shock'], stacks: { chill: 2 } }, { shown: ['bleed', 'burn', 'shock'] }] },
     { col: 1, row: 1, way: 'behind', bodies: [{ shown: ['bleed', 'burn'] }, { shown: ['chill', 'rot'], stacks: { chill: 1 } }, { shown: ['burn', 'shock'] }] },
   ],
-} as const satisfies { pitch: Vec; groups: readonly { col: number; row: number; way: 'beside' | 'behind'; bodies: readonly { shown: readonly ShownStatus[]; stacks?: StatusStacks }[] }[] };
+  // NEIGHBOURS WITH THE SAME WORDS (MARKS 162, the painter's own row: what one weapon leaves on a huddle):
+  // every body of a group carries the words of its neighbours, and the same stacks.
+  same: [
+    { col: 0, row: 0, way: 'beside', bodies: [{ shown: ['burn'] }, { shown: ['burn'] }, { shown: ['burn'] }] },
+    { col: 1, row: 0, way: 'beside', bodies: [{ shown: ['burn', 'shock'] }, { shown: ['burn', 'shock'] }, { shown: ['burn', 'shock'] }] },
+    { col: 0, row: 1, way: 'beside', bodies: [{ shown: ['bleed', 'burn', 'shock'] }, { shown: ['bleed', 'burn', 'shock'] }, { shown: ['bleed', 'burn', 'shock'] }] },
+    { col: 1, row: 1, way: 'beside', bodies: [{ shown: ['chill'], stacks: { chill: 2 } }, { shown: ['chill'], stacks: { chill: 2 } }, { shown: ['chill'], stacks: { chill: 2 } }] },
+    { col: 0, row: 2, way: 'behind', bodies: [{ shown: ['burn'] }, { shown: ['burn'] }, { shown: ['burn'] }] },
+    { col: 1, row: 2, way: 'behind', bodies: [{ shown: ['burn', 'shock'] }, { shown: ['burn', 'shock'] }, { shown: ['burn', 'shock'] }] },
+  ],
+} as const satisfies { pitch: Vec } & Record<'groups' | 'same', readonly { col: number; row: number; way: 'beside' | 'behind'; bodies: readonly { shown: readonly ShownStatus[]; stacks?: StatusStacks }[] }[]>;
 
 /**
  * Lays the groups of STATUS_CLOSE above the knight, who stays where the fixture put him, with their words
