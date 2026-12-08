@@ -35,9 +35,12 @@
 // the first guards of the call, and a snapped tether opens the Khan and takes the Roar's haste, no flank's
 // glow and no pause (no flank is known).
 //
+// What the broken flank's guards do (l.158): the role keeps the fallen glow and the pause in its bag
+// (`noGlow`, `paused`). Since OWED O297 the role writes the pause on each paused guard (warlord.ts, its
+// head): no attack begun (`Enemy.holdAttackUntil`) and the tick the pause ends (`Enemy.pausedUntil`), on
+// which the guard stands still (`pausedAt`, src/sim/enemies/index.ts, pursue). Nothing of it waits here.
+//
 // WAITS:
-// - What the broken flank's guards do (l.158): the role keeps the fallen glow and the pause in its bag
-//   (`noGlow`, `paused`); nothing is written on a guard until CONTRACT 3 (warlord.ts, its head).
 // - The tether-ribbon and the pennant (l.157): the picture's; `riders` in this signature's state names the
 //   two bodies.
 import { cos, sin, hypot, PI } from '../../core/math';
