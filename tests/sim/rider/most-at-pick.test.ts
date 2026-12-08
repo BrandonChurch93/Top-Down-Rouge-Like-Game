@@ -14,7 +14,9 @@
 //  (2) a Heal picked from that second hand gives full_build_heal of the NEW most;
 //  (3) ruling O11 kept: a rider at zero health gains nothing by the rise; his most follows all the same;
 //  (4) the grant as a chest makes it (the cards' door `grant`, src/sim/chests/index.ts) follows too: Troll's
-//      Heart new, its first rank, the finding's own case.
+//      Heart new, its first rank, the finding's own case;
+//  (5) the door `follow` itself, by the rider's hand: it follows a build that rose, tells no event, and
+//      moves nothing where the most did not move.
 // No number of the game is typed: the ranks are the data's, the most is the weapons' own sum of the build
 // (build.derived.maxHp), and every health here is a sum of those.
 import { describe, expect, it } from 'vitest';
@@ -144,5 +146,22 @@ describe('the knight\'s most follows the build at the pick (BALANCE-build.md l.4
     expect(most).toBeGreaterThan(old);
     expect(f.state.rider.maxHp).toBe(most);
     expect(f.state.rider.hp).toBe(hp + (most - old));
+  }, TEST_LIMIT_MS);
+
+  it('(5) the door follow by the rider\'s hand: it follows a build that rose and tells no event; called again, with the most unmoved, it moves nothing', () => {
+    const f = bed();
+    const old = settle(f, (most) => most / TWO);
+    const hp = f.state.rider.hp;
+    carry(f.state, HEART, cap());
+    f.ctx.modules.weapons.rebuild(f.state, f.ctx);
+    const most = f.state.build.derived.maxHp;
+    expect(most).toBeGreaterThan(old);
+    f.ctx.takeEvents();
+    f.ctx.modules.rider.follow(f.state, f.ctx);
+    expect([f.state.rider.maxHp, f.state.rider.hp]).toEqual([most, hp + (most - old)]);
+    const stood = JSON.stringify(f.state);
+    f.ctx.modules.rider.follow(f.state, f.ctx);
+    expect(JSON.stringify(f.state)).toBe(stood);
+    expect(f.ctx.takeEvents()).toEqual([]);
   }, TEST_LIMIT_MS);
 });
