@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 183 TAKEN; rev 184 in the making, owed at the cut of T60 (10:04 AM MT, Dec 8, 2026)
+
+- STATED by the lead's mail of 9:20 AM MT: OWED rev 183 91caabedd2352115c18b060bfec5dbb6e70dfc92 is TAKEN for the round after T59 in the place of rev 182, its form clean; my seven picks stand; no mark on O2098 until the readings; O2009 keeps its mark until a real device is known. His form counts against ff4d1634, the trial's head that lies under main, not against main: so his figures for rev 182 and mine are one measure against two bases. NOT MEASURED by me yet: the two commits and the one path between ff4d1634 and main; it is measured for rev 184.
+- STATED by the same mail: no rev is owed before the round is cut; one rev then.
+- HELD FOR REV 184, each kept as a file, none laid yet: the scene's builder's mails of 9:16 AM and 9:42 AM MT (his hand-ins for O2044 and O2055); the lead's mails of 9:20 AM (five points for the rev after, one of them a new row under the effects' painter), of 9:29 AM (three marks on O2009, O2098, O2092, no new row) and of 10:03 AM MT (his rulings of the hour on O2075, O2093, O2094, the working rule of the huddle, four shas new in the list of T60, and the scene's builder's pick of the row at a body's top).
+- NOT DONE: rev 184. No push went out between 9:18 AM and this one: nothing was built in that time, the mails came at 9:20, 9:29, 9:42 and 10:03 AM MT.
+- FREE DISK: 1,444 MB at 10:03 AM MT (MEASURED by df). Main is c367cc51 and no `trial/t60` stands on origin at 10:03 AM MT (MEASURED by `git ls-remote`).
+
 ## OWED rev 183 91caabedd2352115c18b060bfec5dbb6e70dfc92 (9:18 AM MT, Dec 8, 2026): HANDED IN by mail to the lead at 9:17 AM MT
 
 - THE SHA: `agent/phase2-map` 91caabedd2352115c18b060bfec5dbb6e70dfc92, pushed 9:16 AM MT, one commit over rev 182 608174b0, `work/OWED.md` alone. MEASURED: main c367cc51 is under it; against main it differs in `work/LAND1.md` and `work/OWED.md` alone (`git diff --name-only --no-renames`); `src/data/MANIFEST.json` does not move (`git diff --quiet`, exit 0); no file of `replays/` or `judged/` moves; the trailer check shows no empty field, of 13; no fetch of a branch was made for it, and main is c367cc51 by `git ls-remote` at 9:08 AM and 9:16 AM MT.
