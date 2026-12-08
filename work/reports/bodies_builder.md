@@ -8,6 +8,44 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 8, 2026, 9:37 AM MT, THE JUDGE AFTER THE PACK (the lead's order of 9:08 AM MT, the keeper's row O2062). Branch agent/world-bodies-judge-after-pack: 82036e4a (the record) over a805d062, and this entry.
+
+- THE ORDER: "merge a805d062 under your branch (never rebase), and the giants painters (B) 6c728c37 too if the judge reads his files; run the judge again; hand in ONE sha with the judges file and your report."
+- UNDER IT: the sheets builder's a805d062 (Land 1 packed anew over the Powder-Badger's two death keys with the keg). My e1ec5e2b is under it, so the branch went forward to it with no merge commit.
+- 6c728c37 NOT MERGED. MEASURED: over a805d062 it changes three paths (src/world/bodies/big/dev/flinch-count.mjs, the Powder-Badger's RECIPE.md, the giants painter's report). The judge reads none of them.
+- RED FIRST, on a805d062: tests/world/bodies/outline-judge.test.ts, 1 of 25: "baked after the judge's run; run the judge again: expected [ 'enemy_la1_powder_badger.boss' ] to deeply equal []".
+- THE RUN, alone, niced, on a805d062 (tree 05c74da4, clean): 9:13:07 AM to 9:29:50 AM (floor 9:17:36, stills 9:23:39, judge 9:29:49), each exit 0.
+- THE RECORD MOVED IN FOUR LINES: the tree's name; the Powder-Badger's edge folder's sha256; his lowest number against a solid on the sideways phone, 2.245 to 2.249 (two lines, the same number). Nothing else.
+- THE POWDER BADGER, lowest number in each window, gate 2.0 (MEASURED, the record):
+  - computer: 2.16 (against a solid, small). Standing 2.37 and 2.56; a L aside 2.38; whole floor 2.35.
+  - iPad: 2.20 (against a solid, small). Standing 2.60 and 2.53; a L aside 2.40; whole floor 2.29.
+  - upright phone: 2.21 (against a solid, small). Standing 2.54 and 2.47; a L aside 2.37; whole floor 2.35.
+  - sideways phone: 2.25 (against a solid, small). Standing 2.54 and 2.53; a L aside 2.44; whole floor 2.36.
+- ANY BODY UNDER ITS GATE: none standing (224 numbers, 0 under 2.0, 203 under 3.0, lowest 2.29, the Boar Raider, sideways phone). None on the whole floor (112 sweeps, lowest 2.18, the tougher Warhorn Herald, sideways phone). A L aside 448, lowest 2.28.
+- AGAINST A SOLID: 6,638 touches; the same 15 pairs under 2.0 as in the row (ruled by the lead 12:04 AM Dec 8), none new, none gone; lowest 1.755, the Warhorn Herald, iPad. The Powder-Badger is not among them.
+- NOT KNOWN: why one number of his moved when his judged key is not one of the two new keys. STATED: the page that holds him was packed anew (public/assets/la1/la1-26.webp); not looked into.
+- MEASURED on 82036e4a0d5848ef361a87ad84e5108dce54fbef (tree 00ec7209, clean; 9:30:52 AM to 9:36:36 AM, alone, niced): tsc 0; tests/world/bodies 99 files, 1,780 passed, 0 failed, 53 skipped; outline-judge, tougher-states, tougher-level, boss-flash, ice-phial, tests/tools/git-reads 6 files, 102 passed; tests/tools/skips 1 file, 14 passed; the quick list 23 files, 273 passed; build 0.
+- NOT RUN: the whole npm test.
+- src/data/MANIFEST.json does not move. No stored ride moves. No picture, no pack file, no take.
+- DISK: 1,359 MB before; I took my own parts' picture folders out of my working checkout (not out of git) and cleared my scratch: 2,284 MB. Lowest in the judge 1,771 MB, in the build 1,710 MB; 1,861 MB after.
+- A FAULT OF MINE: my forecast mail carried the stamp 9:14 AM with no clock read; the clock stood near 9:10 AM.
+
+## Dec 7, 2026, 11:13 PM MT to Dec 8, 5:50 AM MT, THE CLOSER CUT OF THE EIGHT: THE JUDGE, THE SHEET, THE CAUSE, THE TRIAL (branch agent/world-bodies-closer-judge; e1ec5e2b is under ff4d1634, the tested head of round T59).
+
+- bbc5d9e0, one commit over 9a31575d: the judge run anew at the closer cut (11:13 to 11:29 PM, on 9a31575d). Standing 224 numbers, 0 under 2.0, 203 under 3.0 (was 208). Against a solid 15 pairs under 2.0. New: the Carrion Crow-Swarm, sideways phone, 1.796; the Siege Sapper, iPad, 1.900. Gone: the Rookery Gargoyle, computer; the Camp Looter, computer.
+- 40dd6fab: the sheet of the three lowest places, old cut beside closer cut, true size and 300 percent (assets-src/body-common/proof/, 2240x3264). My eye: all three still read. RULED by the lead 12:04 AM Dec 8: the two new pairs read and stay named, no cure.
+- e1ec5e2b: THE CAUSE MEASURED (the lead's order of 11:59 PM). The figures are in assets-src/body-common/proof/closer-line.md, held by tests/world/bodies/closer-line.test.ts.
+  - The floor the judge reads moved the number, not the dark line. Old cut with the closer cut's floor alone: 1.746, 1.947, 1.775. Closer cut with the old floor alone: 2.046, 2.461, 2.113.
+  - The closer cut leaves 96, 95, 167 more pixels of the box bare, so the nearest bare pixel lies 0.3 to 0.6 px nearer the body; beside a solid that is the solid's dark foot.
+  - Over the eight in the four windows, standing and walking (64 cases): the line hides more of a pixel in 64 of 64 (mean 0.794 to 0.830 and 0.793 to 0.832).
+  - My word of 11:57 PM ("its dark line looks lighter") is not borne out.
+  - RULED by the lead 2:30 AM: no cure; the closer cut TAKEN for round T59.
+- THE JOIN: e1ec5e2b and 02c97822 clash in assets-src/body-common/proof/outline-judge.json alone; RULED 2:36 AM: e1ec5e2b's side whole.
+- THE TRIAL OF ROUND T59, the judge on each head, alone, no commit: 271d88f1 (3:57 to 4:12 AM), ebdb46d6 (5:18 to 5:33 AM), ff4d1634 (5:35 to 5:50 AM). Each record differs from the head's in the tree's name alone; the two tests 31 passed each time. No test reads the record's tree line (MEASURED by a search).
+- A FAULT NOT MINE, a time limit: tests/world/sheets/bytes.test.ts, la1, limit 5,000 ms: 7,427 ms in a run and 6,863, 6,720, 6,714 ms alone on e1ec5e2b at 12:50 AM. The pack files as git wrote them read slowly on my machine (41 MB in 4.3 to 6.0 s; the same bytes copied 0.14 s). Green after the same bytes were written anew; green on 82036e4a with nothing done.
+- A FAULT OF MINE, 12:26 AM: two runs of mine in one tree broke the packer; run again alone, green.
+- STILL OWED: the lever that names the spent apart (dev.ts, with the next run of the tougher-states record; the mapper's row O2081).
+
 ## Dec 7, 2026, 10:55 PM MT, THE OTHER PAINTERS AND A SPENT DEATH: A MEASURE, NO CURE (the lead's order of 10:36 PM MT). Branch agent/world-bodies-t58-dead-spent, one commit over fe907bd0 and this entry.
 
 - THE ORDER: "do battlement.ts, lord.ts, the giants painters and the knights painter lay pictures at no opacity for a body past the end of its death clip; a test in your own folder that reads what they lay, marked as known to fail where it is red, nothing outside your folder touched; one line to each owner with the count; ONE sha."
