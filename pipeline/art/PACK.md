@@ -255,7 +255,7 @@ anything else of the level needs stands the whole level.
 - **Not under the Pause.** The picture after a long one is a stalled frame (src/app/frame-clock.ts, `next`);
   under a hand, a chest or a prompt the page tells the rules nothing of it (src/app/core.ts, `standsUnder`), under
   a Pause that stands it does, and a Resume pressed during the long picture is taken back by it (STATED by
-  `src/world/sheets/dev/staged-probe.mjs case=pause`). So the turn waits for a hand, a chest or a prompt, and a
+  `tests/world/sheets/dev/staged-probe.mjs case=pause`). So the turn waits for a hand, a chest or a prompt, and a
   ride that meets none of them goes by the last resort. Opened only by the lead's word on that stall.
 - **No picture ever missing.** A look of a staged group asked for while its group is not there is asked for in
   that asking (`sight`) and its sheets are given back as soon as they stand, whatever the field does.
@@ -272,8 +272,8 @@ anything else of the level needs stands the whole level.
 - **The sums.** `node pipeline/art/dev/levels.mjs --write` keeps `pipeline/art/STAGES.tsv`, a row a stage (what
   the level holds of its land's pack in it, the groups away, the bytes kept packed); `LEVELS.tsv` still says the
   level whole. A staged level weighs its heaviest stage.
-- **The dev build and the probe** (no part of the page's build): `src/world/sheets/dev/staged.vite.config.mjs`
-  puts the page's two lines in as Vite reads the files; `src/world/sheets/dev/staged-probe.mjs` measures the
+- **The dev build and the probe** (no part of the page's build): `tests/world/sheets/dev/staged.vite.config.mjs`
+  puts the page's two lines in as Vite reads the files; `tests/world/sheets/dev/staged-probe.mjs` measures the
   turn under each screen (`case=hand`, `chest`, `prompt`; `strip=DIR` keeps the browser's pictures across the
   long one), the way back (`case=retry`) and the last resort (`case=resort`) on that built page.
 
