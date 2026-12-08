@@ -1879,7 +1879,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   // over its padlock or its tick, a title under its crest and seal. And A WORD ALONE ON A THING, OVER THE MIDDLE OF ITS FACE, STANDS ON THAT MIDDLE where its box does not (a title's
   // plate whose file lays the box a few rows low for the line's box). Of the words given back: one that is the only word on its thing. THE ROOM: the thing's lit flat
   // face (the table's; else its ground; else its box), less every picture drawn on it after it (a piece of the kit, no part of a bar, smaller than `PICTURE_SHARE` of
-  // the thing, its middle on the thing, reaching over the word's letters across) that stands wholly over the capitals' top or under the baseline, a row or two aside.
+  // the thing, its middle on the thing, reaching over the word's letters across) that stands wholly over the capitals' top or under the baseline, a row or two aside
+  // (under the baseline as the file lays the line, where that is the higher).
   // The word's box is moved so that the middle of its capitals stands on the middle of that room. Left as laid: a word whose capitals do not reach over the middle of
   // the room as the file lays it (a title at the head of a panel is meant for no middle), a block of lines with no picture, a room lower than the capitals.
   for (const word of [...back, ...blocks.keys()]) {
@@ -1891,6 +1892,13 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     // The middle of the word's ink: of its box; of a block, the middle its box had before the pass of the blocks moved it.
     const mid = { x: midOf(word.rect).x, y: midOf(word.rect).y - (blocks.get(word)?.over ?? 0) };
     const [top, base] = [mid.y - caps / HALF, mid.y + caps / HALF];
+    // WHAT STOOD UNDER THE LINE AS THE FILE LAYS IT IS UNDER THE WORD STILL. A word given its mark back stands by its capitals in its box, lower than the line main laid
+    // (`lineBase`): a picture that stood clear under that line (the diamond of a title's rule) would be told as under the word no longer, the room would run on to the foot
+    // of the face, and the word be set down onto the picture. So a picture is under the word where it is under the higher of the two lines. NOT a plate of the
+    // kit (the button of a prompt laid over a row, a few rows over the foot of the row's label): by the file's line the label would rise while the prompt is shown and
+    // fall back after; such a one is told by the capitals alone, as before.
+    const filed = blocks.has(word) ? null : lineBase(word, 1);
+    const line = filed === null ? base : Math.min(base, filed);
     const wide = Math.min(kit.wide?.(word) ?? word.rect.width, word.rect.width);
     const left = word.align === 'left' ? word.rect.x : word.align === 'right' ? word.rect.x + word.rect.width - wide : mid.x - wide / HALF;
     const face = kit.face(plate) ?? kit.ground(plate);
@@ -1906,7 +1914,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
       if (p.rect.x >= left + wide || p.rect.x + p.rect.width <= left) continue;
       const rows = kit.rows?.(p) ?? { top: p.rect.y, foot: p.rect.y + p.rect.height };
       // A thing whose face the table does not tell (a round of the map) keeps at its far side the rim the picture keeps at its own.
-      if (rows.top >= base - TAIL_CLEAR_PX) { room.foot = Math.min(room.foot, rows.top); if (face === null) room.top = Math.max(room.top, plateTop + plateFoot - rows.foot); shared = true; }
+      if (rows.top >= (isPlate(p) ? base : line) - TAIL_CLEAR_PX) { room.foot = Math.min(room.foot, rows.top); if (face === null) room.top = Math.max(room.top, plateTop + plateFoot - rows.foot); shared = true; }
       else if (rows.foot <= top + TAIL_CLEAR_PX) { room.top = Math.max(room.top, rows.foot); if (face === null) room.foot = Math.min(room.foot, plateFoot - (rows.top - plateTop)); shared = true; }
     }
     const dy = (room.top + room.foot) / HALF - mid.y;
