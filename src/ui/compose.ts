@@ -1656,6 +1656,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
   const plateWords: PlateWords = {
     screen: carried.screen_id,
+    window: { width: lay.widthPx, height: lay.heightPx },
     plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
     dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
@@ -1667,12 +1668,16 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
     ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
     wide: (item) => wides.get(item) ?? null,
+    rows: (item) => {
+      const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
+      return drawn !== null && drawn.kind === 'whole' ? { top: drawn.y, foot: drawn.y + drawn.height } : null;
+    },
     across: (item) => {
       const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
       return drawn !== null && drawn.kind === 'whole' ? { left: drawn.x, right: drawn.x + drawn.width } : { left: item.rect.x, right: item.rect.x + item.rect.width };
     },
   };
-  capsOnPlates(items, plateWords);
+  const byCapitals = capsOnPlates(items, plateWords);
   // A key cap on the plate ends the word's room: the word stands in the middle between the inner rim of the plate's lit
   // flat face and the cap (the lead's ruling (A) of Dec 6, 2026, 10:35 AM MT, the computer's tool row; `capRooms`).
   capRooms(items, plateWords);
@@ -1687,6 +1692,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const row = rowOf(COMMITTED, icon.piece)?.row;
     return row === undefined || row.bleed !== undefined || row.turned === true || seat.includes(icon.piece.part) ? null : iconWidth(COMMITTED, icon.piece, icon.h);
   });
+  // Every other one-line word on a container is laid by its capitals too (the lead's ruling (A) of Dec 7, 2026, 1:05 PM MT;
+  // `capsOnPlates` gives them back): marked here, after the passes that read the mark as a word alone on its plate.
+  for (const word of byCapitals) word.caps = true;
   // And the picture beside a one-line word that is not set by its capitals comes up to the middle of the word's
   // capitals (the lead's yes of Dec 7, 2026, 2:29 AM MT: "the word holds, the picture comes to it"; `besideRows`).
   besideRows(items, (item) => wides.get(item) ?? null, (icon) => seat.includes(icon.piece.part));

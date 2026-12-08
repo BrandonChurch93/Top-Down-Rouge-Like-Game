@@ -23,7 +23,7 @@ import ink from '../../src/ui/face-ink.json';
 import { COMMITTED, clearOf, rowOf } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { lineMeasure } from '../../src/ui/own-words';
-import { capsOf, inkPlace, inkRow, wordInk } from '../../src/ui/strip-words';
+import { capsOf, inkPlace, inkRow, TAIL_LIFT_MOST_PX, wordInk } from '../../src/ui/strip-words';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
@@ -67,7 +67,7 @@ const midX = (r: Rect): number => r.x + r.width / HALF;
 const midY = (r: Rect): number => r.y + r.height / HALF;
 const holds = (r: Rect, x: number, y: number): boolean => x >= r.x && x <= right(r) && y >= r.y && y <= bottom(r);
 
-interface Read { file: string; text: string; plate: string; unit: number; offY: number }
+interface Read { file: string; text: string; plate: string; unit: number; offY: number; lift: number }
 interface Pair { file: string; text: string; unit: number; offX: number }
 const read: Read[] = [];
 const pairs: Pair[] = [];
@@ -159,7 +159,7 @@ beforeAll(async () => {
         if (on < 0) { left.panel += 1; continue; }
         const plate = items[on]!;
         const part = plate.kind !== 'text' && plate.piece !== undefined ? plate.piece.part : plate.kind;
-        read.push({ file: `${folder}/${name}`, text: item.text, plate: part, unit, offY: drawn.y + drawn.height / HALF - midY(plate.rect) });
+        read.push({ file: `${folder}/${name}`, text: item.text, plate: part, unit, offY: drawn.y + drawn.height / HALF - midY(plate.rect), lift: item.lift ?? 0 });
       }
       if (!STAT_FOLDERS.includes(folder)) continue;
       // A stat's plate holds its icon, its rule, then its label and its figure. The room right of the icon: from the last thing drawn before the words to the plate's inner right edge.
@@ -202,15 +202,21 @@ describe('a word in the middle of its plate stands there by its ink', () => {
     expect(left.unmeasured).toBe(0);
   }, INK_MS);
 
-  // LAID IN PART (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT): the composer keeps the mark on a word that
-  // stands alone in the middle of a plate of the kit (src/ui/strip-words.ts `capsOnPlates`,
-  // tests/ui/caps-on-plates.test.ts); a word with a tail is marked too and lifted clear of the foot of its plate's
-  // face; a dash, two words on one plate and a word on a card or on nothing keep main's baseline. The clause,
-  // which reads every word on a plate, stands as an expected fail until the rule is laid for those too.
-  it.fails('up and down: the middle of the capitals\' height of a one-line word is within half a point of the middle of its plate. TODAY: laid for a word alone on a plate; the rest T52', () => {
+  // LAID (the lead's order of Dec 7, 2026, 1:00 PM MT, and his rulings (A) and (B) of 1:05 PM MT; before it the
+  // clause stood as an expected fail: 758 of 5,140 words off on the base 4b557790): the composer marks every word
+  // of one line that stands on a plate (src/ui/strip-words.ts `capsOnPlates`; tests/ui/words-by-capitals.test.ts),
+  // so its capitals' middle is the middle of its box. A WORD LIFTED FOR ITS TAIL is read where it is drawn, its
+  // lift taken off: it is drawn above the middle by its lift, and that by no more than the cap (ruling (B): "the
+  // lift for a tail is capped at 2 px"; the cap is read by name, and held word by word in tests/ui/caps-on-plates.test.ts).
+  it('up and down: the middle of the capitals\' height of a one-line word is within half a point of the middle of its plate; a word lifted for its tail is drawn above the middle by no more than the cap of ruling (B) and that half point', () => {
     const faults = read.filter((r) => Math.abs(r.offY) > HALF_PT * r.unit + HAIR_PX).sort((a, b) => Math.abs(b.offY / b.unit) - Math.abs(a.offY / a.unit))
       .map((r) => `${r.file}: "${r.text}" on ${r.plate}: ${pt(r.offY, r.unit)} off the middle`);
+    const lifted = read.filter((r) => r.lift > 0);
+    const most = Math.max(0, ...lifted.map((r) => r.lift));
+    console.log(`ink-middle: ${read.length} words of one line read on a plate, ${faults.length} off the middle before their lift; ${lifted.length} of them lifted for a tail, the most ${most} px, drawn that much above the middle`);
     expect(told(faults)).toEqual(told([]));
+    const high = lifted.filter((r) => r.lift - r.offY > TAIL_LIFT_MOST_PX + HALF_PT * r.unit + HAIR_PX).map((r) => `${r.file}: "${r.text}" on ${r.plate}: lifted ${r.lift} px, drawn ${(r.lift - r.offY).toFixed(2)} px above the middle`);
+    expect(told(high)).toEqual(told([]));
   }, INK_MS);
 
   it('across: on a stat\'s plate the label and the figure stand, as one, in the middle of the room right of the icon, within half a point', () => {

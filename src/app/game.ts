@@ -529,6 +529,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   let barsOwed = false;
   if (driven) { const bars = everyBar(); pending.add(bars); void bars.finally(() => pending.delete(bars)); }
+  if (driven) Object.defineProperty(globalThis, '__composed', { configurable: true, get: () => composed }); // A door of the driven page alone (a still's, a check's): what is laid, read by tests/ui/words-middle-page-check.mjs.
   /** The single pictures of the ride on hand (src/app/ride-list.ts), made where it begins: the pool is fixed at Ride. */
   let rideList: string[] | null = null;
   /**

@@ -38,6 +38,9 @@
 // Gone, with the joined head: two todos of tests/sim/boss/beat and one of tests/sim/boss/run-stop. The owners
 // of the five are READ from the commits that wrote the places and confirmed by no owner yet.
 //
+// LIFTED (Dec 7, 2026, screens helper 3, with the cure of the words in their boxes, the lead's order of
+// 1:00 PM MT): the fails of tests/ui/ink-middle ("up and down") is gone: the clause holds, and its row is out
+// of this list.
 // REFILLED (Dec 7, 2026, on the first cut of round T58, 4b557790, by the lead's order of 5:27 PM MT): 1 place
 // new and 3 gone, all of the boss roles' piece. New: a todo of tests/sim/boss/warlord (no guard may cut off the
 // rider's way out), its owner READ from the commits that wrote the place and confirmed by no owner yet. Gone,
@@ -155,7 +158,6 @@ export const KEPT = [
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'every copy equals its source: the planning\\\'s in research/round7/compose/layouts, a copy named not approved in pipeline/compose/layouts (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'where both sources hold a file of one name the planning\\\'s is the copy (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/: a whole carry into a folder aside leaves them as they were (skipped where there is no commit to compare with)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
-  { file: 'tests/ui/ink-middle.test.ts', how: 'it.fails', name: 'up and down: the middle of the capitals\\\' height of a one-line word is within half a point of the middle of its plate. TODAY: laid for a word alone on a plate; the rest T52', owner: 'screens_helper_3', lifts: 'UNKNOWN' },
   { file: 'tests/ui/tall-kinds.test.ts', how: 'describe.skipIf', name: 'a plate the table names a tall kind for is drawn as the tall kind', owner: 'screens_helper_3', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'holds every frame of the committed sheet, and the sheet reaches it', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'is the frames\\\' reach with the code\\\'s stretch and lean, key by key, and no pose of the painter draws above it', owner: 'bodies_builder', lifts: 'UNKNOWN' },

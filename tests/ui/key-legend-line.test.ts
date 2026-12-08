@@ -7,6 +7,8 @@
 // laid on the cap's own rows, next to it across with no more than the cap's height between them. PICK (the same
 // ruling names the legends of a key row; a cap beside a tab's word or on a button's plate has a word of another
 // size or a plate of its own beside it and is left where it stands).
+// THE LEGEND'S LINE (the lead's ruling (A) of Dec 7, 2026, 1:05 PM MT: "a word that the pass capitals on plates does not mark is marked and laid by its capitals"): a legend that
+// stands on a thing is laid by its capitals in its own box and its line is read so; a bare one keeps its line's box.
 // WHAT IS READ: every carried layout file that lays a key cap, composed in its own window at its own Text size.
 // No size, part or word is typed here.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -40,7 +42,7 @@ beforeAll(async () => {
         if (cap === undefined || cap.kind === 'text' || !CAPS.some((begin) => cap.piece!.part.startsWith(begin))) return;
         // The legend: the nearest bare word of the cap's size and weight on the cap's rows, no further off than the cap is high.
         const gapTo = (r: { x: number; width: number }): number => Math.max(r.x - (cap.rect.x + cap.rect.width), cap.rect.x - (r.x + r.width));
-        const legends = items.filter((it) => it.kind === 'text' && it !== word && it.alpha > 0 && it.lines === 1 && it.caps !== true && it.sizePx === word.sizePx && it.weight === word.weight
+        const legends = items.filter((it) => it.kind === 'text' && it !== word && it.alpha > 0 && it.lines === 1 && it.sizePx === word.sizePx && it.weight === word.weight
           && Math.abs(it.rect.height - cap.rect.height) <= WHOLE_PX && gapTo(it.rect) >= -WHOLE_PX && gapTo(it.rect) <= cap.rect.height
           && Math.abs(it.rect.y + it.rect.height / HALF - (word.rect.y + word.rect.height / HALF)) <= cap.rect.height / HALF).sort((a, b) => gapTo(a.rect) - gapTo(b.rect));
         const legend = legends[0];
@@ -48,7 +50,7 @@ beforeAll(async () => {
         const size = word.sizePx * (word.fit ?? 1);
         pairs.push({
           file: `${screen}/${name}`, cap: word.text, legend: legend.text,
-          capBase: Math.round(mid.y + capsOf(size, word.weight)! / HALF) - (word.lift ?? 0), legendBase: lineBase(legend, legend.fit ?? 1) ?? NaN,
+          capBase: Math.round(mid.y + capsOf(size, word.weight)! / HALF) - (word.lift ?? 0), legendBase: legend.caps === true ? Math.round(legend.rect.y + legend.rect.height / HALF + capsOf(legend.sizePx * (legend.fit ?? 1), legend.weight)! / HALF) - (legend.lift ?? 0) : lineBase(legend, legend.fit ?? 1) ?? NaN,
           inCap: word.rect.y - cap.rect.y, laidInCap: word.rect.height - cap.rect.height,
         });
       });
