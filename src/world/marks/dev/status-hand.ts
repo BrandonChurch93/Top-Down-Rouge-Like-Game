@@ -28,7 +28,7 @@ import type { State } from '../../../sim/contract/index';
 import { ANY, lookFor, register } from '../../index';
 import { healthTopL } from '../field';
 import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay } from '../status';
-import { layBarRow } from './status-bar';
+import { barRowPlaces, layBarRow } from './status-bar';
 import { statusStacksOf } from './status-lay';
 import { layShadedRow } from './status-shaded';
 
@@ -151,9 +151,13 @@ const overKnight: WorldPainter = (it, sink) => {
     const laid = layBarRow(sink, of.view, body.shown ?? [], pips === null ? {} : statusStacksOf(body.id), way === 'picture', pipLook, barChip, barStrip, barShare, barWay, barOrder);
     if (laid.bar) bars++;
     count(laid.marks);
+    // Where the row was laid, said back for a sheet (MARKS 152): each mark's place across in px of the picture, by barRowPlaces's own reckoning.
+    places = barRowPlaces(sink, of.view, body.shown ?? [], barChip, barWay, way === 'picture', barOrder, pips === null ? {} : statusStacksOf(body.id), pipLook).map((m) => ({ look: m.look, px: (sink.widthPx ?? 0) / 2 + (m.x - of.view.x) / (sink.pixelL ?? 1) }));
   } catch { /* a bar that cannot be laid is left out: the picture stands */ }
 };
 let bars = 0;
+/** The places across of the row last laid under a bar: each mark's middle, in px of the picture. */
+let places: { look: string; px: number }[] = [];
 
 /** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
 export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string, withStrip: boolean | string = false, atShare?: number, rowWay?: string, rowOrder?: string): void {
@@ -185,5 +189,5 @@ export function statusOver(of: State | null, as: StatusWay = 'built', withPips: 
   }
 }
 
-/** How many rows, and how many marks in them, the page laid since it began. */
-export const statusHanded = (): { rows: number; marks: number; bars: number } => ({ rows, marks, bars });
+/** How many rows, and how many marks in them, the page laid since it began; and where the row under a bar was last laid. */
+export const statusHanded = (): { rows: number; marks: number; bars: number; places: { look: string; px: number }[] } => ({ rows, marks, bars, places });
