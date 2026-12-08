@@ -60,8 +60,8 @@ function rowParts(w: { name: string; width: number; height: number }, shown: rea
 }
 
 describe('dev: the offer of a row grown from a kept left end under the bar', () => {
-  it('the ways are three by name; `left` lays as many marks as the row holds and a row of none the bar alone; the row of five is the row as it is laid now, part for part', { timeout: LIMIT_MS }, () => {
-    expect([...BAR_ROW_WAYS]).toEqual(['close', 'kept', 'left']);
+  it('the ways are four by name (the fourth, `edge`, is held by status-bar-edge.test.ts); `left` lays as many marks as the row holds and a row of none the bar alone; the row of five is the row as it is laid now, part for part', { timeout: LIMIT_MS }, () => {
+    expect([...BAR_ROW_WAYS]).toEqual(['close', 'kept', 'left', 'edge']);
     for (const w of windows()) {
       for (const shown of rows()) {
         const left = screen(w);
