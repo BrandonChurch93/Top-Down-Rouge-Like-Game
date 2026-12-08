@@ -22,6 +22,75 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 150: A FAULT OF MINE IN THE FLUSH ROW AS HANDED IN MARKS 149, MENDED RED FIRST: CHILL'S FIRST PIP STOOD LEFT OF THE BAR'S EDGE; ONE HELD SHEET BEFORE AND AFTER; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 2:43 AM MT, clock read 2:43 AM)
+
+MEASURED on the tree of 4dc8d08f (the last commit of code; the commit of this report adds the proof and this
+file alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 218 files, 3,589 passed / 0 failed / 0 skipped, 200.37 s (out/work/marks/run/m150-list.log, exit 0).
+- tsc --noEmit: exit 0. npm run build: exit 0 (m150-build.log).
+- THE WHOLE npm test: NOT RUN (the rule of the owners). NOT PLAYED: no ride. The tool's --pins: not run again
+  (no ride and no record moved since MARKS 149).
+- Free space 2,782 MB at this writing (under 4 GB: no fetch was made).
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+THE FAULT, AND HOW IT WAS FOUND: after the hand-in of MARKS 149 I read the boxes of the five marks for my next
+row (a probe test, not committed) and saw that Chill's pips stand in the lower corners of the mark's box BY
+CODE (status.ts, statusPipParts), which is broader than Chill's picture (the picture's left edge at -0.448 of
+the chip, the box's at -0.479). `flush` set the row by the left edge of the first mark's PICTURE (barMarkBox),
+so with Chill the first of the row and a stack handed its first pip stood left of the bar's edge, by 0.032 of
+the chip. MY MAIL OF MARKS 149 SAID "what is DRAWN of the first mark begins at the bar's left edge": that was
+not true of Chill with a stack. Its sheets did not show it: a row handed from the count bears no stack (said
+there under NOT SHOWN), and the test of MARKS 149 asked the picture's box, not what is laid.
+READ BACK FROM DRAWN STILLS of the tree of MARKS 149 (made before the mending was written; the upright phone
+and the iPad, the plan's chip, Chill with two stacks by hand, alone and the first of three): the row's first
+drawn pixel stands 1 px LEFT of the pixel that holds the bar's edge (x 533 against 534; x 623 against 624).
+The computer: no still of it with pips was made on that tree; by the boxes about 0.8 px at the middle chip
+(STATED).
+
+WHAT IS IN IT (dev alone; nothing wired; status.ts and the row over a foe are not touched)
+- 56fee9fa RED (14 files run: 72 passed / 3 failed, the three in status-bar-flush.test.ts; tsc 0) and
+  3faa84a0 GREEN (23 files run: 294 / 0; tsc 0). Three clauses more in tests/world/marks/status-bar-flush.test.ts:
+  a mark that carries pips is drawn in the box about its picture and its pips (each look of a pip, each count
+  to the most and one over); with Chill's stacks handed, `flush` from the pictures lays nothing left of the
+  bar's left edge and the leftmost thing laid begins at it, whatever the row, in the row's order and in the
+  offered one (read from what the drawer lays: the pictures and the pips' rounds); pictures asked of a sink that
+  lays none: the marks by code, and `flush` by the box of the first mark by code (a second fault of the same
+  kind, found at the writing: layBarRow asked the pictures' boxes of a sink that lays no picture; the dev
+  page's sink lays pictures, so no still showed it).
+  dev/status-bar.ts: barMarkBox(look, pictured, count, pip); barRowPlaces takes the stacks and the pips' look;
+  layBarRow hands them on.
+- 4dc8d08f: dev/status-bar-pips-sheet.py and dev/status-bar-pips-faults.txt.
+
+THE SHEET (assets-src/marks/proof/, HELD, 972x1736, 379,993 B): the upright phone and the iPad, the plan's
+chip; rows: Chill alone; Chill, Rot, Shock; the same three in the order `calm` (Rot first, a row the mending
+must not touch); columns BEFORE (the tree of MARKS 149) | AFTER (MARKS 150); each cell the bar's left end at
+true size and the row's lower left corner larger (a pixel seven broad and high, none smoothed).
+PROVED BY THE SCRIPT BEFORE IT WROTE, read back from the drawn pictures (MEASURED; m150-sheet.log): 24 stills,
+every one HELD, one bar and one look of the pips; the still of no row and the stills of `edge` ONE picture
+before and after; each row under the bar; BEFORE, a row whose first mark is Chill begins left of the pixel
+that holds the bar's edge; AFTER, every row begins in that pixel; such a row DIFFERS before and after (1,560
+and 3,752 pixels on the phone, 697 and 1,675 on the iPad); the row in the order `calm` is ONE picture.
+The after stills were made on 3faa84a0 (4dc8d08f adds the sheet's script alone).
+LOOKED AT BY ME at true size: the whole sheet.
+
+WHAT A FRESH EYE WOULD FAULT (my eye): before, the pip's dark outline stands a pixel past the bar's corner
+(visible seam or edge), hardly seen at true size, plainly in the larger corner; after, it begins at the
+corner and the flake stands a little further in than a mark without pips would. What stays: with Chill the
+first, the row would shift by that little if Chill's first pip came while the mark stands (motion that
+stutters or floats; STATED, stills); whether Chill ever stands without a stack is UNKNOWN (no word of the
+rules hands the stacks yet). The round end of the flake's lower arm between two pips reads as a third pip:
+not mended (the lead's word).
+
+PICK: the row is set by the box about the first mark's picture AND its pips (the lead's word of 1:54 AM: "the
+first marks bare edge comes off the rows start").
+THE LEAD'S MAIL OF 2:35 AM, done here: the one low line to the keeper of work/OWED.md (/root/phase1_mapper,
+2:37 AM): the row under a boss's bar is not drawn by the game and the edge markers do not clear it as built.
+C (the order) is not taken; the offered order stays an offer on my page; nothing more is built for it.
+NOT DONE: the computer on the sheet; motion; a real GPU (UNKNOWN). The list of MARKS 149 stands.
+NOT RUN: the whole npm test; a play of the rides; the tool's --pins.
+NEXT (the lead's YES of 2:35 AM): MARKS 151, the marks' tops level and the gaps even under the bar, red first
+on my page, a held sheet a window, with the line on the marks over a foe.
+
 ## MARKS 149: THE ROW UNDER A BOSS'S BAR FLUSH AT THE BAR'S OWN LEFT END, RED FIRST ON THE DEV PAGE; ONE COLUMN MORE IN THE DRAWER'S OWN ORDER ROT, BURN, BLEED, CHILL, SHOCK; THE PROBE OF THE ORDER NOW A TEST ON MAIN'S RIDES (801 MOMENTS); TWO READINGS; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 2:25 AM MT, clock read 2:25:01 AM)
 
 MEASURED on the tree of acdac44d (the last commit of code; the commit of this report adds the three proofs
