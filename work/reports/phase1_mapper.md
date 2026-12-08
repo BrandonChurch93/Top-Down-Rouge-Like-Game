@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 172: its rows are laid, the file is being written (2:47 AM MT, Dec 8, 2026)
+
+- NOT PUSHED YET: rev 172 of `work/OWED.md`, one commit to come over rev 171 1e49d1b4 on `agent/phase2-map`, by the lead's yes of 2:20 AM MT, Dec 8 (STATED). Rev 171 is received by him, its form checked, and taken for the round after in the place of feb68579 (his mail of 2:20 AM MT, STATED).
+- THE STORE OF THE REV (MEASURED by the script that laid it, which ran at 2:41 AM MT): 1,070 open of 2,010 ids; 6 new (O2005 to O2010), 0 closed, 6 under another wait (O1996, O1988, O2001, O108 and O1961 to the lead; O1987 to nothing); nothing 422, the lead 289, another owner 194, not owed 70, Brandon 67, UNKNOWN 26, the data 2.
+- WHAT IS LAID: the lead's rulings of 2:20 AM MT (my pick on O1996 stands, no mark; my six picks stand; the four rows under UNKNOWN ruled); five mails of owners, each kept as a file: the boss' builder's of 2:13 AM MT (O108 built at a1cf4b41, in the lead's hand; the six rides of rule 9 a row of their own, O2005), the giants' painter's of 2:24 AM MT (O1961, a look in no round; the flinch as a look, O2006), the kit's builder's of 2:37 AM MT (O2007), the marks' painter's of 2:37 AM MT (O2008), the sheets' builder's of 2:38 AM MT (O2009).
+- THE MEASURE OF SHAS THE LEAD ORDERED, by script (O2010), MEASURED at the fetch that ended 2:21 AM MT: of 1,069 open rows 945 name a sha; 3,498 names: 3,057 under main 17fae168 (exit 0), 365 not (exit 1), 76 a failed check (exit 128, no commit of that name in my clone; never a no). 359 rows name in their wait a sha under main; 42 rows carry a last word of a sha, that it is on no main, which is stale. It closes no row: a line is laid by the script on each of the 42, and the reading by hand is owed by me.
+- One whole fetch for this rev, ended 2:21 AM MT; main is 17fae168 by `git ls-remote origin main` at 2:44 AM MT (MEASURED).
+- FREE DISK: 1445 MB (MEASURED by `df` at 2:41 AM MT). No new clone or tree; nothing deleted inside `.git`.
+- NOT RUN: the whole npm test, tsc and the build. My own list is run on the rev's own commit before its hand-in.
+
 ## OWED rev 171, the reports that T58's landing moved read anew (2:16 AM MT, Dec 8, 2026): HANDED IN
 
 - THE SHA: `agent/phase2-map` 1e49d1b483ec7d0d2b584c5cd50e1834a8e8bae4, pushed 2:15 AM MT, Dec 8 (clock read), and handed in by mail to the lead in that minute. One commit over the fourteenth cut of `work/LAND1.md` feb68579; `work/OWED.md` alone; main 17fae168 under it and not merged again (MEASURED by ancestry; `git diff --name-only` of main against it: `work/LAND1.md` and `work/OWED.md` alone). `src/data/MANIFEST.json` does not move over main; no stored ride moves and none is stored.
