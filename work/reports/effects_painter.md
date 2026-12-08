@@ -1,5 +1,47 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 9:45 PM MT: THE OTHER OWNERS' RECIPES, THE WITHDRAWN SENTENCE MENDED IN 13 FILES (the lead's order of 9:35 PM, by the lead's pen): MADE, MEASURED, NOT PUSHED: a test names the sentence, so I stopped and mailed; and MY COUNT OF 33 WAS WRONG
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE RULINGS OF 9:35 PM written: 372e6ed6 TAKEN for the round after, in place of 1e9f8e59 and 4fe90fa9; the hoof's drafts gone with the Ogre's YES; row 4 (the small sparks) CLOSED, not wired; rows 5 to 7 wait; O1465 and O1466 closed on me. Rows 2 and 3 still wait (MEASURED 9:35 PM by gh api: main is d84a114e, the scene builder's 6014d002 is 42 commits ahead of it and not in it), so this order was begun, as what does not wait.
+
+THE TREE SAID BACK: branch `agent/world-effects-recipes-others`, ONE commit over 372e6ed6fd41a6aabe1fd7b240091d9da2231b83, LOCAL ONLY: not pushed, not handed in. `src/data/MANIFEST.json` not moved; no ride moves; no code moves.
+
+MY SLIP, said plainly: my count of 9:17 PM (33 recipes: body 26, floor 3, walls 2, mount 1, rider 1) was made in my sparse tree by the words "account's plan" alone. Those words also stand in ANOTHER sentence of the giants' recipes (the keys "moved by squash and tilt by code ... the named fallback, open until Brandon names the account's plan"), which is not the sentence on generated pictures. Counted anew over EVERY RECIPE.md of the tree of 372e6ed6 (103 files: 99 read from my clone, 4 that my clone does not hold read by gh api raw, each proved the tree's own blob by its hash), by the WHOLE sentence "Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.": it stands in 13 files of other owners, 16 times. None of the 13 says it is written by a script.
+
+THE 13 FILES, the lines mended, the keeper each names:
+- `assets-src/body-la1-boar-raider/RECIPE.md` l.5 (bodies_builder)
+- `assets-src/body-la1-boar-raider-elite/RECIPE.md` l.5, l.14 (bodies_builder)
+- `assets-src/body-la1-gargoyle-hound/RECIPE.md` l.5 (bodies_builder)
+- `assets-src/body-la1-gargoyle-hound-elite/RECIPE.md` l.5, l.18, l.46 (bodies_builder)
+- `assets-src/body-la1-giant-boar-raider/RECIPE.md` l.5 (giants_painter)
+- `assets-src/body-la1-ironclad-captain/RECIPE.md` l.5 (giants_painter)
+- `assets-src/body-la1-siege-breaker-ogre/RECIPE.md` l.5 (giants_painter)
+- `assets-src/floor-la1/RECIPE.md` l.3 (floors_builder)
+- `assets-src/mount-destrier/RECIPE.md` l.5 (knight_painter)
+- `assets-src/rider/RECIPE.md` l.5 (knight_painter)
+- `assets-src/ui-kit/RECIPE.md` l.115 (names no keeper in its head; not in my count of 9:17 PM)
+- `assets-src/walls-la1/RECIPE.md` l.14 (names no keeper in its head)
+- `references/working/Dusk Knight - Working - Pillar LA1 courtyard pillar - RECIPE.md` l.3 (floors_builder; not in my count of 9:17 PM; references/working/ may be edited)
+THE MEND, the same as in my own 15 (4fe90fa9): that sentence alone becomes "Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing." MEASURED on the commit's own diff: 13 files, 16 lines out and 16 in, and each new line is its old line with that one sentence changed and nothing else. PICK: where the sentence stands on two or three lines of one file, each is mended (the file would else still hold the withdrawn line). Three of the 13 are not in my sparse tree and were written into the commit with no checkout.
+
+SEEN AND NOT TOUCHED (other sentences, other files):
+- 23 giants' recipes (`body-la1-giant-battering-rammer`, `body-la1-giant-gargoyle-hound`, and the 21 of lands 2 to 8) hold "the named fallback, open until Brandon names the account's plan" in a PICK on keys moved by code. Those recipes say they are written by `make-prompts.py` through `src/world/bodies/big/dev/prepare.py` ("edit those, not this file"). The giants' painter's.
+- `assets-src/ui-kit/RECIPE.md` l.764 (the icon "goes into nothing sold and no store listing before Brandon has named the account's plan") and `assets-src/walls-la1/RECIPE.md` l.94 ("no picture model is called for it until Brandon names the account's plan"): rulings quoted as they were given.
+- Three scripts that write the withdrawn sentence onto a sheet: `assets-src/floor-la1/proof_crowd.py` l.139, `proof_lay.py` l.93, `assets-src/walls-la1/proof.py` l.36. No sheet already made is made again for the line.
+
+THE READER, WHY I STOPPED (the order: "a search of tests/ and pipeline/ for a reader of that sentence; if anything reads it, stop and mail me"). MEASURED by `git grep` of the whole sentence over the tree (tests/ and pipeline/: 3,442 files, every one held by my clone):
+- pipeline/: none.
+- tests/: ONE, `tests/world/bodies/big/prepared.test.ts`. It names the sentence as `WITHDRAWN` (l.71) beside the standing line (l.70) and accepts EITHER in two places: the giants' `prepared.json` (`plan.sentence`, l.133) and a kept take's row of `ASSETS.md` (l.397). It reads the sentence out of NO RECIPE.md (its three reads of a recipe, l.173, l.253, l.410, look for other words). So this mend cannot turn it; it is a reader of the sentence all the same, and the order says stop.
+
+npm run -s marks: IT CANNOT RUN IN MY CLONE, said plainly. It dies on the first picture my clone does not hold (`assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png`): 437 blobs of the tree's assets are not in my clone (the three giants of land 7: 400; marks 14; rider 5; ui-kit 18; the three land 7 folders alone are 144 MB by the tree's own sizes). A fetch needs the lead's word (2,022 MB free, under 4 GB). WHAT I RAN IN ITS PLACE, with no fetch and no pack: the tool's OWN `check` and `commitSource` (imported from `tools/marks.mjs`, not copied) over the local commit, each blob git could not read read by gh api raw at 372e6ed6 (the same blob: those folders are not touched). MEASURED 9:41 to 9:44 PM MT: PASS, 0 faults; 1,154 pictures read (1,131 named by a row of ASSETS.md, 23 with no row), 1 typeface, 384 shipped files, the refused model `seedream_5`; 132 files read by gh api, 3,202 from my clone. This is NOT the command the order names: the command itself is owed on a clone that holds every blob.
+
+MEASURED after (9:46 PM MT), the two tests of other owners that read a recipe of these folders, run alone: `tests/world/bodies/big/prepared.test.ts` and `tests/world/rider/keys.test.ts`: 2 files, 12 passed / 0 failed / 0 skipped. In my sparse tree the giants' test reads the folders my clone checks out alone (the three giants of land 7 are not among them).
+NOT RUN: tsc, my test list, the build (no code and no file a test of my list reads moved).
+TAKES: 37 in all, none new.
+DISK: 2,022 MB free at 9:45 PM MT.
+
 ## Dec 7, 2026, 9:29 PM MT: A HAND-IN: THE OGRE'S AND THE HOOF'S SHEET DRAFTS OFF MY DEV PAGE, AND THE NOTE AT WINGS MENDED (ONE commit over 4fe90fa9; row 1 of my mail of 9:20 PM); and that mail of my open rows written here
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
