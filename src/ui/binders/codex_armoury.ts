@@ -317,6 +317,16 @@ function retarget(elements: LayoutElement[], sample: string, chosen: string): vo
 const RECIPE_FUSE = 'menu.codex.recipe_fuse';
 const UNMET_KEY = 'menu.codex.unmet';
 const HINT_FUSE = 'menu.codex.hint_fuse';
+/**
+ * The styles of a recipe's two lines, by whether the recipe shows what it makes: the made form's name and its
+ * recipe, or `menu.codex.unmet` and the hint. They are the kit's names as the lists composed the two states
+ * (research/round7/compose/screens/codex_armoury.py, `evolve_group` and `_unmade`: a name, and a name of the
+ * plain tone; a body line of the bold tone, and a body line); tests/ui/binders/codex_armoury.test.ts holds each
+ * to every composed line of its state. PICK (no line of the record says what a line wears whose state is not the
+ * one its file was composed in): the line wears its state's own style, so a name is gold and `Not yet found` is
+ * cream in whichever box they stand.
+ */
+export const LINE_STYLES = { lit: ['item_name', 'small_bold'], dark: ['heading', 'small'] } as const;
 /** The detail of the chosen entry: its recipes' names, the notice of a weapon revealed and not bought, the next weapon to find. */
 function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string | null): void {
   const detail = named(elements, 'detail');
