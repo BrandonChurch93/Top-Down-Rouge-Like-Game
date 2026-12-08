@@ -394,7 +394,9 @@ let quarrelled: Quarrelled | null = null;
  * THE MUSTER LINE'S ROW, A SHEET'S STAND-IN, NOTHING OF IT IN THE GAME (dev/muster.ts; `musterHere`). No main lists the
  * band yet (the scene's row of Dec 6, 2026, 3:24 PM MT), and this page rides a level, not a boss's fight: the two sides
  * of the row are stand-in hazards laid in a copy of the state as the rules lay them on a marching tick (a copy of
- * src/sim/boss/warlord.ts, rowOf, read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
+ * src/sim/boss/warlord.ts, rowOf, AS IT STOOD BEFORE de73a091 (the capsule drawn in to touch the wall from inside; by
+ * the lead's ruling of Dec 8, 2026, 6:12 AM MT the rules now lay its far tip ON the wall on the row's middle line, and
+ * this copy is not yet moved after it), read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
  * round the knight, and NO WALL is drawn), each with a printed mark of the family `stampede`: the floor still to be
  * struck on its side, from the row's back to the far wall (square at the page's wall, where the game's is cut round).
  * The marks' painter draws them. The band is the item the scene will list (kind `burst`, look 'muster.band', form
@@ -2767,7 +2769,7 @@ const effectsDev = {
     const front = -R + (R + R) * opts.share;
     const hazards: unknown[] = [], items: WorldItem[] = [], sides: Record<string, unknown>[] = [];
     [1, -1].forEach((side, n) => {
-      // src/sim/boss/warlord.ts, rowOf, line for line
+      // src/sim/boss/warlord.ts, rowOf, line for line AS IT STOOD BEFORE de73a091 (touching the wall from inside; see above)
       const to = Math.min(Math.max(front, -R), R);
       const from = Math.min(Math.max(front - deep, -R), to);
       let r = (to - from) / 2;

@@ -1,5 +1,34 @@
 # effects_painter: report (newest on top)
 
+## Dec 8, 2026, 9:01 AM MT: THE MUSTER BAND'S STALE WORDS MENDED (the lead's order of 8:57 AM): WORDS ALONE, MEASURED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ORDER (the lead, Dec 8, 2026, 8:57 AM MT): the boss roles builder's sha de73a09119e5413abfdbd1cc222f3d2f748e51dd is taken for round T60 (main c367cc51 under it); mine are the stale words at src/world/effects/muster.ts l.38 and src/world/effects/dev/muster.ts l.21, which said the capsule's round end touches the wall from inside. By his ruling of 6:12 AM, built in de73a091, the stand-in capsule's far tip lies ON the wall on the row's middle line, at both ends, and the band's picture is cut at the round wall by the scene (e46f260c). "Words alone, no code. ONE sha over de73a091; tsc and tests/world/effects/muster.test.ts; a hand-in of two lines with the free disk."
+
+MADE, on branch agent/world-effects-muster-words over de73a091 (all four of my taken shas, 1e9f8e59, 4fe90fa9, 372e6ed6 and a8246c08, are under it: MEASURED by git merge-base --is-ancestor):
+- src/world/effects/muster.ts l.38 to l.43 (was l.38 to l.39): the end at the wall is still the capsule's round end grown at the front alone; the words now say the rules lay the stand-in capsule's far tip ON the wall on the row's middle line, at both ends (src/sim/boss/warlord.ts, rowOf, read at de73a091; the ruling of 6:12 AM), that the round end so lies in part beyond the round wall, and that the band's picture is cut at the round wall by the scene (e46f260c).
+- src/world/effects/dev/muster.ts l.20 to l.26 (was l.20 to l.21): the same, and that a trial of the sheet cuts nothing.
+- TWO PLACES MORE THAN THE ORDER NAMED, words alone, said to the lead: src/world/effects/dev/dev.ts l.397 to l.399 and l.2772 said the page's stand-in row (`musterHere`) is "a copy of" rowOf, "line for line". It is a copy of rowOf AS IT STOOD BEFORE de73a091 (far = the farthest middle of a disc of the band's radius inside the wall); the rule now reads far = the wall on the middle line less the radius. The words say so now. The code of the stand-in is NOT touched (the order: no code).
+- No line of code moved: MEASURED, `git diff` holds no changed line that is not a comment (16 lines in, 5 out, 3 files).
+
+NO CLASH WITH THE SCENE BUILDER'S LENT LINES: MEASURED by `git merge-file` of my muster.ts, de73a091's and e46f260c's: exit 0, no marker; his eight lines of words stand right under mine and say the same thing. e46f260c is not under de73a091 (the two heads are diverged: 20 ahead, 336 behind by the compare of the API), so the join is the lead's.
+
+THE SCENE BUILDER'S LINES IN MY FILE, READ AT e46f260c (owed by the lead's mail of 6:32 AM): l.43 to l.50 the words, l.56 to l.59 the imports, l.84 to l.85 the empty list, l.121 to l.125 the cut read and the sink made, l.135 the layer laid through it. WHAT I WOULD CHANGE: nothing in what is drawn. Two notes for whoever next holds them: (1) `wallsOf(item, false, r + q, off)`: with `centred` false the third number is read by nothing (src/world/marks/wall-cut.ts reads `whole` for wedges alone, and a lane carries none), and `null` cannot come back, so `if (cuts === null) return;` is there for the type alone; a word saying so would spare the next reader. (2) every layer of the band goes through the one `into.add`, there is no second place that lays paint, so nothing of the band can slip past the cut. My pick: leave both as built.
+
+MEASURED on the tree of this commit as it stood before this entry was written into it (the entry changes this file alone):
+- `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/world/effects/muster.test.ts tests/engine-math.test.ts tests/no-clock.test.ts`: 3 files, 35 passed, 0 failed, 0 skipped (the Muster's file 19 passed).
+- The whole npm test, my whole list and the build were NOT run: words alone (the order named tsc and the Muster's file).
+- src/data/MANIFEST.json does not move. No stored ride moves; none stored. No picture made; no sheet (no two states: nothing drawn changes).
+- THE DISK: 2,021 MB free before the fetch of de73a091 by its full sha, 1,996 MB after it, 1,898 MB after the checkout (it fetched the blobs of the sparse cone that had moved since a8246c08, STATED from the two readings).
+
+QUESTION, with my pick: the dev page's stand-in row still lays the capsule as the old rule did (touching the wall from inside), so a new sheet of the band made on that page would show the row's end a little short of where the game now has it. My pick: I move the stand-in's four lines after the new rowOf in my next hand-in over the joined main, with a still of both and the offset measured on the drawn picture; nothing built before the lead says so, since the order of today was words alone. The page draws no ring wall, so the cut itself cannot be shown there: the game's own still is the scene's.
+
+ROWS THE MAPPER NAMED OVERNIGHT, not yet begun (next): O1967 (the wing's sheet `--wingslast` not run anew on the joined page), O1998 (the dev page not opened on the joined tree, no still of the hoof dust on it), O1036 (the Censer: strength by the data's override, stills from the built game, the film, two tests; a sheet before a build).
+
+TAKES: 37 in all, none new. Working minutes at 9:01 AM Dec 8: 7,589.
+
 ## Dec 7, 2026, 9:45 PM MT: THE OTHER OWNERS' RECIPES, THE WITHDRAWN SENTENCE MENDED IN 13 FILES (the lead's order of 9:35 PM, by the lead's pen): MADE, MEASURED, NOT PUSHED: a test names the sentence, so I stopped and mailed; and MY COUNT OF 33 WAS WRONG
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
