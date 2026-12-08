@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## LAND1, the thirteenth cut, handed in as 2ce93540; rev 169 in the making (11:33 PM MT, Dec 7, 2026): THE CUT IS A HAND-IN, THE REV IS NOT
+
+- THE SHA: `agent/phase2-map` 2ce93540f3cebe4ab08d200809f31d951a97791b, pushed 11:25 PM MT, Dec 7, and handed in by mail in that minute. One commit over rev 168 76d4f6d1, `work/LAND1.md` alone, 29 lines added (MEASURED by `git diff --stat`). The trailer check clean. `src/data/MANIFEST.json` not moved by me; no stored ride moved or recorded.
+- WHAT THE CUT HOLDS (MEASURED by the script that wrote it, on mains 82bb6099 and d84a114e, a file at a time by `git show`): the eleven bodies of section 0a are each painted in the pack of the first land and out of the list `WAITING` on both mains; the list `WAITING` holds no look on either; the pack of the first land holds 45 looks on both. `parts/PARTS.json`: built 248, stand-in 2,061, fallback 1 on d84a114e; 245, 2,064, 1 on 82bb6099; moved by one commit, bc06e0e5, of T56's trial and not by me.
+- NOT MEASURED in the cut: no ride and no still; whether a body is seen painted in a ride is not said. No whole run, no own list run anew for the cut (it moves `work/LAND1.md` alone; the own list was MEASURED on 76d4f6d1 at 11:21 PM MT and is in the block below).
+- REV 169, NOT A HAND-IN: the 24 files of `work/reports/` that T56 and T57 moved on main (MEASURED by `git diff --name-only 82bb6099 d84a114e -- work/reports/`) are read, the newest section of each alone, found by its heading; the things named not done, not run, not known and owed in them are listed and searched in the store, and the shas they name are placed by ancestry against the two landings. No row is laid yet: the patch of the store is being written. Nothing of T58 is read.
+- Free disk 1,788 MB (MEASURED by `df` at 11:32 PM MT; under 3 GB, no new tree; I stop and mail under 1,200 MB by the lead's word of 10:40 PM MT).
+
 ## OWED rev 168, the landing rev of T56 and T57 (11:22 PM MT, Dec 7, 2026): HANDED IN
 
 - THE SHA: `agent/phase2-map` 76d4f6d1b40c1e18644c857edc6d607354305e5d, pushed 11:21 PM MT and handed in by mail in that minute. One commit, `work/OWED.md` alone (MEASURED by `git diff-tree --name-only`), over my merge e434c369 of main d84a114e under rev 167 86ca4995. Main d84a114e by `git ls-remote origin main` before the push (MEASURED). The trailer check clean (4 commits over main, no empty field).
