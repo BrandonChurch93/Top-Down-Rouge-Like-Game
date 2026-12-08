@@ -131,16 +131,31 @@ const NAMED_WHOLE: string[] = [
 // figure unmoved: warhorn-herald.regular, phoneSideways (1199, 572) to (1263, 540), 1.88. WHY: MEASURED, the four stills of
 // land 1's painted floor have another sha256 on that head than on main d76bc4f5 (the record's floorPictures differ);
 // which commit of the round moved the floor's pixels is not separated by a measure.
+// AT THE CLOSER CUT OF THE EIGHT (the sheets builder's agent/world-sheets-closer-eight 9a31575d, one commit over the pack
+// 4ee5ee4a: the Ogre-Knight, the Crossbowman, the Sapper, the regular Rammer, the Herald, the Rookery Gargoyle, the
+// Crow-Swarm and the Camp Looter packed at 131.38 px a L where they were packed at 98.53; the judge's run of Dec 7, 2026,
+// 11:13 to 11:29 PM MT on that head; the lead's order of 11:11 PM MT): 15 again, and NOT the same fifteen.
+// ENTERED: carrion-crow-swarm.regular, phoneSideways (1.80; was 2.03) and siege-sapper.regular, ipad (1.90; was 2.29).
+// LEFT: rookery-gargoyle.regular, wide (2.00; was 1.95) and camp-looter.regular, wide (2.10; was 1.96).
+// Of the rest the figures that moved: warhorn-herald.regular, ipad 1.86 to 1.75, (946, 753) to (1012, 720): THE LOWEST OF
+// ALL; warhorn-herald.regular, wide 1.92 to 1.91; phoneUpright 1.96 to 1.99, now against small 5; phoneSideways 1.88 to
+// 1.95; carrion-crow-swarm.regular, ipad 1.89 to 1.86; phoneUpright 1.91 to 1.97, now against small 5. The Herald's
+// tougher part and the Quarrelmaster (not cut closer): to the last digit as they were.
+// WHY: MEASURED, the cut alone. The record's floorPictures are those of the record of 13ce5729 by their sha256, and every
+// number of the 20 bodies not cut closer is as it was; every number that moved is of one of the eight.
 const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid: string; still: string }[] = [
-  { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.92', px: [1033, 449], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.86', px: [946, 753], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.96', px: [575, 1228], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.88', px: [1263, 540], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-rookery-gargoyle.regular, wide', p10: '1.95', px: [899, 481], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-camp-looter.regular, wide', p10: '1.96', px: [1039, 473], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.91', px: [1033, 449], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.75', px: [1012, 720], solid: 'long 3', still: 'over-long' },
+  { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.99', px: [579, 1233], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.95', px: [1327, 508], solid: 'long 3', still: 'over-long' },
+  // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d): named to the lead Dec 7, 2026, 11:30 PM MT, NOT YET RULED, nothing
+  // mended; in front of a solid alone: its open floor and its whole floor are over the gate in every window.
+  { at: 'body-la1-siege-sapper.regular, ipad', p10: '1.90', px: [1054, 723], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', px: [972, 528], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.89', px: [938, 752], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.91', px: [412, 114], solid: 'long 7', still: 'over-long' },
+  { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.86', px: [938, 752], solid: 'small 5', still: 'over-small' },
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.97', px: [505, 1260], solid: 'small 5', still: 'over-small' },
+  // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d), as the Sapper above: named Dec 7, 2026, 11:30 PM MT, NOT YET RULED.
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.80', px: [1193, 572], solid: 'small 5', still: 'over-small' },
   // named to the lead Dec 6, 2026, with the hand-in of T53 on main 7e5612b0: the Herald's tougher form (the knight
   // painter's part, judged since the further picture is laid: src/world/bodies/further.ts), in front of a solid alone as
   // the first Herald is; its open floor and its whole floor are over the gate in every window.
