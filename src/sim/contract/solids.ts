@@ -243,6 +243,23 @@ export function solidGap(shape: SolidShape, x: number, y: number, r = 0): number
   return fromSpine(shape, x, y) - shape.r - r;
 }
 
+/**
+ * Contract 3 (S1; types.ts, Barrier, "a body or the knight that overlaps it at the raise passes it until he
+ * is once clear of it"): true where a circle of radius `r` at (x, y) lies IN the solid: over it by more
+ * than the rounding of the sums that put a body on an edge (the machine's own step of a number, on the
+ * size of the places summed). A body that rests on the edge to the last digit does not lie in it.
+ * THE MEASURE IS THE FIELD'S (src/sim/field/barriers.ts, `within`, with its fault and its pick: a knight
+ * held against the round end of a row rested on its edge but for the last digit, was noted as passing a
+ * second row raised there and rode through its tip); it stands here so that the contract's stub field
+ * notes who passes by the same measure and no helper of a test keeps a looser copy of it (THE READ, F2;
+ * tests/sim/integration/stub-beside-real.test.ts holds the stub beside the real field). The field keeps
+ * its own lines until its builder reads this one.
+ */
+export function liesInSolid(shape: SolidShape, x: number, y: number, r = 0): boolean {
+  const size = Math.abs(x) + Math.abs(y) + shape.r + r;
+  return solidGap(shape, x, y, r) < -(Number.EPSILON * (1 + size) * (1 + size));
+}
+
 /** The unit vector that points from the solid out to (x, y): the way a body there is pushed out. */
 export function solidNormal(shape: SolidShape, x: number, y: number): Vec {
   const o = outFrom(shape, x, y);

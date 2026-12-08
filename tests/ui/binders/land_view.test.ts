@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { levels, planTable, rosters, settingNumber } from '../../../src/data/index';
 import { buildData, firstRideStart, stepHz } from '../../../src/sim/contract/index';
-import { bind, featuredKey, firstClearReward, screens, shownLevel } from '../../../src/ui/binders/land_view';
+import { bind, featuredKey, featuredVars, firstClearReward, screens, shownLevel } from '../../../src/ui/binders/land_view';
 import { NO_VALUE, clockText, count, each, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -78,7 +78,9 @@ describe('the binder of the Land view', () => {
       expect(seals.size).toBe(land.levels.length);
       for (const [n, seal] of seals) {
         expect(seal.state).toBe(n < frontier ? state.cleared : n === frontier ? state.current : state.locked);
-        expect(seal.box).toEqual(sample.get(n)!.box); // a seal keeps its place
+        // A seal keeps its place by its middle: its size is its look's (the lead's ruling of Dec 7, 2026, 10:47 PM MT;
+        // tests/ui/binders/land_view-seals.test.ts holds the sizes). This line held the whole box until then.
+        centre(seal).forEach((v, i) => expect(v).toBeCloseTo(centre(sample.get(n)!)[i]!));
         // Its number is its own, on itself or on its number child.
         const number = seal.text ?? seal.children!.find((k) => / number$/.test(k.name))!.text;
         expect(number).toBe(String(n));
@@ -130,13 +132,14 @@ describe('the binder of the Land view', () => {
         const lv = data.level(`${code}.${row.level}` as Parameters<typeof data.level>[0]);
         const text = String(table.rows.find((r) => Number(r[0]) === row.level)![table.header.length - 1]);
         const key = featuredKey(lv);
-        if (key !== null) { keys.add(key); expect(words(key).startsWith('[')).toBe(false); expect(words(key)).not.toContain('{'); }
+        if (key !== null) { keys.add(key); expect(words(key).startsWith('[')).toBe(false); expect(words(key, featuredVars(lv))).not.toContain('{'); }
         // The land's own clause of the row decides where there is one.
         const clause = text.includes(`in ${code} `) ? text.slice(text.indexOf(`in ${code} `)).split(/[;)]/)[0]! : null;
         if (clause !== null && clause.includes('no featured event')) expect(key).toBeNull();
         else if (clause !== null && clause.includes(words('menu.land.event_crow_sweep'))) expect(key).toBe('menu.land.event_crow_sweep');
         else if (text.startsWith(words('menu.land.event_gold_runner'))) expect(key).toBe(plunderer ? 'menu.land.event_gold_runner' : 'menu.land.event_new_foes');
-        else if (key !== null && key !== 'menu.land.event_new_foes') expect(text.toLowerCase()).toContain(words(key).toLowerCase());
+        // An event whose words hold a blank is known by its words up to the mark before it (the land rule's, O1867).
+        else if (key !== null && key !== 'menu.land.event_new_foes') expect(text.toLowerCase()).toContain(words(key).split(/[:{]/)[0]!.trim().toLowerCase());
       }
     }
     // Both readings of the Gold runner's row are met in the data (kit/addenda/004, rule 5).

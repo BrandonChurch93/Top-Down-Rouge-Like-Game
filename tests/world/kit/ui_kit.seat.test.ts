@@ -35,7 +35,8 @@ const ROW = 'button.seat';
 const STATUS = 'not approved';
 /** A plate a seat stands on is one of the buttons' (the layouts' part `button`, its states' rows). */
 const PLATES = 'button.';
-const made = build(ROOT) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 /** The words of a seat that are paints: the rule's and its edge's. */
 const PAINTS = [SEAT_PAINT as string, SEAT_EDGE as string];
 /** A px of a plate's picture is part of the plate where it is whole (of 255). */

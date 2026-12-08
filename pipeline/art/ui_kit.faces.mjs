@@ -47,7 +47,8 @@ export function beforeInsets(root = ROOT) {
 
 /** The build given neither table: no face and no inset laid, so neither table's stale size stops the other's measure. */
 function before(root, table, asked) {
-  const made = build(root, { faces: {}, insets: {} });
+  // (`lossless: false`: the picture as it is cut, by the name and the sha256 the two tables hold; a picture let go ships as the lossless WebP of it, the same pixels, pipeline/art/ui_kit.mjs LOSSLESS.)
+  const made = build(root, { faces: {}, insets: {}, lossless: false });
   const faults = [...made.faults];
   const parts = {};
   const files = new Map();
