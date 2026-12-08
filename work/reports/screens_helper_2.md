@@ -4,6 +4,151 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE FOUND WEAPON ONCE REVEALED, LR418: found_named AND THE SEAL'S OWN ICON (Dec 8, 2026, 12:47 PM MT, clock read)
+
+The lead's order of Dec 8, 11:41 AM MT ("found_named and the seals icon of LR418, on the fact the app builder
+hands the Land view (LandView.revealed, O2049) ... Failing test first, ONE sha"). NOT APPROVED: Brandon has seen none.
+
+THE CODE: f5e0348b86b2bab6b69a914149fda6da6d38d75e on `agent/screens-2-chest-show`; under it the RED
+642bc69d7b1895c5af082b27dc0f0bed3d5b2992 and the merge bb77f7af85c9546be2ac01ab3536c231f1456ac1. The hand-in sha is the
+commit of this report over it (no file of src/ or tests/ differs from f5e0348b).
+
+### The plan's lines, as they stand
+
+game-plan/LEAD-RULINGS.md l.541, LR418, its ruling cell: "Once the weapon of a level is revealed, the dark shape on
+that level's seal becomes the weapon's own icon and stays, bought or not. In the Level Panel `menu.land.found_hint`
+gives way to `Found here: {weapon}` (new key `menu.land.found_named`, 312/16/2). Owed: the new key in the text file."
+
+game-plan/GAME-PLAN-text.md l.431: "| `menu.land.found_named` | `Found here: {weapon}` | PROPOSAL (LR418) | 312/16/2 |
+Takes the place of `menu.land.found_hint` once the level's weapon is revealed |"
+
+game-plan/GAME-PLAN-text.md l.430, of `menu.land.found_hint`: "Dark found-weapon shape. A found weapon is told by this
+row with the seal's badge, then by `menu.land.found_named` once revealed, on every level that holds one (LR502
+P2C-106 (b)): Levels 5 and 8 of land 1 and Level 3 of lands 2 to 7 (`GAME-PLAN-systems.md` lines 187 and 684). It
+stands over FEATURED EVENT where a level holds both rows (LR502 P2C-112 (f))"
+
+### How the two heads were laid together
+
+da0180ed27517350dc7de450301680078de03f28 (the app builder's; it holds ef02ba82) was fetched by its full sha (5,494 MB
+free before) and merged into e085a7a8 with `git merge --no-ff`: commit bb77f7af, two parents, the trailer once. Never
+rebased, never forced. In src/ui/binders/land_view.ts git laid the two together itself and stopped on no line: his
+lines stand in `LandView` (the key `revealed`), `revealedIn` and `viewOf`; mine of the level panel in `ownRows` and
+`ownPane`. No line of his was changed by hand at the merge. In the cure I changed ONE sentence of his comment on
+`LandView.revealed` ("this file binds nothing to it yet" now names `lay` and `revealedOn`), since it was no longer
+true. His test tests/ui/land-revealed.test.ts passes on the cure (MEASURED, in THE LIST).
+
+### What was built
+
+- src/ui/binders/land_view.ts. `show` hands `revealedIn(view)` to `lay`. `revealedOn(level, revealed)`: the weapon
+  the rules' schedule (src/sim/cards/pool.ts REVEAL_SCHEDULE) lends on the level, where the view holds it as revealed.
+  On such a level: (1) the seal's badge and the row's badge lose the dark shape and become the kit's plate with the
+  weapon's own picture whole in its middle (`ownIcon`); (2) the row's line takes the key `menu.land.found_named` with
+  the blank `weapon` filled by the weapon's shown name (src/ui/words.ts `nameOf`); (3) the row is laid to its own
+  words (`ownFound`): the lines the record's tool breaks them into, the row as high as they are or as its badge, the
+  badge in the row's middle directly before the widest line, what stands under moved by what the row grew or closed.
+  The window and the panel are then laid by the plan's rules as for any level (`panelRules`, LR502 (4)).
+- pipeline/compose/panel_rules.py and its made file src/ui/binders/g2/level-panel.json, key `found`: the plate's name,
+  the picture's share of the plate, its fit, the room added to the widest line. Read by three regexes from the
+  planning's own `badge()` and `_found()` (research/round7/compose/screens/land_view.py); the script stops where a
+  line no longer says so. None is typed in the binder. `--check` exit 0 (MEASURED).
+- src/ui/binders/g2/level-panel.ts: `FOUND_RULES`, `smallPad`, and `nearHalf` now exported.
+- tests/ui/binders/land_view-named.test.ts (new, 7 tests) and tests/ui/binders/land_view-panel.test.ts (the levels
+  of the schedule once more to win and won with their weapon revealed join the five sentences: 2,976 panels laid,
+  192 more than before; MEASURED).
+
+No file outside my folders was touched but pipeline/compose/panel_rules.py, which the lead lent me (10:28 AM MT).
+src/data/MANIFEST.json NOT moved. No carried layout, no kit file, no made file of the kit touched.
+
+### RED first (MEASURED)
+
+On 642bc69d (the test alone, over the merge): tests/ui/binders/land_view-named.test.ts 7 tests, 6 failed, 1 passed
+(the one that holds a view with nothing revealed as it was). First lines of the failures: "the row says \"A weapon
+can be found on this level\" for \"Found here: Pyre Nova\"", "the seal still wears the dark shape
+icon.land_badge.flame", "the made table names the revealed badge: expected undefined to be defined".
+On f5e0348b: 7 of 7 pass.
+
+### What the test holds
+
+192 laid panels: the 8 levels of the schedule, to win and won, on a file of each of the 4 windows at each of the 3
+Text sizes. (1) the row says the plan's words with the weapon's own name, no brace open, the hint nowhere on the
+screen; (2) the seal's badge bears no dark shape, is the made plate where the shape stood and as large, with the
+weapon's picture whole in its middle at the made share, and the composed screen tells the picture's file of the
+site (which exists on disk); (3) the row's badge is the seal's; (4) in land 1 (two found weapons) with one revealed
+the other level keeps the hint and its dark shape; (5) a view with nothing revealed, or a weapon of another land
+alone, is laid to the byte as the view with no such key; (6) the row holds the lines its words take (one line and
+two lines both occur), the badge stands in the row's middle before the widest line by the made pad, inside the pane,
+and nothing shown begins inside the row.
+
+### MEASURED on f5e0348b (its own tree)
+
+THE LIST (the same command as the hand-in before, with tests/tools/skips.test.ts): 378 files: 374 passed, 3 failed,
+1 skipped; 4,536 tests: 4,507 passed, 3 failed, 21 expected fail, 5 skipped. Duration 2,111 s.
+The 3 failed, BY NAME, the same three as on bcf6038c and with the same words (the kit's made files, made anew at
+the cut by the lead's cut rule; not mine):
+- tests/tools/parts-screens.test.ts > the committed table is what is read here ("parts/SCREENS.md is stale")
+- tests/world/kit/ui_kit.owed.test.ts > is whole by its own script ("ICONS-OWED.md is not what the tree gives now")
+- tests/world/kit/ui_kit.lay.test.ts > (k) ("Expect test to fail")
+The skipped file: tests/ui/boxed-plates.test.ts (as before). 4 files more than on bcf6038c: my tests/ui/binders/land_view-named.test.ts and the app
+builder's three the merge brought under tests/ui (banish-caps-bind, banish-caps-form, land-revealed); all four pass.
+tsc --noEmit exit 0; plan-values --check exit 0; npm run build exit 0; carry-layouts --check exit 0;
+node tools/skips.mjs --check exit 0 (no new skipIf); panel_rules.py --check exit 0. The whole `npm test` NOT RUN
+(the lead's disk rule). The built weight was NOT measured anew.
+
+### The sheets (scratch, on my disk; mailed as attachments, not committed)
+
+/tmp/one/sheets/named-{ipad,phoneUpright,wide,phoneSideways}.jpg, each under 3 MB. Four cases a window, BEFORE (the
+binder of the merge bb77f7af) over AFTER (f5e0348b), the same save: land 1 level 5 to win and won with Pyre Nova
+revealed; land 1 level 8 to win with Pyre Nova and Rune Stones revealed; land 4 level 3 to win at Text 150 with
+Cinder Hatchets revealed. The reveal flags are given to the account the dev page reads (a scratch plugin on
+`emptyKept`); the walk is the road's own (World map, the land, Enter, the seal). The script PROVES each pair: the
+two stills differ inside the panel's cut, and outside it at exactly as many places as seals hold a revealed weapon
+(1, 1, 2, 1), each no larger than a badge (61 to 88 px square), and nowhere else; 32 stills, all apart (MEASURED).
+
+MY OWN LIST OF FAULTS, from the sheets:
+1. The weapon's picture on the plate is small: 72% of a 44-unit plate (the planning's share). Pyre Nova's orange
+   ring on the pale gold plate has little contrast; Rune Stones and Cinder Hatchets read better.
+2. At Text 150 the badge does not grow with the words (the planning's badge is a share of the seal, not of the
+   text): beside two large lines it looks small.
+3. The row is now one line where the hint took two (iPad, wide, sideways at Text 100), so the block is 4 units
+   lower and every row under it moved; on the iPad and the wide window the spare went to the rules as LR502 (4)
+   says, and on the wide window the won level reads airy.
+4. Sideways phone, land 4 level 3 at Text 150: a rule's diamond stands whole straight over START (the lead's ruling
+   of 12:15 PM MT on the same thing at 125: stands).
+5. A brown shape shows behind the top left of the seal to win (the knight's base; the knight's picture is not
+   drawn by the page). Not of this piece; seen in every still, before and after.
+6. My sheet: the head line of the third and fourth cells is cut short at the cell's width in some windows.
+
+### Text 150 seen once (the lead's ask of 12:15 PM MT, no build)
+
+/tmp/one/sheets/t150-{ipad,phoneUpright}.jpg: land 4 level 7 to win at Text 150, BEFORE (the binder of 07e75ada) beside
+AFTER (bcf6038c), true size, mailed. MEASURED by the sheet's script: the iPad pair differs in 290 px inside the cut
+and 0 outside (the rows already scrolled and stood whole at the foot; the cure moves almost nothing there); the
+upright pair in 234,974 px inside and 0 outside (before: the third boss's row cut at the window's foot, "Dread"
+alone with its clock; after: the window ends under the second boss's whole row). Faults I see: on the iPad the
+clock 07:00 stands close over START in both; on the upright phone after, a little bare room under the last row.
+On the lead's reading (3) of the black ground of the upright phone: I read it the same way. The layout's first
+element is `backdrop (painted art)`, picture `art/cache/LA1_2560.webp`, and the page tells an address only for an
+item's picture or a mutation's stage (src/ui/item-art.ts `artAddress`), so nothing is drawn there (STATED by those
+two files; no test of mine holds it).
+
+### PICKS
+
+1. The revealed badge is the weapon's own picture on the kit's gold plate `node.badge`, as the planning's module
+   lays it (land_view.py `badge`). LR418 says "the weapon's own icon" and not on what. The planning's moment of a
+   revealed weapon was never drawn, so there is no composed file to hold the port to: the figures are read from the
+   module's code by the maker (STATED by the module, held by the maker's --check), and no port test exists for this
+   row. To undo: `ownIcon`.
+2. The row's badge follows the seal's (GAME-PLAN-text.md l.430 "with the seal's badge").
+3. "bought or not": the view carries no word of what is bought; nothing is bound to it, the icon stays.
+4. A locked level whose weapon the view holds as revealed shows it too: the binder follows the view's fact. STATED
+   by GAME-PLAN-exact-rules.md E3 (the flag is written in a ride of the level), a save should not reach that state;
+   it is not among the test's 192 panels.
+
+### NOT DONE
+
+- No carried file of the revealed case (none was composed by the planning; none made here).
+- The built weight; the whole `npm test`.
+
 ## THE LEVEL PANEL BY THE PLAN'S OWN RULES, LR502 (4): THE CURE (Dec 8, 2026, 11:34 AM MT, clock read)
 
 The lead's order of Dec 8, 10:03 AM MT ("ONE piece, ONE sha over 07e75ada, failing test first") and his terms of
