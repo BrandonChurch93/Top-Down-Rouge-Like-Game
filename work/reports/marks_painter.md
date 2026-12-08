@@ -22,6 +22,112 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 147: A THIRD WAY OF THE ROW UNDER A BOSS'S BAR, GROWN FROM A KEPT LEFT END, RED FIRST ON THE DEV PAGE; ITS MOVING MOMENTS COUNTED; THE SHEET OF MARKS 146 IN THREE WAYS; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 12:59 AM MT, clock read 12:59:38 AM)
+
+THE ORDER: none of the lead's; my own row, named in the mail of MARKS 146 (12:40 AM MT) under his rule "if I
+have given you no next row, name yours in one line and build it". No mail of the lead has answered MARKS 146
+at this writing. MARKS 146 (422ccbf8) is under it, not merged with main since.
+
+WHAT IS IN IT (3 commits over 422ccbf8, and the proof with this report; dev alone, nothing of the game reads
+any of it):
+- 7be8591c RED (3 files, 8 passed / 6 failed) and ad31828e GREEN (14 / 0):
+  tests/world/marks/status-bar-left.test.ts, 4 clauses: the ways are three by name, `left` lays as many marks
+  as the row holds and the row of five is the row as now, part for part; the first mark of any row stands
+  where the first of the five stands and the others follow a step apart in the row's order; as a mark ends
+  every mark to its left stands and every mark to its right goes one whole step left; the offered strip is
+  that of the row of five, as with kept places. tests/world/marks/status-bar-kept.test.ts: the ways' line is
+  three. tests/world/marks/status-row-changes.test.ts: a clause for `movesLeft`, the moments at which a mark
+  that stays would move in such a row.
+  dev/status-bar.ts, BAR_ROW_WAYS is close, kept, left; dev/row-changes.ts, RowTold.movesLeft;
+  dev/pack-state.ts, Asked.barWay takes `left`; dev/status-still.mjs --bar-left (stills ...-left);
+  dev/boss-row-count.mjs --recount <count's file> [--out]: plays no ride, adds movesLeft to each fight from
+  the changes the count wrote, and stops if a fight's changes do not give back its own begins, ends, moments
+  and moves.
+- 7607405e: dev/status-bar-stretch-sheet.py --ways close,kept[,left]; dev/status-bar-left-faults.txt.
+  With the two ways the script writes the sheet of MARKS 146 again with no pixel differing (a probe at the
+  prompt at 12:48 AM, the two pictures compared; no test holds it).
+
+THE RULE OF THE THIRD WAY: the five places are those of kept places (laid about the bar's middle, a step of
+the row apart). The first mark a row shows stands at the first of the five, the next a step right of it, and
+so on in the row's order (Bleed, Burn, Chill, Rot, Shock: STATUS_MARK_LOOKS). So there is no hole, a row of
+five is the row as now, and a coming or going moves only the marks to its right, each by one whole step.
+
+THE RECOUNT (STATED: the tool's recount of the count's file of MARKS 145, out/work/marks/run/m147-recount.log,
+exit 0, m147-rides.json; the counter is held by a test, no test holds a ride's figure): 17 rides, 30 fights,
+690 moments; a mark that stays moves at 490 as now, at 139 from a kept left end, at 0 with kept places. The
+Ogre's fight (fight 2 of judged/la1-1-none-seed-20261203-wide.json): 32, 1, 0 of 34. Castellan Vane's (fight
+3 of judged/la1-10-all-seed-20261203-ipad.json): 130, 36, 0 of 131.
+
+THE SHEET (HELD; assets-src/marks/proof/, 1,463,177 bytes, sha256 c757223d520b3ccc):
+"Dusk Knight - a stretch of a counted fight and the densest 2 seconds of the fight with the most changes in
+three ways, as now, kept places bare, from a kept left end, the computer, look B, the grass, a stand-in of
+the bar, HELD - 1344x4229.png". The lines of MARKS 146 (the Ogre's first 12 moments; Castellan Vane's densest
+2 s, 9 moments), three cuts a line at 24 px made 2 times larger (as now, kept places, from a kept left end),
+and all the lines again at true size at 24 and at 16 px, six cuts a line. Under each line's words what moves
+as now and what moves from the left, in red where a mark that stays moves.
+
+MEASURED by the sheet's script from the drawn stills before it wrote (out/work/marks/run/m147-sheet.log, exit
+0; the stills: m147-stills.log, 83 stills, exit 0, made alone and niced on ad31828e's drawing code, which
+7607405e does not touch):
+- 73 stills of the computer on the grass, every one HELD, no strip, the layout's bar, the way and the words
+  of each in the facts; all that the script proved for MARKS 146 of the row as now and of kept places, again.
+- THE THIRD WAY: every mark within 1.5 px (the script's allowance) of its rule's place from the left end of
+  the five; it is ONE picture with the row as now in 1 of the 12 rows (the five) and with kept places in 3
+  of the 12 (the rows that are the first marks of the five), exactly where the rule gives the same places,
+  and two pictures in the others, at each size; its moving moments over each whole fight are the recount's
+  (1 of 34; 36 of 131).
+- READ BACK: in the Ogre's stretch 10 of 12 moments move a mark that stays as now, 0 kept, 1 from the left;
+  in the worst span 9 of 9, 0, and 4 of 9.
+
+BY EYE (kinds of kit/FAULTS.md; the whole sheet looked at in 8 cuts of 1000 px at true size on its first
+making, without the faults; the foot with the faults whole on the making before the last; after the last
+making only the two blocks of the faults whose words had changed; the lines were not looked at again, their
+code did not change):
+- FROM A KEPT LEFT END CURES: no hole in any line; in the Ogre's stretch Bleed, Burn and Rot stand still from
+  Rot's coming to the last line while Shock comes and goes at the right end. The calmest of the three columns
+  there, and the only one I would call both whole and still.
+- IT COSTS (flicker or pop): a mark that comes or goes left of others sends them a WHOLE step, twice the
+  step as now: in the worst span Burn's coming pushes Chill and Rot right, Chill's going pulls Rot left and
+  its coming pushes it back. Rarer than as now, larger when it comes.
+- IT COSTS (one thing reads as another): a place means no mark: Shock, then Burn stand on the same spot on
+  two lines running, and at a glance the one reads as the other changed.
+- IT COSTS (does not match the approved picture; empty or unfinished area): the row hangs LEFT of the bar's
+  middle unless all five stand; one mark stands two steps left of it under a bar laid about its middle, and
+  the right half under the bar stays bare. It reads as a row not yet filled. Less at 16 px.
+- AS NOW and KEPT BARE: as on the sheet of MARKS 146 (the step at every line; the hole).
+- IN ALL THREE (flicker or pop): the blink stays; the rules' doing as the count read them, not the row's.
+
+TWO PROBES (STATED: typed at the prompt over m147-rides.json, not committed, no test holds them; the second
+gave back the tool's 139 for the order as it is):
+- changes by mark over the 30 fights: Shock 295, Bleed 206, Chill 176, Rot 22, Burn 11 (710 changes).
+- the left way lives by the row's order: over the 120 orders of the five, the moving moments run from 46 of
+  690 (Rot, Burn, Bleed, Chill, Shock) to 455 (Shock, Chill, Bleed, Rot, Burn); the order as it is gives 139.
+  Shock, which changes most, is the last of the order as it is; Bleed, the second most, is the first.
+
+MY PICKS (the lead's to rule, Brandon's to refuse; nothing of any is in the game):
+- (d) FROM A KEPT LEFT END over as now and over kept places bare, a working pick: neither the step at every
+  line nor the hole, and its faults are the rarer ones. Its hang to the left is the fault I would look at
+  first.
+- THE ORDER of the row stays as it is (status.ts, STATUS_MARK_LOOKS): it is the order of every row of the
+  game, and the figure that would move it is a probe's over 17 rides.
+- (b) not the slide, as before.
+
+MEASURED on this tree (each alone, niced; free space 4,996 MB before the list and before the build):
+- the list (the command of MARKS 145): 214 files, 3,562 passed / 0 failed / 0 skipped, 197.82 s
+  (out/work/marks/run/m147-list.log, exit 0); the 6 more than MARKS 146: the 4 clauses of the new file, the
+  clause for movesLeft, and the limits guard's clause for the new file.
+- npx tsc --noEmit -p .: exit 0. npm run build: exit 0 (m147-build.log).
+- NOT RUN: the whole npm test (the lead's rule); no ride played by this rev (the recount reads the count's
+  file); no film.
+
+NOT DONE: motion (stills alone); the pale ground, the tablet, the phones; a foe under the bar; Chill's pips
+in a counted row (the count holds no stacks); the strip with these rows; a row grown from the bar's own left
+end or from a right end; another order of the row; the game's own bar and row (the UI's); a real GPU
+(UNKNOWN). Nothing of kept places, of the left end or of a strip is built into the game.
+TAKES: 0 made, 0 kept. START 2:32 AM MT Dec 3.
+NEXT ROW, mine unless the lead says no: MARKS 148, the same two spans in the three ways on the tablet and the
+upright phone at the plan's chip (the phones and the iPad keep the plan's number), one sheet, held, dev alone.
+
 ## MARKS 146: WHAT THE COUNT LOOKS LIKE: A REAL STRETCH OF THE OGRE'S FIGHT AND THE DENSEST TWO SECONDS OF CASTELLAN VANE'S, A LINE A MOMENT, THE ROW AS NOW BESIDE KEPT PLACES BARE; ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 12:39 AM MT, clock read 12:39:42 AM)
 
 THE ORDER: my own row, named in the mail of MARKS 145; the lead, Dec 8, 12:23 AM MT: "MARKS 146: YES as you
