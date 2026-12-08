@@ -138,7 +138,7 @@ describe('the five status marks: what they are', () => {
     }
   });
 
-  it('is not wired: no row of the marks answers the kind status before the lead has looked', { timeout: LIMIT_MS }, () => {
+  it('is no row of the dangers: the rows of the status marks over a foe are STATUS_ROWS (MARKS 165, status-item.test.ts)', { timeout: LIMIT_MS }, () => {
     expect(MARK_ROWS.filter(([kind]) => kind === 'status')).toEqual([]);
   });
 });

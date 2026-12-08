@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
-import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
+import { MARK_ROWS, STATUS_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
 import * as sceneKinds from '../../../src/scenes/level/kinds';
 import { CUT_BEHIND, keptLane, laneOf } from '../../../src/scenes/level/footprint';
@@ -557,9 +557,11 @@ describe('the rows', () => {
 
   it('registers its rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
-    expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length);
-    // The facing blade's row (facing.ts; the scene's item of kind warning with the look facing) comes last.
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*']);
+    expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length + STATUS_ROWS.length);
+    // The facing blade's row (facing.ts; the scene's item of kind warning with the look facing) comes last of
+    // the rows of the dangers; after them the rows of the status marks over a foe (MARKS 165, status-item.test.ts).
+    expect(seen.slice(MARK_ROWS.length).every((row) => row.startsWith('status|') && row.endsWith(`|${ANY}`))).toBe(true);
+    expect(seen.slice(0, MARK_ROWS.length)).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*']);
     // The ring of a hit on the rider is no row of this part since MARKS 13 (index.ts, MARK_ROWS).
     expect(seen.join(' ')).not.toContain('riderHit');
     try {
@@ -569,7 +571,7 @@ describe('the rows', () => {
       expect(lookFor('ring', 'heal', 'tell')).toBeNull();
       expect(lookFor('enemy', 'x', 'y')).toBeNull();
     } finally {
-      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
+      for (const [kind, look] of [...MARK_ROWS, ...STATUS_ROWS]) unregister(kind, look, ANY);
     }
     expect(lookFor('hazard', 'circle.Heavy', 'tell')).toBeNull();
   });
@@ -1033,7 +1035,7 @@ describe('the gold cue of an elite going off', () => {
       for (const form of ['elite', 'namedElite']) expect(lookFor('ring', GOING_LOOK, form)).toBe(guarded('ring', going));
       expect(lookFor('ring', 'heal', 'elite')).toBeNull();
     } finally {
-      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
+      for (const [kind, look] of [...MARK_ROWS, ...STATUS_ROWS]) unregister(kind, look, ANY);
     }
   });
 
@@ -1153,7 +1155,7 @@ describe('the gold edge cue of an elite coming back', () => {
         expect(lookFor('ring', GOING_LOOK, form)).toBe(guarded('ring', going));
       }
     } finally {
-      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
+      for (const [kind, look] of [...MARK_ROWS, ...STATUS_ROWS]) unregister(kind, look, ANY);
     }
   });
 
@@ -1389,7 +1391,7 @@ describe('a throw inside a painter of the marks never stops the picture', () => 
     installMarks((kind, look, _form, painter) => { rows.push([`${kind} ${look}`, painter]); });
     // The field's rows as they are registered, whether the pack's pictures are held or not.
     rows.push(['number *', guarded('number', number)], ['health *', guarded('health', health)]);
-    expect(rows.length).toBe(MARK_ROWS.length + 2);
+    expect(rows.length).toBe(MARK_ROWS.length + STATUS_ROWS.length + 2);
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
       for (const [name, painter] of rows) {

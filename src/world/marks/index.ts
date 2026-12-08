@@ -10,6 +10,7 @@ import { ANY, register as world } from '../index';
 import { FACING, FACING_KIND, facing } from './facing';
 import { fieldPictures, health, number } from './field';
 import { COMING_LOOK, GOING_LOOK, arena, coming, going, hazard, warning } from './paint';
+import { STATUS_ITEM_LOOKS, statusItem } from './status-item';
 
 export { paintDanger, cardOf, strikesNow, unknownLooks, widths, WARNING_CASES, ENTRY_LOOK, SOLID_LOOK, NEUTRAL_LOOK, NEUTRAL_WORDS, GOING_LOOK, COMING_LOOK } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
@@ -85,6 +86,9 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
   // danger: where it throws nothing stands in its place. Last, so that the kind's first row stays the kind's own.
   [FACING_KIND, FACING.look, guarded(FACING_KIND, facing, false)],
 ];
+
+/** The rows of the status marks over a foe (status-item.ts): the names alone (MARKS 165, red first). */
+export const STATUS_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] = STATUS_ITEM_LOOKS.map((look) => ['status', look, statusItem] as const);
 
 /** Registers the painters of the marks; gives how many rows it registered. */
 export function installMarks(register: Register = world): number {
