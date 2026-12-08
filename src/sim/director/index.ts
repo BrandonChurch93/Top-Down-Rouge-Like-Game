@@ -3,7 +3,7 @@
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { NOT_HELD_WHYS, addHazard, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround, wayForward } from '../contract/index';
+import { NOT_HELD_WHYS, addHazard, carryBack, carryOf, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround, wayForward } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, SimData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, landBodyOfRole, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, roleOfBody, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
@@ -56,9 +56,12 @@ interface Pending extends JsonObject {
   vh: number;
 }
 
-/** What an elite left with, beside its health (ENEMIES-bosses.md l.71): its timers, and where it stood in the view. */
+/**
+ * What an elite left with, beside its health (ENEMIES-bosses.md l.71): where it stood in the view, and the
+ * words of its bag the contract names as carried (CARRY_WORDS: its timers, a land rule's note), each where
+ * its bag held one, as carryOf read them and carryBack hands them back.
+ */
 interface Kept extends JsonObject {
-  left: JsonObject['x'];
   rx: number;
   ry: number;
 }
@@ -1749,12 +1752,10 @@ export const director: DirectorModule = {
         own.kept.shift();
         makeRoom(state, ctx);
         const e = request(state, ctx, held.body, def.form, place, held.slot, held.hp, held.maxHp / base);
-        // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own
-        // bag, as the enemies wrote them; the director does not read them.
-        if (kept && kept.left !== undefined) e.ai['left'] = kept.left;
-        // And the note a land rule kept on its carrier (the enemies' LandRule.keep), where there is one.
-        const note = kept?.['note'];
-        if (note !== undefined) e.ai['note'] = note;
+        // SpawnRequest holds no timers: what the body left with (its timers, and the note a land rule kept on
+        // its carrier, the enemies' LandRule.keep) is handed back into its own bag by the contract's word
+        // (carryBack), as the enemies wrote it; the director does not read it.
+        if (kept) carryBack(e, kept);
         own.elites.push({ id: e.id, slot: held.slot });
         own.returnAt = tick + ctx.ticks(data.number('elite_return_gap_s'));
         ctx.emit({ type: 'eliteReturned', id: e.id, body: e.body, hp: e.hp });
@@ -1796,12 +1797,10 @@ export const director: DirectorModule = {
       const rx = e.pos.x - state.view.x;
       const ry = e.pos.y - state.view.y;
       ctx.modules.enemies.remove(state, ctx, e.id, 'withdrawn');
-      // The enemies leave the timers of a withdrawn body in its own bag (`left`): kept as they are.
-      const kept: Kept = { left: e.ai['left'], rx, ry };
-      // The note of a land rule's (the enemies' own word, `note` in the bag): kept as it is, where there is one.
-      const note = e.ai['note'];
-      if (note !== undefined) kept['note'] = note;
-      own.kept.push(kept);
+      // What the enemies leave in the bag of a withdrawn body for the one that holds it (its timers, and a
+      // land rule's note where there is one), by the contract's word (carryOf): kept as it is, beside the
+      // place it left at.
+      own.kept.push({ ...carryOf(e), rx, ry });
     }
     own.elites = [];
     dropPending(state);
