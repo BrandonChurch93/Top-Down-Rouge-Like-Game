@@ -28,7 +28,12 @@ const cfg = config();
 // THE JUDGE'S RUN (--judge): the measure's stills alone, of the outline AS BAKED (the lever at its `pair`, which lays the frames as
 // they lie in the pack), in every window the floors' list holds; no row of a sheet. assets-src/body-common/outline-judge.py reads it.
 const JUDGE = Boolean(a.judge);
-const OUT = JUDGE ? 'out/work/bodies/judge' : 'out/work/bodies/outline';
+// A MEASURE'S OWN LEVERS, each absent in the judge's run and the sheet's (their stills are then as they were): `--out <folder>`
+// another folder than the run's own; `--only <look,look>` the measure's stills of those bodies alone; `--standing` each of them
+// with speed 0 on its item, so that the painter lays its idle (absent, the item says no speed and the painter lays its move).
+const OUT = typeof a.out === 'string' ? a.out : JUDGE ? 'out/work/bodies/judge' : 'out/work/bodies/outline';
+const ONLY = typeof a.only === 'string' ? a.only.split(',') : null;
+const POSE = a.standing ? { speed: 0 } : {};
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 if (typeof a.floors !== 'string') { console.error('bodies outline: --floors <folder of floors.json> is asked'); process.exit(1); }
 const FLOORS = JSON.parse(readFileSync(at(`${a.floors}/floors.json`), 'utf8'));
@@ -133,8 +138,9 @@ try {
     // roster: the rules stop no walker's radius for it and the judge's places are a body's; it is named, not judged
     const bodiesOf = big.filter((b) => b.form !== 'part');
     const every = [...small, ...further, ...bodiesOf.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
-    const all = every.filter((b) => b.look.split(/[-_]/).includes(land));
-    notOfLand = [...every.filter((b) => !all.includes(b)).map((b) => `${b.look}.${b.form}`), ...big.filter((b) => b.form === 'part').map((b) => `${b.look}.${b.form} (a boss's part, no body)`)];
+    const ofLand = every.filter((b) => b.look.split(/[-_]/).includes(land));
+    const all = ofLand.filter((b) => ONLY === null || ONLY.includes(b.look));
+    notOfLand = [...every.filter((b) => !ofLand.includes(b)).map((b) => `${b.look}.${b.form}`), ...big.filter((b) => b.form === 'part').map((b) => `${b.look}.${b.form} (a boss's part, no body)`)];
     // the radius the rules stop each at (the judge: a place where its ground point lies inside a solid grown by it is forbidden)
     for (const b of all) b.radiusL = await page.evaluate(([id, form]) => window.bodiesDev.groundRadius(id, form), [b.id, b.form]);
     bodiesSaid = all;
@@ -143,7 +149,7 @@ try {
       const asked = [['none', 'b'], ...['none', ...HOWS].flatMap((how) => [[how, 'sbe'], [how, 'be']]), ...HOWS.map((how) => [how, 'e'])];
       const frames = [];
       for (const [how, parts] of asked) for (const ground of ['black', 'white']) {
-        const s = await still([{ look: b.look, form: b.form, x: 0, y: 0 }], ground, how, parts);
+        const s = await still([{ look: b.look, form: b.form, x: 0, y: 0, ...POSE }], ground, how, parts);
         const file = `${OUT}/one/${key}-${how}-${parts}-${name}-${ground}.png`;
         if (!s.url.startsWith('data:image/png')) throw new Error(`${file}: the page gave no PNG (${s.width}x${s.height}; "${s.url.slice(0, 40)}"; the page said: ${errors.join(' | ')})`);
         const bytes = pngBytes(s.url);
@@ -155,7 +161,7 @@ try {
       // the game's own picture of the same body on each floor, as built: the measure lays its coverage over the floor itself and holds the two against each other
       for (const [floor, f] of Object.entries(FLOORS[name])) {
         const under = `data:image/png;base64,${readFileSync(at(f.file)).toString('base64')}`;
-        const s = await still([{ look: b.look, form: b.form, x: 0, y: 0 }], under, 'pair');
+        const s = await still([{ look: b.look, form: b.form, x: 0, y: 0, ...POSE }], under, 'pair');
         const file = `${OUT}/one/${key}-pair-sbe-${name}-${floor}.png`;
         const bytes = pngBytes(s.url);
         writeFileSync(at(file), bytes);
@@ -166,7 +172,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies outline: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/OUTLINE.json`), JSON.stringify({ judge: JUDGE, baked: twins ? twins.parts : [], browser: version, drawing, seed, windows: WINDOWS, hows: HOWS, five: FIVE, apart: APART, crowd: CROWD, floors: `${a.floors}/floors.json`, bodies: bodiesSaid, notOfLand, rows, ones }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/OUTLINE.json`), JSON.stringify({ judge: JUDGE, ...(ONLY === null ? {} : { only: ONLY }), ...(a.standing ? { standing: true } : {}), baked: twins ? twins.parts : [], browser: version, drawing, seed, windows: WINDOWS, hows: HOWS, five: FIVE, apart: APART, crowd: CROWD, floors: `${a.floors}/floors.json`, bodies: bodiesSaid, notOfLand, rows, ones }, null, 1) + '\n');
   console.log(`bodies outline: ${version}, ${drawing}; ${rows.length} stills of the sheet, ${ones.length} of the measure`);
 } finally {
   await browser.close();

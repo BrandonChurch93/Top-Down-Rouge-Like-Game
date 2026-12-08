@@ -48,6 +48,13 @@
 // tests/sim/boss/bombardier-ring-wall, the todo of tests/sim/boss/warlord-sent-ride and the todo of
 // tests/sim/boss/warlord on the guards' turn.
 //
+// REFILLED (Dec 8, 2026, on the cut of round T59, 7393743e, over main 17fae168, by the lead): 2 places new, 0
+// gone. New, both in tests/ui/binders/chest-show under the same word as the two rows kept there (LOCK_WAITS):
+// the locked tile that wears the lock's own cut of its well, and the held proof that the page of the lock
+// never lays the large picture of the well. Their owner is READ from the commits that wrote the places
+// (c03d26d4, aeb08e57, 69042cf9, de7a4605, by their titles) and confirmed by no owner yet; what lifts them
+// is UNKNOWN.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -136,6 +143,8 @@ export const KEPT = [
   { file: 'tests/ui/binders/chest-lesson.test.ts', how: 'it.skip', name: 'THE RECORD equals its source: the plates as the planning composed them, by src/ui/carry-first-chest-lesson.mjs --check (skipped where the source is not on hand)', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/binders/chest-show.test.ts', how: 'it.skipIf', name: 'the locks: one tile for each place, in order; those that have begun to lock framed, the others not; no tile on another or on the chest\\\'s words', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/chest-show.test.ts', how: 'it.skipIf', name: 'a place that pays gold locks as any does and shows no item: the tiles are the ranks\\\', framed by their own places', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
+  { file: 'tests/ui/binders/chest-show.test.ts', how: 'it.skipIf', name: 'the locked tile wears the lock\\\'s own cut of its well, by the cut\\\'s own name, only where the kit has cut it', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
+  { file: 'tests/ui/binders/chest-show.test.ts', how: 'it.skipIf', name: 'the page of the lock never lays the menus\\\' large picture of the well where the kit holds the lock\\\'s cut: in every file, for every count of the chest and every count of locks, the composed tiles name the cut alone', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/hud-figures.test.ts', how: 'it.fails', name: 'OWED: a level of three digits, gold and kills of six are never wider than their boxes', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/results-figures.test.ts', how: 'it.fails', name: 'OWED: KILLS of five digits is never wider than its box at the largest Text size', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/results-short-total.test.ts', how: 'it.fails', name: 'NOTHING SCROLLS AT TEXT 100 at seven digits in the iPad\\\'s window (RULED Dec 6, 2026, 8:25 AM MT: left as it is, no total of a won level reaches seven digits by the plan\\\'s model)', owner: 'screens_helper_2', lifts: 'UNKNOWN' },

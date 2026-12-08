@@ -33,7 +33,7 @@
   "knight_lance": {"size": [320, 432], "sha256": "bf120d52cdbc8c3b09f4ad98955dc159d9433f55c822c651e2f1ed55a6b2ad9f", "aslant": [189.0, 191.0, 190.0, 193.0]},
   "longbow": {"size": [228, 432], "sha256": "af56769d1c0a06a255dd4d27e8e6913cbe14925d0defbf3caf829879ff9ff89d", "aslant": [171.0, 178.0, 172.0, 177.0]},
   "pickup_gold": {"size": [432, 293], "sha256": "467732451b31d732285dc64b19335f3b4b1f499c0da100848fcc06732ef3e659", "aslant": [205.0, 151.5, 224.0, 167.5]},
-  "pickup_heal": {"size": [283, 375], "sha256": "ebdb0d76fe0a52239ef38dcc4c884fd5d7e25026ca9e6b324893c91235a5da9d", "aslant": [146.5, 188.5, 140.5, 187.5]},
+  "pickup_heal": {"size": [432, 360], "sha256": "d58db2aa383fc5269295ff681bc4576062173c18bb5fd0e97eb47fb21ff8cd00", "aslant": [210.0, 195.0, 206.0, 186.0]},
   "plague_mire": {"size": [432, 361], "sha256": "3d204c60a7b268057f0338a71222bec1de0b8469eac98fdc516d4ec14a62bbea", "aslant": [223.0, 175.5, 231.0, 164.5]},
   "pyre_nova": {"size": [365, 358], "sha256": "8876c60d0bf7e1b2933cfd46eb37a75cb0534b86b8dcaca4c6bdd274267a5e69", "aslant": [182.5, 178.0, 183.5, 179.0]},
   "relic_barding": {"size": [416, 404], "sha256": "7166bb444c3cf78b0f3771d5e93cc290a373cb5acfdac1fb02e56db23dd4d231", "aslant": [210.0, 204.0, 207.0, 202.0]},

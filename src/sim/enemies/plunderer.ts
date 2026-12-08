@@ -340,6 +340,13 @@ export const plunderer: Hand = {
     return e.role === ROLE && tierOf(e) !== null;
   },
 
+  // The Back Kick of a body it lays no mark for (l.493): the cone behind it, as the strike lays it below.
+  told(state: State, ctx: Ctx, e: Enemy) {
+    const k = keysOf(e);
+    if (k.st !== 'tell' || hazardBy(state, k.hz)) return [];
+    return [{ shape: coneOf(e), ticks: ctx.ticks(num(KICK, 'strike_s')) }];
+  },
+
   think(state: State, ctx: Ctx, e: Enemy, host: Host) {
     const k = keysOf(e);
     const play = playOf(e);

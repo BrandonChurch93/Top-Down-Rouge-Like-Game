@@ -2,6 +2,61 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 4:27 AM MT: the played rows written on the joined head of T59 (271d88f1); a red of the head named
+
+WHAT IT IS. One commit over the lead's joined head of round T59, 271d88f1ac4af04052634cacaabe3998104f5d39, tree
+b121b8d511db5ba0c6657cf5af7e0dcad8ea8119, branch trial/t59 (fetched by its full sha, free disk 2,681 MB said before;
+read back). A new branch of mine, agent/packs-t59, begun on that head. Three paths: pipeline/PICTURE-MEMORY.page.json,
+pipeline/PICTURE-MEMORY.tsv and this report. src/data/MANIFEST.json not moved. No stored ride moved, none stored.
+My cure of the stand-in check's trap (5dd6f9dd) is not under this head (the lead's word of 4:21 AM).
+
+A RED OF THE HEAD ITSELF, not of this commit and not mended by me (another owner's paths): tests/no-clock.test.ts,
+"finds none of them", 1 failed of 2, MEASURED twice (in the quick list 4:23:57 AM, alone 4:25:50 AM). It finds 17
+lines that name a clock of the machine in two files new on this head against main 17fae168:
+src/world/sheets/dev/staged-probe.mjs (15 lines: l.86, 92, 96, 97, 99, 128, 129, 142, 144, 145, 149, 223, 251, 282,
+292) and src/world/sheets/dev/staged.vite.config.mjs (l.73, 77), added by c08f1d570 "Q1 staged loading on LA1.10".
+
+MEASURED, each alone and niced, nothing beside:
+- ledger --check exit 0 on the head as it came (peak 289.6 MB of the ledger's 300), then made, exit 0, tree clean.
+- npm run build exit 0: 997 files, 156,281,918 B (the same after the write).
+- the played check with --write, 3:58:17 to 4:22:42 AM: exit 0, 110 clauses PASS, 0 FAIL (wide 23, ipad 37,
+  phoneUpright 23, phoneSideways 23, 4 of no window). The stored ride judged/la1-1-none-seed-20261202-ipad.json
+  (48,197 steps) ends LA1.1 on victory; Next (to LA1.2) and Retry ridden on the iPad; LA1.10 ridden to its end
+  (69,198 steps), left by Retry and by Continue.
+- ledger again exit 0, --check exit 0: peak 298.5 MB of 300.
+- the quick list, 4:23:57 to 4:24:42 AM: 35 files, 238 passed, 1 FAILED (the red above), 3 expected fail. tsc 0.
+
+TWO ROWS MOVED, both UP, and both would be red without --write (each a tenth of a MB more and over; the check's
+own rule, read, not run without --write):
+- `ride`, the textures the page makes itself in a ride: wide 1,720,340 to 6,680,596 B (4,960,256 more); ipad
+  1,998,868 to 11,128,852 B (9,129,984 more); phoneUpright 1,835,016 to 10,780,680 B (8,945,664 more);
+  phoneSideways 2,228,232 to 9,748,488 B (7,520,256 more). `shown` did not move.
+- `played`, what a ride holds beside its land: wide 105,871,548 B at pause/pause_build to 111,585,608 B at
+  end_run_confirm/end_run_confirm (5,714,060 more); ipad 111,892,672 to 121,276,736 B at
+  end_run_confirm/end_run_confirm (9,384,064 more); phoneUpright 116,897,972 to 126,478,660 B at
+  leave_prompt/leave_prompt (9,580,688 more); phoneSideways 113,981,612 to 122,988,860 B at
+  end_run_confirm/end_run_confirm (9,007,248 more).
+WHY: the page makes 5.0 to 9.1 MB more textures of its own in a ride. The cause is NOT MEASURED by me. STATED by
+the screens' builder (mail of Dec 7, 9:40 PM, his f5bfcd63, merged on this head by 961bc438c): "the page now
+makes the hand's standard file ahead at a ride's second picture" (src/app/game.ts handAhead, l.1124 and l.1177).
+That would be it; no measure on its parent was made.
+
+WHAT IT DOES TO THE LEDGER: the peak counts the page's own textures in a ride, 2.2 MB before and 11.1 MB now
+(ipad): the peak 289.6 to 298.5 MB of the danger line of the plan, about 300 MB (game-plan/STORES.md l.175). That
+is over the lead's own line of Dec 6 for painted packs, 297 MB, by 1.5 MB, and 1.5 MB under the plan's. The
+ledger still says PASS. The LA1 forecast row (it judges nothing) reads 306.2 to 307.1 MB of 300 (was 297.3 to
+298.2); with the flash made at the draw 300.7 to 301.6.
+
+THE HIGHEST PLAYED MEMORY, by window, against its line:
+- wide 181.0 MB, phoneUpright 195.9 MB, phoneSideways 192.4 MB held in all in the heavy ride of LA1.1: under the
+  plan's danger line, about 300 MB.
+- ipad 190.7 MB (190,666,192 B) in the heavy ride of LA1.1; 191.1 MB through Next, 181.5 MB through Retry; the
+  PLAYED PEAK 248.9 MB (248,853,948 B) at the lord's Victory on LA1.10 (135,978,128 B now): under the lead's line
+  for a played ride on the iPad, 290 MB. It was 241.4 MB on T58.
+- the ledger's sum for the iPad beside the heaviest level: 257.3 MB of 290 (was 247.9).
+NOT RUN: npm test whole, the stand-in check, the lost-context check, the draw-cost check, the played check
+without --write, a measure of the parent of handAhead. Free disk 2,459 MB.
+
 ## Dec 7, 2026, 9:52 PM MT: the played row of picture memory written on the joined head of T58 (0e0f8cce)
 
 WHAT IT IS. One commit over the lead's joined head of the round of the tougher foes, 0e0f8cce364c6e6c3107c290d07488e1b1f1f073,
