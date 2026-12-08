@@ -58,23 +58,31 @@ describe('the seals of the lane: a seal given another look', () => {
     expect(mixed.length, 'files that lay one look of a seal larger than another').toBeGreaterThan(NONE);
   });
 
+  // Each of the two below looks at every file to its end and names every file that fails, with the first seal it
+  // fails on (the lead's word of Dec 7, 2026, 11:04 PM MT: "it is the RULE that is cured, not one window: the
+  // test fails first on every one of the 12 and holds all 36 after").
   it('keeps its own middle and takes the size its look has in the file, in every window, at every Text size, for every level to win', () => {
+    const fails: string[] = [];
     for (const of of FILES) {
       const file = sealsOn(of.file.elements);
       const sizesOf = (state: string | undefined): string[] => [...file.values()].filter((s) => s.state === state).map((s) => sides(s).join());
+      let first: string | null = null;
       for (const frontier of FRONTIERS) {
         const made = sealsOn(shown(of.file.elements, pickAt(frontier), frontier));
         expect(made.size, of.name).toBe(file.size);
         for (const [n, seal] of made) {
           const what = `${of.name}, the level to win ${frontier}, seal ${n} (${seal.state})`;
           near(middle(seal), middle(file.get(n)!), `${what}: its middle`);
-          expect(sizesOf(seal.state), `${what}: its size`).toContain(sides(seal).join());
+          if (!sizesOf(seal.state).includes(sides(seal).join())) first ??= `${what}: its sides ${sides(seal).join()}, the file's of that look ${[...new Set(sizesOf(seal.state))].join(' or ')}`;
         }
       }
+      if (first !== null) fails.push(first);
     }
+    expect(fails, `${fails.length} of ${FILES.length} files lay a seal at a size that is not its look's`).toEqual([]);
   });
 
   it('what stands on it (its number, its tick or padlock) stands from its middle as on the file\'s seal of that look', () => {
+    const fails: string[] = [];
     for (const of of FILES) {
       const file = [...sealsOn(of.file.elements).values()];
       /** By look and piece: where the file lays the piece from its seal's middle, and its sides. */
@@ -83,15 +91,19 @@ describe('the seals of the lane: a seal given another look', () => {
         const key = `${seal.state} ${kindOf(k)}`;
         laid.set(key, [...(laid.get(key) ?? []), [...fromMiddle(seal, k as Boxed), ...sides(k as Boxed)].join()]);
       }
+      let first: string | null = null;
       for (const frontier of FRONTIERS) {
         for (const [n, seal] of sealsOn(shown(of.file.elements, pickAt(frontier), frontier))) {
           for (const k of kids(seal).filter((p) => !isBadge(p) && p.box)) {
-            const what = `${of.name}, the level to win ${frontier}, seal ${n} (${seal.state}), its ${kindOf(k)}`;
-            expect(laid.get(`${seal.state} ${kindOf(k)}`) ?? [], what).toContain([...fromMiddle(seal, k as Boxed), ...sides(k as Boxed)].join());
+            const stands = [...fromMiddle(seal, k as Boxed), ...sides(k as Boxed)].join();
+            const wanted = laid.get(`${seal.state} ${kindOf(k)}`) ?? [];
+            if (!wanted.includes(stands)) first ??= `${of.name}, the level to win ${frontier}, seal ${n} (${seal.state}), its ${kindOf(k)}: from the middle and its sides ${stands}, the file's ${[...new Set(wanted)].join(' or ')}`;
           }
         }
       }
+      if (first !== null) fails.push(first);
     }
+    expect(fails, `${fails.length} of ${FILES.length} files lay a piece of a seal off its place from the seal's middle`).toEqual([]);
   });
 
   it('its badge keeps its place in the window', () => {
