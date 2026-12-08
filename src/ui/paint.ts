@@ -43,7 +43,7 @@ import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf,
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
-import { baseUnder, capsOf, inkPlace, inkRow, wordInk } from './strip-words';
+import { baseUnder, capsOf, faceEnds, inkPlace, inkRow, paintedClear, wordInk } from './strip-words';
 import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -1137,6 +1137,11 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
 }
 
 type Laid4 = { at: number; a: number; r: number; g: number; b: number };
+
+/** What the painter reads of the seat a word stands by (`ScreenPainter.seatUnder`): the seat, its plate, where it is laid, where the room after its rule ends, and how far the plate's face is clear in a word's rows. */
+/** The lines of a seated plate: each made once; how far they are moved together (`lead`), and of the line that is pushed that far its lean and the middle of its own room. */
+type Stack = { lead: number; lean: number; middle: number; texts: Map<Item, Text> };
+type SeatUnder = { of: SeatOf; plate: Item; laid: Seated; to: number | null; clearTo: ((top: number, foot: number) => number) | null };
 const laidStops = (stops: Radial['stops']): Laid4[] => stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
 
 /**
@@ -1884,8 +1889,13 @@ export class ScreenPainter {
    * The seat a word stands by: the register's seat laid on the word's plate (the last thing drawn before the
    * word whose box holds the word's middle, where that is a plate of the seat's), or null: no seat in the
    * register, the word stands on no such plate, or a seat the layout itself lays in that plate.
+   * `to`: where the room after the rule ends, the inner rim of the plate's face at its right (src/ui/strip-words.ts
+   * `faceEnds`); null where the table tells no face of the plate.
+   * `clearTo`: how far right the face is clear of what is painted on it (a rivet, a stud) in EVERY row from `top`
+   * to `foot` (src/ui/strip-words.ts `paintedClear`, read a row at a time: a rivet stands in a few of a word's
+   * rows, and the middle one of them does not tell it); null where the table tells no rows of the face.
    */
-  private seatUnder(item: Item & { kind: 'text' }, items: readonly Item[], at: number): { of: SeatOf; plate: Item; laid: Seated } | null {
+  private seatUnder(item: Item & { kind: 'text' }, items: readonly Item[], at: number): SeatUnder | null {
     const of = seatOf(this.kit.register);
     if (of === null) return null;
     const holds = (rect: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2, y = inner.y + inner.height / 2; return x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height; };
@@ -1898,7 +1908,15 @@ export class ScreenPainter {
     if (plate === null || plate.piece === undefined || !of.seat.on.includes(plate.piece.part)) return null;
     const on = plate.rect;
     if (items.some((one) => one.kind !== 'text' && one.piece?.part === of.part && holds(on, one.rect))) return null;
-    return { of, plate, laid: seatIn(on, of, HAIR_PX) };
+    const drawn = lay(this.kit.register, plate.piece, on);
+    const face = paintedClear(drawn, on, { kind: 'plate', left: 0, right: 0 });
+    const faceAt = face !== null && face.kind === 'plate' ? face.faceAt : undefined;
+    const clearTo = faceAt === undefined ? null : (top: number, foot: number): number => {
+      let end = Number.POSITIVE_INFINITY;
+      for (let row = Math.floor(top); row < foot; row += 1) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
+      return end;
+    };
+    return { of, plate, laid: seatIn(on, of, HAIR_PX), to: faceEnds(drawn, on)?.right ?? null, clearTo };
   }
 
   /**
@@ -1920,39 +1938,69 @@ export class ScreenPainter {
     return this.after(item, on, items);
   }
 
-  /** The lines of each seated plate of the drawing being laid, by the plate: each made once, and how far they are moved together. */
-  private readonly stacks = new Map<Item, { lead: number; texts: Map<Item, Text> }>();
+  /** The lines of each seated plate of the drawing being laid, by the plate: each made once, how far they are moved together, and the lean of the line that is pushed that far. */
+  private readonly stacks = new Map<Item, Stack>();
 
   /**
    * The lines of a seated plate (the word the painter seats and the words with no icon on the same plate), each
    * fitted in the room after the rule, and their `lead`: the most any of them is pushed by the rule. They are
    * moved by it together (src/ui/seat.ts `lineFrom`), so a word and the line under it stand over one another as
-   * the layout lays them. Made once a plate for a drawing; asked only where the seat is drawn.
+   * the layout lays them, by their ink (`lean`: that of the line pushed furthest). Made once a plate for a
+   * drawing; asked only where the seat is drawn.
    */
-  private stackOn(on: { plate: Item; laid: Seated }, items: readonly Item[]): { lead: number; texts: Map<Item, Text> } {
+  private stackOn(on: SeatUnder, items: readonly Item[]): Stack {
     const had = this.stacks.get(on.plate);
     if (had !== undefined) return had;
     const from = on.laid.from;
-    const stack = { lead: 0, texts: new Map<Item, Text>() };
+    const stack: Stack = { lead: 0, lean: 0, middle: 0, texts: new Map<Item, Text>() };
     items.forEach((one, i) => {
       if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
       const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } }, true);
       stack.texts.set(one, text);
       const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
-      stack.lead = Math.max(stack.lead, wordFrom(one.rect, from, width, one.align) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align));
+      const room = this.roomAfter(one, on, width, text);
+      const pushed = wordFrom(one.rect, from, width, one.align, room.to, room.lean) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align);
+      if (pushed > stack.lead) [stack.lead, stack.lean, stack.middle] = [pushed, room.lean, one.rect.x + one.rect.width / 2];
     });
     this.stacks.set(on.plate, stack);
     return stack;
   }
 
   /**
-   * A line of a seated plate, fitted in the room after the rule (`from`): where its own room lays it while the
-   * plate's lines are clear of the rule, else moved with them (`stackOn`, src/ui/seat.ts `lineFrom`).
+   * THE ROOM AFTER A SEAT'S RULE FOR A LINE (the lead's order of Dec 8, 2026, 12:16 AM MT: "the ink's middle of a
+   * pushed word, and of the line under it, on the middle of the room between rule plus gap and the end of the
+   * plate's face"). `to`: where it ends, the inner rim of the plate's face (`on.to`), never past the line's own
+   * room. `lean`: how far the middle of a one-line word's ink stands right of the middle of its letters as drawn
+   * (`wordFrom`'s `lean`), nothing where the face's ink is not told.
+   * AS IT WAS LAID BEFORE THAT ORDER, to its own room's end and by its letters: a line on a plate the table tells
+   * no face of, and a line `width` wide that the room between the rule and that rim does not hold at its size
+   * ("where a word would not fit that room at its size: ... make nothing smaller").
    */
-  private after(item: Item & { kind: 'text' }, on: { plate: Item; laid: Seated }, items: readonly Item[]): Text {
+  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, text: Text): { to: number; lean: number } {
+    const own = item.rect.x + item.rect.width;
     const from = on.laid.from;
-    const stack = this.stackOn(on, items);
-    const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } }, true);
+    const to = on.to === null ? own : Math.min(own, on.to);
+    if (on.to === null || width > to - from) return { to: own, lean: 0 };
+    const size = item.sizePx * text.scale.y;
+    const ink = item.lines === 1 ? wordInk(item.text, size, item.weight) : null;
+    const lean = ink === null ? 0 : (ink.left - ink.right) / 2;
+    // NO INK ON A RIVET (the same order): where the line's ink, set in that room's middle, would end on what is
+    // painted on the face in its rows, the room ends where the face is clear in them: the rivet is a picture on
+    // the word's plate, and the word stands in the middle of the room it leaves (the lead's ruling (C) of Dec 7,
+    // 2026). Its rows: those of the body of its capitals (`rowsAfter`).
+    const rows = this.rowsAfter(item, text);
+    const clear = on.clearTo?.(rows.top, rows.foot) ?? to;
+    const inked = width - (ink === null ? 0 : ink.left + ink.right);
+    if (clear < to && (from + to + inked) / 2 > clear && width <= clear - from) return { to: clear, lean };
+    return { to, lean };
+  }
+
+  /**
+   * Where a line of a seated plate is put down the screen (`y`, as `after` puts it), and the rows the body of its
+   * capitals then stands in (`top` to `foot`): over its baseline where its face tells one; about the middle of
+   * its line where the face tells none; its whole lines where it has more than one.
+   */
+  private rowsAfter(item: Item & { kind: 'text' }, text: Text): { y: number; top: number; foot: number } {
     const lines = this.boxOf(text);
     const fit = text.scale.y;
     const words = { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit };
@@ -1960,7 +2008,29 @@ export class ScreenPainter {
     // After a seat's rule a one-line word the composer marks stands by its capitals as on a plate with no seat
     // (the lead's order of Dec 6, 2026, 4:25 AM MT, (iv)): the capitals' middle at the middle of its box, less its lift.
     const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
-    text.position.set(Math.round(lineFrom(item.rect, from, words.width, item.align, stack.lead)), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(down - lines.top * fit));
+    const y = caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(down - lines.top * fit);
+    const body = item.lines === 1 ? capsOf(item.sizePx * fit, item.weight) : null;
+    if (body === null) return { y, top: y + lines.top * fit, foot: y + (lines.top + lines.height) * fit };
+    if (this.oneLine.has(text) && lines.base !== undefined) { const base = y + Math.round(lines.top + lines.base) * fit; return { y, top: base - body, foot: base }; }
+    const middle = y + (lines.top + lines.height / 2) * fit;
+    return { y, top: middle - body / 2, foot: middle + body / 2 };
+  }
+
+  /**
+   * A line of a seated plate, fitted in the room after the rule (`from`): where its own room lays it while the
+   * plate's lines are clear of the rule, else moved with them (`stackOn`, src/ui/seat.ts `lineFrom`).
+   */
+  private after(item: Item & { kind: 'text' }, on: SeatUnder, items: readonly Item[]): Text {
+    const from = on.laid.from;
+    const stack = this.stackOn(on, items);
+    const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } }, true);
+    const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
+    // The lines go together by their ink: a line is moved as far as the one pushed furthest, less what its own ink leans more than that one's.
+    const room = this.roomAfter(item, on, width, text);
+    // A line the layout lays on the middle of that one (within a hair: a line under its word, its box a part of a point aside) stands on it by its ink.
+    const aside = item.rect.x + item.rect.width / 2 - stack.middle;
+    const lead = stack.lead > 0 ? stack.lead + stack.lean - room.lean - (item.align === 'center' && Math.abs(aside) <= HAIR_PX ? aside : 0) : 0;
+    text.position.set(Math.round(lineFrom(item.rect, from, width, item.align, lead, room.to, room.lean)), this.rowsAfter(item, text).y);
     return text;
   }
 
