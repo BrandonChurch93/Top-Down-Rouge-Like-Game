@@ -201,7 +201,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     return over;
   };
 
-  it('lays each at the size it was made, turned as its kind allows: any angle, quarter turns or not at all', { timeout: SUMS_MS }, () => {
+  it('lays each at the size it was made, turned as its kind allows: any angle, quarter turns or not at all; a tuft at a share of its painted sides, leaning no further than its row says', { timeout: SUMS_MS }, () => {
     expect(all.length).toBeGreaterThan(1000);
     const sizes = meta.frames as Record<string, { wL: number; hL: number }>;
     for (const d of all) {
@@ -219,11 +219,23 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
         // held only "no smaller than its file"; today it is drawn as painted, to the sixth place frames.json keeps
         expect(Math.abs(d.sx)).toBeCloseTo(size.wL, 5);
         expect(d.sy).toBeCloseTo(size.hL, 5);
+      } else if (kind.sizes !== undefined) {
+        // a tuft (the tufts not all alike, Dec 7, 2026; tufts.test.ts): one share of its painted sides both ways, within its row's words
+        const share = Math.abs(d.sx) / size.wL;
+        expect(d.sy / size.hL).toBeCloseTo(share, 9);
+        expect(share).toBeGreaterThanOrEqual(kind.sizes[0] - 1e-9);
+        expect(share).toBeLessThanOrEqual(kind.sizes[1] + 1e-9);
       } else {
         expect(Math.abs(d.sx)).toBe(size.wL);
         expect(d.sy).toBe(size.hL);
       }
       if (kind.turns === 'quarter') expect(Math.abs((d.rot / (Math.PI / 2)) % 1)).toBe(0);
+      if (kind.lean !== undefined) {
+        // a kind that leans is not turned: either way from upright, no further than its row says
+        expect(kind.turns).toBe('none');
+        expect(Math.abs(d.rot)).toBeLessThanOrEqual(kind.lean + 1e-9);
+        continue;
+      }
       if (kind.turns === 'none') expect(d.rot).toBe(0);
       expect(d.rot).toBeGreaterThanOrEqual(0);
       expect(d.rot).toBeLessThan(2 * Math.PI);
@@ -232,10 +244,15 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     const loose = all.filter((d) => d.frame.includes('wear'));
     expect(new Set(loose.map((d) => d.rot)).size).toBeGreaterThan(100);
     for (const kind of DECALS) for (const f of kind.frames) expect(sizes[f], f).toBeDefined();
-    // What was painted with a side to it (a slab's side face, a stone's lit top, a flower's stem) is mirrored only, never turned.
-    const upright = all.filter((d) => d.frame.includes('flowers') || d.frame.includes('stones') || d.frame.includes('paving'));
+    // What was painted with a side to it (a slab's side face, a stone's lit top, a flower's stem) is mirrored only, never
+    // turned: a slab stands as painted; a tuft leans a little either way (its row's `lean`, held above and in
+    // tufts.test.ts), far under an eighth of a turn, so a flower still stands and a stone's shade still falls its way.
+    const upright = all.filter((d) => d.frame.includes('paving'));
     expect(upright.length).toBeGreaterThan(0);
     for (const d of upright) expect(d.rot).toBe(0);
+    const leaning = all.filter((d) => d.frame.includes('flowers') || d.frame.includes('stones'));
+    expect(leaning.length).toBeGreaterThan(0);
+    for (const d of leaning) expect(Math.abs(d.rot)).toBeLessThan(Math.PI / 8);
   });
 
   it('gives the same decals for the same ground, whatever the view over it', { timeout: SUMS_MS }, () => {

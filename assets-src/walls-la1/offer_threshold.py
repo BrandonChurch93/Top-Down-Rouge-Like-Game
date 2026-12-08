@@ -2,6 +2,10 @@
 Dec 5, 2026, 12:15 AM MT: "the walls threshold of the gates cut: toned toward the walls own stone and its near edge
 broken, for the look sample of Phase 3").
   python3 assets-src/walls-la1/offer_threshold.py <a folder under out/>
+  python3 assets-src/walls-la1/offer_threshold.py <a folder under out/> --as-it-was
+(--as-it-was, for the forty-ninth sheet: the pieces AS THEY WERE BEFORE THE CUT, make.WORN None for one build, written
+under out/ in the same way; asserted there: the six pieces that differ are the same bytes as git holds of them at BEFORE,
+the last sha before the cut.)
 THIS SCRIPT CUTS NOTHING OF THE GAME: it sets make.WORN to PICK below for one build, makes the pieces again and
 writes ONLY the files that differ from the kept ones, with offer.json, into the folder it is given. No take: every px
 is the kept take's own (original/wall_run_top_t1.png) or drawn by script.
@@ -32,10 +36,15 @@ PICK = {'hue': 1.0, 'sat': 1.6, 'light': 0.45, 'grain': 2.0, 'bite_px': 16, 'bit
 MAY = ('run_top', 'run_low', 'make.json', 'part.json')
 
 
-def build(pick=None):
-    """The pieces with the threshold worn: name to bytes, as make.build() gives them."""
+# The last sha before the cut of Dec 6, 2026 (the hand-in the cut was made over): what `--as-it-was` is held to.
+BEFORE = 'aa7a56e94bc7d9168baa6a36df03a1cd775a57a1'
+
+
+def build(pick=None, as_it_was=False):
+    """The pieces with the threshold worn by PICK (or `pick`), or, `as_it_was`, not worn at all: name to bytes, as
+    make.build() gives them."""
     was = make.WORN
-    make.WORN = dict(PICK if pick is None else pick)
+    make.WORN = None if as_it_was else dict(PICK if pick is None else pick)
     try:
         return make.build()
     finally:
@@ -48,7 +57,8 @@ def main():
     os.makedirs(folder, exist_ok=True)
     for n in os.listdir(folder):
         if n.endswith('.png') or n.endswith('.json'): os.remove(os.path.join(folder, n))
-    out = build()
+    as_it_was = '--as-it-was' in sys.argv[2:]
+    out = build(as_it_was=as_it_was)
     differ = {}
     for n, data in sorted(out.items()):
         kept = os.path.join(HERE, n)
@@ -71,9 +81,16 @@ def main():
         px[n] = {'size_px': [int(a.shape[1]), int(a.shape[0])], 'px_that_differ': int(d.sum()), 'columns_px': [int(cols.min()), int(cols.max())], 'rows_px': [int(rows.min()), int(rows.max())],
                  'alpha_px_that_differ': int((a[..., 3] != b[..., 3]).sum())}
     made = json.loads(out['make.json'])
+    if as_it_was:
+        # Held to git: each piece that differs from today's is, byte for byte, the piece of BEFORE.
+        import subprocess
+        for n in differ:
+            got = subprocess.run(['git', 'show', f'{BEFORE}:assets-src/walls-la1/{n}'], cwd=os.path.dirname(os.path.dirname(HERE)), capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+            assert got.returncode == 0 and hashlib.sha256(got.stdout).hexdigest() == differ[n], n
+        facts['as_it_was'] = {'before': BEFORE, 'the_pieces_that_differ_are_the_same_bytes_as_git_holds_at_before': True}
     facts['differ'] = px
     facts['worn'] = {'run_top': made['run_top']['gate']['way'].get('worn'), 'run_low': made['run_low']['gate']['way'].get('worn')}
-    json.dump({'made': 'python3 assets-src/walls-la1/offer_threshold.py <folder>', 'pick': {k: (list(v) if isinstance(v, tuple) else v) for k, v in PICK.items()}, **facts,
+    json.dump({'made': 'python3 assets-src/walls-la1/offer_threshold.py <folder>' + (' --as-it-was' if as_it_was else ''), 'pick': None if as_it_was else {k: (list(v) if isinstance(v, tuple) else v) for k, v in PICK.items()}, **facts,
                'files_made': len(out), 'files_that_differ_from_the_kept': differ}, open(os.path.join(folder, 'offer.json'), 'w'), indent=2)
     print(f'offer threshold: {len(out)} files made, {len(differ)} differ from the kept: {", ".join(sorted(differ)) or "none"}')
 

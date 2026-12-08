@@ -326,7 +326,7 @@ describe('The fight\'s end and a Rise again (marksman.ts, `ended`): "When a boss
         else f.role.rest(f.state, f.ctx, f.fight, f.body, f.kit.restS);
         expect(barriers(f), `${why}, cut ${cut}`).toEqual([]);
         expect(thornOwn(f.fight), `${why}, cut ${cut}`).toMatchObject({ reserved: false, tether: false, earned: false });
-        expect(thornOwn(f.fight).stakes.map((s) => s.solid)).toEqual(thornOwn(f.fight).stakes.map(() => -1));
+        expect(thornOwn(f.fight).stakes.some((s) => 'solid' in s)).toBe(false);
         expect(h.flown('burst', 0, across, false)).toBeNull();
         expect(thornOwn(f.fight)).toMatchObject({ tether: false, earned: false });
         expect(snaps(f)).toHaveLength(snapped);

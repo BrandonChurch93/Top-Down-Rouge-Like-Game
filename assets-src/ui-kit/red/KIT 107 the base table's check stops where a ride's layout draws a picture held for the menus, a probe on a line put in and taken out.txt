@@ -1,0 +1,17 @@
+KIT 107, a probe of the check, Dec 7, 2026, 1:48 PM MT (the clock read before the run). One line put into pipeline/art/ui_kit.mjs holdsOf for the run and taken out after it (holds.set('kit/plate.lesson.png', HOLDS[2]): the lesson's plate, which the carried layouts of teach_captions draw, told to be of the menus); then: node pipeline/art/ui_kit.base_table.mjs --check
+
+config: the approved pictures: NOT CHECKED. This is a sparse clone and 172 of the 172 files of references/approved/MANIFEST.sha256 are not checked out (0 checked, 0 differ). The hash check has not passed. On a machine that holds references/approved/ it checks every hash.
+config: paths the build has yet to make (3): references/cache/, references/items/, deliver/
+config: paths that are tracked and not checked out in this sparse clone (8): references/approved/contact-sheet-1.jpg, references/approved/contact-sheet-2.jpg, references/approved/contact-sheet-3.jpg, references/approved/contact-sheet-4.jpg, references/approved/contact-sheet-5.jpg, references/approved/contact-sheet-6.jpg, references/working/, references/SHEETS-PLAN.md
+config: files of references/approved/ that references/approved/MANIFEST.sha256 does not name, so no hash of theirs is checked (5): APPROVED.tsv, README.md, REJECTED.tsv, SETTLED-DIFFERENCES.md, keys.json
+config: numbers of the game in the config: searched for 1357 setting names of the plan as keys, none found. They are every setting that src/data/settings.json lists. 1 key shares its name with a setting and holds a word of the kit, no number: stack.language.
+file:///home/user/workspace/dusk-knight/pipeline/art/ui_kit.base_table.mjs:234
+  if (faults.length > 0) throw new Error(`a ride draws a picture it has let go: ${faults.join('; ')}`);
+                               ^
+
+Error: a ride draws a picture it has let go: kit/plate.lesson.png is held `menus` and the composer draws it on 93 carried layouts of a ride that does not hold it (teach_captions/teach_first_boss_alt_computer, teach_captions/teach_first_boss_alt_computer_t125, teach_captions/teach_first_boss_alt_computer_t150, ...)
+    at table (file:///home/user/workspace/dusk-knight/pipeline/art/ui_kit.base_table.mjs:234:32)
+    at async file:///home/user/workspace/dusk-knight/pipeline/art/ui_kit.base_table.mjs:325:54
+
+Node.js v20.20.2
+exit 1

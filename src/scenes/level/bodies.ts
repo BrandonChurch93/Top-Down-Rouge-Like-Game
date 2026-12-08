@@ -252,6 +252,12 @@ interface Memo {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /**
+   * Whether it carries the word of a body that came in its tougher form (src/sim/contract/types.ts,
+   * Enemy.tougher, read bare: `=== true`), as it stood at the tick it was last seen alive. The rules write
+   * the word at the spawn alone, so it is the same at every tick the body lived.
+   */
+  tougher: boolean;
   /** Whether the rules showed it held in ice (Enemy.shown, STATUS_FROZEN of kinds.ts) at the tick it was last seen alive. */
   frozen: boolean;
   /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
@@ -325,6 +331,12 @@ export interface DeadBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /**
+   * Whether it lived in its tougher form (Enemy.tougher): the state's own body where the list still holds it
+   * on the tick of the death, else the word as the scene last saw it alive. A dead body keeps the picture
+   * it lived with (model.ts, pictureOf).
+   */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
@@ -360,6 +372,8 @@ export interface BlastBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /** Whether it lived in its tougher form (Enemy.tougher), as the scene last saw it alive (DeadBody.tougher). */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
@@ -393,6 +407,8 @@ export interface AshBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /** Whether it lived in its tougher form (Enemy.tougher), as the scene last saw it alive (DeadBody.tougher). */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
@@ -431,7 +447,7 @@ export class BodyMoments {
     const m = this.memo.get(id);
     if (!m || m.body === '' || m.facing === 0) return null;
     for (const b of this.blasts) if (b.id === id) return null;
-    const kept: BlastBody = { id, at: tick, strikeUntil, recoverUntil, x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, card: m.card, aim: m.aim, air: m.air };
+    const kept: BlastBody = { id, at: tick, strikeUntil, recoverUntil, x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, card: m.card, aim: m.aim, air: m.air };
     this.blasts.push(kept);
     return kept;
   }
@@ -445,7 +461,7 @@ export class BodyMoments {
     const m = this.memo.get(id);
     if (!m || m.body === '' || m.facing === 0) return null;
     for (const a of this.ashes) if (a.id === id) return null;
-    const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
+    const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
     this.ashes.push(kept);
     return kept;
   }
@@ -460,7 +476,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -481,6 +497,8 @@ export class BodyMoments {
       radius: known ? known.radius : body!.radius,
       body: known ? known.body : body!.body,
       form,
+      // The word is written at the spawn alone: the state's own body says it where the list still holds it.
+      tougher: body ? body.tougher === true : known!.tougher,
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
@@ -532,7 +550,7 @@ export class BodyMoments {
       if (!by) continue;
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
-        radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt,
+        radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt,
         frozen: m.frozen, air: m.air, stand: m.stand,
       };
       let at = this.dead.length;
@@ -555,13 +573,14 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
       m.radius = e.radius;
       m.body = e.body;
       m.form = e.form;
+      m.tougher = e.tougher === true;
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       m.air = e.pose === POSE_ALOFT;

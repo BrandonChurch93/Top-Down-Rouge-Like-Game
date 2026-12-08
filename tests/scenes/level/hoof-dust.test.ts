@@ -21,7 +21,8 @@
 import { describe, expect, it } from 'vitest';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
-import { holdStill, holdStillOwn } from '../../../src/sim/boss/bombardier-la1';
+import { holdStill, holdStillKept, holdStillOwn } from '../../../src/sim/boss/bombardier-la1';
+import { stoodTicks } from '../../../src/scenes/level/hoof-dust';
 import { RING_HOOF_DUST, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { isLobRing } from '../../../src/scenes/level/kegs';
@@ -209,6 +210,27 @@ describe('the Badger\'s hoof dust: a ring of the look hoofDust for each stride t
     const rode = throughTheLob(f, model, ride, false);
     expect(rode.filter((s) => s.told && s.stride).length).toBeGreaterThan(NONE);
     for (const s of rode) expect(kicksOf(s.list), `tick ${s.tick}`).toHaveLength(NONE);
+  }, TEST_MS);
+
+  // The lead's order of Dec 7, 2026, 3:19 PM MT: "the dust reads holdStillKept in place of the guard you wrote
+  // round holdStillOwn" (the bosses' builder's reader of 6b089cb7: null where the fight keeps no Hold Still,
+  // else the very kept state; "No try/catch is needed"). The guard took EVERY throw for "this fight keeps
+  // none", so a fault in the reading of a kept state was a knight who kicks no dust, and no one was told.
+  it('the standing count is asked of the reader that answers null: the kept state\'s own count, null of a fight that keeps none, and a reading that throws is thrown on, not taken for no Hold Still', () => {
+    const f = fightWith(true);
+    const model = new SceneModel();
+    toALob(f, model);
+    const kept = holdStillKept(f.fight);
+    expect(kept).not.toBeNull();
+    expect(stoodTicks(f.fight)).toBe(kept!.still);
+    const none = fightWith(false);
+    toALob(none, new SceneModel());
+    expect(holdStillKept(none.fight)).toBeNull();
+    expect(stoodTicks(none.fight)).toBeNull();
+    // A kept state whose count cannot be read: a fault of the test's own making, under its own word.
+    const fault = 'the count of the stand cannot be read (a fault of the test)';
+    Object.defineProperty(kept!, 'still', { get: (): number => { throw new Error(fault); } });
+    expect(() => stoodTicks(f.fight)).toThrow(fault);
   }, TEST_MS);
 
   it('lies under the danger marks and under the bodies, over the floor: before the first warning, mark, body and the knight, after the ground', () => {
