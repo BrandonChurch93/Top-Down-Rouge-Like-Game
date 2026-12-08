@@ -246,6 +246,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
   return (item: WorldItem, sink: WorldSink): void => {
     const frozen = frozenOf(item);
     const pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item), sink.now ?? 0);
+    // A DEAD BODY WHOSE OWN DEATH IS SPENT LAYS NOTHING (src/contracts/world.ts, WorldItem.deadAt: "A painter draws
+    // nothing of it once its own death is spent"; the lead's word of Dec 7, 2026, 9:35 PM MT). The scene lists every
+    // dead regular for the longest death of the plan's table (src/scenes/level/bodies.ts, deadBodyListedTicks); a
+    // part's own death is mostly shorter, and by its end its last key has gone to nothing (clip.ts, keyPose), so
+    // each later draw laid a shadow, a key and an edge nobody saw. Told by the clip's own end, not by an opacity.
+    if (item.deadAt !== undefined && pose.clip === 'death' && pose.t >= body.clips.death.ticks) return;
     const key = frameOf(pose);
     const f = frames(`${body.part}/${key}`);
     if (!f) return;
