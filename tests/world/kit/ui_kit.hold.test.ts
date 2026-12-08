@@ -15,7 +15,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AWAITED, HALVES, HOLDS, LAID_BY_CODE, LAYOUTS, NOT_DRAWN_YET, OFFERED, OVER_A_RUN, PLACED, RIDE_OVER, ROOT, SRC, TALL_TABLE, asksOver, build, holdsOf, picturesOf } from '../../../pipeline/art/ui_kit.mjs';
+import { AWAITED, HALVES, HOLDS, LAID_BY_CODE, LAYOUTS, NOT_DRAWN_YET, OFFERED, OVER_A_RUN, PLACED, RIDE_OVER, ROOT, SRC, TALL_TABLE, asksOver, build, cutOf, holdsOf, picturesOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -323,7 +323,8 @@ describe('one file for two rows of one original', { timeout: READS_MS }, () => {
       expect(one.copy_of, first).toBeUndefined();
       expect(files.has(one.file), one.file).toBe(true);
       // (A picture baked narrower, KIT 27, is not its original byte for byte: tests/world/kit/ui_kit.side.test.ts holds it.)
-      if (one.narrowed === undefined) expect(sha(files.get(one.file)!)).toBe(sha(readFileSync(join(ROOT, SRC, kit[first]!.original!))));
+      // (And one let go at a land's load ships as the lossless WebP of it, KIT 108: the PNG as cut is the original's copy, pipeline/art/ui_kit.mjs `cutOf`.)
+      if (one.narrowed === undefined) expect(sha(cutOf(made, one.file)!)).toBe(sha(readFileSync(join(ROOT, SRC, kit[first]!.original!))));
       for (const name of rest) {
         const row = parts[name]!;
         expect(row.file, name).toBe(one.file);

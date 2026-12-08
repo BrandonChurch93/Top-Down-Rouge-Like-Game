@@ -41,6 +41,13 @@ const going = runHalf.filter((s) => !(RIDE_OVER as string[]).includes(s));
 
 /** The lead's five, by his ruling and the two mendings: the four not drawn yet, and the kept ribbon by its two rows of one file. */
 const THE_FOUR = ['icon.chevrons.danger', 'icon.guide_arrow.elite', 'light.ray.not_approved', 'plate.boss_name.tall'];
+/** KIT 110 set the cut of a chosen tile for the chest's locks on the list ("the row well.art.chosen.lock beside it and not drawn
+ * yet", the lead, Dec 7, 2026, 6:25 PM MT). KIT 111 takes it off: the binder that will draw it builds its name from pieces, which
+ * no watch of this file sees, so the row is held for a ride BEFORE that binder joins (tests/world/kit/ui_kit.lock.test.ts). */
+const THE_LOCK = 'well.art.chosen.lock';
+/** Every row of the list, and the hour of the ruling each stands by. */
+const NOT_DRAWN = [...THE_FOUR].sort();
+const RULED_AT = (_name: string): string => '1:33 PM MT';
 const RIBBON = { part: 'section.strip', state: 'iron', row: 'section.strip.iron', tall: 'section.strip.iron.tall' };
 /** The four the owners named as drawn in a ride, which stay of a run (the apps' builder's mail of Dec 7, 2026, 1:38 PM MT). */
 const STAY = ['banner.danger.tall', 'coin.face.not_approved', 'coin.edge.not_approved', 'chest.front.half.not_approved'];
@@ -69,11 +76,12 @@ function code(dir = join(ROOT, 'src')): { path: string; text: string }[] {
 const names = (text: string, name: string): boolean => [`'${name}'`, `"${name}"`, `\`${name}\``].some((q) => text.includes(q));
 
 describe('the pictures a ride\'s screen waits for and no code draws yet are let go', { timeout: READS_MS }, () => {
-  it('the list is the lead\'s four, each with his ruling, what proves it undrawn and what takes it off the list', () => {
+  it('the list is the lead\'s four and not the lock\'s cut, each with his ruling, what proves it undrawn and what takes it off the list', () => {
     expect(NOT_DRAWN_YET, 'pipeline/art/ui_kit.mjs exports NOT_DRAWN_YET').toBeDefined();
-    expect(Object.keys(NOT_DRAWN_YET!).sort()).toEqual(THE_FOUR);
+    expect(Object.keys(NOT_DRAWN_YET!).sort()).toEqual(NOT_DRAWN);
+    expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_LOCK);
     for (const [name, row] of Object.entries(NOT_DRAWN_YET!)) {
-      expect(row.by, name).toContain('1:33 PM MT');
+      expect(row.by, name).toContain(RULED_AT(name));
       expect(row.proof.length, name).toBeGreaterThan(0);
       expect(row.until.length, name).toBeGreaterThan(0);
     }
@@ -82,7 +90,7 @@ describe('the pictures a ride\'s screen waits for and no code draws yet are let 
   it('each is a row a ride\'s screen waits for, named by no carried layout, and it is held for the menus, the pack\'s word too', () => {
     const held = holdsOf(ROOT, parts) as Held;
     expect(held.faults).toEqual([]);
-    for (const name of THE_FOUR) {
+    for (const name of NOT_DRAWN) {
       const row = parts[name];
       expect(row, name).toBeDefined();
       expect((row!.awaited_by ?? []).some((s) => going.includes(s)), `${name}: a screen of a ride waits for it`).toBe(true);
@@ -106,7 +114,7 @@ describe('the pictures a ride\'s screen waits for and no code draws yet are let 
       for (const [other, row] of Object.entries(parts)) if (other !== name) walk(row, other);
       return out;
     };
-    for (const name of THE_FOUR) expect(namedBy(name), name).toEqual([]);
+    for (const name of NOT_DRAWN) expect(namedBy(name), name).toEqual([]);
     // The proof that the walk sees such a naming: the one that is there.
     expect(namedBy('banner.danger.tall')).toEqual(['banner.danger.words.taller']);
     for (const name of STAY) { expect(parts[name], name).toBeDefined(); expect(parts[name]!.hold, name).toBe(RUN); }
@@ -115,7 +123,7 @@ describe('the pictures a ride\'s screen waits for and no code draws yet are let 
   it('no file of code under src names one of them by its whole name', () => {
     const files = code();
     expect(files.length).toBeGreaterThan(0);
-    for (const name of THE_FOUR) expect(files.filter((f) => names(f.text, name)).map((f) => f.path), name).toEqual([]);
+    for (const name of NOT_DRAWN) expect(files.filter((f) => names(f.text, name)).map((f) => f.path), name).toEqual([]);
     // The proof that the reading sees a name: the kept chest of the edge marker, which the code does name.
     expect(files.filter((f) => names(f.text, 'chest.front.closed')).length).toBeGreaterThan(0);
   });

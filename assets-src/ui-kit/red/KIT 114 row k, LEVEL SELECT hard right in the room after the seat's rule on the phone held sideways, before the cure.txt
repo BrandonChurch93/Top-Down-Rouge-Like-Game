@@ -1,0 +1,22 @@
+KIT 114, THE RED OF ROW (k), written before any cure (the cure is the third screens helper's, src/ui/seat.ts).
+MEASURED Dec 8, 2026, 12:23 AM MT, on a child of agent/world-kit-boss-plate db650dbdc4078a73e8d0ac3d890b999e9a371334, which holds main d84a114ef638213131950148c2f37b699f84ab89.
+The stills: node tests/world/kit/stills.mjs --source [--wordless] --out out/work/seat/{words,bare} main_menu/early_locked main_menu/second_tab main_menu/saved (Text 100, the four windows; the row reads the phone held sideways, 2556x1179).
+The measure: node tests/world/kit/lay_measure.mjs --from out/work/seat (the rows whose stills were not drawn are left out here).
+
+(k) Text 100: DOES NOT HOLD: LEVEL SELECT on its seated plate where the rule pushes the word: the Main Menu on the phone held sideways, the gold plate and the greyed one (the lead's order of Dec 8, 12:12 AM)
+    FAULT main_menu/early_locked "LEVEL SELECT word" phoneSideways: the plate's box x177..1095; the rule ends at x373.6 by the kit's row (its painted edge is found at x375) and the gap is 30.6 px: the room x404.2..1077, to the face's painted end, middle 740.6 (to the box's end the middle would be 749.6); the word's ink x447..1051, middle 749.5: 8.9 px right of it; the line under it x535..964, middle 750: 9.4 px right of it; the nearest painted thing right of the room's middle over the face's height (a rivet, or the plate's cut corner where it has none) begins at x1044: 8 px of the ink's box stand on it
+    FAULT main_menu/second_tab "LEVEL SELECT word" phoneSideways: the plate's box x177..1095; the rule ends at x373.6 by the kit's row (its painted edge is found at x373) and the gap is 30.6 px: the room x404.2..1076, to the face's painted end, middle 740.1 (to the box's end the middle would be 749.6); the word's ink x447..1051, middle 749.5: 9.4 px right of it; the line under it x534..964, middle 749.5: 9.4 px right of it; the nearest painted thing right of the room's middle over the face's height (a rivet, or the plate's cut corner where it has none) begins at x1054: 2 px of ground between the ink and it, no ink on it
+
+READ BESIDE IT, the same word in the three other windows and on the outlined plate, by a probe of the same measure's pieces (STATED, held by no test): plate box, the word's ink and its middle as px indices, the ground left and right of the ink on the capitals' rows, and the least over the face's height.
+early_locked wide button.gold LEVEL SELECT word plate 48,313.5,844,431.5 box 48,330,844,384 ink 285,336,608,390 mid 446.5 gaps 95,7,223,48 least 95,202
+early_locked ipad button.gold LEVEL SELECT word plate 48,496,960,664 box 48,524,960,596 ink 288,535,720,602 mid 504 gaps 54,17,222,66 least 54,192
+early_locked phoneUpright button.gold LEVEL SELECT word plate 75,1818,1104,2034 box 75,1854,1104,1956 ink 287,1865,891,1962 mid 589 gaps 190,20,190,82 least 151,151
+early_locked phoneSideways button.gold LEVEL SELECT word plate 177,342,1095,522 box 177,360,1095,462 ink 447,369,1051,468 mid 749 gaps 71,5,25,72 least 71,6
+second_tab wide button.disabled LEVEL SELECT word plate 48,651,844,769 box 48,667,844,721 ink 285,676,608,706 mid 446.5 gaps 132,15,222,48 least 96,208
+second_tab ipad button.disabled LEVEL SELECT word plate 48,932,960,1100 box 48,960,960,1032 ink 288,973,719,1038 mid 503.5 gaps 57,26,222,67 least 57,202
+second_tab phoneUpright button.disabled LEVEL SELECT word plate 75,1818,1104,2034 box 75,1854,1104,1956 ink 287,1868,891,1962 mid 589 gaps 188,32,189,83 least 164,164
+second_tab phoneSideways button.disabled LEVEL SELECT word plate 177,561,1095,741 box 177,579,1095,681 ink 447,594,1051,687 mid 749 gaps 73,18,24,68 least 73,3
+saved wide button.second2 LEVEL SELECT word plate 48,648,844,766 box 48,664,844,718 ink 285,668,608,724 mid 446.5 gaps 96,11,226,56 least 96,210
+saved ipad button.second2 LEVEL SELECT word plate 48,907,960,1075 box 48,936,960,1008 ink 288,941,720,1014 mid 504 gaps 57,21,227,77 least 57,202
+saved phoneUpright button.second2 LEVEL SELECT word plate 75,1788,1104,2004 box 75,1824,1104,1926 ink 287,1830,891,1932 mid 589 gaps 196,27,196,96 least 164.5,165
+saved phoneSideways button.second2 LEVEL SELECT word plate 177,621,1095,801 box 177,639,1095,741 ink 447,646,1051,747 mid 749 gaps 73,12,30,80 least 73,3.5

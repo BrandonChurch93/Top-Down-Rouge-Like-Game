@@ -2,7 +2,7 @@
 // the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
-import { isHoled, shapeBox, sharedStatus, touchesHoled } from '../contract/index';
+import { isHoled, lessonOf, shapeBox, sharedStatus, touchesHoled } from '../contract/index';
 import type { AnyShape, BoxShape, Ctx, DamageClass, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import type { CardKeys, CardStage, Host, Laid } from './frame';
 import { rosterBody } from './bodies';
@@ -190,10 +190,9 @@ export function linked(state: State, o: Enemy): boolean {
   return typeof until === 'number' && state.clock.tick < until;
 }
 
-/** True while the first lesson beat of a role runs (the director keeps its end in its own bag: a stand-in). */
+/** True while the first lesson beat of a role runs: the contract's one reading of the director's words (lessonOf). */
 export function inLesson(state: State): boolean {
-  const lesson = state.director.own['lessonUntil'];
-  return typeof lesson === 'number' && state.clock.tick < lesson;
+  return lessonOf(state) !== null;
 }
 
 /**

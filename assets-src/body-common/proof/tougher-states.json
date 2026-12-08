@@ -1,0 +1,6886 @@
+{
+ "tree": "ccb8317b8d470d74cfe0e2ff749426e88e913ad8, no uncommitted file of src/ or assets-src/",
+ "bed": "the join of the scene's read of Enemy.tougher (4b844283), the enemies (a9d95747) and the pipeline (01ab572d) over main d84a114e, made on the bodies' own tree by the lead's order of Dec 7, 2026, 3:28 PM MT and pushed as no round",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "seed": 20261202,
+ "stepHz": 60,
+ "tier2FromLevel": 6,
+ "word": "Enemy.tougher",
+ "ride": "meet",
+ "starter": "longbow",
+ "keptAlive": true,
+ "within": 700,
+ "flashings": [
+  "on",
+  "reduced",
+  "off"
+ ],
+ "heldInto": 30,
+ "nearL": 1,
+ "boxRadii": 4,
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "capRow": "computer",
+   "levels": {
+    "plain": {
+     "level": "LA1.5",
+     "watchedFrom": 10800,
+     "watchedTicks": 31510,
+     "rideStoodAtTick": 42000,
+     "runEnded": null
+    },
+    "tougher": {
+     "level": "LA1.6",
+     "watchedFrom": 10800,
+     "watchedTicks": 31424,
+     "rideStoodAtTick": 42000,
+     "runEnded": null
+    }
+   },
+   "shown": {
+    "flash": "enemy_la1_brigand_crossbowman",
+    "held": "enemy_la1_warhorn_herald",
+    "dying": "enemy_la1_brigand_crossbowman"
+   },
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "first": "body-la1-brigand-crossbowman",
+     "further": "body-la1-brigand-crossbowman-tougher",
+     "picture": 2,
+     "plain": {
+      "level": "LA1.5",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 391,
+         "bodies": 126,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 391
+         },
+         "parts": {
+          "body-common": 391,
+          "body-la1-brigand-crossbowman": 782
+         },
+         "firstTick": 10940
+        },
+        "hit": {
+         "draws": 674,
+         "bodies": 125,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 674
+         },
+         "parts": {
+          "body-common": 674,
+          "body-la1-brigand-crossbowman": 674
+         },
+         "firstTick": 10943
+        },
+        "held": {
+         "draws": 4672,
+         "bodies": 79,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4672
+         },
+         "parts": {
+          "body-common": 4672,
+          "body-ice": 15819,
+          "body-la1-brigand-crossbowman": 4775
+         },
+         "firstTick": 33361
+        },
+        "heldFlash": {
+         "draws": 327,
+         "bodies": 74,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 327
+         },
+         "parts": {
+          "body-common": 327,
+          "body-ice": 1130,
+          "body-la1-brigand-crossbowman": 654
+         },
+         "firstTick": 33773
+        },
+        "dying": {
+         "draws": 3591,
+         "bodies": 133,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 3591
+         },
+         "parts": {
+          "body-common": 3591,
+          "body-la1-brigand-crossbowman": 3954
+         },
+         "firstTick": 10946
+        },
+        "dyingHeld": {
+         "draws": 270,
+         "bodies": 10,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 270
+         },
+         "parts": {
+          "body-common": 270,
+          "body-la1-brigand-crossbowman": 282
+         },
+         "firstTick": 33839
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 198017,
+         "bodies": 196,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 198017
+         },
+         "parts": {
+          "body-common": 198017,
+          "body-la1-brigand-crossbowman": 198017
+         },
+         "firstTick": 10808
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 391,
+         "bodies": 126,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 391
+         },
+         "parts": {
+          "body-common": 391,
+          "body-la1-brigand-crossbowman": 782
+         },
+         "firstTick": 10940
+        },
+        "hit": {
+         "draws": 674,
+         "bodies": 125,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 674
+         },
+         "parts": {
+          "body-common": 674,
+          "body-la1-brigand-crossbowman": 674
+         },
+         "firstTick": 10943
+        },
+        "held": {
+         "draws": 4672,
+         "bodies": 79,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4672
+         },
+         "parts": {
+          "body-common": 4672,
+          "body-ice": 15819,
+          "body-la1-brigand-crossbowman": 4775
+         },
+         "firstTick": 33361
+        },
+        "heldFlash": {
+         "draws": 327,
+         "bodies": 74,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 327
+         },
+         "parts": {
+          "body-common": 327,
+          "body-ice": 1130,
+          "body-la1-brigand-crossbowman": 654
+         },
+         "firstTick": 33773
+        },
+        "dying": {
+         "draws": 3591,
+         "bodies": 133,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 3591
+         },
+         "parts": {
+          "body-common": 3591,
+          "body-la1-brigand-crossbowman": 3954
+         },
+         "firstTick": 10946
+        },
+        "dyingHeld": {
+         "draws": 270,
+         "bodies": 10,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 270
+         },
+         "parts": {
+          "body-common": 270,
+          "body-la1-brigand-crossbowman": 282
+         },
+         "firstTick": 33839
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 198017,
+         "bodies": 196,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 198017
+         },
+         "parts": {
+          "body-common": 198017,
+          "body-la1-brigand-crossbowman": 198017
+         },
+         "firstTick": 10808
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 1065,
+         "bodies": 126,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1065
+         },
+         "parts": {
+          "body-common": 1065,
+          "body-la1-brigand-crossbowman": 1065
+         },
+         "firstTick": 10940
+        },
+        "held": {
+         "draws": 4999,
+         "bodies": 79,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4999
+         },
+         "parts": {
+          "body-common": 4999,
+          "body-ice": 16949,
+          "body-la1-brigand-crossbowman": 5102
+         },
+         "firstTick": 33361
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 3591,
+         "bodies": 133,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 3591
+         },
+         "parts": {
+          "body-common": 3591,
+          "body-la1-brigand-crossbowman": 3591
+         },
+         "firstTick": 10946
+        },
+        "dyingHeld": {
+         "draws": 270,
+         "bodies": 10,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 270
+         },
+         "parts": {
+          "body-common": 270,
+          "body-la1-brigand-crossbowman": 270
+         },
+         "firstTick": 33839
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 198017,
+         "bodies": 196,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 198017
+         },
+         "parts": {
+          "body-common": 198017,
+          "body-la1-brigand-crossbowman": 198017
+         },
+         "firstTick": 10808
+        }
+       }
+      }
+     },
+     "tougher": {
+      "level": "LA1.6",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 238,
+         "bodies": 80,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 238
+         },
+         "parts": {
+          "body-common": 238,
+          "body-la1-brigand-crossbowman-tougher": 476
+         },
+         "firstTick": 10958
+        },
+        "hit": {
+         "draws": 402,
+         "bodies": 79,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 402
+         },
+         "parts": {
+          "body-common": 402,
+          "body-la1-brigand-crossbowman-tougher": 402
+         },
+         "firstTick": 10961
+        },
+        "held": {
+         "draws": 1,
+         "bodies": 1,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1
+         },
+         "parts": {
+          "body-common": 1,
+          "body-ice": 4,
+          "body-la1-brigand-crossbowman-tougher": 1
+         },
+         "firstTick": 15361
+        },
+        "heldFlash": {
+         "draws": 1,
+         "bodies": 1,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1
+         },
+         "parts": {
+          "body-common": 1,
+          "body-ice": 4,
+          "body-la1-brigand-crossbowman-tougher": 2
+         },
+         "firstTick": 11077
+        },
+        "dying": {
+         "draws": 1397,
+         "bodies": 51,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1397
+         },
+         "parts": {
+          "body-common": 1397,
+          "body-la1-brigand-crossbowman-tougher": 1517
+         },
+         "firstTick": 10962
+        },
+        "dyingHeld": {
+         "draws": 54,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 54
+         },
+         "parts": {
+          "body-common": 54,
+          "body-la1-brigand-crossbowman-tougher": 59
+         },
+         "firstTick": 11078
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 135166,
+         "bodies": 104,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 135166
+         },
+         "parts": {
+          "body-common": 135166,
+          "body-la1-brigand-crossbowman-tougher": 135166
+         },
+         "firstTick": 10807
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 238,
+         "bodies": 80,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 238
+         },
+         "parts": {
+          "body-common": 238,
+          "body-la1-brigand-crossbowman-tougher": 476
+         },
+         "firstTick": 10958
+        },
+        "hit": {
+         "draws": 402,
+         "bodies": 79,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 402
+         },
+         "parts": {
+          "body-common": 402,
+          "body-la1-brigand-crossbowman-tougher": 402
+         },
+         "firstTick": 10961
+        },
+        "held": {
+         "draws": 1,
+         "bodies": 1,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1
+         },
+         "parts": {
+          "body-common": 1,
+          "body-ice": 4,
+          "body-la1-brigand-crossbowman-tougher": 1
+         },
+         "firstTick": 15361
+        },
+        "heldFlash": {
+         "draws": 1,
+         "bodies": 1,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1
+         },
+         "parts": {
+          "body-common": 1,
+          "body-ice": 4,
+          "body-la1-brigand-crossbowman-tougher": 2
+         },
+         "firstTick": 11077
+        },
+        "dying": {
+         "draws": 1397,
+         "bodies": 51,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1397
+         },
+         "parts": {
+          "body-common": 1397,
+          "body-la1-brigand-crossbowman-tougher": 1516
+         },
+         "firstTick": 10962
+        },
+        "dyingHeld": {
+         "draws": 54,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 54
+         },
+         "parts": {
+          "body-common": 54,
+          "body-la1-brigand-crossbowman-tougher": 59
+         },
+         "firstTick": 11078
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 135166,
+         "bodies": 104,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 135166
+         },
+         "parts": {
+          "body-common": 135166,
+          "body-la1-brigand-crossbowman-tougher": 135166
+         },
+         "firstTick": 10807
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 640,
+         "bodies": 80,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 640
+         },
+         "parts": {
+          "body-common": 640,
+          "body-la1-brigand-crossbowman-tougher": 640
+         },
+         "firstTick": 10958
+        },
+        "held": {
+         "draws": 2,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 2
+         },
+         "parts": {
+          "body-common": 2,
+          "body-ice": 8,
+          "body-la1-brigand-crossbowman-tougher": 2
+         },
+         "firstTick": 11077
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1397,
+         "bodies": 51,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1397
+         },
+         "parts": {
+          "body-common": 1397,
+          "body-la1-brigand-crossbowman-tougher": 1397
+         },
+         "firstTick": 10962
+        },
+        "dyingHeld": {
+         "draws": 54,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 54
+         },
+         "parts": {
+          "body-common": 54,
+          "body-la1-brigand-crossbowman-tougher": 54
+         },
+         "firstTick": 11078
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 135166,
+         "bodies": 104,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 135166
+         },
+         "parts": {
+          "body-common": 135166,
+          "body-la1-brigand-crossbowman-tougher": 135166
+         },
+         "firstTick": 10807
+        }
+       }
+      }
+     },
+     "unknown": 0,
+     "stills": {
+      "plain": {
+       "flash": {
+        "level": "LA1.5",
+        "id": 742,
+        "tick": 15047,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-on.png",
+          "sha256": "78aad0bcdf80a431802a0ddfa5ddfcc2a3f0e63f2352b2c01967ceddfdbac2a7"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-reduced.png",
+          "sha256": "1fa549e4593052b3523ee368ed8a318efb1a224e44239249f1337a482aeacd0d"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-off.png",
+          "sha256": "1e242555d4f7044ca8f41f2ec8b4b322568929811368d2ffdf4be49e4f93f537"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.5",
+        "id": 2841,
+        "tick": 33552,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-dying-on.png",
+          "sha256": "deed88b6400d365dbfb70199d830411991dd3f582fc3a78a1eb5814a624969ec"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.5",
+        "id": 3091,
+        "tick": 35127,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-on.png",
+          "sha256": "9d5b9d9f9230c4c18a1260aab0072de517fde035258e8b0ef96f03094b8e11dc"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-reduced.png",
+          "sha256": "54d07a9383c36ac748813304248aefed29fa054548a05e2b141b7cd93384475e"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-off.png",
+          "sha256": "5c38e295f3bf93c4d7de91e751d0df9d1a9a6997087a55231e596ada3df0b50f"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.5",
+        "id": 3183,
+        "tick": 36036,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-dyingHeld-on.png",
+          "sha256": "16ea0158795e82f514c6a7d366021476ca2838ab06c1f46eb2ab674fa5320ccf"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.5",
+        "id": 3217,
+        "tick": 36322,
+        "into": 44,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-held-on.png",
+          "sha256": "09a482473eeb892f2656d834d621fe75cc03f9fcd1be5ec9f1a4837e82c1ab50"
+         }
+        }
+       }
+      },
+      "tougher": {
+       "flash": {
+        "level": "LA1.6",
+        "id": 623,
+        "tick": 15185,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-on.png",
+          "sha256": "602bd19b05eec0480fddee8ef4bd7094aa2bde4146d9323051a231443a3171b8"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-reduced.png",
+          "sha256": "8e22b1b383237688877c5c3723a274a6be5788a4fd67caf130384cbe651e53c2"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-off.png",
+          "sha256": "7526083940b9fc377b84405d2bafec545d0c0e8b7191ec5a63e1d32e9a7554d2"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.6",
+        "id": 641,
+        "tick": 15371,
+        "into": 9,
+        "of": 18,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-dyingHeld-on.png",
+          "sha256": "76e2cc0341ad2bf1054d5371631b7882b28de46e1ca4ab6ae2fe90cbbcdf3d43"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.6",
+        "id": 703,
+        "tick": 16701,
+        "into": 6,
+        "of": 18,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-dying-on.png",
+          "sha256": "c3d335fe56565341ed6205b0182da8077a8a352917551680fbc54c2638895a39"
+         }
+        }
+       }
+      }
+     },
+     "notMet": {}
+    },
+    "enemy_la1_warhorn_herald": {
+     "first": "body-la1-warhorn-herald",
+     "further": "body-la1-warhorn-herald-tougher",
+     "picture": 2,
+     "plain": {
+      "level": "LA1.5",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 648,
+         "bodies": 104,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 648
+         },
+         "parts": {
+          "body-common": 648,
+          "body-la1-warhorn-herald": 1296
+         },
+         "firstTick": 33100
+        },
+        "hit": {
+         "draws": 1320,
+         "bodies": 105,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1320
+         },
+         "parts": {
+          "body-common": 1320,
+          "body-la1-warhorn-herald": 1320
+         },
+         "firstTick": 33097
+        },
+        "held": {
+         "draws": 12202,
+         "bodies": 122,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 12202
+         },
+         "parts": {
+          "body-common": 12202,
+          "body-ice": 41801,
+          "body-la1-warhorn-herald": 12707
+         },
+         "firstTick": 33055
+        },
+        "heldFlash": {
+         "draws": 938,
+         "bodies": 121,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 938
+         },
+         "parts": {
+          "body-common": 938,
+          "body-ice": 3224,
+          "body-la1-warhorn-herald": 1927
+         },
+         "firstTick": 33052
+        },
+        "dying": {
+         "draws": 2241,
+         "bodies": 83,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2241
+         },
+         "parts": {
+          "body-common": 2241,
+          "body-la1-warhorn-herald": 2434
+         },
+         "firstTick": 33785
+        },
+        "dyingHeld": {
+         "draws": 297,
+         "bodies": 11,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 297
+         },
+         "parts": {
+          "body-common": 297,
+          "body-la1-warhorn-herald": 320
+         },
+         "firstTick": 34757
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 308638,
+         "bodies": 122,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 308638
+         },
+         "parts": {
+          "body-common": 308638,
+          "body-la1-warhorn-herald": 308638
+         },
+         "firstTick": 32904
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 648,
+         "bodies": 104,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 648
+         },
+         "parts": {
+          "body-common": 648,
+          "body-la1-warhorn-herald": 1296
+         },
+         "firstTick": 33100
+        },
+        "hit": {
+         "draws": 1320,
+         "bodies": 105,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1320
+         },
+         "parts": {
+          "body-common": 1320,
+          "body-la1-warhorn-herald": 1320
+         },
+         "firstTick": 33097
+        },
+        "held": {
+         "draws": 12202,
+         "bodies": 122,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 12202
+         },
+         "parts": {
+          "body-common": 12202,
+          "body-ice": 41801,
+          "body-la1-warhorn-herald": 12707
+         },
+         "firstTick": 33055
+        },
+        "heldFlash": {
+         "draws": 938,
+         "bodies": 121,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 938
+         },
+         "parts": {
+          "body-common": 938,
+          "body-ice": 3224,
+          "body-la1-warhorn-herald": 1927
+         },
+         "firstTick": 33052
+        },
+        "dying": {
+         "draws": 2241,
+         "bodies": 83,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2241
+         },
+         "parts": {
+          "body-common": 2241,
+          "body-la1-warhorn-herald": 2434
+         },
+         "firstTick": 33785
+        },
+        "dyingHeld": {
+         "draws": 297,
+         "bodies": 11,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 297
+         },
+         "parts": {
+          "body-common": 297,
+          "body-la1-warhorn-herald": 320
+         },
+         "firstTick": 34757
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 308638,
+         "bodies": 122,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 308638
+         },
+         "parts": {
+          "body-common": 308638,
+          "body-la1-warhorn-herald": 308638
+         },
+         "firstTick": 32904
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 1968,
+         "bodies": 105,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1968
+         },
+         "parts": {
+          "body-common": 1968,
+          "body-la1-warhorn-herald": 1968
+         },
+         "firstTick": 33097
+        },
+        "held": {
+         "draws": 13140,
+         "bodies": 122,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 13140
+         },
+         "parts": {
+          "body-common": 13140,
+          "body-ice": 45025,
+          "body-la1-warhorn-herald": 13696
+         },
+         "firstTick": 33052
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 2241,
+         "bodies": 83,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2241
+         },
+         "parts": {
+          "body-common": 2241,
+          "body-la1-warhorn-herald": 2241
+         },
+         "firstTick": 33785
+        },
+        "dyingHeld": {
+         "draws": 297,
+         "bodies": 11,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 297
+         },
+         "parts": {
+          "body-common": 297,
+          "body-la1-warhorn-herald": 297
+         },
+         "firstTick": 34757
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 308638,
+         "bodies": 122,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 308638
+         },
+         "parts": {
+          "body-common": 308638,
+          "body-la1-warhorn-herald": 308638
+         },
+         "firstTick": 32904
+        }
+       }
+      }
+     },
+     "tougher": {
+      "level": "LA1.6",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 171,
+         "bodies": 35,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 171
+         },
+         "parts": {
+          "body-common": 171,
+          "body-la1-warhorn-herald-tougher": 342
+         },
+         "firstTick": 35463
+        },
+        "hit": {
+         "draws": 368,
+         "bodies": 35,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 368
+         },
+         "parts": {
+          "body-common": 368,
+          "body-la1-warhorn-herald-tougher": 368
+         },
+         "firstTick": 35466
+        },
+        "held": {
+         "draws": 509,
+         "bodies": 12,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 509
+         },
+         "parts": {
+          "body-common": 509,
+          "body-ice": 1698,
+          "body-la1-warhorn-herald-tougher": 586
+         },
+         "firstTick": 35489
+        },
+        "heldFlash": {
+         "draws": 27,
+         "bodies": 6,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 27
+         },
+         "parts": {
+          "body-common": 27,
+          "body-ice": 99,
+          "body-la1-warhorn-herald-tougher": 54
+         },
+         "firstTick": 35536
+        },
+        "dying": {
+         "draws": 2279,
+         "bodies": 85,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 2279
+         },
+         "parts": {
+          "body-common": 2279,
+          "body-la1-warhorn-herald-tougher": 2297
+         },
+         "firstTick": 35678
+        },
+        "dyingHeld": {
+         "draws": 54,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 54
+         },
+         "parts": {
+          "body-common": 54,
+          "body-la1-warhorn-herald-tougher": 60
+         },
+         "firstTick": 35532
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 146357,
+         "bodies": 88,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 146357
+         },
+         "parts": {
+          "body-common": 146357,
+          "body-la1-warhorn-herald-tougher": 146357
+         },
+         "firstTick": 34766
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 171,
+         "bodies": 35,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 171
+         },
+         "parts": {
+          "body-common": 171,
+          "body-la1-warhorn-herald-tougher": 342
+         },
+         "firstTick": 35463
+        },
+        "hit": {
+         "draws": 368,
+         "bodies": 35,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 368
+         },
+         "parts": {
+          "body-common": 368,
+          "body-la1-warhorn-herald-tougher": 368
+         },
+         "firstTick": 35466
+        },
+        "held": {
+         "draws": 509,
+         "bodies": 12,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 509
+         },
+         "parts": {
+          "body-common": 509,
+          "body-ice": 1698,
+          "body-la1-warhorn-herald-tougher": 586
+         },
+         "firstTick": 35489
+        },
+        "heldFlash": {
+         "draws": 27,
+         "bodies": 6,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 27
+         },
+         "parts": {
+          "body-common": 27,
+          "body-ice": 99,
+          "body-la1-warhorn-herald-tougher": 54
+         },
+         "firstTick": 35536
+        },
+        "dying": {
+         "draws": 2279,
+         "bodies": 85,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 2279
+         },
+         "parts": {
+          "body-common": 2279,
+          "body-la1-warhorn-herald-tougher": 2297
+         },
+         "firstTick": 35678
+        },
+        "dyingHeld": {
+         "draws": 54,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 54
+         },
+         "parts": {
+          "body-common": 54,
+          "body-la1-warhorn-herald-tougher": 60
+         },
+         "firstTick": 35532
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 146357,
+         "bodies": 88,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 146357
+         },
+         "parts": {
+          "body-common": 146357,
+          "body-la1-warhorn-herald-tougher": 146357
+         },
+         "firstTick": 34766
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 539,
+         "bodies": 35,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 539
+         },
+         "parts": {
+          "body-common": 539,
+          "body-la1-warhorn-herald-tougher": 539
+         },
+         "firstTick": 35463
+        },
+        "held": {
+         "draws": 536,
+         "bodies": 12,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 536
+         },
+         "parts": {
+          "body-common": 536,
+          "body-ice": 1797,
+          "body-la1-warhorn-herald-tougher": 613
+         },
+         "firstTick": 35489
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 2279,
+         "bodies": 85,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 2279
+         },
+         "parts": {
+          "body-common": 2279,
+          "body-la1-warhorn-herald-tougher": 2279
+         },
+         "firstTick": 35678
+        },
+        "dyingHeld": {
+         "draws": 54,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 54
+         },
+         "parts": {
+          "body-common": 54,
+          "body-la1-warhorn-herald-tougher": 54
+         },
+         "firstTick": 35532
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 146357,
+         "bodies": 88,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 146357
+         },
+         "parts": {
+          "body-common": 146357,
+          "body-la1-warhorn-herald-tougher": 146357
+         },
+         "firstTick": 34766
+        }
+       }
+      }
+     },
+     "unknown": 0,
+     "stills": {
+      "plain": {
+       "flash": {
+        "level": "LA1.5",
+        "id": 2786,
+        "tick": 33101,
+        "into": 1,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-on.png",
+          "sha256": "0fe0b810784db44a94e20db0274696f838e8d88a85c41c6d74bc199ad3245374"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-reduced.png",
+          "sha256": "01bd67ecadfdda881d3730a93f4c1f63caeb15f258670b401ce6c0e1580e6fda"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-off.png",
+          "sha256": "f504ac9d457ec04f7fabcdb84f5521542b3e67234fa2df591482dca14c407407"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.5",
+        "id": 2789,
+        "tick": 33335,
+        "into": 30,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-held-on.png",
+          "sha256": "74788fc49b556660fdb6cfb1a6773ef6dfa539f85e76deb2575d355cbb4bdaaf"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.5",
+        "id": 3018,
+        "tick": 34882,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-on.png",
+          "sha256": "be04a88e7189bb503737477ce72e9872e13e61e1d4187ab6f28427c0462a6f48"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-reduced.png",
+          "sha256": "eea38ac8e7ba0a62dab2f4877285516174d721950e8635f67a98f75c948f23ef"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-off.png",
+          "sha256": "abca37e1029032c9be5d7ac0ee359b471a7c7228cfabccf417ccc85788c07981"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.5",
+        "id": 2982,
+        "tick": 34961,
+        "into": 10,
+        "of": 18,
+        "near": 5,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-dyingHeld-on.png",
+          "sha256": "f4a59ef88895026285d22bbbba9bed8c2f40ba32a01a24a087370a325be2ff90"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.5",
+        "id": 3113,
+        "tick": 35655,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-dying-on.png",
+          "sha256": "ee11e29d8fafb19fdf6558e0cfb7fe42b1a68e867d27b8c8c60b6463db1b1f75"
+         }
+        }
+       }
+      },
+      "tougher": {
+       "dyingHeld": {
+        "level": "LA1.6",
+        "id": 2157,
+        "tick": 35542,
+        "into": 10,
+        "of": 18,
+        "near": 5,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-dyingHeld-on.png",
+          "sha256": "4d446b06daf7b664bcbc8700991c8239375d9bfce7fc6cfae78cdf018a000c8e"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.6",
+        "id": 2295,
+        "tick": 36706,
+        "into": 43,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-held-on.png",
+          "sha256": "53043bc9324e1b9752bd7fbac049af636214217488ca5e405025e07659971e7f"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.6",
+        "id": 2369,
+        "tick": 37480,
+        "into": 1,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-on.png",
+          "sha256": "be0146322a9a8e81dd397ecf4fccbf06c50552dcda70e000e1990a868666d694"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-reduced.png",
+          "sha256": "07b41562151d20669b4385cf6c0eaa18a8e0c4b6852c71d60cde306fb3df32c5"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-off.png",
+          "sha256": "32509dfd35f9e8135d0ebc21831d8a943491bfd1999972b0825a41cca200c8eb"
+         }
+        }
+       },
+       "flash": {
+        "level": "LA1.6",
+        "id": 2499,
+        "tick": 38438,
+        "into": 1,
+        "of": 0,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-on.png",
+          "sha256": "910f233f9f400f3f69db08b7ebc4b75eabcb7ab03b72c54195665f95e90ff80b"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-reduced.png",
+          "sha256": "e960a3654b161091cfdcdfcb115bf178695f207df1bbe930a14899051bc90ca4"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-off.png",
+          "sha256": "79afb388185df78ec961c936d9620031c90e3346025ed4c999a7f37e365aab89"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.6",
+        "id": 2499,
+        "tick": 38473,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 154,
+        "radiusPx": 19.2,
+        "pxPerL": 80,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-dying-on.png",
+          "sha256": "dcebf6000829fa05cf3460cf7c436c1760e6b893a4d6a1bc453ca72d91ec645f"
+         }
+        }
+       }
+      }
+     },
+     "notMet": {}
+    }
+   }
+  },
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "capRow": "phone",
+   "levels": {
+    "plain": {
+     "level": "LA1.5",
+     "watchedFrom": 10800,
+     "watchedTicks": 31528,
+     "rideStoodAtTick": 42000,
+     "runEnded": null
+    },
+    "tougher": {
+     "level": "LA1.6",
+     "watchedFrom": 10800,
+     "watchedTicks": 31545,
+     "rideStoodAtTick": 42000,
+     "runEnded": null
+    }
+   },
+   "shown": {
+    "flash": "enemy_la1_brigand_crossbowman",
+    "held": "enemy_la1_warhorn_herald",
+    "dying": "enemy_la1_brigand_crossbowman"
+   },
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "first": "body-la1-brigand-crossbowman",
+     "further": "body-la1-brigand-crossbowman-tougher",
+     "picture": 2,
+     "plain": {
+      "level": "LA1.5",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 365,
+         "bodies": 122,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 365
+         },
+         "parts": {
+          "body-common": 365,
+          "body-la1-brigand-crossbowman": 730
+         },
+         "firstTick": 10916
+        },
+        "hit": {
+         "draws": 630,
+         "bodies": 120,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 630
+         },
+         "parts": {
+          "body-common": 630,
+          "body-la1-brigand-crossbowman": 630
+         },
+         "firstTick": 10919
+        },
+        "held": {
+         "draws": 4545,
+         "bodies": 80,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4545
+         },
+         "parts": {
+          "body-common": 4545,
+          "body-ice": 15416,
+          "body-la1-brigand-crossbowman": 4584
+         },
+         "firstTick": 33511
+        },
+        "heldFlash": {
+         "draws": 328,
+         "bodies": 78,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 328
+         },
+         "parts": {
+          "body-common": 328,
+          "body-ice": 1118,
+          "body-la1-brigand-crossbowman": 659
+         },
+         "firstTick": 33508
+        },
+        "dying": {
+         "draws": 4482,
+         "bodies": 166,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4482
+         },
+         "parts": {
+          "body-common": 4482,
+          "body-la1-brigand-crossbowman": 4818
+         },
+         "firstTick": 10950
+        },
+        "dyingHeld": {
+         "draws": 243,
+         "bodies": 9,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 243
+         },
+         "parts": {
+          "body-common": 243,
+          "body-la1-brigand-crossbowman": 264
+         },
+         "firstTick": 34070
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 177791,
+         "bodies": 225,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 177791
+         },
+         "parts": {
+          "body-common": 177791,
+          "body-la1-brigand-crossbowman": 177791
+         },
+         "firstTick": 10803
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 365,
+         "bodies": 122,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 365
+         },
+         "parts": {
+          "body-common": 365,
+          "body-la1-brigand-crossbowman": 730
+         },
+         "firstTick": 10916
+        },
+        "hit": {
+         "draws": 630,
+         "bodies": 120,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 630
+         },
+         "parts": {
+          "body-common": 630,
+          "body-la1-brigand-crossbowman": 630
+         },
+         "firstTick": 10919
+        },
+        "held": {
+         "draws": 4545,
+         "bodies": 80,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4545
+         },
+         "parts": {
+          "body-common": 4545,
+          "body-ice": 15416,
+          "body-la1-brigand-crossbowman": 4584
+         },
+         "firstTick": 33511
+        },
+        "heldFlash": {
+         "draws": 328,
+         "bodies": 78,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 328
+         },
+         "parts": {
+          "body-common": 328,
+          "body-ice": 1118,
+          "body-la1-brigand-crossbowman": 659
+         },
+         "firstTick": 33508
+        },
+        "dying": {
+         "draws": 4482,
+         "bodies": 166,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4482
+         },
+         "parts": {
+          "body-common": 4482,
+          "body-la1-brigand-crossbowman": 4818
+         },
+         "firstTick": 10950
+        },
+        "dyingHeld": {
+         "draws": 243,
+         "bodies": 9,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 243
+         },
+         "parts": {
+          "body-common": 243,
+          "body-la1-brigand-crossbowman": 264
+         },
+         "firstTick": 34070
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 177791,
+         "bodies": 225,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 177791
+         },
+         "parts": {
+          "body-common": 177791,
+          "body-la1-brigand-crossbowman": 177791
+         },
+         "firstTick": 10803
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 995,
+         "bodies": 123,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 995
+         },
+         "parts": {
+          "body-common": 995,
+          "body-la1-brigand-crossbowman": 995
+         },
+         "firstTick": 10916
+        },
+        "held": {
+         "draws": 4873,
+         "bodies": 80,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4873
+         },
+         "parts": {
+          "body-common": 4873,
+          "body-ice": 16534,
+          "body-la1-brigand-crossbowman": 4915
+         },
+         "firstTick": 33508
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 4482,
+         "bodies": 166,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4482
+         },
+         "parts": {
+          "body-common": 4482,
+          "body-la1-brigand-crossbowman": 4482
+         },
+         "firstTick": 10950
+        },
+        "dyingHeld": {
+         "draws": 243,
+         "bodies": 9,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 243
+         },
+         "parts": {
+          "body-common": 243,
+          "body-la1-brigand-crossbowman": 243
+         },
+         "firstTick": 34070
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 177791,
+         "bodies": 225,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 177791
+         },
+         "parts": {
+          "body-common": 177791,
+          "body-la1-brigand-crossbowman": 177791
+         },
+         "firstTick": 10803
+        }
+       }
+      }
+     },
+     "tougher": {
+      "level": "LA1.6",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 229,
+         "bodies": 76,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 229
+         },
+         "parts": {
+          "body-common": 229,
+          "body-la1-brigand-crossbowman-tougher": 458
+         },
+         "firstTick": 10985
+        },
+        "hit": {
+         "draws": 369,
+         "bodies": 75,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 369
+         },
+         "parts": {
+          "body-common": 369,
+          "body-la1-brigand-crossbowman-tougher": 369
+         },
+         "firstTick": 10988
+        },
+        "held": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1323,
+         "bodies": 49,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1323
+         },
+         "parts": {
+          "body-common": 1323,
+          "body-la1-brigand-crossbowman-tougher": 1445
+         },
+         "firstTick": 11029
+        },
+        "dyingHeld": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 119550,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 119550
+         },
+         "parts": {
+          "body-common": 119550,
+          "body-la1-brigand-crossbowman-tougher": 119550
+         },
+         "firstTick": 10808
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 229,
+         "bodies": 76,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 229
+         },
+         "parts": {
+          "body-common": 229,
+          "body-la1-brigand-crossbowman-tougher": 458
+         },
+         "firstTick": 10985
+        },
+        "hit": {
+         "draws": 369,
+         "bodies": 75,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 369
+         },
+         "parts": {
+          "body-common": 369,
+          "body-la1-brigand-crossbowman-tougher": 369
+         },
+         "firstTick": 10988
+        },
+        "held": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1323,
+         "bodies": 49,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1323
+         },
+         "parts": {
+          "body-common": 1323,
+          "body-la1-brigand-crossbowman-tougher": 1445
+         },
+         "firstTick": 11029
+        },
+        "dyingHeld": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 119550,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 119550
+         },
+         "parts": {
+          "body-common": 119550,
+          "body-la1-brigand-crossbowman-tougher": 119550
+         },
+         "firstTick": 10808
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 598,
+         "bodies": 76,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 598
+         },
+         "parts": {
+          "body-common": 598,
+          "body-la1-brigand-crossbowman-tougher": 598
+         },
+         "firstTick": 10985
+        },
+        "held": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1323,
+         "bodies": 49,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1323
+         },
+         "parts": {
+          "body-common": 1323,
+          "body-la1-brigand-crossbowman-tougher": 1323
+         },
+         "firstTick": 11029
+        },
+        "dyingHeld": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 119550,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 119550
+         },
+         "parts": {
+          "body-common": 119550,
+          "body-la1-brigand-crossbowman-tougher": 119550
+         },
+         "firstTick": 10808
+        }
+       }
+      }
+     },
+     "unknown": 0,
+     "stills": {
+      "plain": {
+       "flash": {
+        "level": "LA1.5",
+        "id": 724,
+        "tick": 14383,
+        "into": 1,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-on.png",
+          "sha256": "ea13095be9692d736d22b93849131d5cd54986cd69591984af36ed2a3ca86269"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-reduced.png",
+          "sha256": "1f63c38c69d2ba47cff32b2fef30d31039e1b6d8cce95126444b06d2631f1f92"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-off.png",
+          "sha256": "dfa18f6489fac5f3805a8a868e81cdbeb8f12ff1afffb3ea9251a8bc384cef0b"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.5",
+        "id": 779,
+        "tick": 15256,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-dying-on.png",
+          "sha256": "afe42588e41258f21e30c5456b8fc27dc7406dd73b652850a433f1f6feb1bd9b"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.5",
+        "id": 2704,
+        "tick": 34088,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-dyingHeld-on.png",
+          "sha256": "1ede40240aa623b9683ca66c7263cf16c36058afa1fffa4b29a8f0f2ecc93a72"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.5",
+        "id": 2747,
+        "tick": 34325,
+        "into": 2,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-on.png",
+          "sha256": "17ed4403c5e01bd692cc5a8b6d800e1797adcd084ee156b203d44a0445a64160"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-reduced.png",
+          "sha256": "8143f3a68a642413cb7eaed1bf899a90cdb8d6711818186e20a363ee553b3a30"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-off.png",
+          "sha256": "335f8ea6da815593dd8988e75c591feded453155006eb6ef440dc730f9569f81"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.5",
+        "id": 2747,
+        "tick": 34362,
+        "into": 39,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-held-on.png",
+          "sha256": "c7f0270eca5ba31b1605c10d836fdb4c6db99b8a4f17169a961918dc9db21e2e"
+         }
+        }
+       }
+      },
+      "tougher": {
+       "dying": {
+        "level": "LA1.6",
+        "id": 705,
+        "tick": 15953,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-dying-on.png",
+          "sha256": "27ad02ae4c9874b91248f49abbe6e992be2e967c927600140bdeae521b2f244d"
+         }
+        }
+       },
+       "flash": {
+        "level": "LA1.6",
+        "id": 721,
+        "tick": 16297,
+        "into": 1,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-on.png",
+          "sha256": "61a2f31032ae28a29e039772da0e3ab1b646f84ac31f2bd35d64818b121b7ce4"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-reduced.png",
+          "sha256": "6f9289bbd4932a81ce59cadd04667d48a271fda9ecd6ca9ebe584f88bd89199a"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-off.png",
+          "sha256": "88c8747be6ad233d242e8d6f861f0ab94f8786d38883feee63ba80dc967284c4"
+         }
+        }
+       }
+      }
+     },
+     "notMet": {
+      "held": "no tick of LA1.6 from tick 10800 to tick 42000 (31545 ticks asked) handed a body of him with the word held in the ice under Flashing on"
+     }
+    },
+    "enemy_la1_warhorn_herald": {
+     "first": "body-la1-warhorn-herald",
+     "further": "body-la1-warhorn-herald-tougher",
+     "picture": 2,
+     "plain": {
+      "level": "LA1.5",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 497,
+         "bodies": 93,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 497
+         },
+         "parts": {
+          "body-common": 497,
+          "body-la1-warhorn-herald": 994
+         },
+         "firstTick": 33197
+        },
+        "hit": {
+         "draws": 876,
+         "bodies": 94,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 876
+         },
+         "parts": {
+          "body-common": 876,
+          "body-la1-warhorn-herald": 876
+         },
+         "firstTick": 33200
+        },
+        "held": {
+         "draws": 11929,
+         "bodies": 127,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 11929
+         },
+         "parts": {
+          "body-common": 11929,
+          "body-ice": 41158,
+          "body-la1-warhorn-herald": 12029
+         },
+         "firstTick": 33211
+        },
+        "heldFlash": {
+         "draws": 865,
+         "bodies": 126,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 865
+         },
+         "parts": {
+          "body-common": 865,
+          "body-ice": 2984,
+          "body-la1-warhorn-herald": 1739
+         },
+         "firstTick": 33209
+        },
+        "dying": {
+         "draws": 2727,
+         "bodies": 101,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2727
+         },
+         "parts": {
+          "body-common": 2727,
+          "body-la1-warhorn-herald": 2859
+         },
+         "firstTick": 33433
+        },
+        "dyingHeld": {
+         "draws": 81,
+         "bodies": 3,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 81
+         },
+         "parts": {
+          "body-common": 81,
+          "body-la1-warhorn-herald": 87
+         },
+         "firstTick": 34902
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 301111,
+         "bodies": 140,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 301111
+         },
+         "parts": {
+          "body-common": 301111,
+          "body-la1-warhorn-herald": 301111
+         },
+         "firstTick": 33090
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 497,
+         "bodies": 93,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 497
+         },
+         "parts": {
+          "body-common": 497,
+          "body-la1-warhorn-herald": 994
+         },
+         "firstTick": 33197
+        },
+        "hit": {
+         "draws": 876,
+         "bodies": 94,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 876
+         },
+         "parts": {
+          "body-common": 876,
+          "body-la1-warhorn-herald": 876
+         },
+         "firstTick": 33200
+        },
+        "held": {
+         "draws": 11929,
+         "bodies": 127,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 11929
+         },
+         "parts": {
+          "body-common": 11929,
+          "body-ice": 41158,
+          "body-la1-warhorn-herald": 12029
+         },
+         "firstTick": 33211
+        },
+        "heldFlash": {
+         "draws": 865,
+         "bodies": 126,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 865
+         },
+         "parts": {
+          "body-common": 865,
+          "body-ice": 2984,
+          "body-la1-warhorn-herald": 1739
+         },
+         "firstTick": 33209
+        },
+        "dying": {
+         "draws": 2727,
+         "bodies": 101,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2727
+         },
+         "parts": {
+          "body-common": 2727,
+          "body-la1-warhorn-herald": 2859
+         },
+         "firstTick": 33433
+        },
+        "dyingHeld": {
+         "draws": 81,
+         "bodies": 3,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 81
+         },
+         "parts": {
+          "body-common": 81,
+          "body-la1-warhorn-herald": 87
+         },
+         "firstTick": 34902
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 301111,
+         "bodies": 140,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 301111
+         },
+         "parts": {
+          "body-common": 301111,
+          "body-la1-warhorn-herald": 301111
+         },
+         "firstTick": 33090
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 1373,
+         "bodies": 94,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1373
+         },
+         "parts": {
+          "body-common": 1373,
+          "body-la1-warhorn-herald": 1373
+         },
+         "firstTick": 33197
+        },
+        "held": {
+         "draws": 12794,
+         "bodies": 127,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 12794
+         },
+         "parts": {
+          "body-common": 12794,
+          "body-ice": 44142,
+          "body-la1-warhorn-herald": 12903
+         },
+         "firstTick": 33209
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 2727,
+         "bodies": 101,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2727
+         },
+         "parts": {
+          "body-common": 2727,
+          "body-la1-warhorn-herald": 2727
+         },
+         "firstTick": 33433
+        },
+        "dyingHeld": {
+         "draws": 81,
+         "bodies": 3,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 81
+         },
+         "parts": {
+          "body-common": 81,
+          "body-la1-warhorn-herald": 81
+         },
+         "firstTick": 34902
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 301111,
+         "bodies": 140,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 301111
+         },
+         "parts": {
+          "body-common": 301111,
+          "body-la1-warhorn-herald": 301111
+         },
+         "firstTick": 33090
+        }
+       }
+      }
+     },
+     "tougher": {
+      "level": "LA1.6",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 480,
+         "bodies": 89,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 480
+         },
+         "parts": {
+          "body-common": 480,
+          "body-la1-warhorn-herald-tougher": 960
+         },
+         "firstTick": 34768
+        },
+        "hit": {
+         "draws": 873,
+         "bodies": 90,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 873
+         },
+         "parts": {
+          "body-common": 873,
+          "body-la1-warhorn-herald-tougher": 873
+         },
+         "firstTick": 34771
+        },
+        "held": {
+         "draws": 7410,
+         "bodies": 95,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 7410
+         },
+         "parts": {
+          "body-common": 7410,
+          "body-ice": 25528,
+          "body-la1-warhorn-herald-tougher": 7666
+         },
+         "firstTick": 34799
+        },
+        "heldFlash": {
+         "draws": 554,
+         "bodies": 94,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 554
+         },
+         "parts": {
+          "body-common": 554,
+          "body-ice": 1900,
+          "body-la1-warhorn-herald-tougher": 1127
+         },
+         "firstTick": 34796
+        },
+        "dying": {
+         "draws": 1514,
+         "bodies": 57,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1514
+         },
+         "parts": {
+          "body-common": 1514,
+          "body-la1-warhorn-herald-tougher": 1658
+         },
+         "firstTick": 35922
+        },
+        "dyingHeld": {
+         "draws": 243,
+         "bodies": 9,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 243
+         },
+         "parts": {
+          "body-common": 243,
+          "body-la1-warhorn-herald-tougher": 250
+         },
+         "firstTick": 35181
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 337186,
+         "bodies": 104,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 337186
+         },
+         "parts": {
+          "body-common": 337186,
+          "body-la1-warhorn-herald-tougher": 337186
+         },
+         "firstTick": 34535
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 480,
+         "bodies": 89,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 480
+         },
+         "parts": {
+          "body-common": 480,
+          "body-la1-warhorn-herald-tougher": 960
+         },
+         "firstTick": 34768
+        },
+        "hit": {
+         "draws": 873,
+         "bodies": 90,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 873
+         },
+         "parts": {
+          "body-common": 873,
+          "body-la1-warhorn-herald-tougher": 873
+         },
+         "firstTick": 34771
+        },
+        "held": {
+         "draws": 7410,
+         "bodies": 95,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 7410
+         },
+         "parts": {
+          "body-common": 7410,
+          "body-ice": 25528,
+          "body-la1-warhorn-herald-tougher": 7666
+         },
+         "firstTick": 34799
+        },
+        "heldFlash": {
+         "draws": 554,
+         "bodies": 94,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 554
+         },
+         "parts": {
+          "body-common": 554,
+          "body-ice": 1900,
+          "body-la1-warhorn-herald-tougher": 1127
+         },
+         "firstTick": 34796
+        },
+        "dying": {
+         "draws": 1514,
+         "bodies": 57,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1514
+         },
+         "parts": {
+          "body-common": 1514,
+          "body-la1-warhorn-herald-tougher": 1658
+         },
+         "firstTick": 35922
+        },
+        "dyingHeld": {
+         "draws": 243,
+         "bodies": 9,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 243
+         },
+         "parts": {
+          "body-common": 243,
+          "body-la1-warhorn-herald-tougher": 250
+         },
+         "firstTick": 35181
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 337186,
+         "bodies": 104,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 337186
+         },
+         "parts": {
+          "body-common": 337186,
+          "body-la1-warhorn-herald-tougher": 337186
+         },
+         "firstTick": 34535
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 1353,
+         "bodies": 90,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1353
+         },
+         "parts": {
+          "body-common": 1353,
+          "body-la1-warhorn-herald-tougher": 1353
+         },
+         "firstTick": 34768
+        },
+        "held": {
+         "draws": 7964,
+         "bodies": 95,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 7964
+         },
+         "parts": {
+          "body-common": 7964,
+          "body-ice": 27428,
+          "body-la1-warhorn-herald-tougher": 8239
+         },
+         "firstTick": 34796
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1514,
+         "bodies": 57,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1514
+         },
+         "parts": {
+          "body-common": 1514,
+          "body-la1-warhorn-herald-tougher": 1514
+         },
+         "firstTick": 35922
+        },
+        "dyingHeld": {
+         "draws": 243,
+         "bodies": 9,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 243
+         },
+         "parts": {
+          "body-common": 243,
+          "body-la1-warhorn-herald-tougher": 243
+         },
+         "firstTick": 35181
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 337186,
+         "bodies": 104,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 337186
+         },
+         "parts": {
+          "body-common": 337186,
+          "body-la1-warhorn-herald-tougher": 337186
+         },
+         "firstTick": 34535
+        }
+       }
+      }
+     },
+     "unknown": 0,
+     "stills": {
+      "plain": {
+       "dying": {
+        "level": "LA1.5",
+        "id": 2619,
+        "tick": 34908,
+        "into": 6,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-dying-on.png",
+          "sha256": "a42778f97810a171139e9f69899ab9a71b6c4efe5c10f80f8e459cd0ee77b2e0"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.5",
+        "id": 2687,
+        "tick": 34908,
+        "into": 6,
+        "of": 18,
+        "near": 1,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-dyingHeld-on.png",
+          "sha256": "e6f6e187afd7bbfbfaf0d5c3929d3f9ab10b1ed625d882c9c19e6f928c9bedf9"
+         }
+        }
+       },
+       "flash": {
+        "level": "LA1.5",
+        "id": 2980,
+        "tick": 35901,
+        "into": 1,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-on.png",
+          "sha256": "f9127e4a18d32ce45cd8c8a509f602023b7b76dbbbf529cf3b7d2828e62677bd"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-reduced.png",
+          "sha256": "8adf2ae67b341c42b1fcdd39018e664489e2a8cfcff7d0d12bc05144b3c0c8f0"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-off.png",
+          "sha256": "f4d010910270441b9fbf4c6d1f52128b4cf2cbb2f60e2da8deecbc4d2e52abfc"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.5",
+        "id": 3044,
+        "tick": 36482,
+        "into": 1,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-on.png",
+          "sha256": "ca9989d558ef63fd8faf8f7fd01d23901c8273ce8ac5433b3c0a452e900fd4b1"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-reduced.png",
+          "sha256": "2aaa45512237dfaaf66226acdfdf41c9e8a1e8e32d834a29881fc3f1c1925c96"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-off.png",
+          "sha256": "a90d2c8c3d84c42f96122b1d8abded9c07c7644119d503ea9e09afe3eba2b1d6"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.5",
+        "id": 3104,
+        "tick": 36577,
+        "into": 44,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-held-on.png",
+          "sha256": "874734fcaef64a20d9d431efcafa3d87b7e27d1f3c6d6e3d548f343bd8179635"
+         }
+        }
+       }
+      },
+      "tougher": {
+       "flash": {
+        "level": "LA1.6",
+        "id": 2376,
+        "tick": 34922,
+        "into": 1,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-on.png",
+          "sha256": "d6ab4e89404e8269728c241ce2f0adf85917387dbd89963cd37264c88b8ed942"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-reduced.png",
+          "sha256": "e99b2f836a60e5883aa9f15e1cb9726dd2b2ff8fb69ce2859ed72e4264a8c3e7"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-off.png",
+          "sha256": "b325c1a5bc3d6ec7cd1eacc43f5b532f8dafcfe775d152fea77e1a8494331419"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.6",
+        "id": 2558,
+        "tick": 36337,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-dyingHeld-on.png",
+          "sha256": "ef6568a73c82a7a223e5aab8c326607520a0b37aa0b9f12e3f8baac5a4b964f8"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.6",
+        "id": 2571,
+        "tick": 36760,
+        "into": 6,
+        "of": 18,
+        "near": 1,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-dying-on.png",
+          "sha256": "19d44543db97de718b9413e7bc3fe62c9a66ae3d7a14f2f3d65a145901372046"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.6",
+        "id": 2446,
+        "tick": 39681,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-on.png",
+          "sha256": "a64657824f7f95b15877b272990d4a12198b8878f080cdcb79ec168579e8cea5"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-reduced.png",
+          "sha256": "597c167170b46b87fd0c616d91d39b0ca1f9c7b423b918d5f2d73a1937c59d20"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-off.png",
+          "sha256": "04bc726a49377cdbbc7f56743300d5fe71956e08b6c39f0509f02c55280b3539"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.6",
+        "id": 2446,
+        "tick": 39711,
+        "into": 30,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968516,
+        "pxPerL": 96.44169222903548,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-held-on.png",
+          "sha256": "8cf4978f2627c147c7874f4ead52f78fe108ed3cb15a1973cec503157cfe02d5"
+         }
+        }
+       }
+      }
+     },
+     "notMet": {}
+    }
+   }
+  },
+  "ipad": {
+   "width": 2048,
+   "height": 1536,
+   "capRow": "ipad",
+   "levels": {
+    "plain": {
+     "level": "LA1.5",
+     "watchedFrom": 10800,
+     "watchedTicks": 31504,
+     "rideStoodAtTick": 42000,
+     "runEnded": null
+    },
+    "tougher": {
+     "level": "LA1.6",
+     "watchedFrom": 10800,
+     "watchedTicks": 31607,
+     "rideStoodAtTick": 42000,
+     "runEnded": null
+    }
+   },
+   "shown": {
+    "flash": "enemy_la1_brigand_crossbowman",
+    "held": "enemy_la1_brigand_crossbowman",
+    "dying": "enemy_la1_brigand_crossbowman"
+   },
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "first": "body-la1-brigand-crossbowman",
+     "further": "body-la1-brigand-crossbowman-tougher",
+     "picture": 2,
+     "plain": {
+      "level": "LA1.5",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 398,
+         "bodies": 131,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 398
+         },
+         "parts": {
+          "body-common": 398,
+          "body-la1-brigand-crossbowman": 796
+         },
+         "firstTick": 11039
+        },
+        "hit": {
+         "draws": 649,
+         "bodies": 128,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 649
+         },
+         "parts": {
+          "body-common": 649,
+          "body-la1-brigand-crossbowman": 649
+         },
+         "firstTick": 11042
+        },
+        "held": {
+         "draws": 2621,
+         "bodies": 45,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2621
+         },
+         "parts": {
+          "body-common": 2621,
+          "body-ice": 8878,
+          "body-la1-brigand-crossbowman": 2636
+         },
+         "firstTick": 12002
+        },
+        "heldFlash": {
+         "draws": 159,
+         "bodies": 45,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 159
+         },
+         "parts": {
+          "body-common": 159,
+          "body-ice": 550,
+          "body-la1-brigand-crossbowman": 321
+         },
+         "firstTick": 12001
+        },
+        "dying": {
+         "draws": 2941,
+         "bodies": 109,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2941
+         },
+         "parts": {
+          "body-common": 2941,
+          "body-la1-brigand-crossbowman": 3229
+         },
+         "firstTick": 11178
+        },
+        "dyingHeld": {
+         "draws": 513,
+         "bodies": 19,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 513
+         },
+         "parts": {
+          "body-common": 513,
+          "body-la1-brigand-crossbowman": 547
+         },
+         "firstTick": 12021
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 222447,
+         "bodies": 178,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 222447
+         },
+         "parts": {
+          "body-common": 222447,
+          "body-la1-brigand-crossbowman": 222447
+         },
+         "firstTick": 10807
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 398,
+         "bodies": 131,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 398
+         },
+         "parts": {
+          "body-common": 398,
+          "body-la1-brigand-crossbowman": 796
+         },
+         "firstTick": 11039
+        },
+        "hit": {
+         "draws": 649,
+         "bodies": 128,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 649
+         },
+         "parts": {
+          "body-common": 649,
+          "body-la1-brigand-crossbowman": 649
+         },
+         "firstTick": 11042
+        },
+        "held": {
+         "draws": 2621,
+         "bodies": 45,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2621
+         },
+         "parts": {
+          "body-common": 2621,
+          "body-ice": 8878,
+          "body-la1-brigand-crossbowman": 2636
+         },
+         "firstTick": 12002
+        },
+        "heldFlash": {
+         "draws": 159,
+         "bodies": 45,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 159
+         },
+         "parts": {
+          "body-common": 159,
+          "body-ice": 550,
+          "body-la1-brigand-crossbowman": 321
+         },
+         "firstTick": 12001
+        },
+        "dying": {
+         "draws": 2941,
+         "bodies": 109,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2941
+         },
+         "parts": {
+          "body-common": 2941,
+          "body-la1-brigand-crossbowman": 3229
+         },
+         "firstTick": 11178
+        },
+        "dyingHeld": {
+         "draws": 513,
+         "bodies": 19,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 513
+         },
+         "parts": {
+          "body-common": 513,
+          "body-la1-brigand-crossbowman": 547
+         },
+         "firstTick": 12021
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 222447,
+         "bodies": 178,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 222447
+         },
+         "parts": {
+          "body-common": 222447,
+          "body-la1-brigand-crossbowman": 222447
+         },
+         "firstTick": 10807
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 1047,
+         "bodies": 131,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1047
+         },
+         "parts": {
+          "body-common": 1047,
+          "body-la1-brigand-crossbowman": 1047
+         },
+         "firstTick": 11039
+        },
+        "held": {
+         "draws": 2780,
+         "bodies": 47,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2780
+         },
+         "parts": {
+          "body-common": 2780,
+          "body-ice": 9428,
+          "body-la1-brigand-crossbowman": 2798
+         },
+         "firstTick": 12001
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 2941,
+         "bodies": 109,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 2941
+         },
+         "parts": {
+          "body-common": 2941,
+          "body-la1-brigand-crossbowman": 2941
+         },
+         "firstTick": 11178
+        },
+        "dyingHeld": {
+         "draws": 513,
+         "bodies": 19,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 513
+         },
+         "parts": {
+          "body-common": 513,
+          "body-la1-brigand-crossbowman": 513
+         },
+         "firstTick": 12021
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 222447,
+         "bodies": 178,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 222447
+         },
+         "parts": {
+          "body-common": 222447,
+          "body-la1-brigand-crossbowman": 222447
+         },
+         "firstTick": 10807
+        }
+       }
+      }
+     },
+     "tougher": {
+      "level": "LA1.6",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 228,
+         "bodies": 76,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 228
+         },
+         "parts": {
+          "body-common": 228,
+          "body-la1-brigand-crossbowman-tougher": 456
+         },
+         "firstTick": 11073
+        },
+        "hit": {
+         "draws": 379,
+         "bodies": 74,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 379
+         },
+         "parts": {
+          "body-common": 379,
+          "body-la1-brigand-crossbowman-tougher": 379
+         },
+         "firstTick": 11076
+        },
+        "held": {
+         "draws": 87,
+         "bodies": 3,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 87
+         },
+         "parts": {
+          "body-common": 87,
+          "body-ice": 306,
+          "body-la1-brigand-crossbowman-tougher": 87
+         },
+         "firstTick": 16331
+        },
+        "heldFlash": {
+         "draws": 11,
+         "bodies": 4,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 11
+         },
+         "parts": {
+          "body-common": 11,
+          "body-ice": 41,
+          "body-la1-brigand-crossbowman-tougher": 22
+         },
+         "firstTick": 15861
+        },
+        "dying": {
+         "draws": 1499,
+         "bodies": 54,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1499
+         },
+         "parts": {
+          "body-common": 1499,
+          "body-la1-brigand-crossbowman-tougher": 1643
+         },
+         "firstTick": 11081
+        },
+        "dyingHeld": {
+         "draws": 54,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 54
+         },
+         "parts": {
+          "body-common": 54,
+          "body-la1-brigand-crossbowman-tougher": 55
+         },
+         "firstTick": 15863
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 143557,
+         "bodies": 106,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 143557
+         },
+         "parts": {
+          "body-common": 143557,
+          "body-la1-brigand-crossbowman-tougher": 143557
+         },
+         "firstTick": 10807
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 228,
+         "bodies": 76,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 228
+         },
+         "parts": {
+          "body-common": 228,
+          "body-la1-brigand-crossbowman-tougher": 456
+         },
+         "firstTick": 11073
+        },
+        "hit": {
+         "draws": 379,
+         "bodies": 74,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 379
+         },
+         "parts": {
+          "body-common": 379,
+          "body-la1-brigand-crossbowman-tougher": 379
+         },
+         "firstTick": 11076
+        },
+        "held": {
+         "draws": 87,
+         "bodies": 3,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 87
+         },
+         "parts": {
+          "body-common": 87,
+          "body-ice": 306,
+          "body-la1-brigand-crossbowman-tougher": 87
+         },
+         "firstTick": 16331
+        },
+        "heldFlash": {
+         "draws": 11,
+         "bodies": 4,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 11
+         },
+         "parts": {
+          "body-common": 11,
+          "body-ice": 41,
+          "body-la1-brigand-crossbowman-tougher": 22
+         },
+         "firstTick": 15861
+        },
+        "dying": {
+         "draws": 1499,
+         "bodies": 54,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1499
+         },
+         "parts": {
+          "body-common": 1499,
+          "body-la1-brigand-crossbowman-tougher": 1643
+         },
+         "firstTick": 11081
+        },
+        "dyingHeld": {
+         "draws": 54,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 54
+         },
+         "parts": {
+          "body-common": 54,
+          "body-la1-brigand-crossbowman-tougher": 55
+         },
+         "firstTick": 15863
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 143557,
+         "bodies": 106,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 143557
+         },
+         "parts": {
+          "body-common": 143557,
+          "body-la1-brigand-crossbowman-tougher": 143557
+         },
+         "firstTick": 10807
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 607,
+         "bodies": 76,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 607
+         },
+         "parts": {
+          "body-common": 607,
+          "body-la1-brigand-crossbowman-tougher": 607
+         },
+         "firstTick": 11073
+        },
+        "held": {
+         "draws": 98,
+         "bodies": 4,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 98
+         },
+         "parts": {
+          "body-common": 98,
+          "body-ice": 347,
+          "body-la1-brigand-crossbowman-tougher": 98
+         },
+         "firstTick": 15861
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1499,
+         "bodies": 54,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1499
+         },
+         "parts": {
+          "body-common": 1499,
+          "body-la1-brigand-crossbowman-tougher": 1499
+         },
+         "firstTick": 11081
+        },
+        "dyingHeld": {
+         "draws": 54,
+         "bodies": 2,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 54
+         },
+         "parts": {
+          "body-common": 54,
+          "body-la1-brigand-crossbowman-tougher": 54
+         },
+         "firstTick": 15863
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 143557,
+         "bodies": 106,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 143557
+         },
+         "parts": {
+          "body-common": 143557,
+          "body-la1-brigand-crossbowman-tougher": 143557
+         },
+         "firstTick": 10807
+        }
+       }
+      }
+     },
+     "unknown": 0,
+     "stills": {
+      "plain": {
+       "flash": {
+        "level": "LA1.5",
+        "id": 711,
+        "tick": 15083,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-on.png",
+          "sha256": "bd93c364ba168f270ac09c6f98841a17b9faf9887aeb93aa11c24aec2d715bec"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-reduced.png",
+          "sha256": "eef32a2a8e07f6a6fd1d9b1f3517da77fa224f89199fb1ebd5723892a868eadc"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-off.png",
+          "sha256": "bbc92127c751e1551f1a4edb820c4ffaf20b8c7b5e7670b4357abb7c2e96c22c"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.5",
+        "id": 728,
+        "tick": 19444,
+        "into": 7,
+        "of": 18,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-dying-on.png",
+          "sha256": "c11072e8b6f4bb34b906bbb04131454d871dd93453486302e49e07ea79e50cbb"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.5",
+        "id": 2571,
+        "tick": 36124,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-on.png",
+          "sha256": "d42bc76f22000c3d67b919d4640183d812c5cda94c7f6b7bfbd8f55abada87b6"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-reduced.png",
+          "sha256": "7179fcb511f03031ec9c6f31d704329143d5794844c36f96b1b150dc5fae772e"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-off.png",
+          "sha256": "593771a34c4a5d98eaf1e318cd0754010054cf2395edec77d6d48fb85bd3d65c"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.5",
+        "id": 2571,
+        "tick": 36181,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-dyingHeld-on.png",
+          "sha256": "45ff6df8f3aab1b3bc6f7ce8688b34f19df1efded458bbca9f249bab880ff5f0"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.5",
+        "id": 2601,
+        "tick": 36254,
+        "into": 92,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-held-on.png",
+          "sha256": "b68302ab1e75f471ebc107fe4da5a4e409a7beac3a17013020eed644d6b0e912"
+         }
+        }
+       }
+      },
+      "tougher": {
+       "flash": {
+        "level": "LA1.6",
+        "id": 576,
+        "tick": 11317,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 217,
+        "radiusPx": 27.07379835884098,
+        "pxPerL": 112.80749316183741,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-on.png",
+          "sha256": "2bcf4e936f3f1fbef16eefaacbe7d6db8aba5b1c78270021016aafa4398cfcbc"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-reduced.png",
+          "sha256": "f80eb9b4ec4fb387c724ddffe8b4bb02f2d75eb473171a6c638821a649bc4c27"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-off.png",
+          "sha256": "0cbe5b28ab64d13120c7314baff411a31c8f8c3e21df517368716e860b034926"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.6",
+        "id": 727,
+        "tick": 15869,
+        "into": 6,
+        "of": 18,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-dyingHeld-on.png",
+          "sha256": "af382a70c7415dfdac9fa4ac6fba1e885f08b046393dcac1d7432e97ff29cedf"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.6",
+        "id": 754,
+        "tick": 16603,
+        "into": 2,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-heldFlash-on.png",
+          "sha256": "b3d4db02b9f9415d90b62579ab911cc8065c6958aebecc98829abb359f11d719"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-heldFlash-reduced.png",
+          "sha256": "3a4e4d9f509d38f82d5a76d0fd9a0cde2538a13b16345aec5655db483a60959e"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-heldFlash-off.png",
+          "sha256": "82df4a1c2ec8fbf198c9fea4cc5172ef79ea76f62cb6c47ae539be68d13d8723"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.6",
+        "id": 754,
+        "tick": 16645,
+        "into": 44,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-held-on.png",
+          "sha256": "e6ec0e9f25512823a5ae157bf64580fe82eabbbefdb2e1842125cb4a7dcca0a8"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.6",
+        "id": 749,
+        "tick": 16771,
+        "into": 6,
+        "of": 18,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-dying-on.png",
+          "sha256": "0c5544c2bd08989ecd9afecae55217a6757d515cc4de47dcf6a8cf680c109c9b"
+         }
+        }
+       }
+      }
+     },
+     "notMet": {}
+    },
+    "enemy_la1_warhorn_herald": {
+     "first": "body-la1-warhorn-herald",
+     "further": "body-la1-warhorn-herald-tougher",
+     "picture": 2,
+     "plain": {
+      "level": "LA1.5",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 414,
+         "bodies": 78,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 414
+         },
+         "parts": {
+          "body-common": 414,
+          "body-la1-warhorn-herald": 828
+         },
+         "firstTick": 33216
+        },
+        "hit": {
+         "draws": 854,
+         "bodies": 78,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 854
+         },
+         "parts": {
+          "body-common": 854,
+          "body-la1-warhorn-herald": 854
+         },
+         "firstTick": 33219
+        },
+        "held": {
+         "draws": 9379,
+         "bodies": 86,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 9379
+         },
+         "parts": {
+          "body-common": 9379,
+          "body-ice": 32826,
+          "body-la1-warhorn-herald": 9630
+         },
+         "firstTick": 33265
+        },
+        "heldFlash": {
+         "draws": 584,
+         "bodies": 85,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 584
+         },
+         "parts": {
+          "body-common": 584,
+          "body-ice": 2031,
+          "body-la1-warhorn-herald": 1181
+         },
+         "firstTick": 33262
+        },
+        "dying": {
+         "draws": 1512,
+         "bodies": 56,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1512
+         },
+         "parts": {
+          "body-common": 1512,
+          "body-la1-warhorn-herald": 1674
+         },
+         "firstTick": 33729
+        },
+        "dyingHeld": {
+         "draws": 216,
+         "bodies": 8,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 216
+         },
+         "parts": {
+          "body-common": 216,
+          "body-la1-warhorn-herald": 229
+         },
+         "firstTick": 34784
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 293303,
+         "bodies": 90,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 293303
+         },
+         "parts": {
+          "body-common": 293303,
+          "body-la1-warhorn-herald": 293303
+         },
+         "firstTick": 33027
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 414,
+         "bodies": 78,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 414
+         },
+         "parts": {
+          "body-common": 414,
+          "body-la1-warhorn-herald": 828
+         },
+         "firstTick": 33216
+        },
+        "hit": {
+         "draws": 854,
+         "bodies": 78,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 854
+         },
+         "parts": {
+          "body-common": 854,
+          "body-la1-warhorn-herald": 854
+         },
+         "firstTick": 33219
+        },
+        "held": {
+         "draws": 9379,
+         "bodies": 86,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 9379
+         },
+         "parts": {
+          "body-common": 9379,
+          "body-ice": 32826,
+          "body-la1-warhorn-herald": 9630
+         },
+         "firstTick": 33265
+        },
+        "heldFlash": {
+         "draws": 584,
+         "bodies": 85,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 584
+         },
+         "parts": {
+          "body-common": 584,
+          "body-ice": 2031,
+          "body-la1-warhorn-herald": 1181
+         },
+         "firstTick": 33262
+        },
+        "dying": {
+         "draws": 1512,
+         "bodies": 56,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1512
+         },
+         "parts": {
+          "body-common": 1512,
+          "body-la1-warhorn-herald": 1674
+         },
+         "firstTick": 33729
+        },
+        "dyingHeld": {
+         "draws": 216,
+         "bodies": 8,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 216
+         },
+         "parts": {
+          "body-common": 216,
+          "body-la1-warhorn-herald": 229
+         },
+         "firstTick": 34784
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 293303,
+         "bodies": 90,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 293303
+         },
+         "parts": {
+          "body-common": 293303,
+          "body-la1-warhorn-herald": 293303
+         },
+         "firstTick": 33027
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 1268,
+         "bodies": 79,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1268
+         },
+         "parts": {
+          "body-common": 1268,
+          "body-la1-warhorn-herald": 1268
+         },
+         "firstTick": 33216
+        },
+        "held": {
+         "draws": 9963,
+         "bodies": 86,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 9963
+         },
+         "parts": {
+          "body-common": 9963,
+          "body-ice": 34857,
+          "body-la1-warhorn-herald": 10227
+         },
+         "firstTick": 33262
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1512,
+         "bodies": 56,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1512
+         },
+         "parts": {
+          "body-common": 1512,
+          "body-la1-warhorn-herald": 1512
+         },
+         "firstTick": 33729
+        },
+        "dyingHeld": {
+         "draws": 216,
+         "bodies": 8,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 216
+         },
+         "parts": {
+          "body-common": 216,
+          "body-la1-warhorn-herald": 216
+         },
+         "firstTick": 34784
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 293303,
+         "bodies": 90,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 293303
+         },
+         "parts": {
+          "body-common": 293303,
+          "body-la1-warhorn-herald": 293303
+         },
+         "firstTick": 33027
+        }
+       }
+      }
+     },
+     "tougher": {
+      "level": "LA1.6",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 581,
+         "bodies": 103,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 581
+         },
+         "parts": {
+          "body-common": 581,
+          "body-la1-warhorn-herald-tougher": 1162
+         },
+         "firstTick": 34548
+        },
+        "hit": {
+         "draws": 1080,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1080
+         },
+         "parts": {
+          "body-common": 1080,
+          "body-la1-warhorn-herald-tougher": 1080
+         },
+         "firstTick": 34551
+        },
+        "held": {
+         "draws": 19066,
+         "bodies": 118,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 19066
+         },
+         "parts": {
+          "body-common": 19066,
+          "body-ice": 63453,
+          "body-la1-warhorn-herald-tougher": 21839
+         },
+         "firstTick": 34561
+        },
+        "heldFlash": {
+         "draws": 862,
+         "bodies": 117,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 862
+         },
+         "parts": {
+          "body-common": 862,
+          "body-ice": 2964,
+          "body-la1-warhorn-herald-tougher": 1771
+         },
+         "firstTick": 34561
+        },
+        "dying": {
+         "draws": 2025,
+         "bodies": 75,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 2025
+         },
+         "parts": {
+          "body-common": 2025,
+          "body-la1-warhorn-herald-tougher": 2229
+         },
+         "firstTick": 35307
+        },
+        "dyingHeld": {
+         "draws": 324,
+         "bodies": 12,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 324
+         },
+         "parts": {
+          "body-common": 324,
+          "body-la1-warhorn-herald-tougher": 342
+         },
+         "firstTick": 34584
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 312415,
+         "bodies": 126,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 312415
+         },
+         "parts": {
+          "body-common": 312415,
+          "body-la1-warhorn-herald-tougher": 312415
+         },
+         "firstTick": 34399
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 581,
+         "bodies": 103,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 581
+         },
+         "parts": {
+          "body-common": 581,
+          "body-la1-warhorn-herald-tougher": 1162
+         },
+         "firstTick": 34548
+        },
+        "hit": {
+         "draws": 1080,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1080
+         },
+         "parts": {
+          "body-common": 1080,
+          "body-la1-warhorn-herald-tougher": 1080
+         },
+         "firstTick": 34551
+        },
+        "held": {
+         "draws": 19066,
+         "bodies": 118,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 19066
+         },
+         "parts": {
+          "body-common": 19066,
+          "body-ice": 63453,
+          "body-la1-warhorn-herald-tougher": 21839
+         },
+         "firstTick": 34561
+        },
+        "heldFlash": {
+         "draws": 862,
+         "bodies": 117,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 862
+         },
+         "parts": {
+          "body-common": 862,
+          "body-ice": 2964,
+          "body-la1-warhorn-herald-tougher": 1771
+         },
+         "firstTick": 34561
+        },
+        "dying": {
+         "draws": 2025,
+         "bodies": 75,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 2025
+         },
+         "parts": {
+          "body-common": 2025,
+          "body-la1-warhorn-herald-tougher": 2229
+         },
+         "firstTick": 35307
+        },
+        "dyingHeld": {
+         "draws": 324,
+         "bodies": 12,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 324
+         },
+         "parts": {
+          "body-common": 324,
+          "body-la1-warhorn-herald-tougher": 342
+         },
+         "firstTick": 34584
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 312415,
+         "bodies": 126,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 312415
+         },
+         "parts": {
+          "body-common": 312415,
+          "body-la1-warhorn-herald-tougher": 312415
+         },
+         "firstTick": 34399
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 1661,
+         "bodies": 103,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1661
+         },
+         "parts": {
+          "body-common": 1661,
+          "body-la1-warhorn-herald-tougher": 1661
+         },
+         "firstTick": 34548
+        },
+        "held": {
+         "draws": 19928,
+         "bodies": 118,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 19928
+         },
+         "parts": {
+          "body-common": 19928,
+          "body-ice": 66417,
+          "body-la1-warhorn-herald-tougher": 22748
+         },
+         "firstTick": 34561
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 2025,
+         "bodies": 75,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 2025
+         },
+         "parts": {
+          "body-common": 2025,
+          "body-la1-warhorn-herald-tougher": 2025
+         },
+         "firstTick": 35307
+        },
+        "dyingHeld": {
+         "draws": 324,
+         "bodies": 12,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 324
+         },
+         "parts": {
+          "body-common": 324,
+          "body-la1-warhorn-herald-tougher": 324
+         },
+         "firstTick": 34584
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 312415,
+         "bodies": 126,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 312415
+         },
+         "parts": {
+          "body-common": 312415,
+          "body-la1-warhorn-herald-tougher": 312415
+         },
+         "firstTick": 34399
+        }
+       }
+      }
+     },
+     "unknown": 0,
+     "stills": {
+      "plain": {
+       "flash": {
+        "level": "LA1.5",
+        "id": 2404,
+        "tick": 34328,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-on.png",
+          "sha256": "85e0ddd5c77b8d1816b325f33fe5a2c29c601fae6fd405988ee44acfa45b3f58"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-reduced.png",
+          "sha256": "443ca5a12591b4df55398a17308632afb3323a9d627aeb6c1fed423bd65ef932"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-off.png",
+          "sha256": "27850488e5de2bbe3785b0a200bb84f997a294153c128046d2170671e9e9c3b0"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.5",
+        "id": 2560,
+        "tick": 35989,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-on.png",
+          "sha256": "c4a1dd43ff2b07a43ac51299ae23164c4cd5ad1ed17ee988f6be978a0ce6ca55"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-reduced.png",
+          "sha256": "1590e5a14d6a1f3992b9e7f4c701a373d932bf8c0a1cae8303d2ca6471e0fc87"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-off.png",
+          "sha256": "9c267cf54440c0351996373831ff721276c01b0a206af59acb7c98bf4cb05d5c"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.5",
+        "id": 2592,
+        "tick": 36228,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-dyingHeld-on.png",
+          "sha256": "bdac32692e19993e5e8e9c63495869e0bef111d783d5e987d7c5f00ce0c31321"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.5",
+        "id": 2603,
+        "tick": 36246,
+        "into": 84,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-held-on.png",
+          "sha256": "6e7e0777ce02356ed4c9feb031fc8936ba98356a56a8a211ea28f7029c117412"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.5",
+        "id": 2454,
+        "tick": 39542,
+        "into": 6,
+        "of": 18,
+        "near": 1,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-dying-on.png",
+          "sha256": "867245c9a50012ba9c7cdb636faa36bc3d9f96cbeb350db2cd202a0f5ef22e13"
+         }
+        }
+       }
+      },
+      "tougher": {
+       "flash": {
+        "level": "LA1.6",
+        "id": 2577,
+        "tick": 34861,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-on.png",
+          "sha256": "48158365cfeae027c59012a212d6f15f68bc5d87fc87a23de63f8fee3d3b8d46"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-reduced.png",
+          "sha256": "6ca2e9bd080316d98563a7fad6487719c81ee80fce884b287f2a15013c7a0be6"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-off.png",
+          "sha256": "d715ac386b1156c67c64c512682c1e12ebd18345748239f6dd277f615abd3a86"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.6",
+        "id": 2751,
+        "tick": 36281,
+        "into": 57,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-held-on.png",
+          "sha256": "aea5ae240846c8c6b69b82337b9bfb1d568dd7977787551d2234dcc8b4de97e5"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.6",
+        "id": 2807,
+        "tick": 36567,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-on.png",
+          "sha256": "c572ea7b630deed1837df3840899cbb8f9c7981c023c867694798715150b8d2e"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-reduced.png",
+          "sha256": "193f8631dc39e3f49666a7a092278542d519e4008e534163123f4ddcc33dc8e6"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-off.png",
+          "sha256": "8e0cec6a6846adfe98c3293066a558179a2adc80e798b858e9d58e5552c726b1"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.6",
+        "id": 2556,
+        "tick": 38866,
+        "into": 6,
+        "of": 18,
+        "near": 6,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-dyingHeld-on.png",
+          "sha256": "e72afa89c878deb5be59778296870e013a7abb89ad5c6f42fa5f6aaa470dd167"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.6",
+        "id": 2550,
+        "tick": 41655,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 189,
+        "radiusPx": 23.648267026007073,
+        "pxPerL": 98.53444594169613,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-dying-on.png",
+          "sha256": "abadddfa6dad73373b5ad12f3507d1913a21e35ee0897caad01c7c133bec45cf"
+         }
+        }
+       }
+      }
+     },
+     "notMet": {}
+    }
+   }
+  },
+  "phoneSideways": {
+   "width": 2556,
+   "height": 1179,
+   "capRow": "phone",
+   "levels": {
+    "plain": {
+     "level": "LA1.5",
+     "watchedFrom": 10800,
+     "watchedTicks": 31529,
+     "rideStoodAtTick": 42000,
+     "runEnded": null
+    },
+    "tougher": {
+     "level": "LA1.6",
+     "watchedFrom": 10800,
+     "watchedTicks": 31526,
+     "rideStoodAtTick": 42000,
+     "runEnded": null
+    }
+   },
+   "shown": {
+    "flash": "enemy_la1_brigand_crossbowman",
+    "held": "enemy_la1_warhorn_herald",
+    "dying": "enemy_la1_brigand_crossbowman"
+   },
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "first": "body-la1-brigand-crossbowman",
+     "further": "body-la1-brigand-crossbowman-tougher",
+     "picture": 2,
+     "plain": {
+      "level": "LA1.5",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 328,
+         "bodies": 106,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 328
+         },
+         "parts": {
+          "body-common": 328,
+          "body-la1-brigand-crossbowman": 656
+         },
+         "firstTick": 10891
+        },
+        "hit": {
+         "draws": 584,
+         "bodies": 103,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 584
+         },
+         "parts": {
+          "body-common": 584,
+          "body-la1-brigand-crossbowman": 584
+         },
+         "firstTick": 10894
+        },
+        "held": {
+         "draws": 4789,
+         "bodies": 75,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4789
+         },
+         "parts": {
+          "body-common": 4789,
+          "body-ice": 16472,
+          "body-la1-brigand-crossbowman": 4792
+         },
+         "firstTick": 33361
+        },
+        "heldFlash": {
+         "draws": 367,
+         "bodies": 72,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 367
+         },
+         "parts": {
+          "body-common": 367,
+          "body-ice": 1272,
+          "body-la1-brigand-crossbowman": 734
+         },
+         "firstTick": 33385
+        },
+        "dying": {
+         "draws": 3565,
+         "bodies": 129,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 3565
+         },
+         "parts": {
+          "body-common": 3565,
+          "body-la1-brigand-crossbowman": 3905
+         },
+         "firstTick": 11035
+        },
+        "dyingHeld": {
+         "draws": 324,
+         "bodies": 12,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 324
+         },
+         "parts": {
+          "body-common": 324,
+          "body-la1-brigand-crossbowman": 350
+         },
+         "firstTick": 33861
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 178594,
+         "bodies": 182,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 178594
+         },
+         "parts": {
+          "body-common": 178594,
+          "body-la1-brigand-crossbowman": 178594
+         },
+         "firstTick": 10803
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 328,
+         "bodies": 106,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 328
+         },
+         "parts": {
+          "body-common": 328,
+          "body-la1-brigand-crossbowman": 656
+         },
+         "firstTick": 10891
+        },
+        "hit": {
+         "draws": 584,
+         "bodies": 103,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 584
+         },
+         "parts": {
+          "body-common": 584,
+          "body-la1-brigand-crossbowman": 584
+         },
+         "firstTick": 10894
+        },
+        "held": {
+         "draws": 4789,
+         "bodies": 75,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 4789
+         },
+         "parts": {
+          "body-common": 4789,
+          "body-ice": 16472,
+          "body-la1-brigand-crossbowman": 4792
+         },
+         "firstTick": 33361
+        },
+        "heldFlash": {
+         "draws": 367,
+         "bodies": 72,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 367
+         },
+         "parts": {
+          "body-common": 367,
+          "body-ice": 1272,
+          "body-la1-brigand-crossbowman": 734
+         },
+         "firstTick": 33385
+        },
+        "dying": {
+         "draws": 3565,
+         "bodies": 129,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 3565
+         },
+         "parts": {
+          "body-common": 3565,
+          "body-la1-brigand-crossbowman": 3905
+         },
+         "firstTick": 11035
+        },
+        "dyingHeld": {
+         "draws": 324,
+         "bodies": 12,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 324
+         },
+         "parts": {
+          "body-common": 324,
+          "body-la1-brigand-crossbowman": 350
+         },
+         "firstTick": 33861
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 178594,
+         "bodies": 182,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 178594
+         },
+         "parts": {
+          "body-common": 178594,
+          "body-la1-brigand-crossbowman": 178594
+         },
+         "firstTick": 10803
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 912,
+         "bodies": 108,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 912
+         },
+         "parts": {
+          "body-common": 912,
+          "body-la1-brigand-crossbowman": 912
+         },
+         "firstTick": 10891
+        },
+        "held": {
+         "draws": 5156,
+         "bodies": 75,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 5156
+         },
+         "parts": {
+          "body-common": 5156,
+          "body-ice": 17744,
+          "body-la1-brigand-crossbowman": 5159
+         },
+         "firstTick": 33361
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 3565,
+         "bodies": 129,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 3565
+         },
+         "parts": {
+          "body-common": 3565,
+          "body-la1-brigand-crossbowman": 3565
+         },
+         "firstTick": 11035
+        },
+        "dyingHeld": {
+         "draws": 324,
+         "bodies": 12,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 324
+         },
+         "parts": {
+          "body-common": 324,
+          "body-la1-brigand-crossbowman": 324
+         },
+         "firstTick": 33861
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 178594,
+         "bodies": 182,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 178594
+         },
+         "parts": {
+          "body-common": 178594,
+          "body-la1-brigand-crossbowman": 178594
+         },
+         "firstTick": 10803
+        }
+       }
+      }
+     },
+     "tougher": {
+      "level": "LA1.6",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 237,
+         "bodies": 81,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 237
+         },
+         "parts": {
+          "body-common": 237,
+          "body-la1-brigand-crossbowman-tougher": 474
+         },
+         "firstTick": 10931
+        },
+        "hit": {
+         "draws": 412,
+         "bodies": 78,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 412
+         },
+         "parts": {
+          "body-common": 412,
+          "body-la1-brigand-crossbowman-tougher": 412
+         },
+         "firstTick": 10934
+        },
+        "held": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1944,
+         "bodies": 72,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1944
+         },
+         "parts": {
+          "body-common": 1944,
+          "body-la1-brigand-crossbowman-tougher": 2103
+         },
+         "firstTick": 10966
+        },
+        "dyingHeld": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 112698,
+         "bodies": 107,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 112698
+         },
+         "parts": {
+          "body-common": 112698,
+          "body-la1-brigand-crossbowman-tougher": 112698
+         },
+         "firstTick": 10808
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 237,
+         "bodies": 81,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 237
+         },
+         "parts": {
+          "body-common": 237,
+          "body-la1-brigand-crossbowman-tougher": 474
+         },
+         "firstTick": 10931
+        },
+        "hit": {
+         "draws": 412,
+         "bodies": 78,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 412
+         },
+         "parts": {
+          "body-common": 412,
+          "body-la1-brigand-crossbowman-tougher": 412
+         },
+         "firstTick": 10934
+        },
+        "held": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1944,
+         "bodies": 72,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1944
+         },
+         "parts": {
+          "body-common": 1944,
+          "body-la1-brigand-crossbowman-tougher": 2103
+         },
+         "firstTick": 10966
+        },
+        "dyingHeld": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 112698,
+         "bodies": 107,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 112698
+         },
+         "parts": {
+          "body-common": 112698,
+          "body-la1-brigand-crossbowman-tougher": 112698
+         },
+         "firstTick": 10808
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 649,
+         "bodies": 81,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 649
+         },
+         "parts": {
+          "body-common": 649,
+          "body-la1-brigand-crossbowman-tougher": 649
+         },
+         "firstTick": 10931
+        },
+        "held": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1944,
+         "bodies": 72,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1944
+         },
+         "parts": {
+          "body-common": 1944,
+          "body-la1-brigand-crossbowman-tougher": 1944
+         },
+         "firstTick": 10966
+        },
+        "dyingHeld": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 112698,
+         "bodies": 107,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 112698
+         },
+         "parts": {
+          "body-common": 112698,
+          "body-la1-brigand-crossbowman-tougher": 112698
+         },
+         "firstTick": 10808
+        }
+       }
+      }
+     },
+     "unknown": 0,
+     "stills": {
+      "plain": {
+       "flash": {
+        "level": "LA1.5",
+        "id": 700,
+        "tick": 14861,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-on.png",
+          "sha256": "73e213c3020b68701591dce03d5b5144a0af5d64f7e798b5351c0cc6deac4865"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-reduced.png",
+          "sha256": "433ad2870b1d54682d3a063a1aa786d0fe2ff3ac72c2e055c62f0e27efd4fe51"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-flash-off.png",
+          "sha256": "9043093042e5d252fa8f9a4c66fdaee1458dea12ffae617574b8adc4a6f66a86"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.5",
+        "id": 2841,
+        "tick": 33391,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-on.png",
+          "sha256": "80096cb049cf50e4322b6e70d908204bd35edc881dde4ddfc0e4cc8482bcc22d"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-reduced.png",
+          "sha256": "83bd5f36d9ddbf86811d407b81b9c1eb8924728a28198cb9c7ac4cb7e13e3195"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-heldFlash-off.png",
+          "sha256": "22210cb2d2548d7ab08184b012c613f5138f054574c7a4da4f591f2708a4c548"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.5",
+        "id": 2848,
+        "tick": 33816,
+        "into": 40,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-held-on.png",
+          "sha256": "e35e8fc471e31aea07682a0447d6db8621c167d973543f342f95b8048ba9658d"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.5",
+        "id": 2828,
+        "tick": 33830,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-dying-on.png",
+          "sha256": "82c2bc11eb513e0f74bab31a312ba5fd94cdc702e43e4b2f4db2f3726be58df9"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.5",
+        "id": 2841,
+        "tick": 33991,
+        "into": 6,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_brigand_crossbowman-dyingHeld-on.png",
+          "sha256": "85f3009185f6e0dc81a5e2c91cd9864b9c09c319f2658510afed94b806e3d309"
+         }
+        }
+       }
+      },
+      "tougher": {
+       "flash": {
+        "level": "LA1.6",
+        "id": 761,
+        "tick": 16584,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-on.png",
+          "sha256": "0b88d352fbbe48305eb962f08ad21267e49caff9bdb32b6db3dacb3e4418643e"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-reduced.png",
+          "sha256": "6adfa847cd90fbef37f43e472077ecbe9628f3f24d218c94799defcc91d61c7d"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-flash-off.png",
+          "sha256": "566e2212aef19b4d49054b077f4ca1edf0839cb8f0c67d4c6cde0cbd6d00421c"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.6",
+        "id": 714,
+        "tick": 19170,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman-dying-on.png",
+          "sha256": "46d0e5d0d8139482b538f38777766631f2cb96049289c406b9b7f429ddc66cca"
+         }
+        }
+       }
+      }
+     },
+     "notMet": {
+      "held": "no tick of LA1.6 from tick 10800 to tick 42000 (31526 ticks asked) handed a body of him with the word held in the ice under Flashing on"
+     }
+    },
+    "enemy_la1_warhorn_herald": {
+     "first": "body-la1-warhorn-herald",
+     "further": "body-la1-warhorn-herald-tougher",
+     "picture": 2,
+     "plain": {
+      "level": "LA1.5",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 596,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 596
+         },
+         "parts": {
+          "body-common": 596,
+          "body-la1-warhorn-herald": 1192
+         },
+         "firstTick": 33102
+        },
+        "hit": {
+         "draws": 1348,
+         "bodies": 101,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1348
+         },
+         "parts": {
+          "body-common": 1348,
+          "body-la1-warhorn-herald": 1348
+         },
+         "firstTick": 33105
+        },
+        "held": {
+         "draws": 10471,
+         "bodies": 112,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 10471
+         },
+         "parts": {
+          "body-common": 10471,
+          "body-ice": 36326,
+          "body-la1-warhorn-herald": 10729
+         },
+         "firstTick": 33061
+        },
+        "heldFlash": {
+         "draws": 808,
+         "bodies": 111,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 808
+         },
+         "parts": {
+          "body-common": 808,
+          "body-ice": 2802,
+          "body-la1-warhorn-herald": 1634
+         },
+         "firstTick": 33096
+        },
+        "dying": {
+         "draws": 1890,
+         "bodies": 64,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1890
+         },
+         "parts": {
+          "body-common": 1890,
+          "body-la1-warhorn-herald": 2058
+         },
+         "firstTick": 33190
+        },
+        "dyingHeld": {
+         "draws": 425,
+         "bodies": 15,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 425
+         },
+         "parts": {
+          "body-common": 425,
+          "body-la1-warhorn-herald": 434
+         },
+         "firstTick": 34294
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 283790,
+         "bodies": 116,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 283790
+         },
+         "parts": {
+          "body-common": 283790,
+          "body-la1-warhorn-herald": 283790
+         },
+         "firstTick": 32884
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 596,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 596
+         },
+         "parts": {
+          "body-common": 596,
+          "body-la1-warhorn-herald": 1192
+         },
+         "firstTick": 33102
+        },
+        "hit": {
+         "draws": 1348,
+         "bodies": 101,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1348
+         },
+         "parts": {
+          "body-common": 1348,
+          "body-la1-warhorn-herald": 1348
+         },
+         "firstTick": 33105
+        },
+        "held": {
+         "draws": 10471,
+         "bodies": 112,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 10471
+         },
+         "parts": {
+          "body-common": 10471,
+          "body-ice": 36326,
+          "body-la1-warhorn-herald": 10729
+         },
+         "firstTick": 33061
+        },
+        "heldFlash": {
+         "draws": 808,
+         "bodies": 111,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 808
+         },
+         "parts": {
+          "body-common": 808,
+          "body-ice": 2802,
+          "body-la1-warhorn-herald": 1633
+         },
+         "firstTick": 33096
+        },
+        "dying": {
+         "draws": 1890,
+         "bodies": 64,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1890
+         },
+         "parts": {
+          "body-common": 1890,
+          "body-la1-warhorn-herald": 2058
+         },
+         "firstTick": 33190
+        },
+        "dyingHeld": {
+         "draws": 425,
+         "bodies": 15,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 425
+         },
+         "parts": {
+          "body-common": 425,
+          "body-la1-warhorn-herald": 434
+         },
+         "firstTick": 34294
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 283790,
+         "bodies": 116,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 283790
+         },
+         "parts": {
+          "body-common": 283790,
+          "body-la1-warhorn-herald": 283790
+         },
+         "firstTick": 32884
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 1944,
+         "bodies": 101,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1944
+         },
+         "parts": {
+          "body-common": 1944,
+          "body-la1-warhorn-herald": 1944
+         },
+         "firstTick": 33102
+        },
+        "held": {
+         "draws": 11279,
+         "bodies": 112,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 11279
+         },
+         "parts": {
+          "body-common": 11279,
+          "body-ice": 39128,
+          "body-la1-warhorn-herald": 11555
+         },
+         "firstTick": 33061
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1890,
+         "bodies": 64,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 1890
+         },
+         "parts": {
+          "body-common": 1890,
+          "body-la1-warhorn-herald": 1890
+         },
+         "firstTick": 33190
+        },
+        "dyingHeld": {
+         "draws": 425,
+         "bodies": 15,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 425
+         },
+         "parts": {
+          "body-common": 425,
+          "body-la1-warhorn-herald": 425
+         },
+         "firstTick": 34294
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 283790,
+         "bodies": 116,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "none": 283790
+         },
+         "parts": {
+          "body-common": 283790,
+          "body-la1-warhorn-herald": 283790
+         },
+         "firstTick": 32884
+        }
+       }
+      }
+     },
+     "tougher": {
+      "level": "LA1.6",
+      "said": {
+       "on": {
+        "flash": {
+         "draws": 656,
+         "bodies": 99,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 656
+         },
+         "parts": {
+          "body-common": 656,
+          "body-la1-warhorn-herald-tougher": 1312
+         },
+         "firstTick": 34547
+        },
+        "hit": {
+         "draws": 1419,
+         "bodies": 101,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1419
+         },
+         "parts": {
+          "body-common": 1419,
+          "body-la1-warhorn-herald-tougher": 1419
+         },
+         "firstTick": 34550
+        },
+        "held": {
+         "draws": 8884,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 8884
+         },
+         "parts": {
+          "body-common": 8884,
+          "body-ice": 31275,
+          "body-la1-warhorn-herald-tougher": 9494
+         },
+         "firstTick": 34703
+        },
+        "heldFlash": {
+         "draws": 612,
+         "bodies": 92,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 612
+         },
+         "parts": {
+          "body-common": 612,
+          "body-ice": 2166,
+          "body-la1-warhorn-herald-tougher": 1257
+         },
+         "firstTick": 35442
+        },
+        "dying": {
+         "draws": 1424,
+         "bodies": 52,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1424
+         },
+         "parts": {
+          "body-common": 1424,
+          "body-la1-warhorn-herald-tougher": 1543
+         },
+         "firstTick": 36219
+        },
+        "dyingHeld": {
+         "draws": 351,
+         "bodies": 13,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 351
+         },
+         "parts": {
+          "body-common": 351,
+          "body-la1-warhorn-herald-tougher": 371
+         },
+         "firstTick": 34743
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 357060,
+         "bodies": 112,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 357060
+         },
+         "parts": {
+          "body-common": 357060,
+          "body-la1-warhorn-herald-tougher": 357060
+         },
+         "firstTick": 34432
+        }
+       },
+       "reduced": {
+        "flash": {
+         "draws": 656,
+         "bodies": 99,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 656
+         },
+         "parts": {
+          "body-common": 656,
+          "body-la1-warhorn-herald-tougher": 1312
+         },
+         "firstTick": 34547
+        },
+        "hit": {
+         "draws": 1419,
+         "bodies": 101,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1419
+         },
+         "parts": {
+          "body-common": 1419,
+          "body-la1-warhorn-herald-tougher": 1419
+         },
+         "firstTick": 34550
+        },
+        "held": {
+         "draws": 8884,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 8884
+         },
+         "parts": {
+          "body-common": 8884,
+          "body-ice": 31275,
+          "body-la1-warhorn-herald-tougher": 9494
+         },
+         "firstTick": 34703
+        },
+        "heldFlash": {
+         "draws": 612,
+         "bodies": 92,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 612
+         },
+         "parts": {
+          "body-common": 612,
+          "body-ice": 2166,
+          "body-la1-warhorn-herald-tougher": 1257
+         },
+         "firstTick": 35442
+        },
+        "dying": {
+         "draws": 1424,
+         "bodies": 52,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1424
+         },
+         "parts": {
+          "body-common": 1424,
+          "body-la1-warhorn-herald-tougher": 1543
+         },
+         "firstTick": 36219
+        },
+        "dyingHeld": {
+         "draws": 351,
+         "bodies": 13,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 351
+         },
+         "parts": {
+          "body-common": 351,
+          "body-la1-warhorn-herald-tougher": 371
+         },
+         "firstTick": 34743
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 357060,
+         "bodies": 112,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 357060
+         },
+         "parts": {
+          "body-common": 357060,
+          "body-la1-warhorn-herald-tougher": 357060
+         },
+         "firstTick": 34432
+        }
+       },
+       "off": {
+        "flash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "hit": {
+         "draws": 2075,
+         "bodies": 101,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 2075
+         },
+         "parts": {
+          "body-common": 2075,
+          "body-la1-warhorn-herald-tougher": 2075
+         },
+         "firstTick": 34547
+        },
+        "held": {
+         "draws": 9496,
+         "bodies": 100,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 9496
+         },
+         "parts": {
+          "body-common": 9496,
+          "body-ice": 33441,
+          "body-la1-warhorn-herald-tougher": 10139
+         },
+         "firstTick": 34703
+        },
+        "heldFlash": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "dying": {
+         "draws": 1424,
+         "bodies": 52,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 1424
+         },
+         "parts": {
+          "body-common": 1424,
+          "body-la1-warhorn-herald-tougher": 1424
+         },
+         "firstTick": 36219
+        },
+        "dyingHeld": {
+         "draws": 351,
+         "bodies": 13,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 351
+         },
+         "parts": {
+          "body-common": 351,
+          "body-la1-warhorn-herald-tougher": 351
+         },
+         "firstTick": 34743
+        },
+        "leaving": {
+         "draws": 0,
+         "bodies": 0,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {},
+         "parts": {},
+         "firstTick": null
+        },
+        "other": {
+         "draws": 357060,
+         "bodies": 112,
+         "wrong": 0,
+         "nothing": 0,
+         "pictures": {
+          "2": 357060
+         },
+         "parts": {
+          "body-common": 357060,
+          "body-la1-warhorn-herald-tougher": 357060
+         },
+         "firstTick": 34432
+        }
+       }
+      }
+     },
+     "unknown": 0,
+     "stills": {
+      "plain": {
+       "heldFlash": {
+        "level": "LA1.5",
+        "id": 2776,
+        "tick": 33156,
+        "into": 2,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-on.png",
+          "sha256": "7ec28c617c4d09edfc3b078c71e5510132bce957e648805171e07f7a9a51ca82"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-reduced.png",
+          "sha256": "ff59a3a3fb9670c088324c282fd1ef37fa8e648ef7d522a142bc47e283bc316d"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-heldFlash-off.png",
+          "sha256": "392e53e5eb6b935e6af48365797cf6fa59085b306254c1ee3989791c8da5c533"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.5",
+        "id": 2789,
+        "tick": 33200,
+        "into": 10,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-dying-on.png",
+          "sha256": "3f41af41ca8b240f50bcf995186a940e87b7ecd6f6d5e38630aec53cb3acb96e"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.5",
+        "id": 2966,
+        "tick": 34304,
+        "into": 10,
+        "of": 18,
+        "near": 1,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-dyingHeld-on.png",
+          "sha256": "71af341a2d4e56bf2246f379a8fd169b652e9bc05b3f129d5725de8421a600dc"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.5",
+        "id": 3093,
+        "tick": 35919,
+        "into": 30,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-held-on.png",
+          "sha256": "f3a0e4fa56c71c2cab5664f01e2b69a554af7fecd309cb6a6c685aed22c958df"
+         }
+        }
+       },
+       "flash": {
+        "level": "LA1.5",
+        "id": 3182,
+        "tick": 36360,
+        "into": 1,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-on.png",
+          "sha256": "fddfb7863e43eba21215535f0b8854000a55fa0146902047082957653ede6c76"
+         },
+         "reduced": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-reduced.png",
+          "sha256": "08e580faecc969e127b3b1495b093c00c9a358f56ccdfe0b5dd19249aae4a8e3"
+         },
+         "off": {
+          "file": "LA1.5-plain-enemy_la1_warhorn_herald-flash-off.png",
+          "sha256": "2468bdda2d9ffbbcbffb2b0009418fb3dc09942a48ac1296fd01966de771ea30"
+         }
+        }
+       }
+      },
+      "tougher": {
+       "flash": {
+        "level": "LA1.6",
+        "id": 2414,
+        "tick": 35972,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-on.png",
+          "sha256": "2e7b25ca478ed5830bd65ecb33fd719445766797fc20a6d51eae1c19bf8b1017"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-reduced.png",
+          "sha256": "db028b65f5257643c7ceb6f8a90fc4bcb54e95b5180ec129e378c68f5a20eac2"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-flash-off.png",
+          "sha256": "f1d85caf4b8ba445d023a2069c586875c335ee1acab58bc48da7abde9a5082de"
+         }
+        }
+       },
+       "held": {
+        "level": "LA1.6",
+        "id": 2530,
+        "tick": 36822,
+        "into": 30,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-held-on.png",
+          "sha256": "c1bc90cdf346150e49aa83d02e473eac95ed1b8eb595416778f6020dc596c797"
+         }
+        }
+       },
+       "dyingHeld": {
+        "level": "LA1.6",
+        "id": 2523,
+        "tick": 37273,
+        "into": 6,
+        "of": 18,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-dyingHeld-on.png",
+          "sha256": "114fe54b8d9d32bc414ce55cd6d3203685b56435cb11aa9059bc28618dcafbba"
+         }
+        }
+       },
+       "dying": {
+        "level": "LA1.6",
+        "id": 2614,
+        "tick": 39382,
+        "into": 10,
+        "of": 18,
+        "near": 1,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-dying-on.png",
+          "sha256": "e80058b79656b8e06eff6644407eccffefc3d7c61e6127e2461e09c001aeb71c"
+         }
+        }
+       },
+       "heldFlash": {
+        "level": "LA1.6",
+        "id": 2603,
+        "tick": 39956,
+        "into": 0,
+        "of": 0,
+        "near": 0,
+        "side": 185,
+        "radiusPx": 23.146006134968513,
+        "pxPerL": 96.44169222903547,
+        "files": {
+         "on": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-on.png",
+          "sha256": "0f6c162341f308f50e3a9699af141b6f61a0c92c335992b2c339a8865fc4b956"
+         },
+         "reduced": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-reduced.png",
+          "sha256": "ae9373efc7b0b40e944b1117c94b186c35c750fb7357ae5c1ad3187224042ace"
+         },
+         "off": {
+          "file": "LA1.6-tougher-enemy_la1_warhorn_herald-heldFlash-off.png",
+          "sha256": "25b5e7fb689098f642497acd77643a888647a2d379c670fae8d985d7fb5134e9"
+         }
+        }
+       }
+      }
+     },
+     "notMet": {}
+    }
+   }
+  }
+ },
+ "wrong": 0,
+ "stillsDiffer": {
+  "wide flash plain | tougher": 21411,
+  "wide flash plain on | reduced": 1757,
+  "wide flash plain on | off": 1775,
+  "wide flash plain reduced | off": 1698,
+  "wide flash tougher on | reduced": 3535,
+  "wide flash tougher on | off": 3598,
+  "wide flash tougher reduced | off": 3347,
+  "wide held plain | tougher": 21069,
+  "wide dying plain | tougher": 22138,
+  "phoneUpright flash plain | tougher": 32132,
+  "phoneUpright flash plain on | reduced": 1970,
+  "phoneUpright flash plain on | off": 2926,
+  "phoneUpright flash plain reduced | off": 2767,
+  "phoneUpright flash tougher on | reduced": 2073,
+  "phoneUpright flash tougher on | off": 2092,
+  "phoneUpright flash tougher reduced | off": 2015,
+  "phoneUpright held plain | tougher": 31129,
+  "phoneUpright dying plain | tougher": 29852,
+  "ipad flash plain | tougher": 31173,
+  "ipad flash plain on | reduced": 2488,
+  "ipad flash plain on | off": 2538,
+  "ipad flash plain reduced | off": 2385,
+  "ipad flash tougher on | reduced": 3703,
+  "ipad flash tougher on | off": 3743,
+  "ipad flash tougher reduced | off": 3576,
+  "ipad held plain | tougher": 30750,
+  "ipad dying plain | tougher": 33134,
+  "phoneSideways flash plain | tougher": 30394,
+  "phoneSideways flash plain on | reduced": 5260,
+  "phoneSideways flash plain on | off": 6096,
+  "phoneSideways flash plain reduced | off": 5676,
+  "phoneSideways flash tougher on | reduced": 2630,
+  "phoneSideways flash tougher on | off": 2664,
+  "phoneSideways flash tougher reduced | off": 2548,
+  "phoneSideways held plain | tougher": 31044,
+  "phoneSideways dying plain | tougher": 32306
+ },
+ "sheets": [
+  "Dusk Knight - A tougher body under a hit with Flashing on, reduced and off, in the ice and dying, beside the plain one, at 100 percent and enlarged, the computer and the upright phone, main d84a114e with the join - 1736x3777.jpg",
+  "Dusk Knight - A tougher body under a hit with Flashing on, reduced and off, in the ice and dying, beside the plain one, at 100 percent and enlarged, the iPad and the sideways phone, main d84a114e with the join - 1961x4197.jpg"
+ ]
+}

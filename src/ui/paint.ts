@@ -32,7 +32,7 @@
 // LIT (the record's `hl`, src/ui/lit.ts): a word in one colour whose item carries `hl` is drawn twice at one
 // place, in its own colour and in the `hl` colour, and each is shown where its letters are (`LitWord`): no
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
-import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
+import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, Mesh, MeshGeometry, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { artSize } from './art-size';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
@@ -43,7 +43,7 @@ import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf,
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
-import { baseUnder, capsOf, inkPlace, inkRow, wordInk } from './strip-words';
+import { baseUnder, capsOf, faceEnds, inkPlace, inkRow, paintedClear, wordInk } from './strip-words';
 import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -378,7 +378,8 @@ export interface Words { textures: number; bytes: number }
  * 188 textures). Here the idle textures are counted (`idleWords`, `wordsHeld`), let go all at a turn of the
  * holding (`Kit.hold`, and a painter's first new screen after it), and between two turns once those of words
  * weigh more than `IDLE_WORDS_BYTES` (`spillWords`). A word's texture is made by the library in the frame the
- * word is first drawn; none is made ahead.
+ * word is first drawn; none is made ahead but those of a screen the caller has laid ahead (`ScreenPainter.ahead`),
+ * which lie in no pool: they are counted with the words held, and are let go on the caller's word alone.
  * The pool as this file reads it: `_buckets`, its idle textures by size, and `_dropTextures`, its own letting
  * go (both private there; tests/ui/paint-words.test.ts holds them to the library's own doing).
  */
@@ -424,10 +425,10 @@ function spillAll(): void {
   TexturePool.clear();
 }
 
-/** The painters that stand, for the count of the words on their stages. */
-const PAINTERS = new Set<{ root: Container }>();
+/** The painters that stand, for the count of the words on their stages and of those they keep off them (`ScreenPainter.ahead`). */
+const PAINTERS = new Set<{ root: Container; keptOff(): Iterable<Text> }>();
 
-/** The textures of words held now: those idle in the pool and those of the words on a painter's stage, each texture once. */
+/** The textures of words held now: those idle in the pool, those of the words on a painter's stage and those of the words a painter keeps off it, each texture once. */
 export function wordsHeld(): Words {
   const shown = new Set<Texture>();
   const walk = (holder: Container): void => {
@@ -435,7 +436,7 @@ export function wordsHeld(): Words {
     if (holder instanceof Text) for (const drawn of Object.values(holder._gpuData as Record<number, { texture?: Texture } | undefined>)) if (drawn?.texture) shown.add(drawn.texture);
     for (const child of holder.children) walk(child);
   };
-  for (const painter of PAINTERS) walk(painter.root);
+  for (const painter of PAINTERS) { walk(painter.root); for (const kept of painter.keptOff()) walk(kept); }
   const idle = idleWords();
   return { textures: idle.textures + shown.size, bytes: idle.bytes + [...shown].reduce((sum, texture) => sum + pixelBytes(texture), 0) };
 }
@@ -1137,6 +1138,11 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
 }
 
 type Laid4 = { at: number; a: number; r: number; g: number; b: number };
+
+/** What the painter reads of the seat a word stands by (`ScreenPainter.seatUnder`): the seat, its plate, where it is laid, where the room after its rule ends, and how far the plate's face is clear in a word's rows. */
+/** The lines of a seated plate: each made once; how far they are moved together (`lead`), and of the line that is pushed that far its lean and the middle of its own room. */
+type Stack = { lead: number; lean: number; middle: number; texts: Map<Item, Text> };
+type SeatUnder = { of: SeatOf; plate: Item; laid: Seated; to: number | null; clearTo: ((top: number, foot: number) => number) | null };
 const laidStops = (stops: Radial['stops']): Laid4[] => stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
 
 /**
@@ -1204,9 +1210,35 @@ function inBox(rect: Rect, ground: Radial | Wash): string {
 /** The name a fading ground's picture goes by among what a painter has laid. */
 export const GLOW = 'glow';
 
-/** What a painter has laid, in its order, with the things a fading row's holder keeps in the holder's place. */
+/**
+ * A MOVE OF WHAT THE PAINTER LAID (`ScreenPainter.move`; the lead's order of Dec 6, 2026, 10:49 PM MT, the
+ * treasure show's seam): everything laid of the depth `depth` (a binder's name, `Composed.depths`) is scaled by
+ * `sx`, `sy` about the point `about` of the picture, then moved by `dx`, `dy`, and drawn at `alpha` of its own
+ * light. The shape of src/ui/chest-show-look.ts `ChestShowMove`; the painter reads no drawer.
+ */
+export interface Move { depth: string; about: { x: number; y: number }; sx: number; sy: number; dx: number; dy: number; alpha: number }
+
+/**
+ * The holder of what the painter laid of one depth that moves: it stands on the painter's root in the place of
+ * the depth's items, in their order, and is the one thing a move touches. With no move it stands as laid.
+ */
+export class Moved extends Container {
+  constructor(readonly depth: string) {
+    super();
+    this.label = `moved:${depth}`;
+  }
+  /** As the move says: scaled about its point, then moved, at the move's share of its own light. None: as laid. */
+  take(move: Move | undefined): void {
+    this.pivot.set(move?.about.x ?? 0, move?.about.y ?? 0);
+    this.position.set((move?.about.x ?? 0) + (move?.dx ?? 0), (move?.about.y ?? 0) + (move?.dy ?? 0));
+    this.scale.set(move?.sx ?? 1, move?.sy ?? 1);
+    this.alpha = move?.alpha ?? 1;
+  }
+}
+
+/** What a painter has laid, in its order, with the things a fading row's holder and a moved depth's holder keep in the holder's place. */
 export function laidOf(root: Container): Container[] {
-  return root.children.flatMap((child) => (child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
+  return root.children.flatMap((child) => (child instanceof Moved ? laidOf(child) : child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
 }
 
 /**
@@ -1306,7 +1338,15 @@ const WARM_THING_PX = 4;
 /**
  * One of each thing the painter draws by a program of the card other than the library's batch: a part under a
  * colour matrix and a blur (`inState`, an icon's ink), a thing masked by a picture's alpha (`Shaped`, `Faded`,
- * a lit word), and a shape the library does not batch (a screen's many shapes in one `Graphics`).
+ * a lit word), a shape the library does not batch (a screen's many shapes in one `Graphics`), and a mesh the
+ * library does not batch.
+ * THE MESH (the lead's order of Dec 8, 2026, 5:02 AM MT, the trial of T59: "MADE INSIDE THE RIDE: step 16307,
+ * screen chest: a program of 2045 + 700 letters ...; words new with it: mesh, uTextureMatrix"; "the program
+ * is made before the ride, where the other 11 are made, for every Mesh the app draws"). The library lays a
+ * mesh of few corners into its batch and draws one of more by the mesh's own program (`Mesh.batched`), which
+ * the card made at the first chest: the lights of the Treasure show (src/app/chest-show-paint.ts) are such a
+ * mesh. The program is one for every mesh that brings no program of its own, whatever its picture and its
+ * corners, so one small mesh named `no-batch` makes it for all of them.
  */
 export function warmPicture(): Container {
   const picture = new Container();
@@ -1327,7 +1367,14 @@ export function warmPicture(): Container {
   const shape = new Graphics();
   shape.context.batchMode = 'no-batch';
   shape.rect(WARM_THING_PX, WARM_THING_PX, WARM_THING_PX, WARM_THING_PX).fill({ color: WHOLE });
-  picture.addChild(inState, masked, shape);
+  // One triangle beside the things: its three corners, each with its place in the picture, and their order.
+  const far = WARM_THING_PX + WARM_THING_PX;
+  const mesh = new Mesh({
+    geometry: new MeshGeometry({ positions: new Float32Array([WARM_THING_PX, WARM_THING_PX, far, WARM_THING_PX, WARM_THING_PX, far]), uvs: new Float32Array([0, 0, 1, 0, 0, 1]), indices: new Uint32Array([0, 1, 2]) }),
+    texture: Texture.WHITE,
+  });
+  mesh.geometry.batchMode = 'no-batch';
+  picture.addChild(inState, masked, shape, mesh);
   return picture;
 }
 
@@ -1352,6 +1399,9 @@ function warm(renderer: unknown): void {
 const SHAPE_LAYER = 'shape';
 const SHAPE_PAINT: Paint = { color: 0xffffff, alpha: 1 };
 
+/** The key of a screen laid ahead (`ScreenPainter.ahead`): the key of no screen shown, which is none or a list. */
+const AHEAD_KEY = 'ahead';
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -1364,6 +1414,15 @@ export class ScreenPainter {
   /** The pictures of the grounds that fade round a middle, by rect and gradient; one not used by the screen shown is let go. */
   private glows = new Map<string, Texture>();
   private glowsUsed = new Set<string>();
+  /**
+   * WHAT WAS MADE AHEAD OF A SCREEN (`ahead`): every word made then, on the stage or off it (`aheadWords`);
+   * those of them that lie off the stage, by their label (`aheadIdle`); the fading grounds, by their keys of
+   * `glows` (`aheadGlows`). While a screen is laid ahead the kit hears nothing of it (`quiet`).
+   */
+  private aheadWords = new Set<Text>();
+  private aheadIdle = new Map<string, Text[]>();
+  private aheadGlows = new Set<string>();
+  private quiet = false;
   /** The lines of each word made here, in its own canvas (`lineBox`). */
   private boxes = new WeakMap<Text, LineBox>();
   /** The words whose canvas holds one line: such a word, in the middle of its box, is set by its capitals (`word`). */
@@ -1383,6 +1442,14 @@ export class ScreenPainter {
    * in no picture whose screen does not name its depth.
    */
   private guests = new Map<string, { layer: Container; by: string | null }>();
+  /**
+   * THE MOVES OF THE PICTURE (`move`): the move that stands for each depth, the depths that were ever moved
+   * (what is laid of one stands in a holder of its own from then on, `Moved`), and the holders of the screen
+   * that is laid.
+   */
+  private moves = new Map<string, Move>();
+  private movable = new Set<string>();
+  private holders: Moved[] = [];
 
   constructor(private readonly kit: Kit = committedKit()) {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
@@ -1404,6 +1471,87 @@ export class ScreenPainter {
     if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); } else spillWords(IDLE_WORDS_BYTES);
   }
 
+  /** A word that lies idle under a label, taken out of where it lay: one of the screen before, else one made ahead; none where none lies. */
+  protected idle(label: string): Text | undefined {
+    return this.pool.get(label)?.pop() ?? this.aheadIdle.get(label)?.pop();
+  }
+
+  /** The kit hears what the picture shown draws of the single pictures (`Kit.beat`); nothing of a screen laid ahead. */
+  private tell(): void {
+    if (!this.quiet) this.kit.beat?.(this.arts);
+  }
+
+  /**
+   * WHAT IS MADE AHEAD OF A SCREEN (O1894; the row of the hand's first picture, tests/doorways/hand-paint.mjs:
+   * "what a hand needs of such is made before the ride's clock begins (the land's first picture, which the
+   * plan's line leaves out)"). MEASURED on main d84a114e, the computer's window: the picture a hand opens in
+   * made 46 textures, wrote 226 texts on a canvas and worked two grounds out in script, all in that one picture.
+   * `composed` is laid as a screen is, `draw` is called once while it stands (the caller has the page draw the
+   * stage: the library makes each word's texture and lays every picture on the card in that drawing), and it
+   * is taken off again: what stood before stands again, laid anew. From then on
+   * - a word made in it is KEPT: when its screen leaves it lies off the stage (`aheadIdle`) and not in the pool
+   *   that is let go at every screen, and a later screen that lays a word of its label takes it (`idle`), so
+   *   at every showing after, not the first alone; no more of a label are kept than were made here;
+   * - the library is told to leave a kept word's texture (READ in pixi.js 8.23.0, GCSystem.runOnResource: a
+   *   word no picture drew for `gcMaxUnusedTime`, a minute, is unloaded unless its `autoGarbageCollect` is off);
+   * - a fading ground made in it (`glow`) is kept in the same way.
+   * The kit hears nothing of the screen laid ahead: no showing (`Kit.beat`) and no asking for a picture it does
+   * not hold (`Kit.ask`), so no picture is fetched for it and none is held as shown.
+   * With null, and at every new making ahead, what was made ahead before is let go: at once where it lies
+   * idle, and with its screen where it stands in the one shown.
+   * PICK (game-plan/STORES.md l.175, "A written ledger of picture memory, with a danger line at about 300 MB",
+   * names no share of the lettering, and the pool's order of Dec 4 lets idle textures go at a turn of the
+   * holding): what is kept here is not idle in the library's pool, so neither a turn nor the cap lets it go; it
+   * is counted with the words held (`wordsHeld`, the page's ledger) and let go on the caller's word alone.
+   * NOT DONE HERE: after the card's context was lost the library makes every word again at its next drawing
+   * (CanvasTextPipe.contextChange), a kept word at the showing that next lays it.
+   */
+  ahead(composed: Composed | null, draw: () => void = () => undefined): void {
+    this.letAhead();
+    if (composed === null) return;
+    const stood = this.shown;
+    this.quiet = true;
+    try {
+      this.key = AHEAD_KEY;
+      this.show(composed, null, null);
+      draw();
+      // A guest is its owner's (`guest`): no word of it is kept here.
+      const guests = new Set([...this.guests.values()].map((guest) => guest.layer));
+      const keep = (holder: Container): void => {
+        if (guests.has(holder)) return;
+        if (holder instanceof Text) { this.aheadWords.add(holder); holder.autoGarbageCollect = false; }
+        for (const child of holder.children) keep(child);
+      };
+      keep(this.root);
+      for (const key of this.glowsUsed) this.aheadGlows.add(key);
+      // What stood stands again, laid anew: the key of no screen is the one set here.
+      this.key = AHEAD_KEY;
+      if (stood === null) this.show(null, null, null); else this.show(...stood);
+      this.shown = stood;
+    } finally {
+      this.quiet = false;
+    }
+  }
+
+  /** The words made ahead that lie off the stage (`wordsHeld` counts their textures). */
+  keptOff(): Text[] {
+    return [...this.aheadIdle.values()].flat();
+  }
+
+  /** What was made ahead is let go: an idle word at once, one that stands in the screen shown with its screen (the library's to let go again), a ground no screen shown uses at once. */
+  private letAhead(): void {
+    for (const list of this.aheadIdle.values()) for (const text of list) { this.aheadWords.delete(text); text.destroy(); }
+    this.aheadIdle.clear();
+    for (const text of this.aheadWords) text.autoGarbageCollect = true;
+    this.aheadWords.clear();
+    for (const key of this.aheadGlows) {
+      if (this.glowsUsed.has(key)) continue;
+      this.glows.get(key)?.destroy(true);
+      this.glows.delete(key);
+    }
+    this.aheadGlows.clear();
+  }
+
   /**
    * Seat a guest at a depth: from the next screen laid, `layer` stands in the picture where the composed
    * screen names the depth `depth` (before everything laid at it), straight on the painter's root, under no
@@ -1414,6 +1562,23 @@ export class ScreenPainter {
   guest(depth: string, layer: Container, by: string | null = null): void {
     this.guests.set(depth, { layer, by });
     this.key = '';
+  }
+
+  /**
+   * Move what the painter laid, by the depths' names: the list is the whole of what moves now, and a depth it
+   * does not name stands as laid. Told before `show`: a depth named for the first time is laid in a holder of
+   * its own at that showing (the screen is laid anew once); after that a move costs no laying, it sets its
+   * holder alone. A depth the screen does not name moves nothing. The painter reads no drawer and no clock:
+   * the same list gives the same picture.
+   */
+  move(moves: readonly Move[]): void {
+    this.moves = new Map(moves.map((one) => [one.depth, one]));
+    for (const one of moves) {
+      if (this.movable.has(one.depth)) continue;
+      this.movable.add(one.depth);
+      this.key = '';
+    }
+    for (const holder of this.holders) holder.take(this.moves.get(holder.depth));
   }
 
   /**
@@ -1428,7 +1593,7 @@ export class ScreenPainter {
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
     const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring, composed.depths ?? null]);
-    if (key === this.key) { this.kit.beat?.(this.arts); return; }
+    if (key === this.key) { this.tell(); return; }
     this.key = key;
     const put = (child: Container): void => {
       // A lit word's two words go back to the pool; its holder and the holder's two masks are let go.
@@ -1445,6 +1610,8 @@ export class ScreenPainter {
       // A guest is its owner's: taken out, not let go; the copy of the word it was cut to goes back to the pool.
       if (guests.has(child)) return;
       if (child instanceof Guested) { put(child.release()); child.destroy(); return; }
+      // A moved depth's holder is let go; what it held is let go as it would be on the root.
+      if (child instanceof Moved) { for (const inner of child.removeChildren()) free(inner); child.destroy(); return; }
       // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
       if (child instanceof Cut) { child.mask = null; for (const inner of child.removeChildren()) put(inner); }
       // So do the words of a row that fades, and the row's cut words: its holder and the holder's mask are let go.
@@ -1452,10 +1619,11 @@ export class ScreenPainter {
       put(child);
     };
     for (const child of this.root.removeChildren()) free(child);
+    this.holders = [];
     this.used.clear();
     this.glowsUsed.clear();
     this.arts.clear();
-    if (composed === null) { this.drain(); this.spill(laid); this.kit.beat?.(this.arts); return; }
+    if (composed === null) { this.drain(); this.spill(laid); this.tell(); return; }
     this.lay(composed.items, composed.depths);
     if (focus !== null && ring !== null) {
       const { gold, dark } = ringLines(focus, ring.width, ring.round === true, ring.cut ?? 0);
@@ -1471,7 +1639,7 @@ export class ScreenPainter {
     this.drain();
     this.spill(laid);
     // The kit hears what this picture draws of the single pictures, once a showing (`ITEMS_AT_THE_HAND`).
-    this.kit.beat?.(this.arts);
+    this.tell();
   }
 
   /**
@@ -1495,27 +1663,51 @@ export class ScreenPainter {
       while (next < due.length && due[next]!.at <= i) {
         const { layer, by } = due[next]!;
         next += 1;
-        // The guest stands in no window's row, and the shapes after it begin a drawing of their own.
-        turn(undefined);
-        g = null;
-        if (by === null) { this.root.addChild(layer); continue; }
-        const word = depths.find((d) => d.name === by);
-        const at = word === undefined ? -1 : items.findIndex((item, j) => j >= word.from && j < word.to && item.kind === 'text' && words.has(j));
-        const item = items[at];
-        if (item === undefined || item.kind !== 'text') continue;
-        this.root.addChild(new Guested(layer, this.shapeOf(item, words.get(at)!)));
+        // The guest stands in no window's row and in no moved depth's holder, straight on the root; the shapes
+        // after it begin a drawing of their own, and a moved depth it stands inside goes on over it in a holder anew.
+        const inside = open;
+        hold(null);
+        if (by === null) this.root.addChild(layer);
+        else {
+          const word = depths.find((d) => d.name === by);
+          const at = word === undefined ? -1 : items.findIndex((item, j) => j >= word.from && j < word.to && item.kind === 'text' && words.has(j));
+          const item = items[at];
+          if (item !== undefined && item.kind === 'text') this.root.addChild(new Guested(layer, this.shapeOf(item, words.get(at)!)));
+        }
+        if (inside !== null) hold(inside);
       }
     };
     let g: Graphics | null = null;
+    /** Where the items are laid: the root, or the holder of the moved depth that stands open (`hold`). */
+    let base: Container = this.root;
     let into: Container = this.root;
     let row: Faded | null = null;
     const turn = (fade: Fade | undefined): void => {
       if ((row?.fade ?? undefined) === fade) return;
       if (row !== null) row.close();
       row = fade === undefined ? null : new Faded(fade);
-      if (row !== null) this.root.addChild(row);
-      into = row ?? this.root;
+      if (row !== null) base.addChild(row);
+      into = row ?? base;
       g = null;
+    };
+    /** The depths of this screen that move (`move`), each with items of its own, in their order. */
+    const moving = depths.filter((d) => this.movable.has(d.name) && d.to > d.from).sort((a, b) => a.from - b.from);
+    // (Told its type by its first value: it is set in `hold` alone, which the checker does not follow.)
+    let open = null as Depth | null;
+    /** Begin the holder of a moved depth, or go back to the root: no window's row and no shared drawing crosses its edge. */
+    const hold = (depth: Depth | null): void => {
+      turn(undefined);
+      g = null;
+      open = depth;
+      base = this.root;
+      if (depth !== null) {
+        const holder = new Moved(depth.name);
+        holder.take(this.moves.get(depth.name));
+        this.holders.push(holder);
+        this.root.addChild(holder);
+        base = holder;
+      }
+      into = base;
     };
     const add = (item: Item, made: readonly Container[], rim: Rimmed | null = null): void => {
       g = null;
@@ -1533,7 +1725,11 @@ export class ScreenPainter {
     this.stacks.clear();
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
+      // A moved depth ends before the item after its last; one begins at its first, over a guest seated at it.
+      if (open !== null && i >= open.to) hold(null);
       seat(i);
+      const begins = open === null ? moving.find((d) => i >= d.from && i < d.to) : undefined;
+      if (begins !== undefined) hold(begins);
       turn(item.fade);
       (row as Faded | null)?.keep(item);
       if (item.kind === 'text') {
@@ -1570,6 +1766,7 @@ export class ScreenPainter {
       if (g === null) { g = new Graphics(); into.addChild(g); }
       shape(g, item);
     }
+    if (open !== null) hold(null);
     seat(items.length);
     turn(undefined);
     // A line made for a seated plate and drawn by no word of it goes back to the pool: none is left behind.
@@ -1590,7 +1787,7 @@ export class ScreenPainter {
    */
   private art(item: Item, art: Art): Container | null {
     const texture = this.kit.texture(art.address);
-    if (texture === undefined) { this.kit.ask?.(art.address); return null; }
+    if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
     this.arts.add(art.address);
     const drawn = new Sprite(texture);
     const size = artSize(item.rect, texture);
@@ -1817,11 +2014,17 @@ export class ScreenPainter {
 
   private drain(): void {
     for (const [key, picture] of this.glows) {
-      if (this.glowsUsed.has(key)) continue;
+      if (this.glowsUsed.has(key) || this.aheadGlows.has(key)) continue;
       picture.destroy(true);
       this.glows.delete(key);
     }
-    for (const list of this.pool.values()) for (const t of list) t.destroy();
+    // A word made ahead goes back off the stage (`ahead`); any other is let go.
+    for (const [label, list] of this.pool) for (const t of list) {
+      if (!this.aheadWords.has(t)) { t.destroy(); continue; }
+      const kept = this.aheadIdle.get(label) ?? [];
+      kept.push(t);
+      this.aheadIdle.set(label, kept);
+    }
     this.pool.clear();
     for (const [key, crop] of this.crops) {
       if (this.used.has(key)) continue;
@@ -1884,8 +2087,18 @@ export class ScreenPainter {
    * The seat a word stands by: the register's seat laid on the word's plate (the last thing drawn before the
    * word whose box holds the word's middle, where that is a plate of the seat's), or null: no seat in the
    * register, the word stands on no such plate, or a seat the layout itself lays in that plate.
+   * `to`: where the room after the rule ends, the inner rim of the plate's face at its right (src/ui/strip-words.ts
+   * `faceEnds`); null where the table tells no face of the plate.
+   * `clearTo`: how far right the face is clear of what is painted ON it (a rivet, a stud) in EVERY row from `top`
+   * to `foot` (src/ui/strip-words.ts `paintedClear`, read a row at a time: a rivet stands in a few of a word's
+   * rows, and the middle one of them does not tell it), no end where nothing is painted on it in those rows;
+   * null where the table tells no rows of the face. A thing painted on the face is told from the plate's own
+   * shape (a cut corner, where the face narrows to its top and its foot and nothing is painted): a row where the
+   * face ends further in than in a row above it AND in a row below it, by more than the seat's own rule is thick
+   * (the grain of the table's reading is finer than that). The shape is read past the ends the plate is drawn in
+   * slices by, where `faceAt` tells the whole face's end, which is no row's.
    */
-  private seatUnder(item: Item & { kind: 'text' }, items: readonly Item[], at: number): { of: SeatOf; plate: Item; laid: Seated } | null {
+  private seatUnder(item: Item & { kind: 'text' }, items: readonly Item[], at: number): SeatUnder | null {
     const of = seatOf(this.kit.register);
     if (of === null) return null;
     const holds = (rect: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2, y = inner.y + inner.height / 2; return x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height; };
@@ -1898,7 +2111,32 @@ export class ScreenPainter {
     if (plate === null || plate.piece === undefined || !of.seat.on.includes(plate.piece.part)) return null;
     const on = plate.rect;
     if (items.some((one) => one.kind !== 'text' && one.piece?.part === of.part && holds(on, one.rect))) return null;
-    return { of, plate, laid: seatIn(on, of, HAIR_PX) };
+    const drawn = lay(this.kit.register, plate.piece, on);
+    const face = paintedClear(drawn, on, { kind: 'plate', left: 0, right: 0 });
+    const faceAt = face !== null && face.kind === 'plate' ? face.faceAt : undefined;
+    const laid = seatIn(on, of, HAIR_PX);
+    const whole = 'cut' in drawn ? paintedClear({ ...drawn, cut: { left: Number.POSITIVE_INFINITY, right: Number.POSITIVE_INFINITY } }, on, { kind: 'plate', left: 0, right: 0 }) : null;
+    const shapeAt = whole !== null && whole.kind === 'plate' && whole.faceAt !== undefined ? whole.faceAt : faceAt;
+    const first = Math.floor(on.y);
+    let painted: boolean[] | null = null;
+    const paintedOn = (): boolean[] => {
+      if (painted !== null) return painted;
+      const shape: number[] = [];
+      for (let row = first; row < on.y + on.height; row += 1) shape.push(on.x + on.width - shapeAt!(row - on.y, row + 1 - on.y).right);
+      const above: number[] = [];
+      const below: number[] = new Array<number>(shape.length);
+      shape.forEach((end, i) => above.push(i === 0 ? end : Math.max(above[i - 1]!, end)));
+      for (let i = shape.length - 1; i >= 0; i -= 1) below[i] = i === shape.length - 1 ? shape[i]! : Math.max(below[i + 1]!, shape[i]!);
+      painted = shape.map((end, i) => Math.min(above[i]!, below[i]!) - end > laid.rule.width);
+      return painted;
+    };
+    const clearTo = faceAt === undefined ? null : (top: number, foot: number): number => {
+      let end = Number.POSITIVE_INFINITY;
+      const rows = paintedOn();
+      for (let row = Math.floor(top); row < foot; row += 1) if (rows[row - first] === true) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
+      return end;
+    };
+    return { of, plate, laid, to: faceEnds(drawn, on)?.right ?? null, clearTo };
   }
 
   /**
@@ -1920,39 +2158,69 @@ export class ScreenPainter {
     return this.after(item, on, items);
   }
 
-  /** The lines of each seated plate of the drawing being laid, by the plate: each made once, and how far they are moved together. */
-  private readonly stacks = new Map<Item, { lead: number; texts: Map<Item, Text> }>();
+  /** The lines of each seated plate of the drawing being laid, by the plate: each made once, how far they are moved together, and the lean of the line that is pushed that far. */
+  private readonly stacks = new Map<Item, Stack>();
 
   /**
    * The lines of a seated plate (the word the painter seats and the words with no icon on the same plate), each
    * fitted in the room after the rule, and their `lead`: the most any of them is pushed by the rule. They are
    * moved by it together (src/ui/seat.ts `lineFrom`), so a word and the line under it stand over one another as
-   * the layout lays them. Made once a plate for a drawing; asked only where the seat is drawn.
+   * the layout lays them, by their ink (`lean`: that of the line pushed furthest). Made once a plate for a
+   * drawing; asked only where the seat is drawn.
    */
-  private stackOn(on: { plate: Item; laid: Seated }, items: readonly Item[]): { lead: number; texts: Map<Item, Text> } {
+  private stackOn(on: SeatUnder, items: readonly Item[]): Stack {
     const had = this.stacks.get(on.plate);
     if (had !== undefined) return had;
     const from = on.laid.from;
-    const stack = { lead: 0, texts: new Map<Item, Text>() };
+    const stack: Stack = { lead: 0, lean: 0, middle: 0, texts: new Map<Item, Text>() };
     items.forEach((one, i) => {
       if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
       const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } }, true);
       stack.texts.set(one, text);
       const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
-      stack.lead = Math.max(stack.lead, wordFrom(one.rect, from, width, one.align) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align));
+      const room = this.roomAfter(one, on, width, text);
+      const pushed = wordFrom(one.rect, from, width, one.align, room.to, room.lean) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align);
+      if (pushed > stack.lead) [stack.lead, stack.lean, stack.middle] = [pushed, room.lean, one.rect.x + one.rect.width / 2];
     });
     this.stacks.set(on.plate, stack);
     return stack;
   }
 
   /**
-   * A line of a seated plate, fitted in the room after the rule (`from`): where its own room lays it while the
-   * plate's lines are clear of the rule, else moved with them (`stackOn`, src/ui/seat.ts `lineFrom`).
+   * THE ROOM AFTER A SEAT'S RULE FOR A LINE (the lead's order of Dec 8, 2026, 12:16 AM MT: "the ink's middle of a
+   * pushed word, and of the line under it, on the middle of the room between rule plus gap and the end of the
+   * plate's face"). `to`: where it ends, the inner rim of the plate's face (`on.to`), never past the line's own
+   * room. `lean`: how far the middle of a one-line word's ink stands right of the middle of its letters as drawn
+   * (`wordFrom`'s `lean`), nothing where the face's ink is not told.
+   * AS IT WAS LAID BEFORE THAT ORDER, to its own room's end and by its letters: a line on a plate the table tells
+   * no face of, and a line `width` wide that the room between the rule and that rim does not hold at its size
+   * ("where a word would not fit that room at its size: ... make nothing smaller").
    */
-  private after(item: Item & { kind: 'text' }, on: { plate: Item; laid: Seated }, items: readonly Item[]): Text {
+  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, text: Text): { to: number; lean: number } {
+    const own = item.rect.x + item.rect.width;
     const from = on.laid.from;
-    const stack = this.stackOn(on, items);
-    const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } }, true);
+    const to = on.to === null ? own : Math.min(own, on.to);
+    if (on.to === null || width > to - from) return { to: own, lean: 0 };
+    const size = item.sizePx * text.scale.y;
+    const ink = item.lines === 1 ? wordInk(item.text, size, item.weight) : null;
+    const lean = ink === null ? 0 : (ink.left - ink.right) / 2;
+    // THE RIVET ENDS THE ROOM AT EVERY TEXT SIZE (the lead's ruling of Dec 8, 2026, 1:54 AM MT, (b): "on a plate
+    // whose face bears a picture in the rows of the word (ruling (C) at 100, 125 and 150 alike, one rule and no
+    // case by size)"): where a thing is painted on the face in the line's rows, the room ends where the face is
+    // clear of it in them, and the line stands in the middle of the room it leaves. Its rows: those of the body
+    // of its capitals (`rowsAfter`). A line that room does not hold at its size stays in the room to the face's end.
+    const rows = this.rowsAfter(item, text);
+    const clear = on.clearTo?.(rows.top, rows.foot) ?? to;
+    if (clear < to && width <= clear - from) return { to: clear, lean };
+    return { to, lean };
+  }
+
+  /**
+   * Where a line of a seated plate is put down the screen (`y`, as `after` puts it), and the rows the body of its
+   * capitals then stands in (`top` to `foot`): over its baseline where its face tells one; about the middle of
+   * its line where the face tells none; its whole lines where it has more than one.
+   */
+  private rowsAfter(item: Item & { kind: 'text' }, text: Text): { y: number; top: number; foot: number } {
     const lines = this.boxOf(text);
     const fit = text.scale.y;
     const words = { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit };
@@ -1960,7 +2228,29 @@ export class ScreenPainter {
     // After a seat's rule a one-line word the composer marks stands by its capitals as on a plate with no seat
     // (the lead's order of Dec 6, 2026, 4:25 AM MT, (iv)): the capitals' middle at the middle of its box, less its lift.
     const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
-    text.position.set(Math.round(lineFrom(item.rect, from, words.width, item.align, stack.lead)), caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(down - lines.top * fit));
+    const y = caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(down - lines.top * fit);
+    const body = item.lines === 1 ? capsOf(item.sizePx * fit, item.weight) : null;
+    if (body === null) return { y, top: y + lines.top * fit, foot: y + (lines.top + lines.height) * fit };
+    if (this.oneLine.has(text) && lines.base !== undefined) { const base = y + Math.round(lines.top + lines.base) * fit; return { y, top: base - body, foot: base }; }
+    const middle = y + (lines.top + lines.height / 2) * fit;
+    return { y, top: middle - body / 2, foot: middle + body / 2 };
+  }
+
+  /**
+   * A line of a seated plate, fitted in the room after the rule (`from`): where its own room lays it while the
+   * plate's lines are clear of the rule, else moved with them (`stackOn`, src/ui/seat.ts `lineFrom`).
+   */
+  private after(item: Item & { kind: 'text' }, on: SeatUnder, items: readonly Item[]): Text {
+    const from = on.laid.from;
+    const stack = this.stackOn(on, items);
+    const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } }, true);
+    const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
+    // The lines go together by their ink: a line is moved as far as the one pushed furthest, less what its own ink leans more than that one's.
+    const room = this.roomAfter(item, on, width, text);
+    // A line the layout lays on the middle of that one (within a hair: a line under its word, its box a part of a point aside) stands on it by its ink.
+    const aside = item.rect.x + item.rect.width / 2 - stack.middle;
+    const lead = stack.lead > 0 ? stack.lead + stack.lean - room.lean - (item.align === 'center' && Math.abs(aside) <= HAIR_PX ? aside : 0) : 0;
+    text.position.set(Math.round(lineFrom(item.rect, from, width, item.align, lead, room.to, room.lean)), this.rowsAfter(item, text).y);
     return text;
   }
 
@@ -2093,7 +2383,7 @@ export class ScreenPainter {
     const bands = litBands(runs, { lines: laid.lines, wide, left, lineHeight: laid.lineHeight, spacing: style.letterSpacing, pad: room, width: laid.width + room * 2, height: laid.height + room * 2 })
       .map((band) => ({ x: text.x + (band.x - room) * fit, y: text.y + (band.y - room) * fit, width: band.width * fit, height: band.height * fit }));
     const label = JSON.stringify([text.label, 'lit', lit.color.color]);
-    let copy = this.pool.get(label)?.pop();
+    let copy = this.idle(label);
     if (!copy) {
       const inLit = style.clone();
       inLit.fill = lit.color.color;
@@ -2111,7 +2401,7 @@ export class ScreenPainter {
     const { wrap, spacing, drawn } = layingOf(item);
     const face = this.kit.face();
     const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, spacing]);
-    let text = this.pool.get(label)?.pop();
+    let text = this.idle(label);
     if (!text) {
       const soft = softOf(shadow, item.sizePx);
       text = new Text({
@@ -2159,7 +2449,7 @@ export class ScreenPainter {
     // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
     const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
     const label = wordLabel(item, face);
-    let text = this.pool.get(label)?.pop();
+    let text = this.idle(label);
     if (!text) {
       const style = new TextStyle({
         fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
@@ -2204,6 +2494,7 @@ export class ScreenPainter {
     this.shown = null;
     this.used.clear();
     this.glowsUsed.clear();
+    this.letAhead();
     this.drain();
     // A guest is its owner's: taken out before the root is let go with all it holds.
     for (const { layer } of this.guests.values()) layer.parent?.removeChild(layer);

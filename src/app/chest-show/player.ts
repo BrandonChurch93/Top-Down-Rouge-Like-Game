@@ -121,8 +121,9 @@ export function skipped(player: Player): Player {
 /**
  * Told of the three settings as they stand. It may be told on every step: a word that did not move changes
  * nothing, and one told after the end is nothing. Before the first asking the part begins as they stand.
- * After it, Flashing holds by its new word from the step the next asking answers, and Reduce Motion turned on
- * ends the moving part on that step (rule 11).
+ * After it, Flashing holds by its new word from the step the next asking answers (turned on, the ask keeps that
+ * step, `flashingAt`, and no flash of before it is listed), and Reduce Motion turned on ends the moving part on
+ * that step (rule 11).
  */
 export function moved(player: Player, settings: Settings): Player {
   if (player.over) return player;
@@ -146,6 +147,9 @@ export function moved(player: Player, settings: Settings): Player {
     ask: {
       ...ask,
       flashing: settings.flashing,
+      // Turned on in mid show, Flashing holds from the step the next asking answers: the schedule keeps that
+      // step, and lists no flash before it (the lead's rulings of Dec 7, 2026, 6:36 PM and 7:14 PM MT).
+      ...(settings.flashing && !ask.flashing ? { flashingAt: player.step } : {}),
       reduceMotion: ask.reduceMotion || calms,
       reduceMotionAt: calms ? player.step : ask.reduceMotionAt,
       skipAt: quick ? player.step : ask.skipAt,

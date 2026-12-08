@@ -42,7 +42,8 @@ type Row = { file: string; size: [number, number]; kind: string; caps?: [number,
 type Made = { file: string; sha256: string; size: [number, number] };
 type Rim = { of: string; of_sha256: string; mask: string; mask_sha256: string; size: [number, number]; room: number; under: number; middle: number; turned?: boolean; rim: Made; shape: Made };
 
-const made = build(ROOT);
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false });
 const files = made.files as Map<string, Uint8Array>;
 const parts = (made.register as { parts: Record<string, Row> }).parts;
 const index = JSON.parse(readFileSync(join(ROOT, SRC, RIMS), 'utf8')) as { rows: Record<string, Rim>; none: Record<string, string> };
