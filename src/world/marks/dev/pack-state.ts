@@ -244,6 +244,12 @@ export interface Asked {
   /** Of the lay `status` alone, read by the page (dev/status-hand.ts): `shaded`, the rows in the offer's way (dev/status-shaded.ts); left out, as built. */
   statusWay?: 'shaded' | 'picture';
   /**
+   * Of the lay `status` alone: Chill's stack pips (status.ts, statusPipParts), laid in the way named, the
+   * bodies' stacks written by hand (dev/status-lay.ts, STATUS_LAY); left out, no stack is handed and the rows
+   * are as they were.
+   */
+  pips?: 'foot' | 'corner' | 'under';
+  /**
    * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
    * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);
    * `widest`, the greatest (a mark is drawn smallest in the field). Left out, the setting `field_zoom_start`.
@@ -645,7 +651,7 @@ export function packState(asked: Asked, aspect: number): PackState {
       // Where the window looks, the knight's place, then every walker's.
       return { state, tick: tick + walk, at: [walked.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...walked.bodies] };
     }
-    const laid = layStatus(state, asked.marks !== 'none', body);
+    const laid = layStatus(state, asked.marks !== 'none', body, asked.pips !== undefined);
     state.view.x = laid.middle.x;
     state.view.y = laid.middle.y;
     // The grid's middle, the knight's place, then every body's: the sheet reads the picture there.

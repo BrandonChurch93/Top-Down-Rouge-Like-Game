@@ -9,11 +9,15 @@
 // A dev tool: no file of the game reads it. It types no number of the game: the lay's own are named here.
 import { settingNumber } from '../../../data/index';
 import type { Enemy, ShownStatus, State, Vec } from '../../../sim/contract/index';
+import type { StatusStacks } from '../status';
 
 /**
  * The lay's own, no number of the game: the grid's pitch in L (three columns stand in an upright phone's
  * breadth), the cell the knight stands in, and each body: its cell (column, row; a share of a cell aside),
- * its kind and the words it shows. The last three are a clump, closer than a row is broad.
+ * its kind and the words it shows. The last three are a clump, closer than a row is broad. `stacks`: how many
+ * stacks of a status the body carries, WRITTEN BY HAND for Chill's stack pips (status.ts, statusPipParts; no
+ * word of the rules says a body's stacks): one and two, alone, in a row of three over a health mark, in the
+ * row of five and in the clump. Handed only where the page is asked for pips (pack-state.ts, Asked.pips).
  */
 export const STATUS_LAY = {
   pitch: { x: 2.8, y: 2.3 },
@@ -21,24 +25,31 @@ export const STATUS_LAY = {
   bodies: [
     { col: 0, row: 0, shown: ['bleed'] },
     { col: 1, row: 0, shown: ['burn'] },
-    { col: 2, row: 0, shown: ['chill'] },
+    { col: 2, row: 0, shown: ['chill'], stacks: { chill: 1 } },
     { col: 0, row: 1, shown: ['rot'] },
     { col: 1, row: 1, shown: ['shock'] },
     { col: 2, row: 1, shown: ['bleed', 'burn'] },
-    { col: 0, row: 2, shown: ['chill', 'shock', 'rot'], elite: true },
+    { col: 0, row: 2, shown: ['chill', 'shock', 'rot'], elite: true, stacks: { chill: 2 } },
     { col: 2, row: 2, shown: ['burn', 'rot'], boar: true },
-    { col: 0.4, row: 3, shown: ['bleed', 'burn', 'chill', 'rot', 'shock'] },
+    { col: 0.4, row: 3, shown: ['bleed', 'burn', 'chill', 'rot', 'shock'], stacks: { chill: 1 } },
     { col: 1.55, row: 3, shown: ['bleed', 'shock'] },
-    { col: 1.8, row: 3.12, shown: ['chill'] },
+    { col: 1.8, row: 3.12, shown: ['chill'], stacks: { chill: 2 } },
     { col: 2.05, row: 2.95, shown: ['burn', 'rot'] },
   ],
-} as const satisfies { pitch: Vec; knight: { col: number; row: number }; bodies: readonly { col: number; row: number; shown: readonly ShownStatus[]; elite?: boolean; boar?: boolean }[] };
+} as const satisfies { pitch: Vec; knight: { col: number; row: number }; bodies: readonly { col: number; row: number; shown: readonly ShownStatus[]; elite?: boolean; boar?: boolean; stacks?: StatusStacks }[] };
+
+/** The stacks handed by hand at the last lay, by the body's id: none where the page was asked for no pips. */
+const handed = new Map<number, StatusStacks>();
+/** The stacks the last lay wrote for this body (none: an empty list). */
+export const statusStacksOf = (id: number): StatusStacks => handed.get(id) ?? {};
 
 /**
  * Lays the bodies about the knight, who stays where the fixture put him, with their words (`words` false:
  * none), and gives the grid's middle (where the window looks) and every body's place, in the list's order.
+ * `stacks` true: the bodies' stacks are handed too (statusStacksOf), for Chill's pips.
  */
-export function layStatus(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy): { middle: Vec; bodies: Vec[] } {
+export function layStatus(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false): { middle: Vec; bodies: Vec[] } {
+  handed.clear();
   const p = STATUS_LAY.pitch;
   const cols = 3;
   const rows = 4;
@@ -51,6 +62,7 @@ export function layStatus(state: State, words: boolean, place: (x: number, y: nu
     const at = cell(b.col, b.row);
     const body = place(at.x, at.y, 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound');
     if (words) body.shown = [...b.shown];
+    if (words && stacks && 'stacks' in b) handed.set(body.id, b.stacks);
     bodies.push(at);
   }
   const first = cell(0, 0);
@@ -82,6 +94,7 @@ export const STATUS_WALK = {
  * behind, his speed the walk's. Gives where the window looks and every walker's place, in the list's order.
  */
 export function layStatusWalk(state: State, words: boolean, walk: number, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy): { middle: Vec; bodies: Vec[] } {
+  handed.clear();
   const hz = settingNumber('sim_step_hz');
   const step = (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')) / hz;
   const middle = { x: state.rider.pos.x, y: state.rider.pos.y - STATUS_WALK.up };

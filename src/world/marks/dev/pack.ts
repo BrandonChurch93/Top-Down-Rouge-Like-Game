@@ -106,7 +106,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // The five status marks by hand (dev/status-hand.ts): asked of the lay `status` alone.
-  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built');
+  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built', asked.pips ?? null);
   // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
   // `wired`: nothing is handed; the scene lists the fade itself (below, after the state was shown).
   const snagWired = asked.lay === 'snag' && asked.wired === true && asked.fade !== undefined;
@@ -250,13 +250,13 @@ const packDev = {
    * the source folder and not from /assets/. No pack of the game holds the five. True once its frames stand.
    */
   statusCut: (): Promise<boolean> => enter(STATUS_CUT.pack, STATUS_CUT.base),
-  /** Of the lay `status` (dev/status-lay.ts): each body's words, in the lay's order; the mark's size in L by the data's names with no floor of the screen, and the row's gap as a share of it. */
+  /** Of the lay `status` (dev/status-lay.ts): each body's words, in the lay's order, and its stacks written by hand (handed to a row only where pips are asked: Asked.pips); the mark's size in L by the data's names with no floor of the screen, and the row's gap as a share of it. */
   /** The walk of the lay `status` (dev/status-lay.ts, STATUS_WALK): its walkers, as `statusLay` gives the bodies, and how many steps it is laid over. */
   statusWalk(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number; over: number } {
     return { bodies: STATUS_WALK.walkers.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap, over: STATUS_WALK.over };
   },
-  statusLay(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number } {
-    return { bodies: STATUS_LAY.bodies.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
+  statusLay(): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number> }[]; sizeL: number; gap: number } {
+    return { bodies: STATUS_LAY.bodies.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound', stacks: 'stacks' in b ? { ...b.stacks } : {} })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
   },
   /** Of the lay `spark` (dev/spark-lay.ts): the pop's radius in L, the rules' ticks in a second, how many a link's delay and a pop's strike last. */
   sparkCard(): { name: string; radius: number; hz: number; delay: number; strike: number } {
