@@ -748,9 +748,12 @@ export interface GroupLines { lines: readonly string[]; starts: readonly number[
  * PICK (that order, "the middle of the face they have"; the rule of a word alone on a plate is by the capitals'
  * height, and a block's capitals are its first line's, its foot its last line's baseline). A word on one line is
  * the composer's, by its capitals, as every such word.
+ * THE PICTURES OVER THE WORDS: a word not set left, on more lines than one, every picture ending over its box,
+ * stands by its ink in the middle of the room the pictures leave on the lit flat face (the ruling (C)); across it
+ * and its pictures stay where the file lays them.
  * Left as laid: a plate with no picture or with any other piece on it (the strip's pills: a kit piece and a
- * figure), with more words than one, a word not set left (the pictures over the words), a picture that does not
- * end before the word, lines not known.
+ * figure), with more words than one, a word not set left on one line or beside its pictures, a picture that does
+ * not end before the word, lines not known.
  */
 export function plateGroups<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, linesOf: (word: LayoutElement) => GroupLines | null, drawnOf: (picture: LayoutElement) => boolean): F {
   if (![...GROUP_PLATES].some((key) => key.startsWith(`${file.screen_id} `))) return file;
@@ -775,7 +778,30 @@ function plateGroupsIn(screen: string, elements: readonly LayoutElement[], lines
     const pictures = on.filter((k) => !isWord(k.kid));
     const word = words[0];
     if (words.length !== 1 || word === undefined || pictures.length === 0) return;
-    if (word.kid.part !== undefined || word.kid.align !== 'left' || word.kid.size === undefined || word.kid.icon !== undefined) return;
+    if (word.kid.part !== undefined || word.kid.size === undefined || word.kid.icon !== undefined) return;
+    if (word.kid.align !== 'left') {
+      // THE PICTURES OVER THE WORDS (the lead's ruling (C) of Dec 7, 2026, 1:05 PM MT: "a word that shares its plate with a picture stands in the middle of the room the
+      // picture leaves; that room is its container"; his yes of Dec 8, 2026, 11:17 AM MT): a word on more lines than one, set in the middle of its box, every picture
+      // ending over its box, stands by its ink (its first line's capitals' top to its last line's baseline) in the middle of the room from the foot of the lowest
+      // picture the window draws (else the first row of the lit flat face) to the last row of that face. Across it stays where the file lays it, as its pictures do.
+      // Left as laid: a word on one line (the composer's, by its capitals), a word that names a place in its box, a picture that does not end over the word, a room
+      // lower than the ink, lines not known.
+      const lines = linesOf(word.kid);
+      const high = lines === null ? null : capsOf(lines.size, lines.weight);
+      if (lines === null || high === null || lines.lines.length < HALF || word.kid.valign === 'top' || word.kid.valign === 'bottom') return;
+      if (pictures.some((k) => k.kid.picture === undefined || k.kid.part !== undefined || k.box[1] + k.box[3] > word.box[1])) return;
+      const scale = own[3] / row.size[1];
+      const [faceTop, faceFoot] = row.flat ?? [0, 0];
+      const roomTop = Math.max(own[1] + faceTop * scale, ...pictures.filter((k) => drawnOf(k.kid)).map((k) => k.box[1] + k.box[3]));
+      const roomFoot = own[1] + own[3] - faceFoot * scale;
+      const base = baseUnder(lines.line, { rise: Math.round(LINE.rise * lines.size), fall: Math.round(LINE.fall * lines.size), unit: 1 });
+      if (roomFoot - roomTop < high + lines.line * (lines.lines.length - 1)) return;
+      const down = (roomTop + roomFoot) / HALF + lines.line / HALF + high / HALF - base - midY(word.box);
+      if (down === 0) return;
+      laid ??= elements.slice();
+      laid[word.index] = { ...word.kid, box: [word.box[0], word.box[1] + down, word.box[2], word.box[3]] };
+      return;
+    }
     if (pictures.some((k) => k.kid.picture === undefined || k.kid.part !== undefined || k.box[0] + k.box[2] > word.box[0])) return;
     const told = linesOf(word.kid);
     if (told === null || told.ends.length === 0 || told.starts.length === 0) return;

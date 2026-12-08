@@ -299,7 +299,7 @@ describe('the pictures before a plate\'s words and the words are one group in th
     expect(off.filter((o) => Math.abs(o.by) > HAIR).map((o) => `${o.file}: ${o.by.toFixed(2)} px`)).toEqual([]);
   }, GROUPS_MS);
 
-  it('RED CONTROL: a plate of the table whose word is not set left after its pictures (the pictures over the words) is left as the file lays it', () => {
+  it('RED CONTROL: a plate of the table whose word is not set left after its pictures (the pictures over the words) is left across as the file lays it', () => {
     const others = plates.filter((p) => !p.group);
     const moved = others.flatMap((p) => {
       const px = p.plate.rect.width / p.laid.plate[2];
