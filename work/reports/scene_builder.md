@@ -4,6 +4,60 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE DEAD ITEM OF A BIG BODY SAYS THE BIT OF ITS OPENING (the lead's order of Dec 8, 3:31 AM MT; written Dec 8, 4:03 AM MT by my clock)
+
+THE HAND-IN: 8993eec9c4b3af5ba7af1e96041a2e26c9a32432 on scene-dead (pushed as agent/scene-dead), ONE row over main
+17fae1689f179d3a9914e6574024154ef6e00274. Red first: its parent 1d2738a6d2fed03d0da8e71e571ea1667fe7fdff. The commit
+over it holds this file alone.
+- THE FIELD AND ITS VALUES: `flags`, the bit `open` (FLAG.open, 32, "A boss in its opening"), set or not set. No new
+  field and no line of the item's type (WorldItem, src/contracts/world.ts, the contract's builder's file). The word
+  of `state` is NOT laid on a dead item: it says 'aloft' there alone, as before (the lead's yes of 3:34 AM MT).
+- bodies.ts: the scene's memory of a living body keeps `open` (the fight of the state is open and the body is the
+  fight's own, `enemyId`: the very condition of its living item's bit), looked at once a tick after the tick's
+  events; DeadBody.open is that word at the last tick the scene saw it alive. A part that fell with its boss says
+  none.
+- model.ts, layDead: one line, the bit on the dead item where DeadBody.open is true.
+- WHOSE ITEM: the fight's own body alone, so a giant, a boss and a lord; no other body's item says the bit, living
+  or dead. An opening that began on the very tick of the death is not seen (as a Freeze is not).
+- The scene chooses no pose and paints nothing.
+
+MEASURED (3:36 to 4:02 AM MT):
+- Red first, on 1d2738a6: tests/scenes/level/dead-open.test.ts, 10 tests, 6 failed and 4 passed; tsc 0.
+- On 8993eec9: `npx tsc --noEmit` 0. My list (tests/scenes/level, tests/world/effects, no-clock, world-looks,
+  groups, hold-still-reader): 252 files passed; 1,851 passed, 5 expected fail, 3 skipped; 627 s. `npm run build`
+  0: 996 files, 158,164,031 bytes. `git diff 17fae168 HEAD --stat`: bodies.ts, model.ts and the new test, 3 files;
+  nothing of src/data/MANIFEST.json, replays, judged, public or config. No ride stored by me.
+- THE STORED RIDES: none moves. The 15 rides the judged views name, played again on this tree
+  (out/work/scene/judged-dead-open.mjs, my own, git ignores it): every checkpoint the same on all 15. STATED for
+  the 6 of replays/: the cure moves no rule and no data.
+- HOW OFTEN IT HAPPENS: in those 15 rides 19 big bodies are killed, 7 of them in their opening (the Ogre 3 times,
+  the Giant Boar Raider twice, the Warchief once, the Badger once).
+- THE RECORDINGS: of the 37 judged views that are set (31 stills, 6 clips), none of the stills and ONE clip has a
+  big body dead of its opening on the list inside it: arsenal clip (wide, LA1.1, steps 0 to 44,117), the Giant
+  Boar Raider killed at step 26,371 and listed 68 ticks.
+
+WHAT CHANGES FOR A PLAYER TODAY, STATED (read, no picture made): the big bodies' painters hold, through the short
+freeze of a death, "the pose the body had on that tick" by the item's own words (src/world/bodies/big/big.ts
+l.488; layered.ts l.190, fox.ts l.249 and badger.ts l.336 the same way), and with the bit and no state that is
+the opening's key (big.ts l.403). So from this sha the freeze of a body killed in its opening holds its opening's
+key where it held the standing one; after the freeze the death keys play as before, until the giants' painter
+lays his fall. lord.ts (l.223) and battlement.ts (l.361) do not read the bit on a dead item.
+
+A SENTENCE FOR THE CONTRACT (the contract's builder lays it, not I; src/contracts/world.ts, at `state`, the
+paragraph "On a dead body"): "A dead body's item says the bit `open` of `flags` where its fight was open on it at
+the last tick the scene saw it alive (the fight's own body: a giant, a boss, a lord); it says no word of `state`
+for it."
+
+NOT MEASURED: any picture (no sheet was asked; the pose is the painters'); the tests of src/world/bodies (not my
+list; they lay their own items); a lord or a real giant killed in a ride of the rules in my test (the test sets
+the demo scene's fight by hand: its giant, its boss, its boss with the health class Lord).
+READ ANEW before I began (the order): AGENTS.md in the parts that bind a builder, kit/PROGRESS.md's Status,
+kit/addenda/README.md's last rows, kit/shared/HOUSE-RULES.md's rules. MEASURED: `git diff d84a114e 17fae168 --stat`
+over AGENTS.md, kit/PROGRESS.md, kit/addenda and kit/shared is empty. NOT read whole: kit/PROGRESS.md (2.5 MB) and
+the 48 addenda.
+Free disk: 1,260 MB (1,407 before the fetch).
+
+
 ## THE HOOF DUST READS holdStillKept (the lead's order of Dec 7, 3:19 PM MT; written Dec 7, 3:40 PM MT by my clock)
 
 THE HAND-IN: 7f70de04d79e0eb5da6ae539b17130b1ad5c5d16 on scene-hoof, ONE row over the read of Enemy.tougher
