@@ -14,16 +14,24 @@
 //   - (c) a hit and a root change no entry (l.28, "A normal flinch does not cancel or aim a strike"; "Root
 //     stops a regular's or elite's travel, not its tell");
 //   - a card that lays its mark in its tell has no entry (its hazard stands in state.hazards already);
-//   - the call changes nothing: the same ride with and without a reader asking it every step.
+//   - the call changes nothing: the same ride with and without a reader asking it every step;
+//   - NOTHING OF THE ENEMIES' HURTS UNSAID (the lead's line of Dec 7, 2026, 9:13 PM MT: "Elites with no entry
+//     is a search alone, so UNKNOWN until a test reads it"): every hurting hazard of the enemies' that first
+//     stands live either stood in its tell before, or was said by an entry on the tick before with its
+//     liveAt, its endAt and a shape that holds it. Read for every body the director's elite slots name on
+//     any level, each beside the rider, and on the real loop's ride. An elite has an entry exactly where
+//     its strike lays a shape its tell did not lay: the elites of the Skirmisher's bodies (their Bolt line
+//     is a hazard spent at the tell's end that never hurts, skirmisher.ts), and no other.
 // Which cards lay no mark is read from the data's cards; every time is a card's own.
 import { describe, expect, it } from 'vitest';
-import { attackCardForm, enemyCards, settingNumber } from '../../../src/data/index';
-import { hashState, sharedStatus } from '../../../src/sim/contract/index';
-import type { Enemy, EnemyForm, Hazard, HazardShape, State, ToldBlow } from '../../../src/sim/contract/index';
+import { attackCardForm, enemyCards, levels, settingNumber } from '../../../src/data/index';
+import { hashState, levelId, sharedStatus } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm, Hazard, HazardShape, LevelId, State, ToldBlow } from '../../../src/sim/contract/index';
+import { eliteSlots } from '../../../src/sim/director/index';
 import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { handOf } from '../../../src/sim/enemies/hands';
 import { has, num } from '../../../src/sim/enemies/reads';
-import { makeBed as makeRide } from '../director/driver';
+import { LEVEL_RIDE_LIMIT_MS, makeBed as makeRide } from '../director/driver';
 import { VIEW_OF_ONE, cardOf, closerViews, first, makeBed, nearOf, toItsSide } from './driver';
 import type { Bed } from './driver';
 
@@ -44,6 +52,10 @@ const SLACK = 1e-9;
 const HALF = 1 / 2;
 /** The seed of the ride with and without a reader: a seed is no number of the game. */
 const RIDE_SEED = 20261207;
+/** The seconds an elite is watched beside the rider: a length of the test's own, no number of the game. */
+const WATCH_S = 45;
+/** The share of the view's height an elite is set down from the rider: the test's own. */
+const QUARTER = 1 / 4;
 
 /** The module's call, asked twice: the same answer both times, and nothing of the state moved by it. */
 function ask(state: State, ctx: Bed['ctx']): ToldBlow[] {
@@ -196,6 +208,44 @@ function holds(ride: Ride, shot: boolean): { tells: Seen[]; lay: Seen } {
   return { tells, lay };
 }
 
+/** What a reader of state.hazards and of the call holds from tick to tick: the hazards it has seen, and the call's last answer. */
+interface Reader {
+  /** Each hazard seen, by its id: the phase it was first seen in. */
+  known: Map<number, Hazard['phase']>;
+  /** The call's answer on the tick before. */
+  before: ToldBlow[];
+  /** The hurting hazards that first stood live with no tell of their own before, each said by an entry. */
+  said: Hazard[];
+  /** The hurting hazards that first stood in their tell. */
+  marked: Hazard[];
+}
+const reader = (): Reader => ({ known: new Map(), before: [], said: [], marked: [] });
+
+/**
+ * One tick of that reader, after the step: the hurting hazards of the enemies' that first stand live now
+ * and stood in no tell before, and that no entry of the tick before said (its maker, its liveAt, its endAt,
+ * and, of a capsule, a shape that holds it as it stands after this tick's move: a lane is trimmed and a
+ * shot has flown a step by then). Empty where nothing hurts unsaid. `now`: the call's answer of this tick.
+ */
+function unsaid(state: State, r: Reader, now: ToldBlow[]): string[] {
+  const out: string[] = [];
+  for (const h of state.hazards) {
+    if (r.known.has(h.id)) continue;
+    r.known.set(h.id, h.phase);
+    // A hazard that never hurts (a reservation, a slowing patch, a solid to rise) is no blow.
+    if (h.owner !== 'enemies' || h.effect !== undefined) continue;
+    if (h.phase === 'tell') r.marked.push(structuredClone(h));
+    if (h.phase !== 'live') continue;
+    const shape = h.shape;
+    const by = r.before.some((b) => b.ownerId === h.ownerId && b.liveAt === h.liveAt && b.endAt === h.endAt
+      && (!isCapsule(shape) || !isCapsule(b.shape) || lies(shape, b.shape)));
+    if (by) r.said.push(structuredClone(h));
+    else out.push(`tick ${state.clock.tick}: ${h.attack} of the body ${h.ownerId} hurts from ${h.liveAt} to ${h.endAt} with no tell and no entry before`);
+  }
+  r.before = now;
+  return out;
+}
+
 describe('toldBlows: the blow to come of a body in the tell of a card that lays no mark', () => {
   const probe = makeBed(undefined, VIEW_OF_ONE);
   const rows = probe.data.tables.rosters.flatMap((land) => land.bodies
@@ -331,30 +381,104 @@ describe('toldBlows: the blow to come of a body in the tell of a card that lays 
     }
   });
 
-  it('the call changes no state: the same ride of the real loop with and without a reader asking it every step', () => {
+  /**
+   * The ride of the real loop, half a level, once without a reader and once with one that asks the call
+   * after the enemies' move of every tick, as the boss asks it; ridden once for the two tests that read it.
+   */
+  interface Rides { without: string[]; withReader: string[]; entries: number; faults: string[]; r: Reader }
+  let ridden: Rides | undefined;
+  function rides(): Rides {
+    if (ridden) return ridden;
     let entries = 0;
-    const reader = { ...enemies, move: (state: State, ctx: Bed['ctx']): void => {
+    let answer: ToldBlow[] = [];
+    const asking = { ...enemies, move: (state: State, ctx: Bed['ctx']): void => {
       enemies.move(state, ctx);
-      // As the boss asks it: after the enemies' move of the tick.
-      entries += enemies.toldBlows!(state, ctx).length;
+      answer = structuredClone(enemies.toldBlows!(state, ctx)) as ToldBlow[];
+      entries += answer.length;
     } };
     const plain = makeRide({ seed: RIDE_SEED, start: { fieldZoomStart: VIEW_OF_ONE } });
-    const read = makeRide({ seed: RIDE_SEED, start: { fieldZoomStart: VIEW_OF_ONE }, modules: { enemies: reader } });
+    const read = makeRide({ seed: RIDE_SEED, start: { fieldZoomStart: VIEW_OF_ONE }, modules: { enemies: asking } });
     const length = plain.sim.data.level(plain.state.meta.start.level).lengthS * HALF;
-    const marks = (bed: ReturnType<typeof makeRide>): string[] => {
+    const marks = (bed: ReturnType<typeof makeRide>, each?: (state: State) => void): string[] => {
       const out: string[] = [];
       // A checkpoint a second of the wave clock, and one at the end.
       bed.toWave(length, (state) => {
         if (state.clock.tick % bed.sim.data.stepHz === 0) out.push(`${state.clock.tick}:${hashState(state)}`);
+        each?.(state);
       });
       out.push(`${bed.state.clock.tick}:${hashState(bed.state)}`);
       return out;
     };
     const without = marks(plain);
-    const withReader = marks(read);
+    // The ride with the reader is read as a way-out check reads it: the hazards of each tick, and the answer.
+    const r = reader();
+    const faults: string[] = [];
+    const withReader = marks(read, (state) => void faults.push(...unsaid(state, r, answer)));
+    ridden = { without, withReader, entries, faults, r };
+    return ridden;
+  }
+
+  it('the call changes no state: the same ride of the real loop with and without a reader asking it every step', () => {
+    const { without, withReader, entries } = rides();
     expect(without.length).toBeGreaterThan(1);
     expect(withReader).toEqual(without);
     // The reader was answered on that ride: the clause is no empty one.
     expect(entries).toBeGreaterThan(0);
+  }, LEVEL_RIDE_LIMIT_MS);
+
+  it('on that ride of the real loop nothing of the enemies\' hurts unsaid: each hazard that first stands live stood in its tell, or an entry said it the tick before', () => {
+    const { faults, r } = rides();
+    expect(faults).toEqual([]);
+    // Both kinds of warning were read on it: blows said by an entry alone, and blows that stood in their tell.
+    expect(r.said.length).toBeGreaterThan(0);
+    expect(r.marked.length).toBeGreaterThan(0);
+  }, LEVEL_RIDE_LIMIT_MS);
+});
+
+describe('toldBlows and the elites: nothing of an elite hurts unsaid, and an elite has an entry only for a shape its tell did not lay', () => {
+  const probe = makeBed(undefined, VIEW_OF_ONE);
+  /** Every body and form the director's elite slots name on any level, each with the first level that names it. */
+  const slots = new Map<string, { body: DataId; form: EnemyForm; level: LevelId }>();
+  for (const land of levels) {
+    for (const row of land.levels) {
+      const level = levelId({ land: land.number, level: row.level });
+      for (const slot of eliteSlots(probe.data, probe.data.level(level))) {
+        const key = `${slot.body} (${slot.form})`;
+        if (!slots.has(key)) slots.set(key, { body: slot.body, form: slot.form, level });
+      }
+    }
+  }
+
+  it('the slots name elites of every land', () => {
+    expect(new Set([...slots.values()].map((s) => probe.data.level(s.level).landCode)).size).toBe(levels.length);
+  });
+
+  it.each([...slots.keys()])('%s', (key) => {
+    const slot = slots.get(key)!;
+    const bed = makeBed(undefined, VIEW_OF_ONE, slot.level);
+    const rider = bed.state.rider.pos;
+    const e = bed.put(slot.body, slot.form, { x: rider.x + bed.state.view.h * QUARTER, y: rider.y });
+    const r = reader();
+    const faults: string[] = [];
+    let entries = 0;
+    bed.step(bed.ctx.ticks(WATCH_S), () => {
+      const now = ask(bed.state, bed.ctx);
+      entries += now.filter((b) => b.ownerId === e.id).length;
+      faults.push(...unsaid(bed.state, r, now));
+    });
+    expect(faults).toEqual([]);
+    const own = (h: Hazard): boolean => h.ownerId === e.id;
+    // The elite attacked in the watch: the clause is no empty one.
+    expect(r.said.filter(own).length + r.marked.filter(own).length).toBeGreaterThan(0);
+    // It has entries exactly where a hurting shape of its own first stood live with no tell of its own
+    // (the contract: no entry of a card that lays its mark, "an entry would count it twice").
+    expect(entries > 0).toBe(r.said.some(own));
+    // Such an elite is of a body whose regular shoots: the hand that plays that regular plays the elite, and
+    // the regular's card is a missile by the data's form of it. No other hand of an elite says a blow.
+    if (entries > 0) {
+      const regular = probe.put(slot.body, 'regular', { x: 0, y: 0 });
+      expect(handOf(e)).toBe(handOf(regular));
+      expect(MISSILES).toContain(attackCardForm('behaviours', cardsOf(probe, regular)[0]!));
+    }
   });
 });
