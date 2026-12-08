@@ -38,6 +38,15 @@
 //
 // THE LAW (3): WHAT IS LAID OF A CUT RING'S LINE PAINTS NO DEVICE PIXEL IN A COLOUR THE WHOLE LINE DOES NOT
 // PAINT IT IN. RED on the day it was written, at every rounding: the count is said in the failing clause.
+// GREEN since the cure of that day (edge-fade.ts, "ON THE RING'S OWN CORNERS"; the lead's word of 4:09 PM MT).
+//
+// A LANE'S ROUNDS (the row named with MARKS 120: "law 3 on a lane's round ends held by a test"): the round
+// ends of a lane, and the round corners of a lane with square ends, are sectors of the scene too, and the
+// cure lays them as it lays a cone's far side. The clauses were written on the cure's tree and were GREEN
+// at once; that they can be red was MEASURED on Dec 7, 2026 by one run of this file with the cure undone by
+// hand (edge-fade.ts, roundOf giving null; restored after): 36 of the 37 clauses red, the lane's twelve
+// among them (stray pixels over the four places: round ends 83 to 85 on the computer and 131 to 132 on the
+// upright phone; square ends 60 to 66 and 85 to 91).
 //
 // The sizes and places here are the test's own and reach no picture of the game.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -194,12 +203,21 @@ function strays(mark: WorldItem, px: number, points: number, box: LaidBox, parts
 }
 
 describe('what is laid of a cut ring\'s line paints no device pixel in a colour the whole line does not paint it in (law 3), by the outlines the scene makes', () => {
-  // Marks with a ring's part in their line: a disk, a ring, a cone (its far side), a ring with its gap.
-  const MARKS: Record<string, { mark: WorldItem; r: number }> = {
+  // Marks with a ring's part in their line: a disk, a ring, a cone (its far side), a ring with its gap; and
+  // (the row named with MARKS 120: "law 3 on a lane's round ends held by a test") a lane with round ends
+  // and one with square ends, whose corners are rounds: the body stands about the lane's FAR END, the ways
+  // counted from the lane's own way, so far from the end's middle (`r`) that its box crosses the round end,
+  // and the corners of the square one.
+  const LANE = { x2: AT.x + 1.6, y2: AT.y + 0.6, size: 0.3 } as const;
+  const LANE_WAY = Math.atan2(LANE.y2 - AT.y, LANE.x2 - AT.x);
+  const FAR = { about: { x: LANE.x2, y: LANE.y2 }, from: LANE_WAY } as const;
+  const MARKS: Record<string, { mark: WorldItem; r: number; about?: { x: number; y: number }; from?: number }> = {
     'a disk': { mark: item('hazard', { look: 'circle.Hit', ...AT, size: 1.3, ...LIVE }), r: 1.3 },
     'a ring': { mark: item('hazard', { look: 'ring.Heavy', ...AT, size: 1.5, size2: 0.6, ...LIVE }), r: 1.5 },
     'a cone': { mark: item('hazard', { look: 'sector.Hit', ...AT, size: 1.5, angle: 0.5, arc: 0.6, ...LIVE }), r: 1.5 },
     'a ring with its gap': { mark: item('hazard', { look: 'sector.Heavy', ...AT, size: 2.4, size2: 1.3, angle: 2.2, arc: 2.75, ...LIVE }), r: 2.4 },
+    'a lane with round ends': { mark: { ...item('hazard', { look: 'capsule.Hit', ...AT, ...LANE, ...LIVE }), mark: 'boltLine' } as WorldItem, r: LANE.size, ...FAR },
+    'a lane with square ends': { mark: item('hazard', { look: 'capsule.Heavy', ...AT, ...LANE, ...LIVE }), r: LANE.size * 2, ...FAR },
   };
   // The test's own: the ways round the mark's middle (radians, from the mark's own way) at which the body's middle stands on the outer rim.
   const WAYS = [-0.41, -0.13, 0.08, 0.37] as const;
@@ -208,15 +226,15 @@ describe('what is laid of a cut ring\'s line paints no device pixel in a colour 
   const ROUNDINGS: [string, number][] = [['the outlines as made', 0], ['every corner rounded to a 16th of a device pixel', 16], ['every corner rounded to a 256th of a device pixel', 256]];
 
   for (const [window, px, points] of WINDOWS) {
-    for (const [name, { mark, r }] of Object.entries(MARKS)) {
+    for (const [name, { mark, r, about, from }] of Object.entries(MARKS)) {
       for (const [rounding, parts] of ROUNDINGS) {
         it(`${name}, on ${window}, ${rounding}: with a body on its outer rim no device pixel is laid in a colour the whole lines do not lay it in`, () => {
           const counted: string[] = [];
           let sum = 0;
           let cuts = 0;
           for (const way of WAYS) {
-            const a = mark.angle + way;
-            const got = strays(mark, px, points, bodyAt(mark.x + Math.cos(a) * r, mark.y + Math.sin(a) * r), parts);
+            const a = (from ?? mark.angle) + way;
+            const got = strays(mark, px, points, bodyAt((about ?? mark).x + Math.cos(a) * r, (about ?? mark).y + Math.sin(a) * r), parts);
             expect(got.asked, 'the listing less the box lays lines on device pixels').toBeGreaterThan(0);
             if (got.cut) cuts++;
             sum += got.all;
