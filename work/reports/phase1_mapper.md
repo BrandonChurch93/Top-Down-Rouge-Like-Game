@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 189 in work, not committed: three mails held for it, three rows read on main and found closed (4:05 PM MT, Dec 8, 2026)
+
+- NOTHING IS HANDED IN BY THIS BLOCK. Rev 188 (bdb02e014ab72030f28b32a3d729f1402c2e922b) is my newest hand-in; the lead's mail of 4:00 PM MT says it is received.
+- MAILS HELD FOR REV 189, each saved word for word: the bodies' builder's of 3:53 PM MT (his 15 open rows read against main), the contract's builder's of 3:58 PM MT (the lead changed the order of O2133), and the lead's of 4:00 PM MT (things 94 to 96). MY PICK: one rev for the three, not three.
+- MEASURED by the list's own script, on the rows as the three mails leave them (not committed; these counts move if another mail is laid before the stamp): 1,108 open rows of 2,137 ids; 2 new (O2136, the third screens' helper's; O2137, the prober's); 3 closed (O1143, O1479, O689); 4 under another wait (O1329 on Brandon; O1604, O2133, O2134 on the lead). By what a row waits on: the lead 377, nothing 372, another owner 183, Brandon 73, not owed 72, UNKNOWN 29, the data 2.
+- THE THREE CLOSED, each on the bodies' builder's read and on a read of mine of main c367cc5158ffb162fb0c11c1d3a884822a9460e4 by `git show` and `git ls-tree`, the test of main named, read and NOT RUN (the lead's rule of 9:25 PM MT, Dec 6): O1143 (`tests/world/bodies/heavy.test.ts` names the row by its id twice; `tests/world/bodies/rammer-line.test.ts`; the list `held` is empty), O1479 (`tests/world/bodies/battlement.test.ts`), O689 (`tests/world/bodies/frozen.test.ts`; the older sheets not made anew by their owner's pick, which I say to the lead). MY PICK on the two others he names done: O1329 stays for Brandon's word, since no test holds a sheet; O1222 stays for the telling of a long hold's end, which its owner names not begun.
+- THING 94 (STATED by the lead): his ruling that grew the top strip is out; the trial has a cured head, 8d3a343f0235b216f9b64c8d69a96586ac76c4ff on `trial/t60p` (MEASURED by `git ls-remote` at 4:01 PM MT; not in my clone, not fetched). O2133 and O2134 now close when their files are green on the cured head, by the lead's line to me of each owner's run. My mails of 3:56 PM MT to the contract's builder and the lords' builder told each the order as rev 188 laid it, ten minutes after the lead had changed it and before I knew; the lead's word to them stands over mine.
+- THINGS 95 AND 96: a new row each. For thing 96 the lead asks whether a row of mine holds it: none does (searched by its figures and its words through every row); the nearest are O1893, O2025, O2098, O2108 and O2054, each another thing.
+- Free disk 1312 MB (MEASURED by `df`). No fetch made.
+- NOT RUN: the whole npm test, tsc, the build. NOT DONE: rev 189 itself (its state and its file are not yet written); my own list on its sha; the mails to the owners of its new rows.
+
 ## OWED rev 188 handed in: bdb02e014ab72030f28b32a3d729f1402c2e922b, the lead's things 91 to 93 and the third screens' helper's table laid, four new rows (3:55 PM MT, Dec 8, 2026)
 
 - THE HAND-IN: OWED rev 188 is bdb02e014ab72030f28b32a3d729f1402c2e922b on `agent/phase2-map`, stamped 3:46 PM MT, pushed at 3:54 PM MT and mailed to the lead in the one line he asked for.
