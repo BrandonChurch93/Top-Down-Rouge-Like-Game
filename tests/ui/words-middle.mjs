@@ -55,13 +55,19 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
   const partOf = (c) => (c.piece ? c.piece.part + (c.piece.state ? `.${c.piece.state}` : '') : 'filled shape');
   const seen = (c) => c.kind !== 'text' && (c.alpha ?? 1) > 0 && ((c.piece !== undefined && c.piece !== null) || (c.fill?.alpha ?? 0) >= SEEN_ALPHA);
   const aside = {};
-  const count = (why, n = 1) => { aside[why] = (aside[why] ?? 0) + n; };
+  // What is set aside is counted by its reason; of the words under a shade, apart too (`dim`), so that a check may say what it did not judge there.
+  const dim = {};
+  let now = false;
+  const count = (why, n = 1, shaded = now ? n : 0) => { aside[why] = (aside[why] ?? 0) + n; if (shaded > 0) dim[why] = (dim[why] ?? 0) + shaded; };
   const found = new Map();
   /** By container: the rooms of its words that are set aside (a row of it is then not all of its rows). */
   const lost = new Map();
-  const lose = (cont, t) => { if (cont !== null) lost.set(cont[0], [...(lost.get(cont[0]) ?? []), t.rect]); };
+  /** By container: whether a word of it is hidden by a thing drawn over it (what is left is then not the whole of what it carries). */
+  const hidden = new Set();
+  const lose = (cont, t, under = false) => { if (cont !== null) { lost.set(cont[0], [...(lost.get(cont[0]) ?? []), t.rect]); if (under) hidden.add(cont[0]); } };
   for (const k of inks) {
     const n = k.n; const t = items[n]; const tr = t.rect;
+    now = false;
     if (k.out) { count('out of the window'); continue; }
     const mx = tr.x + tr.width / HALF; const my = tr.y + tr.height / HALF;
     let cont = null;
@@ -80,7 +86,23 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       cont = [j, kd]; break;
     }
     const base = cont ? area(items[cont[0]].rect) : HALF * HALF * area(tr);
-    if (items.slice(n + 1).some((c) => seen(c) && meets(c.rect, tr) && area(c.rect) >= base)) { lose(cont, t); count('under a thing drawn over them'); continue; }
+    // WHAT IS DRAWN OVER THE WORD: a thing as large as its container or larger, drawn after it, that holds the middle of its room or meets its ink (a
+    // plate whose edge only reaches into the room hides nothing of the word). A SHADE is a filled shape that is no piece, part seen through, over the
+    // whole room: the word under shades alone is read through them (the measure in the page lowers its levels by what the shades leave of the light) and
+    // judged as any other; under anything else it is set aside.
+    // Where the word stands: its ink as read, and over it the rows up to where a capital of its size and weight begins over its line (what hides the head of a word
+    // leaves its ink read from under it: the ink as read does not meet what hides it). A word on several lines, or of a face with no table, by its ink alone.
+    const face = faces?.[String(t.weight)];
+    const head = k.ink && face !== undefined && face !== null && (t.told?.length ?? 1) <= 1 ? Math.min(k.ink[1], k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1)) : k.ink?.[1];
+    const ir = k.ink ? { x: k.ink[0], y: head, width: k.ink[2] - k.ink[0], height: k.ink[3] - head } : tr;
+    const covers = items.slice(n + 1).filter((c) => seen(c) && area(c.rect) >= base && (holds(c.rect, mx, my) || meets(c.rect, ir)));
+    const shade = (c) => !c.piece && (c.fill?.alpha ?? 0) * (c.alpha ?? 1) < 1 && within(tr, c.rect);
+    if (covers.some((c) => !shade(c))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
+    // What is drawn after a shade lies on the shade, not on the word's container: where it meets the word's ink the word is hidden in part, and set aside.
+    const shaded = covers.length > 0 ? items.indexOf(covers[0]) : -1;
+    now = shaded >= 0;
+    if (shaded >= 0 && items.slice(shaded + 1).some((c) => seen(c) && !shade(c) && meets(c.rect, ir))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
+    if (shaded >= 0 && k.none) { lose(cont, t); count('under a shade, too dim to read'); continue; }
     if (k.none) { lose(cont, t); count('no ink found'); continue; }
     if (t.clip && !within(tr, t.clip)) { count('cut by the window of a list'); continue; }
     if (cont === null || area(items[cont[0]].rect) >= GROUND_SHARE * W * H) { count('bare words'); continue; }
@@ -94,19 +116,20 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     if (HANGING.includes(t.text.trim())) { count('a lone capital with a tail'); continue; }
     const key = `${cont[0]} ${cont[1]}`;
     if (!found.has(key)) found.set(key, { j: cont[0], kd: cont[1], words: [] });
-    found.get(key).words.push([k, t]);
+    found.get(key).words.push([k, t, shaded]);
   }
+  now = false;
   const rows = [];
   for (const { j, kd, words } of found.values()) {
     const c = items[j]; const cr = c.rect; const part = partOf(c);
-    if ((c.clip && !within(cr, c.clip)) || words.some(([, t]) => t.clip && !within(cr, t.clip))) { count('on a plate cut by the window of a list', words.length); continue; }
+    if ((c.clip && !within(cr, c.clip)) || words.some(([, t]) => t.clip && !within(cr, t.clip))) { count('on a plate cut by the window of a list', words.length, words.filter(([, , shaded]) => shaded >= 0).length); continue; }
     const by = cr.y + cr.height / HALF;
     // The rows of the container: words whose inks share their rows.
     const groups = [];
-    for (const [k, t] of [...words].sort((a, b) => a[0].ink[0] - b[0].ink[0])) {
+    for (const [k, t, shaded] of [...words].sort((a, b) => a[0].ink[0] - b[0].ink[0])) {
       let g = groups.find((o) => Math.min(k.ink[3], o.y1) - Math.max(k.ink[1], o.y0) > ONE_ROW_SHARE * Math.min(k.ink[3] - k.ink[1], o.y1 - o.y0));
       if (g === undefined) { g = { words: [], y0: k.ink[1], y1: k.ink[3] }; groups.push(g); }
-      g.words.push([k, t]); g.y0 = Math.min(g.y0, k.ink[1]); g.y1 = Math.max(g.y1, k.ink[3]);
+      g.words.push([k, t, shaded]); g.y0 = Math.min(g.y0, k.ink[1]); g.y1 = Math.max(g.y1, k.ink[3]);
     }
     const Y0 = Math.min(...groups.map((g) => g.y0)); const Y1 = Math.max(...groups.map((g) => g.y1));
     // A row whose container holds another row that is set aside is not the whole of what the container carries.
@@ -132,7 +155,9 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const x0 = Math.min(...ws.map(([k]) => k.ink[0])); const x1 = Math.max(...ws.map(([k]) => k.ink[2]));
       const dy = (y0 + y1) / HALF - by;
       // A picture over or under the word on the same container (a lock under a number, a seal over a name): the two share it.
-      const stack = block ? [] : items.slice(j + 1).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && p.piece && !partOf(p).startsWith('bar.') && area(p.rect) < PICTURE_SHARE * area(cr)
+      // Under a shade, only what is drawn before the shade: what is drawn after lies on the shade.
+      const upto = Math.min(...ws.map(([, , shaded]) => (shaded >= 0 ? shaded : items.length)));
+      const stack = block ? [] : items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && p.piece && !partOf(p).startsWith('bar.') && area(p.rect) < PICTURE_SHARE * area(cr)
         && p.rect.x < x1 && p.rect.x + p.rect.width > x0 && (p.rect.y >= y1 - OFF_PX || p.rect.y + p.rect.height <= y0 + OFF_PX)
         && cr.y - OFF_PX <= p.rect.y + p.rect.height / HALF && p.rect.y + p.rect.height / HALF <= cr.y + cr.height + OFF_PX && cr.x <= p.rect.x + p.rect.width / HALF && p.rect.x + p.rect.width / HALF <= cr.x + cr.width);
       const overs = stack.map((p) => `${partOf(p)} ${[p.rect.x, p.rect.y, p.rect.width, p.rect.height].join(' ')}`);
@@ -158,12 +183,16 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const text = ws.map(([, t]) => t.text).join(block ? ' / ' : ' + ');
       const low = !LETTER.test(text) || (block && ws.some(([, t]) => !LETTER.test(t.text)));
       const cls = kd === 'plate' ? 'P' : small ? 'S' : '-';
-      const judged = !low && !partial && !panel && cls !== '-' && (block || groups.length === 1);
-      if (!judged) count(low ? 'no letter or figure' : panel ? 'on a container that holds a plate beside the word' : partial ? 'one row of a container whose other row is set aside' : 'in a box of several rows that is no plate');
-      rows.push({ text, part, kind: kd, block, stacked, size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, readings: downs.map((d) => Math.round((d + shift) * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX });
+      // The rows together, where a word of the container is hidden by a thing drawn over it, are not the whole of what it carries.
+      const cut = block && hidden.has(j);
+      const judged = !low && !partial && !cut && !panel && cls !== '-' && (block || groups.length === 1);
+      // Under a shade, counted apart once: a row of a plate whose rows are read together is counted with them, not alone.
+      const under = ws.some(([, , shaded]) => shaded >= 0) && (block || kd !== 'plate' || groups.length === 1) ? 1 : 0;
+      if (!judged) count(low ? 'no letter or figure' : panel ? 'on a container that holds a plate beside the word' : partial || cut ? 'one row of a container whose other row is set aside' : 'in a box of several rows that is no plate', 1, under);
+      rows.push({ text, part, kind: kd, block, stacked, shade: ws.some(([, , shaded]) => shaded >= 0), size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, readings: downs.map((d) => Math.round((d + shift) * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX });
     }
   }
-  return { rows, aside };
+  return { rows, aside, dim };
 }
 
 export const OFF = OFF_PX;

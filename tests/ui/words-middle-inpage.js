@@ -27,7 +27,7 @@
     return c.getImageData(0, 0, pad.width, pad.height);
   };
   const open = async (id, mo, live, noWords) => { globalThis.__noWords = noWords; if (live) window.game.openLive(id, mo); else window.game.openScreen(id, mo); await window.game.draw(); };
-  const THR = 24, SHARE = 0.3, CAP_SHARE = 0.08, BASE_SHARE = 0.35, STEP = 40, WINDOW = 12, SMOOTH = 2, FAR = 600, SAMPLES = 24;
+  const LINES_FROM = 1.5, THR = 24, THR_LEAST = 4, STEP_LEAST = 6, SHARE = 0.3, CAP_SHARE = 0.08, BASE_SHARE = 0.35, STEP = 40, WINDOW = 12, SMOOTH = 2, FAR = 600, SAMPLES = 24;
   globalThis.__measure = async (id, mo, live, other, before) => {
     await open(other[0], other[1], false, false);
     await open(id, mo, live, false);
@@ -55,6 +55,18 @@
       // The rooms of the other words that reach into the margin: their ink is not this word's.
       const others = texts.filter((t) => t.n !== n).map((t) => t.it.rect).filter((r) => r.x < x1 && r.x + r.width > x0 && r.y < y1 && r.y + r.height > y0);
       const own = it.rect;
+      // UNDER A SHADE (a filled shape that is no piece, part seen through, drawn after the word over its whole room): what is left of the light of the
+      // word and of its ground is one less the shade's cover, of each shade in turn; the levels the measure asks of a letter and of a step of the paint
+      // are that much lower, so the word is read as it would be with no shade.
+      // The word's own colour is seen through the same shades: each takes it that far toward the shade's colour (a dark word on gold is darker than its
+      // ground under a shade too; told by its colour as carried, it would be read as its own raised edge).
+      const lum = (c) => ((c >> 16) & 255) * 0.299 + ((c >> 8) & 255) * 0.587 + (c & 255) * 0.114;
+      let light = 1, seen = typeof it.color?.color === 'number' ? lum(it.color.color) : null;
+      for (const c of items.slice(n + 1)) {
+        const cover = c.kind === 'text' || c.piece ? 0 : (c.fill?.alpha ?? 0) * (c.alpha ?? 1);
+        if (cover > 0 && cover < 1 && c.rect.x <= own.x && c.rect.y <= own.y && c.rect.x + c.rect.width >= own.x + own.width && c.rect.y + c.rect.height >= own.y + own.height) { light *= 1 - cover; if (seen !== null) seen = seen * (1 - cover) + lum(c.fill?.color ?? 0) * cover; }
+      }
+      const thr = Math.max(THR_LEAST, THR * light), step = Math.max(STEP_LEAST, STEP * light);
       const inOwn = (x, y) => x >= own.x && x < own.x + own.width && y >= own.y && y < own.y + own.height;
       const overl = others.filter((r) => r.x < own.x + own.width && r.x + r.width > own.x && r.y < own.y + own.height && r.y + r.height > own.y).length;
       let max = [0, 0], cnt = [0, 0], ground = 0;
@@ -63,7 +75,7 @@
         if (!inOwn(x + 0.5, y + 0.5) && others.some((r) => x + 0.5 >= r.x && x + 0.5 < r.x + r.width && y + 0.5 >= r.y && y + 0.5 < r.y + r.height)) continue;
         const p = (y * W + x) * 4;
         const dd = Math.max(Math.abs(a[p] - b[p]), Math.abs(a[p + 1] - b[p + 1]), Math.abs(a[p + 2] - b[p + 2]));
-        if (dd <= THR) continue;
+        if (dd <= thr) continue;
         const k = a[p] * 0.299 + a[p + 1] * 0.587 + a[p + 2] * 0.114 >= b[p] * 0.299 + b[p + 1] * 0.587 + b[p + 2] * 0.114 ? 0 : 1;
         const q = (y - y0) * (x1 - x0) + (x - x0);
         d[q] = dd; cls[q] = k + 1; cnt[k] += 1; if (dd > max[k]) max[k] = dd;
@@ -72,11 +84,10 @@
       // The letters are the pixels of the word's own shade: lighter than the ground under them where its colour is, darker where it is darker; its
       // shadow or its rim is the other kind (white letters with a heavy black shade on a red button read as the shade by the count alone). Where the
       // word's colour has no pixel of its kind, the kind with more.
-      const c = it.color?.color;
-      const mine = typeof c === 'number' && cnt[0] + cnt[1] > 0 ? (((c >> 16) & 255) * 0.299 + ((c >> 8) & 255) * 0.587 + (c & 255) * 0.114 >= ground / (cnt[0] + cnt[1]) ? 0 : 1) : -1;
+      const mine = seen !== null && cnt[0] + cnt[1] > 0 ? (seen >= ground / (cnt[0] + cnt[1]) ? 0 : 1) : -1;
       const k = mine >= 0 && cnt[mine] > 0 ? mine : cnt[0] >= cnt[1] ? 0 : 1;
       if (cnt[k] === 0) { inks.push({ n, none: true, overl }); continue; }
-      const cut = Math.max(THR, SHARE * max[k]);
+      const cut = Math.max(thr, SHARE * max[k]);
       let ix0 = 1e9, iy0 = 1e9, ix1 = -1, iy1 = -1, px = 0;
       for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) {
         const q = (y - y0) * (x1 - x0) + (x - x0);
@@ -90,7 +101,12 @@
       const fullest = Math.max(...perRow.values());
       let cap = iy0, base = iy1;
       for (let y = iy0; y <= iy1; y += 1) if (perRow.get(y) >= fullest * CAP_SHARE) { cap = y; break; }
-      for (let y = iy1; y >= iy0; y -= 1) if (perRow.get(y) >= fullest * BASE_SHARE) { base = y; break; }
+      // The line the letters stand on is the LAST line's: where the ink is of several lines (taller than a line and a half of its size), the fullest row is taken
+      // of the last line alone (a short last line under a long one has no row with that share of the long one's ink, and the block would end a line early).
+      const several = iy1 - iy0 + 1 > it.sizePx * LINES_FROM;
+      let last = fullest;
+      if (several) { last = 0; for (let y = iy1; y >= iy0 && y > iy1 - it.sizePx; y -= 1) last = Math.max(last, perRow.get(y)); }
+      for (let y = iy1; y >= iy0; y -= 1) if (perRow.get(y) >= last * BASE_SHARE) { base = y; break; }
       // THE AIR about the ink on the picture with no word (the same file's `reach` and `faceOf`): how far the ground runs from the ink up, down, left and right
       // before the paint steps (a rim, a stud, a seal, an icon, another plate) or the picture ends.
       const smooth = (x, y, dx, dy) => { let s0 = 0, s1 = 0, s2 = 0, c = 0; for (let j = -SMOOTH; j <= SMOOTH; j += 1) { const px = x + (dy !== 0 ? j : 0), py = y + (dx !== 0 ? j : 0); if (px < 0 || py < 0 || px >= W || py >= H) continue; const p = (py * W + px) * 4; s0 += b[p]; s1 += b[p + 1]; s2 += b[p + 2]; c += 1; } return [s0 / c, s1 / c, s2 / c]; };
@@ -104,7 +120,7 @@
           let m0 = 0, m1 = 0, m2 = 0; for (const p of from) { m0 += p[0]; m1 += p[1]; m2 += p[2]; }
           m0 /= from.length; m1 /= from.length; m2 /= from.length;
           const p = smooth(x, y, dx, dy);
-          if (Math.max(Math.abs(p[0] - m0), Math.abs(p[1] - m1), Math.abs(p[2] - m2)) > STEP) break;
+          if (Math.max(Math.abs(p[0] - m0), Math.abs(p[1] - m1), Math.abs(p[2] - m2)) > step) break;
           behind.push(p); c += 1;
         }
         return c;
@@ -117,7 +133,7 @@
       for (let y = iy0; y <= iy1; y += stepY) { lefts.push(reach(ix0, y, -1, 0)); rights.push(reach(ix1, y, 1, 0)); }
       // The face's ends: [left, top, right, bottom], the first px that is no ground (so the air is from the ink's own last px to it).
       const face = [ix0 - median(lefts), mid - median(ups), ix1 + median(rights), mid + median(downs)];
-      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, px, light: k === 0, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face });
+      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face });
     }
     return { items, inks, same, sig, w: W, h: H, moment: scr.moment };
   };

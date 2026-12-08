@@ -1,4 +1,4 @@
-// node tests/ui/words-middle-page-check.mjs [--window=<name>|all] [--only=<screen>[/<moment>]] [--rows=<file.json>] [--crops=<folder>]
+// node tests/ui/words-middle-page-check.mjs [--window=<name>|all] [--only=<screen>[/<moment>]] [--looks=<file.json>] [--rows=<file.json>] [--crops=<folder>]
 // THE WORDS ON THE MIDDLE OF THEIR CONTAINERS, ON THE BUILT PAGE (the lead's order of Dec 7, 2026, 1:00 PM MT, for
 // Brandon's first point of Dec 5, "pretty much everything is misaligned inside of its container": "every word judged on
 // a container stands with the middle of its capitals body within 2 px of the middle of the painted face of its
@@ -8,11 +8,15 @@
 // The looks are the table tests/ui/words-middle-looks.json: by window, a screen's moment (as composed with its fixed
 // state, or `live`: as the road shows it) and the kinds of container it is there for. Each look is drawn twice, with its
 // words and without (tests/ui/words-middle-inpage.js), and every word is judged by tests/ui/words-middle.mjs.
-// Three clauses: (1) every look of the table opens and shows its screen; (2) every kind of container a look is there
+// Four clauses: (1) every look of the table opens and shows its screen; (2) every kind of container a look is there
 // for is judged in a look of its window (the check does not pass by losing what it judges); (3) no judged word stands
-// with the middle of its capitals' body more than 2 px over or under the middle of its container's face.
+// with the middle of its capitals' body more than 2 px over or under the middle of its container's face; (4) THE WORDS
+// UNDER A SHADE (the lead's order of Dec 7, 2026, 7:43 PM MT, "the words under a shade (pause and confirm)"): every kind
+// of container a look names `under` is judged under a shade in a look of its window. A word under a shade (a screen
+// dimmed under a prompt) is read through it and judged by clause (3) as any other.
 //   --window  a judged window of config/showcase.json, or `all` (the default)
 //   --only    the looks of one screen, or one moment of it (clause (2) is then not judged)
+//   --looks   another table of looks, of the form of the repo's own, for a wider measure than a round's (the default is the repo's)
 //   --rows    every judged row is written to this file as JSON (for a sheet or a count)
 //   --crops   a picture of every row that is off is written into this folder, at true size
 // It is a command, not a test of `npm test`: that has neither a built page nor a browser. What needs no page (the
@@ -26,6 +30,7 @@ import { OFF, judge } from './words-middle.mjs';
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
 const WINDOW = arg('window', 'all');
 const ONLY = arg('only', null);
+const TABLE = arg('looks', null);
 const ROWS = arg('rows', null);
 const CROPS = arg('crops', null);
 /** The margin of a crop about a container, in px, and how often a browser that died is begun again. */
@@ -34,7 +39,7 @@ const AGAIN_MOST = 8;
 /** The browser's own window (the page draws the judged window whole on its canvas, whatever this is). */
 const VIEW = { width: 1280, height: 720 };
 
-const LOOKS = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks.json'), 'utf8')).looks;
+const LOOKS = JSON.parse(readFileSync(TABLE ?? at('tests', 'ui', 'words-middle-looks.json'), 'utf8')).looks;
 const register = JSON.parse(readFileSync(at('public', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts;
 const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8')).parts;
 const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8')).weights;
@@ -69,6 +74,9 @@ for (const name of windows) {
   for (const look of LOOKS[name] ?? []) if (!look.live && moments.includes(`${look.screen}/${look.moment}`) && between.every((b) => b[0] !== look.screen) && between.length < 2) between.push([look.screen, look.moment]);
   let again = 0;
   const judgedKinds = new Set();
+  const shadedKinds = new Set();
+  let shaded = 0;
+  const dim = {};
   const off = [];
   let words = 0;
   let opened = 0;
@@ -82,11 +90,13 @@ for (const name of windows) {
     if (got.fault !== undefined) { say(false, `${title}: does not open: ${got.fault}`); continue; }
     if (!got.same) { say(false, `${title}: the look with its words and the look without were not composed alike`); continue; }
     opened += 1;
-    const { rows } = judge(got, register, edges, faces);
+    const { rows, dim: aside } = judge(got, register, edges, faces);
+    for (const [why, n] of Object.entries(aside)) dim[why] = (dim[why] ?? 0) + n;
     for (const row of rows) {
       if (!row.judged) continue;
       words += 1;
       judgedKinds.add(row.part);
+      if (row.shade) { shaded += 1; shadedKinds.add(row.part); }
       kept.push({ window: name, screen: look.screen, moment: look.moment, live: look.live === true, ...row });
       if (!row.off) continue;
       off.push({ look: title, row });
@@ -103,7 +113,12 @@ for (const name of windows) {
     say(lost.length === 0, `${name}: (2) ${asked.length - lost.length} of ${asked.length} kinds of container the table names are judged in a look${lost.length > 0 ? `; NOT judged: ${lost.join(', ')}` : ''}`);
   }
   say(off.length === 0, `${name}: (3) ${words} words judged on ${judgedKinds.size} kinds of container; ${off.length} stand more than ${OFF} px off the middle of the face, by the body of their capitals`);
-  for (const { look, row } of off) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.caps ? `, by its capitals${row.lift ? `, lifted ${row.lift}` : ''}` : ''}${row.stacked ? ', with a picture over or under it' : ''}${row.block ? ', the rows together' : ''}): ${Math.abs(row.down)} px too ${row.down < 0 ? 'HIGH' : 'LOW'} (the readings ${row.readings.join(', ')})`);
+  if (ONLY === null) {
+    const asked = [...new Set(looks.flatMap((look) => look.under ?? []))].sort();
+    const lost = asked.filter((kind) => !shadedKinds.has(kind));
+    say(lost.length === 0, `${name}: (4) ${asked.length - lost.length} of ${asked.length} kinds of container the table names under a shade are judged under one (${shaded} of the ${words} words)${lost.length > 0 ? `; NOT judged: ${lost.join(', ')}` : ''}; set aside under a shade: ${Object.values(dim).reduce((a, b) => a + b, 0)}${Object.keys(dim).length > 0 ? ` (${Object.entries(dim).sort((a, b) => b[1] - a[1]).map(([why, n]) => `${why} ${n}`).join('; ')})` : ''}`);
+  }
+  for (const { look, row } of off) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.caps ? `, by its capitals${row.lift ? `, lifted ${row.lift}` : ''}` : ''}${row.stacked ? ', with a picture over or under it' : ''}${row.block ? ', the rows together' : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.down)} px too ${row.down < 0 ? 'HIGH' : 'LOW'} (the readings ${row.readings.join(', ')})`);
 }
 try { await browser?.close(); } catch { /* gone */ }
 await site.close();

@@ -1,5 +1,5 @@
 {
- "note": "THE LOOKS OF THE CHECK OF THE WORDS ON THE MIDDLE OF THEIR CONTAINERS (tests/ui/words-middle-page-check.mjs): by window (the names of config/showcase.json `windows`), a screen's moment as the page lists it (window.game.moments), `live` where it is opened as the road shows it (window.game.openLive), and `kinds`: the kinds of container (the kit's part with its state, or `filled shape`) the look is there for. Chosen from the measure of Dec 7, 2026 on the cut trial/t57-cut2 d7f73127 (every moment, both ways, four windows, Text 100 %): of the 413 words that stood more than 2 px off by the body of their capitals, at least one moment of every kind of container in each window where one was off: 81 pairs of window and kind, 35 kinds, the fewest looks that hold them all. The check judges every word of each look, not the kind alone.",
+ "note": "THE LOOKS OF THE CHECK OF THE WORDS ON THE MIDDLE OF THEIR CONTAINERS (tests/ui/words-middle-page-check.mjs): by window (the names of config/showcase.json `windows`), a screen's moment as the page lists it (window.game.moments), `live` where it is opened as the road shows it (window.game.openLive), and `kinds`: the kinds of container (the kit's part with its state, or `filled shape`) the look is there for. Chosen from the measure of Dec 7, 2026 on the cut trial/t57-cut2 d7f73127 (every moment, both ways, four windows, Text 100 %): of the 413 words that stood more than 2 px off by the body of their capitals, at least one moment of every kind of container in each window where one was off: 81 pairs of window and kind, 35 kinds, the fewest looks that hold them all. The check judges every word of each look, not the kind alone. THE WORDS UNDER A SHADE (the lead's order of Dec 7, 2026, 7:43 PM MT): `under` names the kinds of container a look is there for under a shade (a screen dimmed under a prompt: the pause's pages, the end of a run asked, a purchase, a banish, a save taken in, a controller lost): chosen from the same measure, the fewest looks of a window that hold every kind of container that stands under a shade there, and the pause and the title as a player first meets them; each names every kind the check judges under a shade in it.",
  "looks": {
   "wide": [
    {
@@ -7,6 +7,11 @@
     "moment": "chest_overflow",
     "kinds": [
      "section.strip.iron.tall"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
     ]
    },
    {
@@ -53,6 +58,9 @@
     "moment": "boss_note",
     "kinds": [
      "section.pill"
+    ],
+    "under": [
+     "plate.wallet"
     ]
    },
    {
@@ -62,6 +70,159 @@
      "plate.row",
      "plate.row.selected"
     ]
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": [
+     "button.gold"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "cap.bumper",
+     "cap.round",
+     "tab.selected"
+    ]
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [
+     "button.gold",
+     "button.iron"
+    ],
+    "under": [
+     "button.disabled.disabled",
+     "button.small.gold.armed",
+     "header.plate",
+     "key.square",
+     "pill.dark.plain",
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "plate.wallet",
+     "section.pill"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "header.bar",
+     "key.square",
+     "key.wide",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "button.small.gold",
+     "filled shape",
+     "key.wide"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "discard_prompt",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.dock",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "key.square",
+     "key.wide",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "key.square",
+     "key.wide",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.iron",
+     "key.square",
+     "key.wide",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "saved",
+    "kinds": [
+     "button.dock",
+     "button.iron",
+     "button.second2",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "early_locked",
+    "kinds": [
+     "button.dock",
+     "button.dock.locked",
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
+    ]
    }
   ],
   "ipad": [
@@ -70,6 +231,11 @@
     "moment": "chest_peak_five",
     "kinds": [
      "floor.parchment"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
     ]
    },
    {
@@ -91,6 +257,11 @@
     "moment": "step2",
     "kinds": [
      "button.danger.c.t1"
+    ],
+    "under": [
+     "plate.row",
+     "tab.selected",
+     "tab.unselected"
     ]
    },
    {
@@ -99,6 +270,10 @@
     "kinds": [
      "plate.note",
      "plate.row"
+    ],
+    "under": [
+     "key.square",
+     "key.wide"
     ]
    },
    {
@@ -153,6 +328,9 @@
     "moment": "teach_first_chest_summary",
     "kinds": [
      "section.strip.iron.tall"
+    ],
+    "under": [
+     "plate.level"
     ]
    },
    {
@@ -168,6 +346,150 @@
     "kinds": [
      "panel.frame"
     ]
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [
+     "button.gold",
+     "button.iron"
+    ],
+    "under": [
+     "button.disabled.disabled",
+     "button.small.gold.armed",
+     "header.plate",
+     "pill.dark.plain",
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "incompatible",
+    "kinds": [
+     "button.disabled.disabled",
+     "button.iron",
+     "plate.lesson"
+    ],
+    "under": [
+     "button.dock",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.riveted",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "cap.bumper",
+     "cap.round",
+     "header.bar",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.riveted",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "button.small.gold",
+     "filled shape"
+    ]
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": [
+     "button.gold"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "cap.bumper",
+     "cap.round",
+     "tab.selected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.iron",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "saved",
+    "kinds": [
+     "button.dock",
+     "button.iron",
+     "button.second2",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "early_locked",
+    "kinds": [
+     "button.dock",
+     "button.dock.locked",
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
+    ]
    }
   ],
   "phoneUpright": [
@@ -176,6 +498,11 @@
     "moment": "chest_peak_five",
     "kinds": [
      "floor.parchment"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
     ]
    },
    {
@@ -197,6 +524,11 @@
     "moment": "step2",
     "kinds": [
      "button.danger"
+    ],
+    "under": [
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
     ]
    },
    {
@@ -204,6 +536,9 @@
     "moment": "evolution_m4",
     "kinds": [
      "strip.parchment"
+    ],
+    "under": [
+     "pill.dark.plain"
     ]
    },
    {
@@ -218,6 +553,11 @@
     "moment": "focus_cancel",
     "kinds": [
      "plate.note"
+    ],
+    "under": [
+     "key.square",
+     "key.wide",
+     "tab.unselected"
     ]
    },
    {
@@ -285,6 +625,127 @@
      "plaque.land",
      "plaque.land.selected"
     ]
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [
+     "button.gold",
+     "button.iron"
+    ],
+    "under": [
+     "button.disabled.disabled",
+     "button.small.gold.armed",
+     "pill.dark.plain",
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "discard_prompt",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.dock",
+     "button.gold",
+     "button.iron",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.riveted",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "cap.bumper",
+     "cap.round",
+     "header.bar",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": [
+     "button.gold"
+    ],
+    "under": [
+     "cap.bumper",
+     "pill.dark.plain",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ],
+    "under": [
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ],
+    "under": [
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "saved",
+    "kinds": [
+     "button.dock",
+     "button.iron",
+     "button.second2",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "early_locked",
+    "kinds": [
+     "button.dock",
+     "button.dock.locked",
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
+    ]
    }
   ],
   "phoneSideways": [
@@ -301,6 +762,11 @@
     "kinds": [
      "filled shape",
      "floor.parchment"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
     ]
    },
    {
@@ -322,6 +788,11 @@
     "moment": "step2",
     "kinds": [
      "button.danger.c.t1"
+    ],
+    "under": [
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
     ]
    },
    {
@@ -329,6 +800,11 @@
     "moment": "evolution_m4",
     "kinds": [
      "strip.parchment"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
     ]
    },
    {
@@ -398,6 +874,152 @@
     "kinds": [
      "plaque.land",
      "plaque.land.selected"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "incompatible",
+    "kinds": [
+     "button.disabled.disabled",
+     "button.iron",
+     "plate.lesson"
+    ],
+    "under": [
+     "button.dock",
+     "button.iron",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [
+     "button.gold",
+     "button.iron"
+    ],
+    "under": [
+     "bar.health.track",
+     "button.disabled.disabled",
+     "button.small.gold.armed",
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.riveted",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "cap.bumper",
+     "cap.round",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_burst",
+    "kinds": [
+     "button.small.iron",
+     "header.plate",
+     "pill.dark.riveted"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
+    ]
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": [
+     "button.gold"
+    ],
+    "under": [
+     "bar.health.track",
+     "button.gold",
+     "button.iron",
+     "cap.bumper",
+     "cap.round"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture_pad_not_approved",
+    "kinds": [
+     "button.iron"
+    ],
+    "under": [
+     "button.iron",
+     "cap.bumper",
+     "cap.round",
+     "cap.round.listening",
+     "key.wide",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": [
+     "bar.health.track",
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": [
+     "bar.health.track",
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "bar.health.track",
+     "button.iron",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "saved",
+    "kinds": [
+     "button.dock",
+     "button.iron",
+     "button.second2",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "early_locked",
+    "kinds": [
+     "button.dock",
+     "button.dock.locked",
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
     ]
    }
   ]
