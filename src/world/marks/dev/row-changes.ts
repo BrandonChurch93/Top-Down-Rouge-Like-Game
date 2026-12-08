@@ -88,7 +88,25 @@ export function rowWatch(): { see(tick: number, shown: readonly string[] | null)
   };
 }
 
-/** MARKS 149, not built yet: the moments that move a staying mark in a row grown from a left end, in an order. */
-export function movesInOrder(_changes: readonly RowChange[], _order: readonly string[], _first: readonly string[] = []): number {
-  return 0;
+/**
+ * MARKS 149: the moments of `changes` (a watch's, in the order of their ticks) that move a mark that stays, in
+ * a row grown from a left end with its marks in `order`: a moment at which a staying mark has another number
+ * in the row. `first`: the row the watch first saw (none: an empty one); a mark it names stands until a change
+ * ends it. A change of a mark that `order` does not name moves none. In the row's own order
+ * (STATUS_MARK_LOOKS) and on a body that never left it is the watch's own `movesLeft`.
+ */
+export function movesInOrder(changes: readonly RowChange[], order: readonly string[], first: readonly string[] = []): number {
+  const inOrder = (row: ReadonlySet<string>): string[] => order.filter((look) => row.has(look));
+  const row = new Set<string>(first);
+  let moves = 0;
+  for (let i = 0; i < changes.length;) {
+    const was = inOrder(row);
+    const tick = changes[i]!.tick;
+    for (; i < changes.length && changes[i]!.tick === tick; i += 1) {
+      if (changes[i]!.kind === 'begins') row.add(changes[i]!.look); else row.delete(changes[i]!.look);
+    }
+    const now = inOrder(row);
+    if (now.some((look) => was.includes(look) && was.indexOf(look) !== now.indexOf(look))) moves += 1;
+  }
+  return moves;
 }

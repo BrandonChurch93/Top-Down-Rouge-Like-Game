@@ -179,11 +179,22 @@ export function barStripPaint(tone?: string): { colour: number; alpha: number } 
  */
 export const BAR_ROW_WAYS = ['close', 'kept', 'left', 'edge', 'flush'] as const;
 export type BarRowWay = (typeof BAR_ROW_WAYS)[number];
-/** MARKS 149, not built yet: the orders of the bar's row by name. */
-export const BAR_ROW_ORDERS: Readonly<Record<'contract' | 'calm', readonly StatusMarkLook[]>> = { contract: STATUS_MARK_LOOKS, calm: STATUS_MARK_LOOKS };
-/** MARKS 149, not built yet: the marks of the row in an order. */
-export function barRowInOrder(shown: readonly string[], _order?: string): StatusMarkLook[] {
-  return statusRowOf(shown);
+/**
+ * AN ORDER OF THE ROW DRAWER'S OWN, BY NAME (MARKS 149, an offer on this page alone; the lead's order of Dec
+ * 8, 2026, 1:54 AM MT: "a sort in the drawer on the dev page alone"; "it is a thing of the view"): `contract`,
+ * the order the row has (STATUS_MARK_LOOKS, the contract's SHOWN_STATUSES: src/sim/contract/types.ts l.696);
+ * `calm`: Rot, Burn, Bleed, Chill, Shock. A row grown from a left end moves a staying mark only when a mark to
+ * its left begins or ends, so the kinds that stand long and change seldom are set first and the kind that
+ * changes most last (the count on main's rides: tests/world/marks/boss-row-rides.test.ts).
+ * What is shown is not touched: the same marks, sorted. The contract and the row over a foe are not touched.
+ */
+export const BAR_ROW_ORDERS: Readonly<Record<'contract' | 'calm', readonly StatusMarkLook[]>> = { contract: STATUS_MARK_LOOKS, calm: ['rot', 'burn', 'bleed', 'chill', 'shock'] };
+export type BarRowOrder = keyof typeof BAR_ROW_ORDERS;
+/** The marks of `shown` that are of the row, in an order by name (none, or a word that is none: the row's own). */
+export function barRowInOrder(shown: readonly string[], order?: string): StatusMarkLook[] {
+  const row = statusRowOf(shown);
+  const named = order !== undefined && Object.hasOwn(BAR_ROW_ORDERS, order) ? BAR_ROW_ORDERS[order as BarRowOrder] : null;
+  return named === null ? row : named.filter((look) => row.includes(look));
 }
 /**
  * The box a mark is drawn in, in shares of its size about its middle: its picture's fitted box where
@@ -197,13 +208,15 @@ export function barMarkBox(look: StatusMarkLook, pictured = false): StatusBox {
 /**
  * The middle, in L of the field, of each mark of `shown` under the bar, in the row's order, in a way (none,
  * or a word that is none: `close`); none where no bar stands. The step from mark to mark is layStatusRow's.
+ * `order` (BAR_ROW_ORDERS by name; MARKS 149): the marks in that order, each at the place of its number in
+ * it; with `kept` a mark's place is its number among the five in that order.
  */
-export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, _order?: string): { look: StatusMarkLook; x: number }[] {
+export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string): { look: StatusMarkLook; x: number }[] {
   const place = barRowPlace(sink, view, chip);
   if (place === null) return [];
-  const row = statusRowOf(shown);
+  const row = barRowInOrder(shown, order);
   const pitch = place.size * (1 + STATUS_MARK.gap);
-  const places = way === 'kept' ? STATUS_MARK_LOOKS : row;
+  const places = way === 'kept' ? barRowInOrder(STATUS_MARK_LOOKS, order) : row;
   // `edge`: the first chip's left edge is the bar's, and a mark's place its number in the row shown.
   if (way === 'edge') return row.map((look, i) => ({ look, x: place.left + place.size / 2 + pitch * i }));
   // `flush`: the left edge of what is drawn of the first mark is the bar's (`pictured`: from the pictures).
@@ -222,9 +235,11 @@ export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthP
  * each mark at its place of the row grown from the left end of the five, the strip as with `kept`; `edge`:
  * each mark at its place of the row grown from the bar's own left end, and no strip; `flush`: the same
  * with what is drawn of the first mark at the bar's left edge (by code, or from the pictures with `pictured`).
+ * `order` (BAR_ROW_ORDERS by name; MARKS 149, an offer): the row's marks in that order, in every way; none,
+ * or `contract`: the row as it is.
  * Gives whether the bar was laid and the marks of the row.
  */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, way?: string, _order?: string): { bar: boolean; marks: number } {
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, way?: string, order?: string): { bar: boolean; marks: number } {
   const on = screenOf(sink, share);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
@@ -239,9 +254,10 @@ export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'w
     const paint = barStripPaint(tone);
     sink.add('box', under.x, under.y, under.w, under.h, 0, paint.colour, paint.alpha);
   }
-  if (!kept) return { bar: true, marks: layStatusRow(sink, shown, place.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look) };
-  // Kept places, and the row from a kept left end or from the bar's: each mark a row of one about its own place, laid by the game's own rule of a row.
+  const sorted = order !== undefined && order !== 'contract' && Object.hasOwn(BAR_ROW_ORDERS, order);
+  if (!kept && !sorted) return { bar: true, marks: layStatusRow(sink, shown, place.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look) };
+  // Kept places, the row from a kept left end or from the bar's, and a row in an order of the drawer's own: each mark a row of one about its own place, laid by the game's own rule of a row.
   let marks = 0;
-  for (const m of barRowPlaces(sink, view, shown, chip, way, pictured)) marks += layStatusRow(sink, [m.look], m.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
+  for (const m of barRowPlaces(sink, view, shown, chip, way, pictured, order)) marks += layStatusRow(sink, [m.look], m.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
   return { bar: true, marks };
 }

@@ -135,6 +135,6 @@ describe('the moves of a row grown from a left end in another order (MARKS 149)'
     expect(told.movesLeft).toBeGreaterThan(0);
     expect(moved(walk, STATUS_MARK_LOOKS)).toBe(told.movesLeft);
     // Another order gives another count on the same walk: the clause bites.
-    expect(moved(walk, [BLEED, BURN, CHILL, SHOCK, ROT])).not.toBe(told.movesLeft);
+    expect(moved(walk, [...STATUS_MARK_LOOKS].reverse())).toBeLessThan(told.movesLeft);
   });
 });
