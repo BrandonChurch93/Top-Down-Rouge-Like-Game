@@ -257,6 +257,8 @@ export interface Asked {
    * stand-in of the bar at the top and that body's row under it (dev/status-bar.ts). Left out: no fight.
    */
   bar?: number;
+  /** With `bar` (MARKS 146): the words the fight's body shows, handed by hand (a row of a counted fight), in the place of the first `bar` of the lay's own order. NOT WIRED YET: the red of tests/world/marks/status-bar-shown.test.ts stands on this. */
+  barShown?: readonly string[];
   /** With `bar`: true, the window looks at the grid's middle as without a bar, so that bodies stand under the bar; left out, it looks higher (STATUS_BAR.up) and the row is seen on bare ground. */
   barFoes?: boolean;
   /** With `bar`: the offer of a chip's size under the bar (dev/status-bar.ts, BAR_CHIPS; MARKS 139, a sheet Brandon chooses from); left out, the plan's. */
