@@ -269,7 +269,7 @@ export const summoner: Hand = {
       k.st = 'move';
       // PICK (ENEMIES-behaviours.md l.366, l.377 give the cooldown no start): from the recovery's end, as
       // the Skirmisher's (l.254). The tougher tier's is the regular's (l.373, l.395).
-      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'regular' ? tierNum(state, ctx, heading, 'cooldown_s') : num(heading, 'cooldown_s'));
+      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'regular' ? tierNum(e, heading, 'cooldown_s') : num(heading, 'cooldown_s'));
     }
     if (k.st !== 'move') {
       e.vel = { x: 0, y: 0 };

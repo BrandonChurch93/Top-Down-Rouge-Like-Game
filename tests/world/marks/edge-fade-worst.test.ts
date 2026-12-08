@@ -17,6 +17,13 @@
 // boxes close the line and the parts FALL); and OVER THE BAND, the same bodies in rows across the whole band,
 // as a crowd stands on a mark. A body's box is this test's own (as edge-fade-cost.test.ts has it).
 //
+// THE NEAREST-BOX LAW (the lead's order of Dec 7, 2026, 11:01 AM MT; edge-ends.ts): a body beside a line
+// dims it now, where before only a body ON it cut it; so the tables below were recorded anew that day:
+// along the outline under a cap 26-28 parts became 40-46, over the band 40-44 became 182-200 under the
+// caps of 220 and more (150 over: 156 became 160), the dearest crowd along the outline 186 (38 bodies)
+// became 182 (37), and the crowd ruled on 152 became 166. The lead's ruling of 12:26 PM MT: "That rise is
+// named in the status as the price of the cure."
+//
 // HELD: the counts of the day, part for part (the report: the square cut as counted for MARKS 108; the fade
 // since the cure of Dec 7, 2026, 5:20 AM MT, the fading box of src/world/marks/edge-fade.ts, MARKS 111:
 // before it the fade was the steps of box-fade.ts, 300 to 356 parts along the outline under a cap, 1,063 to
@@ -84,26 +91,26 @@ const count = (boxes: readonly LaidBox[]): { square: number; faded: number } => 
 // The counts of the day (the head), the caps in the order of CAPS.
 const WHOLE = 16;
 const ALONG: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 62, faded: 28 },
-  cap_ipad: { square: 58, faded: 26 },
-  cap_event_phone: { square: 58, faded: 26 },
-  cap_computer: { square: 58, faded: 26 },
-  cap_event_ipad: { square: 58, faded: 26 },
-  cap_event_computer: { square: 62, faded: 26 },
+  cap_phone: { square: 62, faded: 44 },
+  cap_ipad: { square: 58, faded: 44 },
+  cap_event_phone: { square: 58, faded: 44 },
+  cap_computer: { square: 58, faded: 40 },
+  cap_event_ipad: { square: 58, faded: 40 },
+  cap_event_computer: { square: 62, faded: 46 },
 };
 const OVER: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 1020, faded: 156 },
-  cap_ipad: { square: 104, faded: 44 },
-  cap_event_phone: { square: 104, faded: 44 },
-  cap_computer: { square: 128, faded: 42 },
-  cap_event_ipad: { square: 128, faded: 42 },
-  cap_event_computer: { square: 108, faded: 40 },
+  cap_phone: { square: 1020, faded: 160 },
+  cap_ipad: { square: 104, faded: 192 },
+  cap_event_phone: { square: 104, faded: 192 },
+  cap_computer: { square: 128, faded: 182 },
+  cap_event_ipad: { square: 128, faded: 182 },
+  cap_event_computer: { square: 108, faded: 200 },
 };
 // The dearest count of bodies along the outer outline by its faded parts, of every count from one to the
 // largest cap; and the crowd that was the dearest by the steps of before, which the lead's ruling of
 // Dec 7, 2026, 5:20 AM MT was made on ("24 along the rim").
-const DEAREST = { n: 38, square: 1255, faded: 186 } as const;
-const RULED_ON = { n: 24, square: 1030, faded: 152 } as const;
+const DEAREST = { n: 37, square: 1219, faded: 182 } as const;
+const RULED_ON = { n: 24, square: 1030, faded: 166 } as const;
 // THE WORK OF THE LAYING, IN TIME (MEASURED on a page of the day, Dec 7, 2026, software card: with the
 // largest cap of a window over the band the faded laying took 57 ms a picture where the square one took 9:
 // the reading of the boxes grew with the square of the crowd). No law of the game: a guard of the test's
@@ -111,6 +118,15 @@ const RULED_ON = { n: 24, square: 1030, faded: 152 } as const;
 // time the faded one may take, the crowd being the largest cap over the band.
 const TIMED = 9;
 const TIMES_SQUARE = 2;
+// THE LAYING WITH BODIES ALONG THE OUTLINE (the lead's ruling of Dec 7, 2026, 12:26 PM MT: "the time of the
+// laying is cured BEFORE the hand-in, red first, with a ceiling in milliseconds against the square laying").
+// Since the nearest-box law every body beside a line is asked at every place of it: MEASURED on a page of
+// the day, the view's own drawing with 24 along the rim went from 3.87 to 6.46 ms, and the laying alone
+// here from under 1 ms to 6. How many milliseconds more than the square laying of the same crowd the faded
+// one may take, the crowd being the one ruled on and the dearest. A guard of the test's own machine: red at
+// 3.4 and 5.6 over (the red rev, ceiling 1), and after the cure of the time 0.4 to 1.6 over from run to run
+// (the first runs of a code are its slowest, and nine are timed), so the ceiling stands at 2.
+const OVER_SQUARE_MS = 2;
 /** The middle time of `TIMED` runs of a piece of work, in milliseconds of the test's own machine. */
 function middle(work: () => void): number {
   const took: number[] = [];
@@ -152,11 +168,26 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
     expect(dear).toEqual(DEAREST);
     for (const cap of CAPS) expect(ALONG[cap]!.faded).toBeLessThanOrEqual(DEAREST.faded);
     expect(count(along(RULED_ON.n, OUTER + N.outsetL))).toEqual({ square: RULED_ON.square, faded: RULED_ON.faded });
-    // The fade is one part an end: every faded part of that crowd is the scene's fading box or whole.
+    // The fade is the scene's fading box, no steps: a part of that crowd that is neither whole nor a fading
+    // box is the flat box UNDER one (a line that rises from a strength above nothing, where a second body
+    // stands beside it: the nearest-box law of Dec 7, 2026, 11:01 AM MT; edge-fade.ts) or a flat run between
+    // two bodies, so there are no more of them than fading boxes. Before that law there was none.
     const parts = lay(along(RULED_ON.n, OUTER + N.outsetL), EDGE_FADE.steps);
-    expect(parts.filter((p) => p.shape !== 'fade' && p.alpha < 1)).toEqual([]);
-    expect(parts.filter((p) => p.shape === 'fade').length).toBeGreaterThan(0);
+    const fades = parts.filter((p) => p.shape === 'fade').length;
+    expect(fades).toBeGreaterThan(0);
+    expect(parts.filter((p) => p.shape !== 'fade' && p.alpha < 1).length).toBeLessThanOrEqual(fades);
   });
+
+  for (const crowd of [RULED_ON, DEAREST]) {
+    it(`${crowd.n} bodies along the outer outline: the faded laying takes no more than OVER_SQUARE_MS over the square one`, () => {
+      const boxes = along(crowd.n, OUTER + N.outsetL);
+      lay(boxes, 0);
+      lay(boxes, EDGE_FADE.steps);
+      const square = middle(() => lay(boxes, 0));
+      const faded = middle(() => lay(boxes, EDGE_FADE.steps));
+      expect(faded, `faded ${faded.toFixed(2)} ms, square ${square.toFixed(2)} ms`).toBeLessThanOrEqual(square + OVER_SQUARE_MS);
+    });
+  }
 
   it('the largest cap over the band: the faded laying takes no more than TIMES_SQUARE the time of the square one', () => {
     const boxes = over(Math.max(...CAPS.map((c) => settingNumber(c))));

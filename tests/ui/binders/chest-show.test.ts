@@ -23,14 +23,21 @@
 //      over the counter and under Skip; the composer tells each with its box.
 //   9. The half-open lid (the same ruling, F10: "take the half-open lid when the kit builder has one, else as it
 //      is"): it stands in the open chest's own box, on the lid's first share alone, and only where the kit has cut it.
+//  10. The lock's own cut of the well (the lead's row of Dec 7, 2026, 6:25 PM MT, the kit builder's line for
+//      kit/REQUESTS.md: "where the show draws chest_lock_in, a tile whose part is well.art.chosen is given the name
+//      well.art.chosen.lock where the register holds that row, the name exported"): a framed tile of the lock's
+//      file is named by the kit's small cut where the kit has cut it, and by the file's own well where it has not;
+//      its box and all else stand, and nothing but such a tile is renamed. The cut's name stands whole in the
+//      binder's code, so the kit's watches, which read the code for whole names, see who draws it.
 // No number of the game is typed: every count, rank and item is read from src/data.
 import '../fit/limit-loop';
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { rankCards, relics, settingNumber, settings } from '../../../src/data/index';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { ChestOverlay, ChestPlace, DataId, Modules, Sim, State } from '../../../src/sim/index';
 import { count, each, find, kids } from '../../../src/ui/bind';
-import { HALF_OPEN_CHEST, KEY_GOLD, KEY_RANK, KEY_SKIP, bind, chestOf, credited, itemName, layHalfLid, rewardRows, rewardsOf, showMoment, spareGold } from '../../../src/ui/binders/chest';
+import { HALF_OPEN_CHEST, KEY_GOLD, KEY_RANK, KEY_SKIP, LOCK_WELL, bind, chestOf, credited, itemName, layHalfLid, layLockWell, rewardRows, rewardsOf, showMoment, spareGold } from '../../../src/ui/binders/chest';
 import type { ShowAt, ShowPart } from '../../../src/ui/binders/chest';
 import { relicTags } from '../../../src/ui/card-lines';
 import { CHEST_SHOW_DEPTHS, LOOK, chestShowPlaces } from '../../../src/ui/chest-show-look';
@@ -38,6 +45,7 @@ import type { ChestShowShares } from '../../../src/ui/chest-show-look';
 import { standInPart } from '../../../src/ui/compose';
 import { freshRunUi } from '../../../src/ui/flow';
 import { ITEM_IDS, itemOf } from '../../../src/ui/item-art';
+import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
@@ -402,6 +410,63 @@ describe('the chest\'s show', () => {
       expect(kept, name).toEqual(chest);
     }
   }, G2_READS_FILES_MS);
+
+  it.skipIf(LOCK_WAITS)('the locked tile wears the lock\'s own cut of its well, by the cut\'s own name, only where the kit has cut it', () => {
+    const cutAll = (): boolean => true;
+    const cutNone = (): boolean => false;
+    /** The name the tiles of this tree wear: the small cut where the register holds its row, else the file's own. */
+    const held = COMMITTED.parts[LOCK_WELL] !== undefined;
+    let tiles = 0;
+    for (const n of counts()) {
+      const { state, overlay } = chestOfCount(sim, n);
+      for (const { name, file } of filesOf(showMoment('lock', overlay))) {
+        // The well the file's own tiles name: the picture the kit holds for the menus.
+        const wells = new Set(stands(structuredClone(file.elements)).filter((s) => s.tile).map((s) => s.el.part));
+        expect(wells.size, name).toBe(FIRST);
+        const [well] = [...wells] as [string];
+        expect(LOCK_WELL.startsWith(`${well}.`), name).toBe(true);
+        // Every place locked: every tile framed, by the one name this tree's register gives.
+        const all = stands(bound(state, file, countedAt('lock', n)));
+        expect(all.length, name).toBe(rewardsOf(state, overlay).length);
+        expect(all.map((s) => s.el.part), name).toEqual(all.map(() => (held ? LOCK_WELL : well)));
+        // None locked yet: no tile is framed, and none is named.
+        const none = stands(bound(state, file, { ...countedAt('lock', n), locked: 0 }));
+        expect(none.map((s) => s.el.part), name).toEqual(none.map(() => undefined));
+        for (const { el } of all) {
+          tiles += FIRST;
+          const plain = { ...structuredClone(el), part: well };
+          // The swap itself: the name alone, where the kit has cut the piece; the box and all else stand.
+          const made = structuredClone(plain);
+          layLockWell(made, cutAll);
+          expect(made.part, name).toBe(LOCK_WELL);
+          expect({ ...made, part: well }, name).toEqual(plain);
+          expect(composedOf(file, [{ ...made, children: [] }], { cut: cutAll }).items.map((item) => (item.kind === 'text' ? null : item.piece?.part)), name).toEqual([LOCK_WELL]);
+          const kept = structuredClone(plain);
+          layLockWell(kept, cutNone);
+          expect(kept, name).toEqual(plain);
+          // A tile that wears no frame yet, and a piece of another name, are not renamed.
+          const { part: _bare, ...rest } = structuredClone(plain);
+          const bare: LayoutElement = rest;
+          layLockWell(bare, cutAll);
+          expect(bare.part, name).toBeUndefined();
+        }
+        const chest = bound(state, file, countedAt('lock', n)).find((el) => el.depth === CHEST_SHOW_DEPTHS.chest)!;
+        const other = structuredClone(chest);
+        layLockWell(other, cutAll);
+        expect(other, name).toEqual(chest);
+      }
+    }
+    expect(tiles).toBeGreaterThan(0);
+  }, G2_READS_FILES_MS * (FIRST + FIRST));
+
+  it('the lock\'s cut is named whole where the binder writes it, so a watch that reads the code for whole names sees it', () => {
+    // The kit's watches see a name only where it is written whole (pipeline/art/ui_kit.mjs: "NOT SEEN BY ANY OF
+    // THIS: a name a painter builds from pieces at a ride's own moment"; the lead's word of Dec 7, 2026, 9:13 PM
+    // MT: "YES your pick: the name of the lock written whole in chest.ts, in the sha of the lock row").
+    const code = readFileSync(new URL('../../../src/ui/binders/chest.ts', import.meta.url), 'utf8');
+    const whole = ['\'', '"', '`'].some((mark) => code.includes(`${mark}${LOCK_WELL}${mark}`));
+    expect(whole, `${LOCK_WELL} stands whole between quotes in src/ui/binders/chest.ts`).toBe(true);
+  });
 
   it('a chest with a change ready shows no item before the choice', () => {
     const told: string[] = [];

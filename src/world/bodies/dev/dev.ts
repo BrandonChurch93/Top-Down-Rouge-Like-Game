@@ -1328,31 +1328,44 @@ function bossHitSaid(): string { return bossHitNote; }
  * register holds for each such look as the form `regular` (../index.ts, furtherPictures): nothing of the game is
  * changed, the painter is asked as it was with a sink that writes down the part of every frame it lays. The
  * scene's sink that measures a body's top outside the draw (src/scenes/level/measure.ts) is not noted.
- * `partsSaid()`: for each look, the draws noted, how many carried which `picture` ('none': the item named none)
- * and how many frames were laid of which part.
+ * `partsSaid()`: for each look, BY THE WORD OF THE BODY EACH ITEM NAMES (Enemy.tougher of the state's body with the
+ * item's id: the lead's ruling of Dec 7, 2026, 9:40 AM MT, "the ONE gate that every drawn picture agrees with the word
+ * of its body"): the draws noted, how many carried which `picture` ('none': the item named none) and how many frames
+ * were laid of which part; `disagree`: the draws whose picture is not the one the body's word asks (the further
+ * picture under the word, none without it); `noBody`: the draws whose item names no body of the state.
  */
-type PartsNote = { first: string; further: string; draws: number; pictures: Record<string, number>; parts: Record<string, number> };
+type WordNote = { draws: number; pictures: Record<string, number>; parts: Record<string, number> };
+type PartsNote = { first: string; further: string; picture: number; plain: WordNote; tougher: WordNote; disagree: number; noBody: number };
 let partsWas: { look: string; form: string; was: WorldPainter }[] = [];
 let partsNote: Record<string, PartsNote> = {};
+/** The first tick a ride of rideToWords saw a living body carry the word, and the living regulars without it then; null: none yet. Begun anew by partsOf(). */
+let wordHeld: { tick: number; waveS: number; plainHeld: number } | null = null;
 function partsOf(): { look: string; form: string; first: string; further: string }[] {
   for (const w of partsWas) register('enemy', w.look, w.form, w.was);
   partsWas = [];
   partsNote = {};
+  wordHeld = null;
   return furtherPictures().map((f) => {
     const was = lookFor('enemy', f.id, f.form);
     if (was === null) throw new Error(`No painter is registered for the enemy "${f.id}" of form "${f.form}"`);
     const first = PAINTED.find((b) => b.id === f.id)!.part;
-    const note: PartsNote = partsNote[f.id] = { first, further: f.part, draws: 0, pictures: {}, parts: {} };
+    const fresh = (): WordNote => ({ draws: 0, pictures: {}, parts: {} });
+    const note: PartsNote = partsNote[f.id] = { first, further: f.part, picture: f.picture, plain: fresh(), tougher: fresh(), disagree: 0, noBody: 0 };
     partsWas.push({ look: f.id, form: f.form, was });
     // the painter keeps the words it carries for the scene
     register('enemy', f.id, f.form, Object.assign(((it, sink) => {
       if (measuresTop(sink)) { was(it, sink); return; }
-      note.draws++;
+      const body = need().state.enemies.find((e) => e.id === it.id && e.body === f.id);
+      if (!body) { note.noBody++; was(it, sink); return; }
+      const word = body.tougher === true;
+      const of = word ? note.tougher : note.plain;
+      of.draws++;
+      if (it.picture !== (word ? f.picture : undefined)) note.disagree++;
       const named = it.picture === undefined ? 'none' : String(it.picture);
-      note.pictures[named] = (note.pictures[named] ?? 0) + 1;
+      of.pictures[named] = (of.pictures[named] ?? 0) + 1;
       const picture: WorldSink['picture'] = (frame, ...rest) => {
         const part = frame.slice(0, Math.max(0, frame.indexOf('/')));
-        note.parts[part] = (note.parts[part] ?? 0) + 1;
+        of.parts[part] = (of.parts[part] ?? 0) + 1;
         sink.picture(frame, ...rest);
       };
       was(it, Object.assign(Object.create(sink) as WorldSink, { picture }));
@@ -1361,29 +1374,52 @@ function partsOf(): { look: string; form: string; first: string; further: string
   });
 }
 function partsSaid(): Record<string, PartsNote> { return partsNote; }
+/** A body a ride seeks: a look and form, and the word its body carries (Enemy.tougher: 'tougher' with it, 'plain' without). */
+type Sought = { look: string; form: string; word: 'plain' | 'tougher' };
+const wordOf = (e: { tougher?: true }): 'plain' | 'tougher' => (e.tougher === true ? 'tougher' : 'plain');
 /**
- * Ride on, a tick at a time, from where the run stands, until a living body of that look and form stands well
- * inside the view (INSIDE of its width and height, as rideToFrozen's); at most `seconds` more of the rules' clock. Nothing is drawn on the way.
- * His id and the tick, or `found: null` with where the ride stopped and how many of that look and form the level
- * then holds (none: the level has not sent him yet).
+ * Ride on, a tick at a time, from where the run stands, until a living body of one of the `sought` (look, form and
+ * the body's own word) stands well inside the view (INSIDE of its width and height, as rideToFrozen's); at most to
+ * `untilS` seconds of the rules' clock. Nothing is drawn on the way. With nothing sought: the ride to that second.
+ * The one found, its id and the tick, or `found: null` with where the ride stopped; `held`: how many living bodies
+ * of each of the sought the level then holds (none: the level has not sent it), by `<look> <word>`; `wordHeld`: the
+ * first tick since partsOf() a living body carried the word, with the living regulars without it then.
  */
-function rideToSeen(seconds: number, look: string, form: string): { found: { tick: number; id: number } | null; tick: number; waveS: number; end: string | null; held: number } {
+function rideToWords(untilS: number, sought: Sought[]): { found: (Sought & { tick: number; id: number }) | null; tick: number; waveS: number; end: string | null; held: Record<string, number>; wordHeld: typeof wordHeld } {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
-  const until = sim.state.clock.tick + seconds * hz;
-  const his = (e: { body: string; form: string; gone: boolean; hp: number }): boolean => e.body === look && e.form === form && !e.gone && e.hp > 0;
+  const until = untilS * hz;
+  const lives = (e: { gone: boolean; hp: number }): boolean => !e.gone && e.hp > 0;
+  const is = (e: State['enemies'][number], s: Sought): boolean => e.body === s.look && e.form === s.form && wordOf(e) === s.word && lives(e);
+  const held = (): Record<string, number> => Object.fromEntries(sought.map((s) => [`${s.look} ${s.word}`, sim.state.enemies.filter((e) => is(e, s)).length]));
   while (sim.state.clock.tick < until && sim.state.run.end === null) {
     const report = sim.step(inputs(sim.state, hz));
     scene.tick(sim.state, report.events);
     follow(sim.state);
     const st = sim.state, v = st.view;
-    const e = st.enemies.find((x) => his(x) && Math.abs(x.pos.x - v.x) < (INSIDE * v.w) / 2 && Math.abs(x.pos.y - v.y) < (INSIDE * v.h) / 2);
-    if (e) return { found: { tick: st.clock.tick, id: e.id }, tick: st.clock.tick, waveS: st.clock.wave / hz, end: null, held: st.enemies.filter(his).length };
+    if (wordHeld === null && st.enemies.some((e) => e.tougher === true && lives(e))) {
+      wordHeld = { tick: st.clock.tick, waveS: st.clock.wave / hz, plainHeld: st.enemies.filter((e) => e.form === 'regular' && e.tougher !== true && lives(e)).length };
+    }
+    for (const s of sought) {
+      const e = st.enemies.find((x) => is(x, s) && Math.abs(x.pos.x - v.x) < (INSIDE * v.w) / 2 && Math.abs(x.pos.y - v.y) < (INSIDE * v.h) / 2);
+      if (e) return { found: { ...s, tick: st.clock.tick, id: e.id }, tick: st.clock.tick, waveS: st.clock.wave / hz, end: null, held: held(), wordHeld };
+    }
   }
   const st = sim.state;
-  return { found: null, tick: st.clock.tick, waveS: st.clock.wave / hz, end: st.run.end === null ? null : String((st.run.end as { kind?: unknown }).kind ?? 'ended'), held: st.enemies.filter(his).length };
+  return { found: null, tick: st.clock.tick, waveS: st.clock.wave / hz, end: st.run.end === null ? null : String((st.run.end as { kind?: unknown }).kind ?? 'ended'), held: held(), wordHeld };
 }
-/** How many living bodies of a look the run holds at the tick it stands at, by their form (tougher-level.mjs: a seed that showed no regular of him says what it held). */
+/** The living regulars of every look at the tick the run stands at, by the word of each body: those whose ground point lies in the view, and all the level holds. Read, nothing written. */
+function wordsNow(): { tick: number; waveS: number; inView: { plain: number; tougher: number }; held: { plain: number; tougher: number } } {
+  const st = need().state, v = st.view;
+  const inView = { plain: 0, tougher: 0 }, held = { plain: 0, tougher: 0 };
+  for (const e of st.enemies) {
+    if (e.form !== 'regular' || e.gone || e.hp <= 0) continue;
+    held[wordOf(e)]++;
+    if (Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2) inView[wordOf(e)]++;
+  }
+  return { tick: st.clock.tick, waveS: st.clock.wave / settingNumber('sim_step_hz'), inView, held };
+}
+/** How many living bodies of a look the run holds at the tick it stands at, by their form (tougher-level.mjs: a level that showed no regular of him says what it held). */
 function formsOf(look: string): Record<string, number> {
   const out: Record<string, number> = {};
   for (const e of need().state.enemies) if (e.body === look && !e.gone && e.hp > 0) out[e.form] = (out[e.form] ?? 0) + 1;
@@ -2266,7 +2302,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToSeen, actOf, fullestThrough, crowdNow,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

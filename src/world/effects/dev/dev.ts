@@ -72,9 +72,14 @@ import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../muster'
 import type { MusterLook } from './muster';
 import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, kegView, kegViewAt, rollFrame } from './kegs';
 import { BOMBARDIER_KEY } from '../../../sim/boss/bombardier';
+import { HOLD_STILL_KEY } from '../../../sim/boss/bombardier-la1';
+import type { HoldStillOwn } from '../../../sim/boss/bombardier-la1';
 import { soundCues } from '../../../data/index';
 import { ogreBoot, ogreDust, ogreDustPieces } from './ogre';
 import type { OgreDustWay } from './ogre';
+import { hoofDust, hoofKickAt, hoofRingLong, hoofRingWide } from './hoof';
+import type { HoofDustWay, HoofStride } from './hoof';
+import { strideFallsOn, strideTicks } from '../hoof';
 import { crankGlint, crankGlintFacts } from './crank';
 import type { CrankGlintWay, CrankSpin } from './crank';
 import { CRANK_WIND_KEY, crankSpins } from '../../../sim/boss/marksman-la1';
@@ -605,6 +610,70 @@ function withOgreDust(st: State): State {
   return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
 }
 /**
+ * THE STRIDES OF THE HORSE IN THE BADGER'S FIGHT (the mapper's row O1463; game-plan/boss-cards/LA1-borderland-keep.md l.93: "Through each throw's tell ... a
+ * small ring of hoof-dust puffs under the horse with every stride. When the horse stops, the puffs stop"): what the page saw while it rode, read after each
+ * step and never written.
+ *   A STRIDE FALLS (PICK: the plan names a stride and no tick of it; the knight's painter steps the gallop's painted keys by the world's tick at his plan's
+ *     rate, ../../rider/index.ts, poseAt, and his rig says of each key whether a hoof touches the ground, ../../rider/rig.json, `touch`) on the tick the key
+ *     turns from one that touches nothing to one that touches: once a turn of the keys.
+ *   HE RIDES while the rules count no standing tick of his (src/sim/boss/bombardier-la1.ts, HoldStillOwn.still: "none while he rides (the hoof-dust puffs)").
+ *   A THROW'S TELL is the time from the tick a Keg Lob's ring locked to the tick it bursts (`watchKegs`: the rules' own ring, `from` and `liveAt`).
+ * The scene of this main says no word of a stride, so the page remembers what an item would say: the tick, his place and radius, the way he rode.
+ */
+type StrideSeen = HoofStride & { told: boolean; rode: boolean; still: number };
+const stridesSeen: StrideSeen[] = [];
+let stridesWatchedAt = -1;
+let riderWas: { x: number; y: number } | null = null;
+// The stride's tick and its length are the built painter's own words (../hoof.ts, strideFallsOn, strideTicks: the scene reads the same; Dec 7, 2026, 12:36 PM MT).
+// The puff's life (PICK: gone as the next is born, so the puffs beat with the horse and none is left when he has stood one stride) is one stride.
+const lobTold = (now: number): boolean => { for (const k of kegsSeen.values()) if (k.attack === 'lob' && k.from <= now && now < k.liveAt) return true; return false; };
+function watchStrides(st: State): void {
+  const now = st.clock.tick;
+  if (now < stridesWatchedAt) { stridesSeen.length = 0; riderWas = null; }
+  stridesWatchedAt = now;
+  const at = st.rider.pos, was = riderWas;
+  riderWas = { x: at.x, y: at.y };
+  const fight = st.boss;
+  const own = fight ? (fight.own[HOLD_STILL_KEY] as unknown as HoldStillOwn | undefined) : undefined;
+  if (!own || !was) return;
+  if (!strideFallsOn(now)) return;
+  let hx = at.x - was.x, hy = at.y - was.y;
+  const long = Math.hypot(hx, hy);
+  if (long > 0) { hx /= long; hy /= long; } else { hx = st.rider.facing < 0 ? -1 : 1; hy = 0; }
+  stridesSeen.push({ tick: now, x: at.x, y: at.y, r: settingNumber('rider_body_radius_L'), hx, hy, told: lobTold(now), rode: own.still === 0, still: own.still });
+}
+/**
+ * THE HOOF-DUST OF A SHEET (dev/hoof.ts; nothing of the game): each stride that fell through a throw's tell while he rode is shown to the scene's DRAW as a
+ * twin on the ground under the danger marks and under the bodies (the place the lead ruled for the Ogre's dust, Dec 7, 2026, 5:57 AM MT; the twin is a ring of
+ * the Pyre Nova's look, as `withOgreDust` shows it), for one stride's length, and the page's painter lays the sheet's offer on the twin. In the drawn copy
+ * alone; the rules' state is never written.
+ */
+let hoofDustWay: HoofDustWay | null = null;
+/**
+ * WHERE THE TWIN IS LISTED. `under`: under the danger marks, as the Ogre's dust is ruled. `ground`: in the scene's layer of the ground looks (src/scenes/level/
+ * kinds.ts, GROUND_SHAPE_LOOKS; model.ts: "over the danger marks ... under every body", held to the plan's cap of game-plan/BALANCE-weapons.md l.1211: ground
+ * effects "never draw above this opacity anywhere, so a ground danger mark under them reads"): the twin then wears the Blight line's look, which the scene lists
+ * there today. An offer of the sheet for a QUESTION to the lead; refused on a ride that carries a shape of that line.
+ */
+let hoofDustLayer: 'under' | 'ground' = 'under';
+const HOOF_GROUND_LOOK = 'mutation_blight';
+const HOOF_DUST_BASE = Number.MAX_SAFE_INTEGER - 9000;
+const hoofDustOf = new Map<number, StrideSeen>();
+function withHoofDust(st: State): State {
+  hoofDustOf.clear();
+  if (!hoofDustWay) return st;
+  const now = st.clock.tick, life = strideTicks();
+  const twins: unknown[] = [];
+  for (const s of stridesSeen) {
+    const age = now - s.tick;
+    if (!s.told || !s.rode || age < 0 || age >= life || twins.length >= OGRE_DUST_MOST) continue;
+    const id = HOOF_DUST_BASE - twins.length;
+    hoofDustOf.set(id, s);
+    twins.push({ id, slot: -1, weapon: hoofDustLayer === 'ground' ? HOOF_GROUND_LOOK : PYRE_LOOK, form: 'base', from: s.tick, until: now, phase: 'live', shape: { kind: 'ring', x: s.x, y: s.y, rInner: 0, rOuter: s.r } });
+  }
+  return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
+}
+/**
  * THE QUARRELMASTER'S CRANK GLINT OF A SHEET (dev/crank.ts; the lead's order of Dec 7, 2026, 5:57 AM MT; nothing of the game). The page reads the rules' own
  * window (src/sim/boss/marksman-la1.ts: `crankSpins`, the ticks left under the fight's own key) and never writes it. The scene of this main says no word of
  * the spin on his item, so the page stands in for it: his body's painter of the game is wrapped (the scene's own item, the body's own picture first), and
@@ -1000,7 +1069,7 @@ function withWingLast(st: State): State {
 }
 
 function shownState0(): State {
-  const real = withShuffleStand(withOgreDust(withWingLast(withTellAhead(withReachTwins(need().state)))));
+  const real = withHoofDust(withShuffleStand(withOgreDust(withWingLast(withTellAhead(withReachTwins(need().state))))));
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   // `markStand`: the stand-in mark stands where it was laid from its tell's first tick to the tick before its end, live from its own `liveAt` (a film's)
   const markNow = marked && marked.on && (marked.tick === real.clock.tick || (marked.until !== undefined && real.clock.tick > marked.tick && real.clock.tick < marked.until));
@@ -1371,6 +1440,7 @@ const effectsDev = {
       watchPops(sim.state);
       watchSteps(sim.state, report.events);
       watchCrank(sim.state);
+      watchStrides(sim.state);
       const spreads: { x: number; y: number }[] = [];
       for (const e of report.events) {
         if (e.type === 'enemyKilled') {
@@ -2553,6 +2623,31 @@ const effectsDev = {
   crankLog(): { tick: number; end: unknown; stoodAt: number; card: string | null; wholeTicks: number; ticks: CrankTick[] } {
     const st = need().state;
     return { tick: st.clock.tick, end: st.run.end, stoodAt: bossStoodAt, card: st.boss ? st.boss.card : null, wholeTicks: crankWhole(), ticks: crankTicks };
+  },
+  /**
+   * THE HOOF-DUST OF A SHEET (see `withHoofDust`): the offer the page lays on every stride that fell through a throw's tell while he rode, from the next
+   * picture on; null: none (the game as it is). Answers the puff's life in ticks (one stride), and for each such stride alive at this tick where it fell in
+   * the picture (px), his radius in px, the share of its life gone and the ring's breadth the draft lays at that share.
+   * `share`: the share between two ticks the next picture is drawn at (`show(share)`; the painter's moment is the tick plus that share, src/contracts/world.ts,
+   * `now`): the facts of the kick (F, H: which piece, how much of it is left, `drawnAfter` the stride) are said for THAT moment, as the picture draws them.
+   */
+  hoofDustAs(way: HoofDustWay | null, layer: 'under' | 'ground' = 'under', share = 0): { way: string | null; layer: string; lifeTicks: number; live: { tick: number; age: number; t: number; px: number; py: number; rPx: number; widePx: number; hx: number; hy: number; kick: { frame: string; rootPx: number[]; widePx: number; highPx: number; side: number; left: number; drawnAfter: number } | null }[] } {
+    const st = need().state;
+    if (way && layer === 'ground' && (st.shapes ?? []).some((sh) => (sh as unknown as { weapon?: string }).weapon === HOOF_GROUND_LOOK)) throw new Error(`hoofDustAs: this ride carries a shape of the look ${HOOF_GROUND_LOOK}; the offer in the ground looks' layer is not shown on it`);
+    // the painter of the look the last offer wore is taken away; the page's own painter of that look is not put back (no ride of this sheet carries either)
+    if (hoofDustWay) unregister('shape', hoofDustLayer === 'ground' ? HOOF_GROUND_LOOK : PYRE_LOOK, ANY);
+    hoofDustWay = way; hoofDustLayer = way ? layer : 'under';
+    if (way) register('shape', layer === 'ground' ? HOOF_GROUND_LOOK : PYRE_LOOK, ANY, (item, sink) => { const s = hoofDustOf.get(item.id); if (s) hoofDust(frameInfo, hoofDustWay ?? 'P', s, ((sink.now ?? need().state.clock.tick) - s.tick) / strideTicks(), sink); });
+    const v = st.view, k = Math.max(width / v.w, height / v.h), life = strideTicks(), now = st.clock.tick;
+    const r2 = (n: number): number => Math.round(n * 100) / 100;
+    const live = stridesSeen.filter((s) => s.told && s.rode && now - s.tick >= 0 && now - s.tick < life).map((s) => ({ tick: s.tick, age: now - s.tick, t: (now - s.tick) / life, px: r2(width / 2 + (s.x - v.x) * k), py: r2(height / 2 + (s.y - v.y) * k), rPx: r2(s.r * k), widePx: r2((way === 'Q' || way === 'R' || way === 'U' || way === 'K' ? hoofRingLong((now - s.tick) / life) : hoofRingWide(s.r, (now - s.tick) / life)) * k), hx: s.hx, hy: s.hy, kick: way === 'F' || way === 'H' || way === 'B' ? ((): { frame: string; rootPx: number[]; widePx: number; highPx: number; side: number; left: number; drawnAfter: number } | null => { const q = hoofKickAt(frameInfo, s, (now + share - s.tick) / life, way === 'B' ? 'B' : way === 'H'); return q ? { drawnAfter: now + share - s.tick, frame: q.frame, rootPx: [r2(width / 2 + (q.x - v.x) * k), r2(height / 2 + (q.y - v.y) * k)], widePx: r2(q.w * k), highPx: r2(q.h * k), side: q.side, left: r2(q.left) } : null; })() : null }));
+    return { way, layer: hoofDustLayer, lifeTicks: life, live };
+  },
+  /** THE STRIDES the page saw in the Badger's fight so far (see `watchStrides`), the Keg Lob's rings with the ticks of each throw's tell, and what the rules say on this tick: the ticks he has stood, whether a throw's tell is on. */
+  stridesLog(): { tick: number; end: unknown; card: string | null; strideTicks: number; still: number | null; told: boolean; halt: number; strides: StrideSeen[]; lobs: { id: number; from: number; liveAt: number }[] } {
+    const st = need().state;
+    const own = st.boss ? (st.boss.own[HOLD_STILL_KEY] as unknown as HoldStillOwn | undefined) : undefined;
+    return { tick: st.clock.tick, end: st.run.end, card: st.boss ? st.boss.card : null, strideTicks: strideTicks(), still: own ? own.still : null, told: lobTold(st.clock.tick), halt: haltFrom, strides: [...stridesSeen], lobs: [...kegsSeen.values()].filter((k) => k.attack === 'lob').map((k) => ({ id: k.id, from: k.from, liveAt: k.liveAt })) };
   },
   /** THE OGRE'S SHUFFLE STEPS the page heard so far (see `watchSteps`): the tick a fight's body first stood, the fight's card, and every step. */
   stepsLog(): { tick: number; end: unknown; stoodAt: number; card: string | null; boss: null | { id: number; x: number; y: number; r: number; state: string }; steps: StepSeen[] } {

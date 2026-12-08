@@ -4,6 +4,500 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O1867: THE LAND RULE'S NAME ON THE LEVEL PANEL (Dec 8, 2026, 1:44 AM MT, clock read)
+
+The lead's word of Dec 8, 12:38 AM ("O1867: YES, a row of its own now, red first, over this head, your file");
+the mapper's row of Dec 7, 11:23 PM. Over the seal row bd701b68dc47f0dd8c783f65be9d727ae4917a73.
+
+READ before the red, as ordered: game-plan/GAME-PLAN-text.md l.82 (`{rule}`, "Land rule name (`menu.codex.rule_la2`
+to `_la8`)") and l.440 (`menu.land.event_rule`, `Land rule: {rule}`, room 312/16/1, "Levels 2 and 3 in LA2 to
+LA8"); src/data/views.ts `landRuleNameKey(land)` and views.landRuleNames (seven lands in order, LA1 in `without`).
+The plan line, the view and the plan's table of featured events agree; the marked pick (2) of `featuredKey` (the
+event shows none because no view gives the name) is undone and nothing was left to settle.
+
+THE FOUR COMMITS:
+- 60365d9efc8e9107f092fd3c613a7db81702b498 RED: new `tests/ui/binders/land_view-rule.test.ts`; 3 failed, 2 passed.
+- 553f51b3a5f55d0102ebd713f4f1230aadabc0f8 RED as the page lays it: the test judges the event with the binder and
+  the file (and a fault of the first is mended: it compared two readings of one level as objects); 3 failed, 3
+  passed: "14 levels of a land with a rule do not show the rule's event", "336 of 336 panels do not name the
+  land's rule", "336 of 336 events do not hold in their box".
+- c0bd3fa2abf524fa1c5c36b90d2f09237f2431af HALF: `featuredVars` fills the blank; 1 failed, 5 passed: "88 of 336
+  events do not hold in their box". On this commit alone `tests/ui/binders/land_view.test.ts` has one red (it
+  held the undone pick as the rule); it is amended in the next.
+- 08c2a16531eda2220e49ed8ea6850fdc96b7c481 GREEN: `growEvent`; 6 passed.
+
+THE CURE (src/ui/binders/land_view.ts):
+- `featuredVars(level)`: the blank the data names (views.landRuleNames.blank) filled with the words of the land's
+  rule name key; nothing for a land with no rule. `featuredKey` shows none only where a blank stays open.
+- The binder lays the vars on the event only for the blanks its own words hold.
+- `growEvent`: `growOwnWords` of src/ui/own-words.ts (called, not edited) on the featured event alone, and the
+  pane `level panel rows` ends lower by what its rows grew (`content_h`).
+PICK (the file marks the event `own_words`, the lead's ruling of Dec 2, 2:57 AM for P2C-194; GAME-PLAN-text.md
+l.34 "a row or card grows in height"; the plan's room of l.440 is one line of 312 and some windows give less):
+the event takes the lines of its own words, what stands under it moves down, the pane scrolls. It only grows.
+To undo: take the call of `growEvent` out of `laid`; the name still fills.
+
+WHAT THE TEST HOLDS (nothing typed; the plan's table, the view, the text, every carried file):
+- one event of the text holds the blank; lands with a name and a land without; rows that begin with the event;
+- the event on the levels whose row begins with it in every land with a rule (levels 2 and 3 of LA2 to LA8, read
+  not typed), never in a land without, never on another level;
+- every panel says the event with its own land's rule name and leaves no blank (336 panels: 24 files, 7 lands, 2
+  levels; the 12 files of the cleared moment show no event);
+- as the page lays it the event holds in its box in every window at every Text size, its lines are its words',
+  every box under it stands lower by what it grew, the others where they were, the pane's own box is kept and
+  its end is that much lower; some events grow and some do not;
+- a level that shows another event, or none, stands exactly as without the rule of own words (every land, every
+  level, all 36 files): Land 1 is not moved.
+TWO LINES OF THE OLDER TEST AMENDED (`tests/ui/binders/land_view.test.ts`): they held that no event's words
+hold a blank, the undone pick as the rule.
+
+MEASURED on 75dad42890c414350e29fe09b95e67b0466e9baa (the merged head; the tree this report is committed over):
+- THE LIST (tests/ui, tests/world/kit, git-reads, parts-screens, the app's chest, road, land-gate, review-door and
+  run tests, tests/sim/cards, tests/sim/chests, tests/data/land-rule-names): 362 files: 360 passed, 1 failed, 1
+  skipped; 4383 tests: 4356 passed, 1 failed, 21 expected fail, 5 skipped; 1947 s. Exit 1.
+- THE ONE RED, standing, not mine: tests/tools/parts-screens.test.ts "the committed table is what is read here"
+  (1): parts/SCREENS.md is the kit's made file, made anew at the join (the lead's ruling of Dec 8, 12:10 AM).
+  The two reds of tests/ui/boss-name-wide.test.ts that stood on the seal row are green on this tree (main T58
+  under it); nothing of mine touched them.
+- `npx tsc --noEmit -p .` 0; `node tools/plan-values.mjs --check` 0; `npm run build` 0; `node
+  src/ui/carry-layouts.mjs --check` 0 (1080 layouts, 0 copies differ).
+- tests/ui/binders/land_view-rule.test.ts 6 passed; with land_view.test.ts, land_view-seals, land_view-road,
+  tests/app/land-gate and tests/app/review-door all green inside the list.
+- One still made anew on this tree (Land 2 level 2, upright phone, Text 100): the same pixels as the sheet's
+  "after" still (sha256 8da5db45...fb22da5 both), no fault of the page.
+
+MAIN 17fae1689f179d3a9914e6574024154ef6e00274 (round T58) MERGED UNDER IT in 75dad42890c414350e29fe09b95e67b0466e9baa
+(fetched by its full sha at 5.9 GB free; a merge, no rebase, nothing forced).
+- src/data/MANIFEST.json: the same bytes as main's; it moves only as main moved it, not by me.
+- No ride stored. No stored ride moved by me: the 402 paths in which this head differs from main are the kit's
+  (KIT 111 to 113: assets-src/ui-kit, public/assets/ui, pipeline/art, tests/world/kit, ASSETS.md), the app
+  builder's Treasure show (addendum 045: src/app/chest-show-paint.ts, core.ts, game.ts, tests/app, compose.ts,
+  paint.ts, flow.ts, cross-fade.ts), both merged under my rows earlier by order, my own of src/ui and tests/ui,
+  and three reports; none is a stored ride.
+- ONE CLASH: assets-src/ui-kit/BASE-TABLE.md, the kit's made file. PICK (the lead's ruling of Dec 8, 12:10 AM:
+  the kit's made files are made at the join, not by me): KIT 113's file kept whole, byte for byte that of the
+  lock row 46d27f1b. `node pipeline/art/ui_kit.base_table.mjs --check` is exit 1 on this tree with either whole
+  file (KIT 113's or main's), so the table is to be made anew at the join by the kit's script. UNKNOWN whether
+  that check is green on main alone (not run in my clone).
+
+THE SHEET (not committed; mailed; its stills are of the tree of 08c2a165, before the merge of main, and the
+one still made anew on the merged tree is the same pixels): rule-before-after.jpg, 3804x3625, 2,655,969 bytes, by a script that proves
+its claims: Land 2 level 2 before and after differ in each of the four windows; Land 1 level 1 (fresh save) is
+the same pixels before and after in each of the four windows and is not Land 2's; 16 stills that differ, no two
+alike. Last row: Land 8 on the sideways phone at Text 100 (two lines, the rows under it lower, the pane's bar)
+and Land 2 on the upright phone at Text 150. Looked at by me in parts at true size: the event stands under its
+head in the middle, the rows under it are whole, no word is cut.
+STATED (the probe's figures; no test holds pixels): px that differ before to after: upright 28876, wide 13475,
+iPad 25248, sideways 28131; Land 8 sideways 105718; Land 2 upright Text 150 57119. No page threw on any of the
+20 runs. "Before" is the page with land_view.ts of bd701b68 given by the dev server. The account (LA1 cleared
+and LA2 level 1 cleared; LA1 to LA7 cleared and LA8 level 1 cleared) is given to the page by the dev server,
+since the capture's page holds its account in memory and has no door to set one; the walk is the road's own
+(World Map, the land's plaque, ENTER).
+
+NOT DONE: no film. The whole `npm test` NOT RUN (disk rule). Text 125 has no still (the test holds it).
+MANIFEST not moved by me.
+
+## THE SEAL ROW OF THE LAND VIEW (Dec 8, 2026, 12:33 AM MT, clock read)
+
+The lead's order of Dec 7, 10:47 PM (4), sharpened 11:04 PM: "a seal that changes its look takes the size of the
+sample about its own middle, and the ring is moved by middles"; "the test fails first on every one of the 12 and
+holds all 36 after"; commits of their own over 46d27f1b2b5e169066684e9c69a5e750f7f16783, paths land_view.ts and its
+test alone; not for the round on trial.
+
+THE FOUR COMMITS, red first twice (the second pair after the lead's word that every file is named):
+- 053fcd8f8acf7526639ef0108c07a4b8f2f6e22b RED: new `tests/ui/binders/land_view-seals.test.ts`.
+- 547c7950ff24aaf602ce67972edd03515298b172 GREEN: the cure in `src/ui/binders/land_view.ts`.
+- 7d557137835bbe5da3ab46f23b1fd7bca148df2b RED ON EVERY FILE: the test looks at every file to its end and names
+  each that fails; the cure is taken out in this commit so that it is seen to fail.
+- bce8d7a26bb0deebca19b1ff46f4922e52186232 GREEN ON EVERY FILE: the cure laid again (land_view.ts as in 547c7950).
+
+READ in the carried files (`src/ui/layouts/land_view/`, 36 files): in 12 the current seal is larger than the
+others (the upright phone at every Text size, the sideways phone at Text 150, in all three moments); in the other
+24 every seal has one size.
+
+THE CURE (land_view.ts): `about(el, to)` gives the size of `to` about the middle of `el`; in `bindLane` a seal
+given another look takes that box and the pieces of that look; its badges are shifted by the corner's move.
+PICK (the binder's own comment "keeping its own place, number and badge"; the order names the seal and the ring
+alone): a badge keeps its place in the window. A wrong pick costs one line.
+FOLLOWS FROM THE RULE, to be looked at: the size goes with the look, so the larger seal is now the seal of the
+level to win (seal 1 on a fresh save), as each of the 12 files draws its current seal, and no longer the seal
+that happened to be current in the file (seal 4).
+
+FINDING: the ring and the knight were moved by middles before the cure (`moveBy`); the two cases that hold it
+were green on 7d557137. The third helper's STATED reading of the ring ("moved by corners") is not borne out by
+the test. The seal's size and the place of its number were the fault.
+
+ONE LINE OF AN OLDER TEST AMENDED: `tests/ui/binders/land_view.test.ts` held that a seal keeps its whole box,
+which was the fault held as the rule; it now holds the middle.
+
+MEASURED:
+- On 7d557137, `tests/ui/binders/land_view-seals.test.ts`: 2 failed, 4 passed: "12 of 36 files lay a seal at a
+  size that is not its look's" and "12 of 36 files lay a piece of a seal off its place from the seal's middle".
+- On bce8d7a2, the same file: 6 passed; with land_view.test.ts and land_view-road.test.ts: 3 files, 22 passed.
+- On bce8d7a2, my list with tests/app/road-walk.test.ts and tests/app/road.test.ts added (Dec 7, 11:48 PM to
+  Dec 8, 12:30 AM, 2535 s): 358 files: 355 passed, 2 failed, 1 skipped; 4306 tests: 4275 passed, 3 failed, 23
+  expected fail, 5 skipped. The three reds, none of this row, as before:
+  tests/tools/parts-screens.test.ts "the committed table is what is read here" (1);
+  tests/ui/boss-name-wide.test.ts "the table of the clear room is the carry's ..." and "a wider name stands on
+  two lines on a plate as wide as the bar and one line higher, on every window" (2).
+- On bce8d7a2: tsc --noEmit exit 0; plan-values --check exit 0; npm run build exit 0; carry-layouts --check exit
+  0 (0 copies differ); tests/app/land-gate.test.ts and tests/app/review-door.test.ts: 2 files, 61 passed.
+- A first run of the list (11:09 PM to 11:47 PM) was killed by me: the machine was slowed while I waited on it,
+  and one ride test failed by its time limit. It is no measure of the tree and is not counted.
+
+THE SHEET (not committed; mailed): seal-before-after.jpg, 3870x1545, 945,965 bytes, made by a script that
+proves no two of its four stills alike. Rows: the upright phone at Text 100 and the sideways phone at Text 150,
+fresh save, before | after at true size, with the seal three times larger and its middle line.
+STATED (the probe's own figures, the page's seal boxes; no test holds the pixels): upright Text 100 before, seal
+4 is 165 and the others 156; after, seal 1 is 165 and seal 4 is 156; 39372 px differ. Sideways Text 150: the
+same widths; 39431 px differ. Wide, iPad and the sideways phone at Text 100: the same pixels before and after
+(sha256 equal). "Before" is the tree of bce8d7a2 with the one line of the cure turned back by the dev server.
+
+NOT DONE: O1867 of the mapper (the land rule's name; PICK (2) of `featuredKey` stands, the panel shows no
+land-rule event): not ordered, a row of its own. No film. The whole `npm test` NOT RUN (disk rule).
+
+MANIFEST not moved by me.
+
+## KIT 113 UNDER THE LOCK ROW (Dec 7, 2026, 11:01 PM MT, clock read)
+
+The lead's word of Dec 7, 10:47 PM ("merge db650dbd by its full sha over your head (no rebase, no force), run
+tests/ui/binders/chest-parchment.test.ts and tests/world/kit alone, no whole list, and hand in the one sha").
+
+THE MERGE: 6ccdb729568b73c9e27aec0e1c4f4d53fcd01ec3 over c543ed7f5549a71f9a99dd7aa0e4cf8e18d5c034; KIT 113
+db650dbdc4078a73e8d0ac3d890b999e9a371334 fetched by its full sha (6.4 GB free before it), a child of KIT 112, no
+conflict, five paths, all the kit's (floors.json, make.py, a proof sheet, proof_floor_in_screens.py, his report).
+
+MEASURED on the tree of 6ccdb729 (Dec 7, 10:48 PM to 11:01 PM), the two named and no more:
+`npx vitest run tests/ui/binders/chest-parchment.test.ts tests/world/kit`: 45 files: 45 passed, 0 failed; 338
+tests: 322 passed, 0 failed, 16 expected fail; 779 s. chest-parchment 3 passed.
+NOT RUN on this tree: my list, tsc, the build (the lead's word: no whole list; no file of src moves in the five
+paths). The three reds of the list stand as in the section under this one, by its measure there.
+
+MANIFEST not moved by me. PICKS: none.
+
+## KIT 112 UNDER THE LOCK ROW (Dec 7, 2026, 10:45 PM MT, clock read)
+
+The lead's word of Dec 7, 10:06 PM ("lay KIT 112 (07a3155bc6a9ecb6399baf12708e173564d04b33) under your row now, by
+full sha, no rebase, no force, and run chest-parchment once on the result, with your list after it; mail the one
+sha and the three reds by name again as they then stand").
+
+THE MERGE: 75a33032d685a1494dcb05daf4ec8a0304434ec3, over the lock row e1bacb55acf3883ee37955736deaadd6b0f465b5;
+KIT 112 fetched by its full sha (6.4 GB free before it), a child of KIT 111, five commits, no conflict, eleven
+paths, all the kit's (assets-src/ui-kit, pipeline/art/ui_kit.mjs, public/assets/ui/kit/register.json,
+public/assets/ui/pack.json, tests/world/kit/ui_kit.floors.test.ts, his report). No file of mine moved.
+
+MEASURED on the tree of 75a33032 (Dec 7, 10:06 PM to 10:44 PM):
+- `tests/ui/binders/chest-parchment.test.ts`, once, alone: 1 file, 3 passed, 0 failed.
+- The list (as in the section under this one): 355 files: 349 passed, 5 failed, 1 skipped; 4263 tests: 4229
+  passed, 6 failed, 23 expected fail, 5 skipped; 2083 s. One file and three tests more than on the lock row:
+  the kit's new tests/world/kit/ui_kit.floors.test.ts (3 passed).
+- THE SIX REDS, BY NAME:
+  THREE AS ON THE LOCK ROW, none in a file of mine:
+  1. tests/tools/parts-screens.test.ts "the committed table is what is read here" (the chest's row: 156 carried
+     files made here, 144 in the committed table).
+  2. tests/ui/boss-name-wide.test.ts "the table of the clear room is the carry's: by window the least room a
+     carried plate of one line keeps between its sample's end and its inner rim, and every such plate is the
+     rule's width to half a unit".
+  3. tests/ui/boss-name-wide.test.ts "a wider name stands on two lines on a plate as wide as the bar and one
+     line higher, on every window".
+  THREE TIME LIMITS OF ONE STALL, not reds of the tree:
+  4. tests/app/chest-ground.test.ts "phoneSideways: on a ride, every step of a chest from its landing to its
+     summary lays the chest's ground alone; Pause over the ride lays live play's": "Test timed out in 240000ms".
+  5. tests/ui/bar-kinds.test.ts "phoneSideways: a level with the Twins: the app tells each kind's number before
+     its fight and at no step of a fight, by the rule's own steps": "Test timed out in 240000ms".
+  6. tests/ui/carry-screen.test.ts "every copy equals its source (skipped where neither research/ nor the commit
+     is on hand)": "Test timed out in 120000ms".
+  The three files were in flight together and each took about 273 s (274823, 272745, 273712 ms) where on the
+  lock row's list each took about 20 s (20701, 19525, 18883 ms). RUN AGAIN AT ONCE, the three files alone on the
+  same tree: 3 files, 33 passed, 0 failed, 23 s. WHY the machine stood still for those minutes: UNKNOWN (nothing
+  of mine ran beside the list). The whole list was not run a second time.
+- Every file of tests/world/kit passed (44 files), tests/world/kit/ui_kit.test.ts (29) and ui_kit.lay.test.ts
+  (40) among them.
+- `npx tsc --noEmit -p .` 0; `node tools/plan-values.mjs --check` 0; `npm run build` 0 (dist 997 files,
+  154917252 bytes); `node src/ui/carry-layouts.mjs --check` 0 (1080 layouts, 0 copies differ).
+- No whole `npm test` (the lead's rule of the disk). Free disk 6.4 GB.
+
+KIT 113 (db650dbdc4078a73e8d0ac3d890b999e9a371334, named by the kit builder at 10:11 PM as a child of KIT 112
+with the same register) is NOT merged here: the lead named KIT 112.
+
+MANIFEST not moved by me. PICKS: none new.
+
+## THE LOCK ROW OVER KIT 111, THE LOCK'S NAME WRITTEN WHOLE (Dec 7, 2026, 9:55 PM MT, clock read)
+
+The lead's word of Dec 7, 9:13 PM ("lay the lock row over KIT 111 47a91497697640e229a99741638134bf044febec with
+870eabb6 merged (no rebase, no force), red first, a sheet first"; "YES your pick: the name of the lock written whole
+in chest.ts, in the sha of the lock row"). Branch `agent/screens-2-chest-show`.
+
+THE SHAS, over 870eabb636a9b73b3a360d25338a0326bab26935 (the parchment row, taken for the round after):
+- bf914dd1f66a5e713da9443a90eea9e08b432107: the merge of KIT 111 47a91497697640e229a99741638134bf044febec, fetched
+  by its full sha, no conflict, 383 paths from the kit's side, none of them under my folders.
+- 69042cf9eaf667df3a5ca9210f4038f30e2df5f0, RED: `tests/ui/binders/chest-show.test.ts`, one new case, "the lock's
+  cut is named whole where the binder writes it, so a watch that reads the code for whole names sees it". MEASURED
+  (run again after the list, with the binder of that sha): 1 failed, 12 passed of 13; "well.art.chosen.lock stands whole
+  between quotes in src/ui/binders/chest.ts: expected false to be true". The name is read from the kit's register,
+  not typed in the test.
+- a854296066a2d95365a1fb8f9dc3b35a4e6c7f0f, GREEN: `src/ui/binders/chest.ts`, one line: the lock's cut is a
+  constant with the name whole (`LOCK_WELL`), in the place of the name built from the chosen well's. Nothing else
+  of the binder moves: `layLockWell` lays the same cut on the same tile.
+
+WHY IT MATTERS: the kit's `tests/world/kit/ui_kit.let_go.test.ts` reads src for whole names to know which pieces
+the code lays; a name put together at run time is one it cannot see, and the lock's piece would read as asked by
+nobody.
+
+WHAT THE KIT NOW HOLDS FOR IT (READ in the committed `public/assets/ui/kit/register.json` of the merge):
+`well.art.chosen.lock`, kit/well.art.chosen.lock.png, 400 x 383, well [7, 9, 7, 9], held for a ride, not approved.
+
+MEASURED on the tree of a854296066 (Dec 7, 9:20 PM to 9:54 PM):
+- The list (tests/ui, tests/tools/git-reads, tests/tools/parts-screens, tests/world/kit, 17 files and one folder of tests/app,
+  tests/doorways/mount-won-hold, tests/sim/cards, tests/sim/chests): 354 files: 351 passed, 2 failed, 1 skipped;
+  4260 tests: 4229 passed, 3 failed, 23 expected fail, 5 skipped; 1867 s.
+- THE THREE REDS, BY NAME, none in a file of mine:
+  1. tests/tools/parts-screens.test.ts "the committed table is what is read here" (1): parts/SCREENS.md is not
+     made again by me, the lead's ruling of 12:10 AM Dec 7. The chest's row would read 156 carried files where the
+     committed table says 144.
+  2. tests/ui/boss-name-wide.test.ts "the table of the clear room is the carry's: by window the least room a
+     carried plate of one line keeps between its sample's end and its inner rim, and every such plate is the
+     rule's width to half a unit" (1): "expected { computer: 11.7, ipad: 8.5, ... } to deeply equal { computer:
+     22.6, ipad: 16, ... }".
+  3. tests/ui/boss-name-wide.test.ts "a wider name stands on two lines on a plate as wide as the bar and one line
+     higher, on every window" (1): "expected 1 to be 4".
+  2 and 3 COME WITH KIT 111, not with my row: they were green on the parchment row's tree (0ce64163), and the kit
+  builder's report on this tree (work/reports/kit_builder.md, "KNOWN RED, NOT MINE TO CURE") names the same two
+  with the same words: KIT 111 moves the boss's name plate (`src/ui/part-edges.json`, plate.boss_name 1674 wide to
+  1021 wide) and the third screens helper's table `src/ui/name-plates.json` is made for the old ends. His report
+  says KIT 111 "must land together with" the helper's rows. Neither file is mine.
+- GREEN NOW, red on the parchment row's tree: tests/world/kit/ui_kit.lay.test.ts (40 passed) and
+  tests/world/kit/ui_kit.test.ts (29 passed), over the kit's own committed pack. Every file of tests/world/kit
+  passed (43 files).
+- `npx tsc --noEmit -p .` 0; `node tools/plan-values.mjs --check` 0; `npm run build` 0 (dist 997 files,
+  154917250 bytes); `node src/ui/carry-layouts.mjs --check` 0 (1080 layouts, 0 copies differ).
+- No whole `npm test` (the lead's rule of the disk). Free disk 6.5 GB.
+
+THE SHEET (a scratch script, not committed; `/tmp/one/sheets/lock-before-after.jpg`, 3786 x 1744, mailed): eight
+stills at true size, the four windows, before over after, three items at Text 100 at the step where the last
+lock is near its end. BEFORE is this same tree with the one line that lays the lock's cut taken out by the dev
+server, so the tile wears the menus' large well; AFTER is the tree as committed. The script proves by sha256 of
+the pixels that no two of the eight are alike. STATED (my probe, no test holds these): pixels that differ / the
+most a pixel differs by (of 255) / pixels that differ by more than 16: computer 65059 / 42 / 3569; iPad 90751 /
+43 / 3164; upright phone 94743 / 43 / 2648; sideways phone 77228 / 45 / 4495. The differences lie in the tiles'
+rims alone; to the eye the tiles look alike at this size, which is what a cut made for the size should give.
+The page threw nothing on any of the eight runs.
+
+KIT 112 (07a3155bc6a9ecb6399baf12708e173564d04b33, card.frame.default floor_inset_pt 3.3 to 4.77), the lead's
+ask of 9:35 PM, answered by one line: my parchment row does not read that number. READ on this tree: `chest.ts`
+names no `floor_inset_pt`; no file of src/ui/layouts/chest names `card.frame.default`; a Treasure card's frame is
+`card.frame.dark` and its parchment is the file's own element. Not merged here; no still made.
+
+MANIFEST not moved by me. No picture, no layout, no carry and no asked_by moved by me. `src/ui/item-ink.json`
+not touched. PICKS: none new (the name whole is the lead's YES).
+
+NOT DONE: the cures of ROW 3 (Victory) and ROW 1 (a) to (d) wait on the lead's look; the six parts of 8:30 PM
+are not looked at yet; the lid behind the middle card on the computer at Text 100 stands, nothing built for it.
+
+## THE SUMMARY'S PARCHMENT AS TALL AS ITS WORDS (Dec 7, 2026, 9:01 PM MT, clock read)
+
+The lead's row of Dec 7, 8:06 PM ("the summarys parchment is yours, as a row red first ... The cure is your
+pick (the parchment as tall as its words want, or the words set in its middle)"). Branch
+`agent/screens-2-chest-show`, over aeb08e578613a0d78f8c73a007a282da7105d3b4 (main d84a114e under it).
+
+A CORRECTION OF MY MAIL OF 7:58 PM. I wrote there that the cure lay in a moment's script. It does not. The
+summary's files (`chest_summary_no_redraw`, `chest_war_chest`, `chest_overflow`, `chest_summary`) are the
+planning's own, carried by src/ui/carry-layouts.mjs from research/round7/compose/layouts/chest; no script
+under pipeline/compose/moments makes them. The fault was in MY binder, and the cure is there. No carried file,
+no script, no layout, no picture and no CARRY row moved.
+
+THE FAULT (READ in the files, then SEEN on the stills). A file lays the cards of a row one size, as high as its
+SAMPLE's fullest card asks (five lines). A rank of the game brings two to four lines. `layCard` only ever made
+a card higher, never lower, so the parchment stood half bare under the lines.
+
+THE CURE, PICK: the parchment as tall as its words want, by rows (the lead's word above; RULES.md l.113, rule
+24: "with no empty parchment"; l.100, rule 11: "cards of one set are one size"). In `src/ui/binders/chest.ts`:
+
+- `layCard` says what a card's lines ask LESS than its parchment holds (a figure under nought) and takes
+  nothing itself.
+- `evenFields` says what a card's picture field gave for the others' sake (room its own lines did not ask).
+- `stackCards` makes each row as high as its fullest card asks, lower as well as higher: that card ends the
+  file's own room under its last line; the cards of a row stay one size and keep their top; what stands under
+  them in a window, and the overflow's note on the page, go by what changed.
+
+No number of the game is typed; the room under the last line is the file's own (`formOf`).
+
+| sha | what |
+|---|---|
+| d757344952133803de53b92b9d43d9b346ce5d1f | RED: tests/ui/binders/chest-parchment.test.ts, three cases, each red on aeb08e57 (read in its output: a fullest card kept 28.50 units bare where the file keeps 4.00, another 34.50 where it keeps 5.50). |
+| 0ce64163ae224ab5f4d818cdb07ac6cf8f0f0830 | GREEN: the binder as above. |
+
+WHAT THE TEST HOLDS. Every rank the data can pay (the weapons' rank cards and the relics' ranks with a tag),
+the same on every card, on every carried file of the chest whose cards stand on a parchment; the same with
+places of unlike ranks; and the first chest of a first ride in the files of its moment. In each: the cards of
+a row are one height, the fullest keeps under its last line no more than the file keeps, and no line ends
+under its parchment. A row of a window that scrolls is counted and not measured (LR494 (2)(h) makes its rows
+higher till the window's foot is a whole row's foot).
+
+MEASURED on 0ce64163's tree (the report alone lies over it):
+
+- The list (tests/ui, the two tools tests, tests/world/kit, the app's chest, flow, results, reveal, mount and
+  defeat tests, tests/doorways/mount-won-hold, tests/sim/cards, tests/sim/chests): 343 files: 339 passed, 3
+  failed, 1 skipped; 4137 tests: 4107 passed, 3 failed, 22 expected fail, 5 skipped.
+- The three reds are the standing ones, by name, one test each: tests/tools/parts-screens.test.ts ("the
+  committed table is what is read here"); tests/world/kit/ui_kit.test.ts ("holds what lies in
+  public/assets/ui/"); tests/world/kit/ui_kit.lay.test.ts (row (g), the seal's wax on the sideways phone).
+  None is of this row; the first two wait on the join by the lead's ruling of 12:10 AM.
+- Six more files of tests/app that bind the chest and are not in the list (chest-lesson, run-screens,
+  card-fit, card-share, no-dead-control, teach-flow): 6 files, 93 tests, all passed.
+- tsc --noEmit: exit 0. plan-values --check: exit 0. npm run build: exit 0. carry-layouts --check: 1080
+  layouts, 0 copies differ. No test of mine or of another had to be changed.
+- The whole `npm test` was NOT run (the disk rule).
+
+THE STILLS (STATED: the figures are my probe's, read from what the page drew; no test holds them). Made on the
+dev page (mode=capture, a ride of seed 1 to its first chest, the places laid by will), the kit's script run
+locally and both made files put back; nothing of it committed. Before is aeb08e57, after is this tree.
+
+| window, chest, Text | cards high, before | after | bare under the last line, before | after |
+|---|---|---|---|---|
+| wide, three, 100 | 382 px | 324 | 64 to 92 px | 6 to 34 |
+| iPad, three, 100 | 579 | 499 | 128 to 168 | 48 to 88 |
+| upright, three, 100 | 600 and 786 | 600 and 646 | 12 to 198 | 12 to 58 |
+| wide, five, 125 | 564 | 457 | 148 to 220 | 41 to 113 |
+| iPad, five, 125 | 792 | 595 | 205 to 305 | 8 to 108 |
+| upright, three, 150 | 622 and 764 | 552 and 622 | 82 to 153 | 12 |
+
+The first figure of a pair is the fullest card's, which is now the file's own room; the second is the card of
+fewest lines in a row of one size. One sheet goes with the mail (parchment-before-after.jpg, 4000 x 3317,
+eight stills, no two alike by sha256 of their pixels, 1.8 MB; not committed): iPad five at 125, wide five at
+125, upright three at 150, wide three at 100.
+
+SEEN ON THE STILLS, FOR THE LEAD'S LOOK:
+
+1. On wide and iPad at Text 100 the cards now end higher, so the open chest's lid shows behind the middle
+   card where the card hid it before (wide: the cards cover 85 px of the chest's 355, before 143). The chest
+   is where it was; the rule of the chest leaving once is unchanged.
+2. On wide and iPad with five cards the room the cards gave back stands bare between them and COLLECT (the
+   chest has left by then). The cards keep their top. PICK; the other way is the cards set in the middle of
+   that room.
+3. On the upright phone at 150 the window shows more of the list (the third card's head comes in).
+
+NOT DONE:
+
+- A card of fewer lines beside a fuller one of its row still stands partly bare (rule 11: one size).
+- The picture's field is not given back its painted share where the cards got lower.
+- A window that scrolls still makes its rows higher by LR494 (2)(h).
+- The cures of ROW 3 (Victory) and of ROW 1 (a) to (d) wait on the lead's look.
+- The lock row waits on the lead naming the kit builder's child.
+
+A MEND OF THE SHEETS OF 7:58 PM (mailed 8:30 PM). MEASURED: three of the eight (row1-ipad, row1-phoneSideways,
+row1-phoneUpright) did not open in the reading tool, which refuses a picture over 67108864 bytes decoded, four
+a pixel. Each was sent again in two parts from the same stills. Every sheet's script now holds that limit.
+
+## THE TREASURE SHOW'S LOOK, WIRED (Dec 7, 2026, 6:54 PM MT, clock read)
+
+The lead's ruling of Dec 6, 10:49 PM ("YES, WIRE IT, as a working look that is Brandons to refuse") and his
+orders of 11:15 PM and 11:37 PM; the seam as agreed with the apps builder (10:51 PM). Branch
+`agent/screens-2-chest-show`. This head is the apps builder's hand-in a015b1f7230eae54a94e2627648bf70521445e1a
+(the wiring in src/app, compose.ts and paint.ts, his; main d84a114e under it; my e5906d62 under it, no file of
+mine changed by him) and this report over it. No file of src/ or tests/ of mine moved after e5906d62.
+
+WHAT IS MINE IN IT (each red first; the shas are on the branch):
+
+| sha | what |
+|---|---|
+| 70abb02e | `src/ui/chest-show-look.ts`: the look's pure drawer. Shares in (part, step, steps, place, count, sinceFlash, rays, steady), moves, lights and coins out as flat lists. It reads no setting; `steady` is handed in. |
+| 70ec3dbf | `src/ui/binders/chest.ts`: F11 (no riser on its neighbour), the named depths of the show's paint (`CHEST_SHOW_DEPTHS`), the half-open lid in the open chest's box (D40: ONE CHEST, ONE SIZE). |
+| 617efefe | `chest_lock_in` back in the carry, as one piece with the show's row (CARRY.json, MANIFEST.json, twelve files; F7: the locked tile wears its well). Turned pieces 3791 to 3827. |
+| e9d6dfc5 | O1869: the first chest's lesson stands the foot's gap under the chest (upright phone, Text 125). |
+| e71b9003 | The half-open lid is the kit's own row, named as a part (`chest.front.half.not_approved`, KIT 101), only where the register holds it; else the lid opens as before. |
+
+THE RULING'S FOUR POINTS:
+
+1. F11 CURED. Neighbouring places stand at least a place's width apart, on the file's own line, order, drops
+   and turns; the row keeps the middle of the file's row and shrinks as one to hold both side margins. Held by
+   tests/ui/binders/chest-show.test.ts in the four windows for chests of one, three and five. SEEN on the stills.
+2. F7. The locked tile wears `well.art.chosen` once the register's row names `chest` (it does after the kit's
+   script runs on this tree; see THE TWO REDS). SEEN on the stills: locked tiles framed, tiles not yet locked bare.
+3. THE STILLS. Made by a scratch script on the dev page of the game (mode=capture, the four windows, a ride of
+   seed 1 kept alive to its first chest, the chest's places laid by will and the show begun anew at that
+   count), with the kit's script run locally so the register is what the join makes, and both made files put
+   back after (neither committed). Twelve rows: four windows by chests of one, three and five; 104 stills, every
+   still unlike the others of its row by sha256 (72 unlike pictures in all: the chest alone, landing and
+   opening, is one picture for the three counts of a window). Each row: the fall, the half-open lid, the
+   coins leaping, the lid's end, the rise's middle and end, the first and the last lock, the peak's middle; the
+   peak of five is the wheel of rays. The page threw nothing on any row. Ten sheets go with the mail; none is
+   committed. Text 100 only.
+4. UNMOVED. No length and no sound trigger is touched by a file of mine: the drawer and the binder read the
+   shares and the layout and write no schedule. The apps builder's tests hold the schedule (his report).
+   The drawer reads no setting (held: tests/ui/chest-show-look.test.ts reads its imports).
+
+F10, THE LID: the kit holds the half-open piece now (816 x 674, the open piece's own box), so it is taken: it
+stands for the first share `LOOK.lid.half` of the lid's moment. SEEN on the stills at the lid's step 1.
+
+ONE FOOT AND ONE BODY WIDTH through shut, half open and open in the four windows: held by
+tests/ui/binders/chest-one-size.test.ts and chest-show.test.ts (the half-open piece laid in the open piece's box).
+
+PICKS (each said in the code at its place, with its line or ruling):
+
+- D41 (addendum 030, rule 11: "The flashes are these and no others"): the two flares the films showed as the
+  lid opens and as the light bursts are NOT drawn; the drawer flashes by `sinceFlash` alone.
+- D42 (the ruling's F11 names no measure): a place's width between neighbours, the file's row kept in its
+  middle, shrunk as one to hold Skip's side margin at both sides. It moves the risers in all four windows.
+- D43 (no line says where the look's top light lies against the buttons): the mark `over` stands under Skip and
+  under the lesson's plate.
+- D44 (KIT 101's name): the half-open lid is named as a part only where the register holds its row; a stand-in
+  file name cannot say an underscore.
+- D45 (O1869; no line names the air between the chest and the lesson's plate): the plate's place counts in the
+  chest's one foot line on every file that holds Skip, the lesson standing or not, with the family's own gap
+  (the Redraw and COLLECT pair's). On the upright phone at Text 125 the chest's foot moves 682 to 674 for
+  every chest.
+
+THE TWO REDS OF THIS SHA, cured at the lead's join (his ruling of Dec 7, 12:10 AM: nobody runs the two scripts
+before the join, neither made file is committed):
+
+- tests/world/kit/ui_kit.test.ts, "holds what lies in public/assets/ui/": 1 failed. register.json and pack.json
+  are not what the sources give now. The lines of the diff I read after the kit's script: `well.art.chosen`
+  gains `chest` in asked_by and its hold moves menus to run (the lock's tiles of the twelve carried files).
+- tests/tools/parts-screens.test.ts, "the committed table is what is read here": 1 failed. parts/SCREENS.md is
+  stale: chest 144 to 156 carried files (7235 to 7859 pieces listed), 3435 to 3447 files in all.
+
+A THIRD RED, NOT OF MY FILES, on this tree (so on a015b1f7): tests/world/kit/ui_kit.lay.test.ts, row (g)
+"the seal's wax clear of a painted experience bar", 1 failed with "Expect test to fail": the row is written as
+a fault that stands (chest/chest_summary_one, the sideways phone, 28 px of the seal on the bar) and its measure
+finds none now. The cause is NOT MEASURED by me. STATED by reading tests/world/kit/lay_measure.mjs `clear`: it
+calls the bar painted where its middle row differs from the ground beside it, and the one change of this tree
+that paints the chest's page otherwise is the chest's darker ground (src/ui/compose.ts CHEST_GROUND, the apps
+builder's). If so the bar is not moved, only dimmed, and the row is the kit builder's to rule (cured or
+blinded). Said to both by mail.
+
+MEASURED on this tree (Dec 7, 2026, 6:54 PM MT):
+
+- The list (tests/ui with its binders, tests/tools/git-reads and parts-screens, all of tests/world/kit, the
+  app's tests of the show, the ground and the calm fade, hand-moment/strike, reveal, results-rise, flow,
+  mount-road, results, defeat-art, tests/doorways/mount-won-hold, tests/sim/cards, tests/sim/chests): 342 files,
+  338 passed, 3 failed, 1 skipped; 4133 tests, 4103 passed, 3 failed, 22 expected fail, 5 skipped. The three
+  failed are the three named above and no other.
+- `npx tsc --noEmit -p .`: 0. `node tools/plan-values.mjs --check`: passes. `npm run build`: 0.
+  `node src/ui/carry-layouts.mjs --check`: 1080 layouts, 0 copies differ.
+- src/data/MANIFEST.json: not moved. No stored ride is touched by a file of mine; whether the show moves a
+  stored ride is the capture builder's one recording to say.
+- The whole `npm test` was not run (the lead's standing word on disk).
+
+SEEN ON THE STILLS AND LEFT AS IT IS (STATED, for the lead and Brandon to weigh; none is a change of this piece
+but the lock's row, which is the planning's composition carried again):
+
+- On the first steps of `lands` the chest stands high and falls to its strike; for those steps it crosses the
+  foot of the TREASURE plate on the computer and the sideways phone (the look as filmed).
+- The locked tiles' row lies over the chest's lid: the middle tile's foot stands on the lid in every window.
+- The peak of five covers the chest: on the iPad (three and two) its foot alone shows, on the upright phone
+  (two, two and one) nothing of it but its light; the fan of the computer and the sideways phone leaves its
+  front. These are the planning's peak files, not moved here.
+- On the upright phone a chest of five has small risers (the row is shrunk to the margins).
+- The bow (longbow) is dark on the dark field between the rays; told apart by its place, not by its light.
+- A reddish burst over the chest on some stills is the field's own effect under the dim layer, not the look.
+
+NOT DONE: the summary gets no glow (the look ends with the peak). The stored rides are not recorded by me.
+
+OWED BY ME STILL: O1833 (the looks at the chest's peaks and at Victory on the landed main): the chest's peaks
+of one, three and five are on these stills in the four windows at Text 100; Victory and Text 125 and 150 are
+not looked at again on this main.
+
 ## O1887 THE KEY CAPS OF THE BANISH PROMPT (Dec 6, 2026, 11:16 PM MT, clock read)
 
 The lead's order of 10:23 PM and his yes of 10:42 PM; the pieces as the apps builder's mail of 10:27 PM names them.

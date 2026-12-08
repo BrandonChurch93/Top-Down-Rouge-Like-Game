@@ -745,6 +745,12 @@ export const quietSize = (family: Family): number => {
   const shape = (rules.shapes as unknown as Record<string, { display_face_min: number; text_min: number }>)[family]!;
   return Math.max(shape.display_face_min, shape.text_min);
 };
+/**
+ * The floor of text in a family, in the layout's own units (rules.json shapes.<family>.text_min; LR125, the text floor; LR515 (g): "smallest
+ * text 11 pt or more" promised on a touch window): the smallest size a boss's name is set at on one line on its plate
+ * (src/ui/strip-words.ts `namePlates`; the lead's order of Dec 7, 2026, 10:39 AM MT: "down to the floor of the text size and no further").
+ */
+export const textFloor = (family: Family): number => (rules.shapes as unknown as Record<string, { text_min: number }>)[family]!.text_min;
 /** How high the kit's groove is drawn in a family, in the layout's own units (rules.json shapes.<family>.sizes.slider.groove). */
 export const grooveHigh = (family: Family): number => roledSizes(family).slider.groove;
 /**
@@ -1078,12 +1084,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // one line higher, what hangs under the plate moved with its foot (the lead's ruling of Dec 6, 2026, 5:41 PM MT; src/ui/strip-words.ts `namePlates`).
   /** The lines a trial box is told so that the breaker wraps the words in it: more than one. */
   const WRAPPED = 2;
-  const wideOf = (el: LayoutElement): { said: string; wide: number; size: number; weight: number; line: number } | null => {
+  const wideOf = (el: LayoutElement): { said: string; wide: number; size: number; weight: number; line: number; least: number } | null => {
     const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
     const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
     if (said === null || el.size === undefined || measure === null) return null;
     const size = sizeAt(el, platedAs);
-    return { said, wide: measure(said, size), size, weight: textPaint(el.style).weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+    return { said, wide: measure(said, size), size, weight: textPaint(el.style).weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1), least: textFloor(carried.shape) };
   };
   const named = namePlates(platedAs, wideOf);
   // Then the got-away notice and its plate: the plate as wide as its sentence and the carry's margin, a sentence too wide for the bar on the lines the record's breaker
