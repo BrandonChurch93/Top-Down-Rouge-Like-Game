@@ -21,9 +21,11 @@ import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from '../../src/ui/beside';
 import type { Beside, Item } from '../../src/ui/compose';
-import { addressOf, readRegister, type KitRegister, type Piece } from '../../src/ui/kit-register';
+import { addressOf, lay, readRegister, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
+import edges from '../../src/ui/part-edges.json';
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom } from '../../src/ui/seat';
+import { faceEnds, wordInk } from '../../src/ui/strip-words';
 import type { Rect } from '../../src/ui/window-rule';
 
 const PLATE = 'made.plate';
@@ -174,6 +176,56 @@ describe('the seat: where it, its rule and the word stand on a plate', () => {
     // Wider than the room after the rule: it starts where it may and hangs out at its far end, never over the rule.
     near(wordFrom(room, from, 500, 'center'), from);
     near(wordFrom(room, from, 500, 'right'), from);
+  });
+
+  // THE ROOM AFTER THE RULE ENDS WHERE THE PAINTER TELLS IT (the lead's order of Dec 8, 2026, 12:16 AM MT: "the ink's middle of a pushed word,
+  // and of the line under it, on the middle of the room between rule plus gap and the end of the plate's face"): LEVEL SELECT on the sideways
+  // phone's Main Menu stood in the middle between the rule and the plate's OUTER end, its last letter on the plate's rivet.
+  it('a pushed word set in the middle stands in the middle between the rule and the end it is told, not its own room\'s end', () => {
+    const room: Rect = { x: 100, y: 60, width: 600, height: 80 };
+    const from = 220;
+    const to = right(room) - 20;
+    near(wordFrom(room, from, 420, 'center', to), from + (to - from - 420) / 2);
+    // Set to the right it is clear of the rule and ends at its own room's end as before; set to the left it starts after the rule as before.
+    near(wordFrom(room, from, 420, 'right', to), right(room) - 420);
+    near(wordFrom(room, from, 420, 'left', to), from);
+    // Wider than the room to that end: it starts where it may, never over the rule.
+    near(wordFrom(room, from, 470, 'center', to), from);
+  });
+
+  it('a pushed word set in the middle is set by its ink: as far left as the middle of its ink stands right of the middle of its letters (`lean`)', () => {
+    const room: Rect = { x: 100, y: 60, width: 600, height: 80 };
+    const from = 220;
+    const to = right(room) - 20;
+    const lean = 3;
+    near(wordFrom(room, from, 420, 'center', to, lean), from + (to - from - 420) / 2 - lean);
+    near(wordFrom(room, from, 420, 'center', to, -lean), from + (to - from - 420) / 2 + lean);
+    // Never over the rule for it, and no other align is moved by it.
+    near(wordFrom(room, from, 460 - lean, 'center', to, lean), from);
+    near(wordFrom(room, from, 420, 'right', to, lean), right(room) - 420);
+    near(wordFrom(room, from, 420, 'left', to, lean), from);
+  });
+
+  it('a word that stands clear of the rule stays where its own room lays it, whatever end and lean it is told', () => {
+    const room: Rect = { x: 100, y: 60, width: 600, height: 80 };
+    // The rule ends before the room begins: by every align the word is clear of it.
+    const from = 90;
+    for (const align of ['left', 'center', 'right'] as const) for (const to of [right(room), right(room) - 20, right(room) - 200]) for (const lean of [0, 3]) near(wordFrom(room, from, 200, align, to, lean), wordFrom(room, Number.NEGATIVE_INFINITY, 200, align), `${align} ${to} ${lean}`);
+    // Set in the middle it is clear of a rule that ends at 220 too.
+    near(wordFrom(room, 220, 200, 'center', right(room) - 200, 3), 300);
+  });
+
+  it('a line goes with its word no further than the end it is told: it ends there, never past it', () => {
+    const room: Rect = { x: 100, y: 100, width: 600, height: 30 };
+    const from = 220;
+    const to = right(room) - 20;
+    // Moved 300 it would end at 800: it ends at the end told, 680.
+    near(lineFrom(room, from, 200, 'center', 300, to), to - 200);
+    near(lineFrom(room, from, 200, 'left', 1000, to), to - 200);
+    // Moved 40 it ends at 540, short of that end: it goes as far as its word.
+    near(lineFrom(room, from, 200, 'center', 40, to), 340);
+    // A line whose word was not moved is laid as a word is, to that end.
+    for (const align of ['left', 'center', 'right'] as const) for (const width of [100, 200, 420, 470]) near(lineFrom(room, from, width, align, 0, to, 3), wordFrom(room, from, width, align, to, 3), `${align} ${width}`);
   });
 
   it('the line under a word goes with its word: moved as far as the word was (`lead`), so the two stand over one another as the layout lays them', () => {
@@ -685,6 +737,85 @@ describe('the seat: what the painter draws', () => {
     near(rule.x, laid.rule.x, 'rule');
     near(rule.width, laid.rule.width, 'rule');
     expect(rooms[rooms.length - 1]!.x).toBe(laid.from);
+    painter.destroy();
+  });
+
+  // THE ROOM AFTER THE RULE ENDS AT THE PLATE'S FACE (the lead's order of Dec 8, 2026, 12:16 AM MT; src/ui/paint.ts `roomAfter`). The plate is made up, under the name of a
+  // plate whose face the table tells (src/ui/part-edges.json): the painter reads the face's end by that name.
+  const FACED = Object.entries((edges as unknown as { parts: Record<string, { face?: number[]; flat_ends?: number[] }> }).parts).find(([, row]) => row.face !== undefined && row.flat_ends !== undefined)![0];
+  const facedRegister = (): KitRegister => {
+    const all = rows({ ...WORD, on: [FACED] });
+    const got = readRegister({ version: 1, fonts: {}, parts: { ...all, [FACED]: all[PLATE] } });
+    expect(got.faults).toEqual([]);
+    return got.register;
+  };
+  /** The end of the face of the made plate on a box, as the painter is told it. */
+  const faceEnd = (register: KitRegister, box: Rect): number => faceEnds(lay(register, piece(FACED), box), box)!.right;
+  /** How far the middle of the made word's ink stands right of the middle of its letters. */
+  const leanOf = (): number => { const ink = wordInk(TEXT, (word() as Item & { kind: 'text' }).sizePx, (word() as Item & { kind: 'text' }).weight); return ink === null ? 0 : (ink.left - ink.right) / 2; };
+
+  it('a word the rule pushes stands in the middle between the rule and the inner rim of its plate\'s face, by its ink, where the table tells the face', () => {
+    const register = facedRegister();
+    const narrow: Rect = { ...BOX, width: 260 };
+    const { from } = seatIn(narrow, seatOf(register)!, HAIR_PX);
+    const to = faceEnd(register, narrow);
+    // The face ends inside the plate, and the word (120 wide) is held between the rule and that end; on its own room it would start before the rule's end.
+    expect(to).toBeLessThan(right(narrow) - 1);
+    expect(to - from).toBeGreaterThan(SIZE.width);
+    expect(narrow.x + (narrow.width - SIZE.width) / 2).toBeLessThan(from);
+    const painter = shown(register, [plate(FACED, narrow), word(beside(), { rect: narrow })]);
+    const text = kids(painter).find((kid) => kid.label === TEXT)!;
+    expect(text.x).toBe(Math.round(from + (to - from - SIZE.width) / 2 - leanOf()));
+    expect(text.x).not.toBe(Math.round(wordFrom(narrow, from, SIZE.width, 'center')));
+    // Its ink's middle within a pixel of the middle of that room.
+    expect(Math.abs(text.x + SIZE.width / 2 + leanOf() - (from + to) / 2)).toBeLessThanOrEqual(1 / 2);
+    painter.destroy();
+  });
+
+  it('the line under a pushed word goes with it to that room: the two share its middle, and neither ends past the face\'s end', () => {
+    const register = facedRegister();
+    const narrow: Rect = { ...BOX, width: 260 };
+    const top: Rect = { ...narrow, height: narrow.height / 2 };
+    const low: Rect = { ...narrow, y: narrow.y + narrow.height / 2, height: narrow.height / 2 };
+    const { from } = seatIn(narrow, seatOf(register)!, HAIR_PX);
+    const to = faceEnd(register, narrow);
+    for (const first of [true, false]) {
+      const pair = [word(beside(), { rect: top }), lower(low)];
+      const painter = shown(register, [plate(FACED, narrow), ...(first ? pair : pair.reverse())]);
+      const text = kids(painter).find((kid) => kid.label === TEXT)!;
+      const line = kids(painter).find((kid) => kid.label === UNDER)!;
+      const lineInk = wordInk(UNDER, (word() as Item & { kind: 'text' }).sizePx, (word() as Item & { kind: 'text' }).weight);
+      const lineLean = lineInk === null ? 0 : (lineInk.left - lineInk.right) / 2;
+      expect(Math.abs(text.x + SIZE.width / 2 + leanOf() - (from + to) / 2), String(first)).toBeLessThanOrEqual(1 / 2);
+      expect(Math.abs(line.x + SIZE.width / 2 + lineLean - (from + to) / 2), String(first)).toBeLessThanOrEqual(1 / 2);
+      expect(text.x + SIZE.width, String(first)).toBeLessThanOrEqual(to);
+      expect(line.x + SIZE.width, String(first)).toBeLessThanOrEqual(to);
+      painter.destroy();
+    }
+  });
+
+  it('a word clear of the rule on a plate with a face stays where its own room lays it', () => {
+    const register = facedRegister();
+    const painter = shown(register, [plate(FACED), word()]);
+    const text = kids(painter).find((kid) => kid.label === TEXT)!;
+    expect(text.x).toBe(Math.round(BOX.x + (BOX.width - SIZE.width) / 2));
+    painter.destroy();
+  });
+
+  it('a pushed word that the room between the rule and the face\'s end does not hold at its size is laid as before: to its own room\'s end, by its letters, and no smaller', () => {
+    const register = facedRegister();
+    // The plate as narrow as leaves the room to the face's end one px short of the word.
+    const open: Rect = { ...BOX, width: 260 };
+    const spare = faceEnd(register, open) - seatIn(open, seatOf(register)!, HAIR_PX).from - SIZE.width;
+    const narrow: Rect = { ...BOX, width: open.width - spare - 1 };
+    const { from } = seatIn(narrow, seatOf(register)!, HAIR_PX);
+    const to = faceEnd(register, narrow);
+    expect(to - from).toBeLessThan(SIZE.width);
+    expect(right(narrow) - from).toBeGreaterThan(SIZE.width);
+    const painter = shown(register, [plate(FACED, narrow), word(beside(), { rect: narrow })]);
+    const text = kids(painter).find((kid) => kid.label === TEXT)!;
+    expect(text.x).toBe(Math.round(wordFrom(narrow, from, SIZE.width, 'center')));
+    expect(rooms).toEqual([{ ...narrow, x: from, width: right(narrow) - from }]);
     painter.destroy();
   });
 });

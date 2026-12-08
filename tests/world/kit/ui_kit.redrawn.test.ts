@@ -69,7 +69,8 @@ const read = <T>(path: string): T | null => (existsSync(join(ROOT, SRC, path)) ?
 const asked = read<{ redrawn?: Record<string, Asked>; rows: Record<string, unknown>; recut: Record<string, unknown> }>(ASKED);
 const index = read<{ rows: Record<string, Made> }>(REDRAWN);
 const kit = read<{ rows: Record<string, { original?: string; sha256?: string; size?: [number, number]; caps?: [number, number]; well?: number[]; status?: string }> }>('kit.json')!.rows;
-const made = build(ROOT) as Built;
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as Built;
 /** The kit with no picture painted again: every row as the record gives it (its trims as they are). */
 const bare = build(ROOT, { redrawn: {} }) as Built;
 /** The same kit with the shape of today laid beside a rim, as it shipped until the painter's swap: the shapes as made. */

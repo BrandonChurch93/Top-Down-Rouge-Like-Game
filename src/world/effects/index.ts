@@ -548,7 +548,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // its own, none of RING_LOOKS (src/scenes/level/kinds.ts l.1034 to l.1037: "a painter is named for it by ('ring',
   // RING_STONE_BOUNCE)"). The bell's own frames of the shared pack, cut for the bell's radius.
   paint(PACK, 'ring', STONE_BOUNCE_LOOK, any, stoneBounce(frameInfo, settingNumber(STONE_PART_SETTING), settingNumber(BELL_PART_SETTING), (sink) => effects(sink).brightness));
-  // The dust of one shuffle step of the Ogre (ogre.ts, shuffleDust; the lead's order of Dec 7, 2026, 8:42 AM MT, the look T as ruled 7:55 AM):
+  // The dust of one shuffle step of the Ogre (ogre.ts, shuffleDust; the lead's orders of Dec 7, 2026, 8:42 AM MT and 12:39 PM MT: the kick with the dark edge thrown to the near side):
   // the scene's ring of a look of its own, none of RING_LOOKS (src/scenes/level/kinds.ts, RING_SHUFFLE_DUST: "a painter is named for it by
   // ('ring', RING_SHUFFLE_DUST)"), from the scene's DUST rev 1 on; on a tree before it no item carries the look and the line answers nothing.
   // The steel part's two kept dust pieces of the shared pack: no new frame.

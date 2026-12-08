@@ -10,7 +10,8 @@
 // WHAT IS HELD HERE: at the first drawing of a renderer that a painter's root is drawn by, the painter gives
 // that renderer one small picture to draw OFF the screen, into a texture of its own, which holds one of each
 // thing the painter draws by a program of its own: a part under a colour matrix, under a blur, a row under a
-// mask by its alpha, and a shape too large for the library's batch. Once a renderer; nothing of it is a child
+// mask by its alpha, a shape too large for the library's batch, and a mesh the library does not batch (the
+// lights of the Treasure show: the lead's order of Dec 8, 2026, 5:02 AM MT). Once a renderer; nothing of it is a child
 // of the painter's root, so no picture of a screen moves. No number of the game, no screen's name.
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -39,10 +40,10 @@ describe('the painter\'s programs are made before a ride', () => {
   });
 
   /** A renderer that notes what it is given to draw, and what stood in it when it was given. */
-  const rendererOf = (throws = false): { calls: Call[]; seen: { filters: string[]; masked: number; unbatched: number }[]; render(options: { container: Container; target: Texture }): void } => {
+  const rendererOf = (throws = false): { calls: Call[]; seen: { filters: string[]; masked: number; unbatched: number; meshes: number }[]; render(options: { container: Container; target: Texture }): void } => {
     const out = {
       calls: [] as Call[],
-      seen: [] as { filters: string[]; masked: number; unbatched: number }[],
+      seen: [] as { filters: string[]; masked: number; unbatched: number; meshes: number }[],
       render: (options: { container: Container; target: Texture }): void => {
         out.calls.push({ container: options.container, target: options.target, destroyedAtCall: options.container.destroyed || options.target.destroyed, size: [options.target.source.width, options.target.source.height] });
         const all: Container[] = [];
@@ -52,6 +53,8 @@ describe('the painter\'s programs are made before a ride', () => {
           filters: all.flatMap((one) => (Array.isArray(one.filters) ? one.filters : one.filters ? [one.filters] : [])).map((filter) => filter.constructor.name),
           masked: all.filter((one) => (one.effects ?? []).some((effect) => effect instanceof pixi.AlphaMask)).length,
           unbatched: all.filter((one) => one instanceof pixi.Graphics && one.context.batchMode === 'no-batch').length,
+          // The library's own word of a mesh it does not lay into its batch (`Mesh.batched`): such a one is drawn by the mesh's program.
+          meshes: all.filter((one) => one instanceof pixi.Mesh && !one.batched && one.geometry.indices.length > 0).length,
         });
         if (throws) throw new Error('a renderer that cannot');
       },
@@ -115,6 +118,16 @@ describe('the painter\'s programs are made before a ride', () => {
     const renderer = rendererOf();
     await drawnBy(new paint.ScreenPainter(kit), renderer);
     expect(renderer.seen[0]!.unbatched).toBeGreaterThan(0);
+  });
+
+  // The lead's order of Dec 8, 2026, 5:02 AM MT (the trial of T59, tests/ui/programs-page-check.mjs, wide:
+  // "MADE INSIDE THE RIDE: step 16307, screen chest: a program of 2045 + 700 letters ...; words new with it:
+  // mesh, uTextureMatrix"): "the program is made before the ride, where the other 11 are made, for every Mesh
+  // the app draws". The lights of the Treasure show are a mesh of more corners than the library batches.
+  it('the picture holds a mesh the library does not batch, with corners to draw (the lights of a show)', async () => {
+    const renderer = rendererOf();
+    await drawnBy(new paint.ScreenPainter(kit), renderer);
+    expect(renderer.seen[0]!.meshes).toBeGreaterThan(0);
   });
 
   // The lead's order of Dec 5, 2026, 2:18 AM MT (the prober's find on T45's join, all four windows: the console

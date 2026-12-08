@@ -418,6 +418,23 @@ export const skirmisher: Hand = {
     return e.role === ROLE && tierOf(e) !== null;
   },
 
+  // A shot is laid at its release and never in its tell (the Bolt line of a body that is no regular is a
+  // hazard that never hurts, startTell): a ray an entry, each the whole ground its shot crosses from the
+  // release to the end of its travel, as far as a wall or a standing ridge would let it fly now.
+  // PICK (the lead's working pick of Dec 7, 2026, 7:25 PM MT; ENEMIES-behaviours.md l.39, "check existing
+  // and new damage shapes ... with hazard start/end times", says nothing of a shape that flies): the whole
+  // ground of the flight for the whole of its time, the one reading shotLaid gives this hand's own Keep a
+  // way out; the piece the release lays is the first step of it and flies on. To undo: the first step's
+  // piece, as `release` lays it.
+  told(state: State, ctx: Ctx, e: Enemy) {
+    const k = keysOf(e);
+    if (k.st !== 'tell') return [];
+    const heading = headingOf(e);
+    const stops = shotStops(state);
+    const ticks = ctx.ticks(num(heading, 'shotTravel_s'));
+    return rayBearings(heading, { x: k.dx, y: k.dy }).map((dir) => ({ shape: rayShape(stops, e, heading, dir), ticks }));
+  },
+
   /** The shots in flight: each a capsule from where it was to where it is (the swept test). */
   tick(state: State, ctx: Ctx, host: Host): void {
     // A shot that a wall or a standing ridge ended on the tick before (l.246, "stopped at first wall"): it

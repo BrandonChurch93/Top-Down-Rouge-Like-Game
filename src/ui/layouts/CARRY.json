@@ -75,6 +75,7 @@
       "chest_overflow",
       "chest_open",
       "chest_burst",
+      "chest_lock_in",
       "chest_peak_one",
       "chest_peak_three"
     ],

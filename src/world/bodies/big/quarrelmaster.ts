@@ -29,6 +29,7 @@ import { buildData } from '../../../sim/contract/data';
 import { marksmanKit } from '../../../sim/boss/marksman';
 import type { MarksmanKit } from '../../../sim/boss/marksman';
 import { settingNumber } from '../../../data/index';
+import { crankGlint } from '../../effects/crank';
 import { easeInOut, easeOut } from '../clip';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -262,14 +263,18 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
   for (const [clip, least] of [['move', 1], ['rest', 2], ['flinch', 1], ['entry', 3], ['brace', 1], ['bow', 1], ['bowdown', 1], ['hood', 1]] as const) {
     if (n(clip) < least) throw new Error(`The part ${part} holds ${n(clip)} keys of the clip ${clip}; the Quarrelmaster's poses stand on ${least}`);
   }
+  const held = new Set<string>();
+  for (const [clip, count] of Object.entries(keys.clips)) for (let i = 1; i <= count; i++) held.add(`${clip}-${i}`);
+  // the down layer's turn, where the layers name one: every frame of it the part's
+  for (const frame of l.downTurn ?? []) {
+    if (!held.has(frame)) throw new Error(`The part ${part} holds no frame ${frame}, which its layers name for the down layer's turn`);
+  }
   // his stronger form, where the part holds it: a whole key for every whole key of the plain form, and every frame its layers name
   if (l.stronger) {
     for (const clip of ['death', 'open'] as const) {
       if (n(STRONGER_KEY + clip) !== n(clip)) throw new Error(`The part ${part} holds ${n(STRONGER_KEY + clip)} keys of the clip ${STRONGER_KEY}${clip}; the stronger form stands on the plain form's ${n(clip)}`);
     }
-    const held = new Set<string>();
-    for (const [clip, count] of Object.entries(keys.clips)) for (let i = 1; i <= count; i++) held.add(`${clip}-${i}`);
-    for (const frame of [...l.stronger.crankTurn, STRONGER_DOWN_FRAME]) {
+    for (const frame of [...l.stronger.crankTurn, ...(l.stronger.downTurn ?? []), STRONGER_DOWN_FRAME]) {
       if (!held.has(frame)) throw new Error(`The part ${part} holds no frame ${frame}, which its stronger form's layers name`);
     }
   }
@@ -296,5 +301,8 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
   return {
     id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), layers: l,
     lay: layOf(l, all), momentOf, ownPose: jamPose(clips, ticksOf(settingNumber('boss_flinch_s'))),
+    // the glint of the spinning crank, the effects painter's (src/world/effects/crank.ts): laid on this body's own item by
+    // layeredPainter right after its pictures, on the knuckle knuckleOf tells (the lead's ruling of Dec 7, 2026, 4:57 PM MT)
+    over: crankGlint,
   };
 }
