@@ -19,7 +19,7 @@ import sideways from '../../../ui/layouts/boss_bar/bar_giant_sideways_phone.json
 import upright from '../../../ui/layouts/boss_bar/bar_giant_upright_phone.json';
 import { FAMILIES, referenceSize, type Family } from '../../../ui/window-rule';
 import { frameInfo } from '../../index';
-import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, layStatusRow, statusChipSizeL, statusFrame, statusMarkBox, statusMarkSizeL, statusPictureBox, statusRowFootUnder, statusRowOf, type StatusBox, type StatusMarkLook, type StatusPipLook, type StatusStacks } from '../status';
+import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, layStatusRow, statusChipSizeL, statusFrame, statusMarkBox, statusMarkSizeL, statusPictureBox, statusPipCount, statusPipParts, statusRowFootUnder, statusRowOf, type StatusBox, type StatusMarkLook, type StatusPipLook, type StatusStacks } from '../status';
 
 /** What this page reads of a layout of the UI: an element's name, its box in points (left, top, breadth, height) and, of a bar's fill, its share. */
 interface Laid { readonly name?: string; readonly box?: readonly number[]; readonly amount?: number; readonly children?: readonly Laid[] }
@@ -199,21 +199,29 @@ export function barRowInOrder(shown: readonly string[], order?: string): StatusM
 /**
  * The box a mark is drawn in, in shares of its size about its middle: its picture's fitted box where
  * pictures are asked and the register holds its frame (as layStatusPicture lays it), else the box of the
- * mark by code.
+ * mark by code; with `count` stacks of a mark that carries pips (Chill), the box about that and its pips in
+ * the look `pip` (MARKS 150: the fault of `flush` as handed in MARKS 149, the first pip left of the bar).
  */
 export function barMarkBox(look: StatusMarkLook, pictured = false, count = 0, pip: StatusPipLook = STATUS_PIP.look): StatusBox {
   const f = pictured ? frameInfo(statusFrame(look)) : undefined;
-  // RED (MARKS 150): the pips are not yet counted into the box.
-  void count; void pip;
-  return f && f.w > 0 && f.h > 0 ? statusPictureBox(look, f.w, f.h) : statusMarkBox(look);
+  const mark = f && f.w > 0 && f.h > 0 ? statusPictureBox(look, f.w, f.h) : statusMarkBox(look);
+  // The pips of the way the bar's row lays (a round each: its radius each way) stand in the corners of the
+  // mark's box by code, so beside a picture narrower than that box (MARKS 150).
+  let { x0, y0, x1, y1 } = mark;
+  for (const p of statusPipParts(look, count, STATUS_PIP.way, pip)) {
+    const r = Math.max(Math.abs(p.sx), Math.abs(p.sy));
+    x0 = Math.min(x0, p.x - r); x1 = Math.max(x1, p.x + r); y0 = Math.min(y0, p.y - r); y1 = Math.max(y1, p.y + r);
+  }
+  return x0 === mark.x0 && x1 === mark.x1 && y0 === mark.y0 && y1 === mark.y1 ? mark : { x0, y0, x1, y1 };
 }
 /**
  * The middle, in L of the field, of each mark of `shown` under the bar, in the row's order, in a way (none,
  * or a word that is none: `close`); none where no bar stands. The step from mark to mark is layStatusRow's.
  * `order` (BAR_ROW_ORDERS by name; MARKS 149): the marks in that order, each at the place of its number in
  * it; with `kept` a mark's place is its number among the five in that order.
+ * `stacks`, `pip` (MARKS 150): the stacks handed and the pips' look, for what is drawn of the first mark of `flush`.
  */
-export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string): { look: StatusMarkLook; x: number }[] {
+export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string, stacks: StatusStacks = {}, pip?: StatusPipLook): { look: StatusMarkLook; x: number }[] {
   const place = barRowPlace(sink, view, chip);
   if (place === null) return [];
   const row = barRowInOrder(shown, order);
@@ -221,8 +229,8 @@ export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthP
   const places = way === 'kept' ? barRowInOrder(STATUS_MARK_LOOKS, order) : row;
   // `edge`: the first chip's left edge is the bar's, and a mark's place its number in the row shown.
   if (way === 'edge') return row.map((look, i) => ({ look, x: place.left + place.size / 2 + pitch * i }));
-  // `flush`: the left edge of what is drawn of the first mark is the bar's (`pictured`: from the pictures).
-  if (way === 'flush') return row.map((look, i) => ({ look, x: place.left - barMarkBox(row[0]!, pictured).x0 * place.size + pitch * i }));
+  // `flush`: the left edge of what is drawn of the first mark, its pips with it, is the bar's (`pictured`: from the pictures).
+  if (way === 'flush') return row.map((look, i) => ({ look, x: place.left - barMarkBox(row[0]!, pictured, statusPipCount(row[0]!, (stacks ?? {})[row[0]!]), pip).x0 * place.size + pitch * i }));
   // `left`: the left end is that of the row of five, and a mark's place its number in the row shown.
   const first = place.x - (pitch * ((way === 'left' ? STATUS_MARK_LOOKS : places).length - 1)) / 2;
   return row.map((look) => ({ look, x: first + pitch * places.indexOf(look) }));
@@ -260,6 +268,7 @@ export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'w
   if (!kept && !sorted) return { bar: true, marks: layStatusRow(sink, shown, place.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look) };
   // Kept places, the row from a kept left end or from the bar's, and a row in an order of the drawer's own: each mark a row of one about its own place, laid by the game's own rule of a row.
   let marks = 0;
-  for (const m of barRowPlaces(sink, view, shown, chip, way, pictured, order)) marks += layStatusRow(sink, [m.look], m.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
+  // A sink that lays no picture lays the marks by code: the row is then set by the code's boxes.
+  for (const m of barRowPlaces(sink, view, shown, chip, way, pictured && sink.picture !== undefined, order, stacks, pip)) marks += layStatusRow(sink, [m.look], m.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
   return { bar: true, marks };
 }
