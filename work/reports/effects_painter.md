@@ -1,5 +1,46 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 5:54 PM MT: Q7 CRANK GLINT rev 3: THE GLINT IS WIRED BY THE GIANTS' PAINTER (way B); THE DEV PAGE CURED OVER HIS HEAD; the rulings of 4:57 PM; the keg's shadow read; the five status marks
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE SAID BACK: branch agent/world-effects-crank-page, cut at the giants' painter's head 6b14f804a459abfb40246083340f5c4e6e6c0184 (his wiring bd602b0d677e565c3c7a3d5a6fc7c01c10eecca4, ONE sha over my rev 2 e07e912b, and over it his report, a sheet's script and its proof files). Measured code of mine: d20de5d1de9e25994825697b6910accd46614d0e (dev page, still job, one comment of status.ts, a look's script). This commit over it adds the look's measures and this report: no code.
+
+THE LEAD'S RULINGS OF 4:57 PM, on rev 2 (as mailed): (1) e07e912b TAKES THE PLACE of rev 1 76dbae4c, for the round after the tougher foes. (2) YES to both picks (the stronger form on its own knuckle; one cut, no film, once the pack holds the new pictures: "Put a steep downward aim in it, and the stronger form if a stored ride holds him"). (3) "THE WIRING IS WAY B, the giants painters pick of 4:47 PM: src/world/bodies/big/index.ts not touched; an optional over on LayeredBody, set by the Quarrelmasters body alone. He writes ONE sha over your e07e912b and drops your .fails in it ... LEND him that line for his ONE sha". (5) his own look at the strip: at ticks 16272, 16281, 16292 the handle lies before his chin or chest and the light reads as a light at his chin or chest; at 16321 on the handle's bend, light on metal; with Flashing off "a faint pale cross that I found only by comparing". "Nothing more is owed by you on this piece until his sha stands".
+
+LENT, 4:59 PM, by file and line: src/world/effects/crank.ts l.23 to l.26 and l.34; tests/world/effects/crank-glint.test.ts l.264 to l.267. In bd602b0d he turned the paragraph of crank.ts to way B and the `it.fails(` to `it(`; l.34 left; crankGlint's two words as they were.
+
+HIS WIRING bd602b0d: YES, mailed to him 5:32 PM and to the lead 5:46 PM. MEASURED by me on bd602b0d checked out whole: tsc exit 0; my list with his crank-over, crank-shaft and crank-knuckle tests beside it: 48 files, 786 passed, 0 failed, 0 skipped, 5 expected failures (one fewer than e07e912b: the wiring's clause passes plain); build exit 0. NOT MEASURED: the rest of tests/world/bodies/big (this clone is sparse: 16 clauses of 7 files there fail on it for the Ogre's and land 7's folders it does not hold; a slip of mine to have run them at all).
+
+THE PAGE'S CURE (d20de5d1), and why: with his hook the game's own line lays the glint, so the page's way `built`, which laid my painter by hand after that line, laid it TWICE, and the page's `bare` ("the game as it is, no glint") had become the game WITH the glint.
+- src/world/effects/dev/dev.ts, crankWrap: under `built` the game's own line alone; under every other way the body with the hook off (crankBare: his layered painter as the line makes it, `over` taken off, drawing as a body of his item's form by paintedAs as installBig does), and the page's draft after it. The import of the game's glint is gone from the page.
+- src/world/effects/dev/still.mjs, --crankbuilt: two pictures more a tick, `game` and `gameoff`: the page's wrap taken off, the game itself. And the form G's grips are read only where the body's source says a grip's middle: the giants' painter's a127eb80 cut the handle again by other words, and the still job died on it (found by the red run). G was ruled out 3:58 PM; its film is the tree 17a2ff1f's and cannot be made again on this one.
+- src/world/effects/status.ts l.13 to l.15: the comment names the marks painter for the five painted marks (below).
+- assets-src/fx-crank/crank_page_look.py and proof/crank-page-look-measures.json: the look, measures alone, NO sheet and no picture.
+
+RED FIRST, MEASURED on the stills of the uncured page (20 ticks, the computer; the still job's two new pictures alone changed): ONCE broken on 24 of 24 pictures of spin (the way built differs from the game itself in 115 px at tick 16272, by 322 of 765 at the most under Flashing on and 148 under off); THE HOOK OFF broken on 24 of 24 (the page's `bare` IS the game with its glint).
+
+MEASURED AFTER THE CURE, by the script on the drawn pictures (the film's own ride: level 1.4, the Longbow first, seed 20261202, ticks 16264 to 16339; computer 1920x1080 and upright phone 1179x2556; the stills drawn by the tree of d20de5d1 itself), EVERY HOLD STANDS:
+- ONCE: the page's way `built` IS the game itself, pixel for pixel, on all 76 ticks, Flashing on and off, both windows (0 of 765; 0 wanted).
+- NO SPIN: on the 16 ticks his item says no spin the body with the hook off IS the game itself, pixel for pixel.
+- THE HOOK OFF: on the 60 ticks of spin the stand-in differs from the game, and every px of the difference lies within the piece's reach of its middle (31.7 px computer, 37.8 px phone): the glint is the one thing the stand-in takes off.
+- THE OFFSET, the GAME'S OWN glint from the film's draft C (0 wanted): 0.067 px at the most on the computer under Flashing on and 0.093 under off; 0.068 and 0.096 on the upright phone. The same four figures as rev 1's look of my painter laid by hand: the wired glint stands where the lead looked at it.
+- A SLIP FOUND BY THE HOLD AND CURED BEFORE THIS MEASURE: my first stand-in lacked paintedAs, so on the three ticks after each hit (16275 to 16277, 16310 to 16312 on the computer) it flashed him whole white while the game's line shows the capped pulse of a boss; 6 and 9 pictures broke THE HOOK OFF. No fault of the game. The film's twin of 3:23 PM was laid the same way without paintedAs: on a tick after a hit that twin was whiter than the game (STATED, not measured again; the film's proof compared the twin on the handle alone).
+
+MEASURED on d20de5d1: tsc exit 0; the same list: 48 files, 786 passed, 0 failed, 0 skipped, 5 expected failures; build exit 0 (dist removed). src/data/MANIFEST.json does not move (no file of src/data differs from main d84a114e). No ride stored. Nothing of the game's code is changed by me: dev page, still job, one comment.
+
+THE KEG'S SHADOW (the scene builder's 6014d002, red 99220569, branch agent/scene-hoof; his mail of 4:58 PM): YES, mailed to him and the lead 5:00 PM. READ by gh api raw, no fetch: kegs.ts and kegs.test.ts, the whole difference his (kegLob's last word `part`, both by default; KEG_SHADOW_FORM; one new clause, one restated). MEASURED: his two files laid over e07e912b and taken off again: kegs.test.ts 1 file, 31 passed; three changes of his lines by hand each red (the painter never asks the shadow: 1; the keg's part lays the disc too: 2; the shadow's part goes on to the keg: 1). Minded to him: the contract's comment on a burst's `form` ("the form of the body that died") knows no `shadow`. OWED BY ME after his sha lands: the page's game kegs get the second item (src/world/effects/dev/dev.ts, the two places that list a keg in the air); until then the PAGE's kegs fly with no shadow.
+
+THE FIVE STATUS MARKS (the kit's note of 5:12 PM, row O1755): not in my hands, nothing of them built by me; they are the marks painter's by the lead's ruling of Dec 6, 4:37 AM. Told the marks painter 5:29 PM where my two references of Dec 3 lie (assets-src/fx-status/original, RECIPE.md, one sheet); I make no take of them.
+
+THE 14 FAULTS OF pack --check ON fx-hoof that the giants' painter met: my hoof-dust's kick (0e8c114d, taken for the round of the tougher foes): the part's manifest names frames the committed pack does not hold until the sheets builder packs them; said to the lead 5:46 PM.
+
+MEASURED 4:40 PM by reading public/assets/la1/pack.json: the game's pack holds bow-1 to bow-4 and bowdown-1 of the Quarrelmaster and no picture of the stronger form's bow: the stronger form's glint and the down layer's turn cannot be drawn until the sheets builder packs them. The look ruled 4:57 PM (4) waits on that.
+
+NOT DONE: the old sheet's ways A and B and the measure's twin not drawn again on this tree (the code is kept; `C`, `bare`, `built`, `game` are); the dev draft src/world/effects/dev/crank.ts stands (the sheet's offers; it can go when the lead says the offers are closed); iPad and sideways phone not drawn; the look of the steep aim down and the stronger form (waits on the pack).
+
+DISK: 2,224 MB free after the fetch of 6b14f804 by its full sha, 2,217 MB at the end (the two checkouts of his trees fetched the blobs of my sparse set: git calls without GIT_NO_LAZY_FETCH, beside no run). The look's stills are removed.
+
 ## Dec 7, 2026, 4:39 PM MT: Q7 CRANK GLINT rev 2: the giants' painter's a127eb80 (the level layer's turn cut again) merged under rev 1
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
