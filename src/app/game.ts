@@ -488,6 +488,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   /** Every bar of every family and Text size, asked for; true when they are held, false where one did not come (asked again at the next asking). */
   const everyBar = (): Promise<boolean> => holdAllBars().then(() => true, () => false);
+  /**
+   * EVERY OTHER BAR IS ASKED FOR A PICTURE AFTER THE FIRST SCREEN (the lead's order of Dec 8, 2026, 3:31 AM MT:
+   * "of the layouts of the top bars 24 were asked for before the Title stood ... A player pays it before the
+   * Title"; his ruling of Dec 6, 2026, 12:48 AM MT, (3): one window needs its own). They were asked for in the
+   * task that laid the first screen, before that screen's picture was painted, beside the kit's rest. Now the
+   * first screen's laying owes them and the next picture the page paints asks: the Title is on the glass first.
+   * A ride's press asks for them itself and waits (`asksLand`), as before.
+   * PICK (the ruling says they come behind the first screen and names no moment): the picture after the one
+   * that laid it. To undo: ask in `kitHolds` again, where `barsOwed` is set.
+   */
+  let barsOwed = false;
   if (driven) { const bars = everyBar(); pending.add(bars); void bars.finally(() => pending.delete(bars)); }
   /** The single pictures of the ride on hand (src/app/ride-list.ts), made where it begins: the pool is fixed at Ride. */
   let rideList: string[] | null = null;
@@ -551,7 +562,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       world.warm(firstRideStart(core.data).level);
       void kit.rest?.();
       world.common();
-      void everyBar();
+      barsOwed = true;
       firstUp();
     }
     return true;
@@ -1069,6 +1080,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   function paint(alpha: number): void {
     if (!stage) return;
+    if (barsOwed) { barsOwed = false; void everyBar(); }
     if (core.halted()) { paintPlate(); return; }
     // The window the core laid after its rest (a turn inside a ride): the stage and the scene take its size before anything is drawn in it.
     if (fittedFor !== null && fittedFor !== core.layout()) fit();
