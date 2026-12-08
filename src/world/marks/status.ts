@@ -378,3 +378,18 @@ export function statusRowFoot(sink: Pick<WorldSink, 'laidBox'>, id: number, y: n
   const head = box ? box.y0 : y - radius * STATUS_MARK.above;
   return head - size * STATUS_MARK.gap;
 }
+
+/**
+ * Where the foot of a WALKING body's row lies, in L: `gap` of the mark's size over ONE top of the body,
+ * `top` L over its place `y` (its feet): the highest it is drawn as it walks and as it stands, the same in
+ * every step, so that the row does not hop with its stride. statusRowFoot stands on the box of the pictures
+ * laid in one step, which rises and sinks with every stride (read back from a film's drawn steps, MARKS
+ * 128: a hop of some device pixels in one step); it is right for a body that stands and for a still.
+ * The law is the lead's of the health mark (Dec 6, 2026, 12:57 AM MT, point 3: the mark "does not bob with
+ * his stride"), taken for the row (PICK: GAME-PLAN-systems.md l.182 says no more than "a short row above
+ * the enemy"). Who knows that top is the scene, which measures it for the health mark (src/scenes/level/
+ * model.ts, restTopOf): it is handed here. No top known (none, 0, no number): over the place by the gap.
+ */
+export function statusRowFootOver(y: number, top: number, size: number): number {
+  return y - (Number.isFinite(top) && top > 0 ? top : 0) - size * STATUS_MARK.gap;
+}

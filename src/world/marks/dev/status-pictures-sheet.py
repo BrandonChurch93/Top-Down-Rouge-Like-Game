@@ -219,7 +219,8 @@ def main():
         "The drop, the flame, the flake and the spore from the bare shapes; the star from its badge, its dark line laid by the script.",
         f"SIZE: a mark's box is {lay['sizeL']:.2f} L = {size:.1f} px here, this window's closest view. Each picture is fitted into the hull that its mark by code paints, so a row keeps A's gaps. "
         "The pictures hold, broad by high: " + ", ".join(f"{look} {cut['marks'][look]['pixels']}" for look in LOOKS)
-        + f" px (cut for the largest box of the four windows, {cut['boxPx']:.2f} px); here each is drawn at {part:.2f} of its own pixels by the drawer, with no smaller copy kept.",
+        + f" px (cut for the largest box of the four windows, {cut['boxPx']:.2f} px); here each is drawn at {part:.2f} of its own pixels by the drawer, with no smaller copy kept. "
+        "A row's foot stands over the ONE top of its body, the highest it is drawn as it walks and as it stands (MARKS 129: the row does not hop with the stride), so over a hound that stands it lies a few pixels higher than his head.",
         f"PROVED by this script before it wrote, pixel by pixel: A differs from the still of the same bodies with no marks in {counts['marks'][0]} px and B in {counts['pictures'][0]} px, each in every body's row "
         f"(the least {counts['marks'][1]} and {counts['pictures'][1]}) and 0 outside the rows; A and B differ in {pair[0]} px and in every row (the least {pair[1]}). "
         f"READ BACK from the drawn pictures: of the {total} marks laid, A stands as {isles['marks'][0]} separate islands of changed pixels and B as {isles['pictures'][0]}; "

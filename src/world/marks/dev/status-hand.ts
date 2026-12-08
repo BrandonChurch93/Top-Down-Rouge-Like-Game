@@ -10,8 +10,10 @@
 // writes it by hand, as the weapons do in play) through the same sink: over that body and under every body
 // listed after it. Where the game will list them is the lead's to rule; this is the page's own order.
 //
-// The row's foot stands over the head of the body's own pictures (WorldSink.laidBox, asked after the body
-// has laid; status.ts, statusRowFoot).
+// The row's foot stands over the ONE top of the body, the highest it is drawn as it walks and as it stands
+// (restTop below, as the scene measures it for the health mark; status.ts, statusRowFootOver): the same in
+// every step, so that the row does not hop with the stride. (Until MARKS 129 it stood on the box of the
+// pictures laid in that step, WorldSink.laidBox: statusRowFoot.)
 // A BODY THAT WEARS A HEALTH MARK (the scene's rule, read here: kinds.ts, FORMS_WITH_HEALTH and
 // barAtTopShows; model.ts lists the health marks "over every body and under the rider") gets its row when
 // its health mark is laid, the row's foot over the mark's top (field.ts, healthTopL): the row and the mark
@@ -19,11 +21,13 @@
 // that knows where a body's health mark stands: the page's stand-in for what the scene would say.
 // A throw here never stops the picture: the body, or its health mark, is laid first and the row is caught.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
-import { FORMS_WITH_HEALTH, barAtTopShows, bodyLook } from '../../../scenes/level/kinds';
+import { settingNumber } from '../../../data/index';
+import { FORMS_WITH_HEALTH, barAtTopShows, blankItem, bodyLook } from '../../../scenes/level/kinds';
+import { drawnTopOver } from '../../../scenes/level/measure';
 import type { State } from '../../../sim/contract/index';
 import { ANY, lookFor, register } from '../../index';
 import { healthTopL } from '../field';
-import { STATUS_MARK, layStatusRow, statusMarkSizeL, statusRowFoot, statusRowOf } from '../status';
+import { STATUS_MARK, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf } from '../status';
 import { layShadedRow } from './status-shaded';
 
 let state: State | null = null;
@@ -37,6 +41,34 @@ let marks = 0;
 const about = new Map<WorldPainter, WorldPainter>();
 const put = new Set<WorldPainter>();
 let health: WorldPainter | null = null;
+
+/**
+ * THE ONE TOP OF A BODY, in L over its place: the highest its painter draws it as it walks and as it stands,
+ * over one second of the rules' clock, as the scene measures it for the health mark (src/scenes/level/
+ * model.ts, restTopOf and REST_SPEEDS: the speed not known, which the bodies' painters draw as a walk, and
+ * 0; measure.ts, drawnTopOver). The page's stand-in for what the scene would say: the row's foot stands over
+ * this top in every step and does not hop with the stride (status.ts, statusRowFootOver).
+ */
+const REST_SPEEDS: readonly (number | undefined)[] = [undefined, 0];
+const rests = new Map<string, { painter: WorldPainter; top: number }>();
+const restBody = blankItem();
+function restTop(painter: WorldPainter, look: string, form: string, r: number): number {
+  const key = `${look}|${form}|${r}`;
+  const kept = rests.get(key);
+  if (kept && kept.painter === painter) return kept.top;
+  restBody.kind = 'enemy';
+  restBody.look = look;
+  restBody.form = form as typeof restBody.form;
+  restBody.size = r;
+  let top = 0;
+  const ticks = settingNumber('sim_step_hz');
+  for (const speed of REST_SPEEDS) {
+    restBody.speed = speed;
+    for (let now = 0; now < ticks; now++) top = Math.max(top, drawnTopOver(painter, restBody, now, 0));
+  }
+  rests.set(key, { painter, top });
+  return top;
+}
 
 /** Whether the scene lists a health mark for this body (its own rule, read: kinds.ts). */
 function wearsMark(of: State, id: number, form: string): boolean {
@@ -58,7 +90,7 @@ function aboutBody(painter: WorldPainter): WorldPainter {
       const body = state.enemies.find((e) => e.id === it.id);
       if (!body || !body.shown || statusRowOf(body.shown).length === 0 || wearsMark(state, body.id, body.form)) return;
       const size = statusMarkSizeL(sink);
-      count(layRow(sink, body.shown, it.x, statusRowFoot(sink, it.id, it.y, it.size, size), size));
+      count(layRow(sink, body.shown, it.x, statusRowFootOver(it.y, restTop(painter, it.look, it.form, it.size), size), size));
     } catch { /* a row that cannot be laid is left out: the picture stands */ }
   };
   // The seam's own word of a painter (src/contracts/world.ts, WorldPainter.dimInMark) is kept.

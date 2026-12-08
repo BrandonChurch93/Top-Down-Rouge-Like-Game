@@ -215,7 +215,8 @@ def main():
         said = [
             "STEPS OF THE FILM AT TRUE SIZE, each cut following the two foes: from the left A (by code as built), B (from the pictures). HELD. DEV ALONE: nothing of the game draws a status mark; the rows are handed by hand. "
             "Both drawn by the game's own drawer; this script pastes no mark. Working pictures, not approved. "
-            f"A mark's box {size:.1f} px. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN. The foes walk at the data's walking speed; one step is one tick of the rules' clock.",
+            f"A mark's box {size:.1f} px. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN. The foes walk at the data's walking speed; one step is one tick of the rules' clock. "
+            "The row's foot stands over the ONE top of its body, the highest it is drawn as it walks and as it stands (MARKS 129), and over the elite's health mark.",
             proved,
         ]
         lines = [(ln, fb, 30) for ln in wrap(f"Dusk Knight: a foe walking with a status mark on, steps of the film, on grass, {name} {W}x{H}, HELD", fb, width - PAD * 4)]
