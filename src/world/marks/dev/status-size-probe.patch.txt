@@ -1,11 +1,13 @@
 diff --git a/src/world/marks/status-item.ts b/src/world/marks/status-item.ts
 --- a/src/world/marks/status-item.ts
 +++ b/src/world/marks/status-item.ts
-@@ -21,9 +21,9 @@
+@@ -20,10 +20,10 @@
+ //
  // NO ONE ROW FOR A HUDDLE (the same order; MARKS 164 measured that such a row hops): each item is laid alone,
  // from the item alone. No clock, no random number, no memory.
- import type { WorldPainter, WorldSink } from '../../contracts/world';
+-import type { WorldPainter, WorldSink } from '../../contracts/world';
 -import { FLAG, frameInfo } from '../index';
++import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 +import { FLAG, frameInfo, lookFor, register } from '../index';
  import { UNTARGETABLE_STRENGTH } from './field';
 -import { isStatusMark, layStatusRow, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
@@ -13,7 +15,7 @@ diff --git a/src/world/marks/status-item.ts b/src/world/marks/status-item.ts
  import { STATUS_MARK_LOOKS, type StatusMarkLook } from './status-words';
  
  // THE ORDER OF LOADING: this file is read by index.ts, which the register reads, which status.ts and field.ts
-@@ -96,13 +96,40 @@
+@@ -96,13 +96,44 @@
  export function statusItemSizeL(sink: Pick<WorldSink, 'pointL'>, form: string): number {
    const mark = statusMarkSizeL(sink);
    if ((STATUS_ITEM.whole as readonly string[]).includes(form)) return mark;
@@ -28,25 +30,29 @@ diff --git a/src/world/marks/status-item.ts b/src/world/marks/status-item.ts
 +// THROWAWAY HOOK OF THE SHEETS (MARKS 166, 167; dev/status-ride-still.mjs, --sizes and --twins): NEVER COMMITTED.
 +// `times`: over a plain foe the HUD chip's size times this, or `own`, the mark's own; `only`: the row of this
 +// body alone; `off`: no row; `code`: every row by code, the stand-in, though the register holds the frames.
-+// __marksBodies: the painters of these bodies (look, form) set to nothing, or back.
++// __marksLines: the painters of these lines of the register (kind, look, form) set to nothing, or back; it
++// gives the lines it found. __marksBodies: the same for the bodies (look, form) alone, their count.
 +type Probe = { times?: number | 'own'; only?: number; off?: boolean; code?: boolean };
 +const probe = (): Probe => (globalThis as unknown as { __marksProbe?: Probe }).__marksProbe ?? {};
 +const keptBodies = new Map<string, WorldPainter>();
-+(globalThis as unknown as { __marksBodies: (pairs: readonly (readonly [string, string])[], on: boolean) => number }).__marksBodies = (pairs, on) => {
-+  let n = 0;
-+  for (const [look, form] of pairs) {
-+    const key = `${look}|${form}`;
++type Line = readonly [WorldKind, string, string];
++const marksLines = (lines: readonly Line[], on: boolean): string[] => {
++  const found: string[] = [];
++  for (const [kind, look, form] of lines) {
++    const key = `${kind}|${look}|${form}`;
 +    if (!on) {
 +      if (keptBodies.has(key)) continue;
-+      const p = lookFor('enemy', look, form);
-+      if (p) { keptBodies.set(key, p); register('enemy', look, form, () => {}); n++; }
++      const p = lookFor(kind, look, form);
++      if (p) { keptBodies.set(key, p); register(kind, look, form, () => {}); found.push(key); }
 +    } else {
 +      const p = keptBodies.get(key);
-+      if (p) { register('enemy', look, form, p); keptBodies.delete(key); n++; }
++      if (p) { register(kind, look, form, p); keptBodies.delete(key); found.push(key); }
 +    }
 +  }
-+  return n;
++  return found;
 +};
++(globalThis as unknown as { __marksLines: typeof marksLines }).__marksLines = marksLines;
++(globalThis as unknown as { __marksBodies: (pairs: readonly (readonly [string, string])[], on: boolean) => number }).__marksBodies = (pairs, on) => marksLines(pairs.map(([look, form]) => ['enemy', look, form] as const), on).length;
 +
  /** Whether the register holds the picture of every word: a row is of ONE make, its rooms those of that make. */
  function pictured(words: readonly StatusMarkLook[]): boolean {
@@ -54,7 +60,7 @@ diff --git a/src/world/marks/status-item.ts b/src/world/marks/status-item.ts
    for (const word of words) {
      const f = frameInfo(statusFrame(word));
      if (!f || !(f.w > 0) || !(f.h > 0)) return false;
-@@ -125,6 +152,8 @@
+@@ -125,6 +156,8 @@
  export const statusItem: WorldPainter = (it, sink) => {
    const words = statusItemWords(it.look);
    if (words.length === 0) return;
