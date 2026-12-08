@@ -4,6 +4,151 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2074, THE RING OF THE PICKED SEAL PASSES UNDER ITS FIND BADGE; AND THE EIGHT PICTURES ON THE PLATE, NO BUILD (Dec 8, 2026, 2:12 PM MT, clock read)
+
+The lead's order of Dec 8, 1:04 PM MT: "the find badge is drawn over the ring of the picked seal, in every window, at
+every text size, on every land; the ring passes under it. Sheets of the four windows before and after at 100 and at
+150, with your own list of faults. WITH IT, NO BUILD, ONE SHEET: the own pictures of the eight found weapons on the
+plate of the seal ..." NOT APPROVED: Brandon has seen none.
+
+THE CODE: 75847dd82f6e7b50baa73378e5a023a5bee362fa on `agent/screens-2-chest-show`, over e6be53ab52143c1a8406f165e1d023733fba7dfc
+(TAKEN); under it the RED 8be7704510adbb2ba70b61f4d08719372db5c16f. The hand-in sha is the commit of this report over
+it (no file of src/ or tests/ differs from 75847dd8). Two files moved: src/ui/binders/land_view.ts (11 lines added in
+`bindLane`) and the new tests/ui/binders/land_view-ring.test.ts. src/data/MANIFEST.json not moved; no ride moved, none
+stored; no carry, no `asked_by`, no skipIf, no made table moved.
+
+### The plan's lines and the ruling
+
+The ruling is the mail's own, quoted above (O2074). The badge it speaks of stands by game-plan/LEAD-RULINGS.md l.183,
+LR126: found-weapon silhouettes "sit on dark badges with at least 3:1 contrast between silhouette and badge attached to
+those numbered seals", and l.541, LR418: "Once the weapon of a level is revealed, the dark shape on that level's seal
+becomes the weapon's own icon and stays, bought or not."
+
+### The fault, as found (MEASURED by the RED test)
+
+Every carried file of the Land view lays the ring directly before the seal its own sample picks (the test reads this
+of all the files), so that seal and its badge are drawn over the ring. `bindLane` moved the ring's BOX to the seal the
+player picks and left the ring where it stood in the file's ORDER. A seal picked BEFORE the sample's is then drawn
+before the ring: the ring crosses its badge. A seal picked on or after the sample's was fine, which is why levels 5
+and 8 of Land 1 looked right and level 3 of Land 4 did not. It was no matter of Text size or of the land: the fault
+stood at 100 too wherever level 3 was picked (the sheets show it at 100 and at 150).
+
+RED (8be77045): tests/ui/binders/land_view-ring.test.ts, 2 of 3 failed: the ring drawn over the badge in 576 of 768
+cases; the ring not directly before its seal in 672 of 768. The cases: every level of the rules' reveal schedule (8),
+picked locked, to win, won and with the whole land won (4), its weapon dark and revealed (2), on each carried file of
+the moment (the 4 windows at 3 Text sizes). The order is read from the COMPOSED list (the things the painter is told,
+in their order): what the ring draws and what the badge draws are told apart by composing with each left out.
+
+### The cure
+
+After the ring's box is moved, the ring takes its place in the order directly before the seal the player picks, as
+every file lays it for its own sample. The seal, and what it bears, is drawn after it. 3 of 3 on 75847dd8.
+
+### The sheets (scratch scripts, not committed; each pair proved by the script)
+
+/tmp/one/sheets/ring-{wide,ipad,phoneUpright,phoneSideways}.jpg, mailed. 48 stills of the game's own page by the
+road's own walk (BEFORE = the binder of e6be53ab, AFTER = 75847dd8, same save): Land 4 level 3 to win with Cinder
+Hatchets revealed; Land 2 level 3 locked with its weapon dark; Land 1 level 8 to win with Rune Stones revealed; each
+at Text 100 and 150 in the four windows. Each cell: the picked seal at true size and its badge enlarged 4 times.
+THE PROOF, by the script: the 16 pairs of Land 4 and Land 2 differ, every differing pixel inside the cut of the picked
+seal and inside the cut of its badge (wide 464 and 469 px, iPad 937 and 945, upright phone 724 and 732, sideways phone
+781 and 792 at 100, 726 and 735 at 150); the 8 pairs of Land 1 level 8 are ALIKE, the same picture to the pixel (the
+ring already passed under), and are said so on the sheet by name.
+
+### My own list of faults seen on the sheets
+
+1. NONE LEFT OF O2074 in the 24 pairs: after the cure the badge stands whole over the ring in each.
+2. The ring and the gold plate are nearly one colour: where the ring runs under the badge only the plate's thin dark
+   edge parts them. As the kit draws both; not moved.
+3. Sideways phone at Text 150: the seal and its badge are laid smaller than at 100 (badge 75 px for 81 px), as the
+   carried file lays them. Before and after alike; not of this row.
+4. The pictures of the weapons on the plate are coarse at true size (see the next part): the page brings a picture of
+   some 400 px down to 44 to 54 px in one step.
+5. The black ground of Land 4 on the computer and the phones: the land's ground with no picture drawn (the lead's
+   reading of 12:15 PM, which I confirmed). Not of this row.
+
+### THE EIGHT PICTURES ON THE PLATE (no build; one sheet, mailed: /tmp/one/sheets/weapons-on-plate.png)
+
+HOW IT WAS MADE. Today's rows are cuts of the game's own page (14 stills: each land of the schedule with every land
+won, level 1 picked, all eight revealed), the computer and the upright phone, true size and enlarged 4 times.
+THE SHARE is of the picture's opaque pixels (alpha one half or more, at the size drawn) those whose contrast against
+the mean colour of the plate's opaque pixels is 3 to 1 or more, by (L1 + 0.05) / (L2 + 0.05) of relative luminance
+(the formula of the 3:1 the plan asks of a badge, LEAD-RULINGS l.183, which cites Xbox Accessibility Guideline 102).
+It is measured on the script's own laying of the picture, one step down with two-by-two sampling as the canvas does,
+and that laying is proved against the page: over the middle of each of the 16 badges the mean difference from the
+page's pixels is 0.8 to 1.8 of 255. ALL FIGURES OF THIS PART ARE STATED: a probe of mine, no test holds them.
+
+| window | weapon | today, gold plate | pale face, whole plate | pale face alone | dark face, whole plate | dark face alone | laid vs page |
+|---|---|---|---|---|---|---|---|
+| computer | cinder_hatchets | 0.62 | 0.73 | 0.80 | 0.24 | 0.39 | 1.7 |
+| computer | pyre_nova | 0.31 | 0.47 | 0.64 | 0.44 | 0.71 | 1.1 |
+| computer | rime_glaive | 0.53 | 0.61 | 0.68 | 0.34 | 0.48 | 1.6 |
+| computer | iron_snares | 0.78 | 0.85 | 0.90 | 0.12 | 0.23 | 1.3 |
+| computer | rune_stones | 0.63 | 0.79 | 0.86 | 0.18 | 0.38 | 1.5 |
+| computer | storm_falcons | 0.59 | 0.69 | 0.78 | 0.27 | 0.41 | 1.3 |
+| computer | saints_ray | 0.43 | 0.51 | 0.60 | 0.45 | 0.57 | 1.1 |
+| computer | plague_mire | 0.66 | 0.77 | 0.88 | 0.17 | 0.35 | 1.8 |
+| upright_phone | cinder_hatchets | 0.64 | 0.72 | 0.78 | 0.25 | 0.36 | 1.1 |
+| upright_phone | pyre_nova | 0.32 | 0.46 | 0.62 | 0.45 | 0.69 | 1.2 |
+| upright_phone | rime_glaive | 0.49 | 0.56 | 0.67 | 0.39 | 0.52 | 1.2 |
+| upright_phone | iron_snares | 0.77 | 0.84 | 0.90 | 0.12 | 0.24 | 1.5 |
+| upright_phone | rune_stones | 0.64 | 0.79 | 0.86 | 0.18 | 0.38 | 1.1 |
+| upright_phone | storm_falcons | 0.60 | 0.69 | 0.78 | 0.26 | 0.41 | 0.9 |
+| upright_phone | saints_ray | 0.45 | 0.51 | 0.59 | 0.46 | 0.56 | 1.0 |
+| upright_phone | plague_mire | 0.64 | 0.77 | 0.87 | 0.19 | 0.37 | 0.8 |
+
+UNDER ONE HALF TODAY: Pyre Nova (0.31 and 0.32) and Saint's Ray (0.43 and 0.45) in both windows; Rime Glaive on the
+upright phone (0.49; 0.53 on the computer). The lead's eye and the figure agree: Pyre Nova is the faintest; Rune
+Stones (0.63, 0.64) and Cinder Hatchets (0.62, 0.64) read.
+
+THE LEAD'S FIRST THOUGHT, MEASURED: a dark face (#120e03, the colour of the kit's own dark shapes) inside the gold
+rim. Against the face alone it lifts Pyre Nova (0.69 to 0.71) and Saint's Ray (0.56 to 0.57), holds Rime Glaive about
+where it is (0.48 to 0.52) and drops the other five under one half (Iron Snares 0.23 to 0.24, Plague Mire 0.35 to
+0.37, Cinder Hatchets 0.36 to 0.39, Rune Stones 0.38, Storm Falcons 0.41): most of the eight pictures are
+dark things with dark edges. Against the mean of the whole plate (rim and face) all eight are under one half.
+
+MY ONE OFFER: a PALE face (#fffdda, the lightest tone of the kit's own find badges, read from
+public/assets/ui/kit/icon.land_badge.hatchet.webp) inside the gold rim, on all eight (a face for three weapons alone
+would give the map two kinds of badge). Against the face every picture stands over one half (lowest Saint's Ray 0.59,
+Pyre Nova 0.62 to 0.64); against the mean of the whole offered plate, which still holds the gold rim, Pyre Nova
+stays at 0.46 to 0.47 and Saint's Ray at 0.51. No ground of my scan from black to white lifted Pyre Nova past about
+0.64 (STATED). The rim on the sheet is one fifth of the plate's half width: my pick for
+the sheet, a figure of the script, not of the plan.
+
+SEEN WHILE MAKING IT, NOT ASKED: the page brings each picture (315 to 432 px) down to 44.5 px (computer) or 54 px
+(upright phone) in ONE step, and it speckles: the 4-times cells of today's rows show broken edges and lone pixels. A
+small cut of each picture would cure it. Not built, and not mine to build: the painter's (src/ui/paint.ts) or the art
+pack's.
+
+### What I ran (MEASURED on 75847dd8, the tree of this hand-in but for this file)
+
+THE LIST (the 32 paths of my standing list, tests/tools/git-reads.test.ts and tests/tools/skips.test.ts among them),
+one run, 2,500 s: 379 files: 375 passed, 3 failed, 1 skipped; 4,539 tests: 4,510 passed, 3 failed, 21 expected fail,
+5 skipped. `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0;
+`node src/ui/carry-layouts.mjs --check` exit 0; `node tools/skips.mjs --check` exit 0;
+`python3 -B pipeline/compose/panel_rules.py --check` exit 0. The whole `npm test` was NOT run (the lead's disk rule).
+
+THE THREE FAILED, BY NAME, the same three as on f5e0348b and on e085a7a8 (the kit's made files, made anew at the cut by
+the lead; "noted, not yours", his mail of 1:04 PM): tests/tools/parts-screens.test.ts ("the committed table is what is
+read here"), tests/world/kit/ui_kit.owed.test.ts ("is whole by its own script ..."), tests/world/kit/ui_kit.lay.test.ts
+(row (k)). THE SKIPPED FILE: tests/ui/boxed-plates.test.ts, as before. No file of mine is among them.
+
+The Land view's own: tests/ui/binders/land_view-ring.test.ts 3 of 3; all 12 files of `tests/ui/binders/land_view*` and
+tests/ui/land-revealed.test.ts, 77 of 77 (run alone before the list, and in the list).
+
+### PICKS
+
+P1. The ring is laid directly before its seal (under the whole seal, not only under the badge), since that is how
+every carried file lays it for its sample: the ruling asks the badge over the ring; the file's own order gives the
+seal over it too, and the stills show no change but at the badge.
+P2. On the sheet of the pictures: opaque = alpha one half or more; the plate's mean = of its opaque pixels; the rim
+of an offered face = one fifth of the half width. All three are the script's.
+
+### NOT DONE
+
+Nothing of the pale or the dark face is built. No small cuts of the pictures. The knight's picture (the keeper's row
+since 1:04 PM) is untouched.
+
 ## THE FOUND WEAPON ONCE REVEALED, LR418: found_named AND THE SEAL'S OWN ICON (Dec 8, 2026, 12:47 PM MT, clock read)
 
 The lead's order of Dec 8, 11:41 AM MT ("found_named and the seals icon of LR418, on the fact the app builder
