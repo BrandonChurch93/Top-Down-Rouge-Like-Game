@@ -9,6 +9,7 @@ import type { Texture } from 'pixi.js';
 import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
 import { levelLooks } from '../scenes/level/level-looks';
+import type { State } from '../sim/contract/index';
 import * as world from '../world/index';
 
 /**
@@ -36,7 +37,23 @@ export interface WorldDoor {
    * to the level's own, so that a body of an event, a helper or a body a rule births stands at the level's
    * start. The list takes nothing away"): the scene's list of the level, handed by `WorldBoot.begin`.
    */
-  enter(level: string, shown?: readonly ShownBody[]): Promise<boolean>;
+  /**
+   * `ride` (THE STAGES OF A LEVEL, src/world/index.ts `WorldDoor.enter`: "handed by THE PLAYED GAME ALONE, at
+   * every beginning of a ride (a new level, and the same level again: Retry, Restart): the ride's own state,
+   * and `null` at the press, where no state stands yet; the answer is waited for before the ride's first step,
+   * AND THE PAGE'S CLOCK BEGINS ANEW AT THE ANSWER ... THE DRIVEN DRIVE HANDS NOTHING"): `WorldBoot.begin` and
+   * `ask` hand it where the page is the played game (`card`), and no third word at all where it is not.
+   */
+  enter(level: string, shown?: readonly ShownBody[], ride?: State | null): Promise<boolean>;
+  /**
+   * ONCE A PICTURE (THE STAGES OF A LEVEL, src/world/index.ts `WorldDoor.tend`: "Called by the one who holds
+   * the renderer, in the played game alone, for EVERY picture of a ride whose land has entered and whose card
+   * is there ... AFTER the picture's steps and BEFORE the scene is drawn ... GIVEN BACK: the sheets that stand
+   * newly and are due on the card NOW ... the caller sends each in that same picture, in this order, and tells
+   * `carded` for each one sent"). `atRest`: the page's word that the standing screen rests
+   * (src/app/rest-word.ts). Absent on a door without stages: nothing is called then.
+   */
+  tend?(level: string, state: State, atRest?: boolean): readonly Texture[];
   leave(level: string): void;
   /** One line a failed load; empty where all stands. */
   faults(): readonly string[];
@@ -385,7 +402,11 @@ export class WorldBoot {
    * A level begins. The same level again (Retry, Restart) keeps its pictures; another level leaves the one
    * before first. The promise answers when the scene may be shown: true painted, false on stand-ins.
    */
-  begin(level: string): Promise<boolean> {
+  // RED FIRST (tests/app/world-tend.test.ts): the words are here so the test compiles; nothing of them is built.
+  renewing(): boolean { return false; }
+  pictured(): void {}
+  tend(_state: State, _atRest: boolean): void {}
+  begin(level: string, _ride: State | null = null): Promise<boolean> {
     this.ridden = level;
     const mine = this.enter(level);
     // A land asked for at the press that has answered already goes to the card now, or when the kit has answered (`lay`).
