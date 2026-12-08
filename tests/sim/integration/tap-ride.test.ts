@@ -33,8 +33,9 @@
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE).
 // NOT ASKED: the side after a tap straight up or down (he keeps the side he has: a marked pick of the
 // rider's, held by his tests/sim/rider/face-told.test.ts; counted and said here).
-// NOT HELD HERE: rule 3's "the first ride after a carry"; rule 6 (the told side); a tap inside the dead
-// zone; a real thumb.
+// NOT HELD HERE, each held in a file of this folder: rule 3's "the first ride after a carry"
+// (carry-ride.test.ts); rule 6, the told side (told-lift-ride.test.ts); a tap inside the dead zone of his
+// picture (tap-deadzone-ride.test.ts). NOT HELD in any: a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';

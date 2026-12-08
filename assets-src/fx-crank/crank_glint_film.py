@@ -6,6 +6,12 @@ then off. (3) beside C ONE other form of your pick that no hit of the game wears
 Both forms are drafts on the dev page (src/world/effects/dev/crank.ts: C, the steady glint with the twinkles over it, at the handle's knuckle; G, the grip's
 gleam, a small round bead of paint that rides the handle's grip). Nothing of the game. No take: C's one piece is the steel part's kept glint; G is paint.
 
+PROOF OF A FILM MADE, KEPT AS IT WAS; IT DOES NOT RUN ON THIS TREE: the dev draft it draws (src/world/effects/dev/crank.ts, the forms C and G) is gone
+by the lead's ruling of Dec 7, 2026, 6:10 PM MT ("THE OFFERS ARE CLOSED"). MEASURED on ea5134c5db5449ba36cf57dd916cc50676f5ecbb (its measures' file says so). The
+form G reads the grip's middle of the body's source, which the giants' painter's a127eb80 cut by other words: the last tree that draws G is
+76dbae4cd280255aecdfa75ef2e9b96c5a977e9b (STATED: not run again there). ITS HOLD "the glint's middle lies on the handle as drawn" PROVES NOTHING ON THE
+THREE TICKS AFTER EACH HIT (its twin lacked the boss's capped pulse and stood whole white there: the report, Dec 7, 5:54 PM MT).
+
 THE STILLS (still.mjs --crank film:<from>:<count> --crankbox x,y,w,h: one ride of the page a window, level 1.4, the Longbow as the first weapon, so that the
 page's rider hits him from afar while the crank spins; a real fight of the rules; on each tick seven pictures cut from the window at their own size: `bare`
 the game as it is, `C`, `G`, `twin` the same body with the handle half a turn on and no glint, and under the player's Flashing off `bareoff`, `Coff`, `Goff`):

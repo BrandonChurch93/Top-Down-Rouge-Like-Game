@@ -177,7 +177,7 @@ try {
         return { map: g.map, theFieldWroteWallsOfTheMap: g.theFieldWroteWallsOfTheMap, stepsAliveWithARing: g.steps, solidsOfTheFootingInsideTheRingsWall: g.inside.size, byClass, leastClearGroundToASolidL: g.least === null ? null : r4(g.least), atStep: g.leastStep, ofClass: g.leastClass, stepsASolidIsWithinTheFeelers: g.withinTheFeelers, stepsItsEdgeIsOnOrInASolid: g.touching, leastClearGroundToAWallOfTheMapL: g.leastToAWallOfTheMap === null ? null : r4(g.leastToAWallOfTheMap) };
       })();
       fights.push({ ...(ground ? { ground } : {}), id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, theRulesClockAfterTheStep: dead.clock, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt, insideAFreeze: dead.frozen, inItsOpening: dead.open, itsFightWasOpenOnItsLastStepAlive: dead.fightOpen, theWordOfItsLastStepAlive: dead.lastWord, theKeyOfItsLastStepAlive: dead.lastKey }, dying, words: cur.words, ...(cur.rows ? { rows: cur.rows } : {}) });
-      if (cur.rows && dead !== null && cur.body) tail = { rows: cur.rows, body: cur.body, at: dead.at, pos: cur.pos, m: { id: cur.id, open: dead.open, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at, held: dead.frozen && !FREE }, until: dead.at + big.deathTicks(cur.body.clips) + AFTER };
+      if (cur.rows && dead !== null && cur.body) tail = { rows: cur.rows, body: cur.body, at: dead.at, where: cur.where, m: { id: cur.id, open: dead.open, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at, held: dead.frozen && !FREE }, until: dead.at + big.deathTicks(cur.body.clips) + AFTER };
       cur = null;
     };
     for (let s = 1; s <= replay.steps; s++) {
@@ -205,7 +205,7 @@ try {
         // the tick and the place the scene keeps of a death are its event's (model.ts, case enemyKilled: e.tick, e.pos);
         // MENDED Dec 7, 2026: before, the tick was the rules' clock after the step, where the event says no other
         const kill = sent.find((ev) => ev.type === 'enemyKilled' && ev.id === cur.id);
-        if (kill && kill.pos) cur.pos = { x: r4(kill.pos.x), y: r4(kill.pos.y) };
+        if (kill && kill.pos) cur.where = { x: r4(kill.pos.x), y: r4(kill.pos.y) };
         cur.died = killed || spent ? { at: kill && typeof kill.tick === 'number' ? kill.tick : now, clock: now, hitAt: hitAt.get(cur.id), since: cur.since, frozen: cur.frozen, open: cur.open && cur.lastWord === OPENING, fightOpen: cur.open, lastWord: cur.lastWord ?? null, lastKey: cur.lastKey ?? null } : null;
         cur.ends = sent.filter((ev) => /died|killed|defeat|escap|clear/i.test(ev.type)).map((ev) => ev.type);
         close();
@@ -213,7 +213,7 @@ try {
       if (tail !== null) {
         if (now < tail.until) {
           const pose = poseOf(tail.body, tail.m, now + SHARE), v = st.view;
-          tail.rows.push({ step: s, tick: now, dead: now - tail.at, key: pose.over ? `${pose.frame} + ${pose.over.frame}` : pose.frame, clip: pose.clip ?? null, alpha: r4(pose.alpha), view: { w: r4(v.w), h: r4(v.h), x: r4(v.x), y: r4(v.y) }, body: tail.pos, rider: { x: r4(st.rider.pos.x), y: r4(st.rider.pos.y) } });
+          tail.rows.push({ step: s, tick: now, dead: now - tail.at, key: pose.over ? `${pose.frame} + ${pose.over.frame}` : pose.frame, clip: pose.clip ?? null, alpha: r4(pose.alpha), view: { w: r4(v.w), h: r4(v.h), x: r4(v.x), y: r4(v.y) }, body: tail.where, rider: { x: r4(st.rider.pos.x), y: r4(st.rider.pos.y) } });
         } else tail = null;
       }
       if (!alive || fight === null) continue;
@@ -230,7 +230,7 @@ try {
       // saidState(e, fight) === STATE_OPENING`; here `e` is the fight's own body by the line that found it, and
       // the word is `word` below, the scene's saidState: the fight's pose, else the body's own act's state)
       cur.open = fight.open === true;
-      cur.pos = { x: r4(e.pos.x), y: r4(e.pos.y) };
+      cur.where = { x: r4(e.pos.x), y: r4(e.pos.y) }; // the script's OWN record of where the rules put the body: read of them, written to no state of theirs
       if (GROUND && fight.ring) {
         const ring = fight.ring, foot = role.footingOf(st);
         const g = (cur.ground ??= { map: maps.mapShape(st), theFieldWroteWallsOfTheMap: (st.field.bounds ?? null) !== null, steps: 0, inside: new Map(), least: null, leastStep: null, leastClass: null, withinTheFeelers: 0, touching: 0, leastToAWallOfTheMap: null });
@@ -279,7 +279,7 @@ try {
       }
       if (cur.rows) {
         const v = st.view, crank = crankOf(cur.body, m, fight, act, now + SHARE);
-        cur.rows.push({ step: s, tick: now, word: word ?? null, ...(crank ? { crank } : {}), speed: r4(speed), held: stunned, key: shown, clip: pose.clip ?? null, hit: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded !== true && ev.kind !== 'status' && ev.id === e.id), flash: began.has(e.id), status: sent.some((ev) => ev.type === 'enemyHit' && ev.kind === 'status' && ev.id === e.id), guarded: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded === true && ev.id === e.id), view: { w: r4(v.w), h: r4(v.h), x: r4(v.x), y: r4(v.y) }, body: cur.pos, rider: { x: r4(st.rider.pos.x), y: r4(st.rider.pos.y) } });
+        cur.rows.push({ step: s, tick: now, word: word ?? null, ...(crank ? { crank } : {}), speed: r4(speed), held: stunned, key: shown, clip: pose.clip ?? null, hit: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded !== true && ev.kind !== 'status' && ev.id === e.id), flash: began.has(e.id), status: sent.some((ev) => ev.type === 'enemyHit' && ev.kind === 'status' && ev.id === e.id), guarded: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded === true && ev.id === e.id), view: { w: r4(v.w), h: r4(v.h), x: r4(v.x), y: r4(v.y) }, body: cur.where, rider: { x: r4(st.rider.pos.x), y: r4(st.rider.pos.y) } });
       }
       if (clipOf(pose.frame) === 'flinch' && pose.clip !== undefined && pose.clip !== 'flinch') {
         // a pose of the body's own that stands on a flinch key (the Quarrelmaster's jam, quarrelmaster.ts, jamPose:

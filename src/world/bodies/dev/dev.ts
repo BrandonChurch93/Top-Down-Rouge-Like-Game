@@ -1419,6 +1419,180 @@ function wordsNow(): { tick: number; waveS: number; inView: { plain: number; tou
   }
   return { tick: st.clock.tick, waveS: st.clock.wave / settingNumber('sim_step_hz'), inView, held };
 }
+// ---- a tougher body under a hit, in the ice's hold and dying (the lead's order of Dec 7, 2026, 4:09 PM MT) ----
+/**
+ * WHAT THE REGISTER'S OWN LINE LAYS OF A REGULAR WITH A FURTHER PICTURE THROUGH ITS STATES, IN THE REAL LEVEL ("does it
+ * keep its tougher look through each or fall to the first picture for a step?"). `statesOf()` lays a note round the
+ * painter the register holds for each such look as the form `regular` (as partsOf: nothing of the game is changed).
+ * `rideThroughStates` rides on a tick at a time and, from the first tick the level holds a body of such a look, asks
+ * the scene its list on EVERY tick THREE times, under the player's Flashing on, reduced and off (the scene's own word:
+ * flashingIs; no picture is kept: one is rendered every STATES_RENDER_S seconds of the rules and thrown away, see the ride). Each draw of such a body is noted by the word of its body (Enemy.tougher of the
+ * state's body with the item's id; of a body the state holds no more, a dying one, the word it carried on the last
+ * tick it lived, kept by this page) and by the state its item says:
+ *   `flash`      the item carries the flag of a hit (FLAG.flash), the ice not holding it;
+ *   `hit`        no flag, and the tick lies in its hit clip from the item's `hitAt` (the recoil after the flag, and
+ *                the whole of it under Flashing off, where the scene sets no flag);
+ *   `held`       the ice holds it (regular.ts, frozenOf); `heldFlash`: and its item carries the flag of a hit;
+ *   `dying`      the item carries `deadAt`; `dyingHeld`: and the bit of the hold (it died inside a Freeze);
+ *   `leaving`    the item carries the flag of a body going off; `other`: none of these.
+ * `wrong`: the draws whose `picture` is not the one the body's word asks, or that lay a frame or a made shape of the
+ * other picture's part (a tougher body FALLEN to its first picture; a plain one risen to the further). `nothing`: the
+ * draws that laid no frame of either part.
+ */
+type StateTag = 'flash' | 'hit' | 'held' | 'heldFlash' | 'dying' | 'dyingHeld' | 'leaving' | 'other';
+const STATE_TAGS: readonly StateTag[] = ['flash', 'hit', 'held', 'heldFlash', 'dying', 'dyingHeld', 'leaving', 'other'];
+type FlashWord = 'on' | 'reduced' | 'off';
+const FLASH_WORDS: readonly FlashWord[] = ['reduced', 'off', 'on'];
+type StateNote = { draws: number; bodies: number; wrong: number; nothing: number; pictures: Record<string, number>; parts: Record<string, number>; firstTick: number | null };
+type StateSeen = { id: number; look: string; word: 'plain' | 'tougher'; tag: StateTag; picture: number | undefined; x: number; y: number; into: number; of: number };
+type StateBest = StateSeen & { tick: number; near: number; farL: number; px: number; py: number; radiusPx: number; pxPerL: number };
+type StatesNote = { first: string; further: string; picture: number; said: Record<FlashWord, Record<'plain' | 'tougher', Record<StateTag, StateNote>>>; unknown: number; wrongAt: { tick: number; id: number; flashing: FlashWord; word: string; tag: StateTag; picture: number | undefined; parts: string[] }[]; best: Record<string, StateBest> };
+let statesWas: { look: string; form: string; was: WorldPainter }[] = [];
+let statesNote: Record<string, StatesNote> = {};
+/** The Flashing the draw under way is made under, while a ride notes; null: the draw is not noted. */
+let statesWord: FlashWord | null = null;
+let statesSeen: StateSeen[] = [];
+/** The word each body of such a look carried on the last tick it lived, and the first tick the ice held it. */
+const statesWords = new Map<number, boolean>();
+const statesRadius = new Map<number, number>();
+const statesHeld = new Map<number, number>();
+const statesIds = new Map<string, Set<number>>();
+/** The seconds of the rules between two pictures a ride through the states renders and throws away. The page's own. */
+const STATES_RENDER_S = 10;
+/** How many of its draws that went wrong a look names one by one. The page's own. */
+const WRONG_NAMED = 12;
+function statesOf(): { look: string; form: string; first: string; further: string }[] {
+  for (const w of statesWas) register('enemy', w.look, w.form, w.was);
+  statesWas = [];
+  statesNote = {};
+  statesWords.clear();
+  statesRadius.clear();
+  statesHeld.clear();
+  statesIds.clear();
+  statesWord = null;
+  return furtherPictures().map((f) => {
+    const was = lookFor('enemy', f.id, f.form);
+    if (was === null) throw new Error(`No painter is registered for the enemy "${f.id}" of form "${f.form}"`);
+    const line = BODIES.find((b) => b.id === f.id && b.forms.includes(f.form))!;
+    const first = line.part;
+    const fresh = (): StateNote => ({ draws: 0, bodies: 0, wrong: 0, nothing: 0, pictures: {}, parts: {}, firstTick: null });
+    const tags = (): Record<StateTag, StateNote> => Object.fromEntries(STATE_TAGS.map((t) => [t, fresh()])) as Record<StateTag, StateNote>;
+    const note: StatesNote = statesNote[f.id] = { first, further: f.part, picture: f.picture, said: Object.fromEntries(FLASH_WORDS.map((w) => [w, { plain: tags(), tougher: tags() }])) as StatesNote['said'], unknown: 0, wrongAt: [], best: {} };
+    statesWas.push({ look: f.id, form: f.form, was });
+    register('enemy', f.id, f.form, Object.assign(((it, sink) => {
+      if (measuresTop(sink)) { was(it, sink); return; }
+      const now = need().state.clock.tick;
+      const body = need().state.enemies.find((e) => e.id === it.id && e.body === f.id);
+      const known = body ? body.tougher === true : statesWords.get(it.id);
+      if (known === undefined) { if (statesWord !== null) note.unknown++; was(it, sink); return; }
+      const word = known ? 'tougher' : 'plain';
+      const dead = it.deadAt !== undefined, flag = (it.flags & FLAG.flash) !== 0, held = frozenOf(it);
+      if (held && !statesHeld.has(it.id)) statesHeld.set(it.id, now);
+      if (!held) statesHeld.delete(it.id);
+      const tag: StateTag = dead ? ((it.flags & FLAG.stunned) !== 0 ? 'dyingHeld' : 'dying') : held ? (flag ? 'heldFlash' : 'held') : flag ? 'flash'
+        : it.hitAt !== undefined && now - it.hitAt < line.body.clips.hit.ticks ? 'hit' : (it.flags & FLAG.leaving) !== 0 ? 'leaving' : 'other';
+      const into = dead ? now - it.deadAt! : held ? now - statesHeld.get(it.id)! : it.hitAt !== undefined ? now - it.hitAt : 0;
+      statesSeen.push({ id: it.id, look: f.id, word, tag, picture: it.picture, x: it.x, y: it.y, into, of: dead ? line.body.clips.death.ticks : 0 });
+      if (statesWord === null) { was(it, sink); return; }
+      const of = note.said[statesWord][word][tag];
+      of.draws++;
+      if (of.firstTick === null) of.firstTick = now;
+      const key = `${f.id} ${statesWord} ${word} ${tag}`;
+      let ids = statesIds.get(key);
+      if (!ids) { ids = new Set(); statesIds.set(key, ids); }
+      ids.add(it.id);
+      of.bodies = ids.size;
+      const named = it.picture === undefined ? 'none' : String(it.picture);
+      of.pictures[named] = (of.pictures[named] ?? 0) + 1;
+      const mine = known ? f.part : first, other = known ? first : f.part;
+      const laidOf = new Set<string>();
+      const noted = (frame: string): void => {
+        const part = frame.slice(0, Math.max(0, frame.indexOf('/')));
+        of.parts[part] = (of.parts[part] ?? 0) + 1;
+        laidOf.add(part);
+      };
+      const picture: WorldSink['picture'] = (frame, ...rest) => { noted(frame); sink.picture(frame, ...rest); };
+      const over: Partial<WorldSink> = { picture };
+      if (sink.shapeOf !== undefined) { const shapeOf = sink.shapeOf.bind(sink); over.shapeOf = (frame, ...rest) => { noted(frame); shapeOf(frame, ...rest); }; }
+      was(it, Object.assign(Object.create(sink) as WorldSink, over));
+      if (!laidOf.has(mine) && !laidOf.has(other)) of.nothing++;
+      if (it.picture !== (known ? f.picture : undefined) || laidOf.has(other)) {
+        of.wrong++;
+        if (note.wrongAt.length < WRONG_NAMED) note.wrongAt.push({ tick: now, id: it.id, flashing: statesWord, word, tag, picture: it.picture, parts: [...laidOf].sort() });
+      }
+    }) as WorldPainter, was));
+    return { look: f.id, form: f.form, first, further: f.part };
+  });
+}
+function statesSaid(): Record<string, StatesNote> { return statesNote; }
+/** What a ride through the states keeps a still's place of: a look, the body's word, the state, and how far into it (ticks; of a death, the share of its clip, from and to). */
+type StateSought = { look: string; word: 'plain' | 'tougher'; tag: StateTag; from: number; to: number };
+/**
+ * Ride on to `untilS` seconds of the rules' clock, a tick at a time, noting every draw (statesOf). For each of the
+ * `sought` it keeps THE BEST TICK FOR A STILL: the body well inside the view and clear of the knight (rideToFrozen's
+ * framing), as far into its state as asked, with the fewest other living bodies within `nearL` of it; of equals, the
+ * one farthest from the knight (the effects of his own blows lie round him and hide a body under them); of equals,
+ * the first. A second ride of the same seed goes to that tick and cuts it (tougher-states.mjs): this ride cuts nothing.
+ */
+function rideThroughStates(untilS: number, sought: StateSought[], nearL: number): { tick: number; end: string | null; watchedFrom: number | null; watched: number } {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = untilS * hz;
+  const looks = new Set(Object.keys(statesNote));
+  let watchedFrom: number | null = null, watched = 0;
+  try {
+    while (sim.state.clock.tick < until && sim.state.run.end === null) {
+      const report = sim.step(inputs(sim.state, hz));
+      scene.tick(sim.state, report.events);
+      follow(sim.state);
+      const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
+      for (const e of st.enemies) if (looks.has(e.body) && e.form === 'regular' && !e.gone && e.hp > 0) { statesWords.set(e.id, e.tougher === true); statesRadius.set(e.id, e.radius); }
+      if (statesWords.size === 0) continue;
+      if (watchedFrom === null) watchedFrom = now;
+      watched++;
+      for (const word of FLASH_WORDS) {
+        flashingIs(word);
+        statesWord = word;
+        statesSeen = [];
+        scene.setDiagnostic('none');
+        scene.draw(pictured(), 0);
+      }
+      statesWord = null;
+      // Pixi keeps the list of what a draw changed until the next picture is rendered (RenderGroup.onChildUpdate), and
+      // the game renders one after every draw. A ride that only draws lets that list grow with every tick: the upright
+      // phone's ride of the tougher level died of it (Dec 7, 2026, 5:21 PM MT: "RangeError: Invalid array length" under
+      // LevelView.draw). So every STATES_RENDER_S seconds of the rules a picture is rendered and thrown away (once a
+      // second of the rules cost the upright phone's ride more than the ride itself); the notes are the draws'.
+      if (watched % (STATES_RENDER_S * hz) === 0) { stage.renderer.render(top); finish(stage); }
+      // the last draw was made under Flashing on: its items are the ones a still is sought among
+      for (const s of sought) {
+        for (const seen of statesSeen) {
+          if (seen.look !== s.look || seen.word !== s.word || seen.tag !== s.tag) continue;
+          const at = seen.of > 0 ? seen.into / seen.of : seen.into;
+          if (at < s.from || at > s.to) continue;
+          if (!(Math.abs(seen.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(seen.y - v.y) < (INSIDE * height) / k / 2)) continue;
+          const farL = Math.hypot(seen.x - st.rider.pos.x, seen.y - st.rider.pos.y);
+          if (Math.hypot(seen.x - v.x, seen.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
+          const near = st.enemies.filter((e) => e.id !== seen.id && !e.gone && e.hp > 0 && Math.hypot(e.pos.x - seen.x, e.pos.y - seen.y) < nearL).length;
+          const key = `${s.word} ${s.tag}`;
+          const note = statesNote[s.look]!;
+          const was = note.best[key];
+          if (was !== undefined && (was.near < near || (was.near === near && was.farL >= farL))) continue;
+          const radius = statesRadius.get(seen.id) ?? 0;
+          note.best[key] = { ...seen, tick: now, near, farL, px: width / 2 + (seen.x - v.x) * k, py: height / 2 + (seen.y - v.y) * k, radiusPx: radius * k, pxPerL: k };
+        }
+      }
+    }
+  } finally { statesWord = null; flashingIs('on'); }
+  return { tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String((sim.state.run.end as { kind?: unknown }).kind ?? 'ended'), watchedFrom, watched };
+}
+/** What the scene hands of the body `id` at the tick the run stands at, under the Flashing it stands under (one list asked, nothing noted, nothing rendered); null where it hands none. */
+function stateNow(id: number): StateSeen | null {
+  statesSeen = [];
+  scene.setDiagnostic('none');
+  scene.draw(pictured(), 0);
+  return statesSeen.find((s) => s.id === id) ?? null;
+}
 /** How many living bodies of a look the run holds at the tick it stands at, by their form (tougher-level.mjs: a level that showed no regular of him says what it held). */
 function formsOf(look: string): Record<string, number> {
   const out: Record<string, number> = {};
@@ -2166,8 +2340,10 @@ function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number;
  * THE PAGE FOR A SHEET, NOT BUILT, nothing of the game: `flashing` the player's word handed to the painters (absent: none, which is
  * on), `rgb` the colour the hit's own shape is laid in where a painter lays it plain (its white shape under on, and the capped shape
  * under reduced, which is on's colour: ../plan.ts, reducedHitTint); absent, as the painters lay it. `hitLays` counts those shapes.
+ * A body's `speed` (L a second) goes onto its item as the scene says it (src/contracts/world.ts l.211: 0 where it stands); absent, the
+ * item says none, as before, and a painter then lays its move (clip.ts l.216, `Absent: it walks`).
  */
-async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean; flash?: boolean }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built', hit: { flashing?: string; rgb?: number } | null = null): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number; hitLays: number }> {
+async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean; flash?: boolean; speed?: number }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built', hit: { flashing?: string; rgb?: number } | null = null): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number; hitLays: number }> {
   const bit = veteranBit();
   if (bit === 0 && bodies.some((b) => b.veteran === true)) throw new Error('the world\'s flags carry no veteran bit: no item can say a veteran');
   const ringLight = veteranRing().lightRgb, ringAs = ringLightAs(ring);
@@ -2193,7 +2369,7 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   } as unknown as WorldSink);
   const itemOf = (n: number, ox: number, oy: number): WorldItem => {
     const b = bodies[n]!;
-    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: (b.veteran === true ? bit : 0) | (b.flash === true ? FLAG.flash : 0), picture: painters[n]!.picture } as WorldItem;
+    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: (b.veteran === true ? bit : 0) | (b.flash === true ? FLAG.flash : 0), ...(b.speed === undefined ? {} : { speed: b.speed }), picture: painters[n]!.picture } as WorldItem;
   };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   const reach = (x: number, y: number, r: number): void => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };
@@ -2302,7 +2478,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

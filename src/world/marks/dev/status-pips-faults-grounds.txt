@@ -1,0 +1,6 @@
+THE PAINTER'S PICK STAYS CORNER. What the other grounds and the iPad add to the faults of the grass sheets (dev/status-pips-faults.txt):
+THE PALE GROUND. One thing reads as another: a pip's pale middle is close to the ground's own tone, so in every way the pip reads as a dark ring, an empty one, not as a filled pip; the flake holds by its dark rim. This is the ground on which a count is hardest to read.
+THE DARK GROUND. The pip's dark rim is lost in the ground and the pip reads as a pale dot: the plainest of the three grounds. In UNDER the flake over one dot is an exclamation mark here too.
+THE IPAD, the view of the setting (a mark's box 52.6 px): the pips are plain rounds at this size; in FOOT one pip still hangs on the flake's lower arm like a knob; in CORNER one pip alone still looks lopsided.
+THE FLOORS of the pale and the dark ground are not the game's painted ones (this dev page draws them flat): they stand for a ground of that light, no more.
+NOT LOOKED AT by the painter: the sideways phone, the closest view, the iPad on the pale and the dark ground (stills made, no sheet), a walking foe, a GPU.

@@ -1,0 +1,62 @@
+KIT 112, RED FIRST. Run 8:55 PM MT, Dec 7, 2026, on the tree of 47a91497697640e229a99741638134bf044febec with the new test alone added and nothing cured (no assets-src/ui-kit/floors/, the register as KIT 111 ships it):
+npx vitest run tests/world/kit/ui_kit.floors.test.ts
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.floors.test.ts (3 tests | 3 failed) 56ms
+   ❯ the floor stays under its frame (KIT 112) (3)
+     × no px of a floor lies outside its frame's outline on the picture as shipped, but on the frames the index leaves with a reason 53ms
+     × the index holds a row for every frame of the record with a floor, read on its picture, and the register holds its number 1ms
+     × a cured floor still lies under its frame's band: at the middle of each side the px where the floor begins is painted 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.floors.test.ts > the floor stays under its frame (KIT 112) > no px of a floor lies outside its frame's outline on the picture as shipped, but on the frames the index leaves with a reason
+AssertionError: px of a floor outside its frame's outline: {"card.frame.default":112,"card.frame.evolved":1013,"field.text":30}: expected [ 'card.frame.default', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "card.frame.default",
++   "card.frame.evolved",
++   "field.text",
++ ]
+
+ ❯ tests/world/kit/ui_kit.floors.test.ts:111:110
+    109|     }
+    110|     const left = Object.entries(index?.rows ?? {}).filter(([, r]) => r…
+    111|     expect(Object.keys(shows).sort(), `px of a floor outside its frame…
+       |                                                                                                              ^
+    112|   });
+    113|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.floors.test.ts > the floor stays under its frame (KIT 112) > the index holds a row for every frame of the record with a floor, read on its picture, and the register holds its number
+AssertionError: assets-src/ui-kit/floors/floors.json: expected null not to be null
+ ❯ tests/world/kit/ui_kit.floors.test.ts:115:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.floors.test.ts > the floor stays under its frame (KIT 112) > a cured floor still lies under its frame's band: at the middle of each side the px where the floor begins is painted
+AssertionError: assets-src/ui-kit/floors/floors.json: expected null not to be null
+ ❯ tests/world/kit/ui_kit.floors.test.ts:138:30
+    136|
+    137|   it('a cured floor still lies under its frame\'s band: at the middle …
+    138|     expect(index, INDEX).not.toBeNull();
+       |                              ^
+    139|     const cured = Object.entries(index!.rows).filter(([, r]) => r.from…
+    140|     expect(cured.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  03:55:17
+   Duration  2.86s (import 96%, tests 2%, transform 2%)
+
