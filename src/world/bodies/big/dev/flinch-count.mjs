@@ -4,6 +4,18 @@
 //
 //   node src/world/bodies/big/dev/flinch-count.mjs judged/la1-1-none-seed-20261202-wide.json replays/la1-1-all-seed-0.json
 //   --out out/work/giants/flinch-count.json     where the same is written as JSON (under out/, git ignores it)
+//   --steps enemy_la1_brigand_quarrelmaster     also, for each fight of the body by that look, a row a step in the JSON
+//                                               (`rows`): the step, the rules' tick, the fight's word, the speed, the hold,
+//                                               the key and the clip its code named, whether a blow of it was sent on that
+//                                               step (a hit no guard halved and no tick of a status), whether that blow
+//                                               begins a flash by the scene's rest between two, whether a status's tick
+//                                               was sent, the view the rules show and where it and the rider stand;
+//                                               and after its death a row a step for as long as the scene lays its dead
+//                                               body (big.ts, deathTicks) and AFTER more: what the dead item's pose names.
+//                                               With --share 1 the keys are those of the capture's pictures: it draws
+//                                               the state as it is (src/capture/game-interface.ts, gamePng, `alpha` 1).
+//                                               A sheet tool finds the game's own frames of a moment by these steps
+//                                               (dev/at-play-sheet.py)
 //   --share 0                                   the part of the next tick the pose is asked at (0 to 1; 0 unless --keys)
 //   --keys out/work/giants/keys-boar-after/KEYS-fight0-wide.json   with ONE ride: the record `still.mjs --keys` wrote of
 //                                               the same ride, step by step as the page drew it; every painted step
@@ -15,7 +27,7 @@
 // stepped in the rules, and on every step a fight stands the moment of the fight's body is made AS THE SCENE
 // MAKES ITS ITEM (src/scenes/level/model.ts: `speed` the length of Enemy.vel; `state` the fight's pose, else
 // Enemy.act.state; `stateSince`, `until`, `card` of Enemy.act; `hitAt` the tick of its last `enemyHit` no guard
-// halved; `since` its onScreenTick; open by the fight; `held` its bit of a stun, stunUntil past the tick; no
+// halved and no tick of a status (the scene's `blow`); `since` its onScreenTick; open by the fight; `held` its bit of a stun, stunUntil past the tick; no
 // `first`: the scene says none and the dev page hands none on since Dec 6, 2026) and handed to the body's own code (BigBody.poseAt, or
 // bigPoseAt of its clips: the call its painter makes). Counted, by the word of the fight's pose:
 //   - the steps; those with a speed of 0; those in which the rules hold the body (Enemy.stunUntil above the tick:
@@ -51,6 +63,10 @@ if (!(SHARE >= 0 && SHARE <= 1)) throw new Error('--share is 0 to 1');
 // that code named. Without it the moment says the hold as the scene's item does (its bit of a stun: stunUntil
 // past the tick), and the painter's default moment reads it (big.ts, bigMomentOf with FLAG.stunned).
 const FREE = a.free !== undefined && a.free !== false;
+const STEPS = typeof a.steps === 'string' ? a.steps : null;
+/** The steps a row is written after a dead body's last drawn tick (--steps): a measure of this tool. */
+const AFTER = 6;
+const r4 = (n) => Math.round(n * 10000) / 10000;
 // A second share of the tick, at which a held step's key is asked again: a held body shows one key at every share.
 const SECOND_SHARE = 3 / 4;
 /** A key's clip: its name less its number. */
@@ -91,9 +107,11 @@ try {
     const by = new Map();
     for (const i of replay.inputs) { if (!by.has(i.tick)) by.set(i.tick, []); by.get(i.tick).push(i); }
     const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit });
-    const hitAt = new Map();
+    const hitAt = new Map(), flashAt = new Map(), began = new Set();
+    const flashEvery = sim.ticksOf(1 / kinds.hitFlashMostPerS());
     const fights = []; // one a fight's body, as they came
     let cur = null; // the fight's body in hand: { id, look, body, words, last }
+    let tail = null; // --steps: the body that died, while the scene lays it: { rows, body, m, until }
     let differ = 0, compared = 0;
     const firstDiffer = [], differBy = {};
     const drawnBy = new Map(), drawnNow = new Map();
@@ -111,13 +129,25 @@ try {
           if (clipOf(frame) === 'flinch') dying.flinch += 1;
         }
       }
-      fights.push({ id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt, insideAFreeze: dead.frozen }, dying, words: cur.words });
+      fights.push({ id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, theRulesClockAfterTheStep: dead.clock, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt, insideAFreeze: dead.frozen }, dying, words: cur.words, ...(cur.rows ? { rows: cur.rows } : {}) });
+      if (cur.rows && dead !== null && cur.body) tail = { rows: cur.rows, body: cur.body, at: dead.at, pos: cur.pos, m: { id: cur.id, open: false, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at, held: dead.frozen && !FREE }, until: dead.at + big.deathTicks(cur.body.clips) + AFTER };
       cur = null;
     };
     for (let s = 1; s <= replay.steps; s++) {
+      began.clear();
       const sent = run.step(by.get(s - 1) ?? []).events;
       const st = run.state, now = st.clock.tick;
-      for (const ev of sent) if (ev.type === 'enemyHit' && ev.guarded !== true) hitAt.set(ev.id, typeof ev.tick === 'number' ? ev.tick : now);
+      // a blow, as the scene reads it (src/scenes/level/model.ts, case enemyHit: `blow`): a hit no guard halved and
+      // no tick of a status (the lead's ruling of Dec 6, 2026, 10:03 PM MT: "a tick of a status is no blow": it begins
+      // no flash and does not throw the body). MENDED Dec 7, 2026: before, a status's tick was counted as a hit here.
+      for (const ev of sent) {
+        if (ev.type !== 'enemyHit' || ev.guarded === true || ev.kind === 'status') continue;
+        const tick = typeof ev.tick === 'number' ? ev.tick : now;
+        hitAt.set(ev.id, tick);
+        // the flash it begins, by the scene's rest between two flashes of one body under the setting's start
+        // (kinds.ts, hitFlashMostPerS; model.ts, flashEvery), reckoned on the rules' tick alone
+        if (!flashAt.has(ev.id) || tick - flashAt.get(ev.id) >= flashEvery) { flashAt.set(ev.id, tick); began.add(ev.id); }
+      }
       const fight = st.boss ?? null;
       const e = fight ? st.enemies.find((x) => x.id === fight.enemyId) ?? null : null;
       const alive = e !== null && e.hp > 0 && !e.gone;
@@ -125,19 +155,30 @@ try {
         // it is in the list no more, or its health is spent: it died on this tick where the rules say a death of it
         const killed = sent.some((ev) => (ev.type === 'enemyDied' || ev.type === 'enemyKilled' || ev.type === 'bossDied' || ev.type === 'bossDefeated') && (ev.id === cur.id || ev.enemy === cur.id || ev.enemyId === cur.id));
         const spent = e !== null && e.id === cur.id && e.hp <= 0;
-        cur.died = killed || spent ? { at: now, hitAt: hitAt.get(cur.id), since: cur.since, frozen: cur.frozen } : null;
+        // the tick and the place the scene keeps of a death are its event's (model.ts, case enemyKilled: e.tick, e.pos);
+        // MENDED Dec 7, 2026: before, the tick was the rules' clock after the step, where the event says no other
+        const kill = sent.find((ev) => ev.type === 'enemyKilled' && ev.id === cur.id);
+        if (kill && kill.pos) cur.pos = { x: r4(kill.pos.x), y: r4(kill.pos.y) };
+        cur.died = killed || spent ? { at: kill && typeof kill.tick === 'number' ? kill.tick : now, clock: now, hitAt: hitAt.get(cur.id), since: cur.since, frozen: cur.frozen } : null;
         cur.ends = sent.filter((ev) => /died|killed|defeat|escap|clear/i.test(ev.type)).map((ev) => ev.type);
         close();
+      }
+      if (tail !== null) {
+        if (now < tail.until) {
+          const pose = poseOf(tail.body, tail.m, now + SHARE), v = st.view;
+          tail.rows.push({ step: s, tick: now, dead: now - tail.at, key: pose.over ? `${pose.frame} + ${pose.over.frame}` : pose.frame, clip: pose.clip ?? null, alpha: r4(pose.alpha), view: { w: r4(v.w), h: r4(v.h), x: r4(v.x), y: r4(v.y) }, body: tail.pos, rider: { x: r4(st.rider.pos.x), y: r4(st.rider.pos.y) } });
+        } else tail = null;
       }
       if (!alive || fight === null) continue;
       if (cur === null) {
         const look = kinds.bodyLook(e.body).id;
-        cur = { id: e.id, look, body: BODIES.get(look) ?? null, words: {}, from: s, to: s, died: null, since: undefined, frozen: false };
+        cur = { id: e.id, look, body: BODIES.get(look) ?? null, words: {}, from: s, to: s, died: null, since: undefined, frozen: false, ...(STEPS !== null && look === STEPS ? { rows: [] } : {}) };
       }
       cur.to = s;
       cur.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       // (what the scene remembers of it for its death: the rules showed it frozen on this tick, bodies.ts)
       cur.frozen = e.shown !== undefined && e.shown.includes(kinds.STATUS_FROZEN);
+      cur.pos = { x: r4(e.pos.x), y: r4(e.pos.y) };
       if (cur.body === null) continue;
       const act = e.act ?? null;
       const word = fight.pose !== undefined && fight.pose !== '' ? fight.pose : act ? act.state : undefined;
@@ -162,6 +203,10 @@ try {
         const later = poseOf(cur.body, m, now + SECOND_SHARE);
         if ((later.over ? `${later.frame} + ${later.over.frame}` : later.frame) !== shown) w.heldKeyShakes += 1;
         cur.heldBefore = { word, step: s, key: shown };
+      }
+      if (cur.rows) {
+        const v = st.view;
+        cur.rows.push({ step: s, tick: now, word: word ?? null, speed: r4(speed), held: stunned, key: shown, clip: pose.clip ?? null, hit: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded !== true && ev.kind !== 'status' && ev.id === e.id), flash: began.has(e.id), status: sent.some((ev) => ev.type === 'enemyHit' && ev.kind === 'status' && ev.id === e.id), guarded: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded === true && ev.id === e.id), view: { w: r4(v.w), h: r4(v.h), x: r4(v.x), y: r4(v.y) }, body: cur.pos, rider: { x: r4(st.rider.pos.x), y: r4(st.rider.pos.y) } });
       }
       if (clipOf(pose.frame) === 'flinch' && pose.clip !== undefined && pose.clip !== 'flinch') {
         // a pose of the body's own that stands on a flinch key (the Quarrelmaster's jam, quarrelmaster.ts, jamPose:
@@ -197,6 +242,7 @@ try {
       }
       console.log(f.died === null ? '    the dying: it did not die in this ride' : `    the dying: died at tick ${f.died.tick}${f.died.insideAFreeze ? ' INSIDE A FREEZE (its hitstop is asked held, as the scene lays it)' : ''}, its last hit ${f.died.lastHitTicksBefore === null ? 'none' : `${f.died.lastHitTicksBefore} ticks before`}; the hitstop's ${f.dying.ticks} ticks name ${Object.entries(f.dying.keys).map(([k, n]) => `${k} ${n}`).join(', ')}: a flinch key in ${f.dying.flinch}`);
     }
+    for (const f of fights) if (f.rows) console.log(`  ${f.look}: ${f.rows.length} rows of its steps written (${f.rows.filter((r) => r.dead === undefined).length} alive, ${f.rows.filter((r) => r.dead !== undefined).length} of its dead body), a blow sent in ${f.rows.filter((r) => r.hit).length} (a flash begins in ${f.rows.filter((r) => r.flash).length}), a tick of a status in ${f.rows.filter((r) => r.status).length}`);
     if (drawn) console.log(`  against the drawn record ${KEYS}: ${drawnBy.size} painted steps, ${compared} of them of a body alive in a fight and held against it, the key differs in ${differ}${differ ? ` (by the scene's word: ${Object.entries(differBy).map(([k, n]) => `${k} ${n}`).join(', ')})` : ''}${firstDiffer.length ? `: ${JSON.stringify(firstDiffer)}` : ''}`);
   }
 } finally {
