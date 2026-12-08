@@ -56,6 +56,8 @@ const weaveAt = typeof a.weave === 'string' ? Number(a.weave) : -1;
 const haltAt = typeof a.halt === 'string' ? Number(a.halt) : -1;
 /** --meet 900: from that tick the page's rider rides at the bodies nearest him (dev.ts, meet): another ride from then on, said in the facts. */
 const meetAt = typeof a.meet === 'string' ? Number(a.meet) : -1;
+/** --round 15400: from that tick the page's rider rides round the fight's body, close past its shoulder (dev.ts, round, ROUND_L): another ride from then on, said in the facts. */
+const roundAt = typeof a.round === 'string' ? Number(a.round) : -1;
 const more = typeof a.more === 'string' ? a.more.split(',').map(Number).filter((t) => t > tick).sort((x, y) => x - y) : [];
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const blood = a.blood !== 'off';
@@ -149,6 +151,7 @@ async function open(name) {
     await page.evaluate(([t]) => window.effectsDev.weave(t), [weaveAt]);
     await page.evaluate(([t]) => window.effectsDev.halt(t), [haltAt]);
     await page.evaluate(([t]) => window.effectsDev.meet(t), [meetAt]);
+    await page.evaluate(([t]) => window.effectsDev.round(t), [roundAt]);
     // --level 1.4: the page's own rider on land 1's level 4, kept alive by the contract's test switch (dev.ts, startRun): not a ride of a stored replay
     const lvl = typeof a.level === 'string' ? a.level.split('.').map(Number) : null;
     // --zoom 0.75: the ride starts at that row of `field_zoom_start_choices` (RunStart.fieldZoomStart): the closer view
@@ -156,7 +159,7 @@ async function open(name) {
     // --starter rime_glaive: the ride begins with that weapon in the place of the first ride's (dev.ts, startRun)
     const starter = typeof a.starter === 'string' ? a.starter : null;
     await page.evaluate(([s, f, l, z, st]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined, st ?? undefined), [seed, field ? field.width / field.height : null, lvl, zoom, starter]);
-    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}${meetAt >= 0 ? `, from tick ${meetAt} steered at the bodies nearest him (dev.ts, meet)` : ''}`;
+    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}${meetAt >= 0 ? `, from tick ${meetAt} steered at the bodies nearest him (dev.ts, meet)` : ''}${roundAt >= 0 ? `, from tick ${roundAt} steered round the fight's body (dev.ts, round)` : ''}`;
   }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
@@ -1006,23 +1009,40 @@ try {
   if (typeof a.dustride === 'string') {
     const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
     const [from, count] = a.dustride.split(':').map(Number);
-    const ages = String(a.dustages ?? '4').split(',').map(Number);
+    // --dustages all: every tick a puff is listed; --dustonly: beside the two, one picture more for each puff listed, that puff ALONE painted (dev.ts, shuffleDustOnly)
+    // --dustbox 9: every picture CUT to a square of so many L about the fight's body where he stands on the first pictured tick (dev.ts, pngCut), the box standing
+    // still on the screen after; the first pictured tick's whole picture is written beside, so that a script can prove the cut is the window's own px. Whole-window
+    // pictures of a row of ticks fill the disk.
+    const boxL = typeof a.dustbox === 'string' ? Number(a.dustbox) : 0;
+    const everyAge = a.dustages === 'all';
+    const ages = everyAge ? [] : String(a.dustages ?? '4').split(',').map(Number);
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       const facts = [], steps = new Map();
+      let box = null, whole = null;
       for (let t = from; t < from + count; t++) {
         const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
         const said = await w.page.evaluate(() => { window.effectsDev.show(1); return window.effectsDev.shuffleDustSaid(); });
         for (const it of said) if (!steps.has(it.id)) steps.set(it.id, { id: it.id, stepTick: it.stateSince, firstListedAtTick: got.tick, x: it.x, y: it.y, size: it.size, angle: it.angle, facing: it.facing });
-        if (!said.some((it) => ages.includes(it.age))) continue;
-        const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(1); const url = window.effectsDev.png(1); const dust = window.effectsDev.shuffleDustSaid(); const twin = window.effectsDev.shuffleDustTwin(1); return { url, twin, dust, unpainted: counts.unpainted, knight: window.effectsDev.riderNow(), inView: window.effectsDev.bodies() }; });
+        if (!(everyAge ? said.length > 0 : said.some((it) => ages.includes(it.age)))) continue;
+        if (boxL > 0 && !box) {
+          const at = await w.page.evaluate(() => { window.effectsDev.show(1); const boss = window.effectsDev.stepsLog().boss; return { boss, whole: window.effectsDev.png(1), body: boss ? window.effectsDev.bodies().find((b) => b.id === boss.id) ?? null : null }; });
+          if (!at.body) { failed = true; console.error(`effects still: ${name}: tick ${got.tick}: the fight's body is not in the picture, so no box is cut`); break; }
+          const side = Math.min(Math.round(boxL * got.pxPerL), w.width, w.height);
+          box = [Math.min(Math.max(Math.round(at.body.px - side / 2), 0), w.width - side), Math.min(Math.max(Math.round(at.body.py - side / 2), 0), w.height - side), side, side];
+          whole = save(`dust-${name}-t${got.tick}-whole.png`, at.whole);
+        }
+        const shot = await w.page.evaluate(([b]) => { const counts = window.effectsDev.show(1); const url = b ? window.effectsDev.pngCut(1, b[0], b[1], b[2], b[3]) : window.effectsDev.png(1); const dust = window.effectsDev.shuffleDustSaid(); const twin = window.effectsDev.shuffleDustTwin(1, b ?? undefined); return { url, twin, dust, unpainted: counts.unpainted, knight: window.effectsDev.riderNow(), inView: window.effectsDev.bodies() }; }, [box]);
         const file = save(`dust-${name}-t${got.tick}-game.png`, shot.url), twin = save(`dust-${name}-t${got.tick}-twin.png`, shot.twin);
-        facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, tick: got.tick, pxPerL: got.pxPerL, file, twin, dust: shot.dust, unpainted: shot.unpainted, knight: shot.knight, inView: shot.inView });
+        const only = {};
+        if (a.dustonly) for (const it of shot.dust) only[it.id] = save(`dust-${name}-t${got.tick}-only${it.id}.png`, await w.page.evaluate(([id, b]) => window.effectsDev.shuffleDustOnly(1, id, b ?? undefined), [it.id, box]));
+        facts.push({ ...(a.dustonly ? { only } : {}), ...(box ? { box } : {}), window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, tick: got.tick, pxPerL: got.pxPerL, file, twin, dust: shot.dust, unpainted: shot.unpainted, knight: shot.knight, inView: shot.inView });
         console.log(`effects still: ${file}  ages ${shot.dust.map((d) => d.age).join(',')}`);
       }
-      writeFileSync(`${OUT}/dust-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, from, count, ages, steps: [...steps.values()], stills: facts }));
+      const heard = await w.page.evaluate(() => window.effectsDev.stepsLog());
+      writeFileSync(`${OUT}/dust-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, from, count, ages: everyAge ? 'all' : ages, ...(box ? { box, whole } : {}), steps: [...steps.values()], heard: { stoodAt: heard.stoodAt, card: heard.card, round: heard.round, steps: heard.steps, trips: heard.trips }, stills: facts }));
       await w.context.close();
     }
   }

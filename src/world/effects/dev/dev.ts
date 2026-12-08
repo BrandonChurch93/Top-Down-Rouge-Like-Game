@@ -149,6 +149,14 @@ let haltFrom = -1;
 const WEAVE_TURN = (4 * Math.PI) / 5;
 /** From this tick the page's rider rides at the bodies nearest him (`meet`); -1: never. The bodies whose middle he steers at: his way of riding. */
 let meetFrom = -1;
+/** From this tick the page's rider rides ROUND the fight's body, close past its shoulder (`round`); -1: never. */
+let roundFrom = -1;
+/**
+ * PICK of the page, no number of the rules: how far from the body's middle he circles it, in L: the card's own close pass (game-plan/boss-cards/
+ * LA1-borderland-keep.md l.39: "ride a tight pass close past its shoulder, or circle it within about 2 L ... Passing at 1.5 L at riding speed sweeps about
+ * 106 degrees in 1.0 s, so a close pass works and a wide one does not").
+ */
+const ROUND_L = 1.5;
 /** Where the living bodies stood at the last `blowNow`, each with its radius. */
 let blowStood: { x: number; y: number; r: number }[] = [];
 const MEET_BODIES = 12;
@@ -175,6 +183,21 @@ function inputs(state: State, hz: number): InputBody[] {
       if (at >= 0) return [{ type: 'pick', position: at }];
     }
     return [{ type: 'pick', position: 0 }];
+  }
+  // `round`: from that tick, while a fight's body stands, the rider rides a circle about it ROUND_L from its middle (along the circle, and in or out to its
+  // line), so that the body must turn to keep facing him (for a count of the Ogre's Wrong Foot in a real fight: the rules' own turn, steps and trip; another
+  // ride from that tick on, said in the facts).
+  if (roundFrom >= 0 && state.clock.tick >= roundFrom && state.boss) {
+    const fightId = state.boss.enemyId;
+    const body = state.enemies.find((e) => e.id === fightId);
+    if (body) {
+      const dx = state.rider.pos.x - body.pos.x, dy = state.rider.pos.y - body.pos.y, far = Math.hypot(dx, dy);
+      if (far > 0) {
+        const ux = dx / far, uy = dy / far, pull = Math.max(-1, Math.min(1, (ROUND_L - far) / ROUND_L));
+        const sx = -uy + ux * pull, sy = ux + uy * pull, long = Math.hypot(sx, sy);
+        if (long > 0) return [{ type: 'steer', x: Math.round((sx / long) * STEER_GRID) + 0, y: Math.round((sy / long) * STEER_GRID) + 0 }];
+      }
+    }
   }
   // `weave`: from that tick the rider turns back across his own way, a new leg every stamp of the fire line's
   // trail, each turned WEAVE_TURN from the one before: a star, whose legs cross (for a still of stamps that
@@ -557,9 +580,12 @@ const bearingWas = new Map<number, number>();
 let stepsWatchedAt = -1;
 let bossStoodAt = -1;
 const STEP_MOMENT = 'B016';
+/** The rules' word that his boots crossed (src/sim/boss/breaker-la1.ts, `sayMoment(ctx, boss, 'B017')`: the Wrong Foot itself), heard and never written. */
+const TRIP_MOMENT = 'B017';
+const tripsSeen: { tick: number; id: number; state: string }[] = [];
 function watchSteps(st: State, events: readonly unknown[]): void {
   const now = st.clock.tick;
-  if (now < stepsWatchedAt) { stepsSeen.length = 0; bearingWas.clear(); bossStoodAt = -1; }
+  if (now < stepsWatchedAt) { stepsSeen.length = 0; tripsSeen.length = 0; bearingWas.clear(); bossStoodAt = -1; }
   stepsWatchedAt = now;
   const fight = st.boss;
   const body = fight ? st.enemies.find((e) => e.id === fight.enemyId) : undefined;
@@ -569,6 +595,7 @@ function watchSteps(st: State, events: readonly unknown[]): void {
   const was = bearingWas.get(body.id);
   bearingWas.set(body.id, bearing);
   for (const e of events as { type: string; id?: number; moment?: string; body?: string }[]) {
+    if (e.type === 'bossBeat' && e.moment === TRIP_MOMENT && e.id === body.id) tripsSeen.push({ tick: now, id: body.id, state: String((body as unknown as { act?: { state?: string } }).act?.state ?? '') });
     if (e.type !== 'bossBeat' || e.moment !== STEP_MOMENT || e.id !== body.id) continue;
     let turn = was === undefined ? 0 : bearing - was;
     turn = Math.atan2(Math.sin(turn), Math.cos(turn));
@@ -1887,9 +1914,18 @@ const effectsDev = {
    * The same picture once more with the look `shuffleDust` painted by NOTHING (a sheet's twin: a still with the dust and a still without, the same tick at
    * the same share of it, tell what the painter laid and where), then the game's own painter named again and the picture drawn with it.
    */
-  shuffleDustTwin(share: number): string {
+  /** The same picture once more with ONE puff alone painted (the item of that id; the others by nothing), for a count of puffs that stand at once; then the game's own painter named again. `box`: the picture's cut (pngCut), so that a row of stills does not fill the disk. */
+  shuffleDustOnly(share: number, id: number, box?: readonly number[]): string {
+    const game = shuffleDust(frameInfo);
+    register('ring', SHUFFLE_DUST_LOOK, ANY, (item, sink) => { if (item.id === id) game(item, sink); });
+    const url = box ? effectsDev.pngCut(share, box[0]!, box[1]!, box[2]!, box[3]!) : effectsDev.png(share);
+    register('ring', SHUFFLE_DUST_LOOK, ANY, shuffleDust(frameInfo));
+    effectsDev.show(share);
+    return url;
+  },
+  shuffleDustTwin(share: number, box?: readonly number[]): string {
     register('ring', SHUFFLE_DUST_LOOK, ANY, () => { /* nothing */ });
-    const url = effectsDev.png(share);
+    const url = box ? effectsDev.pngCut(share, box[0]!, box[1]!, box[2]!, box[3]!) : effectsDev.png(share);
     register('ring', SHUFFLE_DUST_LOOK, ANY, shuffleDust(frameInfo));
     effectsDev.show(share);
     return url;
@@ -2663,10 +2699,10 @@ const effectsDev = {
     return { tick: st.clock.tick, end: st.run.end, card: st.boss ? st.boss.card : null, strideTicks: strideTicks(), still: own ? own.still : null, told: lobTold(st.clock.tick), halt: haltFrom, strides: [...stridesSeen], lobs: [...kegsSeen.values()].filter((k) => k.attack === 'lob').map((k) => ({ id: k.id, from: k.from, liveAt: k.liveAt })) };
   },
   /** THE OGRE'S SHUFFLE STEPS the page heard so far (see `watchSteps`): the tick a fight's body first stood, the fight's card, and every step. */
-  stepsLog(): { tick: number; end: unknown; stoodAt: number; card: string | null; boss: null | { id: number; x: number; y: number; r: number; state: string }; steps: StepSeen[] } {
+  stepsLog(): { tick: number; end: unknown; stoodAt: number; card: string | null; boss: null | { id: number; x: number; y: number; r: number; state: string }; steps: StepSeen[]; trips: { tick: number; id: number; state: string }[]; round: number; rider: { x: number; y: number } } {
     const st = need().state;
     const body = st.boss ? st.enemies.find((e) => e.id === st.boss!.enemyId) : undefined;
-    return { tick: st.clock.tick, end: st.run.end, stoodAt: bossStoodAt, card: st.boss ? st.boss.card : null, boss: body ? { id: body.id, x: body.pos.x, y: body.pos.y, r: body.radius, state: String((body as unknown as { act?: { state?: string } }).act?.state ?? '') } : null, steps: [...stepsSeen] };
+    return { tick: st.clock.tick, end: st.run.end, stoodAt: bossStoodAt, card: st.boss ? st.boss.card : null, boss: body ? { id: body.id, x: body.pos.x, y: body.pos.y, r: body.radius, state: String((body as unknown as { act?: { state?: string } }).act?.state ?? '') } : null, steps: [...stepsSeen], trips: [...tripsSeen], round: roundFrom, rider: { x: st.rider.pos.x, y: st.rider.pos.y } };
   },
   kegsLog(): { tick: number; rings: KegSeen[]; rolls: RollSeen[]; boss: null | { card: string; id: number; x: number; y: number; state: string; actCard: string } } {
     const st = need().state;
@@ -3188,6 +3224,8 @@ const effectsDev = {
   halt(fromTick: number): number { haltFrom = fromTick; return haltFrom; },
   /** From this tick the page's rider rides at the bodies nearest him (`inputs`); -1: never. Said before the run is ridden. */
   meet(fromTick: number): number { meetFrom = fromTick; return meetFrom; },
+  /** From this tick the page's rider rides round the fight's body (`inputs`, ROUND_L); -1: never. Said before the run is ridden. */
+  round(fromTick: number): number { roundFrom = fromTick; return roundFrom; },
   /**
    * THE CONTROL of the trail's cap, for a still alone: true names for the fire line's shapes the same painter
    * with every stamp laid whole, as if alone (mutations.ts, `trailFire`, `asOne` false: what the game never
