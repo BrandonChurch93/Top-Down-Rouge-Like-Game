@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A TOUGHER BODY UNDER A HIT, HELD IN THE ICE AND DYING, IN THE REAL LEVEL: the record and the one sheet (the lead's
+"""A TOUGHER BODY UNDER A HIT, HELD IN THE ICE AND DYING, IN THE REAL LEVEL: the record and its sheets, one for two windows (the lead's
 order of Dec 7, 2026, 4:09 PM MT: "a tougher body under a hit (Flashing on, reduced, off), held in the ice of a freeze,
 and dying: does it keep its tougher look through each or fall to the first picture for a step? ... a small sheet on the
 computer and the upright phone at true size and enlarged").
@@ -12,7 +12,7 @@ Flashing on, reduced and off, noted by the word of its body (Enemy.tougher) and 
 `picture` it carried and the part of every frame and made shape laid; and the stills of a second ride of the same seed.
 
 The script STOPS, and writes nothing, where
-  - a measure was not made on a clean tree, or the two windows are not of one tree, seed, ride and starter,
+  - a measure was not made on a clean tree, or the windows are not of one tree, seed, ride and starter,
   - a draw went wrong: a body with the word carried another picture than the further or laid a frame of the first
     part (IT FELL TO THE FIRST PICTURE), or one without the word carried a picture or laid a frame of the further part,
   - a draw's item named a body whose word the page did not know,
@@ -21,7 +21,8 @@ The script STOPS, and writes nothing, where
     sheet shows each of the three states by the first look, in the bodies' order, that has both stills in that window),
   - two stills set side by side are one and the same picture (differ.py).
 
-Writes assets-src/body-common/proof/tougher-states.json (tests/world/bodies/tougher-states.test.ts holds it) and one sheet.
+Writes assets-src/body-common/proof/tougher-states.json (tests/world/bodies/tougher-states.test.ts holds it) and two sheets: the computer with the upright phone, the iPad with the sideways phone
+(the lead's ruling of Dec 7, 2026, 6:34 PM MT: "YES, the iPad and the sideways phone").
 
   python3 assets-src/body-common/tougher-states-proof.py [--bed "<what the tree is, beyond its main>"] [--fault "<line>"]
 """
@@ -37,10 +38,17 @@ import differ as D
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'tougher-states')
 RECORD = 'tougher-states.json'
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - A tougher body under a hit with Flashing on, reduced and off, in the ice and dying, beside the plain one, at 100 percent and enlarged, the computer and the upright phone"
+STEM = "Dusk Knight - A tougher body under a hit with Flashing on, reduced and off, in the ice and dying, beside the plain one, at 100 percent and enlarged"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
-# the two windows of the order, by the names of config/showcase.json, in the sheet's order
-WINDOWS = {'wide': 'the computer (wide)', 'phoneUpright': 'the upright phone'}
+# the four windows, by the names of config/showcase.json, in the sheets' order
+WINDOWS = {'wide': 'the computer (wide)', 'phoneUpright': 'the upright phone', 'ipad': 'the iPad', 'phoneSideways': 'the sideways phone'}
+# ONE SHEET FOR TWO WINDOWS (a proof sheet is at most 3 MB): the order's two first ("a small sheet on the computer and the
+# upright phone ...; the iPad and the sideways phone after it"), each with the words its name and its title say it by,
+# and the flag its line of what a fresh eye would fault comes by
+SHEETS = [
+    (('wide', 'phoneUpright'), 'the computer and the upright phone', '--fault'),
+    (('ipad', 'phoneSideways'), 'the iPad and the sideways phone', '--fault2'),
+]
 # the states the sheet shows, in its order: each by the first look, in the bodies' order, with a still of both words in that window
 SHEET = ['flash', 'held', 'dying']
 FLASHINGS = ['on', 'reduced', 'off']
@@ -204,9 +212,14 @@ def main(bed):
     saids = [g[0] for g in got.values()]
     for k in ('tree', 'seed', 'ride', 'starter', 'within', 'stepHz', 'tier2FromLevel', 'browser', 'drawing', 'page', 'heldInto', 'nearL', 'boxRadii'):
         if len({json.dumps(s[k]) for s in saids}) != 1:
-            stop(f"the two windows' measures are not of one {k}: {[s[k] for s in saids]}")
+            stop(f"the windows' measures are not of one {k}: {[s[k] for s in saids]}")
     said = saids[0]
-    rows = [g[4] for g in got.values()]
+    return said, got, [(keys, by, sheet_of(said, got, keys, bed), flag) for keys, by, flag in SHEETS]
+
+
+def sheet_of(said, got, keys, bed):
+    """One sheet's picture and its legend's words: the rows and the measures of its windows alone."""
+    rows = [got[key][4] for key in keys]
     body = Image.new('RGB', (max(r.width for r in rows) + 2 * PAD, sum(r.height for r in rows) + 2 * GAP * (len(rows) - 1) + 2 * PAD), GROUND)
     y = PAD
     for r in rows:
@@ -216,27 +229,31 @@ def main(bed):
         f"THE REAL LEVEL (the lead's order of Dec 7, 2026, 4:09 PM MT): land 1 as the game draws it, two levels started by the rules themselves in the bodies' page with the game's own lines, seed {said['seed']}, the page's rider (he goes at a fight's giant or boss), the knight kept alive, the starter `{said['starter']}` (it chills, so the rules freeze bodies of the crowd); each level ridden {said['within']} s of the rules' clock. The setting tier2_from_level is {said['tier2FromLevel']}: the level before it holds the plain bodies, the level it names the tougher ones (a body is tougher by its own word, Enemy.tougher).",
         *([f"THE TREE IS A PROOF BED: {bed}."] if bed else []),
         "THE QUESTION: does a tougher body keep its tougher look under a hit, in the ice and dying, or fall to the first picture for a step? THE ANSWER, MEASURED: IT KEEPS IT. From the first tick a level held a regular with a further picture the scene was asked its list on every tick under the player's Flashing on, reduced and off, and every draw of such a body was noted by the word of its body and the state its item says: no draw of a body with the word carried another picture than the further or laid a frame or a made shape of the first part, and none without the word carried a picture or laid a frame of the further part. A body the rules hold no more (a dying one) is noted by the word it carried on the last tick it lived.",
-        *[w for g in got.values() for w in g[5]],
+        *[w for key in keys for w in got[key][5]],
         f"THE STILLS are of a second ride of the same seed to the tick the first ride kept: of each state the tick a body in it stood well inside the view with the fewest other living bodies within {said['nearL']} L of it and, of equals, farthest from the knight (a hit on its first ticks, the hold after {said['heldInto']} ticks, a death between three and six tenths of its clip); the second ride asks the scene whether that body is in that state there and stops if not. The plain and the tougher of a pair are not the same pose, tick or place. A hit's three stills are ONE tick drawn under the three Flashings. The script stops where two stills set side by side are the same picture (differ.py).",
         "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word, no measure): see the bodies' report of this sheet.",
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it.",
         STATUS,
     ]
-    return said, got, body, words
+    return body, words
 
 
-def write(said, got, body, words, bed, fault=None):
-    if fault:
-        words = [w if not w.startswith('WHAT A FRESH EYE') else fault for w in words]
-    if said['tree'] != S.tree().removeprefix('TREE: '):
-        words = [*words[:-1], f"THE STILLS are of the tree {said['tree']}; the sheet is laid from them by the tree named below.", words[-1]]
-    out = S.legend(body, "A TOUGHER BODY UNDER A HIT (FLASHING ON, REDUCED, OFF), HELD IN THE ICE AND DYING, beside the plain body in the same state, on the computer and the upright phone", words)
+def write(said, got, sheets, bed, faults):
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
-    file = f"{STEM}, {S.main_of()}{' with the join' if bed else ''} - {out.width}x{out.height}.jpg"
-    size = S.write(out, os.path.join(PROOF, file))
+    files = []
+    for keys, by, (body, words), flag in sheets:
+        if faults.get(flag):
+            words = [w if not w.startswith('WHAT A FRESH EYE') else faults[flag] for w in words]
+        if said['tree'] != S.tree().removeprefix('TREE: '):
+            words = [*words[:-1], f"THE STILLS are of the tree {said['tree']}; the sheet is laid from them by the tree named below.", words[-1]]
+        out = S.legend(body, f"A TOUGHER BODY UNDER A HIT (FLASHING ON, REDUCED, OFF), HELD IN THE ICE AND DYING, beside the plain body in the same state, on {by}", words)
+        file = f"{STEM}, {by}, {S.main_of()}{' with the join' if bed else ''} - {out.width}x{out.height}.jpg"
+        size = S.write(out, os.path.join(PROOF, file))
+        files.append(file)
+        print(f'WROTE {file} ({size} bytes)')
     record = {
         'tree': said['tree'], **({'bed': bed} if bed else {}), 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'],
         'seed': said['seed'], 'stepHz': said['stepHz'], 'tier2FromLevel': said['tier2FromLevel'], 'word': said['word'], 'ride': said['ride'], 'starter': said['starter'], 'keptAlive': said['keptAlive'], 'within': said['within'],
@@ -244,16 +261,17 @@ def write(said, got, body, words, bed, fault=None):
         'windows': {key: g[1] for key, g in got.items()},
         'wrong': sum(g[2] for g in got.values()),
         'stillsDiffer': {k: v for g in got.values() for k, v in g[3].items()},
-        'sheet': file,
+        'sheets': files,
     }
     json.dump(record, open(os.path.join(PROOF, RECORD), 'w'), indent=1)
     open(os.path.join(PROOF, RECORD), 'a').write('\n')
-    print(f'WROTE {file} ({size} bytes) and {RECORD}')
+    print(f'WROTE {RECORD}')
 
 
 if __name__ == '__main__':
-    # --fault "<the line of what a fresh eye would fault>": the painter's word, written after the sheet was looked at whole
-    fault = sys.argv[sys.argv.index('--fault') + 1] if '--fault' in sys.argv else None
+    # --fault "<the line of what a fresh eye would fault>" of the first sheet, --fault2 of the second: the painter's
+    # word, written after that sheet was looked at whole
+    faults = {flag: sys.argv[sys.argv.index(flag) + 1] for _keys, _by, flag in SHEETS if flag in sys.argv}
     # --bed "<words>": what the measured tree is beyond the main its name says (a join made for the proof)
     bed = sys.argv[sys.argv.index('--bed') + 1] if '--bed' in sys.argv else None
-    write(*main(bed), bed, fault=fault)
+    write(*main(bed), bed, faults)
