@@ -1,5 +1,27 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 184 handed in: bec2703984b0abaf41488967f9e98e6ac9edb883, twenty-five mails laid (12:55 PM MT, Dec 8, 2026)
+
+- THE HAND-IN: OWED rev 184 is bec2703984b0abaf41488967f9e98e6ac9edb883 on `agent/phase2-map`, pushed at 12:54 PM MT and mailed to the lead in the one line he asked for. MY DECISION: the lead's mail of 9:20 AM MT had one rev owed when the round is cut; his mail of 12:39 PM MT asks for the rev now, as I read it, so it is handed in before the cut.
+- MEASURED on that sha: main c367cc5158ffb162fb0c11c1d3a884822a9460e4 is under it (by ancestry); against main it moves `work/LAND1.md` and `work/OWED.md` alone, against rev 183 `work/OWED.md` alone; `src/data/MANIFEST.json` is not moved; no file of `replays/` or `judged/` is moved; no ride is stored; the trailer check shows no commit without its trailer.
+- MEASURED by the list's own script, exit 0, every check green: 1,092 rows open of 2,113 ids; 36 closed; thirteen new (O2101 to O2113); nineteen under another wait. Open rows by what they wait on: nothing 384, the lead 350, another owner 184, not owed 72, Brandon 71, UNKNOWN 29, the data 2.
+- MEASURED on that sha at 12:54 PM MT, niced: `npm run parts -- --check` PASS, exit 0; `npx vitest run tests/tools/parts`: 7 files, 54 tests passed, 0 failed, 0 skipped. The whole npm test: NOT RUN, by the lead's order. tsc and build: NOT RUN (the rev moves one paper).
+- LAID SINCE THE NOTE BELOW, the lead's mails of 12:35 PM MT (things 31 to 38) and 12:39 PM MT:
+- NEW ROW O2112 (the marks' painter's, waits on nothing): the lead changes his rule of the size of a status mark over a plain foe; the one line is ordered, a failing test first, with one sheet of the iPad; the iPad's size goes to Brandon with it (O2060); the working rule's row says the change (O2080). NOT MARKED for the first ten minutes, MY PICK.
+- NEW ROW O2113 (no owner named, waits on the lead): the knight drawn as a whole white shape at one step of the marks' painter's second ride; a question, not ordered; whether it is a fault is UNKNOWN by the lead's own line. NOT MARKED, MY PICK.
+- ROW O2015: Chill's pip drawn by code beside a painted flake is taken as a fault and not ordered; laid as ONE row with the flake's end between the pips, MY PICK, the lead leaving it to me.
+- ROW O2081 (the bodies' builder's lever): handed in and taken (0d96558a), now waits on its landing; his finding of another ride is laid on the row and is no row, MY PICK, the lead asking the same tree twice. O2062 names the new head.
+- ROW O2079 (the page's word of rest for the Level Up hand): read by me as the Level Up rest of the lead's line, MY PICK; built and taken (e80de703), now waits on its landing. O2049, O2072, O2098 name the new head. O1734: the apps' builder has the lead's yes to fetch the scene's door; the row stays under the lead, MY PICK. O2009: one reading more of the Pause on the iPad laid on it; it keeps its mark.
+- ROWS O2099, O2080, O2061, O2060: the marks' painter's head replaced (aa1c46f7); O2099 reads as built in c3a40d1f by its painter's measure, STATED, and waits on its landing still.
+- ROWS O1036, O2105: the effects' painter's head replaced (57d67d2e), held out of the round.
+- ROW O2102: the contract's builder's run on the union is made, no fault of the knight's most left and no new kind, STATED by the lead. ROW O1685: his second run, whole so far, STATED; the hour is a forecast.
+- NOT PLACED, both said to the lead in the one line: whether 57d67d2e holds the read of the Censer's setting by its name (O1036 stays its owner's own); and the apps' builder's pick on Continue, which no line I hold names (on no row; named as unplaced on O2079).
+- UNKNOWN: whether the name in the data for the size of a mark is still owed after the change of the rule (O2080).
+- NOT IN MY CLONE, each a failed check and not a no (MEASURED by `git cat-file -e` under the guard): c3a40d1f, aa1c46f7, 0d96558a, 57d67d2e, e80de703. ccb8317b is in my clone.
+- THE STILLS OF THE CENSER'S SMOKE ON THE TWO TOGETHER: row O2107 holds them, as said to the lead's mail of 11:57 AM MT in the list.
+- NOT DONE: the owners' mails of their rows that wait on nothing (next); a further rev at the cut of the round if the lead orders one; at the landing, the sweep of the rows that close there and the table of the landing.
+- FREE DISK: 1314 MB at 12:55 PM MT (MEASURED by df).
+
 ## Rev 184 prepared with twenty-three mails: the whole making proved dry (12:32 PM MT, Dec 8, 2026)
 
 - MEASURED: the whole making of the list with twenty-three mails ran dry to its end at 12:31 PM MT, exit 0, every check of its script green: 1,090 rows open of 2,111 ids; 36 closed; eleven new (O2101 to O2111); 17 under another wait. Open rows by what they wait on: nothing 385, the lead 347, another owner 184, not owed 72, Brandon 71, UNKNOWN 29, the data 2. Nothing of it is pushed or handed in.
