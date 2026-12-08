@@ -45,7 +45,7 @@ import { statusHanded, statusOver } from './status-hand';
 import { STATUS_LAY, STATUS_WALK } from './status-lay';
 import { STATUS_MARK, statusMarkSizeL } from '../status';
 import { pointAsked, statusSizeOnScreenL } from './window-point';
-import { barChipSizeL, barOfWindow } from './status-bar';
+import { BAR_LOW, barChipSizeL, barOfWindow } from './status-bar';
 import type { BarStandIn } from './status-bar';
 import { sparkCard } from './spark-lay';
 import { fadeKeyLaid, fadeOver, fadesHanded } from './snag-hand';
@@ -109,7 +109,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // The five status marks by hand (dev/status-hand.ts): asked of the lay `status` alone.
-  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built', asked.pips ?? null, asked.pipLook, asked.barChip, asked.barStrip === true);
+  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built', asked.pips ?? null, asked.pipLook, asked.barChip, asked.barStrip === true, asked.barLow === true ? BAR_LOW : undefined);
   // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
   // `wired`: nothing is handed; the scene lists the fade itself (below, after the state was shown).
   const snagWired = asked.lay === 'snag' && asked.wired === true && asked.fade !== undefined;
@@ -153,7 +153,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
     // The point handed to the scene, and the size a status mark is drawn at in this picture (dev/window-point.ts).
     pxPerPt: POINT, statusSizeL: statusSizeOnScreenL(POINT, px),
     // The stand-in of a boss's bar this window gets (dev/status-bar.ts; its boxes in device pixels) where a fight was asked, and a chip's size in L (at the offer asked, dev/status-bar.ts, BAR_CHIPS; none: the plan's).
-    bar: asked.lay === 'status' && asked.bar !== undefined ? barOfWindow(width, height) : null, chipSizeL: barChipSizeL({ pointL: px > 0 ? POINT / px : 0 }, asked.barChip),
+    bar: asked.lay === 'status' && asked.bar !== undefined ? barOfWindow(width, height, asked.barLow === true ? BAR_LOW : undefined) : null, chipSizeL: barChipSizeL({ pointL: px > 0 ? POINT / px : 0 }, asked.barChip),
     packs: at.map((c) => ({ x: width / 2 + (c.x - v.x) * px, y: height / 2 + (c.y - v.y) * px })),
   };
 }

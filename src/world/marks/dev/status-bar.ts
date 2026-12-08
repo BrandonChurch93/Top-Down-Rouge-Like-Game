@@ -40,34 +40,41 @@ export interface BarStandIn { readonly family: Family; readonly pxPerPt: number;
 
 /**
  * THE STAND-IN'S LOW HEALTH (MARKS 141): a share of the bar's breadth the fill takes where a sheet asks to see
- * the row under a bar that has lost health over it. The stand-in's own, no number of the game. A STUB, red first.
+ * the row under a bar that has lost health over it: at it the fill ends to the left of the offered strip of a
+ * row of five at every offer of a chip, in every judged window at every view (held by
+ * tests/world/marks/status-bar-low.test.ts). The stand-in's own: no number of the game, no health of a body.
  */
-export const BAR_LOW = 1;
+export const BAR_LOW = 0.2;
 
-/** The stand-in's bar in a window of these pixels: none (null) where the window is no reference shape. */
-export function barOfWindow(width: number, height: number, _share?: number): BarStandIn | null {
+/**
+ * The stand-in's bar in a window of these pixels: none (null) where the window is no reference shape. With a
+ * `share` handed by hand (a number, held to nought to one) the fill takes that share of the bar's breadth in
+ * place of the layout's; not handed, or no number: the layout's.
+ */
+export function barOfWindow(width: number, height: number, share?: number): BarStandIn | null {
   for (const family of FAMILIES) {
     const ref = referenceSize(family);
     if (!(ref.pxPerPt > 0) || ref.width * ref.pxPerPt !== width || ref.height * ref.pxPerPt !== height) continue;
     const of = (name: string): Laid | undefined => LAYOUTS[family].elements.find((e) => e.name === name);
     const bar = of(NAMED.bar);
     const plate = of(NAMED.plate);
-    const share = bar?.children?.find((c) => typeof c.amount === 'number')?.amount;
-    if (!bar?.box || bar.box.length < 4 || !plate?.box || plate.box.length < 4 || share === undefined) return null;
+    const named = bar?.children?.find((c) => typeof c.amount === 'number')?.amount;
+    if (!bar?.box || bar.box.length < 4 || !plate?.box || plate.box.length < 4 || named === undefined) return null;
+    const taken = typeof share === 'number' && Number.isFinite(share) ? share : named;
     const px = (b: readonly number[]): PxBox => ({ x: b[0]! * ref.pxPerPt, y: b[1]! * ref.pxPerPt, w: b[2]! * ref.pxPerPt, h: b[3]! * ref.pxPerPt });
     const whole = px(bar.box);
-    return { family, pxPerPt: ref.pxPerPt, plate: px(plate.box), bar: whole, fill: { ...whole, w: whole.w * Math.min(1, Math.max(0, share)) } };
+    return { family, pxPerPt: ref.pxPerPt, plate: px(plate.box), bar: whole, fill: { ...whole, w: whole.w * Math.min(1, Math.max(0, taken)) } };
   }
   return null;
 }
 
 /** The screen this page lays on, where the sink says one: its pixels, the length of a pixel in L, and its stand-in bar. */
-function screenOf(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>): { w: number; h: number; pixelL: number; stand: BarStandIn } | null {
+function screenOf(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, share?: number): { w: number; h: number; pixelL: number; stand: BarStandIn } | null {
   const w = sink.widthPx ?? 0;
   const h = sink.heightPx ?? 0;
   const pixelL = sink.pixelL ?? 0;
   if (!(w > 0) || !(h > 0) || !(pixelL > 0) || !(sink.pointL && sink.pointL > 0)) return null;
-  const stand = barOfWindow(w, h);
+  const stand = barOfWindow(w, h, share);
   return stand === null ? null : { w, h, pixelL, stand };
 }
 
@@ -127,11 +134,11 @@ export function barStripBox(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx
 
 /**
  * Lays the stand-in's bar and, under it, the row of `shown`; with `strip`, the dark strip (barStripBox) under
- * the row first, so that every mark lies over it and none is dimmed. Gives whether the bar was laid and the
- * marks of the row.
+ * the row first, so that every mark lies over it and none is dimmed; with `share`, the fill at that share of
+ * the bar's breadth (barOfWindow). Gives whether the bar was laid and the marks of the row.
  */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip = false, _share?: number): { bar: boolean; marks: number } {
-  const on = screenOf(sink);
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip = false, share?: number): { bar: boolean; marks: number } {
+  const on = screenOf(sink, share);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
   const box = (b: PxBox, colour: number, alpha: number): void => sink.add('box', view.x + (b.x + b.w / 2 - on.w / 2) * on.pixelL, view.y + (b.y + b.h / 2 - on.h / 2) * on.pixelL, b.w * on.pixelL, b.h * on.pixelL, 0, colour, alpha);

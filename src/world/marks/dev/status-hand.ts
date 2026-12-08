@@ -45,6 +45,8 @@ let pipLook: StatusPipLook = STATUS_PIP.look;
 let barChip: string | undefined;
 /** Whether the offered dark strip is laid under the bar's row (dev/status-bar.ts, barStripBox); not asked: none. */
 let barStrip = false;
+/** The share of the bar's breadth the stand-in's fill takes, handed by hand (dev/status-bar.ts, barOfWindow); none: the layout's. */
+let barShare: number | undefined;
 /** The row of the body `id`: with its stacks, written by hand (status-lay.ts), where pips are asked. */
 const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number, id: number): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size)
   : pips === null ? layStatusRow(sink, shown, x, foot, size, 1, way === 'picture') : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture', statusStacksOf(id), pips, pipLook));
@@ -143,7 +145,7 @@ const overKnight: WorldPainter = (it, sink) => {
     const of = state;
     const body = of.enemies.find((e) => barAtTopShows(of, e.id));
     if (!body) return;
-    const laid = layBarRow(sink, of.view, body.shown ?? [], pips === null ? {} : statusStacksOf(body.id), way === 'picture', pipLook, barChip, barStrip);
+    const laid = layBarRow(sink, of.view, body.shown ?? [], pips === null ? {} : statusStacksOf(body.id), way === 'picture', pipLook, barChip, barStrip, barShare);
     if (laid.bar) bars++;
     count(laid.marks);
   } catch { /* a bar that cannot be laid is left out: the picture stands */ }
@@ -151,13 +153,14 @@ const overKnight: WorldPainter = (it, sink) => {
 let bars = 0;
 
 /** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
-export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string, withStrip = false): void {
+export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string, withStrip = false, atShare?: number): void {
   state = of;
   way = as;
   pips = withPips;
   pipLook = ofLook;
   barChip = ofChip;
   barStrip = withStrip === true;
+  barShare = atShare;
   if (of === null) return;
   for (const e of of.enemies) {
     const look = bodyLook(e.body).id;

@@ -66,14 +66,19 @@ if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-fo
 // --bar-chips: a list of the offers of a chip's size under the bar (dev/status-bar.ts, BAR_CHIPS: plan, between,
 // foe; MARKS 139, a sheet Brandon chooses from): of the row of five alone, from the pictures where --pictures
 // is asked and by code where not, the stills `<side>-bar-5-chip-<offer>` and, with --bar-foes, `…-bar-5-foes-chip-<offer>`.
+// --bar-chips-rows: the same of every row of --bar-rows that bears a mark (MARKS 141), not of the row of five alone.
 const BAR_CHIPS = typeof a['bar-chips'] === 'string' ? a['bar-chips'].split(',').filter((c) => ['plan', 'between', 'foe'].includes(c)) : [];
-if ((a.bar === true || a.bar === 'true') && WALK === 0) for (const c of BAR_CHIPS) for (const tail of ['', ...(a['bar-foes'] === true || a['bar-foes'] === 'true' ? ['-foes'] : [])]) SHOTS.push(`${PICTURES ? 'pictures' : 'marks'}-bar-5${tail}-chip-${c}`);
+const CHIP_ROWS = a['bar-chips-rows'] === true || a['bar-chips-rows'] === 'true' ? BAR_ROWS.filter((n) => n > 0) : [5];
+if ((a.bar === true || a.bar === 'true') && WALK === 0) for (const n of CHIP_ROWS) for (const c of BAR_CHIPS) for (const tail of ['', ...(a['bar-foes'] === true || a['bar-foes'] === 'true' ? ['-foes'] : [])]) SHOTS.push(`${PICTURES ? 'pictures' : 'marks'}-bar-${n}${tail}-chip-${c}`);
 // --bar-pip: the pips' look in every still of the bar (status.ts, STATUS_PIP_LOOKS), the bodies' rows and the bar's; left out, the look the code lays where none is asked.
 const BAR_PIP = typeof a['bar-pip'] === 'string' && ['plain', 'wide', 'blue'].includes(a['bar-pip']) ? a['bar-pip'] : null;
 // --bar-strip: beside each still of the row of five under the bar, at the plan's chip and at each offer of
 // --bar-chips, the same still with the offered dark strip under the row (dev/status-bar.ts, barStripBox;
 // MARKS 140): `…-bar-5-strip`, `…-bar-5-foes-strip`, `…-bar-5-chip-<offer>-strip`, `…-bar-5-foes-chip-<offer>-strip`.
-if ((a.bar === true || a.bar === 'true') && (a['bar-strip'] === true || a['bar-strip'] === 'true') && WALK === 0) for (const shot of SHOTS.filter((s) => /-bar-5(-foes)?(-chip-[a-z]+)?$/.test(s))) SHOTS.push(`${shot}-strip`);
+if ((a.bar === true || a.bar === 'true') && (a['bar-strip'] === true || a['bar-strip'] === 'true') && WALK === 0) for (const shot of SHOTS.filter((s) => /-bar-[1-5](-foes)?(-chip-[a-z]+)?$/.test(s))) SHOTS.push(`${shot}-strip`);
+// --bar-low: beside each still of the bar the same still with the stand-in's bar at its named low share of
+// health (dev/status-bar.ts, BAR_LOW; MARKS 141), the fill ending to the left of the row: `…-low`.
+if ((a.bar === true || a.bar === 'true') && (a['bar-low'] === true || a['bar-low'] === 'true') && WALK === 0) for (const shot of SHOTS.filter((s) => /-bar-\d/.test(s))) SHOTS.push(`${shot}-low`);
 // With --bar-foes the stills of the same view with no fight and the same pips (`marks-pips-corner`, `pictures-pips-corner`) are made too, where --pips did not: a sheet's script proves the others against them.
 if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-foes'] === 'true') && WALK === 0) for (const shot of ['marks-pips-corner', ...(PICTURES ? ['pictures-pips-corner'] : [])]) if (!SHOTS.includes(shot)) SHOTS.push(shot);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
@@ -121,11 +126,12 @@ try {
         const before = await page.evaluate(() => window.packDev.statusHanded());
         const pips = /-pips-([a-z]+)/.exec(shot)?.[1] ?? null;
         const pipLook = /-look-([a-z]+)$/.exec(shot)?.[1] ?? (/-bar-\d/.test(shot) ? BAR_PIP : null);
-        const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?(-strip)?$/.exec(shot)?.[1] ?? null;
-        const barFoes = /-bar-\d-foes(-chip-[a-z]+)?(-strip)?$/.test(shot);
-        const barChip = /-chip-([a-z]+)(-strip)?$/.exec(shot)?.[1] ?? null;
-        const barStrip = /-bar-\d(-foes)?(-chip-[a-z]+)?-strip$/.test(shot);
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: true } : {}) }) };
+        const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?(-strip)?(-low)?$/.exec(shot)?.[1] ?? null;
+        const barFoes = /-bar-\d-foes(-chip-[a-z]+)?(-strip)?(-low)?$/.test(shot);
+        const barChip = /-chip-([a-z]+)(-strip)?(-low)?$/.exec(shot)?.[1] ?? null;
+        const barStrip = /-bar-\d(-foes)?(-chip-[a-z]+)?-strip(-low)?$/.test(shot);
+        const barLow = /-bar-\d.*-low$/.test(shot);
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: true } : {}), ...(barLow ? { barLow: true } : {}) }) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
@@ -140,7 +146,7 @@ try {
         // one, and not every body stands in the first one's view), and none where no word stands.
         // A still of the bar on bare ground looks higher than the grid's middle: not every body stands in its view, so its rows are not counted.
         if (barRow !== null && !barFoes ? false : shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length - (barRow === null ? 0 : 1)) throw new Error(`${file}: the page laid ${handed.rows} rows`);
-        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, barChip, barStrip, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, barChip, barStrip, barLow, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
         console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
