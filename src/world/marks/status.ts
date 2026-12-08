@@ -484,6 +484,43 @@ export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSi
 }
 
 /**
+ * WHERE A BODY'S ROW STANDS (game-plan/GAME-PLAN-systems.md l.182: "Icons sit in a short row above the foe
+ * and under a boss's bar"), by the two facts the scene knows of a body: whether the bar at the top shows
+ * its health, and whether it wears a small health mark of its own. `under-bar`: under that bar, and none
+ * over the body (PICK, dev alone until the lead's look: the plan's "and" is read as each row in one place,
+ * after Brandon's word of the small bar, BUILD-37 point 5: "a body whose health the large bar at the top
+ * shows bears no small bar over it"). `over-mark`: over its health mark (the lead's ruling of Dec 7, 2026,
+ * 6:16 PM MT). `over-body`: over the one top of its drawn body.
+ */
+export type StatusRowStands = 'under-bar' | 'over-mark' | 'over-body';
+export function statusRowStands(barAtTop: boolean, healthMark: boolean): StatusRowStands {
+  void barAtTop; void healthMark;
+  return 'over-body';
+}
+
+/**
+ * The size of a mark in the row under a boss's bar, in L at this picture: the plan's fixed size of a chip
+ * of the HUD in points (game-plan/BALANCE-feel.md l.162, `hud_status_chip_pt`, read by name), by the
+ * length of one point of the screen. It is a size on the SCREEN: the same pixels at every view of the
+ * field, and not the size of a mark over a foe (statusMarkSizeL). No point handed: none (0), no row.
+ */
+export function statusChipSizeL(sink: Pick<WorldSink, 'pointL'>): number {
+  void sink;
+  return 0;
+}
+
+/**
+ * Where the foot of the row under a bar lies: the row's top stands `gap` of a mark's size under the bar's
+ * lower edge `bottom` (y grows downward, as on the screen and in the field), so its foot a mark lower.
+ * PICK (GAME-PLAN-systems.md l.182 says "under a boss's bar" and no more): the gap between two marks of a
+ * row is the gap between the bar and its row.
+ */
+export function statusRowFootUnder(bottom: number, size: number): number {
+  void size;
+  return bottom;
+}
+
+/**
  * Where the foot of a body's row lies, in L: `gap` of the mark's size over the head of the body's own
  * pictures where the sink can say their box (WorldSink.laidBox, asked after the body was laid), else over
  * the body's place by `above` of its radius.
