@@ -2,6 +2,24 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 9:27 AM MT: THE CHECK READS EVERY WORD: CLAUSE (6) OF THE PAGE CHECK (branch `agent/screens-3-card`, over O2068 rev 1 f2503bc3e; the lead's yes of 9:20 AM: "the clause that counts and names the words the check could read no ink for, failing test first, next")
+
+THE FAULT OF THE CHECK (not of the game)
+- The page's painter keeps a word made for one screen for the next screen that shows the same word (src/ui/paint.ts `wordLabel`: by its text, size, weight, colour and so on, wherever it stands). The check draws a look with its words and again without, and shows another screen between so that each is laid anew. A word that the screen between holds too was kept and not drawn anew: it stood in both pictures, no ink was read for it, and it was set aside without a word said.
+- MEASURED on the repo's own table on the built page of f2503bc3e (9:15 to 9:18 AM): so unread were words of the HUD under a pause, a hand, a prompt (the screen between was the chest, over the same HUD). Words judged up and down before and after the cure: computer 208 to 232, iPad 219 to 262, upright phone 195 to 219, sideways phone 222 to 222. 91 words more are judged; none of them is off.
+
+WHAT THIS REV HOLDS OVER f2503bc3e (tests/ui only: the judge, the page's measure, the command, the judge's test)
+- b0826f134 RED (tests/ui/words-middle.test.ts: 6 failed, 52 passed, with three stand-ins), 5ed490f5b (58 passed): `wordKey` (text, size in whole px, weight: wider than the painter's label, so no kept word is missed), `sharedWords`, `pickBetween`; the judge sets a word with no ink that the screen between holds too aside as "not read" and tells it (`unread`), under a shade too.
+- The page gives the words of the screen between (`between`) and `__wordsOf`. The command holds up to six screens of the table (two before), measures a look again with the one that holds the fewest of its words, and has clause (6): no word left unread; each is named, and the window fails.
+
+MEASURED on the built page, the repo's table, the four windows (9:20:30 to 9:24:37 AM, two windows at a time)
+- Clause (6) passes in the four: looks measured again 7 (computer), 12 (iPad), 11 (upright phone), 0 (sideways phone); 0 words unread.
+- Clauses (1) to (4) pass in the four. Clause (5) fails as before on the iPad (WORLD MAP 3.5 px left, "400" 2.2 px left) and the sideways phone (WORLD MAP 3.7 px left): screens_helper_2's rows.
+- The clause is seen to fail: with a table of Codex looks alone on the sideways phone (every screen between a Codex screen) it names 61 words unread and the window fails.
+
+NOT DONE
+- The whole table (1,618 looks) is not measured again with the cure: the measures of Text 100, 125 and 150 before it left the same kind of word unread (at Text 100 by the keeps: 102 words on the computer, 101 on the iPad, 170 on the upright phone, 130 on the sideways phone, most of them the main menu's under a prompt). A word with no ink that the screen between does not hold stays "no ink found" as before.
+
 ## Dec 8, 2026, 8:10 AM MT: O2068 CODEX CURED ON THE ROAD, AND THE WORDS RULE MEASURED WHOLE AT TEXT 150 (branch `agent/screens-3-card`, over WORDS-MIDDLE rev 3 8fc9c6cf7 with the round T59 as tested, ff4d16342, merged under it; the lead's yes of 6:57 AM: "you cure CODEX in your own file, red first, an own sha, after text size 150 whole")
 
 WHAT THIS REV HOLDS OVER 8fc9c6cf7
