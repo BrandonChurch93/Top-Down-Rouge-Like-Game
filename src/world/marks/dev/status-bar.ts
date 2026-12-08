@@ -102,15 +102,15 @@ export function barChipSizeL(sink: Pick<WorldSink, 'pointL'>, chip?: string): nu
   return plan;
 }
 
-/** Where the row stands under the stand-in's bar, in L of the field at this picture: its middle, its foot and a mark's size. */
-export function barRowPlace(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, chip?: string): { x: number; foot: number; size: number; bottom: number } | null {
+/** Where the row stands under the stand-in's bar, in L of the field at this picture: its middle, its foot, a mark's size, the bar's lower edge and its left edge. */
+export function barRowPlace(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, chip?: string): { x: number; foot: number; size: number; bottom: number; left: number } | null {
   const on = screenOf(sink);
   if (on === null) return null;
   const size = barChipSizeL(sink, chip);
   if (!(size > 0)) return null;
   // The place of the field the window shows at a pixel: the window looks at `view` with its middle.
   const bottom = view.y + (on.stand.bar.y + on.stand.bar.h - on.h / 2) * on.pixelL;
-  return { x: view.x + (on.stand.bar.x + on.stand.bar.w / 2 - on.w / 2) * on.pixelL, foot: statusRowFootUnder(bottom, size), size, bottom };
+  return { x: view.x + (on.stand.bar.x + on.stand.bar.w / 2 - on.w / 2) * on.pixelL, foot: statusRowFootUnder(bottom, size), size, bottom, left: view.x + (on.stand.bar.x - on.w / 2) * on.pixelL };
 }
 
 /**
@@ -162,9 +162,15 @@ export function barStripPaint(tone?: string): { colour: number; alpha: number } 
  * mark stands where the first of the row of five stands and the others follow a step apart in the row's
  * order, with no hole. A mark that begins or ends moves only the marks to its right, each by one whole step;
  * the last of the row moves none. The row of five is the row as it is laid now.
+ * `edge` (MARKS 148, a fourth offer; the lead's order of Dec 8, 2026, 1:10 AM MT: "the row grown from THE BARS
+ * OWN LEFT END (the first marks left edge at the bars left edge), so that I see whether a row flush with the
+ * bar reads as meant where (d) reads as not yet filled"): the row of `left` moved as a whole so that the left
+ * edge of its first mark's chip (the square a mark is laid in) is the left edge of the stand-in's bar. What
+ * moves as a mark begins or ends is what moves with `left`. No strip goes with it (barStripBox hangs under
+ * the bar's middle).
  * An offer for the bar alone: the row over a foe is not touched. The game's row under the bar is the UI's.
  */
-export const BAR_ROW_WAYS = ['close', 'kept', 'left'] as const;
+export const BAR_ROW_WAYS = ['close', 'kept', 'left', 'edge'] as const;
 export type BarRowWay = (typeof BAR_ROW_WAYS)[number];
 /**
  * The middle, in L of the field, of each mark of `shown` under the bar, in the row's order, in a way (none,
@@ -176,6 +182,8 @@ export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthP
   const row = statusRowOf(shown);
   const pitch = place.size * (1 + STATUS_MARK.gap);
   const places = way === 'kept' ? STATUS_MARK_LOOKS : row;
+  // `edge`: the first chip's left edge is the bar's, and a mark's place its number in the row shown.
+  if (way === 'edge') return row.map((look, i) => ({ look, x: place.left + place.size / 2 + pitch * i }));
   // `left`: the left end is that of the row of five, and a mark's place its number in the row shown.
   const first = place.x - (pitch * ((way === 'left' ? STATUS_MARK_LOOKS : places).length - 1)) / 2;
   return row.map((look) => ({ look, x: first + pitch * places.indexOf(look) }));
@@ -187,7 +195,8 @@ export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthP
  * it and none is dimmed; with `share`, the fill at that share of
  * the bar's breadth (barOfWindow); with `way` (BAR_ROW_WAYS; none: `close`), `kept`: each mark at its own
  * place of the row of five (barRowPlaces), the strip that of the row of five while any mark is shown; `left`:
- * each mark at its place of the row grown from the left end of the five, the strip as with `kept`.
+ * each mark at its place of the row grown from the left end of the five, the strip as with `kept`; `edge`:
+ * each mark at its place of the row grown from the bar's own left end, and no strip.
  * Gives whether the bar was laid and the marks of the row.
  */
 export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, way?: string): { bar: boolean; marks: number } {
@@ -199,14 +208,14 @@ export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'w
   box(on.stand.bar, PAINT.track, PAINT.trackAlpha);
   box(on.stand.fill, PAINT.fill, 1);
   const tone = strip === true ? BAR_STRIPS[0] : BAR_STRIPS.find((name) => name === strip);
-  const kept = way === 'kept' || way === 'left';
-  const under = tone === undefined ? null : barStripBox(sink, view, kept && statusRowOf(shown).length > 0 ? STATUS_MARK_LOOKS : shown, chip);
+  const kept = way === 'kept' || way === 'left' || way === 'edge';
+  const under = tone === undefined || way === 'edge' ? null : barStripBox(sink, view, kept && statusRowOf(shown).length > 0 ? STATUS_MARK_LOOKS : shown, chip);
   if (under !== null) {
     const paint = barStripPaint(tone);
     sink.add('box', under.x, under.y, under.w, under.h, 0, paint.colour, paint.alpha);
   }
   if (!kept) return { bar: true, marks: layStatusRow(sink, shown, place.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look) };
-  // Kept places, and the row from a kept left end: each mark a row of one about its own place, laid by the game's own rule of a row.
+  // Kept places, and the row from a kept left end or from the bar's: each mark a row of one about its own place, laid by the game's own rule of a row.
   let marks = 0;
   for (const m of barRowPlaces(sink, view, shown, chip, way)) marks += layStatusRow(sink, [m.look], m.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
   return { bar: true, marks };
