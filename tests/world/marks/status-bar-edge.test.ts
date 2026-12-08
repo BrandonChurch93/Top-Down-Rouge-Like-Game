@@ -60,8 +60,8 @@ function barEnds(w: { name: string; width: number; height: number }, pixelL: num
 }
 
 describe('dev: the offer of a row grown from the bar\'s own left end', () => {
-  it('the ways are five by name (the fifth, `flush`, is held by status-bar-flush.test.ts); `edge` lays as many marks as the row holds and a row of none the bar alone', { timeout: LIMIT_MS }, () => {
-    expect([...BAR_ROW_WAYS]).toEqual(['close', 'kept', 'left', 'edge', 'flush']);
+  it('the ways are seven by name (the last two, `even` and `level`, are held by status-bar-level.test.ts) (the fifth, `flush`, is held by status-bar-flush.test.ts); `edge` lays as many marks as the row holds and a row of none the bar alone', { timeout: LIMIT_MS }, () => {
+    expect([...BAR_ROW_WAYS]).toEqual(['close', 'kept', 'left', 'edge', 'flush', 'even', 'level']);
     for (const w of windows()) for (const shown of rows()) {
       const s = screen(w);
       expect(layBarRow(s.sink, VIEW, shown, STACKS, false, undefined, 'plan', false, undefined, 'edge').marks, `${w.name}, ${shown.join(' ')}, edge`).toBe(shown.length);

@@ -214,6 +214,21 @@ export function barMarkBox(look: StatusMarkLook, pictured = false, count = 0, pi
   }
   return x0 === mark.x0 && x1 === mark.x1 && y0 === mark.y0 && y1 === mark.y1 ? mark : { x0, y0, x1, y1 };
 }
+/** RED (MARKS 151): a stub, the room of a mark is not yet built. */
+export function barMarkRoom(look: StatusMarkLook, pictured = false, pip: StatusPipLook = STATUS_PIP.look): StatusBox {
+  void pip;
+  return barMarkBox(look, pictured);
+}
+/** RED (MARKS 151): a stub, the one length is not yet built. */
+export function barEvenGap(pictured = false): number {
+  void pictured;
+  return 0;
+}
+/** RED (MARKS 151): a stub, no mark is lifted yet. */
+export function barRowLift(look: StatusMarkLook, pictured = false): number {
+  void look; void pictured;
+  return 0;
+}
 /**
  * The middle, in L of the field, of each mark of `shown` under the bar, in the row's order, in a way (none,
  * or a word that is none: `close`); none where no bar stands. The step from mark to mark is layStatusRow's.

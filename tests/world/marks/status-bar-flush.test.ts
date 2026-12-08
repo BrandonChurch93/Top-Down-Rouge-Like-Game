@@ -71,8 +71,8 @@ afterEach(() => { if (held) drop(held); held = null; });
 function holdCut(): PackJson { held = JSON.parse(readFileSync(join(ROOT, LIST), 'utf8')) as PackJson; hold(held); return held; }
 
 describe('dev: the offer of a row at the bar\'s own left end, flush', () => {
-  it('the ways are five by name; `flush` lays as many marks as the row holds and a row of none the bar alone', { timeout: LIMIT_MS }, () => {
-    expect([...BAR_ROW_WAYS]).toEqual(['close', 'kept', 'left', 'edge', 'flush']);
+  it('the ways are seven by name (the last two are held by status-bar-level.test.ts); `flush` lays as many marks as the row holds and a row of none the bar alone', { timeout: LIMIT_MS }, () => {
+    expect([...BAR_ROW_WAYS]).toEqual(['close', 'kept', 'left', 'edge', 'flush', 'even', 'level']);
     for (const w of windows()) for (const shown of rows()) {
       const s = screen(w);
       expect(layBarRow(s.sink, VIEW, shown, STACKS, false, undefined, 'plan', false, undefined, 'flush').marks, `${w.name}, ${shown.join(' ')}, flush`).toBe(shown.length);
