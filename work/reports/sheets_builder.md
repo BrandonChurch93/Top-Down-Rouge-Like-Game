@@ -12,6 +12,106 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE OFFER BUILT: THE SHEETS LAID TIGHTER, WIDTHS IN STEPS OF 4 PX AND A BORDER OF 1 PX (the lead's GO of 11:41 AM MT, his words of 12:09 PM and 1:40 PM (7), Dec 8; written 3:52 PM MT, clock read; branch agent/world-sheets-tighter)
+
+**The sha.** `agent/world-sheets-tighter`, its head named in the hand-in mail, = 6c46e032 (the Censer's pack, taken 1:40 PM) + 015f365e1 (the lay, the tests, the packs, the tables, PACK.md, three proof pictures: THE MEASURED COMMIT, 015f365e130bffae51c043815cc22f2ed002f9ef) + this report with the sheet of the worst view (no code, no pack). ONE line over 6c46e032; main was not joined (c367cc51 is in 6c46e032). Forecast said 4:15 PM, moved to 4:40 PM by a mail of 2:19 PM, before it passed.
+
+**What it holds.**
+- `pipeline/art/lib/image.mjs`: `WIDTH_STEP = 4` (l.373), `LEAST_WIDTH = 64` (l.375), `tightest(items, pad, max, step)` (l.383) lays a sheet by every way of `LAYS` at every width from the side down by the step and keeps the fewest pixels. Until today it tried the powers of two alone.
+- `pipeline/art/pack.mjs`: `PAD = FILTER_REACH` (l.83), 1 px of the frame's own edge around it, in the place of `2 * FILTER_REACH`. The number still has one home; no test types it.
+- `tests/world/sheets/lay.test.ts` (57 tests, 10 before): the fewest pixels at every width of the step on lists made by a seeded draw, `together` laying each sheet the tightest way, the border on the packed files (every frame inside its sheet with its border, no two borders over each other), and a test a laid sheet of the game's packs, 46 of them: no way of `LAYS` at any width of the step lays it in fewer pixels. `tests/world/sheets/border.test.ts` (3 tests): the border is the reach or more, two frames lie twice the reach apart or more, and the door's own load asks linear filtering and no mipmaps.
+- `public/assets/{common,la1,la4,la5,la7,la8}` laid anew by `npm run art` (46 sheets and 6 pack.json; `la1-2`, the floor's repeating tile, alone on its sheet, is as it was). `pipeline/art/LEVELS.tsv`, `STAGES.tsv`, `pipeline/PICTURE-MEMORY.tsv` made anew by their scripts. `src/world/sheets/packs.json` and ASSETS.md did not change.
+- `pipeline/art/PACK.md`: The border (ruled anew, the seam proof at 1 px, what holds it, how to undo), The lay (the lay of Dec 8, what a drawn still differs by), the picks row. `src/world/sheets/dev/border.mjs`: its comment alone (its code reads `PAD` by name).
+
+**RED FIRST, MEASURED (1:45 to 1:53 PM MT, the code and the tests there, the packs of 6c46e032).** `pack --check` 0 (it does not judge the lay). `tests/world/sheets tests/packs tests/world/floors tests/world/effects`: 93 files, 1 failed (lay.test.ts), 92 passed; 46 tests failed (the 46 laid sheets, each "can be laid in fewer pixels"), 1,457 passed, 5 expected fail. After the lay (2:20 to 2:24 PM): 93 files passed; 1,503 tests passed, 5 expected fail; tsc 0; `pack --check` whole. 
+
+**THE FRAMES' OWN PIXELS, MEASURED (every frame of every pack cut from its sheet, old against new, by its rect of pack.json; `frames-all.py`, a scratch script, not committed).** 3,244 of 3,244 frames are the same to the last bit; 0 differ. Every laid frame has 1 px of its own edge around it (0 without). 3,243 moved on their sheets; ONE changed its sheet: `walls-la1/run_left_3_foot` (70x887) from `la1-1` to `la1-0`, both the land's base, no group: with the thinner border the first sheet holds one set more. 47 sheets before and after. No picture is smaller; only the empty pixels are fewer.
+
+**WHAT A DRAWN STILL DIFFERS BY, MEASURED (`node src/world/sheets/dev/painted.mjs --door`: LA1.1 entered through the door, seed 20261202, ticks 1800 and 5400, the four windows; 23 to 77 bodies and 197 to 433 pictures a still; Chromium 156.0.8078.48, SwiftShader; the tool drawn twice from one lay gives the same sha256).** NOT BYTE FOR BYTE.
+
+| Window (pixels of a still) | Both rules against today's, tick 1800 / 5400 | THE CONTROL: widths alone (border 2) against today's | Border 1 against the control | The most a pixel differs, of 255, in all three |
+| --- | --- | --- | --- | --- |
+| wide 1920x1080 (2,073,600) | 1,943 / 2,123 | 1,772 / 1,991 | 1,702 / 1,905 | 1 |
+| iPad 2048x1536 (3,145,728) | 3,316 / 3,029 | 2,921 / 3,083 | 2,926 / 2,803 | 1 |
+| upright phone 1179x2556 (3,013,524) | 2,420 / 3,190 | 2,187 / 2,960 | 2,225 / 2,739 | 1 |
+| sideways phone 2556x1179 (3,013,524) | 3,162 / 3,090 | 2,783 / 2,835 | 2,672 / 2,859 | 1 |
+
+Every differing pixel differs by ONE step of 255; none by two. The control (the game's parts laid with the step of 4 px and the border left at 2, to `out/work/w-assets/` alone, nothing of public/assets) differs from today's by the same kind and the same count: what a still differs by is the rounding of a frame read at another place of a sheet (the kind the lead ruled on at 12:09 PM for the Censer's inked frame), and any lay that moves a frame has it. So by the word of 11:41 AM ("if one pixel differs the border stays at 2") the widths alone would fail the same proof; I said so at once (2:19 PM, with my pick: both rules) and built on my pick. THE LEAD RULES ON THESE FIGURES. If he says no: the widths alone are 294,296,337 B at the ledger (STATED: a sum from the control's pack.json and the level's list of LEVELS.tsv, no ledger run; LA1.10 131,452,688 B, the shared pack 16,126,656 B), and that sha is laid and measured anew. MY FAULT, said at 2:20 PM: my 2:19 PM mail typed "about 293.6 MB" for that from my head; the sum is 294.3.
+Picture: `pipeline/art/proof/Dusk Knight - a still of LA1.1 before and after the tighter lay and the pixels that differ, wide, tick 5400 - 2888x584.png` (the differing pixels lie over the whole field, the ground's pieces and the bodies alike).
+
+**THE SEAM PROOF AT 1 BESIDE 2, MEASURED (`node src/world/sheets/dev/border.mjs`, exit 0; the test part packed with no border, 1, 2 and 4 px, each entered in the REAL level, seed 20261202, tick 1800, 8 views: 4 windows by the closest view and the widest ring; 72 to 195 pictures a view; Chromium 156.0.8078.48, SwiftShader; facts in `pipeline/art/proof/border.json`).**
+
+| Compared | Pixels that differ, of a whole picture | The most a pixel differs, of 255 |
+| --- | --- | --- |
+| 2 px against 4 px, THE FLOOR | 6 to 81 | 1 |
+| 1 px against 2 px | 2 to 92 | 1 |
+| no border against 1 px, THE RED CONTROL | 289 to 1,265 | 37 to 88 |
+
+VIEW BY VIEW (the lead's term of 2:32 PM), pixels that differ and the most a pixel differs, of 255:
+
+| Window | View (zoom) | Pictures | 2 against 4 px, the floor | 1 against 2 px | No border against 1 px |
+| --- | --- | --- | --- | --- | --- |
+| wide 1920x1080 | closest (0.67) | 80 | 16, 1 | 14, 1 | 770, 37 |
+| wide 1920x1080 | widest ring (1.25) | 189 | 6, 1 | 2, 1 | 289, 38 |
+| iPad 2048x1536 | closest (0.67) | 76 | 19, 1 | 26, 1 | 1,265, 41 |
+| iPad 2048x1536 | widest ring (1.25) | 195 | 13, 1 | 6, 1 | 499, 39 |
+| upright phone 1179x2556 | closest (0.67) | 72 | 12, 1 | 13, 1 | 1,121, 38 |
+| upright phone 1179x2556 | widest ring (1.25) | 176 | 81, 1 | 92, 1 | 456, 39 |
+| sideways phone 2556x1179 | closest (0.67) | 73 | 12, 1 | 8, 1 | 611, 88 |
+| sideways phone 2556x1179 | widest ring (1.25) | 163 | 71, 1 | 79, 1 | 431, 58 |
+
+THE WORST VIEW ON ONE SHEET (the lead's term): the upright phone at the widest ring, 92 pixels. `pipeline/art/proof/Dusk Knight - the seam proof's worst view, border 1 px beside 2 px, true size above and 400 percent below, the 92 differing pixels boxed - 3496x1975.png`: the part of the view that holds all 92, border 1 beside border 2 at true size, and both at 400 percent with each differing pixel boxed. READ BY EYE on it, not counted: every one of the 92 lies inside a disc, on a line where two of its colours meet (rows and columns of pixels along the meeting line); none lies on the rim of a frame's square, where a neighbour would show. In the same view 2 px against 4 px differs on 81.
+
+1 px shows nothing 2 px does not; a pack with no border is told from it in every view. Picture: `pipeline/art/proof/Dusk Knight - a frame's edge at 800 percent with no border, 1 px and 2 px, the closest view above and the widest ring below - 2320x872.jpg`. NOT MEASURED: a card that is not software drawing; the real packs with no border.
+
+**THE BOUNDS OF THE RULING OF Dec 5, 1:50 PM MT, AND WHAT 1 PX TOUCHES.** UNKNOWN: the ruling's own words for (a) to (f); the mail is not in my hands and the tree names two of them by letter, (b) in `tests/world/sheets/border.test.ts` l.1 and (c) in `src/world/sheets/dev/border.mjs` l.1. What follows is every hold the record of that day lists (PACK.md, The border, WHAT HOLDS IT; this report, T49), six of them; the letters of the four others are my reading and the lead puts them right.
+1. The number has ONE HOME, `PAD`, made of `FILTER_REACH`, and every test reads it by name. TOUCHED: `PAD = FILTER_REACH`. Held: still one home (pack.mjs l.70, l.83); pack.test.ts, lay.test.ts, border.test.ts and border.mjs read it by name; no test types 1.
+2. (b) THE REASON is held by a test: the border against the reach AND the door's own load linear with no mipmaps. TOUCHED: "twice the reach or more" is now "the reach or more, and two frames twice the reach apart or more". Held: border.test.ts, red the day a border under the reach is laid, mipmaps are turned on for the game or another filter is asked. TAKEN RED BY HAND today (3:51 PM, `PAD = 0`: border.test.ts 1 failed of 3, "expected 0 to be greater than or equal to 1") and put back; the door with mipmaps was taken red on Dec 5 and not again today.
+3. (c) THE SEAM PROOF by eye and by pixels in the real level. TOUCHED: made anew at 1 px beside 2 and 4, with the red control (the table above).
+4. THE SLACK. At 2 px a read could reach twice as far as a linear read does before it met a neighbour. TOUCHED, and said plainly: at 1 px there is no slack. Anything that reads further than one pixel past an edge shows a neighbour: mipmaps, a filter that is not linear, a frame drawn as a repeating tile from a shared sheet. Held: the test of 2. for the first two; the repeating tile lies alone on its own sheet (`repeat.test.ts`). NOT MEASURED: a real card; a linear read takes the two pixels beside its point on any card, STATED.
+5. THE FIGURES are measured on the pack as built, the ledger of 300 MB and the iPad's played peak of 290 MB beside each other. TOUCHED: measured anew (below).
+6. HOW TO UNDO is written. TOUCHED: PACK.md, The border: `PAD = 2 * FILTER_REACH` and `npm run art`; the widths: `WIDTH_STEP` back to the powers of two is a change of `tightest`, not of one number, STATED.
+
+**THE WRITTEN COUNT, MADE ANEW BY ITS OWN SCRIPT (`node pipeline/art/dev/levels.mjs --write`, `node src/app/doorways/picture-memory.mjs`; `pipeline/PICTURE-MEMORY.tsv`), before (6c46e032) and after, every land.**
+
+| | Before | After |
+| --- | --- | --- |
+| The ledger's peak, of 300 MB | 298,882,513 B (298.9 MB) | 290,409,873 B (290.4 MB): 8,472,640 B back |
+| The shared pack, loaded | 16,187,392 B (2048x1976) | 15,678,464 B (2008x1952) |
+| Land 1 whole / its heaviest level LA1.10 | 199,974,032 / 135,978,128 B | 187,274,576 / 128,014,416 B |
+| `la4` whole / LA4.4 | 22,790,144 B / 9.9 MB | 20,884,928 B / 8.8 MB |
+| `la5` whole / LA5.1 | 21,463,040 B / 8.9 MB | 19,927,296 B / 8.0 MB |
+| `la7` whole / LA7.1 | 22,036,480 B / 8.0 MB | 20,612,224 B / 7.6 MB |
+| `la8` whole / LA8.2 | 22,499,328 B / 8.3 MB | 21,229,632 B / 7.9 MB |
+| The ledger's `played` row: the iPad's ride beside the heaviest land | 257.3 MB of 290 | 249.3 MB of 290 |
+| FORECAST LA1, every body the plan lists, its heaviest level beside the ledger's count | 306.6 to 307.5 MB of 300 | 297.0 to 297.8 MB of 300 |
+| the same with the flash made at the draw | 301.1 to 302.0 MB | 291.8 to 292.7 MB |
+| FORECAST LA1 beside the iPad's played ride | 265.0 to 265.9 MB of 290 | 255.8 to 256.7 MB of 290 |
+| FORECAST LA4 / LA5 / LA7 / LA8, heaviest level beside the ledger's count | 172.7 / 171.5 / 171.0 / 171.2 MB | 171.3 / 170.4 / 170.0 / 170.2 MB |
+| the same beside the iPad's played ride | 131.0 / 129.9 / 129.4 / 129.6 MB | 130.2 / 129.3 / 128.9 / 129.1 MB |
+| The sheets' fill (frames of the sheets' pixels), LA1 / LA4 / LA5 / LA7 / LA8 | 0.843 / 0.829 / 0.836 / 0.835 / 0.837 | 0.900 / 0.904 / 0.901 / 0.893 / 0.887 |
+| Files: the six packs, `pack --check` | 60,344,028 B | 60,283,958 B (60,070 B less to load) |
+
+The four small lands hold their three giants each and nothing else yet; their forecast rows say UNKNOWN for every body the pack does not hold, as before. The forecast of LA1 with every body the plan lists is now UNDER 300 MB at its low end and its high end (297.0 to 297.8), where it was over; it stands at or over the lead's line of 297 for the round after, which he judges on the joined head, not here.
+
+**THE WHOLE MEASURE ON 015f365e1 (alone on the machine, 2:26 PM to 3:50 PM MT).**
+- `npx tsc --noEmit` 0. `node pipeline/art/pack.mjs --check` 0: whole, 75 parts, 6 packs, 47 sheets, 3,244 frames, 60,283,958 bytes. THE LEDGER ON THE WHOLE TREE (`measure()` of `src/app/doorways/picture-memory.mjs`): 290,409,873 B of 300 MB. `vite build` to /dev/shm 0.
+- THE FIRST LOAD (`tests/page/boot-mark-check.mjs` three times, 58 PASS each, Chromium 156.0.8078.48, SwiftShader; read from the bar's own line): 60 files; wide 10,407,713 B, iPad 10,351,892 B, upright phone 10,237,595 B, sideways phone 10,311,185 B. The same as on 6c46e032 to the byte: the bar's list holds no sheet of the six packs.
+- `tests/world/sheets/bitmaps-check.mjs` PASS (20 lines). `tests/doorways/lost-context-check.mjs stills` PASS (29 lines). Both on that Chromium.
+- THE LIST (the same folders as for 6c46e032; 3,216.80 s): 1,196 files: 1,187 passed, 3 failed, 6 skipped. 18,107 tests: 17,981 passed, 3 failed, 14 expected fail, 98 skipped, 11 todo. `lay.test.ts` 238.7 s in it for its 57 tests (165 s alone); its slowest test 24.1 s (common-0) of a limit of 240 s a test; held.test.ts 34.9 s, passed.test.ts 35.5 s.
+- THE THREE RED FILES, one test each:
+  1. `tests/world/bodies/baked.test.ts` l.284, NEW WITH THIS SHA AND MADE BY MY LAY: "the pack of this tree agrees with the ledger's record". The record `assets-src/body-common/proof/baked-ledger.json` (the bodies builder's; made by his `assets-src/body-common/baked-ledger.sh` after `npm run art`) holds the bytes of each baked part's sheets as the lay before cut them; six parts are cut at the record's size and each is smaller now: boar-raider-elite 5,865,472 to 5,550,912 B; brigand-crossbowman-elite 2,260,992 to 2,092,480; gargoyle-hound-elite 4,079,616 to 3,829,760; ogre-knight-elite 7,012,352 to 6,656,000; brigand-crossbowman-tougher 512,000 to 448,000; warhorn-herald-tougher 753,664 to 670,144. The frames' counts agree. THE CURE IS THE BODIES BUILDER'S: his record made anew on this sha, as on Dec 6 for the lay of that day (821dfedc, by its log line). Told to him by mail with the six figures. Neither the test nor the record is mine to write.
+  2. `tests/world/bodies/outline-judge.test.ts`: the bodies builder's, O2062, as on 6c46e032 (the powder badger baked after the judge's run).
+  3. `tests/sim/cards/outside-rides.test.ts`: the giants painter's `flinch-count.mjs` is not on the list of the cards and chests builder, as on 6c46e032.
+- THE PLAYED CHECK (`node tests/doorways/picture-memory-check.mjs`, exit 0, 3:25 to 3:50 PM, that Chromium): 119 PASS lines, 0 FAIL (on 6c46e032: 115 PASS, 4 FAIL). The four lines of the `played` row pass now: the heavy ride holds 82,944 B LESS beside its land than `pipeline/PICTURE-MEMORY.page.json` says, in every window (wide 111,502,664 against 111,585,608; iPad 121,193,792 against 121,276,736; upright phone 126,395,716 against 126,478,660; sideways phone 122,905,916 against 122,988,860): the shared pack is 508,928 B smaller than on 6c46e032 and 425,984 of them were what failed there. The check is red only for a tenth of a MB MORE, so the prober's row is not exact and nothing judges that: his record made anew on the joined head (the lead's order of 1:40 PM) still stands as the mend.
+- THE iPad AT LEVEL 10: the ride of LA1.10 holds 238.5 MB in all (on 6c46e032: 247.0); the land's sheets 128,014,416 B, 26 textures of 26 files, what the ledger counts and no sheet more; through the lord's Victory by Retry 240.8 MB (before 249.3), by Continue 240.8 MB then 104.8 MB on the map; the change by Next 238.4 MB, by Retry 240.1 MB with LA1.10 in the heavier's place. All under the tripwire of 290 MB. LA1.10 in the other windows: wide 234.1 MB, upright phone 238.1 MB, sideways phone 237.2 MB.
+- ON THE HEAD (the report and one picture over the measured commit): `tests/doorways/rights.test.ts`, `tests/tools`, `tests/data` (3:52 to 3:58 PM MT, on the tree with this file and the sheet of the worst view): 155 files, 155 passed; 1,521 tests passed; 336.9 s. Free space 7,475 MB at 3:52 PM.
+
+**NOT RUN, NOT DONE.** The whole `npm test` (the list of 1,196 files is the measure). The four staged probes of `tests/world/sheets/dev/` (the app builder's word of 12:28 PM: the two swaps of `staged.vite.config.mjs` no longer fit his e80de703; not mended here, the next sha of mine over his). `npm run kit`, `npm run marks`. A real card: every browser figure is software drawing. The draws' cost (`pipeline/art/dev/draws.mjs`) on the new lay: one frame changed its sheet, both sheets of the land's base; NOT MEASURED. The stills of levels other than LA1.1. The stored views of other owners that hold a still of a sheet's pixels (the keeper's O2109: UNKNOWN whether they are made anew): a still differs by one step of 255 on about a pixel in a thousand, so a test that holds a still byte for byte goes red on the join and one that holds it within a step does not; I ran no such test of another owner beyond the list above, where none went red.
+
+**PICKS.** None new of the game's numbers. Of the pipeline: the step of 4 px (PACK.md, PICKS; WebGL 2 holds a picture of any size, `src/world/sheets/load.ts` asks no power of two); the least width of 64 px (`LEAST_WIDTH`, a floor for the search, no sheet of the game is near it).
+
+
 ## THE CENSER'S PALER CURLS IN THE PACK, WITH THE INKED FRAME BESIDE THEM: agent/world-sheets-censer, ONE sha over f6e47e8d74736bd96b0f5b68f87438a9e119a8ff (the lead's order (A) of 11:17 AM MT Dec 8 and his word of 11:41 AM and 12:09 PM; the effects painter's 4dffe63fdc1a6744c0b627cee22dcbe45b6d18f8 merged under it; 29748a8bc is the commit of the pack, the one the whole measure ran on; then one commit of this file and one proof picture; written 1:24 PM MT Dec 8, clock read; 7951 working minutes since the start, 12:53 AM MT Dec 3; free 7,853 MB)
 
 ### What it holds, a line a thing
