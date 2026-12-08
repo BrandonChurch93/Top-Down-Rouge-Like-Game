@@ -8,9 +8,11 @@
 // them there). The store and the teller are the app's own. No word and no number of the game is typed: every
 // value is one the setting's own row can take (valuesOf), the start is the data's.
 import '../ui/fit/limit-loop';
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { DISPLAY_DOORS, DisplayDoors, MARK_DOORS, valuesOf } from '../../src/app/display-doors';
 import type { TakesDoors, TakesMarks, Told } from '../../src/app/display-doors';
+import type { LevelScene } from '../../src/contracts/level-scene';
 import type { WorldPainter } from '../../src/contracts/world';
 import { settingFlag, settingWord } from '../../src/data/index';
 import { demoScene } from '../../src/scenes/level/dev/demo-state';
@@ -167,5 +169,22 @@ describe('THE TWO DOORS OF THE DANGER MARKS: the scene holds the player\'s Dange
     doors.tell(scene, read);
     expect(heard.map(([member]) => member)).toEqual(['setBlood', 'setMarkPalette', 'setHighlightAttacks']);
     for (const told of doors.report(read).filter((door) => TWO.includes(door.setting))) expect(told.told, told.setting).toBe(told.stored);
+  });
+
+  // Row O2090: the app's type of the two was a stand-in while the contract did not hold the two members (the
+  // scene builder's YES of Dec 7, 2026, 12:29 AM MT: "he writes them in a sha of his own, and this type is then
+  // the contract's"). His sha is on main; the stand-in goes.
+  it('the type of the two is the contract\'s own: the contract writes the form of each member and the app writes none beside it', () => {
+    const contract = readFileSync(new URL('../../src/contracts/level-scene.ts', import.meta.url), 'utf8');
+    const app = readFileSync(new URL('../../src/app/display-doors.ts', import.meta.url), 'utf8');
+    for (const door of MARK_DOORS) {
+      const form = `${door.member}?(`;
+      expect([door.member, contract.includes(form)], 'the contract writes the member\'s form').toEqual([door.member, true]);
+      expect([door.member, app.includes(form)], 'the app writes a form of its own beside the contract\'s').toEqual([door.member, false]);
+    }
+    // tsc holds that the two types take each other.
+    const picked: Pick<LevelScene, 'setHighlightAttacks' | 'setMarkPalette'> = {} as TakesMarks;
+    const back: TakesMarks = picked;
+    void back;
   });
 });
