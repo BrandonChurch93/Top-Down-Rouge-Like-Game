@@ -13,6 +13,7 @@ import { DEAD_FUSE_KIND, DEAD_FUSE_LOOKS } from '../../../src/world/effects/dead
 import { GREAT_KIND, GREAT_LOOKS } from '../../../src/world/effects/great';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../../../src/world/effects/muster';
 import { STRAY_KIND, STRAY_LOOKS } from '../../../src/world/effects/strays';
+import { HOOF_DUST_LOOK } from '../../../src/world/effects/hoof';
 import { RING_LOOKS } from '../../../src/world/effects/rings';
 import { SHUFFLE_DUST_LOOK } from '../../../src/world/effects/ogre';
 import { STONE_BOUNCE_LOOK } from '../../../src/world/effects/stones';
@@ -484,7 +485,8 @@ describe('installEffects', () => {
     // and between the lights and the marks the Powder-Badger's four kegs on the kind `burst`, a line a look (kegs.test.ts)
     // then the two stray looks on the same kind (strays.test.ts); they are counted with the kegs here: one run of lines on `burst`
     // and between the kegs and the strays the Dead Fuse's two looks on the same kind (deadfuse.test.ts)
-    const kegs = [...KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`), ...DEAD_FUSE_LOOKS.map((look) => `${PACK}|${DEAD_FUSE_KIND}|${look}|${ANY}`), ...STRAY_LOOKS.map((look) => `${PACK}|${STRAY_KIND}|${look}|${ANY}`), ...GREAT_LOOKS.map((look) => `${PACK}|${GREAT_KIND}|${look}|${ANY}`),
+    // RESTATED Dec 7, 2026 for the Badger's hoof-dust (hoof-dust.test.ts; the lead's order of 11:53 AM MT): one line on the kind `ring` after his kegs' four, counted with this run
+    const kegs = [...KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`), `${PACK}|ring|${HOOF_DUST_LOOK}|${ANY}`, ...DEAD_FUSE_LOOKS.map((look) => `${PACK}|${DEAD_FUSE_KIND}|${look}|${ANY}`), ...STRAY_LOOKS.map((look) => `${PACK}|${STRAY_KIND}|${look}|${ANY}`), ...GREAT_LOOKS.map((look) => `${PACK}|${GREAT_KIND}|${look}|${ANY}`),
       // RESTATED Dec 6, 2026 for the Muster Line's pale band (muster.test.ts; the lead's ruling of 4:51 PM MT): one line more at the end of the run on `burst`, in the form `live` alone
       `${PACK}|${MUSTER_BAND_KIND}|${MUSTER_BAND_LOOK}|${MUSTER_BAND_FORM}`];
     const tail = rings.length + kegs.length + marks.length + 1 + 1 + 1 + 1;

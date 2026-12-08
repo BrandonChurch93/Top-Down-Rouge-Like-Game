@@ -1,0 +1,10 @@
+{
+ "note": "KIT 106, AN OFFER ON A SHEET, NOTHING CUT IN (the lead's order of Dec 7, 2026, 12:39 PM MT). Written by hand; read by `python3 assets-src/ui-kit/point/make.py`, which holds every number to the take. `of` the kept plate (the record's picture). Rows are rows of the take, first and last. `upper` and `lower`: the rows that make the ONE rim, from the outer edge inward: `edge` the dark outline, `rim` the gold rows kept of the bevel (its light and the rows beside it), `line` the black line between rim and face. `within` the levels (of 255) of the face's own light inside which a row of the face is laid again. `cap` the columns of each end that the code lays anew. `stud`: `at` the middle of the take's left stud, `radius` of its disc with its dark ring, `to` the column of its middle in the offer (both ends alike, mirrored).",
+ "of": "plate.boss_name",
+ "name": "plate.boss_name.point.not_approved",
+ "upper": {"edge": [0, 3], "rim": [7, 16], "line": [25, 27]},
+ "lower": {"edge": [158, 155], "rim": [146, 137], "line": [134, 130], "line_step": 4},
+ "within": 0.5,
+ "cap": 128,
+ "stud": {"at": [55, 79], "radius": 21.5, "to": 87}
+}
