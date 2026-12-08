@@ -1,5 +1,81 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 96: THE DRAWN RING AFTER THE LOCK, THE READING ASKED (the lead's mail of 2:13 AM MT, (3)): AT THE 7 LOCKS WITH A GAP OVER 1 L THE KNIGHT IS NEVER OUTSIDE THE DRAWN RING AND NEVER UNDER ITS DRAWN WALL; NO FINDING
+
+WRITTEN 2:38 AM, Dec 8, 2026 MT (the clock read). THE HEAD: agent/boss-39, this commit over J 95
+a1cf4b41b4ddf84e889b2ded6ae32d421094cc09. It moves ONE file, tests/sim/boss/ring-locks-rides.test.ts (447
+lines now), and this report. No line of src/ (`git diff --quiet HEAD -- src` equal after the mutant,
+MEASURED); no new skip place (`node tools/skips.mjs --check` PASS, MEASURED); no MANIFEST; no ride stored.
+
+### WHAT THE FILE DOES MORE
+
+- Each ride of THE MEASURE (RING_LOCK_RIDES=1) goes on past the lock, the knight's health kept as before,
+  until the shown spot (BossFight.ringShown) rests on the locked centre, and its line says: how far the
+  knight's middle is inside the drawn wall on the lock's tick (the ring's radius round the shown spot, less
+  his distance from it), the ticks of the world's clock to the rest, and the least through those ticks with
+  the tick it fell on. His body's edge is his body's radius (rider_body_radius_L, by name) nearer the wall.
+- Two ways of riding after the lock: as the bed's kiter rides on, or, with RING_LOCK_AT_THE_WALL=1, straight
+  at the nearest drawn wall at full tilt (away from the shown spot of each tick): the worst a rider does to
+  it by steering alone. No dash, no push by a body is laid on.
+- One thing held, the pick's own word (index.ts, glideRing: "and rests on it"): the shown spot comes to rest
+  exactly on the locked centre. Nothing else is held on the glide: it is a measure.
+- The ride of LA1.7 that runs with every npm test now asks the rules first, so that rule 4's lattice is the
+  clause that goes red where a pocket is left with a free spot in reach.
+
+### THE READING, ONE LINE A LOCK (MEASURED; printed by the test; logs /tmp/q12/glide8-*.log)
+
+Commands: `RING_LOCK_RIDES=1 RING_LOCK_AT_THE_WALL={0,1} RING_LOCK_SEEDS_ON={0,2} nice npx vitest run
+tests/sim/boss/ring-locks-rides.test.ts -t "<the lock's name>"`, three processes side by side, twice (the
+kiter, then at the wall), 2:25 AM to 2:32 AM: 7 passed each way, exit 0 every process. Lengths in L, the
+knight's MIDDLE inside the drawn wall; (i) on the lock's tick, (ii) ticks to the rest, (iii) the least.
+- LA1.2 fight 1 (giant), Open Field, seed 20261202, gap 1.153: (i) 5.956, inside; (ii) 9 ticks; (iii) kiter
+  5.014 (tick 9), at the wall 4.240 (tick 9).
+- LA1.6 fight 2 (Marksman), Walled Courtyard, seed 20261202, gap 1.873: (i) 1.975, inside; (ii) 15 ticks;
+  (iii) kiter 1.119 (tick 15), at the wall 0.360 (tick 15: his body's edge on the wall, 0.000000000).
+- LA1.6 fight 3 (Warlord), Walled Courtyard, seed 20261202, gap 1.331: (i) 2.219, inside; (ii) 10 ticks;
+  (iii) kiter 2.219 (tick 0), at the wall 2.219 (tick 0).
+- LA1.7 fight 1 (Skylord), Open Field, seed 20261202, gap 2.303: (i) 5.475, inside; (ii) 18 ticks; (iii)
+  kiter 4.446 (tick 18), at the wall 4.010 (tick 18).
+- LA1.3 fight 1 (Breaker), Walled Courtyard, seed 20261204, gap 1.901: (i) 0.907, inside (his body's edge
+  0.547); (ii) 15 ticks; (iii) kiter 0.629 (tick 15; his body's edge 0.268608648), at the wall 0.360 (tick
+  15: his body's edge on the wall, -0.000000000).
+- LA1.4 fight 2 (giant), Open Field, seed 20261204, gap 2.597: (i) 4.827, inside; (ii) 20 ticks; (iii) kiter
+  4.827 (tick 0), at the wall 4.644 (tick 20).
+- LA1.9 fight 1 (Bombardier), Walled Courtyard, seed 20261204, gap 2.868: (i) 1.044, inside; (ii) 22 ticks;
+  (iii) kiter 1.044 (tick 0), at the wall 0.360 (tick 22: his body's edge on the wall, -0.000000000).
+
+WHAT IT SAYS: at all 7, on the lock's tick and through the glide, the knight's middle is inside the drawn
+ring, and his body's edge is never under the drawn wall. Riding as the kiter, the nearest his body's edge
+comes to the drawn wall is 0.269 L (LA1.3 fight 1). Riding straight at it, at three locks he ends with his
+body's edge ON the wall, and each time on the tick the shown spot rests: there the drawn wall IS the locked
+wall, which stops him as any ring's wall does (the -0.000000000 is under half a thousand-millionth of an L,
+the wall's own arithmetic). On no tick before the rest was he that near. The glide takes 9 to 22 ticks.
+NO FINDING.
+
+BESIDE THE ASKED (my own, because there the knight's edge is ON the locked wall at the lock): the 6 locks of
+the 81 where the walls yield and the gap is over nothing (0.011 to 0.066 L; LA1.3 fights 1 and 2 and LA1.9
+fight 3 of seed 20261202; LA1.6 fights 1 and 3 and LA1.9 fight 3 of seed 20261203), the kiter's way, four
+processes side by side, 2:32 AM to 2:34 AM, 6 passed, exit 0 (/tmp/q12/glide9-*.log): at each, on the lock's
+tick his middle is 0.360 L inside the drawn wall (his body's edge on it, within 0.000000000), and the shown
+spot rests 1 tick after. NO FINDING there either.
+
+### RED FIRST AND THE REST (MEASURED on this tree)
+
+- The mutant M4 of J 95 (RING_SLIDES_OFF_PROPS false) on the file as it stands: 1 failed | 4 passed | 28
+  skipped; LA1.7, "a pocket was left at the locked wall, and the lattice finds a spot free of pockets in
+  reach": the rule 4 clause, which J 95 left with no red shown (/tmp/q12/mut9-M4.log). index.ts set back.
+- `nice npx vitest run tests/sim/boss/ring-locks-rides.test.ts`: 5 passed | 28 skipped (33), 66.40 s.
+- `nice npx tsc --noEmit`: exit 0. `node tools/skips.mjs --check`: PASS. Free disk 5,117 MB (2:37 AM).
+- NOT RUN ANEW: the list, the build, the lattice and the whole measure of 81: over J 95 this head moves the
+  one test file, and J 95's figures stand for the rest (STATED).
+
+### NOT DONE
+
+- The other 68 locks are not read for the drawn ring (their gaps are under 1 L); the whole measure with the
+  glide was not run over the 81.
+- A dash toward the drawn wall, and a body that pushes the knight, are not ridden.
+- The reading is to the ring's radius round the shown spot; the band the scene draws round it is not read.
+
 ## J 95: THE LOCKS OF REAL RIDES OF LAND 1 (addendum 007, rule 9; the keeper's row O108 with the boss's half of O94 and O190; the lead's yes of 12:17 AM MT), OVER MAIN 17fae168 MERGED UNDER IT
 
 WRITTEN 2:09 AM, Dec 8, 2026 MT (the clock read). THE HEAD: agent/boss-39, this commit over

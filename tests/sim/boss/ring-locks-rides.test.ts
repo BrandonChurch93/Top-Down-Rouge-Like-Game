@@ -47,6 +47,12 @@
 // cases of rule 5, and the largest gap on the lock's tick between the faint ring as shown and the locked
 // ring.
 //
+// THE DRAWN RING AFTER THE LOCK (the measure alone; the lead's reading asked on Dec 8, 2026, 2:13 AM MT; no
+// rule is held on it but the pick's own word that the shown spot rests on the locked centre): each ride of the
+// measure goes on past the lock until the shown spot rests, and its line says how far the knight's middle
+// was inside the drawn wall on the lock's tick, how many ticks the glide took, and the least through them.
+// He rides on as the kiter, or, with RING_LOCK_AT_THE_WALL=1, straight at the nearest drawn wall at full tilt.
+//
 // With every `npm test`: the soonest first fight of each field shape of land 1, and one first fight the
 // measure found to slide off a prop on a field with no wall, the bed's first seed. THE MEASURE, asked
 // for by RING_LOCK_RIDES=1: every fight of land 1 that is no lord's, RING_LOCK_SEEDS seeds (one where the
@@ -56,8 +62,8 @@
 // Every number of the game is read by name; the seeds, the tolerance and the time limits are the test's.
 import { describe, expect, it, vi } from 'vitest';
 import { levels, proseNumber } from '../../../src/data/index';
-import { solidGap, ticksOf } from '../../../src/sim/contract/index';
-import type { Bounds, LevelId, Modules, Solid, Vec } from '../../../src/sim/contract/index';
+import { STEER_GRID, solidGap, ticksOf } from '../../../src/sim/contract/index';
+import type { Bounds, InputBody, LevelId, Modules, Solid, Vec } from '../../../src/sim/contract/index';
 import { OPEN_FIELD, mapShape } from '../../../src/sim/field/maps';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
@@ -85,6 +91,8 @@ const CLEAR = data.number('way_out_clear_L');
 const KEEP = data.number('boss_arena_slide_keep_inside_L');
 /** The width of the arithmetic: the test's own, no number of the game. */
 const EPS_L = 1 / 1_000_000;
+/** The places after the point a length near nothing is printed with: the test's own. */
+const SMALL_PLACES = 9;
 /** The grain of the spots looked at where a lock found none free of pockets: the test's own, so many to an L. */
 const SPOTS_TO_THE_L = 20;
 
@@ -129,6 +137,35 @@ interface Lock {
   /** The solids near him and the map's walls, as the lock read them. */
   near: readonly Solid[];
   bounds: Bounds | undefined;
+  /** Where the ride went on past the lock: the drawn ring until its shown spot rests on the locked centre. */
+  glide?: Glide;
+}
+
+/**
+ * How the knight rides from the lock's tick until the shown spot rests: as the bed's kiter rides on, or
+ * straight at the nearest drawn wall at full tilt (away from the shown spot of each tick), the worst a
+ * rider can do to it by steering alone. An answer the loop waits for is the kiter's in both.
+ */
+type After = 'as the kiter rides on' | 'straight at the nearest drawn wall, full tilt';
+const AT_THE_WALL: After = 'straight at the nearest drawn wall, full tilt';
+/** Which of the two the measure rides: the asker's word RING_LOCK_AT_THE_WALL=1 for the second. */
+const AFTER: After = process.env['RING_LOCK_AT_THE_WALL'] === '1' ? AT_THE_WALL : 'as the kiter rides on';
+
+/**
+ * The drawn ring from the lock's tick to the tick its shown spot rests on the locked centre (addendum 007,
+ * rule 6: "the drawn ring glides to it"; the lead's reading asked on Dec 8, 2026, 2:13 AM MT). Every length is
+ * from the knight's middle to the drawn wall, the ring's radius round the shown spot: what is left of it
+ * inside the wall, less than nothing where he is outside. His body's edge is his body's radius nearer.
+ */
+interface Glide {
+  how: After;
+  /** On the lock's tick. */
+  insideAtLock: number;
+  /** The ticks of the world's clock from the lock to the rest. */
+  ticks: number;
+  /** The least through those ticks, the lock's and the rest's among them, and how many ticks after the lock it was. */
+  least: number;
+  leastAfter: number;
 }
 
 /**
@@ -179,8 +216,12 @@ function unfoughtBefore(fight: number): Modules {
   };
 }
 
-/** Rides a level from its first tick to the lock of one fight's ring, the fights before it not fought. */
-function rideToLock(of: Fight, seed: number): Lock {
+/**
+ * Rides a level from its first tick to the lock of one fight's ring, the fights before it not fought. With
+ * `on`, the ride goes on in the fight that way (After), the knight's health kept as before, until the shown
+ * spot rests on the locked centre, and what the drawn ring did is written down (Glide).
+ */
+function rideToLock(of: Fight, seed: number, on: After | null = null): Lock {
   const row = data.level(of.level);
   const sim = createSim({ ...start, level: of.level, firstRun: false }, seed, 'computer', unfoughtBefore(of.fight));
   const rider = new EveryTickRider(seed);
@@ -205,7 +246,7 @@ function rideToLock(of: Fight, seed: number): Lock {
     const room = bounds === undefined ? null : toRoom(bounds, knight, ring.r);
     const ringToRoom = bounds === undefined ? [].length : toRoom(bounds, ring, ring.r);
     const shown = fight.ringShown ?? ring;
-    return {
+    const lock: Lock = {
       of, seed, shape: mapShape(state), tick: state.clock.tick, knight, ring,
       slid: away(ring, knight),
       pockets: pockets(near, ring, ring.r),
@@ -217,6 +258,31 @@ function rideToLock(of: Fight, seed: number): Lock {
       shownGap: away(shown, ring),
       near, bounds,
     };
+    if (on === null) return lock;
+    const inside = (): number => ring.r - away(state.rider.pos, state.boss?.ringShown ?? ring);
+    const glide: Glide = { how: on, insideAtLock: inside(), ticks: [].length, least: inside(), leastAfter: [].length };
+    const atTheWall = (): InputBody[] => {
+      const from = state.boss?.ringShown ?? ring;
+      const d = away(state.rider.pos, from);
+      // On the shown spot itself every way is as near the wall: the grid's first.
+      const way = d > [].length ? { x: (state.rider.pos.x - from.x) / d, y: (state.rider.pos.y - from.y) / d } : { x: 1, y: [].length };
+      return [{ type: 'steer', x: Math.round(way.x * STEER_GRID) + [].length, y: Math.round(way.y * STEER_GRID) + [].length }];
+    };
+    for (; steps < cap && away(state.boss?.ringShown ?? ring, ring) > [].length; steps++) {
+      state.rider.hp = state.rider.maxHp;
+      const asked = rider.inputs(state);
+      sim.step(on === AT_THE_WALL && asked.every((x) => x.type === 'steer') ? atTheWall() : asked);
+      expect(state.run.end, `${what}: the ride ended before the shown spot rested`).toBeNull();
+      expect(state.boss?.fight, `${what}: the fight ended before the shown spot rested`).toBe(of.fight);
+      glide.ticks = state.clock.tick - lock.tick;
+      if (inside() < glide.least) {
+        glide.least = inside();
+        glide.leastAfter = glide.ticks;
+      }
+    }
+    // The pick's own word (index.ts, glideRing): from the lock on the shown spot moves toward the locked centre "and rests on it".
+    expect(away(state.boss?.ringShown ?? ring, ring), `${what}: the shown spot rests on the locked centre`).toBe([].length);
+    return { ...lock, glide };
   }
   throw new Error(`${what}: no ring locked in ${cap} steps`);
 }
@@ -292,8 +358,11 @@ function caseOf(lock: Lock): string {
 
 function lineOf(lock: Lock): string {
   const at = (p: Vec) => `(${p.x.toFixed(2)}, ${p.y.toFixed(2)})`;
+  const g = lock.glide;
+  const glide = g === undefined ? '' : `; THE DRAWN RING, the knight riding ${g.how} from the lock: on the lock's tick the knight's middle ${g.insideAtLock.toFixed(3)} L inside its wall; the shown spot rests on the locked centre ${g.ticks} ticks after the lock; `
+    + `through them his middle is at the least ${g.least.toFixed(3)} L inside the drawn wall (${g.leastAfter} ticks after the lock), his body's edge ${(g.least - BODY).toFixed(SMALL_PLACES)} L`;
   return `${lock.of.level} fight ${lock.of.fight + 1} (${lock.of.kind}), ${lock.shape}, seed ${lock.seed}: knight ${at(lock.knight)}, ring ${at(lock.ring)} r ${lock.ring.r}; ${caseOf(lock)}; `
-    + `slid ${lock.slid.toFixed(3)} L; props that make a pocket at the locked wall ${lock.pockets}, round the knight ${lock.pocketsRound}; the faint ring ${lock.shownGap.toFixed(3)} L from the locked`;
+    + `slid ${lock.slid.toFixed(3)} L; props that make a pocket at the locked wall ${lock.pockets}, round the knight ${lock.pocketsRound}; the faint ring ${lock.shownGap.toFixed(3)} L from the locked${glide}`;
 }
 
 /** The counts of rule 9, by field shape, one line each. */
@@ -349,10 +418,11 @@ describe('addendum 007, rule 2 at the lock of a real ride: a prop makes a pocket
     // The ride is the one the header names: no wall, and a prop that makes a pocket at a ring round him.
     expect(lock.toRoom, 'a field with no wall').toBeNull();
     expect(lock.pocketsRound, 'a prop makes a pocket at the wall of a ring round the knight').toBeGreaterThan([].length);
-    // Rule 2: the ring slid, to a spot where no prop makes a pocket; hold() measures that it is the nearest.
+    // The rules first (rule 4's lattice among them: a pocket left here with a free spot in reach is its red),
+    // then rule 2 by name: the ring slid, to a spot where no prop makes a pocket; hold() measured it the nearest.
+    hold(lock);
     expect(lock.slid).toBeGreaterThan(EPS_L);
     expect(lock.pockets, 'no prop makes a pocket at the locked wall').toBe([].length);
-    hold(lock);
   });
 });
 
@@ -362,7 +432,7 @@ describe.skipIf(!ASKED)('MEASURE: addendum 007, rule 9, the locks of real rides 
     const seed = BED_SEEDS[[].length]! + SEEDS_ON + n;
     for (const f of FIGHTS) {
       it(`seed ${seed}: ${f.level} fight ${f.fight + 1} (${f.kind})`, () => {
-        const lock = rideToLock(f, seed);
+        const lock = rideToLock(f, seed, AFTER);
         console.log(`READING lock of a ride: ${lineOf(lock)}`);
         met.push(lock);
         hold(lock);
