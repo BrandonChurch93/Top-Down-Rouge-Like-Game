@@ -1412,12 +1412,25 @@ describe('the Warlord\'s own seams', () => {
     expect(named!.takenMult).toBeUndefined();
     expect(other!.takenMult).toBe(share);
     expect(named!.holdAttackUntil).toBe(at + f.ctx.ticks(T.short));
-    expect(other!.holdAttackUntil).toBeUndefined();
+    // A guard the stagger does not name carries no hold of the pause. Since the turns of the guards
+    // (ENEMIES-bosses.md l.485 "Only one guard attack is allowed at a time"; `turnOf` of warlord.ts) what
+    // it may carry is the turn's alone, the tick after its next step and no further: of the guards not
+    // named one is free, and the paused guard takes no turn.
+    const rest = () => o.guards.filter((g) => g.id !== named!.id).map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    expect(other!.holdAttackUntil === undefined || other!.holdAttackUntil === at + 2).toBe(true);
+    expect(rest().filter((e) => e.holdAttackUntil === undefined)).toHaveLength(1);
+    expect(rest().filter((e) => e.holdAttackUntil !== undefined && e.holdAttackUntil !== at + 2)).toEqual([]);
     ticks(f, f.ctx.ticks(T.short) - 1);
     expect(o.paused).toHaveLength(1);
     tick(f);
     expect(o.paused).toEqual([]);
-    expect(named!.holdAttackUntil).toBeUndefined();
+    // The pause's hold is off the named guard: it carries none, or the turn's while it waits its turn, and
+    // of all the guards one is free.
+    const ended = f.state.clock.tick;
+    const all = () => o.guards.map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    expect(named!.holdAttackUntil === undefined || named!.holdAttackUntil === ended + 2).toBe(true);
+    expect(all().filter((e) => e.holdAttackUntil === undefined)).toHaveLength(1);
+    expect(all().filter((e) => e.holdAttackUntil !== undefined && e.holdAttackUntil !== ended + 2)).toEqual([]);
     expect(o.noGlow).toEqual(ids);
     until(f, () => o.phase !== 'beat', 'the stand\'s end');
     expect(o.noGlow).toEqual([]);
@@ -1613,10 +1626,12 @@ describe('the Warlord\'s own seams', () => {
     expect(stood).toBeGreaterThan(1);
     expect(own(f).played['B2']).toBe(1);
     const left = f.state.clock.tick;
-    for (const e of guards()) {
-      expect(said(e)).toEqual([false, false, false]);
-      expect(e.holdAttackUntil === undefined || !(left + 1 < e.holdAttackUntil)).toBe(true);
-    }
+    for (const e of guards()) expect(said(e)).toEqual([false, false, false]);
+    // The hold of the walk is off: at the guards' next step one guard is free, and each other is held by
+    // the turn alone, to the tick after that step and no further (ENEMIES-bosses.md l.485 "Only one guard
+    // attack is allowed at a time"; `turnOf` of warlord.ts).
+    expect(guards().filter((e) => e.holdAttackUntil === undefined || !(left + 1 < e.holdAttackUntil))).toHaveLength(1);
+    expect(guards().filter((e) => e.holdAttackUntil !== undefined && left + 1 < e.holdAttackUntil && e.holdAttackUntil !== left + 2)).toEqual([]);
   });
 
   it('a beat\'s guardsTo: a Rise again in the beat and the Warlord\'s death in it each take the place and the harmless touch off its guards at once (Enemy.goTo, Enemy.harmlessUntil; OWED O297)', () => {
@@ -1634,16 +1649,29 @@ describe('the Warlord\'s own seams', () => {
     }
   });
 
-  it('a Warlord that sends no guard and pauses none writes none of the three words: through two whole loops no body of the ring carries Enemy.goTo, Enemy.harmlessUntil or Enemy.pausedUntil (OWED O297: a ride with no sent and no paused guard hashes as before)', () => {
+  // Reworded with the guards' keep of the Warlord's own tells (ENEMIES-bosses.md l.485; the lead's rulings
+  // of Dec 7, 2026, 3:08 AM and 3:11 AM MT): what stood here ("writes none of the three words ... through two
+  // whole loops") holds on every tick outside a tell of its own as it did, and in a tell no body but a guard
+  // of its own carries a word. No check is taken away: the tells' own words are held in
+  // tests/sim/boss/warlord.test.ts and tests/sim/boss/warlord-guards-keep.test.ts.
+  it('a Warlord that sends no guard in a beat and pauses none writes no word outside its own tells: through two whole loops no body of the ring carries Enemy.goTo or Enemy.harmlessUntil on a tick that is no tell of its own, none carries Enemy.pausedUntil ever, and in its tells its own living guards alone carry the two words of the keep (OWED O297; ENEMIES-bosses.md l.485)', () => {
     const f = make({});
     let guarded = 0;
+    let keeps = 0;
     until(f, () => {
       if (own(f).loop > 1) return true;
-      for (const e of f.state.enemies) expect(['goTo' in e, 'harmlessUntil' in e, 'pausedUntil' in e]).toEqual([false, false, false]);
+      const tell = own(f).phase === 'tell';
+      const mine = new Set(own(f).guards.map((g) => g.id));
+      for (const e of f.state.enemies) {
+        const kept = tell && mine.has(e.id) && !e.gone;
+        expect(['goTo' in e, 'harmlessUntil' in e, 'pausedUntil' in e]).toEqual([kept, kept, false]);
+        if (kept) keeps += 1;
+      }
       if (own(f).guards.length > 0) guarded += 1;
       return false;
     }, 'the third loop');
     expect(guarded).toBeGreaterThan(0);
+    expect(keeps).toBeGreaterThan(0);
   });
 });
 
