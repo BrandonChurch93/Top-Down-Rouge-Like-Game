@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FRAMES_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')
 SOLIDS_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'solids.json')
 sys.path.insert(0, HERE)
-from solids import WAITING, build_solids  # noqa: E402 (the three solid props: solids.py beside this file)
+from solids import WAITING, build_solids, repeat  # noqa: E402 (the three solid props: solids.py beside this file; the pillars' repeat)
 from ground import quilt, wear, cast, stone, quiet  # noqa: E402 (the base that repeats by itself; the worn paths; the colour moves)
 from stand import stands, STAND  # noqa: E402 (the top of what stands, by column: stand.py beside this file)
 import pieces as lots_of_pieces  # noqa: E402 (the paving's groups cut into pieces and gathered into lots: pieces.py beside this file)
@@ -193,6 +193,12 @@ def cut(im, box, factor, pad=6):
 # held by tests/world/floors/floor.test.ts against the pack on disk, frame by frame.
 PACK_CLEAN_LO = 12
 
+# The take of more tufts (six cut-outs in reading order) and the two of it that are cut: the name each takes, its
+# place among the six and the kin whose scale it is cut at (a pick of names; the lead's ruling names the two).
+TUFTS_TAKE = 'floor_tufts_t2.png'
+TUFTS_CUT_OUTS = 6
+TUFTS_MORE = {'flowers_violet_b': (4, 'flowers'), 'stones_e': (6, 'stones')}
+
 def kept_box(png, whole):
     """The part of a file the pack keeps, [x0, y0, x1, y1) in the file's px: the whole file where the pack does
     not trim, else the box of every pixel whose alpha is above the packer's clean floor."""
@@ -246,6 +252,16 @@ def build():
     for name, box in zip(['stones_a', 'stones_b', 'stones_c', 'stones_d'], boxes[4:]):
         out = cut(im, box, px_per_l / slab2_px_per_l); came[name] = 'original/floor_decals_t2.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
+    # TWO PICTURES OF TUFTS MORE (the lead's ruling of Dec 7, 2026, 5:44 AM MT on the sheet of more pictures of
+    # tufts: "the two violet tufts (4) and the six cobbles (6) are cut in, the yellow crescent stays out"): the
+    # fourth and the sixth cut-out of the take of tufts (TUFTS_MORE), each cut as its kin above and AT ITS KIN'S
+    # SCALE: the violet at the px a L of the flowers of take 1, the cobbles at that of the stones of take 2 (the
+    # take was painted with those two as its references). The take's other four are not cut.
+    im, boxes = parts_of(orig(TUFTS_TAKE), grow=81)
+    assert len(boxes) == TUFTS_CUT_OUTS, boxes
+    for name, (n, kin) in TUFTS_MORE.items():
+        out = cut(im, boxes[n - 1], px_per_l / {'flowers': flowers_px_per_l, 'stones': slab2_px_per_l}[kin]); came[name] = 'original/' + TUFTS_TAKE
+        files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
     # The paving: the six groups of the sixth sheet (flat tan slabs in loose grids, seven to sixteen to a
     # group and one of five lying apart), at the size that makes its middle slab LA1's 0.27 L, its stone and
     # its grass moved toward LA1's and the base's and each slab given a side face (ground.py, stone); the cut
@@ -288,7 +304,8 @@ def build():
     # `from`: the pack's word for the tool's untouched file a frame was made from (it hashes the file itself).
     for f in frames: f['from'] = came[f['name']]
     # The three solid props (solids.py): their frames carry their own ground pivot and `from`.
-    solid_files, solid_frames, solid_rows, solid_originals = build_solids(px_per_l, png_bytes)
+    solid_blooms = []
+    solid_files, solid_frames, solid_rows, solid_originals = build_solids(px_per_l, png_bytes, solid_blooms)
     files.update(solid_files); frames.extend(solid_frames); originals.update(solid_originals)
     for f, row in zip(solid_frames, solid_rows): sizes[f['name']] = row['px']; came[f['name']] = f['from']
     # THE TOP OF WHAT STANDS, BY COLUMN (stand.py): every solid's picture stands; nothing is said of the ground's.
@@ -326,7 +343,9 @@ def build():
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()
     out[FRAMES_JSON] = (json.dumps(meta, indent=2) + '\n').encode()
-    out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': [r for r in solid_rows if r['class'] not in WAITING], 'waiting': [r for r in solid_rows if r['class'] in WAITING]}, indent=2) + '\n').encode()
+    out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': [r for r in solid_rows if r['class'] not in WAITING], 'waiting': [r for r in solid_rows if r['class'] in WAITING],
+                                   # THE PILLARS' REPEAT (solids.py, offer_pillars.py): each bloom of each picture of the pillar, kept or toned; how a bloom's colour is read
+                                   'blooms': solid_blooms, 'blooms_read': repeat.READ}, indent=2) + '\n').encode()
     return out, meta
 
 def main():

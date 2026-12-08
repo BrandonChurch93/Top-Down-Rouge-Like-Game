@@ -94,8 +94,8 @@ export function keepShare(quality: string): number {
 }
 
 /** One cell's decal as it would lie: whether the cell tries for one, its two numbers, its frame, place, turn and box. */
-interface Spot { on: boolean; n: number; m: number; name: string; x: number; y: number; rot: number; wide: number; high: number; lot: number }
-const spot = (): Spot => ({ on: false, n: 0, m: 0, name: '', x: 0, y: 0, rot: 0, wide: 0, high: 0, lot: -1 });
+interface Spot { on: boolean; n: number; m: number; name: string; x: number; y: number; rot: number; wide: number; high: number; lot: number; scale: number }
+const spot = (): Spot => ({ on: false, n: 0, m: 0, name: '', x: 0, y: 0, rot: 0, wide: 0, high: 0, lot: -1, scale: 1 });
 const MINE = spot();
 const NEXT = spot();
 
@@ -138,6 +138,7 @@ function spotOf(kind: DecalKind, k: number, ix: number, iy: number, s: Spot): vo
     const lot = LOTS[s.lot]!;
     s.name = lot.group;
     s.rot = 0;
+    s.scale = 1;
     s.wide = lot.wL;
     s.high = lot.hL;
   } else {
@@ -146,10 +147,19 @@ function spotOf(kind: DecalKind, k: number, ix: number, iy: number, s: Spot): vo
     const size = SIZES[s.name]!;
     // The turn: none, one of four quarter turns, or one of 256 angles, all from the cell's number.
     s.rot = kind.turns === 'none' ? 0 : kind.turns === 'quarter' ? (((n >>> 12) & 3) * Math.PI) / 2 : share8(n, 12) * 2 * Math.PI;
+    s.scale = 1;
+    if (kind.sizes !== undefined || kind.lean !== undefined) {
+      // A size and a lean of its own (look.ts, `sizes`, `lean`): from a third number of the cell, so that neither
+      // follows its frame, its place or its mirror. The small stones and the flowers name both (look.ts, TUFT); for
+      // a kind that names neither nothing here is summed.
+      const q = cellHash(ix, iy, k + 301);
+      if (kind.sizes !== undefined) s.scale = kind.sizes[0] + (kind.sizes[1] - kind.sizes[0]) * share8(q, 0);
+      if (kind.lean !== undefined && kind.turns === 'none') s.rot = (share8(q, 8) * 2 - 1) * kind.lean;
+    }
     const cos = Math.abs(Math.cos(s.rot));
     const sin = Math.abs(Math.sin(s.rot));
-    s.wide = size.wL * cos + size.hL * sin;
-    s.high = size.wL * sin + size.hL * cos;
+    s.wide = (size.wL * cos + size.hL * sin) * s.scale;
+    s.high = (size.wL * sin + size.hL * cos) * s.scale;
   }
   // Its centre: anywhere in the cell that keeps it inside the cell (a decal larger than a cell sits mid cell);
   // a kind that roams lies with its centre anywhere in its cell, whatever its size.
@@ -186,6 +196,18 @@ export function decals(cx: number, cy: number, w: number, h: number, keep: numbe
   return out;
 }
 
+/**
+ * The decals of ANOTHER ROW of kinds that touch the box, on a ground with no deck: a sheet's reading of an offer,
+ * or a test's of the row as it was, never the game's; the game lays `decals`. `kinds` stands kind for kind where DECALS
+ * does, so that a kind keeps its own cells; handed DECALS itself it is `decals` with no deck, part for part
+ * (tests/world/floors/tufts.test.ts).
+ */
+export function decalsBy(kinds: readonly DecalKind[], cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = [], feet?: readonly Foot[]): FloorPart[] {
+  if (kinds.length !== DECALS.length) throw new Error(`A row of ${kinds.length} kinds does not stand kind for kind where the game's ${DECALS.length} do`);
+  for (let k = 0; k < kinds.length; k++) lay(kinds[k]!, k, cx, cy, w, h, keep, out, undefined, false, feet);
+  return out;
+}
+
 /** True where a box (its middle and its two sides, in L) lies nearer one of the feet than that foot's `r`. */
 function byFoot(feet: readonly Foot[], x: number, y: number, wide: number, high: number): boolean {
   for (const f of feet) {
@@ -212,6 +234,7 @@ function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: n
   const ch = cellH(kind);
   let reach = 0;
   for (const f of [...kind.frames, ...(kind.under ?? [])]) reach = Math.max(reach, Math.hypot(SIZES[f]!.wL, SIZES[f]!.hL) / 2);
+  if (kind.sizes !== undefined) reach *= Math.max(1, kind.sizes[1]);
   // A decal's centre lies in its own cell, so the cells within its reach of the box are enough (a bonded row lies half a cell on).
   const x0 = Math.floor((cx - w / 2 - reach) / c) - (kind.bond ? 1 : 0);
   const x1 = Math.floor((cx + w / 2 + reach) / c);
@@ -260,7 +283,7 @@ function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: n
         out.push({ frame: frameName(u), x, y, sx: ((n >>> 17) & 1 ? -us.wL : us.wL) * fit, sy: us.hL * fit, rot: share8(n, 24) * 2 * Math.PI, alpha: kind.underAlpha ?? kind.alpha });
       }
       if (MINE.lot < 0) {
-        out.push({ frame: frameName(name), x, y, sx: mirrored ? -size.wL : size.wL, sy: size.hL, rot, alpha: kind.alpha });
+        out.push({ frame: frameName(name), x, y, sx: (mirrored ? -size.wL : size.wL) * MINE.scale, sy: size.hL * MINE.scale, rot, alpha: kind.alpha });
         continue;
       }
       // A lot: each of its pictures where it lies from the lot's middle; mirrored, on the other side of it.

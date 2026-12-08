@@ -628,6 +628,78 @@ export const OVER_A_RUN = [
  * `over_screens`, sorted, written from this function.
  */
 export const asksOver = (screen) => RIDE_OVER.includes(screen) || OVER_A_RUN.some((o) => o.screen === screen && o.in_a_ride === undefined);
+
+/**
+ * KIT 107, WHAT A RIDE HELD AND NO RIDE DRAWS (the lead's ruling of Dec 7, 2026, 1:33 PM MT on the kit builder's
+ * read of 1:28 PM, the first of three ways the kit gives picture memory back: "A: YES, by the hold menus, your
+ * pick: rows and files stay, nothing outside your folders"; his word of 1:38 PM MT: "the hand-in says for EACH ...
+ * by what it is proven undrawn (the register row, the .ts of src, tallKinds), not by the column of the base
+ * table"). The read named nine pictures; four stay of a run, each named by the one who draws it: banner.danger.tall
+ * (the row banner.danger names it, `words.taller`, and src/ui/line-break.ts `platedWords` lays it where a boss's
+ * name takes two lines: the kit builder's own mending of 1:38 PM), coin.face.not_approved, coin.edge.not_approved
+ * and chest.front.half.not_approved (the Treasure show and the chest's binder: the apps' builder's mail of 1:38 PM
+ * MT). FIVE are let go at a land's load, of two kinds, and neither is a fallback: the row and the file stay, and a
+ * ride that drew one would show the plate of a missing piece.
+ *
+ * (1) LAID AS ITS TALL KIND, worked out and not typed: `TALL_TABLE`, the composer's own table (the third screens
+ * helper's; src/ui/strip-words.ts `tallKinds`: "a part of the file, at any depth, that the table names a tall kind
+ * for on the file's screen is laid as the tall part, with no state"). Where a carried layout of a screen lays a
+ * part the table names a tall kind for on that screen, the picture that screen holds is the tall kind's, not the
+ * kept part's: as the composer swaps it, by the same conditions (the element names the part itself, it has a box,
+ * the register holds both rows). The kept part is still ASKED by the screen (`asked_by`: the files lay it and the
+ * composer reads its row for its height). So the kept chest ribbon, section.strip iron, laid by chest and
+ * teach_captions and drawn on both as section.strip.iron.tall, is of the menus; a screen of a ride that laid it
+ * with no tall kind in the table would hold it for a run again. No table, no swap (the safe side).
+ *
+ * (2) NOT DRAWN YET, typed, each with its proof: `NOT_DRAWN_YET`, rows a ride's screen waits for (`awaited_by`:
+ * AWAITED, LAID_BY_CODE) whose painter no code of the game holds. Such a row is not held as its waiters will hold
+ * it: it is of the menus until `until` comes true, and then it is taken off this list IN THE SAME REV as the code
+ * that draws it lands (the row's word goes back to `run` by itself). `letGoFaults` refuses a row of the list that a
+ * carried layout names, that nothing waits for, that a control is built from, or that another row of the register
+ * names in a field (the way banner.danger names its taller plate); tests/world/kit/ui_kit.let_go.test.ts holds
+ * besides that no file of code under src names one by its whole name.
+ * NOT SEEN BY ANY OF THIS: a name a painter builds from pieces at a ride's own moment.
+ */
+export const TALL_TABLE = 'src/ui/tail-plates.json';
+const A_RULED = 'the lead\'s ruling of Dec 7, 2026, 1:33 PM MT ("A: YES, by the hold menus, your pick: rows and files stay"), and the kit builder\'s mending of 1:39 PM MT (five pictures)';
+export const NOT_DRAWN_YET = {
+  'plate.boss_name.tall': { by: A_RULED, proof: 'src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box ("PICK ...: the kept plate on the higher box ...; the kit\'s taller picture is not approved (KIT 53)"); no row of the register names it and no file of code under src does', until: 'the composer lays a boss\'s name of two lines on this picture' },
+  'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
+  'icon.chevrons.danger': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the attack-entry chevron from the composed marker of the carried HUD, not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the chevron from this picture' },
+  'icon.guide_arrow.elite': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the elite\'s marker as "a dark rounded square by code with the tool\'s icon.guide_arrow", not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the elite\'s marker from this picture' },
+};
+/** The composer's table of tall kinds, by screen: the kept part (with its state after a space) to its tall part; none where the tree holds no such table. */
+export function tallKindsOf(root) {
+  const path = join(root, TALL_TABLE);
+  if (!existsSync(path)) return {};
+  const tall = readJson(path).tall;
+  return tall !== null && typeof tall === 'object' ? tall : {};
+}
+/**
+ * Why the list NOT_DRAWN_YET is no longer true, a line a fault (see the list): none while every row of it is in
+ * the register, waited for, named by no carried layout (`askedBy` of `holdsOf`), built into no control and named
+ * by no other row in a field (a sentence that holds the name, `bound`, is no naming: a whole value is).
+ */
+export function letGoFaults(parts, askedBy) {
+  const faults = [];
+  /** Every whole value of every row that is a string, to where it stands. */
+  const named = new Map();
+  const walk = (v, row, at) => {
+    if (typeof v === 'string') { const list = named.get(v) ?? []; list.push({ row, at }); named.set(v, list); }
+    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, row, `${at}[${i}]`));
+    else if (v !== null && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, row, `${at}.${k}`);
+  };
+  for (const [name, row] of Object.entries(parts)) walk(row, name, name);
+  for (const name of Object.keys(NOT_DRAWN_YET)) {
+    const row = parts[name];
+    if (!row) { faults.push(`NOT_DRAWN_YET names ${name}, which the register does not hold`); continue; }
+    if ((row.awaited_by ?? []).length === 0) faults.push(`NOT_DRAWN_YET names ${name}, which no screen waits for: take it off the list`);
+    if (askedBy.has(row.file)) faults.push(`NOT_DRAWN_YET names ${name}, whose picture the carried layouts of ${askedBy.get(row.file).join(', ')} name: take it off the list`);
+    if ((row.built_into ?? []).length > 0) faults.push(`NOT_DRAWN_YET names ${name}, which is built into a control: take it off the list`);
+    for (const { row: other, at } of named.get(name) ?? []) if (other !== name) faults.push(`NOT_DRAWN_YET names ${name}, which ${at} names: a painter that follows that row would draw it; take it off the list`);
+  }
+  return faults;
+}
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
 export const KIT_FILES = 'references/kit/parts/';
@@ -838,6 +910,17 @@ export const REDRAWN = 'redrawn/redrawn.json';
 export const IN_PLACE = 'in_place_of_the_record';
 /** What the bound row keeps of the record's row it stands in the place of. */
 const RECORD_ROW_KEEPS = ['kind', 'status', 'caps', 'size', 'source', 'original', 'sha256'];
+/**
+ * KIT 105. The word of a bind that stands in the place of a picture of the record WHICH THE SCREENS ASK BY ITS OWN
+ * NAME, as a piece the kit's own code cuts anew of that very picture (binds.json; the name plate of the boss's bar
+ * with a larger lit face: the lead's ruling of Dec 7, 2026, 10:39 AM MT after his look at the sheet of KIT 104,
+ * "YES, height 261 as offered: cut it in ... (it takes the kept plates place ...)"). The bind's `take` is the
+ * record's own file, which stays untouched under original/; the bound row says what the record's row held
+ * (`record_row`) and keeps what the record's row says of its ends beyond a bind's own keys (CUT_ANEW_KEEPS: the
+ * cut changes rows alone, so the ends, the run and the studs' columns are the record's). No layout is touched.
+ */
+export const CUT_ANEW = 'cut_anew_of_the_record';
+const CUT_ANEW_KEEPS = ['run', 'clear_from'];
 /** What a redrawn row says of itself, after its numbers. */
 const REDRAWN_SAYS = 'painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record\'s lay; the record\'s file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED';
 /** The status of a redrawn row: a working picture Brandon has not seen (a picture bound from a take says the same word). */
@@ -1285,14 +1368,17 @@ export function take(root = ROOT, rev = 'origin/main') {
       rows[bound] = { copy_of: b.copy_of, ink, by_code: true };
       continue;
     }
-    const inPlace = b[IN_PLACE] === true;
-    if (inPlace ? !want.has(bound) || asks.has(bound) || !rows[bound]?.original : !asks.has(bound)) throw new Error(inPlace ? `${BINDS}: ${bound} says ${IN_PLACE}, and is no picture of the record that the screens ask as a state of a part` : `${BINDS}: ${bound} is a name no screen of the order asks`);
+    const cutAnew = b[CUT_ANEW] === true;
+    if (cutAnew && (b[IN_PLACE] !== undefined || !asks.has(bound) || typeof rows[bound]?.original !== 'string' || typeof b.piece !== 'string' || b.take !== rows[bound].original || b.take_from !== undefined)) throw new Error(`${BINDS}: ${bound} says ${CUT_ANEW}, and is no picture of the record that the screens ask by name, cut anew as a piece whose take is that picture (${rows[bound]?.original})`);
+    const inPlace = b[IN_PLACE] === true || cutAnew;
+    if (cutAnew) { /* held above */ } else if (inPlace ? !want.has(bound) || asks.has(bound) || !rows[bound]?.original : !asks.has(bound)) throw new Error(inPlace ? `${BINDS}: ${bound} says ${IN_PLACE}, and is no picture of the record that the screens ask as a state of a part` : `${BINDS}: ${bound} is a name no screen of the order asks`);
     if (!inPlace && rows[bound]?.original !== undefined) throw new Error(`${BINDS}: ${bound} is a picture of the record (${rows[bound].original}); a bind that stands in its place says ${IN_PLACE}`);
     // A bind is a piece where it says no kind; a plate or a frame carries what the painter lays it by (BOUND_KINDS).
     const boundKind = b.kind ?? 'piece';
     if (!Object.hasOwn(BOUND_KINDS, boundKind)) throw new Error(`${BINDS}: ${bound} is of the kind ${JSON.stringify(b.kind)}, none a bind gives`);
     const row = { kind: boundKind, status: b.status, bound: b.why };
     if (inPlace) row.record_row = Object.fromEntries(RECORD_ROW_KEEPS.filter((k) => rows[bound][k] !== undefined).map((k) => [k, rows[bound][k]]));
+    if (cutAnew) for (const k of CUT_ANEW_KEEPS) if (rows[bound][k] !== undefined) row[k] = rows[bound][k];
     for (const key of BOUND_KINDS[boundKind]) { if (b[key] === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = b[key]; }
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
     // The words the painter lays a seat by (`seatOf`): its numbers as the bind writes them, the plates as the script names them.
@@ -1401,9 +1487,12 @@ export function holdsOf(root, parts) {
   /** The names an icon's path may lead with here: the laid parts (a part not laid holds no picture). */
   const ids = new Set(Object.keys(parts));
   const folders = readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  /** KIT 107: the composer's table of tall kinds, by screen. */
+  const tall = tallKindsOf(root);
   for (const screen of folders) {
     if (!runScreens.has(screen) && !menuScreens.has(screen)) { faults.push(`the layouts' folder ${screen} is a screen of neither half of the data`); continue; }
     const dir = join(root, LAYOUTS, screen);
+    const kinds = tall[screen];
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
       const layout = readJson(join(dir, f));
       // The moment of a layout: its file's name before its shape (the layout's own `shape`).
@@ -1426,13 +1515,19 @@ export function holdsOf(root, parts) {
           // size (src/ui/kit-register.ts l.659, `floorOf`). The floor is held as its frame is (the third
           // screens agent's fault of Dec 4, 2026, 3:10 PM MT: floor.iron was let go, and Level up draws it).
           const floor = name === stood && row.kind === 'frame' && row.fixed !== true && e.floor !== false ? parts[typeof e.floor === 'string' ? e.floor : row.floor] : undefined;
+          // KIT 107: a part the composer lays as its tall kind on this screen (TALL_TABLE; src/ui/strip-words.ts
+          // `tallKinds`: the element names the part itself, it has a box, the register holds both rows) is ASKED
+          // as the file lays it and HELD as the composer draws it: the tall kind's picture, not the kept one's.
+          const tallName = name === e.part && Array.isArray(e.box) && e.box[2] > 0 && e.box[3] > 0 && e.hidden !== true ? kinds?.[typeof state === 'string' ? `${name} ${state}` : name] : undefined;
+          if (tallName !== undefined && !parts[tallName]) faults.push(`${TALL_TABLE} names the tall kind ${tallName} on ${screen}, which the register does not hold`);
+          const drawn = tallName !== undefined && parts[tallName] && row.size?.[1] > 0 ? parts[tallName] : row;
           for (const file of [...picturesOf(row), floor?.file]) {
             if (!file) continue;
             const list = askedBy.get(file) ?? [];
             if (!list.includes(screen)) list.push(screen);
             askedBy.set(file, list);
-            if (stands) (standing(screen) === 'ride' ? inRun : overLand).add(file);
           }
+          if (stands) for (const file of [...picturesOf(drawn), floor?.file]) if (file) (standing(screen) === 'ride' ? inRun : overLand).add(file);
         }
         for (const c of e.children ?? []) walk(c);
       };
@@ -1443,6 +1538,8 @@ export function holdsOf(root, parts) {
   for (const [name, row] of Object.entries(parts)) {
     for (const screen of row.awaited_by ?? []) {
       if (!runScreens.has(screen) && !menuScreens.has(screen)) { faults.push(`${name} is awaited by ${screen}, a screen of neither half of the data`); continue; }
+      // KIT 107: but a row whose painter no code holds yet (NOT_DRAWN_YET) is not held as its waiters will hold it.
+      if (Object.hasOwn(NOT_DRAWN_YET, name)) continue;
       // (And the mask of its well, where it is a track: the two are laid together.)
       for (const file of picturesOf(row)) if (file && (runScreens.has(screen) || (over.has(screen) && over.get(screen) === null))) (standing(screen) === 'ride' ? inRun : overLand).add(file);
     }
@@ -1978,7 +2075,7 @@ export function build(root = ROOT, given = {}) {
   }
   // The hold of every picture, on every row of it (see HOLDS).
   const held = holdsOf(root, parts);
-  faults.push(...held.faults);
+  faults.push(...held.faults, ...letGoFaults(parts, held.askedBy));
   for (const row of Object.values(parts)) if (row.file) row.hold = held.holds.get(row.file);
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));

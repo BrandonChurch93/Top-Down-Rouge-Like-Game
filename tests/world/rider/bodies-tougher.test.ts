@@ -64,12 +64,16 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
 
   it('wears the regular\'s look id and form in the picture the level\'s list names for the tougher tier, the regular in no picture of its own', () => {
     // the door's own list (src/world/sheets/levels.ts, needsOf), level by level of the pack's land: the picture it
-    // names for this look and form on the land's first level that shows him, and on its last
+    // names for this look and form on the land's first level that shows him, and on its last. A level may name
+    // more than one picture of the look and form (the lead's rulings of Dec 7, 2026, 9:40 AM and 3:07 PM MT, by
+    // the sheets builder's mail of 3:37 PM MT: from the tougher tier's level on a level lists both pictures of a
+    // regular, the first and then the further, for the tougher forms come one role at a time beside plain ones):
+    // the picture of the level is the HIGHEST it names, not the first in the list's order
     const { look, form } = first().looks[0]!;
     const named: (number | null)[] = [];
     for (let level: string | null = `${first().pack.toUpperCase()}.1`; level !== null; level = levelAfter(level)) {
-      const need = (needsOf(level) ?? []).find((n) => n.look === look && n.form === form);
-      if (need !== undefined) named.push(need.picture);
+      const pictures = (needsOf(level) ?? []).filter((n) => n.look === look && n.form === form).map((n) => n.picture);
+      if (pictures.length > 0) named.push(pictures.reduce((high, p) => (typeof p === 'number' && (typeof high !== 'number' || p > high) ? p : high)));
     }
     const plain = named[0], tougher = named[named.length - 1];
     expect(typeof tougher).toBe('number');

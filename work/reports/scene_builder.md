@@ -3,6 +3,197 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+
+## THE HOOF DUST READS holdStillKept (the lead's order of Dec 7, 3:19 PM MT; written Dec 7, 3:40 PM MT by my clock)
+
+THE HAND-IN: 7f70de04d79e0eb5da6ae539b17130b1ad5c5d16 on scene-hoof, ONE row over the read of Enemy.tougher
+(4b844283), with the bosses' builder's 6b089cb760ea4b25c1e552e5af54bddf8c772441 merged under it (19c7734b, one
+merge, no file met). Red first: its parent. The commit over it holds this file alone.
+- hoof-dust.ts, stoodTicks: asks `holdStillKept(fight)`; null where the fight keeps no Hold Still, the kept count
+  `still` where it does. No try. The pick "a fight whose reader throws kicks no dust" is GONE with the guard (the
+  five picks of the hoof dust are four now); the need is met.
+- WHAT CHANGES FOR A PLAYER: nothing in a fight as the rules make it. A fault in the reading of a kept state is
+  thrown on now; before, the guard took it for a fight with no Hold Still and the knight kicked no dust.
+MEASURED (my clone, Dec 7, 3:27 to 3:39 PM MT):
+- RED on the parent: `npx vitest run tests/scenes/level/hoof-dust.test.ts`: 10 tests, 1 failed (the new one: a
+  reading that throws was not thrown on), 9 passed.
+- On 7f70de04: `npx tsc --noEmit` exit 0 (run on the same tree before the commit). `npx vitest run
+  tests/scenes/level tests/world/effects tests/no-clock.test.ts tests/app/world-looks.test.ts
+  tests/world/sheets/groups.test.ts tests/sim/boss/hold-still-reader.test.ts` exit 0: 250 files of 250; 1,833
+  passed, 0 failed, 5 expected fail, 3 skipped (1,841); 629.47 s. `npm run build` exit 0: dist/ 996 files,
+  158,168,017 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- MANIFEST NOT moved; replays/ and public/ not moved (`git diff d84a114e 7f70de04 --stat -- src/data/MANIFEST.json
+  replays public`: nothing). No ride stored by me.
+NOT MEASURED: a whole `npm test`; the rest of tests/sim/boss; the bots; the step script on this sha.
+
+THE LEAD'S QUESTION of 3:28 PM MT, from the code:
+- pictureOf reads no pack: a body that carries the word says the further picture (2), whatever the pack holds.
+  What is drawn is the painter's. STATED (src/world/bodies/further.ts l.22 to l.37, read, not run): the bodies'
+  painter lays the FIRST picture for a picture its line has no part for, and for a part whose frames the book
+  does not hold. A body with no painter is the scene's stand-in, which reads no picture. Never nothing.
+- The carrion crow swarm of Land 1: the plan lists a tougher picture of it (game-plan/GAME-PLAN-catalogue.md
+  l.228, "Tougher: EN8-4"). MEASURED on the committed pack (public/assets/la1/pack.json): it holds ONE row of
+  the look (form regular, part body-la1-carrion-crow-swarm) and no further picture of it. Of the pack's 27 rows
+  of (look, form) of the kind enemy, 2 hold a picture 2: the brigand crossbowman and the warhorn herald.
+  So to say the flock twice would load nothing more today.
+
+## THE PICTURE OF A BODY BY ITS OWN WORD, Enemy.tougher (the lead's order of Dec 7, 9:40 AM MT, made the first row at 2:56 PM MT; written Dec 7, 3:25 PM MT by my clock)
+
+BRANCH scene-hoof (origin: agent/scene-hoof). THE HAND-IN: 4b84428389a (its full sha in the mail), over my head
+905be58a with the effects' painter's 5d7d1b52 merged under it (bb1d3044, one merge, nothing of mine moved), red
+first (ccae4ff9). Main under it: d84a114e (T57). The enemies' a9d95747 is NOT under it. The commit over it holds
+this file alone.
+
+THE FAULT: the scene said the further picture of EVERY regular on a level from `tier2_from_level` on, by the
+level's number (model.ts, pictureOf; level-looks.ts). The tougher forms come one role at a time beside plain
+ones (src/sim/contract/modules.ts, SpawnRequest.tougher), so a plain body of levels 6 to 10 would wear the
+tougher picture, and a tougher body of an event none.
+
+THE CURE:
+- model.ts, pictureOf: the further picture where the body carries the word, read bare (`e.tougher === true`,
+  src/sim/contract/types.ts l.823). The level's number is read for no picture any more.
+- A body that is on the state's list no more keeps the picture it lived with: the word is kept in the scene's
+  records (bodies.ts: the memo of a living body, DeadBody, BlastBody, AshBody; gate-leaving.ts: GateLeaver). A
+  body killed while the list still holds it says the state's own word.
+- level-looks.ts (the list the door loads a level's sheets by): on a level from `tier2_from_level` on each row of
+  the form regular is said twice, the first picture then the further (THE LEAD'S RULING of 3:07 PM MT). Before it:
+  the further alone.
+- kinds.ts: two comments; `tougherFromLevel` stays exported (the sheets' builder's test reads it).
+
+PICKS, each with its undo at its line:
+1. NO FORM IS ASKED: any body that carries the word says the further picture (a body of an event, a child). The
+   contract says who takes the word; the scene keeps no second list. Undo: `tougher && form === 'regular'`
+   (model.ts, pictureOf).
+2. IN THE LIST OF A LEVEL the form regular alone is said twice (the ruling names it). Undo or widen: one word in
+   TOUGHER_FORMS (level-looks.ts).
+3. THE ELITE'S GOING (the record of an elite that goes off at a boss's warning) keeps no word: no elite takes it.
+
+MEASURED (my clone, Dec 7, 3:08 to 3:25 PM MT):
+- RED on ccae4ff9: `npx vitest run tests/scenes/level/tougher-word.test.ts tests/scenes/level/picture.test.ts
+  tests/scenes/level/level-looks.test.ts`: 14 tests, 11 failed, 3 passed; every failure is the rule's (a
+  picture, or the rows of the list), none a fault of the bed.
+- On 4b844283: `npx tsc --noEmit` exit 0. `npx vitest run tests/scenes/level tests/world/effects
+  tests/no-clock.test.ts tests/app/world-looks.test.ts tests/world/sheets/groups.test.ts` exit 0: 249 files of
+  249; 1,826 passed, 0 failed, 5 expected fail, 3 skipped (1,834); 640.40 s. `npm run build` exit 0: dist/ 996
+  files, 158,167,962 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- tests/scenes/level/tougher-word.test.ts (new, 7 tests), each on the level under the tier's first, on its first
+  and on the land's last: a living regular; a body of an event and a child; a dead body; a body killed on the
+  tick the scene first sees it; one that perished at its own blast; the ash of a cleared field; one that left
+  through a gate. In each the body with the word says the further picture and the plain one beside it none.
+- WHAT THE LIST ADDS (a throwaway test, not committed): levels 6 to 10 of every land, 18 rows become 27 (LA1) or
+  28 (LA2 to LA8). With the committed pack of LA1 the door's groups go from 20 to 21 at LA1.6, LA1.8, LA1.9 and
+  LA1.10 and from 19 to 20 at LA1.7: one group more, body-la1-brigand-crossbowman; none dropped. The bytes: NOT
+  measured by me (the sheets' builder's ledger).
+- MANIFEST: src/data/MANIFEST.json NOT moved; replays/ and public/ not moved (`git diff d84a114e 4b844283 --stat
+  -- src/data/MANIFEST.json replays public`: nothing). No ride stored by me.
+- The expected fails are 5 where bc2d23c7 had 6: STATED from the effects' painter's 5d7d1b52, which turned his
+  `it.fails` of hoof-order.test.ts into a held test.
+
+NOT MEASURED: a whole `npm test`; the bots; `node tools/picks.mjs`; any picture of a tougher body in the game
+(my tree bears none: the enemies' a9d95747 is not under it, and the demo state asks for none); the step script.
+
+LIMITS, STATED:
+- A body that is born and leaves inside one tick, never on the list when the scene looks, has no record and no
+  picture at all, as before.
+- The flock of LA1 (enemy_la1_carrion_crow_swarm, form event) is on levels 6 to 10 and is no regular there
+  (MEASURED: the one such row of the eight lands). The enemies' tier gives it the word from level 6 on (STATED,
+  src/sim/director/tier.ts on a9d95747). Its row is said once, with no picture, as before this row; if the pack
+  holds a further part of it, that part comes at its first sight. One word in TOUGHER_FORMS would say it twice.
+- OUT OF STEP WITH THE WORD, not mine: src/contracts/world.ts, the comment of WorldItem.picture ("A regular: 2 on
+  a level of its land from the setting tier2_from_level on"); the sheets' builder's needsOf (src/world/sheets/
+  levels.ts), shownOf (pipeline/art/dev/levels.mjs) and pipeline/art/LEVELS.tsv, which the lead has ordered of him.
+
+## THE HOOF DUST ON THE UPRIGHT PHONE AND WITH A SECOND SEED (the lead's order of Dec 7, 2:41 PM MT; sent about 3:04 PM MT)
+
+No new sha: no fault showed. The step script run anew on bc2d23c7 (detached), SCRATCH PACK. MEASURED, read
+again from the logs (/tmp/hoof-a, -c, -d, -e.log) at 3:25 PM MT, every run exit 0:
+- run a, the upright phone: 32 steps, kicks born on ticks 288 and 313, the rules' standing count 0 on both;
+- runs c and d, the computer's window with the first seed and the second: kicks born on ticks 288 and 313; the 16
+  stills of d are those of c byte for byte (sha1 of each);
+- run e, the seed 20261202 with a longer ride and a stand: kicks born on ticks 288, 313, 339 and 365; none born
+  on a tick he stands (step 102, tick 390: a stride falls, the standing count is 19, no kick listed).
+STATED from my mail of 3:04 PM MT, seen in the stills then and not looked at again: the knight looks left in the
+phone's cuts and at the last two kicks of run e. One sheet of 16 cuts was sent (2,670 by 2,996 pixels, each cut
+at 300 percent of the window's pixels); the stills lie in out/work/scene/hoof-a, hoof-c, hoof-d, hoof-e (not
+committed).
+A SMALL FACT (MEASURED, run e): the strides fall 25 or 26 ticks apart and an item lives `strideTicks()` = 25
+ticks, so the tick before a stride that came 26 ticks after the last lists no kick (ticks 338 and 364).
+THE LEAD'S LOOK (3:07 PM MT): no fault of the lay seen; it reads as a small pink cloud at this size, which is
+the painter's look, ruled at true size once the pack is in.
+
+## THE BADGER'S HOOF DUST, the scene's row (the lead's row of Dec 7, 12:39 PM MT; written Dec 7, 2:14 PM MT by my clock)
+
+BRANCH scene-hoof (origin: agent/scene-hoof) over 350c7457, with the effects' painter's a6f2edbf merged under it
+(e2713c0a).
+
+THE HAND-IN: bc2d23c719a57caa657e42c37589134c5622e188, the landed main of round T57
+(d84a114ef638213131950148c2f37b699f84ab89, tree 2e0fbcbe as the lead named it, fetched by its full sha) merged
+under the line. The commit over it holds this file alone.
+- FOUR FILES OF THE EFFECTS' PAINTER MET in the merge (his hoof dust of a6f2edbf, not on main, against his Ogre's
+  shuffle dust on main) and are JOINED BY ME, both sides kept; they are his to read: src/world/effects/index.ts
+  (both imports; the count of the lines one more for each), tests/world/effects/rings.test.ts (the list: the
+  bounce, the shuffle dust, the hoof dust), src/world/effects/dev/dev.ts (withHoofDust over withShuffleStand),
+  work/reports/effects_painter.md (the entries of both, newest on top).
+- MEASURED ON bc2d23c7 (my clone, Dec 7, 2:16 to 2:35 PM MT): `npx tsc --noEmit` exit 0; `npx vitest run
+  tests/scenes/level tests/world/effects tests/no-clock.test.ts` exit 0: 246 files of 246; 1,786 passed, 0 failed,
+  6 expected fail, 3 skipped (1,795); 1,109.82 s (the machine was loaded); the four files of the row are in it
+  (hoof-dust of the scene, seam, hoof-dust and hoof-order of the effects). `npm run build` exit 0: dist/ 996
+  files, 158,167,767 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- MANIFEST: src/data/MANIFEST.json NOT moved (`git diff d84a114e bc2d23c7 -- src/data/MANIFEST.json replays
+  public`: nothing). No stored ride moved, none stored by me. public/assets/ not written.
+- NOT MEASURED on bc2d23c7: a whole `npm test`; the bots; hoof-step.mjs run anew (its stills are of 4dec5d74,
+  before the merge); `node tools/picks.mjs`.
+
+WHAT IT HOLDS:
+- kinds.ts: `RING_HOOF_DUST = 'hoofDust'`, the item said whole there.
+- hoof-dust.ts: `hoofDustBorn(state)`: a stride falls on this tick (the painter's `strideFallsOn(tick)`, no formula
+  copied), the knight rides, a ring of the Keg Lob stands in its tell, and `holdStillOwn(fight).still === 0` (the
+  boss builder's reader, never the bag by its key).
+- model.ts: on such a tick one ring: x, y his ground place of that tick and never moved; size his radius; facing
+  that of his item; stateSince the stride's tick; t the share gone of one stride (`strideTicks()`); flags 0, under
+  Reduce motion too. Listed with the Ogre's shuffle dust: over the floor, under every danger mark, body and the
+  knight. Asked once of a tick of the rules (a tick told twice while the world stands kicks nothing more).
+- table.ts: the stand-in (the dashes of the stone's bounce) and the case of the look.
+- dev/dev.ts, dev/hoof-step.mjs: the single step of the dust's ride on my dev page (hoofRide, hoofStep, hoofProof).
+
+PICKS, each with its undo at its line:
+1. HE RIDES where his own item would say a speed over none and he is not down (hoof-dust.ts, `rides`).
+2. THE TELL is a ring of the Keg Lob in its phase `tell`; the wind-up before the keg leaves the hand is not taken
+   (the scene is handed no word for which attack a wind-up is of) (`lobTold`).
+3. A FIGHT WHOSE READER THROWS keeps no Hold Still and kicks no dust (`stoodTicks`).
+4. BETWEEN THE TWO DUSTS: the hoof dust after the Ogre's (no fight of the plan holds both).
+5. THE STAND-IN: the same as the shuffle dust's, no new colour.
+ONE NEED: a reader of the boss builder that answers null where a fight keeps no Hold Still (today it throws and
+the scene catches it).
+
+MEASURED (my clone, head 6b926611, Dec 7, 1:47 to 1:58 PM MT):
+- `npx tsc --noEmit`: exit 0 (again on 4dec5d74: exit 0).
+- `npx vitest run tests/scenes/level tests/world/effects tests/no-clock.test.ts`: 245 files of 245; 1,772 passed,
+  0 failed, 6 expected fail, 3 skipped (1,781); 629.77 s. In it tests/scenes/level/hoof-dust.test.ts, 9 tests
+  (red first: 27b0dc3a): one item a stride in a throw's tell and for no other tick; stays where the stride fell;
+  listed one stride; THE STILL KNIGHT: none born from the step he stands; none at no speed and none at no health;
+  none in a fight that keeps no Hold Still; under the marks and the bodies, over the floor; the same under Reduce
+  motion; one alone where a tick is told twice.
+NOT MEASURED: no whole `npm test`, no `npm run build`, no bots, on this branch.
+
+THE STEP ON THE DEV PAGE (HAND-SET stills: the fights before the Badger marked done, the clock a tick before his,
+the knight kept alive; LA1.3, seed 1, the wide window, 30 steps ridden then 30 stood, a cut every 4):
+- FOUND, MEASURED on 6b926611 WITH THE GAME'S COMMITTED PACK: the kick is listed and THE PAINTER LAYS NOTHING (0
+  pixels differ on every kept step). The cause: `node pipeline/art/pack.mjs --check` names the six frames of
+  fx-hoof as named by the manifest and not in public/assets/la1. The part stands in assets-src/ alone; the pack is
+  the sheets builder's to make. UNTIL IT IS PACKED THE GAME SHOWS NO HOOF DUST, though the scene lists it.
+- So `hoof-step.mjs --scratch` (4dec5d74): this tree's parts packed anew by the packer's own script into
+  out/work/scene/hoof-pack/ (nothing of public/assets/ written), as the effects' still.mjs does; a still's name
+  says SCRATCH PACK. MEASURED on 4dec5d74, exit 0: kicks born on ticks 288 and 313, both ridden, 0 on a tick he
+  stood; the painter laid the kick on every kept step inside his share of the stride (0.52): 375, 509, 596 pixels
+  at steps 0, 4, 8; 602, 232, 230 at steps 28, 32, 36; none from the step he stands on (the standing count runs
+  from 1 at step 34 to 27 at step 60, strides of the gallop's count fall at ticks 339 and after, nothing is born).
+- LOOKED AT (eight of the 16 cuts side by side): a small pale kick at the hind hooves where the stride fell; it
+  stays on the ground as he rides on; gone by half the stride; the marks' lines and the knight lie over it; after
+  he stops the last kick goes out and no other comes. Inside a deep red fill it is faint (the lead's ruling of
+  10:43 AM MT: "firm on bare earth and faint in a deep fill"). NOT LOOKED AT: the phone's windows; a knight
+  looking left; a second seed.
+
 ## SCENE 39 (R85), SCENE 40 (R87) and their whole run (written Dec 4, 5:17 AM MT by my clock)
 
 THE TWO REVS, each over the t39 candidate 59d588e7f7697ee6839e883f8090eee17d34c042 (so each sha carries SCENE 33

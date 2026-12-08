@@ -47,7 +47,7 @@ export const stubRider: RiderModule = {
   },
 };
 
-/** The stub field's own count of the barriers it laid, in field.own: its ids rise from 1 and are never used twice. */
+/** The stub field's own count of the barriers it laid, in field.own: its ids fall from -1 as the real field's and are never used twice. */
 const STUB_BARRIERS = 'stubBarriers';
 
 export const stubField: FieldModule = {
@@ -81,11 +81,18 @@ export const stubField: FieldModule = {
     endOf(state, ctx, route, route === 'death' ? 'defeat' : 'ended');
   },
   hitProp: () => false,
-  /** Contract 3 (S1): the barrier is laid as asked, with the stub's own id; nothing under it is moved and nobody is noted as passing. */
+  /**
+   * Contract 3 (S1): the barrier is laid as asked; nothing under it is moved and nobody is noted as passing.
+   * Its id is as the real field's (types.ts, Barrier, THE SIGN OF THE ID; the lead's ruling of Dec 7, 2026,
+   * 1:43 PM MT): under zero, the first of a level -1 and each later one lower by one. Until that day the
+   * stub's ids rose from 1, and a module that read `id >= 0` as "there is one" was green on the stub and
+   * wrong on the real field. tests/sim/integration/barrier-id-sign.test.ts holds the two fields together.
+   */
   raise(state, _ctx, ask) {
     const laid = state.field.own[STUB_BARRIERS];
-    const id = (typeof laid === 'number' ? laid : 0) + 1;
-    state.field.own[STUB_BARRIERS] = id;
+    const count = (typeof laid === 'number' ? laid : 0) + 1;
+    state.field.own[STUB_BARRIERS] = count;
+    const id = -count;
     // T49: the tick of the raise, and the maker's word of what it is where the ask says one.
     const barrier: Barrier = { id, class: 'barrier', shape: { ...ask.shape }, until: ask.until, owner: ask.owner, from: state.clock.tick };
     if (ask.ownerId !== undefined) barrier.ownerId = ask.ownerId;

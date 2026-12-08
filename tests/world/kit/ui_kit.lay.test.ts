@@ -144,7 +144,14 @@ const TODAY: Record<string, string> = {
 // that the level plate's room is read at the plate's edge over the capitals' rows; the row read it to the root of
 // the point until KIT 73 (lay_measure.mjs, `acrossCapitals`). On the stills of eb582fea (holds main 7e5612b0) every
 // cell holds by that reading. The red that said so: assets-src/ui-kit/red/, KIT 73.
-const CURED: string[] = ['c', 'e', 'h', 'r'];
+// (a), Dec 7, 2026, 2:35 PM MT (the builder of the composer's rule, G3, by the lead's word that the letter is
+// added in the curing commit, and by the kit builder's yes of 2:35 PM MT): both names of the row's 2 cells stand on
+// ONE line set smaller, inside the face (the lead's order of Dec 7, 10:39 AM MT: a boss's name too wide for its
+// plate is set smaller on one line down to the floor of the text size; src/ui/strip-words.ts `namePlates`, commit
+// 0d6bce169, on the kit's plate of KIT 105), and the row holds in every cell. The red that said so:
+// tests/ui/boss-name-wide.test.ts (its red commit e2b497af7); this row's own "Expect test to fail" on the head
+// before this commit is quoted in work/reports/screens_helper_3.md, the entry of Dec 7, 1:18 PM MT.
+const CURED: string[] = ['a', 'c', 'e', 'h', 'r'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();
