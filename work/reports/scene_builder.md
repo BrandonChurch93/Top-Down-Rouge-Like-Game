@@ -4,6 +4,53 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O1848, THE SCENE'S READERS OF A HOLED QUAKE: FIRST WORD GREEN AS THE TREE STANDS, ONE TEST AND NO CURE (the lead's yes of Dec 8, 6:05 AM MT; written Dec 8, 6:27 AM MT by my clock)
+
+THE HAND-IN: 34d1f04726b1ec147790f63b1b0496697bb1c970 on scene-dead (pushed as agent/scene-dead), ONE commit over
+bd056f36609bea436dafcd04d1920efc088ed6c0: one test file, tests/scenes/level/quake-hole.test.ts, and one comment
+set right in src/scenes/level/model.ts (over `hazard`: it said the item has no word for a hole; the hole is said
+beside the whole, DrawItem.hole). No line of code moves. The commit over it holds this file alone. There is no
+red: the test is green on bd056f36 as it is.
+
+THE FIRST HOLE IS LAID: 2cab10486d4, "J 80 (O1300): the Quake of LA7 is ONE mark, the band with the strip as its
+hole", is under main 17fae168 (MEASURED by ancestry). So the row's readers are met by the rules today.
+
+WHAT THE TEST DOES: it rides the real rules on LA7.2 (Land 7's weaker Boggart, the bed's first seed), a rider of
+its own that stands behind a stone, health filled each step, the scene's model stepped on every step.
+WHAT IT HOLDS, on every tick a hazard of the boss has a hole, tell and strike:
+- one fill and one edge item, each the WHOLE band's: its place, its two radii, its way and half angle as the
+  rules' whole shape says them, the form the hazard's phase;
+- no `cut` on it and no lane of it (laneOf null): no reader takes the hole for the shape;
+- the hole is said on the item, its four corners the rules' box's, the same from the first tick to the last.
+
+MEASURED (Dec 8, 6:07 AM to 6:26 AM MT):
+- The test passes on bd056f36 with model.ts as it was, and on 34d1f047: 7 s alone. Its log: 35,622 steps; 144
+  hazards of the boss seen, ONE with a hole (a Quake Stomp); 60 ticks of it in the tell, 60 in the strike; 240
+  items read.
+- That it can fail: with the hole not said on the item it fails by its own assertion at the first holed tick
+  ("the item says the hole: expected undefined to be defined"). Run by hand, not kept.
+- `npx tsc --noEmit -p .` 0 on 34d1f047. My list (tests/scenes/level, tests/world/effects, no-clock, world-looks,
+  groups, hold-still-reader): 255 files passed; 1,864 passed, 5 expected fail, 3 skipped; 763 s.
+- Nothing of src/data/MANIFEST.json, replays, judged, public or config. The commit bears the trailer. No ride
+  stored, no stored ride moves: no rule, no data and no line of code is touched (STATED from the diff; no ride
+  played).
+- THIN, and said so: ONE holed Quake in the ride. With the bed's own rider no hazard shows a hole in 4 rides
+  (LA7.2 and LA7.7, both seeds). With the test's rider: 1 of 105 Quakes on LA7.2 seed one, 0 on seed two, 1 each
+  on LA7.7 for both seeds. Most Quakes have no stone standing at their tell.
+- The Quake's hazard has no printed mark and no clip.
+
+PICKS, each with its undo:
+- THE TEST'S OWN RIDER, who stands behind a stone: the bed's rider shows no hole. Undo: EveryTickRider.
+- LAND 7'S WEAKER FORM, THE BED'S FIRST SEED: the fastest ride with a hole. Undo: LAND, STRONGER, the seed.
+
+NOT MEASURED: the build, the whole `npm test`, the bots, any ride of the judged set, any picture.
+
+WHAT IS LEFT OF O1848: of the scene's lines nothing found. The other three owners' readers are not mine and not
+read here. src/scenes/level/dev/ride.ts flees the hole too: the dev page's rider, in no game.
+
+Free disk 1,537 MB at 6:26 AM MT.
+
+
 ## O1774, THE MUSTER LINE'S ROW ON A MARCHING TICK: GREEN FOR LAND 1 AS THE TREE STANDS, ONE TEST AND NO CURE (the lead's order of Dec 8, 5:37 AM MT; written Dec 8, 6:02 AM MT by my clock)
 
 THE HAND-IN: c1474555838b75a3e0bff62173cee34c47617419 on scene-dead (pushed as agent/scene-dead), ONE commit over
