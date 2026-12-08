@@ -1,5 +1,238 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 9:17 PM MT: A HAND-IN: THE RECIPES' LINE 5 MENDED IN 15 FILES, ONE sha over the round's sha 1e9f8e59 (the lead's rulings of 8:06 PM (3) and 9:13 PM); and the rulings of 9:13 PM written down
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Branch agent/world-effects-recipes: ONE commit over 1e9f8e59870b4923182d943e909ae6a9c48ce346 (nothing merged into the handed sha; main not merged in). It holds the 15 recipes and this report file, nothing else: no code, no picture, no sheet, no look.
+- MEASURED on this tree, alone: tsc 0; my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/world/bodies/big/crank-over.test.ts, crank-shaft.test.ts, crank-knuckle.test.ts) 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; build 0. The whole npm test NOT run.
+- src/data/MANIFEST.json does NOT move against 1e9f8e59. No stored ride moves (no line of code moves).
+- NO TAKE. Takes 37 in all, none new.
+
+THE MEND (line 5 of each, one line for one line, 15 insertions and 15 deletions): the sentence "Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan." gives way to "Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing." The line's first sentence (which model made the pictures) stands as it was in each.
+THE 15 FILES: assets-src/fx-bell/RECIPE.md, fx-bulwark/RECIPE.md, fx-censer/RECIPE.md, fx-curse/RECIPE.md, fx-fireball/RECIPE.md, fx-flail/RECIPE.md, fx-greatsword/RECIPE.md, fx-horn/RECIPE.md, fx-lance/RECIPE.md, fx-longbow/RECIPE.md, fx-rings/RECIPE.md, fx-status/RECIPE.md, fx-steel/RECIPE.md, fx-sunder/RECIPE.md, fx-trail/RECIPE.md.
+- MEASURED after the mend: no file under assets-src/fx-*, src/world/effects or tests/world/effects holds the old sentence. The same change stood in the scratch commit 6ce55695; here it is laid alone over the round's sha.
+- SEEN, not mine to mend: in my sparse tree 33 recipes of other owners' folders still hold the old sentence (assets-src/body-* 26, floor-* 3, walls-* 2, mount-* 1, rider-* 1).
+
+THE LEAD'S RULINGS OF 9:13 PM, on my mails of 8:35 PM and 8:57 PM
+- THE OGRE'S THREE PUFFS: "the row of 6:47 AM (d) is CLOSED AS A FAULT THAT STAYS, by my word of 8:17 PM on the end of the hunt; nothing more is built for it; it goes to Brandon as a known fault in the status." The dust reads as a cue of his steps, not as a count. Neither offer is built; the dev page's offers stay as the sheet's tools.
+- THE KNIGHT OVER THE DUST ON THE UPRIGHT PHONE: nothing built. THE NOTE: in a real Wrong Foot the knight rides close round him, and on the upright phone he and his wing's sweep stand over the puffs of the second and third step from the trip on (12 of 14 readings of the sheet of 8:57 PM).
+- THE CRANK: (1) the light stays on the bend of the handle on the stronger form's picture, nothing built; whether the cut frames lack the wheel the card names (game-plan/boss-cards/LA1-borderland-keep.md l.48) is the lead's look, not my row. (2) Nothing now for the covered clause on the stronger picture.
+
+## Dec 7, 2026, 8:57 PM MT: A SHEET FIRST: the Ogre's three quick puffs told apart, two offers beside the game as it is (the lead's order of 8:17 PM, QUESTION 2; nothing built, no take, in no round)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Branch agent/world-effects-crank-steep: THE SCRATCH JOIN still, never a hand-in (the second pack 8dfcc4aa over the round's sha 1e9f8e59 over main d84a114e). The stills were drawn on the tree of 1f874946 (the offers' dev tools).
+- MEASURED on the tree of this commit: tsc 0; my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, the three crank tests of tests/world/bodies/big) 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; build 0. The whole npm test NOT run.
+- NO TAKE. Takes 37 in all, none new. The game's painter (src/world/effects/ogre.ts) is NOT edited: the offers stand on my dev page alone.
+
+THE TWO OFFERS (dev page alone: src/world/effects/dev/dev.ts shuffleOfferShot, shuffleOfferSaid; still.mjs --dustticks, --dustoffers)
+- OFFER (i), the lead's: each puff thrown from the FIRST step's ground by its own step's bearing. The first ground is the scene's own word for the first step's item (kept by the page when the scene listed it; held by the script: ONE FIRST GROUND). A run is the steps heard within the rules' window (ogre.wrongfoot_window_s, read by name) turning one way.
+- OFFER (ii), MY PICK, BY SIZE on top of (i): no puff broader than the gap of two neighbours a step apart, 2 x SHUFFLE_DUST.to x sin(ogre.turn_step_deg / 2) = 0.621 of his radius (29.8 px on the computer, 35.9 px on the upright phone); the game's breadth is 1.25 of his radius. No new picture: the same two kept pieces drawn smaller.
+- The page's painter of the offers is a COPY of the game's that takes the breadth; held px for px against the game on every pictured tick at the game's breadth (THE COPY IS THE GAME).
+
+MY RECKONING BEFORE DRAWING (the lead's (ii); the painter's rule laid on the two kept pieces' own shapes, a px a puff's at 0.25 cover; RECKONED, not measured)
+- Offer (i) at the built size, 24 bearings both ways (48): ONE joined shape at every moment in 48 of 48; over half of the newest on the older at some moment in 12 of 48. So a second offer was added.
+- Offer (ii): three shapes two ticks after the third step in 36 of 48; over half of the newest on the older at some moment in 8 of 48 (where the turn folds the throws back on the near side).
+- For the two real rides, of 100 px of the newest on the older at the 4 moments of the six with two or more listed: computer the game 77, 53, 59, 52; (i) 25, 30, 29, 26; (ii) 0, 0, 0, 0; joined shapes the game 1, 1, 1, 1; (i) 1, 1, 1, 1; (ii) 2, 3, 2, 2. Upright phone the game 76, 47, 43, 40; (i) 22, 64, 73, 67; (ii) 0, 20, 50, 41; joined shapes the game 1, 1, 1, 1; (i) 1, 1, 1, 1; (ii) 2, 2, 1, 1.
+
+THE SAME REAL WRONG FOOT as the count of 8:15 PM (held: the rules' trip and the three steps on the count's ticks, turning one way): level 1.3, the real Siege-Breaker Ogre of the rules, seed 20261202; computer trip 13249, steps 13232, 13241, 13249, his bearings -42.0, -11.7, 17.5 degrees, he walked 0.36 and 0.19 L between the steps; upright phone trip 13226, steps 13209, 13218, 13226, bearings 42.6, 71.8, 100.6, walked 0.36 and 0.23 L. 12 ticks pictured a window (the six moments of the count among them), each a cut of 5 L about him, the window's own px (held on the first tick against the whole window).
+
+MEASURED on the stills (assets-src/fx-ogre/trip_offers.py; proof/trip-offers-measures.json)
+- THEY DIFFER: on every pictured tick offer (ii) is not the game and not offer (i) px for px; offer (i) is not the game where a later step's puff is listed, and IS the game px for px where the first step's puff alone is listed.
+- THE SIZE: broadest puff, the body left out: computer the game 60 px, (i) 60, (ii) 31 (the gap 29.8 px and 2 of leave); upright phone the game 72, (i) 73, (ii) 37 (the gap 35.9 px and 2).
+- THE PLACE, computer: PROVEN. The rim of each later puff under (i) fits the rim of its like in the game, moved by the way from its own ground to the first step's as the page says the two points in the picture, within 0.84 px (0 wanted) on 14 of 14 readings (289 whole-px moves tried a reading; on 1 the knight stands over the puff); where nothing stands over the puff the middles of the found px lie within 0.98 px of the same way.
+- THE PLACE, upright phone: NOT PROVEN ON 3 OF 14 READINGS, and I say so in the sheet's head: within 0.79 px on 11 of 14; tick 13236 step 2 fits 4.02 px off (601 px of it seen in the game, 1,965 under (i)), tick 13236 step 3 8.34 px off (276 against 2,261), tick 13242 step 3 2.66 px off (913 against 674). On 12 of the 14 the knight or his wing's light stands over the puff in one of the two pictures (the fight's body is left out of both, the knight is not: my page has no picture without him). The sheet is drawn under DK_SAY_BROKEN=1; without it the script stops there. Middles, where nothing stands over: within 1.2 px.
+- HOW THE PLACE CAME TO BE READ BY THE RIMS, said plainly: my first measure (the middles of the found px) broke on the phone (up to 20.7 px) and on one computer tick (2.81 px), because the knight covers part of the game's puffs. A leave by px seen was tried and DROPPED (a reading with 28 of 100 px seen fitted, one with 31 did not: no honest line). The rims' fit is kept for every reading, the middles only where nothing stands over the puff; the three that do not fit are named, not left out.
+- NOT CUT OFF: no found px of a puff on the rim of a cut. ON THE SHEET: every found px of a puff, under every way, lies inside its true-size cell and its enlarged cell.
+
+SAID, not held (the lead's (iii) and (iv))
+- Newest on the older, of 100 px (the puffs alone against the twin, he in the picture), the moments with two or more listed among the 12 ticks: computer the game 34 to 86, (i) 24 to 38, (ii) 0 to 1; upright phone the game 51 to 85, (i) 26 to 84, (ii) 0 to 62 (62 on tick 13232, 60 on 13233: on this ride the turn folds the later throws back on each other, and offer (ii) too has over half of the newest on the older there).
+- (iv) FROM THE BOOT THAT STEPPED (the middle of a puff's px, the body left out, in his radii; l.41 says dust under the boot): the game 0.11 to 0.65 on the computer and 0.16 to 0.97 on the phone (the high ones where the knight covers part of the puff); under (i) and (ii) the first step's puff as the game's, the later ones 0.64 to 1.34 (computer) and 0.69 to 1.39 (phone): he walked on, the dust stays at the first ground. UNDER NEITHER OFFER DOES THE LATER DUST LIE UNDER THE BOOT.
+- (iv) BEHIND HIS BODY (px found with the body left out and not found with him in, of 100): computer at most 4 under every way; upright phone at most 23 in the game, 31 under (i), 19 under (ii). No puff falls wholly behind him.
+
+MY LOOK (each sheet whole, then by quarters at the file's own px) and what a fresh eye would fault, by the kinds of kit/FAULTS.md
+- The game as it is: ONE pale cloud at his boots at every moment, as the lead saw.
+- Offer (i): ONE cloud at every moment in both windows, longer than the game's (a smear to his off side). One thing reads as another: the count still reads as one cloud.
+- Offer (ii): on the computer three small pale bits at ONE moment of the six (tick 13251), two at 13245, 13255 and 13259, one at the first and last; on the upright phone never three (one or two bits, the knight and his wing's light over the place). One thing reads as another: the bits read as pale flecks or pebbles on the floor, not as dust of a step; empty or unfinished: about 30 px of soft grey with the even grey edge, beside the pale swirls of the floor.
+- THE END OF THE HUNT, by my pick, and the sheets' heads say it: but for that one moment of (ii) on the computer neither offer shows three shapes at true size; and both take the dust away from the boot that steps (l.41). The row of 6:47 AM (d) stays OPEN by my pen until the lead's word closes it as a fault that stays.
+- A finding of the same ride for the lead: in a real Wrong Foot the knight rides close round him, so on the upright phone the knight and his wing's sweep stand over the puffs of the second and third step from the trip on (12 of 14 readings covered).
+
+SHEETS (assets-src/fx-ogre/proof/ and out/work/mail)
+- "Dusk Knight - The Ogres three quick puffs told apart, two offers beside the game as it is, the same real Wrong Foot, computer at true size and enlarged, a sheet first - tree 1f874946 over main d84a114e - 1882x1984.png" (2,026,195 B): cells 2.6 by 2.4 L at 100 percent, 1.7 L enlarged 2 times.
+- "... upright phone at true size and enlarged, a sheet first - tree 1f874946 over main d84a114e - 1750x1939.png" (2,572,668 B): at the computer's cut the sheet was 3,790,894 B, over the cap; cells 2.2 by 2.0 L, 1.3 L enlarged (DK_CELL_OF=phoneUpright:2.2x2.0x1.3; said in the sheet; every puff's px still inside, held).
+
+PICKS (assets-src/fx-ogre/trip_offers.py, each marked there): FOUND 8 and SLACK 2 (the count's); PLACE_LEAVE 2.0 px; COVER 0.9; FIT 8 px each way; CUT 2.6 by 2.4 L, NEAR 1.7 L, ENLARGE 2, LOW 8 px; the phone's cut by DK_CELL_OF; RECKON_AT 0.25. Offer (ii)'s breadth is no typed number: it is reckoned from SHUFFLE_DUST.to and ogre.turn_step_deg (game-plan/boss-cards/LA1-borderland-keep.md l.37).
+
+NOT DONE: nothing built for the game; no film (stills alone, so nothing said of motion); iPad and sideways phone not pictured; the knight not left out of a picture (my page cannot), so the phone's place stays unproven on three readings.
+IF AN OFFER WERE TAKEN (my pick: none): the scene would have to hand the run's first ground in the puff's item (a line for kit/REQUESTS.md through the lead); nothing asked now.
+
+## Dec 7, 2026, 8:34 PM MT: A LOOK: the Quarrelmaster's crank glint ON THE STRONGER FORM'S PICTURE, a stand-in on my dev page alone (the lead's ruling of 8:06 PM (1) and order of work of 8:17 PM; no hand-in, in no round, nothing built for the game)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Branch agent/world-effects-crank-steep: THE SCRATCH JOIN still, never a hand-in (the second pack 8dfcc4aa over the round's sha 1e9f8e59 over main d84a114e). The stills were drawn on the tree of 29c2cb9b (the stand-in's dev tools).
+- MEASURED on the tree of this commit: tsc 0; my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, the three crank tests of tests/world/bodies/big) 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; build 0. The whole npm test NOT run.
+- NO TAKE. Takes 37 in all, none new.
+
+WHAT THE STAND-IN IS (dev page alone; public/assets and src/world/sheets/packs.json never touched)
+- still.mjs --strongerpart <part> (with --packed): the part WHOLE (part.json and further.json, src/world/bodies/big/whole-part.mjs) is packed by the game's own packer from a scratch folder under --out that holds this part alone, and the stronger form's 26 frames (dread*, edge-dread*) are listed in the COPIED pack of that run. PROVED before the listing: the scratch's px per L IS the game pack's (98.534446), and all 52 frames the game's pack holds of the part have the same size and anchor in the scratch.
+- still.mjs --crankstronger / dev.ts crankStronger(on): under the page's wrap his item is handed on with the stronger form's picture asked (STRONGER_PICTURE of src/world/bodies/big/big.ts). The pictures named game* stay the game itself (the plain picture, as the game asks and holds it today); built*, bare* and twin show the stand-in. The glint is the game's own painter's, unchanged: no line of the game is edited.
+- The same two fights as the look of 7:51 PM: level 1.6, the page's rider, the Longbow, seed 20261202; computer ticks 30502 to 30567 (spin 30504 to 30563, the layer aimed down to 30531), upright phone ticks 31045 to 31086 (spin 31047 to 31082, aimed down to 31074).
+
+MEASURED ON THE STILLS (assets-src/fx-crank/crank_wired_look.py with DK_STAND=1, then crank_steep_look.py with DK_STAND=1; proof/crank-stronger-stand-in-*.json)
+- THE STAND-IN IS NOT THE GAME px for px on every tick: 8,429 to 9,352 px differ on the computer, 9,861 to 30,123 on the upright phone. The wrap says the stronger form's weapon on 60 of 60 and 36 of 36 ticks of spin.
+- THE PLACE (0 px from the knuckle wanted): as drawn 0.875 px at the most under on and 0.996 under reduced and off on the computer (the piece's own lean 0.698 px); 0.84 and 0.82 px on the phone (its lean 0.842 px).
+- THE PLACE'S HOLD BREAKS BY THE CLAUSE OF 7:02 PM: 45 of 180 pictures of spin are covered on the computer and 15 of 108 on the phone, each over a tenth. What covers: one to five pale px of the stronger picture's OWN handle (its highlight) and of a gem lying by it, under the light. Their raw offsets reach 0.819 and 0.807 px. The measure's pick (WHITE 555) is left as it is: so the place is NOT PROVEN on this picture, and both sheets say so in their heads.
+- Reduced IS off px for px on 66 of 66 ticks on the computer; on 33 of 42 on the phone. The 9 that differ are not the glint: the knight's own arrow's hit spark and the body's pale flash on a hit, the same in the game's own pictures (2,020 and 15,635 px on ticks 31047 and 31084).
+- The other holds (the cut, no spin, the hook off, the twin, the stand-in) broke nowhere. ONCE is not asked of a stand-in (the game's own pictures hold the plain form).
+
+WHAT A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md; no number given)
+- does not match the ruling's words: the stronger layer as painted holds a bent HANDLE and NO WHEEL; the light lies on the knuckle the layers' book tells for it, which is the handle's bend. "The wheel at its side" (6:53 AM) cannot be met by this picture.
+- one thing reads as another: on the first tick of spin the light's middle lies two or three px off the wood, in the open of the bend, and reads as a spark in the air beside the handle; by a third of the way it lies on the wood.
+- flicker or pop: on the phone the spin is cut short by the rules (25 ticks left) and the light goes from 554 of 765 to nothing in one tick (the one-step end, ruled 8:06 PM (2): nothing built).
+- empty or unfinished area, of the SHEET: the bigger bow leaves the true-size cell at its left edge on some columns; a wide empty gutter left of the first column.
+- nothing of the kind "parts pass through each other": the light lies over the handle and under nothing.
+
+THE SHEETS (assets-src/fx-crank/proof/, the game as it is above, the stand-in below; made by crank_steep_look.py, which dies where the stand-in IS the game on a shown tick)
+- "... computer at true size and enlarged, a look - tree 29c2cb9b over main d84a114e - 2262x1745.png" (1,520,292 B): reduced and off share ONE row at true size, being the same px for px on every tick and cell (the enlarged rows keep all three).
+- "... upright phone at true size and enlarged, a look - tree 29c2cb9b over main d84a114e - 2255x2163.png" (2,764,657 B): cells of 2.0 by 2.5 L in place of 2.4 by 2.9 (the sheet was 3,548,522 B, over the cap, at the larger).
+- The script was changed for a stand-in alone: a sheet may be drawn with the place's hold broken BY ITS COVERED PICTURES and then says NOT PROVEN in its head; every other broken hold still stops it, and any on the game's own looks.
+
+THE OGRE'S SHEET (ruled 8:17 PM), MY RECKONING BEFORE I DRAW (the painter's rule and shares of ogre.ts, the two kept pieces' own shapes from the pack, 30 degrees a step, steps 9 and 8 ticks apart, 24 bearings both ways; not measured on a still)
+- OFFER (i), each puff thrown from the first step's ground by its own step's bearing, at the built size: ONE joined shape at every moment in 48 of 48 cases; over half of the newest on the older at some moment in 12 of 48.
+- So a SECOND offer is added, BY SIZE, on top of (i): each puff no broader than the gap between two neighbours a step apart at the throw's end (0.621 of his radius, reckoned from the data's turn step and the built throw; nothing typed): three shapes two ticks after the third step in 36 of 48 cases; over half at some moment in 8 of 48 (where the near-side fold lays two steps on one another).
+
+NOT DONE: the Ogre's sheet; the recipes' mend into the next sha (15 files, named then); the keg-shadow item; the paler wing's sheet.
+
+## Dec 7, 2026, 8:14 PM MT: A LOOK AND A COUNT: the Ogre's three quick puffs in a REAL WRONG FOOT, computer and upright phone (the lead's row of 6:47 AM (d), named NEXT at 7:02 PM and 8:06 PM; no hand-in, rides in no round)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Branch agent/world-effects-crank-steep: THE SCRATCH JOIN still, never a hand-in (the second pack 8dfcc4aa over the round's sha 1e9f8e59 over main d84a114e). The stills were drawn on the tree of b7dbc501 (the count's dev tools). NOTHING BUILT INTO THE GAME for this count.
+- MEASURED on the tree of this commit: tsc 0 (on b7dbc501; this commit adds no .ts); my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, the three crank tests of tests/world/bodies/big) 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; build 0. The whole npm test NOT run.
+- NO TAKE. Takes 37 in all, none new.
+- THE KICK COUNTED IS THE BUILT ONE OF 1e9f8e59, taken for the round after and NOT ON MAIN YET: so "after the row lands" is not met by main; the count is of the tree that will land.
+
+HOW A REAL WRONG FOOT WAS GOT (no stored ride, none stored by me)
+- The page's own rider on level 1.3, seed 20261202, the real Siege-Breaker Ogre of the rules, kept alive by the contract's test switch; from tick 12800 the page steers the rider round the fight's body (dev.ts, round; ROUND_L 1.5 is a PICK of the dev page, by the card game-plan/boss-cards/LA1-borderland-keep.md l.39).
+- The trip is the RULES' OWN (beat B017, heard by the page), the three steps the rules' own (beat B016). Computer: trip on tick 13249, steps on 13232, 13241, 13249. Upright phone: trip 13226, steps 13209, 13218, 13226. 9 and 8 ticks apart; the rules' window is 60 ticks (read from src/data by name). All three turn one way; the third step and the trip fall on ONE tick. The scene listed ONE ring a step.
+- Other real trips heard (not drawn): computer from tick 15400 at 15590 and 16591; phone from 12800 also at 14044. On the phone from 15400 none: the rider was pressed at the field's edge.
+
+THE COUNT (MEASURED by assets-src/fx-ogre/trip_count.py on the stills themselves; it breaks where a hold fails; the measures in assets-src/fx-ogre/proof/trip-count-measures.json)
+- EVERY HOLD STANDS in both windows: the game is not its twin (the same tick, the dust painted by nothing) on every tick a puff lives; each puff drawn alone IS the game where one is listed; game IS twin outside 4 radii; the cut is the window's own px.
+- EACH PUFF FOUND ALONE on 23 of the 24 ticks it is listed (on the last tick of its life it is gone).
+- THE BREADTH WITHIN HIS BOOTS: computer broadest 60, 60, 59 px against 76.8 px; phone 72, 70, 71 px against 92.6 px (the boots' share read from ogre.ts).
+- THREE LISTED AT ONCE on 7 ticks in each window (the life, 24 ticks, read from src/data).
+- NONE WHOLLY INSIDE ANOTHER. BUT THEY RUN TOGETHER: where two following puffs stand at once and both are young (17 ticks a window) their middles lie 0.05 to 0.49 of his radius apart on the computer (2.2 to 23.3 px), 0.09 to 0.64 on the phone (5.1 to 37.1 px); 34 to 86 of 100 px of the newer lies on the older (computer), 47 to 85 (phone).
+- A count of pale cores was tried and dropped: one soft puff alone breaks into three by it.
+
+WHAT A FRESH EYE WOULD FAULT (seen by me on the stills at true size and enlarged; kinds of kit/FAULTS.md; no number given)
+- ONE THING READS AS ANOTHER: the three puffs read as ONE pale cloud at his boots that is fed three times, not as three puffs. A fresh eye does NOT count three on a still. By measure the count stands; by eye it does not.
+- The two named faults that stay are seen here too: the even grey edge softer than the bodies' outline; the puff like the floor's pale swirls on a still (on these floors the swirls lie right beside it).
+- NOT SEEN IN MOTION: no film made (in motion three pulses a sixth of a second apart may be felt though the stills run together: UNKNOWN).
+
+THE CAUSE (RECKONED by the script from the items' own words by the painter's rule and shares of ogre.ts; not measured on a still)
+- He WALKS toward the rider between the steps (0.36 L and 0.19 L on the computer, 0.36 L and 0.23 L on the phone) while he turns, and the throw to his near side turns with him: the three throws land on nearly one place of the ground. Computer 0.02 L and 0.18 L apart, phone 0.06 L and 0.15 L apart; a puff is up to 0.75 L broad.
+
+MY PICK (nothing built): the row of 6:47 AM (d) stays OPEN by my pen in work/OWED.md (the mapper's file, not written by me). ONE sheet first, on the lead's word alone, of one offer by which the three are told apart in a real Wrong Foot: each puff's place stepped on round him by the step's own turn from the first step's ground, not thrown anew from his moving ground. No new take.
+
+THE SHEETS (assets-src/fx-ogre/proof/; looked at by me whole and by parts: no text clipped or overlapping)
+- Dusk Knight - The Ogres three quick puffs counted in a real Wrong Foot, the game beside its twin, computer at true size and the place enlarged, a look - tree b7dbc501 over main d84a114e - 1880x984.png
+- Dusk Knight - The Ogres three quick puffs counted in a real Wrong Foot, the game beside its twin, upright phone at true size and the place enlarged, a look - tree b7dbc501 over main d84a114e - 1970x1132.png
+- Six ticks a sheet: 4 ticks after step one and two, 2, 6, 10 and 16 after step three; three rows: no dust, the game, the game's dust place enlarged 2 times each px a square.
+
+THE STILLS' ORDERS (the flags as my notes hold them and as the stills' own facts say; the typed line was kept in no log; the folders removed after the sheets)
+- node src/world/effects/dev/still.mjs --windows wide --level 1.3 --zoom 0.75 --packed public/assets --round 12800 --dustride 13228:48 --dustages all --dustonly --dustbox 9 --out out/work/tr_w
+- the phone the same with --windows phoneUpright --dustride 13205:48 --out out/work/tr_p
+- DK_MAIN=d84a114ef638213131950148c2f37b699f84ab89 DK_HEAD=b7dbc50138f3585a7753418ceff81d1314e17a08 DK_JOIN="..." python3 -u assets-src/fx-ogre/trip_count.py
+- PICKS of the script, in its head: FOUND 8, FAR 4.0 radii, WHOLE 0.75, SLACK 2, CUT 3.0 L, NEAR 1.5 L, ENLARGE 2, the six ticks shown.
+
+THE DISK: at 7:58 PM my whole-window stills (1,960 MB) filled the disk to 12 MB free and my still job died; I removed only my own out/work/tr_* folders and told the lead at 8:02 PM. THE CURE, built: --dustbox cuts each still to a square about the fight's body (693 MB for the two windows in place of 1,960 MB and more); free space is read before each still job.
+
+RULED 8:06 PM, received: (1) the stronger form: a stand-in on my dev page alone, after this count, in no round; nothing built for the game; (2) the one-step end: nothing built; (3) the recipes: l.5 of the 15 files mended alike (in 6ce55695), to be named in my next hand-in.
+
+NOT DONE: the stronger form's stand-in on my dev page (next); no film of the Wrong Foot; iPad and sideways phone not drawn; the dev stand-in withOgreDust still stands on the page.
+
+## Dec 7, 2026, 7:51 PM MT: A LOOK: the crank glint at a STEEP AIM DOWN and in the STRONGER FORM'S FIGHT, Flashing on, reduced and off, computer and upright phone, true size and enlarged; the last part of the window (the lead's row of 7:02 PM; no hand-in, rides in no round)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Branch agent/world-effects-crank-steep: A SCRATCH JOIN, never a hand-in. The second pack 8dfcc4aa7e5ea494206edc4d6c5d91445dd22b93 merged over agent/world-effects-crank-four 12fbb2ba (which holds the round's sha 1e9f8e59 over main d84a114e); merge commit 4b2eb79a; the stills were drawn on the tree b79f7b05.
+- THE JOIN DID NOT CLASH (MEASURED: git said "Automatic merge went well", no file mended by hand; tsc 0 on it). src/data/MANIFEST.json differs between 12fbb2ba and the join (6 lines, the second pack's).
+- MEASURED on the tree of this commit: tsc 0; my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, the three crank tests of tests/world/bodies/big) 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; build 0. The whole npm test NOT run.
+- NO TAKE. Dev alone: nothing built into the game. The page's own rider, the Longbow, seed 20261202, the pack of the join (public/assets, not committed by me), --zoom 0.75.
+
+WHAT THE FOUR SHEETS SHOW (assets-src/fx-crank/proof/, made by assets-src/fx-crank/crank_steep_look.py; the measures in crank-steep-look-measures.json, the holds tick by tick in crank-steep-look-<fight>-<window>-holds.json)
+- Each sheet: seven ticks across (the first tick of spin, a third into the layer aimed down, its last tick, the first tick of the level layer, the tick before the last of spin, the last tick of spin, the first tick of no spin), Flashing on, reduced and off down, once at the stills' own px and once about the knuckle enlarged 6 times with each px a square.
+- THE PLAIN FORM'S FIGHT, LA1.4: computer ticks 13317 to 13352 (36 ticks of spin; the layer aimed down to 13344, the level layer after), his aim 80.6 degrees (90 is straight down the screen); upright phone the same ticks.
+- THE STRONGER FORM'S FIGHT, LA1.6: computer ticks 30504 to 30563 (the whole 60 ticks; the layer aimed down to 30531 at 82.6 degrees, the level layer to 30539, then his facing turns over), upright phone ticks 31047 to 31082 (36 ticks, the aim 61.8 degrees: the phone's steeper window of that ride stands at the screen's right edge and was not used).
+
+THE STRONGER FORM IS DRAWN BY NOTHING ON THIS JOIN (MEASURED), so "on the stronger form the glint lies on the wheel at its side" (6:53 AM) cannot be looked at yet
+- The second pack holds the four pictures of the bow aimed down and NO picture of the stronger bow (0 names beginning dread in public/assets/la1/pack.json; they stand in assets-src/body-la1-brigand-quarrelmaster/further.json, not packed by the ruling of Dec 5 8:48 PM), and the scene asks no stronger picture of a boss that is no lord (src/scenes/level/model.ts l.2988, its own NOT DONE). The page's facts say it on every tick of LA1.6: picture none, stronger asked no, stronger held no; his item says the stronger form's weapon on 0 of the ticks of spin.
+- So both LA1.6 sheets show HIS PLAIN PICTURE in the stronger form's fight, and each column says so ("stronger weapon said: no").
+- MY PICK, not built: a stand-in on my dev page alone (the dread pictures listed into a scratch copy of the pack, the page's wrap asking the stronger picture), after the three puffs; or wait for the scene's key and the pack. Asked of the lead in the mail.
+
+MEASURED ON THE STILLS (the script breaks if any fails)
+- The stills differ: on every shown tick of spin the game's picture is NOT the body with the hook off, under on, under reduced and under off; on the shown tick of no spin the game IS that body px for px under each. On against off differs on 36 of 36 ticks of spin (plain, both windows), 60 of 60 (stronger computer), 36 of 36 (stronger phone).
+- The built stand-in IS the game px for px under on, reduced and off in all four sets (0 of 765 apart), so the place read from the drawn stand-in is the game's.
+- THE PLACE, read from the DRAWN picture (0 wanted from the knuckle the page says): at the most 0.791 px on / 0.797 px off (plain computer), 0.977 px off (plain phone), 0.813 px on / 0.957 px off (stronger computer), 0.825 px on / 0.875 px off (stronger phone). The piece's own lean in its file is 0.698 px (computer) and 0.842 px (phone) of that, so what is left over is under a third of a px.
+- COVERED AND NOT READ (the ruling of 7:02 PM): 9 of 108 pictures in each plain window, 0 in both LA1.6 windows. What covers them, seen by me enlarged: THE KNIGHT'S OWN ARROW, a pale shaft and fletching, crosses the knuckle at ticks 13341 to 13343; the raw offsets there are up to 2.05 px (computer) and 2.32 px (phone) under on. Under a tenth of a window's pictures, so the script does not break.
+- A PICK MADE AFTER THE DATA WAS SEEN, said plainly: the script's "white" threshold is 555 of 765 for this look (crank_wired_look.py reads it from DK_WHITE; it stays 700 by default). At 700 the place broke on the arrow's ticks; the palest px of the light's core on other ticks is 546 or 547 under off.
+- REDUCED IS OFF px for px wherever no hit of the knight's lies near: 66 of 66 pictures (stronger computer). Where the two differ it is the boss's pale hit pulse, not the glint: plain computer 13 of 42 pictures (ticks 13331 to 13338 and 13352 to 13356; his hp fell at 13331 and 13352), plain phone 8 of 42 (13331 to 13338), stronger phone 9 of 42 (31045 to 31050, 31084 to 31086; his hp fell at 31084). On the plain computer sheet the last two columns hold that pulse: the body stands pale under on and reduced there, and that is not the glint.
+- The light's greatest change of a px (of 765) over the ticks of spin: on 520 to 705 (the twinkle), off 454 to 480 (the steady glint alone).
+
+THE LAST PART OF THE WINDOW, WHERE THE STEADY LIGHT DIES (MEASURED)
+- THE WHOLE 60 TICKS (LA1.6, computer): the steady light dies over the window's last quarter, 15 ticks (crank.ts, CRANK_GLINT.steadyFade), tick by tick under off: 464, 440, 407, 377, 334, 308, 278, 249, 223, 186, 152, 123, 92, 62, 29, then none. Under on the last twinkle ends inside it: 704, 702, 700, 665, 644, 573, 470, 351, 222, 187, 147, 112, 72, 37, then none. No step of more than 44 of 765 under off.
+- THE 36-TICK WINDOWS (LA1.4 both windows; LA1.6 phone): his item stops saying spin with 25 of the rules' ticks left, where he opens and his picture changes whole to the kneeling one, so the fade never begins and the light goes from full to none in ONE tick: 13352 to 13353 off 471 to 0 (on 520 to 0); 31082 to 31083 off 472 to 0 (on 558 to 0).
+- MY PICK: nothing built. His whole picture changes in that same tick, so the light leaves with the handle it lay on; a cure would need the scene to tell the item how many ticks the spin has left to the opening, and that is a row for the scene, asked only if the lead wants it.
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number given)
+- flicker or pop: the light out in one tick in the 36-tick windows (above); and within a window his facing turns over while the aim stands (30540: the knuckle leaps some 80 px in one tick) and the glint leaps with the handle. The second is the body's, not the light's.
+- one thing reads as another: at true size under reduced and off the steady glint is a small pale cross some 10 px across on the computer; beside the knight's pale arrow at the knuckle (13341 to 13343) the two run together.
+- does not match the approved picture: the stronger form's fight shows the plain bow (above).
+- Not faulted by me at the steep aim: the light lies on the handle's knuckle on the layer aimed down as on the level one, in both windows, and is not cut by the body.
+
+PICKS: CELL_L 2.4 by 2.9, NEAR_L 0.5, ENLARGE 6 (crank_steep_look.py, its head); DK_WHITE 555 for this look (crank_wired_look.py); the ticks shown (the seven named above).
+
+THE RECIPES (the lead's line of 7:17 PM): line 5 of assets-src/fx-status/RECIPE.md mended to say the hold ended with Partner's ruling of Dec 4, 2026 and the rest of Decision 132 stands. THE SAME LINE STOOD IN 14 MORE of my recipes (bell, bulwark, censer, curse, fireball, flail, greatsword, horn, lance, longbow, rings, steel, sunder, trail) and is mended the same way in each: MY PICK, the lead named fx-status alone; a no sets the 14 back. The mend sits on this scratch branch and is carried by cherry-pick into my next hand-in.
+
+NOT DONE: the stronger form's own picture with the glint on the wheel (nothing draws him); the iPad and the sideways phone (not asked); no film. The stills' folders are removed (the sheets and the measures are kept).
+
+## Dec 7, 2026, 7:00 PM MT: MADE READY FOR THE CUT WITH A STEEP AIM DOWN AND THE STRONGER FORM (the lead's row of 6:25 PM; waits on the second pack): the ticks found, and one field more in the page's scan
+
+Nothing drawn, nothing mailed: a note for the cut, pushed so that it is not lost. Branch agent/world-effects-crank-four, over 55d55a1b.
+- THE PAGE'S SCAN SAYS HIS AIM NOW (src/world/effects/dev/dev.ts, watchCrank, CrankTick.aim: his aim as the scene reads it for his item's `angle`, the rules' own Enemy.act.dir; read, never written), so the ticks of a steep aim down are found by a ride with no picture drawn. Dev alone. MEASURED on the tree of this commit: tsc 0; my list with the three crank tests 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; build 0.
+- NO STORED RIDE HOLDS THE QUARRELMASTER'S STRONGER FORM (MEASURED by reading replays/README.md and src/data/levels.json): the stored rides are of LA1.1 (four), LA1.5 and LA7.5; he is the stronger form in LA1.6 (the second fight) and LA1.8 (the last) alone. MY PICK: the page's own rider on LA1.6 (seed 20261202, the Longbow, as the film's ride of LA1.4): MEASURED by a scan, it lives to his fight (his body stands from tick 27,534 and falls at 36,857) and hears 11 windows of spin.
+- THE TICKS (the computer's ride; each window is ridden again and a ride may differ, as the film's did): THE PLAIN FORM, LA1.4: ticks 13317 to 13352, the aim 81 degrees (90 is straight down) through all 36 ticks. THE STRONGER FORM, LA1.6: ticks 30504 to 30539 the aim 82 degrees, then 30540 to 30563 turning from 134 to 150 (the level layer on a slant): one window that holds both of his layers; and 31071 to 31106 at 89 degrees.
+- WHAT THE PACK OF main d84a114e SHOWS THERE (facts alone, no picture): on LA1.6's ticks 30504 to 30531 the bodies' book names the down layer's four pictures and the knuckle is told on each, but the page says the plain form: the pack holds no picture of the stronger bow, so his body falls back to the plain one (the bodies' own rule, strongerLaid). The cut waits on the second pack for that reason alone.
+- A THING SEEN IN THE FACTS, not looked at in a picture, for the giants' painter's knowing when the cut is made: within one window of spin his facing turns over while the aim stands (LA1.4, tick 15365: the knuckle's place leaps from x 1021 to 1126 px in one tick with the aim still at 34 degrees; LA1.6, tick 30504). The glint leaps with the handle, as it must; whether the turn reads as a pop is for the cut to show.
+
+## Dec 7, 2026, 6:51 PM MT: A LOOK: the page with no draft in THE FOUR WINDOWS (the lead's row of 6:25 PM; dev alone, no take, nothing built into the game; rides in no round)
+
+THE RULING (the lead, Dec 7, 6:25 PM MT): the ONE sha 1e9f8e59870b4923182d943e909ae6a9c48ce346 TAKEN for the round after (form clean; he joins the giants' painter's head 752ce989 beside it). "Your read of the offset stands: the anchor is on the bend, the lean is the pieces own light, nothing to cure." The red of the look's first run and my two picks noted; the trip's seven stand as working picks until he has looked at them. "NEXT ROW, dev alone, no take, nothing built into the game: the page with no draft drawn on the iPad and on the phone held sideways too, the same holds as on the computer and the upright phone, so that the proof stands in the four windows; then, when the second pack is in (its builder forecasts about 7:15 PM), the cut with a steep aim down and the stronger form."
+
+THE TREE: branch agent/world-effects-crank-four, cut at 1e9f8e59 (nothing merged into the handed sha). Two paths over it besides this report: assets-src/fx-crank/crank_wired_look.py and proof/crank-wired-look-measures.json (now the four windows in one file, written by one form of the script). NO TypeScript and no file of the page is touched: the pictures are drawn by 1e9f8e59's own page (945e67e8's code), so tsc, the list and the build stand as measured there (49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; tsc 0; build 0) and were not run again. MANIFEST does not move; no ride stored.
+
+THE STILLS: the film's own ride (level 1.4, the Longbow, seed 20261202), 76 ticks from 16264, 7 pictures a tick (`game`, `built`, `bare`, `twin`, `gameoff`, `builtoff`, `bareoff`), each cut at true size. The iPad's and the sideways phone's boxes were picked from a first run with no box (the facts alone): 980,448,572,398 and 1238,296,510,364 (2 L of leave to each side of his feet and the knuckle over the 76 ticks, 1.8 L above the knuckle, 0.8 L under his feet); the twin's nearest changed px to a cut's rim: 49 px (MEASURED on every fifth tick of those two windows), so the weapon's whole picture lies in each cut; whether his whole body does is neither measured nor looked at by me (I looked at the px about the knuckle alone), and no hold of the look rests on it. The computer and the upright phone were drawn again, so that all four are read by the same script. Two still jobs at once, beside no tsc or test.
+
+MEASURED on the drawn pictures; EVERY HOLD STANDS IN THE FOUR WINDOWS (60 ticks of spin and 16 of none in each, Flashing on and off):
+| window | px a L | `built` from the game, of 765 (0 wanted) | hook off IS the game on the 16 of no spin | the piece's reach, px | the twin off the hook-off body: middle tick / most, px | THE OFFSET of the glint as drawn from the knuckle the game says, at the most, on / off (0 wanted) | the middle picture's offset | the piece's own lean at this size |
+|---|---|---|---|---|---|---|---|---|
+| computer 1920x1080 | 80.0 | 0 | yes | 31.7 | 5,002 / 5,143 | 1.021 / 0.933 px | 0.54 px | 0.698 px |
+| iPad 2048x1536 | 98.5 | 0 | yes | 38.6 | 7,534 / 7,760 | 0.892 / 1.077 px | 0.63 px | 0.860 px |
+| upright phone 1179x2556 | 96.4 | 0 | yes | 37.8 | 7,173 / 7,430 | 0.900 / 0.997 px | 0.67 px | 0.842 px |
+| sideways phone 2556x1179 | 87.7 | 0 | yes | 34.6 | 5,994 / 6,156 | 0.826 / 1.099 px on the 117 pictures read | 0.60 px | 0.766 px |
+The lean is the same in all four: the mean of the pictures read is 0.15 to 0.17 px right and 0.42 to 0.52 px up, the piece's own light off its anchor (the entry of 6:23 PM below). No whole white twin on the ticks after a hit in any window.
+
+FOUND BY THIS LOOK, AND WHAT I DID WITH IT, plainly. On the sideways phone the first run broke THE PLACE on 2 of the 240 pictures of spin: ticks 16274 and 16276 under Flashing on, 1.345 and 1.453 px from the knuckle. LOOKED AT by me (the game and the hook-off picture of ticks 16273 to 16275 about the knuckle, eight times enlarged, and their difference): on those ticks THE KNIGHT'S OWN SHOT'S PALE TRAIL crosses his face and the handle; where the trail is already white the glint's light cannot rise, the drawn change has a notch along the trail and its middle is pushed aside. MEASURED: on ticks 16274, 16275 and 16276 under Flashing on the hook-off picture holds 29, 24 and 29 px at 700 of 765 or more within 0.1 L of the knuckle; no other picture of the 480 holds one. (On the computer the greatest offset of all, 1.021 px, is the same tick 16274, with no px white enough to count.) So the script now reads THE PLACE only where the paint under the glint is not already white: a covered picture is counted and named with its raw offset, the hold is not asked of it, and a window with more than a tenth of its pictures of spin covered breaks the hold. 3 of 480 are covered, all three named in the measures. This is a change of a hold after a red, the second in this look: said so that it can be read against. It is a thing of the measure, not of the glint: the glint is laid at the knuckle on those ticks as on the others (the game's own word, the same anchor).
+WHAT A FRESH EYE WOULD FAULT on those three ticks (kit/FAULTS.md's kinds; no number): nothing of the glint's own; the knight's shot's trail passes in front of the Quarrelmaster's face and hides half the glint for three ticks, which reads as the shot's own light and is the game as it is.
+
+PICKS (5, of the look's script, none of the game): assets-src/fx-crank/crank_wired_look.py l.62 PLACE_LEAVE, l.63 WHITE, l.64 CORE, l.65 COVERED_MOST, l.66 TWIN_MOST.
+NOT DONE: the cut with a steep aim down and the stronger form (waits on the second pack); the three quick puffs counted in a real Wrong Foot.
+THE DISK: 2,212 MB free at the last reading before the stills; the stills removed.
+
 ## Dec 7, 2026, 6:23 PM MT: THE ONE SHA FOR THE ROUND AFTER: the Ogre's trip merged in, and the dev draft of the crank glint's offers removed with the page's ways that laid it (the lead's order of 6:10 PM)
 
 THE ORDER (the lead, Dec 7, 6:10 PM MT): "THE OFFERS ARE CLOSED. YES, the draft goes, with the ways of the page that lay it. The films and sheets stay as proof; the report names the last sha their scripts run on. ORDER: ONE sha for the round after, over 68ed45ff, with the Ogres trip 5c34df2c2f8ad8a481aea1d9ca36109a8c1d4e27 merged in (no rebase, no force) and the draft removed; your list green, tsc 0, build 0; no picture source in it." Rev 3 68ed45ff RECEIVED, its form check clean; my slip of the 3:23 PM film's proof received as said, "not made again is the cure"; the steep aim down and the stronger form wait on the pack.
