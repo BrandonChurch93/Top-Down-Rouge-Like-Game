@@ -277,6 +277,10 @@ export interface Asked {
   foeWay?: 'step' | 'even' | 'foot';
   /** Of the lay `status` alone (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): true, in place of the twelve bodies the groups of foes that stand as near as the rules keep them; `same` (MARKS 162), its groups of neighbours that carry the same words; `huddle` (MARKS 163), its huddles of three and of twelve. */
   close?: boolean | 'same' | 'huddle';
+  /** Of the lay `status` (dev/status-huddle.ts; MARKS 163, an offer): true, the rows that would lie on each other laid as one row, each word once. */
+  huddle?: boolean;
+  /** Of the lay `status` (dev/status-hand.ts, sizeOverFoe; MARKS 163, an offer): `chip`, the marks over plain foes at the chip's size where that is the lesser. */
+  foeSize?: 'chip';
   /** With `close`: the words of the body of this place in the lay's list alone; left out, of every body. */
   only?: number;
   /**
@@ -681,9 +685,9 @@ export function packState(asked: Asked, aspect: number): PackState {
       // Where the window looks, the knight's place, then every walker's.
       return { state, tick: tick + walk, at: [walked.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...walked.bodies] };
     }
-    if (asked.close === true || asked.close === 'same') {
+    if (asked.close === true || asked.close === 'same' || asked.close === 'huddle') {
       // Foes that stand close (dev/status-lay.ts, STATUS_CLOSE): where the window looks, the knight's place, then every body's.
-      const near = layStatusClose(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.only, asked.close === 'same');
+      const near = layStatusClose(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.only, asked.close === true ? 'groups' : asked.close);
       state.view.x = near.middle.x;
       state.view.y = near.middle.y;
       return { state, tick, at: [near.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...near.bodies] };

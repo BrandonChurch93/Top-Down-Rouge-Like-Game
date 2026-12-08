@@ -192,22 +192,28 @@ export const STATUS_CLOSE = {
  * Lays the groups of STATUS_CLOSE above the knight, who stays where the fixture put him, with their words
  * (`words` false: none; `only`: the words of the body of that place in the list alone, for a still of one
  * row with nothing of another's over it), and gives where the window looks and every body's place, in the
- * list's order. `stacks` true: the bodies' stacks are handed too (statusStacksOf), for Chill's pips. `same`
- * true (MARKS 162): the groups of STATUS_CLOSE.same in their place.
+ * list's order. `stacks` true: the bodies' stacks are handed too (statusStacksOf), for Chill's pips. `list`
+ * (CLOSE_LISTS): which list of STATUS_CLOSE; none, the groups of MARKS 161.
  */
-export function layStatusClose(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false, only?: number, same = false): { middle: Vec; bodies: Vec[] } {
+export function layStatusClose(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false, only?: number, list: CloseList = 'groups'): { middle: Vec; bodies: Vec[] } {
   handed.clear();
   const p = STATUS_CLOSE.pitch;
-  const groups: readonly { col: number; row: number; way: 'beside' | 'behind'; bodies: readonly { shown: readonly ShownStatus[]; stacks?: StatusStacks }[] }[] = same ? STATUS_CLOSE.same : STATUS_CLOSE.groups;
+  const groups: readonly CloseGroup[] = STATUS_CLOSE[list];
   const rows = Math.max(...groups.map((g) => g.row)) + 1;
   const factor = settingNumber('enemy_sep_factor');
   const bodies: Vec[] = [];
   for (const g of groups) {
     // The group's first body in its cell, the cells above the knight; each next as near its last as the rules keep the two.
-    let at: Vec = { x: state.rider.pos.x + g.col * p.x, y: state.rider.pos.y + (g.row - rows - 1) * p.y };
+    const from: Vec = { x: state.rider.pos.x + g.col * p.x, y: state.rider.pos.y + (g.row - rows - 1) * p.y };
+    let at: Vec = from;
     let last: Enemy | null = null;
-    for (const b of g.bodies) {
-      if (last !== null) {
+    for (const [k, b] of g.bodies.entries()) {
+      if (last !== null && g.way === 'block') {
+        // A block: so many bodies across from the first, so many ranks behind it, the same length each way.
+        const kept = factor * (last.radius + last.radius);
+        const across = g.across ?? g.bodies.length;
+        at = { x: from.x + (k % across) * kept, y: from.y + Math.floor(k / across) * kept };
+      } else if (last !== null) {
         // Every body of a close group is a plain hound, so the next one's radius is the last one's; the
         // page's placer puts each body down once and nothing moves it after (the test reads the two radii
         // of the bodies placed).

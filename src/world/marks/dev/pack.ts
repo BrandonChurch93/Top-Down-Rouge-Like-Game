@@ -42,7 +42,7 @@ import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
 import { statusHanded, statusOver } from './status-hand';
-import { STATUS_CLOSE, STATUS_LAY, STATUS_WALK } from './status-lay';
+import { STATUS_CLOSE, STATUS_LAY, STATUS_WALK, type CloseGroup, type CloseList } from './status-lay';
 import { STATUS_MARK, statusMarkSizeL } from '../status';
 import { pointAsked, statusSizeOnScreenL } from './window-point';
 import { BAR_LOW, barChipSizeL, barOfWindow } from './status-bar';
@@ -109,7 +109,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // The five status marks by hand (dev/status-hand.ts): asked of the lay `status` alone.
-  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built', asked.pips ?? null, asked.pipLook, asked.barChip, asked.barStrip ?? false, asked.barLow === true ? BAR_LOW : undefined, asked.barWay, asked.barOrder, asked.barWhole ?? false, asked.foeWay);
+  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built', asked.pips ?? null, asked.pipLook, asked.barChip, asked.barStrip ?? false, asked.barLow === true ? BAR_LOW : undefined, asked.barWay, asked.barOrder, asked.barWhole ?? false, asked.foeWay, asked.huddle === true, asked.foeSize);
   // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
   // `wired`: nothing is handed; the scene lists the fade itself (below, after the state was shown).
   const snagWired = asked.lay === 'snag' && asked.wired === true && asked.fade !== undefined;
@@ -260,10 +260,10 @@ const packDev = {
   statusWalk(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number; over: number } {
     return { bodies: STATUS_WALK.walkers.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap, over: STATUS_WALK.over };
   },
-  /** The foes that stand close of the lay `status` (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): its bodies as `statusLay` gives them, each with its group and the group's way; `same` true (MARKS 162), those of its list `same`. */
-  statusClose(same = false): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number>; group: number; way: string }[]; sizeL: number; gap: number } {
-    const groups: readonly { way: string; bodies: readonly { shown: readonly string[]; stacks?: Record<string, number> }[] }[] = same ? STATUS_CLOSE.same : STATUS_CLOSE.groups;
-    return { bodies: groups.flatMap((g, group) => g.bodies.map((b) => ({ shown: b.shown, kind: 'hound', stacks: b.stacks !== undefined ? { ...b.stacks } : {}, group, way: g.way }))), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
+  /** The foes that stand close of the lay `status` (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): its bodies as `statusLay` gives them, each with its group and the group's way; `list` (MARKS 162, 163): which of its lists; none, the groups of MARKS 161. */
+  statusClose(list: CloseList = 'groups'): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number>; group: number; way: string }[]; sizeL: number; gap: number } {
+    const groups: readonly CloseGroup[] = STATUS_CLOSE[list];
+    return { bodies: groups.flatMap((g, group) => g.bodies.map((b) => ({ shown: b.shown, kind: 'hound', stacks: Object.fromEntries(Object.entries(b.stacks ?? {}).filter((pair): pair is [string, number] => pair[1] !== undefined)), group, way: g.way }))), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
   },
   statusLay(): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number> }[]; sizeL: number; gap: number } {
     return { bodies: STATUS_LAY.bodies.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound', stacks: 'stacks' in b ? { ...b.stacks } : {} })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };

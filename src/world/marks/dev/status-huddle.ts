@@ -39,7 +39,28 @@ export function huddleRowSpan(shown: readonly string[], x: number, size: number,
  * Rows of no mark are in no huddle.
  */
 export function statusHuddles(rows: readonly HuddleRow[], size: number, pictured = false, pip: StatusPipLook = STATUS_PIP.look): Huddle[] {
-  // RED: every row alone in its own huddle.
-  void statusRowOf; void pictured; void pip; void size;
-  return rows.filter((r) => r.shown.length > 0).map((r) => ({ ids: [r.id], shown: statusRowOf(r.shown), x: r.x, foot: r.foot, stacks: { ...(r.stacks ?? {}) }, bearer: r.id }));
+  const laid = rows.map((row) => ({ row, span: huddleRowSpan(row.shown, row.x, size, pictured, pip) })).filter((r): r is { row: HuddleRow; span: { x0: number; x1: number } } => r.span !== null);
+  const of = laid.map((_, i) => i);
+  const head = (i: number): number => { let k = i; while (of[k]! !== k) k = of[k]!; return k; };
+  for (let a = 0; a < laid.length; a++) {
+    for (let b = a + 1; b < laid.length; b++) {
+      const one = laid[a]!;
+      const two = laid[b]!;
+      const across = one.span.x0 < two.span.x1 && two.span.x0 < one.span.x1;
+      const high = Math.abs(one.row.foot - two.row.foot) < size;
+      if (across && high) of[Math.max(head(a), head(b))] = Math.min(head(a), head(b));
+    }
+  }
+  const huddles: Huddle[] = [];
+  laid.forEach((_, i) => {
+    if (head(i) !== i) return;
+    const mine = laid.filter((__, k) => head(k) === i).map((r) => r.row);
+    const xs = mine.map((r) => r.x);
+    const stacks: Record<string, number> = {};
+    for (const r of mine) for (const [look, n] of Object.entries(r.stacks ?? {})) if (typeof n === 'number' && r.shown.includes(look)) stacks[look] = Math.max(stacks[look] ?? 0, n);
+    let bearer = mine[0]!;
+    for (const r of mine) if (r.foot >= bearer.foot) bearer = r;
+    huddles.push({ ids: mine.map((r) => r.id), shown: statusRowOf(mine.flatMap((r) => [...r.shown])), x: (Math.min(...xs) + Math.max(...xs)) / 2, foot: Math.min(...mine.map((r) => r.foot)), stacks, bearer: bearer.id });
+  });
+  return huddles;
 }

@@ -24,12 +24,13 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/worl
 import { settingNumber } from '../../../data/index';
 import { FORMS_WITH_HEALTH, barAtTopShows, blankItem, bodyLook } from '../../../scenes/level/kinds';
 import { drawnTopOver } from '../../../scenes/level/measure';
-import type { State } from '../../../sim/contract/index';
+import type { Enemy, State } from '../../../sim/contract/index';
 import { ANY, lookFor, register } from '../../index';
 import { healthTopL } from '../field';
-import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay } from '../status';
+import { STATUS_MARK, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay, type StatusStacks } from '../status';
 import { barRowPlaces, layBarRow } from './status-bar';
 import { layFoeRow } from './status-foe-row';
+import { statusHuddles, type HuddleRow } from './status-huddle';
 import { statusStacksOf } from './status-lay';
 import { layShadedRow } from './status-shaded';
 
@@ -55,10 +56,27 @@ let barOrder: string | undefined;
 let barWhole: boolean | string = false;
 /** The way of the rows over the foes (dev/status-foe-row.ts, FOE_ROW_WAYS; MARKS 159, two offers); none: the game's own row. */
 let foeWay: string | undefined;
-/** The row of the body `id`: with its stacks, written by hand (status-lay.ts), where pips are asked. */
-const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number, id: number): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size)
-  : foeWay !== undefined ? layFoeRow(sink, shown, x, foot, size, foeWay, way === 'picture', statusStacksOf(id), pips, pipLook)
-  : pips === null ? layStatusRow(sink, shown, x, foot, size, 1, way === 'picture') : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture', statusStacksOf(id), pips, pipLook));
+/** Whether the rows of a huddle are laid as one row (dev/status-huddle.ts; MARKS 163, an offer); not asked: each body its own row. */
+let huddle = false;
+/** The size of a mark over a plain foe (MARKS 163, an offer): `chip`, the chip's size where that is the lesser; none: the mark's size. */
+let foeSize: string | undefined;
+/** A row with these stacks, written by hand (status-lay.ts), where pips are asked. */
+const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number, stacks: StatusStacks): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size)
+  : foeWay !== undefined ? layFoeRow(sink, shown, x, foot, size, foeWay, way === 'picture', stacks, pips, pipLook)
+  : pips === null ? layStatusRow(sink, shown, x, foot, size, 1, way === 'picture') : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture', stacks, pips, pipLook));
+/**
+ * The size of a mark over a body of this form, in L at this picture. The offer `chip` (MARKS 163; the lead's
+ * order of Dec 8, 2026, 6:57 AM MT: "the row at 16 pixels for plain foes"), over a plain foe alone: the
+ * chip's size (status.ts, statusChipSizeL: `hud_status_chip_pt`, by name) where that is less than the mark's
+ * own. Where the mark already stands at the plan's floor on the screen (`status_icon_min_pt`, under the
+ * chip's points) it is the lesser, and the offer changes nothing.
+ */
+function sizeOverFoe(sink: WorldSink, form: string): number {
+  const mark = statusMarkSizeL(sink);
+  if (foeSize !== 'chip' || form !== 'regular') return mark;
+  const chip = statusChipSizeL(sink);
+  return chip > 0 ? Math.min(mark, chip) : mark;
+}
 let rows = 0;
 let marks = 0;
 const about = new Map<WorldPainter, WorldPainter>();
@@ -104,6 +122,29 @@ function count(laid: number): void {
   if (laid > 0) { rows++; marks += laid; }
 }
 
+/** The body's own painter, by the painter put about it. */
+const plains = new Map<WorldPainter, WorldPainter>();
+/**
+ * The rows over the bodies of this state as each would be laid alone at this size (for the offer of the
+ * huddle): every living body whose row stands over it and whose marks are of this size. The body being drawn
+ * with the place of its item; the others where the rules have them (a HELD picture: the same).
+ */
+function rowsAlone(of: State, sink: WorldSink, size: number, it: WorldItem, painter: WorldPainter): HuddleRow[] {
+  const rows: HuddleRow[] = [];
+  for (const e of of.enemies as readonly Enemy[]) {
+    if (!e.shown || statusRowOf(e.shown).length === 0 || rowStands(of, e.id, e.form) !== 'over-body' || sizeOverFoe(sink, e.form) !== size) continue;
+    if (e.id === it.id) {
+      rows.push({ id: e.id, shown: e.shown, x: it.x, foot: statusRowFootOver(it.y, restTop(painter, it.look, it.form, it.size), size), stacks: statusStacksOf(e.id) });
+      continue;
+    }
+    const look = bodyLook(e.body).id;
+    const put = lookFor('enemy', look, e.form);
+    if (put === null) continue;
+    rows.push({ id: e.id, shown: e.shown, x: e.pos.x, foot: statusRowFootOver(e.pos.y, restTop(plains.get(put) ?? put, look, e.form, e.radius), size), stacks: statusStacksOf(e.id) });
+  }
+  return rows;
+}
+
 /** The painter put about a body's own: the body as built, then its row. */
 function aboutBody(painter: WorldPainter): WorldPainter {
   const stands = about.get(painter);
@@ -114,13 +155,20 @@ function aboutBody(painter: WorldPainter): WorldPainter {
     try {
       const body = state.enemies.find((e) => e.id === it.id);
       if (!body || !body.shown || statusRowOf(body.shown).length === 0 || rowStands(state, body.id, body.form) !== 'over-body') return;
-      const size = statusMarkSizeL(sink);
-      count(layRow(sink, body.shown, it.x, statusRowFootOver(it.y, restTop(painter, it.look, it.form, it.size), size), size, body.id));
+      const size = sizeOverFoe(sink, body.form);
+      if (huddle) {
+        // THE OFFER: the rows that would lie on each other as one row, drawn after the huddle's bearer.
+        const mine = statusHuddles(rowsAlone(state, sink, size, it, painter), size, way === 'picture' && sink.picture !== undefined, pipLook).find((h) => h.ids.includes(body.id));
+        if (mine && mine.bearer === body.id) count(layRow(sink, mine.shown, mine.x, mine.foot, size, mine.stacks));
+        return;
+      }
+      count(layRow(sink, body.shown, it.x, statusRowFootOver(it.y, restTop(painter, it.look, it.form, it.size), size), size, statusStacksOf(body.id)));
     } catch { /* a row that cannot be laid is left out: the picture stands */ }
   };
   // The seam's own word of a painter (src/contracts/world.ts, WorldPainter.dimInMark) is kept.
   const over: WorldPainter = painter.dimInMark ? Object.assign(withRow, { dimInMark: true as const }) : withRow;
   about.set(painter, over);
+  plains.set(over, painter);
   put.add(over);
   return over;
 }
@@ -134,7 +182,7 @@ const overHealth: WorldPainter = (it, sink) => {
     const body = state.enemies.find((e) => e.id === it.id);
     if (!body || !body.shown || statusRowOf(body.shown).length === 0) return;
     const size = statusMarkSizeL(sink);
-    count(layRow(sink, body.shown, it.x, it.y - healthTopL(it.size) - size * STATUS_MARK.gap, size, body.id));
+    count(layRow(sink, body.shown, it.x, it.y - healthTopL(it.size) - size * STATUS_MARK.gap, size, statusStacksOf(body.id)));
   } catch { /* a row that cannot be laid is left out: the picture stands */ }
 };
 
@@ -166,7 +214,7 @@ let bars = 0;
 let places: { look: string; px: number }[] = [];
 
 /** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
-export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string, withStrip: boolean | string = false, atShare?: number, rowWay?: string, rowOrder?: string, rowWhole: boolean | string = false, rowOverFoe?: string): void {
+export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string, withStrip: boolean | string = false, atShare?: number, rowWay?: string, rowOrder?: string, rowWhole: boolean | string = false, rowOverFoe?: string, asHuddle = false, sizeOverPlain?: string): void {
   state = of;
   way = as;
   pips = withPips;
@@ -178,6 +226,8 @@ export function statusOver(of: State | null, as: StatusWay = 'built', withPips: 
   barOrder = rowOrder;
   barWhole = rowWhole;
   foeWay = rowOverFoe;
+  huddle = asHuddle;
+  foeSize = sizeOverPlain;
   if (of === null) return;
   for (const e of of.enemies) {
     const look = bodyLook(e.body).id;
