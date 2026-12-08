@@ -15,8 +15,8 @@ export const ICON_BOX = 'button.iconbox';
 export const SPOKEN_KEYS: Readonly<Record<string, string>> = { 'icon.back': 'menu.common.back', 'icon.close': 'menu.common.close' };
 
 /** The key of the name of a control drawn with no word; null for every other element (a worded button says its own words). */
-export function spokenKey(_el: LayoutElement): string | null {
-  return null;
+export function spokenKey(el: LayoutElement): string | null {
+  return el.part === ICON_BOX && el.icon !== undefined ? SPOKEN_KEYS[el.icon] ?? null : null;
 }
 /** The name itself, in the words of the table. */
 export function spokenName(el: LayoutElement): string | null {
