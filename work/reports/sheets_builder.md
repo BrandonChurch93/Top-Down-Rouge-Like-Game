@@ -12,7 +12,7 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
-## A FORECAST, NOTHING PACKED: LAND 1 LEVEL BY LEVEL WITH FOUR THINGS LAID ON, ALONE AND TOGETHER (the lead's order of 9:13 PM MT Dec 7; on 4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89; written 9:21 PM MT, clock read; 6988 working minutes; free 10,373 MB)
+## A FORECAST, NOTHING PACKED: LAND 1 LEVEL BY LEVEL WITH FOUR THINGS LAID ON, ALONE AND TOGETHER (the lead's order of 9:13 PM MT Dec 7; on 4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89; written 9:22 PM MT, clock read; 6989 working minutes; free 10,374 MB)
 
 No sha, no file of the tree moved (git status clean on 4ee5ee4a before and after), nothing written under public/assets.
 
