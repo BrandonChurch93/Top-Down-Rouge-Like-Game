@@ -22,6 +22,106 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 152: THE MOVES OF A ROW UNDER A BOSS'S BAR, COUNTED ON THE RIDES OF MAIN, RED FIRST; ONE HELD SHEET; A LOOK IN NO ROUND, DEV ALONE (written 3:25 AM MT, Dec 8, 2026, clock read)
+
+My own next row, named to the lead in the mail of MARKS 151 under his standing rule ("if I have given you no
+next row, name yours in one line and build it"): over the rides' 801 moments, how often and how far a mark
+that stays moves under the bar in A (flush, the working way), B (even) and C (level). No ruling on MARKS 151
+had come when this was written; nothing here leans on one.
+
+MEASURED on the tree of 65a18ab6 (the last commit of code; the commit after it adds this report and the
+proof alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 220 files, 3,604 passed / 0 failed / 0 skipped, 193.13 s (out/work/marks/run/m152-list.log, exit 0).
+  Five more than MARKS 151: the 4 clauses of the new file and its one clause of tests/world/marks/limits.test.ts.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m152-build.log).
+- RED 9fa91f5f: 4 files, 125 passed / 3 failed (the 3 clauses of the new file, each red under the stub); tsc 0.
+  GREEN 1af8b773: the quick list, 25 files, 309 passed / 0 failed / 0 skipped, 9.87 s; tsc 0.
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- Free space 3736 MB at the writing. src/data/MANIFEST.json does not move. No stored ride moves.
+  ONE head over main 17fae168: main was not fetched nor merged again.
+
+WHAT IT HOLDS
+- src/world/marks/dev/status-bar-moves.ts: barRowMoves(sink, view, changes, chip, way, pictured, order, first):
+  over a watch's changes, the moments, those at which a mark that stays stands elsewhere across, the marks
+  so moved, how far in all and the farthest one mark at one moment, in shares of the chip. It reckons no
+  place itself: the places are barRowPlaces's own. Dev alone.
+- tests/world/marks/status-bar-moves.test.ts, 4 clauses: (1) a mark that begins or ends LEFT of a staying
+  mark moves it, one to its right moves none, the mark that begins or ends is itself no move, two changes
+  at one tick are one moment; (2) how far, by the boxes and rooms of the marks, one figure in every judged
+  window and at every chip, by code and from the pictures; (3) over the rides of main every way moves a
+  staying mark at the very moments the row grown from a left end does (the record's movesLeft), level
+  moves as even does, even moves the marks less far in all than flush; (4) the figures, held.
+- src/world/marks/dev/status-bar-moves-sheet.py and status-bar-moves-faults.txt: the sheet and its faults.
+- src/world/marks/dev/status-hand.ts, status-still.mjs: the page says back where it last laid the row under
+  a bar (barRowPlaces's own, px of the picture); the still maker writes it into the facts as barPlaces.
+  HELD BY NO TEST: no test reaches the dev page; the sheet's proof reads the drawn pictures against it.
+
+THE FIGURES (MEASURED: the test's fourth clause holds them; the record bears no stacks, Chill is reckoned
+with none; 34 fights, 801 moments):
+- A mark that stays moves at 139 of the 801 moments, 147 marks in all, in A, B and C ALIKE. The even row
+  saves no move: every way grows the row from the bar's left end.
+- How far in all, in chips: from the pictures A 153.42, B and C 142.89 (by code 152.04 and 140.32): about
+  7 in 100 less. A mark that moves goes 1.04 chips in A and 0.97 in B and C on the average
+  (153.42 / 147 and 142.89 / 147; my division of two held figures).
+- The farthest one mark at one moment: A 2.05 chips, B and C 1.76 (by code 2.04 and 1.75).
+- The same figures in every judged window and at every chip (held within the sixth place).
+- 17 changes move a staying mark (a change and its undoing as one); the 4 of most moments hold 108 of the
+  139 (the sheet's script, proved against the record fight by fight).
+
+THE SHEET (one, HELD, the computer at the middle chip; assets-src/marks/proof/ and the mail):
+`Dusk Knight - the moves of a row under a boss's bar as a mark begins or ends, flush, with the gaps even, and with the gaps even and the tops level, the computer, the middle chip, look B, the grass, a stand-in of the bar, HELD - 1167x1378.png` (430,966 B).
+READ BACK from the drawn pictures (px on the computer, the chip 24 px; A | B and C; the page's places in brackets):
+- Bleed, Rot and Bleed, Chill, Rot (Chill begins 24, ends 23): Rot moves 27 (26.4) | 28 (27.9).
+- Rot and Bleed, Rot (Bleed begins 20, ends 10): Rot moves 23 (22.8) | 18 (17.8).
+- Chill and Bleed, Chill (Bleed begins 13, ends 6): Chill moves 23 (22.1) | 19 (18.6).
+- Bleed, Burn, Rot and Bleed, Burn, Chill, Rot (Chill begins 6, ends 6): Rot moves 26 (26.4) | 28 (27.9).
+- Over the 108 moments shown: 25.1 px a moment in A, 23.6 in B and in C.
+PROVED by the script before it wrote (MEASURED, out/work/marks/run/m152-sheet.log): the rule's tally is the
+count's movesLeft fight by fight (139); 28 stills, every one HELD, one bar, no strip, no order asked; the
+marks told by their own pixels (nearest 0.11, the next 2.3 times as far), in one order, the page's places in
+that order; each mark left of a change drawn in the very columns in both rows, each right of it elsewhere, as
+broad within 1 px (4 not as broad to the pixel) and each of its edges as far as the page's places within
+1 px; THE TWO ROWS OF A CHANGE ARE TWO PICTURES in every column; C stands in B's columns in every row.
+The stills were made on the tree of 65a18ab6's drawing code (53 stills, out/work/marks/b/bar/moves-wide).
+
+WHAT I FOUND THAT I DID NOT EXPECT
+- B is not the lesser in every change. Where a mark begins BETWEEN two that stay (Chill between Bleed and
+  Rot, the change the rides hold most), B moves the next mark a pixel or two FURTHER than A; where a mark
+  begins BEFORE the first, B moves the rest about five pixels less. In sum B is a little less.
+- A mark is not drawn as broad in every row: Rot is 21 px alone and 20 px as the second mark, Chill 22 and
+  21. A place across is no whole pixel and the picture is drawn where it falls. Read from the pixels by the
+  script; my eye does not see it at true size. Not mended: whether the places should be set to whole
+  pixels is a question of the drawer and of the look.
+
+LOOKED AT by me at true size, in crops no broader than 1,000 px: the whole sheet (head, the four changes in
+the three columns, the faults). NOT LOOKED AT: any other window (none was made), any motion (none exists).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; by my eye, not measured)
+- flicker or pop: in A, B and C alike a staying mark stands about a chip to the side in one step when a mark
+  before it begins or ends; nothing eases it. This sheet is HELD: how it reads in motion is NOT SHOWN.
+- blurry where it should be sharp: the pixel of breadth above; not seen by my eye at true size.
+- B and C are no remedy of the moves and no worse: my eye does not tell them from A by the move.
+
+PICKS (3)
+- The moves are counted in shares of the chip, so that one figure stands for every window and chip
+  (tests/world/marks/status-bar-moves.test.ts; the chip by name, src/world/marks/status.ts STATUS_MARK).
+- The changes shown are picked by rule from the record, a change and its undoing as one, the 4 of most
+  moments (dev/status-bar-moves-sheet.py PAIRS; the record tests/world/marks/boss-row-rides.json).
+- My pick of A, B, C stands as in MARKS 151 (C, B if the ragged feet are refused): the moves do not turn
+  it, they neither speak for B and C nor against them. What would end the moves is another thing: kept
+  places (the lead's recommendation to Brandon was NO strip and nothing kept; nothing is built).
+- No plan or kit line is cited for these three: I read none for the moves of a row; the order of the row
+  stays the contract's (types.ts l.696, the lead's word of 1:54 AM MT).
+
+STATED, not measured: with stacks, a row whose first mark is Chill begins a little further in (MARKS 150),
+so a move to or from the first place is a little other than counted here. The GPU is UNKNOWN (SwiftShader).
+
+NOT DONE: the iPad and the phones as sheets (the test holds the figures in every judged window); motion or
+a film; the moves with stacks; an easing of a move (not ordered, nothing built); whole pixels for the
+places; all of the NOT DONE of MARKS 151 stands.
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 7,075 working minutes at 3:25 AM MT (clock read).
+
 ## MARKS 151: THE ROW UNDER A BOSS'S BAR WITH THE GAPS EVEN, AND WITH THE GAPS EVEN AND THE TOPS LEVEL, RED FIRST ON THE DEV PAGE; THREE HELD SHEETS; A LOOK IN NO ROUND, DEV ALONE (written 3:05 AM MT, Dec 8, 2026, clock read)
 
 The lead's YES of 2:35 AM MT ("the marks tops level and the gaps even under the bar, red first on your page, a
