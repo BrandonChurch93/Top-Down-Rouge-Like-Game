@@ -34,8 +34,11 @@
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE).
 // NOT REACHED BY THE BUILT RULE and so not asked here (the addendum, What is UNKNOWN): the side of a knight
 // who rode straight up or down and rolled sideways; the test counts such lifts and says them.
-// NOT HELD HERE: rule 2's "a weapon that fires inside the roll strikes the roll's way"; rule 3 (a tap from a
-// standstill, a carry); rule 6 (the told side); a real thumb.
+// NOT HELD HERE, each held in a file of this folder: rule 2's "a weapon that fires inside the roll strikes
+// the roll's way" (roll-strike-ride.test.ts); rule 3, a tap from a standstill (tap-ride.test.ts,
+// tap-deadzone-ride.test.ts) and the first ride after a carry (carry-ride.test.ts); rule 6, the told side
+// (told-lift-ride.test.ts); the director's own places after a lift (spawn-lift-ride.test.ts).
+// NOT HELD in any: a Pack Flanker's own step; a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';

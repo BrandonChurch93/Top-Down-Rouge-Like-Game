@@ -51,7 +51,7 @@ describe('the switch of the item pictures at the hand, in the address of the pag
     const told = game.indexOf('kit.shows?.(now === null ? [] : comingPictures(now))');
     expect(told).toBeGreaterThan(0);
     expect(game.indexOf('kit.shows?.(', told + 1)).toBe(-1);
-    expect(game.slice(told).indexOf('painter.show(composed,')).toBeGreaterThan(0);
-    expect(game.slice(told, told + game.slice(told).indexOf('painter.show(composed,')).split('\n').length).toBe(2);
+    expect(game.slice(told).indexOf('painter.show(picture,')).toBeGreaterThan(0);
+    expect(game.slice(told, told + game.slice(told).indexOf('painter.show(picture,')).split('\n').length).toBe(2);
   });
 });

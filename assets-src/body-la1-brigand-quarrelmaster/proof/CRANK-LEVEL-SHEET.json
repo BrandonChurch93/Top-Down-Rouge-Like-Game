@@ -1,0 +1,269 @@
+{
+ "before": "2a449e4be2896cb031c6bc54e7b4ad9f6fbf40fc",
+ "code": "ae60bb00ed4a10f6b553aa717985cb6d087e2e94",
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "packBefore": "as committed on main, which holds the level layer's pictures as they lie at 2a449e4b",
+ "packAfter": "a dry pack of this tree's pictures (pipeline/art/pack.mjs --out, in memory), committed nowhere",
+ "sheets": [
+  {
+   "what": "source",
+   "frames": [
+    {
+     "frame": "bow-1",
+     "differs": 0
+    },
+    {
+     "frame": "bow-2",
+     "differs": 1897
+    },
+    {
+     "frame": "bow-3",
+     "differs": 1743
+    },
+    {
+     "frame": "bow-4",
+     "differs": 1442
+    },
+    {
+     "frame": "dreadbow-1",
+     "differs": 0
+    },
+    {
+     "frame": "dreadbow-2",
+     "differs": 2939
+    },
+    {
+     "frame": "dreadbow-3",
+     "differs": 2648
+    },
+    {
+     "frame": "dreadbow-4",
+     "differs": 2528
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank level layer source before and after - 2000x2762.jpg",
+   "width": 2000,
+   "height": 2762,
+   "bytes": 671104,
+   "sha256": "fe2c495d14d6564bec173b66c99b8529ae18e6b1c48d557fdc2b6dbd83ce0f17"
+  },
+  {
+   "what": "game",
+   "window": "wide",
+   "replay": "la1-4-all-seed-20261202-wide.json",
+   "from": 13185,
+   "ticks": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "differs": {
+    "0": 24,
+    "2": 2721,
+    "4": 3152,
+    "6": 3183
+   },
+   "strongly": {
+    "0": 0,
+    "2": 55,
+    "4": 43,
+    "6": 28
+   },
+   "corner": [
+    56,
+    58,
+    115,
+    100
+   ],
+   "stills": [
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13185-wide.png",
+     "sha256": "072a6cda2a3440437e1a9c43a67adb00bfb6f2fc354acb51cf6a69998b9723eb",
+     "tick": 0,
+     "step": 13185,
+     "frame": "bow-1",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13187-wide.png",
+     "sha256": "7eb325eb27fdb4d2ba0d79312c5ac0152aa690bac66eeae942a04698e0b756d5",
+     "tick": 2,
+     "step": 13187,
+     "frame": "bow-2",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13189-wide.png",
+     "sha256": "5509a5dde14cab8ba595bd7c64dbe2a7bfb9ce439f1c321fb237efb0fdce7110",
+     "tick": 4,
+     "step": 13189,
+     "frame": "bow-3",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13191-wide.png",
+     "sha256": "b0164ee4970f6b0c9f50774bafef1da09f3bcbd00aacadc13f38d1b174822832",
+     "tick": 6,
+     "step": 13191,
+     "frame": "bow-4",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13185-wide.png",
+     "sha256": "58dc8a290e2644067b521fadd93a64d4d2999323cf2fd388bc8eb70957dfb0df",
+     "tick": 0,
+     "step": 13185,
+     "frame": "bow-1",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13187-wide.png",
+     "sha256": "6ba9bf3cd2a9a76140937350abb1cd0a34afa501b62a8194513e203fc885414f",
+     "tick": 2,
+     "step": 13187,
+     "frame": "bow-2",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13189-wide.png",
+     "sha256": "16120cc8ab91ed028e49cd35056b46c4814b811bc742981fd54eac2977072595",
+     "tick": 4,
+     "step": 13189,
+     "frame": "bow-3",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13191-wide.png",
+     "sha256": "6f1e053495e3cfcf162e439f4a44e2283c93a9381c00d7653aa8c63578233937",
+     "tick": 6,
+     "step": 13191,
+     "frame": "bow-4",
+     "word": "recovery"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank level layer before and after in the game computer - 2316x822.jpg",
+   "width": 2316,
+   "height": 822,
+   "bytes": 710144,
+   "sha256": "1205994ed75a0695c754487ef658702cd38a4853d5a6616be89d8f7492b4277d"
+  },
+  {
+   "what": "game",
+   "window": "phoneUpright",
+   "replay": "la1-4-all-seed-20261202-phone-upright.json",
+   "from": 13225,
+   "ticks": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "differs": {
+    "0": 47,
+    "2": 5707,
+    "4": 6942,
+    "6": 7055
+   },
+   "strongly": {
+    "0": 0,
+    "2": 124,
+    "4": 106,
+    "6": 53
+   },
+   "corner": [
+    77,
+    88,
+    161,
+    137
+   ],
+   "stills": [
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13225-phoneUpright.png",
+     "sha256": "cd2751c6e93a55097d19374b07dbb35a6a85575f9ca343a551e861a8be3349c9",
+     "tick": 0,
+     "step": 13225,
+     "frame": "bow-1",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13227-phoneUpright.png",
+     "sha256": "7d30834399dec75bfe6716d95b51fd93c8c4bc15a5e3b9c2be19e2b559caacf6",
+     "tick": 2,
+     "step": 13227,
+     "frame": "bow-2",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13229-phoneUpright.png",
+     "sha256": "c4bbb0f08d55d7beb57ba420f9bfd3646dbbb460639fe317e445392875124e96",
+     "tick": 4,
+     "step": 13229,
+     "frame": "bow-3",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13231-phoneUpright.png",
+     "sha256": "231256c802a297654c781fda86feaadc690b92687f6a893b03973e7c25199b00",
+     "tick": 6,
+     "step": 13231,
+     "frame": "bow-4",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13225-phoneUpright.png",
+     "sha256": "493495113605393ca56be66f6bfdcebabf53b7f75a570f77d7bc0340748ef0d9",
+     "tick": 0,
+     "step": 13225,
+     "frame": "bow-1",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13227-phoneUpright.png",
+     "sha256": "5456284db4d91e7ee3a758a4e62a7f252e11512f97545201eb93a98e977d65d6",
+     "tick": 2,
+     "step": 13227,
+     "frame": "bow-2",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13229-phoneUpright.png",
+     "sha256": "486bf57058135fd721da224aa3e95a3bdbb16431e205a386faee423007ca3e89",
+     "tick": 4,
+     "step": 13229,
+     "frame": "bow-3",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13231-phoneUpright.png",
+     "sha256": "7976db8337105cc5e03db19d0b6d380c09eb987df7142cebe18e6d0b4c43212e",
+     "tick": 6,
+     "step": 13231,
+     "frame": "bow-4",
+     "word": "recovery"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank level layer before and after in the game upright phone - 3308x916.jpg",
+   "width": 3308,
+   "height": 916,
+   "bytes": 960141,
+   "sha256": "1b422f42469e9e546fff426b62b20fefc66442a3260897cb7946fa6a7682b161"
+  }
+ ]
+}

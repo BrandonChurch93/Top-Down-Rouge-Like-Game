@@ -16,7 +16,7 @@ import { createStage, finish } from '../../../core/renderer';
 import { kitCardDurationS, kitCardNumber, levels, settingNumber } from '../../../data/index';
 import type { State } from '../../../sim/contract/index';
 import { createLevelScene } from '../../../scenes/level/index';
-import { install } from '../../index';
+import { enter, install } from '../../index';
 import { packState, sweepHead, sweepLine } from './pack-state';
 import type { Asked } from './pack-state';
 import type { CapName } from './pack-places';
@@ -41,6 +41,12 @@ import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
+import { statusHanded, statusOver } from './status-hand';
+import { STATUS_LAY, STATUS_WALK } from './status-lay';
+import { STATUS_MARK, statusMarkSizeL } from '../status';
+import { pointAsked, statusSizeOnScreenL } from './window-point';
+import { barChipSizeL, barOfWindow } from './status-bar';
+import type { BarStandIn } from './status-bar';
 import { sparkCard } from './spark-lay';
 import { fadeKeyLaid, fadeOver, fadesHanded } from './snag-hand';
 import { snagCard } from './snag-lay';
@@ -53,7 +59,11 @@ const stage = await createStage(canvas, width, height);
 const top = new Container();
 const scene = createLevelScene();
 top.addChild(scene.root);
-scene.resize(width, height);
+// The point of this window, by the game's own rule (dev/window-point.ts; MARKS 132: none was handed, and an
+// iPad's or a phone's window was drawn at one pixel a point). With the word `point=one` in the page's address,
+// hand-set and for a proof alone, one pixel in every window: the page as it stood before (MARKS 135).
+const POINT = pointAsked(window.location.search, width, height);
+scene.resize(width, height, POINT);
 // The Screen shake of a picture asked `still` (dev/cut.ts): none. A dev page's own setting.
 const STILL = 0;
 let shown: State | null = null;
@@ -74,7 +84,7 @@ interface LineAsk { maker?: boolean; show?: RimShow }
  * `how`: `maker` false lays the line as if nobody made the mark (whole); `show` lays the maker's box or the
  * picture bare of the maker in the line's place (a sheet's proof). Left out: the line, less its maker.
  */
-function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { land: string; enemies: number; hazards: number; makers: number; pxPerL: number; packs: { x: number; y: number }[] } {
+function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { land: string; enemies: number; hazards: number; makers: number; pxPerL: number; pxPerPt: number; statusSizeL: number; bar: BarStandIn | null; chipSizeL: number; packs: { x: number; y: number }[] } {
   const { state, tick, at } = packState(asked, width / height);
   rimOver(line, how.maker === false ? null : (mark) => makerIn(state, mark), how.show ?? 'line');
   // The patches' cast by hand and the sheet's offer of stripes (dev/patch-cast.ts): asked of the lay `patch` alone.
@@ -98,6 +108,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
+  // The five status marks by hand (dev/status-hand.ts): asked of the lay `status` alone.
+  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built', asked.pips ?? null, asked.pipLook, asked.barChip);
   // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
   // `wired`: nothing is handed; the scene lists the fade itself (below, after the state was shown).
   const snagWired = asked.lay === 'snag' && asked.wired === true && asked.fade !== undefined;
@@ -138,6 +150,10 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
     // The marks a body of this state made (the rules' word, Hazard.ownerId), by dev/maker.ts.
     makers: state.hazards.filter((h) => h.owner === 'enemies' && state.enemies.some((e) => e.id === h.ownerId)).length,
     pxPerL: px,
+    // The point handed to the scene, and the size a status mark is drawn at in this picture (dev/window-point.ts).
+    pxPerPt: POINT, statusSizeL: statusSizeOnScreenL(POINT, px),
+    // The stand-in of a boss's bar this window gets (dev/status-bar.ts; its boxes in device pixels) where a fight was asked, and a chip's size in L (at the offer asked, dev/status-bar.ts, BAR_CHIPS; none: the plan's).
+    bar: asked.lay === 'status' && asked.bar !== undefined ? barOfWindow(width, height) : null, chipSizeL: barChipSizeL({ pointL: px > 0 ? POINT / px : 0 }, asked.barChip),
     packs: at.map((c) => ({ x: width / 2 + (c.x - v.x) * px, y: height / 2 + (c.y - v.y) * px })),
   };
 }
@@ -156,6 +172,9 @@ const calls = { draws: 0, indices: 0 };
   const dai = g.drawArraysInstanced.bind(g);
   g.drawArraysInstanced = (m, f, c, n) => { calls.draws++; calls.indices += c * n; dai(m, f, c, n); };
 }
+
+/** Where the status marks' cut lies, as the page's server gives it: the folder and the list's name. */
+const STATUS_CUT = { base: '/assets-src/marks/', pack: 'status' } as const;
 
 const packDev = {
   width, height, shared, land,
@@ -227,6 +246,23 @@ const packDev = {
   },
   /** How many sparks the page laid in a cure since it began (dev/spark-hand.ts). */
   sparksHanded,
+  /** How many rows of status marks, and how many marks, the page laid since it began (dev/status-hand.ts). */
+  statusHanded,
+  /**
+   * THE HAND-SET DOOR OF THE STATUS MARKS' PICTURES (the lead's ruling of Dec 7, 2026, 7:07 PM MT: "you draw
+   * B on your dev page by a hand-set door"): the cut's own list (assets-src/marks/status/pack.json, made by
+   * dev/status-cut.mjs) entered through the world's own loader and register, as a pack of the game is, from
+   * the source folder and not from /assets/. No pack of the game holds the five. True once its frames stand.
+   */
+  statusCut: (): Promise<boolean> => enter(STATUS_CUT.pack, STATUS_CUT.base),
+  /** Of the lay `status` (dev/status-lay.ts): each body's words, in the lay's order, and its stacks written by hand (handed to a row only where pips are asked: Asked.pips); the mark's size in L by the data's names with no floor of the screen, and the row's gap as a share of it. */
+  /** The walk of the lay `status` (dev/status-lay.ts, STATUS_WALK): its walkers, as `statusLay` gives the bodies, and how many steps it is laid over. */
+  statusWalk(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number; over: number } {
+    return { bodies: STATUS_WALK.walkers.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap, over: STATUS_WALK.over };
+  },
+  statusLay(): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number> }[]; sizeL: number; gap: number } {
+    return { bodies: STATUS_LAY.bodies.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound', stacks: 'stacks' in b ? { ...b.stacks } : {} })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
+  },
   /** Of the lay `spark` (dev/spark-lay.ts): the pop's radius in L, the rules' ticks in a second, how many a link's delay and a pop's strike last. */
   sparkCard(): { name: string; radius: number; hz: number; delay: number; strike: number } {
     const card = sparkCard();

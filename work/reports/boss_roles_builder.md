@@ -250,6 +250,90 @@ folders outside the lists above.
 **Slips.** My two mails of "2:01 PM" (to the contract builder and to J) were stamped from a clock read at
 2:00:32 PM, a minute ahead. Disk: 1,218 MB free at the chain's end with the build's `dist` standing; I took
 `dist` off (ignored by git): 1,371 MB free.
+## J2: WHAT A BOSS MADE GOES WITH IT: the Skylord's fallen blocks at his death, the Runner's wall at its death and through its gate (the lead's rulings of Dec 7, 2026, 5:01 PM and 5:18 PM MT; written 6:20 PM MT)
+
+Branch `agent/boss-sky-death`, ONE head over the seat's `4dae231aca0b603db4e7bec681e70ae667ad5cce`
+(which holds main d84a114e): six commits, a red and its cure three times, and this block. For the round
+after the tougher foes. `src/data/MANIFEST.json` NOT moved. No seam added or changed: `died` is Role.died
+of role.ts as it stood.
+
+THE FINDING (the contract builder's probe on LA5.4, STATED by him): the Skylord's block -4 stood 120 ticks
+after the Skylord was killed. THE RULINGS: ENEMIES-bosses.md l.161 ("When a boss dies, everything it made
+is cleared at once") governs at a boss's death; the 6.0 s of l.444 is the block's life while its maker
+lives. The Runner's wall (my read, asked with my pick): at its death by l.161; at an escape by the lead's
+own ruling, of no line of the plan (l.543 names the helpers, the ring and the coins and no wall): "the wall
+goes at the step the ring breaks, as the helpers fade there by line 111; the spilled coins stay".
+
+WHAT WAS THERE: two PICKs of mine. skylord.ts died() faded each block's target and left its barrier to its
+own until; runner.ts had no died, and the PICK over raiseWall said "the wall stands to its time, as a
+fallen block of the Skylord lies to its own". Both are overturned and gone from the code.
+
+WHAT IS BUILT (two files of src/sim/boss, one new test file):
+- `skylord.ts` died(): every block of the bag goes by keepBlocks (the one door a block leaves by): its
+  barrier lowered, its target faded, the block written to the bag's `gone`.
+  PICK (ENEMIES-bosses.md l.161 names no word of such a block's end): `gone` says it `spent`, as one whose
+  time is over, and the field tells its barrier lowered. To undo: a word of its own in BlockEnd.
+- `runner.ts`: `lowerWall` (the rest's own lines, now named) takes every raised ring off the field and
+  empties the bag's `solids`; a new `died` of the role calls it; `toGate` calls it on the tick the Runner
+  is through its gate, the tick the frame breaks the ring on (index.ts, gotAway, the same step).
+- `tests/sim/boss/made-goes-with-it.test.ts` (new; limit REAL_RIDE_MS = 240,000 by name): three tests in
+  the real loop on the real field (buildModules, no stub), each named by what a player would see.
+
+RED FIRST, each MEASURED on its own tree, the file alone:
+| Commit | What | Time (MT) | Result |
+| --- | --- | --- | --- |
+| 53b8cbb7 | red, the Skylord | 5:13:18 to 5:13:21 PM | 1 failed: LA1.4, the block -1 stood at the end of the step he was felled in |
+| 9c585361 | cure | 5:14:23 to 5:17:54 PM | the file and the Skylord's 18 files: 19 files, 378 passed, 1 todo |
+| 511c327a | red, the Runner's death | 5:20:50 to 5:20:53 PM | 1 failed, 1 passed: LA2.3, five barriers stood at the end of the step it was felled in |
+| dc4ff666 | cure | 5:21:58 to 5:22:04 PM | 1 file, 2 passed |
+| b394d7ad | red, the Runner's gate | 5:23:05 to 5:23:12 PM | 1 failed, 2 passed: five barriers stood at the end of the step it got away in |
+| 534acf15 | cure | 5:23:46 to 5:23:51 PM, again about 5:24 PM | 1 file, 3 passed: 5 stood the step before, 0 at that step's end |
+
+HOW THE TESTS REACH IT (said so that nobody reads more into them): the knight's health is written full on
+every step; the boss is felled through the boss module's own door of a hit, by a hit no weapon dealt, the
+step after its barrier rose. The Hart links its brambles only for a knight inside its bend, so the knight
+is steered there as in runner-wall-what.test.ts (clause 4). For the gate the Hart's health is written full
+and the test writes the role's own escape clock (the bag's `lived`) to the time's length on the step the
+wall rose: in a ride left to itself (seed BED_SEEDS[0], MEASURED in the first try of that test, not
+committed) three walls rose and none stood on the step before it got away. No number of the game is typed.
+
+THE MEASURES on 534acf154458cff71f82e666dd6a25ff9fb938f7 (tree clean), one chain, each alone, niced 15,
+nothing beside it on my machine but polls of a done-file:
+| Run | Time (MT) | Result |
+| --- | --- | --- |
+| tsc --noEmit | 5:25:01 to 5:25:15 PM | exit 0 |
+| vitest tests/sim/boss | 5:25:15 to 5:37:20 PM | 299 files: 294 passed, 5 skipped; 4,976 passed, 40 skipped, 10 todo; 0 failed |
+| the quick list | 5:37:20 to 5:58:03 PM | 205 files passed; 1,954 passed, 37 skipped, 4 todo; 0 failed |
+| vitest tests/sim/enemies | 5:58:03 to 6:02:22 PM | 185 files passed; 5,634 passed, 1 skipped, 1 todo; 0 failed |
+| npm run build | 6:02:22 to 6:02:51 PM | exit 0; dist 996 files, 158,166,590 B (taken off after) |
+| node tools/replay.mjs | 6:02:51 to 6:19:02 PM | exit 1: 15 of 17 equal |
+NOT RUN: the whole npm test (the lead's rule of T51), plan-values --check, the other folders of tests/.
+Against the seat's head (the folder on a3d0dbd0: 298 files, 4,973 passed): one file and three tests more.
+
+THE STORED RIDES (nothing stored by me; compared with the seat's own replay of 4:11 to 4:27 PM, 16 of 17):
+- THE SKYLORD'S BLOCK MOVES ONE: `judged/la1-5-none-seed-20261202-wide.json`, first at checkpoint 96 of
+  107, bossDeath at step 40,578 (world tick 39,856): recorded ed53f88d6a6d39db, played bd71dfa1912e3200.
+  It is the level's second boss, the Battlement Gargoyle (warned at tick 32,518 by the file's checkpoint
+  82), dead with a block standing. The played end hash cc48f9cca200bea0 is the stored file's last
+  checkpoint's: the ride comes back to its stored end. How many of the checkpoints 96 to 107 differ the
+  tool does not say (it names the first): UNKNOWN.
+- The other four rides of LA1.5 stand equal: `replays/la1-5-all-seed-0.json` (its Skylord dies at tick
+  28,680 with no block standing, by the equal hash), and the judged ipad, phone-sideways and phone-upright
+  (no second boss's death in them, by their checkpoints).
+- THE RUNNER'S WALL MOVES NONE: the one stored ride with a Runner, `replays/la7-5-all-seed-0.json`, is
+  equal (130 of 130); a wall is the Hart's alone (land 2) and no stored ride starts there.
+- `judged/la1-10-all-seed-20261203-ipad.json` moves as on the seat's head, at the same first checkpoint
+  63 of 187 with the same played hash c4a1edb300879ff7: the seat's, not this cure's.
+
+THE READ OF THE OTHER DEATHS (asked in the same order; READ, not run, no sweep): the Warlord fades its
+standard, its clapper and its guards; the Bombardier ends its roll and tells its signature the end (the
+clusters of land 5 are lowered there); the Marksman tells its signature the end; every mark of a boss is
+spent by the frame (index.ts, clearMade). The lords' props (lords/frame.ts) are not this seat's: not read.
+
+PICKS: 1 new (skylord.ts died(), the word `spent`, l.161); 1 gone (runner.ts raiseWall, LA2 l.168).
+Free disk at the end of the chain: 1,363 MB. This report file meets the other heads of the seat at one
+place (the newest block's line): every block is kept.
+
 ## J2: MAIN d84a114e (ROUND T57) MERGED UNDER THE SEAT'S HEAD, all measured anew; the one stored ride the seat moves (the lead's word of Dec 7, 2026, 2:13 PM MT; written 4:28 PM MT)
 
 Branch `agent/boss-2`. `a3d0dbd00e9d324253878082b1f766fb7e4b3e90` = the tidy `686ec311` (over the proof

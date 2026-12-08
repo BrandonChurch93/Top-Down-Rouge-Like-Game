@@ -208,7 +208,12 @@ describe('the painter of a regular painted body', () => {
     expect(going.golds).toEqual([]);
     expect(going.alpha).toBeGreaterThan(0);
     expect(going.alpha).toBeLessThan(1);
-    expect(at(death.ticks).alpha).toBe(0);
+    // at the clip's own end nothing of it is laid at all: not a frame at no opacity (the lead, Dec 7, 2026, 9:35 PM MT;
+    // dead-spent.test.ts), and the tick before it the last key is still laid
+    expect(at(death.ticks - 1).key).toBe(`${ELITE.part}/death-${death.starts.length}`);
+    const spent = sink(DEAD + death.ticks);
+    regularPainter(elite, every)(item({ form: 'elite', deadAt: DEAD } as Partial<WorldItem>), spent.sink);
+    expect(spent.laid).toEqual([]);
     // a regular's death has no such half: it fades over its whole last key
     expect(body.clips.rimGoesDark).toBe(false);
     expect(mixRgb(rim.goldRgb, rim.darkRgb, 0)).toBe(rim.goldRgb);

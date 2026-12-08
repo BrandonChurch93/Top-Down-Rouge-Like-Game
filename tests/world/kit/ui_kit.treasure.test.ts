@@ -84,7 +84,8 @@ const THIN_SHARE = 1 / 4;
 /** The share of the ray's rows, from its foot up, that are its root. */
 const ROOT_SHARE = 1 / 100;
 
-const made = build(ROOT) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 const parts = made.register.parts;
 const picture = (name: string): Img => {
   expect(parts[name], `the register's row ${name}`).toBeDefined();
@@ -208,8 +209,11 @@ describe('the treasure show\'s four working pieces: a coin face on and edge on, 
       expect(shipped[name], `${REGISTER}: ${name}`).toBeDefined();
       expect(shipped[name]!.sha256, name).toBe(parts[name]!.sha256);
       expect(shipped[name]!.size, name).toEqual(parts[name]!.size);
-      expect(asked[shipped[name]!.file], `${ASKED}: ${name}`).toBeDefined();
-      expect(asked[shipped[name]!.file]!.size, name).toEqual(parts[name]!.size);
+      // (The plan is keyed by the file as it is cut; one let go at a land's load ships as the lossless WebP of it, KIT 108.)
+      const cutAs = parts[name]!.file;
+      expect([cutAs, cutAs.replace(/\.png$/, '.webp')], name).toContain(shipped[name]!.file);
+      expect(asked[cutAs], `${ASKED}: ${name}`).toBeDefined();
+      expect(asked[cutAs]!.size, name).toEqual(parts[name]!.size);
     }
   });
 });

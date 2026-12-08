@@ -14,6 +14,7 @@ import { momentOf as landRule } from './binders/land_rules';
 import { momentOf as postRevive } from './binders/post_revive';
 import { momentOf as revivePrompt } from './binders/revive_prompt';
 import { lessonNow } from './binders/teach_captions';
+import type { ChestShowShares } from './chest-show-look';
 import type { LessonNow } from './binders/teach_captions';
 import { fightOf } from './binders/boss_warning';
 import { barKindOf, barMomentsOf } from './hud-top';
@@ -51,8 +52,11 @@ export interface RunUi {
    * begun to lock and the share of the gold counted (src/ui/binders/chest.ts, `ShowAt`). The app's alone, in no
    * save. Absent or null: no show stands, and a chest shows its stage as the rules have it. The part is the
    * flow's to lay a file by; a binder asked with the share alone (its own tests) is given none.
+   * WHERE THE COUNT STANDS INSIDE THE MOMENT (the lead's order of Dec 6, 2026, 10:49 PM MT: "ui.chestShow gains
+   * the step inside the moment ..., read by the drawer"): the keys of src/ui/chest-show-look.ts `ChestShowShares`
+   * beside them (step, steps, place, count, sinceFlash, rays, steady), each the show's player's own word.
    */
-  chestShow?: (ShowAt & { part?: ShowPart }) | null;
+  chestShow?: (ShowAt & { part?: ShowPart } & Partial<Omit<ChestShowShares, 'part'>>) | null;
   /**
    * The found weapon this ride was the first to reveal (game-plan/GAME-PLAN-exact-rules.md l.71, E3: "The first
    * revealing run's results list `Weapon revealed: {weapon}`"), by its id. The app's alone: it is written where
@@ -64,6 +68,9 @@ export interface RunUi {
 export const freshRunUi = (): RunUi => ({ handMode: 'pick', pauseTab: 'build', controllerLost: false });
 
 const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment });
+
+/** The hand as it opens with tools to use and nothing held: the screen and moment of a level's first showing (`screenOf`), named for what is made ahead of it (src/app/game.ts `handAhead`). */
+export const HAND_STANDARD: { id: string; moment: string } = { id: 'level_up', moment: 'hand_standard' };
 
 /**
  * The screens of live play: the HUD, and each screen that is the HUD with a thing of its own over it. The
@@ -229,7 +236,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     if (overlay.cards.some((c) => c.held)) return at('level_up', 'hand_held_card');
     const c = state.charges;
     if (c.reroll <= 0 && c.banish <= 0 && c.hold <= 0) return at('level_up', 'hand_tools_used_up');
-    return at('level_up', 'hand_standard');
+    return at(HAND_STANDARD.id, HAND_STANDARD.moment);
   }
   if (overlay !== null && overlay.kind === 'chest') {
     // The chest's show (kit/addenda/030): while the app counts one, the composed file of the part that stands

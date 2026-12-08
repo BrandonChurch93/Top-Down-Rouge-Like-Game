@@ -1,0 +1,157 @@
+// The stills of the five status marks over foes, from the marks' dev page of a pack (dev/pack.html, the lay
+// `status`: dev/status-lay.ts and dev/status-hand.ts; work/OWED.md O1755):
+//   node src/world/marks/dev/status-still.mjs --windows wide,phoneUpright --floors LA1.1 [--shaded] [--pictures]
+// For each floor (a level's id) and window two stills of the same bodies on the same tick, HELD (the page's
+// `still`: the player's Screen shake handed as none), as <floor>-<window>-<shot>.png:
+//   bare          the bodies with no word: the picture as the game draws them today
+//   marks         each body with the rules' word of what it shows, written by hand, and its row laid by hand
+//   shaded        with --shaded alone: as `marks`, the rows in the offer's way (dev/status-shaded.ts: a second
+//                 tone, a shade and a light; dev alone)
+//   pictures      with --pictures alone: as `marks`, each mark from its picture (the look B: status.ts,
+//                 layStatusPicture), the cut entered by the page's hand-set door (pack.ts, statusCut)
+// --pips: beside these, for each way of Chill's stack pips (status.ts, STATUS_PIP_WAYS: foot, corner, under)
+//                 the still `marks-pips-<way>` (and with --pictures `pictures-pips-<way>`): the same bodies,
+//                 the stacks of those that carry Chill written by hand (dev/status-lay.ts) and their pips laid
+// --walk N [--walk-from F]: in place of the twelve bodies the walk of two foes with their marks on (dev/
+// status-lay.ts, STATUS_WALK), N steps of the rules' clock from the step F (left out, 0), each step the stills
+// `marks` (and `pictures`), named <floor>-<window>-walk-<step>-<shot>.png, for a film; no still `bare`.
+// HAND-SET, every one: no weapon struck and no status runs; the scene lists no such mark. The page is served
+// by the pinned Vite from the source, with no build: nothing here is in dist/. The PNGs go to
+// out/work/marks/status/ (git ignores it), with FACTS.json beside them: for each still the window, the
+// pixels to one L, the places on the screen of the grid's middle, the knight and every body, the words each
+// body shows, and how many rows and marks the page laid.
+import { createHash } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../tools/browser.mjs';
+
+const a = args();
+const cfg = config();
+const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
+for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`status still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const floors = (typeof a.floors === 'string' ? a.floors.split(',') : ['LA1.1']).map((id) => {
+  const m = /^(LA\d+)\.(\d+)$/.exec(id);
+  if (!m) { console.error(`status still: "${id}" is no level id (as in LA1.1)`); process.exit(1); }
+  return { id, land: m[1], level: Number(m[2]) };
+});
+const PICTURES = a.pictures === true || a.pictures === 'true';
+// --view closest|widest: the still's ride starts at the least or the greatest row of the data's list of the
+// field zoom's start (dev/pack-state.ts, Asked.view); left out, at the setting. The word goes into the name.
+const VIEW = a.view === 'closest' || a.view === 'widest' ? a.view : null;
+if (a.view !== undefined && VIEW === null) { console.error('status still: --view is closest or widest'); process.exit(1); }
+const WALK = Math.max(0, Math.round(Number(a.walk ?? 0)));
+const WALK_FROM = Math.max(0, Math.round(Number(a['walk-from'] ?? 0)));
+const STEPS = WALK > 0 ? Array.from({ length: WALK }, (_, k) => WALK_FROM + k) : [null];
+// --walk-bare: the walk's stills also without marks (`bare`), for a read-back of the marks' own pixels.
+const WALK_BARE = a['walk-bare'] === true || a['walk-bare'] === 'true';
+const SHOTS = WALK > 0 ? [...(WALK_BARE ? ['bare'] : []), 'marks', ...(PICTURES ? ['pictures'] : [])] : ['bare', 'marks', ...(a.shaded === true || a.shaded === 'true' ? ['shaded'] : []), ...(PICTURES ? ['pictures'] : [])];
+// --pips: the stills with Chill's stack pips, a way each (not with --walk: a walker carries no stack by hand).
+const PIP_WAYS = ['foot', 'corner', 'under'];
+if ((a.pips === true || a.pips === 'true') && WALK === 0) for (const way of PIP_WAYS) { SHOTS.push(`marks-pips-${way}`); if (PICTURES) SHOTS.push(`pictures-pips-${way}`); }
+// --pip-looks: the stills of the working way's pips (corner) in each look of a pip (status.ts, STATUS_PIP_LOOKS;
+// MARKS 136: plain, and the two offers for the pale ground), as `marks-pips-corner-look-<look>` (and with
+// --pictures `pictures-pips-corner-look-<look>`); not with --walk.
+const PIP_LOOKS = ['plain', 'wide', 'blue'];
+if ((a['pip-looks'] === true || a['pip-looks'] === 'true') && WALK === 0) for (const look of PIP_LOOKS) { SHOTS.push(`marks-pips-corner-look-${look}`); if (PICTURES) SHOTS.push(`pictures-pips-corner-look-${look}`); }
+// --bar: the row under a boss's bar (MARKS 137; dev/status-bar.ts, a STAND-IN of the bar): for each count asked
+// (--bar-rows, a list; left out 0,1,3,5) the still `marks-bar-<n>` (and with --pictures `pictures-bar-<n>`): one
+// body of the lay is named a fight's by hand (dev/status-lay.ts, STATUS_BAR) and shows n words; Chill's pips in
+// the working way. 0: the bar with no row, the picture a sheet's script proves the others against. Not with --walk.
+const BAR_ROWS = String(a['bar-rows'] ?? '0,1,3,5').split(',').map((n) => Math.round(Number(n))).filter((n) => n >= 0 && n <= 5);
+if ((a.bar === true || a.bar === 'true') && WALK === 0) for (const n of BAR_ROWS) { SHOTS.push(`marks-bar-${n}`); if (PICTURES) SHOTS.push(`pictures-bar-${n}`); }
+// --bar-foes: beside these the same stills with the window looking at the grid's middle (`…-bar-<n>-foes`):
+// bodies of the grid stand under the bar, their own rows beside the bar's.
+if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-foes'] === 'true') && WALK === 0) for (const n of BAR_ROWS) { SHOTS.push(`marks-bar-${n}-foes`); if (PICTURES) SHOTS.push(`pictures-bar-${n}-foes`); }
+// --bar-chips: a list of the offers of a chip's size under the bar (dev/status-bar.ts, BAR_CHIPS: plan, between,
+// foe; MARKS 139, a sheet Brandon chooses from): of the row of five alone, from the pictures where --pictures
+// is asked and by code where not, the stills `<side>-bar-5-chip-<offer>` and, with --bar-foes, `…-bar-5-foes-chip-<offer>`.
+const BAR_CHIPS = typeof a['bar-chips'] === 'string' ? a['bar-chips'].split(',').filter((c) => ['plan', 'between', 'foe'].includes(c)) : [];
+if ((a.bar === true || a.bar === 'true') && WALK === 0) for (const c of BAR_CHIPS) for (const tail of ['', ...(a['bar-foes'] === true || a['bar-foes'] === 'true' ? ['-foes'] : [])]) SHOTS.push(`${PICTURES ? 'pictures' : 'marks'}-bar-5${tail}-chip-${c}`);
+// --bar-pip: the pips' look in every still of the bar (status.ts, STATUS_PIP_LOOKS), the bodies' rows and the bar's; left out, the look the code lays where none is asked.
+const BAR_PIP = typeof a['bar-pip'] === 'string' && ['plain', 'wide', 'blue'].includes(a['bar-pip']) ? a['bar-pip'] : null;
+// With --bar-foes the stills of the same view with no fight and the same pips (`marks-pips-corner`, `pictures-pips-corner`) are made too, where --pips did not: a sheet's script proves the others against them.
+if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-foes'] === 'true') && WALK === 0) for (const shot of ['marks-pips-corner', ...(PICTURES ? ['pictures-pips-corner'] : [])]) if (!SHOTS.includes(shot)) SHOTS.push(shot);
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
+// `--point-one`: the page at one pixel a point in every window, as it stood before MARKS 132 (pack.ts, `?point=one`), for a proof alone.
+const PAGE = '/src/world/marks/dev/pack.html' + (a['point-one'] === true || a['point-one'] === 'true' ? '?point=one' : '');
+
+const server = await createServer({
+  configFile: false, root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['src/world/marks/dev/pack.html'] },
+  cacheDir: at('out/work/marks/.vite-pack'),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+let failed = false;
+
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  const facts = [];
+  for (const name of names) {
+    const { width, height } = cfg.windows[name];
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const outside = [];
+    const errors = [];
+    // Nothing is asked of another site: a request that is not to this server is refused and counted.
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+      outside.push(url);
+      return route.abort();
+    });
+    page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + PAGE);
+    await page.waitForFunction(() => Boolean(window.packDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the pack page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    const world = await page.evaluate(() => ({ shared: window.packDev.shared, land: window.packDev.land, faults: window.packDev.faults() }));
+    if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
+    const lay = await page.evaluate((walk) => walk ? window.packDev.statusWalk() : window.packDev.statusLay(), WALK > 0);
+    // The pictures' hand-set door: the cut's list entered by the world's own loader, before a picture is asked of it.
+    if (PICTURES && !(await page.evaluate(() => window.packDev.statusCut()))) throw new Error('the status marks\' cut (assets-src/marks/status/pack.json) did not stand: run node src/world/marks/dev/status-cut.mjs');
+    for (const floor of floors) {
+      for (const step of STEPS) for (const shot of SHOTS) {
+        const before = await page.evaluate(() => window.packDev.statusHanded());
+        const pips = /-pips-([a-z]+)/.exec(shot)?.[1] ?? null;
+        const pipLook = /-look-([a-z]+)$/.exec(shot)?.[1] ?? (/-bar-\d/.test(shot) ? BAR_PIP : null);
+        const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?$/.exec(shot)?.[1] ?? null;
+        const barFoes = /-bar-\d-foes(-chip-[a-z]+)?$/.test(shot);
+        const barChip = /-chip-([a-z]+)$/.exec(shot)?.[1] ?? null;
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}) }) };
+        const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
+        const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
+        const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
+        writeFileSync(at(file), bytes);
+        const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+        const after = await page.evaluate(() => window.packDev.statusHanded());
+        const handed = { rows: after.rows - before.rows, marks: after.marks - before.marks, bars: after.bars - before.bars };
+        // A fight was asked: the stand-in of its bar was laid in every picture drawn.
+        if (barRow !== null && handed.bars < 1) throw new Error(`${file}: the page laid no stand-in of the bar`);
+        if (barRow === null && handed.bars !== 0) throw new Error(`${file}: the page laid ${handed.bars} bars where none was asked`);
+        // The page lays a row over every body with a word in each picture it draws (a load draws more than
+        // one, and not every body stands in the first one's view), and none where no word stands.
+        // A still of the bar on bare ground looks higher than the grid's middle: not every body stands in its view, so its rows are not counted.
+        if (barRow !== null && !barFoes ? false : shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length - (barRow === null ? 0 : 1)) throw new Error(`${file}: the page laid ${handed.rows} rows`);
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, barChip, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
+        console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
+      }
+    }
+    const faults = await page.evaluate(() => window.packDev.faults());
+    if (faults.length) { failed = true; console.error(`status still: faults of the world's door: ${faults.join(' | ')}`); }
+    if (outside.length) { failed = true; console.error(`status still: ${outside.length} requests to another site were refused: ${outside.slice(0, 3).join(', ')}`); }
+    if (errors.length) { failed = true; console.error(`status still: errors of the page: ${errors.join(' | ')}`); }
+    await context.close();
+  }
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
+  console.log(`status still: browser ${version}, drawn in ${drawing}; ${facts.length} stills in ${OUT}/`);
+} catch (e) {
+  failed = true;
+  console.error(`status still: ${e.message ?? e}`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);
