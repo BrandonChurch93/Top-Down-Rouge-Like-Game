@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 185 in the making: four mails held, a fault of rev 184's text (1:14 PM MT, Dec 8, 2026)
+
+- MAILS HELD, each saved word for word and to be laid in rev 185: the lead's of 1:04 PM MT (things 39 to 48) and of 1:13 PM MT (things 49 to 55), the effects' painter's of 12:59 PM MT, the scene's builder's of 1:08 PM MT.
+- MY DECISION: one rev 185 over rev 184 (bec2703984b0abaf41488967f9e98e6ac9edb883) when its rows are whole, then the one line to the lead; no rev is mailed before that.
+- MEASURED by the list's own script on my draft of things 39 to 48, not pushed: six new rows, four rows under another wait, none closed. Things 49 to 55 are not laid yet.
+- A FAULT OF MY TEXT IN REV 184, pushed: its line of the fetch reads the stamp of 12:45 PM MT with the date twice. The hour and the facts stand; the words are mended in rev 185 and said in its list of faults.
+- NOT IN MY CLONE, each a failed check and not a no (MEASURED by `git cat-file -e` under the guard): e6be53ab, f5e0348b, 642bc69d, bb77f7af, ef5ac8c0, 26729f09, 57d67d2e, f617278a, db3f672f. e71b5045 and e085a7a8 are in my clone.
+- NOT DONE: rev 185; the owners' mails after it.
+- FREE DISK: 1306 MB at 1:14 PM MT (MEASURED by df).
+
 ## After rev 184: the owners' mails sent (12:56 PM MT, Dec 8, 2026)
 
 - DONE: five owners mailed once, low, each its rows of rev 184 (bec2703984b0abaf41488967f9e98e6ac9edb883) that wait on nothing, with the rows closed or moved beside them: the rider and field's builder (O2111; O1880 closed; O2102), the scene's builder (O893, O1082, O1693, O2110; seven closed), the sheets' builder (O2105, O2108), the effects' painter (O1036), the marks' painter (O2112).
