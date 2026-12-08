@@ -1555,7 +1555,13 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   // smaller than its size, a bare block.
   const blocks = new Map<Text, { ink: number; over: number }>();
   items.forEach((item, n) => {
-    if (item.kind !== 'text' || item.alpha <= 0 || item.told === undefined || item.told.length < HALF || item.valign !== 'middle' || item.icon !== undefined || stands[n]! < 0 || asLaid.has(item)) return;
+    if (item.kind !== 'text' || item.alpha <= 0 || item.told === undefined || item.told.length < HALF || item.icon !== undefined || stands[n]! < 0 || asLaid.has(item)) return;
+    // A BLOCK SET AT THE TOP OR THE FOOT OF A BOX AS HIGH AS ITS LINES, THE ONE WORD ON ITS THING, IS A BLOCK IN THE MIDDLE (the lead's yes of Dec 8, 2026, 9:20 AM MT, to
+    // the notice of the found weapon on three lines at Text 125 and 150: 4.5 to 7.5 px high on its plate, MEASURED on the built page): where the box holds its lines and no
+    // more (to the carry's half unit) the top, the foot and the middle are one place, as for the word of one line below. A block beside another word on its thing is one
+    // of a column the file lays, and a box higher than its lines sets a place: both left as laid.
+    const spare = item.valign === 'middle' ? 0 : item.rect.height - item.sizePx * Math.max(item.lineHeight, 1) * item.told.length;
+    if (item.valign !== 'middle' && (count.get(stands[n]!) !== 1 || spare < -FILL_HAIR_PX || spare > GRID * (item.unit ?? 1) + FILL_HAIR_PX)) return;
     const plate = items[stands[n]!]!;
     if (plate.kind !== 'text' && plate.piece !== undefined && ((TALL_PARTS.has(plate.piece.part) && count.get(stands[n]!) === 1) || NAME_BARS[plate.piece.part] !== undefined || GROUP_PLATES.has(`${kit.screen} ${plate.piece.part}`))) return;
     // The words of a stat's plate whose figures carry pictures are its cells' (below): laid as cells, or left as main lays them.
@@ -1573,7 +1579,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     // How far the ink's middle stands over the box's as the painter would lay it: the block's top, down to the first baseline, half the capitals up and half the lines after the first down.
     // The capitals as drawn stand on the rows of their height and one more (MEASURED on the built page, Dec 7, 2026: a title of two lines at 60 px, its first capitals on 42 rows over their baseline, 40.74 by the face's table).
     const rows = Math.round(caps) + 1;
-    const over = high / HALF - (under - rows / HALF + (high - line) / HALF);
+    // ... and a block set at the top or the foot of its box, by the half of what the box holds over its lines: the middle is the box's.
+    const over = high / HALF - (under - rows / HALF + (high - line) / HALF) + (item.valign === 'top' ? spare / HALF : item.valign === 'bottom' ? -spare / HALF : 0);
     if (over !== 0 && !shift(item, over)) return;
     blocks.set(item, { ink: rows + (high - line), over });
   });
