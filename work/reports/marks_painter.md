@@ -22,6 +22,94 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 141: THE ROW AND THE OFFERED STRIP UNDER A BAR AT LOW HEALTH, A ROW OF ONE, OF THREE AND OF FIVE, THE STRIP IN TWO TONES, ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:16 PM MT, clock read 11:16:43 PM)
+
+THE ORDER: the lead, 11:04 PM MT: "MARKS 141: YES, as ONE sheet on the test page, in no round, red first, with
+these bounds: the computer, look B, blue pips, 24 px first and 16 px beside it; the bare row and the strip
+under a bar at LOW HEALTH (the fill ended left of the row) and with a row of ONE and of THREE; the strip in TWO
+tones, the tracks dark as now and ONE tone of your choice that is not the tracks (name it and say where it
+comes from); grass and the pale ground; your faults by eye on the sheet. No dark ground, no tablet, no phones
+in this row. ONE sha over f6fa8271." MARKS 140 (f6fa8271) stays a look in no round, NOT TAKEN; so does this.
+
+WHAT WAS BUILT, red first, five commits over f6fa8271:
+- `d0aa7b9d` RED (1 passed / 3 failed / 0), `3e72b51a` GREEN: the stand-in's bar at a share of health handed
+  by hand: `barOfWindow(width, height, share?)`, `layBarRow(..., share?)`, `BAR_LOW`, the page's word
+  `Asked.barLow`, the hand (`statusOver`), the stills' `--bar-low` and `--bar-chips-rows`.
+  `tests/world/marks/status-bar-low.test.ts`, 4 clauses.
+- `b649b29e` RED (0 passed / 3 failed / 0), `25118cbe` GREEN: the strip in two tones by name: `BAR_STRIPS` (`track`, `ring`),
+  `barStripPaint`, `layBarRow`'s `strip` a yes (the track's) or a tone's name, `Asked.barStrip`, the stills'
+  `--bar-strip-ring` (the facts say `barStripTone`). `tests/world/marks/status-bar-strip-tone.test.ts`, 3 clauses.
+- `d8cc24b8`: `dev/status-bar-low-sheet.py`, `dev/status-bar-low-faults.txt`.
+Nothing of the game asks a low bar, a strip or a tone: no picture of the game changes. The share is written by
+hand on the dev page: no boss, no fight of the rules, no health of a body.
+
+THE SECOND TONE, NAMED: `ring`, the dark brown of the boss ring's line in the UI's own layout of a giant's bar
+(`src/ui/layouts/boss_bar/bar_giant_computer.json`, the element "boss ring (stand-in line; ...)", stroke
+rgba(60,40,20,.55)), laid at the track's strength so the two offers differ in tone alone. WHY THIS ONE: it is
+a tone that screen already bears beside the bar; it is lighter and warmer than the track, darker than every
+mark's middle, lighter than the marks' outline. The layout is READ, never written; the test holds the tone
+against the file. A stand-in paint: the tone of a strip of the game is the UI's.
+
+MEASURED on the tree of `d8cc24b8`, each alone and niced, nothing beside it on the machine:
+the list, 210 files, 3,540 passed / 0 failed / 0 skipped, 193.20 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,392 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (158, exit 0) were made on the tree of the second GREEN; no code of the page changed after it.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - the row and the offered strip under a boss's bar at low health, a row of one, three and five, the strip in two tones, the computer, look B, a stand-in of the bar, HELD - 1090x3086.png` (773,124 bytes).
+MEASURED by the script from the drawn stills before it wrote, on each of the two grounds, at each of the two
+sizes, for a row of one, of three and of five: every still HELD; the low fill's red in the box of the facts (20
+in 100 of the bar's breadth); against the layout's bar only pixels of the bar between the two fills' ends
+differ; the fill ends to the left of every pixel of the row and of the strip; the bare row is as many marks
+apart as asked, under the bar; each strip changes only its own box, which read back is the rule's within
+1.5 px, and no pixel of the bar; more than half of the row's pixels keep their tone under each strip within 2
+levels of 255 (the least share 70 in 100): NO MARK IS DIMMED; the two tones differ, only in the strip's box,
+the second the lighter; in the track's tone no pixel is lighter with the strip; the pale ground is the paler.
+STATED (the sheet's own arithmetic, held by no test): the mean lightness (0 to 255) at 24 px under a row of
+five: on the grass the bar's empty track 28, the strip in the track's dark 28, in the ring line's brown 57, the
+bare ground 131; on the pale ground 34, 34, 63 and 168. THE TRACK'S DARK AND THE EMPTY TRACK ARE ONE TONE.
+`BAR_LOW` is the sheet's share of a low bar, a number of the dev page and none of the game: 0.25 left the fill
+under the row on the upright phone at the closest view with a foe's chip (a red of mine on the way); 0.2 ends
+left of the strip of a row of five in every judged window, at every view and offer of a size (held by
+status-bar-low.test.ts).
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- The bare row under a low bar reads as under a full bar; the empty track takes nothing from it. On the pale
+  ground nothing ties it to the bar; the pale star and the drop are weak. A row of one at 16 px is a speck that
+  on the grass is taken for a flower of the floor.
+- THE TRACK'S DARK, one thing reads as another: under the empty track strip and track are one tone with no
+  edge; the bar seems to have grown a tooth downward. Under a red fill (MARKS 140) the same strip reads as a
+  tab of its own: ITS READING CHANGES WITH THE BOSS'S HEALTH. A row of one hangs a square tooth that I take
+  for a marker of the bar's middle. Flat material: the marks' dark outlines are lost in it.
+- THE RING LINE'S BROWN, visible edge: it stands off the track at every health and reads the same under a red
+  fill and under an empty track; the marks' dark outlines hold on it. Flat material: a third tone that the bar
+  shows nowhere else on this page, a muddy patch on the pale ground; on the grass near the earth of the path,
+  at 16 px its edge half sinks into the floor, so it ties the row to the bar less than the dark does. The
+  fire's orange is the least set off on it.
+- BOTH: a hard-cornered tab narrower than the bar; its breadth goes with the count of the row, so it would
+  jump when a mark ends or comes (a flicker or pop, NOT SHOWN in a still). At 16 px no strip helps the shapes.
+- The pips: two told at 24 px, specks at 16 px. The third pip: not mended, as ruled.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px (the first lay in crops 1090 broad,
+the labels ran into each other and were mended; the second in crops of 740 and 1000 px); the strip in both tones
+under the layout's red fill, a row of one and of three at 24 px on both grounds, in a cut of my own (not on the
+sheet). NOT LOOKED AT: the 158 stills one by one outside the sheet's cuts; anything in motion.
+
+PICKS (working, the lead's to refuse):
+1. The second tone is the boss ring's line of the UI's layout, at the track's strength (the lead's word of
+   11:04 PM MT: "ONE tone of your choice that is not the tracks (name it and say where it comes from)").
+2. `BAR_LOW` 0.2, the dev page's own (the lead's word: "the fill ended left of the row").
+3. A row of five rides beside one and three (MARKS 140 held five; the same sheet now holds all three).
+4. A row of one is Chill with its two stacks; of three, Chill, Rot and Shock.
+MY LEANING, by eye: no strip built on this sheet. If a strip is wished, the brown before the dark, because the
+dark changes its reading with the bar's health and the brown does not; its tone is then the UI's to set with
+the bar's own art. The plan names no strip (game-plan/GAME-PLAN-systems.md l.182).
+
+NOT DONE: the dark ground, the tablet and the phones (not in this row); a fill that ends over the row; a foe
+under the low bar; a closer view; a twin fight's bar and a lord's phases; the strip in motion; the game's row
+under the bar (the UI's: the THIRD LINE at this report's head); the pack and the scene item (not ordered); the
+third pip (not mended); a real GPU (UNKNOWN); the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,826 at 11:16 PM MT.
+
 ## MARKS 140: ONE OFFER OF A DARK STRIP UNDER THE ROW OF A BOSS'S BAR, AT 16 AND 24 PX, ON THE GRASS AND THE PALE GROUND, ONE SHEET; DEV ALONE (Dec 7, 2026; written 10:59 PM MT, clock read 10:59 PM)
 
 THE ORDERS: the lead, 10:27 PM MT: "Q3 YES: one offer of a dark strip under the row of the bar, one sheet, dev
