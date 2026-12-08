@@ -557,11 +557,13 @@ describe('the rows', () => {
 
   it('registers its rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
-    expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length + STATUS_ROWS.length);
+    expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length);
     // The facing blade's row (facing.ts; the scene's item of kind warning with the look facing) comes last of
     // the rows of the dangers; after them the rows of the status marks over a foe (MARKS 165, status-item.test.ts).
-    expect(seen.slice(MARK_ROWS.length).every((row) => row.startsWith('status|') && row.endsWith(`|${ANY}`))).toBe(true);
-    expect(seen.slice(0, MARK_ROWS.length)).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*']);
+    const dangers = MARK_ROWS.length - STATUS_ROWS.length;
+    expect(STATUS_ROWS.length).toBeGreaterThan(0);
+    expect(seen.slice(dangers).every((row) => row.startsWith('status|') && row.endsWith(`|${ANY}`))).toBe(true);
+    expect(seen.slice(0, dangers)).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*']);
     // The ring of a hit on the rider is no row of this part since MARKS 13 (index.ts, MARK_ROWS).
     expect(seen.join(' ')).not.toContain('riderHit');
     try {
@@ -571,7 +573,7 @@ describe('the rows', () => {
       expect(lookFor('ring', 'heal', 'tell')).toBeNull();
       expect(lookFor('enemy', 'x', 'y')).toBeNull();
     } finally {
-      for (const [kind, look] of [...MARK_ROWS, ...STATUS_ROWS]) unregister(kind, look, ANY);
+      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
     }
     expect(lookFor('hazard', 'circle.Heavy', 'tell')).toBeNull();
   });
@@ -833,7 +835,10 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     // the scene's list equal to the cases with a card, and this look has none). The row is asked for its own
     // look wherever the scene's list holds it not, with the scene's switch FACING_MARK or without.
     const aheadFacing = isList && look === 'facing' && !listed.some(([l]) => l === look);
-    const ahead = aheadFacing || (isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look));
+    // The row of a body's status marks (MARKS 165) is an item of the scene's own with no stand-in: the scene's
+    // table of stand-ins names no such look, and the row is asked for its own (status-item.test.ts holds the rest).
+    const aheadStatus = isList && kind === 'status' && !listed.some(([l]) => l === look);
+    const ahead = aheadFacing || aheadStatus || (isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look));
     const cases: [string, string][] = isList && !ahead ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
       expect(cases.length).toBeGreaterThan(0);
@@ -1035,7 +1040,7 @@ describe('the gold cue of an elite going off', () => {
       for (const form of ['elite', 'namedElite']) expect(lookFor('ring', GOING_LOOK, form)).toBe(guarded('ring', going));
       expect(lookFor('ring', 'heal', 'elite')).toBeNull();
     } finally {
-      for (const [kind, look] of [...MARK_ROWS, ...STATUS_ROWS]) unregister(kind, look, ANY);
+      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
     }
   });
 
@@ -1155,7 +1160,7 @@ describe('the gold edge cue of an elite coming back', () => {
         expect(lookFor('ring', GOING_LOOK, form)).toBe(guarded('ring', going));
       }
     } finally {
-      for (const [kind, look] of [...MARK_ROWS, ...STATUS_ROWS]) unregister(kind, look, ANY);
+      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
     }
   });
 
@@ -1391,7 +1396,7 @@ describe('a throw inside a painter of the marks never stops the picture', () => 
     installMarks((kind, look, _form, painter) => { rows.push([`${kind} ${look}`, painter]); });
     // The field's rows as they are registered, whether the pack's pictures are held or not.
     rows.push(['number *', guarded('number', number)], ['health *', guarded('health', health)]);
-    expect(rows.length).toBe(MARK_ROWS.length + STATUS_ROWS.length + 2);
+    expect(rows.length).toBe(MARK_ROWS.length + 2);
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
       for (const [name, painter] of rows) {

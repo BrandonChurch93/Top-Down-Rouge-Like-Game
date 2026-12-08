@@ -86,27 +86,26 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
   // The facing blade (facing.ts): the scene's item of the kind `warning` with a look of its own. It is no
   // danger: where it throws nothing stands in its place. Last, so that the kind's first row stays the kind's own.
   [FACING_KIND, FACING.look, guarded(FACING_KIND, facing, false)],
+  // THE ROWS OF THE STATUS MARKS OVER A FOE (status-item.ts; MARKS 165, the lead's order of Dec 8, 2026, 8:57
+  // AM MT): the kind `status`, each of the 31 looks of a body's row (its words of bleed, burn, chill, rot,
+  // shock with one space between), ONE guarded painter, each for every form. The scene lists the item only
+  // where the register answers its look, so every look is a row; the kind's other looks (slowed, stunned,
+  // gold, frozen, rallied) are other painters'. It is no danger: where it throws nothing stands in its place.
+  // Rows of THIS list, so that who installs the marks and takes them off again by this list (the scene's
+  // tests, the dev pages) takes these too.
+  ...STATUS_ITEM_LOOKS.map((look) => ['status', look, guarded('status', statusItem, false)] as const),
 ];
 
 /**
- * The rows of the status marks over a foe (status-item.ts; MARKS 165, the lead's order of Dec 8, 2026, 8:57
- * AM MT): the kind `status`, each of the 31 looks of a body's row (its words of bleed, burn, chill, rot,
- * shock with one space between), ONE guarded painter, each for every form. The scene lists the item only
- * where the register answers its look, so every look is a row; the kind's other looks (slowed, stunned,
- * gold, frozen, rallied) are other painters'. It is no danger: where it throws nothing stands in its place.
- * Rows of their own and not of MARK_ROWS: the scene's table of stand-ins names no such look (it has no
- * stand-in for the row), and the tests of the dangers' rows ask that table.
+ * The rows of the status marks over a foe, of MARK_ROWS (status-item.ts; MARKS 165): the 31 looks of a body's
+ * row, one guarded painter.
  */
-export const STATUS_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] = /* @__PURE__ */ (() => {
-  const painter = guarded('status', statusItem, false);
-  return STATUS_ITEM_LOOKS.map((look) => ['status', look, painter] as const);
-})();
+export const STATUS_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] = /* @__PURE__ */ (() => MARK_ROWS.filter(([kind, look]) => kind === 'status' && STATUS_ITEM_LOOKS.includes(look)))();
 
-/** Registers the painters of the marks, the dangers' rows and then the status rows; gives how many rows it registered. */
+/** Registers the painters of the marks; gives how many rows it registered. */
 export function installMarks(register: Register = world): number {
   for (const [kind, look, painter] of MARK_ROWS) register(kind, look, ANY, painter);
-  for (const [kind, look, painter] of STATUS_ROWS) register(kind, look, ANY, painter);
-  return MARK_ROWS.length + STATUS_ROWS.length;
+  return MARK_ROWS.length;
 }
 
 /**

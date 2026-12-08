@@ -25,10 +25,10 @@ import { settingNumber } from '../../../data/index';
 import { FORMS_WITH_HEALTH, barAtTopShows, blankItem, bodyLook } from '../../../scenes/level/kinds';
 import { drawnTopOver } from '../../../scenes/level/measure';
 import type { Enemy, State } from '../../../sim/contract/index';
-import { ANY, lookFor, register } from '../../index';
+import { ANY, lookFor, register, unregister } from '../../index';
 import { healthTopL } from '../field';
 import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay, type StatusStacks } from '../status';
-import { statusItemSizeL } from '../status-item';
+import { STATUS_ITEM_LOOKS, statusItemSizeL } from '../status-item';
 import { barRowPlaces, layBarRow } from './status-bar';
 import { layFoeRow } from './status-foe-row';
 import { chaseRows, type ChaseRow } from './status-chase';
@@ -275,6 +275,9 @@ export function statusOver(of: State | null, as: StatusWay = 'built', withPips: 
   huddled.clear();
   foeSize = sizeOverPlain;
   if (of === null) return;
+  // THIS PAGE LAYS THE ROWS BY HAND: the game's own rows of them (index.ts, STATUS_ROWS; MARKS 165) are taken
+  // off the register, so that a scene that lists the item of a body's row lays no second row under the page's.
+  for (const look of STATUS_ITEM_LOOKS) unregister('status', look, ANY);
   for (const e of of.enemies) {
     const look = bodyLook(e.body).id;
     const body = lookFor('enemy', look, e.form);

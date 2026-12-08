@@ -34,10 +34,10 @@
 import type { WorldShape, WorldSink } from '../../contracts/world';
 import { proseNumber, settingNumber } from '../../data/index';
 import { frameInfo } from '../index';
+import { STATUS_MARK_LOOKS, type StatusMarkLook } from './status-words';
 
-/** The five, in the order the rules show them (src/sim/contract/types.ts, SHOWN_STATUSES), which is the row's. */
-export const STATUS_MARK_LOOKS = ['bleed', 'burn', 'chill', 'rot', 'shock'] as const;
-export type StatusMarkLook = (typeof STATUS_MARK_LOOKS)[number];
+// The five and their order: status-words.ts (a file with no import), said outward here as before.
+export { STATUS_MARK_LOOKS, type StatusMarkLook };
 
 /** The half breadth of the scene's unit lozenge (src/scenes/level/shapes.ts, `diamond`: 0.36 of its length each way). */
 const LOZENGE = 0.36;

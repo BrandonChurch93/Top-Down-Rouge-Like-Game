@@ -129,13 +129,15 @@ describe('MARKS 165: the painter is registered', () => {
   it('installMarks registers each of the 31 looks under the kind status for every form, one guarded painter, after the rows of the dangers', () => {
     const seen: string[] = [];
     const count = installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); });
-    expect(count).toBe(MARK_ROWS.length + STATUS_ROWS.length);
+    // The rows are of the ONE list of the marks' rows: who installs the marks and takes them off by that list
+    // (the scene's tests, the dev pages) takes these too.
+    expect(count).toBe(MARK_ROWS.length);
     expect(STATUS_ROWS.length).toBe(STATUS_ITEM_LOOKS.length);
-    expect(seen.slice(MARK_ROWS.length)).toEqual(STATUS_ITEM_LOOKS.map((look) => `status|${look}|${ANY}`));
+    expect(seen.slice(MARK_ROWS.length - STATUS_ROWS.length)).toEqual(STATUS_ITEM_LOOKS.map((look) => `status|${look}|${ANY}`));
     expect(new Set(STATUS_ROWS.map(([, , painter]) => painter)).size).toBe(1);
     expect(STATUS_ROWS[0]![2]).not.toBe(statusItem);
-    // The rows of the dangers hold no status: the looks slowed, stunned, gold, frozen and rallied are others'.
-    expect(MARK_ROWS.filter(([kind]) => kind === 'status')).toEqual([]);
+    // No other look of the kind is a row of the marks: slowed, stunned, gold, frozen and rallied are others'.
+    expect(MARK_ROWS.filter(([kind]) => kind === 'status')).toEqual([...STATUS_ROWS]);
   });
 
   it('the register then answers the scene\'s asking for each look and each form of a body, and for no other look of the kind', () => {
@@ -145,7 +147,7 @@ describe('MARKS 165: the painter is registered', () => {
       for (const look of STATUS_ITEM_LOOKS) for (const form of FORMS) expect(lookFor('status', look, form), `${look}, ${form}`).toBe(painter);
       for (const other of [...STATUS_LOOKS, STATUS_RALLIED, '', 'shock burn', 'burn frozen']) expect(lookFor('status', other, 'regular'), other).toBeNull();
     } finally {
-      for (const [kind, look] of [...MARK_ROWS, ...STATUS_ROWS]) unregister(kind, look, ANY);
+      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
     }
     expect(lookFor('status', 'burn', 'regular')).toBeNull();
   });
@@ -262,7 +264,8 @@ describe('MARKS 165: what the painter lays', () => {
   });
 
   it('over a body that cannot be aimed at the row is as faint as its health mark; else whole', () => {
-    expect(STATUS_ITEM.faint).toBe(UNTARGETABLE_STRENGTH);
+    expect(UNTARGETABLE_STRENGTH).toBeGreaterThan(0);
+    expect(UNTARGETABLE_STRENGTH).toBeLessThan(1);
     const whole = keeper(point());
     const faint = keeper(point());
     statusItem(item('bleed rot', 'elite', 0, 0), whole.sink);

@@ -23,7 +23,12 @@
 import type { WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG, frameInfo } from '../index';
 import { UNTARGETABLE_STRENGTH } from './field';
-import { STATUS_MARK_LOOKS, isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver, type StatusMarkLook } from './status';
+import { isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
+import { STATUS_MARK_LOOKS, type StatusMarkLook } from './status-words';
+
+// THE ORDER OF LOADING: this file is read by index.ts, which the register reads, which status.ts and field.ts
+// read. So nothing of those three is asked while this file is loaded: the looks are made of status-words.ts
+// alone, and every other name is used inside a function.
 
 /**
  * `between`: what stands between two words of a look (the scene's STATUS_ROW_BETWEEN; the lead's ruling of
@@ -34,14 +39,11 @@ import { STATUS_MARK_LOOKS, isStatusMark, layStatusRow, statusChipSizeL, statusF
  * whose health no bar at the top shows is not named): the forms that bear a health mark of their own, the
  * scene's FORMS_WITH_HEALTH, held equal by tests/world/marks/status-item.test.ts; EVERY OTHER FORM, and a
  * form this file does not know, is a plain foe. To undo: a word in or out of this list.
- * `faint`: the strength of the row over a body that cannot be aimed at. PICK (no line of the plan says it):
- * as its health mark, which stands right under the row (field.ts, UNTARGETABLE_STRENGTH): the two fade as one.
  */
 export const STATUS_ITEM = {
   between: ' ',
   whole: ['elite', 'namedElite', 'giant', 'boss'],
-  faint: UNTARGETABLE_STRENGTH,
-} as const satisfies { between: string; whole: readonly string[]; faint: number };
+} as const satisfies { between: string; whole: readonly string[] };
 
 /**
  * Every look of a row: each set of the five but the empty one, its words in the row's order
@@ -98,7 +100,8 @@ function pictured(words: readonly StatusMarkLook[]): boolean {
  * order, the working way EVEN across, Chill's pips the working way and look), its middle over the item's
  * place across, its foot the row's gap over the TOP the scene hands as `y` (statusRowFootOver, no further
  * top: the scene has measured it), each mark the size of its form (statusItemSizeL), Chill's stacks the
- * item's `value`, faint over a body that cannot be aimed at.
+ * item's `value`. Over a body that cannot be aimed at the row is faint. PICK (no line of the plan says it): as
+ * its health mark, which stands right under the row (field.ts, UNTARGETABLE_STRENGTH): the two fade as one.
  * FROM THE PICTURES (the frames `status-mark/<look>`, ordered of the sheets' builder) where the register
  * holds the frame of every word of the row and the sink lays pictures; else BY CODE, the working marks: a
  * stand-in, as the lead names it. A status is never left unsaid for a pack that did not come.
@@ -108,6 +111,6 @@ export const statusItem: WorldPainter = (it, sink) => {
   const words = statusItemWords(it.look);
   if (words.length === 0) return;
   const size = statusItemSizeL(sink, it.form);
-  const alpha = (it.flags & FLAG.untargetable) !== 0 ? STATUS_ITEM.faint : 1;
+  const alpha = (it.flags & FLAG.untargetable) !== 0 ? UNTARGETABLE_STRENGTH : 1;
   layStatusRow(sink, words, it.x, statusRowFootOver(it.y, 0, size), size, alpha, typeof sink.picture === 'function' && pictured(words), { chill: it.value });
 };

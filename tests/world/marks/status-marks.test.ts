@@ -11,7 +11,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { SHOWN_STATUSES } from '../../../src/sim/contract/types';
-import { MARK_ROWS } from '../../../src/world/marks/index';
+import { MARK_ROWS, STATUS_ROWS } from '../../../src/world/marks/index';
 import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, isStatusMark, layStatusMark, layStatusRow, statusMarkParts, statusMarkSizeL, statusRowFoot, statusRowOf, statusRowPlaces, statusRowRoom } from '../../../src/world/marks/status';
 import { inPart, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
@@ -138,8 +138,9 @@ describe('the five status marks: what they are', () => {
     }
   });
 
-  it('is no row of the dangers: the rows of the status marks over a foe are STATUS_ROWS (MARKS 165, status-item.test.ts)', { timeout: LIMIT_MS }, () => {
-    expect(MARK_ROWS.filter(([kind]) => kind === 'status')).toEqual([]);
+  it('is wired since MARKS 165: the rows of the kind status among the marks\' rows are the 31 looks of a body\'s row and no other (status-item.test.ts)', { timeout: LIMIT_MS }, () => {
+    expect(MARK_ROWS.filter(([kind]) => kind === 'status')).toEqual([...STATUS_ROWS]);
+    expect(STATUS_ROWS.length).toBeGreaterThan(0);
   });
 });
 
