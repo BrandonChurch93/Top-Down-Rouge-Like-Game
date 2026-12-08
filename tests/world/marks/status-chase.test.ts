@@ -120,7 +120,7 @@ describe('dev: the chase for a film of the rows in motion (MARKS 164)', () => {
 
   it('the ride, by the rules\' own step: twelve plain hounds over the knight, each step one tick of the clock; they come to him, are left behind and come to him again; none is struck, he takes no harm, nobody arrives; the words stand as the cast says in every step; the same ride twice is the same', { timeout: RIDE_MS }, () => {
     const start = { view: viewOf(UPRIGHT) };
-    const run = layStatusChase(start, 'turn');
+    const run = layStatusChase(makeFixture({ start, modules: chaseModules() }), 'turn');
     expect(chaseRun()).toBe(run);
     expect(run.cast).toBe('turn');
     const state = run.state;
@@ -170,8 +170,8 @@ describe('dev: the chase for a film of the rows in motion (MARKS 164)', () => {
     expect(fars[second.to]!).toBeLessThan(Math.max(...fars.slice(first.to, tickOf(second.at) + 1)) / 2);
     // With no words none is shown, and the bodies go the same way; the same ride twice is the same.
     const places = state.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y }));
-    const bare = layStatusChase(start, 'turn', false);
-    const twin = layStatusChase(start, 'same');
+    const bare = layStatusChase(makeFixture({ start, modules: chaseModules() }), 'turn', false);
+    const twin = layStatusChase(makeFixture({ start, modules: chaseModules() }), 'same');
     for (let tick = 1; tick <= STEPS; tick++) { bare.step(); twin.step(); }
     for (const e of bare.state.enemies) expect(e.shown ?? []).toEqual([]);
     expect(bare.state.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y }))).toEqual(places);

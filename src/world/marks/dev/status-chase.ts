@@ -15,8 +15,8 @@
  * `turn` a word is laid and a word ends at a named second.
  * Every number here is the film's own and none is a number of the game.
  */
-import { SHOWN_STATUSES, STEER_GRID, makeFixture, stubModules } from '../../../sim/contract/index';
-import type { InputBody, Modules, RunStart, ShownStatus, SimEvent, State } from '../../../sim/contract/index';
+import { SHOWN_STATUSES, STEER_GRID, stubModules } from '../../../sim/contract/index';
+import type { Fixture, InputBody, Modules, ShownStatus, SimEvent, State } from '../../../sim/contract/index';
 import { buildModules } from '../../../sim/index';
 import { resumeSim } from '../../../sim/loop/sim';
 import { STATUS_PIP, statusRowOf, statusRowPlaces, statusRowRoom, type StatusPipLook } from '../status';
@@ -106,13 +106,15 @@ let last: ChaseRun | null = null;
 export const chaseRun = (): ChaseRun | null => last;
 
 /**
- * Lays the chase at tick 0: the two packs about the knight, who starts where the rules' start put him, each hound
- * with the words of its cast (`words` false: none, in every step). `start`: fields laid over the fixture's
- * start (the window's view).
+ * Lays the chase at tick 0: the pack about the knight, who starts where the rules' start put him, each hound
+ * with the words of its cast (`words` false: none, in every step). `made`: the rules' own fixture, made by the
+ * caller WITH the chase's modules (chaseModules) and the window's view. This file makes no state: the page's
+ * is made by dev/pack-state.ts, the one file of the dev page that does and that the list of the rides outside
+ * the players' way names (tests/sim/cards/outside-rides.list.ts); every film, still and figure of the chase
+ * is HAND-SET and says so in its first words.
  */
-export function layStatusChase(start: Partial<RunStart>, cast: ChaseCast, words = true): ChaseRun {
-  const modules = chaseModules();
-  const { state, ctx, data } = makeFixture({ start, modules });
+export function layStatusChase(made: Fixture, cast: ChaseCast, words = true): ChaseRun {
+  const { state, ctx, data, modules } = made;
   const hz = data.stepHz;
   const c = STATUS_CHASE;
   const pack: number[] = [];

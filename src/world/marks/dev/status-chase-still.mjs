@@ -75,12 +75,10 @@ try {
     const asked = { land: 'LA1', level: 1, lay: 'status', pack: 'free', marks: 'live', still: true, view: VIEW, statusWay: 'picture', pips: 'corner', pipLook: 'blue', chase: CAST };
 
     // PASS ONE: the measures of every step.
-    const t0 = Date.now();
     const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
     for (let done = 1; done < STEPS;) { const n = Math.min(60, STEPS - done); await page.evaluate((k) => window.packDev.chaseStep(k), n); done += n; }
     const measured = {};
     for (const way of chase.ways) measured[way] = await page.evaluate((w) => window.packDev.chaseMeasured(w), way);
-    const stepped = (Date.now() - t0) / 1000;
     const j = measured.joined;
     // The hop second.
     let hopStep = j.measure.ground.most > 0 ? j.measure.ground.step : -1;
@@ -102,18 +100,17 @@ try {
       chase, steps: STEPS, every: EVERY, pxPerL: loaded.pxPerL ?? null, pxPerPt: loaded.pxPerPt ?? null,
       // WHICH SIZE GOVERNS in this window, in pixels: the mark's own (the data's L), the floor and the chip (the data's points); the mark as it is laid, and the lesser of it and the chip.
       sizes: { own: chase.iconL * loaded.pxPerL, floor: chase.floorPt * loaded.pxPerPt, chip: chase.chipPt * loaded.pxPerPt, laid: loaded.statusSizeL * loaded.pxPerL, plain: Math.min(loaded.statusSizeL * loaded.pxPerL, chase.chipPt * loaded.pxPerPt) }, loaded: { enemies: loaded.enemies, land: loaded.land },
-      hop: { step: hopStep, by: hopBy, from: hopFrom, steps: chase.hz }, cut, steppedSeconds: stepped,
+      hop: { step: hopStep, by: hopBy, from: hopFrom, steps: chase.hz }, cut,
       measured: Object.fromEntries(Object.entries(measured).map(([w, m]) => [w, { measure: m.measure, mark: m.mark, scale: m.scale, reach: m.reach }])),
       series: Object.fromEntries(Object.entries(measured).map(([w, m]) => [w, m.series])),
       stills: [], outside: outside.length, errors: [],
     };
     console.log(`${CAST} ${name} ${VIEW}: sizes own ${facts.sizes.own.toFixed(2)} floor ${facts.sizes.floor.toFixed(2)} chip ${facts.sizes.chip.toFixed(2)} laid ${facts.sizes.laid.toFixed(2)} plain ${facts.sizes.plain.toFixed(2)} px (${loaded.pxPerL.toFixed(2)} px an L, ${loaded.pxPerPt} px a point)`);
-    console.log(`${CAST} ${name}: ${STEPS} steps in ${stepped.toFixed(1)} s; hop second from step ${hopFrom} (step ${hopStep}: ${hopBy}); cut ${cut.w}x${cut.h} at ${cut.x},${cut.y}`);
+    console.log(`${CAST} ${name}: ${STEPS} steps; hop second from step ${hopFrom} (step ${hopStep}: ${hopBy}); cut ${cut.w}x${cut.h} at ${cut.x},${cut.y}`);
     for (const way of chase.ways) { const m = measured[way].measure; console.log(`  ${way}: joins ${m.joins} partings ${m.partings} rows ${m.rows.least}..${m.rows.most} ground ${m.ground.most.toFixed(2)} px at ${m.ground.step} (${m.ground.steps} steps over) drawn ${m.drawn.most.toFixed(2)} px at ${m.drawn.step} (${m.drawn.steps} steps over, ${m.drawn.lost} lost) screen ${m.screen.most.toFixed(2)} px at ${m.screen.step} (${m.screen.steps} steps over) body ${m.body.ground.toFixed(2)}/${m.body.screen.toFixed(2)} under ${(m.under.mean * 100).toFixed(1)}% over ${(m.over.mean * 100).toFixed(1)}% mark ${measured[way].mark.toFixed(2)} px`); }
 
     // PASS TWO: the stills.
     if (!ONLY) {
-      const t1 = Date.now();
       await page.evaluate((q) => window.packDev.load(q), asked);
       const shoot = async (kind, step, way) => {
         const rows = await page.evaluate((w) => window.packDev.chaseWay(w), way);
@@ -134,8 +131,7 @@ try {
         // Bare: once a second, and in the hop second at every sixth step and at the hop's own two.
         if (step % chase.hz === 0 || (inHop && !SMALL && ((step - hopFrom) % 6 === 0 || step === hopStep || step === hopStep - 1))) await shoot('bare', step, 'bare');
       }
-      facts.stillSeconds = (Date.now() - t1) / 1000;
-      console.log(`  ${facts.stills.length} stills in ${facts.stillSeconds.toFixed(1)} s`);
+      console.log(`  ${facts.stills.length} stills`);
     }
     facts.errors = errors;
     facts.outside = outside.length;

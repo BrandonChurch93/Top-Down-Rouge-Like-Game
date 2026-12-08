@@ -24,7 +24,7 @@ import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
 import { layEdge } from './edge-lay';
-import { layStatusChase, type ChaseCast } from './status-chase';
+import { chaseModules, layStatusChase, type ChaseCast } from './status-chase';
 import { STATUS_BAR, layStatus, layStatusClose, layStatusWalk } from './status-lay';
 
 /**
@@ -433,8 +433,9 @@ export function packState(asked: Asked, aspect: number): PackState {
   const rows = asked.lay === 'status' && asked.view !== undefined ? fieldZoomChoices(buildData()) : [];
   const zoomed = rows.length ? { fieldZoomStart: asked.view === 'closest' ? Math.min(...rows) : Math.max(...rows) } : {};
   if (asked.lay === 'status' && asked.chase !== undefined) {
-    // THE CHASE (dev/status-chase.ts): a state of its own, made with the modules that move it, at its first tick.
-    const run = layStatusChase({ view: viewOf(aspect), ...zoomed }, asked.chase, asked.marks !== 'none');
+    // THE CHASE (dev/status-chase.ts): a state of its own, made here with the modules that move it, at its first tick.
+    // A ride OUTSIDE the players' way: the rules' own fixture, stepped on by the rules' loop; HAND-SET, and its films say so.
+    const run = layStatusChase(makeFixture({ start: { view: viewOf(aspect), ...zoomed }, modules: chaseModules() }), asked.chase, asked.marks !== 'none');
     const stands = parseLevelId(run.state.meta.start.level);
     if (landCodeOf(stands.land) !== asked.land || (asked.level !== undefined && asked.level !== stands.level)) throw new Error(`The chase is laid on the fixture's own floor (${landCodeOf(stands.land)}, level ${stands.level}): it was asked on ${asked.land}${asked.level === undefined ? '' : `, level ${asked.level}`}`);
     // Where the window looks, the knight's place, then every hound's.
