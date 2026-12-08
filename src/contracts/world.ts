@@ -208,7 +208,8 @@ export interface WorldItem {
    * the picture lists it, else the one top of the body as it walks and stands), `size` the body's radius,
    * `value` the stacks of Chill that stand (0 where the look holds no chill), `form` the body's form and of
    * `flags` its `untargetable` alone; it is listed after every health mark and only where a painter answers
-   * the look.
+   * the look, and none is listed while the Revive prompt is up (the rules' overlay of the kind `revive`; the
+   * lead's ruling of Dec 8, 2026, 10:53 AM MT).
    */
   readonly value: number;
   /** Bits of `WorldFlags`. */
