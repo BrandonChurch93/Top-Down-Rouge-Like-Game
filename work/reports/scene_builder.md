@@ -4,6 +4,59 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O443, A LOOK AND NO BUILD: THE HOUND'S WIND-UP, THE CAPTAIN'S RALLY AND HEAVY CLEAVE ON TODAY'S TREE (the lead's yes of Dec 8, 10:09 AM MT; written Dec 8, 10:27 AM MT by my clock)
+
+ON e74a2ea8 (the tree of 408eda52; no file of the game moved). This commit holds this file alone.
+The stills lie under out/work/scene/o443/, which git ignores; each is named here with the head of its sha256.
+
+WHAT THE ROW HELD AS MINE, AND WHERE IT STANDS:
+- THE MAPPING (which body it is): CURED BEFORE TODAY, MEASURED TODAY. The scene's tool reads the body's place
+  from the rules (dev.ts, windNow) and cuts every cell about it. In each of the 30 cells I looked at (10 a
+  blow) the body at the cell's middle is the named body, and its pose turns as the rules' act turns: tell,
+  strike, recover.
+- THE SECOND STILL (the Captain's Rally, once overwritten): MADE, with the Cleave beside it.
+
+THE THREE BLOWS, PAINTED (the dev page with the game's packs entered, LA1.1, the wide window 1920 by 1080,
+the dev rider, the knight kept alive; scratch script out/work/scene/o443/look.mjs, not kept in git):
+1. THE GARGOYLE HOUND'S CUT-IN (card "Cut-in, Pack Flanker"), seed 1, from tick 4088, a tell of 44 ticks, the
+   body not hurt in it. MY EYE: through the tell the hound sinks into a low crouch, head down; in the strike it
+   leaps long with its jaws open. NOTHING lies on the ground and no wedge stands on it: the crouch alone tells
+   it. At 100 percent beside two walking hounds it reads lower and flatter than they; a small difference on a
+   body about 70 px long. NO FAULT OF THE SCENE'S: for a painted body the scene lays nothing by code, and the
+   blow bears no mark by the rules. Whether the crouch is enough is the bodies builder's picture and the play
+   review's to judge, as the row says.
+   Stills: hound-painted-whole-seed1.png (da0c992e), hound-painted-close.png (176be539, ten cells),
+   hound-painted-100-crop.png.
+2. THE CAPTAIN'S SHIELD-WALL RALLY, seed 1, from tick 28431, a tell of 54 ticks, not hurt, the knight no
+   nearer than 7.26 L. MY EYE: he lifts his sword through the tell, and a ring of pale grey dashes about him
+   grows to its full reach by the tell's end and stands through the strike. From the strike on, the raiders
+   inside it bear a small pale flag. Nothing of the danger colour. TOLD PLAINLY, by body and ground.
+   Stills: rally-painted-whole-seed1.png (c9db33d0), rally-painted-ten.png (e1c52ca6; he stood by the
+   window's right edge, the black is off the window).
+3. THE CAPTAIN'S HEAVY CLEAVE, seed 3, from tick 38791, a tell of 57 ticks, the knight 0.83 L from him at the
+   nearest. MY EYE: a broad wedge of the danger colour lies on the ground from him over the knight, dark-rimmed
+   with the pale line; his sword stays raised through the tell; at the strike's first tick the rim goes pale
+   and he swings. It reads through a crowd of bodies and the knight's own effects over it. TOLD PLAINLY.
+   Stills: cleave-painted-whole-seed3.png (a1f8c7bc), cleave-painted-close.png (7e0288de).
+
+THE SAME BLOWS WITH NO PACK (the stand-in look, node src/scenes/level/dev/wind-still.mjs, seed 1): the Hound
+at 68.73 s of the clock, 36 of 44 ticks into its tell, told by the stand-in's wedge (hound-wide-unhurt-400.png,
+17624b63); the Captain's Rally as a strip of 90 cells from 461.43 s (captain-strip-wide-tell1.png, e6e31b52).
+No player sees this look where the packs stand.
+
+NO FAULT OF THE SCENE'S WAS SEEN. No cure, no test, no ride stored. src/data/MANIFEST.json does not move.
+
+NOT MEASURED:
+- The Heavy Cleave on seeds 1, 2 and 4: the kept-alive dev rider's ride ended with none begun inside the
+  window. One Cleave was seen, one Rally, one Cut-in.
+- No window but the wide one. Software drawing (SwiftShader, Chromium 159.0.8154.6), no phone, no film.
+- The cells of each blow were written, looked at as sheets and deleted for the disk's sake: the FACTS files
+  name them still. The sheets and the whole stills are kept.
+- Whether a player's eye catches the Hound's crouch in play: no eye but mine, on stills.
+
+WHAT IS LEFT OF O443, in one line: nothing of the scene's; the Hound's crouch stands for the bodies builder and
+the play review.
+
 ## T60 (2), O2055, THE ROW OF A BODY'S STATUS MARKS, THE SCENE'S ITEM (the lead's order of Dec 8, 8:57 AM MT, ruled 9:20 AM MT; written Dec 8, 9:42 AM MT by my clock)
 
 THE HAND-IN: 408eda521a6d88841c9ddafd601111026584a774 on scene-dead (pushed as agent/scene-dead), ITS OWN sha over
