@@ -22,6 +22,71 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 143: AN OFFER OF KEPT PLACES FOR THE ROW UNDER A BOSS'S BAR, BESIDE THE ROW AS NOW, AS A MARK ENDS; ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:36 PM MT, clock read 11:36 PM)
+
+THE ORDER: my own row, named to the lead at 11:26 PM MT; the lead, 11:33 PM MT: "MARKS 143 YES as you name it:
+the offer (a), kept places under the bar, beside the row as now, 24 and 16 px, grass and pale ground, dev
+alone, red first. Your question (is the half-step jump under the bar a fault to cure) is NOT RULED before my
+look at both sheets; the plan names no order of places, so it is mine to rule." MARKS 142 (9a0d9b20) is under
+it: a look in no round, NOT TAKEN.
+
+WHAT WAS BUILT, red first, three commits over 9a0d9b20:
+- `8c4360ad` RED (1 passed / 3 failed / 0), `f079d853` GREEN: `dev/status-bar.ts`: `BAR_ROW_WAYS` (`close`,
+  `kept`), `barRowPlaces` (the middle of each mark shown, in a way) and `layBarRow`'s word `way`. `close` is
+  the row as it is laid now. `kept`: each mark is laid as a row of ONE about its own place of the row of five,
+  by the game's own rule of a row (`layStatusRow`, NOT TOUCHED), so a mark that is off leaves its place empty
+  and no mark moves; the offered strip is then that of the row of five while any mark is shown. No number of
+  the game is typed (the five are `STATUS_MARK_LOOKS`, the step `STATUS_MARK.gap`). The page's word
+  `Asked.barWay`, the hand (`statusOver`), the stills' `--bar-kept` (the facts say `barWay`).
+  `tests/world/marks/status-bar-kept.test.ts`, 4 clauses, over every choice of the five (32 rows), every
+  judged window and every offer of a chip's size.
+- `3a87de6d`: `dev/status-bar-kept-sheet.py`, `dev/status-bar-kept-faults.txt`.
+Nothing of the game asks a way; the row over a foe is as it was: no picture of the game changes.
+
+MEASURED on the tree of `3a87de6d`, each alone and niced, nothing beside it on the machine:
+the list, 211 files, 3,545 passed / 0 failed / 0 skipped, 187.55 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,139 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (58, exit 0) were made on the tree of the GREEN; no code of the page changed after it.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - an offer of kept places for the row under a boss's bar beside the row as now, as a mark ends, the computer, look B, the grass and the pale ground, at 24 and 16 px, a stand-in of the bar, HELD - 1090x2351.png` (540,208 bytes).
+MEASURED by the script from the drawn stills before it wrote, on each of the two grounds and at each of the two
+sizes: every still HELD, with no strip and the layout's bar; each row in either way is as many marks apart as
+asked, under the bar; THE ROW OF FIVE IS ONE PICTURE IN BOTH WAYS, pixel for pixel, AND THE ROWS OF FOUR AND OF
+THREE ARE TWO; as now every mark that stays moves by half the step of the row within 1.5 px; KEPT, as a mark
+ends NO PIXEL CHANGES outside the columns of the mark that ended (place 2 of the five, then place 1), and in
+those columns the picture is the bar's with no row: every other mark stands pixel for pixel where it stood.
+STATED (the sheet's own arithmetic, held by no test): as now the moves are those of MARKS 142 (13.0 to 13.5 px
+at 24 px, 8.5 to 9.0 px at 16 px); kept, the columns that change are 19 then 13 at 24 px and 13 then 9 at 16 px.
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- CURED by kept places: every tick stands under the one above it; the flake, the spore and the star do not
+  move when Burn and Bleed end; the flake, the middle one of the five, stays under the bar's middle.
+- Empty or unfinished area: in the row of four the fire's place is a hole and the drop stands alone left of it,
+  apart from the other three; on the pale ground the lone drop is the easiest to miss.
+- One thing reads as another: the row of three stands to the right of the bar's middle and reads as laid askew,
+  a mistake of the screen. Nothing says that places are kept: no frame, no ghost of a mark that is off.
+- Flicker or pop: the mark that ends still goes out at once in either way; only the moving of the others is cured.
+- As now, each still by itself is the tidier one; its fault is seen only from one cut to the next.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px. NOT LOOKED AT: the 58 stills one by
+one outside the sheet's cuts; anything in motion.
+
+PICKS (working, the lead's to refuse):
+1. A kept place is the mark's place in the row of five, in the row's own order (`STATUS_MARK_LOOKS`); the plan
+   names no order of places (game-plan/GAME-PLAN-systems.md l.182).
+2. With kept places the offered strip is the row of five's, so its breadth never changes (it answers the jump
+   of the tab named at MARKS 141); held by a test, NOT DRAWN on a sheet.
+3. The offer is for the bar alone; the row over a foe stays close about his head.
+MY LEANING: kept places under the bar if a boss's row changes often in a fight, the row as now if seldom. HOW
+OFTEN it changes is UNKNOWN to me: no ride was played for it. In stills alone the row as now looks better; its
+fault is one of motion. The ruling is the lead's (his word of 11:33 PM MT).
+
+NOT DONE: motion; a row of one and of two drawn; a frame or a ghost for an empty place; the row growing from
+one end; the strip with kept places drawn; the dark ground, the tablet and the phones; the game's row under the
+bar (the UI's); the pack and the scene item (not ordered); the third pip (not mended); a real GPU (UNKNOWN);
+the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,846 at 11:36 PM MT.
+
 ## MARKS 142: THE BARE ROW UNDER A BOSS'S BAR AS A MARK ENDS (FIVE, FOUR, THREE): EVERY MARK THAT STAYS JUMPS HALF A STEP SIDEWAYS; ONE SHEET, NO CODE CHANGED; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:26 PM MT, clock read 11:26 PM)
 
 THE ORDER: my own row, named to the lead at 11:17 PM MT; the lead, 11:19 PM MT: "MARKS 142 YES as you name it
