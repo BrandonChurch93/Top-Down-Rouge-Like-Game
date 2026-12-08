@@ -29,8 +29,8 @@ const CHIP = 'hud_status_chip_pt';
  * THE SIZE OF A MARK'S CHIP, ONE NUMBER IN ONE PLACE FOR EACH WINDOW (the lead's ruling of Dec 8, 2026, 3:44 AM
  * MT: "The row is built at the number of the PLAN in every window ... the size is ONE number in ONE place for
  * each window, and 24 on the computer must be a change of that one line"): in the units of the family's layout
- * (pt on the touch families, px on the computer), the plan's number in every family. The strip's growth, the
- * room and every mark follow this line.
+ * (pt on the touch families, px on the computer), the plan's number in every family. The room and every
+ * mark follow this line; the top strip does not (the lead, Dec 8, 2026, 3:46 PM MT: the row hangs under it).
  */
 const CHIP_UNITS: Record<Family, () => number> = {
   computer: () => settingNumber(CHIP), // THE ONE LINE of the computer: 24 there is a change of this line and of no other

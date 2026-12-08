@@ -1,9 +1,8 @@
 // The row of status marks under the boss's bar, from a run's state and a bar's file (src/ui/status-row-bar.ts, the
-// two lines of src/ui/binders/boss_bar.ts and the growth of the strip in src/ui/hud-top.ts; the keeper's row O2008;
-// the lead's ruling of Dec 8, 2026, 3:31 AM MT: "(1) ONE PLACE FOR EVERY KIND ...: flush at the left end of the bar
-// under the foot of the block of the kind; the room of five marks one unseen element. (2) ... the strip grows by
-// the row for every kind while the bar of a boss shows, whether or not a mark shows, so nothing jumps at the first
-// mark."). Every expectation is read from the data, the state or the carried layouts.
+// two lines of src/ui/binders/boss_bar.ts; the keeper's row O2008; the lead's ruling of Dec 8, 2026, 3:31 AM MT:
+// "(1) ONE PLACE FOR EVERY KIND ...: flush at the left end of the bar under the foot of the block of the kind; the
+// room of five marks one unseen element.", and his of 3:46 PM MT in place of its (2): the strip does not grow by
+// the row). Every expectation is read from the data, the state or the carried layouts.
 import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
