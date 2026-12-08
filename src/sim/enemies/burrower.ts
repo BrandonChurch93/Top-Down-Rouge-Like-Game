@@ -49,11 +49,11 @@ export function underground(e: Enemy): boolean {
   return playOf(e).ph === UNDER;
 }
 
-/** The length and the width of an emergence's strip: the tougher tier's for a regular (l.473), the second's for an elite's second (l.480). */
-export function stripSize(state: State, ctx: Ctx, e: Enemy, nth: number): { len: number; width: number } {
+/** The length and the width of an emergence's strip: the tougher tier's for a tougher regular (l.473), the second's for an elite's second (l.480). */
+export function stripSize(_state: State, _ctx: Ctx, e: Enemy, nth: number): { len: number; width: number } {
   const heading = headingOf(e);
   if (tierOf(e) === 'elite') return nth === 0 ? { len: num(heading, 'stripLength_L'), width: num(heading, 'stripWidth_L') } : { len: num(heading, 'secondStripLength_L'), width: num(heading, 'secondStripWidth_L') };
-  return { len: tierNum(state, ctx, heading, 'stripLength_L'), width: tierNum(state, ctx, heading, 'stripWidth_L') };
+  return { len: tierNum(e, heading, 'stripLength_L'), width: tierNum(e, heading, 'stripWidth_L') };
 }
 
 /**
@@ -147,7 +147,7 @@ function inDigBand(state: State, e: Enemy): boolean {
 function rest(state: State, ctx: Ctx, e: Enemy): void {
   const k = keysOf(e);
   const play = playOf(e);
-  k.cds[0] = state.clock.tick + ctx.ticks(tierOf(e) === 'elite' ? num(DOUBLE, 'digCooldown_s') : tierNum(state, ctx, ERUPT, 'digCooldown_s'));
+  k.cds[0] = state.clock.tick + ctx.ticks(tierOf(e) === 'elite' ? num(DOUBLE, 'digCooldown_s') : tierNum(e, ERUPT, 'digCooldown_s'));
   k.st = 'move';
   k.hz = -1;
   play.ph = UP;
