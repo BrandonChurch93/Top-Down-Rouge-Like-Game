@@ -1637,6 +1637,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
   const plateWords: PlateWords = {
     screen: carried.screen_id,
+    window: { width: lay.widthPx, height: lay.heightPx },
     plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
     dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),

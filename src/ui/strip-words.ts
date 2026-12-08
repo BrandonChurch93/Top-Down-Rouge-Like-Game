@@ -1191,6 +1191,8 @@ const FADE_PLATES = new Set((tailPlates as unknown as { fades: string[] }).fades
 /** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`), each as its screen and its part. */
 /** THE BUTTONS ON WHICH TWO WORDS STAND ONE OVER THE OTHER AS ONE BLOCK (src/ui/tail-plates.json `stacks`; held by tests/ui/stacked-words.test.ts). */
 const STACK_PLATES = new Set((tailPlates as unknown as { stacks: { parts: string[] } }).stacks.parts);
+/** The pieces whose words are left as the file lays them (src/ui/tail-plates.json `stacks.left`: the boss warning's banner, its name and its kind word laid by the warning's own rule). */
+const STACK_LEFT = new Set((tailPlates as unknown as { stacks: { left?: string[] } }).stacks.left ?? []);
 /**
  * THE MARKS THE LOWER WORD OF SUCH A PLATE MAY CARRY WHATEVER IT READS NOW, by part (src/ui/tail-plates.json `stacks.figures`: a stat's figure is a count, and a count
  * carries its thousands' mark from a thousand on). The kit builder's reader on e458d8bb (Dec 7, 2026, 12:40 AM MT): the comma of "2,014" on the Kills plate of Defeat,
@@ -1332,6 +1334,8 @@ export function faceEnds(drawn: Drawn, box: Rect): { left: number; right: number
 export interface PlateWords {
   /** The screen the words are of (the carried file's own `screen_id`). */
   screen: string;
+  /** The window the items are laid in, in their own px: a thing that holds all of it is a backdrop, no container of a word. */
+  window?: { width: number; height: number };
   /** A plate of the kit: a button, a tab, a pill, a strip, a bar's track (the register's own word). */
   plate(item: Item): boolean;
   /** A plate with a well: a bar's track, whose fill is laid in it. */
@@ -1434,12 +1438,17 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   const inside = (inner: Rect, outer: Rect): boolean => inner.x >= outer.x - FILL_HAIR_PX && inner.y >= outer.y - FILL_HAIR_PX && inner.x + inner.width <= outer.x + outer.width + FILL_HAIR_PX && inner.y + inner.height <= outer.y + outer.height + FILL_HAIR_PX;
   // A plate of the kit, or a frame that is a plate of one line (`LINE_FRAMES`: the lesson's plate).
   const isPlate = (it: Item): boolean => kit.plate(it) || (it.kind !== 'text' && it.piece !== undefined && LINE_FRAMES.has(it.piece.part));
+  // A BACKDROP IS NO CONTAINER (the lead's order of Dec 6, 2026, 2:27 AM MT: "a painting or a backdrop is never a strip's piece"; tests/ui/strip-backdrop.test.ts): what lies
+  // behind everything, its box holding the whole window (`window`: a field, a painting, the Title's painting given a part of the kit), is what the screen lies ON; a word on
+  // nothing but it stands on nothing.
+  const whole = kit.window;
+  const behindAll = (r: Rect): boolean => whole !== undefined && r.x <= FILL_HAIR_PX && r.y <= FILL_HAIR_PX && r.x + r.width >= whole.width - FILL_HAIR_PX && r.y + r.height >= whole.height - FILL_HAIR_PX;
   const under = (n: number): number => {
     const mid = midOf(items[n]!.rect);
     let first = -1;
     for (let i = n - 1; i >= 0; i -= 1) {
       const it = items[i]!;
-      if (it.kind === 'text' || (it.piece === undefined && it.fill === null)) continue;
+      if (it.kind === 'text' || (it.piece === undefined && it.fill === null) || behindAll(it.rect)) continue;
       if (!(mid.x >= it.rect.x && mid.x <= it.rect.x + it.rect.width && mid.y >= it.rect.y && mid.y <= it.rect.y + it.rect.height)) continue;
       if (first < 0) { if (isPlate(it)) return i; first = i; continue; }
       if (kit.well(it) && inside(items[first]!.rect, it.rect)) return i;
@@ -1453,6 +1462,29 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   /** The two words of a block on a button (`STACK_PLATES`): laid by their lines' boxes below, and left so. */
   const stacked = new Set<Text>();
   const stands = items.map((item, n) => (item.kind === 'text' && item.alpha > 0 ? under(n) : -1));
+  // THE WORDS LEFT AS THE FILE LAYS THEM, neither moved nor given the mark: the words of a piece so named (`STACK_LEFT`: the boss warning's banner, whose name and kind word
+  // are laid by the warning's own rule, the name clear of the kind word), and below the cells of a stat's plate too narrow for its figures.
+  const asLaid = new Set<Text>();
+  items.forEach((item, n) => {
+    const plate = stands[n]! >= 0 ? items[stands[n]!]! : null;
+    const part = plate === null || plate.kind === 'text' ? undefined : plate.piece?.part;
+    // ... the piece, or a kind of it (its tall kind: the banner of a name on two lines).
+    if (item.kind === 'text' && part !== undefined && [...STACK_LEFT].some((left) => part === left || part.startsWith(`${left}.`))) asLaid.add(item);
+  });
+  // A word moved up or down takes the part of it a pane leaves in sight with it (`clip`): an edge the pane does not cut moves with the box, an edge it cuts stays the pane's.
+  // A word that would so leave the pane is not moved.
+  const shift = (word: Text, dy: number): boolean => {
+    const [was, now] = [word.rect, { ...word.rect, y: word.rect.y + dy }];
+    if (word.clip !== undefined) {
+      const cut = word.clip;
+      const top = Math.abs(cut.y - was.y) <= FILL_HAIR_PX ? now.y : Math.max(cut.y, now.y);
+      const foot = Math.abs(cut.y + cut.height - (was.y + was.height)) <= FILL_HAIR_PX ? now.y + now.height : Math.min(cut.y + cut.height, now.y + now.height);
+      if (!(foot > top)) return false;
+      word.clip = { ...cut, y: top, height: foot - top };
+    }
+    word.rect = now;
+    return true;
+  };
   const count = new Map<number, number>();
   for (const on of stands) if (on >= 0) count.set(on, (count.get(on) ?? 0) + 1);
   // A NAME ON MORE LINES THAN ONE WHOSE LAST LINE HOLDS NO TAIL STANDS BY ITS MIDDLE on a plate drawn as its tall kind (`TALL_PARTS`: the chest's ribbon; the lead's word of
@@ -1523,9 +1555,15 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   // smaller than its size, a bare block.
   const blocks = new Map<Text, { ink: number; over: number }>();
   items.forEach((item, n) => {
-    if (item.kind !== 'text' || item.alpha <= 0 || item.told === undefined || item.told.length < HALF || item.valign !== 'middle' || item.icon !== undefined || stands[n]! < 0) return;
+    if (item.kind !== 'text' || item.alpha <= 0 || item.told === undefined || item.told.length < HALF || item.valign !== 'middle' || item.icon !== undefined || stands[n]! < 0 || asLaid.has(item)) return;
     const plate = items[stands[n]!]!;
     if (plate.kind !== 'text' && plate.piece !== undefined && ((TALL_PARTS.has(plate.piece.part) && count.get(stands[n]!) === 1) || NAME_BARS[plate.piece.part] !== undefined || GROUP_PLATES.has(`${kit.screen} ${plate.piece.part}`))) return;
+    // The words of a stat's plate whose figures carry pictures are its cells' (below): laid as cells, or left as main lays them.
+    if (plate.kind !== 'text' && plate.piece !== undefined && STACK_FIGURES[plate.piece.part] !== undefined && (count.get(stands[n]!) ?? 0) > HALF
+      && items.some((it, i) => it.kind === 'text' && stands[i] === stands[n] && it.icon !== undefined)) return;
+    // A notice over its bar is laid by its ink already (`noticePlates`: "up and down the sentence stands by its ink").
+    const noticeBar = plate.kind === 'text' || plate.piece === undefined ? undefined : NOTICE_BARS[plate.piece.part];
+    if (noticeBar !== undefined && items.some((it) => it.kind !== 'text' && it.piece !== undefined && it.piece.part.startsWith(noticeBar))) return;
     const caps = capsOf(item.sizePx, item.weight);
     const line = item.sizePx * Math.max(item.lineHeight, 1);
     const high = line * item.told.length;
@@ -1536,14 +1574,14 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     // The capitals as drawn stand on the rows of their height and one more (MEASURED on the built page, Dec 7, 2026: a title of two lines at 60 px, its first capitals on 42 rows over their baseline, 40.74 by the face's table).
     const rows = Math.round(caps) + 1;
     const over = high / HALF - (under - rows / HALF + (high - line) / HALF);
-    if (over !== 0) item.rect = { ...item.rect, y: item.rect.y + over };
+    if (over !== 0 && !shift(item, over)) return;
     blocks.set(item, { ink: rows + (high - line), over });
   });
   // A WORD OF ONE LINE IN A BOX ONE LINE HIGH STANDS BY ITS CAPITALS WHEREVER ITS BOX SETS IT (the same ruling: "a word that the pass capitals on plates does not mark
   // is marked and laid by its capitals"): the composer marks no word set at its box's top or foot, and where the box holds one line and no more (higher than its line by no more than the rule's own margin over and under) the top, the foot and the
   // middle are one place, so its capitals stood 3 to 5 px over the middle of the strip under it (the chest's "Rank 2 to 3"). Such a word on a thing is given the mark.
   items.forEach((item, n) => {
-    if (item.kind !== 'text' || item.alpha <= 0 || item.caps === true || item.valign === 'middle' || item.lines !== 1 || (item.told?.length ?? 1) > 1 || item.icon !== undefined || stands[n]! < 0) return;
+    if (item.kind !== 'text' || item.alpha <= 0 || item.caps === true || item.valign === 'middle' || item.lines !== 1 || (item.told?.length ?? 1) > 1 || item.icon !== undefined || stands[n]! < 0 || asLaid.has(item)) return;
     if (!LETTER.test(item.text) || item.rect.height > item.sizePx * Math.max(item.lineHeight, 1) + HALF * TAIL_LIFT_MOST_PX + FILL_HAIR_PX) return;
     back.add(item);
   });
@@ -1573,8 +1611,14 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
       items.forEach((item, i) => {
         if (item.kind === 'text' && stands[i] === on) boxes.set(`${item.rect.x} ${item.rect.width}`, [...(boxes.get(`${item.rect.x} ${item.rect.width}`) ?? []), item]);
       });
+      // THE WORDS OF A STAT'S PLATE THAT IS NOT LAID AS CELLS STAND AS MAIN LAYS THEM (`asLaid`: nothing rides that makes a thing worse than main): a label given the mark alone
+      // comes down in its box while its figure's picture is raised to the figure, and the picture then stands on the label's letters (the pause's Hits taken at Text 125 on
+      // the upright phone, 8 px; tests/ui/beside-ink.test.ts "no picture is raised onto the letters of a word it did not meet").
+      // (A stat's plate with no picture beside a figure, the bestiary's three, has no such picture to meet: its words take the rule of every word.)
+      const pictured = [...boxes.values()].some((pair) => pair.some((word) => word.icon !== undefined));
+      const leave = (): void => { if (pictured) for (const pair of boxes.values()) for (const word of pair) asLaid.add(word); };
       const cells = [...boxes.values()].map((pair) => [...pair].sort((p, q) => p.rect.y - q.rect.y));
-      if (cells.length < HALF || cells.some((pair) => pair.length !== HALF || pair.some((word) => (word.told?.length ?? 1) > 1 || word.valign !== 'middle' || (word.fit ?? 1) !== 1))) continue;
+      if (cells.length < HALF || cells.some((pair) => pair.length !== HALF || pair.some((word) => (word.told?.length ?? 1) > 1 || word.valign !== 'middle' || (word.fit ?? 1) !== 1))) { leave(); continue; }
       const [face, ground, unit] = [kit.face(plate), kit.ground(plate), cells[0]![0]!.unit];
       // A PLATE TOO NARROW FOR ITS FIGURES IS LEFT AS MAIN LAYS IT: where a figure with its picture would stand outside the plate's lit flat face across (the wide window at
       // Text 150: the 4 of 2,504 on the plate's gold line), the cells keep their lines, for a block that comes down there comes down into the plate's cut corner. Listed
@@ -1583,13 +1627,13 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
       if (ends !== null && cells.some(([, lower]) => {
         const wide = kit.wide?.(lower!) ?? null;
         return wide !== null && (midOf(lower!.rect).x - wide / HALF < ends.left || midOf(lower!.rect).x + wide / HALF > ends.right);
-      })) continue;
+      })) { leave(); continue; }
       const inks = cells.map(([upper, lower]) => {
         const [high, low, hang] = [capsOf(upper!.sizePx, upper!.weight), capsOf(lower!.sizePx, lower!.weight), hangOf(lower!.text + STACK_FIGURES[plate.piece!.part]!, lower!.sizePx, lower!.weight)];
         // The line of a word set by its capitals, as the painter rounds it (`inkRow`).
         return high === null || low === null || hang === null ? null : { head: Math.round(midOf(upper!.rect).y + high / HALF) - high, last: Math.round(midOf(lower!.rect).y + low / HALF), hang };
       });
-      if (face === null || ground === null || unit === undefined || inks.some((ink) => ink === null)) continue;
+      if (face === null || ground === null || unit === undefined || inks.some((ink) => ink === null)) { leave(); continue; }
       const [head, foot] = [Math.min(...inks.map((ink) => ink!.head)), Math.max(...inks.map((ink) => ink!.last))];
       let dy = Math.round(((face.top + face.foot) / HALF - (head + foot) / HALF) / unit) * unit;
       const floor = litRows(ground).last;
@@ -1668,7 +1712,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     const middle = plate !== null && (Math.abs(midOf(plate.rect).y - midOf(item.rect).y) <= (item.unit ?? 1) / HALF || (faced !== null && Math.abs((faced.top + faced.foot) / HALF - midOf(item.rect).y) <= (item.unit ?? 1) / HALF));
     if (plate === null || !alone || !middle || !LETTER.test(item.text)) {
       delete item.caps; delete item.fit;
-      if (plate !== null && LETTER.test(item.text) && !stacked.has(item)) back.add(item);
+      if (plate !== null && LETTER.test(item.text) && !stacked.has(item) && !asLaid.has(item)) back.add(item);
       return;
     }
     // As the painter draws it: a word wider than its room is drawn smaller, its capitals and its tail with it.
@@ -1772,7 +1816,10 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     const caps = capsOf(m.size, m.word.weight);
     if (caps === null) continue;
     // The capitals' body as a reader counts its rows on the still: the row over the capitals' whole rows holds ink too.
-    const down = m.base - (Math.round(caps) + 1) / HALF - midOf(m.plate.rect).y;
+    // By the plate's middle or by the middle of its lit flat face, whichever leaves the more room (the check's readings, tests/ui/words-middle.mjs: a word is off only where every reading says so).
+    const body = m.base - (Math.round(caps) + 1) / HALF;
+    const lit = m.plate.kind === 'text' || m.plate.piece === undefined ? null : kit.face(m.plate);
+    const down = Math.max(body - midOf(m.plate.rect).y, lit === null ? -Infinity : body - (lit.top + lit.foot) / HALF);
     mostOf.set(m.row, Math.min(mostOf.get(m.row) ?? TAIL_LIFT_MOST_PX, Math.max(0, Math.floor(TAIL_LIFT_MOST_PX + down + FILL_HAIR_PX))));
   }
   for (const [row, most] of mostOf) row.lift = Math.min(row.lift, most);
@@ -1827,26 +1874,6 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     }
     if (like.row.lift > 0) twin.word.lift = like.row.lift;
   }
-  // A KEY CAP STANDS ON THE LINE OF ITS LEGEND (the lead's ruling (4) of Dec 6, 2026, 12:29 PM MT on the sixth reader's N2: "The word stands in the middle of its cap AND on the baseline of the label
-  // beside it: the cap is lifted with its word [...]; the word is not moved inside the cap"). The legend: the nearest bare word of one line, of the cap's letters and weight, in a box as high as the
-  // cap on the cap's rows, no further off across than the cap is high. A cap whose word would move further than a quarter of the cap's height is no cap of a legend and is left.
-  for (const { word, plate: cap, size } of marks) {
-    if (cap.kind === 'text' || cap.piece === undefined || !KEY_CAPS.some((begin) => cap.piece!.part.startsWith(begin))) continue;
-    const caps = capsOf(size, word.weight);
-    if (caps === null) continue;
-    const gapTo = (r: Rect): number => Math.max(r.x - (cap.rect.x + cap.rect.width), cap.rect.x - (r.x + r.width));
-    const legend = items.filter((it): it is Text => it.kind === 'text' && it !== word && it.alpha > 0 && it.lines === 1 && it.caps !== true && it.sizePx === word.sizePx && it.weight === word.weight
-      && Math.abs(it.rect.height - cap.rect.height) <= 1 && gapTo(it.rect) >= -1 && gapTo(it.rect) <= cap.rect.height
-      && Math.abs(midOf(it.rect).y - midOf(word.rect).y) <= cap.rect.height / HALF).sort((p, q) => gapTo(p.rect) - gapTo(q.rect))[0];
-    // A legend that is given its mark back stands by its capitals in its own box, as the painter rounds it.
-    const own = legend === undefined || !back.has(legend) ? null : capsOf(legend.sizePx, legend.weight);
-    const line = legend === undefined ? null : own !== null ? Math.round(midOf(legend.rect).y + own / HALF) : lineBase(legend, legend.fit ?? 1);
-    if (line === null) continue;
-    const down = Math.round(midOf(word.rect).y + caps / HALF) - (word.lift ?? 0) - line;
-    if (down === 0 || Math.abs(down) > cap.rect.height / (HALF * HALF)) continue;
-    cap.rect = { ...cap.rect, y: cap.rect.y - down };
-    word.rect = { ...word.rect, y: word.rect.y - down };
-  }
   // A WORD THAT SHARES ITS PLATE WITH A PICTURE STANDS IN THE MIDDLE OF THE ROOM THE PICTURE LEAVES (the lead's ruling (C) of Dec 7, 2026, 1:05 PM MT: "a word that
   // shares its plate with a picture stands in the middle of the room the picture leaves; that room is its container under the rule of 1:00 PM"): the number of a level
   // over its padlock or its tick, a title under its crest and seal. And A WORD ALONE ON A THING, OVER THE MIDDLE OF ITS FACE, STANDS ON THAT MIDDLE where its box does not (a title's
@@ -1860,7 +1887,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     const plate = on >= 0 ? items[on]! : null;
     // A block's ink: the first line's capitals' top to the last line's baseline (the pass of the blocks above set its middle on the box's).
     const caps = blocks.get(word)?.ink ?? capsOf(word.sizePx, word.weight);
-    if (plate === null || plate.kind === 'text' || count.get(on) !== 1 || caps === null || (!blocks.has(word) && (word.told?.length ?? 1) > 1)) continue;
+    if (plate === null || plate.kind === 'text' || count.get(on) !== 1 || caps === null || asLaid.has(word) || (!blocks.has(word) && (word.told?.length ?? 1) > 1)) continue;
     // The middle of the word's ink: of its box; of a block, the middle its box had before the pass of the blocks moved it.
     const mid = { x: midOf(word.rect).x, y: midOf(word.rect).y - (blocks.get(word)?.over ?? 0) };
     const [top, base] = [mid.y - caps / HALF, mid.y + caps / HALF];
@@ -1884,9 +1911,67 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     }
     const dy = (room.top + room.foot) / HALF - mid.y;
     if ((!shared && blocks.has(word)) || room.foot - room.top < caps || Math.abs(dy) >= caps / HALF) continue;
-    if (dy !== 0) word.rect = { ...word.rect, y: word.rect.y + dy };
+    if (dy !== 0) shift(word, dy);
   }
-  return [...back];
+  // THE LIFT FOR A TAIL, OF A WORD GIVEN ITS MARK BACK (the lead's ruling (B) of Dec 7, 2026, 1:05 PM MT: "the lift for a tail is capped at 2 px. One plate one line stays ... A tail
+  // that then keeps fewer than 2 clear rows to the last row of the lit face is LISTED as a row of the kit ..., not lifted further"): such a word of one line that holds a tail, the
+  // only word on a plate of the kit, is lifted as the pass's own words are, by the deepest tail of its size, as far as leaves 2 clear rows, no further than `TAIL_LIFT_MOST_PX` and no
+  // further than keeps the middle of its capitals within as much of the middle of its plate or of its plate's lit face (the check's readings, tests/ui/words-middle.mjs). The words of one row of plates share the lift.
+  const givenRows = new Map<string, { words: Text[]; need: number; most: number }>();
+  for (const word of back) {
+    if (asLaid.has(word) || word.alpha <= 0 || word.lines !== 1 || word.lift !== undefined) continue;
+    const on = stands[items.indexOf(word)] ?? -1;
+    if (on < 0 || (count.get(on) ?? 0) !== 1) continue;
+    const plate = items[on]!;
+    if (plate.kind === 'text' || plate.piece === undefined || !isPlate(plate) || BOXED_PLATES.has(`${kit.screen} ${plate.piece.part}`)) continue;
+    const caps = capsOf(word.sizePx, word.weight);
+    const tail = tailOf(word.text, word.sizePx, word.weight) === null ? null : deepTail(word.sizePx, word.weight);
+    const face = kit.face(plate);
+    if (caps === null || face === null) continue;
+    const base = Math.round(midOf(word.rect).y + caps / HALF);
+    const fades = FADE_PLATES.has(plate.piece.part);
+    const ground = SHADE_PLATES.has(plate.piece.part) ? kit.ground(plate) : null;
+    const last = ground === null ? litRows(face, fades).last : litRows({ top: face.top, foot: ground.foot }, fades).last;
+    const body = base - (Math.round(caps) + 1) / HALF;
+    const down = Math.max(body - midOf(plate.rect).y, body - (face.top + face.foot) / HALF);
+    const key = [plate.rect.y, plate.rect.height, word.rect.y, word.rect.height, base, word.sizePx, word.weight, plate.turn ?? 0].join(' ');
+    const row = givenRows.get(key) ?? { words: [], need: 0, most: TAIL_LIFT_MOST_PX };
+    givenRows.set(key, row);
+    row.words.push(word);
+    row.most = Math.min(row.most, Math.max(0, Math.floor(TAIL_LIFT_MOST_PX + down + FILL_HAIR_PX)));
+    if (tail !== null) row.need = Math.max(row.need, tailRow(base, tail) + TAIL_CLEAR_PX - last);
+  }
+  for (const row of givenRows.values()) {
+    const lift = Math.min(row.need, row.most);
+    if (lift > 0) for (const word of row.words) word.lift = lift;
+  }
+  // A KEY CAP STANDS ON THE LINE OF ITS LEGEND (the lead's ruling (4) of Dec 6, 2026, 12:29 PM MT on the sixth reader's N2: "The word stands in the middle of its cap AND on the baseline of the label
+  // beside it: the cap is lifted with its word [...]; the word is not moved inside the cap"). The legend: the nearest bare word of one line, of the cap's letters and weight, in a box as high as the
+  // cap on the cap's rows, no further off across than the cap is high. A cap whose word would move further than a quarter of the cap's height is no cap of a legend and is left.
+  // (After the pass of the rooms above: a legend alone on its thing has been set on the middle of that thing's face, and the cap takes the line it stands on then.)
+  // A cap's word that is given its mark back (ruling (A)) is a cap's word as well: it stands by its capitals in its cap, and its legend, a bare word, on the file's line.
+  const given = [...back].filter((word) => !asLaid.has(word) && word.alpha > 0).flatMap((word) => {
+    const on = stands[items.indexOf(word)] ?? -1;
+    return on < 0 ? [] : [{ word, plate: items[on]!, size: word.sizePx }];
+  });
+  for (const { word, plate: cap, size } of [...marks, ...given]) {
+    if (cap.kind === 'text' || cap.piece === undefined || !KEY_CAPS.some((begin) => cap.piece!.part.startsWith(begin))) continue;
+    const caps = capsOf(size, word.weight);
+    if (caps === null) continue;
+    const gapTo = (r: Rect): number => Math.max(r.x - (cap.rect.x + cap.rect.width), cap.rect.x - (r.x + r.width));
+    const legend = items.filter((it): it is Text => it.kind === 'text' && it !== word && it.alpha > 0 && it.lines === 1 && it.caps !== true && it.sizePx === word.sizePx && it.weight === word.weight
+      && Math.abs(it.rect.height - cap.rect.height) <= 1 && gapTo(it.rect) >= -1 && gapTo(it.rect) <= cap.rect.height
+      && Math.abs(midOf(it.rect).y - midOf(word.rect).y) <= cap.rect.height / HALF).sort((p, q) => gapTo(p.rect) - gapTo(q.rect))[0];
+    // A legend that is given its mark back stands by its capitals in its own box, as the painter rounds it.
+    const own = legend === undefined || !back.has(legend) ? null : capsOf(legend.sizePx, legend.weight);
+    const line = legend === undefined ? null : own !== null ? Math.round(midOf(legend.rect).y + own / HALF) : lineBase(legend, legend.fit ?? 1);
+    if (line === null) continue;
+    const down = Math.round(midOf(word.rect).y + caps / HALF) - (word.lift ?? 0) - line;
+    if (down === 0 || Math.abs(down) > cap.rect.height / (HALF * HALF)) continue;
+    cap.rect = { ...cap.rect, y: cap.rect.y - down };
+    word.rect = { ...word.rect, y: word.rect.y - down };
+  }
+  return [...back].filter((word) => !asLaid.has(word));
 }
 
 /** The kit's key caps, by the beginnings of their parts' names (src/ui/tail-plates.json `caps`). */
