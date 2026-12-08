@@ -148,13 +148,16 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.75', px: [1012, 720], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.99', px: [579, 1233], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.95', px: [1327, 508], solid: 'long 3', still: 'over-long' },
-  // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d): named to the lead Dec 7, 2026, 11:30 PM MT, NOT YET RULED, nothing
-  // mended; in front of a solid alone: its open floor and its whole floor are over the gate in every window.
+  // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d): named to the lead Dec 7, 2026, 11:30 PM MT; RULED BY THE LEAD 12:04 AM
+  // Dec 8, in his words of 12:18 AM: "the two new pairs read and named in your row as ruled by the lead, no cure; the closer
+  // cut not taken yet". Nothing mended; in front of a solid alone: its open floor and its whole floor are over the gate in
+  // every window.
   { at: 'body-la1-siege-sapper.regular, ipad', p10: '1.90', px: [1054, 723], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', px: [972, 528], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.86', px: [938, 752], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.97', px: [505, 1260], solid: 'small 5', still: 'over-small' },
-  // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d), as the Sapper above: named Dec 7, 2026, 11:30 PM MT, NOT YET RULED.
+  // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d), as the Sapper above: named Dec 7, 2026, 11:30 PM MT; RULED BY THE LEAD
+  // 12:04 AM Dec 8.
   { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.80', px: [1193, 572], solid: 'small 5', still: 'over-small' },
   // named to the lead Dec 6, 2026, with the hand-in of T53 on main 7e5612b0: the Herald's tougher form (the knight
   // painter's part, judged since the further picture is laid: src/world/bodies/further.ts), in front of a solid alone as
