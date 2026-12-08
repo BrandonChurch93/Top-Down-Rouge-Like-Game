@@ -1,0 +1,129 @@
+{
+ "tree": "TREE: 859763249307044dd5b720f255ed3ee7b7e3a7b9, no uncommitted file of src/ or assets-src/",
+ "old": "4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89",
+ "closer": "9a31575dfd5a64d941cd8bb6432d87f3b47646f5",
+ "sheet": "Dusk Knight - the lowest place against a solid of three bodies, old cut beside closer cut, true size and 300 percent, main d84a114e - 2240x3264.jpg",
+ "bytes": 2228229,
+ "pairs": [
+  {
+   "pair": "body-la1-carrion-crow-swarm.regular, phoneSideways",
+   "still": "over-small",
+   "solid": {
+    "id": 5,
+    "class": "small",
+    "gapL": 0.03576623082737221,
+    "still": "over-small"
+   },
+   "groundPx": [
+    1245,
+    685
+   ],
+   "closer": {
+    "atPx": [
+     1193,
+     572
+    ],
+    "p10": 1.7961392664632112
+   },
+   "old": {
+    "atPx": [
+     1193,
+     572
+    ],
+    "p10": 2.0492928674237154,
+    "itsOwnLowest": 2.025490293543469,
+    "itsOwnLowestAtPx": [
+     1321,
+     508
+    ]
+   },
+   "differPx": 3583,
+   "cutPx": [
+    1129,
+    508,
+    1361,
+    776
+   ]
+  },
+  {
+   "pair": "body-la1-siege-sapper.regular, ipad",
+   "still": "over-small",
+   "solid": {
+    "id": 5,
+    "class": "small",
+    "gapL": 0.06293538428191142,
+    "still": "over-small"
+   },
+   "groundPx": [
+    1118,
+    829
+   ],
+   "closer": {
+    "atPx": [
+     1054,
+     723
+    ],
+    "p10": 1.9003198586720347
+   },
+   "old": {
+    "atPx": [
+     1054,
+     723
+    ],
+    "p10": 2.348203298476516,
+    "itsOwnLowest": 2.2888623008913176,
+    "itsOwnLowestAtPx": [
+     1149,
+     686
+    ]
+   },
+   "differPx": 5532,
+   "cutPx": [
+    988,
+    657,
+    1248,
+    926
+   ]
+  },
+  {
+   "pair": "body-la1-warhorn-herald.regular, ipad",
+   "still": "over-long",
+   "solid": {
+    "id": 3,
+    "class": "long",
+    "gapL": 0.06848119435132562,
+    "still": "over-long"
+   },
+   "groundPx": [
+    1081,
+    858
+   ],
+   "closer": {
+    "atPx": [
+     1012,
+     720
+    ],
+    "p10": 1.754755187996954
+   },
+   "old": {
+    "atPx": [
+     1012,
+     720
+    ],
+    "p10": 2.0938350145073894,
+    "itsOwnLowest": 1.8615233286826982,
+    "itsOwnLowestAtPx": [
+     946,
+     753
+    ]
+   },
+   "differPx": 7484,
+   "cutPx": [
+    946,
+    654,
+    1216,
+    956
+   ]
+  }
+ ]
+}

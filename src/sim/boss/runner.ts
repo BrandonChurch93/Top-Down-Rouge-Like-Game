@@ -169,10 +169,13 @@ const WALL_WHAT: BarrierWhat = 'bramble';
  * at the raise passes it until he is once clear of it (the barrier's `passUntilClear`): kit/addenda/008, no
  * body is pinned and a role shoves nobody; the card lets no disc be laid under the knight when the tell
  * starts, and he may have ridden onto one in the tell.
- * PICK (LA2-blackwood-weald.md l.168 "solid to both riders while live, for `hart.bramble.life_s`" names no
- * fate of a wall whose Runner dies or is through its gate before that time): the wall stands to its time,
- * as a fallen block of the Skylord lies to its own (skylord.ts, `died`). To undo: lower the bag's solids
- * where the Runner goes.
+ * A wall whose Runner dies before that time goes with it on that step (`died`, `lowerWall`;
+ * ENEMIES-bosses.md l.161 "When a boss dies, everything it made is cleared at once"; the lead's ruling of
+ * Dec 7, 2026, 5:18 PM MT: "At the death of the Runner the wall goes at once").
+ * A wall whose Runner is through its gate before that time goes on the step the ring breaks (the tick it is
+ * through, `toGate`): the lead's ruling of the same mail, his own and of no line of the plan (l.543 names
+ * the helpers, the ring and the coins at an escape and no wall): "the wall goes at the step the ring
+ * breaks, as the helpers fade there by line 111; the spilled coins stay".
  */
 function raiseWall(state: State, ctx: Ctx, body: Enemy, own: RunnerOwn): void {
   const tick = state.clock.tick;
@@ -181,6 +184,15 @@ function raiseWall(state: State, ctx: Ctx, body: Enemy, own: RunnerOwn): void {
     const id = ctx.modules.field.raise?.(state, ctx, { shape: { kind: 'circle', x: r.x, y: r.y, r: r.r }, until: r.until, owner: 'boss', ownerId: body.id, passUntilClear: true, what: r.what ?? WALL_WHAT });
     if (id !== undefined) r.solid = id;
   }
+}
+
+/**
+ * The wall is taken off the field on this tick, every ring of it that was raised, and the bag keeps none: a
+ * ring whose tell has not ended is never raised.
+ */
+function lowerWall(state: State, ctx: Ctx, own: RunnerOwn): void {
+  for (const r of own.solids) if (r.solid !== undefined) ctx.modules.field.lower?.(state, ctx, r.solid);
+  own.solids = [];
 }
 
 function ofLandCard(data: SimData, land: number, ending: string): number {
@@ -1313,6 +1325,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         // "the escape: third key pose, as it passes the gate" (game-plan/sound/cues.tsv, the Gold-Thief's gate
         // escape; LA4-scorched-wastes.md l.193 "3, darts through the gate"): the tick it is through.
         sayMoment(ctx, body, THROUGH);
+        // The wall its spill left goes on the step the ring breaks (`raiseWall`, the lead's ruling); the
+        // frame breaks the ring on this step, on the word below (index.ts, gotAway).
+        lowerWall(state, ctx, own);
         own.escaped = true;
         own.phase = 'gone';
         own.from = tick;
@@ -1491,8 +1506,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       own.hazards = [];
       own.patches = [];
       // The wall goes with the marks: its barriers are taken off the field on this tick (`raiseWall`).
-      for (const r of own.solids) if (r.solid !== undefined) ctx.modules.field.lower?.(state, ctx, r.solid);
-      own.solids = [];
+      lowerWall(state, ctx, own);
       own.knives = [];
       own.tipped = false;
       own.landing = null;
@@ -1507,6 +1521,15 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       own.step = -1;
       body.vel.x = 0;
       body.vel.y = 0;
+    },
+
+    /**
+     * The Runner dies: the wall its spill left goes with it on this step (ENEMIES-bosses.md l.161 "When a
+     * boss dies, everything it made is cleared at once"; the lead's ruling of Dec 7, 2026, 5:18 PM MT). Its
+     * marks are the frame's to spend (index.ts, clearMade), and the coins it spilled stay where they lie.
+     */
+    died(state, ctx, fight) {
+      lowerWall(state, ctx, runnerOwn(fight));
     },
 
     /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */

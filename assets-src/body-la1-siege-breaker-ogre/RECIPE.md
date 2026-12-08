@@ -2,7 +2,7 @@
 
 Kept by giants_painter (Q3B, P9 of `work/SAMPLE-MAP.md`, 3.2; its section 1.3). Newest take last within its piece. Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
-Every picture of `original/` was generated: 24 by the model `gpt_image_2_6_flare` and 6 (takes 6 to 11 of the Charge's run) by the model `gpt_image_2_6_sunburst` (both OpenAI). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+Every picture of `original/` was generated: 24 by the model `gpt_image_2_6_flare` and 6 (takes 6 to 11 of the Charge's run) by the model `gpt_image_2_6_sunburst` (both OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## What is here
 

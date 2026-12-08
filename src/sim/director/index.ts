@@ -3,7 +3,7 @@
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { NOT_HELD_WHYS, addHazard, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround, wayForward } from '../contract/index';
+import { NOT_HELD_WHYS, addHazard, carryBack, carryOf, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround, wayForward } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, SimData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, landBodyOfRole, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, roleOfBody, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
@@ -56,9 +56,12 @@ interface Pending extends JsonObject {
   vh: number;
 }
 
-/** What an elite left with, beside its health (ENEMIES-bosses.md l.71): its timers, and where it stood in the view. */
+/**
+ * What an elite left with, beside its health (ENEMIES-bosses.md l.71): where it stood in the view, and the
+ * words of its bag the contract names as carried (CARRY_WORDS: its timers, a land rule's note), each where
+ * its bag held one, as carryOf read them and carryBack hands them back.
+ */
 interface Kept extends JsonObject {
-  left: JsonObject['x'];
   rx: number;
   ry: number;
 }
@@ -1109,6 +1112,20 @@ function closeWindows(state: State, ctx: Ctx, now: number): void {
   }
 }
 
+/**
+ * True on a step from which no later step is left before the level's end: an event told now puts the next
+ * tick the gap is over (BALANCE.md l.330, "no two within ev_min_gap_s") inside the clear seconds before the
+ * warning of the level's last boss ("none in ev_boss_clear_s before a boss warning"), or past it. Only the
+ * last boss's window is asked: after an earlier fight the wave clock runs on and a time that waited comes.
+ * The second of that next tick is reckoned as runEvents will reckon it then, from the wave clock's ticks.
+ */
+function lastStep(state: State, ctx: Ctx, level: LevelData): boolean {
+  const end = level.fights.find((f) => f.last);
+  if (!end) return false;
+  const then = (state.clock.wave + ctx.ticks(ctx.data.number('ev_min_gap_s'))) / ctx.data.stepHz;
+  return end.atS - then <= ctx.data.number('ev_boss_clear_s');
+}
+
 /** The events: a kind that is due starts its warning; a warning that is over lands its bodies. */
 function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   const own = ownOf(state);
@@ -1128,8 +1145,30 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // stampede's warning and flies it (the enemies' crow.ts). A sweep that may not start waits for the next
   // safe tick (ENEMIES-behaviours.md l.648) and holds no other event back.
   const sweep = sweepBody(data, level);
-  const due = gapOver && !bossNear ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
-  let told = false;
+  // PICK (BALANCE.md l.321 to l.332 give each kind its first time and its period, the gold runner his times,
+  // `ev_min_gap_s` and `ev_boss_clear_s`, and no order among events that wait on the gap; work/OWED.md O1946;
+  // the lead's yes of Dec 8, 2026, 12:30 AM MT): of the kinds due on a tick the first that may start is told,
+  // in the order of EVENT_KINDS (stampede, ring, ambush), and the gold runner is sent only on a tick none of
+  // the three is told (below). So a kind that came due after a runner's time goes before him where both wait
+  // on one gap. To undo: order the due kinds and the runner by the time each came due (own.next and
+  // goldTimesS), first due first.
+  // The one place the order turns (the lead's ruling of Dec 8, 2026, 1:05 AM MT: "the runner goes before the
+  // kinds on the one step from which no later gap-over step is left before the clear window that would take
+  // him away; the lord level by the same rule; everywhere else the order by kind stands"; BALANCE.md l.328
+  // gives the runner named times, l.325 to l.327 give a kind a first time and a period: "A kind that slips
+  // by one gap loses nothing; a runner that never comes is a named thing of the plan not given").
+  // PICK (the ruling names the step and not what a runner with no place on it does): the order is the
+  // mirror of the one above. On the last step (lastStep, below) the runner is asked first; where he comes,
+  // no kind is told on that step; where he does not (none is owed, the one before him is on the field, or
+  // he has no place inside walls on this tick), the kinds are asked as ever, and he is not asked a second
+  // time on the tick. To undo: hold the kinds back on a last step for as long as a runner is owed.
+  const last = gapOver && !bossNear && lastStep(state, ctx, level);
+  let told = last && sendGold(state, ctx, level);
+  if (told) {
+    own.lastEvent = state.clock.wave;
+    ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
+  }
+  const due = gapOver && !bossNear && !told ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
   for (const kind of due) {
     if (kind === 'stampede' && sweep !== null) {
       const formed = formSweep(state, ctx, sweep);
@@ -1186,7 +1225,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     told = true;
     break;
   }
-  if (!told && gapOver && !bossNear && sendGold(state, ctx, level)) {
+  if (!told && !last && gapOver && !bossNear && sendGold(state, ctx, level)) {
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
   }
@@ -1749,12 +1788,10 @@ export const director: DirectorModule = {
         own.kept.shift();
         makeRoom(state, ctx);
         const e = request(state, ctx, held.body, def.form, place, held.slot, held.hp, held.maxHp / base);
-        // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own
-        // bag, as the enemies wrote them; the director does not read them.
-        if (kept && kept.left !== undefined) e.ai['left'] = kept.left;
-        // And the note a land rule kept on its carrier (the enemies' LandRule.keep), where there is one.
-        const note = kept?.['note'];
-        if (note !== undefined) e.ai['note'] = note;
+        // SpawnRequest holds no timers: what the body left with (its timers, and the note a land rule kept on
+        // its carrier, the enemies' LandRule.keep) is handed back into its own bag by the contract's word
+        // (carryBack), as the enemies wrote it; the director does not read it.
+        if (kept) carryBack(e, kept);
         own.elites.push({ id: e.id, slot: held.slot });
         own.returnAt = tick + ctx.ticks(data.number('elite_return_gap_s'));
         ctx.emit({ type: 'eliteReturned', id: e.id, body: e.body, hp: e.hp });
@@ -1796,12 +1833,10 @@ export const director: DirectorModule = {
       const rx = e.pos.x - state.view.x;
       const ry = e.pos.y - state.view.y;
       ctx.modules.enemies.remove(state, ctx, e.id, 'withdrawn');
-      // The enemies leave the timers of a withdrawn body in its own bag (`left`): kept as they are.
-      const kept: Kept = { left: e.ai['left'], rx, ry };
-      // The note of a land rule's (the enemies' own word, `note` in the bag): kept as it is, where there is one.
-      const note = e.ai['note'];
-      if (note !== undefined) kept['note'] = note;
-      own.kept.push(kept);
+      // What the enemies leave in the bag of a withdrawn body for the one that holds it (its timers, and a
+      // land rule's note where there is one), by the contract's word (carryOf): kept as it is, beside the
+      // place it left at.
+      own.kept.push({ ...carryOf(e), rx, ry });
     }
     own.elites = [];
     dropPending(state);

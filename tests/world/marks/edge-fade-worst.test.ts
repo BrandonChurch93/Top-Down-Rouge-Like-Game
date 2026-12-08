@@ -24,6 +24,15 @@
 // became 182 (37), and the crowd ruled on 152 became 166. The lead's ruling of 12:26 PM MT: "That rise is
 // named in the status as the price of the cure."
 //
+// LAW 3 ON A RING (Dec 7, 2026; edge-fade.ts, "ON THE RING'S OWN CORNERS"; the lead's word of 4:09 PM MT:
+// "sectors on the rings own corners and the straight runs on its own sides"): a fade on a ring is a run a
+// step of the ring's corners, and a run that does not end in nothing is two parts (the flat box under its
+// fading one); so the tables below were recorded anew: along the outline under a cap 40-46 parts became
+// 114-130 (MORE than the square cut's 58-62 now), over the band 160-200 became 352-368, the dearest crowd
+// along the outline 182 (37 bodies) became 341 (40), and the crowd ruled on 166 became 314. The square
+// counts are as they were but the dearest crowd's, which is another crowd. THE PRICE OF THAT CURE, said
+// in the report (MARKS 120) and asked of the lead there.
+//
 // HELD: the counts of the day, part for part (the report: the square cut as counted for MARKS 108; the fade
 // since the cure of Dec 7, 2026, 5:20 AM MT, the fading box of src/world/marks/edge-fade.ts, MARKS 111:
 // before it the fade was the steps of box-fade.ts, 300 to 356 parts along the outline under a cap, 1,063 to
@@ -91,26 +100,26 @@ const count = (boxes: readonly LaidBox[]): { square: number; faded: number } => 
 // The counts of the day (the head), the caps in the order of CAPS.
 const WHOLE = 16;
 const ALONG: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 62, faded: 44 },
-  cap_ipad: { square: 58, faded: 44 },
-  cap_event_phone: { square: 58, faded: 44 },
-  cap_computer: { square: 58, faded: 40 },
-  cap_event_ipad: { square: 58, faded: 40 },
-  cap_event_computer: { square: 62, faded: 46 },
+  cap_phone: { square: 62, faded: 130 },
+  cap_ipad: { square: 58, faded: 126 },
+  cap_event_phone: { square: 58, faded: 126 },
+  cap_computer: { square: 58, faded: 122 },
+  cap_event_ipad: { square: 58, faded: 122 },
+  cap_event_computer: { square: 62, faded: 114 },
 };
 const OVER: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 1020, faded: 160 },
-  cap_ipad: { square: 104, faded: 192 },
-  cap_event_phone: { square: 104, faded: 192 },
-  cap_computer: { square: 128, faded: 182 },
-  cap_event_ipad: { square: 128, faded: 182 },
-  cap_event_computer: { square: 108, faded: 200 },
+  cap_phone: { square: 1020, faded: 360 },
+  cap_ipad: { square: 104, faded: 360 },
+  cap_event_phone: { square: 104, faded: 360 },
+  cap_computer: { square: 128, faded: 352 },
+  cap_event_ipad: { square: 128, faded: 352 },
+  cap_event_computer: { square: 108, faded: 368 },
 };
 // The dearest count of bodies along the outer outline by its faded parts, of every count from one to the
 // largest cap; and the crowd that was the dearest by the steps of before, which the lead's ruling of
 // Dec 7, 2026, 5:20 AM MT was made on ("24 along the rim").
-const DEAREST = { n: 37, square: 1219, faded: 182 } as const;
-const RULED_ON = { n: 24, square: 1030, faded: 166 } as const;
+const DEAREST = { n: 40, square: 1130, faded: 341 } as const;
+const RULED_ON = { n: 24, square: 1030, faded: 314 } as const;
 // THE WORK OF THE LAYING, IN TIME (MEASURED on a page of the day, Dec 7, 2026, software card: with the
 // largest cap of a window over the band the faded laying took 57 ms a picture where the square one took 9:
 // the reading of the boxes grew with the square of the crowd). No law of the game: a guard of the test's

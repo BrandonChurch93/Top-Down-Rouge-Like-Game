@@ -9,7 +9,7 @@ import { landRuleNameKey, levels, planTable, rosters, settingNumber, strings, vi
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { growOwnWords } from '../own-words';
+import { growOwnWords, needOf } from '../own-words';
 import { words } from '../words';
 import { fightName } from './boss_warning';
 import type { Step } from '../road';
@@ -283,25 +283,112 @@ export function show(elements: LayoutElement[], view: LandView): void {
 
 /** The pane of the level panel's rows (a `clip: "y"` box of the file: it scrolls by its `content_h`). */
 const ROWS = 'level panel rows';
+/** The rule that parts two blocks of the pane. */
+const RULE = 'block rule';
+const BOSS_ROW = /^boss (\d+)( clock)?$/;
+type Pane = LayoutElement & { content_h?: number };
 const isEvent = (el: LayoutElement): boolean => el.name === 'featured event';
-const footOf = (pane: LayoutElement): number => Math.max(0, ...kids(pane).flatMap((k) => (k.box === undefined ? [] : [k.box[1]! + k.box[3]!])));
+const inEvent = (el: LayoutElement): boolean => isEvent(el) || /^featured head/.test(el.name);
+const isBoss = (el: LayoutElement): boolean => /^boss \d+$/.test(el.name);
+const bossOf = (el: LayoutElement): number => Number(el.name.match(BOSS_ROW)![1]);
+const topOf = (el: LayoutElement): number => el.box![1]!;
+const footOf = (el: LayoutElement): number => el.box![1]! + el.box![3]!;
+/** Where the rows a pane shows end: the lowest foot of its own boxes that are not hidden. */
+const endOf = (pane: LayoutElement): number => Math.max(0, ...kids(pane).flatMap((k) => (k.box === undefined || k.hidden === true ? [] : [footOf(k)])));
+
 /**
- * The featured event takes the lines of its own words (the file marks it `own_words`; src/ui/own-words.ts: what
- * stands under it moves down, the pane scrolls by its rows' new end). The files are composed for an event of
- * few words; the land rule's event with its rule's name is longer (the mapper's row O1867). It only grows:
- * an event that holds in the room the file gave it is left as composed. Nothing is measured until the table
- * of widths has come; the page lays the screen again when it has (`widthsOwed`).
+ * The room the file gives a boss row over the lines of its name (its rows are composed "as high as its own
+ * name", the files' note P2C-72 (a), each with the same room under the words): the least of its rows, read
+ * BEFORE a level is laid, while the rows hold the names they were composed for. Null until the table of widths
+ * has come (src/ui/own-words.ts; the page lays the screen again when it has).
  */
-function growEvent(elements: LayoutElement[], file: BindContext['file']): void {
-  const pane = named(elements, ROWS) as (LayoutElement & { content_h?: number }) | null;
-  const foot = pane === null ? 0 : footOf(pane);
+function rowSpare(elements: LayoutElement[], file: BindContext['file']): number | null {
+  const pane = named(elements, ROWS);
+  const over = (pane === null ? [] : kids(pane)).filter(isBoss).flatMap((el) => { const need = needOf(el, file); return need === null || el.box === undefined ? [] : [el.box[3]! - need.height]; });
+  return over.length === 0 ? null : Math.max(0, Math.min(...over));
+}
+
+/**
+ * Move what stands after a line of the pane by `by`: after the boss row `row`, the later boss rows with their
+ * clocks (a clock beside its name begins a little over the name's line, so the line alone does not tell them),
+ * and the row's own clock where `own` says so (a clock composed UNDER its name: the widest Text sizes of the
+ * iPad and the sideways phone); and every other box that begins at `foot` or under it.
+ */
+function moveAfter(pane: LayoutElement, row: number | null, foot: number, by: number, own = false): void {
+  for (const k of kids(pane)) {
+    if (k.box === undefined) continue;
+    const after = row !== null && BOSS_ROW.test(k.name) ? bossOf(k) > row || (own && bossOf(k) === row && !isBoss(k)) : topOf(k) >= foot;
+    if (after) k.box = k.box.map((n, i) => (i === 1 ? n + by : n));
+  }
+}
+
+/**
+ * A level with no event shows no block of it: its head and its words are hidden (`lay`), the rule that parts
+ * the block from the next is hidden with them, and what stands under moves up to where the block began, so no
+ * two rules stand with nothing between and no rule begins the rows.
+ */
+function closeEvent(pane: LayoutElement): void {
+  const block = kids(pane).filter((k) => k.box !== undefined && inEvent(k));
+  if (block.length === 0 || block.some((k) => k.hidden !== true)) return;
+  const [top, foot] = [Math.min(...block.map(topOf)), Math.max(...block.map(footOf))];
+  const rule = kids(pane).filter((k) => k.name === RULE && k.box !== undefined && topOf(k) >= foot).sort((a, b) => topOf(a) - topOf(b))[0];
+  if (rule === undefined) return;
+  const next = Math.min(...kids(pane).filter((k) => k.box !== undefined && k.hidden !== true && topOf(k) >= footOf(rule)).map(topOf));
+  if (!Number.isFinite(next)) return;
+  rule.hidden = true;
+  moveAfter(pane, null, next, top - next);
+}
+
+/**
+ * A boss row is as high as its own name (the files' note P2C-72 (a)): the lines its words take in the row's
+ * width and the room the file gives a row over them; a row the level does not fill takes no room, its clock's
+ * line neither. What stands after a row moves by what the row grew or closed; a clock beside its name stays at
+ * the name's first line, a clock under its name stays under it.
+ */
+function ownRows(pane: LayoutElement, file: BindContext['file'], spare: number | null): void {
+  for (const el of kids(pane).filter((k) => isBoss(k) && k.box !== undefined).sort((a, b) => bossOf(a) - bossOf(b))) {
+    const tall = el.box![3]!;
+    const clock = kids(pane).find((k) => k.box !== undefined && BOSS_ROW.test(k.name) && !isBoss(k) && bossOf(k) === bossOf(el));
+    const under = clock !== undefined && topOf(clock) >= footOf(el);
+    const foot = Math.max(footOf(el), clock === undefined ? footOf(el) : footOf(clock));
+    if (el.hidden === true) { moveAfter(pane, bossOf(el), foot, topOf(el) - foot); continue; }
+    const need = spare === null ? null : needOf(el, file);
+    if (need === null) continue;
+    if (need.lines > 1) el.lines = need.lines; else delete el.lines;
+    const to = need.height + spare!;
+    if (to === tall) continue;
+    el.box = el.box!.map((n, i) => (i === 3 ? to : n));
+    moveAfter(pane, bossOf(el), foot, to - tall, under);
+  }
+}
+
+/**
+ * THE PANE'S ROWS COMPOSED TO THE LEVEL'S OWN WORDS (the lead's order of Dec 8, 2026, 1:56 AM MT: "a boss row
+ * as high as its own name, a hidden row or block takes no room, what stands under moves up, content_h by the
+ * rows end"). The files are composed for the names and the event of their sample level; another level's words
+ * are laid into them here.
+ * - The featured event takes the lines of its own words (the file marks it `own_words`; src/ui/own-words.ts:
+ *   what stands under it moves down). The land rule's event with its rule's name is longer than the event the
+ *   files were composed for (the mapper's row O1867). It only grows.
+ * - `closeEvent`, `ownRows` above.
+ * - The pane ends where its rows end, or at its own foot where they end higher: as every file is composed
+ *   (`content_h` is the greater of the two in each).
+ * Nothing is measured until the table of widths has come; the page lays the screen again when it has
+ * (`widthsOwed`). To undo: call `shownBy` alone in `laid`.
+ */
+function ownPane(elements: LayoutElement[], file: BindContext['file'], spare: number | null): void {
   growOwnWords(elements, file, isEvent);
-  if (pane !== null && typeof pane.content_h === 'number') pane.content_h += footOf(pane) - foot;
+  const pane = named(elements, ROWS) as Pane | null;
+  if (pane === null || pane.box === undefined) return;
+  closeEvent(pane);
+  ownRows(pane, file, spare);
+  if (typeof pane.content_h === 'number') pane.content_h = Math.max(pane.box[3]!, endOf(pane));
 }
 
 const laid: Binder = (elements, ctx) => {
+  const spare = rowSpare(elements, ctx.file);
   shownBy(elements, ctx);
-  growEvent(elements, ctx.file);
+  ownPane(elements, ctx.file, spare);
 };
 const shownBy: Binder = (elements, ctx) => {
   const view = viewIn<LandView>(ctx);
