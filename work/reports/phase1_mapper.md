@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 185 being written out: seven mails laid in the draft (1:36 PM MT, Dec 8, 2026)
+
+- MAILS HELD AND LAID in the draft, each saved word for word: the lead's of 1:04 PM, 1:13 PM, 1:21 PM, 1:29 PM and 1:30 PM MT (things 39 to 64), the effects' painter's of 12:59 PM MT, the scene's builder's of 1:08 PM MT.
+- MEASURED by the list's own script on the draft, not pushed: 1,102 open rows of 2,123 ids; ten new rows (O2114 to O2123), five rows under another wait, none closed.
+- Main is c367cc5158ffb162fb0c11c1d3a884822a9460e4 still, and no branch of a trial after T59 is on origin (MEASURED by `git ls-remote` at 1:34 PM MT).
+- NOT DONE: the file of rev 185 written out (the script runs now), its commit, its push, my own list on its sha, the one line to the lead, the owners' mails.
+- NOT PLACED so far: which rows are two of the three things the lead's mail of 1:30 PM MT names still not ordered of the marks' painter (UNKNOWN, said in the list).
+- FREE DISK: 1303 MB (MEASURED by df).
+
 ## Rev 185 in the making: four mails held, a fault of rev 184's text (1:14 PM MT, Dec 8, 2026)
 
 - MAILS HELD, each saved word for word and to be laid in rev 185: the lead's of 1:04 PM MT (things 39 to 48) and of 1:13 PM MT (things 49 to 55), the effects' painter's of 12:59 PM MT, the scene's builder's of 1:08 PM MT.
