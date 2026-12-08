@@ -129,6 +129,10 @@ export const ROWS: readonly Row[] = [
     reason: 'The measure of how much of a mark the bodies cover: its stored rides are played from their whole starts; its --dense state is pack-state.ts\'s, with the tick and the wave\'s clock written for the scene\'s model.',
   },
   {
+    file: 'src/world/marks/dev/status-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss'],
+    reason: 'The lay of the sheets of the status marks: for the sheet of the row under a boss\'s bar (the lead\'s order of Dec 7, 2026, 9:35 PM MT) it writes a fight by hand that names one elite hound of the lay, so that the scene\'s own rule (barAtTopShows) says the bar at the top shows that body. No boss stands and no fight of the rules runs; the stills that hang on it are HAND-SET and their sheet says so.',
+  },
+  {
     file: 'src/world/marks/dev/trail-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss', 'place'],
     reason: 'The lay of the sheet of the Fox\'s dust trail: it lays the Runner\'s fight and its path by hand and places the rider on it.',
   },
@@ -159,6 +163,10 @@ export const ROWS: readonly Row[] = [
   {
     file: 'tests/world/floors/dev/walls.ts', owner: 'the floors\' builder (Q2)', sets: ['start'],
     reason: 'The dev page of the map walls: a first ride\'s start with the level changed and viewOf of the canvas\'s shape and the composed strip\'s share; no view of a bar\'s kind, no bar told.',
+  },
+  {
+    file: 'tests/world/sheets/dev/staged-probe.mjs', owner: 'the sheets\' builder (Q1)', sets: ['fights', 'wave'],
+    reason: 'The measure of the stages of LA1.10 on a built page, in a browser: a ride begun by the page\'s own game.startRun with a judged ride\'s start, then the two middle fights written into fightsDone and the wave\'s clock moved to the last resort\'s hour and to the lord\'s, so the turn is met in a minute; for its screens it writes one hand owed, lays one chest at the knight\'s feet or raises the revive prompt. It times pictures and stores no ride.',
   },
   {
     file: 'tools/playproof.mjs', owner: 'the capture\'s builder (I)', sets: ['start'],

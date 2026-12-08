@@ -64,6 +64,13 @@ export interface Ask {
   flashing: boolean;
   /** The step a Skip is taken on, counted as the moments are; null where none is. */
   skipAt: number | null;
+  /**
+   * The step Flashing was last turned on at in mid show, counted as the moments are: no light rose before it,
+   * so the list of flashes holds none before it. Not named, or null: Flashing stands as the part began with it.
+   * Read only while `flashing` is true. (Not named is allowed so that an ask written out by hand before this
+   * word was made stays an ask.)
+   */
+  flashingAt?: number | null;
 }
 
 /** The data the schedule reads; src/app/chest-show/data.ts gives the game's. */
@@ -197,12 +204,21 @@ function moving(ask: Ask, data: ShowData, at: number): Moment[] {
  */
 function lights(ask: Ask, data: ShowData, moments: Moment[], at: number): { all: number[]; kept: number[] } {
   if (!ask.flashing) return { all: [], kept: [] };
-  const rises = moments.filter((m) => m.name === 'lock').map((m) => m.first);
+  // Rule 11 (kit/addenda/030-the-chests-show.md l.42: "Flashing and Reduce Motion are read as they stand at each
+  // step (line 18): one changed while a show plays holds from the next step"): turned on in mid show, the lights
+  // rise from that step on. No light rose before it, so none of before is listed, counted in the measure or left
+  // out by it: a reader of this list (the app's steps since the newest flash) is given no afterglow of a flash
+  // that was never lit, and none of one lit before Flashing was turned off (the lead's rulings of Dec 7, 2026,
+  // 6:36 PM and 7:14 PM MT: "after Flashing is turned off in a show, the afterglow of an earlier flash does NOT
+  // come back when Flashing is turned on again; what comes after starts from the next flash told").
+  const from = ask.flashingAt ?? 0;
+  const begun = moments.filter((m) => m.name === 'lock').map((m) => m.first);
   const peak = moments.find((m) => m.name === 'peak');
   if (peak !== undefined && at > 0) {
     const beat = soundSteps(data, LOCK);
-    for (let step = peak.first; step < peak.first + peak.steps; step += beat) rises.push(step);
+    for (let step = peak.first; step < peak.first + peak.steps; step += beat) begun.push(step);
   }
+  const rises = begun.filter((step) => step >= from);
   const second = stepHz();
   const kept: number[] = [];
   for (const step of rises) if (kept.filter((f) => f > step - second).length < data.flashesMost) kept.push(step);
@@ -241,6 +257,7 @@ export function chestShow(ask: Ask, data: ShowData): Show {
   if (!ask.ready && ask.chosen !== 'none') throw new Error(`A chest with no change ready has no choice made: ${ask.chosen}`);
   const skipAt = stepAsked(ask.skipAt, 'The step of a Skip');
   const calmAsked = stepAsked(ask.reduceMotionAt, 'The step Reduce Motion was turned on at');
+  stepAsked(ask.flashingAt ?? null, 'The step Flashing was turned on at');
   // The part after Not now is the app's alone, over the rules' summary (rule 6): the app ends it by itself and
   // arms the summary's buttons by its own count of card_input_delay_s (rule 7). A chest's show ends by the
   // `skip` the app sends the rules, whose own guard arms what comes (rule 7).

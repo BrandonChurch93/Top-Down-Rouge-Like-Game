@@ -306,8 +306,12 @@ export const WINGS = {
   /** The colour the blade's light is laid in: the gold of the holy line (the level's ring and the pickup's glint of fx-rings are of this gold). A colour, not a number of the game. */
   tint: 0xffdc82,
   /**
-   * A wing is light before paint: the upper one lies over the knight (a shape is listed over the bodies and
-   * the knight, src/contracts/world.ts), and paint at the blade's own share veiled him in the real level.
+   * A wing is light before paint. WHERE IT LIES: under every body and under the knight, in both of the scene's
+   * listings (src/scenes/level/kinds.ts, WING_LOOK, PICKS (d) and (e): with Flashing on the sweep is listed
+   * where the Pyre Nova's ring lies, under the danger marks and outside the cap; under Reduced and Off with
+   * the ground looks, in their capped layer). The paint's share was set when a shape of the look was listed
+   * over the bodies and the knight, where paint at the blade's own share veiled him in the real level; the
+   * share stands as it was built, by no ruling since.
    */
   body: 0.2,
   glow: 0.85,

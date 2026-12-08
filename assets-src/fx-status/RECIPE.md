@@ -2,7 +2,7 @@
 
 Kept by effects_painter (Q7, P14 of `work/SAMPLE-MAP.md`, section 3.2 and 1.7). Newest take last. Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
-The pictures of `original/` were generated, by the model `gpt_image_2_6_flare` (OpenAI). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+The pictures of `original/` were generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 THIS IS A REFERENCE ROUND, NOT A GAME PIECE: no approved picture of a status mark exists (`kit/03-METHOD.md` l.131: "The status marks have no picture yet, so they are drawn first as references and shown to Brandon in a status"; `work/SAMPLE-MAP.md` l.78). Two looks of the same five marks are set before Brandon by their codes, `ST1` and `ST2`. Nothing here is packed (there is no `part.json`), no line of the game lays them, and neither is approved until he says so.
 

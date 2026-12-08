@@ -42,7 +42,8 @@ type Part = { file: string; kind: string; size: [number, number]; frame: { x: nu
 const read = <T>(path: string): T | null => (existsSync(join(ROOT, SRC, path)) ? (JSON.parse(readFileSync(join(ROOT, SRC, path), 'utf8')) as T) : null);
 const asked = read<{ rows: Record<string, Asked>; recut: Record<string, { high: number; scale: number }>; left?: { file: string; why: string }[] }>(ASKED);
 const index = read<{ rows: Record<string, Made> }>(INDEX);
-const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
 const bare = build(ROOT, { trim: {} }) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
 const parts = made.register.parts;
 const whole = (v: number): number => Math.max(1, Math.ceil(v - HAIR));

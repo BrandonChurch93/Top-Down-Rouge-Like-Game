@@ -84,12 +84,32 @@ export interface LoadedPack {
   /**
    * Load one more group's sheets. Answers true once they stand (at once where they do); false where `drop`
    * or `release` came before the load ended. Rejects where a sheet did not load: nothing of the group stands then.
+   * A group whose files are kept (`keep`) is decoded from them: the net is asked for nothing; where its
+   * keeping is on its way the load waits for it.
    * `tally` counts the group's sheets that are asked for, each as it answers; where the group is on its way
    * for another asking, the sheets of it that have not answered yet.
    */
   add(group: string, tally?: Tally | null): Promise<boolean>;
-  /** Let one group's sheets go; the pack stays. Safe for a group that does not stand. */
+  /** Let one group's sheets go; the pack stays. Safe for a group that does not stand. The group's kept bytes stay (`keep`). */
   drop(group: string): void;
+  /**
+   * KEEP A GROUP'S FILES AS THEY CAME, PACKED, AND DECODE NOTHING (the lead's ruling of Dec 7, 2026, 9:35 PM MT,
+   * (b) (ii): "the files of the lords group are FETCHED at the levels start as today and only DECODED when
+   * asked, so that nothing goes over the network in mid ride"). Each sheet file of the group is asked of the
+   * net once and held as its bytes (a Blob): plain memory of the file's own size, no picture, nothing for the
+   * card. From then on `add(group)` decodes from those bytes and asks the net for nothing, as often as the
+   * group comes and goes (`drop` keeps them), and `again` reads them too. Answers true once every file is
+   * held (at once where they are); false where `forget` or `release` came first. Rejects where a file did not
+   * come: nothing of the group is held then, and the call may be made again. Twice at once is one fetch.
+   * `tally` counts the files asked for, each as it answers, and their bytes whole at the answer.
+   */
+  keep(group: string, tally?: Tally | null): Promise<boolean>;
+  /** Whether every file of a group is held as bytes (`keep`). */
+  keeps(group: string): boolean;
+  /** Let a group's kept bytes go and keep them no more; its sheets that stand stay. Safe for a group that keeps none. */
+  forget(group: string): void;
+  /** The sheets of one group that stand, in the pack's order: empty where the group does not stand. */
+  of(group: string): readonly Texture[];
   /**
    * THE SHEET IS ON THE CARD: ITS UNPACKED PICTURE IS LET GO (`unpacked`, above). Told by the one who sent it
    * (the door's `carded`), after the sending. Nothing for a sheet that is not this pack's, that does not stand,
@@ -190,17 +210,22 @@ export function addressOf(repeat: unknown): { addressMode: 'repeat' } | { addres
  * has come when it answered, loaded or not. pack.json is counted as come in the same step its sheets are
  * asked for (or where the pack fails before any is), so that no reader sees a load whole that has yet to ask
  * for its sheets.
+ * THE KEPT GROUPS (the lead's ruling of Dec 7, 2026, 9:35 PM MT, (b); LoadedPack.keep). `keep` is asked with
+ * the pack's JSON for the groups whose files the loader holds packed: each is fetched with the load, counted
+ * in `tally`, and decoded from its bytes where `pick` names it too; one that `pick` does not name is held and
+ * NOT decoded, until `add`. A kept group whose file does not come is named in `failed`. With no `keep`, or
+ * where it answers null, nothing is kept and every sheet is loaded by the engine's loader, as before.
  */
-export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null): Promise<LoadedPack> {
+export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null, keep: ((json: PackJson) => readonly string[] | null) | null = null): Promise<LoadedPack> {
   if (!canLoad()) return Promise.reject(new Error('loadPack needs a page: under Node no picture is loaded.'));
   if (tally) { tally.asked += 1; if (tally.bytes) tally.bytes.blind += 1; }
   let said = false;
   const listed = (): void => { if (tally && !said) { said = true; tally.come += 1; if (tally.bytes) tally.bytes.blind -= 1; } };
-  return bringPack(pack, base, mipmaps, pick, tally, listed).finally(listed);
+  return bringPack(pack, base, mipmaps, pick, tally, listed, keep).finally(listed);
 }
 
 /** The load itself (loadPack's words). `listed` is called in the step the pack's first sheets are asked for. */
-async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void): Promise<LoadedPack> {
+async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null): Promise<LoadedPack> {
   const dir = `${base}${pack}/`;
   const answer = await fetch(`${dir}pack.json`);
   if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
@@ -227,10 +252,34 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const picture: unknown = sheet === null || closed.has(i) ? null : sheet.source.resource;
     closed.delete(i);
     returning.delete(i);
+    // a sheet decoded from kept bytes is no one's but this loader's: it is destroyed with its source, and its bitmap closed
+    if (sheet !== null && own.has(sheet)) { own.delete(sheet); sheet.destroy(true); shut(picture); return; }
     const over = (): void => shut(picture);
     void Promise.resolve(Assets.unload(names[i]!)).then(over, over);
   };
   let released = false;
+  /** The groups whose files are kept packed (`keep`), the bytes held by the sheet's place, and the keepings on their way. */
+  const keepers = new Set<string>();
+  const packed = new Map<number, Blob>();
+  const keeping = new Map<string, Promise<boolean>>();
+  /** The sheets this loader decoded from kept bytes: not the engine's loader's to let go. */
+  const own = new Set<Texture>();
+  /**
+   * A sheet from its kept bytes, as the engine's loader makes one of a file (READ in pixi.js 8.23.0,
+   * loadTextures: a bitmap of the file's Blob, an ImageSource of it with `premultiply-alpha-on-upload`, a
+   * Texture of that source), with this pack's own words (linear, the mipmaps asked for, the sheet's `repeat`).
+   */
+  const decode = async (i: number): Promise<Texture> => {
+    const { ImageSource } = await import('pixi.js');
+    const picture = await createImageBitmap(packed.get(i)!);
+    const source = new ImageSource({ resource: picture, alphaMode: 'premultiply-alpha-on-upload', scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) });
+    source.label = urls[i]!;
+    const sheet = new Tex({ source, label: urls[i]! });
+    own.add(sheet);
+    return sheet;
+  };
+  /** Whether a sheet is decoded from kept bytes: they are held, and the browser makes bitmaps. */
+  const fromBytes = (i: number): boolean => packed.has(i) && typeof createImageBitmap === 'function';
   /** The counts that wait for a sheet on its way, by the sheet's place, each with the bytes of the sheet it has been told of: each is told once that the sheet has answered. */
   const flight = new Map<number, Map<Tally, number>>();
   /** The bytes the list names of a sheet; null where it names none (a list made by another hand). */
@@ -269,6 +318,8 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   /** Load the sheets at these places and make the textures of their frames; rejects, with nothing kept, where one does not load. */
   const bring = async (at: readonly number[], kept: () => boolean, count: Tally | null = null): Promise<boolean> => {
     const got = await Promise.allSettled(at.map((i) => {
+      // kept bytes: no file is asked of the net and none is counted (its fetch was, at `keep`)
+      if (fromBytes(i)) return decode(i);
       const run = Assets.load<Texture>({ alias: names[i]!, src: urls[i]!, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
       // the same sheet on its way for an asking of before is one file: its counts wait together
       if (!flight.has(i)) flight.set(i, new Map());
@@ -328,6 +379,36 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const here = new Set<string>();
   const coming = new Map<string, Promise<boolean>>();
   const failed: string[] = [];
+  /** One sheet's file as its bytes, counted as one file asked and come, its bytes whole at the answer (a file that failed has answered). */
+  const bytesOf = (i: number, count: Tally | null): Promise<Blob> => {
+    const size = sizeOf(i);
+    if (count) { count.asked += 1; if (count.bytes) { if (size === null) count.bytes.blind += 1; else count.bytes.asked += size; } }
+    const over = (): void => { if (count) { count.come += 1; if (count.bytes && size !== null) count.bytes.come += size; } };
+    const run = fetch(urls[i]!).then((answer) => {
+      if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not come to be kept (${answer.status}).`);
+      return answer.blob();
+    });
+    void run.then(over, over);
+    return run;
+  };
+  const keepBytes = (group: string, count: Tally | null = null): Promise<boolean> => {
+    if (released || !groups.includes(group)) return Promise.resolve(false);
+    keepers.add(group);
+    const at = placesOf(group);
+    if (at.every((i) => packed.has(i))) return Promise.resolve(true);
+    let run = keeping.get(group);
+    if (!run) {
+      const mine: Promise<boolean> = Promise.all(at.map((i) => (packed.has(i) ? Promise.resolve(packed.get(i)!) : bytesOf(i, count)))).then((got) => {
+        if (keeping.get(group) === mine) keeping.delete(group);
+        // forgotten, or the pack released, while they came: these bytes are no one's
+        if (released || !keepers.has(group)) return false;
+        at.forEach((i, k) => packed.set(i, got[k]!));
+        return true;
+      }, (e: unknown) => { if (keeping.get(group) === mine) keeping.delete(group); throw e; });
+      keeping.set(group, run = mine);
+    }
+    return run;
+  };
   const add = (group: string, count: Tally | null = null): Promise<boolean> => {
     if (released || !groups.includes(group)) return Promise.resolve(false);
     if (here.has(group)) return Promise.resolve(true);
@@ -336,7 +417,10 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     if (run) for (const i of placesOf(group)) join(i, count);
     if (!run) {
       wanted.add(group);
-      const mine: Promise<boolean> = bring(placesOf(group), () => !released && wanted.has(group) && coming.get(group) === mine, count).then((stood) => {
+      // a kept group waits for its bytes (held already: at once), and is decoded from them
+      // (a group that is not kept is asked of the engine's loader in this very step, as before the keeping)
+      const go = (): Promise<boolean> => bring(placesOf(group), () => !released && wanted.has(group) && coming.get(group) === mine, count);
+      const mine: Promise<boolean> = (keepers.has(group) ? keepBytes(group, count).then(go) : go()).then((stood) => {
         if (coming.get(group) === mine) coming.delete(group);
         if (stood) here.add(group);
         return stood;
@@ -347,9 +431,15 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   };
   // The base and the groups asked for go out together; the base's failing is the pack's.
   const first = [...wanted];
+  // the kept groups are named before any is asked for: one that is loaded too is decoded from its bytes
+  const kept = (keep?.(json) ?? []).filter((g) => groups.includes(g));
+  for (const g of kept) keepers.add(g);
+  const fails = (g: string) => (e: unknown): boolean => { failed.push(`${g}: ${e instanceof Error ? e.message : String(e)}`); return false; };
   const runs = [
     bring(placesOf(undefined), () => !released, tally),
-    ...first.map((g) => add(g, tally).catch((e: unknown) => { failed.push(`${g}: ${e instanceof Error ? e.message : String(e)}`); return false; })),
+    ...first.map((g) => add(g, tally).catch(fails(g))),
+    // kept and not loaded: fetched with the load, held packed, decoded by no one until `add`
+    ...kept.filter((g) => !wanted.has(g)).map((g) => keepBytes(g, tally).catch(fails(g))),
   ];
   // every sheet of this load is asked for: its list has come
   listed();
@@ -372,11 +462,22 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       if (!here.delete(group)) return;
       part(placesOf(group));
     },
+    keep: keepBytes,
+    keeps: (group) => { const at = placesOf(group); return at.length > 0 && at.every((i) => packed.has(i)); },
+    forget(group) {
+      keepers.delete(group);
+      keeping.delete(group);
+      for (const i of placesOf(group)) packed.delete(i);
+    },
+    of: (group) => placesOf(group).flatMap((i) => (slots[i] ? [slots[i]] : [])),
     release() {
       if (released) return;
       released = true;
       here.clear();
       coming.clear();
+      keepers.clear();
+      keeping.clear();
+      packed.clear();
       part(json.sheets.map((_, i) => i));
     },
     carded(sheet) {
@@ -393,10 +494,12 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         const on = returning.get(i);
         if (on) return on;
         const sheet = slots[i]!;
-        const mine: Promise<void> = fetch(urls[i]!).then((answer) => {
+        // a sheet whose file is kept comes again from its bytes: the net is asked for nothing
+        const file: Promise<Blob> = packed.has(i) ? Promise.resolve(packed.get(i)!) : fetch(urls[i]!).then((answer) => {
           if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not load again (${answer.status}).`);
           return answer.blob();
-        }).then((packed) => createImageBitmap(packed)).then((picture) => {
+        });
+        const mine: Promise<void> = file.then((bytes) => createImageBitmap(bytes)).then((picture) => {
           // parted with, or asked anew, while it came: this picture is no one's
           if (returning.get(i) !== mine || slots[i] !== sheet) { shut(picture); return; }
           returning.delete(i);

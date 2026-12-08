@@ -157,6 +157,8 @@ THE WORD OF THE CLOSER CUT, BUILT (the lead's row of Dec 5, 2026, 11:22 PM MT; h
 
 A CLOSER CUT THAT WAITS (Dec 6, 2026, 3:48 AM MT, the sheets builder's pick mailed to the lead; his line of 2:46 AM MT: nothing rides a landing that takes the ledger's peak over 297.0 MB on the built tree): `pipeline/art/held.json`, `"closer_waits"`, a list of `{ "part", "why" }`. The part keeps its word in its part.json, its painter's file; `npm run art` cuts it at the pack's own size and pack.json tells no `closer` of it, so the drawing reads the size the pack holds. A row that names a part with no word is a fault of the packer. Today one row: `props-la1`. MEASURED on the join of T51 by `node src/app/doorways/picture-memory.mjs`: 297,177,696 B with land 1's props at the closer cut, over the line by 177,696 B. The row leaves when the tool reads the room on the built tree. Held by tests/world/sheets/close.test.ts.
 
+THE EIGHT REGULARS OF LAND 1 AT THE CLOSER CUT (Dec 7, 2026, 9:53 PM MT; the lead's ruling of 9:35 PM MT on the forecast of 9:22 PM: "THE CLOSER CUT ... YES, hand it in for the round after as ONE sha over the pack 4ee5ee4a"). The eight rows of `closer_waits` have left `pipeline/art/held.json` (the Ogre-Knight, the Brigand Crossbowman, the Siege Sapper, the Battering Rammer, the Warhorn Herald, the Rookery Gargoyle, the Carrion Crow Swarm, the Camp Looter), and the list is empty: every part of land 1 that says the word is cut at 131.38 px a L, with the Boar Raider and the Gargoyle Hound of before. No part.json is touched and no picture is made anew: `npm run art` cuts the same originals denser. MEASURED on the pack: the eight groups 6,458,368 B of picture memory before and 11,370,496 B after (4,912,128 B more); land 1's pack 194,996,368 B and 199,908,496 B; its files 39,271,700 B and 40,454,530 B; eight sheets and `pack.json` written, no other file of `public/assets/`. MEASURED by `node src/app/doorways/picture-memory.mjs` on the tree: the peak 286,499,440 B before and 291,411,568 B after, with LA1.10; by level in `pipeline/art/LEVELS.tsv`. NOT cut closer: the two tougher pictures that are painted (`body-la1-brigand-crossbowman-tougher`, `body-la1-warhorn-herald-tougher`: their part.json says no word, their painter's file), the giants, the bosses and the lord (the lead's ruling of Dec 6, 6:26 AM MT: "Giants, bosses, the lord: never"). The sheet, today beside the closer cut in the four windows at true size: `pipeline/art/proof/Dusk Knight - the 8 bodies of land 1 today beside the closer cut, the four windows at true size - 4598x1677.png`, its record `pipeline/art/proof/closer-eight-sheet.json`, made by `src/world/sheets/dev/closer-eight-still.mjs` (once on each tree) and `closer-eight-sheet.py`.
+
 Same bytes on every run: no clock, no random number, a fixed order (by size, then by name), colour under a clear pixel set to 0. MEASURED by the test "gives the same bytes on a second run". STATED: the WebP bytes are those of this machine's libwebp; another version may write other bytes for the same pixels, so the check compares the committed files with `pack.json` and encodes nothing.
 
 ## pack.json
@@ -221,6 +223,59 @@ T48's PACKING (Dec 5, 2026, written 10:23 AM MT; the lead's rulings of 9:17, 9:5
 NOT DONE: a painter's line is named by kind, look and form, with no picture, so the door finds ONE group for a line (`groupOfLine`: the first row of that look and form). When the first tougher form is painted its painter's line needs the picture in its name, or the two groups of one look stand and fall together: the bodies' builder's word.
 
 NOT DONE: the app leaves a level before it enters the next (`WorldBoot.begin` of src/app/world.ts), so between two levels of one land the base and the shared groups are decoded again, as before the groups; `bring` keeps them where the app enters the next level without leaving.
+
+## The stages: LA1.10 never holds its middle fights and its lord together
+
+RULED by the lead, Dec 7, 2026 (9:35 PM MT, (b): "STAGED LOADING: YES ..., in your narrow form, on LA1.10 alone";
+11:33 PM, the form and the test rows (a) to (f); 11:40 PM, the contract and the last resort; 11:43 PM, the way
+back). The door's own words are in `src/world/index.ts` (THE STAGES OF A LEVEL) and `src/world/sheets/levels.ts`
+(`STAGED`, `stagesOf`); `tests/world/sheets/staged.test.ts` holds every line below.
+
+No two fights stand at once (game-plan/ENEMIES-bosses.md l.117; GAME-PLAN-exact-rules.md l.81), so the bodies of
+the two middle fights and the body of the lord are never drawn together. The level's groups are read from the
+made data by name (`src/data/levels.json`, the level's `fights`): `early`, the groups only the fights before the
+last need (the Warchief, his standard, the Ogre); `late`, the groups only the last fight needs (the lord). A group
+anything else of the level needs stands the whole level.
+
+| | what stands on the card | when |
+|---|---|---|
+| the first stage | the base and every group of the level but `late` | from the level's start |
+| the turn | `early` leaves; `late` is decoded from its kept bytes | once every fight before the last is in the state's `fightsDone`, at the first picture where the scene asked for no look of `early` for a whole picture AND a hand, a chest or a prompt stands (`run.overlay`; NOT the Pause, see below) |
+| the last stage | the base and every group of the level but `early` | `late`'s sheets are given back to be sent at the first picture such a screen stands in, and at the picture of the lord's warning's first step at the latest |
+
+- **The bytes.** The files of `early` and `late` are fetched with the level and kept packed (`LoadedPack.keep`:
+  a Blob a file, plain memory, no picture memory) for the level's whole stay; a kept group is decoded from its
+  bytes (`createImageBitmap`, an `ImageSource` as the engine's loader makes one). The turn and the way back ask
+  the net for nothing. A level that is not staged keeps no bytes.
+- **No card work on a running field.** The leaving and the sending are done under a standing screen. THE LAST
+  RESORT, where no such screen stood: one warning's length (`lord_entry_warning_s`, by name) before the lord's
+  hour (`at_s` of the last fight, by name) `early` leaves and the decode begins; at the picture of the warning's
+  first step the sheets are sent, before the scene draws it (ENEMIES-lords.md l.26: the lord stands at the gate
+  from the warning's first step).
+- **Not under the Pause.** The picture after a long one is a stalled frame (src/app/frame-clock.ts, `next`);
+  under a hand, a chest or a prompt the page tells the rules nothing of it (src/app/core.ts, `standsUnder`), under
+  a Pause that stands it does, and a Resume pressed during the long picture is taken back by it (STATED by
+  `tests/world/sheets/dev/staged-probe.mjs case=pause`). So the turn waits for a hand, a chest or a prompt, and a
+  ride that meets none of them goes by the last resort. Opened only by the lead's word on that stall.
+- **No picture ever missing.** A look of a staged group asked for while its group is not there is asked for in
+  that asking (`sight`) and its sheets are given back as soon as they stand, whatever the field does.
+- **The stage is read from the state alone** (`fightsDone`, `boss`, `clock.wave`, `run.overlay`): a
+  ride taken up after the Ogre's death loads `late` at the start and not `early`. The same level again (Retry,
+  Restart) after the turn is brought back to the first stage from the kept bytes, by the door's `enter` (awaited
+  before the ride's first step) or, where the page did not enter again, at the new ride's first `tend`.
+- **The contract with the page** (`WorldDoor.enter(level, shown, ride)` and `WorldDoor.tend(level, state)`): the
+  played game hands the ride's state (null at the press) at every beginning of a ride and calls `tend` once a
+  picture before the scene is drawn, sending what it gives back and telling `carded`. The answer of `enter` is
+  waited for before the ride's first step and the page's clock begins anew at it (the picture its sheets are
+  sent in is a first picture of `src/app/frame-clock.ts`: no step, the card waited for). THE DRIVEN DRIVE HANDS
+  NOTHING: with no third thing the level is loaded whole, as before, and `tend` gives nothing.
+- **The sums.** `node pipeline/art/dev/levels.mjs --write` keeps `pipeline/art/STAGES.tsv`, a row a stage (what
+  the level holds of its land's pack in it, the groups away, the bytes kept packed); `LEVELS.tsv` still says the
+  level whole. A staged level weighs its heaviest stage.
+- **The dev build and the probe** (no part of the page's build): `tests/world/sheets/dev/staged.vite.config.mjs`
+  puts the page's two lines in as Vite reads the files; `tests/world/sheets/dev/staged-probe.mjs` measures the
+  turn under each screen (`case=hand`, `chest`, `prompt`; `strip=DIR` keeps the browser's pictures across the
+  long one), the way back (`case=retry`) and the last resort (`case=resort`) on that built page.
 
 ## The device's largest picture
 
@@ -436,6 +491,8 @@ MEASURED on WORLD 15 (`npm run art`; `node pipeline/art/items.mjs --report`):
 | the time of `npm run art` | 86 s with them (17 s are theirs) |
 
 THE TWO PICK-UP PICTURES (OWED O1456, Dec 5, 2026; the screens' ask of 8:50 AM MT, built on the sheets builder's own pick, the lead not yet having ruled): `pickup_heal` (283 by 375, as cut, 41,798 bytes) and `pickup_gold` (432 by 293, scaled down from 434 by 294, 47,642 bytes), cut as the 54 are from sheets PA4 and PA3 of round 3 by the planning's index's own boxes; 61 places of `src/ui/layouts/level_up` name them. MEASURED on trial/t47 dea696f3 (`npm run art`; `node src/app/doorways/picture-memory.mjs`): 56 files, 3,476,308 bytes (89,440 more); picture memory if all 56 are held at once 36,341,620 bytes (930,804 more); 33 originals; the four packs are byte for byte as they were; the ledger's peak 259.2 MB of 300 MB (258.1 before); the iPad's played peak as the record has it, 223.9 MB of 290 MB (the record was made before the two and no screen binds them yet: what a ride holds with them is UNKNOWN until the played check is run on the binding). THE FIRST LOAD is not changed by them: no code asks for a file of `public/assets/items/` at the first load. The table below is as it was measured on WORLD 15, before the two.
+
+THE HEAL CARD'S PICTURE IS THE ROAST HAUNCH (the lead's order of Dec 7, 2026, 7:02 PM MT; `references/kit/KIT-PARTS.md` l.283 withdraws the red heart vial of PA4 and says "This one drawing is the pickup's reference on the field and the Heal card's picture"; OWED O1755): `pickup_heal` is cut by the same script and the same rule from the floors builder's take of the pickups (`assets-src/props-la1/original/pickup_sheet_t1.png`, a byte copy under `assets-src/items/original/`), the cut-out the field's `pickup_food` is cut from: box [46, 178, 485, 404], one joined piece, nothing cleared, scaled down to 432 by 360, 39,508 bytes (the vial: 283 by 375, 41,798 bytes). No picture was generated and no pixel repainted; the id is kept, so no layout moved. MEASURED on the tree over 8dfcc4aa (`npm run art`): 56 files, 3,474,018 bytes (2,290 fewer); picture memory if all 56 are held at once 36,539,200 bytes (197,580 more); 33 originals; of `public/assets/` two files moved (`items/pickup_heal.webp`, `items/pack.json`), every pack is byte for byte as it was; the ledger's peak 286,499,440 bytes of 300 MB (286,304,150 before). The largest any window draws it (the wells of `hand_fallback_only`, fit contain): wide 159 by 132 px, iPad 268 by 223, sideways phone 250.5 by 209, upright phone 289.5 by 241; the film's wide window (the wide layout doubled) 318 by 265: under the file everywhere. No red, by the plan's one measure (`game-plan/GAME-PLAN-settings.md` l.121): 0 % of its body in the danger window (`tests/world/sheets/items.test.ts`; the vial 4.68 %). THE FIRST LOAD: no code asks for a file of `public/assets/items/` at the first load; it is 8 bytes less in each of the four windows (wide 60 files, 10,483,667 bytes; 10,483,675 before), the row of `pickup_heal` in `src/ui/item-ink.json`, which the page's script carries (made by `tests/ui/binders/item-ink.py`, run as it stands; that one row moved).
 
 The word of cost mailed on Dec 3, 2026, 6:45 PM MT named 35,196,544 bytes: that trial cut each icon to its paint. The files are cut to the planning's box (or are the whole picture) with no trim, so that a layout's box holds an icon as the composed screens do; that is 214,272 bytes more.
 
