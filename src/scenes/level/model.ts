@@ -4988,12 +4988,13 @@ export class SceneModel {
    * item then says the footprint's kind in `mark`. A lane of a run that is live (footprint.ts, CUT_BEHIND) is
    * kept from the back of what hurts, or of the body that runs it where that is farther back, to its far end
    * (keptLane); a preview is drawn whole. As a shot it is drawn from the shape that hurts, the place it was and the place it is.
-   * PICK (src/sim/contract/types.ts, HazardShape: a reader "tests the hole ... or it says that it fills it
-   * (wholeOf)"; game-plan/boss-cards/LA7-gloaming-glade.md l.53 "left unfilled behind it, in a strip"): a
-   * shape with a hole is listed as its whole, the hole FILLED. The picture's item (src/contracts/world.ts,
-   * DrawItem) has no word for a hole, so no painter could cut one; whole is more than hurts and never less
-   * (wholeOf: "wrong toward danger only"). It is a NEED of the picture's contract, said in the report: with
-   * the word on the item this line hands the hole on. To undo: this line, and tests/scenes/level/holed.test.ts.
+   * A SHAPE WITH A HOLE (src/sim/contract/types.ts, HazardShape: a reader "tests the hole ... or it says that
+   * it fills it (wholeOf)"; game-plan/boss-cards/LA7-gloaming-glade.md l.53 "left unfilled behind it, in a
+   * strip") is listed as its whole: the item's own places and sizes are the whole's (wholeOf), and the hole
+   * is said beside them (kinds.ts, DrawItem.hole; kit/REQUESTS.md R81; holeOf below), the rules' box in the
+   * item's words, for the painter to cut (src/world/marks/hole.ts) and the stand-in to edge (table.ts,
+   * holeEdge). Held on hand-laid shapes by tests/scenes/level/holed.test.ts and on the real Quake of Land 7
+   * by tests/scenes/level/quake-hole.test.ts.
    */
   private hazard(h: Hazard, now: number, alpha: number, shot: boolean, enemies: readonly Enemy[]): DrawItem {
     const printed = shot ? null : printedOf(h);
