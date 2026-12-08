@@ -23,6 +23,8 @@
 //    body killed twice is counted once; a removal writes the record with no credit and tells no kill.
 //  - NAMED: the stub drops nothing (no gem, no coin, no chest), plays no card of a death and lets no hand
 //    go: it holds no hand. A test that needs a death's drop lays the real enemies and the real field.
+//  - NAMED: the stub takes a part ('part') off the field as any body; the real enemies leave a part of their
+//    own to its holder's hand (their pick, src/sim/enemies/index.ts, kill).
 // No number of the game is typed: the lengths are the knight's own body and the share is a setting of the
 // plan. This file is not about the view: its beds are laid at a view of 1 by name (ZOOM_NONE).
 import { describe, expect, it } from 'vitest';
@@ -235,6 +237,12 @@ describe('enemies.kill: the stub beside the real module', () => {
     const [stub, real] = BEDS.map((b) => left(b.modules(), 'regular', killed(ONE)));
     expect(stub!.dropped).toBe(NONE);
     expect(real!.dropped).toBeGreaterThan(NONE);
+  });
+
+  it('named: a kill asked of a part takes it off on the stub; the real enemies leave a part of their own to its holder', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'part', killed(ONE)));
+    expect({ gone: stub!.e.gone, kills: stub!.kills }).toEqual({ gone: true, kills: ONE });
+    expect({ gone: real!.e.gone, kills: real!.kills }).toEqual({ gone: false, kills: NONE });
   });
 });
 
