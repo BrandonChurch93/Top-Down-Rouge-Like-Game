@@ -8,7 +8,7 @@
 // The looks are the table tests/ui/words-middle-looks.json: by window, a screen's moment (as composed with its fixed
 // state, or `live`: as the road shows it) and the kinds of container it is there for. Each look is drawn twice, with its
 // words and without (tests/ui/words-middle-inpage.js), and every word is judged by tests/ui/words-middle.mjs.
-// Five clauses: (1) every look of the table opens and shows its screen; (2) every kind of container a look is there
+// Six clauses: (1) every look of the table opens and shows its screen; (2) every kind of container a look is there
 // for is judged in a look of its window (the check does not pass by losing what it judges); (3) no judged word stands
 // with the middle of its capitals' body more than 2 px over or under the middle of its container's face; (4) THE WORDS
 // UNDER A SHADE (the lead's order of Dec 7, 2026, 7:43 PM MT, "the words under a shade (pause and confirm)"): every kind
@@ -17,6 +17,9 @@
 // Dec 7, 2026, 1:00 PM MT, "up and down and across"): no judged word, one of its row and set in the middle, stands more
 // than 2 px off across in every place such a word may stand (tests/ui/words-middle.mjs `places`: its face's middle,
 // the room pictures leave, with its own picture as one, with the pictures of its row as one, under the line over it).
+// (6) EVERY WORD IS READ: the page's painter keeps a word made for one screen for the next that shows the same word, so a word of a look that the
+// screen shown between its two pictures holds too is not drawn anew and its ink is not read. The check takes, of up to six screens of the table, the one
+// that holds the fewest words of the look (tests/ui/words-middle.mjs `pickBetween`); a word left unread so is named, and the window fails.
 //   --window  a judged window of config/showcase.json, or `all` (the default)
 //   --only    the looks of one screen, or one moment of it (clause (2) is then not judged)
 //   --looks   another table of looks, of the form of the repo's own, for a wider measure than a round's (the default is the repo's)
@@ -30,7 +33,7 @@
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { OFF, judge } from './words-middle.mjs';
+import { OFF, judge, pickBetween, sharedWords } from './words-middle.mjs';
 
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
 const WINDOW = arg('window', 'all');
@@ -43,6 +46,9 @@ const KEEP = arg('keep', null);
 /** The margin of a crop about a container, in px, and how often a browser that died is begun again. */
 const CROP_MARGIN = 12;
 const AGAIN_MOST = 8;
+/** How many screens of the table may be shown between the two pictures of a look, and how many unread words a window names. */
+const BETWEEN_MOST = 6;
+const UNREAD_SAID = 12;
 /** The browser's own window (the page draws the judged window whole on its canvas, whatever this is). */
 const VIEW = { width: 1280, height: 720 };
 
@@ -78,9 +84,11 @@ for (const name of windows) {
   };
   await fresh();
   const moments = await page.evaluate(() => window.game.moments());
-  // The screen shown between the two pictures of a look, so that each is laid anew: two moments of the table's own, of two screens.
+  // The screen shown between the two pictures of a look, so that each is laid anew: moments of the table's own, each of another screen, and the words each holds.
   const between = [];
-  for (const look of LOOKS[name] ?? []) if (!look.live && moments.includes(`${look.screen}/${look.moment}`) && between.every((b) => b[0] !== look.screen) && between.length < 2) between.push([look.screen, look.moment]);
+  for (const look of LOOKS[name] ?? []) if (!look.live && moments.includes(`${look.screen}/${look.moment}`) && between.every((b) => b[0] !== look.screen) && between.length < BETWEEN_MOST) between.push([look.screen, look.moment]);
+  const held = [];
+  for (const b of between) held.push(await page.evaluate(([id, moment]) => globalThis.__wordsOf(id, moment), b));
   let again = 0;
   const judgedKinds = new Set();
   const shadedKinds = new Set();
@@ -91,18 +99,35 @@ for (const name of windows) {
   let words = 0;
   let wordsAcross = 0;
   let opened = 0;
+  let anew = 0;
+  const unread = [];
   for (const look of looks) {
-    const other = between.find((b) => b[0] !== look.screen) ?? between[0];
-    const measure = () => page.evaluate(([id, moment, live, o]) => globalThis.__measure(id, moment, live, o, null), [look.screen, look.moment, look.live === true, other]);
-    let got;
-    try { got = await measure(); } catch (e) { got = { fault: String(e.message ?? e).slice(0, 200) }; }
-    if (got.fault !== undefined && /closed|crash/i.test(got.fault) && again < AGAIN_MOST) { again += 1; await fresh(); try { got = await measure(); } catch (e) { got = { fault: String(e.message ?? e).slice(0, 200) }; } }
+    // The screens that may stand between this look's pictures: those of another screen than its own (their places in `between`); the first is taken.
+    const others = between.map((b, i) => i).filter((i) => between[i][0] !== look.screen);
+    const measure = async (other) => {
+      const once = () => page.evaluate(([id, moment, live, o]) => globalThis.__measure(id, moment, live, o, null), [look.screen, look.moment, look.live === true, other]);
+      let one;
+      try { one = await once(); } catch (e) { one = { fault: String(e.message ?? e).slice(0, 200) }; }
+      if (one.fault !== undefined && /closed|crash/i.test(one.fault) && again < AGAIN_MOST) { again += 1; await fresh(); try { one = await once(); } catch (e) { one = { fault: String(e.message ?? e).slice(0, 200) }; } }
+      return one;
+    };
+    let got = await measure(between[others[0] ?? 0]);
+    // A WORD THE SCREEN BETWEEN HOLDS TOO is kept by the painter and not drawn anew, so its ink is not read: where another of the screens holds fewer of the
+    // look's words, the look is measured again with that one between.
+    if (got.fault === undefined && got.same && others.length > 1) {
+      const pick = pickBetween(got.items, others.map((i) => held[i]));
+      if (pick.shared.length < sharedWords(got.items, got.between).length) {
+        const better = await measure(between[others[pick.at]]);
+        if (better.fault === undefined && better.same) { got = better; anew += 1; }
+      }
+    }
     const title = `${name}: ${look.screen}/${look.moment}${look.live ? ' (as the road shows it)' : ''}`;
     if (got.fault !== undefined) { say(false, `${title}: does not open: ${got.fault}`); continue; }
     if (!got.same) { say(false, `${title}: the look with its words and the look without were not composed alike`); continue; }
     opened += 1;
     if (KEEP !== null) appendFileSync(KEEP, `${JSON.stringify({ window: name, screen: look.screen, moment: look.moment, live: look.live === true, ...got })}\n`);
-    const { rows, dim: aside } = judge(got, register, edges, faces);
+    const { rows, dim: aside, unread: left } = judge(got, register, edges, faces);
+    for (const word of left) unread.push({ look: title, text: word.text });
     for (const [why, n] of Object.entries(aside)) dim[why] = (dim[why] ?? 0) + n;
     for (const row of rows) {
       // ACROSS, each word for itself: one word of a row, set in the middle.
@@ -143,6 +168,8 @@ for (const name of windows) {
     say(lost.length === 0, `${name}: (4) ${asked.length - lost.length} of ${asked.length} kinds of container the table names under a shade are judged under one (${shaded} of the ${words} words)${lost.length > 0 ? `; NOT judged: ${lost.join(', ')}` : ''}; set aside under a shade: ${Object.values(dim).reduce((a, b) => a + b, 0)}${Object.keys(dim).length > 0 ? ` (${Object.entries(dim).sort((a, b) => b[1] - a[1]).map(([why, n]) => `${why} ${n}`).join('; ')})` : ''}`);
   }
   say(offAcross.length === 0, `${name}: (5) ACROSS: ${wordsAcross} words judged (one word of its row, set in the middle); ${offAcross.length} stand more than ${OFF} px off across in every place such a word may stand`);
+  say(unread.length === 0, `${name}: (6) EVERY WORD IS READ: ${anew} looks measured again with another screen between; ${unread.length} words stand unread, the screen shown between holding the same word`);
+  for (const { look, text } of unread.slice(0, UNREAD_SAID)) console.log(`words-middle:        ${look}: "${text.slice(0, 48)}" not read`);
   for (const { look, row } of offAcross) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.own > 0 ? ', with its own picture' : ''}${row.pics > 0 ? `, beside ${row.pics} of the plate` : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.across)} px too far ${row.across > 0 ? 'RIGHT' : 'LEFT'} (${Object.entries(row.places).map(([place, by]) => `${place} ${Math.round(by * 10) / 10}`).join(', ')})`);
   for (const { look, row } of off) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.caps ? `, by its capitals${row.lift ? `, lifted ${row.lift}` : ''}` : ''}${row.stacked ? ', with a picture over or under it' : ''}${row.block ? ', the rows together' : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.down)} px too ${row.down < 0 ? 'HIGH' : 'LOW'} (the readings ${row.readings.join(', ')})`);
 }

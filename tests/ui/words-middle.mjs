@@ -39,7 +39,8 @@ const agreed = (list) => (Math.max(...list) < 0 || Math.min(...list) > 0 ? least
 /**
  * The words of one look, judged. `register`: the kit's register's parts; `edges`: the parts of src/ui/part-edges.json.
  * Gives `rows` (one a word or a row of words on a container; `down` the capitals' body from the face's middle, more than
- * 0 too low; `judged` whether the rule judges it down) and `aside` (the counts of what is set aside).
+ * 0 too low; `judged` whether the rule judges it down), `aside` (the counts of what is set aside) and `unread` (the words with no ink that the screen
+ * shown between the look's two pictures holds too, `look.between`: not drawn anew, so not read).
  */
 export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null)) {
   // THE BODY OF THE CAPITALS: of a word on one line, no more rows over its line than a capital of its size and weight stands on (src/ui/face-ink.json `caps`, and the row
@@ -50,6 +51,10 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     return face === undefined || face === null || (t.told?.length ?? 1) > 1 ? k.cap : Math.max(k.cap, k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1));
   };
   const { items, inks, w: W, h: H } = look;
+  /** The words of this look that the screen shown between its two pictures holds too (`look.between`: that screen's composed items), and those of them left unread. */
+  const kept = new Set(look.between === undefined || look.between === null ? [] : sharedWords(items, look.between));
+  const unread = [];
+  const NOT_READ = 'not read: the screen shown between holds the same word';
   /** The kit's seat: the word `seat` of the one row of the register that carries it (the plates it stands on, the icons it is for, its lengths as shares of the plate's height). */
   const seat = Object.values(register).find((row) => row?.seat !== undefined)?.seat;
   const kindOf = (it) => {
@@ -110,6 +115,8 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     const shaded = covers.length > 0 ? items.indexOf(covers[0]) : -1;
     now = shaded >= 0;
     if (shaded >= 0 && items.slice(shaded + 1).some((c) => seen(c) && !shade(c) && meets(c.rect, ir))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
+    // A word with no ink that the screen between holds too was not drawn anew: it is not read, whatever stands over it.
+    if (k.none && kept.has(n)) { lose(cont, t); count(NOT_READ); unread.push({ text: t.text, rect: t.rect }); continue; }
     if (shaded >= 0 && k.none) { lose(cont, t); count('under a shade, too dim to read'); continue; }
     if (k.none) { lose(cont, t); count('no ink found'); continue; }
     if (t.clip && !within(tr, t.clip)) { count('cut by the window of a list'); continue; }
@@ -283,18 +290,26 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     }
     for (const r of rows.slice(from)) r.offAcross = r.judgedAcross && Math.abs(r.across) > OFF_PX;
   }
-  return { rows, aside, dim };
+  return { rows, aside, dim, unread };
 }
 
 export const OFF = OFF_PX;
 
 // A WORD THE SCREEN SHOWN BETWEEN HOLDS TOO. The page's painter keeps a word made for one screen for the next that shows the same word (src/ui/paint.ts
 // `wordLabel`: by its text, size, weight, colour and so on, wherever it stands). The measure in the page draws a look with its words and again without; a
-// word kept from the screen shown between the two is not drawn anew, so it stands in both pictures and its ink is not read. A STAND-IN: says nothing yet.
-/** What two words are one by, to this check: wider than the painter's own label, so that no kept word is missed. */
-export const wordKey = () => '';
+// word kept from the screen shown between the two is not drawn anew, so it stands in both pictures and its ink is not read.
+/** What two words are one by, to this check: its text, its size in whole px and its weight. Wider than the painter's own label, so that no kept word is missed. */
+export const wordKey = (it) => JSON.stringify([it.text, Math.round(it.sizePx), it.weight]);
+const isWord = (it) => it.kind === 'text' && typeof it.text === 'string';
 /** The words of a look (their places in `items`) that the screen `other` holds too. */
-export function sharedWords(items, other) { return items === other ? [] : []; }
+export function sharedWords(items, other) {
+  const held = new Set((other ?? []).filter(isWord).map(wordKey));
+  return items.flatMap((it, n) => (isWord(it) && held.has(wordKey(it)) ? [n] : []));
+}
 /** Of the screens that may be shown between, the one that holds the fewest words of the look, the first of equals: its place and the look's words it holds. */
-export function pickBetween(items, candidates) { return { at: 0, shared: sharedWords(items, candidates[0]) }; }
+export function pickBetween(items, candidates) {
+  let best = null;
+  candidates.forEach((other, at) => { const shared = sharedWords(items, other); if (best === null || shared.length < best.shared.length) best = { at, shared }; });
+  return best;
+}
 

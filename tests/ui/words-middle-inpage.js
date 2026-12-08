@@ -34,9 +34,15 @@
   // The kit's register (the page's own file): how wide a picture of the kit is to its height.
   let kit = null;
   const LINES_FROM = 1.5, THR = 24, THR_LEAST = 4, STEP_LEAST = 6, SHARE = 0.3, CAP_SHARE = 0.08, BASE_SHARE = 0.35, STEP = 40, WINDOW = 12, SMOOTH = 2, FAR = 600, SAMPLES = 24;
+  /** The words the page has composed now, each by what the check knows a word by: its text, size and weight. */
+  const wordsNow = () => globalThis.__composed.items.filter((it) => it.kind === 'text').map((it) => ({ kind: 'text', text: it.text, sizePx: it.sizePx, weight: it.weight }));
+  /** `__wordsOf(screen, moment)`: the words of a screen's moment with its fixed state, as `wordsNow` tells them. */
+  globalThis.__wordsOf = async (id, mo) => { await open(id, mo, false, false); return wordsNow(); };
   globalThis.__measure = async (id, mo, live, other, before) => {
     if (kit === null) { kit = (await (await fetch('assets/ui/kit/register.json')).json()).parts; seatIcons = Object.values(kit).find((row) => row?.seat !== undefined)?.seat?.icons ?? []; }
     await open(other[0], other[1], false, false);
+    // The words of the screen shown between: one of them that the look holds too is kept by the painter and not drawn anew (tests/ui/words-middle.mjs `sharedWords`).
+    const between = wordsNow();
     await open(id, mo, live, false);
     const scr = window.game.screen();
     if (scr.id !== id) return { fault: `shows ${scr.id}/${scr.moment}` };
@@ -192,7 +198,7 @@
       }
       inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon, stud });
     }
-    return { items, inks, same, sig, w: W, h: H, moment: scr.moment };
+    return { items, inks, same, sig, w: W, h: H, moment: scr.moment, between };
   };
   globalThis.__cropLast = (x, y, width, height) => {
     const A = globalThis.__lastLook;
