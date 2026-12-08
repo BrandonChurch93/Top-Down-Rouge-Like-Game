@@ -316,6 +316,12 @@ export interface RiderModule {
   hurt(state: State, ctx: Ctx, hit: RiderHit): RiderHitResult;
   /** For the field and the cards: heal by an amount; gives what was healed. None at zero health or under. */
   heal(state: State, ctx: Ctx, amount: number, source: string): number;
+  /**
+   * For the cards and the chests, where a grant lands: the build changed; rider.maxHp follows
+   * build.derived.maxHp now and health rises by the same amount, without overflow (BALANCE-build.md l.40).
+   * A rider at zero health or under gains nothing (ruling O11).
+   */
+  follow(state: State, ctx: Ctx): void;
   /** For the loop: the reward overlays have closed and live play goes on (overlay_safety_s; none after Pause). */
   rewardsClosed(state: State, ctx: Ctx): void;
   /**
