@@ -8,6 +8,9 @@
 # draws none itself; the size of each is the box of the pixels it changed.
 # --ref-st1, --ref-st2: the two reference sheets (the effects painter's, generated, never picked; not in this
 # checkout: read them from his folder assets-src/fx-status/original/), laid reduced at the sheet's head.
+# --floor: another level's floor (the stills of --floors of the still maker). The page enters the painted
+# pack of land 1 alone: every other land's floor is drawn there as the scene codes it, and the sheet says so
+# and carries the level's id in its name.
 # The sheet's name ends with its own size; a sheet of 3 MB or more is not written.
 import argparse
 import json
@@ -128,7 +131,8 @@ def main():
     cell = tile * TIMES
     width = EDGE * 2 + max(field.size[0], 5 * cell + 4 * GAP + tile + GAP)
     name = WINDOWS[q.window]
-    head = f"Dusk Knight: the five status marks over a foe, BY CODE (Bleed, Burn, Chill, Rot, Shock), {name} {W}x{H}, HELD"
+    other = q.floor != "LA1.1"
+    head = f"Dusk Knight: the five status marks over a foe, BY CODE (Bleed, Burn, Chill, Rot, Shock), {'on the floor of ' + q.floor + ', ' if other else ''}{name} {W}x{H}, HELD"
     said = [
         "DEV ALONE, NOTHING WIRED: the marks' dev page hands each body's word by hand (the rules' own word of what a body shows, written by hand: no weapon struck, no status runs); the game lists no such mark yet. HELD: the page's still. NO PICTURE WAS GENERATED: every mark is laid by code of the picture's plain shapes.",
         f"PROVED by this script before it wrote: the still with the marks and the still of the same {len(boxes)} bodies without differ in {total} pixels, every one of them in a body's row (0 outside), and every row changed pixels (the least {min(counts)}).",
@@ -136,6 +140,8 @@ def main():
         + f"{lay['sizeL']:.2f} L = {size:.1f} px here, or the screen's floor in points where that is larger (not read here); as drawn, broad by high in px: "
         + ", ".join(f"{look} {b[2] - b[0]}x{b[3] - b[1]}" for look, b in alone) + ".",
     ]
+    if other:
+        said.insert(1, f"THE FLOOR IS NOT THE GAME'S PAINTED ONE: this dev page enters the painted pack of land 1 alone, and the floor of {q.floor} is drawn here as the scene codes it (flat). It stands for a ground of that light, no more.")
     refs = []
     for path, word in ((q.ref_st1, "ST1, bare shapes"), (q.ref_st2, "ST2, on a badge (its four-pointed star for Shock)")):
         if path:
@@ -195,7 +201,7 @@ def main():
     y += 6
     sheet.paste(field, (EDGE, y))
     os.makedirs(q.out_dir, exist_ok=True)
-    out = os.path.join(q.out_dir, f"Dusk Knight - the five status marks over a foe by code, {name}, HELD - {sheet.size[0]}x{sheet.size[1]}.png")
+    out = os.path.join(q.out_dir, f"Dusk Knight - the five status marks over a foe by code, {'floor ' + q.floor + ', ' if other else ''}{name}, HELD - {sheet.size[0]}x{sheet.size[1]}.png")
     sheet.save(out, optimize=True)
     weight = os.path.getsize(out)
     if weight >= MOST:
