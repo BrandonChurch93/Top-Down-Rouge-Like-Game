@@ -2,6 +2,577 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE CINDER HATCHETS' CAP TEST: ITS NAMED TIME LIMIT, AND THE FOLDER AND THE QUICK LIST ON 79b3c791 (Dec 7, 2026, 5:05 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. NO src, no ride moves, none stored by me. ONE commit over
+79b3c7911747ecb5c651a8fc1fd0fb29de448789 (TAKEN 4:05 PM), two paths: the test file (+3, -1) and this section.
+
+WHAT THE COMMIT ADDS (the weapons builder's note of 4:04 PM, the lead's word of 4:05 PM: "if the rule of a limit
+for a new test applies to it by its letter, add the line in your next commit and say so"): I read the rule as
+applying by its letter (T37's rule 1, "a test's limit is a named number of its own"; the new test is a new test
+and stood on vitest's default). The new test now has `CAP_BED_MS` (60,000 ms, a rule of the tests and no number
+of the game) as its own limit, by the test's own second argument. No expect moved, no other test touched.
+
+MEASURED ON 79b3c791 ITSELF, the chain alone on my machine (beside the first folder run I read report files with
+rg and sed at 4:05 PM and 4:12 PM, no other run; nothing beside the other two), each `nice npx vitest run ...
+--reporter=json`:
+- the whole weapons folder (`tests/sim/weapons`) at the data's view 0.75, 4:03:28 to 4:23:33 PM: 118 files, 3,435
+  tests, 3,434 passed, 1 skipped, 0 failed, exit 0.
+- the quick list (tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts
+  tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts), 4:23:33 to 4:44:33 PM:
+  205 files, 1,995 tests, 1,954 passed, 37 skipped, 4 todo, 0 failed, exit 0.
+- the whole weapons folder at field_zoom_start 1.00 (laid in the working tree, put back at 5:04:16 PM, never
+  committed), 4:44:33 to 5:04:16 PM: 118 files, 3,435 tests, 3,434 passed, 1 skipped, 0 failed, exit 0.
+  Against 4d503a59's tree (section below): one test more at each view, the new one; nothing else moved.
+
+MEASURED ON THIS COMMIT'S TREE LESS THIS SECTION, 5:04 to 5:05 PM:
+- red again with the cap line cut: `npx vitest run tests/sim/weapons/cinder_hatchets.test.ts`, 40 tests, 1 failed
+  (the new one, "expected 2 to be 1"), 39 passed; the line put back: 40 of 40; at 1.00: 40 of 40.
+- `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0 (dist removed after).
+- main by `git ls-remote origin main` at 5:05 PM: d84a114ef638213131950148c2f37b699f84ab89, already under it.
+
+NOT RUN on this commit: the whole folder and the quick list (MEASURED on 79b3c791, above; this commit gives one
+test a time limit and changes no other line of code or test), players-ride, tests/scenes, tests/world, the whole
+npm test.
+
+PICKS: `CAP_BED_MS` = 60,000 ms is my pick of a test's rule (the value the folder's other one-bed limits carry:
+plays.test.ts `LIMIT`, facing_door.test.ts `FILE_MS`); no number of the game.
+
+## THE CINDER HATCHETS: A TEST HOLDS THE QUIVER'S CAP ON ONE FOE, ONE COMMIT OVER 4d503a59 (Dec 7, 2026, 4:01 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. NO src IN THIS COMMIT, so no ride moves: the diff is one test added
+to tests/sim/weapons/cinder_hatchets.test.ts and this section. No ride stored by me.
+
+The order (lead, 3:58 PM): "Pick (5): YES, build the test of the cap of the Cinder Hatchets (two hatchets on one
+body), red first by the cap line cut, ONE sha over 4d503a59". Before it the Cinder Hatchets were the one weapon of
+the nine with no test of `quiver_extra_same_target_cap` (section below: its cap line cut, 10 files and 685 tests
+stayed green).
+
+THE TEST: 'Quiver's cap on one foe: a body more extra hatchets of one volley meet than
+quiver_extra_same_target_cap takes the cap of them, and the hatchet that passes it by still strikes a body it alone
+meets', in the describe 'the Cinder Hatchets: Quiver and Fletching'.
+- The bed, every figure from the data (the row's count and fan, the weapon's radius and range, the Quiver's extras
+  at its last rank, the cap, the share): the Quiver's extras of the left side fly the fan's spacing apart. A body
+  is laid between the first `cap + 1` of them on a line through the knight, at the distance radius / sin(their
+  spread), so that each of them holds it and no other hatchet of the volley does; a lone body is laid far out
+  (range less radius) on the line of the last of them.
+- The bed checks itself before the weapon is run: the hatchets of the volley whose line holds the body are those
+  `cap + 1` extras and no other; the lone body is held by the last of them alone; the side has more extras than
+  the cap.
+- Asked: the body takes `quiver_extra_same_target_cap` hits, each the row's damage times the Quiver's share; the
+  lone body takes one hit at the share (the plan's "unused extras can still hit other enemies",
+  game-plan/BALANCE-build.md l.24).
+
+MEASURED, each on the tree of this commit less this section (the section is the commit's one other path; the
+same runs repeated on the sha itself are in my mail), 4:00 to 4:01 PM:
+- RED FIRST, 4:00:24 PM: the cap line of src/sim/weapons/cinder_hatchets.ts cut
+  (`sed -i "/>= num('quiver_extra_same_target_cap')) continue;/d"`, 1 line), `npx vitest run
+  tests/sim/weapons/cinder_hatchets.test.ts`: 40 tests, 1 failed, 39 passed; the failed one is the new test,
+  "AssertionError: expected 2 to be 1" on the body's hits. The line put back (`git checkout --`), the same command:
+  40 of 40, 4:00:31 PM.
+- At field_zoom_start 1.00 (laid in the working tree, put back after, never committed): 40 of 40.
+- `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0 (dist removed after).
+- main read by `git ls-remote origin main` at 4:01 PM: d84a114ef638213131950148c2f37b699f84ab89, the head already
+  under 4d503a59.
+
+NOT RUN on this sha at the hand-in: the whole weapons folder at both views and the quick list (MEASURED on
+4d503a59's tree, section below; this commit adds one test to one test file and no src), the whole npm test,
+tests/scenes, tests/world, players-ride.
+
+STATED, not measured: the bed is laid for the weapon's first row (rank 1, base form) as the other tests of that
+describe are; the cap line is one line shared by every rank and form, so the cut reddens it there.
+
+PICKS: none new. The test names the bearing of an extra hatchet by the same rule the test above it uses
+(left first, the fan's spacing beyond the edge), read from the weapon's code, not from the plan: STATED.
+
+## THE COMET FLAIL'S QUIVER BALLS TAKE THE FIREBALL'S RULE, ONE COMMIT OVER 1fbb5d11, MAIN d84a114e (T57) MERGED UNDER IT (Dec 7, 2026, 3:55 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. A MOVER OF EVERY RIDE WITH THE COMET FLAIL AND A QUIVER, from its
+first circle with an extra ball, AND NO STORED RIDE IS ONE: tests/capture/players-ride.test.ts plays all of them
+as recorded on the merge's tree (MEASURED, below); that none of the 17 stored rides carries the Quiver at any
+tick is PRINTED by my probe on the merge's tree (held by no test). No ride stored by me.
+
+The code is e81fef0d821a3e23cdf10d58286e5dacfe3ac1d6: ONE commit over 1fbb5d11d247476664bcc2190a39a9969f8f089c
+(the hand-in the lead took at 1:43 PM). THE MERGE is c13a677274041cec5e581ef3b10376c190d0c520: main
+d84a114ef638213131950148c2f37b699f84ab89 (round T57, the lead's mail of 2:13 PM) merged under e81fef0d in ONE new
+sha, no conflict; main touches no file of src/sim/weapons or tests/sim/weapons. Every figure of the hand-in is
+MEASURED on the merge's tree; this report is one commit on top and changes this file alone. Over main the merge
+differs in 13 paths (`git diff --stat d84a114e c13a6772`): comet_flail.ts, fireball.ts, frame.ts, plague_mire.ts
+of src/sim/weapons, tests/data/fireball-quiver-in-play.test.ts, seven files of tests/sim/weapons, and this
+report; no manifest and no stored ride among them. main was d84a114e when I read it again at 3:54 PM MT
+(`git ls-remote origin main`).
+
+THE DISK: 3,764 MB free before the fetch of main by its full sha (under 4 GB: said to the lead at 2:14 PM before
+the fetch, as his rule (2) asks); 3,457 MB free after the merge, the runs and `rm -rf dist` (MEASURED, `df -m /`).
+A chain I had begun on e81fef0d at 2:04 PM was stopped by me at 2:14 PM when main moved (my own folder run, no
+whole run); nothing of it is claimed here.
+
+THE RULING (the lead, 1:43 PM MT, read by him: BALANCE-weapons.md l.1137, l.1239, l.1224, l.346 and
+BALANCE-build.md l.24): "RULED: YES, your pick. Its extra balls take the Fireballs rule: the cap by the plans
+letter, the spot rule as the same working pick with its own blast radius; the comet itself is not touched."
+
+THE WEAPONS BUILDER'S ANSWER, 2:04 PM MT, on the diff 1fbb5d11..e81fef0d: "YES to the diff ... in my folder and
+YES to your picks (a), (b), (c). STATED: comet_flail.ts and fireball.ts read whole; the tests read by their bars
+... nothing run by me." What he read for: the swing and its `turned` untouched; the radius handed to quiverSpots
+is the comet's own blast radius sized; the extras go through burst marked; a circle without the Quiver writes no
+new key.
+
+### WHAT IS BUILT (STATED: read)
+
+- src/sim/weapons/comet_flail.ts: the circle's own loop (`densestSpot(f, radius, used)` for each extra, blasts
+  unmarked) is replaced by `for (const next of quiverSpots(f, spot, radius)) blasts.push(...asQuiver(blastsAt(f,
+  next, landsAt, share, 0, 0, 0)))`. `radius` is the fusion's own `blast_radius_L`, sized. The first ball's
+  search, the swing, `turned`, the beat and the landing time are as they were.
+- src/sim/weapons/fireball.ts: `quiverSpots` and `asQuiver` are exported; comments beside that. No line of the
+  Fireball's own play is changed (MEASURED so far as its four rides go: the same figures as on 9de36d5e, below).
+- A CIRCLE WITHOUT THE QUIVER KEEPS ITS HASH: `quiverSpots` gives no spot where `extraCount` is 0, so no blast
+  is added and no key written (STATED by the read; MEASURED so far as the stored rides go: all play as recorded).
+- No number is new: the gap is `planWord('w_mire_place_gap_radii')`, the cap `quiver_extra_same_target_cap`.
+
+### RED FIRST (MEASURED, each on the tree without the code: `git checkout --` of the two src files, then the patch put back)
+
+| | command | red, on 1fbb5d11's src | green, on the code |
+|---|---|---|---|
+| the beds | `npx vitest run tests/sim/weapons/comet_flail_quiver_far.test.ts` | 4 of 6 failed, 1:47 PM and again with the beds as committed, 1:53 PM (the two checks of the bed itself green; two groups: the extra ball 0.5 L from the first where 1.95 L is asked; the fallback, the lone boss and the cap bed: 2 hits at the share where the cap is 1) | 6 of 6 passed, 1:53 PM |
+| the four rides | `npx vitest run tests/sim/weapons/comet_flail_quiver_spots.test.ts` | 4 of 5 failed: first at 1:49 to 1:50 PM, before any code was written (2,062 faults, the bar's foes read before the tick); with the helper as committed 2,061 faults (249 + 246 + 781 + 785), 1:57 to 1:59 PM (the fifth test only prints) | 5 of 5 passed, 0 faults, 1:56 to 1:57 PM |
+
+TWO FAULTS OF MY OWN TESTS, read to their cause before the code was called green (no fault of the code):
+- the cap bed laid its lone body on the line from the pair through the last ball; with the comet's wider ball
+  that point lay inside the earlier balls too, and the bed's own check said so (the body was held by all four
+  balls). It is now laid on the line from the middle of the earlier balls through the last ball, for both
+  weapons; the bed still holds that the last extra ball alone holds it before it asks its hit.
+- the ride's bar read the foes BEFORE the weapon's tick. The Comet Flail's comet swings before the circle's ball
+  is aimed, so a foe the comet felled on the tick of a cast was counted by the bar and not by the search: 4
+  faults on one ride of the code's tree (two casts). For a weapon that strikes before it searches (flag
+  `strikesFirst`, the Comet Flail alone) the bar reads the foes AFTER the tick, which is what the search found
+  on every tick with no blast of the weapon live; a cast on a tick with a live blast is left out of the bar and
+  counted in the print: 0 of 1,227 casts were. The Fireball's rides read as before.
+
+### BEFORE AND AFTER, ON RIDES THAT CARRY THE COMET FLAIL WITH THE QUIVER (MEASURED: PRINTED by the rides' test; only the bar is held by it)
+
+Four rides of the first level in the real loop, the Comet Flail owned from the start, the Quiver at Rank 1 and
+Rank 5, seeds 20261202 and 20261203, to one checkpoint's time into the boss fight. BEFORE is the two src files of
+1fbb5d11 under the tests as committed; AFTER is the code. Run on e81fef0d (1:56 to 1:59 PM) and again on the
+merge c13a6772 (3:36 to 3:38 PM): every figure the same on both trees.
+
+THE THREE FIGURES AND THE CAP:
+
+| | before | after |
+|---|---|---|
+| an extra ball's CENTRE INSIDE the ball before it | 1,840 of 2,465 (74.6%) | 72 of 2,447 (2.9%) |
+| foes an extra ball holds that NO ball before it holds, in the mean | 0.46 | 1.44 |
+| extra balls that hold NO new foe | 1,844 of 2,465 (74.8%) | 491 of 2,447 (20.1%) |
+| THE CAP: a foe took more than 1 hit at the share of one cast (of the pairs of foe and cast) | 110 of 1,679 (6.6%) | 0 of 2,830 |
+| THE CAP: hits at the share over the cap | 152 of 1,831 (8.3%) | 0 of 2,830 |
+| THE CAP: casts with a foe over the cap | 100 of 1,233 (8.1%) | 0 of 1,226 |
+
+Read with it: the hits at the share that landed rose from 1,831 to 2,830 with 18 fewer extra balls (before, the
+first ball's whole hit had felled most of what the extra balls then fell on). The rides part from their first
+cast with an extra ball, so the two columns are not the same crowds: the casts differ by 7 and the ball's
+radius reads 1.3 L before and 1.3 and 1.404 L after (an Area card taken on the way).
+
+EVERY FIGURE (PRINTED):
+
+| ALL THE FOUR RIDES, the Comet Flail with the Quiver | BEFORE | AFTER (c13a6772) |
+|---|---|---|
+| casts | 1234 | 1227 |
+| casts with an extra ball | 1233 | 1226 |
+| extra balls | 2465 | 2447 |
+| foes a weapon may aim at on a cast, mean | 25.1 | 24.6 |
+| from the ball before it, middle, in L | 0.707 | 4.743 |
+| the same, mean, in L | 1.571 | 4.997 |
+| the same in radii of the ball, middle | 0.544 | 3.649 |
+| the same in radii, mean | 1.209 | 3.794 |
+| on a spot BESIDE the ball before it | 1579 of 2465 (64.1%) | 59 of 2447 (2.4%) |
+| its CENTRE INSIDE the ball before it (under one radius) | 1840 of 2465 (74.6%) | 72 of 2447 (2.9%) |
+| the two circles overlap (one radius to under two) | 197 of 2465 (8.0%) | 533 of 2447 (21.8%) |
+| APART (two radii or more) | 428 of 2465 (17.4%) | 1842 of 2447 (75.3%) |
+| foes the first ball holds, mean | 2.93 | 2.81 |
+| foes an extra ball holds, mean | 2.65 | 1.85 |
+| of them, foes NO ball before it holds, mean | 0.46 | 1.44 |
+| extra balls that hold NO foe but those a ball before it holds | 1844 of 2465 (74.8%) | 491 of 2447 (20.1%) |
+| extra balls that hold ONLY foes no ball before it holds | 355 of 2465 (14.4%) | 1653 of 2447 (67.6%) |
+| THE CAP: a foe took MORE THAN the cap of one cast at the share (of the pairs of foe and cast) | 110 of 1679 (6.6%) | 0 of 2830 (0.0%) |
+| THE CAP: hits at the share OVER the cap (of all hits at the share) | 152 of 1831 (8.3%) | 0 of 2830 (0.0%) |
+| THE CAP: casts with a foe over the cap | 100 of 1233 (8.1%) | 0 of 1226 (0.0%) |
+
+| each ride: before / after | Quiver Rank 1, seed 20261202 | Rank 1, seed 20261203 | Rank 5, seed 20261202 | Rank 5, seed 20261203 |
+|---|---|---|---|---|
+| extra balls | 308 / 305 | 309 / 309 | 924 / 910 | 924 / 923 |
+| from the ball before it, middle, in radii | 0.385 / 3.846 | 0.385 / 2.800 | 0.544 / 4.060 | 0.544 / 3.546 |
+| its centre inside the ball before it | 239 of 308 (77.6%) / 2 of 305 (0.7%) | 231 of 309 (74.8%) / 2 of 309 (0.6%) | 669 of 924 (72.4%) / 42 of 910 (4.6%) | 701 of 924 (75.9%) / 26 of 923 (2.8%) |
+| apart (two radii or more) | 49 of 308 (15.9%) / 233 of 305 (76.4%) | 52 of 309 (16.8%) / 204 of 309 (66.0%) | 178 of 924 (19.3%) / 708 of 910 (77.8%) | 149 of 924 (16.1%) / 697 of 923 (75.5%) |
+| foes an extra ball holds that no ball before it holds, mean | 0.56 / 1.92 | 0.68 / 1.87 | 0.39 / 1.23 | 0.41 / 1.35 |
+| extra balls that hold no new foe | 215 of 308 (69.8%) / 22 of 305 (7.2%) | 199 of 309 (64.4%) / 31 of 309 (10.0%) | 717 of 924 (77.6%) / 227 of 910 (24.9%) | 713 of 924 (77.2%) / 211 of 923 (22.9%) |
+| the cap: pairs of foe and cast over the cap | 0 of 298 (0.0%) / 0 of 411 (0.0%) | 0 of 306 (0.0%) / 0 of 477 (0.0%) | 48 of 475 (10.1%) / 0 of 842 (0.0%) | 62 of 600 (10.3%) / 0 of 1100 (0.0%) |
+| the cap: hits at the share over the cap | 0 of 298 (0.0%) / 0 of 411 (0.0%) | 0 of 306 (0.0%) / 0 of 477 (0.0%) | 66 of 541 (12.2%) / 0 of 842 (0.0%) | 86 of 686 (12.5%) / 0 of 1100 (0.0%) |
+| the cap: casts with a foe over the cap | 0 of 308 (0.0%) / 0 of 305 (0.0%) | 0 of 309 (0.0%) / 0 of 309 (0.0%) | 45 of 308 (14.6%) / 0 of 304 (0.0%) | 55 of 308 (17.9%) / 0 of 308 (0.0%) |
+| the bar: extra balls with a spot the gap away that held a foe | 306 / 303 | 307 / 307 | 917 / 843 | 910 / 871 |
+| the bar: with none (the search as built) | 2 / 2 | 2 / 2 | 7 / 67 | 14 / 52 |
+| the bar: FAULTS | 249 / 0 | 246 / 0 | 781 / 0 | 785 / 0 |
+
+### THE NINE WEAPONS AND THE TEST THAT HOLDS THE CAP FOR EACH (MEASURED 1:59 to 2:04 PM: the weapon's cap line cut, the named files run, the line put back by `git checkout --`)
+
+| weapon | the file that goes red with its cap line cut | failed of |
+|---|---|---|
+| Longbow | tests/sim/weapons/longbow.test.ts; tests/sim/cards/relics.test.ts | 1 of 22; 3 of 131 |
+| Rime Glaive | tests/sim/weapons/rime_glaive.test.ts | 2 of 48 |
+| Rune Stones | tests/sim/weapons/rune_stones.test.ts | 1 of 63 |
+| Storm Falcons | tests/sim/weapons/storm_falcons.test.ts | 1 of 53 |
+| Thunder Bell | tests/sim/weapons/thunder_bell.test.ts | 1 of 43 |
+| The Wild Hunt | tests/sim/weapons/the_wild_hunt.test.ts | 1 of 19 |
+| Fireball | tests/sim/weapons/fireball_quiver_far.test.ts (beds of quiver_ball_beds.ts); tests/data/fireball-quiver-in-play.test.ts | 21 of 22; 11 of 12 |
+| Comet Flail | tests/sim/weapons/comet_flail_quiver_far.test.ts (the same beds; the cap line is the Fireball's `burst`) | 3 of 6 |
+| CINDER HATCHETS | NONE. With cinder_hatchets.ts l.135 cut, all of these stayed green: cinder_hatchets.test.ts, cinder_hatchets.real.test.ts, cinder_hatchets_wall.test.ts, contract3.test.ts, crest_rises_on_hatchet.test.ts, facing_turned.test.ts, shape_show.test.ts, stats.test.ts, fusions.test.ts of tests/sim/weapons and tests/sim/cards/relics.test.ts | 0 of 685 |
+
+The Hatchets' one Quiver test (cinder_hatchets.test.ts l.255) lays one body for each extra hatchet outside the
+fan, so no body is met by two. The cap is in its code (l.135) and no test would see it go. Beyond the ten files
+named, that no other test holds it is STATED (`rg quiver_extra_same_target_cap tests` names no file of the
+Hatchets). NOT BUILT by me: no test added for it without a word.
+
+### MEASURED ON e81fef0d, ALONE (nothing beside any of these runs on my machine; two cores)
+
+The tree measured is the merge c13a677274041cec5e581ef3b10376c190d0c520 (e81fef0d with main d84a114e under it);
+this report's commit on top changes work/reports/weapons_helper.md alone.
+
+| what | command | result | from, to (MT) |
+|---|---|---|---|
+| the weapons folder at the data's view (field_zoom_start 0.75) | `npx vitest run tests/sim/weapons` | 118 files, 3,434 tests: 3,433 passed, 1 skipped, 0 failed; exit 0 | 2:16:00 PM to 2:36:01 PM |
+| the quick list | `npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | 205 files, 1,995 tests: 1,954 passed, 37 skipped, 4 todo, 0 failed; exit 0 | 2:36:01 PM to 2:57:46 PM |
+| every stored ride | `npx vitest run tests/capture/players-ride.test.ts` | 29 of 29 passed; exit 0 | 2:57:46 PM to 3:14:33 PM |
+| tsc | `npx tsc --noEmit -p .` | exit 0 | 3:14:33 PM |
+| the build | `npm run build` | exit 0 (dist/ 996 files, 158,165,936 B; dist removed after) | to 3:15:26 PM |
+| the pipeline's file | `npx vitest run tests/data/fireball-quiver-in-play.test.ts` | 12 of 12 passed | 3:15:26 PM |
+| the weapons folder at a view of 1.00 (field_zoom_start laid 1.00 in the working tree alone, put back after by `git checkout --`) | `npx vitest run tests/sim/weapons` | 118 files, 3,434 tests: 3,433 passed, 1 skipped, 0 failed; exit 0 | 3:15:30 PM to 3:36:04 PM |
+| the pipeline's file at 1.00 | the same | 12 of 12 passed | 3:36:04 PM |
+| the Comet Flail's rides again, on the merge | `npx vitest run tests/sim/weapons/comet_flail_quiver_spots.test.ts` | 5 of 5 passed, 0 faults, the figures of the AFTER column | 3:36:07 PM to 3:37:17 PM |
+| the same and the beds with the two src files of 1fbb5d11 laid under the merge (put back after) | the two files | the beds 4 of 6 failed, the rides 4 of 5 failed, 2,061 faults, the figures of the BEFORE column | 3:37:18 PM to 3:38:30 PM |
+
+The folder grew by 2 files and 11 tests over 9de36d5e (116 files, 3,423 tests): the Comet Flail's beds (6) and
+rides (5). The quick list grew with main (177 files and 1,780 tests on 9de36d5e).
+
+NOT RUN: the whole `npm test`; tests/scenes; tests/world; any folder not named above.
+
+### WHICH STORED RIDES MOVE
+
+NONE (MEASURED on the merge c13a6772):
+- `npx vitest run tests/capture/players-ride.test.ts`: 29 of 29 passed, 2:57:46 PM to 3:14:33 PM: every file of
+  replays/ and judged/ plays again equal to its checkpoints.
+- EVERY STORED RIDE WITH THE COMET FLAIL AND THE QUIVER: THERE IS NONE. PRINTED by a scratch probe of mine (a
+  test file laid in tests/sim/weapons for the run and removed, never committed; held by no test), 3:38:44 PM to
+  3:54:40 PM, alone: all 17 stored rides (6 of replays/, 11 of judged/) played whole through the real loop; 17 of
+  17 play as recorded; the relic `relic_quiver` is in the build of none of them at any tick.
+- The stored rides that throw the Comet Flail's ball, all without the Quiver, and so not moved:
+  judged/la1-1-none-seed-20261203-phone-upright.json (the fusion owned from tick 29,417; 177 balls, 0 extra),
+  judged/la1-1-none-seed-20261203-wide.json (from tick 29,268; 181 balls, 0 extra),
+  judged/la1-10-all-seed-20261203-ipad.json (from tick 29,585; 679 balls, 0 extra).
+- The stored rides that throw the Fireball's ball, all without the Quiver: the three above (134, 130, 249 casts)
+  and replays/la1-1-all-seed-0.json (179), replays/la1-1-death-revive.json (141), replays/la1-1-death.json (134).
+- A ride recorded from now on with the Comet Flail and the Quiver is another ride from its first circle with an
+  extra ball than it would have been on main.
+
+### PICKS (each to undo in one place)
+
+1. THE COMET'S BEDS ARE LAID 5.5 L OUT (the first spot of the search's grid where a body two blast radii nearer
+   the knight still stands past chain + comet radius; every length read from the data), so the comet on its
+   chain strikes no body of a bed and the beds read the ball alone. The weapons builder: yes.
+2. THE CAP BED'S LONE BODY is laid from the middle of the earlier balls through the last ball (above), for the
+   Fireball too. The weapons builder: yes.
+3. THE RIDE'S BAR READS THE FOES AFTER THE TICK for a weapon that strikes before it searches (above). The
+   weapons builder: yes.
+4. THE FIREBALL'S TESTS AND THE COMET FLAIL'S SHARE TWO HELPERS (quiver_ball_beds.ts, quiver_ball_ride.ts): one
+   rule, one set of bars. The Fireball's after-evolving cap bed stays in its own file (the fusion has no child
+   blasts).
+5. NO TEST ADDED FOR THE CINDER HATCHETS' CAP (named above; a bed of two hatchets on one body would hold it).
+
+## THE FIREBALL'S QUIVER: THE SPOT RULE AND THE CAP, TWO COMMITS OVER ea13b0c6 (Dec 7, 2026, 1:39 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. A MOVER OF EVERY RIDE WITH A FIREBALL AND A QUIVER, AND NO STORED
+RIDE IS ONE: none of the 17 stored rides carries the Quiver at any tick (PRINTED by my own probe, held by no
+test), and tests/capture/players-ride.test.ts plays them all as recorded on the cap's tree (MEASURED, below).
+No ride stored by me.
+
+The code is 9de36d5e6c124728fe8282b27bb361adf23fa6cc: two commits over ea13b0c65485ade126c28bbb4901e7021c9e46d1,
+so the two movers can be told apart; this report is one commit on top. main was c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9
+when I read it (12:23 PM and again 1:38 PM MT, `git ls-remote origin main`), and it is inside this head: no merge was owed.
+
+- 7860a0cc81d45d1b1188adf692907d5eb4aae8cf THE SPOT RULE (the lead, 11:53 AM MT, on game-plan/BALANCE-weapons.md
+  l.346 and l.953): "Each extra ball of a cast goes to the densest spot at least 1.5 times the blast radius
+  from every ball of that cast before it; if no such spot holds a foe, the densest again, the search as built.
+  The search of the first ball is not touched".
+- 9de36d5e6c124728fe8282b27bb361adf23fa6cc THE CAP (the lead, 11:58 AM MT, on game-plan/BALANCE-build.md l.24):
+  "THE CAP HOLDS FOR THE FIREBALL, before and after evolving. Of the Quivers extras of one cast a foe takes at
+  most ONE hit at the share, from the first extra in spawn order that holds it; the later extras pass that foe
+  by and still hit every other foe they hold. The first balls whole hit is untouched, and so are the evolved
+  weapons own four outer blasts".
+
+THE TWO YESES, before the hand-in as ordered:
+- the weapons builder, 12:19 PM MT: "YES to the diff ea13b0c6..9de36d5e6c124728fe8282b27bb361adf23fa6cc in my
+  folder, both commits, and YES to your picks (i), (ii), (iii). STATED: read whole on the src side ... nothing
+  run by me." His yes does not cover tests/data.
+- the pipeline builder, 12:19 PM MT: "YES to the part tests/data/fireball-quiver-in-play.test.ts of 9de36d5e...,
+  all of it, the mirrored bed included. READ, not run by me". His note, not a no: the mirrored bed's sum holds
+  that a second extra, passed by the spared foe, strikes the foe of the whole ball; "if the order of quiverSpots
+  ever changes, that one bar is the one to read again."
+
+### WHAT IS BUILT (STATED: read)
+
+- src/sim/weapons/fireball.ts, `quiverSpots` (commit 1): for each extra before evolving,
+  `densestSpot(f, radius, spotsNear(f, used, gap)) ?? densestSpot(f, radius, used)`, the gap
+  `planWord('w_mire_place_gap_radii') * radius`: the Mire's own view of the plan's number, none typed, none new.
+  The first ball's search (`densestSpot(f, radius)`) is as it was.
+- src/sim/weapons/frame.ts, `spotsNear` (commit 1): the Mire's `near` moved, letter for letter; plague_mire.ts
+  calls it and nothing else of the Mire changes.
+- src/sim/weapons/fireball.ts, `asQuiver` and `burst` (commit 2): the Quiver's blasts alone carry the key
+  `quiver: true` (the extra balls before evolving, the diagonal child blasts after); for such a blast `burst`
+  passes a foe by once the marked blasts of the same cast that have taken it number
+  `quiver_extra_same_target_cap`. The blasts of a cast land on one tick and are read in the order thrown.
+- A CAST WITHOUT THE QUIVER KEEPS ITS HASH, and so does the Comet Flail's cast with or without it: no key is
+  written, no search of a first ball is touched (STATED by the read; MEASURED so far as the stored rides go:
+  six of them throw the Fireball, 967 casts, three throw the Comet Flail's ball, 1,037 casts, and all play as
+  recorded).
+
+### RED FIRST (MEASURED, each before its code)
+
+| | command | red | green |
+|---|---|---|---|
+| the spot rule, the four rides | `npx vitest run tests/sim/weapons/fireball_quiver_spots.test.ts` | 4 of 5 failed, 1,443 faults (183 + 186 + 522 + 552), 12:05 PM | 5 of 5 passed, 0 faults, 12:10 PM |
+| the spot rule, the beds | `npx vitest run tests/sim/weapons/fireball_quiver_far.test.ts` | 10 of 16 failed (the fallback's beds green, as they must be), 12:06 PM | 16 of 16 passed |
+| the cap, the beds | the same file with the cap's beds | 21 of 22 failed, 12:13 PM | 22 of 22 passed, 12:14 PM |
+| the cap, the pipeline's file | `npx vitest run tests/data/fireball-quiver-in-play.test.ts` | 11 of 12 failed, 12:13 PM | 12 of 12 passed, 12:14 PM |
+
+THE BARS ON THE FOUR RIDES (tests/sim/weapons/fireball_quiver_spots.test.ts, by a spy on the Fireball's own
+`tick`, the crowd read as the weapon read it): no extra ball nearer than the gap to a ball of its cast before
+it where a spot that far held a foe; where none did, the spot of the search as built; and, on a cast of plain
+bodies alone, the spot is the fullest of those the gap away. THE BEDS (fireball_quiver_far.test.ts, every row
+before evolving and every rank of the Quiver): two groups; the fallback (a lone foe); a lone boss and a lone
+giant; the cap before evolving; the cap after evolving.
+
+### THE FOUR RIDES PRINTED ANEW BESIDE THE FIGURES OF TODAY
+
+The same four rides of the first level as the measure (the Quiver at Rank 1 and Rank 5, seeds 20261202 and
+20261203, to tick 18,780). PRINTED by the test (`FIREBALL QUIVER, ...`); what a bar holds is said above, the
+rest is held by no test. A ride is not the same ride after a cure (the foes die otherwise), so the counts of
+casts differ by a few. Runs ended: as built 12:05 PM, the spot rule 12:10 PM, the cap 12:17 PM MT.
+
+| ALL THE FOUR RIDES | AS BUILT (ea13b0c6) | THE SPOT RULE (7860a0cc) | THE SPOT RULE AND THE CAP (9de36d5e) |
+|---|---|---|---|
+| casts before evolving | 792 | 791 | 792 |
+| casts with an extra ball | 788 | 787 | 787 |
+| extra balls | 1578 | 1579 | 1579 |
+| foes a weapon may aim at on a cast, mean | 27.8 | 26.2 | 26.2 |
+| from the ball before it, middle, in L | 0.707 | 3.202 | 3.202 |
+| the same, mean, in L | 1.047 | 3.709 | 3.717 |
+| the same in radii of the ball, middle | 0.566 | 2.635 | 2.668 |
+| the same in radii, mean | 0.853 | 3.002 | 3.005 |
+| on a spot BESIDE the ball before it | 1096 of 1578 (69.5%) | 15 of 1579 (0.9%) | 13 of 1579 (0.8%) |
+| its CENTRE INSIDE the ball before it (under one radius) | 1329 of 1578 (84.2%) | 20 of 1579 (1.3%) | 20 of 1579 (1.3%) |
+| the two circles overlap (one radius to under two) | 121 of 1578 (7.7%) | 569 of 1579 (36.0%) | 551 of 1579 (34.9%) |
+| APART (two radii or more) | 128 of 1578 (8.1%) | 990 of 1579 (62.7%) | 1008 of 1579 (63.8%) |
+| foes the first ball holds, mean | 5.98 | 5.12 | 5.10 |
+| foes an extra ball holds, mean | 4.97 | 2.51 | 2.47 |
+| of them, foes NO ball before it holds, mean | 0.67 | 1.85 | 1.83 |
+| extra balls that hold NO foe but those a ball before it holds | 949 of 1578 (60.1%) | 264 of 1579 (16.7%) | 241 of 1579 (15.3%) |
+| extra balls that hold ONLY foes no ball before it holds | 96 of 1578 (6.1%) | 835 of 1579 (52.9%) | 864 of 1579 (54.7%) |
+| THE CAP: a foe took MORE THAN the cap of one cast at the share (of the pairs of foe and cast) | 370 of 2163 (17.1%) | 215 of 3499 (6.1%) | 0 of 3479 (0.0%) |
+| THE CAP: hits at the share OVER the cap (of all hits at the share) | 419 of 2582 (16.2%) | 225 of 3724 (6.0%) | 0 of 3479 (0.0%) |
+| THE CAP: casts with a foe over the cap | 205 of 788 (26.0%) | 129 of 787 (16.4%) | 0 of 787 (0.0%) |
+
+| each ride: as built / the spot rule / the spot rule and the cap | Quiver Rank 1, seed 20261202 | Rank 1, seed 20261203 | Rank 5, seed 20261202 | Rank 5, seed 20261203 |
+|---|---|---|---|---|
+| extra balls | 195 / 193 / 193 | 198 / 198 / 198 | 588 / 594 / 591 | 597 / 594 / 597 |
+| from the ball before it, middle, in radii | 0.417 / 1.718 / 1.718 | 0.417 / 1.697 / 1.697 | 0.566 / 3.298 / 3.394 | 0.566 / 2.795 / 2.828 |
+| its centre inside the ball before it | 177 of 195 (90.8%) / 0 of 193 (0.0%) / 0 of 193 (0.0%) | 182 of 198 (91.9%) / 2 of 198 (1.0%) / 2 of 198 (1.0%) | 468 of 588 (79.6%) / 13 of 594 (2.2%) / 11 of 591 (1.9%) | 502 of 597 (84.1%) / 5 of 594 (0.8%) / 7 of 597 (1.2%) |
+| apart (two radii or more) | 8 of 195 (4.1%) / 70 of 193 (36.3%) / 70 of 193 (36.3%) | 10 of 198 (5.1%) / 75 of 198 (37.9%) / 75 of 198 (37.9%) | 77 of 588 (13.1%) / 457 of 594 (76.9%) / 458 of 591 (77.5%) | 33 of 597 (5.5%) / 388 of 594 (65.3%) / 405 of 597 (67.8%) |
+| foes an extra ball holds that no ball before it holds, mean | 1.18 / 2.53 / 2.53 | 0.96 / 2.57 / 2.57 | 0.50 / 1.60 / 1.66 | 0.56 / 1.63 / 1.53 |
+| extra balls that hold no new foe | 71 of 195 (36.4%) / 15 of 193 (7.8%) / 15 of 193 (7.8%) | 89 of 198 (44.9%) / 16 of 198 (8.1%) / 16 of 198 (8.1%) | 409 of 588 (69.6%) / 110 of 594 (18.5%) / 96 of 591 (16.2%) | 380 of 597 (63.7%) / 123 of 594 (20.7%) / 114 of 597 (19.1%) |
+| the cap: pairs of foe and cast over the cap | 0 of 434 (0.0%) / 0 of 567 (0.0%) / 0 of 567 (0.0%) | 0 of 414 (0.0%) / 0 of 752 (0.0%) / 0 of 752 (0.0%) | 174 of 623 (27.9%) / 79 of 922 (8.6%) / 0 of 964 (0.0%) | 196 of 692 (28.3%) / 136 of 1258 (10.8%) / 0 of 1196 (0.0%) |
+| the cap: hits at the share over the cap | 0 of 434 (0.0%) / 0 of 567 (0.0%) / 0 of 567 (0.0%) | 0 of 414 (0.0%) / 0 of 752 (0.0%) / 0 of 752 (0.0%) | 205 of 828 (24.8%) / 83 of 1005 (8.3%) / 0 of 964 (0.0%) | 214 of 906 (23.6%) / 142 of 1400 (10.1%) / 0 of 1196 (0.0%) |
+| the cap: casts with a foe over the cap | 0 of 195 (0.0%) / 0 of 193 (0.0%) / 0 of 193 (0.0%) | 0 of 198 (0.0%) / 0 of 198 (0.0%) / 0 of 198 (0.0%) | 99 of 196 (50.5%) / 54 of 198 (27.3%) / 0 of 197 (0.0%) | 106 of 199 (53.3%) / 75 of 198 (37.9%) / 0 of 199 (0.0%) |
+| the bar: extra balls with a spot the gap away that held a foe | 195 / 193 / 193 | 197 / 196 / 196 | 579 / 574 / 576 | 584 / 583 / 586 |
+| the bar: with none (the search as built) | 0 / 0 / 0 | 1 / 2 / 2 | 9 / 20 / 15 | 13 / 11 / 11 |
+| the bar: FAULTS | 183 / 0 / 0 | 186 / 0 / 0 | 522 / 0 / 0 | 552 / 0 / 0 |
+
+IN WORDS. As built the centre of 84 extra balls in 100 lay inside the ball before it and an extra ball brought
+0.67 new foes; with the spot rule it is 1.3 in 100 (the fallback's cases) and 1.85 new foes, and 15 extra balls
+in 100 hold no new foe where 60 did. THE CAP, HOW OFTEN (the lead's (4), no bar on the count): as built a foe
+took more than the cap of one cast on 370 of 2,163 pairs of foe and cast (17.1%), 419 hits over the cap, on 205
+casts of 788, all of it on the two rides of Rank 5 (the Quiver's first rank has one extra and cannot pass the
+cap); the spot rule alone brought that to 215 of 3,499 (6.1%), 225 hits, 129 casts; with the cap it is 0 of
+3,479. The foes the Quiver's balls strike at the share rose from 2,163 pairs to 3,479.
+
+### THE LEAD'S (5), A READ (STATED: `rg extraCount src/sim/weapons`, `rg quiver_extra_same_target_cap src/sim/weapons`)
+
+NINE weapons take the Quiver's extras (my "eight" of 11:57 AM was wrong):
+- READ THE CAP, before today, SEVEN: the Cinder Hatchets, the Longbow, the Rime Glaive, the Rune Stones, the
+  Storm Falcons, the Thunder Bell, the Wild Hunt (each by pairs of its volley and the foe).
+- READS THE CAP FROM 9de36d5e: the Fireball, before and after evolving.
+- DOES NOT READ IT: the Comet Flail (comet_flail.ts l.43 to l.50: its extra balls go through the Fireball's
+  `burst` unmarked, and its own loop is the search as built, so its extra balls neither spread nor are capped).
+No other weapon reads `extraCount` (stormward_snares.ts names the Quiver only to say it takes none).
+
+### PICKS
+
+1. THE FALLBACK is the search as built (the densest spot no ball of the cast has taken), the lead's words,
+   where the Mire's own "densest again" is its first spot once more. To undo: `?? first`.
+2. THE COMET FLAIL IS NOT TOUCHED in either commit ("Nothing built on any other weapon before my word"). MY
+   PICK FOR THE LEAD'S WORD: bring it along, its extra balls by `quiverSpots` and marked, since the ruling of
+   Dec 6 has it take the Quiver "by the Fireball's rule before evolving"; a mover of every ride with the Comet
+   Flail and a Quiver (no stored ride is one).
+3. THE MARK is a key on the blast (`quiver: true`) and not a second list, so that a cast without the Quiver is
+   written as it was.
+4. tests/data/fireball-quiver-in-play.test.ts: BEYOND THE LINES THE LEAD NAMED, the bed of the two foes
+   mirrored is turned too (max of the two no more than the cap, the sum `Math.min(q.extras, cap + cap)`): it
+   was red at the ranks of three extras. The pipeline builder's yes covers it.
+
+### THE STORED RIDES
+
+PRINTED by my own probe (a scratch test, never committed; held by no test), on the tree of the spot rule,
+12:11 to 12:28 PM MT: all 17 stored rides (6 of replays/, 11 of judged/) play as recorded to the last
+checkpoint; on none is `relic_quiver` in the build at any tick; the Fireball throws on six (179, 141, 134, 134,
+130, 249 casts), the Comet Flail's ball on three (177, 181, 679), no cast with an extra ball. So NO STORED RIDE
+MOVES by either commit. A ride recorded from here on with a Fireball and a Quiver moves from its first such
+cast (by the spot, and by the key `quiver` in the weapon's own blasts). Told to the capture builder.
+
+### MEASURED ON THE TREE OF 9de36d5e (two cores, each run alone, niced)
+
+| what | command | result |
+|---|---|---|
+| my folder at the data's start view (0.75) | `nice npx vitest run tests/sim/weapons` | exit 0: 116 files, 3,423 tests, 3,422 passed, 1 skipped, 0 failed (12:29:01 to 12:49:37 PM MT; before it 115 files and 3,401 tests: the new file of beds and its 22 tests) |
+| my folder at the start view of 1.00 | `/tmp/lay1.sh` (field_zoom_start 1.00 laid in the working tree, put back after, never committed), then the same | exit 0: 116 files, 3,423 tests, 3,422 passed, 1 skipped, 0 failed (1:18:30 to 1:38:41 PM MT) |
+| the pipeline's file, at 0.75 and at 1.00 | `nice npx vitest run tests/data/fireball-quiver-in-play.test.ts` | exit 0 both: 12 of 12 passed (1:18:26 PM; at 1.00 1:38:41 PM MT) |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0: 177 files, 1,780 tests, 1,739 passed, 37 skipped, 4 todo, 0 failed (12:49:37 PM to 1:00:41 PM MT) |
+| the stored rides, played | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0: 29 of 29 passed, 0 failed (1:00:41 to 1:17:39 PM MT): no stored ride moves |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0 |
+| the build | `nice npm run build` | exit 0 (tsc and the build 1:17:39 to 1:18:26 PM MT; dist/ removed after) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+Every step began on the clean tree of 9de36d5e6c124728fe8282b27bb361adf23fa6cc (the two runs at 1.00 with the one
+laid line of src/data/settings.json and no other change), alone on my machine. The tests/data folder as a
+whole: NOT RUN (one file of it, above). Free space after: 3,765 MB.
+
+NOT RUN, by name: the whole `npm test`; tests/scenes; tests/world; every folder not named above.
+
+## O1904, A MEASURE AND NO CODE: WHERE THE FIREBALL'S QUIVER BALL LANDS FROM THE BALL BEFORE IT, ON REAL CROWDS (Dec 7, 2026, 11:41 AM MT)
+
+FIRST LINE: NO STORED RIDE MOVES AND NO HASH MOVES: one new test file and this report, no file of src touched
+(MEASURED: `git diff --stat 90229239 7fab817d` names tests/sim/weapons/fireball_quiver_spots.test.ts alone; the
+17 stored rides played whole on this tree all the same, below). src/data/MANIFEST.json: NOT MOVED. No ride
+stored by me.
+
+The lead's yes of Dec 7, 10:43 AM MT ("A MEASURE AND NO CODE, with the weapons builders word first"); the
+weapons builder's word of 10:45 AM MT: "YES: lay the one new test file ... I hold no measure of it", with the
+folder's rules (its own named time limit, its bed at view 1 by name, every loop bounded, the radius read from
+the data, no file of src touched): all kept. The code is 7fab817df2ef7ba442a6f5d8c8fb307d61135f40, ONE commit
+over 90229239; this report is one commit on top.
+
+### THE RULE AND WHAT IS BUILT (STATED: read)
+
+- THE PLAN (BALANCE-weapons.md l.346, `w_fireball_quiver_rule`): "before evolving, each Quiver extra throws one
+  more ball at the next densest spot at `quiver_extra_hit_share`".
+- AS BUILT (fireball.ts `tick`; frame.ts `densestSpot`): the search for the next ball leaves out the very grid
+  spots (`aim_densest_grid_L`) the balls before it took, and no other. The plan names no distance apart.
+
+### THE BED (real crowds)
+
+Four rides of the first level in the real loop with every real module (as real_ride.ts): the Fireball owned
+from the start at its first rank, the Quiver carried at its first rank (1 extra) and at its last (3 extras),
+the bed's two seeds, the bed's every-tick rider, the knight kept whole, the view of 1 by name; each to the
+first fight (tick 18,180) and one checkpoint's time into it (tick 18,780). The rider takes cards as he does,
+so the Fireball's rank rose in the ride (the radius read is 1.2 L, then 1.25 L); it never evolved. Every cast
+before evolving is read: 792 casts, 788 of them with an extra ball, 1,578 extra balls; 27.8 foes a weapon may
+aim at stood in the view on a cast in the mean, 77 at most.
+
+### THE FIGURES (PRINTED by the test, `FIREBALL QUIVER, ...`; held by no test; the two runs I made printed the same)
+
+| | Quiver Rank 1, seed 20261202 | Rank 1, seed 20261203 | Rank 5, seed 20261202 | Rank 5, seed 20261203 | ALL |
+|---|---|---|---|---|---|
+| extra balls | 195 | 198 | 588 | 597 | 1,578 |
+| from the ball before it, in L: least / middle / mean / greatest | 0.5 / 0.5 / 0.793 / 6.576 | 0.5 / 0.5 / 0.825 / 8.846 | 0.5 / 0.707 / 1.264 / 11.068 | 0.5 / 0.707 / 0.989 / 7.000 | 0.5 / 0.707 / 1.047 / 11.068 |
+| the same in radii of the ball: least / middle / mean / greatest | 0.400 / 0.417 / 0.655 / 5.480 | 0.400 / 0.417 / 0.669 / 7.372 | 0.400 / 0.566 / 1.036 / 9.223 | 0.400 / 0.566 / 0.798 / 5.600 | 0.400 / 0.566 / 0.853 / 9.223 |
+| on a spot BESIDE the ball before it (one grid step or none on each axis) | 163 (83.6%) | 163 (82.3%) | 373 (63.4%) | 397 (66.5%) | 1,096 (69.5%) |
+| its CENTRE INSIDE the ball before it (under one radius) | 177 (90.8%) | 182 (91.9%) | 468 (79.6%) | 502 (84.1%) | 1,329 (84.2%) |
+| the two circles overlap (one radius to under two) | 10 (5.1%) | 6 (3.0%) | 43 (7.3%) | 62 (10.4%) | 121 (7.7%) |
+| APART (two radii or more) | 8 (4.1%) | 10 (5.1%) | 77 (13.1%) | 33 (5.5%) | 128 (8.1%) |
+| under one radius from the NEAREST of all the balls before it | 177 (90.8%) | 182 (91.9%) | 505 (85.9%) | 540 (90.5%) | 1,404 (89.0%) |
+| foes the first ball holds, mean | 7.02 | 6.99 | 4.28 | 5.61 | 5.98 |
+| foes an extra ball holds, mean | 6.58 | 6.56 | 3.86 | 5.02 | 4.97 |
+| of them, foes NO ball before it holds, mean | 1.18 | 0.96 | 0.50 | 0.56 | 0.67 |
+| extra balls that hold NO foe but those a ball before it holds | 71 (36.4%) | 89 (44.9%) | 409 (69.6%) | 380 (63.7%) | 949 (60.1%) |
+| extra balls that hold ONLY foes no ball before it holds | 10 (5.1%) | 10 (5.1%) | 51 (8.7%) | 25 (4.2%) | 96 (6.1%) |
+| of the balls that hold no new foe: another foe stood in reach, held by no ball before it | 66 of 71 (93.0%) | 83 of 89 (93.3%) | 390 of 409 (95.4%) | 356 of 380 (93.7%) | 895 of 949 (94.3%) |
+
+The least distance is the grid's step (0.5 L, 0.4 of a radius); the middle is one step straight or one step on
+the diagonal (0.707 L).
+
+IN WORDS: on a real crowd the Quiver's next ball is thrown, 84 times in 100, with its centre INSIDE the ball
+before it, and 70 times in 100 on the very next spot of the grid. 60 extra balls in 100 hold no foe that a
+ball before them does not hold already, though on 94 in 100 of those another foe stood in the search's reach
+outside every ball before. An extra ball brings 0.67 new foes in the mean. So as built the Quiver's extra is,
+on a crowd, a second hit at the Quiver's share on the same foes, and seldom a ball at another group.
+
+### THE PICKS OF THE MEASURE (in the test's head)
+
+- THE FOES ARE COUNTED BEFORE THE WEAPONS' STEP: the search reads the foes in the middle of the step, after
+  the slots before the Fireball's have struck; the test stands outside it. The counts of foes are the
+  measure's alone and may be off by a foe a slot before killed on that tick; the DISTANCES ARE EXACT (the
+  slot's own `blasts`, the blast's own circle in state.shapes).
+- A foe is in a ball by its centre inside the circle (as the search counts), a boss as one body (the search
+  counts a boss as `boss_crowd_count`).
+- "In reach" for the last row: no further from the knight than `aim_reach_densest_L` and one radius.
+
+### MY PICK FOR THE RULING (the lead's to rule; the weapons builder's code; nothing built)
+
+"The next densest spot" is not met, as a player reads it, by the spot beside the first on one crowd: the ball
+lands inside the ball before it and reads as one blast. MY PICK: the next ball's search leaves out every spot
+nearer than two of the ball's radii to a ball before it (the circles do not overlap; the radius is the row's,
+no new number), and where no such spot holds a foe it falls back to the search as built. Its cost: it moves
+the hash of every ride on which a Fireball is thrown with a Quiver carried (UNKNOWN whether a stored ride is
+one: `fireball` is in the stored rides' lists, the Quiver I did not look for), and the Comet Flail (comet_flail.ts
+l.46) and the data builder's test read the same search. The other way: it stands as built, and the plan's line
+gets the words "the next spot of the grid".
+
+### MEASURED (all on head 7fab817d, the code's own commit, over 90229239 over main c1274b26)
+
+| what | command | result |
+|---|---|---|
+| the new file | `npx vitest run tests/sim/weapons/fireball_quiver_spots.test.ts` | 5 of 5 green, exit 0, twice (about 108 s a run; the four rides 24 to 29 s each); the figures the same in both |
+| my folder | `nice npx vitest run tests/sim/weapons` | exit 0: 115 files, 3,401 tests, 3,400 passed, 1 skipped, 0 failed (10:51:56 to 11:12:32 AM MT; before it 114 files and 3,396 tests: the new file and its 5 tests) |
+| the quick list | `nice npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | exit 0: 177 files, 1,780 tests, 1,739 passed, 37 skipped, 4 todo, 0 failed (11:12:32 to 11:23:40 AM MT) |
+| the stored rides, played | `nice npx vitest run tests/capture/players-ride.test.ts` | exit 0: 29 of 29 green, of them the 17 rows "<ride> passes the guard, played whole", 0 failed (11:23:41 to 11:40:21 AM MT) |
+| tsc | `nice npx tsc --noEmit -p .` | exit 0 |
+| the build | `nice npm run build` | exit 0 (tsc and the build 11:40:21 to 11:41:31 AM MT; dist/ removed after) |
+| trailers | `git log 82bb6099..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s"` | 0 lines with an empty middle field, read before this report's commit and again after it, before the push |
+
+The new file lays its bed at the view of 1 by name (BED_VIEW), so it rides the same at either start view of the
+data: NOT RUN at the laid 1.00 apart (STATED from the bed's line). THE WHOLE `npm test`: NOT RUN (the lead's
+rule). tests/scenes, tests/world: NOT RUN (not my folders). The chain ran alone on my machine, each step on a
+clean tree.
+
+### FOR THE CAPTURE BUILDER (the lead's order of 10:43 AM MT, (2)): WHAT A RIDE MUST PICK TO HOLD THE FOUR
+
+To go to him as one low line NOT BEFORE 12:15 PM MT (the lead's word: he records until then), copy to the lead; not sent when this report was written. All STATED (read in src/sim/cards/pool.ts,
+hand.ts, src/sim/weapons/recipes.ts, src/data; nothing run, no ride made by me):
+
+| to hold | id | how it comes into the choice | to hold its flown circle | its evolved form |
+|---|---|---|---|---|
+| Rune Stones | `rune_stones` | found at LA1 level 8: the start's `loan` on LA1.8 (the first hand offers it by the rules' guarantee), or in `poolUnlocks` on any level | the first rank flies | `evolved_wyrd_stones`: the slot at `rank_cap` (5), the relic `relic_fletching` held, then a chest |
+| Rime Glaive | `rime_glaive` | found at LA5 level 3: `loan` on LA5.3, or `poolUnlocks` | the first rank flies | `evolved_winters_crescent` (its second glaive is thrown the opposite way, a throw of its own): `rank_cap`, `relic_lodestone`, a chest |
+| Storm Falcons | `storm_falcons` | found at LA7 level 3: `loan` on LA7.3, or `poolUnlocks` | the first rank dives | `evolved_storm_eagles`: `rank_cap`, `relic_quiver`, a chest |
+| The Wild Hunt | `the_wild_hunt` | no card: a fusion, made at a chest when `storm_falcons` and `longbow` are both carried at `rank_cap` (an evolved parent counts; recipes.ts `readyIn`) | its flock dives once it is made | none |
+
+ONE RIDE FOR THE FOUR: a start with `poolUnlocks: ['rune_stones', 'rime_glaive', 'storm_falcons']` (the bots'
+word `--unlock ITEM`, bots/command.ts l.41), the Longbow as the starter or taken from a hand (a starter is in
+every pool), four weapon slots of the six (`slot_counts`), five where the starter is another weapon. The least that holds three of the four writers'
+words: one pick each of the three found weapons. The Hunt needs eight more picks (the Falcons and the Longbow
+to rank 5) and a chest, and once it is made the Falcons' own slot is gone, so the ride holds the Falcons' dives
+before the chest and the Hunt's after. A start may hold ONE loan, so by loans alone no one ride holds more
+than one of the three found weapons. UNKNOWN: whether the players' guard (tests/capture/players-ride.test.ts)
+takes a start with `poolUnlocks`; whether a rider of bots/ can be told which cards to take (levels-ride.ts
+l.509 has a rider who "holds a weapon" by the loan).
+
+Main was c1274b26 still at 11:41 AM MT (`git ls-remote origin refs/heads/main`): no main is merged under this.
+
 ## THE KEEP OF THE WORD: A FALCON'S DIVE WRITES `sinceTurn`, EVERY FLOWN CIRCLE IS HELD TO IT, THE HUNT'S ARROW IS MEASURED (Dec 7, 2026, 10:33 AM MT)
 
 FIRST LINE: THIS MOVES NO STORED RIDE (MEASURED by playing them: 17 of 17 play whole equal to their checkpoints
