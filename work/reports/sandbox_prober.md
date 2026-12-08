@@ -2,6 +2,59 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 4:49 PM MT: the played rows written on the capture builder's making for T60 (53802fe8)
+
+WHAT IT IS. One commit over 53802fe89f5d759f2c5e74332164cbdba3650ebe (tree 65f8196be0583d3c282aa9f76d8ed5923b2083e7), the
+capture builder's making of the 21 stored rides anew, itself one commit over the lead's cured head of round T60,
+8d3a343f0235b216f9b64c8d69a96586ac76c4ff (trial/t60p), which is one over 5264aa07 (trial/t60). Fetched by its full
+sha (free disk 2,082 MB said before; read back). Branch agent/packs-t60. Three paths:
+pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv and this report. src/data/MANIFEST.json not moved
+by me. No stored ride moved by me, none stored. Ordered by the lead Dec 8, 3:11 PM (PR4) and 4:00 PM (PR5).
+
+BEFORE IT, on 5264aa07 (tree fa4930fe), the check WITHOUT --write, 3:13:36 to 3:37:46 PM: exit 1, 113 PASS, 2 FAIL,
+both ipad, both the stored kind: the changes of level by Next and by Retry were not ridden, because
+judged/la1-1-none-seed-20261202-ipad.json was made on the data set facc23d8 and the data set there is 0147251e.
+Said to the lead 3:38 PM; not mended by me; no row written from a red ride (the lead's yes, 4:00 PM).
+
+MEASURED on 53802fe8, each alone and niced, nothing beside, command and exit:
+- `node src/app/doorways/picture-memory.mjs --check` 0 as the head came (peak 297.9 MB of the ledger's 300); the
+  same without --check 0, tree clean.
+- `npm run build` 0: 1,008 files, 156,937,265 B (the same after the write).
+- `node tests/doorways/picture-memory-check.mjs --write`, 4:21:27 to 4:46:30 PM: exit 0, 110 clauses PASS, 0 FAIL
+  (wide 23, ipad 37, phoneUpright 23, phoneSideways 23, 4 of no window). The stored ride
+  judged/la1-1-none-seed-20261202-ipad.json (48,197 steps, made anew) ends LA1.1 on victory; Next (to LA1.2) and
+  Retry ridden on the iPad; LA1.10 ridden to its end (69,198 steps), left by Retry and by Continue.
+- the ledger again 0, --check 0: peak 296.2 MB of 300.
+- the quick list with tests/no-clock.test.ts, 4:47:01 to 4:47:42 PM: 36 files, 247 passed, 0 failed, 3 expected
+  fail. `npx tsc --noEmit` 0.
+
+TWO ROWS MOVED, both DOWN, in every window:
+- `ride`, the textures the page makes itself in a ride: wide 6,680,596 to 5,763,092 B (917,504 less); ipad
+  11,128,852 to 9,441,300 B (1,687,552 less); phoneUpright 10,780,680 to 8,896,520 B (1,884,160 less);
+  phoneSideways 9,748,488 to 8,241,160 B (1,507,328 less). All four under the lead's number of Dec 8, 4:35 AM,
+  9.6 MB. `shown` did not move.
+- `played`, what a ride holds beside its land, at the same moments as before: wide 111,585,608 to 109,860,272 B
+  (1,725,336 less); ipad 121,276,736 to 118,781,352 B (2,495,384 less); phoneUpright 126,478,660 to
+  123,655,596 B (2,823,064 less); phoneSideways 122,988,860 to 120,739,236 B (2,249,624 less).
+WHY: not measured by me. The lead's number was ordered of the screens' app builder as his cure of the hand made
+ahead; the `ride` row falls by what a cure of that kind would give. Which commit of the round it is: UNKNOWN to me.
+
+THE LEDGER: the peak 297.9 to 296.2 MB of the danger line of the plan, about 300 MB (game-plan/STORES.md l.175):
+under the lead's own line of Dec 6 for painted packs, 297 MB, by 0.8 MB. The page's own textures in a ride 11.1 to
+9.4 MB (ipad). The LA1 forecast row (it judges nothing) 304.0 to 304.9 MB of 300, with the flash made at the draw
+298.5 to 299.4.
+
+THE HIGHEST PLAYED MEMORY, by window, against its line:
+- wide 179.2 MB, phoneUpright 193.0 MB, phoneSideways 190.1 MB held in all in the heavy ride of LA1.1: under the
+  plan's danger line, about 300 MB.
+- ipad 188.2 MB (188,170,808 B) in the heavy ride of LA1.1; 188.7 MB (188,707,364 B) through Next, 180.8 MB
+  (180,780,708 B) through Retry; the PLAYED PEAK 247.8 MB (247,800,356 B) at the lord's Victory on LA1.10: under
+  the lead's line for a played ride on the iPad, 290 MB. It was 248.9 MB on T59.
+- the ledger's sum for the iPad beside the heaviest level: 254.8 MB of 290 (was 257.3).
+NOT RUN: npm test whole, the stand-in check, the lost-context check, the draw-cost check, the check without --write
+on this sha. The capture builder's making was NOT YET PROVED by him when I rode (his word of 4:20 PM): if a proof
+finds a ride wrong, this ride is made again. Free disk 2,081 MB.
+
 ## Dec 8, 2026, 4:27 AM MT: the played rows written on the joined head of T59 (271d88f1); a red of the head named
 
 WHAT IT IS. One commit over the lead's joined head of round T59, 271d88f1ac4af04052634cacaabe3998104f5d39, tree
