@@ -4,6 +4,7 @@
 // (game-plan/SCREENS-menus.md l.29, l.197, l.503; LR23). See src/ui/bind.ts for a binder's shape.
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
 import type { Hold, Picked } from '../own-words';
@@ -376,6 +377,8 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
  * later save's moments) is a moment the app cannot reach with it: it stays as composed.
  */
 export const bind: Binder = (elements, ctx) => {
+  // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
+  titleInRoom(elements);
   const sample = chosenIn(elements);
   const given = viewIn<ArmouryView>(ctx);
   const chosen = given?.chosen ?? sample;

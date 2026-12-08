@@ -31,8 +31,19 @@ const drawn = (el: LayoutElement): boolean => el.part !== undefined || el.pictur
  * the plate's right end).
  */
 export function headRoom(elements: readonly LayoutElement[]): { title: LayoutElement; from: number; to: number } | null {
-  void elements;
-  return null;
+  const plate = elements.find((el) => el.name === HEAD_PLATE);
+  const title = elements.find((el) => el.name === HEAD_TITLE);
+  const own = plate === undefined ? null : boxOf(plate);
+  const word = title === undefined ? null : boxOf(title);
+  const rim = plate?.part === undefined ? undefined : EDGES[plate.part];
+  if (plate === undefined || title === undefined || own === null || word === null || rim?.flat_ends === undefined || title.align !== 'center') return null;
+  // The things drawn on the plate: the file's top pieces whose box stands between the plate's ends, their middle on its rows.
+  const on = elements.map((el) => ({ el, box: boxOf(el) })).filter((k): k is { el: LayoutElement; box: Box } => k.el !== plate && k.el !== title && k.box !== null && drawn(k.el)
+    && k.box[0] >= own[0] && k.box[0] + k.box[2] <= own[0] + own[2] && k.box[1] + k.box[3] / HALF >= own[1] && k.box[1] + k.box[3] / HALF <= own[1] + own[3]);
+  const middle = word[0] + word[2] / HALF;
+  if (on.length === 0 || on.some((k) => k.box[0] + k.box[2] / HALF >= middle)) return null;
+  // A plate in slices is drawn on its whole box: its rim by the box's height.
+  return { title, from: Math.max(...on.map((k) => k.box[0] + k.box[2])), to: own[0] + own[2] - (rim.flat_ends[1] * own[3]) / rim.size[1] };
 }
 
 /**
@@ -42,6 +53,10 @@ export function headRoom(elements: readonly LayoutElement[]): { title: LayoutEle
  * Changes `elements` in place, as a binder does.
  */
 export function titleInRoom(elements: LayoutElement[]): void {
-  void elements;
+  const room = headRoom(elements);
+  if (room === null) return;
+  const [x, y, wide, high] = room.title.box as Box;
+  const at = Math.round((room.from + room.to) / HALF - wide / HALF);
+  if (at === x || at < room.from || at + wide > room.to) return;
+  room.title.box = [at, y, wide, high];
 }
-void EDGES; void boxOf; void drawn; void HALF;
