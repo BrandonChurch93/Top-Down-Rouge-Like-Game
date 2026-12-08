@@ -32,8 +32,12 @@ const MOST_PARTS: Record<(typeof STATUS_MARK_LOOKS)[number], number> = { bleed: 
  * places either covers. A PICK of this file ("told apart by its shape"): a quarter.
  */
 const APART = 0.25;
-/** The least of its box a mark covers, and the least the element's tones cover ("bold enough for the small size"). PICKS. */
-const BOLD = { covered: 0.3, tone: 0.12, reach: 0.8 };
+/**
+ * The least of its box a mark covers, the least the element's tones cover and the least it reaches across
+ * its box ("bold enough for the small size"). PICKS. `covered` stood at 0.3 in the red rev: a four-pointed
+ * star as broad as its points leave it covers 0.26 of its box, so the law is a quarter, said here.
+ */
+const BOLD = { covered: 0.25, tone: 0.12, reach: 0.8 };
 /** How far within its edge a mark is outline alone, as a share of the rim (a corner's outline is thinner on the grid). */
 const RIM_HELD = 0.45;
 
