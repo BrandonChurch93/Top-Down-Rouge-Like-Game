@@ -4,6 +4,88 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LANE'S FIND BADGES BY THE REVEAL SCHEDULE, O2029 (Dec 8, 2026, 5:38 AM MT, clock read)
+
+The lead's order of Dec 8, 4:39 AM ("THE LANE ROW: YES, a row of its own, YOURS: bindLane by the schedule
+(REVEAL_SCHEDULE), red first ... Build against those names from a small table (land to icon) beside the schedule,
+not sentences in the binder; UNTIL THE KIT HOLDS A PICTURE the badge of that land draws by the kits own stand-in
+rule, your pick how, said in your report with a still of Land 2; no land draws another lands badge. Land 8 marks
+none"). Over f1c3e4a8181ffb6deaeb891c6b9f7737792f155e. The keeper has its low line (4:40 AM).
+
+THE FAULT: the 36 carried files of the Land view lay a find badge on seals 5 and 8 (icon.land_badge.flame,
+icon.land_badge.tower: the first land's two levels that lend a weapon) and `bindLane` kept a seal's badge as the
+file has it. The lane of lands 2 to 8 marked seals 5 and 8 with Land 1's badges and never its own level 3
+(exact-rules E1, l.67); Land 8, which lends none, marked two.
+
+THE TWO COMMITS:
+- 30019d1ac3a2bdea107da6d1f4d88d02d7d6a471 RED: new `tests/ui/binders/land_view-lane.test.ts`, 3 failed, 2
+  passed ("7920 faults on 3168 lanes"; "5544 of 6336 find badges are not their weapon's"; "72 of 96 rows do
+  not show their weapon's badge"), with the table the cure reads, `src/ui/binders/g2/find-badges.json`.
+- 990cc31ea9e2a36db2b530a364abc3694d64366b GREEN: `src/ui/binders/land_view.ts`; 5 passed.
+
+THE TABLE (src/ui/binders/g2/find-badges.json): the weapon's id to its badge, eight rows: the two the files
+compose (pyre_nova flame, rune_stones tower) and the six names the lead ordered of the kit's builder
+(iron_snares snare, plague_mire mire, cinder_hatchets hatchet, rime_glaive glaive, saints_ray ray,
+storm_falcons falcon). PICK: keyed by the WEAPON and not by the land, since Land 1 lends two; which level lends
+which weapon is the schedule's alone and is typed nowhere. The test holds that the table's weapons are the
+schedule's, one badge each, no two the same, and that the files' own badges are the table's for Land 1.
+
+THE CURE:
+- `bindLane` takes what badge each level bears (`findBadge`: the schedule, then the table). Before a seal takes
+  another look: the seal of a level that lends a weapon bears that badge, laid as the file lays one (a copy of
+  the file's find badge: its size, as far from the seal's middle, the last of the seal's pieces, named by its
+  seal); a seal whose level lends none loses its find badge. A badge that is no find badge (the lord's crown on
+  the last seal) is not touched.
+- `lay`: the found weapon row's badge is `findBadge` of its level, the same the seal bears (the pick the lead
+  ruled YES: "the plans own word").
+- Land 1 is as it was: MEASURED, the stills of Land 1 level 5 locked on both phones are the stills of
+  46574cb4 pixel for pixel.
+
+THE STAND-IN, PICK (the lead: "your pick how"): the binder names the badge by the ordered name and does
+nothing more. A name the committed kit holds no picture of is drawn by the painter's own stand-in of an icon
+the kit has not cut (src/ui/compose.ts l.1424, "every other icon is a ring until the kit's icons are cut"), and
+the picture draws with no line of mine changed the day the kit's register holds the name. SEEN on the stills
+of Land 2: the stand-in is a pale square with a round hole, on seal 3 and on the panel's row; it reads as a
+missing picture, which it is. UNKNOWN whether the painter means a square under its ring (paint.ts is not
+mine). The other way, not built: the kit's wax `seal` as the badge until the picture comes, as the files do
+for the crown's ground (one line of the binder by the committed register); it would read as a lord's badge
+with no crown.
+
+WHAT THE TEST HOLDS (nothing typed: 36 files x 8 lands x every level to win and all won = 3168 lanes):
+- a land's lane marks the levels the schedule lends a weapon on and no other, whatever is won; a land that
+  lends none marks none;
+- the badge of a seal is its weapon's, by the table; no two lands draw one badge. MEASURED and printed: LA1 5
+  flame and 8 tower; LA2 3 snare; LA3 3 mire; LA4 3 hatchet; LA5 3 glaive; LA6 3 ray; LA7 3 falcon; LA8 none;
+- a find badge stands on its seal as the files lay one (name, size, place from the seal's middle, over the
+  seal's other pieces, not hidden); the badges that are no find badge are where the file has them;
+- the panel's row shows the badge of its level's weapon on every land (96 rows).
+
+NOT DONE, NOT ORDERED: exact-rules E1 "once the weapon of a level is revealed, the dark shape on that level's
+seal becomes the weapon's own icon and stays, bought or not (LR418)". The view carries no `revealed` yet (the
+same field found_named waits on) and the lane would need the weapon's own picture at the badge's size. My
+pick: with found_named, when the lead routes the composed files; about 1 hour more then.
+
+MEASURED ON 990cc31ea9e2a36db2b530a364abc3694d64366b (the tree of this hand-in but for this file):
+- THE LIST (as before, with the new file): 366 files: 364 passed, 1 failed, 1 skipped; 4404 tests: 4377
+  passed, 1 failed, 21 expected fail, 5 skipped; 2579 s. THE ONE RED, standing by the lead's ruling of Dec 7,
+  12:10 AM: tests/tools/parts-screens.test.ts "the committed table is what is read here"; what it prints is
+  what it printed on 46574cb4, line for line (the two logs compared): no asked_by moved. tests/world/kit green.
+- tsc 0, plan-values --check 0, build 0, carry-layouts --check 0.
+- node tools/skips.mjs --check: exit 1 on this tree by the two places the lead laid rows for on main
+  (0f63be16) alone; this sha adds no skip.
+- src/data/MANIFEST.json not moved; src/ui/layouts/MANIFEST.json not moved; no carried file, no ride, no carry
+  and no asked_by moved; src/ui/item-ink.json not touched. Files of this sha over f1c3e4a8:
+  src/ui/binders/land_view.ts, src/ui/binders/g2/find-badges.json (new),
+  tests/ui/binders/land_view-lane.test.ts (new), this file.
+- Free disk 6093 MB.
+
+THE STILLS (not committed; the road's own walk, Text 100; before = the binder of f1c3e4a8): Land 2, level 3
+picked and locked (Land 1 won), the sideways and the upright phone; Land 8, level 3 picked and locked (lands 1
+to 7 won), the sideways phone. Two sheets by a script that proves the stills: Land 2 differs (sideways 23,093
+px, upright 19,691 px, all inside the cut: seals 5 and 8 bare, seal 3 and the row with the stand-in); Land 8
+differs (10,790 px: seals 5 and 8 bare, no badge on the lane but the lord's); Land 1 level 5 the same pixels as
+46574cb4 in both windows. Each cut LOOKED AT (Land 2 at true size, Land 8 reduced by half).
+
 ## THE FOUND WEAPON ROW OF THE LAND PANEL, O2011 (Dec 8, 2026, 4:02 AM MT, clock read)
 
 The lead's order of Dec 8, 3:07 AM ("THE FOUND WEAPON ROW OF THE LAND PANEL. (a) on a level that holds no weapon
