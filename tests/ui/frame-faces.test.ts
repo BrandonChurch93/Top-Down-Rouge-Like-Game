@@ -10,6 +10,7 @@
 // at Text 150. The table of the parts' edges tells no face of a frame, so the row's painted top is read here.
 //
 // No word and no number of the game is typed: the rows are found by their shape in the carried files.
+import './fit/limit-files';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
