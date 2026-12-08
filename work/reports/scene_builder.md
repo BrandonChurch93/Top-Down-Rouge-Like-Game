@@ -4,6 +4,50 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## T60 (1), THE MUSTER'S MARCH TURNED AT THE JOIN WITH THE ROLE'S CURE (the lead's order of Dec 8, 8:57 AM MT; written Dec 8, 9:16 AM MT by my clock)
+
+THE HAND-IN: 6a043c6d8ce9e9772d4f05111e41b037f01aaf11 on scene-dead (pushed as agent/scene-dead), ONE commit over the join
+336afe360da75ab9ee34bd7e9a0c8909782f611c, which is de73a09119e5413abfdbd1cc222f3d2f748e51dd (the boss roles
+builder's row, main c367cc51 under it) merged under e46f260c, with no clash. The commit over it holds this file
+alone.
+- tests/scenes/level/muster-march.test.ts: the clause of l.223 turned; a new held clause; the words of the head.
+- tests/scenes/level/muster-band.test.ts, src/scenes/level/muster-band.ts: words alone (the band's far round tip
+  lies on the wall on the row's middle line; the row stands whole from the strike's first step).
+
+THE WAY PICKED FOR l.223: BOTH offers of the role's maker, as two assertions. The mark's back may fall back
+(a) no farther than the back of what hurts fell on that step, the band's own back read from the hazard, and
+(b) by less than the row marched on that step, the step read from the ride; where the row stood, not at all.
+To undo: drop either line. (a) is the scene's own fault if it bites; (b) binds the rules.
+
+THE NEW HELD CLAUSE (the lead's ruling of 6:12 AM MT, the role's cure): on a marching tick no guard's body stands
+clear of every band. It was a count written to the log; it is held at none.
+
+MEASURED (Dec 8, 9:00 AM to 9:15 AM MT):
+- On the join 336afe36, before the turn: muster-march.test.ts RED by its own assertion (LA1.9, tick 8420, side 59:
+  expected -5.433419794083678 to be greater than or equal to -5.432908005436893). muster-band 11, muster-wall-cut 8,
+  tests/world/effects/muster.test.ts 19: green.
+- The ride on the join (LA1.9, the bed's first seed, 72,000 steps), read by a probe not kept: 29 steps back, the
+  farthest 0.000513 L, every one on a side whose band is a disc, the row's step on each such tick 0.026667 L
+  (a whole step is 0.053333 L).
+- On 6a043c6d: muster-march and muster-band 12 passed. The log: 180 sides, 20,059 marching ticks, 34,329 steps on
+  of a mark's back, 29 steps back; of 99,022 guards on marching ticks 0 touch no band.
+- THE CLAUSE BITES, by an edit put back: src/scenes/level/footprint.ts, keptLane, one line that drops the kept back
+  by 0.12 L in every other 0.2 L of the march. (a) RED: "LA1.9, tick 1588: the side 10's mark falls back farther
+  than the back of what hurts does: expected 0.10618295019074431 to be less than or equal to 0.000001". With (a)
+  taken out for one run, (b) RED: "falls back by a step's march or more (the row marched 0.0533333333333319):
+  expected 0.10618295019074431 to be less than 0.0533333333333319". Both edits put back from copies; `git status` then named my three paths alone.
+- `npx tsc --noEmit -p .` 0. My list (tests/scenes/level, tests/world/effects, no-clock, world-looks, the sheets'
+  groups, the hold-still reader): 258 files passed; 1,891 passed, 5 expected fail, 3 skipped; 681 s.
+- src/data/MANIFEST.json does not differ from main c367cc51. My commit holds three paths, no stored ride, nothing
+  of replays, judged, public or config. Each commit of mine bears the trailer.
+
+NOT MEASURED: the new held clause was not shown red by an edit, and the ride was not run again on the tree
+before the role's cure to see it bite there. The rides the role's cure moves are his to name.
+
+NOT MINE, NOT LENT, STALE WORDS LEFT: src/world/effects/muster.ts l.38 and src/world/effects/dev/muster.ts l.21
+still say the round end "touches the wall from inside".
+
+
 ## O2044, THE MUSTER LINE'S BAND IS CUT AT THE ROUND WALL: RED, THEN CURED IN THE EFFECTS' PAINTER'S FILE, LENT (the lead's orders of Dec 8, 6:12 AM, 6:32 AM and 6:33 AM MT; written Dec 8, 6:51 AM MT by my clock)
 
 THE HAND-IN: a3512728b7a0d39d63131f2a35ca16183a9ddf3f on scene-dead (pushed as agent/scene-dead), ONE commit over the
