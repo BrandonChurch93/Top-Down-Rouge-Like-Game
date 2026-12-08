@@ -1,0 +1,215 @@
+{
+ "body": "Giant Dawn Lancer",
+ "tree": "the game's code of bd602b0d over main d84a114e, a giant capped",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Giant Dawn Lancer at play, the game's code of bd602b0d over main d84a114e, a giant capped, wide and upright phone, level LA8.2, 100 and 300 percent - 4248x2058.jpg",
+   "bytes": 1023843,
+   "sha256": "0e8967748e1a663cd0a15a0eb60dbce9f1f93180cf70e1d61b0d60d8deff5663"
+  }
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA8.2",
+   "seed": "0",
+   "tree": "752ce989099d5164c24d8b61aed28548e367abc4",
+   "rides": [
+    "cbc5f378e3f5"
+   ],
+   "boxes": [
+    [
+     1018,
+     475,
+     1253,
+     645
+    ],
+    [
+     1193,
+     511,
+     1428,
+     681
+    ],
+    [
+     1193,
+     511,
+     1428,
+     681
+    ],
+    [
+     1193,
+     511,
+     1428,
+     681
+    ],
+    [
+     1036,
+     485,
+     1271,
+     655
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18409,
+     "differ": 575,
+     "of": 39950
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 18409,
+     "differ": 4872,
+     "of": 39950
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 18409,
+     "differ": 4863,
+     "of": 39950
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Dawn Lancer giant tell",
+     "file": "la8-2-none-seed-0-wide-s18584-wide.png",
+     "sha256": "cd2f117ecd4d",
+     "step": 18584,
+     "said": "Giant Dawn Lancer: tell of ram, loop 0 step 0, 85 percent through (tell from tick 18303 to 18375); time 0 of 24: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Dawn Lancer giant hit, Flashing on",
+     "file": "la8-2-none-seed-0-wide-s18409-wide.png",
+     "sha256": "5376ba4fb369",
+     "step": 18409,
+     "said": "Giant Dawn Lancer: the rules sent enemyHit of it, not guarded, at this step (world tick 18209); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3047.432 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Dawn Lancer giant hit, Flashing reduced",
+     "file": "la8-2-none-seed-0-wide-s18409-wide-flashing-reduced.png",
+     "sha256": "1d78ef5a1f82",
+     "step": 18409,
+     "said": "Giant Dawn Lancer: the rules sent enemyHit of it, not guarded, at this step (world tick 18209); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3047.432 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Dawn Lancer giant hit, Flashing off",
+     "file": "la8-2-none-seed-0-wide-s18409-wide-flashing-off.png",
+     "sha256": "b94f02e96ef8",
+     "step": 18409,
+     "said": "Giant Dawn Lancer: the rules sent enemyHit of it, not guarded, at this step (world tick 18209); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3047.432 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Dawn Lancer giant flinch, Flashing off",
+     "file": "la8-2-none-seed-0-wide-s18513-wide-flashing-off.png",
+     "sha256": "45f37ddeab50",
+     "step": 18513,
+     "said": "Giant Dawn Lancer: the rules sent enemyHit of it, not guarded, at this step (world tick 18293); its hit before stands 84 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3031.232 left; the fight's phase approach; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    }
+   ],
+   "pxPerL": [
+    64.918,
+    64.918,
+    64.918,
+    64.918,
+    64.918
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA8.2",
+   "seed": "0",
+   "tree": "752ce989099d5164c24d8b61aed28548e367abc4",
+   "rides": [
+    "255705885264"
+   ],
+   "boxes": [
+    [
+     746,
+     1140,
+     1095,
+     1392
+    ],
+    [
+     735,
+     1078,
+     1084,
+     1330
+    ],
+    [
+     735,
+     1078,
+     1084,
+     1330
+    ],
+    [
+     735,
+     1078,
+     1084,
+     1330
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18445,
+     "differ": 1419,
+     "of": 87948
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 18445,
+     "differ": 10127,
+     "of": 87948
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 18445,
+     "differ": 9748,
+     "of": 87948
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Dawn Lancer giant tell",
+     "file": "la8-2-none-seed-0-phone-upright-s18526-phoneUpright.png",
+     "sha256": "71b5c0389b5d",
+     "step": 18526,
+     "said": "Giant Dawn Lancer: tell of ram, loop 0 step 0, 85 percent through (tell from tick 18225 to 18297); time 0 of 19: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Dawn Lancer giant hit, Flashing on",
+     "file": "la8-2-none-seed-0-phone-upright-s18445-phoneUpright.png",
+     "sha256": "3a9c3a267a4b",
+     "step": 18445,
+     "said": "Giant Dawn Lancer: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3047.432 left; the fight's phase entry; time 0 of 8: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Dawn Lancer giant hit, Flashing reduced",
+     "file": "la8-2-none-seed-0-phone-upright-s18445-phoneUpright-flashing-reduced.png",
+     "sha256": "576b2c792496",
+     "step": 18445,
+     "said": "Giant Dawn Lancer: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3047.432 left; the fight's phase entry; time 0 of 8: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Dawn Lancer giant hit, Flashing off",
+     "file": "la8-2-none-seed-0-phone-upright-s18445-phoneUpright-flashing-off.png",
+     "sha256": "ee548a15cb9e",
+     "step": 18445,
+     "said": "Giant Dawn Lancer: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3047.432 left; the fight's phase entry; time 0 of 8: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    }
+   ],
+   "pxPerL": [
+    96.442,
+    96.442,
+    96.442,
+    96.442
+   ]
+  }
+ ]
+}

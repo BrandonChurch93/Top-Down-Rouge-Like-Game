@@ -1,11 +1,11 @@
 {
  "body": "Giant Sand Skitterer",
- "tree": "on bf64fe63 over T55 head 657fe240 and main 6315bbcc, addendum 047 wired, a giant not yet capped",
+ "tree": "the game's code of bd602b0d over main d84a114e, a giant capped",
  "sheets": [
   {
-   "file": "Dusk Knight - Giant Sand Skitterer at play, on bf64fe63 over T55 head 657fe240 and main 6315bbcc, addendum 047 wired, a giant not yet capped, wide and upright phone, level LA4.2, 100 and 300 percent - 2952x1834.jpg",
-   "bytes": 851576,
-   "sha256": "942f17c1c70b9dd4d3a34fbd93aebb5b31a32d8f6e8e9eda74180906d509ed15"
+   "file": "Dusk Knight - Giant Sand Skitterer at play, the game's code of bd602b0d over main d84a114e, a giant capped, wide and upright phone, level LA4.2, 100 and 300 percent - 3687x1834.jpg",
+   "bytes": 1072925,
+   "sha256": "3d0786bb12c0d936eb6353e10178cbf788a905320bb637e2de685e30fa1cf133"
   }
  ],
  "windows": [
@@ -13,100 +13,100 @@
    "window": "wide",
    "level": "LA4.2",
    "seed": "0",
-   "tree": "bf64fe639824414086b44aa36f427e18f67d4e7a",
+   "tree": "45680d58bb2fd39a46f1a7c60daf3c79ea91fa0a",
    "rides": [
-    "34889ed7aee5"
+    "03afc9980cf8"
    ],
    "boxes": [
     [
-     774,
-     552,
-     936,
-     699
+     773,
+     590,
+     935,
+     737
     ],
     [
-     528,
-     534,
-     690,
-     681
+     537,
+     611,
+     699,
+     758
     ],
     [
-     528,
-     534,
-     690,
-     681
+     537,
+     611,
+     699,
+     758
     ],
     [
-     528,
-     534,
-     690,
-     681
+     537,
+     611,
+     699,
+     758
     ],
     [
-     695,
-     525,
-     857,
-     672
+     661,
+     577,
+     823,
+     724
     ]
    ],
    "pairs": [
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing reduced",
-     "step": 39044,
-     "differ": 4570,
+     "step": 39202,
+     "differ": 483,
      "of": 23814
     },
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing off",
-     "step": 39044,
-     "differ": 4574,
+     "step": 39202,
+     "differ": 3736,
      "of": 23814
     },
     {
      "a": "hit, Flashing reduced",
      "b": "hit, Flashing off",
-     "step": 39044,
-     "differ": 4314,
+     "step": 39202,
+     "differ": 3733,
      "of": 23814
     }
    ],
    "stills": [
     {
      "moment": "Skitterer giant tell",
-     "file": "la4-2-none-seed-0-wide-s39417-wide.png",
-     "sha256": "536e3fc9dbee",
-     "step": 39417,
-     "said": "Giant Sand Skitterer: tell of warcry, loop 0 step 2, 85 percent through and 2 ticks on, its flash of a hit ended (tell from tick 38958 to 39024); time 1 of 26: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
+     "file": "la4-2-none-seed-0-wide-s39429-wide.png",
+     "sha256": "7526f545d433",
+     "step": 39429,
+     "said": "Giant Sand Skitterer: tell of hook, loop 0 step 1, 85 percent through and 4 ticks on, its flash of a hit ended (tell from tick 38988 to 39054); time 0 of 29: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
     },
     {
      "moment": "Skitterer giant hit, Flashing on",
-     "file": "la4-2-none-seed-0-wide-s39044-wide.png",
-     "sha256": "589f4e11ef13",
-     "step": 39044,
-     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38643); its first hit, the flash and the rest between two are 23 ticks; 25.92 of its health taken, 4779.421 left; the fight's phase entry; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
+     "file": "la4-2-none-seed-0-wide-s39202-wide.png",
+     "sha256": "f585c0d98d1d",
+     "step": 39202,
+     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38821); its first hit, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 4783.741 left; the fight's phase entry; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
     },
     {
      "moment": "Skitterer giant hit, Flashing reduced",
-     "file": "la4-2-none-seed-0-wide-s39044-wide-flashing-reduced.png",
-     "sha256": "a7918ad91948",
-     "step": 39044,
-     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38643); its first hit, the flash and the rest between two are 23 ticks; 25.92 of its health taken, 4779.421 left; the fight's phase entry; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
+     "file": "la4-2-none-seed-0-wide-s39202-wide-flashing-reduced.png",
+     "sha256": "46aae956ef84",
+     "step": 39202,
+     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38821); its first hit, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 4783.741 left; the fight's phase entry; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
     },
     {
      "moment": "Skitterer giant hit, Flashing off",
-     "file": "la4-2-none-seed-0-wide-s39044-wide-flashing-off.png",
-     "sha256": "3e981d366a84",
-     "step": 39044,
-     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38643); its first hit, the flash and the rest between two are 23 ticks; 25.92 of its health taken, 4779.421 left; the fight's phase entry; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
+     "file": "la4-2-none-seed-0-wide-s39202-wide-flashing-off.png",
+     "sha256": "08b5f2483977",
+     "step": 39202,
+     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38821); its first hit, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 4783.741 left; the fight's phase entry; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
     },
     {
      "moment": "Skitterer giant flinch, Flashing off",
-     "file": "la4-2-none-seed-0-wide-s39139-wide-flashing-off.png",
-     "sha256": "8c7b20b42f05",
-     "step": 39139,
-     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38738); its hit before stands 95 ticks back, the flash and the rest between two are 23 ticks; 25.92 of its health taken, 4753.501 left; the fight's phase approach; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
+     "file": "la4-2-none-seed-0-wide-s39278-wide-flashing-off.png",
+     "sha256": "562017e2b889",
+     "step": 39278,
+     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38897); its hit before stands 76 ticks back, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 4762.141 left; the fight's phase approach; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 4.005 L of the view at that step"
     }
    ],
    "pxPerL": [
@@ -121,90 +121,104 @@
    "window": "phoneUpright",
    "level": "LA4.2",
    "seed": "0",
-   "tree": "bf64fe639824414086b44aa36f427e18f67d4e7a",
+   "tree": "45680d58bb2fd39a46f1a7c60daf3c79ea91fa0a",
    "rides": [
-    "3832726c9953"
+    "ea8fa1a80371"
    ],
    "boxes": [
     [
-     677,
-     993,
-     918,
-     1212
+     635,
+     1045,
+     876,
+     1264
     ],
     [
-     751,
-     1015,
-     992,
-     1234
+     8,
+     1197,
+     249,
+     1416
     ],
     [
-     751,
-     1015,
-     992,
-     1234
+     8,
+     1197,
+     249,
+     1416
     ],
     [
-     751,
-     1015,
-     992,
-     1234
+     8,
+     1197,
+     249,
+     1416
+    ],
+    [
+     15,
+     1290,
+     256,
+     1509
     ]
    ],
    "pairs": [
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing reduced",
-     "step": 39159,
-     "differ": 7541,
+     "step": 39179,
+     "differ": 1061,
      "of": 52779
     },
     {
      "a": "hit, Flashing on",
-     "b": "hit and flinch, Flashing off",
-     "step": 39159,
-     "differ": 7547,
+     "b": "hit, Flashing off",
+     "step": 39179,
+     "differ": 9276,
      "of": 52779
     },
     {
      "a": "hit, Flashing reduced",
-     "b": "hit and flinch, Flashing off",
-     "step": 39159,
-     "differ": 7192,
+     "b": "hit, Flashing off",
+     "step": 39179,
+     "differ": 9272,
      "of": 52779
     }
    ],
    "stills": [
     {
      "moment": "Skitterer giant tell",
-     "file": "la4-2-none-seed-0-phone-upright-s39236-phoneUpright.png",
-     "sha256": "ba10adb986cb",
-     "step": 39236,
-     "said": "Giant Sand Skitterer: tell of hook, loop 0 step 0, 85 percent through and 1 ticks on, its flash of a hit ended (tell from tick 38778 to 38844); time 0 of 26: the first time it is whole inside the view under the top strip and the knight not over it; the strip 6.221 L of the view at that step"
+     "file": "la4-2-none-seed-0-phone-upright-s39450-phoneUpright.png",
+     "sha256": "c886c6d31a6b",
+     "step": 39450,
+     "said": "Giant Sand Skitterer: tell of hook, loop 0 step 1, 85 percent through (tell from tick 39053 to 39119); time 0 of 30: the first time it is whole inside the view under the top strip and the knight not over it; the strip 6.221 L of the view at that step"
     },
     {
      "moment": "Skitterer giant hit, Flashing on",
-     "file": "la4-2-none-seed-0-phone-upright-s39159-phoneUpright.png",
-     "sha256": "f7a97edb4ff1",
-     "step": 39159,
-     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38758); its hit before stands 32 ticks back, the flash and the rest between two are 23 ticks; 25.92 of its health taken, 4727.581 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 6.221 L of the view at that step"
+     "file": "la4-2-none-seed-0-phone-upright-s39179-phoneUpright.png",
+     "sha256": "1a68d656bbe0",
+     "step": 39179,
+     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38838); its first hit, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 4783.741 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 6.221 L of the view at that step"
     },
     {
      "moment": "Skitterer giant hit, Flashing reduced",
-     "file": "la4-2-none-seed-0-phone-upright-s39159-phoneUpright-flashing-reduced.png",
-     "sha256": "120f9494affe",
-     "step": 39159,
-     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38758); its hit before stands 32 ticks back, the flash and the rest between two are 23 ticks; 25.92 of its health taken, 4727.581 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 6.221 L of the view at that step"
+     "file": "la4-2-none-seed-0-phone-upright-s39179-phoneUpright-flashing-reduced.png",
+     "sha256": "865f9ffb22af",
+     "step": 39179,
+     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38838); its first hit, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 4783.741 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 6.221 L of the view at that step"
     },
     {
      "moment": "Skitterer giant hit, Flashing off",
-     "file": "la4-2-none-seed-0-phone-upright-s39159-phoneUpright-flashing-off.png",
-     "sha256": "11dc29e5102c",
-     "step": 39159,
-     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38758); its hit before stands 32 ticks back, the flash and the rest between two are 23 ticks; 25.92 of its health taken, 4727.581 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 6.221 L of the view at that step"
+     "file": "la4-2-none-seed-0-phone-upright-s39179-phoneUpright-flashing-off.png",
+     "sha256": "f893cc9d42b3",
+     "step": 39179,
+     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38838); its first hit, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 4783.741 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 6.221 L of the view at that step"
+    },
+    {
+     "moment": "Skitterer giant flinch, Flashing off",
+     "file": "la4-2-none-seed-0-phone-upright-s39217-phoneUpright-flashing-off.png",
+     "sha256": "938b391b1039",
+     "step": 39217,
+     "said": "Giant Sand Skitterer: the rules sent enemyHit of it, not guarded, at this step (world tick 38876); its hit before stands 38 ticks back, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 4762.141 left; the fight's phase approach; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 6.221 L of the view at that step"
     }
    ],
    "pxPerL": [
+    96.442,
     96.442,
     96.442,
     96.442,

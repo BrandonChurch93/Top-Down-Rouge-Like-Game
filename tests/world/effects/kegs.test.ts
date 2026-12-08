@@ -9,7 +9,8 @@ import type { WorldSink } from '../../../src/contracts/world';
 import { kitCardNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { PACK, installEffects, kegBlastLifeTicks, kegFacts } from '../../../src/world/effects/index';
-import { KEGS, KEG_FLASH, KEG_KIND, KEG_LOOKS, KEG_PART, kegPainter, KEG_PUFFS, KEG_ROLL_FRAMES, KEG_SPLINTERS, blastSeed, blastSplinters, kegBlast, kegBlastLife, kegLob, kegLobAt, kegRoll, kegRollAt, kegRollBroadest, kegRollScale, kegRollView, kegSet } from '../../../src/world/effects/kegs';
+import { KEGS, KEG_FLASH, KEG_KIND, KEG_LOOKS, KEG_PART, KEG_SHADOW_FORM, kegPainter, KEG_PUFFS, KEG_ROLL_FRAMES, KEG_SPLINTERS, blastSeed, blastSplinters, kegBlast, kegBlastLife, kegLob, kegLobAt, kegRoll, kegRollAt, kegRollBroadest, kegRollScale, kegRollView, kegSet } from '../../../src/world/effects/kegs';
+import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/effects/steel';
 
 type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
@@ -398,9 +399,42 @@ describe('the kegs in the game: the lines of index.ts and the facts read by name
   const item = (o: Record<string, number>): never => ({ id: 7, x: 3, y: 2, x2: 0, y2: 0, size: RING, angle: 0, t: 0, ...o }) as never;
   const laid = (f: (sink: WorldSink) => void, now = 5): string => { const s = sinkOf(now); f(s.sink); return JSON.stringify([s.parts, s.pics]); };
 
+  /** The shadow of the keg in the air: the soft disc's parts on the ring's middle of `item` (x 3, y 2), in the shadow's colour. */
+  const isShadow = (p: Part): boolean => p.shape === 'disc' && p.x === 3 && p.y === 2 && p.colour === edgeAndShadow().shadowRgb;
+  /** What a call lays, less the shadow's discs. */
+  const lessShadow = (f: (sink: WorldSink) => void, now = 5): string => { const s = sinkOf(now); f(s.sink); return JSON.stringify([s.parts.filter((p) => !isShadow(p)), s.pics]); };
+
+  it('the keg in the air by the form of the scene\'s item (the lead\'s ruling of Dec 7, 2026, 4:20 PM MT: "the keg\'s shadow an item of its own, laid under the bodies with the ring, and the keg in the air over them"): on the form shadow the soft disc alone, on any other the keg, its fuse and its light and no disc; the two together are what kegLob lays', () => {
+    const lob = { id: 7, from: { x: -4, y: 1, up: FACTS.pawUpL }, to: { x: 3, y: 2 }, ringL: RING };
+    for (const t of [0, 0.4, 1]) {
+      const both = sinkOf(5), shadow = sinkOf(5), keg = sinkOf(5), other = sinkOf(5);
+      kegLob(both.sink, held, { ...lob, share: t }, SHADOW);
+      kegPainter('keg_lob', held, () => FACTS)(item({ x2: -4, y2: 1, t, form: KEG_SHADOW_FORM } as never), shadow.sink);
+      kegPainter('keg_lob', held, () => FACTS)(item({ x2: -4, y2: 1, t, form: '' } as never), keg.sink);
+      kegPainter('keg_lob', held, () => FACTS)(item({ x2: -4, y2: 1, t, form: 'another' } as never), other.sink);
+      // the shadow's item: the discs and nothing else
+      expect(shadow.pics.length, `t ${t}: no picture on the form shadow`).toBe(0);
+      expect(shadow.parts.length, `t ${t}: the discs of the shadow`).toBe(KEGS.shadowDiscs);
+      expect(shadow.parts.every(isShadow), `t ${t}`).toBe(true);
+      // the keg's item: no disc of the shadow, and the keg, its fuse and its light
+      expect(keg.parts.filter(isShadow).length, `t ${t}: no disc of the shadow on the keg's item`).toBe(0);
+      expect(keg.pics.some((p) => p.frame === `${KEG_PART}/stand-1`), `t ${t}`).toBe(true);
+      expect(keg.parts.filter((p) => p.shape === 'box').length, `t ${t}: the fuse`).toBe(1);
+      expect(JSON.stringify([other.parts, other.pics]), `t ${t}: any other form is the keg's`).toBe(JSON.stringify([keg.parts, keg.pics]));
+      // together, the shadow first: what one call of kegLob lays
+      expect(JSON.stringify([[...shadow.parts, ...keg.parts], [...shadow.pics, ...keg.pics]]), `t ${t}: the two together`).toBe(JSON.stringify([both.parts, both.pics]));
+    }
+    // the other looks read no form: a keg set on the ground keeps its disc in its own call
+    expect(laid((s) => kegPainter('keg_set', held, () => FACTS)(item({ form: KEG_SHADOW_FORM } as never), s))).toBe(laid((s) => kegPainter('keg_set', held, () => FACTS)(item({}), s)));
+    // where the pack holds no keg, and alone (a sheet's measuring still), the shadow's item lays nothing
+    expect(laid((s) => kegPainter('keg_lob', none, () => FACTS)(item({ t: 0.5, form: KEG_SHADOW_FORM } as never), s))).toBe('[[],[]]');
+    expect(laid((s) => kegPainter('keg_lob', held, () => FACTS, true)(item({ t: 0.5, form: KEG_SHADOW_FORM } as never), s))).toBe('[[],[]]');
+  });
+
   it('each look\'s painter is its own thing on the scene\'s item: the lob from x2, y2 at the paw\'s height, the blast at t of its life, the roll by its front point, its heading and the L flown', () => {
+    // The keg in the air on the scene's item of no form: what kegLob lays less its shadow, which is an item of its own (the clause below).
     expect(laid((s) => kegPainter('keg_lob', held, () => FACTS)(item({ x2: -4, y2: 1, t: 0.4 }), s)))
-      .toBe(laid((s) => { kegLob(s, held, { id: 7, from: { x: -4, y: 1, up: FACTS.pawUpL }, to: { x: 3, y: 2 }, ringL: RING, share: 0.4 }, SHADOW); }));
+      .toBe(lessShadow((s) => { kegLob(s, held, { id: 7, from: { x: -4, y: 1, up: FACTS.pawUpL }, to: { x: 3, y: 2 }, ringL: RING, share: 0.4 }, SHADOW); }));
     expect(laid((s) => kegPainter('keg_set', held, () => FACTS)(item({}), s)))
       .toBe(laid((s) => { kegSet(s, held, { id: 7, at: { x: 3, y: 2 } }, SHADOW); }));
     const life = kegBlastLife(STRIKE);
