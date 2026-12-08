@@ -85,9 +85,9 @@
   {
    "file": "la1-10.webp",
    "width": 2048,
-   "height": 532,
-   "bytes": 831488,
-   "sha256": "6205d0eb13e822051e62cb6bac86f8c31549e09ca6e61dd3b092aad9113199ac",
+   "height": 580,
+   "bytes": 911728,
+   "sha256": "2153592d9b5a5bbf7bb774749a86ad3ec7162bfb17a55c71aa56014b3b99a7b7",
    "group": "body-la1-brigand-quarrelmaster"
   },
   {
@@ -5678,8 +5678,8 @@
   },
   "body-la1-brigand-quarrelmaster/bow-1": {
    "sheet": 10,
-   "x": 972,
-   "y": 456,
+   "x": 1148,
+   "y": 498,
    "w": 151,
    "h": 71,
    "wL": 1.535645,
@@ -5692,13 +5692,13 @@
   },
   "body-la1-brigand-quarrelmaster/bow-2": {
    "sheet": 10,
-   "x": 1384,
-   "y": 457,
-   "w": 149,
+   "x": 1303,
+   "y": 504,
+   "w": 150,
    "h": 71,
-   "wL": 1.510352,
+   "wL": 1.521191,
    "hL": 0.722656,
-   "ax": 0.224402,
+   "ax": 0.229929,
    "ay": 0.3175,
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png"
@@ -5706,41 +5706,83 @@
   },
   "body-la1-brigand-quarrelmaster/bow-3": {
    "sheet": 10,
-   "x": 1531,
-   "y": 374,
-   "w": 144,
-   "h": 79,
-   "wL": 1.459766,
-   "hL": 0.798535,
-   "ax": 0.197525,
-   "ay": 0.28733,
+   "x": 1001,
+   "y": 492,
+   "w": 143,
+   "h": 80,
+   "wL": 1.456152,
+   "hL": 0.812988,
+   "ax": 0.195533,
+   "ay": 0.282222,
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png"
    ]
   },
   "body-la1-brigand-quarrelmaster/bow-4": {
    "sheet": 10,
-   "x": 1102,
-   "y": 366,
-   "w": 141,
-   "h": 86,
-   "wL": 1.434473,
-   "hL": 0.874414,
-   "ax": 0.183375,
-   "ay": 0.262397,
+   "x": 1654,
+   "y": 475,
+   "w": 142,
+   "h": 85,
+   "wL": 1.438086,
+   "hL": 0.859961,
+   "ax": 0.185427,
+   "ay": 0.266807,
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png"
    ]
   },
   "body-la1-brigand-quarrelmaster/bowdown-1": {
    "sheet": 10,
-   "x": 1261,
-   "y": 365,
-   "w": 119,
+   "x": 862,
+   "y": 438,
+   "w": 135,
    "h": 113,
-   "wL": 1.210449,
+   "wL": 1.369434,
    "hL": 1.14541,
-   "ax": 0.235224,
+   "ax": 0.324011,
+   "ay": 0.096215,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
+   ]
+  },
+  "body-la1-brigand-quarrelmaster/bowdown-2": {
+   "sheet": 10,
+   "x": 143,
+   "y": 435,
+   "w": 136,
+   "h": 113,
+   "wL": 1.37666,
+   "hL": 1.14541,
+   "ax": 0.327559,
+   "ay": 0.096215,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
+   ]
+  },
+  "body-la1-brigand-quarrelmaster/bowdown-3": {
+   "sheet": 10,
+   "x": 2,
+   "y": 435,
+   "w": 137,
+   "h": 113,
+   "wL": 1.394727,
+   "hL": 1.14541,
+   "ax": 0.336269,
+   "ay": 0.096215,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
+   ]
+  },
+  "body-la1-brigand-quarrelmaster/bowdown-4": {
+   "sheet": 10,
+   "x": 583,
+   "y": 373,
+   "w": 138,
+   "h": 113,
+   "wL": 1.39834,
+   "hL": 1.14541,
+   "ax": 0.337984,
    "ay": 0.096215,
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
@@ -5748,7 +5790,7 @@
   },
   "body-la1-brigand-quarrelmaster/brace-1": {
    "sheet": 10,
-   "x": 1821,
+   "x": 1123,
    "y": 2,
    "w": 139,
    "h": 182,
@@ -5762,7 +5804,7 @@
   },
   "body-la1-brigand-quarrelmaster/death-1": {
    "sheet": 10,
-   "x": 1651,
+   "x": 174,
    "y": 2,
    "w": 166,
    "h": 182,
@@ -5776,8 +5818,8 @@
   },
   "body-la1-brigand-quarrelmaster/death-2": {
    "sheet": 10,
-   "x": 662,
-   "y": 358,
+   "x": 472,
+   "y": 179,
    "w": 157,
    "h": 147,
    "wL": 1.59707,
@@ -5790,8 +5832,8 @@
   },
   "body-la1-brigand-quarrelmaster/death-3": {
    "sheet": 10,
-   "x": 1834,
-   "y": 451,
+   "x": 862,
+   "y": 362,
    "w": 184,
    "h": 72,
    "wL": 1.864453,
@@ -5804,8 +5846,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-bow-1": {
    "sheet": 10,
-   "x": 1868,
-   "y": 374,
+   "x": 583,
+   "y": 490,
    "w": 153,
    "h": 73,
    "wL": 1.553711,
@@ -5818,13 +5860,13 @@
   },
   "body-la1-brigand-quarrelmaster/edge-bow-2": {
    "sheet": 10,
-   "x": 1679,
-   "y": 451,
+   "x": 1800,
+   "y": 491,
    "w": 151,
    "h": 73,
-   "wL": 1.528418,
+   "wL": 1.535645,
    "hL": 0.744336,
-   "ax": 0.228842,
+   "ax": 0.232471,
    "ay": 0.322816,
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png"
@@ -5832,41 +5874,83 @@
   },
   "body-la1-brigand-quarrelmaster/edge-bow-3": {
    "sheet": 10,
-   "x": 823,
-   "y": 374,
+   "x": 283,
+   "y": 482,
    "w": 145,
-   "h": 81,
-   "wL": 1.474219,
-   "hL": 0.820215,
-   "ax": 0.20049,
-   "ay": 0.292952,
+   "h": 82,
+   "wL": 1.470605,
+   "hL": 0.831055,
+   "ax": 0.198526,
+   "ay": 0.28913,
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png"
    ]
   },
   "body-la1-brigand-quarrelmaster/edge-bow-4": {
    "sheet": 10,
-   "x": 1384,
-   "y": 365,
+   "x": 1507,
+   "y": 475,
    "w": 143,
-   "h": 88,
-   "wL": 1.448926,
-   "hL": 0.89248,
-   "ax": 0.186534,
-   "ay": 0.269231,
+   "h": 87,
+   "wL": 1.456152,
+   "hL": 0.881641,
+   "ax": 0.190571,
+   "ay": 0.272541,
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png"
    ]
   },
   "body-la1-brigand-quarrelmaster/edge-bowdown-1": {
    "sheet": 10,
-   "x": 2,
-   "y": 199,
-   "w": 121,
+   "x": 1050,
+   "y": 374,
+   "w": 137,
    "h": 114,
-   "wL": 1.228516,
+   "wL": 1.391113,
    "hL": 1.159863,
-   "ax": 0.237647,
+   "ax": 0.326753,
+   "ay": 0.101246,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
+   ]
+  },
+  "body-la1-brigand-quarrelmaster/edge-bowdown-2": {
+   "sheet": 10,
+   "x": 1366,
+   "y": 386,
+   "w": 137,
+   "h": 114,
+   "wL": 1.394727,
+   "hL": 1.159863,
+   "ax": 0.328497,
+   "ay": 0.101246,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
+   ]
+  },
+  "body-la1-brigand-quarrelmaster/edge-bowdown-3": {
+   "sheet": 10,
+   "x": 310,
+   "y": 364,
+   "w": 139,
+   "h": 114,
+   "wL": 1.412793,
+   "hL": 1.159863,
+   "ax": 0.337084,
+   "ay": 0.101246,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
+   ]
+  },
+  "body-la1-brigand-quarrelmaster/edge-bowdown-4": {
+   "sheet": 10,
+   "x": 1632,
+   "y": 357,
+   "w": 140,
+   "h": 114,
+   "wL": 1.416406,
+   "hL": 1.159863,
+   "ax": 0.338776,
    "ay": 0.101246,
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
@@ -5874,7 +5958,7 @@
   },
   "body-la1-brigand-quarrelmaster/edge-brace-1": {
    "sheet": 10,
-   "x": 365,
+   "x": 663,
    "y": 2,
    "w": 141,
    "h": 184,
@@ -5888,7 +5972,7 @@
   },
   "body-la1-brigand-quarrelmaster/edge-death-1": {
    "sheet": 10,
-   "x": 864,
+   "x": 2,
    "y": 2,
    "w": 168,
    "h": 183,
@@ -5902,8 +5986,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-death-2": {
    "sheet": 10,
-   "x": 151,
-   "y": 353,
+   "x": 808,
+   "y": 178,
    "w": 159,
    "h": 148,
    "wL": 1.615137,
@@ -5916,8 +6000,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-death-3": {
    "sheet": 10,
-   "x": 1679,
-   "y": 374,
+   "x": 121,
+   "y": 358,
    "w": 185,
    "h": 73,
    "wL": 1.878906,
@@ -5930,8 +6014,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-entry-1": {
    "sheet": 10,
-   "x": 1261,
-   "y": 189,
+   "x": 344,
+   "y": 2,
    "w": 156,
    "h": 172,
    "wL": 1.579004,
@@ -5944,8 +6028,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-entry-2": {
    "sheet": 10,
-   "x": 314,
-   "y": 364,
+   "x": 1896,
+   "y": 344,
    "w": 142,
    "h": 143,
    "wL": 1.441699,
@@ -5958,8 +6042,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-entry-3": {
    "sheet": 10,
-   "x": 523,
-   "y": 190,
+   "x": 174,
+   "y": 188,
    "w": 135,
    "h": 166,
    "wL": 1.373047,
@@ -5972,7 +6056,7 @@
   },
   "body-la1-brigand-quarrelmaster/edge-flinch-1": {
    "sheet": 10,
-   "x": 2,
+   "x": 1266,
    "y": 2,
    "w": 121,
    "h": 193,
@@ -5986,8 +6070,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-hood-1": {
    "sheet": 10,
-   "x": 2004,
-   "y": 2,
+   "x": 753,
+   "y": 190,
    "w": 36,
    "h": 26,
    "wL": 0.368555,
@@ -6000,7 +6084,7 @@
   },
   "body-la1-brigand-quarrelmaster/edge-move-1": {
    "sheet": 10,
-   "x": 1166,
+   "x": 1773,
    "y": 2,
    "w": 125,
    "h": 183,
@@ -6014,8 +6098,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-move-2": {
    "sheet": 10,
-   "x": 250,
-   "y": 2,
+   "x": 1781,
+   "y": 189,
    "w": 111,
    "h": 186,
    "wL": 1.130957,
@@ -6028,7 +6112,7 @@
   },
   "body-la1-brigand-quarrelmaster/edge-move-3": {
    "sheet": 10,
-   "x": 1907,
+   "x": 1099,
    "y": 188,
    "w": 118,
    "h": 182,
@@ -6042,8 +6126,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-move-4": {
    "sheet": 10,
-   "x": 753,
-   "y": 2,
+   "x": 472,
+   "y": 330,
    "w": 107,
    "h": 184,
    "wL": 1.087598,
@@ -6056,8 +6140,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-open-1": {
    "sheet": 10,
-   "x": 1102,
-   "y": 189,
+   "x": 504,
+   "y": 2,
    "w": 155,
    "h": 173,
    "wL": 1.568164,
@@ -6070,8 +6154,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-open-2": {
    "sheet": 10,
-   "x": 127,
-   "y": 198,
+   "x": 1896,
+   "y": 189,
    "w": 146,
    "h": 151,
    "wL": 1.485059,
@@ -6084,7 +6168,7 @@
   },
   "body-la1-brigand-quarrelmaster/edge-rest-1": {
    "sheet": 10,
-   "x": 510,
+   "x": 1514,
    "y": 2,
    "w": 125,
    "h": 184,
@@ -6098,8 +6182,8 @@
   },
   "body-la1-brigand-quarrelmaster/edge-rest-2": {
    "sheet": 10,
-   "x": 1423,
-   "y": 2,
+   "x": 2,
+   "y": 189,
    "w": 115,
    "h": 183,
    "wL": 1.16709,
@@ -6112,7 +6196,7 @@
   },
   "body-la1-brigand-quarrelmaster/edge-rest-3": {
    "sheet": 10,
-   "x": 1036,
+   "x": 1643,
    "y": 2,
    "w": 126,
    "h": 183,
@@ -6126,8 +6210,8 @@
   },
   "body-la1-brigand-quarrelmaster/entry-1": {
    "sheet": 10,
-   "x": 365,
-   "y": 190,
+   "x": 965,
+   "y": 2,
    "w": 154,
    "h": 170,
    "wL": 1.560938,
@@ -6140,8 +6224,8 @@
   },
   "body-la1-brigand-quarrelmaster/entry-2": {
    "sheet": 10,
-   "x": 460,
-   "y": 364,
+   "x": 1221,
+   "y": 352,
    "w": 141,
    "h": 142,
    "wL": 1.427246,
@@ -6154,8 +6238,8 @@
   },
   "body-la1-brigand-quarrelmaster/entry-3": {
    "sheet": 10,
-   "x": 662,
-   "y": 190,
+   "x": 1643,
+   "y": 189,
    "w": 134,
    "h": 164,
    "wL": 1.35498,
@@ -6168,7 +6252,7 @@
   },
   "body-la1-brigand-quarrelmaster/flinch-1": {
    "sheet": 10,
-   "x": 127,
+   "x": 1391,
    "y": 2,
    "w": 119,
    "h": 192,
@@ -6182,8 +6266,8 @@
   },
   "body-la1-brigand-quarrelmaster/hood-1": {
    "sheet": 10,
-   "x": 1964,
-   "y": 2,
+   "x": 121,
+   "y": 189,
    "w": 36,
    "h": 37,
    "wL": 0.364941,
@@ -6196,8 +6280,8 @@
   },
   "body-la1-brigand-quarrelmaster/move-1": {
    "sheet": 10,
-   "x": 1651,
-   "y": 188,
+   "x": 971,
+   "y": 176,
    "w": 124,
    "h": 182,
    "wL": 1.253809,
@@ -6210,8 +6294,8 @@
   },
   "body-la1-brigand-quarrelmaster/move-2": {
    "sheet": 10,
-   "x": 639,
-   "y": 2,
+   "x": 1391,
+   "y": 198,
    "w": 110,
    "h": 184,
    "wL": 1.112891,
@@ -6224,8 +6308,8 @@
   },
   "body-la1-brigand-quarrelmaster/move-3": {
    "sheet": 10,
-   "x": 982,
-   "y": 189,
+   "x": 633,
+   "y": 190,
    "w": 116,
    "h": 179,
    "wL": 1.181543,
@@ -6238,8 +6322,8 @@
   },
   "body-la1-brigand-quarrelmaster/move-4": {
    "sheet": 10,
-   "x": 1542,
-   "y": 2,
+   "x": 753,
+   "y": 330,
    "w": 105,
    "h": 183,
    "wL": 1.069531,
@@ -6252,8 +6336,8 @@
   },
   "body-la1-brigand-quarrelmaster/open-1": {
    "sheet": 10,
-   "x": 1421,
-   "y": 189,
+   "x": 808,
+   "y": 2,
    "w": 153,
    "h": 172,
    "wL": 1.553711,
@@ -6266,8 +6350,8 @@
   },
   "body-la1-brigand-quarrelmaster/open-2": {
    "sheet": 10,
-   "x": 2,
-   "y": 353,
+   "x": 1221,
+   "y": 199,
    "w": 145,
    "h": 149,
    "wL": 1.470605,
@@ -6280,7 +6364,7 @@
   },
   "body-la1-brigand-quarrelmaster/rest-1": {
    "sheet": 10,
-   "x": 1295,
+   "x": 1902,
    "y": 2,
    "w": 124,
    "h": 183,
@@ -6294,8 +6378,8 @@
   },
   "body-la1-brigand-quarrelmaster/rest-2": {
    "sheet": 10,
-   "x": 864,
-   "y": 189,
+   "x": 1514,
+   "y": 190,
    "w": 114,
    "h": 181,
    "wL": 1.152637,
@@ -6308,8 +6392,8 @@
   },
   "body-la1-brigand-quarrelmaster/rest-3": {
    "sheet": 10,
-   "x": 1779,
-   "y": 188,
+   "x": 344,
+   "y": 178,
    "w": 124,
    "h": 182,
    "wL": 1.261035,
@@ -32800,7 +32884,10 @@
      "body-la1-brigand-quarrelmaster/bow-4"
     ],
     "bowdown": [
-     "body-la1-brigand-quarrelmaster/bowdown-1"
+     "body-la1-brigand-quarrelmaster/bowdown-1",
+     "body-la1-brigand-quarrelmaster/bowdown-2",
+     "body-la1-brigand-quarrelmaster/bowdown-3",
+     "body-la1-brigand-quarrelmaster/bowdown-4"
     ],
     "hood": [
      "body-la1-brigand-quarrelmaster/hood-1"
@@ -34786,10 +34873,13 @@
   "assets-src/body-la1-brigand-crossbowman/baked/windup-3.png": "136416c0e382ed537d75327b46f2c8fe1aae6bfc5953ddeedad6b7728f301975",
   "assets-src/body-la1-brigand-crossbowman/part.json": "e108833d9e3b31a7e8e39538bdff742decea3a93d36e63a2b0822512d52d01e4",
   "assets-src/body-la1-brigand-quarrelmaster/edge/bow-1.png": "8baff28add6d99c07a732942ebbd8eb689d073d9897046680a7310c3e470f761",
-  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-2.png": "54ec329262a15fb98d041dfd1cd60d874b242af98ef447e0d6ab81a497e340a7",
-  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-3.png": "8248cb976a0d13e5b1dd13478845a941910bda2da826f42219f472ca62234de2",
-  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-4.png": "80473c48cd99780ccde8d2962215769c6fdf3588a7f2e77cf8a914b7e4d32051",
-  "assets-src/body-la1-brigand-quarrelmaster/edge/bowdown-1.png": "b8ac397fe9b995789976cd7660b4353e1c59e6b247e42a8eb96c6b86c6670f93",
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-2.png": "434b0b710edace49b08f26ce3b91a50b354f00230de5a650b42dfa0515be9d13",
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-3.png": "a007ba0938fe271e5040e67b0931ee6c357fd8471db7edbef4a5533b8c50127b",
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bow-4.png": "42aaf77b3c1b3e58dbc780b4b5eba3b2fa579cfee0a19ec34297a6dd93a0a28c",
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bowdown-1.png": "f805c709a926b7aa26f4e2f0c5614a64c7e41cf0258d65d706d4f0ffa22a497e",
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bowdown-2.png": "973b72c6ae75ec9f8122e0ab9c1ae50b1798ac4b099e2e46ad7ebacdfd12d811",
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bowdown-3.png": "c9f8bb619b9ab35ce9b38be2c2d527f20c55135d2a637c7556f43df31070451c",
+  "assets-src/body-la1-brigand-quarrelmaster/edge/bowdown-4.png": "4cb87e40daceaa1bfa6dd73aaf042b816325393da6734f77f69c15d4893dabd2",
   "assets-src/body-la1-brigand-quarrelmaster/edge/brace-1.png": "d52708f6da3439f3e1f6cb3b7b2edf352bcaf3666de2c061f240273183e123e1",
   "assets-src/body-la1-brigand-quarrelmaster/edge/death-1.png": "f0aa794c2fa0cc0959b332b33e0f8676027c6bceeb6e4fa8308dbd77234144c8",
   "assets-src/body-la1-brigand-quarrelmaster/edge/death-2.png": "4c82f96c2ea3ab1cb9848c24a86732e68c97c58e11290c12cf62f17e3ed2dcf6",
@@ -34825,13 +34915,16 @@
   "assets-src/body-la1-brigand-quarrelmaster/keys/rest-2.png": "052348ef589f312557421d2fd7e81207ca4bd3210187975c0a1ce7c8984ad972",
   "assets-src/body-la1-brigand-quarrelmaster/keys/rest-3.png": "0943f517b55c3f6032e50958ed5ccede67bdaa3b110c5c31ac5aa2bf98179bdb",
   "assets-src/body-la1-brigand-quarrelmaster/layers/body.png": "8057e59e59e5ba3dcabab845140006315eeb6ec1b480e96b8c7f1dbc48cb3ecb",
-  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-2.png": "1f7ebf55b0712285ce9be31585b790e193428b91829038b685be81d9a14e1170",
-  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-3.png": "38d3e4c5822b7d1e0597d68d4bf1fb58957e9d8b3d2ba37e0214b9338ac4a511",
-  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-4.png": "9102e04d723d9af9338bc8c2a408f3fb10a4acd5d0220b7d620e4e32744b6d90",
-  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-down.png": "6c24d51b5eef2c6de83cbe9ee1d8f60e3e7e72b93a08fd0c28d5e2c0b78fab60",
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-2.png": "9e8b5cbcd2bd786a19d052aea54d04933f1436af6d10c832901594319fc827cf",
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-3.png": "bc805e483f3872be66cc29da332b5975d1bf9da611f77c4cbf8debdf0f1e101f",
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-4.png": "8b3cb4fe78b0f8caa08a3ac63678dc0a63f88b0babc832b227ebc26bf0ca174f",
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-down-1.png": "f41b72d5952580f311d8d6cc672d335d261ec451da8707221f7495a180226148",
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-down-2.png": "bae977d4664def29322a05616a10b570bd0c9b3a4f5d80e5dc1dee93ad4b0d09",
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-down-3.png": "391364e0db9f207860b6f3b7eef5e103acf969a4e0e8e7dbdc4a3f4aaeff56b2",
+  "assets-src/body-la1-brigand-quarrelmaster/layers/bow-down-4.png": "fe03456361475e8f609b2e83a6faebb23b79ec4539c73bd72eefdfd58aa974e3",
   "assets-src/body-la1-brigand-quarrelmaster/layers/bow.png": "723ee2e522df800d5771ed6418fc73c6a18d9274a3be74b9c2131f6878f761ca",
   "assets-src/body-la1-brigand-quarrelmaster/layers/hood.png": "7f9da6a245c393b87a951d00ccecd0fa048c728dd86a245dcead0485c9c2f8e3",
-  "assets-src/body-la1-brigand-quarrelmaster/part.json": "203f725e3c5e3915a3085645f40ca732ae7279529185291b35294dd0e75ef95e",
+  "assets-src/body-la1-brigand-quarrelmaster/part.json": "9e3e56f8dfccd9949805a98d679472160f9b16a2a2749a064e3b434d9a006062",
   "assets-src/body-la1-camp-looter/baked/arrival-1.png": "bc910560abda7399cd22e404b10efdb8c490985b429c5a2fa1b21b955570de2f",
   "assets-src/body-la1-camp-looter/baked/arrival-2.png": "e41bc0c03c0a79e3e70f1ed60b0ec72cfa0577e7b14a6bb7562911c4a184c7e6",
   "assets-src/body-la1-camp-looter/baked/arrival-3.png": "c859f0d8a35995a03c1b2e9cb09e96c91a1336c1785fbcc69f480d915cd16646",
@@ -36953,7 +37046,7 @@
    "sheets": [
     10
    ],
-   "memoryBytes": 4358144
+   "memoryBytes": 4751360
   },
   "body-la1-camp-looter": {
    "parts": [
@@ -37147,5 +37240,5 @@
    "memoryBytes": 753664
   }
  },
- "memoryBytes": 194603152
+ "memoryBytes": 194996368
 }
