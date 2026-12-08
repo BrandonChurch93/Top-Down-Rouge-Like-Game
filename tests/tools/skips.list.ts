@@ -55,6 +55,11 @@
 // (c03d26d4, aeb08e57, 69042cf9, de7a4605, by their titles) and confirmed by no owner yet; what lifts them
 // is UNKNOWN.
 //
+// ADDED (Dec 8, 2026, the bodies builder, with his one stored ride recorded anew on the head of round T60,
+// 5264aa07, by the lead's order of 3:11 PM MT): 1 place new: a fails of tests/world/bodies/ice-phial, the test
+// that holds the ride's sum in the Phial's record. The record is made anew, and the row goes out, on the head
+// that holds the capture builder's rides recorded anew.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -163,6 +168,7 @@ export const KEPT = [
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'is the frames\\\' reach with the code\\\'s stretch and lean, key by key, and no pose of the painter draws above it', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'answers by look and form, read at the asking, and grows with a body the rules made larger', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/crest-stays.test.ts', how: 'it.skipIf', name: 'names a place for the leg in each key where a foreleg passes under the jaw (O421)', owner: 'bodies_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/world/bodies/ice-phial.test.ts', how: 'it.fails', name: 'THE SIDEWAYS PHONE\\\'S FREEZE IS OF THE MEASURE\\\'S OWN RIDE, a file of the bodies\\\' own folder that the record holds by its sum: a ride made anew is red here until it is measured again', owner: 'bodies_builder', lifts: 'the head of round T60 that holds the capture builder\'s rides recorded anew: the Phial\'s record made anew there' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'holds, as an elite, its regular\\\'s keys and the tool\\\'s files byte for byte, but for the clips of its own', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'THE ELITE OGRE-KNIGHT RISES FROM HIS BLOW IN THE ORDER 2, 1, 3 of his regular\\\'s recovery (ruling E): the head only rises', owner: 'bodies_builder', lifts: 'UNKNOWN' },
