@@ -1,0 +1,235 @@
+{
+ "before": "e07e912b3d09e24d1c0da5d29a12dcb6e8dea33a",
+ "code": "bd602b0d677e565c3c7a3d5a6fc7c01c10eecca4",
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "sheets": [
+  {
+   "window": "wide",
+   "replay": "la1-4-all-seed-20261202-wide.json",
+   "from": 13185,
+   "ticks": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "differs": {
+    "0": 85,
+    "2": 112,
+    "4": 159,
+    "6": 207
+   },
+   "strongly": {
+    "0": 39,
+    "2": 64,
+    "4": 76,
+    "6": 104
+   },
+   "outside": {
+    "0": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0
+   },
+   "spot": [
+    61,
+    66,
+    87,
+    88
+   ],
+   "stills": [
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13185-wide.png",
+     "sha256": "072a6cda2a3440437e1a9c43a67adb00bfb6f2fc354acb51cf6a69998b9723eb",
+     "tick": 0,
+     "step": 13185,
+     "frame": "bow-1",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13187-wide.png",
+     "sha256": "7eb325eb27fdb4d2ba0d79312c5ac0152aa690bac66eeae942a04698e0b756d5",
+     "tick": 2,
+     "step": 13187,
+     "frame": "bow-2",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13189-wide.png",
+     "sha256": "5509a5dde14cab8ba595bd7c64dbe2a7bfb9ce439f1c321fb237efb0fdce7110",
+     "tick": 4,
+     "step": 13189,
+     "frame": "bow-3",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13191-wide.png",
+     "sha256": "b0164ee4970f6b0c9f50774bafef1da09f3bcbd00aacadc13f38d1b174822832",
+     "tick": 6,
+     "step": 13191,
+     "frame": "bow-4",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13185-wide.png",
+     "sha256": "082dbfa0887e0ef7903452bc2c016a9613fd8bc29663db8e548049c3c89a9fa2",
+     "tick": 0,
+     "step": 13185,
+     "frame": "bow-1",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13187-wide.png",
+     "sha256": "7a88f148c124413a5fbd2a345876996009c5e1d5e6ee857d5d21ec65701a11ba",
+     "tick": 2,
+     "step": 13187,
+     "frame": "bow-2",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13189-wide.png",
+     "sha256": "36b4217df31cee3754c9f50afdf61bccc1d0cd21a4a31d8e3205f58584ca909b",
+     "tick": 4,
+     "step": 13189,
+     "frame": "bow-3",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13191-wide.png",
+     "sha256": "2aa899e9850dbfcb777c1a8d25eb1f3d806fea480e5f7f052f10a706116562b2",
+     "tick": 6,
+     "step": 13191,
+     "frame": "bow-4",
+     "word": "recovery"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint wired, before and after in the game computer - 2004x844.jpg",
+   "width": 2004,
+   "height": 844,
+   "bytes": 603021,
+   "sha256": "ef54c1a1ca2f94acdb808805fb1284f5ca63f6938515b9fb5315211285d8c2f3"
+  },
+  {
+   "window": "phoneUpright",
+   "replay": "la1-4-all-seed-20261202-phone-upright.json",
+   "from": 13225,
+   "ticks": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "differs": {
+    "0": 193,
+    "2": 244,
+    "4": 353,
+    "6": 461
+   },
+   "strongly": {
+    "0": 90,
+    "2": 132,
+    "4": 183,
+    "6": 218
+   },
+   "outside": {
+    "0": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0
+   },
+   "spot": [
+    83,
+    92,
+    124,
+    125
+   ],
+   "stills": [
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13225-phoneUpright.png",
+     "sha256": "cd2751c6e93a55097d19374b07dbb35a6a85575f9ca343a551e861a8be3349c9",
+     "tick": 0,
+     "step": 13225,
+     "frame": "bow-1",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13227-phoneUpright.png",
+     "sha256": "7d30834399dec75bfe6716d95b51fd93c8c4bc15a5e3b9c2be19e2b559caacf6",
+     "tick": 2,
+     "step": 13227,
+     "frame": "bow-2",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13229-phoneUpright.png",
+     "sha256": "c4bbb0f08d55d7beb57ba420f9bfd3646dbbb460639fe317e445392875124e96",
+     "tick": 4,
+     "step": 13229,
+     "frame": "bow-3",
+     "word": "recovery"
+    },
+    {
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13231-phoneUpright.png",
+     "sha256": "231256c802a297654c781fda86feaadc690b92687f6a893b03973e7c25199b00",
+     "tick": 6,
+     "step": 13231,
+     "frame": "bow-4",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13225-phoneUpright.png",
+     "sha256": "d0267b6baf05b629adbe6d48c209e78aeb4a2693fc548ffc5b3d1efb08a7e95c",
+     "tick": 0,
+     "step": 13225,
+     "frame": "bow-1",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13227-phoneUpright.png",
+     "sha256": "92b6dd6f2914460328933c67fe67cda5e3c9c7d5a988b75a4a9c918cfebb254d",
+     "tick": 2,
+     "step": 13227,
+     "frame": "bow-2",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13229-phoneUpright.png",
+     "sha256": "aa1c2a6d37200c58205ec45fff99eb1551a6516e9b7883b7cfcdb3d0bf936053",
+     "tick": 4,
+     "step": 13229,
+     "frame": "bow-3",
+     "word": "recovery"
+    },
+    {
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13231-phoneUpright.png",
+     "sha256": "7b1802027cb13a373a89543430cacfd1c9f4cc97d68c7b416fb55c48203a738e",
+     "tick": 6,
+     "step": 13231,
+     "frame": "bow-4",
+     "word": "recovery"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint wired, before and after in the game upright phone - 2756x954.jpg",
+   "width": 2756,
+   "height": 954,
+   "bytes": 824068,
+   "sha256": "574f0327f82be414e1cb84e86b91b5b57c21040aec83367b6f82aeb3337025e0"
+  }
+ ]
+}

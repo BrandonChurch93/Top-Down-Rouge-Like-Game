@@ -65,7 +65,34 @@
     },
     {
       "name": "dreadbowdown-1",
-      "file": "layers/dreadbow-down.png",
+      "file": "layers/dreadbow-down-1.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbowdown-2",
+      "file": "layers/dreadbow-down-2.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbowdown-3",
+      "file": "layers/dreadbow-down-3.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbowdown-4",
+      "file": "layers/dreadbow-down-4.png",
       "from": "original/t1_dread_aim_down.png",
       "anchor": [
         630.8,
@@ -141,6 +168,33 @@
         630.8,
         485.5
       ]
+    },
+    {
+      "name": "edge-dreadbowdown-2",
+      "file": "edge/dreadbowdown-2.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreadbowdown-3",
+      "file": "edge/dreadbowdown-3.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreadbowdown-4",
+      "file": "edge/dreadbowdown-4.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
     }
   ],
   "sets": {
@@ -160,7 +214,10 @@
       "dreadbow-4"
     ],
     "dreadbowdown": [
-      "dreadbowdown-1"
+      "dreadbowdown-1",
+      "dreadbowdown-2",
+      "dreadbowdown-3",
+      "dreadbowdown-4"
     ]
   }
 }
