@@ -122,6 +122,11 @@ export interface AppGame extends Game {
    */
   drawn(part: string): { y: number; alpha: number }[];
   /**
+   * Every making of the hand's painting ahead since the page began (src/app/hand-ahead.ts), for a check of the
+   * built page: the rules' step it fell at, whether the ride's clock ran in its picture, whether the hand stood.
+   */
+  aheadLaid(): { step: number; clocked: boolean; hand: boolean }[];
+  /**
    * The key caps drawn on the controls of the screen laid, each by its control's id and the cap's part of the
    * kit (src/ui/tail-plates.json `caps`: a key of the keyboard, a button of the controller). A door for the
    * checks (tests/app/banish-panel-check.mjs): it changes nothing.
@@ -1141,6 +1146,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * the review) and a ride that has ended make nothing ahead.
    */
   const aheadRule = createHandAhead();
+  /** Every making, for the door of the same name. */
+  const aheadLaid: { step: number; clocked: boolean; hand: boolean }[] = [];
   /**
    * This picture took a frame from the ride's clock: the rules are stepped in it (said by the loop at each
    * picture, by its `step` or its `idle`). A driven page has no clock: its steps are made by `advance`, between
@@ -1164,6 +1171,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
     if (widthsOwed() !== null) return;
     aheadRule.made(told);
+    aheadLaid.push({ step: state!.clock.tick, clocked: told.clocked, hand: told.hand });
     painter.ahead(ahead, () => stage!.renderer.render(root));
   }
 
@@ -1916,6 +1924,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
+    aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
     capsShown() {
       refresh();
