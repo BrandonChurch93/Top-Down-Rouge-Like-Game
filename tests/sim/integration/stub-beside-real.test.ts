@@ -16,12 +16,19 @@
 //    the contract cannot hold. A test that needs a body's size or health lays the real enemies.
 //  - NAMED: the stub bears a name the data does not hold (the tests of every module spawn the body `none`
 //    on it); the real one throws. The stub moves no body to a free place and draws no stream.
+//
+// ENEMIES.KILL AND ENEMIES.REMOVE (THE READ, E2 and E3; the real ones: src/sim/enemies/index.ts, kill, remove).
+//  - THE SAME: the body is marked gone, a kill leaves it no health, counts in stats.kills and in the minute's
+//    kills, tells `enemyKilled` once and writes the record of its leaving (state.departed, credit true); a
+//    body killed twice is counted once; a removal writes the record with no credit and tells no kill.
+//  - NAMED: the stub drops nothing (no gem, no coin, no chest), plays no card of a death and lets no hand
+//    go: it holds no hand. A test that needs a death's drop lays the real enemies and the real field.
 // No number of the game is typed: the lengths are the knight's own body and the share is a setting of the
 // plan. This file is not about the view: its beds are laid at a view of 1 by name (ZOOM_NONE).
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { RULE_STREAMS, ZOOM_NONE, buildModules, makeFixture, stubModules } from '../../../src/sim/index';
-import type { Enemy, EnemyForm, Fixture, Modules, SimEvent } from '../../../src/sim/index';
+import type { Departure, Enemy, EnemyForm, Fixture, Modules, RemoveHow, SimEvent } from '../../../src/sim/index';
 import { readLimit } from './limits';
 
 readLimit();
@@ -154,5 +161,109 @@ describe('enemies.spawn: the stub beside the real module', () => {
     const [stub, real] = BEDS.map((b) => born(b.modules(), 'regular'));
     expect(stub!.draws).toBe(NONE);
     expect(real!.draws).toBeGreaterThan(NONE);
+  });
+});
+
+type Left = { e: Enemy; told: SimEvent[]; kills: number; byMinute: number[]; departed: Departure[]; dropped: number };
+
+/** The same body on a fresh bed, then `leave` asked of the module; what a caller may read after it. */
+function left(modules: Modules, form: EnemyForm, leave: (f: Fixture, id: number) => void): Left {
+  const f = bed(modules);
+  const at = f.state.rider.pos;
+  const e = f.modules.enemies.spawn(f.state, f.ctx, { body: aBody(f), form, pos: { x: at.x + OFF * BODY, y: at.y }, hpMult: SHARE, hp: null, slot: NO_SLOT });
+  const before = f.ctx.events.length;
+  leave(f, e.id);
+  return {
+    e, told: f.ctx.events.slice(before).filter((event) => event.type === 'enemyKilled'), kills: f.state.stats.kills,
+    byMinute: [...f.state.stats.killsByMinute], departed: f.state.departed.map((d) => ({ ...d })),
+    dropped: f.state.field.gems.length + f.state.field.coins.length + f.state.field.chests.length,
+  };
+}
+
+/** A kill no weapon dealt (the contract's kill takes a null), asked `times` over. */
+function killed(times: number): (f: Fixture, id: number) => void {
+  return (f, id) => {
+    for (let k = NONE; k < times; k += ONE) f.modules.enemies.kill(f.state, f.ctx, id, null);
+  };
+}
+
+/** A leaving that is no kill. */
+function removed(how: RemoveHow): (f: Fixture, id: number) => void {
+  return (f, id) => f.modules.enemies.remove(f.state, f.ctx, id, how);
+}
+
+describe('enemies.kill: the stub beside the real module', () => {
+  it('the word of its death: the stub tells `enemyKilled` once, with what the real one tells', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', killed(ONE)));
+    expect(real!.told.length).toBe(ONE);
+    expect(stub!.told).toEqual(real!.told);
+  });
+
+  it('the kill is counted in stats.kills on both', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', killed(ONE)));
+    expect(real!.kills).toBe(ONE);
+    expect(stub!.kills).toBe(real!.kills);
+  });
+
+  it('the kill is counted in its minute on both', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', killed(ONE)));
+    expect(real!.byMinute.length).toBeGreaterThan(NONE);
+    expect(stub!.byMinute).toEqual(real!.byMinute);
+  });
+
+  it('the record of its leaving is written on both, the same, with the credit of a kill', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', killed(ONE)));
+    expect(real!.departed.length).toBe(ONE);
+    expect(real!.departed[NONE]!.credit).toBe(true);
+    expect(stub!.departed).toEqual(real!.departed);
+  });
+
+  it('the body is gone and has no health left, on both', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', killed(ONE)));
+    expect({ gone: real!.e.gone, hp: real!.e.hp }).toEqual({ gone: true, hp: NONE });
+    expect({ gone: stub!.e.gone, hp: stub!.e.hp }).toEqual({ gone: real!.e.gone, hp: real!.e.hp });
+  });
+
+  it('a body killed twice is counted, told and recorded once, on both', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', killed(ONE + ONE)));
+    expect({ kills: real!.kills, told: real!.told.length, departed: real!.departed.length }).toEqual({ kills: ONE, told: ONE, departed: ONE });
+    expect({ kills: stub!.kills, told: stub!.told.length, departed: stub!.departed.length })
+      .toEqual({ kills: real!.kills, told: real!.told.length, departed: real!.departed.length });
+  });
+
+  it('named: the stub drops nothing for a body of the waves; the real one drops with the real field', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'regular', killed(ONE)));
+    expect(stub!.dropped).toBe(NONE);
+    expect(real!.dropped).toBeGreaterThan(NONE);
+  });
+});
+
+describe('enemies.remove: the stub beside the real module', () => {
+  it('the record of its leaving is written on both, the same, with no credit', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', removed('faded')));
+    expect(real!.departed.length).toBe(ONE);
+    expect(real!.departed[NONE]!.credit).toBe(false);
+    expect(stub!.departed).toEqual(real!.departed);
+  });
+
+  it('a removal tells no kill and counts none, on both', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', removed('faded')));
+    expect({ told: real!.told.length, kills: real!.kills }).toEqual({ told: NONE, kills: NONE });
+    expect({ told: stub!.told.length, kills: stub!.kills }).toEqual({ told: real!.told.length, kills: real!.kills });
+  });
+
+  it('the body is gone, on both', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', removed('faded')));
+    expect(real!.e.gone).toBe(true);
+    expect(stub!.e.gone).toBe(real!.e.gone);
+  });
+
+  it('a body removed twice is recorded once, on both', () => {
+    const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', (f, id) => {
+      removed('faded')(f, id);
+      removed('faded')(f, id);
+    }));
+    expect(real!.departed.length).toBe(ONE);
+    expect(stub!.departed.length).toBe(real!.departed.length);
   });
 });
