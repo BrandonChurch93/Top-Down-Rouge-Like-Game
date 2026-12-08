@@ -1,5 +1,139 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 92 WITH THE REAL READER (the lead's order of 10:27 PM MT): THE READER 72622092 IS MERGED ONCE UNDER THE TIP, THE CHECK READS THE CONTRACT'S toldBlows, EVERY FIGURE IS MEASURED ANEW. THE REAL READER TURNS NO LOCK ON 59 RIDES; NO SHOT ENTRY AND NO BODY TWICE STOOD AT ANY LOCK. src/data/MANIFEST.json MOVES BY THE MERGE ALONE, AND BY IT EVERY STORED RIDE IS REFUSED
+
+WRITTEN 11:16 PM MT, Dec 7, 2026 (the clock read). THE HEAD: agent/boss-39, this report over
+a30d5dc6eff5421a6d0b49d078fbd7e22765ebe2. Over J 92 as handed (0022c6b4) it holds two commits: 5e5076a0, the
+ONE merge of the reader 72622092f67f525090119f8386c45e99ac60854b under the tip (automatic, no conflict; fetched
+by its full sha with 5,300 MB free; never rebased, never forced), and a30d5dc6 (src/sim/boss/index.ts,
+tests/sim/boss/wayout-others.test.ts). Against 72622092 the tree differs in five paths, all mine:
+src/sim/boss/index.ts, tests/sim/boss/kept-turn.test.ts, tests/sim/boss/wayout-others.test.ts,
+tests/sim/boss/wayout-caught-fights.test.ts and this report (`git diff --name-status 72622092 HEAD`).
+src/data/MANIFEST.json: MOVED BY THE MERGE ALONE (72622092's a3434cc0a, views.json); `git diff --quiet 72622092
+HEAD -- src/data` says src/data is the reader's, to the byte. No stored ride written. NOTHING SENT TO A.
+Every figure marked MEASURED was run on a30d5dc6's tree; every figure marked STATED (scratch) is of a plain
+copy of that tree, not committed (/tmp/q12/scr5), with a switch laid in index.ts that asks every lock in six
+readings (main, J 89, S, D, and D and S with no blow to come read) and plays the one named.
+
+WHAT COMES FIRST:
+1. EVERY STORED RIDE IS REFUSED ON THIS BASE, BY THE DATA SET, NOT BY A RULE. MEASURED: tests/capture/
+   players-ride.test.ts, 29 tests, 26 failed: each of the 17 stored rides "refused (ReplayDataSetError): This
+   replay was made on the data set 136ea754...; the data set here is facc23d8.... It is refused and not
+   played", and 9 clauses of the guard that are built on a stored ride. It is the merge's: the same file on a
+   plain copy of the tree with my paths set back to 72622092's gave 26 failed | 3 passed (29) (10:59 PM;
+   MEASURED on a copy, not on a checkout of that sha). Played past the guard (scratch), each of the 17 differs
+   from its recording at checkpoint 1, step 0 (rideStart), under every reading, main's own among them. So all
+   17 are to be made anew at the cut of that round whatever my rule does, and "which ride moves by what"
+   below is said against the same inputs ridden under main's reading ON THIS BASE, checkpoint by checkpoint.
+2. THE REAL READER TURNS NO LOCK (STATED, scratch; the finding the lead carries to Brandon holds with the
+   real reader under it). 59 rides under D with the reader read: 17 stored, the bed's 16, land 1's 26. A blow
+   to come stood beside 196 locks, 214 entries in all, every one read by its ticks. Locks whose first asking,
+   or whose answer, it turned: 0. Locks where it moved the KEPT PLACE alone: 104. Every figure of fights
+   (locks, askings, refused, plain attacks, rests, own hits, own harm) is the same with the reader as
+   without it, on all 59.
+3. D'S COUNT (how often a SHOT entry turns a lock; one ownerId more than once): 0 OF 0 MET. No entry of a
+   Skirmisher's hand stood at any lock of the 59 rides, and no ownerId stood twice at a lock. The entries
+   met: Swarmer's Hook (sector) 142, Heavy Shieldbearer's Shield Shove (sector) 53, Pack Flanker's Cut-in
+   (capsule, the LANE entry) 19. The Warlord's guards are Swarmer, Pack Flanker and Heavy Shieldbearer
+   (src/sim/boss/warlord.ts l.113), so a shot can come only from a regular left on the field, and none was
+   in its tell at a lock. So the count is of nothing met and says nothing of a shot. What holds it: the clause
+   "every entry of the list is read, and one body may stand in it more than once" (wayout-others.test.ts
+   l.380), red under the mutant that reads the first entry alone (N10).
+
+WHAT THE REV HOLDS (a30d5dc6):
+- src/sim/boss/index.ts l.1307 to l.1315: the list is `ctx.modules.enemies.toldBlows?.(state, ctx)`, the
+  contract's own call (src/sim/contract/modules.ts l.781; ToldBlow l.146); the local text of the type, the
+  cast and the OWED note are gone. An entry under the fight's own body is left out, as the contract says
+  (modules.ts l.776 to l.777). No rule moves by it: the same entries are read the same way.
+- farFrom (l.1212): its comment says why its last word is reached by no shape (D10, below).
+- tests/sim/boss/wayout-others.test.ts: the stub's list is typed by the contract's ToldBlow (l.112), no cast.
+  THE CLAUSE THAT WAS l.340 (now l.334), LOOKED AT AGAIN: it stands as written. The fixture's enemies are the
+  contract's stubs (tests/sim/boss/helpers.ts l.54), which have no such call; the clause asks that outright
+  (`toBeUndefined`) and that he is aimed at. The real module has the call; the clause is of a module that
+  has none, which the contract allows (`toldBlows?`).
+
+THE MUTANT D10 (the lead's order: one clause red first, or one line why not): NO CLAUSE; NO FIGHT CAN LAY SUCH
+A SHAPE. farFrom is asked only of shapeMark of a shape with no hole and no clip (blowsOf, l.1300). Each such mark has an
+edge that counts along its whole length: the outer circle of a round mark, a band, a fan or a piece, a side
+of a lane or a capsule; and every place has a foot on that edge (a circle's centre takes the point beside
+it). So "none found" is reached by no shape of the contract, and the mutant is the same program. THE COST of
+leaving it: nothing in a fight. If a new kind of shape came with no such edge, a knight under it would be
+read as not caught and the blow would refuse as every other does: the strict side. Looked at for under 10
+minutes; STATED (read, and argued), not run.
+
+MEASURED on a30d5dc6 (tree /tmp/wedge/tree4):
+- `nice npx tsc --noEmit`: exit 0 (10:35 PM).
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/sim/contract/enemies-told-blows.test.ts tests/sim/enemies/told-blows.test.ts
+  tests/capture/players-ride.test.ts`, 10:35 to 10:49 PM, ended whole (its last line written, no ENOSPC):
+  Test Files 1 failed | 301 passed | 5 skipped (307); Tests 26 failed | 5216 passed | 46 skipped | 10 todo
+  (5298); 836.16 s. The 26 reds are point 1 above, all in tests/capture/players-ride.test.ts; no red in
+  tests/sim/boss, the reader's two files or the sound's. The whole npm test was not run (the lead's rule).
+- `nice npm run build`: exit 0 (11:11 PM), dist 996 files.
+- `node tools/plan-values.mjs --check`: equal (10:52 PM).
+- `STILL_KNIGHT=all nice npx vitest run tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`: 5 passed
+  | 17 skipped (22), 197.12 s (11:11 to 11:15 PM).
+- THE MUTANTS, each on tests/sim/boss/wayout-others.test.ts (10:33 to 10:34 PM, /tmp/q12/mut-3.log; the file
+  put back and compared after): N1 to N11 and D1 to D9 red, 20 of 21; D10 survives (above). N6 is now "the
+  contract's call not asked": red.
+- THE TRAILER CHECK over main d84a114e: 308 commits (the merge brings the reader's), 0 with an empty field.
+- Free disk: 5,137 MB (11:15 PM).
+
+THE STORED RIDES THAT MOVE, AND BY WHAT (STATED, scratch: the 17 files' inputs ridden past the guard three
+times, main's reading, D with no blow to come read, D with the reader; /tmp/q12/st5-*.log and .json):
+  11 of 17 ride as under main's reading, checkpoint for checkpoint and to the same end. 6 move:
+- replays/la7-5-all-seed-0.json: A LOCK TURNED. The kept place differs first at locks 13306, 13336, 13996
+  and 14026 (no checkpoint moves by them); at lock 14893 the Fan's first asking is refused (main yes, J 89
+  yes, S no, D no) under the Marksman's own Fall Back caltrops, live, and the Tracking Burst is told (Q2).
+  First checkpoint that differs: 45 (step 15482). From there it is another ride: 51 checkpoints where main's
+  has 130, and no end inside the recorded steps.
+- replays/la1-5-all-seed-0.json: THE KEPT PLACE ALONE (lock 28579; the same place J 89 keeps). One
+  checkpoint differs, 91 of 137 (step 28899); the end is the same.
+- judged/la1-5-none-seed-20261202-wide.json: THE KEPT PLACE ALONE (locks 34045, 36013, 37962; J 89's place).
+  Two checkpoints differ, 89 of 107 (step 36418) and the one at step 38218; the end is the same.
+- judged/la1-1-none-seed-20261202-ipad.json, -phone-sideways.json, -phone-upright.json: BY THE READER, THE
+  KEPT PLACE ALONE: a Swarmer's Hook to come stands at the lock (26023; 26098; 20708) and the place kept is
+  another. One checkpoint each differs: 58 of 115 (step 26139); 58 of 115 (step 26125); 47 of 111 (step
+  20740). No asking is answered otherwise; the ends are the same. Without the reader these three do not move.
+  THE 17 IN FIGURES, D with the reader against main's reading on this base: locks 554 against 577, askings
+  563 against 585, first askings refused 8 (all then passed) against 7, no way 0 against 0, the boss's own
+  hits 53 against 50, own harm 746.3 against 857.1. D with the reader equals D without it in each. A blow to
+  come stood at 34 locks, 34 entries, all a Swarmer's Hook; it moved the kept place at 18.
+  (The figures of the report below, 579 locks and 49 hits for main, were of the tree before the merge: the
+  merged base rides the same inputs otherwise.)
+
+THE BED'S 16 RIDES (STATED, scratch; lands 1 and 3, both forms, both seeds of the bed, the kiter and the
+still knight): D with the real reader equals D without it, J 89 and main in every figure. Riding: 89 locks,
+113 askings, 24 first askings refused (the Warlord's own, the Muster Line's second aim, all then passed),
+79 own hits, harm 1071.2. Still: 68, 68, 0, 74, 958.0. A blow to come stood at 21 locks riding (Cut-in 19,
+Hook 2) and 55 still (Shield Shove 53, Hook 2); it moved the kept place at 10 and 55. S with the reader,
+still: 73 locks, 194 askings, 13 refused, 12 Rally Calls in an attack's place, 67 hits, 871.2 (as said).
+
+LAND 1, 26 RIDES (STATED, scratch; 13 fights, the kiter and the still knight, seed 20261202): D with the real
+reader equals D without it in every figure. Riding: 1250 locks, 1504 askings, 125 refused (124 then passed),
+1 no way (the Marksman's burst line, LA1.4), 240 own hits, 3733.6; main's reading 1243, 1493, 120, 0, 241,
+3744.5. Still: D = main: 1025, 1063, 38, 0, 990, 14905.3. A blow to come stood at 16 locks riding (22
+entries) and 70 still (82), all a Swarmer's Hook; it moved the kept place at 3 and 18. S with the reader:
+riding 1251, 1505, 134, 10 no way, 246, 3848.0; still 1046, 1084, 78, 40 no way, 968, 14704.9 (as said).
+
+PICKS: none new in this rev. `GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check` (10:52 PM): of
+src/sim/boss/index.ts 10 picks stand in the code and not in work/PICKS.md (l.1002, l.1093, l.1117, l.1124,
+l.1145, l.1247, l.1251, l.1258, l.1261, l.1280) and 2 of the file are gone (l.992, l.1004). J 92's own three
+are l.1093 (the caught blow, D), l.1247 (his own told mark read) and l.1261 (no exception). work/PICKS.md is
+not touched.
+
+NOT DONE:
+- No clause rides the REAL reader through a lock it turns: no ride measured has one. The join to the real
+  module is held by the type (tsc), by the stub clauses and the mutants N6 to N10, and by the scratch counts.
+- The count of SHOT entries is of none met (point 3). A fight with a Skirmisher in its tell at a lock was
+  not built.
+- The kept place: a blow to come moves it at 104 locks of 59 rides and moves three stored rides by it alone.
+  It is in the state's hash (bossOwn(fight).way) and no figure of a fight moved with it on these rides.
+- The known gap of a bolt in flight stands as ruled (the clause "the known gap", wayout-others.test.ts l.550).
+- No stored ride made anew, no MANIFEST moved by me, nothing sent to A (the lead's order (c)).
+
+QUESTIONS: none.
+
 ## J 92: THE WAY-OUT CHECK READS A GUARD'S BLOW TO COME (Q1) AND THE BOSS'S OWN MARKS, NO EXCEPTION (Q2), AND SPARES THE MARK THE KNIGHT IS CAUGHT IN (D). ONE MORE STORED RIDE MOVES (la7-5-all-seed-0). THE READER IS NOT MERGED: THE CALL IS READ GUARDED. WITH D, A GUARD'S BLOW TO COME TURNED NO LOCK OF THE 42 RIDES MEASURED
 
 WRITTEN 10:18 PM MT, Dec 7, 2026 (the clock read). THE HEAD: agent/boss-39, this report over 20e03db364013901ee0ad2072a3503fa68c07b86, ONE sha over J 89
