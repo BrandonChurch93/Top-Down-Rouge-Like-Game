@@ -13,14 +13,13 @@ export type Clock = () => number;
  * each piece once, in the order handed.
  */
 export function leastTimes(works: readonly (() => void)[], rounds: number, clock: Clock = () => performance.now()): number[] {
-  // THE WAY BEFORE, kept for the red rev alone: each piece `rounds` times on end, the middle time counting.
-  return works.map((work) => {
-    const took: number[] = [];
-    for (let i = 0; i < rounds; i++) {
+  const least = works.map(() => Infinity);
+  for (let r = 0; r < rounds; r++) {
+    works.forEach((work, i) => {
       const t = clock();
       work();
-      took.push(clock() - t);
-    }
-    return took.sort((a, b) => a - b)[rounds >> 1]!;
-  });
+      least[i] = Math.min(least[i]!, clock() - t);
+    });
+  }
+  return least;
 }
