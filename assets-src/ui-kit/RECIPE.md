@@ -2,6 +2,20 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 111: THE LOCK'S CUT `well.art.chosen.lock` IS HELD FOR A RIDE BEFORE THE BINDER'S PIECE JOINS (written 8:14 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel of a picture changed
+
+The lead, Dec 7, 2026, 8:07 PM MT: "QUESTION 1: YES, the child first, the lock held for a ride. G2 hands in over the child alone".
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 111 the lock's cut is let go at a land's load while a binder that builds its name from pieces would draw it on a ride, no watch of the kit sees it, before the cure.txt` (the two tests as they will stand: 2 failed, 12 passed). The second screens helper's binder (aeb08e57, built ahead) gives a locked tile the cut's name where the register holds the row, and builds that name from pieces; the kit's check and `tests/world/kit/ui_kit.let_go.test.ts` see a name only where it is written whole. Over KIT 110 alone his piece would draw on a ride a picture let go at the land's load, with no red of the kit (REASONED, not run).
+
+WHAT IS MADE, by code alone, in this order:
+
+1. `pipeline/art/ui_kit.mjs`: the row `well.art.chosen.lock` comes off `NOT_DRAWN_YET`; it is held as its waiter (LAID_BY_CODE, the chest) holds it, `run`. The rule written there: a row a painter draws by the register's word alone is never set on that list.
+2. `node pipeline/art/ui_kit.mjs --take`, `node pipeline/art/ui_kit.trim.mjs`, `python3 assets-src/ui-kit/trim/make.py`: nothing moves (the cut is the same 400 x 383, sha256 `dffa4bf6440855035df46f599c0db143c9af2fe0580d85d76835cbf361824105`).
+3. `node pipeline/art/ui_kit.lossless.mjs`: `lossless/kit/well.art.chosen.lock.webp` goes (a picture of a ride ships as it is cut): 99 files, 11,880,291 B as PNG, 8,425,304 B as WebP.
+4. `node pipeline/art/ui_kit.mjs`: the pack, a commit of its own: `kit/well.art.chosen.lock.png` (139,728 B) in the place of `kit/well.art.chosen.lock.webp` (99,668 B).
+5. `node pipeline/art/ui_kit.base_table.mjs`, `python3 assets-src/ui-kit/owed/make.py`, and `python3 tests/ui/fit/part-edges.py --check`.
+
 ## KIT 110: THE CHOSEN TILE OF THE CHEST'S LOCKS, THE SAFE STATE: `well.art.chosen` RIDES AGAIN, ITS CUT `well.art.chosen.lock` STANDS BESIDE IT AND IS NOT DRAWN YET (written 6:44 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool
 
 The lead's order of Dec 7, 2026, 6:21 PM MT: "THE LOCK (O1923) was ruled Dec 6: the row well.art.chosen.lock lands WITH the carry of chest_lock_in"; his ruling of 6:25 PM MT: "ONE sha over 9b4a108d with a015b1f7 merged in, the SAFE state: well.art.chosen held for a ride and a PNG again, the row well.art.chosen.lock beside it and not drawn yet, red first"; his ruling of 6:29 PM MT: "The rule of Dec 5, 1:53 AM stands: the row is cut 400 x 383, the widest it is drawn in any window the game is shown or recorded in".

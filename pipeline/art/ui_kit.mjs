@@ -404,8 +404,8 @@ export const LAID_BY_CODE = {
   // moment chest_lock_in, NOT APPROVED (the lead's order of Dec 7, 2026, 6:21 PM MT: "the row well.art.chosen.lock lands WITH the
   // carry of chest_lock_in"; his rulings of 6:25 and 6:29 PM MT). The carried layouts name the large picture; the chest's binder
   // gives a tile this name where the register holds the row (the kit builder's line for kit/REQUESTS.md of 6:26 PM MT, ordered
-  // by the lead of the second screens helper at 6:25 PM MT "as a piece over your sha"). Until that piece lands the row is not
-  // drawn (NOT_DRAWN_YET). tests/world/kit/ui_kit.lock.test.ts holds the row.
+  // by the lead of the second screens helper at 6:25 PM MT "as a piece over your sha"). Until that piece lands nothing draws
+  // the row; it is held for a ride all the same (KIT 111, see NOT_DRAWN_YET). tests/world/kit/ui_kit.lock.test.ts holds the row.
   'well.art.chosen.lock': { screens: ['chest'], what: 'part', by: 'src/ui/binders/chest.ts, where the show draws chest_lock_in: a tile whose part is well.art.chosen is given this name where the register holds the row; the lead\'s order of Dec 7, 2026, 6:21 PM MT and his ruling of 6:25 PM MT' },
 };
 /**
@@ -675,9 +675,11 @@ export const NOT_DRAWN_YET = {
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
   'icon.chevrons.danger': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the attack-entry chevron from the composed marker of the carried HUD, not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the chevron from this picture' },
   'icon.guide_arrow.elite': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the elite\'s marker as "a dark rounded square by code with the tool\'s icon.guide_arrow", not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the elite\'s marker from this picture' },
-  // KIT 110, THE SAFE STATE (the lead's ruling of Dec 7, 2026, 6:25 PM MT): the cut of a chosen tile for the chest's locks stands in
-  // the register before the binder's piece that writes its name. Taken off this list in the rev that lands with that piece.
-  'well.art.chosen.lock': { by: 'the lead\'s ruling of Dec 7, 2026, 6:25 PM MT ("the SAFE state: well.art.chosen held for a ride and a PNG again, the row well.art.chosen.lock beside it and not drawn yet")', proof: 'src/ui/binders/chest.ts draws the carried layouts chest_lock_in as they stand, and they name well.art.chosen; no carried layout names this row, no row of the register names it and no file of code under src does', until: 'the chest\'s binder gives a chosen tile of chest_lock_in this name (the second screens helper\'s piece, ordered by the lead on Dec 7, 2026, 6:25 PM MT)' },
+  // KIT 110 held the cut of a chosen tile for the chest's locks (well.art.chosen.lock) here, "not drawn yet". KIT 111 took it off
+  // BEFORE the binder's piece joins (the lead, Dec 7, 2026, 8:07 PM MT: "YES, the child first, the lock held for a ride"): that
+  // binder gives a tile the name where the register holds the row and builds the name from pieces (src/ui/binders/chest.ts
+  // `LOCK_WELL`, the second screens helper's), which nothing here sees. A ROW A PAINTER DRAWS BY THE REGISTER'S WORD ALONE IS
+  // NEVER SET ON THIS LIST: it is held as its waiter holds it from the rev that brings the row.
 };
 /** The composer's table of tall kinds, by screen: the kept part (with its state after a space) to its tall part; none where the tree holds no such table. */
 export function tallKindsOf(root) {
