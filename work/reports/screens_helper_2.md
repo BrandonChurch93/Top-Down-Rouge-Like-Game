@@ -4,6 +4,99 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O1867: THE LAND RULE'S NAME ON THE LEVEL PANEL (Dec 8, 2026, 1:44 AM MT, clock read)
+
+The lead's word of Dec 8, 12:38 AM ("O1867: YES, a row of its own now, red first, over this head, your file");
+the mapper's row of Dec 7, 11:23 PM. Over the seal row bd701b68dc47f0dd8c783f65be9d727ae4917a73.
+
+READ before the red, as ordered: game-plan/GAME-PLAN-text.md l.82 (`{rule}`, "Land rule name (`menu.codex.rule_la2`
+to `_la8`)") and l.440 (`menu.land.event_rule`, `Land rule: {rule}`, room 312/16/1, "Levels 2 and 3 in LA2 to
+LA8"); src/data/views.ts `landRuleNameKey(land)` and views.landRuleNames (seven lands in order, LA1 in `without`).
+The plan line, the view and the plan's table of featured events agree; the marked pick (2) of `featuredKey` (the
+event shows none because no view gives the name) is undone and nothing was left to settle.
+
+THE FOUR COMMITS:
+- 60365d9efc8e9107f092fd3c613a7db81702b498 RED: new `tests/ui/binders/land_view-rule.test.ts`; 3 failed, 2 passed.
+- 553f51b3a5f55d0102ebd713f4f1230aadabc0f8 RED as the page lays it: the test judges the event with the binder and
+  the file (and a fault of the first is mended: it compared two readings of one level as objects); 3 failed, 3
+  passed: "14 levels of a land with a rule do not show the rule's event", "336 of 336 panels do not name the
+  land's rule", "336 of 336 events do not hold in their box".
+- c0bd3fa2abf524fa1c5c36b90d2f09237f2431af HALF: `featuredVars` fills the blank; 1 failed, 5 passed: "88 of 336
+  events do not hold in their box". On this commit alone `tests/ui/binders/land_view.test.ts` has one red (it
+  held the undone pick as the rule); it is amended in the next.
+- 08c2a16531eda2220e49ed8ea6850fdc96b7c481 GREEN: `growEvent`; 6 passed.
+
+THE CURE (src/ui/binders/land_view.ts):
+- `featuredVars(level)`: the blank the data names (views.landRuleNames.blank) filled with the words of the land's
+  rule name key; nothing for a land with no rule. `featuredKey` shows none only where a blank stays open.
+- The binder lays the vars on the event only for the blanks its own words hold.
+- `growEvent`: `growOwnWords` of src/ui/own-words.ts (called, not edited) on the featured event alone, and the
+  pane `level panel rows` ends lower by what its rows grew (`content_h`).
+PICK (the file marks the event `own_words`, the lead's ruling of Dec 2, 2:57 AM for P2C-194; GAME-PLAN-text.md
+l.34 "a row or card grows in height"; the plan's room of l.440 is one line of 312 and some windows give less):
+the event takes the lines of its own words, what stands under it moves down, the pane scrolls. It only grows.
+To undo: take the call of `growEvent` out of `laid`; the name still fills.
+
+WHAT THE TEST HOLDS (nothing typed; the plan's table, the view, the text, every carried file):
+- one event of the text holds the blank; lands with a name and a land without; rows that begin with the event;
+- the event on the levels whose row begins with it in every land with a rule (levels 2 and 3 of LA2 to LA8, read
+  not typed), never in a land without, never on another level;
+- every panel says the event with its own land's rule name and leaves no blank (336 panels: 24 files, 7 lands, 2
+  levels; the 12 files of the cleared moment show no event);
+- as the page lays it the event holds in its box in every window at every Text size, its lines are its words',
+  every box under it stands lower by what it grew, the others where they were, the pane's own box is kept and
+  its end is that much lower; some events grow and some do not;
+- a level that shows another event, or none, stands exactly as without the rule of own words (every land, every
+  level, all 36 files): Land 1 is not moved.
+TWO LINES OF THE OLDER TEST AMENDED (`tests/ui/binders/land_view.test.ts`): they held that no event's words
+hold a blank, the undone pick as the rule.
+
+MEASURED on 75dad42890c414350e29fe09b95e67b0466e9baa (the merged head; the tree this report is committed over):
+- THE LIST (tests/ui, tests/world/kit, git-reads, parts-screens, the app's chest, road, land-gate, review-door and
+  run tests, tests/sim/cards, tests/sim/chests, tests/data/land-rule-names): 362 files: 360 passed, 1 failed, 1
+  skipped; 4383 tests: 4356 passed, 1 failed, 21 expected fail, 5 skipped; 1947 s. Exit 1.
+- THE ONE RED, standing, not mine: tests/tools/parts-screens.test.ts "the committed table is what is read here"
+  (1): parts/SCREENS.md is the kit's made file, made anew at the join (the lead's ruling of Dec 8, 12:10 AM).
+  The two reds of tests/ui/boss-name-wide.test.ts that stood on the seal row are green on this tree (main T58
+  under it); nothing of mine touched them.
+- `npx tsc --noEmit -p .` 0; `node tools/plan-values.mjs --check` 0; `npm run build` 0; `node
+  src/ui/carry-layouts.mjs --check` 0 (1080 layouts, 0 copies differ).
+- tests/ui/binders/land_view-rule.test.ts 6 passed; with land_view.test.ts, land_view-seals, land_view-road,
+  tests/app/land-gate and tests/app/review-door all green inside the list.
+- One still made anew on this tree (Land 2 level 2, upright phone, Text 100): the same pixels as the sheet's
+  "after" still (sha256 8da5db45...fb22da5 both), no fault of the page.
+
+MAIN 17fae1689f179d3a9914e6574024154ef6e00274 (round T58) MERGED UNDER IT in 75dad42890c414350e29fe09b95e67b0466e9baa
+(fetched by its full sha at 5.9 GB free; a merge, no rebase, nothing forced).
+- src/data/MANIFEST.json: the same bytes as main's; it moves only as main moved it, not by me.
+- No ride stored. No stored ride moved by me: the 402 paths in which this head differs from main are the kit's
+  (KIT 111 to 113: assets-src/ui-kit, public/assets/ui, pipeline/art, tests/world/kit, ASSETS.md), the app
+  builder's Treasure show (addendum 045: src/app/chest-show-paint.ts, core.ts, game.ts, tests/app, compose.ts,
+  paint.ts, flow.ts, cross-fade.ts), both merged under my rows earlier by order, my own of src/ui and tests/ui,
+  and three reports; none is a stored ride.
+- ONE CLASH: assets-src/ui-kit/BASE-TABLE.md, the kit's made file. PICK (the lead's ruling of Dec 8, 12:10 AM:
+  the kit's made files are made at the join, not by me): KIT 113's file kept whole, byte for byte that of the
+  lock row 46d27f1b. `node pipeline/art/ui_kit.base_table.mjs --check` is exit 1 on this tree with either whole
+  file (KIT 113's or main's), so the table is to be made anew at the join by the kit's script. UNKNOWN whether
+  that check is green on main alone (not run in my clone).
+
+THE SHEET (not committed; mailed; its stills are of the tree of 08c2a165, before the merge of main, and the
+one still made anew on the merged tree is the same pixels): rule-before-after.jpg, 3804x3625, 2,655,969 bytes, by a script that proves
+its claims: Land 2 level 2 before and after differ in each of the four windows; Land 1 level 1 (fresh save) is
+the same pixels before and after in each of the four windows and is not Land 2's; 16 stills that differ, no two
+alike. Last row: Land 8 on the sideways phone at Text 100 (two lines, the rows under it lower, the pane's bar)
+and Land 2 on the upright phone at Text 150. Looked at by me in parts at true size: the event stands under its
+head in the middle, the rows under it are whole, no word is cut.
+STATED (the probe's figures; no test holds pixels): px that differ before to after: upright 28876, wide 13475,
+iPad 25248, sideways 28131; Land 8 sideways 105718; Land 2 upright Text 150 57119. No page threw on any of the
+20 runs. "Before" is the page with land_view.ts of bd701b68 given by the dev server. The account (LA1 cleared
+and LA2 level 1 cleared; LA1 to LA7 cleared and LA8 level 1 cleared) is given to the page by the dev server,
+since the capture's page holds its account in memory and has no door to set one; the walk is the road's own
+(World Map, the land's plaque, ENTER).
+
+NOT DONE: no film. The whole `npm test` NOT RUN (disk rule). Text 125 has no still (the test holds it).
+MANIFEST not moved by me.
+
 ## THE SEAL ROW OF THE LAND VIEW (Dec 8, 2026, 12:33 AM MT, clock read)
 
 The lead's order of Dec 7, 10:47 PM (4), sharpened 11:04 PM: "a seal that changes its look takes the size of the
