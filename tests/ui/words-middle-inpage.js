@@ -28,11 +28,14 @@
   };
   const open = async (id, mo, live, noWords) => { globalThis.__noWords = noWords; if (live) window.game.openLive(id, mo); else window.game.openScreen(id, mo); await window.game.draw(); };
   const ICON_SLACK = 6, ICON_LEAST = 2;
+  const STUD_SHARE = 0.03;
+  // The icons the kit seats (the word `seat` of the one row of its register that carries it).
+  let seatIcons = [];
   // The kit's register (the page's own file): how wide a picture of the kit is to its height.
   let kit = null;
   const LINES_FROM = 1.5, THR = 24, THR_LEAST = 4, STEP_LEAST = 6, SHARE = 0.3, CAP_SHARE = 0.08, BASE_SHARE = 0.35, STEP = 40, WINDOW = 12, SMOOTH = 2, FAR = 600, SAMPLES = 24;
   globalThis.__measure = async (id, mo, live, other, before) => {
-    if (kit === null) kit = (await (await fetch('assets/ui/kit/register.json')).json()).parts;
+    if (kit === null) { kit = (await (await fetch('assets/ui/kit/register.json')).json()).parts; seatIcons = Object.values(kit).find((row) => row?.seat !== undefined)?.seat?.icons ?? []; }
     await open(other[0], other[1], false, false);
     await open(id, mo, live, false);
     const scr = window.game.screen();
@@ -172,7 +175,22 @@
         for (let x = c0; x < c1; x += 1) if (counts[x - c0] >= ICON_LEAST) { if (first < 0) first = x; last = x; }
         if (first >= 0) icon = [first, last + 1];
       }
-      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon });
+      // A THING PAINTED ON THE FACE IN THE ROWS OF A SEATED WORD (a rivet, a stud; the lead's ruling of Dec 8, 2026, 1:54 AM MT, (b)), read on the picture with
+      // no word for a word that carries one of the seat's icons: `stud`, the first column right of the ink where the ground ends at such a thing in a row of
+      // the capitals' body. It is told from the plate's own shape (a cut corner, where the face narrows to its top and its foot): a row where the ground ends
+      // further in than in a row above it AND in a row below it, by more than STUD_SHARE of the face's height.
+      let stud;
+      if (ic && (ic.alpha ?? 1) > 0 && seatIcons.includes(ic.piece?.part)) {
+        const top = face[1] + 1, foot = face[3] - 1;
+        const ends = [];
+        for (let y = top; y <= foot; y += 1) ends.push(ix1 + 1 + reach(ix1, y, 1, 0));
+        const above = [], below = new Array(ends.length);
+        ends.forEach((e, i) => above.push(i === 0 ? e : Math.max(above[i - 1], e)));
+        for (let i = ends.length - 1; i >= 0; i -= 1) below[i] = i === ends.length - 1 ? ends[i] : Math.max(below[i + 1], ends[i]);
+        const least = STUD_SHARE * ends.length;
+        for (let y = Math.max(top, cap); y <= Math.min(foot, base); y += 1) { const i = y - top; if (Math.min(above[i], below[i]) - ends[i] > least && (stud === undefined || ends[i] < stud)) stud = ends[i]; }
+      }
+      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon, stud });
     }
     return { items, inks, same, sig, w: W, h: H, moment: scr.moment };
   };

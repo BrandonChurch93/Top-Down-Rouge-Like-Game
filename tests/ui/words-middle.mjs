@@ -26,6 +26,8 @@ const ONE_ROW_SHARE = 0.5;
 const PICTURE_SHARE = 0.6;
 const GROUND_SHARE = 0.5;
 const SEEN_ALPHA = 0.2;
+/** The least a seat's rule is drawn thick, in px (src/ui/seat.ts `seatIn`'s `hair`, as the painter passes it). */
+const RULE_HAIR_PX = 1;
 
 const area = (r) => r.width * r.height;
 const holds = (r, x, y) => r.x <= x && x <= r.x + r.width && r.y <= y && y <= r.y + r.height;
@@ -48,6 +50,8 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     return face === undefined || face === null || (t.told?.length ?? 1) > 1 ? k.cap : Math.max(k.cap, k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1));
   };
   const { items, inks, w: W, h: H } = look;
+  /** The kit's seat: the word `seat` of the one row of the register that carries it (the plates it stands on, the icons it is for, its lengths as shares of the plate's height). */
+  const seat = Object.values(register).find((row) => row?.seat !== undefined)?.seat;
   const kindOf = (it) => {
     if (it.piece === undefined || it.piece === null) return (it.fill?.alpha ?? 0) > 0 ? 'shape' : null;
     return register[it.piece.part]?.kind ?? 'piece';
@@ -232,12 +236,23 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // ends at a picture, and by the pictures' boxes); WITH ITS OWN PICTURE as one on the middle of the face (`pair`) or of the room the other pictures leave
       // (`pairRoom`); with every picture of its row as one on the middle of the face (`row`). It is off only where it stands in none; its figure is the least.
       const span = (set) => (Math.min(x0, ...set.map((p) => p.x)) + Math.max(x1, ...set.map((p) => p.x + p.width))) / HALF;
-      const places = all.length === 0 ? { face: agreed([...paint, cx - bx]) } : { face: cx - bx, room: agreed([...paint, cx - (roomL + roomR) / HALF]) };
+      let places = all.length === 0 ? { face: agreed([...paint, cx - bx]) } : { face: cx - bx, room: agreed([...paint, cx - (roomL + roomR) / HALF]) };
       if (own.length > 0) {
         places.pair = span(own) - bx;
         if (pics.length > 0) { const [oL, oR] = roomOf(pics, span(own)); places.pairRoom = span(own) - (oL + oR) / HALF; }
       }
       if (pics.length > 0) places.row = span(all) - bx;
+      // A WORD THE KIT SEATS (src/ui/seat.ts: one of the seat's icons at its left, on one of the seat's plates; the painter draws a socket and a rule at the
+      // plate's left end) THAT THE RULE PUSHES (its own room, as composed, would lay its ink before the rule's gap) has ONE place: the middle of the room between
+      // the rule plus the gap and the end of the plate's face (the lead's order of Dec 8, 2026, 12:16 AM MT), which ends at a thing painted on the face in the
+      // word's rows where the page reads one (`stud`; his ruling of 1:54 AM MT, (b)). The rule's place is reckoned here from the register's own lengths, as the
+      // kit lays a seat (pipeline/art/ui_kit.mjs `seatGrows`); the face's end is the table's. A seated word clear of the gap is judged as any word beside its picture.
+      const st = !block && ws.length === 1 ? ws[0][1] : null;
+      if (st !== null && seat !== undefined && st.icon && (st.icon.alpha ?? 1) > 0 && (st.icon.side ?? 'left') === 'left' && seat.icons.includes(st.icon.piece?.part) && c.piece && seat.on.includes(c.piece.part)) {
+        const along = cr.height * Math.max(1, seat.across_least !== undefined ? (seat.across_least * cr.width) / (seat.across * cr.height) : 1);
+        const after = cr.x + seat.rule_in * along + Math.max(seat.rule_thick * along, RULE_HAIR_PX) / HALF + seat.gap * along;
+        if (st.rect.x + st.rect.width / HALF - (x1 - x0) / HALF < after) places = { seat: cx - (after + Math.min(irr, ws[0][0].stud ?? irr)) / HALF };
+      }
       const acrosses = all.length === 0 ? [...paint, cx - bx] : [...paint, ...Object.values(places)];
       const across = least(Object.values(places));
       const place = Object.keys(places).find((name) => places[name] === across) ?? '';
