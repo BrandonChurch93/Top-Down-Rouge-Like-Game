@@ -1,5 +1,42 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 8, 2026, 3:44 AM MT (clock read). No rev: a correction of mine, R7, and three old rows read (O969, O1344, O1868)
+
+A SLIP OF MINE, said: my mail to the lead of "3:43 AM MT (clock read)" (the correction of R7) carried a
+stamp I did not read; the clock read after it said 3:42:32 AM, so the mail went about 3:41 AM.
+
+R7 HOLDS NOTHING TO BUILD: I forecast "the tier a9d95747 over this main, measured anew" without reading the
+ancestry. MEASURED by git merge-base: a9d95747 (agent/enemies-t56, the tier with the turn to the contract's
+word) is under main 17fae168; the tier landed whole in T58. Left of it: its working picks, the lead's to
+read (the entries of Dec 7, 9:26 AM, 11:22 AM, 2:54 PM MT).
+
+O1868 (the Summoner's count by a stand-in): BUILT, ON MAIN. 59ce0e4e76 is under main 17fae168 (MEASURED by
+git merge-base); summoner.ts l.100 reads `rosterRaise`; tests/sim/enemies/summoner-count.test.ts (in the
+whole own list of 545fc854, passed).
+
+O1344 (the horde as one tight block by 40 to 60 s, the lead's question of Dec 4, 11:03 PM MT): ANSWERED BY
+THE BUILD, STATED by read. The lead ruled on it at 11:12 PM MT that night ("in a pressed block every
+pursuing pair holds the 0.90; a follower with no room ahead stops": the header of src/sim/enemies/pack.ts
+carries it), and the pack's rule is that build: packStep in pursue, held by tests/sim/enemies/pack.test.ts,
+pack-reach, pack-reads, pack-cost (all in the whole own list, passed). The figure in that header ("26 to 41
+pursuing pairs under the 0.90 at every tick of seconds 40 to 60") is of the tree BEFORE the rule; no figure
+of the same ride after it is measured by me tonight.
+
+O969 (does anything but the chase keep the elite Boar Raider's larger body off the knight; a line I owe the
+lead): MY LINE, STATED by read of index.ts and pack.ts on 545fc854, nothing run: (1) nothing in the walk
+keeps any body off the knight: pursue's goal is the rider's own place (goal, l.1120; a Pack Flanker's is
+its side of him), with no stand-off; (2) the pack's rule counts the bodies of the crowd alone: pack.ts
+names no rider (MEASURED by rg: no "rider" and no "knight" in the file); (3) what does hold a body off
+him for a time is its own card: a card that starts at its range plants the body through its tell, strike
+and recovery; (4) a touch is the plan's own: contact is the meeting of the two circles (mayTouch). So for
+the elite Boar Raider: its card and the chase, nothing else. The elites' builder's "least distance 3.908 L"
+is his figure, not measured by me.
+
+O1882: its two hands (glamour.ts, formation.ts) are the land rules' builder's files, not mine; MEASURED by
+rg: `landRuleAttackNumber` is read in src/sim by landrule.ts alone.
+
+Told to the keeper by low mail (3:03 and 3:43 AM); nothing here changes a rule or a test.
+
 ## Dec 8, 2026, 3:40 AM MT (clock read). D HOLES: row O1850, the enemies' readers that fill a hazard's hole; the walls' refused ride a skip: 545fc8542a686ad6e61d4e274a9875f79d73fcbf
 
 ONE commit over b0e1e727 (taken by the lead at 3:07 AM), four paths, all mine: src/sim/enemies/index.ts,
