@@ -2,6 +2,52 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 7:12 PM MT: the show's words held on the app (the lead's pick (b)), handed in: 906f729f
+
+**The order.** STATED, the lead's ruling of 6:27 PM MT: my pick (b), ONE sha over the apps' builder's a015b1f7230eae54a94e2627648bf70521445e1a, tests alone in my folders, red first where a word of my player is read wrong (step, steps, place, count, sinceFlash, rays, steady); no line of his code changed; a wrong read to him and to the lead in one line with the file and line. After it (c): ask the second screens helper what his red test of `well.art.chosen.lock` holds before I write mine. (a) waits on the lead's look at my five sheets (O1865).
+
+**The hand-in.** 906f729fbb16ecadb27f7c49af220990c8dd8ae7 (origin agent/signs-a-show-words; one commit over a015b1f7), mailed 7:12 PM MT. Paths against a015b1f7: A `tests/app/chest-show/words.test.ts`; M `tests/tools/skips.list.ts` (one row; the lead's yes of 7:02 PM MT, by the list's own rule "TO ADD A SKIP: add its row here in the same hand-in"). `src/data/MANIFEST.json` does not move; no ride stored or moved.
+
+**What the test holds** (12 tests, each a real ride of the app's core beside my player; time limit `RIDES_REAL_LOOP_MS`, 240,000 ms):
+- The eight words of `ui.chestShow` (part, step, steps, place, count, sinceFlash, rays, steady) on every step, against what the player TOLD on that step.
+- A SECOND chest of every count the data names (1, 3, 5). FOUND, MEASURED: no test on the app rode a chest of 5 or of 1, because the first chest of a first run always holds `first_chest_rank_count` (3; `src/sim/chests/index.ts`, `open`), so `rays: true` was held by none. Here the first chest is collected and a second dropped, whose count is the roll's; seeds are tried in order from the showcase's own.
+- The rays on the peak of the greatest count alone; the strobe above the least count; Flashing calm on a chest of 5; Flashing turned off in mid peak; Reduce Motion turned on in mid show (the calm frame's words) and from the start (the word that stands on until the rules take the skip); the part after Not now; Pause.
+
+**One wrong read, a known failure.** MEASURED: `src/app/core.ts` on a015b1f7, l.1480 and l.1484, reads sinceFlash from the schedule's whole list as the ask stands now. Flashing turned on in mid lock: the next steps are given the afterglow of a flash that was never lit (my player said `flash` false on every one). The root is half mine: my schedule's list (`src/app/chest-show/index.ts`, `lights`) keeps no step for a Flashing moved. Mailed to the lead and the apps' builder at 6:35 PM MT. RULED 6:36 PM MT: the mend is on my side (the ask keeps the step Flashing was turned on at), in a sha AFTER this one, red first by this test; his l.1480 stays. In this sha the case is `it.fails` at l.333 of the test. MEASURED: with a scratch mend of his read it alone goes red ("Expect test to fail") and the 33 other tests of the three show files pass; the scratch was reverted.
+
+**Red first.** MEASURED on 906f729f, 7:10 to 7:12 PM MT, ten scratch mutants of his l.1483/l.1484, each reverted (`git status` clean after). Failed in my file (of 12) / in his `tests/app/chest-show-shares.test.ts` (of 4):
+
+| Mutant | Mine | His |
+| --- | --- | --- |
+| step + 1 | 10 | 4 |
+| steps + 1 | 10 | 4 |
+| place + 1 | 9 | 3 |
+| count - 1 | 10 | 4 |
+| the oldest flash for the newest | 5 | 2 |
+| flashes before the step only | 7 | 2 |
+| rays: false | 3 | 0 |
+| rays = Flashing | 8 | 2 |
+| steady: false | 2 | 1 |
+| steady read from the store | 1 | 0 |
+
+**Measured on 906f729f**, each run alone, niced:
+- `npx tsc --noEmit -p .`: exit 0 (6:57 PM MT).
+- My folders' list (`tests/sim/boss tests/sim/cards tests/sim/chests tests/app/chest-show tests/app/hand-moment`): 331 files passed, 5 skipped; 6,127 tests passed, 1 expected fail, 40 skipped, 13 todo; 608 s (6:57 to 7:07 PM MT). By vitest's match of the path it rides the apps' builder's `chest-show-paint` and `chest-show-shares` too.
+- `node tools/pre-push.mjs`: exit 1, REFUSED for one test, the head's own and not mine: `tests/tools/parts-screens.test.ts` (`parts/SCREENS.md` says 3447 carried files, the tree reads 3435; MEASURED red on a015b1f7 checked out alone; the lead makes the table at the join). All else of the quick list passed; the data set EQUAL (7:07 to 7:09 PM MT).
+- `npm run build`: exit 0 (7:09 PM MT).
+- NOT RUN: the whole `npm test`. Disk 1,836 MB free.
+
+**A slip of mine, named.** The first commit (602ed71a, local, never pushed) held the test alone and made `tests/tools/skips.test.ts` red for want of the row; I saw it in the quick list, asked, and amended before any push. The folders' list was run anew on the final tree.
+
+**Picks (said in the mail; `work/PICKS.md` is the lead's):**
+1. The steps since the flash are counted from the newest step my player told `flash` on, and none is named while Flashing is calm (addendum 030, rule 11: "one changed while a show plays holds from the next step").
+2. Flashing on, off and on again in one show is held by no test: the rule does not settle whether the first flash's afterglow comes back.
+3. `SEEDS_TRIED = 200` is the test's own patience, no number of the game.
+
+**Told.** The apps' builder (his line stays; the two mutants his file lets through; the red table of his head), the mapper (one open thing with no row yet), the second screens helper (the question of (c)), at 7:13 PM MT.
+
+**Next.** (c) when the second helper answers; the mend of my schedule, red first by l.333, when the lead names its head.
+
 ## Dec 7, 2026, 6:27 PM MT: 4361f1be TAKEN for the round after T57; my list is empty of a row I can build, said to the lead with three offers
 
 - THE LEAD (6:26 PM, STATED): 4361f1bedf57e2d84ddbc612b647fc9c9a879a32 is TAKEN for the round after (checked by him: main under it, 1 ahead, the trailer, MANIFEST and stored rides not moved, three paths, every changed line of the two boss files a comment line). The row of work/OWED.md stands as written; the section's count stays the mapper's. NEXT: the next open row of my own list inside my folders that changes no rule, red first, one line with the row and a forecast; if the list is empty, say so and he gives a row.
