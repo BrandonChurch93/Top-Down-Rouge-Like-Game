@@ -7,8 +7,9 @@ import type { LevelData } from '../../sim/contract/index';
 import { stepHz } from '../../sim/contract/ticks';
 import { landRuleNameKey, levels, planTable, rosters, settingNumber, strings, views } from '../../data/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars } from '../bind';
-import type { Binder } from '../bind';
+import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import { growOwnWords } from '../own-words';
 import { words } from '../words';
 import { fightName } from './boss_warning';
 import type { Step } from '../road';
@@ -280,7 +281,29 @@ export function show(elements: LayoutElement[], view: LandView): void {
   lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view));
 }
 
+/** The pane of the level panel's rows (a `clip: "y"` box of the file: it scrolls by its `content_h`). */
+const ROWS = 'level panel rows';
+const isEvent = (el: LayoutElement): boolean => el.name === 'featured event';
+const footOf = (pane: LayoutElement): number => Math.max(0, ...kids(pane).flatMap((k) => (k.box === undefined ? [] : [k.box[1]! + k.box[3]!])));
+/**
+ * The featured event takes the lines of its own words (the file marks it `own_words`; src/ui/own-words.ts: what
+ * stands under it moves down, the pane scrolls by its rows' new end). The files are composed for an event of
+ * few words; the land rule's event with its rule's name is longer (the mapper's row O1867). It only grows:
+ * an event that holds in the room the file gave it is left as composed. Nothing is measured until the table
+ * of widths has come; the page lays the screen again when it has (`widthsOwed`).
+ */
+function growEvent(elements: LayoutElement[], file: BindContext['file']): void {
+  const pane = named(elements, ROWS) as (LayoutElement & { content_h?: number }) | null;
+  const foot = pane === null ? 0 : footOf(pane);
+  growOwnWords(elements, file, isEvent);
+  if (pane !== null && typeof pane.content_h === 'number') pane.content_h += footOf(pane) - foot;
+}
+
 const laid: Binder = (elements, ctx) => {
+  shownBy(elements, ctx);
+  growEvent(elements, ctx.file);
+};
+const shownBy: Binder = (elements, ctx) => {
   const view = viewIn<LandView>(ctx);
   if (view !== undefined) { show(elements, view); return; }
   // No view of the road: the level of the first ride, with no wallet kept (the layouts' mark of no value).
