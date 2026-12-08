@@ -20,10 +20,11 @@
 // bolts and a wheel at its side"): the stronger form's layer as it is painted holds a handle, as the plain form's, and NO wheel (seen by me on
 // assets-src/body-la1-brigand-quarrelmaster/layers/dreadbow.png). The glint lies on the knuckle the layers' book tells for that layer; the day a wheel
 // is painted its place is the book's to tell, and nothing here moves.
-// HOW IT COMES INTO THE GAME: the register holds one painter for a kind, a look and a form (src/world/index.ts), and the Quarrelmaster's is the giants'
-// painter's line (src/world/bodies/big/index.ts, LINES). The glint is laid on the body's own item, so that line lays it after its own painter:
-// `crankGlint(frames, body)` below is a painter of the same item. Until that line calls it nothing of this file is drawn by the game
-// (tests/world/effects/crank-glint.test.ts holds that as an expected failure).
+// HOW IT COMES INTO THE GAME (the lead's ruling of Dec 7, 2026, 4:57 PM MT, way B; this paragraph is the giants' painter's words, lent to him):
+// the register holds one painter for a kind, a look and a form (src/world/index.ts), and the Quarrelmaster's is the giants' painter's line
+// (src/world/bodies/big/index.ts, LINES), which is NOT touched. The Quarrelmaster's body alone names `crankGlint` below as its `over`
+// (src/world/bodies/big/quarrelmaster.ts; LayeredBody.over of src/world/bodies/big/layered.ts), and the layered painter that line makes lays it
+// on the body's own item right after the body's own pictures (tests/world/bodies/big/crank-over.test.ts; tests/world/effects/crank-glint.test.ts).
 // No number of the game is typed here: the window is `quarrel.crank_wind_s`, the cap of flashes `chest_flashes_most_per_s`, the tick rate the rules'
 // own. What stands in CRANK_GLINT is the LOOK alone, shares, each a PICK of the ruled sheet and film. Nothing here reads a random number.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';

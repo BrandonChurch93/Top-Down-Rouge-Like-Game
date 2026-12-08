@@ -109,6 +109,15 @@ export interface LayeredBody extends BigBody {
   readonly momentOf?: ((at: BigMoment) => BigMoment) | undefined;
   /** The pose of a state the clips do not hold (a signature's own), or undefined. */
   readonly ownPose?: ((at: BigMoment, now: number) => BigPose | undefined) | undefined;
+  /**
+   * What is laid over the body's own item right after the body's own pictures, or nothing: a painter of the same
+   * item, made once when the body's painter is (layeredPainter), from the same book and this body. It is asked on
+   * every item, also where the body lays nothing; what it lays there is its own to say. The Quarrelmaster's alone
+   * names one, the glint of his crank (./quarrelmaster.ts; the lead's ruling of Dec 7, 2026, 4:57 PM MT: "LayeredBody
+   * gains an optional over, laid right after the bodys own item; layeredPainter calls it", so that the register's
+   * line in ./index.ts is not touched). Not BigPose.over (./big.ts), which is a pose's word for a second picture.
+   */
+  readonly over?: ((frames: FrameBook, body: LayeredBody) => WorldPainter) | undefined;
 }
 
 const WHITE = 0xffffff;
@@ -228,11 +237,12 @@ export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): Bi
 
 /**
  * The painter of a layered body: the shadow, the body's key and its dark edge, the weapon and its dark edge,
- * the hood, the flash of a hit over body and weapon, as bigPainter lays a whole key (painter.ts).
+ * the hood, the flash of a hit over body and weapon, as bigPainter lays a whole key (painter.ts); and after them
+ * what the body names as its `over`, where it names one.
  */
 export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb(), margin = aimMarginRad(), l = body.layers;
-  return (item: WorldItem, sink: WorldSink): void => {
+  const own = (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
     const pose = layeredPoseAt(body, at, now);
     if (pose.alpha <= 0) return;
@@ -291,6 +301,10 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
       noteBody(sink, item.id, cx, cy, w, h, alpha);
     }
   };
+  // what the body lays over its own item (LayeredBody.over): made once here, asked after the body's own pictures
+  if (!body.over) return own;
+  const over = body.over(frames, body);
+  return (item: WorldItem, sink: WorldSink): void => { own(item, sink); over(item, sink); };
 }
 
 /**

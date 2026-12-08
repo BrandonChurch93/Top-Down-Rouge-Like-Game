@@ -29,6 +29,7 @@ import { buildData } from '../../../sim/contract/data';
 import { marksmanKit } from '../../../sim/boss/marksman';
 import type { MarksmanKit } from '../../../sim/boss/marksman';
 import { settingNumber } from '../../../data/index';
+import { crankGlint } from '../../effects/crank';
 import { easeInOut, easeOut } from '../clip';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -300,5 +301,8 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
   return {
     id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), layers: l,
     lay: layOf(l, all), momentOf, ownPose: jamPose(clips, ticksOf(settingNumber('boss_flinch_s'))),
+    // the glint of the spinning crank, the effects painter's (src/world/effects/crank.ts): laid on this body's own item by
+    // layeredPainter right after its pictures, on the knuckle knuckleOf tells (the lead's ruling of Dec 7, 2026, 4:57 PM MT)
+    over: crankGlint,
   };
 }

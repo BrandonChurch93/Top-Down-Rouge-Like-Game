@@ -261,10 +261,11 @@ describe('the Quarrelmaster\'s crank glint: the place and the size', () => {
 });
 
 describe('the Quarrelmaster\'s crank glint: in the game', () => {
-  // NOT WIRED on this tree: the register holds one painter for a kind, a look and a form (src/world/index.ts, register: "A second naming replaces the
-  // first"), and the Quarrelmaster's is the giants' painter's line (src/world/bodies/big/index.ts, LINES). The glint is laid on the body's own item, so
-  // his line lays it after his own painter (one line of his, asked of him by mail; the question stands with the lead). This turns red the day it does.
-  it.fails('the game\'s own line of the Quarrelmaster lays the glint on a tick his crank spins', () => {
+  // WIRED (the lead's ruling of Dec 7, 2026, 4:57 PM MT, way B; this comment is the giants' painter's, lent to him): the register holds one painter
+  // for a kind, a look and a form (src/world/index.ts, register: "A second naming replaces the first"), and the Quarrelmaster's is the giants'
+  // painter's line (src/world/bodies/big/index.ts, LINES), not touched. His body names the glint as its `over` (src/world/bodies/big/quarrelmaster.ts)
+  // and the layered painter that line makes lays it after the body's own pictures. An expected failure until that sha; a plain clause since.
+  it('the game\'s own line of the Quarrelmaster lays the glint on a tick his crank spins', () => {
     const line = LINES.find((x) => x.look === body.id);
     expect(line, 'no line of the Quarrelmaster').toBeDefined();
     const s = sink(12, { flashing: ON });
