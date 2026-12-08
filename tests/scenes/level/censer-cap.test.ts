@@ -15,13 +15,14 @@
 // No number of the game is typed: every strength is read from the data by its name or is a share of one.
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
-import { settingNumber, weapons } from '../../../src/data/index';
+import { fusions, settingNumber, weapons } from '../../../src/data/index';
 import { addHazard, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, State, WeaponShape } from '../../../src/sim/contract/index';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { DIM_TURN } from '../../../src/scenes/level/dim';
 import * as step from '../../../src/scenes/level/ground-step';
+import * as kinds from '../../../src/scenes/level/kinds';
 import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, groundShownAt, riderRadius } from '../../../src/scenes/level/kinds';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { ANY, register, unregister } from '../../../src/world/index';
@@ -50,6 +51,8 @@ const SLACK = 1e-12;
 const CENSER = 'censer';
 /** Another ground look: the first of the list that is not the smoke. */
 const OTHER = GROUND_SHAPE_LOOKS.find((look) => look !== CENSER)!;
+/** The Cathedral of Dawn's id of the data: the look its own smoke is listed by (src/sim/weapons/cathedral_of_dawn.ts, show). */
+const CATHEDRAL = 'cathedral_of_dawn';
 /** The colours the test's two painters lay in, so that a part says whose it is: the test's own. */
 const SMOKE_COLOUR = 0xff0000;
 const OTHER_COLOUR = 0x0000ff;
@@ -276,7 +279,12 @@ describe('the Censer\'s smoke outside a mark: a cap of its own, the other ground
     const smokeIn = of(partsOf(ground), SMOKE_COLOUR);
     expect(smokeIn.length).toBe(SMOKE_ASKED.length);
     expect(of(inside(ground), SMOKE_COLOUR)).toEqual(smokeIn);
-    expect(smokeIn.map((g) => g.alpha)).toEqual(SMOKE_ASKED.map((a) => Math.min(1, (a * SHARE) / MOST)));
+    // A part that asks over the setting is held to the setting before the share: the share of what it shows outside a mark.
+    // The share is the smoke's own: R88's, brought down so that the smoke's most reaches the screen at a whole step of a channel.
+    const smokeShare = kinds.smokeInMarkShare();
+    expect(smokeShare).toBeGreaterThan(0);
+    expect(smokeShare).toBeLessThanOrEqual(SHARE);
+    expect(smokeIn.map((g) => g.alpha)).toEqual(SMOKE_ASKED.map((a) => Math.min(1, (Math.min(a, SMOKE_MOST) * smokeShare) / MOST)));
     // The other look in it as before this piece: once as asked, once at the share.
     expect(of(inside(ground), OTHER_COLOUR).map((g) => g.alpha)).toEqual(OTHER_ASKED.map((a) => Math.min(1, (a * SHARE) / MOST)));
     expect(of(partsOf(ground), OTHER_COLOUR).length).toBe(OTHER_ASKED.length * 2);
@@ -284,9 +292,11 @@ describe('the Censer\'s smoke outside a mark: a cap of its own, the other ground
     const inMark = under.alpha * shown.alpha;
     expect(inMark).toBeLessThanOrEqual(MOST);
     expect(inMark * Math.min(1, together(inside(ground).map((g) => g.alpha)))).toBeLessThanOrEqual(MOST + SLACK);
-    // The smoke there, a part that asked its setting: at or under the share of the setting (the addendum's sum).
-    expect(SMOKE_ASKED[1]).toBe(SMOKE_MOST);
-    expect(smokeIn[1]!.alpha * inMark).toBeLessThanOrEqual(SMOKE_MOST * SHARE + SLACK);
+    // The smoke there, every part of it, the one that asked the whole with them: at or under the share of the setting (the addendum's sum).
+    expect(Math.max(...SMOKE_ASKED)).toBeGreaterThan(SMOKE_MOST);
+    for (const g of smokeIn) expect(g.alpha * inMark).toBeLessThanOrEqual(SMOKE_MOST * SHARE + SLACK);
+    // And by the letter on a screen's channel: the part that asked the most reaches the screen at the floor of that product, in whole steps.
+    expect(Math.max(...smokeIn.map((g) => g.alpha)) * inMark).toBeCloseTo(Math.floor(SMOKE_MOST * SHARE * CHANNEL_WHOLE) / CHANNEL_WHOLE, 9);
     // RED CONTROL: the smoke's second laying in the smoke's own layer would stand there over the others' texture: the two together over the ground looks' most.
     expect(together([inMark, shown.alpha * Math.min(1, (SMOKE_MOST * SHARE) / SMOKE_MOST)])).toBeGreaterThan(MOST);
     scene.destroy();
@@ -301,6 +311,30 @@ describe('the Censer\'s smoke outside a mark: a cap of its own, the other ground
       expect(named(box, step.CAP_SHOWN)!.alpha).toBe(groundShownAt());
       scene.destroy();
     }
+  }, TEST_MS);
+
+  it('RULE 3 of addendum 049, the Cathedral of Dawn: its smoke is listed by the fusion\'s own id, not the Censer\'s, so a listed painter of it lays nothing in the smoke\'s layer and no second texture stands for it', () => {
+    expect(Object.keys(fusions)).toContain(CATHEDRAL);
+    expect(CATHEDRAL).not.toBe(CENSER);
+    expect(kinds.isSmokeLook(CATHEDRAL)).toBe(false);
+    expect(kinds.isSmokeLook(CENSER)).toBe(true);
+    paint(CATHEDRAL, listed(smokePainter));
+    const { dev, scene } = bed({ smoke: false, other: false, mark: false });
+    for (const marked of [false, true]) {
+      dev.state.hazards.length = 0;
+      dev.state.shapes = [];
+      if (marked) mark(dev.state);
+      laid(dev.state, 1, CATHEDRAL, { kind: 'circle', x: dev.state.rider.pos.x, y: dev.state.rider.pos.y, r: R * 2 });
+      scene.tick(dev.state, dev.events);
+      scene.draw(dev.state, 0);
+      const box = boxOf(scene);
+      expect(capsOf(box).filter((label) => label === smokeLayer() || label === smokeTurn() || label === smokeShown())).toEqual([]);
+      expect(smokeTexture(scene).now).toBeNull();
+      expect(smokeTexture(scene).made).toBe(0);
+      // Its parts are laid, and none of them in a layer of the smoke's name.
+      expect(of(partsOf(box), SMOKE_COLOUR).length + (named(box, viewModule.GROUND_LAYER) ? of(partsOf(named(box, viewModule.GROUND_LAYER)!), SMOKE_COLOUR).length : 0)).toBeGreaterThan(0);
+    }
+    scene.destroy();
   }, TEST_MS);
 
   it('the smoke stands no more: the next picture shows the other ground looks by their own picture at their own strength, and the smoke\'s texture is destroyed; it stands again: made anew', () => {
@@ -322,7 +356,9 @@ describe('the Censer\'s smoke outside a mark: a cap of its own, the other ground
     scene.draw(dev.state, 0);
     expect(smokeTexture(scene).now).not.toBeNull();
     expect(smokeTexture(scene).made).toBe(made + 1);
-    expect(named(boxOf(scene), step.CAP_SHOWN)!.alpha).toBeLessThan(groundShownAt());
+    // The others' picture is drawn into the smoke's again: no longer at their own strength, the two strengths together at or under their most.
+    expect(named(boxOf(scene), step.CAP_SHOWN)!.alpha).not.toBe(groundShownAt());
+    expect(named(boxOf(scene), step.CAP_SHOWN)!.alpha * named(boxOf(scene), smokeShown())!.alpha).toBeLessThanOrEqual(MOST);
     scene.destroy();
     expect(smokeTexture(scene).gone).toBe(made + 1);
   }, TEST_MS);

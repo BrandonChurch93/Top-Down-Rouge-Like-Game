@@ -1949,6 +1949,67 @@ export function groundShownAt(): number {
   return Math.floor(groundAlphaMax() * CHANNEL_WHOLE) / CHANNEL_WHOLE;
 }
 
+/**
+ * THE CENSER'S SMOKE OUTSIDE A MARK (kit/addenda/022, rule 1, and 049, rules 1 and 5; the lead's order of
+ * Dec 8, 2026, 11:17 AM MT: "look censer, base and Thurible, not mutation_holy"). The look its smoke is listed
+ * by: the Censer's id of the data, in both its forms (GROUND_SHAPE_LOOKS holds it).
+ */
+export const SMOKE_LOOK = 'censer';
+
+/** True for the look of the Censer's smoke. */
+export function isSmokeLook(look: string): boolean {
+  return look === SMOKE_LOOK;
+}
+
+/**
+ * The most the Censer's smoke is drawn at where no danger mark as painted lies under it
+ * (`censer_smoke_alpha_max_outside_mark`). A share above 0, 1 at most.
+ */
+export function smokeAlphaMax(): number {
+  const most = settingNumber('censer_smoke_alpha_max_outside_mark');
+  if (!(most > 0) || most > 1) throw new Error(`The most opacity of the Censer's smoke outside a mark is a share above 0 and 1 at most, got ${most}`);
+  return most;
+}
+
+/**
+ * The strength the smoke's own layer is shown at (view.ts, SMOKE_LAYER): its most brought down to a whole
+ * step of a screen's channel, as the ground looks' is (groundShownAt) and for its reason.
+ */
+export function smokeShownAt(): number {
+  return Math.floor(smokeAlphaMax() * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+}
+
+/**
+ * The strength the ground looks' texture is drawn at INTO the smoke's, where a smoke's layer stands (the
+ * lead's word of Dec 8, 2026, 11:31 AM MT on rule 4 of addendum 022: "nest them ... so that the others alone
+ * stand at 0.35, the smoke alone at 0.45, and the two together never over 0.45"): the ground looks' most over
+ * the strength the smoke's texture is shown at, brought down to a whole step of a channel. The two strengths
+ * one after the other are then at or under the ground looks' most on every pixel.
+ * Where the smoke's setting is not over the ground looks' most the share is the whole, and the other ground
+ * looks stand under the smoke's setting while a smoke stands: never over either.
+ */
+export function groundUnderSmokeAt(): number {
+  return Math.min(1, Math.floor((groundAlphaMax() / smokeShownAt()) * CHANNEL_WHOLE) / CHANNEL_WHOLE);
+}
+
+/**
+ * The share of what a part of the Censer's smoke asks that its second laying is laid at, inside a mark, in
+ * the ground looks' layer (view.ts, endRun; rule 2 of addendum 022: inside a mark "the smoke there at 0.18 at
+ * most", the smoke's most times `effect_in_mark_alpha`). The share of R88 (listedInMarkShare) brought down so
+ * that a part that asks the smoke's most reaches the screen at that product's floor on a screen's channel:
+ * the product is no whole number of steps, and the share itself read one step over it on the pixels
+ * (MEASURED on the dev page, dev/smoke-cap.mjs, Dec 8, 2026: 46 of 255 where 45.9 is the most). What the
+ * ground looks' texture reaches the screen at while a smoke's stands is groundUnderSmokeAt() times
+ * smokeShownAt(), and a part of that layer is laid at its strength over groundAlphaMax(). Never over R88's share.
+ */
+export function smokeInMarkShare(): number {
+  const most = smokeAlphaMax();
+  const share = listedInMarkShare();
+  const onScreen = Math.floor(most * share * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+  const reach = groundUnderSmokeAt() * smokeShownAt();
+  return Math.min(share, (onScreen * groundAlphaMax()) / (most * reach));
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Sizes read from the data
 
