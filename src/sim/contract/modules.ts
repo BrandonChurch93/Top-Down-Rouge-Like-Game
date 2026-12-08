@@ -747,11 +747,13 @@ export interface EnemiesModule {
    * Each answer is the very hazard the strike will lay: its maker, its shape, its `liveAt` and its `endAt`.
    * THE CARDS IN IT, as the enemies name them (their word of Dec 7, 2026, 7:38 PM MT): the Hook, the Cut-in
    * and the Shield Shove (of a regular, a helper and an event's body); the Plunderer's Back Kick and the
-   * Splitter's Shell Snap, of a body they lay no mark for; the Skirmisher's Single Bolt and the Toad's Acid
-   * Glob, of every tier (a shot is laid at its release). A shot is ONE ENTRY A RAY, so one `ownerId` may
-   * stand more than once in the list. No hand's card of the enemies' fails to say its shape; the elites'
-   * hands say no entry (every hurting hazard of theirs is laid in the phase 'tell': read by the enemies'
-   * builder, by a search alone).
+   * Splitter's Shell Snap, of a body they lay no mark for; the Skirmisher's Single Bolt, the Fan Shot that
+   * the elite of a Skirmisher's body plays, and the Toad's Acid Glob, of every tier (a shot is laid at its
+   * release). A shot is ONE ENTRY A RAY, so one `ownerId` may stand more than once in the list. No hand's
+   * card of the enemies' fails to say its shape. The hands of the enemies' folder elites/ say no entry
+   * (every hurting hazard of theirs is laid in the phase 'tell': read by the enemies' builder, by a search
+   * alone); the elite of a shooting body (the Fan Shot bodies, the elite venom toad's Acid Glob) is played
+   * by the Skirmisher's hand and HAS entries (his word of 10:59 PM MT; his test holds the Fan Shot).
    * WHO IS NOT IN IT, with no entry and never an empty place in the list: a body that moves, strikes or
    * recovers; a body in the tell of a card that lays its mark (its hazard stands in `state.hazards` in the
    * phase 'tell' and is read there: an entry would count it twice); a tell that lays nothing that hurts (a
