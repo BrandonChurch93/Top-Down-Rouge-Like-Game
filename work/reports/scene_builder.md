@@ -4,6 +4,68 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## T60 (2), O2055, THE ROW OF A BODY'S STATUS MARKS, THE SCENE'S ITEM (the lead's order of Dec 8, 8:57 AM MT, ruled 9:20 AM MT; written Dec 8, 9:42 AM MT by my clock)
+
+THE HAND-IN: 408eda521a6d88841c9ddafd601111026584a774 on scene-dead (pushed as agent/scene-dead), ITS OWN sha over
+(1). Under it, in order: 97a55143 (b7b9d739d72aea5eb5be7a3d1f0bcd3360d5a0da, the weapons builder's statusRow, merged
+under 5ad0679f, no clash), 04dcf12e (RED), 408eda52 (the build). The commit over it holds this file alone.
+- 04dcf12e, RED: tests/scenes/level/status-row.test.ts, new, 13 clauses: 11 red by their own assertion, 2 green
+  (the row's one order; the control).
+- 408eda52: src/scenes/level/status-row.ts, new (the look, the stacks); src/scenes/level/model.ts (the rows
+  listed, a body's one top, the health mark's top kept for the picture).
+
+WHAT THE SCENE LISTS: ONE item of the kind `status` for each living body that shows any of bleed, burn, chill,
+rot, shock in Enemy.shown.
+- look: its words of the five in the row's order, one space between ("bleed chill shock"); 31 looks.
+- value: the stacks of Chill, from the weapons builder's statusRow(e, tick).chill; 0 without Chill.
+- x: the body's. y: THE TOP the row's foot stands over, a place of the field: the top of its health mark as
+  that picture lists it (its lift with it), else the one top of the body as it walks and stands (restTopOf).
+- size the body's radius, form its form, of flags its untargetable alone. id the body's.
+- After every health mark, before the rings of a take and the rider. One a body.
+- None for the body whose health the bar at the top shows (barAtTopShows); the test holds every body of the
+  demo bed against the marks painter's statusRowStands: under-bar none, over-mark, over-body.
+
+IT DRAWS NOTHING TODAY: it is listed only where a painter answers its look (lookFor('status', look, form)), as
+the pennant is. The stand-in table has no row for it and never meets it.
+
+MEASURED (Dec 8, 9:22 AM to 9:41 AM MT):
+- On 04dcf12e: 11 failed, 2 passed. On 408eda52: 13 passed.
+- `npx tsc --noEmit -p .` 0. My list with tests/sim/weapons/status_row.test.ts beside it: 260 files passed;
+  1,930 passed, 5 expected fail, 3 skipped; 705 s. Every judged view and stored ride the list holds is green.
+- NO LINE OF THE TREE ANSWERS A ROW: the bodies', the effects', the rider's and the marks' installs asked into a
+  list (a scratch file, not kept) name 139 lines (79, 53, 1, 6); 18 are of the kind status (frozen and thawed
+  for seven lands, slowed, stunned, gold, rallied); none is a row's look, none is every look.
+- With no painter the list of the demo bed is the same, item for item, with all five words on every body (a
+  clause of the test). With a painter, every item that is no row stands as it stood.
+- On the rules' own loop (a clause): the five laid by the weapons' own hands, one step: the look is what
+  statusRow says stands, the value its stacks.
+- src/data/MANIFEST.json does not differ from main c367cc51. No stored ride moves, none is stored. Nothing of
+  replays, judged, public or config. Each commit of mine bears the trailer.
+- THE CLAUSE OWED FROM (1) (the lead's (c)): with src/sim/boss/warlord.ts as it stood at e46f260c, put back
+  after, muster-march.test.ts is RED by the new held clause: "guards on marching ticks whose body touches no
+  band, of 103591; the first at tick 692, 0.28799445238647664 L clear: expected 7341 to be +0".
+
+PICKS, each with its undo in the code:
+- The look as joined words, 31 lines in the painter's register (ruled YES at 9:20 AM).
+- The rows after every health mark. To undo: the loop moves.
+- None for a body under ground, as the ice. To undo: one condition.
+- While the Revive prompt hides the health marks, a body that has one bears its row over its body's own top.
+  To undo: `barsHidden` ends the loop too.
+- Over a stand-in body (no painter of the body) the top is its radius. To undo: 0.
+
+NOT MEASURED: installBig and the floors' lines were not asked into the list (STATED: they name the kinds enemy
+and the floors'). No picture: there is none to draw before the painter's piece. How many rows stand at once on
+a ride was not counted. statusRow makes two small lists a call; it is asked only for a body that shows Chill.
+
+THE ONE SENTENCE FOR src/contracts/world.ts (to the contract builder and the lead, his to lay at `value` or at
+the paragraph of status): "On a status whose `look` is a row of status marks (the body's words of bleed, burn,
+chill, rot, shock in that order with one space between; src/scenes/level/status-row.ts, the lead's order of
+Dec 8, 2026, 8:57 AM MT): `x` is the body's, `y` the top the row's foot stands over (the top of its health mark
+as the picture lists it, else the one top of the body as it walks and stands), `size` the body's radius,
+`value` the stacks of Chill that stand (0 where the look holds no chill), `form` the body's form and of
+`flags` its `untargetable` alone; it is listed after every health mark and only where a painter answers the look."
+
+
 ## T60 (1), THE MUSTER'S MARCH TURNED AT THE JOIN WITH THE ROLE'S CURE (the lead's order of Dec 8, 8:57 AM MT; written Dec 8, 9:16 AM MT by my clock)
 
 THE HAND-IN: 6a043c6d8ce9e9772d4f05111e41b037f01aaf11 on scene-dead (pushed as agent/scene-dead), ONE commit over the join
