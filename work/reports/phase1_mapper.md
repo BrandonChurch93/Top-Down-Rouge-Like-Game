@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 186 handed in: ff41414508cea57c0ee7a908c1b81b6894c02839, things 71 to 82 laid (2:50 PM MT, Dec 8, 2026)
+
+- THE HAND-IN: OWED rev 186 is ff41414508cea57c0ee7a908c1b81b6894c02839 on `agent/phase2-map`, pushed at 2:48 PM MT and mailed to the lead in the one line he asked for. It is not asked onto line 7 of his list of the round, which by his mail of 2:32 PM MT does not move again this round.
+- MAILS LAID, two, each saved word for word: the lead's of 2:06 PM MT (things 71 to 75) and of 2:32 PM MT (things 76 to 82), both in the one rev, MY PICK.
+- MEASURED on that sha by git: its one parent is rev 185 (30023b66ac3269fa5e0b8aad4fffd0154b41f3ec); main c367cc5158ffb162fb0c11c1d3a884822a9460e4 is under it; against main it differs in `work/LAND1.md` and `work/OWED.md` and no other path; against rev 185 in `work/OWED.md` alone; `src/data/MANIFEST.json` is not moved and no stored ride is moved; the trailer check finds no commit without its trailer.
+- MEASURED by the list's own script: 1,109 open rows of 2,130 ids; 6 new rows (O2125 to O2130), 4 rows under another wait (O2074, O2107, O2115, O2120, each on the landing now), none closed. By what a row waits on: nothing 384, the lead 367, another owner 183, not owed 72, Brandon 72, UNKNOWN 29, the data 2.
+- MEASURED, my own list on that sha, nothing beside it on my machine: `npm run parts -- --check` exit 0 (built 248, stand-in 2,061, fallback 1); `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build (the rev moves one file of words).
+- Main is c367cc5158ffb162fb0c11c1d3a884822a9460e4 still and no branch of a trial after T59 is on origin (MEASURED by `git ls-remote` at 2:40 PM MT; main read again at 2:48 PM MT).
+- THE NEW ROWS: O2125 (at a lord's warning the knight's own lights hide the lord's body; no owner named, to Brandon), O2126 (an event's warning lane does not thin the knight's listed looks; the scene's builder, a failing test first), O2127 (the Censer's curls read as a wreath; the effects' painter, a sheet of offers first), O2128 (the clause of the mounts held by a test not in this round; the contract's builder, on the lead), O2129 (the prices of Upgrades off their plate on the upright phone; the second screens' helper), O2130 (the third screens' helper's order for the round after).
+- NOT PLACED, one thing: who owns the words off the third helper's table that neither his order nor the row of the prices names (UNKNOWN, said on O2130).
+- MY PICKS in the list, each said in its row: O2126 marked for the first ten minutes by my reading (whether the first level holds the event is read from no line); the other five new rows not marked; the lead's question to the marks' painter (thing 73) laid on O1693 until his ruling; O2120 kept apart from O2009 and set on the landing; O2128 and O2130 rows of their own; O2115 set on the lead.
+- NOT IN THIS REV, since they came after its stamp of 2:41 PM MT, saved word for word and laid in the rev after: the bodies' builder's mail of 2:44 PM MT (O1747 said done on main; the picks of O1995; his sha c06b7110) and the scene's builder's of 2:46 PM MT (O1693: the guard handed to the lead as 397bfc8d, not yet taken). So O1693 in rev 186 still says the guard is owed: true by the lead's mail of 2:06 PM MT, stale by the builder's mail since.
+- STILL OWED TO ME BY THE LEAD, by his mail of 2:32 PM MT: his answer on the two things rev 185 could not place and his ruling on the marks' painter's pick.
+- NOT IN MY CLONE, each a failed check and not a no: twelve shas the two mails name. e1ef966c is in my clone and is not under main (MEASURED by `git merge-base`).
+- OWNERS MAILED, six, once, low, at most ten lines each, their rows that wait on nothing: the scene's builder (O2126; the lead's ask on O2125), the effects' painter (O2127), the sheets' builder (O2108), the apps' builder (O2009), the second screens' helper (O2129), the third screens' helper (O2130).
+- FREE DISK: 1355 MB (MEASURED by `df -m /`).
+- NOT DONE: the rev after (the two builders' mails and the lead's owed answers); the work of the landing of the round after T59 (the cut line is 3:00 PM MT by the lead's mail of 1:21 PM MT).
+
 ## Rev 186 holds two mails, things 71 to 82; still in the making (2:41 PM MT, Dec 8, 2026)
 
 - STATED (the lead's mail to me of 2:32 PM MT, Dec 8, saved word for word): line 7 of his list of the round does not move again this round; his things 76 to 82 are for the rev after rev 185; his answer on the two things rev 185 could not place and his ruling on the marks' painter's pick are still owed by him.
