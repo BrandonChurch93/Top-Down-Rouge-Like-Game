@@ -39,7 +39,9 @@ import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import styles from '../../../src/data/ui/styles.json';
 import { levels } from '../../../src/data/index';
+import { REVEAL_SCHEDULE } from '../../../src/sim/cards/pool';
 import { each, kids, named } from '../../../src/ui/bind';
+import { levelName } from '../../../src/ui/binders/g2/account';
 import rulesOf from '../../../src/ui/binders/g2/level-panel.json';
 import { bind, momentOf, screens } from '../../../src/ui/binders/land_view';
 import type { LandView } from '../../../src/ui/binders/land_view';
@@ -231,6 +233,8 @@ function faultsOf(elements: LayoutElement[], of: Carried, state: State, last: bo
 }
 
 const STATES: readonly State[] = ['to win', 'won', 'locked'];
+/** The states a level stands in once its weapon is revealed: the reveal is written in a ride of the level (exact-rules E3). */
+const REVEALED_IN: readonly State[] = ['to win', 'won'];
 /** The view of a level in a state: the levels before it won; itself too; none. */
 function viewOf(land: string, all: number[], level: number, state: State): LandView {
   return { gold: NONE, land, level, cleared: state === 'locked' ? [] : all.filter((n) => (state === 'won' ? n <= level : n < level)) };
@@ -265,6 +269,16 @@ describe('the level panel laid by the plan\'s own rules, every level of the game
             FAULTS.push(...faultsOf(boundOf(bind, SCREEN, of, view), of, state, level === all[all.length - ONE], `${of.name}, ${land.code} level ${level} ${state}`));
           }
         }
+        // A level whose found weapon is revealed (LR418): its row names the weapon by its own words and wears its icon; to win and won.
+        const lent = REVEAL_SCHEDULE.find((r) => String(r.level) === levelName(land.code!, level));
+        if (lent === undefined) continue;
+        for (const state of REVEALED_IN) {
+          const view: LandView = { ...viewOf(land.code!, all, level, state), revealed: [String(lent.weapon)] };
+          for (const of of FILES.filter((x) => x.moment === momentOf(view))) {
+            PANELS += ONE;
+            FAULTS.push(...faultsOf(boundOf(bind, SCREEN, of, view), of, state, level === all[all.length - ONE], `${of.name}, ${land.code} level ${level} ${state}, ${lent.weapon} revealed`));
+          }
+        }
       }
     }
   }, G2_READS_FILES_MS);
@@ -274,7 +288,8 @@ describe('the level panel laid by the plan\'s own rules, every level of the game
     const windows = new Set(FILES.map((x) => `${x.family}${x.size}`)).size;
     expect(windows).toBe(Object.values(RULES.shapes).reduce((sum, sizes) => sum + Object.keys(sizes).length, NONE));
     // Every level to win and won; every level but a land's first locked.
-    expect(PANELS).toBe((all * STATES.length - levels.length) * windows);
+    // And every level of the rules' schedule once more to win and won, its weapon revealed.
+    expect(PANELS).toBe((all * STATES.length - levels.length + REVEAL_SCHEDULE.length * REVEALED_IN.length) * windows);
     // The files as composed, each for its own sample level: the planning's composer laid them by these rules.
     const own = FILES.flatMap((of) => faultsOf(structuredClone(of.file.elements), of, stateOfMoment(of.moment), false, `${of.name} as composed`));
     console.log(`the level panel: ${PANELS} panels laid; the ${FILES.length} files as composed: ${own.length} faults by this reading`);
