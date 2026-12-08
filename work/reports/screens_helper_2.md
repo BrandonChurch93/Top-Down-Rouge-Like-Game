@@ -4,6 +4,114 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE FOUND WEAPON ROW OF THE LAND PANEL, O2011 (Dec 8, 2026, 4:02 AM MT, clock read)
+
+The lead's order of Dec 8, 3:07 AM ("THE FOUND WEAPON ROW OF THE LAND PANEL. (a) on a level that holds no weapon
+to find, the row and its badge do not stand and their room closes as a missing boss rows does now; (b) on a level
+that holds one the row stands by l.430, and once that weapon is revealed in the save menu.land.found_named
+stands in its place by l.431. Which level holds one is read from the data, not typed. If (b) on an open panel
+needs an element the carried files of the open moments do not hold, build (a) alone, hand it in, and say in one
+line what (b) needs and from whom"). Over b2b37037b194c4240a0ed10edc4274d254c5f2de. The mapper has the row (my
+low line of 3:09 AM); the keeper's O1788 passes to me with it.
+
+THE FAULT: the twelve carried files of the moment level_locked hold `found weapon badge` and `found weapon line`
+(menu.land.found_hint), composed for their sample level, and the binder never touched them: every locked panel
+said a weapon can be found on its level, with the flame badge.
+
+THE TWO COMMITS:
+- 8c4f650018b5ae1f69f95a08656b9e8341ec868d RED: new `tests/ui/binders/land_view-found.test.ts`; 3 failed, 2
+  passed: "768 faults on 768 locked panels of a level that holds no weapon" (the row stands), the same 768 (its
+  room is not closed), "12 of 24 panels do not show their seal's badge".
+- 46574cb479b44cfd3711ce3f549731cd8024bd6b GREEN: the cure; 5 passed. Two cases of
+  `tests/ui/binders/land_view-rule.test.ts` amended in the same commit: they compare the page with the file's
+  own places, and what stands over the bosses now stands higher by the room a row that is not shown closed.
+
+THE CURE (src/ui/binders/land_view.ts alone; no carried file is touched):
+- `lay`: the row and its badge stand on a level the rules' reveal schedule lends a weapon on (`REVEAL_SCHEDULE`
+  of src/sim/cards/pool.ts, exact-rules E1: read, not typed) and are hidden on every other.
+- `closeBlock` (the `closeEvent` of the rows row, made to serve both blocks): a block whose every box is hidden
+  hides the rule under it and what stands under moves up to where the block began. The event's block is closed
+  first, then the row's, so each is closed while what stands over it is where the file composed it.
+- PICK (GAME-PLAN-text.md l.430 "told by this row with the seal's badge"; the files compose one badge, the
+  flame of their sample level): the row's badge takes the icon of the badge the lane lays on that level's seal;
+  a seal that bears none leaves the file's. Land 1 level 8 now shows the tower its seal bears, not the flame.
+  To undo: drop the one line of `icon` in `lay`.
+- A file laid with no view (no road: a capture's page) shows the first ride's level as before, which holds no
+  weapon: its row is closed too.
+
+WHAT THE NEW TEST HOLDS (nothing typed: every land and level of the data, the schedule, the twelve files of the
+locked moment, a save that has won nothing of the land so every level past the first is locked; 864 panels):
+- the schedule names levels of the data and not all of them; the files that hold the row are the files of one
+  moment and begin their rows with it; NO FILE OF ANOTHER MOMENT HOLDS THE ROW OR ITS WORDS (the fact (b) waits
+  on: the case turns red when composed files bring it);
+- (a) on a level that holds none the row and its badge do not stand, no rule begins the rows, no two rules stand
+  with nothing between; what stood under the row begins where the row began, no stretch of the pane is emptier
+  than the file's widest, the pane's own box is kept (its end is held by land_view-rows.test.ts);
+- (b) on a level that holds one the row stands in the boxes the file composed, with the hint's words and its
+  rule; MEASURED and printed: LA1 5 and 8; LA2 to LA7 3; LA8 none; 96 of 864 panels tell one;
+- the row's badge is its seal's badge where the lane lays one, and two levels of one land show two badges.
+
+NOT BUILT, AND WHY:
+- (b) ON AN OPEN OR A CLEARED PANEL: the 24 carried files of level_open and level_cleared hold no element of
+  the row (held by the test). It needs composed files of those two moments with the row, its badge and a rule
+  over FEATURED EVENT (l.430, P2C-112 (f)), from the composer of the Land view's files: the moments of
+  land_view are carried from the planning's source (research/round7/compose/layouts, CARRY.json `screens`),
+  which no builder writes; the build's own composer is pipeline/compose/lay.py (CARRY.json `build`, the files
+  named not approved). The lead's to route.
+- menu.land.found_named: NOT in this sha, against my forecast line of 3:09 AM. READ: the reveal flag is written
+  when the first loan card is shown in a ride on that level (GAME-PLAN-exact-rules.md l.71, E3), and a level
+  that was ridden is open or cleared and never locks again (`frontierOf`): no locked panel can hold a revealed
+  weapon, so on the twelve files that hold the row found_named can never stand. It rides the composed files of
+  the open and cleared moments with (b). The view does not yet carry the save's `revealed` (src/ui/binders/
+  g2/account.ts `Kept.revealed` holds it): one field of `LandView` when the row exists.
+FORECAST for (b) and found_named once the composed files are carried: about 2 hours (red, the view's field, the
+words with the weapon's name, the badge by the row, stills, the list).
+
+O1788, THE OTHER TWO STRINGS (read, not ordered, nothing built):
+- menu.land.longest (GAME-PLAN-text.md l.424, `Longest survived {clock}`, room 290/16/1, "Left off until a run on
+  that level has ended"; SCREENS-menus.md l.188: before the first clear only; the files' own proposal: under
+  LENGTH with a hairline between). The save keeps `records.longest` by level (src/app/save/account.ts l.110); MEASURED
+  by rg over src/app, src/sim and src/ui: nothing writes it (the save's shape and its check alone name it), so it
+  needs the app's settle to write it (not mine) beside the composed files. No carried file holds an element of
+  it. FORECAST for my half about 1.5 hours once both are there.
+- menu.land.best_lord (l.428, `Best lord fight`, room 290/16/1, "Best lord health bar with phase marks under
+  it"; SCREENS-menus.md l.18 and l.487: on a lord's level, the lowest remaining health share). The save keeps
+  `records.lord_best` by land; MEASURED the same way: nothing writes it. No carried file holds the words or the
+  bar. FORECAST for my half about 2.5 hours once both are there (a bar and its phase marks are new on this
+  panel).
+  Both wait on the same composed files as (b).
+
+A FAULT SEEN, NOT OF THIS ORDER, NOT BUILT (my pick: a row of its own, mine, `bindLane`): THE LANE'S FIND BADGES
+ARE LAND 1'S ON EVERY LAND. The files lay a badge on seals 5 and 8 (icon.land_badge.flame, icon.land_badge.tower)
+and the binder keeps a seal's badge as the file has it, so the lane of lands 2 to 8 marks levels 5 and 8 and
+leaves level 3 bare; exact-rules E1 gives lands 2 to 7 one weapon at level 3 and land 8 none. MEASURED by look
+on one still (Land 2, sideways phone, the code of 50290fbc); STATED for the rest (read of the files and of
+`bindLane`). Not in the first ten minutes: a player meets it at Land 2. What it needs beside the binder: the
+icon of each land's weapon shape (the files hold two), UNKNOWN from whom. Until then a locked level 3 of lands 2
+to 7 shows the row with the files' flame, and its seal bears no badge.
+
+MEASURED ON 46574cb479b44cfd3711ce3f549731cd8024bd6b (the tree of this hand-in but for this file):
+- THE LIST (tests/ui whole and the app's, sim's, tools' and world's files named in my notes, with
+  tests/capture/walk-braces.test.ts): 365 files: 363 passed, 1 failed, 1 skipped; 4399 tests: 4372 passed, 1
+  failed, 21 expected fail, 5 skipped; 2292 s. THE ONE RED, standing by the lead's ruling of Dec 7, 12:10 AM:
+  tests/tools/parts-screens.test.ts "the committed table is what is read here".
+- tsc 0, plan-values --check 0, build 0, carry-layouts --check 0.
+- node tools/skips.mjs --check: exit 1 ON THIS TREE, "2 new without a row": the two places of
+  tests/ui/binders/chest-show.test.ts the lead laid rows for on main (0f63be16, his mail of 3:41 AM); this sha
+  adds no skip and does not touch tests/tools/skips.list.ts.
+- src/data/MANIFEST.json not moved; src/ui/layouts/MANIFEST.json not moved; no carried file, no ride, no carry
+  and no asked_by moved; src/ui/item-ink.json not touched. Files of this sha over b2b37037:
+  src/ui/binders/land_view.ts, tests/ui/binders/land_view-found.test.ts,
+  tests/ui/binders/land_view-rule.test.ts, this file.
+- Free disk 6131 MB.
+
+THE STILLS (not committed; out/work/g2-show/rulestills.mjs, a fresh save, the road's own walk; before = the
+binder of b2b37037): Land 1 levels 2, 5 and 8, locked, the sideways phone and the upright phone, Text 100.
+Two sheets made by a script that proves the stills: level 2 differs (sideways 163,700 px, upright 199,276 px,
+all inside the cut: the row is gone, BOSSES begins the rows, on the sideways phone LENGTH and FIRST CLEAR
+REWARD come into view); level 5 the same pixels before and after in both windows; level 8 differs (sideways
+5,274 px, upright 4,545 px: the badge alone, flame to tower). Each pair LOOKED AT at true size.
+
 ## THE LEVEL PANEL'S ROWS COMPOSED TO THE LEVEL'S OWN WORDS, O1985 (Dec 8, 2026, 2:48 AM MT, clock read)
 
 The lead's word of Dec 8, 1:56 AM ("YES, YOUR PICK: a row of its own, red first, src/ui/binders/land_view.ts and
