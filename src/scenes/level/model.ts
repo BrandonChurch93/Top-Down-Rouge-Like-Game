@@ -59,6 +59,7 @@ import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, rowFiguresOf } from './row-figures';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
+import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
 import { aimAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
@@ -705,6 +706,8 @@ export class SceneModel {
   private readonly bodies: Enemy[] = [];
   /** The items of the bodies with a health mark in the picture being listed (list, the health marks): by a body's id, his own item as his painter is handed it. */
   private readonly barBodies = new Map<number, DrawItem>();
+  /** How far over its place the top of the health mark of each body is in the picture being listed, in L (list, the health marks and the rows of status marks): by a body's id. */
+  private readonly markTops = new Map<number, number>();
   /** The parts laid by their bosses in the picture being listed (list, partsUnder): by a part's id, the body that holds it. */
   private readonly heldParts = new Map<number, Enemy>();
   /** Whether a painter of its own answers for the foot of each class of STONE_FOOT_CLASSES, in its order: asked at each picture (list). */
@@ -3112,6 +3115,7 @@ export class SceneModel {
     this.out.length = 0;
     this.auras.length = 0;
     this.barBodies.clear();
+    this.markTops.clear();
     this.fightNow = state.boss;
     this.breaths.length = 0;
     this.listNow = now + a;
@@ -4211,8 +4215,46 @@ export class SceneModel {
       it.form = e.form;
       it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
       if (!e.targetable) it.flags |= FLAG.untargetable;
+      // The mark's top in this picture, its lift with it: where the row of his status marks stands (below).
+      this.markTops.set(e.id, lift + healthTop(look, e.form, e.radius) - rest);
     }
     this.auraBegins(this.pointLOf(cam));
+
+    // THE ROWS OF STATUS MARKS (the lead's order of Dec 8, 2026, 8:57 AM MT, the keeper's row O2055; status-row.ts;
+    // game-plan/GAME-PLAN-systems.md l.182: "Icons sit in a short row above the foe and under a boss's bar"):
+    // ONE item of the kind `status` for each living body that shows any of bleed, burn, chill, rot, shock
+    // (Enemy.shown). `look` its words (statusRowLook), `value` the stacks of Chill that stand (the rules' own
+    // reader, statusRowStacks), `size` and `form` the body's, of `flags` its `untargetable` alone, as on its
+    // health mark. ITS PLACE IS THE TOP THE ROW'S FOOT STANDS OVER, a place of the field ("handed as the ONE
+    // top of the body as it walks and stands (your own restTopOf, as for the health mark) or the top of its
+    // health mark where it has one"): the top of his health mark as THIS picture lists it, its lift with it,
+    // else the one top of his body (bodyRestTop). The gap over it and the row's size are the painter's.
+    // NONE over the body whose health the bar at the top shows (barAtTopShows: the marks' painter's
+    // statusRowStands answers `under-bar` there, and that row is not the scene's to list).
+    // LISTED ONLY WHERE A PAINTER ANSWERS THE LOOK ("Until the painter's piece is in, the item must draw
+    // nothing"), as the pennant is (STATUS_RALLIED): the scene has no stand-in for it, the stand-in table no
+    // row, and with no painter the list is as it was before the order.
+    // WHERE IN THE LIST. PICK (the order names no place; the plan's "above the foe"): after every health mark
+    // and before the rings of a take and the rider, so that no body and no other body's bar hides a row, and
+    // none hides the knight. To undo: the loop moves.
+    // PICKS (the order says "a living body" and no more; each is one condition, easy to undo):
+    //  - none for a body under ground, where no body shows (as the ice: the mapper's row O1217);
+    //  - while the Revive prompt hides the health marks, a body that has one bears its row over its body's
+    //    own top: the picture lists no mark for the row to stand on. To undo: `barsHidden` ends this loop too.
+    for (const e of bodies) {
+      const row = statusRowLook(e.shown);
+      if (row === '' || e.pose === POSE_UNDER || barAtTopShows(state, e.id)) continue;
+      if (lookFor('status', row, e.form) === null) continue;
+      const x = lerp(e.prev.x, e.pos.x, a);
+      const y = lerp(e.prev.y, e.pos.y, a);
+      if (!seen(x, y, e.radius)) continue;
+      const top = this.markTops.get(e.id) ?? bodyRestTop(bodyLook(e.body).id, e.form, e.radius);
+      const it = this.item('status', e.id, x, y - top, e.radius);
+      it.look = row;
+      it.form = e.form;
+      it.value = statusRowStacks(e, now);
+      if (!e.targetable) it.flags |= FLAG.untargetable;
+    }
 
     // The rings of a take (a gem's, a pickup's), under the knight and over every enemy and its marks, in the
     // order they began (the lead's ruling of Dec 4, 2026, 2:15 AM MT: "THE RINGS gem AND pickup ARE LISTED
@@ -5787,6 +5829,23 @@ function restTopOf(painter: WorldPainter, look: string, form: EnemyForm, r: numb
   if (kept) { kept.painter = painter; kept.top = top; }
   else restTops.set(key, { painter, top });
   return top;
+}
+
+/**
+ * How far over its place the ONE top of a body with no health mark is, in L, for the row of its status marks
+ * (list, the rows): over a painted body the highest it is drawn as it walks and as it stands (restTopOf, the
+ * health mark's own measure, so the row does not bob with a stride); where its painter lays nothing to
+ * measure, the one top of its pictures (src/world/bodies/top.ts, bodyTopL) and after it the drawn length of
+ * its class, as healthLift reads them.
+ * PICK (the order names the painted body's top alone): over a stand-in body, which is a disc about its place,
+ * its radius. To undo: 0, and the row's foot stands the painter's gap over the body's middle.
+ */
+function bodyRestTop(look: string, form: EnemyForm, r: number): number {
+  const painter = lookFor('enemy', look, form);
+  if (painter === null) return r;
+  const rest = restTopOf(painter, look, form, r);
+  if (rest > 0) return rest;
+  return bodyTopL(look, form) ?? drawnHeightL(r);
 }
 
 /**
