@@ -34,7 +34,7 @@ import { easeInOut, easeOut } from '../clip';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, even } from './big';
+import { BIG_SHARES, bigPoseAt, even } from './big';
 import { cardAttack, need } from './cards';
 import type { Laid, LayeredBody, LayeredPart, Layers } from './layered';
 import { BRACE_FRAME, STRONGER_DOWN_FRAME, STRONGER_KEY, layersOf } from './layered';
@@ -53,6 +53,8 @@ const CODES = { [FAN]: 'M1', [BURST]: 'M2', [FALLBACK]: 'M3', [WALL]: 'M4' } as 
 /** The bag's words for the tick before its first attack and for a stand (src/sim/boss/marksman.ts, MarksmanPhase; beat.ts). */
 const START = 'start';
 const BEAT = 'beat';
+/** The bag's word for the Reload, in which he stands winded (src/sim/boss/index.ts, BossPhase). */
+const OPENING = 'opening';
 
 /**
  * The poses the card gives each part of an attack (l.59 to l.62), as the clips count them: a tell of three (the
@@ -241,6 +243,85 @@ function jamPose(clips: BigClips, quick: number): (at: BigMoment, now: number) =
 }
 
 /**
+ * THE FLINCH IN THE OPENING: A LOOK, NOT THE GAME'S. ORDERED by the lead on Dec 8, 2026, 1:56 AM MT: "(a), THE
+ * OPENING, IS THE PLANS WAY ... (a) AS A LOOK FIRST, in his own file for him alone, nothing wired into a round
+ * before my look." The plan (game-plan/ENEMIES-bosses.md): l.142, of the opening, "A heavy hit staggers it (a
+ * short flinch) but it is never knocked back far"; l.228, "Flinch: `boss_flinch_s` ... over its three keys, on
+ * the body's own layer only"; l.1261, the decision D15, "Bosses resist knockback; a heavy hit in an opening
+ * staggers", decided "Stagger only in openings". TODAY (./big.ts, the PICK above the flinch's branch of `posed`)
+ * the opening keeps its own key and a hit shows as the code's recoil of that key and the flash; the three
+ * flinch poses show only in a rest in which he stands, and the rules walk him in his rest.
+ * WHILE THIS IS false THE GAME IS AS IT WAS: `openingFlinch` is asked nothing. The look's build sets it true in
+ * the working tree alone and says so on its sheet. To undo the whole: this word, `openingFlinch` and its line
+ * in `quarrelmasterBody`.
+ */
+export const FLINCH_IN_THE_OPENING: boolean = false;
+
+/**
+ * His flinch's three poses in the opening: from the tick of a hit no guard halved (`hitAt`) for the flinch's
+ * length, the pose `bigPoseAt` gives a body that stands at rest and was hit (the baked keys' own law: ./big.ts),
+ * so that `layOf` lays it as it lays a flinch (l.54: "1, the hood jerks back; 2, the crossbow dips; 3, it
+ * steadies"). Before the hit and from the flinch's end: undefined, and the winded pose stands. A body the rules
+ * hold is asked with no hit (./layered.ts, layeredPoseAt), so a Freeze keeps the winded key. WHAT A HIT IS is
+ * the scene's (src/scenes/level/model.ts, the event enemyHit: every hit no guard halved that is no tick of a
+ * status): no measure of a heavy one is read here, the plan giving none.
+ */
+export function openingFlinch(clips: BigClips): (at: BigMoment, now: number) => BigPose | undefined {
+  return (at, now) => {
+    if (at.state !== OPENING || at.hitAt === undefined) return undefined;
+    const since = now - at.hitAt;
+    if (since < 0 || since >= clips.flinch.ticks) return undefined;
+    return bigPoseAt(clips, { ...at, state: 'rest', until: undefined, open: false, speed: 0 }, now);
+  };
+}
+
+/**
+ * HIS DEATH FROM THE WINDED POSE: A LOOK, NOT THE GAME'S. ORDERED by the lead on Dec 8, 2026, 2:21 AM MT: "ONE
+ * MORE ROW of that same sheet and nothing built into the game: his death from the winded pose TWO WAYS, step by
+ * step: as the game draws it today (winded, flinch-1 upright through the hitstop, then the three poses of the
+ * fall), and with the winded pose kept through the hitstop, recoiled as the opening already recoils it, and the
+ * fall begun from his knee, with no upright picture between."
+ * TODAY the dead item says no word of the state it died in (src/scenes/level/model.ts, layDead: the place, the
+ * facing, a speed of 0, `since`, `hitAt`, `deadAt`), so through the hitstop the clips name what a body standing
+ * at rest and hit shows, the upright flinch-1, and the fall begins on its first key, death-1, which stands.
+ * THE LOOK (`deathFromTheKnee`): through the hitstop the opening's own key as the clips recoil it (./big.ts,
+ * the opening's branch of `posed`); then the fall's SECOND key, in which he kneels, through the first key's
+ * ticks and its own. PICK (no key of the part shows a fall begun on the knee; the lead: "If the second needs a
+ * picture you do not have, say which and paint none before my word"): the second key twice as long. NOT PAINTED
+ * and missed by it: the bow going from upright on its butt (the winded keys) to flat on the ground (death-2).
+ * WHILE THIS IS false THE GAME IS AS IT WAS. To undo the whole: this word, `deathFromTheKnee`, KNEE_FALL and
+ * their lines in `quarrelmasterBody` and `ownPoseOf`.
+ */
+export const DEATH_FROM_THE_KNEE: boolean = false;
+/** The key of the fall in which he kneels, the bow fallen: the second of the three (keys/death-2.png). */
+const KNEE_FALL = 'death-2';
+/** The look's own, no number of the game: how many ticks after the last tick it saw him winded a death still counts as one in the opening. */
+const WINDED_SLACK = 2;
+
+/**
+ * The look of his death from the winded pose. IT REMEMBERS, FOR THE SCENE SAYS NOTHING: each tick a living
+ * moment of his is asked in the opening is kept by the item's id, and a death within WINDED_SLACK ticks of it
+ * counts as a death in the opening. A dead moment that says the opening itself (`state`; no scene says it
+ * today) needs no memory. `own` is asked as LayeredBody.ownPose is: of a living moment it keeps the tick and
+ * answers nothing; of the hitstop's moment (./layered.ts, layeredPoseAt: the dead moment without its death, at
+ * the tick it died; it stands and says no state) it answers the winded key recoiled. `lay` turns the fall's
+ * first pose into the kneeling key and leaves every other pose as it was laid.
+ */
+export function deathFromTheKnee(clips: BigClips): { own: (at: BigMoment, now: number) => BigPose | undefined; lay: (pose: BigPose, at: BigMoment, laid: Laid) => Laid } {
+  const windedAt = new Map<number, number>();
+  const winded = (at: BigMoment, died: number): boolean => at.state === OPENING || died - (windedAt.get(at.id) ?? Number.NEGATIVE_INFINITY) <= WINDED_SLACK;
+  return {
+    own: (at, now) => {
+      if (at.state === OPENING) { windedAt.set(at.id, now); return undefined; }
+      const stands = at.speed === undefined || at.speed <= 0;
+      if (at.state !== undefined || at.deadAt !== undefined || !stands || !winded(at, now)) return undefined;
+      return bigPoseAt(clips, { ...at, state: OPENING, until: undefined, open: true }, now);
+    },
+    lay: (pose, at, laid) => (pose.clip === 'death' && pose.key <= 0 && at.deadAt !== undefined && winded(at, at.deadAt) ? { body: KNEE_FALL } : laid),
+  };
+}
+
+/**
  * The moment the clips are asked with. The rules walk him in his rest (src/sim/boss/marksman.ts, `act`: he
  * backs off while the rider is nearer than he keeps), and the bag's word stays `rest`: a rest in which he
  * moves shows the walk (and no opening: the Reload is the bag's `opening`, in which he stands). The bag's
@@ -252,6 +333,14 @@ function momentOf(at: BigMoment): BigMoment {
   if (at.state === 'rest' && moving) return { ...at, state: undefined, since: undefined, open: false };
   if (at.state === START) return { ...at, state: moving ? undefined : 'rest', until: undefined, since: undefined };
   return { ...at, since: undefined };
+}
+
+/** The poses of his own: the jam; and, in a look's build alone (FLINCH_IN_THE_OPENING, DEATH_FROM_THE_KNEE), the flinch in the opening and the winded key through the hitstop of a death in it. */
+function ownPoseOf(clips: BigClips, knee: ReturnType<typeof deathFromTheKnee> | undefined): (at: BigMoment, now: number) => BigPose | undefined {
+  const jam = jamPose(clips, ticksOf(settingNumber('boss_flinch_s')));
+  const flinch = FLINCH_IN_THE_OPENING ? openingFlinch(clips) : undefined;
+  if (!flinch && !knee) return jam;
+  return (at, now) => knee?.own(at, now) ?? jam(at, now) ?? flinch?.(at, now);
 }
 
 /** His body of a part: the clips of his poses on the times of the kit of his land. */
@@ -298,9 +387,11 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
     motion: codeMotionOfBig(),
   };
   const all: Times = { clips, kit, burstGap: ticksOf(kit.burst.gapS), burstCount: kit.burst.count, wind: ticksOf(settingNumber('quarrel.crank_wind_s')) };
+  // a look's build alone (DEATH_FROM_THE_KNEE): the look lays over what `layOf` lays; else `layOf` alone, as before
+  const plain = layOf(l, all), knee = DEATH_FROM_THE_KNEE ? deathFromTheKnee(clips) : undefined;
   return {
     id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), layers: l,
-    lay: layOf(l, all), momentOf, ownPose: jamPose(clips, ticksOf(settingNumber('boss_flinch_s'))),
+    lay: knee ? (pose, at, aim, now) => knee.lay(pose, at, plain(pose, at, aim, now)) : plain, momentOf, ownPose: ownPoseOf(clips, knee),
     // the glint of the spinning crank, the effects painter's (src/world/effects/crank.ts): laid on this body's own item by
     // layeredPainter right after its pictures, on the knuckle knuckleOf tells (the lead's ruling of Dec 7, 2026, 4:57 PM MT)
     over: crankGlint,

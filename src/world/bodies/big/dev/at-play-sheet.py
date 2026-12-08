@@ -18,8 +18,12 @@ Two calls. The frames of a clip are thrown away between them (a whole frame of t
 
   python3 src/world/bodies/big/dev/at-play-sheet.py lay <steps.json> <look> <cuts dir> <main's sha> <part> "<the body's name>"
         "<what the sheet shows, in words>" "<what the pack is, in words>" "<a line of what is seen>"
-        "<name>=<the row's words>=<step>,<step>,..." ...
-        One row a spec, its cells the cuts of those steps, left to right, each pixel TIMES times (nearest).
+        "<name>=<the row's words>=<step>,<step>,...[=<steps.json of this row>]" ... [times=<n>]
+        One row a spec, its cells the cuts of those steps, left to right, each pixel TIMES times (nearest; `times=<n>`
+        among the specs asks another whole count for the sheet, said in its legend, its name and its record).
+        A row may name a steps record of its own: the same ride counted in another build of the body's code (a
+        LOOK built in the working tree alone beside the game as it is: the rules are the same, the keys are not).
+        Rows of one sheet may be clips of more than one Flashing: then each row's line says its own.
         Nothing is laid over a cell. Under each cell, read from <steps.json> as it lies now (the cut's own copy of
         the rules' row is not used): the step and the rules' tick, what the rules said (the fight's word alive; how
         many ticks it is dead), the key the body's code named for that step in the rules (dev/flinch-count.mjs: the
@@ -149,15 +153,25 @@ def words(c, r):
 
 
 def lay(steps, look, cuts_dir, main, part, body, what, pack, seen, specs):
-    ride, rules = rows_of(steps, look)
-    if ride['share'] != 1:
-        sys.exit(f"the steps were counted at the share {ride['share']}: the capture's pictures are the share 1 (flinch-count.mjs --share 1)")
+    TIMES = next((int(s[len('times='):]) for s in specs if s.startswith('times=')), globals()['TIMES'])
+    specs = [s for s in specs if not s.startswith('times=')]
+    records = {}
+
+    def rows_in(path):
+        # a steps record, read once: its ride and its rows by step, counted at the share the capture draws
+        if path not in records:
+            records[path] = rows_of(path, look)
+            if records[path][0]['share'] != 1:
+                sys.exit(f"{path}: the steps were counted at the share {records[path][0]['share']}: the capture's pictures are the share 1 (flinch-count.mjs --share 1)")
+        return records[path]
+    ride = rows_in(steps)[0]
     top = json.load(open(os.path.join(ROOT, 'src', 'world', 'bodies', 'big', 'tops.json')))['parts'][part]
     font = ImageFont.load_default(size=LABEL - 3)
     title_font = ImageFont.load_default(size=LABEL + 3)
     bands, record, first = [], [], None
     for spec in specs:
-        name, said, steps = spec.split('=')
+        name, said, wanted, own = (spec.split('=') + [None])[:4]
+        ride, rules = rows_in(own or steps)
         cuts = json.load(open(os.path.join(cuts_dir, name, 'cuts.json')))
         first = first or cuts
         if (cuts['ride'], cuts['view']['commit'], cuts['clip']['window']) != (first['ride'], first['view']['commit'], first['clip']['window']):
@@ -165,7 +179,7 @@ def lay(steps, look, cuts_dir, main, part, body, what, pack, seen, specs):
         if os.path.normpath(cuts['ride']) != os.path.normpath(ride['ride']) or cuts['look'] != look:
             sys.exit(f'{name}: cut of {cuts["ride"]}, the steps are of {ride["ride"]}')
         by = {c['step']: c for c in cuts['cells']}
-        picked = [int(s) for s in steps.split(',')]
+        picked = [int(s) for s in wanted.split(',')]
         gone = [s for s in picked if s not in by]
         if gone:
             sys.exit(f'{name}: no cut of the steps {gone}')
@@ -186,17 +200,20 @@ def lay(steps, look, cuts_dir, main, part, body, what, pack, seen, specs):
             if s not in rules or rules[s]['tick'] != was['tick']:
                 sys.exit(f'{name}: step {s}: the record holds another tick than the cut was made by')
         bands.append((said, cells, [words(by[s], rules[s]) for s in picked], cuts))
-        record.append({'name': name, 'row': said, 'steps': picked, 'cell': list(cells[0].size), 'feetInTheCell': [half, up], 'mostPxAL': cuts['mostPxAL'], 'clip': cuts['clip'], 'everySteps': cuts['everySteps'],
+        record.append({'name': name, 'row': said, 'stepsRecord': os.path.basename(own or steps), 'flashingTold': cuts['clip']['flashingTold'], 'steps': picked, 'cell': list(cells[0].size), 'feetInTheCell': [half, up], 'mostPxAL': cuts['mostPxAL'], 'clip': cuts['clip'], 'everySteps': cuts['everySteps'],
                        'cells': [{**{k: v for k, v in by[s].items() if k != 'rules'}, 'rules': {k: rules[s][k] for k in ('tick', 'word', 'key', 'clip', 'crank', 'hit', 'flash', 'status', 'guarded', 'held', 'speed', 'dead', 'alpha') if k in rules[s]}} for s in picked], 'neighbours': pairs, 'neighboursThatAreOnePicture': sum(1 for p in pairs if p['pxThatDiffer'] == 0)})
         print(f"{name}: {len(cells)} cells; neighbours that are one picture: {record[-1]['neighboursThatAreOnePicture']} of {len(pairs)}")
-    col = max(c.width for _, cells, _, _ in bands for c in cells) * TIMES + GAP
+    # a column is as wide as the widest cell, and as the widest line under a cell where the cells are narrower than their words
+    ruler = ImageDraw.Draw(Image.new('RGB', (1, 1)))
+    col = max(max(c.width for _, cells, _, _ in bands for c in cells) * TIMES, math.ceil(max(ruler.textlength(line, font=font) for _, _, labels, _ in bands for three in labels for line in three)) + 4) + GAP
+    told = sorted({cuts['clip']['flashingTold'] for _, _, _, cuts in bands})
     width = GAP + max(len(cells) for _, cells, _, _ in bands) * col
     height = sum(GAP + LABEL + 8 + max(c.height for c in cells) * TIMES + 3 * LABEL + GAP for _, cells, _, _ in bands)
     grid = Image.new('RGB', (width, height), BACK)
     draw, y = ImageDraw.Draw(grid), 0
     for said, cells, labels, cuts in bands:
         y += GAP
-        draw.text((GAP, y), said, font=title_font, fill=(255, 222, 150))
+        draw.text((GAP, y), said + (f" [Flashing {cuts['clip']['flashingTold']}]" if len(told) > 1 else ''), font=title_font, fill=(255, 222, 150))
         y += LABEL + 8
         tall = max(c.height for c in cells) * TIMES
         for k, c in enumerate(cells):
@@ -209,7 +226,7 @@ def lay(steps, look, cuts_dir, main, part, body, what, pack, seen, specs):
     win = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))['windows'][c['window']]
     lines = [f"{body} AT PLAY IN THE GAME ITSELF, {win['name']} ({c['width']}x{c['height']}), each pixel {TIMES} times; a cell is the body's own box of one frame, nothing laid over it, the interface not drawn. One row a moment, left to right in time.",
              f"THE GAME'S OWN FRAMES: the ride {os.path.basename(first['ride'])} ({first['level'] + ', ' if first['level'] else ''}seed {first['seed']}, {first['rideSteps']} steps, recorded in this window's own shape), played again by tools/view.mjs, unedited, "
-             f"in the build of {v['commit']}{' with uncommitted files (dev tools of this folder; of the build none but what the line THE PACK names)' if v['dirty'] else ', no uncommitted file'}; Flashing {c['flashingTold']}; drawn in {v['drawing']}. No dev page draws a pixel of it.",
+             f"in the build of {v['commit']}{' with uncommitted files (dev tools of this folder; of the build none but what the line THE PACK and the line of a row name)' if v['dirty'] else ', no uncommitted file'}; Flashing {told[0] if len(told) == 1 else 'as each row says (' + ', '.join(told) + ')'}; drawn in {v['drawing']}. No dev page draws a pixel of it.",
              f'THE PACK: {pack}',
              f"UNDER EACH CELL, from the rules alone (src/world/bodies/big/dev/flinch-count.mjs --steps; NOT read from the picture): the step and the rules' tick; the fight's word and the key the body's code names at the share {ride['share']:g} of that tick (the capture draws the state as it is, the share 1: src/capture/game-interface.ts, gamePng) "
              f"(a dead body: the ticks since it died, the key and the strength its death's pose names); where the scene hands the body a count of its crank, the ticks left of it and the bow's picture the code names with it; whether a blow of it was sent on that step (a hit no guard halved and no tick of a status) and whether it begins a flash by the scene's rest between two flashes. The rules' tick stands still while a Level Up hand is open (said under the cell: LEVEL UP HAND).",
