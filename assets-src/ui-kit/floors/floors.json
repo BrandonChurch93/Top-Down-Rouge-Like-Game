@@ -1,0 +1,189 @@
+{
+  "note": "Written by `python3 assets-src/ui-kit/floors/make.py`; never by hand. For every frame of kit.json with a floor of its own: `shows_px`, the px outside the frame's outline (clearer than `clear_under`, joined to a clear px of the picture's border) that lie inside the floor's rectangle at the record's inset `record_pt`, on the frame's cut picture (`of`); `least_px`, the least whole px in from the nearest edge at which none does, and `least_pt`, that in pt at `slice_pt` over `top`, rounded up to the hundredth; `band_px`, the least reach of the frame's band (bands/bands.json), null where it could not be read. `floor_inset_pt` is what the register's row holds: the record's (`from` \"record\"), or `least_pt` where the frame is cured (`from` \"picture\", `cured` the reason). A frame whose floor shows and is not cured says why (`left`). See make.py.",
+  "clear_under": 128,
+  "rows": {
+    "box.block": {
+      "of": "original/plate.stat.plate.webp",
+      "of_sha256": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba",
+      "size": [
+        2078,
+        229
+      ],
+      "slice_pt": 5,
+      "top": 40,
+      "floor": "#23201f",
+      "record_pt": 2.5,
+      "shows_px": 0,
+      "least_px": 20,
+      "least_pt": 2.5,
+      "band_px": null,
+      "floor_inset_pt": 2.5,
+      "from": "record"
+    },
+    "button.iconbox": {
+      "of": "original/redraw/button.iconbox.box.png",
+      "of_sha256": "4902cb4c7f3ae1fa899d07768bbedaa90a32e310181290f8928273a9dfd808f6",
+      "size": [
+        192,
+        192
+      ],
+      "slice_pt": 10,
+      "top": 36,
+      "floor": "#17130f",
+      "record_pt": 5,
+      "shows_px": 0,
+      "least_px": 9,
+      "least_pt": 2.5,
+      "band_px": null,
+      "floor_inset_pt": 5,
+      "from": "record"
+    },
+    "card.frame.dark": {
+      "of": "original/redraw/card.frame.dark.frame.png",
+      "of_sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+      "size": [
+        1160,
+        447
+      ],
+      "slice_pt": 5.04,
+      "top": 30,
+      "floor": "floor.iron",
+      "record_pt": 2.5,
+      "shows_px": 0,
+      "least_px": 5,
+      "least_pt": 0.84,
+      "band_px": 13,
+      "floor_inset_pt": 2.5,
+      "from": "record"
+    },
+    "card.frame.default": {
+      "of": "original/redraw/card.frame.default.frame.png",
+      "of_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+      "size": [
+        1075,
+        374
+      ],
+      "slice_pt": 11,
+      "top": 30,
+      "floor": "floor.parchment",
+      "record_pt": 3.3,
+      "shows_px": 112,
+      "least_px": 13,
+      "least_pt": 4.77,
+      "band_px": 17,
+      "floor_inset_pt": 4.77,
+      "from": "picture",
+      "cured": "PICK of the kit builder (KIT 112), NOT APPROVED until the lead has looked at its sheet: the parchment is light and the ground behind a card is dark, so its four corners outside the cut corners of the frame are seen on every card of the Level up hand, which a player meets at the first level gained. Easy to undo: this one line, then this script and `node pipeline/art/ui_kit.mjs`."
+    },
+    "card.frame.evolved": {
+      "of": "original/redraw/card.frame.evolved.frame_t5.webp",
+      "of_sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+      "size": [
+        2046,
+        602
+      ],
+      "slice_pt": 52.7,
+      "top": 273,
+      "floor": "floor.iron",
+      "record_pt": 4.4,
+      "shows_px": 3127,
+      "least_px": 28,
+      "least_pt": 5.41,
+      "band_px": 74,
+      "floor_inset_pt": 4.4,
+      "from": "record",
+      "left": "Not moved (KIT 112): its edge is a soft glow, so its outline is no hard line and the measure counts the glow's own px; its floor is the dark iron, and its screens are evolution and fusion, which the kit's stills tool does not draw: NOT LOOKED AT on a still. The row's status is `fault` already and its picture is owed again; the floor is measured anew with that picture."
+    },
+    "card.frame.gold": {
+      "of": "original/redraw/card.frame.gold.frame.png",
+      "of_sha256": "f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd",
+      "size": [
+        1191,
+        531
+      ],
+      "slice_pt": 9,
+      "top": 38,
+      "floor": "floor.iron",
+      "record_pt": 3.6,
+      "shows_px": 0,
+      "least_px": 7,
+      "least_pt": 1.66,
+      "band_px": 21,
+      "floor_inset_pt": 3.6,
+      "from": "record"
+    },
+    "field.text": {
+      "of": "original/redraw/field.text.field_c2.png",
+      "of_sha256": "ec422cda272c7a6e253f19f822b37f4f7fe082fc406cb204bdd9ac8bd2445f8c",
+      "size": [
+        969,
+        154
+      ],
+      "slice_pt": 7,
+      "top": 29,
+      "floor": "#0d0b09",
+      "record_pt": 2.8,
+      "shows_px": 30,
+      "least_px": 14,
+      "least_pt": 3.38,
+      "band_px": null,
+      "floor_inset_pt": 2.8,
+      "from": "record",
+      "left": "Not moved (KIT 112): its middle is painted, so its flat fill lies under the face and is seen only in the cut corners, a near-black on dark panels of a menu (import_save): NOT LOOKED AT on a still. Its row names no band, so a reader takes the floor's inset for the band (src/ui/kit-register.ts `frameIn`): the number is not moved without the composer's keeper."
+    },
+    "panel.frame": {
+      "of": "original/panel.frame.frame.webp",
+      "of_sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+      "size": [
+        1439,
+        917
+      ],
+      "slice_pt": 29,
+      "top": 100,
+      "floor": "floor.iron",
+      "record_pt": 10.5,
+      "shows_px": 0,
+      "least_px": 14,
+      "least_pt": 4.06,
+      "band_px": 47,
+      "floor_inset_pt": 10.5,
+      "from": "record"
+    },
+    "panel.parchment.frame": {
+      "of": "original/panel.parchment.frame.frame.webp",
+      "of_sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+      "size": [
+        721,
+        720
+      ],
+      "slice_pt": 10,
+      "top": 43,
+      "floor": "floor.parchment",
+      "record_pt": 3.3,
+      "shows_px": 0,
+      "least_px": 1,
+      "least_pt": 0.24,
+      "band_px": 29,
+      "floor_inset_pt": 3.3,
+      "from": "record"
+    },
+    "tooltip": {
+      "of": "original/tooltip.plate.webp",
+      "of_sha256": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
+      "size": [
+        759,
+        314
+      ],
+      "slice_pt": 8.8,
+      "top": 44,
+      "floor": "#16120d",
+      "record_pt": 3.2,
+      "shows_px": 0,
+      "least_px": 1,
+      "least_pt": 0.2,
+      "band_px": 45,
+      "floor_inset_pt": 3.2,
+      "from": "record"
+    }
+  }
+}

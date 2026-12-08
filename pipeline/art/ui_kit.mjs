@@ -884,6 +884,18 @@ export const asRimmed = (before, row, beside = MASK_BESIDE_RIM) => (rimmed(row) 
  * written"): its reader takes the record's floor inset, as before there was a band.
  */
 export const BANDS = 'bands/bands.json';
+/**
+ * THE FLOOR STAYS UNDER ITS FRAME (KIT 112). The screens' painter lays what lies behind a frame as a rectangle,
+ * the row's `floor_inset_pt` in from the frame's outer edge on every side (src/ui/kit-register.ts `floorOf`). A
+ * frame whose corners are cut in is clear there deeper than the record's inset, and the rectangle's corners then
+ * stand outside the frame's outline (card.frame.default: the parchment as four tan squares a card, SEEN by the
+ * sheets builder Dec 7, 2026, 7:45 PM MT). assets-src/ui-kit/floors/make.py reads on each frame's cut picture
+ * the least inset at which no px of the floor lies outside the outline and writes its index; this script puts
+ * that number on the row of a frame the index CURES (`from` "picture"), in the place of the record's. Every
+ * other frame keeps the record's number; one whose floor shows and is not cured says why in the index (`left`).
+ * kit.json keeps the record's row as it is. PICK, NOT APPROVED until the lead has looked at the sheet.
+ */
+export const FLOORS = 'floors/floors.json';
 
 /**
  * THE MOST A SIDE OF ONE PICTURE OF THE KIT MAY BE, in px of the file: the data's setting, read by its name
@@ -1614,6 +1626,7 @@ export function build(root = ROOT, given = {}) {
   const lack = (a, why) => lacking.push({ name: a.name, what: a.what, ...(a.states.length ? { states: a.states } : {}), screens: a.screens, why });
   const wells = existsSync(join(root, SRC, WELLS)) ? readJson(join(root, SRC, WELLS)).rows ?? {} : {};
   const bands = existsSync(join(root, SRC, BANDS)) ? readJson(join(root, SRC, BANDS)).rows ?? {} : {};
+  const floors = existsSync(join(root, SRC, FLOORS)) ? readJson(join(root, SRC, FLOORS)).rows ?? {} : {};
   // The pictures baked narrower (SIDE_MOST), by their original. `given.narrow` is a test's: the build with other rows, or none.
   const narrow = given.narrow ?? (existsSync(join(root, SRC, NARROW)) ? readJson(join(root, SRC, NARROW)).rows ?? {} : {});
   /** The narrowed file of a row's original, held to its index and to the original; null where the row is not narrowed. */
@@ -1720,6 +1733,18 @@ export function build(root = ROOT, given = {}) {
     const size = sizeOf(got, made);
     if (size[0] !== t.size?.[0] || size[1] !== t.size?.[1] || size[0] > was[0] || size[1] > was[1]) faults.push(`${out}: ${made} is ${size.join(' x ')}, and ${SRC}/${TRIM} says ${t.size?.join(' x ')} made of ${was.join(' x ')}`);
     return got;
+  };
+  /** How far in a frame's floor begins: its row of the floors' index, held to the picture, the scale and the record's number it was read with; nothing for a frame with no floor of its own. */
+  const floorIn = (name) => {
+    const row = kit.rows[name];
+    if (row === undefined || (row.floor === undefined && row.floor_fill === undefined) || row.floor_inset_pt === undefined) return {};
+    const f = floors[name];
+    const again = `run ${SRC}/floors/make.py`;
+    if (!f) { faults.push(`${name}: a frame with a floor and no row in ${SRC}/${FLOORS} (${again})`); return {}; }
+    if (f.of !== row.original || f.of_sha256 !== row.sha256) faults.push(`${name}: its floor was read on another picture than the frame's (${SRC}/${FLOORS}: ${again})`);
+    if (f.slice_pt !== row.slice_pt || f.top !== row.slice.top || f.record_pt !== row.floor_inset_pt) faults.push(`${name}: its floor was read on another scale or with another inset of the record than the frame's (${SRC}/${FLOORS}: ${again})`);
+    if (typeof f.floor_inset_pt !== 'number' || !(f.floor_inset_pt >= 0)) { faults.push(`${name}: its row of ${SRC}/${FLOORS} holds no number (${again})`); return {}; }
+    return { floor_inset_pt: f.floor_inset_pt };
   };
   /** The band of a frame: its row of the bands' index, held to the picture and the scale it was read on. */
   const bandOf = (name) => {
@@ -1906,6 +1931,7 @@ export function build(root = ROOT, given = {}) {
       else if (typeof out.run === 'number') out.run -= n.by;
     }
     if (kind === 'frame') Object.assign(out, bandOf(name) ?? {});
+    if (kind === 'frame') Object.assign(out, floorIn(name));
     if (row.kind !== kind) out.kit_kind = row.kind;
     const mask = wellOf(name);
     if (mask) {

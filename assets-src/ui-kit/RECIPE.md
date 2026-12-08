@@ -2,6 +2,20 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 112: THE FLOOR STAYS UNDER ITS FRAME, card.frame.default (written 8:58 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel of a shipped picture changed; NOT APPROVED, the lead's look owed
+
+The sheets builder, Dec 7, 2026, 7:45 PM MT (SEEN at the film's wide window): tan squares outside the four corner notches of a card of the Level up hand. The lead, 8:07 PM MT: "The tan squares at the films window after the child, as you say."
+
+THE CAUSE, MEASURED: the screens' painter lays a frame's floor as a rectangle, `floor_inset_pt` in from the frame's edge (src/ui/kit-register.ts `floorOf`). The record's 3.3 pt on card.frame.default is 9 px on its picture; its cut corners are clear to 13 px in, so 112 px of the parchment stand outside the outline (28 a corner), in EVERY window, not the film's alone.
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 112 the parchment of a card stands outside the cut corners of its frame, four tan squares a card, no test of the kit sees it, before the cure.txt` (tests/world/kit/ui_kit.floors.test.ts, 3 failed of 3).
+
+WHAT IS MADE, by code alone, in this order:
+1. `python3 assets-src/ui-kit/floors/make.py` writes `assets-src/ui-kit/floors/floors.json`: for each of the 10 frames of kit.json with a floor, the px of the floor outside the outline at the record's inset and the least inset that hides it. card.frame.default is CURED (112 px; 13 px, 4.77 pt; its band reaches 17 px, so the floor still lies under the band). card.frame.evolved and field.text are LEFT with their reasons in the index. Seven show nothing.
+2. `node pipeline/art/ui_kit.mjs` writes the pack: ONE number of the register moves, card.frame.default `floor_inset_pt` 3.3 to 4.77. kit.json keeps the record's row. The soft dark edge keeps its width (`inner_shadow_pt` 9.9) and goes in with the floor: THE LOOK INSIDE THE BAND CHANGES A LITTLE on every card, which is why the lead's look is owed.
+
+TO UNDO: the one line of `CURED` in floors/make.py, then the two steps above.
+
 ## KIT 111: THE LOCK'S CUT `well.art.chosen.lock` IS HELD FOR A RIDE BEFORE THE BINDER'S PIECE JOINS (written 8:14 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel of a picture changed
 
 The lead, Dec 7, 2026, 8:07 PM MT: "QUESTION 1: YES, the child first, the lock held for a ride. G2 hands in over the child alone".
