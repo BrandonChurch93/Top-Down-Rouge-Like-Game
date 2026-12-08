@@ -77,7 +77,8 @@ type Row = { file: string; size: [number, number]; kind: string; caps?: [number,
 type Img = { width: number; height: number; data: Uint8Array };
 type Built = { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 
-const made = build(ROOT) as Built;
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as Built;
 const parts = made.register.parts;
 const tablePath = INSETS === undefined ? undefined : join(ROOT, SRC, INSETS);
 const table = tablePath !== undefined && existsSync(tablePath) ? (JSON.parse(readFileSync(tablePath, 'utf8')) as { asked: string[]; rows: Record<string, Inset> }) : undefined;
@@ -149,17 +150,26 @@ describe('the flat face of a plate up and down, the word face_inset (KIT 65)', {
     for (const name of table!.asked) { expect(parts[name], name).toBeDefined(); expect(parts[name]!.caps?.length, name).toBe(ENDS); }
   });
 
-  it('asks the tall name plate of a boss as well, and at one width its flat face is higher than the short plate\'s', () => {
+  // KIT 105: until the lead's ruling of Dec 7, 2026, 10:39 AM MT this test held "at one width its flat face is higher
+  // than the short plate's" (the share of the picture's WIDTH). The one-line plate is from that ruling the plate cut
+  // anew with a larger lit face (261 rows of the take's 159, the width the same: tests/world/kit/ui_kit.lit.test.ts),
+  // so at one width the one-line plate's face is now the higher, as ordered, and the two-line plate stays as it is
+  // (his word of 10:43 AM MT). What stands of the old sentence: the two-line plate is asked, and its flat face is
+  // higher than the face of the KEPT plate it is made of, each in rows of the take's own scale (their widths are one).
+  it('asks the tall name plate of a boss as well, and its flat face is higher than the face of the kept plate it is made of', () => {
     expect(table).toBeDefined();
     expect(table!.asked).toContain(TALL_NAME_PLATE);
-    // The flat face's rows as a share of the picture's width: what a plate drawn at one width gives its word.
-    const share = (name: string): number => {
-      const row = parts[name]!;
-      expect(row.face_inset, name).toBeDefined();
-      const [top, bottom] = row.face_inset!;
-      return (row.size[1] - top - bottom) / row.size[0];
-    };
-    expect(share(TALL_NAME_PLATE)).toBeGreaterThan(share(NAME_PLATE));
+    const tall = parts[TALL_NAME_PLATE]!;
+    expect(tall.face_inset, TALL_NAME_PLATE).toBeDefined();
+    const kept = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as { rows: Record<string, { size: [number, number]; record_row?: { size: [number, number] } }> }).rows[NAME_PLATE]!;
+    const record = kept.record_row ?? kept;
+    // The two are of one width (the taller is the kept plate with rows of its own laid in), so rows compare as they stand.
+    expect(tall.size[0]).toBe(record.size[0]);
+    // The kept plate's face is at most its height less the rows the taller plate's face stands in from its two sides:
+    // the rims are the same px, so the rows laid in are all face.
+    const [top, bottom] = tall.face_inset!;
+    expect(tall.size[1] - top - bottom).toBeGreaterThan(record.size[1] - top - bottom);
+    expect(record.size[1] - top - bottom).toBeGreaterThan(0);
   });
 
   it('asks the tall chest ribbon as well: the kept ribbon\'s width and caps, and every row it is higher is a row of its flat face', () => {

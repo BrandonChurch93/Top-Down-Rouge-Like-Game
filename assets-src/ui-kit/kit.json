@@ -2400,23 +2400,40 @@
     },
     "plate.boss_name": {
       "kind": "plate",
-      "size": [
-        1809,
-        159
+      "status": "not approved",
+      "bound": "KIT 105. THE NAME PLATE OF THE BOSS'S BAR WITH A LARGER LIT FACE, CUT IN: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 7, 2026, 9:17 AM MT, an offer on a sheet: the plate with a larger lit share at the same outer height; his ruling of 10:39 AM MT after his look at the sheet of KIT 104, aedb268d: \"YES, height 261 as offered: cut it in as ONE sha over the main c1274b26 (it takes the kept plates place, with its row of the part edges), for the round after T57. Still a working picture, NOT approved. The studs 39.1 percent smaller and the double rim stay named in your report as faults that stay\"). No tool's take and nothing generated, painted or stretched: the kept plate (its `take` here, the record's own picture under original/, which stays as it came and is what the row held before, `record_row`) with rows of its own flat face laid in by assets-src/ui-kit/lit/make.py by the numbers of lit/cut.json (height 261); every px is a px of the same column of the kept plate, so its ends, its run and the columns of its studs are the kept plate's (`caps` here as the record's row has them; `run` and `clear_from` carried from the record's row by pipeline/art/ui_kit.mjs, CUT_ANEW_KEEPS). Laid at the same outer height it shows its rims, its ends and its studs 39.1 percent smaller than the kept plate and its rim reads double: FAULTS THAT STAY, by the same ruling. The two-line plate `plate.boss_name.tall` stays made of the kept plate. No layout is touched.",
+      "record_row": {
+        "kind": "plate",
+        "status": "not judged",
+        "caps": [
+          75,
+          75
+        ],
+        "size": [
+          1809,
+          159
+        ],
+        "source": "references/kit/parts/redraw/plate.boss_name.png",
+        "original": "original/redraw/plate.boss_name.png",
+        "sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8"
+      },
+      "run": 1659,
+      "clear_from": [
+        74,
+        74
       ],
       "caps": [
         75,
         75
       ],
-      "run": 1659,
-      "status": "not judged",
-      "clear_from": [
-        74,
-        74
+      "original": "lit/plate.boss_name.lit.not_approved.png",
+      "take": "original/redraw/plate.boss_name.png",
+      "take_sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
+      "size": [
+        1809,
+        261
       ],
-      "source": "references/kit/parts/redraw/plate.boss_name.png",
-      "original": "original/redraw/plate.boss_name.png",
-      "sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8"
+      "sha256": "eead356455a77d8f9ce970f31c4b2a405b69e7c1a70ba88384212f34ed31dd76"
     },
     "plate.lesson": {
       "kind": "frame",
@@ -3346,6 +3363,25 @@
         540
       ],
       "sha256": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee"
+    },
+    "well.art.chosen.lock": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 110 (the scratch and its sheet: KIT 94). THE CHOSEN TILE OF THE CHEST'S LOCKS: a WORKING PICTURE, NOT APPROVED, and no new painting: the kit's own picture of a chosen tile (original/redraw/well.art.chosen.png, the record's, not judged), cut once to the widest a tile of the carried moment chest_lock_in is drawn. The lead's order of Dec 7, 2026, 6:21 PM MT: \"THE LOCK (O1923) was ruled Dec 6: the row well.art.chosen.lock lands WITH the carry of chest_lock_in, after my look at one sheet both ways in the four windows\"; his ruling of 6:25 PM MT: \"ONE sha over 9b4a108d with a015b1f7 merged in, the SAFE state: well.art.chosen held for a ride and a PNG again, the row well.art.chosen.lock beside it and not drawn yet\"; his ruling of 6:29 PM MT: \"The rule of Dec 5, 1:53 AM stands: the row is cut 400 x 383, the widest it is drawn in any window the game is shown or recorded in\". WHY A ROW OF ITS OWN: the twelve carried layouts chest/chest_lock_in_* name well.art.chosen, the menus' picture of 564 x 540, on three tiles each, on a screen of a ride; held through a ride that picture loads 1,218,240 B for tiles drawn at 270 x 258 at most in a judged window. The piece (lock/well.art.chosen.lock.png, made by lock/make.py) is that picture byte for byte under its own name; the trim cuts it once (pipeline/art/ui_kit.trim.mjs CUT_TO, the composer's measure, not typed). Its well is the large picture's, reduced with it. KIT 111: HELD FOR A RIDE from the rev before the binder's (the lead, Dec 7, 2026, 8:07 PM MT: \"YES, the child first, the lock held for a ride\"), because the chest's binder gives a tile this name where the register holds the row and builds the name from pieces, which no watch of the kit sees. Until his piece lands the layouts' own name is drawn and the large picture rides beside this one.",
+      "well": [
+        10,
+        13,
+        10,
+        13
+      ],
+      "original": "lock/well.art.chosen.lock.png",
+      "take": "original/redraw/well.art.chosen.png",
+      "take_sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
+      "size": [
+        564,
+        540
+      ],
+      "sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358"
     },
     "art.title.computer": {
       "kind": "piece",

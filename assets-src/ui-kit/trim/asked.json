@@ -2282,16 +2282,16 @@
       }
     },
     "kit/plate.boss_name.png": {
-      "of": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
-      "of_sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
+      "of": "assets-src/ui-kit/lit/plate.boss_name.lit.not_approved.png",
+      "of_sha256": "eead356455a77d8f9ce970f31c4b2a405b69e7c1a70ba88384212f34ed31dd76",
       "from": [
         1809,
-        159
+        261
       ],
-      "scale": 0.9186710835853856,
+      "scale": 0.55965020034512,
       "widest": {
         "window": "1290 x 2796",
-        "layout": "boss_bar/bar_dread_upright_phone",
+        "layout": "boss_bar/bar_giant_upright_phone",
         "how": "composed"
       },
       "by": "the height of a plate",
@@ -2302,15 +2302,15 @@
         ],
         [
           75,
-          70
+          43
         ],
         [
           1734,
-          1604
+          978
         ],
         [
           1809,
-          1674
+          1021
         ]
       ],
       "y": [
@@ -2319,25 +2319,25 @@
           0
         ],
         [
-          159,
+          261,
           147
         ]
       ],
       "size": [
-        1674,
+        1021,
         147
       ],
       "rows": {
         "plate.boss_name": {
           "caps": [
-            70,
-            70
+            43,
+            43
           ],
           "clear_from": [
-            69,
-            69
+            42,
+            42
           ],
-          "run": 1534
+          "run": 935
         }
       }
     },
@@ -3067,6 +3067,59 @@
       ],
       "rows": {
         "toggle.track.on": {}
+      }
+    },
+    "kit/well.art.chosen.lock.png": {
+      "of": "assets-src/ui-kit/lock/well.art.chosen.lock.png",
+      "of_sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
+      "from": [
+        564,
+        540
+      ],
+      "scale": 0.7092198581560284,
+      "to": {
+        "drawn_as": "well.art.chosen",
+        "on": "chest/chest_lock_in_"
+      },
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_lock_in_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          564,
+          400
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          540,
+          383
+        ]
+      ],
+      "size": [
+        400,
+        383
+      ],
+      "rows": {
+        "well.art.chosen.lock": {
+          "well": [
+            7,
+            9,
+            7,
+            9
+          ]
+        }
       }
     }
   },
