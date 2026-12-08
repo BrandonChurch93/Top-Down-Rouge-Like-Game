@@ -257,7 +257,7 @@ export interface Asked {
    * stand-in of the bar at the top and that body's row under it (dev/status-bar.ts). Left out: no fight.
    */
   bar?: number;
-  /** With `bar` (MARKS 146): the words the fight's body shows, handed by hand (a row of a counted fight), in the place of the first `bar` of the lay's own order. NOT WIRED YET: the red of tests/world/marks/status-bar-shown.test.ts stands on this. */
+  /** With `bar` (MARKS 146): the words the fight's body shows, handed by hand (a row of a counted fight), in the place of the first `bar` of the lay's own order (dev/status-lay.ts, layStatus): any of the contract's, laid in the contract's order, each once. */
   barShown?: readonly string[];
   /** With `bar`: true, the window looks at the grid's middle as without a bar, so that bodies stand under the bar; left out, it looks higher (STATUS_BAR.up) and the row is seen on bare ground. */
   barFoes?: boolean;
@@ -671,7 +671,7 @@ export function packState(asked: Asked, aspect: number): PackState {
       // Where the window looks, the knight's place, then every walker's.
       return { state, tick: tick + walk, at: [walked.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...walked.bodies] };
     }
-    const laid = layStatus(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.bar);
+    const laid = layStatus(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.bar, asked.barShown);
     if (asked.bar !== undefined && asked.barFoes !== true) laid.middle.y -= STATUS_BAR.up;
     state.view.x = laid.middle.x;
     state.view.y = laid.middle.y;

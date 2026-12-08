@@ -8,6 +8,7 @@
 //
 // A dev tool: no file of the game reads it. It types no number of the game: the lay's own are named here.
 import { settingNumber } from '../../../data/index';
+import { SHOWN_STATUSES } from '../../../sim/contract/index';
 import type { BossFight, Enemy, ShownStatus, State, Vec } from '../../../sim/contract/index';
 import type { StatusStacks } from '../status';
 
@@ -67,8 +68,11 @@ export const statusStacksOf = (id: number): StatusStacks => handed.get(id) ?? {}
  * `stacks` true: the bodies' stacks are handed too (statusStacksOf), for Chill's pips.
  * `bar` (a count, 0 to five): the body STATUS_BAR names is the body of a fight written by hand, so that the
  * bar at the top shows its health, and it shows the first `bar` words of STATUS_BAR.order (0: none).
+ * `shown` (MARKS 146, with `bar`): the words that body shows, handed by hand in the place of those (a row of
+ * a counted fight), laid as the contract asks of Enemy.shown: in the order of SHOWN_STATUSES, each at most
+ * once; a word that is none of the contract's is left out; an empty list is a row of none.
  */
-export function layStatus(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false, bar?: number): { middle: Vec; bodies: Vec[] } {
+export function layStatus(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false, bar?: number, shown?: readonly string[]): { middle: Vec; bodies: Vec[] } {
   handed.clear();
   const p = STATUS_LAY.pitch;
   const cols = 3;
@@ -86,7 +90,7 @@ export function layStatus(state: State, words: boolean, place: (x: number, y: nu
     if (bar !== undefined && bodies.length === STATUS_BAR.body) {
       const fight: BossFight = { fight: 0, last: false, card: STATUS_BAR.card, enemyId: body.id, stage: 'fight', warningUntil: 0, ring: null, open: false, openUntil: 0, own: {} };
       state.boss = fight;
-      if (words) body.shown = STATUS_BAR.order.slice(0, Math.max(0, Math.round(bar)));
+      if (words) body.shown = shown ? SHOWN_STATUSES.filter((word) => shown.includes(word)) : STATUS_BAR.order.slice(0, Math.max(0, Math.round(bar)));
       if (words && stacks) handed.set(body.id, STATUS_BAR.stacks);
     }
     bodies.push(at);
