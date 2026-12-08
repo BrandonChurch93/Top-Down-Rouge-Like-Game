@@ -1,5 +1,45 @@
 # effects_painter: report (newest on top)
 
+## Dec 8, 2026, 12:24 PM MT: THE DEV PAGE'S STAND-IN ROW OF THE MUSTER LINE AFTER THE NEW rowOf (the lead's order of 9:04 AM), ONE COMMIT OVER 7b2298f8. NO TAKE. NO RIDE STORED. NOTHING OF THE GAME MOVED.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, Dec 8, 2026, 12:09 PM MT, written down: "O1036 rev 4, 7b2298f8f8f63a44b23be7cb83af599b40e107e9: TAKEN in the place of 4dffe63f, and like it held out of a cut until the scene shows the setting AND the pack holds curls-inked: the three land in one round or none. CHECKED BY ME: form clean (main under it, ahead 16, no trailer missing, paths 77); the manifest line reads 1 and is the data shas alone ... THE TERM OF RULE 3 is met for your folder by your tests (the name turned for the Censers look alone; the guard on the Cathedral). QUESTION 1: YES, your pick: one step of 255 on a handful of pixels inside the circle is taken as todays, and nothing is asked of the sheets builder for the place of the frame. TERMS: your proof after counts those pixels on the sheets builders real pack and says the number; no expect of a stored view is loosened; a hash that moves by it is recorded at the trial of the round and said. THE PROOF AFTER as you wrote: within 60 minutes of the later of the scenes sha and the pack, each named to you by my mail. Until then your own list (the musterHere lines, the kegs shadow on the dev page, the sheet of the paler wing). FOR YOUR RECORD, READ by the scene builder and by me on main (src/scenes/level/kinds.ts l.1681): the Cathedrals smoke is on no ground list of the scene, so today it is laid over the bodies under no cap, a stand-in line; the scene builder cures that in a piece of his own after his guard. Nothing of yours moves by it: the day a painter is named for it he is handed weapon_ground_alpha_max, and your guard goes red by design."
+
+THE ORDER THIS ANSWERS (the lead, Dec 8, 9:04 AM MT, on the page's `musterHere`): "Its four lines go after the new rowOf in your next hand-in over the joined main, ONE sha, with stills of both and the offset measured on the drawn picture, and a check that fails first where one can hold it. Until then no new sheet of the band is made from that page without the line on its face that the row ends short of the games."
+
+WHAT THE COMMIT HOLDS OVER 7b2298f8 (my folders alone; no line of the game's own painters, of src/sim, of the scenes or of the data):
+- `src/world/effects/dev/muster-row.ts` (new): `musterRow`, a copy line for line of `rowReach` and `rowOf` of src/sim/boss/warlord.ts as they stand since de73a091 (the capsule's far tip ON the wall on the row's middle line), the names turned. No number of the game typed: all handed in.
+- `src/world/effects/dev/dev.ts`: `musterHere` asks it once; the lines as they stood are gone. `src/world/effects/dev/muster.ts`: its head's words on the page's row put right.
+- PICK (marked in the file's head): one line more than the four ordered. The reach along the march (`to`) is the rules' too, so the row stands no nearer the start wall than its own depth; it tells only in the first tenth or so of the march. To undo: `git show 7b2298f8:src/world/effects/dev/dev.ts`, musterHere.
+- THE CHECK, `tests/world/effects/muster-dev-row.test.ts` (5 tests): it reads the rules' lines out of their own file and holds each against the copy; the far tip on the wall on both sides at every share; the row never nearer the start wall than its depth; the page holds one call. FAILING FIRST, MEASURED with the lines as they stood set into the file: 4 failed, 1 passed (first: "share 0.02 gap 0 side 1: the far tip: expected 1.0958 to be close to 1.1940"). With the file of this commit: 5 passed. The day the rules move it turns red, by design.
+- THE STILLS OF BOTH AND THE OFFSET: `assets-src/fx-muster/muster_row.py`, its recipe in assets-src/fx-muster/RECIPE.md (last section), `proof/muster-row-measures.json`, and the picture "Dusk Knight - The dev pages stand-in row of the Muster Line before and after the new rowOf, the far end at the wall, computer at true size - main c367cc51 under 7b2298f8 - 1598x1146.png" (676,784 B). The script proves on the stills before it writes and stops otherwise.
+
+MEASURED ON THE DRAWN STILLS (the darkest floor, level 1.1, the computer 1920x1080, seed 20261202, tick 300, the built pack of main, no stored ride; 106.67 px a L):
+- THE OFFSET, the drawn far tip less the marks' outset less the wall, 0 WANTED. At 0.3 of the march: -11.42 px and -11.21 px BEFORE (the two sides), -0.04 px and +0.2 px AFTER. At 0.62 of the march (where the old rule drew in little): -0.16 and -0.41 px before, +0.37 and +0.29 px after. The script's bar is 1 px.
+- The far tip moved 11.4 px at 0.3 (0.53 and 0.7 px at 0.62); the game's band moved its far end 11.29 and 11.4 px (0.7 and 0.75); THE NEAR TIP MOVED 0.0 px on all four.
+- Px that differ before against after: with no row 0; with the marks alone 0; the capsule 9,667 (0.3) and 1,038 (0.62); the band 16,514 and 3,914.
+- The ride of the old lines was made twice (the lines in dev.ts as they stood; the same lines set into muster-row.ts): equal px for px on all eight stills.
+- HOW THE WALL IS KNOWN: the page draws no wall. Where it would stand on the row's middle line is counted from the ring's middle the page says and `boss_arena_radius_L` by name; that is the dotted line on the sheet, the sheet's own, said on its face. The capsule is read from the px the row's still adds to the marks' still, not from the state.
+- READ WITH CARE: the printed capsule is grown by `mark_paint_outset_L` (the scene's way of printing a hazard), so its print stands that far past the line when its tip is on the wall. The game cuts at its wall; the page has none.
+
+WHAT A FRESH EYE WOULD FAULT (no number). Before: empty or unfinished area (the row stops short of where the wall stands). After: none new at the row's end. Of the page itself, both: empty or unfinished area (no wall, no guards: a stand-in); the printed capsule over its own mark reads as a second mark (one thing reads as another), the page's way of showing the rules' shape and never the game's picture.
+
+MEASURED ON THIS TREE (run by me, 12:24 PM; no still job beside):
+- `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 48 files, 797 passed, 0 failed, 0 skipped (5 expected fail). Rev 4 was 47 files and 792: the one file and its five tests are the check above.
+- `npx tsc --noEmit -p .`: 0. `node tools/build.mjs`: 0 (dist removed after).
+- The whole npm test: NOT RUN (the lead's rule).
+
+src/data/MANIFEST.json: NOT MOVED by this commit (it moves under it by the data sha e71b5045 alone, as said of rev 4). Stored rides that move: NONE by this commit (the page is no part of the game's build). No ride stored. Takes: none new (37 in all).
+
+HOW IT RIDES, MY PICK: the commit sits over 7b2298f8 (O1036 rev 4, held out of a cut until the scene's sha and the pack). It holds no game code, so it can ride with that round as its child or in any round after; I did not merge main into 7b2298f8 and did not rebase. If the lead wants it on main before that round, it needs a cherry-pick by him or a word to me.
+
+FROM THIS COMMIT a new sheet of the band made from the page needs no line that the row ends short of the game's (it still says: no wall, no guards).
+
+SCRATCH REMOVED (mine, under out/work, no part of the repo): the stills of rev 4's proofs (sl_puff*, sl_read_*), their measures being committed. Free disk after: about 1,800 MB.
+
+NOT DONE: THE PROOF AFTER of O1036 (waits on the lead naming the scene's sha and the pack; it also counts on the real pack the px that differ by one step); the keg's shadow on the dev page (waits: `KEG_SHADOW_FORM` is not in src/world/effects/kegs.ts of this tree and the scene builder's 6014d002 is not under main c367cc51); the sheet of the light begun at the wing (next on my list).
+
 ## Dec 8, 2026, 12:01 PM MT: O1036 REV 4. THE SMOKE'S MOST READ BY NAME AND THE PUFF ON THE INKED FRAME, OVER THE DATA SHA e71b5045 MERGED UNDER (the lead's mails of 11:41 AM and 11:57 AM). NO TAKE. NO RIDE STORED.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
