@@ -261,8 +261,8 @@ export interface Asked {
   barFoes?: boolean;
   /** With `bar`: the offer of a chip's size under the bar (dev/status-bar.ts, BAR_CHIPS; MARKS 139, a sheet Brandon chooses from); left out, the plan's. */
   barChip?: 'plan' | 'between' | 'foe';
-  /** With `bar`: true, the offered dark strip under the bar's row (dev/status-bar.ts, barStripBox; MARKS 140, one sheet); left out, none. */
-  barStrip?: boolean;
+  /** With `bar`: true, the offered dark strip under the bar's row (dev/status-bar.ts, barStripBox; MARKS 140, one sheet), or its tone by name (BAR_STRIPS; MARKS 141; true is the track's); left out, none. */
+  barStrip?: boolean | 'track' | 'ring';
   /** With `bar`: true, the stand-in's bar at its named low share of health (dev/status-bar.ts, BAR_LOW; MARKS 141), the fill ending to the left of the row; left out, the share the UI's layout names. */
   barLow?: boolean;
   /**

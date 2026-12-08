@@ -30,8 +30,8 @@ const LAYOUTS: Record<Family, { readonly elements: readonly Laid[] }> = {
 };
 /** The names the UI's layout gives the two parts read (src/ui/layouts/boss_bar/bar_giant_*.json). */
 const NAMED = { bar: 'boss health bar', plate: 'boss name plate' } as const;
-/** The stand-in's own paints, no number of the game: the dark of a track and of the plate with their strengths, the red of a fill, and the dark of the offered strip under the row (the track's own). */
-const PAINT = { track: 0x0c0906, trackAlpha: 0.85, plate: 0x0c0906, plateAlpha: 0.62, fill: 0xc8262a, strip: 0x0c0906, stripAlpha: 0.85 } as const;
+/** The stand-in's own paints, no number of the game: the dark of a track and of the plate with their strengths, the red of a fill, the dark of the offered strip under the row (the track's own), and the strip's second tone (the dark brown of the boss ring's line in the UI's layout of a giant's bar). */
+const PAINT = { track: 0x0c0906, trackAlpha: 0.85, plate: 0x0c0906, plateAlpha: 0.62, fill: 0xc8262a, strip: 0x0c0906, stripAlpha: 0.85, ring: 0x3c2814 } as const;
 
 /** A box of the screen in device pixels: its left, its top, its breadth and its height. */
 export interface PxBox { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -134,19 +134,25 @@ export function barStripBox(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx
 
 /**
  * THE TONES OF THE OFFERED STRIP (MARKS 141; the lead's word of Dec 7, 2026, 11:04 PM MT: "the strip in TWO
- * tones, the tracks dark as now and ONE tone of your choice that is not the tracks"). A STUB, red first: the
- * second tone is not yet another.
+ * tones, the tracks dark as now and ONE tone of your choice that is not the tracks (name it and say where it
+ * comes from)"). `track`: the dark of the bar's track, the strip as it was. `ring`: the dark brown of the
+ * boss ring's line in the UI's own layout of a giant's bar (src/ui/layouts/boss_bar/bar_giant_computer.json,
+ * "boss ring (stand-in line; ...)", stroke rgba(60,40,20,.55); held against the file by
+ * tests/world/marks/status-bar-strip-tone.test.ts), at the track's strength: a tone that screen already
+ * bears beside the bar, lighter and warmer than the track, so that the strip does not run into a bar that
+ * has lost health and the marks' dark outlines hold on it. A PICK, the lead's to refuse; stand-in paints.
  */
 export const BAR_STRIPS = ['track', 'ring'] as const;
 export type BarStrip = (typeof BAR_STRIPS)[number];
-/** The paint of the strip in a tone: its colour and its strength. */
-export function barStripPaint(_tone?: string): { colour: number; alpha: number } {
-  return { colour: PAINT.strip, alpha: PAINT.stripAlpha };
+/** The paint of the strip in a tone, its colour and its strength; no tone, or a word that is none: the track's. */
+export function barStripPaint(tone?: string): { colour: number; alpha: number } {
+  return { colour: tone === 'ring' ? PAINT.ring : PAINT.strip, alpha: PAINT.stripAlpha };
 }
 
 /**
- * Lays the stand-in's bar and, under it, the row of `shown`; with `strip`, the dark strip (barStripBox) under
- * the row first, so that every mark lies over it and none is dimmed; with `share`, the fill at that share of
+ * Lays the stand-in's bar and, under it, the row of `shown`; with `strip` (a yes, or a tone of BAR_STRIPS by
+ * name; a yes is the track's), the dark strip (barStripBox) under the row first, so that every mark lies over
+ * it and none is dimmed; with `share`, the fill at that share of
  * the bar's breadth (barOfWindow). Gives whether the bar was laid and the marks of the row.
  */
 export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number): { bar: boolean; marks: number } {
@@ -157,7 +163,11 @@ export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'w
   box(on.stand.plate, PAINT.plate, PAINT.plateAlpha);
   box(on.stand.bar, PAINT.track, PAINT.trackAlpha);
   box(on.stand.fill, PAINT.fill, 1);
-  const under = strip === true ? barStripBox(sink, view, shown, chip) : null;
-  if (under !== null) sink.add('box', under.x, under.y, under.w, under.h, 0, PAINT.strip, PAINT.stripAlpha);
+  const tone = strip === true ? BAR_STRIPS[0] : BAR_STRIPS.find((name) => name === strip);
+  const under = tone === undefined ? null : barStripBox(sink, view, shown, chip);
+  if (under !== null) {
+    const paint = barStripPaint(tone);
+    sink.add('box', under.x, under.y, under.w, under.h, 0, paint.colour, paint.alpha);
+  }
   return { bar: true, marks: layStatusRow(sink, shown, place.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look) };
 }
