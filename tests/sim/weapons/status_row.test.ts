@@ -20,12 +20,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { SHOWN_STATUSES, addHazard } from '../../../src/sim/contract/index';
 import type { Enemy } from '../../../src/sim/contract/index';
-import { ROW_STATUSES, addBleed, addBurn, addChill, addRot, addShock, statusRow } from '../../../src/sim/weapons/frame';
+import { ROW_STATUSES, addBleed, addBurn, addChill, addRot, addShock, statusRow, wayForward } from '../../../src/sim/weapons/frame';
 import type { Fire, RowStatus } from '../../../src/sim/weapons/frame';
-import { start } from '../integration/bed';
 import { checkRows, rowSetting, run, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
-import { LOOP_MS, levelTicks, made, step } from './made_loop';
+import { LOOP_MS, firstOf, levelTicks, made, put, standOutStart, step } from './made_loop';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37): the
 // last test rides the real loop.
@@ -67,6 +66,9 @@ const read = (fx: WeaponFixture, e: Enemy) => statusRow(e, fx.state.clock.tick);
 
 /** The five of the row among what the body shows (Enemy.shown, written by the rules at the end of step 7). */
 const shownOfRow = (e: Enemy): string[] => (e.shown ?? []).filter((s) => (ROW_STATUSES as readonly string[]).includes(s));
+
+/** The settings of the lives of the five (BALANCE-build.md l.83 to l.91). */
+const LIVES = ['status_bleed_s', 'status_burn_s', 'status_chill_s', 'status_rot_s', 'status_shock_s'] as const;
 
 /** The big bodies the order names, and a plain one beside them. */
 const BODIES: { name: string; make: (fx: WeaponFixture) => Enemy }[] = [
@@ -126,7 +128,7 @@ describe('the statuses of one enemy for the row under a boss\'s bar: which of th
     const fx = bed();
     const e = body(fx);
     for (const name of ROW_STATUSES) LAYS[name](fx, e);
-    const longest = Math.max(...['status_bleed_s', 'status_burn_s', 'status_chill_s', 'status_rot_s', 'status_shock_s'].map((s) => fx.ctx.ticks(settingNumber(s))));
+    const longest = Math.max(...LIVES.map((s) => fx.ctx.ticks(settingNumber(s))));
     const left = new Set<string>();
     for (let i = 0; i <= longest + 1; i++) {
       const at = fx.state.clock.tick;
@@ -231,42 +233,56 @@ describe('the stacks of Chill of one enemy', () => {
   });
 });
 
-describe('THE REAL LOOP: the row of every body on every tick of a ride with the Frost Horn', () => {
-  it('the first level, the knight standing with the Frost Horn: on every tick the row of every body is the five of what it shows, its Chill stands exactly where it counts a stack, and no body counts more than one fewer than a Freeze needs; the ride held a body at the most and a body frozen', () => {
-    const horn = checkRows('frost_horn')[0]!;
-    const m = made(start.level, { id: 'frost_horn', rank: horn.rank, form: horn.form });
+/** The weapon of the real loop's case: the Longbow, which lays Chill from its first rank (GAME-PLAN-systems.md l.175). */
+const BOW = 'longbow';
+/** The body it shoots: the first Swarmer of the rosters, on the level its row says it is first met on. */
+const FOE = firstOf('Swarmer');
+
+describe('THE REAL LOOP: the row of a body on every tick of a ride with the Longbow', () => {
+  it('a Swarmer put before the standing knight, the Longbow at its first row: on every tick the row of every body is the five of what it shows, its Chill stands exactly where it counts a stack, and none counts more than one fewer than a Freeze needs; the ride held a body at the most and a body Frozen, and the read moved no body', () => {
+    const bow = checkRows(BOW)[0]!;
+    const m = made(FOE.level, { id: BOW, rank: bow.rank, form: bow.form });
     const { state, ctx } = m.sim;
-    const after = ctx.ticks(settingNumber('status_freeze_s')) + ctx.ticks(settingNumber('status_freeze_immunity_s')) + ctx.ticks(settingNumber('status_chill_s'));
-    const most = levelTicks(start.level);
+    standOutStart(m);
+    const way = wayForward(state);
+    const off = Math.min(state.view.w, state.view.h) / 4;
+    put(m, FOE.body, { x: state.rider.pos.x + way.x * off, y: state.rider.pos.y + way.y * off });
+    // Once a body has stood at the most and one has Frozen, the ride goes on for a Freeze, the time it cannot be
+    // frozen again and a stack's life.
+    let left = ctx.ticks(settingNumber('status_freeze_s')) + ctx.ticks(settingNumber('status_freeze_immunity_s')) + ctx.ticks(settingNumber('status_chill_s'));
+    const most = levelTicks(FOE.level);
     let turns = 0;
     let rows = 0;
     let top = 0;
+    let topImmune = 0;
     let frozen = 0;
-    let left = after;
     while (left > 0) {
-      if (turns >= most) throw new Error(`no body stood at ${MOST} stacks of Chill and none froze in the ${most} ticks of the level ${start.level}`);
+      if (turns >= most) throw new Error(`no body stood at ${MOST} stacks of Chill and Froze in the ${most} ticks of the level ${FOE.level}`);
       turns += 1;
-      const before = JSON.stringify(state.enemies);
       step(m);
-      const hashed = JSON.stringify(state.enemies);
+      const stepped = JSON.stringify(state.enemies);
       for (const e of state.enemies) {
         if (e.gone) continue;
         const r = statusRow(e, state.clock.tick);
+        const where = `body ${e.id}, tick ${state.clock.tick}`;
         rows += 1;
-        expect(r.stand, `body ${e.id}, tick ${state.clock.tick}`).toEqual(shownOfRow(e));
-        expect(r.chill > 0, `body ${e.id}, tick ${state.clock.tick}`).toBe(r.stand.includes('chill'));
-        expect(r.chill, `body ${e.id}, tick ${state.clock.tick}`).toBeLessThanOrEqual(MOST);
+        expect(r.stand, where).toEqual(shownOfRow(e));
+        expect(r.chill > 0, where).toBe(r.stand.includes('chill'));
+        expect(r.chill, where).toBeLessThanOrEqual(MOST);
         top = Math.max(top, r.chill);
-        if (e.shown?.includes('frozen')) frozen += 1;
+        if (Number(e.status['freezeImmuneUntil'] ?? 0) > state.clock.tick) topImmune = Math.max(topImmune, r.chill);
+        if (e.shown?.includes('frozen')) {
+          frozen += 1;
+          expect(r.chill, where).toBe(0);
+        }
       }
       // A read alone: the bodies stand to the letter as the step left them.
-      expect(JSON.stringify(state.enemies)).toBe(hashed);
-      expect(before.length).toBeGreaterThan(0);
-      // Once a body has stood at the most and one has frozen, the ride goes on a Freeze, its immunity and a stack's life.
+      expect(JSON.stringify(state.enemies)).toBe(stepped);
       if (top === MOST && frozen > 0) left -= 1;
     }
     expect(rows).toBeGreaterThan(0);
     expect(top).toBe(MOST);
+    expect(topImmune).toBe(MOST);
     expect(frozen).toBeGreaterThan(0);
   });
 });
