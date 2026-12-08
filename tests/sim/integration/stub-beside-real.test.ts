@@ -53,6 +53,21 @@
 //  - NAMED (F3): WHAT LIES UNDER IT. The real field moves a gem under a new barrier to a free place; the
 //    stub moves nothing. A test that reads a thing's place after a raise lays the real field.
 //
+// THE FIELD'S QUARTER, ITS CLEAR AND THE RUN'S END (the real ones: src/sim/field/index.ts, quarter, beginClear,
+// settle, endRun; addGold and place beside them).
+//  - THE SAME: a quarter is counted and told; an end by death, End the run, Restart or Leave sets the phase,
+//    closes the overlay, writes the record of the end (its route, its tick, the run's level, the kills) and
+//    tells `runEnded` with the route; Clear sets the settling and its end, and drops the hands owed; the
+//    settling's last step sets Victory with the record of a clear.
+//  - NAMED: THE GOLD. The stub banks what was collected as it stands; the real field pays by the plan's table
+//    (the share kept, the quarters, the floor of a defeat, the bonus of a clear). The stub credits no gold
+//    asked through addGold and lays nothing asked through place. A test that counts gold lays the real field.
+//  - NAMED: THE END'S THREE GUARDS, which the real field holds and the stub does not (said, not cured here: a
+//    line of the stub is moved only with the wide set behind it). (a) The real end is paid once: a second end
+//    writes nothing and tells nothing; the stub writes the second route over the first and tells it again.
+//    (b) The real Clear is begun only from live play; the stub begins it from any phase. (c) The real end sets
+//    `run.settleUntil` back to nought; the stub leaves the settling's end standing in the state.
+//
 // CHESTS.DROP AND CHESTS.PAYUNOPENED (THE READ, CH1; the real ones: src/sim/chests/index.ts, drop, payUnopened).
 //  - THE SAME: the chest's keys, its number, what dropped it, that it is not opened and not touched, where it
 //    lies on open ground, and the word of its drop (`chestDropped`).
@@ -68,19 +83,41 @@
 //    The stub's openHand deals no hand and opens no overlay. A boss's death that pays a level is asked on the
 //    stub and played on the real cards alone.
 //
+// THE RIDER (THE READ, R1; the real ones: src/sim/rider/index.ts, steer, hurt, heal, rise).
+//  - THE SAME: a steer on the grid is written as asked; a rise takes what its source takes (a charge of the
+//    revive, or the run's extra try), is counted and told once with its source.
+//  - NAMED: the real rider holds a steer to the grid, the stub writes it as asked. A hit lands on the real
+//    knight and takes health, and is told; on the stub nothing lands. A heal mends the real knight and is
+//    told; the stub answers nought. A rise gives the real knight the plan's share of his health and a safety;
+//    the stub leaves him at nought with none. A test of a hit's landing or of a rise lays the real rider.
+//  - NAMED: a rise by the revive with no charge left takes none on the stub and takes one all the same on the
+//    real rider, below nought ("the routine refuses nothing": the offer is the check, src/sim/rider/index.ts,
+//    rise). No caller asks it so; said, not cured.
+//
+// ENEMIES.DAMAGE AND ENEMIES.CLEANUP (the real ones: src/sim/enemies/index.ts, damage, cleanUp).
+//  - THE SAME: in step 15 a body that is gone is taken off the list.
+//  - NAMED: a hit deals nothing and kills nobody on the stub; on the real enemies it takes health, and a hit
+//    of more than the body has kills it and tells `enemyKilled`. A test of a weapon's damage lays the real
+//    enemies.
+//
+// ENEMIES.PUSH AND ENEMIES.MOVE (the real ones: src/sim/enemies/index.ts, push, move).
+//  - NAMED: the stub leaves no push on a body and moves nobody; the real enemies leave a body in reach a
+//    push to be made (its share by enemies.pushShare, a door the stub does not hold) and the body leaves its
+//    place in the step. A test of a push or of a body's way lays the real enemies.
+//
 // THE DOORS (THE READ, F5, E4, W1, R1): every door the real module holds and the stub does not is NAMED below
 // with what a caller that reads it guarded sees on the stub; a door of a real module nobody named is red
 // here, and so is a door of a stub that its real module does not hold.
-// NOT YET SET SIDE BY SIDE (each a row to come, none promised here): the rider's and the weapons' doors that
-// both hold; the director's four and the boss's five; enemies.damage, push, move and cleanUp; the field's
-// quarter, beginClear, settle, collect, drop, place, addGold, endRun, hitProp and clearSolids; cards.
-// overlayInput, legalRanks and grant; chests.open and overlayInput.
+// NOT YET SET SIDE BY SIDE (each a row to come, none promised here): the rider's move, takeHits, regen, death,
+// overlayInput and rewardsClosed; the weapons' doors that both hold; the director's four and the boss's five;
+// the field's collect, drop, hitProp and clearSolids; cards.overlayInput, legalRanks and grant; chests.open
+// and overlayInput.
 // No number of the game is typed: the lengths are the knight's own body and the share is a setting of the
 // plan. This file is not about the view: its beds are laid at a view of 1 by name (ZOOM_NONE).
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { BARRIER_ENDS, BARRIER_WHATS, RIDER_PASSING, RULE_STREAMS, ZOOM_NONE, buildModules, makeFixture, solidCircle, solidGap, stubModules } from '../../../src/sim/index';
-import type { Barrier, BarrierAsk, BarrierLowerHow, ChestSource, Departure, Enemy, EnemyForm, Fixture, GroundChest, Modules, RemoveHow, SimEvent, Vec } from '../../../src/sim/index';
+import { BARRIER_ENDS, BARRIER_WHATS, RIDER_PASSING, RULE_STREAMS, STEER_GRID, ZOOM_NONE, buildModules, makeFixture, sharedStatus, solidCircle, solidGap, stubModules } from '../../../src/sim/index';
+import type { Barrier, BarrierAsk, BarrierLowerHow, ChestSource, DamageClass, Departure, EndRoute, Enemy, EnemyForm, Fixture, GroundChest, Modules, RemoveHow, RiseSource, SimEvent, Vec } from '../../../src/sim/index';
 import { readLimit } from './limits';
 
 readLimit();
@@ -542,6 +579,158 @@ describe('field.raise, field.lower and step 15, the barrier and the word of its 
   });
 });
 
+/** The ends of a run that are no clear, as the contract names them (types.ts, EndRoute). */
+const ENDS: readonly Exclude<EndRoute, 'clear'>[] = ['death', 'endRun', 'restart', 'leave'];
+
+type Ending = { phase: string; overlay: boolean; route: string | null; tick: number | null; level: number | null; kills: number | null; banked: number | null; told: string[]; owed: number; settleIn: number };
+
+function ending(f: Fixture, from: number): Ending {
+  const end = f.state.run.end;
+  return {
+    phase: f.state.run.phase, overlay: f.state.run.overlay !== null, route: end?.route ?? null, tick: end === null ? null : end.tick - f.state.clock.tick,
+    level: end?.runLevel ?? null, kills: end?.kills ?? null, banked: end?.bankedGold ?? null,
+    told: f.ctx.events.slice(from).filter((event): event is Extract<SimEvent, { type: 'runEnded' }> => event.type === 'runEnded').map((event) => event.route),
+    owed: f.state.xp.handQueue.length, settleIn: f.state.run.settleUntil - f.state.clock.tick,
+  };
+}
+
+/** The same on a fresh bed with nothing collected: the run ended by `route`. */
+function ended(modules: Modules, route: Exclude<EndRoute, 'clear'>): Ending {
+  const f = bed(modules);
+  const from = f.ctx.events.length;
+  f.modules.field.endRun(f.state, f.ctx, route);
+  return ending(f, from);
+}
+
+/** The same on a fresh bed with one hand owed: Clear begun, and then, where `through`, the settling's last step. */
+function cleared(modules: Modules, through: boolean): Ending {
+  const f = bed(modules);
+  f.state.xp.handQueue.push({ level: ONE, cost: ONE });
+  const from = f.ctx.events.length;
+  f.modules.field.beginClear(f.state, f.ctx);
+  if (through) {
+    f.state.clock.tick = f.state.run.settleUntil;
+    f.modules.field.settle(f.state, f.ctx);
+  }
+  return ending(f, from);
+}
+
+const { banked: _noGold, ...NOT_ENDED } = { phase: 'settling', overlay: false, route: null, tick: null, level: null, kills: null, banked: null, told: [] as string[], owed: NONE };
+
+describe('the field\'s quarter, its clear and the run\'s end: the stub beside the real field', () => {
+  it('a quarter is counted once and told once with its number, on both', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      const from = f.ctx.events.length;
+      f.modules.field.quarter(f.state, f.ctx, ONE);
+      return { counted: f.state.gold.quarters, told: f.ctx.events.slice(from).filter((event) => event.type === 'quarterReached') };
+    });
+    expect(real!.counted).toBe(ONE);
+    expect(real!.told.length).toBe(ONE);
+    expect(real!.told[NONE]).toMatchObject({ quarter: ONE });
+    expect(stub!).toEqual(real!);
+  });
+
+  for (const route of ENDS) {
+    it(`an end by ${route}: the phase, the closed overlay, the record of the end but its gold, and the word, on both`, () => {
+      const [stub, real] = BEDS.map((b) => ended(b.modules(), route));
+      const { banked: _realGold, ...realRest } = real!;
+      const { banked: _stubGold, ...stubRest } = stub!;
+      expect(realRest).toMatchObject({ phase: route === 'death' ? 'defeat' : 'ended', overlay: false, route, tick: NONE, kills: NONE, told: [route] });
+      expect(stubRest).toEqual(realRest);
+    });
+  }
+
+  it('named, the gold of a defeat with nothing collected: the real field banks the plan\'s floor, the stub nought', () => {
+    const [stub, real] = BEDS.map((b) => ended(b.modules(), 'death'));
+    expect(real!.banked).toBeGreaterThan(NONE);
+    expect(stub!.banked).toBe(NONE);
+  });
+
+  it('Clear begun: the settling, its end a settle\'s time off, no hand owed and no end yet, on both', () => {
+    const [stub, real] = BEDS.map((b) => cleared(b.modules(), false));
+    expect(real!).toMatchObject({ ...NOT_ENDED, settleIn: bed(buildModules()).ctx.ticks(A_WHILE_S) });
+    expect(stub!).toEqual(real!);
+  });
+
+  it('the settling\'s last step: Victory, the record of a clear but its gold, and the word, on both', () => {
+    const [stub, real] = BEDS.map((b) => cleared(b.modules(), true));
+    const { banked: _realGold, settleIn: _realSettle, ...realRest } = real!;
+    const { banked: _stubGold, settleIn: _stubSettle, ...stubRest } = stub!;
+    expect(realRest).toMatchObject({ phase: 'victory', overlay: false, route: 'clear', tick: NONE, told: ['clear'] });
+    expect(stubRest).toEqual(realRest);
+  });
+
+  it('named, the settling\'s end after the end: the real field sets it back to nought, the stub leaves it standing', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      f.modules.field.beginClear(f.state, f.ctx);
+      const until = f.state.run.settleUntil;
+      f.state.clock.tick = until;
+      f.modules.field.settle(f.state, f.ctx);
+      return { left: f.state.run.settleUntil, until };
+    });
+    expect(real!.until).toBeGreaterThan(NONE);
+    expect(real!.left).toBe(NONE);
+    expect(stub!.left).toBe(stub!.until);
+  });
+
+  it('named, a second end: the real field pays once and keeps the first route, the stub writes and tells the second', () => {
+    const [first, second] = ENDS;
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      const from = f.ctx.events.length;
+      f.modules.field.endRun(f.state, f.ctx, first!);
+      f.modules.field.endRun(f.state, f.ctx, second!);
+      return ending(f, from);
+    });
+    expect(second).not.toBe(first);
+    expect({ route: real!.route, told: real!.told }).toEqual({ route: first, told: [first] });
+    expect({ route: stub!.route, told: stub!.told }).toEqual({ route: second, told: [first, second] });
+  });
+
+  it('named, Clear asked of a run that has ended: the real field refuses, the stub begins the settling', () => {
+    const [route] = ENDS;
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      f.modules.field.endRun(f.state, f.ctx, route!);
+      const before = f.state.run.phase;
+      f.modules.field.beginClear(f.state, f.ctx);
+      return { before, after: f.state.run.phase };
+    });
+    expect(real!.after).toBe(real!.before);
+    expect(stub!.before).toBe(real!.before);
+    expect(stub!.after).toBe('settling');
+  });
+
+  it('named, the gold of a clear with nothing collected: the real field banks the plan\'s bonus, the stub nought', () => {
+    const [stub, real] = BEDS.map((b) => cleared(b.modules(), true));
+    expect(real!.banked).toBeGreaterThan(NONE);
+    expect(stub!.banked).toBe(NONE);
+  });
+
+  it('named, gold asked through addGold: the real field credits it, the stub credits nothing', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      f.modules.field.addGold(f.state, f.ctx, settingNumber('coin'), 'coin');
+      return f.state.gold.collected;
+    });
+    expect(real!).toBeGreaterThan(NONE);
+    expect(stub!).toBe(NONE);
+  });
+
+  it('named, a gem asked through place: the real field lays it, the stub lays nothing', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      const at = f.state.rider.pos;
+      f.modules.field.place(f.state, f.ctx, { kind: 'gem', pos: { x: at.x + OFF * OFF * BODY, y: at.y }, xp: settingNumber('xp_elite') });
+      return f.state.field.gems.length;
+    });
+    expect(real!).toBe(ONE);
+    expect(stub!).toBe(NONE);
+  });
+});
+
 /** What may drop a chest, as the contract names them (types.ts, ChestSource). */
 const SOURCES: readonly ChestSource[] = ['elite', 'boss', 'war'];
 
@@ -646,6 +835,192 @@ describe('cards: the stub beside the real cards', () => {
     const [stub, real] = BEDS.map((b) => hands(b.modules(), 'openHand'));
     expect(real!).toEqual({ owed: ONE, overlay: 'hand', told: ONE });
     expect(stub!).toEqual({ owed: real!.owed, overlay: null, told: NONE });
+  });
+});
+
+/** The ways a knight may rise, as the contract names them (types.ts, RiseSource). */
+const RISES: readonly RiseSource[] = ['revive', 'extraTry'];
+/** The lightest class of a hit, as the contract names it (types.ts, DamageClass). */
+const LIGHTEST: DamageClass = 'Graze';
+/** No enemy struck (modules.ts, RiderHit.from). */
+const NOBODY = -ONE;
+
+/** The same on a fresh bed: a steer of (x, y) through the rider's door, and what stands in the state after it. */
+function steered(modules: Modules, x: number, y: number): Vec {
+  const f = bed(modules);
+  f.modules.rider.steer(f.state, f.ctx, { type: 'steer', tick: f.state.clock.tick, x, y });
+  return { ...f.state.rider.steer };
+}
+
+/** A bed on which the knight has steered and ridden one step, so that the start's safety is over (addendum 042). */
+function ridden(modules: Modules): Fixture {
+  const f = bed(modules);
+  f.modules.rider.steer(f.state, f.ctx, { type: 'steer', tick: f.state.clock.tick, x: STEER_GRID, y: NONE });
+  f.state.clock.tick += ONE;
+  f.modules.rider.move(f.state, f.ctx);
+  return f;
+}
+
+/** The same on such a bed: a hit of a share of his own health, no touch, from nobody; what it answered, took and told. */
+function hurtOnce(modules: Modules): { landed: boolean; taken: number; lost: number; told: number } {
+  const f = ridden(modules);
+  const before = f.state.rider.hp;
+  const from = f.ctx.events.length;
+  const answer = f.modules.rider.hurt(f.state, f.ctx, { class: LIGHTEST, raw: f.state.rider.maxHp * SHARE, attack: 'a test', from: NOBODY, contact: false });
+  return { landed: answer.landed, taken: answer.taken, lost: before - f.state.rider.hp, told: f.ctx.events.slice(from).filter((event) => event.type === 'riderHit').length };
+}
+
+/** The same on such a bed: the knight at a share of his health, healed by all he lacks; what it answered, mended and told. */
+function healedOnce(modules: Modules): { lacked: number; answer: number; mended: number; told: number } {
+  const f = ridden(modules);
+  const r = f.state.rider;
+  r.hp = r.maxHp * SHARE;
+  const lacked = r.maxHp - r.hp;
+  const from = f.ctx.events.length;
+  const answer = f.modules.rider.heal(f.state, f.ctx, lacked, 'a test');
+  return { lacked, answer, mended: r.hp - r.maxHp * SHARE, told: f.ctx.events.slice(from).filter((event) => event.type === 'riderHealed').length };
+}
+
+type Risen = { charges: number; tryUsed: boolean; rises: number; told: SimEvent[]; share: number; safe: boolean };
+
+/** The same on such a bed: the knight at nought with one charge of the revive, risen by `source`. */
+function risen(modules: Modules, source: RiseSource): Risen {
+  const f = ridden(modules);
+  const r = f.state.rider;
+  r.hp = NONE;
+  r.reviveLeft = ONE;
+  const rises = f.state.stats.rises;
+  const from = f.ctx.events.length;
+  f.modules.rider.rise!(f.state, f.ctx, source);
+  return {
+    charges: r.reviveLeft, tryUsed: f.state.run.extraTryUsed, rises: f.state.stats.rises - rises,
+    told: f.ctx.events.slice(from).filter((event) => event.type === 'revived'), share: r.hp / r.maxHp, safe: r.safetyUntil > f.state.clock.tick,
+  };
+}
+
+describe('the rider: the stub beside the real rider', () => {
+  it('a steer on the grid is written as asked, on both', () => {
+    const [stub, real] = BEDS.map((b) => steered(b.modules(), STEER_GRID, -STEER_GRID));
+    expect(real!).toEqual({ x: STEER_GRID, y: -STEER_GRID });
+    expect(stub!).toEqual(real!);
+  });
+
+  it('named, a steer past the grid: the real rider holds it to the grid, the stub writes it as asked', () => {
+    const past = STEER_GRID + STEER_GRID;
+    const [stub, real] = BEDS.map((b) => steered(b.modules(), past, -past));
+    expect(real!).toEqual({ x: STEER_GRID, y: -STEER_GRID });
+    expect(stub!).toEqual({ x: past, y: -past });
+  });
+
+  it('named, a hit: it lands on the real knight, takes health and is told once; on the stub nothing lands, nothing is taken and nothing told', () => {
+    const [stub, real] = BEDS.map((b) => hurtOnce(b.modules()));
+    expect(real!.landed).toBe(true);
+    expect(real!.taken).toBeGreaterThan(NONE);
+    expect(real!.lost).toBe(real!.taken);
+    expect(real!.told).toBe(ONE);
+    expect(stub!).toEqual({ landed: false, taken: NONE, lost: NONE, told: NONE });
+  });
+
+  it('named, a heal: the real knight is mended by what he lacked and it is told once; the stub answers nought and mends nothing', () => {
+    const [stub, real] = BEDS.map((b) => healedOnce(b.modules()));
+    expect(real!.lacked).toBeGreaterThan(NONE);
+    expect({ answer: real!.answer, mended: real!.mended, told: real!.told }).toEqual({ answer: real!.lacked, mended: real!.lacked, told: ONE });
+    expect({ answer: stub!.answer, mended: stub!.mended, told: stub!.told }).toEqual({ answer: NONE, mended: NONE, told: NONE });
+  });
+
+  for (const source of RISES) {
+    it(`a rise by ${source} takes what its source takes, is counted once and told once with its source, on both`, () => {
+      const [stub, real] = BEDS.map((b) => risen(b.modules(), source));
+      expect({ charges: real!.charges, tryUsed: real!.tryUsed }).toEqual(source === 'revive' ? { charges: NONE, tryUsed: false } : { charges: ONE, tryUsed: true });
+      expect(real!.rises).toBe(ONE);
+      expect(real!.told.length).toBe(ONE);
+      expect(real!.told[NONE]).toMatchObject({ source });
+      expect({ charges: stub!.charges, tryUsed: stub!.tryUsed, rises: stub!.rises, told: stub!.told }).toEqual({ charges: real!.charges, tryUsed: real!.tryUsed, rises: real!.rises, told: real!.told });
+    });
+
+    it(`named, a rise by ${source} with no charge left: the stub takes none; the real rider takes what its source takes all the same`, () => {
+      const [stub, real] = BEDS.map((b) => {
+        const f = ridden(b.modules());
+        f.state.rider.hp = NONE;
+        f.state.rider.reviveLeft = NONE;
+        f.modules.rider.rise!(f.state, f.ctx, source);
+        return f.state.rider.reviveLeft;
+      });
+      expect(real!).toBe(source === 'revive' ? -ONE : NONE);
+      expect(stub!).toBe(NONE);
+    });
+
+    it(`named, a rise by ${source}: the real knight stands at the plan's share of his health with a safety; the stub leaves him at nought with none`, () => {
+      const [stub, real] = BEDS.map((b) => risen(b.modules(), source));
+      expect(real!.share).toBe(settingNumber('revive_health'));
+      expect(real!.safe).toBe(true);
+      expect({ share: stub!.share, safe: stub!.safe }).toEqual({ share: NONE, safe: false });
+    });
+  }
+});
+
+/** The same on a fresh bed: a body of the data to the knight's right, hit for `times` its own health by no weapon. */
+function struck(modules: Modules, times: number): { dealt: number; killed: boolean; lost: number; gone: boolean; told: number; listed: boolean } {
+  const f = bed(modules);
+  const at = f.state.rider.pos;
+  const e = f.modules.enemies.spawn(f.state, f.ctx, { body: aBody(f), form: 'helper', pos: { x: at.x + OFF * BODY, y: at.y }, hpMult: SHARE, hp: null, slot: NO_SLOT });
+  const before = e.hp;
+  const from = f.ctx.events.length;
+  const answer = f.modules.enemies.damage(f.state, f.ctx, { enemyId: e.id, amount: before * times, weapon: null, crit: false });
+  const told = f.ctx.events.slice(from).filter((event) => event.type === 'enemyKilled').length;
+  const gone = e.gone;
+  e.gone = true;
+  f.modules.enemies.cleanUp(f.state, f.ctx);
+  return { dealt: answer.dealt, killed: answer.killed, lost: before - e.hp, gone, told, listed: f.state.enemies.some((x) => x.id === e.id) };
+}
+
+describe('enemies.damage and enemies.cleanUp: the stub beside the real enemies', () => {
+  it('named, a hit of a share of its health: the real body loses what was dealt and lives; on the stub nothing is dealt', () => {
+    const [stub, real] = BEDS.map((b) => struck(b.modules(), SHARE));
+    expect(real!.dealt).toBeGreaterThan(NONE);
+    expect({ lost: real!.lost, killed: real!.killed, gone: real!.gone, told: real!.told }).toEqual({ lost: real!.dealt, killed: false, gone: false, told: NONE });
+    expect({ dealt: stub!.dealt, lost: stub!.lost, killed: stub!.killed, gone: stub!.gone, told: stub!.told }).toEqual({ dealt: NONE, lost: NONE, killed: false, gone: false, told: NONE });
+  });
+
+  it('named, a hit of more than it has: the real body is killed, gone and told once; on the stub it stands', () => {
+    const [stub, real] = BEDS.map((b) => struck(b.modules(), OFF));
+    expect({ killed: real!.killed, gone: real!.gone, told: real!.told }).toEqual({ killed: true, gone: true, told: ONE });
+    expect({ killed: stub!.killed, gone: stub!.gone, told: stub!.told }).toEqual({ killed: false, gone: false, told: NONE });
+  });
+
+  it('step 15: a body that is gone is taken off the list, on both', () => {
+    const [stub, real] = BEDS.map((b) => struck(b.modules(), SHARE));
+    expect(real!.listed).toBe(false);
+    expect(stub!.listed).toBe(real!.listed);
+  });
+});
+
+/** The same on a fresh bed: a body of the data to the knight's right, pushed from the knight's place, then moved one step. */
+function pushed(modules: Modules): { share: number | null; push: boolean; moved: boolean } {
+  const f = bed(modules);
+  const at = f.state.rider.pos;
+  const reach = OFF * OFF * BODY;
+  const e = f.modules.enemies.spawn(f.state, f.ctx, { body: aBody(f), form: 'helper', pos: { x: at.x + OFF * BODY, y: at.y }, hpMult: SHARE, hp: null, slot: NO_SLOT });
+  const share = f.modules.enemies.pushShare?.(f.state, f.ctx, e) ?? null;
+  f.modules.enemies.push?.(f.state, f.ctx, at, reach, BODY);
+  const push = sharedStatus(e).push !== undefined;
+  const stood = { ...e.pos };
+  f.modules.enemies.move(f.state, f.ctx);
+  return { share, push, moved: e.pos.x !== stood.x || e.pos.y !== stood.y };
+}
+
+describe('enemies.push and enemies.move: the stub beside the real enemies', () => {
+  it('named, a push over a body in reach: the real enemies leave it a push to be made, the stub leaves none', () => {
+    const [stub, real] = BEDS.map((b) => pushed(b.modules()));
+    expect(real!.share).toBeGreaterThan(NONE);
+    expect(real!.push).toBe(true);
+    expect({ share: stub!.share, push: stub!.push }).toEqual({ share: null, push: false });
+  });
+
+  it('named, the step of the bodies: a pushed body of the real enemies leaves its place, the stub moves nobody', () => {
+    const [stub, real] = BEDS.map((b) => pushed(b.modules()));
+    expect(real!.moved).toBe(true);
+    expect(stub!.moved).toBe(false);
   });
 });
 
