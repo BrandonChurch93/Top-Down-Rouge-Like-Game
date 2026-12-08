@@ -22,6 +22,125 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 159: THE ROW OVER A FOE WITH THE GAPS EVEN (EVEN), AND WITH THE FEET LEVEL TOO (FOOT): TWO OFFERS, RED FIRST, ON THE DEV PAGE ALONE; ONE HELD SHEET AGAINST THE ROW AS THE GAME LAYS IT (written 5:34 AM MT, Dec 8, 2026, clock read; 7,204 working minutes; takes 0 made, 0 kept)
+
+My own row, named in the mail of MARKS 158 (5:12 AM) under the lead's standing word ("if I have given you no
+next row, name yours in one line and build it"). No answer to that mail had come when this was written.
+I NAMED "the gaps even and the tops level (the bar's working way)". I BUILT the gaps even, and the FEET level
+in the place of the tops; the tops level is NOT BUILT. Why, a PICK: over a foe the row stands ON a line
+(status.ts, layStatusRow l.467: "the row's middle over x and its foot at `foot`"; statusRowFootOver), as
+under a bar it hangs from one (dev/status-bar.ts, barRowLift). To level the tops there would lift the drop
+and leave the feet more ragged over the health mark.
+
+THE FAULT (read from the sheet of MARKS 158): over a foe the marks stand a step apart by their middles and are
+not as broad as each other: beside the narrow drop about twice the bare room there is between the others, and
+a row that begins with the drop stands to the right of its foe.
+
+WHAT IT HOLDS (status.ts is not touched; nothing is in the game; src/data/MANIFEST.json does not move; no
+stored ride moves, none was played: NOT PLAYED):
+- src/world/marks/dev/status-foe-row.ts (new): FOE_ROW_WAYS `step`, `even`, `foot`; foeRowPlaces, foeRowDrop,
+  layFoeRow. `step`, none, or a word that is none: the game's own row, part for part. `even`: ONE LENGTH
+  between the ROOMS of two neighbours, and the rooms of the row with their middle over the body. `foot`:
+  `even`, and each mark set down so that the foot of what is drawn of it stands at the row's foot.
+  PICK: the one length and the rooms are those of the bar's working way (dev/status-bar.ts, barEvenGap,
+  barMarkRoom; the lead's word of 3:31 AM, "C IS THE WORKING WAY"): one rule for both rows, and a mark's room
+  is one breadth whatever stacks it bears, so no mark of a row moves as Chill's stacks grow.
+  No number of the game is typed: the step's gap is STATUS_MARK.gap, the boxes are the marks' own.
+- tests/world/marks/status-foe-row.test.ts (new; LIMIT_MS of its own): five clauses.
+  1 the ways are three by name; none, `step` and a word that is none lay the game's own row, part for part;
+  2 `even` and `foot`: the one length between the rooms of two neighbours, in every row of two and more; the
+    game's own row does not hold it;
+  3 `even` and `foot`: the rooms' middle over the body, in every row of one and more; the game's row not;
+  4 `foot`: across as `even`; each mark's foot at the row's foot; no mark lifted;
+  5 `even` and `foot` lay each mark as the game lays a row of one about its place, part for part; no mark
+    but Chill is laid another as Chill's stacks grow; a row of none and a size of none lay nothing.
+- the dev page takes the way by hand: pack-state.ts (Asked.foeWay), pack.ts, status-hand.ts (left out, the
+  rows are laid by the same lines as before); status-still.mjs --foe-ways even,foot makes the stills
+  <side>-pips-corner-look-blue-foe-<way> and says the way in FACTS.json.
+- src/world/marks/dev/status-foe-row-ways-sheet.py (new) and status-foe-row-ways-faults.txt (new): the sheet.
+- the proof: assets-src/marks/proof/Dusk Knight - the row over a foe in three ways, as the game lays it,
+  even, foot, at true size and enlarged, the computer and the upright phone, the widest view, look B, the
+  blue pips, HELD - 1280x5424.png (1,720,486 bytes).
+
+RED FIRST, each a commit:
+- RED 237768dc3a: a stub that lays the game's row whatever the way. MEASURED 5:16 AM, the quick list alone
+  and niced (tests/world/marks/status-foe-row.test.ts, tests/world/marks/status-bar-whole.test.ts,
+  tests/engine-math.test.ts, tests/no-clock.test.ts): 4 files, 21 passed / 3 failed / 0 skipped. The reds:
+  clauses 2, 3 and 4. Clauses 1 and 5 pass under the stub: they are guards.
+- GREEN ba324228f4: MEASURED 5:18 AM, the same list: 4 files, 24 passed / 0 failed / 0 skipped.
+  THE BITE OF THE TWO GUARDS, each by an edit put back after it (the file compared byte for byte with the
+  one kept): with the set-down left out of the lay, clause 5 is red; with `step` laid as `even`, clause 1 is
+  red, and clauses 2 and 3 (their halves that hold the fault is there to mend).
+- the wiring 110031acc4: tsc exit 0; the same list 24 / 0 / 0. NO TEST HOLDS THE PAGE'S OWN WIRING: the
+  sheet's script proves it from the drawn pictures (below).
+
+THE STILLS: 22, HELD, the computer and the upright phone, the widest view, the grass, made 5:23 AM alone and
+niced by status-still.mjs --windows wide,phoneUpright --floors LA1.1 --pictures --pip-looks --foe-ways
+even,foot --view widest (exit 0; chromium 159.0.8154.6, drawn in software: the GPU stays UNKNOWN).
+
+THE SHEET, made by a script that PROVES before it writes, from the drawn pictures (MEASURED, exit 0, 5:28 AM).
+The marks of a row are FOUND in the picture (the runs of columns that differ from the bare still over the
+foe): no place is taken from the lay's numbers but the foe's own.
+1 the four stills of a window are HELD, of the widest view, of the pips asked, each of the way its name says;
+  each way is the bare still pixel for pixel but for the rows over the foes;
+2 in every way each row is as many marks apart as its words, and each mark of a row of two and more is told
+  by the colours of its own pixels (the least clear 2.5 and 2.6 times nearer its own than the next);
+3 the three stills of a window are no one picture (the computer 9,501, 12,646 and 8,717 pixels apart; the
+  phone 16,433, 21,909 and 15,064: game from EVEN, game from FOOT, EVEN from FOOT), and of each row of two
+  and more shown the three cuts are no one picture. A mark ALONE is one picture in two ways where its place
+  is one, and the sheet says so under the cut (Bleed, Chill, Rot and Shock alone: EVEN is the game's; Burn
+  alone: FOOT is EVEN, and EVEN is not the game's: its room's middle, not its square's, stands over the foe);
+4 EVEN and FOOT: the bare rooms of a row of three and more differ by 3 px at most; the game's by more;
+5 EVEN and FOOT: a row's middle within 1.5 px of its foe's; a row of the game's further;
+6 FOOT: each mark's foot within 1 px of its row's lowest; the game's and EVEN's not; across FOOT is EVEN
+  (each mark between the same columns, 1 px more or less on the computer, 0 on the phone).
+The bounds (3, 1.5, 1 px) are the sheet's own, said in its head; the measures stand well inside them:
+
+| MEASURED from the drawn pictures, at most | the computer, a mark 32 px | the upright phone, a mark 42 px |
+|---|---|---|
+| bare rooms of one row differ by, px: game / EVEN / FOOT | 8 / 2 / 2 | 10 / 2 / 2 |
+| a row's middle aside of its foe's, px: game / EVEN / FOOT | 2.5 / 0.3 / 0.3 | 3.0 / 0.0 / 0.0 |
+| a foot over its row's lowest, px: game / EVEN / FOOT | 3 / 3 / 0 | 4 / 4 / 0 |
+| a top under its row's highest, px: game / EVEN / FOOT | 3 / 3 / 6 | 4 / 4 / 8 |
+
+The row of five, bare rooms in px: the computer 14, 6, 7, 9 as the game lays it and 6, 7, 8, 7 in EVEN; the
+phone 18, 8, 10, 12 and 8, 8, 10, 8. One of the twelve bodies is left out of the sheet a window: its row
+(Burn, Rot) is that of a body shown.
+
+LOOKED AT BY ME, at true size: the first making of the sheet whole, in twelve crops of 640x960. Two faults
+of the SHEET found and mended (the words over a mark alone ran over the next cell; a "-0.0"); of the last
+making I looked at the marks alone of the computer, those of the phone up to its 1,000th column, the words
+under one line of rows and the faults. NOT LOOKED AT AGAIN in the last making: the rows of two and more.
+
+WHAT A FRESH EYE WOULD FAULT (on the sheet, by my eye, by the kinds of kit/FAULTS.md):
+- AS THE GAME LAYS IT (empty or unfinished area): beside the drop a bare room twice the others', the row to
+  the right of its foe; it reads as a row with a mark missing after the drop.
+- EVEN: the row reads as one group over the middle of its foe. The marks stand close (6 to 8 px of bare
+  ground on the computer, 8 to 10 on the phone); I do not see two marks read as one on this sheet. The tops
+  and the feet are as uneven as the game's.
+- FOOT: the feet on one line; the tops instead: the drop's top 6 px (the computer) and 7 to 8 px (the phone)
+  under the flame's, the rot and the star 4 to 5 px under the snowflake's: the drop reads small beside the
+  flame. Over the elite the rot and the star stand 2 px nearer its health mark and do not touch it. A mark
+  alone is set down too (the drop 3 and 4 px).
+- BOTH (flicker or pop, NOT shown in motion): a pip of Chill is drawn another shape where its mark stands
+  another part of a pixel aside (Chill of one stack in the row of five, the computer). The fault of MARKS
+  158; not mended (the lead's word of 3:31 AM: no mend on my page).
+- BOTH: Chill's room is kept for its most pips: to the right of a Chill of one stack 1 to 2 px more bare.
+- NOT SHOWN, so not judged: motion, a pale ground, the nearest view, the iPad, the sideways phone, the rows
+  of two foes that stand close.
+
+MY PICK OF THE TWO: EVEN. It mends what a fresh eye sees at true size (the gap after the drop, the row off
+its foe) and moves no mark up or down; FOOT trades the feet for the tops and sets a lone mark nearer its foe.
+
+MEASURED ON THIS TREE (5:29 to 5:33 AM, each alone and niced, nothing beside it on my machine):
+- THE LIST (tests/world/marks and the twelve named beside it, as at MARKS 158): 224 files, 3,624 passed /
+  0 failed / 0 skipped, 216.98 s, exit 0.
+- tsc exit 0; build exit 0. Free space 5,822 MB.
+- NOT RUN: the whole npm test (the lead's word: no owner runs it before handing in); no stored ride played.
+
+NOT DONE: the tops level over a foe (named, not built: see above); nothing wired; no test of the page's own
+wiring; motion; a pale ground; the nearest view, the iPad and the sideways phone; the pips not mended.
+
 ## MARKS 158: THE ROW OVER A FOE AS THE GAME LAYS IT, READ BACK FROM THE DRAWN PICTURES: ONE HELD SHEET, THE COMPUTER AND THE UPRIGHT PHONE; THE BITE OF THE TIMES_SQUARE CLAUSE SHOWN; IN NO ROUND, DEV ALONE (written 5:11 AM MT, Dec 8, 2026, clock read)
 
 Ordered by the lead (4:35 AM), the size corrected by me before I built (4:54 AM: a mark over a foe is not the
