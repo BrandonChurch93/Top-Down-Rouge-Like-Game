@@ -573,7 +573,7 @@ function moments(): StripMoment[] {
  * Draw the moments in rows of `perRow` at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's
  * own pixels show), on a ground of one colour. Gives the PNG's data address, its size and the frames laid.
  */
-async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number; cells: string[][] }> {
+async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number; cells: string[][]; places: number[][][] }> {
   // The room a figure gets, in L, and where its feet stand in it: the reach of the body's own frames about their
   // foot point, as the pack holds them, with a margin of the page's own.
   const MARGIN = 0.15;
@@ -598,6 +598,8 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
   const frames: string[] = [];
   /** Every picture laid for each moment, in the order laid: the body's frames, its edges, and what it lays over its item. */
   const cells: string[][] = list.map(() => []);
+  /** Where each of those pictures was laid, in the strip's own pixels before any zoom: the point its anchor stands on. */
+  const places: number[][][] = list.map(() => []);
   list.forEach((m, i) => {
     const sink: WorldSink = {
       now: m.now,
@@ -618,6 +620,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
         if (add) s.blendMode = 'add';
         row.addChild(s);
         cells[i]!.push(name);
+        places[i]!.push([x * px, y * px]);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
       },
       // A key's shape in one colour (the contract's `shapeOf`; ../shape.ts): the packs hold no flash frame of the big
@@ -656,7 +659,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
     }
   });
   app.renderer.render(app.stage);
-  const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom, cells };
+  const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom, cells, places };
   if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, ...cell };
   const big = document.createElement('canvas');
   big.width = w * zoom; big.height = h * zoom;

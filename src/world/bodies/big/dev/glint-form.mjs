@@ -149,6 +149,10 @@ try {
           file, window: p.window, form: f.form, picture: all[0].at.picture ?? null, layer, glint: !bare, aimDeg: p.aims[layer].deg, aimOf: p.aims[layer], pxPerL: p.pxPerL, ticks, turn,
           rows: WORDS, perRow: ticks.length, cellW: s.cellW, cellH: s.cellH, width: s.width, height: s.height,
           spins: ticks.map((t) => all[t].at.spin), words: ticks.map((t) => all[t].at.state), laid: s.cells.slice(0, ticks.length), over: [...new Set(over.flat())],
+          // THE SEAT: where each picture laid over the body stands in its own cell, in the strip's pixels (the point
+          // its anchor stands on, as the page's sink was handed it), a list a cell in the strip's own order
+          seats: s.cells.map((names, i) => names.map((n, j) => ({ n, j })).filter(({ n }) => !n.startsWith(`${PART}/`) && !n.includes('shadow'))
+            .map(({ n, j }) => [n, s.places[i][j][0] - (i % ticks.length) * s.cellW, s.places[i][j][1] - Math.floor(i / ticks.length) * s.cellH])),
           sha256: createHash('sha256').update(bytes).digest('hex'),
         });
         console.log(`glint form: ${file}  ${s.width}x${s.height}  ${p.window}, ${f.form} form, ${layer} aim ${p.aims[layer].deg.toFixed(1)} deg; ticks ${ticks.join(' ')} (${turn.join(' ')}); over the body: ${[...new Set(over.flat())].join(' ') || 'nothing'}; ${p.pxPerL.toFixed(2)} px a L`);
