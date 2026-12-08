@@ -378,7 +378,8 @@ export interface Words { textures: number; bytes: number }
  * 188 textures). Here the idle textures are counted (`idleWords`, `wordsHeld`), let go all at a turn of the
  * holding (`Kit.hold`, and a painter's first new screen after it), and between two turns once those of words
  * weigh more than `IDLE_WORDS_BYTES` (`spillWords`). A word's texture is made by the library in the frame the
- * word is first drawn; none is made ahead.
+ * word is first drawn; none is made ahead but those of a screen the caller has laid ahead (`ScreenPainter.ahead`),
+ * which lie in no pool: they are counted with the words held, and are let go on the caller's word alone.
  * The pool as this file reads it: `_buckets`, its idle textures by size, and `_dropTextures`, its own letting
  * go (both private there; tests/ui/paint-words.test.ts holds them to the library's own doing).
  */
@@ -424,10 +425,10 @@ function spillAll(): void {
   TexturePool.clear();
 }
 
-/** The painters that stand, for the count of the words on their stages. */
-const PAINTERS = new Set<{ root: Container }>();
+/** The painters that stand, for the count of the words on their stages and of those they keep off them (`ScreenPainter.ahead`). */
+const PAINTERS = new Set<{ root: Container; keptOff(): Iterable<Text> }>();
 
-/** The textures of words held now: those idle in the pool and those of the words on a painter's stage, each texture once. */
+/** The textures of words held now: those idle in the pool, those of the words on a painter's stage and those of the words a painter keeps off it, each texture once. */
 export function wordsHeld(): Words {
   const shown = new Set<Texture>();
   const walk = (holder: Container): void => {
@@ -435,7 +436,7 @@ export function wordsHeld(): Words {
     if (holder instanceof Text) for (const drawn of Object.values(holder._gpuData as Record<number, { texture?: Texture } | undefined>)) if (drawn?.texture) shown.add(drawn.texture);
     for (const child of holder.children) walk(child);
   };
-  for (const painter of PAINTERS) walk(painter.root);
+  for (const painter of PAINTERS) { walk(painter.root); for (const kept of painter.keptOff()) walk(kept); }
   const idle = idleWords();
   return { textures: idle.textures + shown.size, bytes: idle.bytes + [...shown].reduce((sum, texture) => sum + pixelBytes(texture), 0) };
 }
@@ -1383,6 +1384,9 @@ function warm(renderer: unknown): void {
 const SHAPE_LAYER = 'shape';
 const SHAPE_PAINT: Paint = { color: 0xffffff, alpha: 1 };
 
+/** The key of a screen laid ahead (`ScreenPainter.ahead`): the key of no screen shown, which is none or a list. */
+const AHEAD_KEY = 'ahead';
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -1395,6 +1399,15 @@ export class ScreenPainter {
   /** The pictures of the grounds that fade round a middle, by rect and gradient; one not used by the screen shown is let go. */
   private glows = new Map<string, Texture>();
   private glowsUsed = new Set<string>();
+  /**
+   * WHAT WAS MADE AHEAD OF A SCREEN (`ahead`): every word made then, on the stage or off it (`aheadWords`);
+   * those of them that lie off the stage, by their label (`aheadIdle`); the fading grounds, by their keys of
+   * `glows` (`aheadGlows`). While a screen is laid ahead the kit hears nothing of it (`quiet`).
+   */
+  private aheadWords = new Set<Text>();
+  private aheadIdle = new Map<string, Text[]>();
+  private aheadGlows = new Set<string>();
+  private quiet = false;
   /** The lines of each word made here, in its own canvas (`lineBox`). */
   private boxes = new WeakMap<Text, LineBox>();
   /** The words whose canvas holds one line: such a word, in the middle of its box, is set by its capitals (`word`). */
@@ -1443,6 +1456,87 @@ export class ScreenPainter {
     if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); } else spillWords(IDLE_WORDS_BYTES);
   }
 
+  /** A word that lies idle under a label, taken out of where it lay: one of the screen before, else one made ahead; none where none lies. */
+  protected idle(label: string): Text | undefined {
+    return this.pool.get(label)?.pop() ?? this.aheadIdle.get(label)?.pop();
+  }
+
+  /** The kit hears what the picture shown draws of the single pictures (`Kit.beat`); nothing of a screen laid ahead. */
+  private tell(): void {
+    if (!this.quiet) this.kit.beat?.(this.arts);
+  }
+
+  /**
+   * WHAT IS MADE AHEAD OF A SCREEN (O1894; the row of the hand's first picture, tests/doorways/hand-paint.mjs:
+   * "what a hand needs of such is made before the ride's clock begins (the land's first picture, which the
+   * plan's line leaves out)"). MEASURED on main d84a114e, the computer's window: the picture a hand opens in
+   * made 46 textures, wrote 226 texts on a canvas and worked two grounds out in script, all in that one picture.
+   * `composed` is laid as a screen is, `draw` is called once while it stands (the caller has the page draw the
+   * stage: the library makes each word's texture and lays every picture on the card in that drawing), and it
+   * is taken off again: what stood before stands again, laid anew. From then on
+   * - a word made in it is KEPT: when its screen leaves it lies off the stage (`aheadIdle`) and not in the pool
+   *   that is let go at every screen, and a later screen that lays a word of its label takes it (`idle`), so
+   *   at every showing after, not the first alone; no more of a label are kept than were made here;
+   * - the library is told to leave a kept word's texture (READ in pixi.js 8.23.0, GCSystem.runOnResource: a
+   *   word no picture drew for `gcMaxUnusedTime`, a minute, is unloaded unless its `autoGarbageCollect` is off);
+   * - a fading ground made in it (`glow`) is kept in the same way.
+   * The kit hears nothing of the screen laid ahead: no showing (`Kit.beat`) and no asking for a picture it does
+   * not hold (`Kit.ask`), so no picture is fetched for it and none is held as shown.
+   * With null, and at every new making ahead, what was made ahead before is let go: at once where it lies
+   * idle, and with its screen where it stands in the one shown.
+   * PICK (game-plan/STORES.md l.175, "A written ledger of picture memory, with a danger line at about 300 MB",
+   * names no share of the lettering, and the pool's order of Dec 4 lets idle textures go at a turn of the
+   * holding): what is kept here is not idle in the library's pool, so neither a turn nor the cap lets it go; it
+   * is counted with the words held (`wordsHeld`, the page's ledger) and let go on the caller's word alone.
+   * NOT DONE HERE: after the card's context was lost the library makes every word again at its next drawing
+   * (CanvasTextPipe.contextChange), a kept word at the showing that next lays it.
+   */
+  ahead(composed: Composed | null, draw: () => void = () => undefined): void {
+    this.letAhead();
+    if (composed === null) return;
+    const stood = this.shown;
+    this.quiet = true;
+    try {
+      this.key = AHEAD_KEY;
+      this.show(composed, null, null);
+      draw();
+      // A guest is its owner's (`guest`): no word of it is kept here.
+      const guests = new Set([...this.guests.values()].map((guest) => guest.layer));
+      const keep = (holder: Container): void => {
+        if (guests.has(holder)) return;
+        if (holder instanceof Text) { this.aheadWords.add(holder); holder.autoGarbageCollect = false; }
+        for (const child of holder.children) keep(child);
+      };
+      keep(this.root);
+      for (const key of this.glowsUsed) this.aheadGlows.add(key);
+      // What stood stands again, laid anew: the key of no screen is the one set here.
+      this.key = AHEAD_KEY;
+      if (stood === null) this.show(null, null, null); else this.show(...stood);
+      this.shown = stood;
+    } finally {
+      this.quiet = false;
+    }
+  }
+
+  /** The words made ahead that lie off the stage (`wordsHeld` counts their textures). */
+  keptOff(): Text[] {
+    return [...this.aheadIdle.values()].flat();
+  }
+
+  /** What was made ahead is let go: an idle word at once, one that stands in the screen shown with its screen (the library's to let go again), a ground no screen shown uses at once. */
+  private letAhead(): void {
+    for (const list of this.aheadIdle.values()) for (const text of list) { this.aheadWords.delete(text); text.destroy(); }
+    this.aheadIdle.clear();
+    for (const text of this.aheadWords) text.autoGarbageCollect = true;
+    this.aheadWords.clear();
+    for (const key of this.aheadGlows) {
+      if (this.glowsUsed.has(key)) continue;
+      this.glows.get(key)?.destroy(true);
+      this.glows.delete(key);
+    }
+    this.aheadGlows.clear();
+  }
+
   /**
    * Seat a guest at a depth: from the next screen laid, `layer` stands in the picture where the composed
    * screen names the depth `depth` (before everything laid at it), straight on the painter's root, under no
@@ -1484,7 +1578,7 @@ export class ScreenPainter {
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
     const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring, composed.depths ?? null]);
-    if (key === this.key) { this.kit.beat?.(this.arts); return; }
+    if (key === this.key) { this.tell(); return; }
     this.key = key;
     const put = (child: Container): void => {
       // A lit word's two words go back to the pool; its holder and the holder's two masks are let go.
@@ -1514,7 +1608,7 @@ export class ScreenPainter {
     this.used.clear();
     this.glowsUsed.clear();
     this.arts.clear();
-    if (composed === null) { this.drain(); this.spill(laid); this.kit.beat?.(this.arts); return; }
+    if (composed === null) { this.drain(); this.spill(laid); this.tell(); return; }
     this.lay(composed.items, composed.depths);
     if (focus !== null && ring !== null) {
       const { gold, dark } = ringLines(focus, ring.width, ring.round === true, ring.cut ?? 0);
@@ -1530,7 +1624,7 @@ export class ScreenPainter {
     this.drain();
     this.spill(laid);
     // The kit hears what this picture draws of the single pictures, once a showing (`ITEMS_AT_THE_HAND`).
-    this.kit.beat?.(this.arts);
+    this.tell();
   }
 
   /**
@@ -1678,7 +1772,7 @@ export class ScreenPainter {
    */
   private art(item: Item, art: Art): Container | null {
     const texture = this.kit.texture(art.address);
-    if (texture === undefined) { this.kit.ask?.(art.address); return null; }
+    if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
     this.arts.add(art.address);
     const drawn = new Sprite(texture);
     const size = artSize(item.rect, texture);
@@ -1905,11 +1999,17 @@ export class ScreenPainter {
 
   private drain(): void {
     for (const [key, picture] of this.glows) {
-      if (this.glowsUsed.has(key)) continue;
+      if (this.glowsUsed.has(key) || this.aheadGlows.has(key)) continue;
       picture.destroy(true);
       this.glows.delete(key);
     }
-    for (const list of this.pool.values()) for (const t of list) t.destroy();
+    // A word made ahead goes back off the stage (`ahead`); any other is let go.
+    for (const [label, list] of this.pool) for (const t of list) {
+      if (!this.aheadWords.has(t)) { t.destroy(); continue; }
+      const kept = this.aheadIdle.get(label) ?? [];
+      kept.push(t);
+      this.aheadIdle.set(label, kept);
+    }
     this.pool.clear();
     for (const [key, crop] of this.crops) {
       if (this.used.has(key)) continue;
@@ -2268,7 +2368,7 @@ export class ScreenPainter {
     const bands = litBands(runs, { lines: laid.lines, wide, left, lineHeight: laid.lineHeight, spacing: style.letterSpacing, pad: room, width: laid.width + room * 2, height: laid.height + room * 2 })
       .map((band) => ({ x: text.x + (band.x - room) * fit, y: text.y + (band.y - room) * fit, width: band.width * fit, height: band.height * fit }));
     const label = JSON.stringify([text.label, 'lit', lit.color.color]);
-    let copy = this.pool.get(label)?.pop();
+    let copy = this.idle(label);
     if (!copy) {
       const inLit = style.clone();
       inLit.fill = lit.color.color;
@@ -2286,7 +2386,7 @@ export class ScreenPainter {
     const { wrap, spacing, drawn } = layingOf(item);
     const face = this.kit.face();
     const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, spacing]);
-    let text = this.pool.get(label)?.pop();
+    let text = this.idle(label);
     if (!text) {
       const soft = softOf(shadow, item.sizePx);
       text = new Text({
@@ -2334,7 +2434,7 @@ export class ScreenPainter {
     // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
     const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
     const label = wordLabel(item, face);
-    let text = this.pool.get(label)?.pop();
+    let text = this.idle(label);
     if (!text) {
       const style = new TextStyle({
         fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
@@ -2379,6 +2479,7 @@ export class ScreenPainter {
     this.shown = null;
     this.used.clear();
     this.glowsUsed.clear();
+    this.letAhead();
     this.drain();
     // A guest is its owner's: taken out before the root is let go with all it holds.
     for (const { layer } of this.guests.values()) layer.parent?.removeChild(layer);
