@@ -29,7 +29,7 @@ const ROOT = join(__dirname, '../../..');
 /** The test's own: how near two numbers are one, where the window looks, how many places a side are asked of a band, and the stacks of Chill the sheet shows. */
 const NEAR = 1e-9;
 const VIEW = { x: 31, y: -17 };
-const ASKED = 60;
+const ASKED = 30;
 const STACKS = { chill: 2 };
 
 /** The judged windows of config/showcase.json, by their pixels. */

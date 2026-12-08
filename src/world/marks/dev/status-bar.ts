@@ -18,7 +18,7 @@ import ipad from '../../../ui/layouts/boss_bar/bar_giant_ipad.json';
 import sideways from '../../../ui/layouts/boss_bar/bar_giant_sideways_phone.json';
 import upright from '../../../ui/layouts/boss_bar/bar_giant_upright_phone.json';
 import { FAMILIES, referenceSize, type Family } from '../../../ui/window-rule';
-import { STATUS_PIP, layStatusRow, statusChipSizeL, statusRowFootUnder, type StatusPipLook, type StatusStacks } from '../status';
+import { STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootUnder, type StatusPipLook, type StatusStacks } from '../status';
 
 /** What this page reads of a layout of the UI: an element's name, its box in points (left, top, breadth, height) and, of a bar's fill, its share. */
 interface Laid { readonly name?: string; readonly box?: readonly number[]; readonly amount?: number; readonly children?: readonly Laid[] }
@@ -75,10 +75,18 @@ function screenOf(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heigh
 export const BAR_CHIPS = ['plan', 'between', 'foe'] as const;
 export type BarChip = (typeof BAR_CHIPS)[number];
 
-/** A chip's size in L at an offer; none asked, or a word that is none: the plan's. A STUB (the red of MARKS 139): the word is taken and not read. */
+/**
+ * A chip's size in L at an offer; none asked, or a word that is none: the plan's. With no point handed: none (0),
+ * as the plan's chip. `foe` is the mark over a foe IN THIS PICTURE (status.ts, statusMarkSizeL: of the field,
+ * with its floor in points), so on the screen it grows as the view closes, which a chip of the HUD would not:
+ * the offers are for a still of one view, and what a chip of the game would be in points is the plan's to name.
+ */
 export function barChipSizeL(sink: Pick<WorldSink, 'pointL'>, chip?: string): number {
-  void chip;
-  return statusChipSizeL(sink);
+  const plan = statusChipSizeL(sink);
+  if (!(plan > 0)) return 0;
+  if (chip === 'foe') return statusMarkSizeL(sink);
+  if (chip === 'between') return (plan + statusMarkSizeL(sink)) / 2;
+  return plan;
 }
 
 /** Where the row stands under the stand-in's bar, in L of the field at this picture: its middle, its foot and a mark's size. */
