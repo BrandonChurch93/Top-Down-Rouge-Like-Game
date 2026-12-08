@@ -1,0 +1,2060 @@
+{
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "head": "b79f7b05be4c47e8c4eb78209c910e97bbcdfa60",
+ "tree": "a scratch join of the second pack 8dfcc4aa and the round's sha 1e9f8e59 over main d84a114e",
+ "picks": {
+  "CELL_L": [
+   2.4,
+   2.9
+  ],
+  "NEAR_L": 0.5,
+  "ENLARGE": 6
+ },
+ "sheets": [
+  {
+   "name": "Dusk Knight - The Quarrelmasters crank glint at a steep aim down, the plain forms fight, Flashing on, reduced and off, computer at true size and enlarged, a look - scratch join b79f7b05 over main d84a114e - 1904x1732.png",
+   "bytes": 1128752,
+   "fight": "plain",
+   "level": "1.4",
+   "window": "wide",
+   "size": [
+    1920,
+    1080
+   ],
+   "box": [
+    520,
+    88,
+    400,
+    348
+   ],
+   "px_per_L": 80,
+   "folder": "st_w4",
+   "pictures_ticks": [
+    13315,
+    13356
+   ],
+   "ticks_of_spin": [
+    13317,
+    13352
+   ],
+   "ticks_on_the_layer_aimed_down": [
+    13317,
+    13344
+   ],
+   "ticks_his_item_says_the_stronger_forms_weapon": 0,
+   "rows_against_each_other": {
+    "on against off": {
+     "ticks_of_the_stills": 42,
+     "ticks_the_two_differ": 40,
+     "of_them_ticks_of_spin": 36,
+     "shown_ticks_the_two_differ": [
+      13317,
+      13326,
+      13344,
+      13345,
+      13351,
+      13352,
+      13353
+     ]
+    },
+    "reduced against off": {
+     "ticks_of_the_stills": 42,
+     "ticks_the_two_differ": 13,
+     "of_them_ticks_of_spin": 9,
+     "shown_ticks_the_two_differ": [
+      13352,
+      13353
+     ]
+    },
+    "on against reduced": {
+     "ticks_of_the_stills": 42,
+     "ticks_the_two_differ": 40,
+     "of_them_ticks_of_spin": 36,
+     "shown_ticks_the_two_differ": [
+      13317,
+      13326,
+      13344,
+      13345,
+      13351,
+      13352,
+      13353
+     ]
+    }
+   },
+   "the_lights_greatest_change_of_765_over_the_ticks_of_spin": {
+    "on": {
+     "least_on_a_tick_of_spin": 520,
+     "most": 705
+    },
+    "reduced": {
+     "least_on_a_tick_of_spin": 403,
+     "most": 479
+    },
+    "off": {
+     "least_on_a_tick_of_spin": 454,
+     "most": 479
+    }
+   },
+   "the_last_part_of_the_window_tick_by_tick": {
+    "on": [
+     {
+      "tick": 13349,
+      "his_item_says_spin": 28,
+      "the_rules_ticks_left": 28,
+      "most_of_765": 656
+     },
+     {
+      "tick": 13350,
+      "his_item_says_spin": 27,
+      "the_rules_ticks_left": 27,
+      "most_of_765": 619
+     },
+     {
+      "tick": 13351,
+      "his_item_says_spin": 26,
+      "the_rules_ticks_left": 26,
+      "most_of_765": 553
+     },
+     {
+      "tick": 13352,
+      "his_item_says_spin": 25,
+      "the_rules_ticks_left": 25,
+      "most_of_765": 520
+     },
+     {
+      "tick": 13353,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 24,
+      "most_of_765": 0
+     },
+     {
+      "tick": 13354,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ],
+    "reduced": [
+     {
+      "tick": 13349,
+      "his_item_says_spin": 28,
+      "the_rules_ticks_left": 28,
+      "most_of_765": 467
+     },
+     {
+      "tick": 13350,
+      "his_item_says_spin": 27,
+      "the_rules_ticks_left": 27,
+      "most_of_765": 465
+     },
+     {
+      "tick": 13351,
+      "his_item_says_spin": 26,
+      "the_rules_ticks_left": 26,
+      "most_of_765": 469
+     },
+     {
+      "tick": 13352,
+      "his_item_says_spin": 25,
+      "the_rules_ticks_left": 25,
+      "most_of_765": 403
+     },
+     {
+      "tick": 13353,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 24,
+      "most_of_765": 0
+     },
+     {
+      "tick": 13354,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ],
+    "off": [
+     {
+      "tick": 13349,
+      "his_item_says_spin": 28,
+      "the_rules_ticks_left": 28,
+      "most_of_765": 467
+     },
+     {
+      "tick": 13350,
+      "his_item_says_spin": 27,
+      "the_rules_ticks_left": 27,
+      "most_of_765": 465
+     },
+     {
+      "tick": 13351,
+      "his_item_says_spin": 26,
+      "the_rules_ticks_left": 26,
+      "most_of_765": 469
+     },
+     {
+      "tick": 13352,
+      "his_item_says_spin": 25,
+      "the_rules_ticks_left": 25,
+      "most_of_765": 471
+     },
+     {
+      "tick": 13353,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 24,
+      "most_of_765": 0
+     },
+     {
+      "tick": 13354,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ]
+   },
+   "the_pieces_own_lean_px": 0.698,
+   "drawn_from_the_knuckle_said_px_at_the_most": {
+    "on": 0.791,
+    "off": 0.797,
+    "reduced": 0.797
+   },
+   "pictures_covered_and_not_read": [
+    {
+     "tick": 13341,
+     "flashing": "on",
+     "white_px_under_it": 1,
+     "drawn_from_the_knuckle_said_px": 0.914
+    },
+    {
+     "tick": 13341,
+     "flashing": "off",
+     "white_px_under_it": 1,
+     "drawn_from_the_knuckle_said_px": 0.662
+    },
+    {
+     "tick": 13341,
+     "flashing": "reduced",
+     "white_px_under_it": 1,
+     "drawn_from_the_knuckle_said_px": 0.662
+    },
+    {
+     "tick": 13342,
+     "flashing": "on",
+     "white_px_under_it": 2,
+     "drawn_from_the_knuckle_said_px": 1.212
+    },
+    {
+     "tick": 13342,
+     "flashing": "off",
+     "white_px_under_it": 2,
+     "drawn_from_the_knuckle_said_px": 0.699
+    },
+    {
+     "tick": 13342,
+     "flashing": "reduced",
+     "white_px_under_it": 2,
+     "drawn_from_the_knuckle_said_px": 0.699
+    },
+    {
+     "tick": 13343,
+     "flashing": "on",
+     "white_px_under_it": 7,
+     "drawn_from_the_knuckle_said_px": 2.051
+    },
+    {
+     "tick": 13343,
+     "flashing": "off",
+     "white_px_under_it": 7,
+     "drawn_from_the_knuckle_said_px": 1.262
+    },
+    {
+     "tick": 13343,
+     "flashing": "reduced",
+     "white_px_under_it": 7,
+     "drawn_from_the_knuckle_said_px": 1.262
+    }
+   ],
+   "columns": [
+    {
+     "name": "the first tick of spin",
+     "tick": 13317,
+     "spin": 60,
+     "left": 60,
+     "layer": "bowdown",
+     "frame": "bowdown-1",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.335,
+       "dx_dy": [
+        0.165,
+        -0.292
+       ],
+       "most_of_765": 697,
+       "px": 127,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.292,
+       "dx_dy": [
+        -0.034,
+        -0.29
+       ],
+       "most_of_765": 467,
+       "px": 123,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.292,
+       "dx_dy": [
+        -0.034,
+        -0.29
+       ],
+       "most_of_765": 467,
+       "px": 123,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13317
+    },
+    {
+     "name": "a third into the layer aimed down",
+     "tick": 13326,
+     "spin": 51,
+     "left": 51,
+     "layer": "bowdown",
+     "frame": "bowdown-3",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.447,
+       "dx_dy": [
+        0.197,
+        -0.401
+       ],
+       "most_of_765": 698,
+       "px": 372,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.307,
+       "dx_dy": [
+        -0.184,
+        -0.245
+       ],
+       "most_of_765": 466,
+       "px": 122,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.307,
+       "dx_dy": [
+        -0.184,
+        -0.245
+       ],
+       "most_of_765": 466,
+       "px": 122,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13326
+    },
+    {
+     "name": "the last tick of the layer aimed down",
+     "tick": 13344,
+     "spin": 33,
+     "left": 33,
+     "layer": "bowdown",
+     "frame": "bowdown-2",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.131,
+       "dx_dy": [
+        -0.018,
+        -0.13
+       ],
+       "most_of_765": 701,
+       "px": 331,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.553,
+       "dx_dy": [
+        0.156,
+        -0.53
+       ],
+       "most_of_765": 470,
+       "px": 126,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.553,
+       "dx_dy": [
+        0.156,
+        -0.53
+       ],
+       "most_of_765": 470,
+       "px": 126,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13344
+    },
+    {
+     "name": "the first tick of the level layer",
+     "tick": 13345,
+     "spin": 32,
+     "left": 32,
+     "layer": "bow",
+     "frame": "bow-3",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.676,
+       "dx_dy": [
+        0.545,
+        -0.4
+       ],
+       "most_of_765": 699,
+       "px": 366,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.521,
+       "dx_dy": [
+        0.426,
+        -0.299
+       ],
+       "most_of_765": 470,
+       "px": 116,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.521,
+       "dx_dy": [
+        0.426,
+        -0.299
+       ],
+       "most_of_765": 470,
+       "px": 116,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13345
+    },
+    {
+     "name": "the tick before the last of spin",
+     "tick": 13351,
+     "spin": 26,
+     "left": 26,
+     "layer": "bow",
+     "frame": "bow-2",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.791,
+       "dx_dy": [
+        0.547,
+        -0.572
+       ],
+       "most_of_765": 553,
+       "px": 127,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.695,
+       "dx_dy": [
+        0.342,
+        -0.605
+       ],
+       "most_of_765": 469,
+       "px": 119,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.695,
+       "dx_dy": [
+        0.342,
+        -0.605
+       ],
+       "most_of_765": 469,
+       "px": 119,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13351
+    },
+    {
+     "name": "the last tick of spin",
+     "tick": 13352,
+     "spin": 25,
+     "left": 25,
+     "layer": "bow",
+     "frame": "bow-2",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.53,
+       "dx_dy": [
+        0.392,
+        -0.357
+       ],
+       "most_of_765": 520,
+       "px": 129,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.633,
+       "dx_dy": [
+        0.541,
+        -0.329
+       ],
+       "most_of_765": 403,
+       "px": 125,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.503,
+       "dx_dy": [
+        0.149,
+        -0.48
+       ],
+       "most_of_765": 471,
+       "px": 126,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13352
+    },
+    {
+     "name": "the first tick of no spin",
+     "tick": 13353,
+     "spin": null,
+     "left": 24,
+     "layer": "",
+     "frame": null,
+     "strong": null,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {},
+     "knuckle_of_tick": 13352
+    }
+   ]
+  },
+  {
+   "name": "Dusk Knight - The Quarrelmasters crank glint at a steep aim down, the plain forms fight, Flashing on, reduced and off, upright phone at true size and enlarged, a look - scratch join b79f7b05 over main d84a114e - 2182x2020.png",
+   "bytes": 2939305,
+   "fight": "plain",
+   "level": "1.4",
+   "window": "phoneUpright",
+   "size": [
+    1179,
+    2556
+   ],
+   "box": [
+    600,
+    520,
+    470,
+    650
+   ],
+   "px_per_L": 96.44169222903548,
+   "folder": "st_p4",
+   "pictures_ticks": [
+    13315,
+    13356
+   ],
+   "ticks_of_spin": [
+    13317,
+    13352
+   ],
+   "ticks_on_the_layer_aimed_down": [
+    13317,
+    13344
+   ],
+   "ticks_his_item_says_the_stronger_forms_weapon": 0,
+   "rows_against_each_other": {
+    "on against off": {
+     "ticks_of_the_stills": 42,
+     "ticks_the_two_differ": 36,
+     "of_them_ticks_of_spin": 36,
+     "shown_ticks_the_two_differ": [
+      13317,
+      13326,
+      13344,
+      13345,
+      13351,
+      13352
+     ]
+    },
+    "reduced against off": {
+     "ticks_of_the_stills": 42,
+     "ticks_the_two_differ": 8,
+     "of_them_ticks_of_spin": 8,
+     "shown_ticks_the_two_differ": []
+    },
+    "on against reduced": {
+     "ticks_of_the_stills": 42,
+     "ticks_the_two_differ": 36,
+     "of_them_ticks_of_spin": 36,
+     "shown_ticks_the_two_differ": [
+      13317,
+      13326,
+      13344,
+      13345,
+      13351,
+      13352
+     ]
+    }
+   },
+   "the_lights_greatest_change_of_765_over_the_ticks_of_spin": {
+    "on": {
+     "least_on_a_tick_of_spin": 535,
+     "most": 705
+    },
+    "reduced": {
+     "least_on_a_tick_of_spin": 383,
+     "most": 480
+    },
+    "off": {
+     "least_on_a_tick_of_spin": 464,
+     "most": 480
+    }
+   },
+   "the_last_part_of_the_window_tick_by_tick": {
+    "on": [
+     {
+      "tick": 13349,
+      "his_item_says_spin": 28,
+      "the_rules_ticks_left": 28,
+      "most_of_765": 656
+     },
+     {
+      "tick": 13350,
+      "his_item_says_spin": 27,
+      "the_rules_ticks_left": 27,
+      "most_of_765": 628
+     },
+     {
+      "tick": 13351,
+      "his_item_says_spin": 26,
+      "the_rules_ticks_left": 26,
+      "most_of_765": 552
+     },
+     {
+      "tick": 13352,
+      "his_item_says_spin": 25,
+      "the_rules_ticks_left": 25,
+      "most_of_765": 560
+     },
+     {
+      "tick": 13353,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 24,
+      "most_of_765": 0
+     },
+     {
+      "tick": 13354,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ],
+    "reduced": [
+     {
+      "tick": 13349,
+      "his_item_says_spin": 28,
+      "the_rules_ticks_left": 28,
+      "most_of_765": 465
+     },
+     {
+      "tick": 13350,
+      "his_item_says_spin": 27,
+      "the_rules_ticks_left": 27,
+      "most_of_765": 476
+     },
+     {
+      "tick": 13351,
+      "his_item_says_spin": 26,
+      "the_rules_ticks_left": 26,
+      "most_of_765": 471
+     },
+     {
+      "tick": 13352,
+      "his_item_says_spin": 25,
+      "the_rules_ticks_left": 25,
+      "most_of_765": 475
+     },
+     {
+      "tick": 13353,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 24,
+      "most_of_765": 0
+     },
+     {
+      "tick": 13354,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ],
+    "off": [
+     {
+      "tick": 13349,
+      "his_item_says_spin": 28,
+      "the_rules_ticks_left": 28,
+      "most_of_765": 465
+     },
+     {
+      "tick": 13350,
+      "his_item_says_spin": 27,
+      "the_rules_ticks_left": 27,
+      "most_of_765": 476
+     },
+     {
+      "tick": 13351,
+      "his_item_says_spin": 26,
+      "the_rules_ticks_left": 26,
+      "most_of_765": 471
+     },
+     {
+      "tick": 13352,
+      "his_item_says_spin": 25,
+      "the_rules_ticks_left": 25,
+      "most_of_765": 475
+     },
+     {
+      "tick": 13353,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 24,
+      "most_of_765": 0
+     },
+     {
+      "tick": 13354,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ]
+   },
+   "the_pieces_own_lean_px": 0.842,
+   "drawn_from_the_knuckle_said_px_at_the_most": {
+    "on": 0.916,
+    "off": 0.977,
+    "reduced": 0.977
+   },
+   "pictures_covered_and_not_read": [
+    {
+     "tick": 13341,
+     "flashing": "on",
+     "white_px_under_it": 1,
+     "drawn_from_the_knuckle_said_px": 1.031
+    },
+    {
+     "tick": 13341,
+     "flashing": "off",
+     "white_px_under_it": 1,
+     "drawn_from_the_knuckle_said_px": 0.839
+    },
+    {
+     "tick": 13341,
+     "flashing": "reduced",
+     "white_px_under_it": 1,
+     "drawn_from_the_knuckle_said_px": 0.839
+    },
+    {
+     "tick": 13342,
+     "flashing": "on",
+     "white_px_under_it": 2,
+     "drawn_from_the_knuckle_said_px": 1.405
+    },
+    {
+     "tick": 13342,
+     "flashing": "off",
+     "white_px_under_it": 2,
+     "drawn_from_the_knuckle_said_px": 0.769
+    },
+    {
+     "tick": 13342,
+     "flashing": "reduced",
+     "white_px_under_it": 2,
+     "drawn_from_the_knuckle_said_px": 0.769
+    },
+    {
+     "tick": 13343,
+     "flashing": "on",
+     "white_px_under_it": 12,
+     "drawn_from_the_knuckle_said_px": 2.324
+    },
+    {
+     "tick": 13343,
+     "flashing": "off",
+     "white_px_under_it": 12,
+     "drawn_from_the_knuckle_said_px": 1.473
+    },
+    {
+     "tick": 13343,
+     "flashing": "reduced",
+     "white_px_under_it": 12,
+     "drawn_from_the_knuckle_said_px": 1.473
+    }
+   ],
+   "columns": [
+    {
+     "name": "the first tick of spin",
+     "tick": 13317,
+     "spin": 60,
+     "left": 60,
+     "layer": "bowdown",
+     "frame": "bowdown-1",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.497,
+       "dx_dy": [
+        0.284,
+        -0.408
+       ],
+       "most_of_765": 694,
+       "px": 186,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.443,
+       "dx_dy": [
+        0.133,
+        -0.423
+       ],
+       "most_of_765": 469,
+       "px": 181,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.443,
+       "dx_dy": [
+        0.133,
+        -0.423
+       ],
+       "most_of_765": 469,
+       "px": 181,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13317
+    },
+    {
+     "name": "a third into the layer aimed down",
+     "tick": 13326,
+     "spin": 51,
+     "left": 51,
+     "layer": "bowdown",
+     "frame": "bowdown-3",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.717,
+       "dx_dy": [
+        0.579,
+        -0.423
+       ],
+       "most_of_765": 702,
+       "px": 548,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.553,
+       "dx_dy": [
+        0.511,
+        -0.211
+       ],
+       "most_of_765": 479,
+       "px": 179,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.553,
+       "dx_dy": [
+        0.511,
+        -0.211
+       ],
+       "most_of_765": 479,
+       "px": 179,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13326
+    },
+    {
+     "name": "the last tick of the layer aimed down",
+     "tick": 13344,
+     "spin": 33,
+     "left": 33,
+     "layer": "bowdown",
+     "frame": "bowdown-2",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.092,
+       "dx_dy": [
+        -0.022,
+        -0.09
+       ],
+       "most_of_765": 702,
+       "px": 485,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.567,
+       "dx_dy": [
+        -0.103,
+        -0.558
+       ],
+       "most_of_765": 473,
+       "px": 180,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.567,
+       "dx_dy": [
+        -0.103,
+        -0.558
+       ],
+       "most_of_765": 473,
+       "px": 180,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13344
+    },
+    {
+     "name": "the first tick of the level layer",
+     "tick": 13345,
+     "spin": 32,
+     "left": 32,
+     "layer": "bow",
+     "frame": "bow-3",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.615,
+       "dx_dy": [
+        0.408,
+        -0.46
+       ],
+       "most_of_765": 700,
+       "px": 538,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.5,
+       "dx_dy": [
+        -0.113,
+        -0.487
+       ],
+       "most_of_765": 465,
+       "px": 177,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.5,
+       "dx_dy": [
+        -0.113,
+        -0.487
+       ],
+       "most_of_765": 465,
+       "px": 177,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13345
+    },
+    {
+     "name": "the tick before the last of spin",
+     "tick": 13351,
+     "spin": 26,
+     "left": 26,
+     "layer": "bow",
+     "frame": "bow-2",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.611,
+       "dx_dy": [
+        0.3,
+        -0.533
+       ],
+       "most_of_765": 552,
+       "px": 192,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.626,
+       "dx_dy": [
+        0.165,
+        -0.604
+       ],
+       "most_of_765": 471,
+       "px": 183,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.626,
+       "dx_dy": [
+        0.165,
+        -0.604
+       ],
+       "most_of_765": 471,
+       "px": 183,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13351
+    },
+    {
+     "name": "the last tick of spin",
+     "tick": 13352,
+     "spin": 25,
+     "left": 25,
+     "layer": "bow",
+     "frame": "bow-2",
+     "strong": false,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.231,
+       "dx_dy": [
+        0.164,
+        -0.162
+       ],
+       "most_of_765": 560,
+       "px": 188,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.243,
+       "dx_dy": [
+        -0.064,
+        -0.234
+       ],
+       "most_of_765": 475,
+       "px": 181,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.243,
+       "dx_dy": [
+        -0.064,
+        -0.234
+       ],
+       "most_of_765": 475,
+       "px": 181,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 13352
+    },
+    {
+     "name": "the first tick of no spin",
+     "tick": 13353,
+     "spin": null,
+     "left": 24,
+     "layer": "",
+     "frame": null,
+     "strong": null,
+     "aim_deg": 80.6,
+     "facing": -1,
+     "place": {},
+     "knuckle_of_tick": 13352
+    }
+   ]
+  },
+  {
+   "name": "Dusk Knight - The Quarrelmasters crank glint at a steep aim down, the stronger forms fight, Flashing on, reduced and off, computer at true size and enlarged, a look - scratch join b79f7b05 over main d84a114e - 1904x1732.png",
+   "bytes": 1458886,
+   "fight": "stronger",
+   "level": "1.6",
+   "window": "wide",
+   "size": [
+    1920,
+    1080
+   ],
+   "box": [
+    968,
+    196,
+    420,
+    416
+   ],
+   "px_per_L": 80,
+   "folder": "st_w6",
+   "pictures_ticks": [
+    30502,
+    30567
+   ],
+   "ticks_of_spin": [
+    30504,
+    30563
+   ],
+   "ticks_on_the_layer_aimed_down": [
+    30504,
+    30531
+   ],
+   "ticks_his_item_says_the_stronger_forms_weapon": 0,
+   "rows_against_each_other": {
+    "on against off": {
+     "ticks_of_the_stills": 66,
+     "ticks_the_two_differ": 60,
+     "of_them_ticks_of_spin": 60,
+     "shown_ticks_the_two_differ": [
+      30504,
+      30513,
+      30531,
+      30532,
+      30562,
+      30563
+     ]
+    },
+    "reduced against off": {
+     "ticks_of_the_stills": 66,
+     "ticks_the_two_differ": 0,
+     "of_them_ticks_of_spin": 0,
+     "shown_ticks_the_two_differ": []
+    },
+    "on against reduced": {
+     "ticks_of_the_stills": 66,
+     "ticks_the_two_differ": 60,
+     "of_them_ticks_of_spin": 60,
+     "shown_ticks_the_two_differ": [
+      30504,
+      30513,
+      30531,
+      30532,
+      30562,
+      30563
+     ]
+    }
+   },
+   "the_lights_greatest_change_of_765_over_the_ticks_of_spin": {
+    "on": {
+     "least_on_a_tick_of_spin": 37,
+     "most": 712
+    },
+    "reduced": {
+     "least_on_a_tick_of_spin": 29,
+     "most": 475
+    },
+    "off": {
+     "least_on_a_tick_of_spin": 29,
+     "most": 475
+    }
+   },
+   "the_last_part_of_the_window_tick_by_tick": {
+    "on": [
+     {
+      "tick": 30560,
+      "his_item_says_spin": 4,
+      "the_rules_ticks_left": 4,
+      "most_of_765": 147
+     },
+     {
+      "tick": 30561,
+      "his_item_says_spin": 3,
+      "the_rules_ticks_left": 3,
+      "most_of_765": 112
+     },
+     {
+      "tick": 30562,
+      "his_item_says_spin": 2,
+      "the_rules_ticks_left": 2,
+      "most_of_765": 72
+     },
+     {
+      "tick": 30563,
+      "his_item_says_spin": 1,
+      "the_rules_ticks_left": 1,
+      "most_of_765": 37
+     },
+     {
+      "tick": 30564,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     },
+     {
+      "tick": 30565,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ],
+    "reduced": [
+     {
+      "tick": 30560,
+      "his_item_says_spin": 4,
+      "the_rules_ticks_left": 4,
+      "most_of_765": 123
+     },
+     {
+      "tick": 30561,
+      "his_item_says_spin": 3,
+      "the_rules_ticks_left": 3,
+      "most_of_765": 92
+     },
+     {
+      "tick": 30562,
+      "his_item_says_spin": 2,
+      "the_rules_ticks_left": 2,
+      "most_of_765": 62
+     },
+     {
+      "tick": 30563,
+      "his_item_says_spin": 1,
+      "the_rules_ticks_left": 1,
+      "most_of_765": 29
+     },
+     {
+      "tick": 30564,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     },
+     {
+      "tick": 30565,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ],
+    "off": [
+     {
+      "tick": 30560,
+      "his_item_says_spin": 4,
+      "the_rules_ticks_left": 4,
+      "most_of_765": 123
+     },
+     {
+      "tick": 30561,
+      "his_item_says_spin": 3,
+      "the_rules_ticks_left": 3,
+      "most_of_765": 92
+     },
+     {
+      "tick": 30562,
+      "his_item_says_spin": 2,
+      "the_rules_ticks_left": 2,
+      "most_of_765": 62
+     },
+     {
+      "tick": 30563,
+      "his_item_says_spin": 1,
+      "the_rules_ticks_left": 1,
+      "most_of_765": 29
+     },
+     {
+      "tick": 30564,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     },
+     {
+      "tick": 30565,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ]
+   },
+   "the_pieces_own_lean_px": 0.698,
+   "drawn_from_the_knuckle_said_px_at_the_most": {
+    "on": 0.813,
+    "off": 0.957,
+    "reduced": 0.957
+   },
+   "pictures_covered_and_not_read": [],
+   "columns": [
+    {
+     "name": "the first tick of spin",
+     "tick": 30504,
+     "spin": 60,
+     "left": 60,
+     "layer": "bowdown",
+     "frame": "bowdown-1",
+     "strong": false,
+     "aim_deg": 82.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.673,
+       "dx_dy": [
+        -0.584,
+        -0.335
+       ],
+       "most_of_765": 702,
+       "px": 131,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.809,
+       "dx_dy": [
+        -0.759,
+        -0.277
+       ],
+       "most_of_765": 475,
+       "px": 123,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.809,
+       "dx_dy": [
+        -0.759,
+        -0.277
+       ],
+       "most_of_765": 475,
+       "px": 123,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 30504
+    },
+    {
+     "name": "a third into the layer aimed down",
+     "tick": 30513,
+     "spin": 51,
+     "left": 51,
+     "layer": "bowdown",
+     "frame": "bowdown-3",
+     "strong": false,
+     "aim_deg": 82.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.669,
+       "dx_dy": [
+        0.546,
+        -0.387
+       ],
+       "most_of_765": 694,
+       "px": 382,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.529,
+       "dx_dy": [
+        0.396,
+        -0.351
+       ],
+       "most_of_765": 468,
+       "px": 126,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.529,
+       "dx_dy": [
+        0.396,
+        -0.351
+       ],
+       "most_of_765": 468,
+       "px": 126,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 30513
+    },
+    {
+     "name": "the last tick of the layer aimed down",
+     "tick": 30531,
+     "spin": 33,
+     "left": 33,
+     "layer": "bowdown",
+     "frame": "bowdown-2",
+     "strong": false,
+     "aim_deg": 82.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.75,
+       "dx_dy": [
+        0.426,
+        -0.617
+       ],
+       "most_of_765": 700,
+       "px": 342,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.709,
+       "dx_dy": [
+        0.447,
+        -0.551
+       ],
+       "most_of_765": 472,
+       "px": 123,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.709,
+       "dx_dy": [
+        0.447,
+        -0.551
+       ],
+       "most_of_765": 472,
+       "px": 123,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 30531
+    },
+    {
+     "name": "the first tick of the level layer",
+     "tick": 30532,
+     "spin": 32,
+     "left": 32,
+     "layer": "bow",
+     "frame": "bow-3",
+     "strong": false,
+     "aim_deg": 82.6,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.693,
+       "dx_dy": [
+        0.564,
+        -0.403
+       ],
+       "most_of_765": 700,
+       "px": 372,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.583,
+       "dx_dy": [
+        0.51,
+        -0.283
+       ],
+       "most_of_765": 473,
+       "px": 125,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.583,
+       "dx_dy": [
+        0.51,
+        -0.283
+       ],
+       "most_of_765": 473,
+       "px": 125,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 30532
+    },
+    {
+     "name": "the tick before the last of spin",
+     "tick": 30562,
+     "spin": 2,
+     "left": 2,
+     "layer": "bow",
+     "frame": "bow-2",
+     "strong": false,
+     "aim_deg": 150.1,
+     "facing": 1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.384,
+       "dx_dy": [
+        -0.103,
+        -0.37
+       ],
+       "most_of_765": 72,
+       "px": 109,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.446,
+       "dx_dy": [
+        0.129,
+        -0.426
+       ],
+       "most_of_765": 62,
+       "px": 106,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.446,
+       "dx_dy": [
+        0.129,
+        -0.426
+       ],
+       "most_of_765": 62,
+       "px": 106,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 30562
+    },
+    {
+     "name": "the last tick of spin",
+     "tick": 30563,
+     "spin": 1,
+     "left": 1,
+     "layer": "bow",
+     "frame": "bow-2",
+     "strong": false,
+     "aim_deg": 150.8,
+     "facing": 1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.715,
+       "dx_dy": [
+        0.614,
+        -0.367
+       ],
+       "most_of_765": 37,
+       "px": 106,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.845,
+       "dx_dy": [
+        0.725,
+        -0.434
+       ],
+       "most_of_765": 29,
+       "px": 99,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.845,
+       "dx_dy": [
+        0.725,
+        -0.434
+       ],
+       "most_of_765": 29,
+       "px": 99,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 30563
+    },
+    {
+     "name": "the first tick of no spin",
+     "tick": 30564,
+     "spin": null,
+     "left": 0,
+     "layer": "bow",
+     "frame": "bow-1",
+     "strong": false,
+     "aim_deg": 151.5,
+     "facing": 1,
+     "place": {},
+     "knuckle_of_tick": 30564
+    }
+   ]
+  },
+  {
+   "name": "Dusk Knight - The Quarrelmasters crank glint at a steep aim down, the stronger forms fight, Flashing on, reduced and off, upright phone at true size and enlarged, a look - scratch join b79f7b05 over main d84a114e - 2182x2020.png",
+   "bytes": 2677557,
+   "fight": "stronger",
+   "level": "1.6",
+   "window": "phoneUpright",
+   "size": [
+    1179,
+    2556
+   ],
+   "box": [
+    700,
+    780,
+    479,
+    340
+   ],
+   "px_per_L": 96.44169222903548,
+   "folder": "st_p6",
+   "pictures_ticks": [
+    31045,
+    31086
+   ],
+   "ticks_of_spin": [
+    31047,
+    31082
+   ],
+   "ticks_on_the_layer_aimed_down": [
+    31047,
+    31074
+   ],
+   "ticks_his_item_says_the_stronger_forms_weapon": 0,
+   "rows_against_each_other": {
+    "on against off": {
+     "ticks_of_the_stills": 42,
+     "ticks_the_two_differ": 41,
+     "of_them_ticks_of_spin": 36,
+     "shown_ticks_the_two_differ": [
+      31047,
+      31056,
+      31074,
+      31075,
+      31081,
+      31082
+     ]
+    },
+    "reduced against off": {
+     "ticks_of_the_stills": 42,
+     "ticks_the_two_differ": 9,
+     "of_them_ticks_of_spin": 4,
+     "shown_ticks_the_two_differ": [
+      31047
+     ]
+    },
+    "on against reduced": {
+     "ticks_of_the_stills": 42,
+     "ticks_the_two_differ": 41,
+     "of_them_ticks_of_spin": 36,
+     "shown_ticks_the_two_differ": [
+      31047,
+      31056,
+      31074,
+      31075,
+      31081,
+      31082
+     ]
+    }
+   },
+   "the_lights_greatest_change_of_765_over_the_ticks_of_spin": {
+    "on": {
+     "least_on_a_tick_of_spin": 555,
+     "most": 705
+    },
+    "reduced": {
+     "least_on_a_tick_of_spin": 460,
+     "most": 485
+    },
+    "off": {
+     "least_on_a_tick_of_spin": 460,
+     "most": 485
+    }
+   },
+   "the_last_part_of_the_window_tick_by_tick": {
+    "on": [
+     {
+      "tick": 31079,
+      "his_item_says_spin": 28,
+      "the_rules_ticks_left": 28,
+      "most_of_765": 658
+     },
+     {
+      "tick": 31080,
+      "his_item_says_spin": 27,
+      "the_rules_ticks_left": 27,
+      "most_of_765": 617
+     },
+     {
+      "tick": 31081,
+      "his_item_says_spin": 26,
+      "the_rules_ticks_left": 26,
+      "most_of_765": 555
+     },
+     {
+      "tick": 31082,
+      "his_item_says_spin": 25,
+      "the_rules_ticks_left": 25,
+      "most_of_765": 558
+     },
+     {
+      "tick": 31083,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 24,
+      "most_of_765": 0
+     },
+     {
+      "tick": 31084,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ],
+    "reduced": [
+     {
+      "tick": 31079,
+      "his_item_says_spin": 28,
+      "the_rules_ticks_left": 28,
+      "most_of_765": 485
+     },
+     {
+      "tick": 31080,
+      "his_item_says_spin": 27,
+      "the_rules_ticks_left": 27,
+      "most_of_765": 460
+     },
+     {
+      "tick": 31081,
+      "his_item_says_spin": 26,
+      "the_rules_ticks_left": 26,
+      "most_of_765": 468
+     },
+     {
+      "tick": 31082,
+      "his_item_says_spin": 25,
+      "the_rules_ticks_left": 25,
+      "most_of_765": 472
+     },
+     {
+      "tick": 31083,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 24,
+      "most_of_765": 0
+     },
+     {
+      "tick": 31084,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ],
+    "off": [
+     {
+      "tick": 31079,
+      "his_item_says_spin": 28,
+      "the_rules_ticks_left": 28,
+      "most_of_765": 485
+     },
+     {
+      "tick": 31080,
+      "his_item_says_spin": 27,
+      "the_rules_ticks_left": 27,
+      "most_of_765": 460
+     },
+     {
+      "tick": 31081,
+      "his_item_says_spin": 26,
+      "the_rules_ticks_left": 26,
+      "most_of_765": 468
+     },
+     {
+      "tick": 31082,
+      "his_item_says_spin": 25,
+      "the_rules_ticks_left": 25,
+      "most_of_765": 472
+     },
+     {
+      "tick": 31083,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 24,
+      "most_of_765": 0
+     },
+     {
+      "tick": 31084,
+      "his_item_says_spin": null,
+      "the_rules_ticks_left": 0,
+      "most_of_765": 0
+     }
+    ]
+   },
+   "the_pieces_own_lean_px": 0.842,
+   "drawn_from_the_knuckle_said_px_at_the_most": {
+    "on": 0.825,
+    "off": 0.875,
+    "reduced": 0.875
+   },
+   "pictures_covered_and_not_read": [],
+   "columns": [
+    {
+     "name": "the first tick of spin",
+     "tick": 31047,
+     "spin": 60,
+     "left": 60,
+     "layer": "bowdown",
+     "frame": "bowdown-1",
+     "strong": false,
+     "aim_deg": 61.8,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.601,
+       "dx_dy": [
+        0.192,
+        -0.569
+       ],
+       "most_of_765": 700,
+       "px": 179,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.554,
+       "dx_dy": [
+        0.007,
+        -0.554
+       ],
+       "most_of_765": 470,
+       "px": 176,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.554,
+       "dx_dy": [
+        0.007,
+        -0.554
+       ],
+       "most_of_765": 470,
+       "px": 176,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 31047
+    },
+    {
+     "name": "a third into the layer aimed down",
+     "tick": 31056,
+     "spin": 51,
+     "left": 51,
+     "layer": "bowdown",
+     "frame": "bowdown-3",
+     "strong": false,
+     "aim_deg": 61.8,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.65,
+       "dx_dy": [
+        0.461,
+        -0.458
+       ],
+       "most_of_765": 701,
+       "px": 545,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.4,
+       "dx_dy": [
+        0.299,
+        -0.266
+       ],
+       "most_of_765": 467,
+       "px": 184,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.4,
+       "dx_dy": [
+        0.299,
+        -0.266
+       ],
+       "most_of_765": 467,
+       "px": 184,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 31056
+    },
+    {
+     "name": "the last tick of the layer aimed down",
+     "tick": 31074,
+     "spin": 33,
+     "left": 33,
+     "layer": "bowdown",
+     "frame": "bowdown-2",
+     "strong": false,
+     "aim_deg": 61.8,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.77,
+       "dx_dy": [
+        0.286,
+        -0.715
+       ],
+       "most_of_765": 699,
+       "px": 512,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.607,
+       "dx_dy": [
+        -0.029,
+        -0.606
+       ],
+       "most_of_765": 474,
+       "px": 185,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.607,
+       "dx_dy": [
+        -0.029,
+        -0.606
+       ],
+       "most_of_765": 474,
+       "px": 185,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 31074
+    },
+    {
+     "name": "the first tick of the level layer",
+     "tick": 31075,
+     "spin": 32,
+     "left": 32,
+     "layer": "bow",
+     "frame": "bow-3",
+     "strong": false,
+     "aim_deg": 61.8,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.803,
+       "dx_dy": [
+        0.397,
+        -0.698
+       ],
+       "most_of_765": 703,
+       "px": 536,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.732,
+       "dx_dy": [
+        0.08,
+        -0.728
+       ],
+       "most_of_765": 477,
+       "px": 185,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.732,
+       "dx_dy": [
+        0.08,
+        -0.728
+       ],
+       "most_of_765": 477,
+       "px": 185,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 31075
+    },
+    {
+     "name": "the tick before the last of spin",
+     "tick": 31081,
+     "spin": 26,
+     "left": 26,
+     "layer": "bow",
+     "frame": "bow-2",
+     "strong": false,
+     "aim_deg": 61.8,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.644,
+       "dx_dy": [
+        0.144,
+        -0.628
+       ],
+       "most_of_765": 555,
+       "px": 191,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.709,
+       "dx_dy": [
+        -0.033,
+        -0.708
+       ],
+       "most_of_765": 468,
+       "px": 182,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.709,
+       "dx_dy": [
+        -0.033,
+        -0.708
+       ],
+       "most_of_765": 468,
+       "px": 182,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 31081
+    },
+    {
+     "name": "the last tick of spin",
+     "tick": 31082,
+     "spin": 25,
+     "left": 25,
+     "layer": "bow",
+     "frame": "bow-2",
+     "strong": false,
+     "aim_deg": 61.8,
+     "facing": -1,
+     "place": {
+      "on": {
+       "px_from_the_knuckle_said": 0.413,
+       "dx_dy": [
+        0.189,
+        -0.367
+       ],
+       "most_of_765": 558,
+       "px": 189,
+       "covered": false
+      },
+      "reduced": {
+       "px_from_the_knuckle_said": 0.524,
+       "dx_dy": [
+        0.036,
+        -0.523
+       ],
+       "most_of_765": 472,
+       "px": 181,
+       "covered": false
+      },
+      "off": {
+       "px_from_the_knuckle_said": 0.524,
+       "dx_dy": [
+        0.036,
+        -0.523
+       ],
+       "most_of_765": 472,
+       "px": 181,
+       "covered": false
+      }
+     },
+     "knuckle_of_tick": 31082
+    },
+    {
+     "name": "the first tick of no spin",
+     "tick": 31083,
+     "spin": null,
+     "left": 24,
+     "layer": "",
+     "frame": null,
+     "strong": null,
+     "aim_deg": 61.8,
+     "facing": -1,
+     "place": {},
+     "knuckle_of_tick": 31082
+    }
+   ]
+  }
+ ]
+}

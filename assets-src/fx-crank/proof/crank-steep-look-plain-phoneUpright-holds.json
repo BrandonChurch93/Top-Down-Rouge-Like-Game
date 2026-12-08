@@ -1,0 +1,2111 @@
+{
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "head": "b79f7b05be4c47e8c4eb78209c910e97bbcdfa60",
+ "piece": {
+  "name": "fx-steel/glint",
+  "filePx": [
+   123,
+   98
+  ],
+  "the_middle_of_its_light_off_its_anchor_file_px": [
+   0.57,
+   -1.77
+  ],
+  "the_same_in_L_at_its_whole_size": [
+   0.00268,
+   -0.00831
+  ]
+ },
+ "picks": {
+  "PLACE_LEAVE": 0.5,
+  "WHITE": 555,
+  "CORE": 0.1,
+  "COVERED_MOST": 0.1,
+  "TWIN_MOST": 3.0
+ },
+ "windows": {
+  "phoneUpright": {
+   "said": "upright phone",
+   "folder": "st_p4",
+   "size": [
+    1179,
+    2556
+   ],
+   "box": [
+    600,
+    520,
+    470,
+    650
+   ],
+   "px_per_L": 96.44169222903548,
+   "level": "1.4",
+   "first_weapon": "longbow",
+   "seed": 20261202,
+   "pictures_ticks": [
+    13315,
+    13356
+   ],
+   "ticks_his_item_says_a_spin": 36,
+   "ticks_it_says_none": 6,
+   "the_pieces_reach_px": 37.8,
+   "the_pieces_own_lean_px_at_its_whole_size": 0.842,
+   "holds_broken": {
+    "the cut": 0,
+    "once": 0,
+    "no spin": 0,
+    "the hook off": 0,
+    "the place": 0,
+    "the twin": 0
+   },
+   "the_first_of_each_broken_hold": {},
+   "the_most_a_px_of_the_way_built_differs_from_the_game_of_765": {
+    "on": 0,
+    "off": 0,
+    "reduced": 0
+   },
+   "drawn_from_the_knuckle_said_px_at_the_most": {
+    "on": 0.916,
+    "off": 0.977,
+    "reduced": 0.977
+   },
+   "pictures_of_spin": 108,
+   "pictures_covered_and_not_read": [
+    {
+     "tick": 13341,
+     "flashing": "on",
+     "white_px_under_it": 1,
+     "drawn_from_the_knuckle_said_px": 1.031
+    },
+    {
+     "tick": 13341,
+     "flashing": "off",
+     "white_px_under_it": 1,
+     "drawn_from_the_knuckle_said_px": 0.839
+    },
+    {
+     "tick": 13341,
+     "flashing": "reduced",
+     "white_px_under_it": 1,
+     "drawn_from_the_knuckle_said_px": 0.839
+    },
+    {
+     "tick": 13342,
+     "flashing": "on",
+     "white_px_under_it": 2,
+     "drawn_from_the_knuckle_said_px": 1.405
+    },
+    {
+     "tick": 13342,
+     "flashing": "off",
+     "white_px_under_it": 2,
+     "drawn_from_the_knuckle_said_px": 0.769
+    },
+    {
+     "tick": 13342,
+     "flashing": "reduced",
+     "white_px_under_it": 2,
+     "drawn_from_the_knuckle_said_px": 0.769
+    },
+    {
+     "tick": 13343,
+     "flashing": "on",
+     "white_px_under_it": 12,
+     "drawn_from_the_knuckle_said_px": 2.324
+    },
+    {
+     "tick": 13343,
+     "flashing": "off",
+     "white_px_under_it": 12,
+     "drawn_from_the_knuckle_said_px": 1.473
+    },
+    {
+     "tick": 13343,
+     "flashing": "reduced",
+     "white_px_under_it": 12,
+     "drawn_from_the_knuckle_said_px": 1.473
+    }
+   ],
+   "twin_px_off_the_hook_off": {
+    "middle_tick": 6146.5,
+    "most": 7554,
+    "least": 0,
+    "ticks_health_fell": [
+     13331
+    ]
+   },
+   "tick_by_tick": [
+    {
+     "tick": 13315,
+     "his_item_says_spin": null,
+     "frame_of_the_bow": "bowdown-1",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      149.91,
+      174.03
+     ],
+     "twin_px_off_the_hook_off": 5972
+    },
+    {
+     "tick": 13316,
+     "his_item_says_spin": null,
+     "frame_of_the_bow": "bowdown-1",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      150.76,
+      183.49
+     ],
+     "twin_px_off_the_hook_off": 6018
+    },
+    {
+     "tick": 13317,
+     "his_item_says_spin": 60,
+     "frame_of_the_bow": "bowdown-1",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      243.87,
+      174.89
+     ],
+     "twin_px_off_the_hook_off": 5924,
+     "flashing_on": {
+      "glint_px": 186,
+      "glint_most_of_765": 694,
+      "glint_middle_in_the_cut": [
+       244.15,
+       174.48
+      ],
+      "glint_furthest_px_from_its_middle": 16.7,
+      "drawn_from_the_knuckle_said_px": 0.497,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.284,
+       -0.408
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 181,
+      "glint_most_of_765": 469,
+      "glint_middle_in_the_cut": [
+       244.0,
+       174.47
+      ],
+      "glint_furthest_px_from_its_middle": 17.5,
+      "drawn_from_the_knuckle_said_px": 0.443,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.133,
+       -0.423
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 181,
+      "glint_most_of_765": 469,
+      "glint_middle_in_the_cut": [
+       244.0,
+       174.47
+      ],
+      "glint_furthest_px_from_its_middle": 17.5,
+      "drawn_from_the_knuckle_said_px": 0.443,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.133,
+       -0.423
+      ]
+     }
+    },
+    {
+     "tick": 13318,
+     "his_item_says_spin": 59,
+     "frame_of_the_bow": "bowdown-1",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      245.13,
+      181.05
+     ],
+     "twin_px_off_the_hook_off": 5997,
+     "flashing_on": {
+      "glint_px": 193,
+      "glint_most_of_765": 695,
+      "glint_middle_in_the_cut": [
+       245.15,
+       180.81
+      ],
+      "glint_furthest_px_from_its_middle": 16.7,
+      "drawn_from_the_knuckle_said_px": 0.237,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.025,
+       -0.235
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 174,
+      "glint_most_of_765": 474,
+      "glint_middle_in_the_cut": [
+       245.09,
+       180.89
+      ],
+      "glint_furthest_px_from_its_middle": 16.6,
+      "drawn_from_the_knuckle_said_px": 0.164,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.037,
+       -0.159
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 174,
+      "glint_most_of_765": 474,
+      "glint_middle_in_the_cut": [
+       245.09,
+       180.89
+      ],
+      "glint_furthest_px_from_its_middle": 16.6,
+      "drawn_from_the_knuckle_said_px": 0.164,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.037,
+       -0.159
+      ]
+     }
+    },
+    {
+     "tick": 13319,
+     "his_item_says_spin": 58,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      246.33,
+      186.95
+     ],
+     "twin_px_off_the_hook_off": 6146,
+     "flashing_on": {
+      "glint_px": 245,
+      "glint_most_of_765": 697,
+      "glint_middle_in_the_cut": [
+       246.78,
+       186.61
+      ],
+      "glint_furthest_px_from_its_middle": 18.3,
+      "drawn_from_the_knuckle_said_px": 0.565,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.454,
+       -0.336
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 184,
+      "glint_most_of_765": 466,
+      "glint_middle_in_the_cut": [
+       246.41,
+       186.58
+      ],
+      "glint_furthest_px_from_its_middle": 16.9,
+      "drawn_from_the_knuckle_said_px": 0.375,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.083,
+       -0.366
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 184,
+      "glint_most_of_765": 466,
+      "glint_middle_in_the_cut": [
+       246.41,
+       186.58
+      ],
+      "glint_furthest_px_from_its_middle": 16.9,
+      "drawn_from_the_knuckle_said_px": 0.375,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.083,
+       -0.366
+      ]
+     }
+    },
+    {
+     "tick": 13320,
+     "his_item_says_spin": 57,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      247.44,
+      192.6
+     ],
+     "twin_px_off_the_hook_off": 6154,
+     "flashing_on": {
+      "glint_px": 288,
+      "glint_most_of_765": 700,
+      "glint_middle_in_the_cut": [
+       247.61,
+       191.97
+      ],
+      "glint_furthest_px_from_its_middle": 19.3,
+      "drawn_from_the_knuckle_said_px": 0.655,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.169,
+       -0.633
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 171,
+      "glint_most_of_765": 466,
+      "glint_middle_in_the_cut": [
+       247.71,
+       192.03
+      ],
+      "glint_furthest_px_from_its_middle": 15.9,
+      "drawn_from_the_knuckle_said_px": 0.627,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.269,
+       -0.566
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 171,
+      "glint_most_of_765": 466,
+      "glint_middle_in_the_cut": [
+       247.71,
+       192.03
+      ],
+      "glint_furthest_px_from_its_middle": 15.9,
+      "drawn_from_the_knuckle_said_px": 0.627,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.269,
+       -0.566
+      ]
+     }
+    },
+    {
+     "tick": 13321,
+     "his_item_says_spin": 56,
+     "frame_of_the_bow": "bowdown-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      248.46,
+      198.05
+     ],
+     "twin_px_off_the_hook_off": 6169,
+     "flashing_on": {
+      "glint_px": 357,
+      "glint_most_of_765": 697,
+      "glint_middle_in_the_cut": [
+       248.77,
+       197.49
+      ],
+      "glint_furthest_px_from_its_middle": 22.6,
+      "drawn_from_the_knuckle_said_px": 0.639,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.307,
+       -0.561
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 182,
+      "glint_most_of_765": 472,
+      "glint_middle_in_the_cut": [
+       248.61,
+       197.48
+      ],
+      "glint_furthest_px_from_its_middle": 17.1,
+      "drawn_from_the_knuckle_said_px": 0.593,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.148,
+       -0.575
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 182,
+      "glint_most_of_765": 472,
+      "glint_middle_in_the_cut": [
+       248.61,
+       197.48
+      ],
+      "glint_furthest_px_from_its_middle": 17.1,
+      "drawn_from_the_knuckle_said_px": 0.593,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.148,
+       -0.575
+      ]
+     }
+    },
+    {
+     "tick": 13322,
+     "his_item_says_spin": 55,
+     "frame_of_the_bow": "bowdown-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      249.42,
+      203.39
+     ],
+     "twin_px_off_the_hook_off": 6147,
+     "flashing_on": {
+      "glint_px": 412,
+      "glint_most_of_765": 702,
+      "glint_middle_in_the_cut": [
+       249.81,
+       202.88
+      ],
+      "glint_furthest_px_from_its_middle": 24.9,
+      "drawn_from_the_knuckle_said_px": 0.642,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.387,
+       -0.512
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 181,
+      "glint_most_of_765": 466,
+      "glint_middle_in_the_cut": [
+       249.6,
+       202.87
+      ],
+      "glint_furthest_px_from_its_middle": 16.1,
+      "drawn_from_the_knuckle_said_px": 0.547,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.179,
+       -0.517
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 181,
+      "glint_most_of_765": 466,
+      "glint_middle_in_the_cut": [
+       249.6,
+       202.87
+      ],
+      "glint_furthest_px_from_its_middle": 16.1,
+      "drawn_from_the_knuckle_said_px": 0.547,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.179,
+       -0.517
+      ]
+     }
+    },
+    {
+     "tick": 13323,
+     "his_item_says_spin": 54,
+     "frame_of_the_bow": "bowdown-4",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      250.33,
+      208.73
+     ],
+     "twin_px_off_the_hook_off": 6027,
+     "flashing_on": {
+      "glint_px": 476,
+      "glint_most_of_765": 699,
+      "glint_middle_in_the_cut": [
+       250.86,
+       208.27
+      ],
+      "glint_furthest_px_from_its_middle": 25.3,
+      "drawn_from_the_knuckle_said_px": 0.703,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.527,
+       -0.465
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 181,
+      "glint_most_of_765": 476,
+      "glint_middle_in_the_cut": [
+       250.67,
+       208.37
+      ],
+      "glint_furthest_px_from_its_middle": 17.2,
+      "drawn_from_the_knuckle_said_px": 0.498,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.339,
+       -0.364
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 181,
+      "glint_most_of_765": 476,
+      "glint_middle_in_the_cut": [
+       250.67,
+       208.37
+      ],
+      "glint_furthest_px_from_its_middle": 17.2,
+      "drawn_from_the_knuckle_said_px": 0.498,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.339,
+       -0.364
+      ]
+     }
+    },
+    {
+     "tick": 13324,
+     "his_item_says_spin": 53,
+     "frame_of_the_bow": "bowdown-4",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      251.25,
+      214.19
+     ],
+     "twin_px_off_the_hook_off": 6150,
+     "flashing_on": {
+      "glint_px": 511,
+      "glint_most_of_765": 700,
+      "glint_middle_in_the_cut": [
+       251.68,
+       213.78
+      ],
+      "glint_furthest_px_from_its_middle": 26.8,
+      "drawn_from_the_knuckle_said_px": 0.596,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.429,
+       -0.414
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 182,
+      "glint_most_of_765": 470,
+      "glint_middle_in_the_cut": [
+       251.14,
+       213.96
+      ],
+      "glint_furthest_px_from_its_middle": 16.6,
+      "drawn_from_the_knuckle_said_px": 0.254,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.11,
+       -0.228
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 182,
+      "glint_most_of_765": 470,
+      "glint_middle_in_the_cut": [
+       251.14,
+       213.96
+      ],
+      "glint_furthest_px_from_its_middle": 16.6,
+      "drawn_from_the_knuckle_said_px": 0.254,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.11,
+       -0.228
+      ]
+     }
+    },
+    {
+     "tick": 13325,
+     "his_item_says_spin": 52,
+     "frame_of_the_bow": "bowdown-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      252.21,
+      219.84
+     ],
+     "twin_px_off_the_hook_off": 6189,
+     "flashing_on": {
+      "glint_px": 533,
+      "glint_most_of_765": 700,
+      "glint_middle_in_the_cut": [
+       252.74,
+       219.4
+      ],
+      "glint_furthest_px_from_its_middle": 28.4,
+      "drawn_from_the_knuckle_said_px": 0.688,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.53,
+       -0.439
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 185,
+      "glint_most_of_765": 476,
+      "glint_middle_in_the_cut": [
+       252.69,
+       219.59
+      ],
+      "glint_furthest_px_from_its_middle": 17.2,
+      "drawn_from_the_knuckle_said_px": 0.537,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.477,
+       -0.246
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 185,
+      "glint_most_of_765": 476,
+      "glint_middle_in_the_cut": [
+       252.69,
+       219.59
+      ],
+      "glint_furthest_px_from_its_middle": 17.2,
+      "drawn_from_the_knuckle_said_px": 0.537,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.477,
+       -0.246
+      ]
+     }
+    },
+    {
+     "tick": 13326,
+     "his_item_says_spin": 51,
+     "frame_of_the_bow": "bowdown-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      253.25,
+      225.73
+     ],
+     "twin_px_off_the_hook_off": 6211,
+     "flashing_on": {
+      "glint_px": 548,
+      "glint_most_of_765": 702,
+      "glint_middle_in_the_cut": [
+       253.83,
+       225.31
+      ],
+      "glint_furthest_px_from_its_middle": 27.9,
+      "drawn_from_the_knuckle_said_px": 0.717,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.579,
+       -0.423
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 179,
+      "glint_most_of_765": 479,
+      "glint_middle_in_the_cut": [
+       253.76,
+       225.52
+      ],
+      "glint_furthest_px_from_its_middle": 17.3,
+      "drawn_from_the_knuckle_said_px": 0.553,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.511,
+       -0.211
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 179,
+      "glint_most_of_765": 479,
+      "glint_middle_in_the_cut": [
+       253.76,
+       225.52
+      ],
+      "glint_furthest_px_from_its_middle": 17.3,
+      "drawn_from_the_knuckle_said_px": 0.553,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.511,
+       -0.211
+      ]
+     }
+    },
+    {
+     "tick": 13327,
+     "his_item_says_spin": 50,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      254.39,
+      231.86
+     ],
+     "twin_px_off_the_hook_off": 6228,
+     "flashing_on": {
+      "glint_px": 548,
+      "glint_most_of_765": 698,
+      "glint_middle_in_the_cut": [
+       254.87,
+       231.32
+      ],
+      "glint_furthest_px_from_its_middle": 28.0,
+      "drawn_from_the_knuckle_said_px": 0.721,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.475,
+       -0.542
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 183,
+      "glint_most_of_765": 477,
+      "glint_middle_in_the_cut": [
+       254.58,
+       231.54
+      ],
+      "glint_furthest_px_from_its_middle": 17.1,
+      "drawn_from_the_knuckle_said_px": 0.377,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.193,
+       -0.325
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 183,
+      "glint_most_of_765": 477,
+      "glint_middle_in_the_cut": [
+       254.58,
+       231.54
+      ],
+      "glint_furthest_px_from_its_middle": 17.1,
+      "drawn_from_the_knuckle_said_px": 0.377,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.193,
+       -0.325
+      ]
+     }
+    },
+    {
+     "tick": 13328,
+     "his_item_says_spin": 49,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      255.37,
+      239.23
+     ],
+     "twin_px_off_the_hook_off": 6248,
+     "flashing_on": {
+      "glint_px": 534,
+      "glint_most_of_765": 679,
+      "glint_middle_in_the_cut": [
+       255.77,
+       238.73
+      ],
+      "glint_furthest_px_from_its_middle": 28.7,
+      "drawn_from_the_knuckle_said_px": 0.643,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.401,
+       -0.502
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 184,
+      "glint_most_of_765": 471,
+      "glint_middle_in_the_cut": [
+       255.31,
+       238.94
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.3,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.063,
+       -0.293
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 184,
+      "glint_most_of_765": 471,
+      "glint_middle_in_the_cut": [
+       255.31,
+       238.94
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.3,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.063,
+       -0.293
+      ]
+     }
+    },
+    {
+     "tick": 13329,
+     "his_item_says_spin": 48,
+     "frame_of_the_bow": "bowdown-1",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      256.68,
+      245.81
+     ],
+     "twin_px_off_the_hook_off": 6131,
+     "flashing_on": {
+      "glint_px": 518,
+      "glint_most_of_765": 656,
+      "glint_middle_in_the_cut": [
+       257.15,
+       245.23
+      ],
+      "glint_furthest_px_from_its_middle": 27.6,
+      "drawn_from_the_knuckle_said_px": 0.75,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.473,
+       -0.582
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 185,
+      "glint_most_of_765": 465,
+      "glint_middle_in_the_cut": [
+       256.83,
+       245.33
+      ],
+      "glint_furthest_px_from_its_middle": 16.4,
+      "drawn_from_the_knuckle_said_px": 0.504,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.149,
+       -0.482
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 185,
+      "glint_most_of_765": 465,
+      "glint_middle_in_the_cut": [
+       256.83,
+       245.33
+      ],
+      "glint_furthest_px_from_its_middle": 16.4,
+      "drawn_from_the_knuckle_said_px": 0.504,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.149,
+       -0.482
+      ]
+     }
+    },
+    {
+     "tick": 13330,
+     "his_item_says_spin": 47,
+     "frame_of_the_bow": "bowdown-1",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      258.1,
+      252.69
+     ],
+     "twin_px_off_the_hook_off": 6045,
+     "flashing_on": {
+      "glint_px": 488,
+      "glint_most_of_765": 628,
+      "glint_middle_in_the_cut": [
+       258.58,
+       252.45
+      ],
+      "glint_furthest_px_from_its_middle": 28.5,
+      "drawn_from_the_knuckle_said_px": 0.539,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.48,
+       -0.245
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 180,
+      "glint_most_of_765": 472,
+      "glint_middle_in_the_cut": [
+       258.43,
+       252.65
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.332,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.33,
+       -0.04
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 180,
+      "glint_most_of_765": 472,
+      "glint_middle_in_the_cut": [
+       258.43,
+       252.65
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.332,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.33,
+       -0.04
+      ]
+     }
+    },
+    {
+     "tick": 13331,
+     "his_item_says_spin": 46,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 20,
+     "knuckle_said_in_the_cut": [
+      268.04,
+      265.7
+     ],
+     "twin_px_off_the_hook_off": 6227,
+     "flashing_on": {
+      "glint_px": 187,
+      "glint_most_of_765": 545,
+      "glint_middle_in_the_cut": [
+       268.52,
+       265.55
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.505,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.482,
+       -0.148
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 179,
+      "glint_most_of_765": 473,
+      "glint_middle_in_the_cut": [
+       268.3,
+       265.61
+      ],
+      "glint_furthest_px_from_its_middle": 16.8,
+      "drawn_from_the_knuckle_said_px": 0.277,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.263,
+       -0.088
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 178,
+      "glint_most_of_765": 418,
+      "glint_middle_in_the_cut": [
+       268.69,
+       265.48
+      ],
+      "glint_furthest_px_from_its_middle": 17.2,
+      "drawn_from_the_knuckle_said_px": 0.687,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.652,
+       -0.217
+      ]
+     }
+    },
+    {
+     "tick": 13332,
+     "his_item_says_spin": 45,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      268.3,
+      272.31
+     ],
+     "twin_px_off_the_hook_off": 6211,
+     "flashing_on": {
+      "glint_px": 192,
+      "glint_most_of_765": 535,
+      "glint_middle_in_the_cut": [
+       268.52,
+       271.85
+      ],
+      "glint_furthest_px_from_its_middle": 16.1,
+      "drawn_from_the_knuckle_said_px": 0.511,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.22,
+       -0.462
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 184,
+      "glint_most_of_765": 470,
+      "glint_middle_in_the_cut": [
+       268.2,
+       272.01
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.318,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.103,
+       -0.301
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 182,
+      "glint_most_of_765": 383,
+      "glint_middle_in_the_cut": [
+       268.56,
+       271.83
+      ],
+      "glint_furthest_px_from_its_middle": 16.1,
+      "drawn_from_the_knuckle_said_px": 0.55,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.264,
+       -0.483
+      ]
+     }
+    },
+    {
+     "tick": 13333,
+     "his_item_says_spin": 44,
+     "frame_of_the_bow": "bowdown-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      268.68,
+      279.34
+     ],
+     "twin_px_off_the_hook_off": 6195,
+     "flashing_on": {
+      "glint_px": 191,
+      "glint_most_of_765": 558,
+      "glint_middle_in_the_cut": [
+       268.73,
+       278.72
+      ],
+      "glint_furthest_px_from_its_middle": 16.3,
+      "drawn_from_the_knuckle_said_px": 0.624,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.053,
+       -0.622
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 189,
+      "glint_most_of_765": 469,
+      "glint_middle_in_the_cut": [
+       268.75,
+       278.88
+      ],
+      "glint_furthest_px_from_its_middle": 16.3,
+      "drawn_from_the_knuckle_said_px": 0.468,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.073,
+       -0.462
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 189,
+      "glint_most_of_765": 469,
+      "glint_middle_in_the_cut": [
+       268.75,
+       278.88
+      ],
+      "glint_furthest_px_from_its_middle": 16.3,
+      "drawn_from_the_knuckle_said_px": 0.468,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.073,
+       -0.462
+      ]
+     }
+    },
+    {
+     "tick": 13334,
+     "his_item_says_spin": 43,
+     "frame_of_the_bow": "bowdown-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      269.12,
+      286.79
+     ],
+     "twin_px_off_the_hook_off": 6229,
+     "flashing_on": {
+      "glint_px": 189,
+      "glint_most_of_765": 560,
+      "glint_middle_in_the_cut": [
+       269.49,
+       286.68
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.381,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.365,
+       -0.11
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 181,
+      "glint_most_of_765": 475,
+      "glint_middle_in_the_cut": [
+       269.53,
+       286.77
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.409,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.409,
+       -0.017
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 181,
+      "glint_most_of_765": 475,
+      "glint_middle_in_the_cut": [
+       269.53,
+       286.77
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.409,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.409,
+       -0.017
+      ]
+     }
+    },
+    {
+     "tick": 13335,
+     "his_item_says_spin": 42,
+     "frame_of_the_bow": "bowdown-4",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      269.57,
+      294.67
+     ],
+     "twin_px_off_the_hook_off": 6216,
+     "flashing_on": {
+      "glint_px": 183,
+      "glint_most_of_765": 557,
+      "glint_middle_in_the_cut": [
+       269.84,
+       293.97
+      ],
+      "glint_furthest_px_from_its_middle": 16.4,
+      "drawn_from_the_knuckle_said_px": 0.753,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.27,
+       -0.703
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 175,
+      "glint_most_of_765": 480,
+      "glint_middle_in_the_cut": [
+       269.7,
+       294.15
+      ],
+      "glint_furthest_px_from_its_middle": 16.3,
+      "drawn_from_the_knuckle_said_px": 0.538,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.132,
+       -0.521
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 175,
+      "glint_most_of_765": 480,
+      "glint_middle_in_the_cut": [
+       269.7,
+       294.15
+      ],
+      "glint_furthest_px_from_its_middle": 16.3,
+      "drawn_from_the_knuckle_said_px": 0.538,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.132,
+       -0.521
+      ]
+     }
+    },
+    {
+     "tick": 13336,
+     "his_item_says_spin": 41,
+     "frame_of_the_bow": "bowdown-4",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      269.95,
+      302.95
+     ],
+     "twin_px_off_the_hook_off": 6032,
+     "flashing_on": {
+      "glint_px": 185,
+      "glint_most_of_765": 558,
+      "glint_middle_in_the_cut": [
+       270.02,
+       302.65
+      ],
+      "glint_furthest_px_from_its_middle": 16.5,
+      "drawn_from_the_knuckle_said_px": 0.308,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.07,
+       -0.299
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 178,
+      "glint_most_of_765": 465,
+      "glint_middle_in_the_cut": [
+       269.84,
+       302.72
+      ],
+      "glint_furthest_px_from_its_middle": 16.4,
+      "drawn_from_the_knuckle_said_px": 0.253,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.108,
+       -0.228
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 178,
+      "glint_most_of_765": 465,
+      "glint_middle_in_the_cut": [
+       269.84,
+       302.72
+      ],
+      "glint_furthest_px_from_its_middle": 16.4,
+      "drawn_from_the_knuckle_said_px": 0.253,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.108,
+       -0.228
+      ]
+     }
+    },
+    {
+     "tick": 13337,
+     "his_item_says_spin": 40,
+     "frame_of_the_bow": "bowdown-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      270.19,
+      311.61
+     ],
+     "twin_px_off_the_hook_off": 5949,
+     "flashing_on": {
+      "glint_px": 178,
+      "glint_most_of_765": 696,
+      "glint_middle_in_the_cut": [
+       270.49,
+       311.44
+      ],
+      "glint_furthest_px_from_its_middle": 15.1,
+      "drawn_from_the_knuckle_said_px": 0.343,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.297,
+       -0.171
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 171,
+      "glint_most_of_765": 468,
+      "glint_middle_in_the_cut": [
+       270.37,
+       311.7
+      ],
+      "glint_furthest_px_from_its_middle": 15.3,
+      "drawn_from_the_knuckle_said_px": 0.203,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.18,
+       0.093
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 171,
+      "glint_most_of_765": 468,
+      "glint_middle_in_the_cut": [
+       270.37,
+       311.7
+      ],
+      "glint_furthest_px_from_its_middle": 15.3,
+      "drawn_from_the_knuckle_said_px": 0.203,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.18,
+       0.093
+      ]
+     }
+    },
+    {
+     "tick": 13338,
+     "his_item_says_spin": 39,
+     "frame_of_the_bow": "bowdown-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      270.24,
+      320.6
+     ],
+     "twin_px_off_the_hook_off": 5893,
+     "flashing_on": {
+      "glint_px": 192,
+      "glint_most_of_765": 705,
+      "glint_middle_in_the_cut": [
+       270.42,
+       320.31
+      ],
+      "glint_furthest_px_from_its_middle": 16.2,
+      "drawn_from_the_knuckle_said_px": 0.336,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.178,
+       -0.285
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 176,
+      "glint_most_of_765": 467,
+      "glint_middle_in_the_cut": [
+       270.35,
+       320.57
+      ],
+      "glint_furthest_px_from_its_middle": 15.3,
+      "drawn_from_the_knuckle_said_px": 0.109,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.105,
+       -0.026
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 176,
+      "glint_most_of_765": 467,
+      "glint_middle_in_the_cut": [
+       270.35,
+       320.57
+      ],
+      "glint_furthest_px_from_its_middle": 15.3,
+      "drawn_from_the_knuckle_said_px": 0.109,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.105,
+       -0.026
+      ]
+     }
+    },
+    {
+     "tick": 13339,
+     "his_item_says_spin": 38,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      270.04,
+      329.82
+     ],
+     "twin_px_off_the_hook_off": 5837,
+     "flashing_on": {
+      "glint_px": 239,
+      "glint_most_of_765": 702,
+      "glint_middle_in_the_cut": [
+       270.22,
+       329.43
+      ],
+      "glint_furthest_px_from_its_middle": 17.7,
+      "drawn_from_the_knuckle_said_px": 0.429,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.176,
+       -0.391
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 180,
+      "glint_most_of_765": 474,
+      "glint_middle_in_the_cut": [
+       269.95,
+       329.49
+      ],
+      "glint_furthest_px_from_its_middle": 16.5,
+      "drawn_from_the_knuckle_said_px": 0.34,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.094,
+       -0.327
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 180,
+      "glint_most_of_765": 474,
+      "glint_middle_in_the_cut": [
+       269.95,
+       329.49
+      ],
+      "glint_furthest_px_from_its_middle": 16.5,
+      "drawn_from_the_knuckle_said_px": 0.34,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.094,
+       -0.327
+      ]
+     }
+    },
+    {
+     "tick": 13340,
+     "his_item_says_spin": 37,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      269.57,
+      337.86
+     ],
+     "twin_px_off_the_hook_off": 5982,
+     "flashing_on": {
+      "glint_px": 294,
+      "glint_most_of_765": 700,
+      "glint_middle_in_the_cut": [
+       269.63,
+       336.95
+      ],
+      "glint_furthest_px_from_its_middle": 19.2,
+      "drawn_from_the_knuckle_said_px": 0.916,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.058,
+       -0.914
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 178,
+      "glint_most_of_765": 468,
+      "glint_middle_in_the_cut": [
+       269.38,
+       336.9
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.977,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.19,
+       -0.959
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 178,
+      "glint_most_of_765": 468,
+      "glint_middle_in_the_cut": [
+       269.38,
+       336.9
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.977,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.19,
+       -0.959
+      ]
+     }
+    },
+    {
+     "tick": 13341,
+     "his_item_says_spin": 36,
+     "frame_of_the_bow": "bowdown-1",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      269.07,
+      347.09
+     ],
+     "twin_px_off_the_hook_off": 6084,
+     "flashing_on": {
+      "glint_px": 335,
+      "glint_most_of_765": 699,
+      "glint_middle_in_the_cut": [
+       268.3,
+       346.4
+      ],
+      "glint_furthest_px_from_its_middle": 22.4,
+      "drawn_from_the_knuckle_said_px": 1.031,
+      "covered_white_px_under_it": 1,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.768,
+       -0.688
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 164,
+      "glint_most_of_765": 468,
+      "glint_middle_in_the_cut": [
+       268.3,
+       346.76
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.839,
+      "covered_white_px_under_it": 1,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.771,
+       -0.33
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 164,
+      "glint_most_of_765": 468,
+      "glint_middle_in_the_cut": [
+       268.3,
+       346.76
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.839,
+      "covered_white_px_under_it": 1,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.771,
+       -0.33
+      ]
+     }
+    },
+    {
+     "tick": 13342,
+     "his_item_says_spin": 35,
+     "frame_of_the_bow": "bowdown-1",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      269.18,
+      354.77
+     ],
+     "twin_px_off_the_hook_off": 6010,
+     "flashing_on": {
+      "glint_px": 397,
+      "glint_most_of_765": 693,
+      "glint_middle_in_the_cut": [
+       268.43,
+       353.58
+      ],
+      "glint_furthest_px_from_its_middle": 23.6,
+      "drawn_from_the_knuckle_said_px": 1.405,
+      "covered_white_px_under_it": 2,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.75,
+       -1.188
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 162,
+      "glint_most_of_765": 472,
+      "glint_middle_in_the_cut": [
+       268.77,
+       354.12
+      ],
+      "glint_furthest_px_from_its_middle": 16.3,
+      "drawn_from_the_knuckle_said_px": 0.769,
+      "covered_white_px_under_it": 2,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.414,
+       -0.648
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 162,
+      "glint_most_of_765": 472,
+      "glint_middle_in_the_cut": [
+       268.77,
+       354.12
+      ],
+      "glint_furthest_px_from_its_middle": 16.3,
+      "drawn_from_the_knuckle_said_px": 0.769,
+      "covered_white_px_under_it": 2,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.414,
+       -0.648
+      ]
+     }
+    },
+    {
+     "tick": 13343,
+     "his_item_says_spin": 34,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      268.92,
+      362.23
+     ],
+     "twin_px_off_the_hook_off": 6053,
+     "flashing_on": {
+      "glint_px": 431,
+      "glint_most_of_765": 697,
+      "glint_middle_in_the_cut": [
+       268.18,
+       360.03
+      ],
+      "glint_furthest_px_from_its_middle": 25.4,
+      "drawn_from_the_knuckle_said_px": 2.324,
+      "covered_white_px_under_it": 12,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.736,
+       -2.204
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 160,
+      "glint_most_of_765": 468,
+      "glint_middle_in_the_cut": [
+       267.89,
+       361.18
+      ],
+      "glint_furthest_px_from_its_middle": 16.6,
+      "drawn_from_the_knuckle_said_px": 1.473,
+      "covered_white_px_under_it": 12,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -1.034,
+       -1.049
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 160,
+      "glint_most_of_765": 468,
+      "glint_middle_in_the_cut": [
+       267.89,
+       361.18
+      ],
+      "glint_furthest_px_from_its_middle": 16.6,
+      "drawn_from_the_knuckle_said_px": 1.473,
+      "covered_white_px_under_it": 12,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -1.034,
+       -1.049
+      ]
+     }
+    },
+    {
+     "tick": 13344,
+     "his_item_says_spin": 33,
+     "frame_of_the_bow": "bowdown-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      268.34,
+      369.42
+     ],
+     "twin_px_off_the_hook_off": 6082,
+     "flashing_on": {
+      "glint_px": 485,
+      "glint_most_of_765": 702,
+      "glint_middle_in_the_cut": [
+       268.32,
+       369.33
+      ],
+      "glint_furthest_px_from_its_middle": 26.3,
+      "drawn_from_the_knuckle_said_px": 0.092,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.022,
+       -0.09
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 180,
+      "glint_most_of_765": 473,
+      "glint_middle_in_the_cut": [
+       268.24,
+       368.86
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.567,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.103,
+       -0.558
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 180,
+      "glint_most_of_765": 473,
+      "glint_middle_in_the_cut": [
+       268.24,
+       368.86
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.567,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.103,
+       -0.558
+      ]
+     }
+    },
+    {
+     "tick": 13345,
+     "his_item_says_spin": 32,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      270.81,
+      372.03
+     ],
+     "twin_px_off_the_hook_off": 7298,
+     "flashing_on": {
+      "glint_px": 538,
+      "glint_most_of_765": 700,
+      "glint_middle_in_the_cut": [
+       271.22,
+       371.57
+      ],
+      "glint_furthest_px_from_its_middle": 28.0,
+      "drawn_from_the_knuckle_said_px": 0.615,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.408,
+       -0.46
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 177,
+      "glint_most_of_765": 465,
+      "glint_middle_in_the_cut": [
+       270.7,
+       371.54
+      ],
+      "glint_furthest_px_from_its_middle": 16.2,
+      "drawn_from_the_knuckle_said_px": 0.5,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.113,
+       -0.487
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 177,
+      "glint_most_of_765": 465,
+      "glint_middle_in_the_cut": [
+       270.7,
+       371.54
+      ],
+      "glint_furthest_px_from_its_middle": 16.2,
+      "drawn_from_the_knuckle_said_px": 0.5,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.113,
+       -0.487
+      ]
+     }
+    },
+    {
+     "tick": 13346,
+     "his_item_says_spin": 31,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      269.7,
+      380.23
+     ],
+     "twin_px_off_the_hook_off": 7337,
+     "flashing_on": {
+      "glint_px": 541,
+      "glint_most_of_765": 699,
+      "glint_middle_in_the_cut": [
+       270.09,
+       379.73
+      ],
+      "glint_furthest_px_from_its_middle": 28.4,
+      "drawn_from_the_knuckle_said_px": 0.633,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.387,
+       -0.501
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 184,
+      "glint_most_of_765": 473,
+      "glint_middle_in_the_cut": [
+       269.26,
+       379.78
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.631,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.44,
+       -0.452
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 184,
+      "glint_most_of_765": 473,
+      "glint_middle_in_the_cut": [
+       269.26,
+       379.78
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.631,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.44,
+       -0.452
+      ]
+     }
+    },
+    {
+     "tick": 13347,
+     "his_item_says_spin": 30,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      268.46,
+      387.98
+     ],
+     "twin_px_off_the_hook_off": 7534,
+     "flashing_on": {
+      "glint_px": 538,
+      "glint_most_of_765": 689,
+      "glint_middle_in_the_cut": [
+       268.93,
+       387.4
+      ],
+      "glint_furthest_px_from_its_middle": 27.6,
+      "drawn_from_the_knuckle_said_px": 0.747,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.466,
+       -0.584
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 179,
+      "glint_most_of_765": 464,
+      "glint_middle_in_the_cut": [
+       268.31,
+       387.39
+      ],
+      "glint_furthest_px_from_its_middle": 16.9,
+      "drawn_from_the_knuckle_said_px": 0.609,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.146,
+       -0.591
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 179,
+      "glint_most_of_765": 464,
+      "glint_middle_in_the_cut": [
+       268.31,
+       387.39
+      ],
+      "glint_furthest_px_from_its_middle": 16.9,
+      "drawn_from_the_knuckle_said_px": 0.609,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.146,
+       -0.591
+      ]
+     }
+    },
+    {
+     "tick": 13348,
+     "his_item_says_spin": 29,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      267.17,
+      395.27
+     ],
+     "twin_px_off_the_hook_off": 7554,
+     "flashing_on": {
+      "glint_px": 539,
+      "glint_most_of_765": 671,
+      "glint_middle_in_the_cut": [
+       267.54,
+       394.92
+      ],
+      "glint_furthest_px_from_its_middle": 28.6,
+      "drawn_from_the_knuckle_said_px": 0.512,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.375,
+       -0.349
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 178,
+      "glint_most_of_765": 471,
+      "glint_middle_in_the_cut": [
+       266.8,
+       395.12
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.397,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.367,
+       -0.151
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 178,
+      "glint_most_of_765": 471,
+      "glint_middle_in_the_cut": [
+       266.8,
+       395.12
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.397,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.367,
+       -0.151
+      ]
+     }
+    },
+    {
+     "tick": 13349,
+     "his_item_says_spin": 28,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      265.86,
+      402.13
+     ],
+     "twin_px_off_the_hook_off": 7330,
+     "flashing_on": {
+      "glint_px": 520,
+      "glint_most_of_765": 656,
+      "glint_middle_in_the_cut": [
+       266.14,
+       401.68
+      ],
+      "glint_furthest_px_from_its_middle": 27.8,
+      "drawn_from_the_knuckle_said_px": 0.531,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.282,
+       -0.45
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 177,
+      "glint_most_of_765": 465,
+      "glint_middle_in_the_cut": [
+       265.5,
+       401.79
+      ],
+      "glint_furthest_px_from_its_middle": 16.0,
+      "drawn_from_the_knuckle_said_px": 0.49,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.357,
+       -0.335
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 177,
+      "glint_most_of_765": 465,
+      "glint_middle_in_the_cut": [
+       265.5,
+       401.79
+      ],
+      "glint_furthest_px_from_its_middle": 16.0,
+      "drawn_from_the_knuckle_said_px": 0.49,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.357,
+       -0.335
+      ]
+     }
+    },
+    {
+     "tick": 13350,
+     "his_item_says_spin": 27,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      264.57,
+      408.59
+     ],
+     "twin_px_off_the_hook_off": 7354,
+     "flashing_on": {
+      "glint_px": 488,
+      "glint_most_of_765": 628,
+      "glint_middle_in_the_cut": [
+       264.97,
+       408.0
+      ],
+      "glint_furthest_px_from_its_middle": 27.1,
+      "drawn_from_the_knuckle_said_px": 0.712,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.4,
+       -0.588
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 169,
+      "glint_most_of_765": 476,
+      "glint_middle_in_the_cut": [
+       264.63,
+       408.1
+      ],
+      "glint_furthest_px_from_its_middle": 16.0,
+      "drawn_from_the_knuckle_said_px": 0.494,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.06,
+       -0.49
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 169,
+      "glint_most_of_765": 476,
+      "glint_middle_in_the_cut": [
+       264.63,
+       408.1
+      ],
+      "glint_furthest_px_from_its_middle": 16.0,
+      "drawn_from_the_knuckle_said_px": 0.494,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.06,
+       -0.49
+      ]
+     }
+    },
+    {
+     "tick": 13351,
+     "his_item_says_spin": 26,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      263.32,
+      414.67
+     ],
+     "twin_px_off_the_hook_off": 7332,
+     "flashing_on": {
+      "glint_px": 192,
+      "glint_most_of_765": 552,
+      "glint_middle_in_the_cut": [
+       263.62,
+       414.14
+      ],
+      "glint_furthest_px_from_its_middle": 17.2,
+      "drawn_from_the_knuckle_said_px": 0.611,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.3,
+       -0.533
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 183,
+      "glint_most_of_765": 471,
+      "glint_middle_in_the_cut": [
+       263.49,
+       414.07
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.626,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.165,
+       -0.604
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 183,
+      "glint_most_of_765": 471,
+      "glint_middle_in_the_cut": [
+       263.49,
+       414.07
+      ],
+      "glint_furthest_px_from_its_middle": 17.0,
+      "drawn_from_the_knuckle_said_px": 0.626,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.165,
+       -0.604
+      ]
+     }
+    },
+    {
+     "tick": 13352,
+     "his_item_says_spin": 25,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": [
+      262.11,
+      420.39
+     ],
+     "twin_px_off_the_hook_off": 7289,
+     "flashing_on": {
+      "glint_px": 188,
+      "glint_most_of_765": 560,
+      "glint_middle_in_the_cut": [
+       262.27,
+       420.23
+      ],
+      "glint_furthest_px_from_its_middle": 15.8,
+      "drawn_from_the_knuckle_said_px": 0.231,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       0.164,
+       -0.162
+      ]
+     },
+     "flashing_off": {
+      "glint_px": 181,
+      "glint_most_of_765": 475,
+      "glint_middle_in_the_cut": [
+       262.05,
+       420.16
+      ],
+      "glint_furthest_px_from_its_middle": 15.6,
+      "drawn_from_the_knuckle_said_px": 0.243,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.064,
+       -0.234
+      ]
+     },
+     "flashing_reduced": {
+      "glint_px": 181,
+      "glint_most_of_765": 475,
+      "glint_middle_in_the_cut": [
+       262.05,
+       420.16
+      ],
+      "glint_furthest_px_from_its_middle": 15.6,
+      "drawn_from_the_knuckle_said_px": 0.243,
+      "drawn_from_the_knuckle_said_dx_dy": [
+       -0.064,
+       -0.234
+      ]
+     }
+    },
+    {
+     "tick": 13353,
+     "his_item_says_spin": null,
+     "frame_of_the_bow": null,
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": null,
+     "twin_px_off_the_hook_off": 0
+    },
+    {
+     "tick": 13354,
+     "his_item_says_spin": null,
+     "frame_of_the_bow": null,
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": null,
+     "twin_px_off_the_hook_off": 0
+    },
+    {
+     "tick": 13355,
+     "his_item_says_spin": null,
+     "frame_of_the_bow": null,
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": null,
+     "twin_px_off_the_hook_off": 0
+    },
+    {
+     "tick": 13356,
+     "his_item_says_spin": null,
+     "frame_of_the_bow": null,
+     "health_fell": 0,
+     "knuckle_said_in_the_cut": null,
+     "twin_px_off_the_hook_off": 0
+    }
+   ]
+  }
+ }
+}

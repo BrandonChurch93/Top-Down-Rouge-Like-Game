@@ -11,8 +11,8 @@ every cell is cut from `game`, `gamered`, `gameoff`: the game itself with the pa
 THE STILLS (the page's own rider, the Longbow as the first weapon, seed 20261202; a box picked for each from a first run with no box):
   node src/world/effects/dev/still.mjs --windows <window> --level <1.4 | 1.6> --zoom 0.75 --packed public/assets --starter longbow
     --crank film:<from>:<count> --crankbox x,y,w,h --crankreduced --out out/work/<folder>
-THE HOLDS, first (the same script as the four windows' look, asked under reduced too), one run a fight:
-  DK_MAIN=.. DK_HEAD=.. DK_FOLDERS=wide:<folder>,phoneUpright:<folder> DK_OUT=crank-steep-look-<fight>-holds.json python3 -u assets-src/fx-crank/crank_wired_look.py
+THE HOLDS, first (the same script as the four windows' look, asked under reduced too), one run a fight and a window:
+  DK_MAIN=.. DK_HEAD=.. DK_WHITE=555 DK_FOLDERS=<window>:<folder> DK_OUT=crank-steep-look-<fight>-<window>-holds.json python3 -u assets-src/fx-crank/crank_wired_look.py
 THEN THIS SCRIPT, which reads those holds' tick by tick and the same stills:
   DK_MAIN=.. DK_HEAD=.. DK_JOIN="<what the tree is>" DK_SETS=plain:wide:<folder>,plain:phoneUpright:<folder>,stronger:wide:<folder>,stronger:phoneUpright:<folder>
     python3 -u assets-src/fx-crank/crank_steep_look.py
@@ -79,7 +79,7 @@ def main():
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
     measures = {'main': MAIN, 'head': HEAD, 'tree': JOIN, 'picks': {'CELL_L': CELL_L, 'NEAR_L': NEAR_L, 'ENLARGE': ENLARGE}, 'sheets': []}
     for fight, window, folder in SETS:
-        holds = json.loads((HERE / 'proof' / f'crank-steep-look-{fight}-holds.json').read_text())
+        holds = json.loads((HERE / 'proof' / f'crank-steep-look-{fight}-{window}-holds.json').read_text())
         hw = holds['windows'][window]
         if holds['head'] != HEAD or hw['folder'] != folder or sum(hw['holds_broken'].values()):
             die(f'{fight} {window}: the holds\' file is of another tree or folder, or holds a broken hold')
@@ -151,18 +151,20 @@ def main():
         gap, side = 6, 118
         head_lines = [f'The Quarrelmaster\'s crank glint at a steep aim down, {FIGHT[fight]} (level {facts["level"]}), the {SAID[window]} {facts["width"]}x{facts["height"]}: Flashing on, reduced and off',
                       f'A LOOK, no hand-in. The game\'s own stills on {JOIN}; tree {HEAD[:8]}. The page\'s own rider, the Longbow, seed {facts["seed"]}. The glint is the game\'s; the page and this script lay nothing.',
-                      None, None, LINE]
+                      None, None, None, LINE]
         pr = pairs['reduced against off']
         po = pairs['on against off']
         head_lines[2] = (f'MEASURED on the stills: his item says the stronger form\'s weapon on {sum(1 for i in spun if P[i].get("strong"))} of the {len(spun)} ticks of spin; '
                          f'reduced IS off px for px on {pr["ticks_of_the_stills"] - pr["ticks_the_two_differ"]} of {pr["ticks_of_the_stills"]} ticks; on differs from off on {po["of_them_ticks_of_spin"]} of the {len(spun)} ticks of spin.')
         head_lines[3] = (f'The light\'s greatest change of a px (of 765) over the ticks of spin: on {steady["on"]["least_on_a_tick_of_spin"]} to {steady["on"]["most"]}, reduced {steady["reduced"]["least_on_a_tick_of_spin"]} to {steady["reduced"]["most"]}, '
                          f'off {steady["off"]["least_on_a_tick_of_spin"]} to {steady["off"]["most"]}. The piece\'s own lean {hw["the_pieces_own_lean_px_at_its_whole_size"]} px (0 px from its anchor wanted). A working picture; Brandon has not seen it.')
+        head_lines[4] = ('The aim is in degrees, 90 straight down the screen. Under each enlarged cell: px from the knuckle the page says to the middle of the light AS DRAWN, and the light\'s greatest change of a px; '
+                         '"covered": the knight\'s own arrow lies pale under the light there and the place is not read; "no light": the game IS the body with the hook off, px for px.')
         colw = max(cw, big)
         W = side + len(cells) * (colw + gap) + gap
         W = max(W, int(max(probe.textlength(t, font=f_h if n == 0 else f_t) for n, t in enumerate(head_lines))) + 2 * gap + 2)
         side = W - gap - len(cells) * (colw + gap)
-        bar, cap1, cap2, title = 8 + 22 + 4 * 16 + 6, 4 * 13 + 6, 3 * 13 + 8, 20
+        bar, cap1, cap2, title = 8 + 22 + 5 * 16 + 6, 5 * 13 + 6, 3 * 13 + 8, 20
         H = bar + title + 3 * (ch + gap) + cap1 + title + 3 * (big + gap) + cap2 + 6
         img = Image.new('RGB', (W, H), BG)
         dr = ImageDraw.Draw(img)
@@ -179,8 +181,8 @@ def main():
                 img.paste(Image.fromarray(c['true'][w]), (side + n * (colw + gap) + (colw - cw) // 2, y))
             y += ch + gap
         for n, c in enumerate(cells):
-            lines = [c['name'], f'tick {c["tick"]}; spin said {c["spin"] if c["spin"] else "none"}; the rules\' ticks left {c["left"]}',
-                     f'layer {c["layer"] or "none said"}; aim {c["aim_deg"]} deg (90 is straight down)', f'the stronger form\'s weapon said: {"yes" if c["strong"] else "no"}']
+            lines = [c['name'], f'tick {c["tick"]}; spin said {c["spin"] if c["spin"] else "none"}', f'the rules\' ticks left {c["left"]}',
+                     f'layer {c["layer"] or "none said"}; aim {c["aim_deg"]} deg', f'stronger weapon said: {"yes" if c["strong"] else "no"}']
             for m, t in enumerate(lines):
                 f = f_t
                 if dr.textlength(t, font=f) > colw:
@@ -197,7 +199,7 @@ def main():
         for n, c in enumerate(cells):
             for m, (w, _, _) in enumerate(WORDS):
                 pl = c['place'].get(w)
-                t = f'{w}: no light (the game IS the hook-off body)' if not pl else f'{w}: {pl["px_from_the_knuckle_said"]:.2f} px off the knuckle; most {pl["most_of_765"]}' + (' (covered)' if pl['covered'] else '')
+                t = f'{w}: no light' if not pl else f'{w}: covered ({pl["px_from_the_knuckle_said"]:.2f} px), light {pl["most_of_765"]}' if pl['covered'] else f'{w}: {pl["px_from_the_knuckle_said"]:.2f} px off, light {pl["most_of_765"]}'
                 if dr.textlength(t, font=f_t) > colw:
                     die(f'a caption is wider than its cell: {t}')
                 dr.text((side + n * (colw + gap), y + m * 13), t, font=f_t, fill=DIM)

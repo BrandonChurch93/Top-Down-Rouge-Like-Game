@@ -1,5 +1,50 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 7:51 PM MT: A LOOK: the crank glint at a STEEP AIM DOWN and in the STRONGER FORM'S FIGHT, Flashing on, reduced and off, computer and upright phone, true size and enlarged; the last part of the window (the lead's row of 7:02 PM; no hand-in, rides in no round)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Branch agent/world-effects-crank-steep: A SCRATCH JOIN, never a hand-in. The second pack 8dfcc4aa7e5ea494206edc4d6c5d91445dd22b93 merged over agent/world-effects-crank-four 12fbb2ba (which holds the round's sha 1e9f8e59 over main d84a114e); merge commit 4b2eb79a; the stills were drawn on the tree b79f7b05.
+- THE JOIN DID NOT CLASH (MEASURED: git said "Automatic merge went well", no file mended by hand; tsc 0 on it). src/data/MANIFEST.json differs between 12fbb2ba and the join (6 lines, the second pack's).
+- MEASURED on the tree of this commit: tsc 0; my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, the three crank tests of tests/world/bodies/big) 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; build 0. The whole npm test NOT run.
+- NO TAKE. Dev alone: nothing built into the game. The page's own rider, the Longbow, seed 20261202, the pack of the join (public/assets, not committed by me), --zoom 0.75.
+
+WHAT THE FOUR SHEETS SHOW (assets-src/fx-crank/proof/, made by assets-src/fx-crank/crank_steep_look.py; the measures in crank-steep-look-measures.json, the holds tick by tick in crank-steep-look-<fight>-<window>-holds.json)
+- Each sheet: seven ticks across (the first tick of spin, a third into the layer aimed down, its last tick, the first tick of the level layer, the tick before the last of spin, the last tick of spin, the first tick of no spin), Flashing on, reduced and off down, once at the stills' own px and once about the knuckle enlarged 6 times with each px a square.
+- THE PLAIN FORM'S FIGHT, LA1.4: computer ticks 13317 to 13352 (36 ticks of spin; the layer aimed down to 13344, the level layer after), his aim 80.6 degrees (90 is straight down the screen); upright phone the same ticks.
+- THE STRONGER FORM'S FIGHT, LA1.6: computer ticks 30504 to 30563 (the whole 60 ticks; the layer aimed down to 30531 at 82.6 degrees, the level layer to 30539, then his facing turns over), upright phone ticks 31047 to 31082 (36 ticks, the aim 61.8 degrees: the phone's steeper window of that ride stands at the screen's right edge and was not used).
+
+THE STRONGER FORM IS DRAWN BY NOTHING ON THIS JOIN (MEASURED), so "on the stronger form the glint lies on the wheel at its side" (6:53 AM) cannot be looked at yet
+- The second pack holds the four pictures of the bow aimed down and NO picture of the stronger bow (0 names beginning dread in public/assets/la1/pack.json; they stand in assets-src/body-la1-brigand-quarrelmaster/further.json, not packed by the ruling of Dec 5 8:48 PM), and the scene asks no stronger picture of a boss that is no lord (src/scenes/level/model.ts l.2988, its own NOT DONE). The page's facts say it on every tick of LA1.6: picture none, stronger asked no, stronger held no; his item says the stronger form's weapon on 0 of the ticks of spin.
+- So both LA1.6 sheets show HIS PLAIN PICTURE in the stronger form's fight, and each column says so ("stronger weapon said: no").
+- MY PICK, not built: a stand-in on my dev page alone (the dread pictures listed into a scratch copy of the pack, the page's wrap asking the stronger picture), after the three puffs; or wait for the scene's key and the pack. Asked of the lead in the mail.
+
+MEASURED ON THE STILLS (the script breaks if any fails)
+- The stills differ: on every shown tick of spin the game's picture is NOT the body with the hook off, under on, under reduced and under off; on the shown tick of no spin the game IS that body px for px under each. On against off differs on 36 of 36 ticks of spin (plain, both windows), 60 of 60 (stronger computer), 36 of 36 (stronger phone).
+- The built stand-in IS the game px for px under on, reduced and off in all four sets (0 of 765 apart), so the place read from the drawn stand-in is the game's.
+- THE PLACE, read from the DRAWN picture (0 wanted from the knuckle the page says): at the most 0.791 px on / 0.797 px off (plain computer), 0.977 px off (plain phone), 0.813 px on / 0.957 px off (stronger computer), 0.825 px on / 0.875 px off (stronger phone). The piece's own lean in its file is 0.698 px (computer) and 0.842 px (phone) of that, so what is left over is under a third of a px.
+- COVERED AND NOT READ (the ruling of 7:02 PM): 9 of 108 pictures in each plain window, 0 in both LA1.6 windows. What covers them, seen by me enlarged: THE KNIGHT'S OWN ARROW, a pale shaft and fletching, crosses the knuckle at ticks 13341 to 13343; the raw offsets there are up to 2.05 px (computer) and 2.32 px (phone) under on. Under a tenth of a window's pictures, so the script does not break.
+- A PICK MADE AFTER THE DATA WAS SEEN, said plainly: the script's "white" threshold is 555 of 765 for this look (crank_wired_look.py reads it from DK_WHITE; it stays 700 by default). At 700 the place broke on the arrow's ticks; the palest px of the light's core on other ticks is 546 or 547 under off.
+- REDUCED IS OFF px for px wherever no hit of the knight's lies near: 66 of 66 pictures (stronger computer). Where the two differ it is the boss's pale hit pulse, not the glint: plain computer 13 of 42 pictures (ticks 13331 to 13338 and 13352 to 13356; his hp fell at 13331 and 13352), plain phone 8 of 42 (13331 to 13338), stronger phone 9 of 42 (31045 to 31050, 31084 to 31086; his hp fell at 31084). On the plain computer sheet the last two columns hold that pulse: the body stands pale under on and reduced there, and that is not the glint.
+- The light's greatest change of a px (of 765) over the ticks of spin: on 520 to 705 (the twinkle), off 454 to 480 (the steady glint alone).
+
+THE LAST PART OF THE WINDOW, WHERE THE STEADY LIGHT DIES (MEASURED)
+- THE WHOLE 60 TICKS (LA1.6, computer): the steady light dies over the window's last quarter, 15 ticks (crank.ts, CRANK_GLINT.steadyFade), tick by tick under off: 464, 440, 407, 377, 334, 308, 278, 249, 223, 186, 152, 123, 92, 62, 29, then none. Under on the last twinkle ends inside it: 704, 702, 700, 665, 644, 573, 470, 351, 222, 187, 147, 112, 72, 37, then none. No step of more than 44 of 765 under off.
+- THE 36-TICK WINDOWS (LA1.4 both windows; LA1.6 phone): his item stops saying spin with 25 of the rules' ticks left, where he opens and his picture changes whole to the kneeling one, so the fade never begins and the light goes from full to none in ONE tick: 13352 to 13353 off 471 to 0 (on 520 to 0); 31082 to 31083 off 472 to 0 (on 558 to 0).
+- MY PICK: nothing built. His whole picture changes in that same tick, so the light leaves with the handle it lay on; a cure would need the scene to tell the item how many ticks the spin has left to the opening, and that is a row for the scene, asked only if the lead wants it.
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number given)
+- flicker or pop: the light out in one tick in the 36-tick windows (above); and within a window his facing turns over while the aim stands (30540: the knuckle leaps some 80 px in one tick) and the glint leaps with the handle. The second is the body's, not the light's.
+- one thing reads as another: at true size under reduced and off the steady glint is a small pale cross some 10 px across on the computer; beside the knight's pale arrow at the knuckle (13341 to 13343) the two run together.
+- does not match the approved picture: the stronger form's fight shows the plain bow (above).
+- Not faulted by me at the steep aim: the light lies on the handle's knuckle on the layer aimed down as on the level one, in both windows, and is not cut by the body.
+
+PICKS: CELL_L 2.4 by 2.9, NEAR_L 0.5, ENLARGE 6 (crank_steep_look.py, its head); DK_WHITE 555 for this look (crank_wired_look.py); the ticks shown (the seven named above).
+
+THE RECIPES (the lead's line of 7:17 PM): line 5 of assets-src/fx-status/RECIPE.md mended to say the hold ended with Partner's ruling of Dec 4, 2026 and the rest of Decision 132 stands. THE SAME LINE STOOD IN 14 MORE of my recipes (bell, bulwark, censer, curse, fireball, flail, greatsword, horn, lance, longbow, rings, steel, sunder, trail) and is mended the same way in each: MY PICK, the lead named fx-status alone; a no sets the 14 back. The mend sits on this scratch branch and is carried by cherry-pick into my next hand-in.
+
+NOT DONE: the stronger form's own picture with the glint on the wheel (nothing draws him); the iPad and the sideways phone (not asked); no film. The stills' folders are removed (the sheets and the measures are kept).
+
 ## Dec 7, 2026, 7:00 PM MT: MADE READY FOR THE CUT WITH A STEEP AIM DOWN AND THE STRONGER FORM (the lead's row of 6:25 PM; waits on the second pack): the ticks found, and one field more in the page's scan
 
 Nothing drawn, nothing mailed: a note for the cut, pushed so that it is not lost. Branch agent/world-effects-crank-four, over 55d55a1b.
