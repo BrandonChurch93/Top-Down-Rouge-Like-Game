@@ -1,3 +1,25 @@
+## O2049: THE LAND VIEW IS HANDED WHICH FOUND WEAPONS THE ACCOUNT HAS REVEALED (`LandView.revealed`, read by `revealedIn`). ONE sha over 169cf2bb, red first. (Dec 8, 2026, 10:24 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. No layout, no kit file, no number of the game. Main c367cc51 is not merged in (ff4d1634 lies under this branch since 420e1ca6; c367cc51 is ff4d1634 and work/PICKS.md).
+
+RED 783b752d20 (tests/ui/land-revealed.test.ts alone, tsc 0): 4 of 5 fail, MEASURED before the cure (`npx vitest run tests/ui/land-revealed.test.ts`). GREEN, this sha: 7 of 7 pass, MEASURED after the chain on the same tree.
+What the green rev changes in the red rev's test, said plainly: the test reads the key itself (the red rev read it through a cast, the type had no such key); the row "an account that names none" now holds the PICK below (read as none, and no key on the view); two rows are new (the view's list is its own; a level picked keeps the flags).
+
+THE FACT. `viewOf(account, was)` (src/ui/binders/land_view.ts, mine) lays `account.revealed` on the view as `revealed`, a list of its own, of the account as it stands NOW (a view that was hands on its land and its pick, never its flags). `account().revealed` is written by the core at the step the loan's card is presented (src/app/core.ts `revealLoan`; tests/app/reveal-flag.test.ts) and reaches the view by the road the gold and the levels won take: no line of core.ts, of roads.ts or of the account's files was needed. On the page (the test's last row): Title, Level Select, the Land view by their own presses on a core whose account has revealed the first land's lent weapons: the view holds them, after a level picked too.
+NOTHING IS BOUND TO IT: no seal's icon, no row `menu.land.found_named`. Those are the second screens helper's (LR418, game-plan/LEAD-RULINGS.md l.541; GAME-PLAN-text.md l.431); which level finds which weapon is the rules' (src/sim/cards `REVEAL_SCHEDULE`).
+
+PICK (marked in the file; LEAD-RULINGS.md l.541 says what the seal shows, not how the view names the fact): THE KEY STANDS ONLY WHERE A WEAPON IS REVEALED; not named means none, as `Kept.revealed` itself is optional (src/ui/binders/g2/account.ts). WHY: the second screens helper's tests build the view by hand without the key and hold `viewOf` to the whole view of an account with nothing revealed (tests/ui/binders/land_view-road.test.ts l.50, l.130, l.133); a key always named would have turned his file red and his literals out of type, and I move no line of his. A reader asks `revealedIn(view)` and never meets the missing key. UNDONE by naming the key always, with his YES for those three lines.
+
+MEASURED on this tree, alone, niced, one at a time (9:27 to 10:23 AM MT; nothing beside them but reads of files and drafts in /tmp):
+- `npx tsc --noEmit`: 0.
+- the quick list (`npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`): 668 files passed, 1 skipped, of 669; 6,570 tests passed, 6 expected fail, 43 skipped, 5 todo; 3,331 s. No red file.
+- `npm run build`: 0. dist identity edfccf529019614587ceec32a31e1927acc0fd4090bb51809f1ae504cd5f3120.
+- `npm run hostcheck -- --no-build`: PASS.
+- beside these, before the chain: tests/ui/binders/land_view*.test.ts, tests/ui/level-lock-blank.test.ts, tests/app/reveal-flag.test.ts with the new file: 8 files, 52 tests passed.
+Free disk: 1,121 MB at the start, 966 MB after the build (the old dist stood hard-linked in my scratch), 1,140 MB after I freed that scratch in /tmp.
+NOT RUN: npm test whole, the whole page check, tests/doorways, the played checks (ride-memory, hand-worst, hand-page, programs), replay, tests/capture, page, sound, packs, world, data. This rev touches no boot, no fetch of the kit, no painter and no layout.
+UNKNOWN: how the row and the icon will read the fact once bound (not built).
+
 ## THE FIRST 62 STEPS OF LA1.10 (O2009; the lead's 8:08 AM (2) and 8:57 AM (5)): NO PICTURE THERE IS LONG BY WHAT IT DECODES OR SENDS. THE LONG PICTURE IS AN ORDINARY PICTURE THE SOFTWARE CARD NEEDED TWICE ITS USUAL TIME TO DRAW. NO CURE BUILT. (Dec 8, 2026, 9:24 AM MT, clock read)
 
 A report alone over ed9327448e (the sha TAKEN for T60 is not moved: no merge, no code). Every figure below is MEASURED on the builds named, by probes of mine in no commit (/tmp/st/stall.mjs, trace.mjs, cost.mjs), one at a time, niced, nothing beside them; software drawing (SwiftShader, 4 cores). A DEVICE: UNKNOWN.

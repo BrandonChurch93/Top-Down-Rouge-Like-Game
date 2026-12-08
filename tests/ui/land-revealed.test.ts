@@ -9,8 +9,10 @@
 // on a page with no save, in memory.
 // THE FAULT: the Land view's view (src/ui/binders/land_view.ts `viewOf`) kept the gold, the land, the level and
 // the levels cleared and let the reveal flags go, so its binder could not tell a level whose weapon is revealed
-// from one whose weapon is not. This file holds the FACT handed, as the Store's view is handed it (`revealed`,
-// src/ui/binders/store.ts); the row and the seal's icon are the second screens helper's to bind.
+// from one whose weapon is not. This file holds the FACT handed (`LandView.revealed`, read by `revealedIn`),
+// as the Store's view is handed it (src/ui/binders/store.ts); the row and the seal's icon are the second
+// screens helper's to bind. The key stands only where a weapon is revealed (the view's PICK): a view of an
+// account with none revealed is the view it was, so every test of the view that stood still stands.
 // No number of the game is typed here: the schedule, the ids and the levels are the data's.
 import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -18,12 +20,9 @@ import type { Core } from '../../src/app/core';
 import { REVEAL_SCHEDULE } from '../../src/sim/cards/index';
 import { LANDS_KEPT, emptyKept, levelName } from '../../src/ui/binders/g2/account';
 import type { Kept } from '../../src/ui/binders/g2/account';
-import { viewOf } from '../../src/ui/binders/land_view';
+import { revealedIn, viewOf } from '../../src/ui/binders/land_view';
 import type { LandView } from '../../src/ui/binders/land_view';
 import { composed, makeCore } from '../app/helpers';
-
-/** The view's reveal flags. Read through a type of this file's own while the view names no such key (the red rev); the green rev reads the key itself. */
-const revealedOf = (view: LandView): readonly string[] | undefined => (view as LandView & { revealed?: readonly string[] }).revealed;
 
 const LAND = LANDS_KEPT[0]!.code;
 /** The found weapons of the first land, by the reveal schedule, in its order. */
@@ -53,25 +52,44 @@ describe('the Land view is handed which found weapons are revealed (O2049, LR418
   it('the view of an account holds the account\'s revealed weapons, by id, as the account keeps them', () => {
     const ids = LENT.map((row) => String(row.weapon));
     const account: Kept = { ...emptyKept(), revealed: ids };
-    expect(revealedOf(viewOf(account))).toEqual(ids);
+    expect(revealedIn(viewOf(account))).toEqual(ids);
     // One of them alone: the others are not said revealed.
-    expect(revealedOf(viewOf({ ...emptyKept(), revealed: ids.slice(0, 1) }))).toEqual(ids.slice(0, 1));
+    expect(revealedIn(viewOf({ ...emptyKept(), revealed: ids.slice(0, 1) }))).toEqual(ids.slice(0, 1));
   });
 
-  it('an account that names no revealed weapon (a view made by hand, a fixture) is handed as none, not as a missing key', () => {
-    expect(revealedOf(viewOf(emptyKept()))).toEqual([]);
+  it('an account that names no revealed weapon (a view made by hand, a fixture) is read as none, and its view is the view it was', () => {
+    expect(revealedIn(viewOf(emptyKept()))).toEqual([]);
+    expect(revealedIn(viewOf({ ...emptyKept(), revealed: [] }))).toEqual([]);
+    // The view's PICK: no key where none is revealed.
+    expect(viewOf(emptyKept())).not.toHaveProperty('revealed');
+    expect(viewOf({ ...emptyKept(), revealed: [] })).not.toHaveProperty('revealed');
+  });
+
+  it('the view holds a list of its own: a change of it does not reach the account', () => {
+    const ids = LENT.map((row) => String(row.weapon));
+    const account: Kept = { ...emptyKept(), revealed: ids };
+    expect(viewOf(account).revealed).not.toBe(account.revealed);
+    expect(viewOf(account).revealed).toEqual(account.revealed);
+  });
+
+  it('a press on the view keeps the flags: a level picked is of the same account', () => {
+    const id = String(LENT[0]!.weapon), level = LENT_LEVEL(LENT[0]!);
+    const view = viewOf({ ...emptyKept(), revealed: [id] }, { land: LAND });
+    const picked = viewOf({ ...emptyKept(), revealed: [id] }, { ...view, level });
+    expect(picked.level).toBe(level);
+    expect(revealedIn(picked)).toEqual([id]);
   });
 
   it('a view that was keeps its land and its level and takes the reveal flags of the account as it stands now, not as it stood', () => {
     const id = String(LENT[0]!.weapon), level = LENT_LEVEL(LENT[0]!);
     const before = viewOf(emptyKept(), { land: LAND, level });
-    expect(revealedOf(before)).toEqual([]);
+    expect(revealedIn(before)).toEqual([]);
     const after = viewOf({ ...emptyKept(), revealed: [id] }, before);
     expect(after.land).toBe(LAND);
     expect(after.level).toBe(level);
-    expect(revealedOf(after)).toEqual([id]);
+    expect(revealedIn(after)).toEqual([id]);
     // And the other way: a weapon the account no longer names (another save loaded) is not kept from the old view.
-    expect(revealedOf(viewOf(emptyKept(), after))).toEqual([]);
+    expect(revealedIn(viewOf(emptyKept(), after))).toEqual([]);
   });
 
   it('on the page: the Land view reached by its own road holds what the account has revealed, a level picked after it too', () => {
@@ -80,8 +98,8 @@ describe('the Land view is handed which found weapons are revealed (O2049, LR418
     const core = makeCore('wide', undefined, undefined, account);
     const view = landView(core);
     expect(view.land).toBe(LAND);
-    expect(revealedOf(view)).toEqual([id]);
+    expect(revealedIn(view)).toEqual([id]);
     const untouched = makeCore('wide', undefined, undefined, { ...account, revealed: [] });
-    expect(revealedOf(landView(untouched))).toEqual([]);
+    expect(revealedIn(landView(untouched))).toEqual([]);
   });
 });

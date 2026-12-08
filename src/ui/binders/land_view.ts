@@ -251,7 +251,22 @@ export interface LandView {
    * The lane's look is the account's still (`frontierOf`).
    */
   open?: boolean;
+  /**
+   * The found weapons the account has revealed, by id: the reveal flag of the save (GAME-PLAN-exact-rules.md
+   * l.71, E3: revealed is not bought), handed on as `Kept.revealed` hands it (O2049; the lead's order of
+   * Dec 8, 2026, 8:57 AM MT: "the fact whether a found weapon is revealed ... handed to the Land view"), for
+   * the seal's icon of LR418 (game-plan/LEAD-RULINGS.md l.541) and the row `menu.land.found_named`
+   * (game-plan/GAME-PLAN-text.md l.431). The fact alone: which level finds which weapon is the rules'
+   * (src/sim/cards `REVEAL_SCHEDULE`), and this file binds nothing to it yet.
+   * PICK (LEAD-RULINGS.md l.541 says what the seal shows, not how the view names it): the key stands only
+   * where the account has revealed a weapon; not named, none, as `Kept.revealed` itself. A view of an account
+   * with none revealed is so the view it was. Read by `revealedIn`. Undone by naming the key always.
+   */
+  revealed?: readonly string[];
 }
+
+/** The found weapons a view holds as revealed, by id; none where the view names none. */
+export const revealedIn = (view: Pick<LandView, 'revealed'>): readonly string[] => view.revealed ?? [];
 
 const levelsOf = (code: string): number[] => (LANDS_KEPT.find((l) => l.code === code)?.levels ?? []).map((l) => l.level);
 /**
@@ -411,7 +426,9 @@ export const bind: Binder = walleted(laid);
 export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
   const land = was?.land !== undefined && levelsOf(was.land).length > 0 ? was.land : openLevel(account).land;
   const cleared = clearsOf(account, land), all = levelsOf(land);
-  const made = { gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!) };
+  // The reveal flags are the account's as it stands now: a view that was hands on its land and its pick, never its flags.
+  const revealed = account.revealed ?? [];
+  const made: LandView = { gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!), ...(revealed.length > 0 ? { revealed: [...revealed] } : {}) };
   return was?.level !== undefined && all.includes(was.level) ? { ...made, level: was.level } : made;
 }
 
