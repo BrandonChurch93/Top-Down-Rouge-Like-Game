@@ -22,6 +22,26 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 137, THE GUARD'S ROW: LAID, THE RED OF MARKS 137 AND 138 IS CURED (Dec 7, 2026; written 10:32 PM MT, clock read 10:32:10 PM)
+
+THE LEAVE: the lead, 10:27 PM MT: "the pen of tests/sim/cards/outside-rides.list.ts is LENT TO YOU BY NAME for
+that ONE row ... as ONE sha over 7f5b366a; no other line of the list and none of the test; on it run
+tests/sim/cards/outside-rides.test.ts, the file of the guard and your list; the row leaves with the file."
+SIGNS A's yes of 10:19 PM MT stands beside it.
+THE SHA: `4cce086a9abccbb5a32f4322f39e45c24ed04d32`, its one parent `7f5b366a3a58081a444815b01484fa21bab181fd`:
+four lines added to the list (the row of `src/world/marks/dev/status-lay.ts`, sets boss, between rides-cover.mjs
+and trail-lay.ts), nothing else.
+MEASURED on that tree before the commit, each alone and niced, nothing beside it:
+tests/sim/cards/outside-rides.test.ts 51 passed / 0 failed / 0 skipped; the list, 206 files, 3,519 passed /
+0 failed / 0 skipped, 179.00 s; tsc exit 0. NOT RUN on it: build (no file of the build changed), the whole
+`npm test`. Free space 7,066 MB before the list.
+THE BRANCH: MARKS 138's two commits were pushed (10:26 and 10:27 PM MT) before the lead's word came, so the
+row's sha is taken in by a merge, `40851f850bbf11d1786a1443dc19b86eacad50ae`. On the merged tree: five files
+(the guard, status-bar-row, limits, no-clock, engine-math) 168 passed / 0 / 0; the list NOT RUN on the merged
+tree (it differs from the row's tree by MARKS 138's script, text, sheet and report alone).
+WHAT THE SECTIONS BELOW SAY OF THIS RED ("NOT LAID", "1 FAILED") was true at their writing and is left as written.
+
+
 ## MARKS 138: THE ROW UNDER A BOSS'S BAR ON THREE GROUNDS (GRASS, PALE, DARK), ONE SHEET; NO CODE OF THE MARK CHANGED; DEV ALONE (Dec 7, 2026; written 10:26 PM MT, clock read 10:26:53 PM)
 
 THE ORDER: none given; my own next row, named to the lead at 10:21 PM MT in the mail of MARKS 137 (his word of
