@@ -4,6 +4,32 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 121: LAW 3 HELD ON A LANE'S ROUND ENDS AND ROUND CORNERS; A TEST ALONE; DEV ALONE (Dec 7, 2026; written 5:05 PM MT, clock read)
+
+The row I named in the mail of MARKS 120 ("the clause of law 3 for a lane's round ends, red first if it
+counts any, dev alone"). Branch agent/world-marks-slivers, over MARKS 120 e8b31e4c5921b4bba7a40cfc130849c8267a31a7
+(main NOT merged). RIDES NOWHERE. No file of the game moves.
+
+THE REVS, each with the trailer:
+- 4f5d393a9d tests/world/marks/edge-fade-ring-pixels.test.ts: a lane with round ends and a lane with square
+  ends (its corners are rounds), the body about the lane's far end; 12 clauses more.
+- this commit: this section.
+
+IT COUNTED NONE on the cure's tree: the clauses were GREEN at once, so this rev is NOT red first. That
+they can be red: MEASURED by one run of the file with the cure undone by hand (edge-fade.ts, roundOf giving
+null; restored after, git diff empty): 36 of 37 red, the lane's twelve among them; stray pixels over the
+four places of the body: round ends 83 to 85 on the computer, 131 to 132 on the upright phone; square ends
+60 to 66 and 85 to 91.
+
+MEASURED on 4f5d393a9df5a14e71590261bfdbbb34397c2616, each run alone, niced, nothing beside it: the quick
+list 194 files, 3,424 passed / 0 failed / 0 skipped (186 s; 12 more than MARKS 120's 3,412); tsc exit 0
+(on the same files before the commit); build exit 0. Free space 9.7 GB.
+NOT RUN: the whole npm test; any ride; any film; no still and no sheet was made for this rev.
+
+NOT DONE: a still of a body on a lane's round end before and after (the count above is the reader's, by
+outlines; no drawn picture); a card's round corners in the game itself; all rows of MARKS 120's list.
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,455 at the writing. PICKS: 0.
+
 ## MARKS 120: THE CURE OF LAW 3: A CUT RING'S LINES LAID ON THE RING'S OWN CORNERS; GREEN; DEV ALONE (Dec 7, 2026; written 4:56 PM MT, clock read)
 
 The lead's word of 4:09 PM MT on MARKS 119 (Q1 YES): "build the cure dev alone on your branch, red to green,
