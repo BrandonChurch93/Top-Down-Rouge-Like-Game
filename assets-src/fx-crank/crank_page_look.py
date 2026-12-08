@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """THE QUARRELMASTER'S CRANK GLINT, WIRED: THE DEV PAGE ASKS THE GAME'S OWN LINE. A LOOK, read from the drawn pictures; no sheet.
 
+PROOF OF A LOOK MADE, KEPT AS IT WAS; IT DOES NOT RUN ON THIS TREE: the dev draft C it holds the game's glint against (src/world/effects/dev/crank.ts) is gone
+by the lead's ruling of Dec 7, 2026, 6:10 PM MT ("THE OFFERS ARE CLOSED"). MEASURED on d20de5d1de9e25994825697b6910accd46614d0e (its measures' file says so);
+the pictures it reads were drawn last by 5cf21056ec819af72e9488b927bc7ffaa70e67c5 (STATED: not run again there). The look that stands in its place on this
+tree: crank_wired_look.py.
+
 Since the giants' painter's bd602b0d (the lead's ruling of Dec 7, 2026, 4:57 PM MT, way B) the Quarrelmaster's body names the glint as its `over` and the
 game's own line lays it. The page's way `built` laid the game's painter of the glint by hand after that line: twice the glint. The page's cure (dev.ts,
 crankWrap): under `built` the game's own line alone; under every other way the body with the hook off (a stand-in of the page: the game as it was before

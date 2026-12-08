@@ -5,6 +5,10 @@ THE QUARRELMASTER'S CRANK GLINT: ONE SHEET BEFORE ANY BUILD (the lead's order of
 handle spins by itself with a fast ratchet clatter and a glint on the gear, for `quarrel.crank_wind_s` = 1.0 s. While it spins the Quarrelmaster cannot leap."
 The glint is a draft on the dev page (src/world/effects/dev/crank.ts, three offers); nothing of the game. No take: the one piece is the steel part's kept glint.
 
+PROOF OF A SHEET MADE, KEPT AS IT WAS; IT DOES NOT RUN ON THIS TREE: the dev draft it draws (src/world/effects/dev/crank.ts, the offers A, B, C) is gone
+by the lead's ruling of Dec 7, 2026, 6:10 PM MT ("THE OFFERS ARE CLOSED"). MEASURED on f634ddd05cdd356b3ccd216b8ef6452a52110d99 (its measures' file says so);
+the draft and the page's ways that laid it stood last in 5cf21056ec819af72e9488b927bc7ffaa70e67c5 (STATED: not run again there).
+
 THE STILLS (still.mjs --crank: one ride of the page a window, level 1.4, a real fight of the rules; on each tick seven whole pictures: `bare` the game as it is,
 the offers `A` `B` `C`, `twin` the same body with the handle half a turn on and no glint, `bareoff` the game as it is under the player's Flashing off, `off` the
 offer C under Flashing off):
