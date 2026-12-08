@@ -98,6 +98,14 @@ function moveBy(el: LayoutElement, from: LayoutElement, to: LayoutElement): void
   el.box = [el.box[0]! + tx - fx, el.box[1]! + ty - fy, ...el.box.slice(2)];
 }
 
+/** The box of `to`'s size about the middle of `el`'s own box: `el`'s own box where either has none. */
+function about(el: LayoutElement, to: LayoutElement): LayoutElement['box'] {
+  if (!el.box || !to.box) return el.box;
+  const [x, y] = centre(el);
+  const [w, h] = [to.box[2]!, to.box[3]!];
+  return [x - w / 2, y - h / 2, ...to.box.slice(2)];
+}
+
 /**
  * The lane's seals for a save whose next level to win is `frontier`, with `selected` shown in the panel:
  * each seal takes the look of a sample seal of its state (cleared before the frontier, current on it, locked
@@ -122,7 +130,12 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number)
     const model = sample.get(want);
     if (model === undefined) continue;
     const badges = kids(seal).filter((k) => / badge$/.test(k.name));
-    const { box, name } = seal;
+    const { name } = seal;
+    // The look's own size about the seal's own middle (the lead's ruling of Dec 7, 2026, 10:47 PM MT): what
+    // stands on the sample is laid for the sample's size, and a file may lay one look larger than another.
+    const box = about(seal, model.el);
+    // A badge is the seal's own and keeps its place in the window: it is laid from the seal's corner, which moved.
+    if (seal.box && box) for (const b of badges) if (b.box) b.box = [b.box[0]! + seal.box[0]! - box[0]!, b.box[1]! + seal.box[1]! - box[1]!, ...b.box.slice(2)];
     const loose = seal as Loose;
     for (const k of Object.keys(loose)) delete loose[k];
     Object.assign(loose, structuredClone(model.el), { box, name });

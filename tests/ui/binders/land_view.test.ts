@@ -78,7 +78,9 @@ describe('the binder of the Land view', () => {
       expect(seals.size).toBe(land.levels.length);
       for (const [n, seal] of seals) {
         expect(seal.state).toBe(n < frontier ? state.cleared : n === frontier ? state.current : state.locked);
-        expect(seal.box).toEqual(sample.get(n)!.box); // a seal keeps its place
+        // A seal keeps its place by its middle: its size is its look's (the lead's ruling of Dec 7, 2026, 10:47 PM MT;
+        // tests/ui/binders/land_view-seals.test.ts holds the sizes). This line held the whole box until then.
+        centre(seal).forEach((v, i) => expect(v).toBeCloseTo(centre(sample.get(n)!)[i]!));
         // Its number is its own, on itself or on its number child.
         const number = seal.text ?? seal.children!.find((k) => / number$/.test(k.name))!.text;
         expect(number).toBe(String(n));
