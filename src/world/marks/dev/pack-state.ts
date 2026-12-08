@@ -249,6 +249,8 @@ export interface Asked {
    * are as they were.
    */
   pips?: 'foot' | 'corner' | 'under';
+  /** Of the lay `status` with `pips`: the pips' look (status.ts, STATUS_PIP_LOOKS; MARKS 136: two offers for the pale ground); left out, the working one. */
+  pipLook?: 'plain' | 'wide' | 'blue';
   /**
    * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
    * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);

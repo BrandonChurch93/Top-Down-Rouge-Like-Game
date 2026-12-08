@@ -344,7 +344,9 @@ export function layStatusPicture(sink: Pick<WorldSink, 'add' | 'picture'>, look:
  * at `status_chill_stacks_to_freeze` stacks the foe Freezes), read by name.
  * WHO SAYS THE STACKS: no word of the rules does yet (Enemy.shown names the status and no count); they are
  * handed by who knows them. None handed: no pip, the mark as it was.
- * THREE WAYS stand here until the lead's look picks one (his word of Dec 5, 2026, 3:56 AM MT: a sheet first):
+ * THREE WAYS stand here (the lead's word of Dec 5, 2026, 3:56 AM MT: a sheet first). HIS LOOK of Dec 7, 2026,
+ * 9:35 PM MT: `corner` is the working way on the dev page; the two others stay until he says they leave (the
+ * script of the six landed sheets reads their stills):
  * `foot`: a row of pips on the middle of the box's foot, over the flake's lower arm; the flake whole.
  * `corner`: the pips in the box's lower corners, from the left; the flake whole.
  * `under`: the row of `foot`, and the flake made smaller over it, its head where it was: nothing overlaps.
@@ -370,6 +372,11 @@ export const STATUS_PIP_LOOKS = ['plain', 'wide', 'blue'] as const;
 export type StatusPipLook = (typeof STATUS_PIP_LOOKS)[number];
 export const STATUS_PIP = { r: 0.07, room: 0.03, way: 'corner', look: 'plain', wideR: 0.1, blue: 0x0b8bda } as const satisfies { r: number; room: number; way: StatusPipWay; look: StatusPipLook; wideR: number; blue: number };
 
+/** A pip's own radius and its middle's tone in a look; a word that is no look is the plain one. */
+function pipOf(look: StatusMarkLook, pip: StatusPipLook): { r: number; colour: number } {
+  return { r: pip === 'wide' ? STATUS_PIP.wideR : STATUS_PIP.r, colour: pip === 'blue' ? STATUS_PIP.blue : STATUS_MARK[look].mid };
+}
+
 /** The most pips a mark of this look may carry: Chill's, one fewer than the stacks at which a foe Freezes; no other mark carries one. */
 export function statusPipMost(look: string): number {
   if (look !== 'chill') return 0;
@@ -390,23 +397,22 @@ export function statusPipCount(look: string, stacks: unknown): number {
  * lifts its foot clear of the pips by `room`.
  */
 export function statusPipFit(look: string, count: number, way: StatusPipWay, pip: StatusPipLook = STATUS_PIP.look): { k: number; dy: number } {
-  void pip;
   if (way !== 'under' || !isStatusMark(look) || !(count >= 1) || statusPipMost(look) === 0) return { k: 1, dy: 0 };
   const box = statusMarkBox(look);
   const high = box.y1 - box.y0;
-  const band = (STATUS_PIP.r + STATUS_MARK.rim) * 2 + STATUS_PIP.room;
+  const band = (pipOf(look, pip).r + STATUS_MARK.rim) * 2 + STATUS_PIP.room;
   const k = high > band ? (high - band) / high : 1;
   return { k, dy: box.y0 * (1 - k) };
 }
 
 /** The pips of a mark of this look that carries `count` of them, in the mark's box: under each its outline, over it its fill. */
 export function statusPipParts(look: string, count: number, way: StatusPipWay, pip: StatusPipLook = STATUS_PIP.look): readonly StatusPart[] {
-  void pip;
   const most = statusPipMost(look);
   const n = Math.min(most, Math.floor(count));
   if (!isStatusMark(look) || !(n >= 1)) return [];
   const box = statusMarkBox(look);
-  const outer = STATUS_PIP.r + STATUS_MARK.rim;
+  const { r, colour } = pipOf(look, pip);
+  const outer = r + STATUS_MARK.rim;
   const y = box.y1 - outer;
   const mid = (box.x0 + box.x1) / 2;
   const places: number[] = [];
@@ -420,7 +426,7 @@ export function statusPipParts(look: string, count: number, way: StatusPipWay, p
     for (let i = 0; i < n; i++) places.push(mid + pitch * (i - (n - 1) / 2));
   }
   const b: Build = { under: [], over: [] };
-  for (const x of places) round(b, x, y, STATUS_PIP.r, STATUS_MARK[look].mid);
+  for (const x of places) round(b, x, y, r, colour);
   return [...b.under, ...b.over];
 }
 
@@ -430,10 +436,9 @@ export function statusPipParts(look: string, count: number, way: StatusPipWay, p
  * strength that is none.
  */
 export function layStatusPips(sink: Pick<WorldSink, 'add'>, look: string, x: number, y: number, size: number, stacks: unknown, alpha = 1, way: StatusPipWay = STATUS_PIP.way, pip: StatusPipLook = STATUS_PIP.look): number {
-  void pip;
   const count = statusPipCount(look, stacks);
   if (count === 0 || !(size > 0) || !(alpha > 0)) return 0;
-  const parts = statusPipParts(look, count, way);
+  const parts = statusPipParts(look, count, way, pip);
   for (const p of parts) sink.add(p.shape, x + p.x * size, y + p.y * size, p.sx * size, p.sy * size, p.rot, p.colour, alpha);
   return parts.length;
 }
@@ -459,7 +464,6 @@ export function statusRowOf(shown: readonly string[]): StatusMarkLook[] {
  * holds it and the sink lays pictures (layStatusPicture); absent or false, by code, as before the word.
  */
 export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSink, 'picture'>>, shown: readonly string[], x: number, foot: number, size: number, alpha = 1, pictured = false, stacks: StatusStacks = {}, way: StatusPipWay = STATUS_PIP.way, pip: StatusPipLook = STATUS_PIP.look): number {
-  void pip;
   const row = statusRowOf(shown);
   if (row.length === 0 || !(size > 0)) return 0;
   const pitch = size * (1 + STATUS_MARK.gap);
@@ -471,10 +475,10 @@ export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSi
     const cy = foot - size / 2;
     // A mark that carries pips (Chill's stacks): the mark as its way lays it, then its pips over it.
     const count = statusPipCount(look, handed[look]);
-    const fit = count > 0 ? statusPipFit(look, count, way) : { k: 1, dy: 0 };
+    const fit = count > 0 ? statusPipFit(look, count, way, pip) : { k: 1, dy: 0 };
     if (picture) layStatusPicture({ add: sink.add.bind(sink), picture: picture.bind(sink) }, look, cx, cy + fit.dy * size, size * fit.k, alpha);
     else layStatusMark(sink, look, cx, cy + fit.dy * size, size * fit.k, alpha);
-    if (count > 0) layStatusPips(sink, look, cx, cy, size, count, alpha, way);
+    if (count > 0) layStatusPips(sink, look, cx, cy, size, count, alpha, way, pip);
   });
   return row.length;
 }

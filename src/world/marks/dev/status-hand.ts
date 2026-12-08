@@ -27,7 +27,7 @@ import { drawnTopOver } from '../../../scenes/level/measure';
 import type { State } from '../../../sim/contract/index';
 import { ANY, lookFor, register } from '../../index';
 import { healthTopL } from '../field';
-import { STATUS_MARK, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, type StatusPipWay } from '../status';
+import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, type StatusPipLook, type StatusPipWay } from '../status';
 import { statusStacksOf } from './status-lay';
 import { layShadedRow } from './status-shaded';
 
@@ -38,9 +38,11 @@ let way: StatusWay = 'built';
 /** `picture`: the row from the pictures (status.ts, layStatusRow with its word), where the page entered the cut (pack.ts, statusCut). */
 /** The way Chill's stack pips are laid (status.ts, STATUS_PIP_WAYS), asked by name; `null`: none is laid, the rows as they were. */
 let pips: StatusPipWay | null = null;
+/** The look of those pips (status.ts, STATUS_PIP_LOOKS: the working one, or an offer for the pale ground, MARKS 136), asked by name. */
+let pipLook: StatusPipLook = STATUS_PIP.look;
 /** The row of the body `id`: with its stacks, written by hand (status-lay.ts), where pips are asked. */
 const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number, id: number): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size)
-  : pips === null ? layStatusRow(sink, shown, x, foot, size, 1, way === 'picture') : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture', statusStacksOf(id), pips));
+  : pips === null ? layStatusRow(sink, shown, x, foot, size, 1, way === 'picture') : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture', statusStacksOf(id), pips, pipLook));
 let rows = 0;
 let marks = 0;
 const about = new Map<WorldPainter, WorldPainter>();
@@ -119,10 +121,11 @@ const overHealth: WorldPainter = (it, sink) => {
 };
 
 /** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
-export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null): void {
+export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look): void {
   state = of;
   way = as;
   pips = withPips;
+  pipLook = ofLook;
   if (of === null) return;
   for (const e of of.enemies) {
     const look = bodyLook(e.body).id;

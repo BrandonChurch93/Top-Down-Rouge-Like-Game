@@ -49,6 +49,11 @@ const SHOTS = WALK > 0 ? [...(WALK_BARE ? ['bare'] : []), 'marks', ...(PICTURES 
 // --pips: the stills with Chill's stack pips, a way each (not with --walk: a walker carries no stack by hand).
 const PIP_WAYS = ['foot', 'corner', 'under'];
 if ((a.pips === true || a.pips === 'true') && WALK === 0) for (const way of PIP_WAYS) { SHOTS.push(`marks-pips-${way}`); if (PICTURES) SHOTS.push(`pictures-pips-${way}`); }
+// --pip-looks: the stills of the working way's pips (corner) in each look of a pip (status.ts, STATUS_PIP_LOOKS;
+// MARKS 136: plain, and the two offers for the pale ground), as `marks-pips-corner-look-<look>` (and with
+// --pictures `pictures-pips-corner-look-<look>`); not with --walk.
+const PIP_LOOKS = ['plain', 'wide', 'blue'];
+if ((a['pip-looks'] === true || a['pip-looks'] === 'true') && WALK === 0) for (const look of PIP_LOOKS) { SHOTS.push(`marks-pips-corner-look-${look}`); if (PICTURES) SHOTS.push(`pictures-pips-corner-look-${look}`); }
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
 // `--point-one`: the page at one pixel a point in every window, as it stood before MARKS 132 (pack.ts, `?point=one`), for a proof alone.
 const PAGE = '/src/world/marks/dev/pack.html' + (a['point-one'] === true || a['point-one'] === 'true' ? '?point=one' : '');
@@ -92,8 +97,9 @@ try {
     for (const floor of floors) {
       for (const step of STEPS) for (const shot of SHOTS) {
         const before = await page.evaluate(() => window.packDev.statusHanded());
-        const pips = /-pips-(\w+)$/.exec(shot)?.[1] ?? null;
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}) };
+        const pips = /-pips-([a-z]+)/.exec(shot)?.[1] ?? null;
+        const pipLook = /-look-([a-z]+)$/.exec(shot)?.[1] ?? null;
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
@@ -104,7 +110,7 @@ try {
         // The page lays a row over every body with a word in each picture it draws (a load draws more than
         // one, and not every body stands in the first one's view), and none where no word stands.
         if (shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length) throw new Error(`${file}: the page laid ${handed.rows} rows`);
-        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
         console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
