@@ -2,6 +2,41 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 8:52 PM MT: THE WORDS UNDER A SHADE ARE MEASURED, AND A FAULT OF MY HAND-IN 22b49acf IS MENDED (the lead's order of 7:43 PM MT)
+
+HEAD: see the mail. STANDS ON my hand-in 22b49acf78269d683d88baffa67242321fb887f4 (over trial/t58-cut1 4b557790d5103bb5955f4bfdff0d945d3be4b9aa, over main d84a114ef638213131950148c2f37b699f84ab89); no merge since, the round's one recording e078f4bf is not under it. The whole run's figures are in the mail, not here: this entry was committed before that run, so that the handed sha holds no unmeasured code.
+
+FIRST, THE FAULT OF 22b49acf, MINE (found 8:33 PM MT by the wider measure below; mailed to the lead in one line at 8:50 PM MT with a sheet of three states at true size, proved to differ by script):
+- WHAT A PLAYER SAW: on the iPad the title of the evolution's choice (evolve_fuse_choice, the moments choice_one_evolution "EVOLUTION READY" and choice_two_changes "CHOOSE ONE CHANGE", on header.plate, the three Text sizes: 6 carried files) was set 7.33 px DOWN, its baseline on the gold rule and into the diamond of that rule. Main stands it clear between the crest over it and the diamond under it. Worse than main; not a word of the first ten minutes (a chest's evolution).
+- CAUSE: given its mark, the capitals of a word stand lower in its box than the line the file lays. Ruling (C) took a picture as "under the word" only where it began under the capitals' own baseline; by the new, lower baseline the diamond no longer did, and the room ran on to the foot of the face.
+- WHY MY CHECK OF 22b49acf DID NOT SEE IT: the two moments were in no look of the round's table (52 looks), and the judge, where it did read them, told them 17 px too HIGH by the plate's end, a reading that pointed away from the fault. Both moments are in the table now.
+- THE MEND, red first: 63516a352 RED (two clauses on made plates in tests/ui/words-by-capitals.test.ts: the first red on 22b49acf, "expected 177.5 to be 160"; the second is the bound, red on the first form of the mend, "expected 160 to be 177.5": a plate of the kit laid over the foot of a label, the button of a prompt over 'Reroll' at Text 150, is no end of its room); 199001ee7 the cure, src/ui/strip-words.ts alone (lent), 10 lines in, 2 out: a picture that stood clear under the line as the FILE lays it is under the word still.
+- MEASURED by a walk of every carried file through the composer, before and after (3,435 files, 59,578 words; the probe is deleted): 6 words move, the two titles on the iPad at the three Text sizes, box y 361.33 to 346.5 (main's 354 lays its capitals at 356 to 400; the mend's at 354 or 355 to 399); no other word moves.
+
+THE MEASURE OF THE WORDS UNDER A SHADE (e782c1599):
+- tests/ui/words-middle-inpage.js: under a shade (a filled shape with no piece, part see-through, over the word's whole room, drawn after it) the levels that tell ink from ground are lowered by what the shades leave of the light, and the word's own colour is told THROUGH the shades before it is called lighter or darker than its ground. The base of a block of lines is read on the rows of its last line alone.
+- tests/ui/words-middle.mjs: a word under shades alone is judged as any other; a thing that is no shade, drawn after the word and over its ink, sets it aside ("under a thing drawn over them"), and so does one drawn after the first shade; no ink told under a shade is "under a shade, too dim to read"; what is set aside under a shade is counted apart, by reason.
+- tests/ui/words-middle-looks.json: 96 looks (the 52 of before, 42 with a shade, the 2 of the fault). Each look names `under`: the kinds of container it is there for under a shade. tests/ui/words-middle-page-check.mjs: clause (4), every kind a look names `under` is judged under a shade in a look of its window; `--looks=<file>` for another table.
+- tests/ui/words-middle-looks-shade.json: THE WIDER TABLE, 397 looks (wide 104, iPad 105, upright phone 107, sideways phone 81): the moments that hold a shade with words under it. About a quarter of an hour; not a round's check. It is RED by one known row, below.
+- tests/ui/words-middle.test.ts: 26 clauses (9 new on the verdict of a word under a shade; 7 of them red on 22b49acf's judge).
+
+TWO ERRORS OF THE READING, NOT OF THE GAME, found by it and cured in the measure:
+1. "LEVEL SELECT" on button.gold under the pause's shade read 3 px low: the word's colour was told without the shade over it, so part of the plate's lit face was taken for ink.
+2. teach_second_hand, "Reroll, Banish and Hold use charges. Skip is free." read 27.5 px too high: a short last line under a long one ended the block a line early.
+Also: the figure of a bar ("79 / 100" on bar.health.track) is judged now; the edge of a plate that reaches into a word's room hides nothing unless it meets the ink.
+
+FIGURES SO FAR, STATED (my own runs before the last form of the mend; the mail carries the whole run's):
+- The round's table, 8:10 to 8:13 PM MT: 811 words judged in 94 looks (wide 201, iPad 205, upright 195, sideways 210), 0 off; 217 of them under a shade (61, 53, 50, 53); the 428 of the hand-in all judged with unchanged figures; largest under a shade 2 px.
+- The wider table, 8:16 to 8:32 PM MT: 3,766 words judged (1,287; 1,037; 962; 480), 1,846 under a shade (643; 502; 455; 246); 4 off, NONE under a shade: the two iPad titles (the fault above, mended), teach_second_hand (the reading, cured), and the known row below. Set aside under a shade: 613, 485, 432, 164, by reason in the run's log; "too dim to read" 23 wide, 16 upright, 12 sideways.
+
+KNOWN, NOT CURED:
+- Upright phone, fusion/fusion_m4, "Your mount gains Blightborn and Scorched Earth." on pill.dark.plain.h160 (three lines beside two pictures): 3.1 px too LOW. The same on the base (the file lays the box low); a block with no picture over or under it is left as laid by ruling (A).
+- Level clear under a Dread name of two lines (hud-top.ts, not mine): as before.
+- The tails on a rim at Text 125 and 150: as ruling (B) leaves them; the plates are the kit builder's rows (mailed 6:44 PM MT).
+- Words under a shade "too dim to read" are not judged: they are counted, not passed.
+
+NOT IN THIS SHA: the 104 and the 11 where the readings disagree, the other Text sizes, ACROSS (next, in that order by the lead's word).
+
 ## Dec 7, 2026, 6:37 PM MT: THE CURE OF THE WORDS IN THEIR BOXES (the lead's orders of 1:00 and 1:05 PM MT; Brandon's first point of Dec 5: "Pretty much everything is misaligned inside of its container")
 
 HEAD: see the mail. STANDS ON trial/t58-cut1 4b557790d5103bb5955f4bfdff0d945d3be4b9aa (the round of the tougher foes, over main d84a114ef638213131950148c2f37b699f84ab89), merged under it, never rebased. The whole run's figures stand in the hand-in mail (this entry is committed before that run).
