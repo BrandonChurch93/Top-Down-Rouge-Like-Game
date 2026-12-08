@@ -4,6 +4,265 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE SCENE'S ONE SHA FOR THE ROUND AFTER: THE KEG'S SHADOW JOINED, THE DEAD ITEM'S BIT MADE NARROWER (the lead's orders of Dec 8, 4:21 AM and 4:45 AM MT; written Dec 8, 5:19 AM MT by my clock)
+
+THE HAND-IN: badd7e301b752612846517a67fab5668f74498f4 on scene-dead (pushed as agent/scene-dead). The commit over
+it holds this file alone. Under it, in order over main 17fae1689f179d3a9914e6574024154ef6e00274:
+- the dead item of before, 8993eec9 (its report c05ecf7d): untouched, the giants' painter builds over it;
+- THE JOIN, 04eb3ff01d3018f17faaea1c29feece94b5f6c56: a merge of c05ecf7d and d29dd812, which is the keg's shadow
+  6014d002a6d703d73b8b0e371cde44fa50e1fd4a with its two commits of this report over it. The lead's finding of
+  4:07 AM MT: 6014d002, taken Dec 7 at 5:01 PM, was under no main and no trial head. ONE file met, this report:
+  both sides kept whole, newest on top (MEASURED: no line of either side is lost). model.ts merged by itself.
+- RED, dd43930488afbe1ce88c6c0b90f36ea82e9242cd, and the cure badd7e30: THE BIT ONLY IN THE STAND OPEN.
+
+THE FAULT OF MY 8993eec9, named by the giants' painter at 4:44 AM MT and ruled by the lead at 4:45 AM: the bit on
+the dead item said "the fight was open on it", and a fight is open in an open recovery and in a wall stun too. A
+body killed there stood, and through the freeze of its death it dropped to its knee.
+THE CURE (bodies.ts, BodyMoments.tick, one condition): the scene's memory keeps `open` for the death only where
+the fight is open on the body AND the word of state its living item says is `opening` (STATE_OPENING; saidState
+reads the word as model.ts lays it: the fight's pose where it says one, else the body's own act's). The living
+item's bit is as it was. The field and its values are as before: `flags`, the bit `open` (32), set or not; no
+word of `state` on a dead item. To undo: that one condition.
+WHICH WORDS ARE THE STAND: `opening` alone. A death with the fight open under any other word lays no bit and
+"stays the death of before": recovery, wallStun, and also wrongFoot, graftSplit and earned (the words of a
+signature's earned opening, src/sim/boss/index.ts, showFight). Whether a death in a wrongFoot should lay the bit is
+not mine to say; it is one word more in the condition.
+
+MEASURED (5:19 AM and before, Dec 8):
+- Red first, on dd439304: tests/scenes/level/dead-open.test.ts, 16 tests, 6 failed by their own assertions and 10
+  passed (a death in an open recovery and in a wall stun, and one with no pose of the fight, for a giant, a boss
+  and a lord); tsc 0.
+- On badd7e30: `npx tsc --noEmit -p .` 0. My list (tests/scenes/level, tests/world/effects, no-clock, world-looks,
+  groups, hold-still-reader): 253 files passed; 1,862 passed, 5 expected fail, 3 skipped; 652 s. On the join
+  04eb3ff0 alone, before the red: tsc 0; 253 files, 1,856 passed, 5 expected fail, 3 skipped.
+- `git diff 17fae168 badd7e30 --stat`: 9 files (bodies.ts, kegs.ts, model.ts of the scene; src/world/effects/kegs.ts,
+  the effects' painter's, by his yes of Dec 7, 5:00 PM; four test files; this report). Nothing of
+  src/data/MANIFEST.json, replays, judged, public or config. 12 commits over main, each with the trailer. No ride
+  stored by me.
+- THE 15 JUDGED RIDES, played again on badd7e30 (out/work/scene/judged-join.mjs, my own, git ignores it): every
+  checkpoint the same on all 15. STATED for the 6 of replays/: the two cures move no rule and no data.
+- HOW OFTEN: 19 big bodies killed in those rides; the fight was open on 7; 5 of the 7 said `opening` and lay the
+  bit (the Giant Boar Raider twice, the Ogre, the Warchief, the Badger); 2 lay none now (the Ogre in a wrongFoot
+  and in a wallStun).
+- THE RECORDINGS, of the 37 judged views (31 stills, 6 clips): a dead body with the bit is inside ONE, the arsenal
+  clip (wide, LA1.1; the Giant Boar Raider killed at step 26,371, listed 68 ticks); a dead body of an open fight
+  with no bit is inside none; a keg in the air (a told ring of the Keg Lob inside the view) is inside ONE, the
+  land-1 clip (upright phone, steps 12,210 to 13,410: 120 steps). No still holds either.
+
+WHAT A PLAYER SEES (the lead's yes of 4:21 AM MT, "as it falls out"; STATED, read from the painters' code, no
+picture made by me): in the first ten minutes, on level 1, the Giant Boar Raider killed while he is winded (the
+opening's key, breathing hard) now holds that winded key through the short freeze of the killing hit, where he
+was drawn standing for it; then his death plays as before, until the giants' painter lays his fall. A big body
+killed while it stands in an open recovery or a wall stun stays standing through the freeze, as before 8993eec9.
+And of the keg: the shadow of a keg in the air lies on the ground under the knight and every body, and the keg
+flies over them; before, the shadow was laid over the bodies as a dark blot.
+
+THE SHEET OF DEC 7 (out/work/scene/keg-shadow-sheet.png): it still shows what is built in what it was made to
+show, and not to the byte. MEASURED: the same ride made anew on badd7e30 (shadow-sheet-join.mjs, my own; the
+Badger's fight, seed 1, the knight kept alive: HAND-SET), both windows, 12 stills: the same ticks, the same ring,
+the same items handed to the painter in the same order (the shadow first, then the keg), the same cuts. No still
+is the same to the byte: 9 to 21 of 100 pixels differ; on the upright phone 5 of 6 stills by 3 levels of 255 at
+the most. By my eye, the two rows side by side: the shadow, the keg and their order are the same; thin lines at
+the edges of bodies and of the fence differ, and one small body at the right of the wide cut. NOT SEPARATED: this
+ride read the built pack public/assets (the scratch pack of Dec 7 is gone, and a new one would cost disk), and
+main's art moved between (assets-src of floor-la1, marks, walls-la1, body-common, by `git diff b41cfdef 17fae168`);
+which of the two moved the pixels I did not measure. The sheet was not made anew as a sheet.
+
+A LINE FOR THE CONTRACT (the contract's builder lays it; his eb2598db laid my sentence of 4:03 AM at `state`, and
+it now says more than the code): "A dead body's item says the bit `open` of `flags` where, at the last tick the
+scene saw it alive, its fight was open on it and its living item's `state` was the word `opening` (the fight's
+own body: a giant, a boss, a lord; a death in an open recovery or a wall stun says none); it says no word of
+`state` for it."
+
+NOT MEASURED: `npm run build` on this sha (measured on 8993eec9 alone); a whole `npm test`; the bots; the tests of
+src/world/bodies (the giants' painter's tests/world/bodies/big/death-in-opening.test.ts, in his 1c049174 and not in
+this tree, sets no pose on the fight: he says two of its tests go red over this sha and are his to mend); a kill
+in a ride of the rules inside my test (it sets the demo scene's fight and its pose by hand).
+DISK: the old worktree /tmp/gate-wt removed on the lead's yes (its head c364c169 is on origin/agent/scene-32);
+free 1543 MB.
+
+
+## THE DEAD ITEM OF A BIG BODY SAYS THE BIT OF ITS OPENING (the lead's order of Dec 8, 3:31 AM MT; written Dec 8, 4:03 AM MT by my clock)
+
+THE HAND-IN: 8993eec9c4b3af5ba7af1e96041a2e26c9a32432 on scene-dead (pushed as agent/scene-dead), ONE row over main
+17fae1689f179d3a9914e6574024154ef6e00274. Red first: its parent 1d2738a6d2fed03d0da8e71e571ea1667fe7fdff. The commit
+over it holds this file alone.
+- THE FIELD AND ITS VALUES: `flags`, the bit `open` (FLAG.open, 32, "A boss in its opening"), set or not set. No new
+  field and no line of the item's type (WorldItem, src/contracts/world.ts, the contract's builder's file). The word
+  of `state` is NOT laid on a dead item: it says 'aloft' there alone, as before (the lead's yes of 3:34 AM MT).
+- bodies.ts: the scene's memory of a living body keeps `open` (the fight of the state is open and the body is the
+  fight's own, `enemyId`: the very condition of its living item's bit), looked at once a tick after the tick's
+  events; DeadBody.open is that word at the last tick the scene saw it alive. A part that fell with its boss says
+  none.
+- model.ts, layDead: one line, the bit on the dead item where DeadBody.open is true.
+- WHOSE ITEM: the fight's own body alone, so a giant, a boss and a lord; no other body's item says the bit, living
+  or dead. An opening that began on the very tick of the death is not seen (as a Freeze is not).
+- The scene chooses no pose and paints nothing.
+
+MEASURED (3:36 to 4:02 AM MT):
+- Red first, on 1d2738a6: tests/scenes/level/dead-open.test.ts, 10 tests, 6 failed and 4 passed; tsc 0.
+- On 8993eec9: `npx tsc --noEmit` 0. My list (tests/scenes/level, tests/world/effects, no-clock, world-looks,
+  groups, hold-still-reader): 252 files passed; 1,851 passed, 5 expected fail, 3 skipped; 627 s. `npm run build`
+  0: 996 files, 158,164,031 bytes. `git diff 17fae168 HEAD --stat`: bodies.ts, model.ts and the new test, 3 files;
+  nothing of src/data/MANIFEST.json, replays, judged, public or config. No ride stored by me.
+- THE STORED RIDES: none moves. The 15 rides the judged views name, played again on this tree
+  (out/work/scene/judged-dead-open.mjs, my own, git ignores it): every checkpoint the same on all 15. STATED for
+  the 6 of replays/: the cure moves no rule and no data.
+- HOW OFTEN IT HAPPENS: in those 15 rides 19 big bodies are killed, 7 of them in their opening (the Ogre 3 times,
+  the Giant Boar Raider twice, the Warchief once, the Badger once).
+- THE RECORDINGS: of the 37 judged views that are set (31 stills, 6 clips), none of the stills and ONE clip has a
+  big body dead of its opening on the list inside it: arsenal clip (wide, LA1.1, steps 0 to 44,117), the Giant
+  Boar Raider killed at step 26,371 and listed 68 ticks.
+
+WHAT CHANGES FOR A PLAYER TODAY, STATED (read, no picture made): the big bodies' painters hold, through the short
+freeze of a death, "the pose the body had on that tick" by the item's own words (src/world/bodies/big/big.ts
+l.488; layered.ts l.190, fox.ts l.249 and badger.ts l.336 the same way), and with the bit and no state that is
+the opening's key (big.ts l.403). So from this sha the freeze of a body killed in its opening holds its opening's
+key where it held the standing one; after the freeze the death keys play as before, until the giants' painter
+lays his fall. lord.ts (l.223) and battlement.ts (l.361) do not read the bit on a dead item.
+
+A SENTENCE FOR THE CONTRACT (the contract's builder lays it, not I; src/contracts/world.ts, at `state`, the
+paragraph "On a dead body"): "A dead body's item says the bit `open` of `flags` where its fight was open on it at
+the last tick the scene saw it alive (the fight's own body: a giant, a boss, a lord); it says no word of `state`
+for it."
+
+NOT MEASURED: any picture (no sheet was asked; the pose is the painters'); the tests of src/world/bodies (not my
+list; they lay their own items); a lord or a real giant killed in a ride of the rules in my test (the test sets
+the demo scene's fight by hand: its giant, its boss, its boss with the health class Lord).
+READ ANEW before I began (the order): AGENTS.md in the parts that bind a builder, kit/PROGRESS.md's Status,
+kit/addenda/README.md's last rows, kit/shared/HOUSE-RULES.md's rules. MEASURED: `git diff d84a114e 17fae168 --stat`
+over AGENTS.md, kit/PROGRESS.md, kit/addenda and kit/shared is empty. NOT read whole: kit/PROGRESS.md (2.5 MB) and
+the 48 addenda.
+Free disk: 1,260 MB (1,407 before the fetch).
+
+
+## THE KEG'S SHADOW UNDER THE BODIES (the lead's ruling of Dec 7, 4:20 PM MT; written Dec 7, 4:57 PM MT by my clock)
+
+THE HAND-IN: 6014d002a6d703d73b8b0e371cde44fa50e1fd4a on scene-hoof, ONE row over the scene head b41cfdef (between
+them the report commits dbffb3f7 and c532635e, this file alone). Red first: its parent 9922056999bba1680f1883fc72d365f42e9a5651.
+The commit over it holds this file alone. It rides the round after the tougher foes; this round's scene head stays b41cfdef.
+- model.ts, list: each told ring of the Keg Lob is listed twice where the keg's painter answers. Once with the form
+  `shadow`, right over the last of the danger marks and under every body; once with no form where it was, over
+  every body. The two say the same id, place, size and share of the tell.
+- src/world/effects/kegs.ts (the effects' painter's file, with his yes of 4:24 PM MT; he reads it after): kegLob
+  takes a last word for the part (both, keg, shadow; both where none is named, so his direct calls stand); the
+  painter lays the soft disc alone on the form `shadow`, and the keg, its fuse and its light with no disc on any
+  other form. One line of the register, KEGS untouched, `alone` as it was.
+- src/scenes/level/kegs.ts: KEG_SHADOW_FORM (the painter's word) and isKegShadow.
+- WHAT CHANGES FOR A PLAYER: a keg's shadow no longer darkens the knight, his horse or a foe that stands on the
+  ring; it lies on the ground under them. The keg, the ring and every number of the game are as they were.
+
+MEASURED (4:22 to 4:56 PM MT):
+- Red first, on 99220569: tests/scenes/level/keg-shadow.test.ts and tests/world/effects/kegs.test.ts, 35 tests,
+  5 failed and 30 passed; tsc 0.
+- On 6014d002: `npx tsc --noEmit` 0. My list (tests/scenes/level, tests/world/effects, no-clock, world-looks,
+  groups, hold-still-reader): 252 files passed; 1,845 passed, 5 expected fail, 3 skipped; 655 s. `npm run build`
+  0: 996 files, 158,168,879 bytes. `git diff d84a114e HEAD --stat -- src/data/MANIFEST.json replays public judged`:
+  empty. MANIFEST not moved, no ride moved, no ride stored by me, public/assets not written.
+- THE SHEET (out/work/scene/keg-shadow-sheet.png, git ignores it; sha256 d1eab0f9...; sent with the hand-in):
+  HAND-SET, LA1.3, seed 1, SCRATCH PACK of this tree's parts, the knight held still under the third ring of a Keg
+  Lob; the upright phone (1179 x 2556) and the computer (1920 x 1080); cuts at true size of steps 37, 73, 106,
+  107, 108 (the tell's first, middle and last three steps) and 109 (the step after it lands), the same steps
+  before (on 99220569) and after. The painter was handed one item a ring before, two after (shadow first).
+  Dots of the cut that differ after from before: phone 79, 250, 772, 602, 214, 0; computer 122, 338, 380, 257,
+  115, 0. Looked at: before, the dark disc lies on horse and knight; after, under them on the ring's fill; the
+  keg, its smoke and the burst are the same.
+
+RESTATED TESTS, NAMED:
+- tests/world/effects/kegs.test.ts, one clause: the keg's item of the scene lays no shadow; its shadow is read
+  from the item of the form `shadow`. The painter's own tests of kegLob called directly stand unchanged.
+- tests/scenes/level/kegs-lob-set.test.ts: its count of kegs in the air leaves the shadows out.
+- tests/scenes/level/keg-shadow.test.ts, restated between the red and the cure: a told mark is listed again over
+  the bodies as its line, so "over every mark" is now "after the first mark, and no mark between the shadow and
+  the first body".
+
+PICKS, each with its undo:
+- THE SHADOW'S PLACE: right over the last of the marks (the gust's and the Muster Line's row too), under the
+  knight's weapons' shapes on the ground. To undo: move the one call of kegLobs in model.ts.
+- The shadow is listed wherever the keg's painter answers (one register line; the painter keys on the form). To
+  undo: the form's test in kegPainter.
+- The keg set on the ground and the rolling keg are NOT split (the effects' painter's point d): they are laid
+  among the bodies by their foot, so their disc lies under whatever stands in front. To undo: the same form there.
+
+JUDGED STILLS AND STORED RIDES THAT CHANGE WITH IT:
+- STORED RIDES: 0 of 17 (6 of replays/, 11 of judged/). STATED: a ride holds inputs, the rules' checkpoints and
+  the data's hash; the cure moves no rule and no data. MEASURED for the 5 rides of LA1.5 and LA1.10: played again
+  on this tree, every checkpoint the same.
+- JUDGED STILLS: 0 of the 25 that are set. MEASURED on the rides as they stand (out/work/scene/judged-lob.mjs, my
+  own): none of the 6 stills of LA1.5 and the 1 of LA1.10 has a told ring of the Keg Lob at its step. STATED for
+  the 18 of LA1.1: no Bombardier fights there (src/data/levels.json).
+- ONE CLIP changes: land-1 clip (upright phone, LA1.5, 20 s): 120 of its 1,201 steps have a told ring of the Keg
+  Lob in the view. The other 6 clips that are set are of LA1.1.
+- UNKNOWN: where the views fall once the round of the tougher foes records the rides anew.
+
+NOT MEASURED: the other windows (iPad, sideways phone); the real pack (the sheet is on a scratch pack); a foe on
+the ring (the test holds a body there, the sheet the knight alone); the effects' painter's page of
+src/world/effects/dev/, which shows no shadow under the game's painters until he adds the second item there (his,
+after this sha). Free disk: 1,440 MB.
+
+
+## THE DARK BLOT ON THE PHONE SHEET OF THE HOOF DUST IS THE KEG'S SHADOW (the lead's ask of Dec 7, 4:05 PM MT; written Dec 7, 4:19 PM MT by my clock)
+
+No commit of the tree: a check of my own in out/work/scene/blot-step.mjs (git ignores it), on the tree of b41cfdef.
+MEASURED (4:06 to 4:18 PM MT; the sheet's own ride: phoneUpright, seed 1, scratch pack, 30 steps ridden, then stood):
+- The same pictures: the cuts of steps 0, 40 and 56 as they stand have the sha256 of the sheet's stills
+  (out/work/scene/hoof-a/FACTS.json): bad4c365..., 81638c02..., ac217215....
+- Each picture drawn twice, as it stands and with a painter that lays nothing named for (burst, keg_lob) for
+  that one picture, then put back (0 pixels differ after). The pixels of the cut that differ (at 100 percent):
+  step 0: 151, one oval; step 40: 433, two ovals; step 56: 753, two ovals. Nothing else of the cut differs.
+  The blot of the sheet (right of the horse, steps 40 and 56) is one of the ovals: 329 pixels, then 538; at
+  its darkest 75, then 123 steps of 255 darker than the picture without it. With the painter's line held
+  aside the blot is gone (looked at).
+- STATED (src/world/effects/kegs.ts l.58 to l.63 and l.203, read): the effects' painter lays the keg's shadow
+  on the ring's middle from the throw on, growing and darkening with the share of the tell spent. The item is
+  mine (model.ts, the keg in the air over each told ring of the Keg Lob).
+A FAULT OF THE LOOK NAMED, NOT CURED: the keg's item is laid over every body (my pick: it is in the air), and its
+shadow is laid by that same item, so the shadow lies OVER a body that stands on or in front of the ring's middle.
+MEASURED on the same pictures: step 0, the oval lies on the knight's saddle (up to 52 of 255 darker); steps 40
+and 56, the second oval lies across the horse's fore hooves (up to 41, then 58). The ring is laid where the
+rider is at the throw (game-plan/ENEMIES-bosses.md l.375), so a knight who stands still has it on his horse.
+A cure would be the foot's habit: the shadow as an item of its own under the bodies, the keg over them; it needs
+the effects' painter's line and the lead's word.
+NOT MEASURED: the last ticks of a tell, where the shadow is darkest; the other windows; where the kegs
+themselves are (none is inside these cuts).
+
+
+## THE FOOT LINE OF THE STANDING STONES (the lead's order of Dec 7, 3:47 PM MT; written Dec 7, 4:03 PM MT by my clock)
+
+THE HAND-IN: b41cfdef438841244a67a2e4e423479e5f878e2d on scene-hoof, ONE row over the scene head 7f70de04 (between
+them the report commit 82f8ddfe, this file alone). Red first: its parent 209aa375. The commit over it holds this
+file alone.
+- model.ts, list: each solid of the classes small, medium, long that the picture reaches is listed once more with
+  the form foot, after the ground and before the danger marks, where a painter of its own answers for (solid,
+  class, foot). It says what the stone's own item says (place, radius, class, a long one's half spine).
+- stood-cut.ts: a foot is no standing thing. table.ts: a foot is laid by the painter named for the foot alone,
+  never by the stone's painter of every form and by no stand-in.
+- wall-foot.ts: the three words (STONE_FOOT_FORM, the one word of a foot; STONE_FOOT_CLASSES; isStoneFoot).
+- WHAT CHANGES FOR A PLAYER: nothing today. STATED (src/world/floors/solids.ts l.160 to l.167, read): no painter
+  is registered for the foot of a small, medium or long solid, so the list holds no such item. No judged still
+  and no stored ride changes.
+PICKS, each with its undo:
+- Among the feet: after the feet of the map's walls, before the feet of the raised barriers, in the order of the
+  field's list (the order names the two ends only). Undo: move the block in list.
+- A cleared stone: its foot is listed as long as the stone's own item is, and through the show it says the same
+  `clearedAt` and the same `t` (my reading of "its cleared share handed as on the standing item"). Undo: skip a
+  cleared stone in the block.
+- The pillar has no foot (the order names three classes). Undo: add it to STONE_FOOT_CLASSES.
+MEASURED (my clone, Dec 7, 3:49 PM to 4:03 PM MT):
+- RED on the parent's tree: `npx vitest run tests/scenes/level/stone-foot.test.ts`: 7 tests, 5 failed, 2 passed
+  (the two that pass: the words; no painter, no foot). The red commit holds the three words beside the test, so
+  that tsc is clean on it; it lists no item.
+- On b41cfdef's tree (run before the commit): the same file 7 of 7. `npx tsc --noEmit` exit 0. `npx vitest run
+  tests/scenes/level tests/world/effects tests/no-clock.test.ts tests/app/world-looks.test.ts
+  tests/world/sheets/groups.test.ts tests/sim/boss/hold-still-reader.test.ts` exit 0: 251 files of 251; 1,840
+  passed, 0 failed, 5 expected fail, 3 skipped (1,848); 630.04 s. `npm run build` exit 0: dist/ 996 files,
+  158,168,715 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- MANIFEST NOT moved; replays/ and public/ not moved (`git diff d84a114e b41cfdef --stat -- src/data/MANIFEST.json
+  replays public`: nothing). No ride stored by me.
+NOT MEASURED: a whole `npm test`; the bots; the step script on this sha; a still with a painter of a foot (none
+exists; the tests register their own).
+
+
 ## THE HOOF DUST READS holdStillKept (the lead's order of Dec 7, 3:19 PM MT; written Dec 7, 3:40 PM MT by my clock)
 
 THE HAND-IN: 7f70de04d79e0eb5da6ae539b17130b1ad5c5d16 on scene-hoof, ONE row over the read of Enemy.tougher

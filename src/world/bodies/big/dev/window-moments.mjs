@@ -88,6 +88,9 @@ const BODIES = {
   redcap: { part: 'body-la7-giant-redcap-cutthroat', elite: false, said: 'Giant Redcap Cutthroat' },
   gloamHound: { part: 'body-la7-giant-gloam-hound', elite: false, said: 'Giant Gloam Hound' },
   blackthorn: { part: 'body-la7-giant-blackthorn-knight', elite: false, said: 'Giant Blackthorn Knight' },
+  eyeWheel: { part: 'body-la8-giant-brazen-eye-wheel', elite: false, said: 'Giant Brazen Eye-Wheel' },
+  dawnLancer: { part: 'body-la8-giant-dawn-lancer', elite: false, said: 'Giant Dawn Lancer' },
+  acolyte: { part: 'body-la8-giant-marble-acolyte', elite: false, said: 'Giant Marble Acolyte' },
   warchief: { part: 'body-la1-skull-banner-warchief', elite: false, said: 'Skull-Banner Warchief' },
 };
 for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
@@ -125,9 +128,10 @@ const MOMENTS = [
   { words: 'Hound hit', body: 'hound', hit: true },
   { words: 'Rammer hit', body: 'rammer', hit: true },
   { words: 'Houndmaster hit', body: 'houndmaster', hit: true },
-  // the giants of lands 4, 5 and 7, each in its own level of its land (--level): a tell of any attack of its fight, and its hit
+  // the giants of lands 4, 5, 7 and 8, each in its own level of its land (--level): a tell of any attack of its fight, and its hit
   ...[['Jackal', 'jackal'], ['Skitterer', 'skitterer'], ['Golem', 'golem'], ['Draugr', 'draugr'], ['Stalker', 'stalker'], ['Glacial Ram', 'glacialRam'],
-    ['Redcap', 'redcap'], ['Gloam Hound', 'gloamHound'], ['Blackthorn Knight', 'blackthorn']].flatMap(([word, body]) => [
+    ['Redcap', 'redcap'], ['Gloam Hound', 'gloamHound'], ['Blackthorn Knight', 'blackthorn'],
+    ['Eye-Wheel', 'eyeWheel'], ['Dawn Lancer', 'dawnLancer'], ['Marble Acolyte', 'acolyte']].flatMap(([word, body]) => [
     { words: `${word} giant tell`, body, attack: null, loop: (n) => true, loopWords: 'any loop' },
     { words: `${word} giant hit`, body, hit: true },
     // a hit that lands while the fight rests or walks up: there alone the flinch's own keys show (big.ts, poseAt)
