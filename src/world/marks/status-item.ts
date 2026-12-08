@@ -23,7 +23,7 @@
 import type { WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG, frameInfo } from '../index';
 import { UNTARGETABLE_STRENGTH } from './field';
-import { isStatusMark, layStatusRow, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
+import { isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
 import { STATUS_MARK_LOOKS, type StatusMarkLook } from './status-words';
 
 // THE ORDER OF LOADING: this file is read by index.ts, which the register reads, which status.ts and field.ts
@@ -65,39 +65,43 @@ export function statusItemWords(look: string): StatusMarkLook[] {
 }
 
 /**
- * THE ONE PLACE OF THE SIZE OF A MARK OVER A PLAIN FOE, in points (the lead's ruling of Dec 8, 2026, 11:41 AM
- * MT on the sheets of MARKS 166: "24 px over a plain foe on the computer is the working size from now, in the
- * place of 16 ... The name in src/data is a paper of mine and a piece of the data builders, written after
- * the status; build O2099 with the size read from ONE place of yours so that the name replaces it by one
- * line"). A point of the computer is one of its pixels: the ruling's figure, in points. THE ONE LINE the name
- * replaces is the `return` below: `return settingNumber('<the name>');`. A WORKING SIZE: it stands until
- * Brandon's word. No other line of the marks holds this figure.
+ * THE ONE PLACE OF THE PLAIN SIZE OF A MARK OVER A PLAIN FOE, IN PIXELS OF THE SCREEN (the sink's `pixelL`;
+ * the lead's ruling of Dec 8, 2026, 11:41 AM MT on the sheets of MARKS 166: "24 px over a plain foe on the
+ * computer is the working size from now, in the place of 16 ... build O2099 with the size read from ONE place
+ * of yours so that the name replaces it by one line"; and of 12:35 PM: "the plain size in PIXELS OF THE
+ * SCREEN (the sinks pixelL), 24 ... a painted mark in fewer than 24 pixels of the screen is not known apart").
+ * THE ONE LINE the name of src/data replaces (his addendum 050) is the `return` below:
+ * `return settingNumber('<the name>');`. A WORKING SIZE: it stands until Brandon's word. No other line of the
+ * marks holds this figure.
  */
-export function statusPlainSizePt(): number {
+export function statusPlainSizePx(): number {
   return 24;
 }
 
 /**
- * THE SIZE OF A MARK OF THE ROW over a body of `form`, in L at this picture (the lead's working rule of Dec
- * 8, 2026, 8:06 AM MT, said again in his order of 8:57 AM: "over a PLAIN foe the lesser of the marks own
- * size and the chips size ...; elites and giants the plans 0.40 L; no lesser floor on the phones"; and his
- * ruling of 11:41 AM: the size over a plain foe is no longer the chip's of the HUD but statusPlainSizePt):
+ * THE SIZE OF A MARK OF THE ROW over a body of `form`, in L at this picture (the lead's ruling of Dec 8,
+ * 2026, 12:35 PM MT, "with no word of a device in it: over a plain foe the mark is the LESSER of the marks
+ * own size and THE GREATER of (a) the chips size by its name in points and (b) the plain size in PIXELS OF
+ * THE SCREEN ... No pixel handed: the chips size alone. No point handed: the marks own, as now. Elites and
+ * giants: the marks own, as now"):
  *  - a form of `whole`: the mark's own size (statusMarkSizeL: the plan's `status_icon_L`, never under its
  *    floor on the screen `status_icon_min_pt`);
- *  - every other form: the lesser of that and statusPlainSizePt() points. That size is no less than the
- *    floor (tests/world/marks/status-item.test.ts holds it), so the lesser never falls under the floor: on
- *    the phones at their widest view the floor is the size of both.
- * MY PICK, asked of the lead in the hand-in of MARKS 167: the ruled size is laid in POINTS, as the floor and
- * the chip are, so on the iPad (two pixels a point) a plain foe's mark is the lesser of the mark's own and
- * twice the computer's pixels. To undo: the size in points times the point of the computer alone.
+ *  - every other form: the lesser of that and the greater of the chip's size of the HUD (statusChipSizeL:
+ *    `hud_status_chip_pt`, in points) and statusPlainSizePx() pixels of the screen. The two halves, as he
+ *    said them: under the plain pixels a painted mark is not known apart; over them the chip's points keep a
+ *    pack's marks from piling. So a screen of one pixel a point has the plain pixels; one of two or three
+ *    pixels a point the chip's size, or the mark's own where that is less (the phones at their widest view:
+ *    the floor is the size of both). The chip's points are no fewer than the floor's, so the lesser never
+ *    falls under the floor (tests/world/marks/status-item.test.ts holds it in every judged window).
  * A list drawn for no screen (no point handed) knows no point: the mark's own size.
  * To undo the whole rule: this function gives statusMarkSizeL for every form.
  */
-export function statusItemSizeL(sink: Pick<WorldSink, 'pointL'>, form: string): number {
+export function statusItemSizeL(sink: Pick<WorldSink, 'pointL' | 'pixelL'>, form: string): number {
   const mark = statusMarkSizeL(sink);
   if ((STATUS_ITEM.whole as readonly string[]).includes(form)) return mark;
-  const point = sink.pointL && sink.pointL > 0 ? sink.pointL : 0;
-  const plain = statusPlainSizePt() * point;
+  if (!(sink.pointL !== undefined && sink.pointL > 0)) return mark;
+  const pixels = sink.pixelL !== undefined && sink.pixelL > 0 ? statusPlainSizePx() * sink.pixelL : 0;
+  const plain = Math.max(statusChipSizeL(sink), pixels);
   return plain > 0 && plain < mark ? plain : mark;
 }
 

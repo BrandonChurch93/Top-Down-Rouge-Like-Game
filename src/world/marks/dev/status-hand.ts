@@ -77,8 +77,9 @@ export const FOE_SIZE_TIMES: Readonly<Record<string, number>> = { 'chip-half-mor
  * (the page's `foeSize`; tests/world/marks/status-foe-size.test.ts holds it):
  *  - no word, or one the page does not know: the mark's own size (statusMarkSizeL: the plan's, with its floor),
  *    as every sheet before MARKS 163 was made;
- *  - `game`: THE GAME'S OWN RULE (status-item.ts, statusItemSizeL: since MARKS 167 the ruled size over a plain
- *    foe, statusPlainSizePt), so that the page and the game cannot part;
+ *  - `game`: THE GAME'S OWN RULE (status-item.ts, statusItemSizeL: since MARKS 169 over a plain foe the lesser
+ *    of the mark's own and the greater of the chip's points and statusPlainSizePx pixels of the screen), by
+ *    the point AND the pixel of the sink the page hands, so that the page and the game cannot part;
  *  - `chip` (MARKS 163; the lead's order of Dec 8, 2026, 6:57 AM MT: "the row at 16 pixels for plain foes"),
  *    over a plain foe alone: the chip's size of the HUD (status.ts, statusChipSizeL: `hud_status_chip_pt`, by
  *    name) where that is less than the mark's own. It WAS the game's rule from MARKS 165 to MARKS 166 and was
@@ -87,7 +88,7 @@ export const FOE_SIZE_TIMES: Readonly<Record<string, number>> = { 'chip-half-mor
  *    word is the chip's again, by the chip's own name;
  *  - a word of FOE_SIZE_TIMES, over a plain foe alone: the chip's size times the sheet's own.
  */
-export function statusFoeSizeL(sink: Pick<WorldSink, 'pointL'>, form: string, plain: string | undefined = foeSize): number {
+export function statusFoeSizeL(sink: Pick<WorldSink, 'pointL' | 'pixelL'>, form: string, plain: string | undefined = foeSize): number {
   if (plain === 'game') return statusItemSizeL(sink, form);
   const mark = statusMarkSizeL(sink);
   if (plain === undefined || (STATUS_ITEM.whole as readonly string[]).includes(form)) return mark;
@@ -167,7 +168,7 @@ const plains = new Map<WorldPainter, WorldPainter>();
  * huddle): every living body whose row stands over it and whose marks are of this size. The body being drawn
  * with the place of its item; the others where the rules have them (a HELD picture: the same).
  */
-function rowsAlone(of: State, sink: Pick<WorldSink, 'pointL'>, size: number, it: WorldItem | null, painter: WorldPainter | null, plain: string | undefined = foeSize): HuddleRow[] {
+function rowsAlone(of: State, sink: Pick<WorldSink, 'pointL' | 'pixelL'>, size: number, it: WorldItem | null, painter: WorldPainter | null, plain: string | undefined = foeSize): HuddleRow[] {
   const rows: HuddleRow[] = [];
   for (const e of of.enemies as readonly Enemy[]) {
     if (!e.shown || statusRowOf(e.shown).length === 0 || rowStands(of, e.id, e.form) !== 'over-body' || statusFoeSizeL(sink, e.form, plain) !== size) continue;
@@ -192,7 +193,7 @@ function rowsAlone(of: State, sink: Pick<WorldSink, 'pointL'>, size: number, it:
  * (`joined`: the offer, dev/status-huddle.ts), at the size the page lays a body's marks at (`plain`: the
  * offer of a size over a plain foe, as `foeSize`; none, the mark's own). Where each body is drawn (drawnAt).
  */
-export function statusRowsLaid(of: State, sink: Pick<WorldSink, 'pointL'>, joined: boolean, plain?: string): ChaseRow[] {
+export function statusRowsLaid(of: State, sink: Pick<WorldSink, 'pointL' | 'pixelL'>, joined: boolean, plain?: string): ChaseRow[] {
   const sizes = new Set<number>();
   for (const e of of.enemies as readonly Enemy[]) if (e.shown && statusRowOf(e.shown).length > 0 && rowStands(of, e.id, e.form) === 'over-body') sizes.add(statusFoeSizeL(sink, e.form, plain));
   return [...sizes].flatMap((size) => chaseRows(rowsAlone(of, sink, size, null, null, plain), size, joined, way === 'picture', pipLook));

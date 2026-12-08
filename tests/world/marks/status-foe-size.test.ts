@@ -1,8 +1,9 @@
 // MARKS 168: THE DEV PAGE'S WORDS FOR THE SIZE OF A MARK OVER A PLAIN FOE (src/world/marks/dev/status-hand.ts,
 // statusFoeSizeL; the page's `foeSize`).
 //
-// Since MARKS 167 the game's rule over a plain foe is no longer the chip's size of the HUD but the ruled size
-// (status-item.ts, statusPlainSizePt; the lead's ruling of Dec 8, 2026, 11:41 AM MT). The page's word `chip`
+// Since MARKS 167 the game's rule over a plain foe is no longer the chip's size of the HUD alone (status-item.ts;
+// the lead's rulings of Dec 8, 2026, 11:41 AM MT and, MARKS 169, of 12:35 PM: the lesser of the mark's own and
+// the greater of the chip's points and statusPlainSizePx pixels of the screen). The page's word `chip`
 // had been laid by the game's rule "so that the page and the game cannot part"; with the ruling it gave the
 // ruled size, and the sheet of MARKS 166 (dev/status-size-still.mjs: `chip`, `chip-half-more`, `chip-twice`,
 // the mark's own) could no longer be made again as it was mailed: its first size and its second were one
@@ -14,7 +15,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { FOE_SIZE_TIMES, statusFoeSizeL } from '../../../src/world/marks/dev/status-hand';
 import { statusChipSizeL, statusMarkSizeL } from '../../../src/world/marks/status';
-import { STATUS_ITEM, statusItemSizeL } from '../../../src/world/marks/status-item';
+import { STATUS_ITEM, statusItemSizeL, statusPlainSizePx } from '../../../src/world/marks/status-item';
 import { READ_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -31,6 +32,10 @@ const MOST = Math.max(...Object.values(FOE_SIZE_TIMES));
  * point so small that the chip times that multiple is half the plan's size.
  */
 const SMALL_POINT = { pointL: proseNumber('status_icon_L') / (settingNumber('hud_status_chip_pt') * MOST * 2) };
+/** That screen with its pixel handed, one pixel a point as the computer's: the plain pixels are more than the chip's there. */
+const SMALL_SCREEN = { ...SMALL_POINT, pixelL: SMALL_POINT.pointL };
+/** And with two pixels a point, as the iPad's: the chip's points are more pixels than the plain size there. */
+const SMALL_TWICE = { ...SMALL_POINT, pixelL: SMALL_POINT.pointL / 2 };
 /** A screen where the mark stands at its floor and the chip is more than it, as a phone at its widest view. */
 const LARGE_POINT = { pointL: proseNumber('status_icon_L') / settingNumber('status_icon_min_pt') * 2 };
 
@@ -63,9 +68,17 @@ describe('MARKS 168: the dev page\'s words for the size of a mark over a plain f
     for (const form of WHOLE) for (const w of words) expect(statusFoeSizeL(SMALL_POINT, form, w), `${form}, ${w}`).toBe(statusMarkSizeL(SMALL_POINT));
   });
 
-  it('`game`: the game\'s own rule (status-item.ts, statusItemSizeL) over every form, so that the page and the game cannot part', () => {
-    for (const sink of [SMALL_POINT, LARGE_POINT, {}]) for (const form of [...WHOLE, ...PLAIN]) expect(statusFoeSizeL(sink, form, 'game'), form).toBe(statusItemSizeL(sink, form));
-    for (const form of PLAIN) expect(statusFoeSizeL(SMALL_POINT, form, 'game'), form).not.toBeCloseTo(statusFoeSizeL(SMALL_POINT, form, 'chip'), 12);
+  it('`game`: the game\'s own rule (status-item.ts, statusItemSizeL) over every form, by the point and the pixel the page hands, so that the page and the game cannot part', () => {
+    for (const sink of [SMALL_POINT, SMALL_SCREEN, SMALL_TWICE, LARGE_POINT, {}]) for (const form of [...WHOLE, ...PLAIN]) expect(statusFoeSizeL(sink, form, 'game'), form).toBe(statusItemSizeL(sink, form));
+    for (const form of PLAIN) {
+      // MARKS 169: one pixel a point: the plain pixels, more than the chip and under the mark's own; two pixels a point, or no pixel handed: the chip's.
+      expect(statusPlainSizePx(), 'the plain pixels are more than the chip\'s points').toBeGreaterThan(settingNumber('hud_status_chip_pt'));
+      expect(statusFoeSizeL(SMALL_SCREEN, form, 'game'), form).toBeCloseTo(statusPlainSizePx() * SMALL_SCREEN.pixelL, 12);
+      expect(statusFoeSizeL(SMALL_SCREEN, form, 'game') - statusFoeSizeL(SMALL_SCREEN, form, 'chip'), form).toBeGreaterThan(NEAR);
+      expect(statusMarkSizeL(SMALL_SCREEN) - statusFoeSizeL(SMALL_SCREEN, form, 'game'), form).toBeGreaterThan(NEAR);
+      expect(statusFoeSizeL(SMALL_TWICE, form, 'game'), form).toBeCloseTo(statusFoeSizeL(SMALL_TWICE, form, 'chip'), 12);
+      expect(statusFoeSizeL(SMALL_POINT, form, 'game'), form).toBeCloseTo(statusFoeSizeL(SMALL_POINT, form, 'chip'), 12);
+    }
   });
 
   it('a word the page does not know: the mark\'s own size', () => {

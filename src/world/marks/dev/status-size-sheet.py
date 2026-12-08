@@ -519,4 +519,5 @@ def main():
     json.dump({"order": blocks_order["read"], "chipPx": chip_px, "ownL": own_l, "pagePxPerL": loaded["pxPerL"], "ride": measures, "words": read}, open(os.path.join(q.ride, "..", "read-back.json"), "w"), indent=1)
 
 
-main()
+if __name__ == "__main__":
+    main()

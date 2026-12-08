@@ -40,6 +40,8 @@
 //   none            no row (and `none-again` at the end: the proof that a step drawn twice is one picture)
 //   all-<size>      every row, the mark over a PLAIN foe at the chip's size times <size>, or `own`, the mark's own
 //   only-<id>-<size>  with --each: the row of that marked plain body alone, for each inside the clip
+//   ships           as the game ships: no word handed, the size by the painter's own rule (MARKS 169: the sheet
+//                   proves from it which of the sizes the rule gives in that window)
 //   nobodies        with --bodies: no row and no body (the bodies' painters set to nothing, then set back)
 // THIS NEEDS A BUILD THAT IS NEVER COMMITTED: the throwaway hook of dev/status-size-probe.patch.txt in
 // status-item.ts (globalThis.__marksProbe, __marksBodies) on a throwaway union with the scene's piece. On the
@@ -353,6 +355,8 @@ try {
         shots.push(await shot(`all-${size}`, { times: size }));
         if (each) for (const m of f.marked) if (inClip(m)) shots.push(await shot(`only-${m.id}-${size}`, { times: size, only: m.id }));
       }
+      // As it ships: no word handed, the painter's own rule (MARKS 169).
+      shots.push(await shot('ships', {}));
       let bodiesOff = null;
       if (bodies) {
         const st = g.state();
