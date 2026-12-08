@@ -4,6 +4,107 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LEVEL PANEL'S ROWS COMPOSED TO THE LEVEL'S OWN WORDS, O1985 (Dec 8, 2026, 2:48 AM MT, clock read)
+
+The lead's word of Dec 8, 1:56 AM ("YES, YOUR PICK: a row of its own, red first, src/ui/binders/land_view.ts and
+its test alone, the panes rows composed to the levels own words: a boss row as high as its own name, a hidden row
+or block takes no room, what stands under moves up, content_h by the rows end. ONE sha over 50290fbc"), with (i)
+the chest probe as a test and (ii) the MEASURE. Over 50290fbc3f22b1b70541ec2dcf77db7af04b2a14.
+
+THE FAULTS AS FOUND (mailed to the mapper Dec 8, 1:57 AM as faults of look in the first ten minutes, owner me):
+the carried files compose every level panel for three bosses with an event block, and the binder only hid what a
+level does not have, so (a) a one-line name in a row composed for two lines stood a line apart from the next, (b) a
+level with fewer bosses or no event kept the empty room, (c) the pane ended where the file's sample ended, not
+where the level's rows end, (d) a name of two lines stood in a row of one: it did not hold in its box (the red)
+and the page drew it smaller (the stills). The mapper's row is O1985 (his mail of 2:15 AM; he closes it).
+
+THE THREE COMMITS:
+- 138d1c8ddcb7be9047160213d6f53fffda064fe0 RED: new `tests/ui/binders/land_view-rows.test.ts`; 5 failed, 1 passed:
+  "2733 of 8064 boss rows are not as high as their own name", "648 of 2880 panels keep empty room", "576 faults
+  of the rows' places", "2 of 2880 panes do not end where their rows end", "2670 of 8064 boss names do not stand
+  whole in their box, clear of the clock".
+- 64dd3c6df5b11b89b5054700009b76526b09598f GREEN: the cure; 6 passed. Two cases of
+  `tests/ui/binders/land_view-rule.test.ts` amended in the same commit (they held "nothing else moves" for the
+  O1867 event; they now hold "what stands between it and the bosses moves down by what it grew" and "a level that
+  shows another event stands down to its bosses as it stood").
+- de7a46050faa28eafb1c4d6bb56a5f78b5573dde PROOF (i): one case added to `tests/ui/binders/chest-show.test.ts`.
+
+THE CURE (src/ui/binders/land_view.ts alone; `growOwnWords` and `needOf` of src/ui/own-words.ts are called, not
+edited; no carried file is touched):
+- `rowSpare`: the room a boss row keeps over its words is read from the file, before anything is hidden: the least
+  spare (the box's height less the sample's need) of the file's own boss rows.
+- `ownRows`: every shown boss name takes the lines of its own words at the row's own size (never smaller), its box
+  is its need and that spare, and the rows stand one under the other by the room the file composed between them;
+  a hidden row closes its name and its clock. Where the file composes the clock UNDER its name (iPad Text 150,
+  sideways phone Text 150) the clock stays under the name and moves with the name's foot.
+- `closeEvent`: a level with no event hides the event block AND the rule after it; what stands under moves up to
+  where the block began.
+- `ownPane`: the O1867 growth of the event, then the two above, then `content_h = max(the pane's own height, the
+  end of the shown rows)`. `growEvent` is gone (its work is `ownPane`'s).
+PICKS (GAME-PLAN-text.md l.34 "a row or card grows in height"; the files mark the boss rows `own_words`, note
+P2C-72 (a)): (1) the row's room over its words is the least spare of the file's own boss rows, the same for every
+row; (2) a hidden event block hides the `block rule` after it too; (3) `content_h` is the larger of the pane's
+height and the rows' end in every file. This also mends a small fault of the taken O1867 row: it added the event's
+growth to `content_h` even where the rows ended above the pane's foot (the red found 2 of 2880 panes, the first
+level_open_computer_t125, LA8 level 2); (4) a clock composed under its name stays under it. To undo: call
+`shownBy` alone in `laid`.
+
+WHAT THE NEW TEST HOLDS (tests/ui/binders/land_view-rows.test.ts; nothing typed: every land and level of the data,
+all 36 carried files, the binder as the page calls it; 2880 panels, 8064 boss names):
+- a boss row is as high as its own name: its lines are its words', its box is its need and the file's spare;
+- a level keeps no empty room: a hidden row and a hidden block take none;
+- the rows' places: one under the other by the file's room, the clock by its name as composed and in its own box,
+  no clock without its name, what the file composed under the bosses in the same order and room;
+- the pane keeps its own box and ends where its rows end, or at its own foot where they end higher;
+- THE MEASURE (ii): every boss name of every level, the longest of every level among them, stands whole inside
+  its own box (`judge` of the composer's own measure) and clear of its clock (beside it or over it), in the four
+  windows at Text 100, 125 and 150. MEASURED: 8064 names judged, none misses; nothing was made smaller. The
+  longest name of the data, read not typed, is "Dread Gold-Thief on a Sand Strider" (LA4 level 7): 2 lines in
+  every window and Text size, 3 lines on the sideways phone at Text 125. No level and no window fails to hold.
+
+(i) THE HELD PROOF FOR THE KIT (tests/ui/binders/chest-show.test.ts, "the page of the lock never lays the menus'
+large picture of the well where the kit holds the lock's cut"): every file of the lock's moment, the chest of 1, 3
+and 5 places, every count of locks from none to all. MEASURED: 11124 pieces laid, the large well 0 times, the
+lock's cut 264 times. BORN GREEN (a proof, no cure); I turned it red once by a mutation of
+src/ui/binders/chest.ts `layLockWell` (264 large) and put the file back (git diff empty).
+
+MEASURED on de7a46050faa28eafb1c4d6bb56a5f78b5573dde (the code's tree; this report is committed over it and moves
+no file of src/ or tests/):
+- THE LIST (tests/ui, tests/world/kit, git-reads, parts-screens, the app's chest, road, land-gate, review-door and
+  run tests, tests/sim/cards, tests/sim/chests, tests/data/land-rule-names): 363 files: 361 passed, 1 failed, 1
+  skipped; 4390 tests: 4363 passed, 1 failed, 21 expected fail, 5 skipped; 1998 s. Exit 1.
+- THE ONE RED, standing, not mine to cure: tests/tools/parts-screens.test.ts "the committed table is what is read
+  here" (1): parts/SCREENS.md is made anew at the lead's join (his word of Dec 8, 1:56 AM, (1)).
+- `npx tsc --noEmit -p .` 0; `node tools/plan-values.mjs --check` 0; `npm run build` 0; `node
+  src/ui/carry-layouts.mjs --check` 0. src/data/MANIFEST.json is not moved. No ride is stored and none moves
+  (no carried file, no stored picture is touched). No carry and no asked_by moves.
+- Not run: the whole `npm test` (the lead's rule of the disk). Free disk 6187 MB.
+
+THE SHEET (scratch, mailed, not committed): /tmp/one/sheets/rows-before-after.jpg, 3960 x 3372, 2,208,324 bytes,
+53,412,480 bytes decoded; cuts at true size from the game's own page (the dev server gives the account; the walk
+is the road's: World map, the land, Enter, the seal); "before" is the page with land_view.ts of 50290fbc. Five
+pairs, ten stills, no two alike; the script proves each pair differs and that every pixel that differs is
+inside the cut shown: Land 1 level 1 on the sideways phone (72,909 px) and on the upright phone (86,815 px);
+the worst case, Land 4 level 7 on the sideways phone at Text 100 (70,854 px) and Text 125 (49,321 px); Land 1
+level 2, locked, on the sideways phone (101,734 px). I looked at every pair at true size.
+
+WHAT THE STILLS SHOW THAT THE LEAD SHOULD KNOW (the look changes, as ordered):
+- A name that does not fit its box on one line now stands at the row's own size on two lines; before, the page
+  drew it smaller on one line (Land 1 level 2 "Brigand Quarrelmaster", Land 4 level 7 "Dread Jackal Sun-Archer",
+  both on the sideways phone). Nothing is made smaller by this row.
+- STATED (a probe of mine, held by no test): of the 224 boss names of the 80 open panels of each window, the names
+  on two lines or more at Text 100 / 125 / 150: wide 7 / 65 / 154; iPad 58 / 162 / 113; sideways phone 89 / 178
+  (12 of them on three) / 138; upright phone 1 / 38 / 122. The pane scrolls (its rows end under its foot) on, of
+  80 levels: wide 0 / 19 / 74; iPad 37 / 80 / 80; sideways phone 80 / 80 / 80; upright phone 1 / 79 / 80.
+- Where a line breaks is the composer's (src/ui/line-break.ts, not mine): "Dread / Jackal Sun-Archer" and "Dread /
+  Gold-Thief on a / Sand Strider" break after the first word. UNKNOWN whether that is a rule or a fault of look.
+- At Text 125 on the sideways phone the third boss of Land 4 level 7 stands under the pane's fold (the pane
+  scrolls, its bar shows); before it did too.
+
+NOT DONE: the iPad and the wide window are not on the sheet (the test holds them, no still). The whole `npm test`.
+UNKNOWN, not checked: the locked panel shows `menu.land.found_hint` from the carried file and the binder never
+touches it; whether every locked level holds a weapon to find is not checked.
+
 ## O1867: THE LAND RULE'S NAME ON THE LEVEL PANEL (Dec 8, 2026, 1:44 AM MT, clock read)
 
 The lead's word of Dec 8, 12:38 AM ("O1867: YES, a row of its own now, red first, over this head, your file");
