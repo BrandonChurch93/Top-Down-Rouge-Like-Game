@@ -48,13 +48,13 @@
     if (scr.id !== id) return { fault: `shows ${scr.id}/${scr.moment}` };
     const A = grab();
     globalThis.__lastLook = A;
-    const items = JSON.parse(JSON.stringify(globalThis.__composed.items.map((it) => (it.kind === 'text' ? it : { kind: it.kind, rect: it.rect, piece: it.piece, fill: it.fill, alpha: it.alpha, clip: it.clip, turn: it.turn, well: it.well === undefined ? undefined : { piece: it.well.piece, rect: it.well.rect } }))));
+    const items = JSON.parse(JSON.stringify(globalThis.__composed.items.map((it) => (it.kind === 'text' ? it : { kind: it.kind, rect: it.rect, piece: it.piece, art: it.art === undefined ? undefined : true, fill: it.fill, alpha: it.alpha, clip: it.clip, turn: it.turn, well: it.well === undefined ? undefined : { piece: it.well.piece, rect: it.well.rect } }))));
     const sig = JSON.stringify(items);
     if (before === sig) return { dup: true };
     await open(other[0], other[1], false, true);
     await open(id, mo, live, true);
     const B = grab();
-    const same = JSON.stringify(JSON.parse(JSON.stringify(globalThis.__composed.items.map((it) => (it.kind === 'text' ? it : { kind: it.kind, rect: it.rect, piece: it.piece, fill: it.fill, alpha: it.alpha, clip: it.clip, turn: it.turn, well: it.well === undefined ? undefined : { piece: it.well.piece, rect: it.well.rect } }))))) === sig;
+    const same = JSON.stringify(JSON.parse(JSON.stringify(globalThis.__composed.items.map((it) => (it.kind === 'text' ? it : { kind: it.kind, rect: it.rect, piece: it.piece, art: it.art === undefined ? undefined : true, fill: it.fill, alpha: it.alpha, clip: it.clip, turn: it.turn, well: it.well === undefined ? undefined : { piece: it.well.piece, rect: it.well.rect } }))))) === sig;
     globalThis.__noWords = false;
     const W = A.width, H = A.height, a = A.data, b = B.data;
     const texts = items.map((it, n) => ({ it, n })).filter(({ it }) => it.kind === 'text' && /\S/.test(it.text) && it.alpha > 0);

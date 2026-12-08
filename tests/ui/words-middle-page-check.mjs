@@ -56,6 +56,8 @@ const LOOKS = JSON.parse(readFileSync(TABLE ?? at('tests', 'ui', 'words-middle-l
 const register = JSON.parse(readFileSync(at('public', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts;
 const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8')).parts;
 const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8')).weights;
+// The plates whose pictures and words are one group, by screen (the lead's order of Dec 6, 2026, 4:12 PM MT): a picture of the game over such a plate's words ends their room.
+const groups = JSON.parse(readFileSync(at('src', 'ui', 'tail-plates.json'), 'utf8')).groups;
 const judgedWindows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object').map(([name]) => name);
 const windows = WINDOW === 'all' ? judgedWindows.filter((name) => LOOKS[name] !== undefined) : [WINDOW];
 
@@ -126,7 +128,7 @@ for (const name of windows) {
     if (!got.same) { say(false, `${title}: the look with its words and the look without were not composed alike`); continue; }
     opened += 1;
     if (KEEP !== null) appendFileSync(KEEP, `${JSON.stringify({ window: name, screen: look.screen, moment: look.moment, live: look.live === true, ...got })}\n`);
-    const { rows, dim: aside, unread: left } = judge(got, register, edges, faces);
+    const { rows, dim: aside, unread: left } = judge(got, register, edges, faces, groups[look.screen] ?? []);
     for (const word of left) unread.push({ look: title, text: word.text });
     for (const [why, n] of Object.entries(aside)) dim[why] = (dim[why] ?? 0) + n;
     for (const row of rows) {

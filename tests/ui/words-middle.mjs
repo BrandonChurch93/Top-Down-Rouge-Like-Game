@@ -40,9 +40,10 @@ const agreed = (list) => (Math.max(...list) < 0 || Math.min(...list) > 0 ? least
  * The words of one look, judged. `register`: the kit's register's parts; `edges`: the parts of src/ui/part-edges.json.
  * Gives `rows` (one a word or a row of words on a container; `down` the capitals' body from the face's middle, more than
  * 0 too low; `judged` whether the rule judges it down), `aside` (the counts of what is set aside) and `unread` (the words with no ink that the screen
- * shown between the look's two pictures holds too, `look.between`: not drawn anew, so not read).
+ * shown between the look's two pictures holds too, `look.between`: not drawn anew, so not read). `grouped`: the parts the table of groups names for the look's screen
+ * (src/ui/tail-plates.json `groups`).
  */
-export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null)) {
+export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([])) {
   // THE BODY OF THE CAPITALS: of a word on one line, no more rows over its line than a capital of its size and weight stands on (src/ui/face-ink.json `caps`, and the row
   // over them that holds their ink too). A stem of a small letter, the flag of a figure and an accent stand over the capitals and are not counted, as a tail under the line is not.
   // A word the composer tells on several lines is a block: its body runs from its first capitals to its last line, as read.
@@ -61,10 +62,14 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     if (it.piece === undefined || it.piece === null) return (it.fill?.alpha ?? 0) > 0 ? 'shape' : null;
     return register[it.piece.part]?.kind ?? 'piece';
   };
-  const partOf = (c) => (c.piece ? c.piece.part + (c.piece.state ? `.${c.piece.state}` : '') : 'filled shape');
+  const partOf = (c) => (c.piece ? c.piece.part + (c.piece.state ? `.${c.piece.state}` : '') : c.art === true ? 'picture of the game' : 'filled shape');
   const seen = (c) => c.kind !== 'text' && (c.alpha ?? 1) > 0 && ((c.piece !== undefined && c.piece !== null) || (c.fill?.alpha ?? 0) >= SEEN_ALPHA);
   /** The pictures over or under ink that runs from `x0` to `x1` on the rows `y0` to `y1`, on the container `cr` (the thing `j` of the look), of what is drawn before `upto`; `bars`: a bar's parts too. */
-  const picturesOver = (j, upto, x0, x1, y0, y1, cr, bars = false) => items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && p.piece && (bars || !partOf(p).startsWith('bar.')) && area(p.rect) < PICTURE_SHARE * area(cr)
+  // A PICTURE OF THE GAME ON A PLATE OF A GROUP (`grouped`: the parts src/ui/tail-plates.json `groups` names for the look's screen, the mount's plate of Evolution and Fusion,
+  // whose pictures and words are one group by the lead's order of Dec 6, 2026, 4:12 PM MT) is a picture of the plate as a piece of the kit is: over the words it ends their
+  // room (the ruling (C); the page tells such a picture as `art`). On every other container a picture of the game is none of the word's, as before.
+  const onGroup = (j) => items[j].piece !== undefined && items[j].piece !== null && grouped.includes(items[j].piece.part);
+  const picturesOver = (j, upto, x0, x1, y0, y1, cr, bars = false) => items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && (p.piece || (p.art === true && onGroup(j))) && (bars || !partOf(p).startsWith('bar.')) && area(p.rect) < PICTURE_SHARE * area(cr)
     && p.rect.x < x1 && p.rect.x + p.rect.width > x0 && (p.rect.y >= y1 - OFF_PX || p.rect.y + p.rect.height <= y0 + OFF_PX)
     && cr.y - OFF_PX <= p.rect.y + p.rect.height / HALF && p.rect.y + p.rect.height / HALF <= cr.y + cr.height + OFF_PX && cr.x <= p.rect.x + p.rect.width / HALF && p.rect.x + p.rect.width / HALF <= cr.x + cr.width);
   const aside = {};
