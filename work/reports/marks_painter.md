@@ -22,6 +22,95 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 160: EVEN LAID IN THE GAME'S OWN ROW OVER A FOE (status.ts, layStatusRow), RED FIRST; NOTHING WIRED (written 6:05 AM MT Dec 8, clock read; 7,235 working minutes; takes 0 made, 0 kept)
+
+THE ORDER (the lead, 5:48 AM MT Dec 8): "EVEN IS THE WAY of the row over a foe: YES. FOOT is not taken and
+stays an offer in hand ... lay EVEN in the games row first and name the other in one line."
+
+WHAT IT HOLDS
+- `src/world/marks/status.ts`: the ways of a row by name (`STATUS_ROW_WAYS`: `even`, `step`; the working way
+  `STATUS_ROW.way` = `even`); `statusRowBox`, `statusRowRoom`, `statusRowGap` (the box, the room and the one
+  length, moved from the dev page: `dev/status-bar.ts` keeps its three names and asks status.ts);
+  `statusRowPlaces(shown, x, size, pictured, pip, way)`; `layStatusRow` lays at those places and takes the way
+  as its eleventh word. `even`: ONE LENGTH between the ROOMS of two neighbours and the rooms of the row with
+  their middle over the body. `step`: the row before the ruling, kept by name (the ways not picked leave the
+  code after Brandon's pick of the look, not before; the dev page's rows under a boss's bar are built on it).
+- The dev page: the rows under a boss's bar name `step`, so nothing of them moves (MEASURED by the unchanged
+  clauses of tests/world/marks/status-bar-*.test.ts but the two named below; NOT read back from a drawn still
+  of a bar at this rev). `dev/status-foe-row.ts`: `step` and `even` ask the game's row; `foot` stays an offer
+  in hand, rows of one of `step` set down. `status-still.mjs`: `--foe-ways` takes `step` too.
+- `tests/world/marks/status-row-even.test.ts`: six clauses (the names and the one length; `step` kept; the row
+  with no word is `even`, the one length and the rooms' middle over the body in every row of one and more, by
+  code and from the pictures, and no row broader than it was; the lay follows the places; no mark but Chill
+  moves with its stacks; the game's row is the dev page's `even`, the EVEN of the sheet of MARKS 159).
+- `src/world/marks/dev/status-row-stills-same.py`: the read-back from the drawn pictures (below).
+
+RED FIRST: 0456b53b53 (the stub: the names, and the step whatever the way): the quick list 26 files,
+162 passed / 2 failed / 0 skipped. GREEN fec18bbacf: 164 passed / 0 failed / 0 skipped.
+THE GUARDS' BITE, each by an edit of layStatusRow put back (cmp with a kept copy: the same bytes): the marks
+after the first laid a hundredth of the size aside: 3 failed / 3 passed; the others moved with Chill's
+stacks: 1 failed / 5 passed.
+
+OLD CLAUSES CHANGED, each because it held the step as the row with no word (none is thrown away):
+- status-bar-chip, status-bar-row (a clause each): the module's row beside the bar's is named `step`.
+- status-foe-row clause 1: none and a word that is none are the game's own; `step` and `even` the game's row
+  in that way. Clause 5: a row of one is one of `step` (the mark's middle at its place).
+- status-marks "stands side by side": each mark whole at its place of statusRowPlaces, the rooms' middle over
+  the body, and the step's rule (a step and the gap from middle to middle) held of `step`.
+- status-pictures "stands in a row": the places of the game's row from the pictures; between two pictures no
+  less than the one length of the row by code.
+- status-pips (two clauses, five cases): Chill's middle read from statusRowPlaces.
+
+READ BACK FROM THE DRAWN PICTURES (MEASURED, HELD stills of this tree, the widest view, look B, the blue pips,
+from the pictures; 22 stills in out/work/marks/b/row160, not committed):
+`python3 src/world/marks/dev/status-row-stills-same.py --now out/work/marks/b/row160 --was out/work/marks/b/foe159 --windows wide,phoneUpright`, exit 0:
+- the game's own row now and `even` of MARKS 159: 0 pixels not the same, the computer and the upright phone;
+- the game's own row now and `even` by hand now: 0 and 0;
+- `step` by hand now and the game's own row of MARKS 159: 0 and 0;
+- the game's own row now and `step` by hand now: 9,501 pixels not the same on the computer (1920x1080),
+  16,433 on the upright phone (1179x2556).
+So the row the dev page draws with no word is, pixel for pixel, the EVEN the lead looked at on the sheet of
+MARKS 159, and the figures of that sheet stand for it. NO NEW SHEET (a sheet only by the lead's word).
+
+DOES A JUDGED VIEW OR WHAT A STORED RIDE DRAWS MOVE? NO, MEASURED on this tree:
+`rg -l "layStatusRow|statusRowPlaces|statusRowOf|statusRowRoom|statusRowGap|statusRowBox|STATUS_ROW\b" src tools tests`
+names no file outside src/world/marks/ and tests/world/marks/, and no file outside them imports
+src/world/marks/status.ts: nothing of the game calls the row, nothing is wired, and only the dev page of the
+marks draws one. Stored rides: NOT PLAYED. `git diff --stat 17fae168 HEAD -- src/data/MANIFEST.json`: no line
+(MANIFEST does not move).
+AT THE JOIN (UNKNOWN, another seat's head NOT READ): a row built elsewhere that calls layStatusRow with no
+word of a way gets `even` from this sha on; the row before is the eleventh word `step`.
+
+WHAT MOVES ON THE DEV PAGE: every row over a foe of two marks and more; and a lone Burn stands a little aside
+of where it stood (its room is not even about its middle; about 0.18 px on the computer, STATED of a probe).
+Bleed, Chill, Rot and Shock alone stand where they stood.
+
+MEASURED ON THIS TREE (each alone and niced, nothing beside it on the machine):
+- THE LIST (tests/world/marks and the twelve named beside it): 225 files, 3,631 passed / 0 failed / 0 skipped,
+  227.00 s, ended whole (exit 0).
+- tsc exit 0. The build exit 0 (0 outside addresses that could be loaded).
+- The whole npm test: NOT RUN (the lead's word). Free space 5682 MB.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md), of the row now in the game's code, as the sheet of MARKS 159
+showed EVEN: one thing reads as another: no new fault seen; visible seam or edge: the feet of the marks are
+not level (3 px on the computer, 4 on the phone; FOOT, not taken); empty or unfinished area: none new.
+NOT LOOKED AT at this rev: no new sheet was made; the stills were compared by the script, not by eye.
+
+PICKS
+- The one length is the least room the row of `step` leaves between two different marks (statusRowGap): no
+  two marks nearer than the nearest two were, no row broader than it was (the sheet of MARKS 159, ruled YES).
+- `step` stays in the code by name until Brandon's pick (the lead, Dec 7, 10:06 PM MT).
+- The rooms of a row are those of the pips' working way whatever way of the pips is asked, so no mark moves
+  as Chill's stacks grow (MARKS 151, 159).
+
+NOT DONE: nothing wired into scenes; FOOT (an offer in hand); the tops level over a foe (agreed not built);
+the rows of two foes that stand close (my next piece); the pips over a walking foe not mended (ruled); a pale
+ground; motion; the nearest view, the iPad, the sideways phone; a real GPU UNKNOWN (SwiftShader); no test of
+the dev page's own wiring; I record nothing.
+
+NEXT, named in one line: MARKS 161, the rows of two foes that stand close, read back from HELD stills, one
+sheet, on the dev page alone.
+
 ## MARKS 159: THE ROW OVER A FOE WITH THE GAPS EVEN (EVEN), AND WITH THE FEET LEVEL TOO (FOOT): TWO OFFERS, RED FIRST, ON THE DEV PAGE ALONE; ONE HELD SHEET AGAINST THE ROW AS THE GAME LAYS IT (written 5:34 AM MT, Dec 8, 2026, clock read; 7,204 working minutes; takes 0 made, 0 kept)
 
 My own row, named in the mail of MARKS 158 (5:12 AM) under the lead's standing word ("if I have given you no
