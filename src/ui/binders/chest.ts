@@ -282,19 +282,22 @@ function fieldGives(row: LayoutElement, words: LayoutElement, tile: LayoutElemen
  * as the others'; research/round7/compose/look/chest/RULES.md l.111, rule 22, gives the field's step for the
  * page, not for a card: "the picture's field down to two thirds of its painted share and no further"): where a
  * card's field gave room for its lines, every card's gives as much, no further than its own two thirds, so the
- * names of a row stand on one line.
+ * names of a row stand on one line. Returns what each card's field gave for the others' sake: room its own
+ * lines did not ask, which stands bare under them till `stackCards` takes it.
  */
-function evenFields(cards: LayoutElement[], gave: Map<LayoutElement, number>): void {
+function evenFields(cards: LayoutElement[], gave: Map<LayoutElement, number>): Map<LayoutElement, number> {
+  const evened = new Map<LayoutElement, number>();
   const most = Math.max(0, ...cards.map((card) => gave.get(card) ?? 0));
-  if (most <= HAIR) return;
+  if (most <= HAIR) return evened;
   for (const card of cards) {
     const words = rankWords(card);
     const tile = words === null ? undefined : fieldOf(card, words);
     if (words === null || tile === undefined) continue;
     const own = gave.get(card) ?? 0;
     const more = Math.min(most, (boxOf(tile)[H]! + own) * (1 - FIELD_KEEPS)) - own;
-    if (more > HAIR) fieldGives(card, words, tile, more);
+    if (more > HAIR) { fieldGives(card, words, tile, more); evened.set(card, more); }
   }
+  return evened;
 }
 
 /** A line of the rank as an element set as the file sets a stat line. */
@@ -318,7 +321,10 @@ function lineAs(pattern: LayoutElement, line: Line, name: string): LayoutElement
  * missing (game-plan/GAME-PLAN-text.md l.34: "A screen answers in this order: a row or card grows in height
  * ... never smaller type"). No line is set smaller than the file sets it. What a card that grew asks of its
  * page is `stackCards`'.
- * Returns what the card grew by.
+ * Returns what the card grew by; under nought, what its lines ask LESS than its parchment holds, which is not
+ * taken here (the lead's row of Dec 7, 2026, 8:06 PM MT: "the parchment as tall as its words want"; RULES.md
+ * l.113, rule 24: "with no empty parchment"; l.100, rule 11: "cards of one set are one size", so the row
+ * decides, in `stackCards`).
  */
 function layCard(row: LayoutElement, words: LayoutElement, lines: Line[], form: RowForm, file: LayoutFile, grows: boolean, gave: Map<LayoutElement, number>): number {
   const sample = kids(row).filter((k) => k !== words && k.text_key !== undefined);
@@ -357,6 +363,10 @@ function layCard(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
       grew = end + form.pad - foot();
       taller(row, grew);
     }
+  } else if (faces.length > 0 && end + form.pad < foot() - HAIR) {
+    // The lines ask less than the file's parchment holds: said, and not taken here, since the cards of a row
+    // stay one size and the row is as high as its fullest card asks (`stackCards`).
+    grew = end + form.pad - foot();
   }
   row.children = [...rest, ...made];
   return grew;
@@ -647,8 +657,10 @@ function restRows(groups: LayoutElement[][], room: number, after: LayoutElement[
 
 /**
  * The cards of a file, where a card grew for the lines of its rank (game-plan/GAME-PLAN-text.md l.34: "A
- * screen answers in this order: a row or card grows in height ... never smaller type"). The cards of a row are
- * as high as its highest, as the files lay them, and the rows under it go down by what it grew, once.
+ * screen answers in this order: a row or card grows in height ... never smaller type"), or where the cards of
+ * a row all ask less than the file's parchment holds (the sample's card of most lines made the file's row; the
+ * lead's row of Dec 7, 2026, 8:06 PM MT). The cards of a row are as high as its highest asks, as the files lay
+ * them, and the rows under it go by what it changed, once.
  *
  * In a window the composer laid (the phones' and the largest Text sizes' `the cards`) that is all, with the
  * rule of the window's last row at rest (`restRows`).
@@ -679,8 +691,10 @@ function restRows(groups: LayoutElement[][], room: number, after: LayoutElement[
  */
 function stackCards(elements: LayoutElement[], rows: LayoutElement[], grew: Map<LayoutElement, number>, gave: Map<LayoutElement, number>, stood: Map<LayoutElement, number>, file: LayoutFile): void {
   const cards = rows.filter((row) => row.hidden !== true);
-  evenFields(cards, gave);
-  if (!cards.some((row) => (grew.get(row) ?? 0) > HAIR)) return;
+  const evened = evenFields(cards, gave);
+  // What a card asks of its height: what `layCard` said, less the room its field gave for the others' sake.
+  const asks = (card: LayoutElement): number => (grew.get(card) ?? 0) - (evened.get(card) ?? 0);
+  if (!cards.some((row) => Math.abs(asks(row)) > HAIR)) return;
   const holder = [...each(elements)].find((el) => kids(el).includes(cards[0]!));
   const beside = holder === undefined ? elements : kids(holder);
   const was = Math.max(...cards.map((row) => stood.get(row)!));
@@ -691,14 +705,17 @@ function stackCards(elements: LayoutElement[], rows: LayoutElement[], grew: Map<
     group.forEach((card, j) => { if (j > 0) gaps.push(boxOf(card)[X]! - right(group[j - 1]!)); });
     if (i > 0) gaps.push(boxOf(group[0]!)[Y]! - Math.max(...groups[i - 1]!.map((c) => stood.get(c)!)));
   });
-  // Each row as high as its highest card; the rows under it lower by what it grew.
+  // Each row as high as its highest card asks; the rows under it go by what it changed. A row whose cards all
+  // ask less than the file's parchment holds is lower by the least of them, so its fullest card ends the
+  // file's own room under its last line and no card keeps a parchment half bare (`layCard` takes what a card
+  // grew by itself and only says what it asks less).
   let moved = 0;
   for (const group of groups) {
-    const by = Math.max(0, ...group.map((c) => grew.get(c) ?? 0));
+    const by = Math.max(...group.map(asks));
     for (const card of group) {
-      const own = grew.get(card) ?? 0;
-      if (by - own > HAIR) taller(card, by - own);
-      if (moved > 0) lowered(card, moved);
+      const own = Math.max(0, grew.get(card) ?? 0);
+      if (Math.abs(by - own) > HAIR) taller(card, by - own);
+      if (Math.abs(moved) > HAIR) lowered(card, moved);
     }
     moved += by;
   }
