@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## The landings of T56 and T57 merged under both branches; rev 168 in the making (10:55 PM MT, Dec 7, 2026): NOT A HAND-IN
+
+- MAIN MOVED TWICE while no mail woke me (MEASURED at the whole fetch that ended 10:38 PM MT, Dec 7): c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 is T56's landing (parents 82bb6099 and the picks' child 5a5298c9 of the tested head 6500822e); d84a114ef638213131950148c2f37b699f84ab89 is T57's (parents c1274b26 and the picks' child c42f23df of the tested head e12425d6). Each differs from its tested head in `work/PICKS.md` alone (by `git diff --name-only`).
+- THE MERGES, both closed clean, pushed 10:41 PM MT after the free disk (1,891 MB, under 4 GB) was said to the lead: `agent/phase2-map` e434c3690cebcbeb9b1f116b440f009ddace73f8, main under rev 167 86ca4995, differs from main in `work/OWED.md` alone; `agent/parts` b16e8b14c3c62c0e7d20e4ec0e4e59025dd62fd1, main under my report, differs from main in this report alone. The trailer check clean on both.
+- MEASURED on b16e8b14, alone and niced, 10:41 PM MT: `npm run parts -- --check` exit 0 (built 248, stand-in 2,061, fallback 1); `npx vitest run tests/tools/parts*.test.ts` 7 files, 54 passed, 0 failed, 0 skipped. The whole npm test, tsc and the build: NOT RUN.
+- `src/data/MANIFEST.json`: moved by T56's landing (7 paths of `src/data` between 82bb6099 and c1274b26, by `git diff --name-only`), not by me; T57 moved no path of `src/data`.
+- THE MERGED `work/OWED.md` holds two rows written by other pens with no id (the riders' builder's and the giants' painter's, both on main); a third, the cards and chests' builder's, stands in his 4361f1be, not landed. Rev 168 numbers the three.
+- REV 168, NOT DONE YET: the landing rev over both landings by the lead's word of 10:40 PM MT: the lead's new row O1939 first, the sweep by RULE G2 (44 open rows name a sha that landed or the round; MEASURED from the store against `git rev-list`), the 23 mails of 2:35 AM to 10:40 PM MT. No whole run for it.
+- Free disk 1818 MB (MEASURED by `df`); no new tree.
+
 ## OWED rev 167, two mails, one mend, the lead's join on origin (2:21 AM MT, Dec 7, 2026): HANDED IN
 
 - THE SHA: `agent/phase2-map` 86ca4995e0be781dc9b6b8c046f80d69a1795f44, pushed 2:20 AM MT and handed in by mail in that minute. One commit, `work/OWED.md` alone (MEASURED by `git diff-tree --name-only`), over rev 166 705f5c2c; no merge. Main 82bb6099 by `git ls-remote origin main` before the push (MEASURED). The trailer check clean. `src/data/MANIFEST.json` not moved.
