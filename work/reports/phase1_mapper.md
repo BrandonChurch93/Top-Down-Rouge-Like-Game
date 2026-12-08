@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## THE LANDING OF T59: main c367cc51 merged into both my branches (8:01 AM MT, Dec 8, 2026); rev 181 in the making, not handed in yet
+
+- STATED by the lead's landing notice of 7:28 AM MT: T59 is on main, c367cc5158ffb162fb0c11c1d3a884822a9460e4, landed 7:23 AM MT; rev 180 464e1e15 is taken for T60, its form clean, and my eight picks stand.
+- MEASURED at the whole fetch ended 7:30 AM MT: main c367cc51 has two parents, 17fae168 and 31fcc033; 31fcc033 is one commit over the tested head `trial/t59` ff4d1634; the landed tree differs from that head in `work/PICKS.md` alone; 804 paths move over 17fae168, none under `src/data/`, none under `replays/`, one under `judged/` (the landing's, not mine); 13 files of `work/reports/` and `work/INTEGRATION.md` move.
+- MY TWO MERGES, each one new commit, never a rebase: `agent/phase2-map` e21d2ca22f063ab80b2c2bd68b19fd48bf54882c (rev 180 464e1e15 and main c367cc51; pushed 7:32 AM MT; it differs from main in `work/OWED.md` alone, MEASURED by `git diff --name-only --no-renames`); `agent/parts` 47d443b84ba9b6d946500ed330bd6e353be42b9e (the report of rev 180 b9fba15c and main c367cc51; pushed 7:41 AM MT; it differs from main in this report alone, MEASURED). The trailer check before each push: no line with an empty middle field.
+- A FAULT OF MINE, of the disk and not of the list: after the fetch one `git diff --name-only` between the two mains was made by my hand without `--no-renames` and without the guard against a lazy fetch, and drew about 100 MB of blobs into the clone (free disk 1,352 MB before, 1,248 MB after, MEASURED by `df`). The download cache of npm, outside `.git`, was removed to make room; free disk 1,496 MB at 7:51 AM MT (MEASURED). Nothing inside `.git` is deleted. It goes to the lead in the hand-in of rev 181.
+- REV 181 IS NOT HANDED IN YET: it is the landing rev of T59, `work/OWED.md` alone over the merge e21d2ca2, and its counts are said when its sha is. NOT RUN: the whole npm test, tsc, the build.
+
 ## OWED rev 180 464e1e158bd45a38fd8d6d5ac55d23672a23ec38 (7:15 AM MT, Dec 8, 2026): HANDED IN by mail to the lead
 
 - THE SHA: `agent/phase2-map` 464e1e158bd45a38fd8d6d5ac55d23672a23ec38, pushed 7:14 AM MT, one commit over rev 179 eaaf030a, main 17fae168 under it (MEASURED by ancestry, exit 0). It changes `work/OWED.md` alone; `src/data/MANIFEST.json` does not move against main (MEASURED by `git diff --quiet`, exit 0); no file of `replays/` or `judged/` differs from main (MEASURED, 0 names); no ride stored.
