@@ -13,7 +13,7 @@ import { OFF, judge } from './words-middle.mjs';
 const LIMIT_MS = 60_000;
 const at = (...parts: string[]): string => new URL(`../../${parts.join('/')}`, import.meta.url).pathname;
 const register = JSON.parse(readFileSync(at('public', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts as Record<string, { kind?: string }>;
-const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8')).parts as Record<string, { flat?: number[]; face?: number[]; size: number[] }>;
+const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8')).parts as Record<string, { flat?: number[]; face?: number[]; flat_ends?: number[]; size: number[] }>;
 const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8')).weights as Record<string, { caps: number }>;
 const config = JSON.parse(readFileSync(at('config', 'showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const table = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks.json'), 'utf8')) as { looks: Record<string, { screen: string; moment: string; live?: boolean; kinds: string[]; under?: string[] }[]> };
@@ -223,6 +223,22 @@ describe('the verdict of a word under a shade', () => {
     const over = { x: 380, y: MIDDLE - BODY, width: 60, height: BODY * 2 };
     expect(rowsOf([piece(PLATE, BOX), first, second, third, SHADE, piece(PICTURE, over)]).rows.filter((r) => r.judged)).toEqual([]);
   }, LIMIT_MS);
+  it('of two words side by side on a plate, the one under a picture is read in the room the picture leaves and the other on the face, each for itself', () => {
+    const tall = { ...BOX, height: 80 };
+    const middle = tall.y + tall.height / 2;
+    // The picture over the word at the right alone; that word in the middle of the room under it, the word at the left on the middle of the plate.
+    const picture = { x: 380, y: tall.y + 4, width: 60, height: 6 };
+    const room = (picture.y + picture.height + tall.y + tall.height) / 2;
+    const onTall = (made: ReturnType<typeof word>) => ({ item: made.item, ink: { ...made.ink, face: [tall.x, tall.y, tall.x + tall.width - 1, tall.y + tall.height - 1] } });
+    const left = onTall(word('ABC', middle - BODY / 2, middle + BODY / 2, 0, 110, 140));
+    const right = onTall(word('DEF', room - BODY / 2, room + BODY / 2, 0, 340, 140));
+    const rows = rowsOf([piece(PLATE, tall), piece(PICTURE, picture), left, right]).rows;
+    expect(rows.map((r) => [r.text, r.judged, r.stacked, r.off])).toEqual([['ABC', true, false, false], ['DEF', true, true, false]]);
+    // Both under the picture (it runs over the two): one row, read as one in the room it leaves.
+    const wide = { x: 130, y: tall.y + 4, width: 330, height: 6 };
+    const one = rowsOf([piece(PLATE, tall), piece(PICTURE, wide), left, right]).rows;
+    expect(one.map((r) => [r.judged, r.stacked])).toEqual([[true, true]]);
+  }, LIMIT_MS);
 });
 
 describe('the verdict of a word on its container, across', () => {
@@ -313,7 +329,9 @@ describe('the verdict of a word on its container, across', () => {
   }, LIMIT_MS);
 
   it('a word with its own picture, beside a picture that is not its own, is right where the two stand as one in the middle of the room the other leaves', () => {
-    const room = (BOX.x + CAP.x) / 2;
+    // The room runs from the plate's flat end (src/ui/part-edges.json `flat_ends`, at the plate's height here) to the other picture.
+    const end = BOX.x + ((edges[PLATE]!.flat_ends ?? [edges[PLATE]!.face![0]!])[0]! * BOX.height) / edges[PLATE]!.size[1]!;
+    const room = (end + CAP.x) / 2;
     const rows = rowsOf([piece(PLATE, BOX), piece(PICTURE, CAP), withPicture('ABC', room - GROUP / 2)]).rows;
     expect(rows.map((r) => [r.judgedAcross, r.offAcross, r.place])).toEqual([[true, false, 'pairRoom']]);
   }, LIMIT_MS);

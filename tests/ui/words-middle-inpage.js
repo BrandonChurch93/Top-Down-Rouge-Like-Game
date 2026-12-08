@@ -27,8 +27,12 @@
     return c.getImageData(0, 0, pad.width, pad.height);
   };
   const open = async (id, mo, live, noWords) => { globalThis.__noWords = noWords; if (live) window.game.openLive(id, mo); else window.game.openScreen(id, mo); await window.game.draw(); };
+  const ICON_SLACK = 6, ICON_LEAST = 2;
+  // The kit's register (the page's own file): how wide a picture of the kit is to its height.
+  let kit = null;
   const LINES_FROM = 1.5, THR = 24, THR_LEAST = 4, STEP_LEAST = 6, SHARE = 0.3, CAP_SHARE = 0.08, BASE_SHARE = 0.35, STEP = 40, WINDOW = 12, SMOOTH = 2, FAR = 600, SAMPLES = 24;
   globalThis.__measure = async (id, mo, live, other, before) => {
+    if (kit === null) kit = (await (await fetch('assets/ui/kit/register.json')).json()).parts;
     await open(other[0], other[1], false, false);
     await open(id, mo, live, false);
     const scr = window.game.screen();
@@ -143,7 +147,32 @@
       for (let y = iy0; y <= iy1; y += stepY) { lefts.push(reach(ix0, y, -1, 0)); rights.push(reach(ix1, y, 1, 0)); }
       // The face's ends: [left, top, right, bottom], the first px that is no ground (so the air is from the ink's own last px to it).
       const face = [ix0 - median(lefts), mid - median(ups), ix1 + median(rights), mid + median(downs)];
-      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face });
+      // THE WORD'S OWN PICTURE (an icon the painter lays beside it, src/ui/beside.ts): its paint across, [left, right], read on the picture with no word. The
+      // ground of each of its rows is what lies in the gap between the two; a column of the picture's box (as wide as the kit's picture of it at its height,
+      // and ICON_SLACK more at its far end) holds paint where ICON_LEAST of its pixels step off that ground.
+      let icon;
+      const ic = it.icon;
+      const shape = ic && (ic.alpha ?? 1) > 0 && (ic.side === 'left' || ic.side === 'right') ? kit[ic.piece?.part]?.size : undefined;
+      if (shape !== undefined) {
+        const wide = (ic.h * shape[0]) / shape[1];
+        const ry0 = Math.max(0, Math.round(own.y + own.height / 2 - ic.h / 2 - (it.iconRise ?? 0))), ry1 = Math.min(H, Math.round(ry0 + ic.h));
+        const left = ic.side === 'left';
+        // The gap's columns: its middle half, next to the letters.
+        const g0 = left ? Math.floor(ix0 - 0.75 * ic.gap) : Math.ceil(ix1 + 1 + 0.25 * ic.gap);
+        const g1 = Math.max(g0 + 1, left ? Math.floor(ix0 - 0.25 * ic.gap) : Math.ceil(ix1 + 1 + 0.75 * ic.gap));
+        const c0 = Math.max(0, left ? Math.floor(ix0 - ic.gap - wide - ICON_SLACK) : g1), c1 = Math.min(W, left ? g0 : Math.ceil(ix1 + 1 + ic.gap + wide + ICON_SLACK));
+        let first = -1, last = -1;
+        const counts = new Int32Array(Math.max(0, c1 - c0));
+        for (let y = ry0; y < ry1; y += 1) {
+          let s0 = 0, s1 = 0, s2 = 0, c = 0;
+          for (let x = Math.max(0, g0); x < Math.min(W, g1); x += 1) { const p = (y * W + x) * 4; s0 += b[p]; s1 += b[p + 1]; s2 += b[p + 2]; c += 1; }
+          if (c === 0) continue;
+          for (let x = c0; x < c1; x += 1) { const p = (y * W + x) * 4; if (Math.max(Math.abs(b[p] - s0 / c), Math.abs(b[p + 1] - s1 / c), Math.abs(b[p + 2] - s2 / c)) > step) counts[x - c0] += 1; }
+        }
+        for (let x = c0; x < c1; x += 1) if (counts[x - c0] >= ICON_LEAST) { if (first < 0) first = x; last = x; }
+        if (first >= 0) icon = [first, last + 1];
+      }
+      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon });
     }
     return { items, inks, same, sig, w: W, h: H, moment: scr.moment };
   };
