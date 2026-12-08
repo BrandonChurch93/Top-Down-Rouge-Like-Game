@@ -34,7 +34,7 @@ tests/world/marks/limits.test.ts, tests/no-clock.test.ts, tests/engine-math.test
 tests/sim/cards/outside-rides.test.ts): 166 passed / 1 FAILED / 0 skipped. THE RED is the one of MARKS 137,
 by file and clause: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the
 players' way, or sets a state by hand, is listed": `src/world/marks/dev/status-lay.ts: boss`. Its row is lent by
-the list's owner if the lead says yes; no word yet at this writing; NOT LAID. Free space 7,035 MB.
+the list's owner if the lead says yes; no word yet at this writing; NOT LAID. Free space 7,035 MB after the stills, 7,033 MB at this writing.
 
 THE STILLS: 56 of `dev/status-still.mjs --windows wide,ipad,phoneUpright,phoneSideways --floors LA5.1,LA2.1
 --pictures --bar --bar-rows 0,5 --view widest` (the run ended whole, exit 0), beside the grass stills of
