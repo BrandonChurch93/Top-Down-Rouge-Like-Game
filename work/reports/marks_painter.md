@@ -22,6 +22,108 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 157: THE TIME GUARD OF THE WORST RIM MEASURES ITS TWO LAYINGS IN TURN AND COUNTS THE LEAST TIME OF EACH, RED FIRST (THE CURE OF A TIME RED MET THREE TIMES IN A LIST); IN NO ROUND, TESTS ALONE (written 4:50 AM MT, Dec 8, 2026, clock read)
+
+Named by me, a row of my own (the lead's rule: with no next row, name yours and build it). No code of the game
+and none of the dev page: two files of tests new, one changed.
+
+WHY: tests/world/marks/edge-fade-worst.test.ts, "24 bodies along the outer outline: the faded laying takes no
+more than OVER_SQUARE_MS over the square one", went red in THE LIST for the third time, on the tree of 802bfc9e
+(MARKS 156, words alone): faded 5.14 ms against a bound of 3.81 ms (square 1.81 ms and the named 2 ms), the list
+222 files, 3,612 passed / 1 failed / 0 skipped, 217.29 s (m156-list.log). Run again ALONE at once: 11 passed /
+0 failed, 5.00 s (m156-worst-alone.log; a pass prints no time, so the second time is the bound it kept, not a
+figure). By the ruling a time-limit red is no fault until it fails alone; this one never has. But a guard that
+goes red beside 221 other files is a guard nobody trusts, so it is mended rather than run again a fourth time.
+
+THE CAUSE, STATED (my reading of the test, held by the new clauses below on a clock of the test's own, not
+measured on the machine): the guard timed each laying nine times ON END and took the middle. A load of a few
+milliseconds beside it (another file of the list) falls whole on ONE of the two layings, more than half of its
+nine runs, and the middle of that one alone moves.
+
+WHAT IT HOLDS:
+- tests/world/marks/least-time.ts (new, 25 lines): leastTimes(works, rounds, clock) takes the pieces of work
+  IN TURN, each once a round, and gives the LEAST time of each. No clock of its own: the clock is handed.
+- tests/world/marks/least-time.test.ts (new, 4 clauses, LIMIT_MS its own named limit; a clock of the test's
+  own, so the clauses do not hang on the machine's speed): with nothing beside them the time of each piece is
+  its own; the pieces are taken in turn, each once a round in the order handed; a burst of load as long as one
+  piece's nine runs on end, wherever it begins, reaches the time of neither piece; a burst over every round but
+  the first, or but the last, leaves the times whole, and over EVERY round it is counted (the measure's limit,
+  said in the clause).
+- tests/world/marks/edge-fade-worst.test.ts: both time clauses use it; the helper `middle` is gone. The named
+  numbers TIMED, OVER_SQUARE_MS and TIMES_SQUARE are not changed.
+
+RED FIRST, MEASURED: 959d02f3cf46fb85b29b8ae2f8a46b76215c26c4, the stub the way before (each piece nine times
+on end, the middle): 2 files, 113 passed / 3 failed (m157-red.log), tsc 0. GREEN f98519495c835f8fdb6c8e1ab6218bbb12b4ec52:
+the quick list of 9 files (least-time, tests/world/marks/edge-fade*, limits, tests/no-clock.test.ts,
+tests/engine-math.test.ts), 285 passed / 0 failed / 0 skipped, 65.03 s (m157-green.log), tsc 0.
+
+DOES THE GUARD STILL BITE, MEASURED (m157-bite.log): the faded laying made four times as dear by hand: both
+OVER_SQUARE_MS clauses go red (24 bodies: 4.89 ms against 3.05; 40 bodies: 6.06 against 3.44); put back.
+NOT SHOWN: that the TIMES_SQUARE clause bites; I did not make it fail by hand.
+
+MEASURED on the tree of f9851949 (the last commit of code; the commit after it holds this report and the three
+sheets of MARKS 156 alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 223 files, 3,618 passed / 0 failed / 0 skipped, 199.60 s (m157-list.log, exit 0). One file and 5
+  clauses more than MARKS 155: the 4 of least-time.test.ts and the one that limits.test.ts makes for a file's
+  named limit.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m157-build.log).
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- src/data/MANIFEST.json does not move (no difference from main 17fae168). No stored ride moves.
+- Free space: 6,093 MB at the writing.
+
+WHAT A FRESH EYE WOULD FAULT (no picture here; the faults of the measure):
+- The least time is a GENTLER measure than the middle. A slowness of the faded laying that shows only in some
+  of its nine runs (a first run that builds something, a pause of the machine's own) passed the middle only
+  when it was rare and passes the least always. What the guard still holds is the dearness of the laying at
+  its best, which is the thing the two named numbers were set against.
+- One green list proves nothing about a red that came three times over many lists (how many I did not count). That the red is gone
+  is UNKNOWN until many lists have run; what is MEASURED is the clause on the test's own clock.
+- A load that lies over EVERY round is still counted. The clause says so.
+
+## MARKS 156: THE STALE WORDS OF THE SHEETS OF MARKS 151 MENDED (C IS THE WORKING WAY, A THE WAY BEFORE); THE THREE SHEETS MADE AGAIN FROM NEW HELD STILLS AND PROVED THE SAME PICTURES; IN NO ROUND, DEV ALONE (written 4:50 AM MT, Dec 8, 2026, clock read)
+
+Named by me in the mail of MARKS 155; said YES by the lead (4:35 AM). Since his ruling of 3:31 AM way C is the
+working way; the sheet script and its faults file still called A "the working way" and C "An offer".
+
+WHAT IT HOLDS:
+- 802bfc9ed757ead91c12eb955a3d3ee544558975: dev/status-bar-level-sheet.py and dev/status-bar-level-faults.txt
+  say A "the way before" and C "The working way"; B stays "An offer". Words alone: no proof and no drawing of
+  the script is changed.
+- assets-src/marks/proof/: the three sheets of MARKS 151 MADE AGAIN under THE SAME THREE NAMES. They REPLACE my
+  own three proofs of MARKS 151 in the tree (the names hold the size and the sizes are the same; the pictures
+  before stay in the history at 96d63ce5). The computer (the chip between, 24 px) 1167x2134, 647,650 bytes; the
+  iPad (the plan's chip) 1470x2318, 900,398 bytes; the upright phone (the plan's chip) 1206x2710, 1,074,208
+  bytes. Each says HELD on it.
+
+THE SAME PICTURES, MEASURED by script (the new sheet against the sheet of MARKS 151 kept in out/, pixel for
+pixel; the stills under the new ones were made anew: m156-stills.log, 81 a window, exit 0 each, every one HELD):
+- the sizes are the same; the pixels that differ lie in THREE BANDS OF WORDS on each sheet and nowhere else:
+  the computer rows 78 to 106, 326 to 368 and 1908 to 1936 (21,214 pixels); the iPad rows 78 to 106, 278 to 305
+  and 2172 to 2200 (23,668); the upright phone rows 78 to 106, 310 to 352 and 2516 to 2544 (24,965). Every
+  other row, and so every cut of the game's picture and every figure under a cut, is the same pixel for pixel.
+- the lines the script's proofs print (the figures and what it proved before it wrote, 42 lines over the three
+  windows) are word for word the lines of MARKS 151 (m156-sheet-<window>.log against m151-sheets.log, no line
+  differs). So the figures of MARKS 151 stand as written there.
+- the sideways phone's sheet of MARKS 155 (not committed, not mailed) was made again too with the new words:
+  its proof line the same word for word.
+
+LOOKED AT by me at true size: on each of the three sheets every band that differs, whole, the sheet before
+over the sheet now: head words, the three column heads, one line of the faults; nothing else is in them. "The
+working way." under C runs into a third line on the computer and the upright phone, inside its head, clear of
+the cut under it. NOT LOOKED AT again: the cuts themselves (measured the same pixels as the sheets looked at
+in MARKS 151) and the left of the head beyond the last 1,000 px.
+
+MEASURED on the tree of 802bfc9e, THE LIST: 222 files, 3,612 passed / 1 failed / 0 skipped, 217.29 s: the time
+red told under MARKS 157 above, green alone. The measures of the tree handed in are those of MARKS 157 above.
+
+Start 2:32 AM MT Dec 3; working minutes 7,160 at this writing. Takes 0 made, 0 kept.
+
+NOT DONE (carried): the row over a foe (ORDERED 4:35 AM as one sheet, the computer and the upright phone, at
+16 px: MARKS 158, next); the game's row under the bar (ordered of screens_helper_3; I build nothing in
+src/ui); nothing is wired; a pale ground; motion and film; the pips not mended (ruled); the chip's size on the
+computer is Brandon's; FOOT, UNDER, the plain and wide pips and the ways not picked stay until his pick; the
+pack and the scene item (not ordered of me); a real GPU UNKNOWN.
+
 ## MARKS 155: WAY C ON THE SIDEWAYS PHONE, PROVED FROM THE DRAWN PICTURES (THE SAME ROOMS AND TOPS AS THE UPRIGHT PHONE); THE 16 PX SHEET OF MARKS 154 COMMITTED; NO NEW SHEET MAILED; IN NO ROUND, DEV ALONE (written 4:29 AM MT, Dec 8, 2026, clock read)
 
 Named by me in the mail of MARKS 154 and corrected at once (way C stood proved on the iPad and the upright
