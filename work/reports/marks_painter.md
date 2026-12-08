@@ -4,9 +4,191 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
-## LINE FOR kit/REQUESTS.md (the lead copies it when the look is picked; his word of Dec 7, 6:16 PM MT)
+## LINE FOR kit/REQUESTS.md (the lead copies it; his word of Dec 7, 6:16 PM and 7:07 PM MT; rewritten at MARKS 129)
 
-marks_painter asks of the scene builder: one item of the kind status a living body for the five of Enemy.shown (bleed, burn, chill, rot, shock), its look the words, its place the row's foot clear of the body as drawn and of its health mark, listed where the lead rules.
+marks_painter asks of the scene builder: one item of the kind `status` for a living body with the five of Enemy.shown (bleed, burn, chill, rot, shock), its look the words, its place the row's foot handed as the ONE top of the body as it walks and stands (the scene's own restTopOf, as for the health mark) or the top of its health mark where it has one; and the door: the frames `status-mark/<look>` entered with the pack the sheets builder picks, so that the sink's `picture` finds them (the marks' module asks the sink for nothing new).
+
+
+## NEW WORDING OF THE TWO ROWS OF ASSETS.md (the pen is the lead's; his word of Dec 7, 7:07 PM MT)
+
+Of each row the FIRST cell alone changes; every other cell stays as it stands on main d84a114e (l.125, l.126).
+
+l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool's file, untouched; sha256 `3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db`): the status marks' reference ST1, the bare shapes. The drop, the flame, the flake and the spore are CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/bleed.png`, `burn.png`, `chill.png` and `rot.png` (scaled down, never up; no new generated picture): WORKING pictures before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
+
+l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
+
+
+## MARKS 128 AND 129: THE FIVE STATUS MARKS FROM THEIR PICTURES (B) BESIDE THE MARKS BY CODE (A), DRAWN BY THE MARKS' OWN PAINTER; THE ROW NO LONGER HOPS WITH A STRIDE; SIX SHEETS, ONE FILM AND ITS SHEET OF STEPS; DEV ALONE (Dec 7, 2026; written 7:58 PM MT, clock read)
+
+The lead's order of 7:03 PM with his rulings of 7:07 PM. Branch `agent/world-marks-status`, tip of the code
+5b9c8254514bf2147ce2096efc1212ff000c7d02 (the commit with this report and the proofs lies over it). NOTHING IS
+HANDED FOR A ROUND: a sheet first, by the order. No line of the game draws a status mark.
+Mailed to the lead about 8:00 PM MT (6,630 working minutes since the start of 2:32 AM MT, Dec 3).
+
+MEASURED on the tree of 5b9c8254 before its commit, each run alone on this machine and niced: the list of
+201 files (tests/world/marks whole and the twelve named beside it, with tests/engine-math.test.ts and
+tests/no-clock.test.ts), 3,471 passed, 0 failed, 0 skipped, 203.14 s; tsc 0; build 0. The whole npm test
+NOT RUN (the lead's word of Dec 6, 3:36 AM). Free space 7.4 GB. Takes: 0 made, 0 kept.
+(The list of MARKS 128 GREEN, 6b46bdba: 200 files, 3,466 passed. The five more: the four clauses of the new
+file and the one clause tests/world/marks/limits.test.ts holds for every file of the folder.)
+
+### What each rev holds
+
+- 0f2ee21b MARKS 128 RED: tests/world/marks/status-pictures.test.ts and the cut's clauses, nine red.
+- 6b46bdba MARKS 128 GREEN. `src/world/marks/status.ts`: the picture way beside the code way. `STATUS_PICTURE`
+  (the part's name `status-mark`, PICK), `statusFrame(look)`, `statusMarkBox`, `statusPictureBox` (the picture
+  fitted into the hull its mark by code paints, so a row keeps A's places and A's gaps), `layStatusPicture`
+  (one `picture` of the sink a mark; the sink is asked for nothing new), and `layStatusRow(..., pictured)`.
+  A stays whole in the code. `dev/status-cut.mjs` with `dev/status-cut.py`: the cut. `assets-src/marks/status/`:
+  the five pictures and `pack.json`. The dev page: a hand-set door (`packDev.statusCut`, the world's own
+  loader). `dev/status-still.mjs --pictures`.
+- 0debce87: the tools of the sheet and the film (`dev/status-lay.ts` STATUS_WALK, `--walk`,
+  `dev/status-pictures-sheet.py`, `dev/status-film.py`).
+- e199319f MARKS 129 RED: tests/world/marks/status-row-rest.test.ts, four clauses red.
+- 5b9c8254 MARKS 129 GREEN: `statusRowFootOver(y, top, size)`; the dev hand reads the body's one top as the
+  scene does (`dev/status-hand.ts`, restTop); the faults lists of the sheets and of the film.
+
+### The cut (order 1 and 2)
+
+`node src/world/marks/dev/status-cut.mjs` reads the two rows of ASSETS.md for the two sha256, checks each file
+before it cuts and stops with "Nothing was cut" if one differs. HELD by a clause: the two references are
+the files the rows of ASSETS.md name by sha256, and the cut names them. STATED, run by my hand and held by
+no clause: a file with a changed byte stops the cut; a second run writes the same bytes. NO new generated picture; the two references are
+untouched. bleed, burn, chill, rot: the first, second, third and fifth island of ST1; shock: the star of the
+fourth badge of ST2, its dark line laid by the script in the tone and at the drawn breadth of ST1's outline.
+
+THE SIZE (the lead's rule of Dec 5 for such cuts: kit/PROGRESS.md l.1284; pipeline/art/PACK.md l.89, never up):
+the largest box at which any of the four windows draws a mark is 52.55 px, the iPad at its closest view.
+The pixels: bleed 29x43, burn 43x53, chill 47x52, rot 45x46, shock 43x45. The bytes: 19,439 as files (the five
+PNG), 39,900 once loaded (four bytes a pixel, no smaller copies). THE FILM'S WIDE WINDOW IS NOT SET
+(config/showcase.json, `film`: every value null): the four judged windows alone were read, and the script
+says so. STATED, not held by a test: a film of 3840x2160 at the computer's closest view would want about
+85 px; the references hold it (the five source islands are 281 to 364 pixels high).
+
+### The sheets (order 4): what they are and what the script proved
+
+Stills: the marks' dev page, HELD, the page's still; twelve bodies on one tick (each of the five alone, two
+together, the elite with three over its health mark, a boar, a hound with all five, a clump of three foes);
+three stills a window and ground: no marks, A, B. B IS DRAWN BY THE GAME'S OWN DRAWER through the sink's
+picture door, where the same module lays A by code; the sheet's script pastes no mark. Drawn in software
+(SwiftShader): the GPU is UNKNOWN.
+
+PROVED by `dev/status-pictures-sheet.py` on the stills before it wrote each sheet (it stops and writes
+no sheet if a row changed no pixel in A or in B, if a row is one picture in A and in B, if a pixel changed
+outside the rows, or if B holds fewer separate marks than were laid). MEASURED by it:
+
+| sheet | A differs from bare, px (least row) | B differs from bare, px (least row) | outside the rows | A differs from B, px (least row) | islands of the 22 marks, A / B | least clear gap of two marks, A / B |
+|---|---|---|---|---|---|---|
+| grass, computer 1920x1080 | 17,211 (480) | 19,624 (550) | 0 | 20,384 (588) | 22 / 22 | 8.1 / 10.0 px |
+| grass, iPad 2048x1536 | 26,109 (722) | 29,842 (835) | 0 | 30,973 (898) | 22 / 22 | 10.2 / 12.0 px |
+| grass, upright phone | 24,955 (687) | 28,510 (788) | 0 | 29,629 (818) | 22 / 22 | 10.0 / 12.0 px |
+| grass, sideways phone | 25,016 (690) | 28,440 (799) | 0 | 29,555 (871) | 22 / 22 | 9.2 / 12.0 px |
+| a pale ground, computer | 17,211 (480) | 19,695 (551) | 0 | 20,410 (586) | 22 / 22 | 8.1 / 10.0 px |
+| a dark ground, computer | 17,211 (480) | 19,466 (549) | 0 | 20,210 (583) | 22 / 22 | 8.1 / 10.0 px |
+
+So order (1) stands in the drawn pictures: every mark of B is an island of its own, in the clump too, and
+B's rows keep gaps no smaller than A's (B's pictures lie INSIDE A's hulls, so its gaps are the broader).
+The pale and the dark ground are the scene's coded floors of lands 5 and 2 (the dev page holds land 1's
+painted pack alone): a stand-in for a painted floor, said on the sheets.
+
+### MARKS 129: the fault the film's read-back found, and its cure
+
+The film's script reads each row's place back from the drawn steps. Over the plain hound the row hopped with
+his stride: 9.5 px up and down over the walk, 7.0 px in one step, in A and in B alike (STATED: my probe of the
+first film; the clause that holds the law is below). The cause: `statusRowFoot` stands on the box of the
+pictures the sink laid IN THAT STEP, and a walking hound's box rises and sinks. It was right for a still and
+wrong for a walk; the earlier sheets of the five were stills, so it did not show.
+
+THE CURE: `statusRowFootOver(y, top, size)`: the foot over ONE top of the body, the highest it is drawn as it
+walks and as it stands, handed by who knows it. That is the lead's law of the health mark (Dec 6, 12:57 AM,
+point 3: the mark "does not bob with his stride"; quoted at src/scenes/level/model.ts, healthLift) taken for
+the row. PICK: GAME-PLAN-systems.md l.182 says no more than "a short row above the enemy". The dev hand
+measures that top with the scene's own `drawnTopOver` (read, not edited). `statusRowFoot` stays for a still.
+HELD by tests/world/marks/status-row-rest.test.ts (four clauses, red at e199319f, green at 5b9c8254).
+READ BACK from the drawn steps after the cure (110 steps, computer): the hound with burn wanders 0.7 px to
+the side and 0.0 px up and down; the elite 0.5 px and 0.0 px; the most from one step to the next 0.0 px.
+THE PRICE: over a hound that stands the row lies a few pixels higher than his head (his stride's top).
+
+### The film
+
+`Dusk Knight - a foe walking with a status mark on, true speed and a quarter - 1920x1080.mp4`: 12,719,831
+bytes, H.264, 970 pictures at 60 a second, 16.2 s; NOT committed (no film is). A plain hound with burn and an
+elite with chill, shock and rot over its health mark walk level across the screen at the data's walking
+speed; one picture a step of the rules' clock; true speed three times, then a quarter once. Above: A and B
+at true size; below: B with each pixel 2 by 2, nothing smoothed. Its sheet of steps holds six steps at true
+size. PROVED by `dev/status-film.py` before it wrote: of the 110 steps no two neighbours are one picture, in
+A and in B; A and B differ in every step (the least 1,041 px) and nowhere away from the two rows.
+
+### What a fresh eye would fault (by the kinds of kit/FAULTS.md; no picture gets a number)
+
+- BLURRY WHERE IT SHOULD BE SHARP: B's edge is softer than A's hard line and than the health mark's bezel.
+  On the computer each picture is drawn at 0.81 of its pixels, with no smaller copy kept; on the iPad and the
+  phones nearly pixel for pixel. THE WIDEST VIEW (a computer's mark 32 px, 0.61 of the picture) IS ON NO
+  SHEET: it is where B would be softest or would shimmer, and it is not shown.
+- ONE THING READS AS ANOTHER: the star (Shock) is a tilted glint, a sparkle of light more than a spark of
+  lightning. The spore (Rot) reads as a green knobbed ball with a crack; its knobs are a texture at this
+  size, no shape. The drop (Bleed) is silver, as the plan names it, and reads as water or quicksilver, not
+  blood.
+- VISIBLE SEAM OR EDGE: B's dark line is thin (under two pixels on the computer, A's about three). Over a
+  busy tuft of grass the star's thin arms are the first thing lost; on the dark ground the dark line is lost
+  in A and B alike and each mark is held by its own paint. On the pale ground B's flake is held by its thin
+  line alone; B's drop keeps a body there where A's silver is the ground's own tone (the lead's logged
+  fault of A).
+- DOES NOT MATCH THE APPROVED PICTURE: there is none for these five; the two references were never picked.
+  B is shaded and glossy, the health mark under an elite's row flat with a gold line: a fresh eye may say
+  the two are not of one hand. The star is cut from another sheet than the other four and its dark line is
+  laid by the script.
+- EMPTY OR UNFINISHED AREA: Chill's stack pips are not built (GAME-PLAN-systems.md l.175). No row under a
+  boss's bar, no faint body, no painted floor of another land. A status mark has no coming and no going.
+- MOTION THAT STUTTERS OR FLOATS: none read back after MARKS 129. B is laid at part pixels as the foe walks,
+  so its soft edge is weighed anew each step; in the stills of eight neighbour steps I saw no shimmer.
+- NOT TO BE FAULTED FROM A STILL: flicker in the running film (below).
+
+### What I looked at, and what not
+
+LOOKED AT at true size, in cuts of at most 1,000 px: the computer's grass sheet (its head, both halves of the
+true-size rows) and whole, reduced; the pale and the dark sheet (the left half of the true-size rows; the
+pale sheet's faults list); the iPad, the sideways and the upright phone (one cut of the true-size rows each);
+the film's sheet of steps (its head, steps 1 to 88, step 110 and the faults list). NOT LOOKED AT at true
+size in these last sheets: the enlarged rows and the enlarged elite and clump on the iPad's, the phones',
+the pale and the dark sheet (their earlier makings were looked at, before the faults lists were added).
+THE FILM WAS NOT WATCHED RUNNING: I cannot play it. I read three of its pictures pulled out as stills
+(reduced) and the steps as stills; I cannot judge stutter or flicker in the film as it plays. The lead's eye
+or Brandon's is the first to see it run.
+
+### PICKS
+
+- The part's name `status-mark` and the frames `status-mark/<look>` (kit/03 names none for these five; the
+  sheets builder may rule another: one word of mine to change).
+- Each picture fitted into the hull of its mark by code (the lead's order of 7:03 PM, item 1: "a row of five
+  keeps the gaps that the row of A has").
+- The row's foot over the one top of its body (the lead's health-mark law of Dec 6, 12:57 AM, point 3;
+  GAME-PLAN-systems.md l.182).
+- The cut at 52.55 px, the four judged windows alone, until the film's window is set (kit/PROGRESS.md l.1284;
+  pipeline/art/PACK.md l.89).
+- The star's dark line laid by the script (KIT-PARTS.md l.282: "bold enough for the small size over a foe";
+  a star with no line is lost on a pale ground).
+
+### What stands between DEV ALONE and the game drawing a mark in a ride (order 5)
+
+Three things: (a) the scene lists an item `status` for a living body and hands the row's foot: the scene
+builder's row, by the line at the head of this report; (b) the five frames in a pack: the sheets builder's
+row, after the lead's look; (c) the part's name in STATUS_PICTURE if the pack rules another: mine, one word.
+And before all of them the look: B is put to Brandon (status 113).
+
+### NOT DONE (carried; no order now)
+
+Chill's stack pips; the row under a boss's bar; a faint body; a painted floor of another land; the game
+itself (nothing wired); a real GPU; a phone's own screen; the film's wide window (not set); smaller copies
+of the pictures and B at the widest view; the walk in the other three windows, with a turn, a hit or a
+death; a mark's coming and going; `dev/status-shaded.ts` (way C, DROPPED) still in the tree; `statusRowFoot`
+still beside `statusRowFootOver`. Rows of their own in ASSETS.md for the five cut files: not asked; the two
+rows name them. The lane's and the older rows stand as listed under MARKS 127 and before.
+
+### What I did not run
+
+The whole npm test. Any ride (none stored, none played: NOT PLAYED). The game with a status mark in it.
+The cut for a film's window. tests outside the list above.
 
 
 ## MARKS 127: A BODY ON A LANE'S END, ROUND AND SQUARE, BEFORE AND AFTER: FOUR SHEETS; A SLIP OF MY FIRST LAY MENDED; DEV ALONE (Dec 7, 2026; written 7:03 PM MT, clock read)
