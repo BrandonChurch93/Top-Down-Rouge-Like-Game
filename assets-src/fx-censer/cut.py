@@ -12,7 +12,8 @@ What it does, and nothing else:
      painted circle is a little wider than tall, and is laid round: shrunk so that the rim is RIM pixels from
      the middle both ways;
   3. writes pieces/smoke.png, pieces/wisps.png (the smoke without its rim, parted, made to cover and made
-     pale: THE WISPS below), pieces/curls.png (another take, original/t3_curls.png: THE CURLS below) and
+     pale: THE WISPS below), pieces/curls-inked.png (another take, original/t3_curls.png: THE CURLS below),
+     pieces/curls.png (that inked piece with its line paled to a third by soft_line_cut.py: THE CURLS' LINE in main) and
      pieces/index.json. Since the rev of BUILD-37 4 the part's one frame is `curls` (part.json): the Censer's
      smoke and the blight line's puff both lay it; smoke.png and wisps.png are still cut and kept in the
      source, and are in the pack no more.
@@ -23,6 +24,8 @@ from PIL import Image, ImageFilter
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys
+sys.path.insert(0, HERE)   # soft_line_cut.py stands beside this file
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 CANVAS = 1024
 BLACK_FLOOR = 6      # the sheet's black is 0 to 2; 6 leaves the faintest haze out
@@ -321,7 +324,12 @@ def main():
     cut, facts = wisps(smoke)
     index['wisps'] = facts
     ring, index['curls'] = curls()
-    write(index, {'smoke': smoke, 'wisps': cut, 'curls': ring})
+    # THE CURLS' LINE (the lead's ruling of Dec 8, 2026, 11:17 AM MT, on the sheet of 10:52 AM): the cut's own inked piece is kept in the
+    # source as pieces/curls-inked.png (the part's frame curls-inked, for the blight line's puff) and the part's frame, pieces/curls.png, is that piece with its line paled to a third
+    # by soft_line_cut.py alone: no take, no pixel painted in, none moved.
+    import soft_line_cut
+    soft, index['curls']['line'] = soft_line_cut.piece(ring)
+    write(index, {'smoke': smoke, 'wisps': cut, 'curls-inked': ring, 'curls': soft})
 
 
 if __name__ == '__main__':

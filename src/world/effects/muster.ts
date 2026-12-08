@@ -35,8 +35,12 @@
 //   - its BACK not at all: the capsule's own back. The mark's corner at the gap is round from there back, and
 //     a square end grown into it would stand over the mark's two edges and past them; the band is at its
 //     weakest there;
-//   - its END AT THE WALL the capsule's round end (it touches the wall from inside, rowOf), grown at the
-//     front alone.
+//   - its END AT THE WALL the capsule's round end, grown at the front alone. The rules lay the stand-in
+//     capsule's far tip ON the wall on the row's middle line, at both ends (src/sim/boss/warlord.ts, rowOf;
+//     the lead's ruling of Dec 8, 2026, 6:12 AM MT, built in de73a091: no longer drawn in to touch the wall
+//     from inside), so the round end lies in part beyond the round wall; the band's picture is cut at the
+//     round wall by the scene (its builder's e46f260c: THE ROUND WALL'S CUT of this file, where that sha
+//     is joined).
 // No rim, no colour of the danger palette, no picture: boxes of one pale steel in thin layers of one
 // strength, strong at the front and nothing at the back, which says which way the row marches.
 //
