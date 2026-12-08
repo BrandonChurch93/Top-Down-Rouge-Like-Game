@@ -185,7 +185,7 @@ function ride(role: 'Skylord' | 'Runner', land: number | undefined, plan: Plan):
   return seen;
 }
 
-describe('what a boss made goes with it at its death, on the real field (ENEMIES-bosses.md l.161)', () => {
+describe('what a boss made goes with it, at its death (ENEMIES-bosses.md l.161) and through its gate (the lead\'s ruling), on the real field', () => {
   it('the Skylord: a fallen block that stands when he dies leaves the field on that step; a player would see no block lie on in the ring with no Skylord over it', () => {
     const seen = ride('Skylord', undefined, { fellAfter: { raised: 1, steps: 1 } });
     console.log(`MADE GOES WITH IT, the Skylord, ${seen.where}: raised ${JSON.stringify(seen.raised)}, felled on tick ${seen.fell}, ${seen.leftAtDeath} of his barriers stood at the end of that step ${JSON.stringify(seen.left)}`);

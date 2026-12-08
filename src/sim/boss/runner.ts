@@ -172,9 +172,10 @@ const WALL_WHAT: BarrierWhat = 'bramble';
  * A wall whose Runner dies before that time goes with it on that step (`died`, `lowerWall`;
  * ENEMIES-bosses.md l.161 "When a boss dies, everything it made is cleared at once"; the lead's ruling of
  * Dec 7, 2026, 5:18 PM MT: "At the death of the Runner the wall goes at once").
- * PICK (LA2-blackwood-weald.md l.168 "solid to both riders while live, for `hart.bramble.life_s`" names no
- * fate of a wall whose Runner is through its gate before that time): that wall stands to its time. To undo:
- * lower the bag's solids where the Runner leaves.
+ * A wall whose Runner is through its gate before that time goes on the step the ring breaks (the tick it is
+ * through, `toGate`): the lead's ruling of the same mail, his own and of no line of the plan (l.543 names
+ * the helpers, the ring and the coins at an escape and no wall): "the wall goes at the step the ring
+ * breaks, as the helpers fade there by line 111; the spilled coins stay".
  */
 function raiseWall(state: State, ctx: Ctx, body: Enemy, own: RunnerOwn): void {
   const tick = state.clock.tick;
@@ -1324,6 +1325,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         // "the escape: third key pose, as it passes the gate" (game-plan/sound/cues.tsv, the Gold-Thief's gate
         // escape; LA4-scorched-wastes.md l.193 "3, darts through the gate"): the tick it is through.
         sayMoment(ctx, body, THROUGH);
+        // The wall its spill left goes on the step the ring breaks (`raiseWall`, the lead's ruling); the
+        // frame breaks the ring on this step, on the word below (index.ts, gotAway).
+        lowerWall(state, ctx, own);
         own.escaped = true;
         own.phase = 'gone';
         own.from = tick;
