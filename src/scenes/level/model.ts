@@ -390,6 +390,8 @@ export class SceneModel {
   private stoodBefore = 0;
   /** The app's count of its steps since the run's end (setSinceEnd); null: not told. */
   private endSteps: number | null = null;
+  /** True while a screen of the app's own stands that halts the field (setFieldHalted); false: none, or not told. */
+  private haltedByApp = false;
   /**
    * The rider's moments, for a painter that keeps no memory (the lead's R9): the tick of his last hit (-1:
    * none), the way that hit threw him, the side he faced at the last tick (0: not yet seen) and the tick his
@@ -1267,6 +1269,35 @@ export class SceneModel {
     this.endSteps = steps;
   }
 
+  /**
+   * A SCREEN OF THE APP'S OWN THAT HALTS THE FIELD STANDS, OR STANDS NO MORE (the lead's order of Dec 8, 2026,
+   * 10:09 AM MT, row O1734's sixth screen: "the numbers of the field are cut at the step the lost-controller
+   * prompt opens over live play"). The lost-controller prompt is the app's own layer (src/ui/flow.ts,
+   * RunUi.controllerLost) and the state carries no word of it, so numbersCut cannot see it: the one who
+   * shows the scene tells it here, true at the step the prompt opens and false at the step it closes, as
+   * setSinceEnd is told (view.ts hands the word on). What it does is what a screen of the rules does
+   * (numbersCut): the field's own numbers are gone AT THE CALL, in a picture asked at once with no tick (the
+   * app takes no step of the rules under its prompt), none is listed while it stands, and nothing comes back
+   * when the field goes on; every other mark runs its own length. Nothing of the state is read or written.
+   * The same word told again changes nothing. It is the app's word and stands through reset(), as its other
+   * words do. PICK (no line names a new run begun under the prompt): to undo, reset() puts it down, one line.
+   * tests/scenes/level/numbers-halted.test.ts.
+   */
+  setFieldHalted(on: boolean): void {
+    // At the opening. A number of a step taken under it is cut by that step (tick), so none waits for the closing.
+    if (on) {
+      let kept = 0;
+      for (const fx of this.effects) if (fx.kind !== 'number') this.effects[kept++] = fx;
+      this.effects.length = kept;
+    }
+    this.haltedByApp = on;
+  }
+
+  /** Whether a screen of the app's own that halts the field is told to stand (setFieldHalted). */
+  fieldHalted(): boolean {
+    return this.haltedByApp;
+  }
+
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;
@@ -1553,7 +1584,8 @@ export class SceneModel {
     const markTick = flashTick + this.stoodFor(state);
     // The field's own numbers are cut at the step a screen opens that halts the field (numbersCut): those
     // of the steps before and those of the opening step's own hits. Every other mark runs its length.
-    const cut = numbersCut(state);
+    // A screen of the app's own, which the state does not carry, is told by its door (setFieldHalted).
+    const cut = numbersCut(state) || this.haltedByApp;
     for (const fx of this.effects) if (markTick - fx.born < fx.life && !(cut && fx.kind === 'number')) this.effects[kept++] = fx;
     this.effects.length = kept;
     for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEveryLongest) this.flashAt.delete(id);
@@ -4552,6 +4584,7 @@ export class SceneModel {
     // The scene's own marks, in the order they began; the numbers last, on top of all.
     for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
     // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
+    // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
     const cutNumbers = numbersCut(state);
     for (const fx of this.effects) {
       if (fx.kind !== 'number' || cutNumbers) continue;

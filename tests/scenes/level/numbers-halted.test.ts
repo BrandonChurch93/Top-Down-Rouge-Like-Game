@@ -38,10 +38,10 @@ beforeAll(async () => {
 /** A test's own limit: a demo state and its lists, nothing rides the loop (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
 const TEST_MS = 60_000;
 
-/** The door, as the red test asks it: a scene that has none is told nothing, and the clauses fail by what they hold. */
-type Door = { setFieldHalted?: (on: boolean) => void; fieldHalted?: () => boolean };
-const halt = (scene: object, on: boolean): void => { (scene as Door).setFieldHalted?.(on); };
-const halted = (scene: object): boolean | undefined => (scene as Door).fieldHalted?.();
+/** The door, of the model and of the view alike (the red test asked it of a scene that had none, and failed by what its clauses hold). */
+type Door = { setFieldHalted(on: boolean): void; fieldHalted(): boolean };
+const halt = (scene: Door, on: boolean): void => { scene.setFieldHalted(on); };
+const halted = (scene: Door): boolean => scene.fieldHalted();
 
 /** The marks of the scene's own, each with the ticks it lives. */
 const LIFE: Record<string, number> = {
