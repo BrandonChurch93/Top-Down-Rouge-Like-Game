@@ -74,6 +74,13 @@ type Plan = {
   fellAfter?: { raised: number; steps: number };
   /** True: the boss's health is written full on every step, so that it lives to leave by its gate. */
   spared?: boolean;
+  /**
+   * The Runner's escape time is run out on the step so many barriers of its own were raised: the test
+   * writes the role's own clock of it (the bag's `lived`, src/sim/boss/runner.ts) to the time's length, so
+   * that it rides for its gate while its wall stands. In a ride left to itself a wall stands at the gate
+   * only where the last spill falls late in the escape time.
+   */
+  outOfTime?: { raised: number };
   /** Called on every step of the fight after it; its answer, where one, is the knight's steering. */
   each?: (state: State, fight: BossFight) => InputBody[] | null;
   /** True ends the ride. */
@@ -168,6 +175,10 @@ function ride(role: 'Skylord' | 'Runner', land: number | undefined, plan: Plan):
     }
     seen.stoodBefore = mine.length;
     steer = fight !== null && fight.fight === who && fight.stage === 'fight' && plan.each ? plan.each(state, fight) : null;
+    if (plan.outOfTime && fight !== null && fight.fight === who && seen.raised.length >= plan.outOfTime.raised) {
+      const bag = runnerOwn(fight);
+      bag.lived = Math.max(bag.lived, ticksOf(HART.escapeS));
+    }
     if (plan.fellAfter && seen.raised.length >= plan.fellAfter.raised && seen.steps >= lastRaise + plan.fellAfter.steps) fell = true;
     if (plan.done?.(seen)) break;
   }
@@ -194,5 +205,16 @@ describe('what a boss made goes with it at its death, on the real field (ENEMIES
     expect(seen.stoodBefore).toBeGreaterThan(0);
     // Nothing of its stands at that step's end.
     expect(seen.leftAtDeath).toBe(0);
+  });
+
+  it('the Runner: the wall its spill left that stands when it is through its gate leaves the field on the step the ring breaks; a player would see no bramble stand on where the ring fell', () => {
+    const seen = ride('Runner', LAND_OF_THE_WALL, { spared: true, each: insideTheBend, outOfTime: { raised: 1 } });
+    console.log(`MADE GOES WITH IT, the Runner away, ${seen.where}: raised ${JSON.stringify(seen.raised)}, away on tick ${seen.away}, ${seen.stoodBefore} of its barriers stood the step before, ${seen.leftAway} at the end of that step ${JSON.stringify(seen.leftAwayIds)}`);
+    // It got away (its escape time run out on the step its wall rose), and a wall of its own stood on the
+    // step before.
+    expect(seen.away).toBeGreaterThan(0);
+    expect(seen.stoodBefore).toBeGreaterThan(0);
+    // Nothing of its stands at the end of the step the ring broke in.
+    expect(seen.leftAway).toBe(0);
   });
 });
