@@ -77,6 +77,19 @@ describe('the verdict of a word on its container', () => {
     expect(inPlate[0]!.down).toBeGreaterThan(OFF);
   }, LIMIT_MS);
 
+  it('a picture of the game over the lines of a plate that the table names a group for its screen ends the room of the lines, where on a plate it does not name the lines are read on the whole face', () => {
+    // A picture of the game is no piece of the kit: the page tells it as `art`.
+    const art = { kind: 'rect', rect: { x: 280, y: BOX.y + 4, width: 40, height: 16 }, art: true, alpha: 1 };
+    const room = (art.rect.y + art.rect.height + BOX.y + BOX.height) / 2;
+    const lines = word('ABC DEF', room - BODY, room + BODY);
+    const block = { ...lines, item: { ...lines.item, lines: 2, told: ['ABC', 'DEF'] } };
+    const named = judge(look([piece(PLATE, BOX), art, block]), register, edges, null, [PLATE]).rows as Row[];
+    expect(named.map((r) => [r.stacked, r.judged, r.off, r.down])).toEqual([[true, true, false, 0]]);
+    const other = judge(look([piece(PLATE, BOX), art, block]), register, edges, null, []).rows as Row[];
+    expect(other.map((r) => [r.stacked, r.judged, r.off])).toEqual([[false, true, true]]);
+    expect(other[0]!.down).toBeGreaterThan(OFF);
+  }, LIMIT_MS);
+
   it('two rows of words on one plate are judged together, from the first capitals top to the last line, and not each alone', () => {
     const gap = 4;
     const first = word('ABC', MIDDLE - gap / 2 - BODY, MIDDLE - gap / 2);
