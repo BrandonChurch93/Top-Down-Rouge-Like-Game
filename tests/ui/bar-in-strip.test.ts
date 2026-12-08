@@ -14,8 +14,17 @@
 // Text 150, the foot of the drawn block (plate, bar and what hangs under it) is not under stripBottomPx; where the
 // main of today already breaks it, the test names those cases as expected to fail, with the figure".
 // THE CASES MAIN BREAKS are the names the composer sets on two lines on a plate one line higher (the lead's ruling
-// of Dec 6, 2026, 5:41 PM MT): their clause is marked as failing (`it.fails`) and prints every case with its
-// figure; the day it holds, the mark turns the run red and is taken off.
+// of Dec 6, 2026, 5:41 PM MT): their clause stood marked as failing (`it.fails`) over the main d84a114e, with ONE
+// case left after the names were set smaller on one line: a Dread runner's name under a Runner's bar on the upright
+// phone, 58.5 px under the strip. THE LEAD'S RULING of Dec 7, 2026, 4:18 PM MT on that case: "(a) [...] at 33 px,
+// for that one name under a Runners bar: one plate, one line, nothing else of the block moves, no number of the
+// layout or the strip moves; the clear room to the inner rims is given up for this one case and no other; a working
+// pick, shown to Brandon as his to refuse". The mark is off, the clause is plain, and a clause of its own holds
+// that no other name of the game loses its clear room.
+// WHICH NAME STANDS UNDER WHICH KIND OF BAR (the lead's order of Dec 7, 2026, 10:39 AM MT: "the test says which
+// names the game shows under which kind of bar"): every fight of every level of the data is asked its kind
+// (src/ui/hud-top.ts `barKindOf`, the rule the game reads) and its shown name (src/ui/binders/boss_warning.ts
+// `fightName`); a kind of bar is fed the names of its own fights and no other, and the table prints them.
 // No word and no number of the game is typed: the windows are the config's, the Text sizes the window rule's, the
 // kinds and the strip hud-top's own, the names the data's.
 import { describe, expect, it, beforeAll } from 'vitest';
@@ -24,8 +33,10 @@ import { levels } from '../../src/data/index';
 import { buildData, levelId } from '../../src/sim/contract/index';
 import { fightName } from '../../src/ui/binders/boss_warning';
 import type { Item } from '../../src/ui/compose';
-import { BAR_KINDS, bossBarFile, stripBottomPx } from '../../src/ui/hud-top';
+import { BAR_KINDS, barKindOf, bossBarFile, stripBottomPx, type BarKind } from '../../src/ui/hud-top';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import clears from '../../src/ui/name-plates.json';
+import edges from '../../src/ui/part-edges.json';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { layoutWindow, textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
@@ -42,6 +53,15 @@ const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record
 /** The name's plate, and the beginning of the parts of the bar it stands on (src/ui/tail-plates.json `names`). */
 const NAME_BARS = (tailPlates as unknown as { names: Record<string, string> }).names;
 const BAR_HEADS = Object.values(NAME_BARS);
+const PART = Object.keys(NAME_BARS)[0]!;
+/** By part: its picture's size and its two ends inside its inner rims (src/ui/part-edges.json). */
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; flat_ends?: [number, number] }> }).parts;
+/** By plate, then window: the room the carry keeps clear between a name's end and the plate's inner rim, at each end, in the file's units (src/ui/name-plates.json, written in tenths). */
+const CLEAR = (clears as unknown as { clear: Record<string, Record<string, number>> }).clear;
+/** What two rooms may differ by and be one: a tenth of a unit, the table's own step. */
+const CLEAR_SUM = 1 / TENTHS;
+/** The lead's ruling of Dec 7, 2026, 4:18 PM MT: "the clear room to the inner rims is given up for this one case and no other". */
+const CASES_WITHOUT_CLEAR = 1;
 
 /** The foot of the boss's block as the composer draws it: the lowest foot of what stands in the bar's columns in the upper half of the window. */
 function drawnFoot(items: Item[], heightPx: number): number {
@@ -66,21 +86,29 @@ function linesOn(items: Item[]): number {
   return word?.told?.length ?? 1;
 }
 
+/** The room a name of ONE line keeps clear at each end, in the file's units: from its box's end to the plate's inner rim (src/ui/part-edges.json `flat_ends`, at the plate's height); of more lines, or with no plate, without bound. */
+function clearOn(items: Item[]): number {
+  const plate = items.find((it) => it.kind !== 'text' && it.piece !== undefined && NAME_BARS[it.piece.part] !== undefined);
+  const word = plate === undefined ? undefined : items.find((it): it is Word => it.kind === 'text' && holds(plate.rect, it.rect));
+  const part = plate !== undefined && plate.kind !== 'text' ? plate.piece?.part : undefined;
+  const edge = part === undefined ? undefined : EDGES[part];
+  if (plate === undefined || word === undefined || edge?.flat_ends === undefined || (word.told?.length ?? 1) !== 1) return Number.POSITIVE_INFINITY;
+  return (plate.rect.width - (edge.flat_ends[0] + edge.flat_ends[1]) * (plate.rect.height / edge.size[1]) - word.rect.width) / HALF / (word.unit ?? 1);
+}
+
 /** A name laid: `name` null is the file's own; `under`, in px, how far the drawn block's foot stands under the strip (over it: less than nothing). */
-interface Row { window: string; pct: number; kind: string; name: string | null; under: number; lines: number }
+interface Row { window: string; shape: string; pct: number; kind: string; name: string | null; under: number; lines: number; clear: number }
 const rows: Row[] = [];
+/** By kind of bar: the shown names of the fights the game sets under it, each with its card's name (what a key that writes words of its own before the name is fed). */
+const shownBy = new Map<BarKind, Map<string, string>>();
 
 beforeAll(async () => {
   await ready();
   const data = buildData();
-  const shown = new Set<string>();
-  const cards = new Set<string>();
+  for (const kind of BAR_KINDS) shownBy.set(kind, new Map());
   for (const land of levels) {
     for (const row of land.levels) {
-      for (const fight of data.level(levelId({ land: land.number, level: row.level })).fights) {
-        shown.add(fightName(fight, land.number));
-        if (fight.row.strongerForm === true) cards.add(fight.card);
-      }
+      for (const fight of data.level(levelId({ land: land.number, level: row.level })).fights) shownBy.get(barKindOf(fight))!.set(fightName(fight, land.number), fight.card);
     }
   }
   for (const window of WINDOWS) {
@@ -90,16 +118,17 @@ beforeAll(async () => {
       for (const kind of BAR_KINDS) {
         const file = bossBarFile(lay, pct, kind);
         const strip = stripBottomPx(file, lay, ['row', 'boss']);
-        const own = composed(file);
-        rows.push({ window, pct, kind, name: null, under: drawnFoot(own, lay.heightPx) - strip, lines: linesOn(own) });
+        const sample = composed(file);
+        rows.push({ window, shape: file.shape, pct, kind, name: null, under: drawnFoot(sample, lay.heightPx) - strip, lines: linesOn(sample), clear: clearOn(sample) });
         const word = nameOn(file);
         const slot = Object.keys(word?.vars ?? {});
         if (word === null || slot.length !== 1) continue;
-        // A key that sets words of its own before the name is fed the cards; a key that is the name alone, the shown names.
-        for (const name of words(word.text_key!, { [slot[0]!]: '' }) !== '' ? cards : shown) {
+        // A key that sets words of its own before the name is fed the cards' names; a key that is the name alone, the shown names.
+        const own = words(word.text_key!, { [slot[0]!]: '' }) !== '';
+        for (const name of [...shownBy.get(kind)!].map(([shown, card]) => (own ? card : shown))) {
           const copy = { ...file, elements: file.elements.map((el) => (el === word ? { ...el, vars: { [slot[0]!]: name } } : el)) } as LayoutFile;
           const items = composed(copy);
-          rows.push({ window, pct, kind, name: words(word.text_key!, { [slot[0]!]: name }), under: drawnFoot(items, lay.heightPx) - strip, lines: linesOn(items) });
+          rows.push({ window, shape: file.shape, pct, kind, name: words(word.text_key!, { [slot[0]!]: name }), under: drawnFoot(items, lay.heightPx) - strip, lines: linesOn(items), clear: clearOn(items) });
         }
       }
     }
@@ -113,27 +142,42 @@ describe('the boss\'s block is drawn inside the top HUD strip the rules read', (
     expect(own.filter((r) => r.under > WHOLE_PX).map((r) => `${r.window} Text ${r.pct} ${r.kind}: ${px(r.under)} px under the strip`)).toEqual([]);
   }, STRIP_MS);
 
-  it('under every name the game writes on ONE line the block ends no lower than the strip, in every window, at every Text size, under every kind of bar', () => {
+  it('under every name the game writes on ONE line the block ends no lower than the strip, in every window, at every Text size, under the kind of bar the game shows it under', () => {
     const one = rows.filter((r) => r.name !== null && r.lines === 1);
     expect(one.length).toBeGreaterThan(0);
     const low = one.filter((r) => r.under > WHOLE_PX);
     expect([`${low.length} of ${one.length}`, ...low.slice(0, HALF * HALF * HALF).map((r) => `${r.window} Text ${r.pct} ${r.kind}, ${r.name}: ${px(r.under)} px under the strip`)]).toEqual([`0 of ${one.length}`]);
   }, STRIP_MS);
 
-  // MAIN BREAKS THIS TODAY (see the head): marked as failing, every case printed with its figure.
-  it.fails('under every name the game writes on TWO lines the block ends no lower than the strip (the main of today breaks it: the cases are printed)', () => {
+  // CURED by the lead's ruling of Dec 7, 2026, 4:18 PM MT (it stood marked as failing over the main d84a114e: one name, under a Runner's bar on the upright phone).
+  it('under every name the game writes on TWO lines the block ends no lower than the strip', () => {
     const two = rows.filter((r) => r.name !== null && r.lines > 1);
     const low = two.filter((r) => r.under > WHOLE_PX);
     for (const window of WINDOWS) {
       const of = low.filter((r) => r.window === window);
       const names = [...new Set(of.map((r) => r.name!))];
-      console.log(`bar-in-strip: EXPECTED TO FAIL, ${window}: ${new Set(two.filter((r) => r.window === window).map((r) => r.name)).size} names on two lines, ${names.length} of them under the strip under some bar${names.length === 0 ? '' : `: ${names.map((name) => { const mine = of.filter((r) => r.name === name); const far = mine.reduce((a, b) => (b.under > a.under ? b : a)); return `${name} ${px(far.under)} px (${[...new Set(mine.map((r) => r.kind))].join(', ')})`; }).join('; ')}`}`);
+      console.log(`bar-in-strip: ON TWO LINES, ${window}: ${new Set(two.filter((r) => r.window === window).map((r) => r.name)).size} names, ${names.length} of them under the strip under some bar${names.length === 0 ? '' : `: ${names.map((name) => { const mine = of.filter((r) => r.name === name); const far = mine.reduce((a, b) => (b.under > a.under ? b : a)); return `${name} ${px(far.under)} px (${[...new Set(mine.map((r) => r.kind))].join(', ')})`; }).join('; ')}`}`);
     }
     expect(low.length).toBe(0);
   }, STRIP_MS);
 
+  // THE LEAD'S RULING of Dec 7, 2026, 4:18 PM MT: "(a) [...] for that one name under a Runners bar: one plate, one line, nothing else of the block moves, no number of the layout or the strip moves; the clear room to the inner rims is given up for this one case and no other".
+  it('of the names the game writes, each under its own kind of bar, ONE stands without the carry\'s clear room to its plate\'s inner rims, in one window under one kind of bar, at every Text size, and its block ends no lower than the strip', () => {
+    const named = rows.filter((r) => r.name !== null);
+    const lost = named.filter((r) => r.clear < CLEAR[PART]![r.shape]! - CLEAR_SUM);
+    console.log(`bar-in-strip: WITHOUT THE CLEAR ROOM: ${lost.length} laid: ${[...new Set(lost.map((r) => `${r.name} under the ${r.kind} bar, ${r.window}, ${px(r.clear)} units clear for ${CLEAR[PART]![r.shape]!}`))].join('; ')}`);
+    expect([new Set(lost.map((r) => r.name)).size, new Set(lost.map((r) => `${r.window} ${r.kind}`)).size, lost.length]).toEqual([CASES_WITHOUT_CLEAR, CASES_WITHOUT_CLEAR, CASES_WITHOUT_CLEAR * textScales().length]);
+    expect(lost.filter((r) => r.lines !== 1 || r.under > WHOLE_PX || r.clear < -CLEAR_SUM).map((r) => `${r.window} Text ${r.pct} ${r.kind}, ${r.name}: ${r.lines} lines, ${px(r.under)} px under the strip, ${px(r.clear)} units clear`)).toEqual([]);
+  }, STRIP_MS);
+
   it('THE TABLE FROM THE DATA: by window, how many of the names the game writes on the bar put the block under the strip, and the farthest', () => {
     const named = rows.filter((r) => r.name !== null);
+    // Which names the game shows under which kind of bar, and that each kind laid its own.
+    for (const kind of BAR_KINDS) {
+      const of = [...shownBy.get(kind)!.keys()].sort();
+      console.log(`bar-in-strip: THE NAMES UNDER THE ${kind} BAR, ${of.length}: ${of.join('; ')}`);
+      expect([kind, [...new Set(named.filter((r) => r.kind === kind).map((r) => r.name!))].sort()]).toEqual([kind, of]);
+    }
     for (const window of WINDOWS) {
       const of = named.filter((r) => r.window === window);
       const low = of.filter((r) => r.under > WHOLE_PX);
@@ -145,7 +189,7 @@ describe('the boss\'s block is drawn inside the top HUD strip the rules read', (
       console.log(`bar-in-strip: THE FOOT AGAINST THE STRIP, ${window}, px under it (own name; every name least to most): ${BAR_KINDS.map((kind) => `${kind} ${textScales().map((s) => {
         const of = rows.filter((r) => r.window === window && r.kind === kind && r.pct === s * PCT);
         const all = of.filter((r) => r.name !== null).map((r) => r.under);
-        return `Text ${s * PCT}: ${px(of.find((r) => r.name === null)!.under)}; ${px(Math.min(...all))} to ${px(Math.max(...all))}`;
+        return `Text ${s * PCT}: ${px(of.find((r) => r.name === null)!.under)}; ${all.length === 0 ? 'no name' : `${px(Math.min(...all))} to ${px(Math.max(...all))}`}`;
       }).join(' | ')}`).join('; ')}`);
     }
     expect(named.length).toBeGreaterThan(0);
