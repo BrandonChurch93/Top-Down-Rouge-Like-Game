@@ -16,7 +16,7 @@
 //      meets the least count nor the greatest, and the wheel of rays (rule 11: "on the peak of five alone")
 //      is said by no step of it. Here the first chest is collected and a second is dropped, whose count is
 //      the roll's; the seeds are tried in order from the showcase's own until each count has come.
-//   2. The flash read from what was told, not from the schedule read again: Flashing moved in mid show.
+//   2. The flash read from what was told: Flashing moved in mid show, turned off and on again too.
 //   3. Reduce Motion turned on in mid show, the part after Not now, Pause, and the word that stands on after
 //      the calm frame's fade.
 import { describe, expect, it, vi } from 'vitest';
@@ -185,9 +185,9 @@ function given(core: Core): Record<string, unknown> | null {
   return out;
 }
 /**
- * What the player told of a step. `lit`: the newest step it said `flash` on, none null. With Flashing calm no
- * flash is named (rule 11: "With Flashing reduced or off there is no strobe, no wheel of rays and no flash at a
- * lock"; "one changed while a show plays holds from the next step").
+ * What the player told of a step. `lit`: the newest step it said `flash` on since Flashing last stood on, none
+ * null. With Flashing calm no flash is named (rule 11: "With Flashing reduced or off there is no strobe, no
+ * wheel of rays and no flash at a lock"; "one changed while a show plays holds from the next step").
  */
 function wordsOf(now: Now, player: Player, lit: number | null): Words {
   const { name, place, step, steps } = now.moment!;
@@ -221,6 +221,8 @@ function along(r: Ride, chosen: Opening['chosen'] = 'none', deed?: (at: Step) =>
     const answer = asked(player, DATA);
     player = answer.player;
     if (answer.now.end !== null) return { told, said, nows, end: answer.now.end, player };
+    // A flash of before Flashing was turned off does not come back (the lead's ruling of Dec 7, 2026, 7:14 PM MT).
+    if (!player.ask.flashing) lit = null;
     if (answer.now.flash) lit = answer.now.step;
     const words = wordsOf(answer.now, player, lit);
     told.push(given(r.core));
@@ -305,10 +307,10 @@ describe('the show\'s words as the app hands them to the look\'s drawer (ui.ches
     });
     return { walk, turned };
   }
-  /** The words of a walk less one of them. */
-  const less = (words: readonly (Record<string, unknown> | Words | null)[], key: (typeof KEYS)[number]): unknown[] => words.map((at) => (at === null ? null : { ...at, [key]: null }));
-
-  it('Flashing turned on in mid lock holds from the next step: the player tells no flash before the next lock, the peak of the greatest count has its rays, and every word but the flash\'s is given as told', () => {
+  // The wrong read of Dec 7, 2026, 6:35 PM MT, mended in the schedule (the lead's ruling of 6:36 PM MT: "the ask
+  // keeps the step Flashing was turned on at"; src/app/chest-show/index.ts, `lights`): the app read the afterglow
+  // of a flash that was never lit, from the schedule's whole list. This case stood as a known failure on 906f729f.
+  it('Flashing turned on in mid lock holds from the next step: no flash is named until the player tells one, and the peak of the greatest count has its rays', () => {
     const { walk, turned } = turnedOn();
     expect(turned).not.toBeNull();
     // The walk is the one the test means: the lock it was turned on in went on with no flash told, and later locks flashed.
@@ -319,20 +321,31 @@ describe('the show\'s words as the app hands them to the look\'s drawer (ui.ches
     expect(walk.said[next]).toMatchObject({ part: 'lock', step: 0, sinceFlash: 0 });
     expect(on(walk, 'peak').length).toBeGreaterThan(0);
     expect(on(walk, 'peak').every((peak) => peak.rays)).toBe(true);
-    expect(less(walk.told, 'sinceFlash')).toEqual(less(walk.said, 'sinceFlash'));
+    expect(walk.told).toEqual(walk.said);
   });
 
-  // A WRONG READ, told the apps' builder and the lead on Dec 7, 2026, 6:35 PM MT, and ruled by the lead at 6:36 PM
-  // MT ("the mend on your side (the ask keeps the step Flashing was turned on at), in a sha AFTER this one, red
-  // first by this test; in this sha, tests alone, the case stands as a known failure"). src/app/core.ts on
-  // a015b1f7, l.1480 and l.1484, reads the flash from the schedule's whole list as the ask stands now, and my
-  // schedule's list (src/app/chest-show/index.ts, `lights`) keeps no step for a Flashing moved: turned on in mid
-  // lock, the steps after it are given the afterglow of a flash that was never lit. `it.fails`: this one line of
-  // the walk above stands green while the read is wrong and goes red on the rev that mends it, where `.fails`
-  // comes off.
-  it.fails('Flashing turned on in mid lock: the steps since the flash are the steps since one the player told (KNOWN FAILURE, the lead\'s ruling of Dec 7, 2026, 6:36 PM MT)', () => {
-    const { walk } = turnedOn();
-    expect(walk.told.map((at) => at?.sinceFlash)).toEqual(walk.said.map((at) => at.sinceFlash));
+  // The lead's ruling of Dec 7, 2026, 7:14 PM MT: "after Flashing is turned off in a show, the afterglow of an
+  // earlier flash does NOT come back when Flashing is turned on again; what comes after starts from the next
+  // flash told. Ground: nothing that flashes returns by itself to a player who turned it off."
+  it('Flashing turned off after a lock\'s flash and on again in that lock: the flash of before does not come back; none is named until the next the player tells', () => {
+    let off: number | null = null;
+    let again: number | null = null;
+    const walk = along(rideOf(GREATEST), 'none', ({ now, said, core }) => {
+      if (off === null && said.part === 'lock' && said.sinceFlash === FIRST) { core.store.setSetting(FLASHING, FLASHING_CALM[0]!); off = now.step; return; }
+      if (off !== null && again === null && now.step > off) { core.store.setSetting(FLASHING, FLASHING_ON); again = now.step; }
+    });
+    expect(off).not.toBeNull();
+    expect(again).not.toBeNull();
+    // The step it was turned on again on is the one step it stood off for: on again holds from the step after.
+    const dark = walk.nows.findIndex((now) => now.step === again);
+    const next = walk.nows.findIndex((now, n) => n > dark && now.flash);
+    // The walk is the one the test means: a flash was named, it went out in the same lock, and that lock went on.
+    expect(walk.said[dark - FIRST]).toMatchObject({ part: 'lock', sinceFlash: FIRST });
+    expect(walk.said[dark]).toMatchObject({ part: 'lock', sinceFlash: null });
+    expect(next).toBeGreaterThan(dark + FIRST);
+    expect(walk.said.slice(dark, next).every((at) => at.part === 'lock' && at.sinceFlash === null)).toBe(true);
+    expect(walk.said[next]).toMatchObject({ sinceFlash: 0 });
+    expect(walk.told).toEqual(walk.said);
   });
 
   it('Reduce Motion turned on in mid show: the moving steps say they move, and the calm frame that follows says it stands still, from its own first step, with no place, no flash and no rays', () => {
