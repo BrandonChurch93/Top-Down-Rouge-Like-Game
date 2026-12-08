@@ -19,14 +19,17 @@
 //  - THE MARK CLEARS BEHIND THE ROW (l.524 "Behind the row the mark clears as the row passes"): each side that
 //    hurts has ONE printed mark's fill; it begins no farther back along the march than the row's whole depth
 //    behind the band's middle line and no farther on than the band's back; through a side's march its back
-//    never falls back, and it moves on.
+//    moves on, and falls back only with the back of what hurts, by less than the row marched on that step
+//    (a side whose band is a disc may grow along the wall faster than the row marches; the role's maker's
+//    word of Dec 8, 2026, 6:29 AM MT), never where the row stood;
+//  - NO GUARD STANDS CLEAR OF WHAT HURTS (the lead's ruling of Dec 8, 2026, 6:12 AM MT; the role's cure of
+//    de73a091): each guard's body touches a band. The count is held at none after the ride.
 // And of the tree as it stands: a line of the painted bodies (src/world/bodies/index.ts, plainLines) answers
 // the regular look of every guard this land's Warlord musters, so the guards are drawn where its pack stands.
-// WHAT IS MEASURED AND NOT HELD (written to the log, named to the lead): how many guards stand where no band
-// hurts. The rules lay the guards and the band each by its own pick (src/sim/boss/warlord.ts: figuresOf, the
-// guards stand where they formed until the row has its depth; rowOf, the band a STAND-IN capsule whose far
-// round end touches the wall from inside, shorter than the row's line near either wall). The scene lays each
-// as the rules say it; which of the two moves is the rules' maker's and the lead's.
+// The rules lay the guards and the band each by its own pick (src/sim/boss/warlord.ts: figuresOf; rowOf, the
+// band a STAND-IN capsule whose far round tip lies on the wall on the row's middle line, so its round end
+// lies in part beyond the round wall). The scene lays each as the rules say it; the band's picture is cut at
+// the wall (muster-wall-cut.test.ts).
 // The guards are drawn only where a painter answers their look (row-figures.ts, figureLook): the ride names a
 // painter of its own for each look the rules say, as a pack that stands does. No pack is read and no picture
 // made. Every number is read from the state the rules made; the hair is the test's own.
@@ -93,13 +96,15 @@ describe(`the Muster Line's row ridden on the real rules, Land ${LAND}'s stronge
     const model = new SceneModel();
     const MUSTER = musterAttack();
     const cap = 2 * ticksOf(row.lengthS);
-    const seen = { sides: new Set<number>(), tellTicks: 0, liveTicks: 0, guards: 0, mostTell: 0, most: 0, bands: 0, noFloor: 0, oneSideTicks: 0, rises: 0 };
+    const seen = { sides: new Set<number>(), tellTicks: 0, liveTicks: 0, guards: 0, mostTell: 0, most: 0, bands: 0, noFloor: 0, oneSideTicks: 0, rises: 0, falls: 0, mostFall: 0 };
     const bodies = new Set<string>();
     /** Each guard of a marching tick: how far its middle is on from the band's middle line, how far its body is from the nearest band, that band's radius. */
     const stood: { tick: number; on: number; off: number; size: number; r: number }[] = [];
     /** Each side's mark of a marching tick: where its fill begins along the march, the band's middle line and radius. */
     const marked: { tick: number; id: number; back: number; line: number; r: number }[] = [];
     const lastBack = new Map<number, number>();
+    /** Each side's band on the marching tick before: its middle line along the march and the back of what hurts. */
+    const lastRow = new Map<number, { line: number; back: number }>();
     /** The deepest a side's band has been: half the row's whole depth as the ride shows it. */
     let deepest = 0;
     let steps = 0;
@@ -218,11 +223,25 @@ describe(`the Muster Line's row ridden on the real rules, Land ${LAND}'s stronge
         // A box's back is its half length behind its middle; a capsule's its radius behind its hinder end.
         const back = m.size2 > 0 ? mid - m.size2 : Math.min(along(m.x, m.y), along(m.x2, m.y2)) - m.size;
         expect(back, `${what}: the side ${h.id}'s mark begins past the band's back`).toBeLessThanOrEqual(along(r.x0, r.y0) - r.r + NEAR);
+        // Its back falls back only with the back of what hurts (a side whose band is a disc may grow along
+        // the wall faster than the row marches: warlord.ts, rowOf), never of itself, and by less than the
+        // row marched on that step; where the row stood, not at all.
         const before = lastBack.get(h.id);
-        if (before !== undefined) {
-          expect(back, `${what}: the side ${h.id}'s mark falls back`).toBeGreaterThanOrEqual(before - NEAR);
+        const line = along(r.x0, r.y0);
+        const hurtBack = line - r.r;
+        const rowBefore = lastRow.get(h.id);
+        if (before !== undefined && rowBefore !== undefined) {
+          const fall = before - back;
+          if (fall > NEAR) {
+            const step = line - rowBefore.line;
+            expect(fall, `${what}: the side ${h.id}'s mark falls back farther than the back of what hurts does`).toBeLessThanOrEqual(Math.max(0, rowBefore.back - hurtBack) + NEAR);
+            expect(fall, `${what}: the side ${h.id}'s mark falls back by a step's march or more (the row marched ${step})`).toBeLessThan(step);
+            seen.falls += 1;
+            seen.mostFall = Math.max(seen.mostFall, fall);
+          }
           if (back > before + NEAR) seen.rises += 1;
         }
+        lastRow.set(h.id, { line, back: hurtBack });
         lastBack.set(h.id, back);
         marked.push({ tick, id: h.id, back, line: along(r.x0, r.y0), r: r.r });
       }
@@ -251,10 +270,13 @@ describe(`the Muster Line's row ridden on the real rules, Land ${LAND}'s stronge
       expect(lines.some((l) => l.look === look && l.form === FIGURE_FORM), `a painted line of ${look}, ${FIGURE_FORM}`).toBe(true);
     }
 
-    // MEASURED, NOT HELD: the guards that stand where no band hurts (the rules' own picks; the header).
+    // NO GUARD STANDS CLEAR OF WHAT HURTS (the lead's ruling of Dec 8, 2026, 6:12 AM MT): on every marching
+    // tick each guard's body touches a band.
     const clear = stood.filter((g) => g.off > g.size + NEAR);
+    expect(stood.length, 'the ride saw guards on marching ticks').toBeGreaterThan(0);
+    expect(clear.length, `guards on marching ticks whose body touches no band, of ${stood.length}${clear.length > 0 ? `; the first at tick ${clear[0]!.tick}, ${clear[0]!.off - clear[0]!.size} L clear` : ''}`).toBe(0);
     const clearWhole = clear.filter((g) => g.r >= deepest - NEAR);
     const ticksOfThem = (xs: readonly { tick: number }[]): number => new Set(xs.map((g) => g.tick)).size;
-    console.log(`muster-march: ${where.level}, seed ${seed}: ${steps} steps; sides of Muster Lines ${seen.sides.size}; ticks of a tell ${seen.tellTicks}, of a march ${seen.liveTicks}; guards listed ${seen.guards}, most at once in a tell ${seen.mostTell}, in a march ${seen.most}; bands ${seen.bands}; live sides with no floor ${seen.noFloor}; marching ticks with one side alone ${seen.oneSideTicks}; marks ${marked.length}, steps on of a mark's back ${seen.rises}; guards' bodies ${[...bodies].join(', ')}. NOT HELD: of ${stood.length} guards on marching ticks ${clear.length} touch no band (on ${ticksOfThem(clear)} of ${ticksOfThem(stood)} marching ticks with a guard): ${clear.length - clearWhole.length} while the band is short of its depth (on ${ticksOfThem(clear.filter((g) => g.r < deepest - NEAR))} ticks), ${clearWhole.length} beside a band of the whole depth (on ${ticksOfThem(clearWhole)} ticks); the farthest ${Math.max(0, ...clear.map((g) => g.off - g.size))} L clear of it`);
+    console.log(`muster-march: ${where.level}, seed ${seed}: ${steps} steps; sides of Muster Lines ${seen.sides.size}; ticks of a tell ${seen.tellTicks}, of a march ${seen.liveTicks}; guards listed ${seen.guards}, most at once in a tell ${seen.mostTell}, in a march ${seen.most}; bands ${seen.bands}; live sides with no floor ${seen.noFloor}; marching ticks with one side alone ${seen.oneSideTicks}; marks ${marked.length}, steps on of a mark's back ${seen.rises}, steps back with the back of what hurts ${seen.falls}, the farthest ${seen.mostFall} L; guards' bodies ${[...bodies].join(', ')}. HELD AT NONE: of ${stood.length} guards on marching ticks ${clear.length} touch no band (on ${ticksOfThem(clear)} of ${ticksOfThem(stood)} marching ticks with a guard): ${clear.length - clearWhole.length} while the band is short of its depth (on ${ticksOfThem(clear.filter((g) => g.r < deepest - NEAR))} ticks), ${clearWhole.length} beside a band of the whole depth (on ${ticksOfThem(clearWhole)} ticks); the farthest ${Math.max(0, ...clear.map((g) => g.off - g.size))} L clear of it`);
   }, RIDE_MS);
 });
