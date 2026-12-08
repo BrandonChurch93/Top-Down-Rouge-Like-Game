@@ -1,3 +1,16 @@
+## Dec 8, 2026, THE RENAME'S ONE NOT MEASURED CLOSED: THE COUNT BEFORE AND AFTER THE RENAME ON THE FOURTEEN OTHER STORED RIDES, BYTE FOR BYTE THE SAME; A RECORD ALONE, NO CODE, NO TAKE (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 8:10 AM MT of Dec 8 (7538 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json DOES NOT MOVE. No stored ride moves and none is recorded. This commit holds this entry alone. It rides in no round; 6c728c372acf59d2242888469f4514780a18c23c stays the sha noted by the lead for the round that waits for the pack of Land 1 (O2047) and the judge (his word of 7:28 AM MT), and the three reds named in the entry below stand as named there, not measured anew here.
+- THE ROW (mine, named in my mail of 7:20 AM MT; the lead's word of 7:28 AM MT: "YES"): the entry of the rename said "NOT MEASURED: the other rides and the script's other switches."
+- MEASURED (7:21:20 to 8:09:28 AM MT, alone and niced, nothing beside it, on 6c728c372acf59d2242888469f4514780a18c23c): `dev/flinch-count.mjs <the 14 rides of judged/ other than la1-5-none-seed-20261202-wide.json> --share 1 --ground`, first with the script of 2d3f22c2 (before the rename; written beside the script for the run and removed after it, the tree unchanged at the end by git), 7:21:20 to 7:45:29 AM MT, then with this head's, 7:45:29 to 8:09:28 AM MT. Each of the 14 rides "plays again equal" in both runs; 22 fights and 466986 steps in all. The record written is 76,565 B in both and byte for byte the same (`cmp`); the print, 239 lines, is the same in both but for the name of the file written. The bodies the print names: `enemy_la1_castellan_vane`, `enemy_la1_giant_boar_raider`, `enemy_la1_powder_badger`, `enemy_la1_siege_breaker_ogre`, `enemy_la1_skull_banner_warchief`.
+- WITH THE MEASURE OF THE ENTRY OF THE RENAME (the fifteenth ride, with `--steps enemy_la1_powder_badger --ground`, 3,979,109 B the same), every stored ride of `judged/` has been counted before and after. STILL NOT MEASURED: `--steps` for a body other than the Powder-Badger; the switches `--keys` and `--share` at another value; a ride of `replays/`.
+- THE DISK (MEASURED by df): 2893 MB free as this is written.
+- NEXT: nothing of mine is open before the pack of Land 1 and the judge; after them, the three reds of (B) measured again on the sha they leave.
+
 ## Dec 8, 2026, (B): MY LINE OVER 40b04d26 WITH THE RENAME'S HEAD MERGED IN, MEASURED: THREE REDS REMAIN, EACH OF THE POWDER-BADGER'S TWO LAID KEYS, WAITING FOR THE PACK OF LAND 1 AND THE JUDGE; NO CODE IN THIS COMMIT, NO TAKE (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 7:20 AM MT of Dec 8 (7488 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
