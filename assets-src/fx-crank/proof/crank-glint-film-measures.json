@@ -1,0 +1,6039 @@
+{
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "head": "ea5134c5db5449ba36cf57dd916cc50676f5ecbb",
+ "piece": {
+  "name": "fx-steel/glint",
+  "filePx": [
+   123,
+   98
+  ]
+ },
+ "ticks_a_second": 60,
+ "picks": {
+  "FOUND": 8,
+  "STRONG": 90,
+  "LEAVE": 3,
+  "LEAD": 6,
+  "TAIL": 6,
+  "SIDE_L": 1.1,
+  "UP_L": 2.55,
+  "DOWN_L": 0.45,
+  "AT": [
+   2,
+   9,
+   16,
+   29,
+   39,
+   49,
+   57
+  ]
+ },
+ "windows": {
+  "wide": {
+   "said": "computer",
+   "size": [
+    1920,
+    1080
+   ],
+   "level": "1.4",
+   "first_weapon": "longbow",
+   "seed": 20261202,
+   "box": [
+    960,
+    280,
+    360,
+    320
+   ],
+   "px_per_L": 80,
+   "window_ticks": [
+    16272,
+    16331
+   ],
+   "pictures_ticks": [
+    16264,
+    16339
+   ],
+   "cut_equals_the_whole_window": true,
+   "his_item_says_the_rules_count_on_ticks": 60,
+   "his_item_says_no_spin_on_ticks": 16,
+   "hits_inside_the_window": [
+    {
+     "window_tick": 3,
+     "tick": 16275,
+     "health_fell": 20
+    },
+    {
+     "window_tick": 38,
+     "tick": 16310,
+     "health_fell": 14
+    },
+    {
+     "window_tick": 53,
+     "tick": 16325,
+     "health_fell": 0.14
+    },
+    {
+     "window_tick": 55,
+     "tick": 16327,
+     "health_fell": 20
+    }
+   ],
+   "C_may_change_within_px_of_the_knuckle": 32.8,
+   "G_may_change_within_px_of_the_grip": 9.5,
+   "twinkle_every_ticks": 20,
+   "twinkle_lives_ticks": 14,
+   "bead_core_px": 5.9,
+   "bead_halo_px": 13.0,
+   "rows": [
+    {
+     "window_tick": 0,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 135,
+      "most_of_765": 699,
+      "light_px": [
+       27,
+       20
+      ],
+      "middle_from_the_knuckle_px": 0.47
+     },
+     "G": {
+      "px": 132,
+      "most_of_765": 644,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.06,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.27,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 129,
+      "most_of_765": 469
+     },
+     "G_under_off": {
+      "px": 132,
+      "most_of_765": 644
+     },
+     "twin_px_strongly_off": 202,
+     "knuckle_in_the_cut": [
+      270.2,
+      144.0
+     ],
+     "grip_in_the_cut": [
+      261.5,
+      153.8
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 1,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 127,
+      "most_of_765": 711,
+      "light_px": [
+       24,
+       20
+      ],
+      "middle_from_the_knuckle_px": 0.49
+     },
+     "G": {
+      "px": 129,
+      "most_of_765": 644,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.08,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.23,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 117,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 129,
+      "most_of_765": 644
+     },
+     "twin_px_strongly_off": 198,
+     "knuckle_in_the_cut": [
+      270.0,
+      144.8
+     ],
+     "grip_in_the_cut": [
+      261.2,
+      154.5
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 2,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 164,
+      "most_of_765": 706,
+      "light_px": [
+       29,
+       20
+      ],
+      "middle_from_the_knuckle_px": 1.01
+     },
+     "G": {
+      "px": 128,
+      "most_of_765": 646,
+      "box_px": [
+       13,
+       12
+      ],
+      "middle_from_the_grip_px": 0.19,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.47,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 127,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 128,
+      "most_of_765": 646
+     },
+     "twin_px_strongly_off": 122,
+     "knuckle_in_the_cut": [
+      269.7,
+      145.7
+     ],
+     "grip_in_the_cut": [
+      266.1,
+      152.0
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 3,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 20,
+     "twinkle_alive": true,
+     "C": {
+      "px": 210,
+      "most_of_765": 495,
+      "light_px": [
+       29,
+       25
+      ],
+      "middle_from_the_knuckle_px": 0.44
+     },
+     "G": {
+      "px": 132,
+      "most_of_765": 362,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.23,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.46,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 128,
+      "most_of_765": 504
+     },
+     "G_under_off": {
+      "px": 132,
+      "most_of_765": 644
+     },
+     "twin_px_strongly_off": 11294,
+     "knuckle_in_the_cut": [
+      261.8,
+      151.4
+     ],
+     "grip_in_the_cut": [
+      258.2,
+      157.7
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 4,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 255,
+      "most_of_765": 467,
+      "light_px": [
+       36,
+       27
+      ],
+      "middle_from_the_knuckle_px": 0.47
+     },
+     "G": {
+      "px": 132,
+      "most_of_765": 452,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.39,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.61,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 128,
+      "most_of_765": 471
+     },
+     "G_under_off": {
+      "px": 132,
+      "most_of_765": 654
+     },
+     "twin_px_strongly_off": 11185,
+     "knuckle_in_the_cut": [
+      262.4,
+      152.0
+     ],
+     "grip_in_the_cut": [
+      269.7,
+      152.1
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 5,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 284,
+      "most_of_765": 700,
+      "light_px": [
+       38,
+       29
+      ],
+      "middle_from_the_knuckle_px": 0.77
+     },
+     "G": {
+      "px": 129,
+      "most_of_765": 648,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.11,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.54,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 119,
+      "most_of_765": 497
+     },
+     "G_under_off": {
+      "px": 129,
+      "most_of_765": 648
+     },
+     "twin_px_strongly_off": 11352,
+     "knuckle_in_the_cut": [
+      262.9,
+      152.8
+     ],
+     "grip_in_the_cut": [
+      270.1,
+      153.1
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 6,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 328,
+      "most_of_765": 694,
+      "light_px": [
+       40,
+       30
+      ],
+      "middle_from_the_knuckle_px": 0.63
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 644,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.14,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.5,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 129,
+      "most_of_765": 480
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 644
+     },
+     "twin_px_strongly_off": 171,
+     "knuckle_in_the_cut": [
+      263.2,
+      153.6
+     ],
+     "grip_in_the_cut": [
+      276.1,
+      151.4
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 7,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 347,
+      "most_of_765": 698,
+      "light_px": [
+       42,
+       32
+      ],
+      "middle_from_the_knuckle_px": 0.48
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 647,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.13,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.27,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 126,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 647
+     },
+     "twin_px_strongly_off": 181,
+     "knuckle_in_the_cut": [
+      263.3,
+      154.3
+     ],
+     "grip_in_the_cut": [
+      276.3,
+      152.5
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 8,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 366,
+      "most_of_765": 702,
+      "light_px": [
+       42,
+       32
+      ],
+      "middle_from_the_knuckle_px": 0.72
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 645,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.15,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.1,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 125,
+      "most_of_765": 478
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 117,
+     "knuckle_in_the_cut": [
+      263.4,
+      154.8
+     ],
+     "grip_in_the_cut": [
+      270.6,
+      155.7
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 9,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 376,
+      "most_of_765": 701,
+      "light_px": [
+       40,
+       32
+      ],
+      "middle_from_the_knuckle_px": 0.5
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 645,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.08,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.35,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 127,
+      "most_of_765": 470
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 124,
+     "knuckle_in_the_cut": [
+      263.4,
+      155.2
+     ],
+     "grip_in_the_cut": [
+      270.6,
+      156.2
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 10,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 369,
+      "most_of_765": 728,
+      "light_px": [
+       39,
+       31
+      ],
+      "middle_from_the_knuckle_px": 0.48
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 647,
+      "box_px": [
+       13,
+       12
+      ],
+      "middle_from_the_grip_px": 0.14,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.49,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 129,
+      "most_of_765": 506
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 647
+     },
+     "twin_px_strongly_off": 120,
+     "knuckle_in_the_cut": [
+      263.3,
+      155.4
+     ],
+     "grip_in_the_cut": [
+      258.8,
+      161.0
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 11,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 369,
+      "most_of_765": 680,
+      "light_px": [
+       37,
+       30
+      ],
+      "middle_from_the_knuckle_px": 0.38
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 646,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.1,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.46,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 125,
+      "most_of_765": 474
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 646
+     },
+     "twin_px_strongly_off": 122,
+     "knuckle_in_the_cut": [
+      263.3,
+      156.3
+     ],
+     "grip_in_the_cut": [
+      258.8,
+      161.9
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 12,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 363,
+      "most_of_765": 663,
+      "light_px": [
+       36,
+       28
+      ],
+      "middle_from_the_knuckle_px": 0.69
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 678,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.14,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.04,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 127,
+      "most_of_765": 477
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 678
+     },
+     "twin_px_strongly_off": 168,
+     "knuckle_in_the_cut": [
+      262.9,
+      156.6
+     ],
+     "grip_in_the_cut": [
+      252.4,
+      164.4
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 13,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 342,
+      "most_of_765": 631,
+      "light_px": [
+       31,
+       27
+      ],
+      "middle_from_the_knuckle_px": 0.54
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 648,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.24,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.37,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 124,
+      "most_of_765": 476
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 648
+     },
+     "twin_px_strongly_off": 157,
+     "knuckle_in_the_cut": [
+      262.0,
+      157.5
+     ],
+     "grip_in_the_cut": [
+      251.3,
+      165.1
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 14,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 130,
+      "most_of_765": 559,
+      "light_px": [
+       28,
+       20
+      ],
+      "middle_from_the_knuckle_px": 0.46
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 652,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.05,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.26,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 128,
+      "most_of_765": 479
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 652
+     },
+     "twin_px_strongly_off": 110,
+     "knuckle_in_the_cut": [
+      260.6,
+      159.0
+     ],
+     "grip_in_the_cut": [
+      255.6,
+      164.3
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 15,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 131,
+      "most_of_765": 559,
+      "light_px": [
+       27,
+       18
+      ],
+      "middle_from_the_knuckle_px": 0.43
+     },
+     "G": {
+      "px": 129,
+      "most_of_765": 645,
+      "box_px": [
+       13,
+       12
+      ],
+      "middle_from_the_grip_px": 0.06,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.43,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 127,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 129,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 117,
+     "knuckle_in_the_cut": [
+      258.8,
+      161.0
+     ],
+     "grip_in_the_cut": [
+      253.6,
+      166.0
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 16,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 134,
+      "most_of_765": 555,
+      "light_px": [
+       21,
+       20
+      ],
+      "middle_from_the_knuckle_px": 0.48
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 645,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.12,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.36,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 126,
+      "most_of_765": 469
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 98,
+     "knuckle_in_the_cut": [
+      256.6,
+      163.4
+     ],
+     "grip_in_the_cut": [
+      263.4,
+      165.9
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 17,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 125,
+      "most_of_765": 554,
+      "light_px": [
+       27,
+       18
+      ],
+      "middle_from_the_knuckle_px": 0.48
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 643,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.08,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.25,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 123,
+      "most_of_765": 470
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 121,
+     "knuckle_in_the_cut": [
+      253.8,
+      166.2
+     ],
+     "grip_in_the_cut": [
+      260.4,
+      169.3
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 18,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 129,
+      "most_of_765": 558,
+      "light_px": [
+       26,
+       21
+      ],
+      "middle_from_the_knuckle_px": 0.29
+     },
+     "G": {
+      "px": 129,
+      "most_of_765": 645,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.14,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.57,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 127,
+      "most_of_765": 467
+     },
+     "G_under_off": {
+      "px": 129,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 194,
+     "knuckle_in_the_cut": [
+      250.3,
+      169.2
+     ],
+     "grip_in_the_cut": [
+      262.8,
+      173.2
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 19,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 131,
+      "most_of_765": 540,
+      "light_px": [
+       26,
+       19
+      ],
+      "middle_from_the_knuckle_px": 0.46
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 647,
+      "box_px": [
+       12,
+       13
+      ],
+      "middle_from_the_grip_px": 0.06,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.49,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 126,
+      "most_of_765": 442
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 647
+     },
+     "twin_px_strongly_off": 164,
+     "knuckle_in_the_cut": [
+      246.1,
+      172.2
+     ],
+     "grip_in_the_cut": [
+      258,
+      177.7
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 20,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 133,
+      "most_of_765": 702,
+      "light_px": [
+       27,
+       20
+      ],
+      "middle_from_the_knuckle_px": 0.58
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 642,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.02,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.48,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 126,
+      "most_of_765": 470
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 109,
+     "knuckle_in_the_cut": [
+      241.1,
+      175.0
+     ],
+     "grip_in_the_cut": [
+      246.1,
+      180.2
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 21,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 134,
+      "most_of_765": 701,
+      "light_px": [
+       27,
+       21
+      ],
+      "middle_from_the_knuckle_px": 0.45
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 642,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.08,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.33,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 126,
+      "most_of_765": 482
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 102,
+     "knuckle_in_the_cut": [
+      235.5,
+      177.2
+     ],
+     "grip_in_the_cut": [
+      239.6,
+      183.2
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 22,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 167,
+      "most_of_765": 732,
+      "light_px": [
+       28,
+       23
+      ],
+      "middle_from_the_knuckle_px": 0.93
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 663,
+      "box_px": [
+       12,
+       13
+      ],
+      "middle_from_the_grip_px": 0.31,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.64,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 128,
+      "most_of_765": 474
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 663
+     },
+     "twin_px_strongly_off": 87,
+     "knuckle_in_the_cut": [
+      229.2,
+      178.8
+     ],
+     "grip_in_the_cut": [
+      222.0,
+      178.2
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 23,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 204,
+      "most_of_765": 702,
+      "light_px": [
+       30,
+       26
+      ],
+      "middle_from_the_knuckle_px": 0.39
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 645,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.19,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.67,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 126,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 129,
+     "knuckle_in_the_cut": [
+      222.7,
+      178.3
+     ],
+     "grip_in_the_cut": [
+      215.7,
+      176.6
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 24,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 248,
+      "most_of_765": 705,
+      "light_px": [
+       36,
+       26
+      ],
+      "middle_from_the_knuckle_px": 0.54
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 652,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.12,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.43,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 131,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 652
+     },
+     "twin_px_strongly_off": 163,
+     "knuckle_in_the_cut": [
+      216.2,
+      178.0
+     ],
+     "grip_in_the_cut": [
+      205.7,
+      170.2
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 25,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 288,
+      "most_of_765": 701,
+      "light_px": [
+       37,
+       29
+      ],
+      "middle_from_the_knuckle_px": 0.62
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 655,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.07,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.31,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 126,
+      "most_of_765": 476
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 655
+     },
+     "twin_px_strongly_off": 149,
+     "knuckle_in_the_cut": [
+      209.9,
+      176.7
+     ],
+     "grip_in_the_cut": [
+      200.8,
+      167.3
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 26,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 326,
+      "most_of_765": 702,
+      "light_px": [
+       40,
+       31
+      ],
+      "middle_from_the_knuckle_px": 0.67
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 647,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.16,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.5,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 127,
+      "most_of_765": 475
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 647
+     },
+     "twin_px_strongly_off": 105,
+     "knuckle_in_the_cut": [
+      204.2,
+      174.6
+     ],
+     "grip_in_the_cut": [
+      198.8,
+      169.9
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 27,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 352,
+      "most_of_765": 700,
+      "light_px": [
+       42,
+       32
+      ],
+      "middle_from_the_knuckle_px": 0.54
+     },
+     "G": {
+      "px": 133,
+      "most_of_765": 645,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.16,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.22,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 125,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 133,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 140,
+     "knuckle_in_the_cut": [
+      199.3,
+      172
+     ],
+     "grip_in_the_cut": [
+      194.5,
+      166.6
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 28,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 370,
+      "most_of_765": 697,
+      "light_px": [
+       40,
+       32
+      ],
+      "middle_from_the_knuckle_px": 0.52
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 641,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.19,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.19,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 128,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 641
+     },
+     "twin_px_strongly_off": 158,
+     "knuckle_in_the_cut": [
+      195.2,
+      169.1
+     ],
+     "grip_in_the_cut": [
+      192.2,
+      175.7
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 29,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 372,
+      "most_of_765": 696,
+      "light_px": [
+       41,
+       32
+      ],
+      "middle_from_the_knuckle_px": 0.49
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 642,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.07,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.28,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 124,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 181,
+     "knuckle_in_the_cut": [
+      191.9,
+      166.1
+     ],
+     "grip_in_the_cut": [
+      188.2,
+      172.3
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 30,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 370,
+      "most_of_765": 688,
+      "light_px": [
+       39,
+       31
+      ],
+      "middle_from_the_knuckle_px": 0.49
+     },
+     "G": {
+      "px": 135,
+      "most_of_765": 640,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.03,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.93,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 127,
+      "most_of_765": 462
+     },
+     "G_under_off": {
+      "px": 135,
+      "most_of_765": 640
+     },
+     "twin_px_strongly_off": 240,
+     "knuckle_in_the_cut": [
+      189.4,
+      163.3
+     ],
+     "grip_in_the_cut": [
+      184.5,
+      175.4
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 31,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 360,
+      "most_of_765": 660,
+      "light_px": [
+       38,
+       30
+      ],
+      "middle_from_the_knuckle_px": 0.73
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 643,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.06,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.15,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 122,
+      "most_of_765": 469
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 238,
+     "knuckle_in_the_cut": [
+      187.5,
+      160.8
+     ],
+     "grip_in_the_cut": [
+      181.7,
+      172.5
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 32,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 365,
+      "most_of_765": 660,
+      "light_px": [
+       36,
+       28
+      ],
+      "middle_from_the_knuckle_px": 0.72
+     },
+     "G": {
+      "px": 128,
+      "most_of_765": 643,
+      "box_px": [
+       13,
+       12
+      ],
+      "middle_from_the_grip_px": 0.14,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.58,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 117,
+      "most_of_765": 470
+     },
+     "G_under_off": {
+      "px": 128,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 188,
+     "knuckle_in_the_cut": [
+      186.1,
+      158.7
+     ],
+     "grip_in_the_cut": [
+      181.2,
+      164.0
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 33,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 344,
+      "most_of_765": 630,
+      "light_px": [
+       33,
+       27
+      ],
+      "middle_from_the_knuckle_px": 0.28
+     },
+     "G": {
+      "px": 128,
+      "most_of_765": 644,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.08,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.47,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 125,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 128,
+      "most_of_765": 644
+     },
+     "twin_px_strongly_off": 188,
+     "knuckle_in_the_cut": [
+      185.3,
+      157.1
+     ],
+     "grip_in_the_cut": [
+      180.1,
+      162.1
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 34,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 131,
+      "most_of_765": 557,
+      "light_px": [
+       27,
+       19
+      ],
+      "middle_from_the_knuckle_px": 0.6
+     },
+     "G": {
+      "px": 132,
+      "most_of_765": 642,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.2,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.51,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 127,
+      "most_of_765": 466
+     },
+     "G_under_off": {
+      "px": 132,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 186,
+     "knuckle_in_the_cut": [
+      184.8,
+      155.9
+     ],
+     "grip_in_the_cut": [
+      183.2,
+      148.9
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 35,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 130,
+      "most_of_765": 558,
+      "light_px": [
+       27,
+       20
+      ],
+      "middle_from_the_knuckle_px": 0.58
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 647,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.24,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.41,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 123,
+      "most_of_765": 475
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 647
+     },
+     "twin_px_strongly_off": 182,
+     "knuckle_in_the_cut": [
+      184.6,
+      155.3
+     ],
+     "grip_in_the_cut": [
+      183.1,
+      148.2
+     ],
+     "feet_in_the_cut": [
+      237.0,
+      257.8
+     ]
+    },
+    {
+     "window_tick": 36,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 130,
+      "most_of_765": 555,
+      "light_px": [
+       27,
+       18
+      ],
+      "middle_from_the_knuckle_px": 0.44
+     },
+     "G": {
+      "px": 128,
+      "most_of_765": 643,
+      "box_px": [
+       13,
+       12
+      ],
+      "middle_from_the_grip_px": 0.21,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.36,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 122,
+      "most_of_765": 468
+     },
+     "G_under_off": {
+      "px": 128,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 252,
+     "knuckle_in_the_cut": [
+      262.0,
+      156.1
+     ],
+     "grip_in_the_cut": [
+      261.6,
+      143.0
+     ],
+     "feet_in_the_cut": [
+      233.3,
+      258.5
+     ]
+    },
+    {
+     "window_tick": 37,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 130,
+      "most_of_765": 555,
+      "light_px": [
+       27,
+       20
+      ],
+      "middle_from_the_knuckle_px": 0.7
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 641,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.14,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.54,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 126,
+      "most_of_765": 460
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 641
+     },
+     "twin_px_strongly_off": 261,
+     "knuckle_in_the_cut": [
+      258.2,
+      155.9
+     ],
+     "grip_in_the_cut": [
+      257.8,
+      142.8
+     ],
+     "feet_in_the_cut": [
+      229.6,
+      259.1
+     ]
+    },
+    {
+     "window_tick": 38,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 14,
+     "twinkle_alive": false,
+     "C": {
+      "px": 127,
+      "most_of_765": 548,
+      "light_px": [
+       20,
+       19
+      ],
+      "middle_from_the_knuckle_px": 0.69
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 596,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.12,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.32,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 124,
+      "most_of_765": 469
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 9794,
+     "knuckle_in_the_cut": [
+      261.7,
+      158.7
+     ],
+     "grip_in_the_cut": [
+      263.2,
+      151.6
+     ],
+     "feet_in_the_cut": [
+      225.9,
+      259.6
+     ]
+    },
+    {
+     "window_tick": 39,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 127,
+      "most_of_765": 549,
+      "light_px": [
+       26,
+       17
+      ],
+      "middle_from_the_knuckle_px": 0.5
+     },
+     "G": {
+      "px": 133,
+      "most_of_765": 586,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.2,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.13,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 119,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 133,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 9975,
+     "knuckle_in_the_cut": [
+      256.8,
+      157.3
+     ],
+     "grip_in_the_cut": [
+      258.3,
+      150.2
+     ],
+     "feet_in_the_cut": [
+      222.1,
+      260.0
+     ]
+    },
+    {
+     "window_tick": 40,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 132,
+      "most_of_765": 697,
+      "light_px": [
+       21,
+       19
+      ],
+      "middle_from_the_knuckle_px": 0.57
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 642,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.09,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.18,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 123,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 10258,
+     "knuckle_in_the_cut": [
+      252,
+      156.6
+     ],
+     "grip_in_the_cut": [
+      257.3,
+      161.6
+     ],
+     "feet_in_the_cut": [
+      218.4,
+      260.3
+     ]
+    },
+    {
+     "window_tick": 41,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 128,
+      "most_of_765": 702,
+      "light_px": [
+       25,
+       21
+      ],
+      "middle_from_the_knuckle_px": 0.27
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 642,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.09,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.96,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 121,
+      "most_of_765": 470
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 194,
+     "knuckle_in_the_cut": [
+      247.2,
+      156.8
+     ],
+     "grip_in_the_cut": [
+      252.6,
+      161.7
+     ],
+     "feet_in_the_cut": [
+      214.7,
+      260.6
+     ]
+    },
+    {
+     "window_tick": 42,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 169,
+      "most_of_765": 697,
+      "light_px": [
+       28,
+       21
+      ],
+      "middle_from_the_knuckle_px": 0.72
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 642,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.05,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.71,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 127,
+      "most_of_765": 467
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 270,
+     "knuckle_in_the_cut": [
+      242.6,
+      157.6
+     ],
+     "grip_in_the_cut": [
+      249.8,
+      168.5
+     ],
+     "feet_in_the_cut": [
+      210.9,
+      260.8
+     ]
+    },
+    {
+     "window_tick": 43,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 207,
+      "most_of_765": 698,
+      "light_px": [
+       30,
+       25
+      ],
+      "middle_from_the_knuckle_px": 0.58
+     },
+     "G": {
+      "px": 132,
+      "most_of_765": 643,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.06,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.94,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 125,
+      "most_of_765": 471
+     },
+     "G_under_off": {
+      "px": 132,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 260,
+     "knuckle_in_the_cut": [
+      238.1,
+      159.0
+     ],
+     "grip_in_the_cut": [
+      245.3,
+      169.9
+     ],
+     "feet_in_the_cut": [
+      207.2,
+      260.8
+     ]
+    },
+    {
+     "window_tick": 44,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 245,
+      "most_of_765": 700,
+      "light_px": [
+       35,
+       27
+      ],
+      "middle_from_the_knuckle_px": 0.4
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 642,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.03,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.03,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 123,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 198,
+     "knuckle_in_the_cut": [
+      232.9,
+      158.6
+     ],
+     "grip_in_the_cut": [
+      238.2,
+      163.5
+     ],
+     "feet_in_the_cut": [
+      203.4,
+      260.8
+     ]
+    },
+    {
+     "window_tick": 45,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 279,
+      "most_of_765": 694,
+      "light_px": [
+       38,
+       30
+      ],
+      "middle_from_the_knuckle_px": 0.39
+     },
+     "G": {
+      "px": 124,
+      "most_of_765": 645,
+      "box_px": [
+       12,
+       12
+      ],
+      "middle_from_the_grip_px": 0.08,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.57,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 123,
+      "most_of_765": 467
+     },
+     "G_under_off": {
+      "px": 124,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 198,
+     "knuckle_in_the_cut": [
+      228.6,
+      160.1
+     ],
+     "grip_in_the_cut": [
+      233.9,
+      165.0
+     ],
+     "feet_in_the_cut": [
+      199.6,
+      260.8
+     ]
+    },
+    {
+     "window_tick": 46,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 315,
+      "most_of_765": 699,
+      "light_px": [
+       39,
+       31
+      ],
+      "middle_from_the_knuckle_px": 0.63
+     },
+     "G": {
+      "px": 125,
+      "most_of_765": 629,
+      "box_px": [
+       12,
+       12
+      ],
+      "middle_from_the_grip_px": 0.28,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.99,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 121,
+      "most_of_765": 442
+     },
+     "G_under_off": {
+      "px": 125,
+      "most_of_765": 629
+     },
+     "twin_px_strongly_off": 188,
+     "knuckle_in_the_cut": [
+      224.5,
+      161.1
+     ],
+     "grip_in_the_cut": [
+      226.0,
+      154.1
+     ],
+     "feet_in_the_cut": [
+      195.9,
+      260.6
+     ]
+    },
+    {
+     "window_tick": 47,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 352,
+      "most_of_765": 697,
+      "light_px": [
+       39,
+       31
+      ],
+      "middle_from_the_knuckle_px": 0.71
+     },
+     "G": {
+      "px": 129,
+      "most_of_765": 607,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.26,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.56,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 129,
+      "most_of_765": 402
+     },
+     "G_under_off": {
+      "px": 129,
+      "most_of_765": 607
+     },
+     "twin_px_strongly_off": 188,
+     "knuckle_in_the_cut": [
+      220.5,
+      161.5
+     ],
+     "grip_in_the_cut": [
+      222.0,
+      154.5
+     ],
+     "feet_in_the_cut": [
+      192.1,
+      260.4
+     ]
+    },
+    {
+     "window_tick": 48,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 362,
+      "most_of_765": 699,
+      "light_px": [
+       41,
+       32
+      ],
+      "middle_from_the_knuckle_px": 0.58
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 579,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.28,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.28,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 122,
+      "most_of_765": 380
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 579
+     },
+     "twin_px_strongly_off": 247,
+     "knuckle_in_the_cut": [
+      216.6,
+      161.1
+     ],
+     "grip_in_the_cut": [
+      216.2,
+      148.1
+     ],
+     "feet_in_the_cut": [
+      188.4,
+      260.1
+     ]
+    },
+    {
+     "window_tick": 49,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 374,
+      "most_of_765": 670,
+      "light_px": [
+       41,
+       32
+      ],
+      "middle_from_the_knuckle_px": 0.68
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 553,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.26,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.08,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 123,
+      "most_of_765": 338
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 553
+     },
+     "twin_px_strongly_off": 256,
+     "knuckle_in_the_cut": [
+      212.8,
+      159.9
+     ],
+     "grip_in_the_cut": [
+      212.4,
+      146.9
+     ],
+     "feet_in_the_cut": [
+      184.7,
+      259.7
+     ]
+    },
+    {
+     "window_tick": 50,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 367,
+      "most_of_765": 651,
+      "light_px": [
+       39,
+       31
+      ],
+      "middle_from_the_knuckle_px": 0.71
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 521,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.3,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.1,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 124,
+      "most_of_765": 312
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 521
+     },
+     "twin_px_strongly_off": 196,
+     "knuckle_in_the_cut": [
+      209.0,
+      157.9
+     ],
+     "grip_in_the_cut": [
+      210.5,
+      150.9
+     ],
+     "feet_in_the_cut": [
+      180.9,
+      259.2
+     ]
+    },
+    {
+     "window_tick": 51,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 364,
+      "most_of_765": 584,
+      "light_px": [
+       38,
+       29
+      ],
+      "middle_from_the_knuckle_px": 0.64
+     },
+     "G": {
+      "px": 135,
+      "most_of_765": 489,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.35,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.76,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 119,
+      "most_of_765": 280
+     },
+     "G_under_off": {
+      "px": 135,
+      "most_of_765": 489
+     },
+     "twin_px_strongly_off": 197,
+     "knuckle_in_the_cut": [
+      205.1,
+      155.5
+     ],
+     "grip_in_the_cut": [
+      206.6,
+      148.4
+     ],
+     "feet_in_the_cut": [
+      177.2,
+      258.7
+     ]
+    },
+    {
+     "window_tick": 52,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 366,
+      "most_of_765": 470,
+      "light_px": [
+       35,
+       28
+      ],
+      "middle_from_the_knuckle_px": 0.61
+     },
+     "G": {
+      "px": 132,
+      "most_of_765": 446,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.03,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.88,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 117,
+      "most_of_765": 250
+     },
+     "G_under_off": {
+      "px": 132,
+      "most_of_765": 446
+     },
+     "twin_px_strongly_off": 194,
+     "knuckle_in_the_cut": [
+      201.1,
+      156.4
+     ],
+     "grip_in_the_cut": [
+      206.4,
+      161.4
+     ],
+     "feet_in_the_cut": [
+      173.5,
+      258.1
+     ]
+    },
+    {
+     "window_tick": 53,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0.14,
+     "twinkle_alive": true,
+     "C": {
+      "px": 339,
+      "most_of_765": 351,
+      "light_px": [
+       33,
+       27
+      ],
+      "middle_from_the_knuckle_px": 0.41
+     },
+     "G": {
+      "px": 130,
+      "most_of_765": 408,
+      "box_px": [
+       13,
+       12
+      ],
+      "middle_from_the_grip_px": 0.02,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.49,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 121,
+      "most_of_765": 217
+     },
+     "G_under_off": {
+      "px": 130,
+      "most_of_765": 408
+     },
+     "twin_px_strongly_off": 192,
+     "knuckle_in_the_cut": [
+      197.3,
+      154.1
+     ],
+     "grip_in_the_cut": [
+      202.6,
+      159
+     ],
+     "feet_in_the_cut": [
+      169.8,
+      257.5
+     ]
+    },
+    {
+     "window_tick": 54,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 124,
+      "most_of_765": 222,
+      "light_px": [
+       26,
+       21
+      ],
+      "middle_from_the_knuckle_px": 0.53
+     },
+     "G": {
+      "px": 133,
+      "most_of_765": 362,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.1,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.64,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 115,
+      "most_of_765": 189
+     },
+     "G_under_off": {
+      "px": 133,
+      "most_of_765": 362
+     },
+     "twin_px_strongly_off": 256,
+     "knuckle_in_the_cut": [
+      193.5,
+      152.2
+     ],
+     "grip_in_the_cut": [
+      200.7,
+      163.1
+     ],
+     "feet_in_the_cut": [
+      166.1,
+      256.7
+     ]
+    },
+    {
+     "window_tick": 55,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 20,
+     "twinkle_alive": false,
+     "C": {
+      "px": 123,
+      "most_of_765": 187,
+      "light_px": [
+       27,
+       19
+      ],
+      "middle_from_the_knuckle_px": 0.55
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 313,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.03,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.93,
+      "grip_from_the_knuckle_px": 13.1
+     },
+     "C_under_off": {
+      "px": 120,
+      "most_of_765": 158
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 313
+     },
+     "twin_px_strongly_off": 250,
+     "knuckle_in_the_cut": [
+      197.2,
+      155.0
+     ],
+     "grip_in_the_cut": [
+      204.4,
+      165.9
+     ],
+     "feet_in_the_cut": [
+      162.5,
+      255.9
+     ]
+    },
+    {
+     "window_tick": 56,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 120,
+      "most_of_765": 147,
+      "light_px": [
+       25,
+       21
+      ],
+      "middle_from_the_knuckle_px": 0.65
+     },
+     "G": {
+      "px": 132,
+      "most_of_765": 258,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.08,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.96,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 117,
+      "most_of_765": 125
+     },
+     "G_under_off": {
+      "px": 132,
+      "most_of_765": 258
+     },
+     "twin_px_strongly_off": 193,
+     "knuckle_in_the_cut": [
+      192.4,
+      153.9
+     ],
+     "grip_in_the_cut": [
+      197.7,
+      158.8
+     ],
+     "feet_in_the_cut": [
+      158.8,
+      255.1
+     ]
+    },
+    {
+     "window_tick": 57,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 110,
+      "most_of_765": 112,
+      "light_px": [
+       19,
+       19
+      ],
+      "middle_from_the_knuckle_px": 0.72
+     },
+     "G": {
+      "px": 133,
+      "most_of_765": 202,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.04,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.96,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 104,
+      "most_of_765": 92
+     },
+     "G_under_off": {
+      "px": 133,
+      "most_of_765": 202
+     },
+     "twin_px_strongly_off": 189,
+     "knuckle_in_the_cut": [
+      188.2,
+      153.7
+     ],
+     "grip_in_the_cut": [
+      193.5,
+      158.6
+     ],
+     "feet_in_the_cut": [
+      155.7,
+      254.3
+     ]
+    },
+    {
+     "window_tick": 58,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 116,
+      "most_of_765": 72,
+      "light_px": [
+       25,
+       19
+      ],
+      "middle_from_the_knuckle_px": 0.49
+     },
+     "G": {
+      "px": 131,
+      "most_of_765": 137,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.23,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.4,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 108,
+      "most_of_765": 63
+     },
+     "G_under_off": {
+      "px": 131,
+      "most_of_765": 137
+     },
+     "twin_px_strongly_off": 187,
+     "knuckle_in_the_cut": [
+      184.1,
+      154.0
+     ],
+     "grip_in_the_cut": [
+      185.6,
+      146.9
+     ],
+     "feet_in_the_cut": [
+      152.5,
+      253.4
+     ]
+    },
+    {
+     "window_tick": 59,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 109,
+      "most_of_765": 37,
+      "light_px": [
+       23,
+       18
+      ],
+      "middle_from_the_knuckle_px": 0.44
+     },
+     "G": {
+      "px": 132,
+      "most_of_765": 71,
+      "box_px": [
+       13,
+       13
+      ],
+      "middle_from_the_grip_px": 0.25,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.64,
+      "grip_from_the_knuckle_px": 7.2
+     },
+     "C_under_off": {
+      "px": 95,
+      "most_of_765": 31
+     },
+     "G_under_off": {
+      "px": 132,
+      "most_of_765": 71
+     },
+     "twin_px_strongly_off": 184,
+     "knuckle_in_the_cut": [
+      181.2,
+      151.9
+     ],
+     "grip_in_the_cut": [
+      182.7,
+      144.9
+     ],
+     "feet_in_the_cut": [
+      149.4,
+      252.5
+     ]
+    }
+   ],
+   "summary": {
+    "C_px_that_differ_least_and_most": [
+     109,
+     376
+    ],
+    "G_px_that_differ_least_and_most": [
+     124,
+     135
+    ],
+    "C_middle_from_the_knuckle_px_most": 1.01,
+    "G_middle_from_the_grip_px_most": 0.39,
+    "G_middle_from_the_nearest_px_of_the_handle_as_drawn_most": 1.22,
+    "ticks_the_twin_shows_no_handle_px": 0,
+    "C_light_px_most": [
+     42,
+     32
+    ],
+    "the_piece_file_px": [
+     123,
+     98
+    ],
+    "G_box_px_most": [
+     13,
+     13
+    ],
+    "C_greatest_change_of_765_on_a_twinkle_and_between": [
+     732,
+     559
+    ],
+    "G_greatest_change_of_765_least_and_most": [
+     71,
+     678
+    ],
+    "C_under_off_greatest_change_least_and_most": [
+     31,
+     506
+    ],
+    "G_under_off_changes_what_it_changes_under_on_on_ticks_of": [
+     56,
+     60
+    ],
+    "the_grip_from_the_knuckle_px_least_and_most": [
+     7.2,
+     13.1
+    ],
+    "frames_of_the_bow_shown_in_the_window": [
+     "bow-1",
+     "bow-2",
+     "bow-3",
+     "bow-4"
+    ],
+    "the_game_as_it_is_under_off_is_not_itself_under_on_on_window_ticks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62
+    ]
+   },
+   "the_film_pane_rides_with_him": false,
+   "pane_of_the_film_in_the_cut": [
+    43,
+    42,
+    282,
+    254
+   ]
+  },
+  "phoneUpright": {
+   "said": "upright phone",
+   "size": [
+    1179,
+    2556
+   ],
+   "level": "1.4",
+   "first_weapon": "longbow",
+   "seed": 20261202,
+   "box": [
+    80,
+    760,
+    480,
+    780
+   ],
+   "px_per_L": 96.44169222903548,
+   "window_ticks": [
+    16272,
+    16331
+   ],
+   "pictures_ticks": [
+    16264,
+    16339
+   ],
+   "cut_equals_the_whole_window": true,
+   "his_item_says_the_rules_count_on_ticks": 60,
+   "his_item_says_no_spin_on_ticks": 16,
+   "hits_inside_the_window": [
+    {
+     "window_tick": 3,
+     "tick": 16275,
+     "health_fell": 20
+    },
+    {
+     "window_tick": 24,
+     "tick": 16296,
+     "health_fell": 18
+    },
+    {
+     "window_tick": 39,
+     "tick": 16311,
+     "health_fell": 0.12
+    },
+    {
+     "window_tick": 54,
+     "tick": 16326,
+     "health_fell": 0.12
+    },
+    {
+     "window_tick": 55,
+     "tick": 16327,
+     "health_fell": 30
+    }
+   ],
+   "C_may_change_within_px_of_the_knuckle": 38.9,
+   "G_may_change_within_px_of_the_grip": 10.8,
+   "twinkle_every_ticks": 20,
+   "twinkle_lives_ticks": 14,
+   "bead_core_px": 7.1,
+   "bead_halo_px": 15.6,
+   "rows": [
+    {
+     "window_tick": 0,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 183,
+      "most_of_765": 702,
+      "light_px": [
+       29,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.84
+     },
+     "G": {
+      "px": 194,
+      "most_of_765": 644,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.1,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.41,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 180,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 194,
+      "most_of_765": 644
+     },
+     "twin_px_strongly_off": 280,
+     "knuckle_in_the_cut": [
+      358.5,
+      540.4
+     ],
+     "grip_in_the_cut": [
+      348.1,
+      552.3
+     ],
+     "feet_in_the_cut": [
+      318.5,
+      677.6
+     ]
+    },
+    {
+     "window_tick": 1,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 195,
+      "most_of_765": 707,
+      "light_px": [
+       32,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.3
+     },
+     "G": {
+      "px": 188,
+      "most_of_765": 645,
+      "box_px": [
+       15,
+       15
+      ],
+      "middle_from_the_grip_px": 0.1,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.17,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 180,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 188,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 282,
+     "knuckle_in_the_cut": [
+      355.1,
+      535.8
+     ],
+     "grip_in_the_cut": [
+      344.6,
+      547.5
+     ],
+     "feet_in_the_cut": [
+      315.4,
+      672.0
+     ]
+    },
+    {
+     "window_tick": 2,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 237,
+      "most_of_765": 726,
+      "light_px": [
+       31,
+       26
+      ],
+      "middle_from_the_knuckle_px": 0.67
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 648,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.22,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.28,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 189,
+      "most_of_765": 476
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 648
+     },
+     "twin_px_strongly_off": 193,
+     "knuckle_in_the_cut": [
+      351.7,
+      531.3
+     ],
+     "grip_in_the_cut": [
+      347.5,
+      539.0
+     ],
+     "feet_in_the_cut": [
+      312.3,
+      666.4
+     ]
+    },
+    {
+     "window_tick": 3,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 20,
+     "twinkle_alive": true,
+     "C": {
+      "px": 298,
+      "most_of_765": 505,
+      "light_px": [
+       37,
+       30
+      ],
+      "middle_from_the_knuckle_px": 0.76
+     },
+     "G": {
+      "px": 193,
+      "most_of_765": 388,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.39,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.31,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 184,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 193,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 16381,
+     "knuckle_in_the_cut": [
+      339.3,
+      532.5
+     ],
+     "grip_in_the_cut": [
+      334.9,
+      540.1
+     ],
+     "feet_in_the_cut": [
+      309.4,
+      660.8
+     ]
+    },
+    {
+     "window_tick": 4,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 341,
+      "most_of_765": 471,
+      "light_px": [
+       43,
+       33
+      ],
+      "middle_from_the_knuckle_px": 0.5
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 453,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.47,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.26,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 174,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 654
+     },
+     "twin_px_strongly_off": 16269,
+     "knuckle_in_the_cut": [
+      337.1,
+      527.6
+     ],
+     "grip_in_the_cut": [
+      345.8,
+      527.8
+     ],
+     "feet_in_the_cut": [
+      306.4,
+      655.1
+     ]
+    },
+    {
+     "window_tick": 5,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 424,
+      "most_of_765": 699,
+      "light_px": [
+       45,
+       35
+      ],
+      "middle_from_the_knuckle_px": 0.74
+     },
+     "G": {
+      "px": 189,
+      "most_of_765": 649,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.17,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.24,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 182,
+      "most_of_765": 498
+     },
+     "G_under_off": {
+      "px": 189,
+      "most_of_765": 649
+     },
+     "twin_px_strongly_off": 16523,
+     "knuckle_in_the_cut": [
+      334.8,
+      522.8
+     ],
+     "grip_in_the_cut": [
+      343.5,
+      523.2
+     ],
+     "feet_in_the_cut": [
+      303.6,
+      649.4
+     ]
+    },
+    {
+     "window_tick": 6,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 462,
+      "most_of_765": 701,
+      "light_px": [
+       48,
+       38
+      ],
+      "middle_from_the_knuckle_px": 0.83
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 642,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.28,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.24,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 185,
+      "most_of_765": 466
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 272,
+     "knuckle_in_the_cut": [
+      332.4,
+      518.0
+     ],
+     "grip_in_the_cut": [
+      347.9,
+      515.5
+     ],
+     "feet_in_the_cut": [
+      300.8,
+      643.7
+     ]
+    },
+    {
+     "window_tick": 7,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 511,
+      "most_of_765": 693,
+      "light_px": [
+       48,
+       38
+      ],
+      "middle_from_the_knuckle_px": 0.72
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 642,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.3,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.84,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 182,
+      "most_of_765": 470
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 271,
+     "knuckle_in_the_cut": [
+      329.9,
+      513.1
+     ],
+     "grip_in_the_cut": [
+      345.5,
+      511.0
+     ],
+     "feet_in_the_cut": [
+      298.1,
+      637.9
+     ]
+    },
+    {
+     "window_tick": 8,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 532,
+      "most_of_765": 702,
+      "light_px": [
+       48,
+       39
+      ],
+      "middle_from_the_knuckle_px": 0.8
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 674,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.13,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.55,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 190,
+      "most_of_765": 475
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 674
+     },
+     "twin_px_strongly_off": 173,
+     "knuckle_in_the_cut": [
+      327.3,
+      508
+     ],
+     "grip_in_the_cut": [
+      336.0,
+      509.1
+     ],
+     "feet_in_the_cut": [
+      295.5,
+      632.1
+     ]
+    },
+    {
+     "window_tick": 9,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 539,
+      "most_of_765": 702,
+      "light_px": [
+       49,
+       39
+      ],
+      "middle_from_the_knuckle_px": 0.85
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 649,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.1,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.29,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 177,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 649
+     },
+     "twin_px_strongly_off": 182,
+     "knuckle_in_the_cut": [
+      324.8,
+      502.6
+     ],
+     "grip_in_the_cut": [
+      333.4,
+      503.8
+     ],
+     "feet_in_the_cut": [
+      292.9,
+      626.3
+     ]
+    },
+    {
+     "window_tick": 10,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 537,
+      "most_of_765": 707,
+      "light_px": [
+       48,
+       38
+      ],
+      "middle_from_the_knuckle_px": 0.58
+     },
+     "G": {
+      "px": 188,
+      "most_of_765": 644,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.21,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.29,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 180,
+      "most_of_765": 478
+     },
+     "G_under_off": {
+      "px": 188,
+      "most_of_765": 644
+     },
+     "twin_px_strongly_off": 174,
+     "knuckle_in_the_cut": [
+      322.1,
+      497.0
+     ],
+     "grip_in_the_cut": [
+      316.6,
+      503.8
+     ],
+     "feet_in_the_cut": [
+      290.4,
+      620.4
+     ]
+    },
+    {
+     "window_tick": 11,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 536,
+      "most_of_765": 682,
+      "light_px": [
+       46,
+       36
+      ],
+      "middle_from_the_knuckle_px": 0.66
+     },
+     "G": {
+      "px": 192,
+      "most_of_765": 646,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.15,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.45,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 191,
+      "most_of_765": 475
+     },
+     "G_under_off": {
+      "px": 192,
+      "most_of_765": 646
+     },
+     "twin_px_strongly_off": 185,
+     "knuckle_in_the_cut": [
+      319.7,
+      492.2
+     ],
+     "grip_in_the_cut": [
+      314.2,
+      499.0
+     ],
+     "feet_in_the_cut": [
+      287.9,
+      614.5
+     ]
+    },
+    {
+     "window_tick": 12,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 529,
+      "most_of_765": 658,
+      "light_px": [
+       42,
+       34
+      ],
+      "middle_from_the_knuckle_px": 0.76
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 647,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.19,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.45,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 182,
+      "most_of_765": 474
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 647
+     },
+     "twin_px_strongly_off": 254,
+     "knuckle_in_the_cut": [
+      316.8,
+      486.7
+     ],
+     "grip_in_the_cut": [
+      304.1,
+      496.0
+     ],
+     "feet_in_the_cut": [
+      285.6,
+      608.6
+     ]
+    },
+    {
+     "window_tick": 13,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 504,
+      "most_of_765": 618,
+      "light_px": [
+       41,
+       33
+      ],
+      "middle_from_the_knuckle_px": 0.68
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 662,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.21,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.51,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 188,
+      "most_of_765": 465
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 662
+     },
+     "twin_px_strongly_off": 243,
+     "knuckle_in_the_cut": [
+      313.4,
+      481.8
+     ],
+     "grip_in_the_cut": [
+      300.5,
+      490.9
+     ],
+     "feet_in_the_cut": [
+      283.3,
+      602.7
+     ]
+    },
+    {
+     "window_tick": 14,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 182,
+      "most_of_765": 557,
+      "light_px": [
+       31,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.9
+     },
+     "G": {
+      "px": 192,
+      "most_of_765": 650,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.04,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.56,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 179,
+      "most_of_765": 479
+     },
+     "G_under_off": {
+      "px": 192,
+      "most_of_765": 650
+     },
+     "twin_px_strongly_off": 167,
+     "knuckle_in_the_cut": [
+      309.5,
+      477.7
+     ],
+     "grip_in_the_cut": [
+      303.5,
+      484.0
+     ],
+     "feet_in_the_cut": [
+      281.0,
+      596.7
+     ]
+    },
+    {
+     "window_tick": 15,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 192,
+      "most_of_765": 560,
+      "light_px": [
+       31,
+       25
+      ],
+      "middle_from_the_knuckle_px": 0.41
+     },
+     "G": {
+      "px": 189,
+      "most_of_765": 650,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.14,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.55,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 188,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 189,
+      "most_of_765": 650
+     },
+     "twin_px_strongly_off": 159,
+     "knuckle_in_the_cut": [
+      305.2,
+      474.0
+     ],
+     "grip_in_the_cut": [
+      298.9,
+      480.0
+     ],
+     "feet_in_the_cut": [
+      278.9,
+      590.7
+     ]
+    },
+    {
+     "window_tick": 16,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 188,
+      "most_of_765": 558,
+      "light_px": [
+       31,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.86
+     },
+     "G": {
+      "px": 193,
+      "most_of_765": 645,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.12,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.39,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 183,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 193,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 139,
+     "knuckle_in_the_cut": [
+      300.4,
+      471.0
+     ],
+     "grip_in_the_cut": [
+      308.6,
+      473.9
+     ],
+     "feet_in_the_cut": [
+      276.8,
+      584.7
+     ]
+    },
+    {
+     "window_tick": 17,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 184,
+      "most_of_765": 558,
+      "light_px": [
+       32,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.15
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 642,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.1,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.56,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 176,
+      "most_of_765": 469
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 183,
+     "knuckle_in_the_cut": [
+      295.1,
+      468.2
+     ],
+     "grip_in_the_cut": [
+      302.9,
+      472.0
+     ],
+     "feet_in_the_cut": [
+      274.8,
+      578.7
+     ]
+    },
+    {
+     "window_tick": 18,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 186,
+      "most_of_765": 559,
+      "light_px": [
+       32,
+       25
+      ],
+      "middle_from_the_knuckle_px": 0.43
+     },
+     "G": {
+      "px": 192,
+      "most_of_765": 642,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.23,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.38,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 179,
+      "most_of_765": 478
+     },
+     "G_under_off": {
+      "px": 192,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 275,
+     "knuckle_in_the_cut": [
+      288.9,
+      465.8
+     ],
+     "grip_in_the_cut": [
+      303.9,
+      470.6
+     ],
+     "feet_in_the_cut": [
+      272.8,
+      572.6
+     ]
+    },
+    {
+     "window_tick": 19,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 189,
+      "most_of_765": 557,
+      "light_px": [
+       32,
+       26
+      ],
+      "middle_from_the_knuckle_px": 0.37
+     },
+     "G": {
+      "px": 192,
+      "most_of_765": 651,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.06,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.59,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 181,
+      "most_of_765": 467
+     },
+     "G_under_off": {
+      "px": 192,
+      "most_of_765": 651
+     },
+     "twin_px_strongly_off": 237,
+     "knuckle_in_the_cut": [
+      281.9,
+      463.3
+     ],
+     "grip_in_the_cut": [
+      296.3,
+      469.9
+     ],
+     "feet_in_the_cut": [
+      270.9,
+      566.5
+     ]
+    },
+    {
+     "window_tick": 20,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 184,
+      "most_of_765": 717,
+      "light_px": [
+       28,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.31
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 644,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.15,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.37,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 179,
+      "most_of_765": 478
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 644
+     },
+     "twin_px_strongly_off": 153,
+     "knuckle_in_the_cut": [
+      274.1,
+      460.5
+     ],
+     "grip_in_the_cut": [
+      280.1,
+      466.8
+     ],
+     "feet_in_the_cut": [
+      269.1,
+      560.4
+     ]
+    },
+    {
+     "window_tick": 21,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 198,
+      "most_of_765": 702,
+      "light_px": [
+       32,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.66
+     },
+     "G": {
+      "px": 188,
+      "most_of_765": 642,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.09,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.23,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 186,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 188,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 153,
+     "knuckle_in_the_cut": [
+      265.5,
+      457.2
+     ],
+     "grip_in_the_cut": [
+      270.6,
+      464.3
+     ],
+     "feet_in_the_cut": [
+      267.4,
+      554.3
+     ]
+    },
+    {
+     "window_tick": 22,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 247,
+      "most_of_765": 734,
+      "light_px": [
+       35,
+       27
+      ],
+      "middle_from_the_knuckle_px": 0.72
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 677,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.23,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.31,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 182,
+      "most_of_765": 490
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 677
+     },
+     "twin_px_strongly_off": 132,
+     "knuckle_in_the_cut": [
+      256.3,
+      452.9
+     ],
+     "grip_in_the_cut": [
+      247.6,
+      452.2
+     ],
+     "feet_in_the_cut": [
+      265.7,
+      548.1
+     ]
+    },
+    {
+     "window_tick": 23,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 310,
+      "most_of_765": 702,
+      "light_px": [
+       38,
+       31
+      ],
+      "middle_from_the_knuckle_px": 0.35
+     },
+     "G": {
+      "px": 192,
+      "most_of_765": 643,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.27,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.29,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 182,
+      "most_of_765": 474
+     },
+     "G_under_off": {
+      "px": 192,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 191,
+     "knuckle_in_the_cut": [
+      246.9,
+      446.1
+     ],
+     "grip_in_the_cut": [
+      238.4,
+      444.1
+     ],
+     "feet_in_the_cut": [
+      264.1,
+      541.9
+     ]
+    },
+    {
+     "window_tick": 24,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 18,
+     "twinkle_alive": true,
+     "C": {
+      "px": 359,
+      "most_of_765": 495,
+      "light_px": [
+       43,
+       33
+      ],
+      "middle_from_the_knuckle_px": 0.57
+     },
+     "G": {
+      "px": 188,
+      "most_of_765": 413,
+      "box_px": [
+       15,
+       15
+      ],
+      "middle_from_the_grip_px": 0.59,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.48,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 188,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 188,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 15011,
+     "knuckle_in_the_cut": [
+      229.3,
+      445.9
+     ],
+     "grip_in_the_cut": [
+      216.7,
+      436.5
+     ],
+     "feet_in_the_cut": [
+      262.6,
+      535.8
+     ]
+    },
+    {
+     "window_tick": 25,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 419,
+      "most_of_765": 475,
+      "light_px": [
+       46,
+       36
+      ],
+      "middle_from_the_knuckle_px": 0.63
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 580,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.57,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.59,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 189,
+      "most_of_765": 479
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 14968,
+     "knuckle_in_the_cut": [
+      221.6,
+      437.1
+     ],
+     "grip_in_the_cut": [
+      210.6,
+      425.9
+     ],
+     "feet_in_the_cut": [
+      261.1,
+      529.5
+     ]
+    },
+    {
+     "window_tick": 26,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 458,
+      "most_of_765": 699,
+      "light_px": [
+       47,
+       37
+      ],
+      "middle_from_the_knuckle_px": 0.83
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 642,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.23,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.42,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 182,
+      "most_of_765": 466
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 15089,
+     "knuckle_in_the_cut": [
+      214.6,
+      427.5
+     ],
+     "grip_in_the_cut": [
+      207.9,
+      421.8
+     ],
+     "feet_in_the_cut": [
+      259.8,
+      523.3
+     ]
+    },
+    {
+     "window_tick": 27,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 505,
+      "most_of_765": 700,
+      "light_px": [
+       49,
+       39
+      ],
+      "middle_from_the_knuckle_px": 0.75
+     },
+     "G": {
+      "px": 185,
+      "most_of_765": 641,
+      "box_px": [
+       15,
+       15
+      ],
+      "middle_from_the_grip_px": 0.18,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.35,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 178,
+      "most_of_765": 475
+     },
+     "G_under_off": {
+      "px": 185,
+      "most_of_765": 641
+     },
+     "twin_px_strongly_off": 207,
+     "knuckle_in_the_cut": [
+      208.4,
+      417.2
+     ],
+     "grip_in_the_cut": [
+      202.6,
+      410.7
+     ],
+     "feet_in_the_cut": [
+      258.4,
+      517.1
+     ]
+    },
+    {
+     "window_tick": 28,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 528,
+      "most_of_765": 697,
+      "light_px": [
+       50,
+       39
+      ],
+      "middle_from_the_knuckle_px": 0.76
+     },
+     "G": {
+      "px": 188,
+      "most_of_765": 641,
+      "box_px": [
+       15,
+       15
+      ],
+      "middle_from_the_grip_px": 0.12,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.28,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 175,
+      "most_of_765": 468
+     },
+     "G_under_off": {
+      "px": 188,
+      "most_of_765": 641
+     },
+     "twin_px_strongly_off": 239,
+     "knuckle_in_the_cut": [
+      203.3,
+      406.6
+     ],
+     "grip_in_the_cut": [
+      199.6,
+      414.5
+     ],
+     "feet_in_the_cut": [
+      257.2,
+      510.8
+     ]
+    },
+    {
+     "window_tick": 29,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 531,
+      "most_of_765": 696,
+      "light_px": [
+       50,
+       38
+      ],
+      "middle_from_the_knuckle_px": 0.59
+     },
+     "G": {
+      "px": 189,
+      "most_of_765": 643,
+      "box_px": [
+       15,
+       15
+      ],
+      "middle_from_the_grip_px": 0.04,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.1,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 174,
+      "most_of_765": 468
+     },
+     "G_under_off": {
+      "px": 189,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 266,
+     "knuckle_in_the_cut": [
+      199.1,
+      396.0
+     ],
+     "grip_in_the_cut": [
+      194.6,
+      403.5
+     ],
+     "feet_in_the_cut": [
+      256.1,
+      504.6
+     ]
+    },
+    {
+     "window_tick": 30,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 540,
+      "most_of_765": 686,
+      "light_px": [
+       48,
+       37
+      ],
+      "middle_from_the_knuckle_px": 0.81
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 643,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.1,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.34,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 181,
+      "most_of_765": 476
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 348,
+     "knuckle_in_the_cut": [
+      195.8,
+      385.7
+     ],
+     "grip_in_the_cut": [
+      189.8,
+      400.3
+     ],
+     "feet_in_the_cut": [
+      255.0,
+      498.3
+     ]
+    },
+    {
+     "window_tick": 31,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 536,
+      "most_of_765": 671,
+      "light_px": [
+       45,
+       36
+      ],
+      "middle_from_the_knuckle_px": 0.62
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 643,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.17,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.52,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 178,
+      "most_of_765": 466
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 346,
+     "knuckle_in_the_cut": [
+      193.2,
+      375.9
+     ],
+     "grip_in_the_cut": [
+      186.2,
+      390.0
+     ],
+     "feet_in_the_cut": [
+      253.9,
+      492
+     ]
+    },
+    {
+     "window_tick": 32,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 511,
+      "most_of_765": 657,
+      "light_px": [
+       44,
+       34
+      ],
+      "middle_from_the_knuckle_px": 0.67
+     },
+     "G": {
+      "px": 193,
+      "most_of_765": 642,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.19,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.59,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 173,
+      "most_of_765": 469
+     },
+     "G_under_off": {
+      "px": 193,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 266,
+     "knuckle_in_the_cut": [
+      191.2,
+      366.6
+     ],
+     "grip_in_the_cut": [
+      185.2,
+      373.0
+     ],
+     "feet_in_the_cut": [
+      253,
+      485.7
+     ]
+    },
+    {
+     "window_tick": 33,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 493,
+      "most_of_765": 630,
+      "light_px": [
+       41,
+       33
+      ],
+      "middle_from_the_knuckle_px": 0.73
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 642,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.09,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.19,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 186,
+      "most_of_765": 474
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 266,
+     "knuckle_in_the_cut": [
+      189.6,
+      358.1
+     ],
+     "grip_in_the_cut": [
+      183.4,
+      364.2
+     ],
+     "feet_in_the_cut": [
+      252.1,
+      479.4
+     ]
+    },
+    {
+     "window_tick": 34,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 190,
+      "most_of_765": 557,
+      "light_px": [
+       32,
+       25
+      ],
+      "middle_from_the_knuckle_px": 0.64
+     },
+     "G": {
+      "px": 188,
+      "most_of_765": 646,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.24,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.54,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 184,
+      "most_of_765": 474
+     },
+     "G_under_off": {
+      "px": 188,
+      "most_of_765": 646
+     },
+     "twin_px_strongly_off": 268,
+     "knuckle_in_the_cut": [
+      188.4,
+      350.2
+     ],
+     "grip_in_the_cut": [
+      186.5,
+      341.7
+     ],
+     "feet_in_the_cut": [
+      251.3,
+      473.1
+     ]
+    },
+    {
+     "window_tick": 35,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 189,
+      "most_of_765": 557,
+      "light_px": [
+       32,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.82
+     },
+     "G": {
+      "px": 186,
+      "most_of_765": 646,
+      "box_px": [
+       15,
+       15
+      ],
+      "middle_from_the_grip_px": 0.23,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.71,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 182,
+      "most_of_765": 476
+     },
+     "G_under_off": {
+      "px": 186,
+      "most_of_765": 646
+     },
+     "twin_px_strongly_off": 274,
+     "knuckle_in_the_cut": [
+      187.5,
+      343.1
+     ],
+     "grip_in_the_cut": [
+      185.7,
+      334.6
+     ],
+     "feet_in_the_cut": [
+      250.6,
+      466.7
+     ]
+    },
+    {
+     "window_tick": 36,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 194,
+      "most_of_765": 558,
+      "light_px": [
+       31,
+       25
+      ],
+      "middle_from_the_knuckle_px": 0.67
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 643,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.45,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.32,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 186,
+      "most_of_765": 467
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 371,
+     "knuckle_in_the_cut": [
+      278.6,
+      337.2
+     ],
+     "grip_in_the_cut": [
+      278.1,
+      321.4
+     ],
+     "feet_in_the_cut": [
+      245.5,
+      461.2
+     ]
+    },
+    {
+     "window_tick": 37,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 188,
+      "most_of_765": 554,
+      "light_px": [
+       32,
+       26
+      ],
+      "middle_from_the_knuckle_px": 0.68
+     },
+     "G": {
+      "px": 193,
+      "most_of_765": 640,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.49,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.36,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 179,
+      "most_of_765": 465
+     },
+     "G_under_off": {
+      "px": 193,
+      "most_of_765": 640
+     },
+     "twin_px_strongly_off": 390,
+     "knuckle_in_the_cut": [
+      273.8,
+      333.7
+     ],
+     "grip_in_the_cut": [
+      273.2,
+      318.0
+     ],
+     "feet_in_the_cut": [
+      240.5,
+      455.6
+     ]
+    },
+    {
+     "window_tick": 38,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 187,
+      "most_of_765": 558,
+      "light_px": [
+       31,
+       23
+      ],
+      "middle_from_the_knuckle_px": 0.25
+     },
+     "G": {
+      "px": 192,
+      "most_of_765": 645,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.29,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.63,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 178,
+      "most_of_765": 471
+     },
+     "G_under_off": {
+      "px": 192,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 285,
+     "knuckle_in_the_cut": [
+      270.1,
+      327.2
+     ],
+     "grip_in_the_cut": [
+      271.9,
+      318.6
+     ],
+     "feet_in_the_cut": [
+      235.5,
+      449.8
+     ]
+    },
+    {
+     "window_tick": 39,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0.12,
+     "twinkle_alive": false,
+     "C": {
+      "px": 187,
+      "most_of_765": 559,
+      "light_px": [
+       28,
+       25
+      ],
+      "middle_from_the_knuckle_px": 0.67
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 645,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.32,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.1,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 177,
+      "most_of_765": 469
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 645
+     },
+     "twin_px_strongly_off": 284,
+     "knuckle_in_the_cut": [
+      265.3,
+      323.5
+     ],
+     "grip_in_the_cut": [
+      267.1,
+      315.0
+     ],
+     "feet_in_the_cut": [
+      230.6,
+      444.0
+     ]
+    },
+    {
+     "window_tick": 40,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 189,
+      "most_of_765": 697,
+      "light_px": [
+       32,
+       25
+      ],
+      "middle_from_the_knuckle_px": 0.53
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 642,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.12,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.48,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 184,
+      "most_of_765": 473
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 285,
+     "knuckle_in_the_cut": [
+      260.6,
+      319.1
+     ],
+     "grip_in_the_cut": [
+      267.0,
+      325.0
+     ],
+     "feet_in_the_cut": [
+      225.7,
+      438.0
+     ]
+    },
+    {
+     "window_tick": 41,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 194,
+      "most_of_765": 701,
+      "light_px": [
+       32,
+       25
+      ],
+      "middle_from_the_knuckle_px": 0.31
+     },
+     "G": {
+      "px": 189,
+      "most_of_765": 642,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.2,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.72,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 176,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 189,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 292,
+     "knuckle_in_the_cut": [
+      255.8,
+      313.8
+     ],
+     "grip_in_the_cut": [
+      262.2,
+      319.7
+     ],
+     "feet_in_the_cut": [
+      220.9,
+      432.0
+     ]
+    },
+    {
+     "window_tick": 42,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 238,
+      "most_of_765": 701,
+      "light_px": [
+       32,
+       27
+      ],
+      "middle_from_the_knuckle_px": 0.32
+     },
+     "G": {
+      "px": 189,
+      "most_of_765": 642,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.03,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.29,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 181,
+      "most_of_765": 477
+     },
+     "G_under_off": {
+      "px": 189,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 383,
+     "knuckle_in_the_cut": [
+      251.1,
+      307.3
+     ],
+     "grip_in_the_cut": [
+      259.8,
+      320.4
+     ],
+     "feet_in_the_cut": [
+      216.2,
+      425.8
+     ]
+    },
+    {
+     "window_tick": 43,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 303,
+      "most_of_765": 697,
+      "light_px": [
+       38,
+       31
+      ],
+      "middle_from_the_knuckle_px": 0.76
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 642,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.06,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.76,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 184,
+      "most_of_765": 464
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 386,
+     "knuckle_in_the_cut": [
+      246.4,
+      299.8
+     ],
+     "grip_in_the_cut": [
+      255.1,
+      312.9
+     ],
+     "feet_in_the_cut": [
+      211.5,
+      419.5
+     ]
+    },
+    {
+     "window_tick": 44,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 359,
+      "most_of_765": 694,
+      "light_px": [
+       43,
+       34
+      ],
+      "middle_from_the_knuckle_px": 0.54
+     },
+     "G": {
+      "px": 193,
+      "most_of_765": 643,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.04,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.53,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 182,
+      "most_of_765": 466
+     },
+     "G_under_off": {
+      "px": 193,
+      "most_of_765": 643
+     },
+     "twin_px_strongly_off": 283,
+     "knuckle_in_the_cut": [
+      241.6,
+      291.5
+     ],
+     "grip_in_the_cut": [
+      248.0,
+      297.4
+     ],
+     "feet_in_the_cut": [
+      206.9,
+      413.2
+     ]
+    },
+    {
+     "window_tick": 45,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 409,
+      "most_of_765": 697,
+      "light_px": [
+       46,
+       36
+      ],
+      "middle_from_the_knuckle_px": 0.36
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 642,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.04,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.53,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 175,
+      "most_of_765": 472
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 642
+     },
+     "twin_px_strongly_off": 273,
+     "knuckle_in_the_cut": [
+      237.1,
+      284.0
+     ],
+     "grip_in_the_cut": [
+      243.5,
+      289.9
+     ],
+     "feet_in_the_cut": [
+      202.4,
+      406.7
+     ]
+    },
+    {
+     "window_tick": 46,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 463,
+      "most_of_765": 701,
+      "light_px": [
+       47,
+       38
+      ],
+      "middle_from_the_knuckle_px": 0.82
+     },
+     "G": {
+      "px": 187,
+      "most_of_765": 629,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.26,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.33,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 185,
+      "most_of_765": 442
+     },
+     "G_under_off": {
+      "px": 187,
+      "most_of_765": 629
+     },
+     "twin_px_strongly_off": 274,
+     "knuckle_in_the_cut": [
+      232.5,
+      275.1
+     ],
+     "grip_in_the_cut": [
+      234.3,
+      266.6
+     ],
+     "feet_in_the_cut": [
+      198,
+      400.1
+     ]
+    },
+    {
+     "window_tick": 47,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 503,
+      "most_of_765": 701,
+      "light_px": [
+       49,
+       39
+      ],
+      "middle_from_the_knuckle_px": 0.8
+     },
+     "G": {
+      "px": 194,
+      "most_of_765": 603,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.32,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.25,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 172,
+      "most_of_765": 409
+     },
+     "G_under_off": {
+      "px": 194,
+      "most_of_765": 603
+     },
+     "twin_px_strongly_off": 283,
+     "knuckle_in_the_cut": [
+      228.0,
+      266.6
+     ],
+     "grip_in_the_cut": [
+      229.8,
+      258.0
+     ],
+     "feet_in_the_cut": [
+      193.6,
+      393.5
+     ]
+    },
+    {
+     "window_tick": 48,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 525,
+      "most_of_765": 694,
+      "light_px": [
+       50,
+       39
+      ],
+      "middle_from_the_knuckle_px": 0.86
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 578,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.32,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.08,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 180,
+      "most_of_765": 371
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 578
+     },
+     "twin_px_strongly_off": 380,
+     "knuckle_in_the_cut": [
+      223.6,
+      258.7
+     ],
+     "grip_in_the_cut": [
+      223.1,
+      242.9
+     ],
+     "feet_in_the_cut": [
+      189.4,
+      386.7
+     ]
+    },
+    {
+     "window_tick": 49,
+     "frame_of_the_bow": "bow-1",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 540,
+      "most_of_765": 674,
+      "light_px": [
+       49,
+       39
+      ],
+      "middle_from_the_knuckle_px": 0.89
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 553,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.22,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.78,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 173,
+      "most_of_765": 341
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 553
+     },
+     "twin_px_strongly_off": 379,
+     "knuckle_in_the_cut": [
+      219.4,
+      251.6
+     ],
+     "grip_in_the_cut": [
+      218.9,
+      235.9
+     ],
+     "feet_in_the_cut": [
+      185.2,
+      379.9
+     ]
+    },
+    {
+     "window_tick": 50,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 534,
+      "most_of_765": 646,
+      "light_px": [
+       48,
+       37
+      ],
+      "middle_from_the_knuckle_px": 0.8
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 524,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.41,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.23,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 174,
+      "most_of_765": 310
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 524
+     },
+     "twin_px_strongly_off": 280,
+     "knuckle_in_the_cut": [
+      215.4,
+      245.5
+     ],
+     "grip_in_the_cut": [
+      217.2,
+      237.0
+     ],
+     "feet_in_the_cut": [
+      181.1,
+      373.0
+     ]
+    },
+    {
+     "window_tick": 51,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 526,
+      "most_of_765": 585,
+      "light_px": [
+       45,
+       36
+      ],
+      "middle_from_the_knuckle_px": 0.74
+     },
+     "G": {
+      "px": 188,
+      "most_of_765": 490,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.26,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 1.24,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 174,
+      "most_of_765": 283
+     },
+     "G_under_off": {
+      "px": 188,
+      "most_of_765": 490
+     },
+     "twin_px_strongly_off": 281,
+     "knuckle_in_the_cut": [
+      211.5,
+      240.1
+     ],
+     "grip_in_the_cut": [
+      213.3,
+      231.6
+     ],
+     "feet_in_the_cut": [
+      177.1,
+      366.0
+     ]
+    },
+    {
+     "window_tick": 52,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 522,
+      "most_of_765": 470,
+      "light_px": [
+       44,
+       34
+      ],
+      "middle_from_the_knuckle_px": 0.66
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 451,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.06,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.51,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 175,
+      "most_of_765": 252
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 451
+     },
+     "twin_px_strongly_off": 287,
+     "knuckle_in_the_cut": [
+      207.7,
+      235.2
+     ],
+     "grip_in_the_cut": [
+      214.1,
+      241.2
+     ],
+     "feet_in_the_cut": [
+      173.1,
+      359.0
+     ]
+    },
+    {
+     "window_tick": 53,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": true,
+     "C": {
+      "px": 492,
+      "most_of_765": 352,
+      "light_px": [
+       40,
+       34
+      ],
+      "middle_from_the_knuckle_px": 0.48
+     },
+     "G": {
+      "px": 193,
+      "most_of_765": 409,
+      "box_px": [
+       15,
+       16
+      ],
+      "middle_from_the_grip_px": 0.01,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.47,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 169,
+      "most_of_765": 218
+     },
+     "G_under_off": {
+      "px": 193,
+      "most_of_765": 409
+     },
+     "twin_px_strongly_off": 267,
+     "knuckle_in_the_cut": [
+      203.0,
+      228.1
+     ],
+     "grip_in_the_cut": [
+      209.4,
+      234.0
+     ],
+     "feet_in_the_cut": [
+      169.3,
+      351.8
+     ]
+    },
+    {
+     "window_tick": 54,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 0.12,
+     "twinkle_alive": false,
+     "C": {
+      "px": 182,
+      "most_of_765": 222,
+      "light_px": [
+       30,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.55
+     },
+     "G": {
+      "px": 192,
+      "most_of_765": 362,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.07,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.94,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 168,
+      "most_of_765": 186
+     },
+     "G_under_off": {
+      "px": 192,
+      "most_of_765": 362
+     },
+     "twin_px_strongly_off": 344,
+     "knuckle_in_the_cut": [
+      199.4,
+      223.1
+     ],
+     "grip_in_the_cut": [
+      208.1,
+      236.3
+     ],
+     "feet_in_the_cut": [
+      165.5,
+      344.6
+     ]
+    },
+    {
+     "window_tick": 55,
+     "frame_of_the_bow": "bow-4",
+     "health_fell": 30,
+     "twinkle_alive": false,
+     "C": {
+      "px": 180,
+      "most_of_765": 187,
+      "light_px": [
+       31,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.39
+     },
+     "G": {
+      "px": 191,
+      "most_of_765": 301,
+      "box_px": [
+       16,
+       15
+      ],
+      "middle_from_the_grip_px": 0.04,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.45,
+      "grip_from_the_knuckle_px": 15.8
+     },
+     "C_under_off": {
+      "px": 171,
+      "most_of_765": 158
+     },
+     "G_under_off": {
+      "px": 191,
+      "most_of_765": 312
+     },
+     "twin_px_strongly_off": 12830,
+     "knuckle_in_the_cut": [
+      204.3,
+      222.4
+     ],
+     "grip_in_the_cut": [
+      213.0,
+      235.5
+     ],
+     "feet_in_the_cut": [
+      161.9,
+      337.3
+     ]
+    },
+    {
+     "window_tick": 56,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 173,
+      "most_of_765": 147,
+      "light_px": [
+       29,
+       23
+      ],
+      "middle_from_the_knuckle_px": 0.75
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 243,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.21,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.83,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 160,
+      "most_of_765": 124
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 257
+     },
+     "twin_px_strongly_off": 12772,
+     "knuckle_in_the_cut": [
+      199.4,
+      214.9
+     ],
+     "grip_in_the_cut": [
+      205.8,
+      220.8
+     ],
+     "feet_in_the_cut": [
+      158.3,
+      330.0
+     ]
+    },
+    {
+     "window_tick": 57,
+     "frame_of_the_bow": "bow-3",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 165,
+      "most_of_765": 112,
+      "light_px": [
+       23,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.57
+     },
+     "G": {
+      "px": 187,
+      "most_of_765": 203,
+      "box_px": [
+       15,
+       15
+      ],
+      "middle_from_the_grip_px": 0.08,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.86,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 154,
+      "most_of_765": 92
+     },
+     "G_under_off": {
+      "px": 187,
+      "most_of_765": 203
+     },
+     "twin_px_strongly_off": 13049,
+     "knuckle_in_the_cut": [
+      195.3,
+      206.6
+     ],
+     "grip_in_the_cut": [
+      201.7,
+      212.5
+     ],
+     "feet_in_the_cut": [
+      155.4,
+      322.7
+     ]
+    },
+    {
+     "window_tick": 58,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 165,
+      "most_of_765": 72,
+      "light_px": [
+       29,
+       24
+      ],
+      "middle_from_the_knuckle_px": 0.44
+     },
+     "G": {
+      "px": 192,
+      "most_of_765": 137,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.14,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.38,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 155,
+      "most_of_765": 62
+     },
+     "G_under_off": {
+      "px": 192,
+      "most_of_765": 137
+     },
+     "twin_px_strongly_off": 270,
+     "knuckle_in_the_cut": [
+      191.3,
+      197.3
+     ],
+     "grip_in_the_cut": [
+      193.1,
+      188.8
+     ],
+     "feet_in_the_cut": [
+      152.6,
+      315.3
+     ]
+    },
+    {
+     "window_tick": 59,
+     "frame_of_the_bow": "bow-2",
+     "health_fell": 0,
+     "twinkle_alive": false,
+     "C": {
+      "px": 147,
+      "most_of_765": 37,
+      "light_px": [
+       26,
+       22
+      ],
+      "middle_from_the_knuckle_px": 0.68
+     },
+     "G": {
+      "px": 190,
+      "most_of_765": 71,
+      "box_px": [
+       16,
+       16
+      ],
+      "middle_from_the_grip_px": 0.13,
+      "middle_from_the_nearest_px_of_the_handle_as_drawn": 0.91,
+      "grip_from_the_knuckle_px": 8.7
+     },
+     "C_under_off": {
+      "px": 134,
+      "most_of_765": 30
+     },
+     "G_under_off": {
+      "px": 190,
+      "most_of_765": 71
+     },
+     "twin_px_strongly_off": 253,
+     "knuckle_in_the_cut": [
+      187.4,
+      187.4
+     ],
+     "grip_in_the_cut": [
+      189.2,
+      178.8
+     ],
+     "feet_in_the_cut": [
+      149.9,
+      308.0
+     ]
+    }
+   ],
+   "summary": {
+    "C_px_that_differ_least_and_most": [
+     147,
+     540
+    ],
+    "G_px_that_differ_least_and_most": [
+     185,
+     194
+    ],
+    "C_middle_from_the_knuckle_px_most": 0.9,
+    "G_middle_from_the_grip_px_most": 0.59,
+    "G_middle_from_the_nearest_px_of_the_handle_as_drawn_most": 1.48,
+    "ticks_the_twin_shows_no_handle_px": 0,
+    "C_light_px_most": [
+     50,
+     39
+    ],
+    "the_piece_file_px": [
+     123,
+     98
+    ],
+    "G_box_px_most": [
+     16,
+     16
+    ],
+    "C_greatest_change_of_765_on_a_twinkle_and_between": [
+     734,
+     560
+    ],
+    "G_greatest_change_of_765_least_and_most": [
+     71,
+     677
+    ],
+    "C_under_off_greatest_change_least_and_most": [
+     30,
+     498
+    ],
+    "G_under_off_changes_what_it_changes_under_on_on_ticks_of": [
+     54,
+     60
+    ],
+    "the_grip_from_the_knuckle_px_least_and_most": [
+     8.7,
+     15.8
+    ],
+    "frames_of_the_bow_shown_in_the_window": [
+     "bow-1",
+     "bow-2",
+     "bow-3",
+     "bow-4"
+    ],
+    "the_game_as_it_is_under_off_is_not_itself_under_on_on_window_ticks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62
+    ]
+   },
+   "the_film_pane_rides_with_him": true,
+   "pane_of_the_film_in_the_cut": {
+    "size": [
+     240,
+     288
+    ],
+    "first": [
+     218,
+     464,
+     240,
+     288
+    ],
+    "last": [
+     16,
+     17,
+     240,
+     288
+    ]
+   }
+  }
+ },
+ "film_px_at_the_forms_against_the_stills_mean_of_255": {
+  "true, wide, C": {
+   "pictures": 7,
+   "mean": 15.39,
+   "worst": 18.87
+  },
+  "true, wide, G": {
+   "pictures": 7,
+   "mean": 14.55,
+   "worst": 18.63
+  },
+  "true, phoneUpright, C": {
+   "pictures": 7,
+   "mean": 14.85,
+   "worst": 18.18
+  },
+  "true, phoneUpright, G": {
+   "pictures": 7,
+   "mean": 13.3,
+   "worst": 16.98
+  },
+  "quarter, wide, C": {
+   "pictures": 7,
+   "mean": 14.94,
+   "worst": 17.89
+  },
+  "quarter, wide, G": {
+   "pictures": 7,
+   "mean": 13.25,
+   "worst": 15.8
+  },
+  "quarter, phoneUpright, C": {
+   "pictures": 7,
+   "mean": 14.24,
+   "worst": 15.65
+  },
+  "quarter, phoneUpright, G": {
+   "pictures": 7,
+   "mean": 12.89,
+   "worst": 15.73
+  }
+ },
+ "film": {
+  "name": "Dusk Knight - The Quarrelmasters crank glint in a real fight with hits landing inside the window, offer C beside the grips gleam G, Flashing on then off, computer and upright phone at true size, a dev page draft - main d84a114e - 1350x426.mp4",
+  "bytes": 2831315,
+  "seconds": 17.4,
+  "pictures_a_second": 60,
+  "kbit_a_second_asked": 1324,
+  "order": "Flashing on, then off; under each the window 2 times at true speed, then 1 time at a quarter (each picture 4 times); the first picture of each showing held 30 pictures",
+  "panes": "computer: the game as it is, C, G; upright phone: C, G"
+ },
+ "strip": {
+  "name": "Dusk Knight - The Quarrelmasters crank glint in a real fight picture by picture, the game as it is over offer C and the grips gleam G, Flashing on and off, computer and upright phone at true size, a dev page draft - main d84a114e - 1136x1452.png",
+  "bytes": 2381915
+ }
+}

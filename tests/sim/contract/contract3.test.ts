@@ -176,8 +176,9 @@ describe('contract 3: the barriers stand with the solids', () => {
     const second = modules.field.raise!(state, ctx, { shape: ask.shape, until: until + 1, owner: 'director' });
     expect(second).not.toBe(first);
     expect(solidsOf(state)).toEqual([
-      // T49: the field writes the tick of the raise (Barrier.from).
-      { id: first, class: 'barrier', shape: ask.shape, until, owner: 'boss', ownerId: ask.ownerId, passUntilClear: true, stopsShots: true, from: state.clock.tick },
+      // T49: the field writes the tick of the raise (Barrier.from). THE READ, F2: laid to be passed until
+      // clear it holds the list of who passes, empty here where nobody lies in it (as the real field).
+      { id: first, class: 'barrier', shape: ask.shape, until, owner: 'boss', ownerId: ask.ownerId, passUntilClear: true, passing: [], stopsShots: true, from: state.clock.tick },
       { id: second, class: 'barrier', shape: ask.shape, until: until + 1, owner: 'director', from: state.clock.tick },
     ]);
     expect(solidsOf(state)[0]!.shape).not.toBe(ask.shape);
@@ -285,7 +286,8 @@ describe('contract 3: the box, the forms and the closed lists', () => {
     ctx.emit({ type: 'weaponFired', slot: 0, weapon: state.meta.start.loadout.starter, form: 'base', beat: 'end', pos, last: true });
     ctx.emit({ type: 'ringFell', fight: 0 });
     const events = ctx.takeEvents();
-    expect(events.map((x) => x.type)).toEqual(['enemyHit', 'attackBeat', 'hazardEnded', 'weaponFired', 'ringFell']);
+    // The stub tells the body's birth first, as the real enemies do (tests/sim/integration/stub-beside-real.test.ts).
+    expect(events.map((x) => x.type)).toEqual(['enemySpawned', 'enemyHit', 'attackBeat', 'hazardEnded', 'weaponFired', 'ringFell']);
     expect(events.every((x) => x.tick === state.clock.tick)).toBe(true);
     for (const x of events) expect(EVENT_TYPES).toContain(x.type);
   });

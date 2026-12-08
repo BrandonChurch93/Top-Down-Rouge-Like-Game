@@ -24,7 +24,8 @@
 // colour is worked out or typed here: each is the record's own number, and the size is checked against the
 // picture's header. The pictures: the kit's own files (references/kit/parts/), byte for byte.
 //
-// WHAT IT WRITES. public/assets/ui/kit/<name>.<png|webp>, a byte copy of the kit's file; the face under
+// WHAT IT WRITES. public/assets/ui/kit/<name>.<png|webp>, a byte copy of the kit's file (a PNG that is let go at a
+// land's load as the lossless WebP of it, the same pixels: LOSSLESS below); the face under
 // public/assets/ui/fonts/ (its licence's text beside it as fonts/OFL.txt, a byte copy of the one under assets-src/ui-kit/fonts/); and public/assets/ui/kit/register.json in the shape the screens'
 // painter reads (src/ui/kit-register.ts of the build team: `parts{}` by the layout's name with `file`, `size`,
 // `kind` frame, plate or piece, `slice` and `slice_pt`, `caps`, `states`, `from`; `originals{}` path to sha256;
@@ -399,6 +400,13 @@ export const LAID_BY_CODE = {
   // register's piece by name is what he reads, no plain path"). Each is a part, not an icon (`what`): no glyph of the compose
   // tool stands for one. tests/world/kit/ui_kit.treasure.test.ts holds the rows.
   ...Object.fromEntries(['coin.face.not_approved', 'coin.edge.not_approved', 'light.ray.not_approved', 'chest.front.half.not_approved'].map((name) => [name, { screens: ['chest'], what: 'part', by: 'the chest\'s treasure show, laid by code from the lists of the second screens helper\'s drawer; the lead\'s row of Dec 6, 2026, 10:49 PM MT, and his ruling of 11:15 PM MT' }])),
+  // KIT 110: the chosen tile of the chest's locks, the menus' large picture cut once to the widest draw of a tile of the carried
+  // moment chest_lock_in, NOT APPROVED (the lead's order of Dec 7, 2026, 6:21 PM MT: "the row well.art.chosen.lock lands WITH the
+  // carry of chest_lock_in"; his rulings of 6:25 and 6:29 PM MT). The carried layouts name the large picture; the chest's binder
+  // gives a tile this name where the register holds the row (the kit builder's line for kit/REQUESTS.md of 6:26 PM MT, ordered
+  // by the lead of the second screens helper at 6:25 PM MT "as a piece over your sha"). Until that piece lands nothing draws
+  // the row; it is held for a ride all the same (KIT 111, see NOT_DRAWN_YET). tests/world/kit/ui_kit.lock.test.ts holds the row.
+  'well.art.chosen.lock': { screens: ['chest'], what: 'part', by: 'src/ui/binders/chest.ts, where the show draws chest_lock_in: a tile whose part is well.art.chosen is given this name where the register holds the row; the lead\'s order of Dec 7, 2026, 6:21 PM MT and his ruling of 6:25 PM MT' },
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names
@@ -667,6 +675,11 @@ export const NOT_DRAWN_YET = {
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
   'icon.chevrons.danger': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the attack-entry chevron from the composed marker of the carried HUD, not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the chevron from this picture' },
   'icon.guide_arrow.elite': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the elite\'s marker as "a dark rounded square by code with the tool\'s icon.guide_arrow", not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the elite\'s marker from this picture' },
+  // KIT 110 held the cut of a chosen tile for the chest's locks (well.art.chosen.lock) here, "not drawn yet". KIT 111 took it off
+  // BEFORE the binder's piece joins (the lead, Dec 7, 2026, 8:07 PM MT: "YES, the child first, the lock held for a ride"): that
+  // binder gives a tile the name where the register holds the row and builds the name from pieces (src/ui/binders/chest.ts
+  // `LOCK_WELL`, the second screens helper's), which nothing here sees. A ROW A PAINTER DRAWS BY THE REGISTER'S WORD ALONE IS
+  // NEVER SET ON THIS LIST: it is held as its waiter holds it from the rev that brings the row.
 };
 /** The composer's table of tall kinds, by screen: the kept part (with its state after a space) to its tall part; none where the tree holds no such table. */
 export function tallKindsOf(root) {
@@ -710,6 +723,23 @@ export const FACE = { role: 'display', from: 'research/round7/compose/fonts/Voll
 /** My folder and what ships. */
 export const SRC = 'assets-src/ui-kit';
 export const OUT = 'public/assets/ui';
+/**
+ * THE PICTURES LET GO SHIP AS LOSSLESS WEBP (KIT 108; the lead's ruling of Dec 7, 2026, 1:33 PM MT: "B: YES, AFTER A").
+ * A picture held for the menus or for a screen over a land (HOLDS) is let go at a land's load, and its file as
+ * fetched is what stays of it through the ride (src/ui/paint.ts `browserIo`; the ledger of picture memory counts
+ * those bytes beside the land). The same pixels as lossless WebP are fewer bytes, so each such PNG ships as the WebP
+ * pipeline/art/ui_kit.lossless.mjs made of it, byte for byte, and the register names that file. This is the index
+ * of those files under assets-src/ui-kit/: each with the sha256 of the PNG it was made of, so a picture cut
+ * otherwise since is a fault of the build and never an old file shipped. No pixel moves (the script's --check).
+ * A picture of a run stays as it is: it is never let go, and its file's bytes count nowhere while it is loaded.
+ */
+export const LOSSLESS = 'lossless/index.json';
+/** The pictures let go that stay PNG, each with why. */
+export const LEFT_AS_PNG = {
+  'icon/icon-any-512.png': 'the app\'s icon: the page\'s manifest names this file by its path and its type (public/manifest.webmanifest, "image/png"), and it is an export of assets-src/ui-kit/icon/make.py held to that record byte for byte',
+};
+/** The PNG bytes of a picture as the kit cut it, where it ships as a lossless WebP; else the file as it ships. For a reader of pixels that reads PNG alone. */
+export const cutOf = (made, file) => made.asCut?.get(file) ?? made.files.get(file);
 /** The shape of the register. Raised when a reader of an older register would read it wrong. */
 export const VERSION = 1;
 /** The states the kit makes by code from the one painted piece: the rows of `states` of the styles (LR239; styles.json, `states`: a filter, an effect, a label's treatment). */
@@ -854,6 +884,18 @@ export const asRimmed = (before, row, beside = MASK_BESIDE_RIM) => (rimmed(row) 
  * written"): its reader takes the record's floor inset, as before there was a band.
  */
 export const BANDS = 'bands/bands.json';
+/**
+ * THE FLOOR STAYS UNDER ITS FRAME (KIT 112). The screens' painter lays what lies behind a frame as a rectangle,
+ * the row's `floor_inset_pt` in from the frame's outer edge on every side (src/ui/kit-register.ts `floorOf`). A
+ * frame whose corners are cut in is clear there deeper than the record's inset, and the rectangle's corners then
+ * stand outside the frame's outline (card.frame.default: the parchment as four tan squares a card, SEEN by the
+ * sheets builder Dec 7, 2026, 7:45 PM MT). assets-src/ui-kit/floors/make.py reads on each frame's cut picture
+ * the least inset at which no px of the floor lies outside the outline and writes its index; this script puts
+ * that number on the row of a frame the index CURES (`from` "picture"), in the place of the record's. Every
+ * other frame keeps the record's number; one whose floor shows and is not cured says why in the index (`left`).
+ * kit.json keeps the record's row as it is. PICK, NOT APPROVED until the lead has looked at the sheet.
+ */
+export const FLOORS = 'floors/floors.json';
 
 /**
  * THE MOST A SIDE OF ONE PICTURE OF THE KIT MAY BE, in px of the file: the data's setting, read by its name
@@ -1041,7 +1083,7 @@ function glyphRow(icons, name, sha) {
   return { kind: 'glyph', by_code: true, box: [Number(box[1]), Number(box[2])], strokes, ...GLYPH_ENDS, ink: 'the label\'s colour', glyph, record: GLYPHS, record_sha256: sha, status: 'placeholder' };
 }
 
-const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -1393,6 +1435,12 @@ export function take(root = ROOT, rev = 'origin/main') {
       if (!Array.isArray(b.head) || b.head.length !== ['x', 'y', 'w', 'h'].length || !b.head.every((n) => Number.isInteger(n) && n >= 0)) throw new Error(`${BINDS}: ${bound} says a head that is no box of whole px`);
       row.head = b.head;
     }
+    // KIT 110. The well of a piece (`well`): its four sides [left, top, right, bottom] in px of the piece, as a row of the record
+    // says its own (the cut of a chosen tile for the chest's locks holds the large picture's).
+    if (b.well !== undefined) {
+      if (boundKind !== 'piece' || !Array.isArray(b.well) || b.well.length !== ['left', 'top', 'right', 'bottom'].length || !b.well.every((n) => Number.isInteger(n) && n >= 0)) throw new Error(`${BINDS}: ${bound} says a well that is not four sides of whole px of a piece`);
+      row.well = b.well;
+    }
     // The word of its window (WINDOW_KEY): one family of the window rule; the row is fetched and decoded in that family alone.
     if (b[WINDOW_KEY] !== undefined) {
       if (!familiesOf(root).includes(b[WINDOW_KEY])) throw new Error(`${BINDS}: ${bound} says the window ${JSON.stringify(b[WINDOW_KEY])}, no family of the window rule (${familiesOf(root).join(', ')})`);
@@ -1559,7 +1607,8 @@ export function holdsOf(root, parts) {
 
 /**
  * The register and the files, in memory, out of assets-src/ui-kit/ and the layouts.
- * @returns {{ register: object, files: Map<string, Uint8Array>, faults: string[], bytes: number }}
+ * @returns {{ register: object, files: Map<string, Uint8Array>, faults: string[], bytes: number, asCut: Map<string, Uint8Array>, was: Map<string, string> }}
+ * `asCut`: the PNG of every picture that ships as its lossless WebP (LOSSLESS), by the file it ships as; `was`: that PNG's name as the kit cuts it, by the same.
  */
 export function build(root = ROOT, given = {}) {
   const faults = [];
@@ -1577,6 +1626,7 @@ export function build(root = ROOT, given = {}) {
   const lack = (a, why) => lacking.push({ name: a.name, what: a.what, ...(a.states.length ? { states: a.states } : {}), screens: a.screens, why });
   const wells = existsSync(join(root, SRC, WELLS)) ? readJson(join(root, SRC, WELLS)).rows ?? {} : {};
   const bands = existsSync(join(root, SRC, BANDS)) ? readJson(join(root, SRC, BANDS)).rows ?? {} : {};
+  const floors = existsSync(join(root, SRC, FLOORS)) ? readJson(join(root, SRC, FLOORS)).rows ?? {} : {};
   // The pictures baked narrower (SIDE_MOST), by their original. `given.narrow` is a test's: the build with other rows, or none.
   const narrow = given.narrow ?? (existsSync(join(root, SRC, NARROW)) ? readJson(join(root, SRC, NARROW)).rows ?? {} : {});
   /** The narrowed file of a row's original, held to its index and to the original; null where the row is not narrowed. */
@@ -1683,6 +1733,18 @@ export function build(root = ROOT, given = {}) {
     const size = sizeOf(got, made);
     if (size[0] !== t.size?.[0] || size[1] !== t.size?.[1] || size[0] > was[0] || size[1] > was[1]) faults.push(`${out}: ${made} is ${size.join(' x ')}, and ${SRC}/${TRIM} says ${t.size?.join(' x ')} made of ${was.join(' x ')}`);
     return got;
+  };
+  /** How far in a frame's floor begins: its row of the floors' index, held to the picture, the scale and the record's number it was read with; nothing for a frame with no floor of its own. */
+  const floorIn = (name) => {
+    const row = kit.rows[name];
+    if (row === undefined || (row.floor === undefined && row.floor_fill === undefined) || row.floor_inset_pt === undefined) return {};
+    const f = floors[name];
+    const again = `run ${SRC}/floors/make.py`;
+    if (!f) { faults.push(`${name}: a frame with a floor and no row in ${SRC}/${FLOORS} (${again})`); return {}; }
+    if (f.of !== row.original || f.of_sha256 !== row.sha256) faults.push(`${name}: its floor was read on another picture than the frame's (${SRC}/${FLOORS}: ${again})`);
+    if (f.slice_pt !== row.slice_pt || f.top !== row.slice.top || f.record_pt !== row.floor_inset_pt) faults.push(`${name}: its floor was read on another scale or with another inset of the record than the frame's (${SRC}/${FLOORS}: ${again})`);
+    if (typeof f.floor_inset_pt !== 'number' || !(f.floor_inset_pt >= 0)) { faults.push(`${name}: its row of ${SRC}/${FLOORS} holds no number (${again})`); return {}; }
+    return { floor_inset_pt: f.floor_inset_pt };
   };
   /** The band of a frame: its row of the bands' index, held to the picture and the scale it was read on. */
   const bandOf = (name) => {
@@ -1869,6 +1931,7 @@ export function build(root = ROOT, given = {}) {
       else if (typeof out.run === 'number') out.run -= n.by;
     }
     if (kind === 'frame') Object.assign(out, bandOf(name) ?? {});
+    if (kind === 'frame') Object.assign(out, floorIn(name));
     if (row.kind !== kind) out.kit_kind = row.kind;
     const mask = wellOf(name);
     if (mask) {
@@ -2077,6 +2140,41 @@ export function build(root = ROOT, given = {}) {
   const held = holdsOf(root, parts);
   faults.push(...held.faults, ...letGoFaults(parts, held.askedBy));
   for (const row of Object.values(parts)) if (row.file) row.hold = held.holds.get(row.file);
+  // THE PICTURES LET GO SHIP AS LOSSLESS WEBP (LOSSLESS): the file made of the PNG as it is cut here, in its place and
+  // under its own name on every row. It is the last step of the WHOLE build alone. `given.lossless === false` is the
+  // making script's, a measure's and a test's: the kit as cut, every picture by the name its tables are keyed by.
+  // A build that is given anything else (other asks, other trims: a measure's, a test's) is the kit as cut as well,
+  // so that two such builds are told apart by what they were given and by nothing else.
+  const asCut = new Map();
+  const wasOf = new Map();
+  const whole = Object.keys(given).every((word) => word === 'lossless');
+  if (given.lossless ?? whole) {
+    const index = existsSync(join(root, SRC, LOSSLESS)) ? readJson(join(root, SRC, LOSSLESS)).files ?? {} : {};
+    const again = 'run node pipeline/art/ui_kit.lossless.mjs';
+    const [stays] = HOLDS;
+    const swapped = new Map();
+    for (const [was, hold] of [...held.holds]) {
+      if (hold === stays || !was.endsWith('.png') || Object.hasOwn(LEFT_AS_PNG, was) || !files.has(was)) continue;
+      const row = index[was];
+      const cut = files.get(was);
+      if (!row || row.from_sha256 !== sha256(cut)) { if (whole) faults.push(`${was}: let go at a land's load, a PNG, and ${SRC}/${LOSSLESS} holds ${row ? 'a WebP made of another PNG than the kit cuts now' : 'no row of it'} (${again})`); continue; }
+      const path = join(root, SRC, String(row.file));
+      if (!existsSync(path)) { faults.push(`${was}: its lossless WebP ${SRC}/${row.file} is not there (${again})`); continue; }
+      const webp = readFileSync(path);
+      if (sha256(webp) !== row.sha256) { faults.push(`${was}: ${SRC}/${row.file} is not the file ${SRC}/${LOSSLESS} holds (sha256)`); continue; }
+      if (sizeOf(webp, row.file).join() !== sizeOf(cut, was).join()) { faults.push(`${was}: ${SRC}/${row.file} is of another size than the PNG (${again})`); continue; }
+      if (files.has(row.ships)) { faults.push(`${was}: the kit ships a file ${row.ships} already`); continue; }
+      swapped.set(was, row.ships);
+      wasOf.set(row.ships, was);
+      asCut.set(row.ships, cut);
+      files.delete(was);
+      files.set(row.ships, webp);
+      held.holds.delete(was);
+      held.holds.set(row.ships, hold);
+    }
+    if (whole) for (const was of Object.keys(index)) if (!swapped.has(was)) faults.push(`${was}: ${SRC}/${LOSSLESS} holds a row of it, and the kit ${Object.hasOwn(LEFT_AS_PNG, was) ? 'leaves it as PNG (LEFT_AS_PNG)' : 'lets no such PNG go now'} (${again})`);
+    for (const row of Object.values(parts)) for (const word of ['file', 'well_mask', ...RIM_FILES.map(([w]) => w)]) if (swapped.has(row[word])) row[word] = swapped.get(row[word]);
+  }
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
   // The soft end of a cut list is the one this script names, in kit.json as here.
@@ -2121,6 +2219,8 @@ export function build(root = ROOT, given = {}) {
   };
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
+    // A picture that ships as the lossless WebP of its PNG (LOSSLESS) is traced as its PNG is: by that file's name.
+    const was = wasOf.get(path) ?? path;
     // A picture of one window's family says so on its row of the pack too (WINDOW_KEY): the picture ledger reads the
     // pack alone (src/app/doorways/picture-memory.mjs), and a window holds its own painting and none of the others'.
     const windowOf = Object.values(register.parts).find((row) => row.file === path && row[WINDOW_KEY] !== undefined)?.[WINDOW_KEY];
@@ -2143,18 +2243,18 @@ export function build(root = ROOT, given = {}) {
       continue;
     }
     // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
-    const track = wellFiles.get(path);
+    const track = wellFiles.get(was);
     // (The mask of a track painted again larger, REDRAWN, is read on the made picture: traced as that picture is.)
-    if (track) { const [w, h] = sizeOut(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(`kit/${track}${path.slice(path.lastIndexOf('.'))}`, track) ?? [`${SRC}/${kit.rows[track].original}`] }; continue; }
+    if (track) { const [w, h] = sizeOut(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(`kit/${track}${was.slice(was.lastIndexOf('.'))}`, track) ?? [`${SRC}/${kit.rows[track].original}`] }; continue; }
     // A picture of a rim: made by assets-src/ui-kit/rims/make.py from its track's picture and the shape of its well: traced as the track is.
-    const rim = rimFiles.get(path);
+    const rim = rimFiles.get(was);
     if (rim) { const [w, h] = rim.size; frames[`${path.slice('kit/'.length, path.lastIndexOf('.'))}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(shipsAs(rim.track), rim.track) ?? [`${SRC}/${kit.rows[rim.track].original}`] }; continue; }
     // An export of the app's icon: made by assets-src/ui-kit/icon/make.py from the take and the picked original.
-    const cut = iconFiles.get(path);
+    const cut = iconFiles.get(was);
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = sizeOut(name);
-    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(path, name) ?? [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
+    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(was, name) ?? [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
     packer: PACKER,
@@ -2167,7 +2267,7 @@ export function build(root = ROOT, given = {}) {
   files.set('pack.json', Buffer.from(json(pack)));
   let bytes = 0;
   for (const b of files.values()) bytes += b.length;
-  return { register, files, faults, bytes, sources };
+  return { register, files, faults, bytes, sources, asCut, was: wasOf };
 }
 
 const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);

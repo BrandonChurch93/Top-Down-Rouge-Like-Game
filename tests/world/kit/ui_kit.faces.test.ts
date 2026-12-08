@@ -41,7 +41,8 @@ const BANDED = 'header.plate';
 const TALL = 'plate.boss_name.tall';
 
 const table = JSON.parse(readFileSync(join(ROOT, SRC, FACES), 'utf8')) as { asked: Record<string, { air?: number; band?: boolean }>; rows: Record<string, Face> };
-const made = build(ROOT) as Built;
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as Built;
 const parts = made.register.parts;
 
 describe('the painted faces of the label plates (KIT 53)', { timeout: READS_MS }, () => {

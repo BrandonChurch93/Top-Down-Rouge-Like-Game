@@ -1,7 +1,9 @@
 // The item icons (OWED O798; pipeline/art/items.mjs inside npm run art): 54 single pictures a screen places
 // by name, and the two pick-up pictures the level-up screens place (OWED O1456, the screens' ask of Dec 5,
-// 2026): 56. Held here: the recipe's 56 are whole and are working picks, not approved; every original is the
-// planning record's own file, byte for byte; the planning's rule clears a neighbour's paint and nothing else;
+// 2026): 56. THE HEAL CARD'S PICTURE IS THE ROAST HAUNCH (the lead's order of Dec 7, 2026, 7:02 PM MT;
+// references/kit/KIT-PARTS.md l.283: "This one drawing is the pickup's reference on the field and the Heal
+// card's picture"), cut by this script from the floors' own take, the one the field's pickup is cut from. Held here: the recipe's 56 are whole and are working picks, not approved; every original is its
+// record's own file, byte for byte (the planning's, and for the haunch the floors' take); the planning's rule clears a neighbour's paint and nothing else;
 // the files are the ones the script makes; no layout draws an item larger than its file.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -9,6 +11,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { ITEMS, ROOT, buildItems, checkItems, isolate, readRecipe, webpSize, writeItems } from '../../../pipeline/art/items.mjs';
+import { crop, resize } from '../../../pipeline/art/lib/image.mjs';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { mine } from '../../../pipeline/art/pack.mjs';
 import { ASKED, HOLD_FIELD, holdsOf } from '../../../src/app/doorways/picture-memory.mjs';
 import { artSize } from '../../../src/ui/art-size';
@@ -45,6 +49,58 @@ function picture(w: number, h: number, rects: [number, number, number, number, n
   return { width: w, height: h, data };
 }
 const alphaAt = (img: { width: number; data: Uint8Array }, x: number, y: number) => img.data[(y * img.width + x) * 4 + 3];
+
+/** The two pick-up pictures by the names the layouts ask (src/ui/layouts/level_up: `art/cache/<id>.webp`). */
+const HEAL = 'pickup_heal';
+const GOLD = 'pickup_gold';
+/** The floors' part of the things on the ground, and its name for the Roast Haunch on the field. */
+const FLOORS_PART = 'assets-src/props-la1';
+const FIELD_HAUNCH = 'pickup_food';
+const WHOLE_PCT = 100;
+type Picture = { width: number; height: number; data: Uint8Array };
+/** An item's cut as the script makes it before it is scaled: its original, the planning's rule, the box. */
+function cutOf(item: Item): Picture {
+  const img = decodePng(readFileSync(join(ROOT, ITEMS.part, item.original)), item.original) as Picture;
+  const [x, y, w, h] = item.box!;
+  return crop(isolate(img, item.box!, item.join!, recipe.alpha_over).img, x, y, x + w, y + h) as Picture;
+}
+/**
+ * The plan's one measure of "no body uses the danger colour", read from its own line by the line's words (as the
+ * floors' make.py reads it, danger()): a body pixel (alpha over the half) is in the window when its CIELAB
+ * dE76 from the default core stroke or fill is under the line's number; a body passes at no more than the line's share.
+ */
+function dangerWindow(): { under: number; mostPct: number; colours: number[][]; line: string } {
+  const lines = readFileSync(join(ROOT, 'game-plan/GAME-PLAN-settings.md'), 'utf8').split('\n');
+  const words = /dE76 is under (\d+) \(strictly less\) from the default core stroke `#([0-9A-Fa-f]{6})` or fill `#([0-9A-Fa-f]{6})`.*no more than ([\d.]+)% of its body pixels/;
+  const n = lines.findIndex((l) => words.test(l));
+  expect(n, 'game-plan/GAME-PLAN-settings.md holds the line of the body test').toBeGreaterThanOrEqual(0);
+  const m = words.exec(lines[n]!)!;
+  const rgb = (hex: string) => [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return { under: Number(m[1]), mostPct: Number(m[4]), colours: [rgb(m[2]!), rgb(m[3]!)], line: `game-plan/GAME-PLAN-settings.md l.${n + 1}` };
+}
+/** CIELAB of an sRGB colour, D65 (the standard's own numbers as the floors' make.py holds them, to_lab: no number of the game). */
+function lab(r: number, g: number, b: number): [number, number, number] {
+  const lin = (v: number) => { const c = v / 255; return c > 0.04045 ? ((c + 0.055) / 1.055) ** 2.4 : c / 12.92; };
+  const [R, G, B] = [lin(r), lin(g), lin(b)];
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const X = f((0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.95047);
+  const Y = f(0.2126 * R + 0.7152 * G + 0.0722 * B);
+  const Z = f((0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.08883);
+  return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+}
+/** The share of a picture's body pixels inside the danger window, in percent. */
+function dangerPct(img: Picture, window: { under: number; colours: number[][] }): number {
+  const HALF_ALPHA = 127;
+  const of = window.colours.map(([r, g, b]) => lab(r!, g!, b!));
+  let body = 0, inside = 0;
+  for (let i = 0; i < img.data.length; i += 4) {
+    if (img.data[i + 3]! <= HALF_ALPHA) continue;
+    body += 1;
+    const p = lab(img.data[i]!, img.data[i + 1]!, img.data[i + 2]!);
+    if (of.some((c) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) < window.under)) inside += 1;
+  }
+  return body === 0 ? 0 : (WHOLE_PCT * inside) / body;
+}
 
 describe('the item icons: the recipe', () => {
   it('names 56 items once each: 18 weapons, 18 evolved, 6 fused, 12 relics, 2 pick-ups', () => {
@@ -96,7 +152,7 @@ describe('the item icons: the recipe', () => {
     }
   });
 
-  it('names the two pick-ups as the planning\'s index does: its id, its picture, its box, its join, its tile (OWED O1456)', () => {
+  it('names the Gold card\'s picture as the planning\'s index does: its id, its picture, its box, its join, its tile (OWED O1456)', () => {
     // The data holds no id for a pick-up's picture; the name a layout uses is the index's own. The index is
     // the planning record's file: read from the tree where it is written out, else from the commit.
     const at = join(ROOT, recipe.index.path);
@@ -104,12 +160,62 @@ describe('the item icons: the recipe', () => {
     expect(sha(bytes)).toBe(recipe.index.sha256);
     const index = JSON.parse(bytes.toString('utf8')) as { pieces: { id: string; kind: string; path: string; box: number[] | null; join: number | null; status: string; tile?: string }[] };
     const pickups = recipe.items.filter((i) => i.kind === 'pickup');
-    expect(pickups.map((i) => i.id).sort()).toEqual(['pickup_gold', 'pickup_heal']);
-    for (const it of pickups) {
-      const of = index.pieces.filter((p) => p.id === it.id);
-      expect(of, it.id).toHaveLength(1);
-      expect({ kind: it.kind, from: it.from, box: it.box, join: it.join, status: it.status, tile: it.tile }, it.id).toEqual({ kind: of[0].kind, from: of[0].path, box: of[0].box, join: of[0].join, status: of[0].status, tile: of[0].tile });
+    expect(pickups.map((i) => i.id).sort()).toEqual([GOLD, HEAL].sort());
+    const it = pickups.find((i) => i.id === GOLD)!;
+    const of = index.pieces.filter((p) => p.id === it.id);
+    expect(of, it.id).toHaveLength(1);
+    expect({ kind: it.kind, from: it.from, box: it.box, join: it.join, status: it.status, tile: it.tile }, it.id).toEqual({ kind: of[0].kind, from: of[0].path, box: of[0].box, join: of[0].join, status: of[0].status, tile: of[0].tile });
+    // the index's own Heal is the red heart vial of PA4, which the kit's parts withdraw (KIT-PARTS.md l.283): no item of the recipe is cut from it
+    const vial = index.pieces.find((p) => p.id === HEAL)!;
+    expect(recipe.items.filter((i) => i.from === vial.path).map((i) => i.id)).toEqual([]);
+  });
+
+  it('cuts the Heal card\'s picture from the take the field\'s Roast Haunch is cut from: one drawing, whole, alone (KIT-PARTS.md l.283)', { timeout: SLOW_MS }, () => {
+    const heal = recipe.items.find((i) => i.id === HEAL)!;
+    // the floors' own record of the pickup on the field (assets-src/props-la1/part.json, made by its make.py)
+    const field = JSON.parse(readFileSync(join(ROOT, FLOORS_PART, 'part.json'), 'utf8')) as { facts: Record<string, { original: string; original_sha256: string; box_in_the_original: [number, number, number, number] }> };
+    const food = field.facts[FIELD_HAUNCH]!;
+    expect(heal.from).toBe(`${FLOORS_PART}/${food.original}`);
+    expect(heal.sha256).toBe(food.original_sha256);
+    expect(heal.tile).toBeUndefined();
+    // the card's box holds the field's own box of the haunch whole (the field's is [x0, y0, x1, y1], the body alone)
+    const [x, y, w, h] = heal.box!;
+    const [x0, y0, x1, y1] = food.box_in_the_original;
+    expect(x <= x0 && y <= y0 && x + w >= x1 && y + h >= y1, `${JSON.stringify(heal.box)} holds ${JSON.stringify(food.box_in_the_original)}`).toBe(true);
+    // one joined piece is kept and no paint of a neighbour lay in the box: the haunch alone, nothing cleared, and
+    // the box is tight on its paint as the recipe reads paint (every edge of the cut holds an alpha over the recipe's)
+    const built = buildItems();
+    const fact = built.facts.find((f) => f.id === HEAL)!;
+    expect({ pieces: fact.pieces, cleared: fact.cleared }).toEqual({ pieces: 1, cleared: 0 });
+    const cut = cutOf(heal);
+    const edges = [0, 0, 0, 0];
+    for (let cy = 0; cy < cut.height; cy++) for (let cx = 0; cx < cut.width; cx++) {
+      if (alphaAt(cut, cx, cy) <= recipe.alpha_over) continue;
+      if (cx === 0) edges[0] += 1; if (cy === 0) edges[1] += 1; if (cx === cut.width - 1) edges[2] += 1; if (cy === cut.height - 1) edges[3] += 1;
     }
+    expect(edges.every((n) => n > 0), `paint on the cut's left, top, right, foot: ${edges.join(', ')}`).toBe(true);
+    // scaled down, never up: the source is larger than the file
+    expect(fact.scaled).toBe(true);
+    expect(Math.max(fact.width, fact.height)).toBe(recipe.max.px);
+  });
+
+  it('holds no red on the Heal card\'s picture: its share of body pixels in the plan\'s danger window is the field haunch\'s, none (KIT-PARTS.md l.283, "no red")', { timeout: SLOW_MS }, () => {
+    const heal = recipe.items.find((i) => i.id === HEAL)!;
+    const window = dangerWindow();
+    const field = JSON.parse(readFileSync(join(ROOT, FLOORS_PART, 'part.json'), 'utf8')) as { facts: Record<string, { danger_window_pct_before: number }>; danger_window: { most_pct: number } };
+    expect(window.mostPct).toBe(field.danger_window.most_pct);
+    // measured on the pixels the script hands the WebP encoder (cut and scaled); the file's own pixels after
+    // the encoder are not read here (this tree holds no WebP decoder): STATED for the file
+    const cut = cutOf(heal);
+    const long = Math.max(cut.width, cut.height);
+    const scaled = resize(cut, Math.round((cut.width * recipe.max.px) / long), Math.round((cut.height * recipe.max.px) / long));
+    const share = dangerPct(scaled, window);
+    expect(share).toBe(field.facts[FIELD_HAUNCH]!.danger_window_pct_before);
+    expect(share).toBeLessThanOrEqual(window.mostPct);
+    // the red control: the same measure on a picture painted the plan's own danger colour finds all of it
+    const red = picture(8, 8, [[0, 0, 8, 8, 255]]);
+    for (let i = 0; i < red.data.length; i += 4) { red.data[i] = window.colours[0]![0]!; red.data[i + 1] = window.colours[0]![1]!; red.data[i + 2] = window.colours[0]![2]!; }
+    expect(dangerPct(red, window)).toBe(WHOLE_PCT);
   });
 
   it('says of the whole and of each item that it is a working pick, not approved', () => {
@@ -122,7 +228,7 @@ describe('the item icons: the recipe', () => {
     expect(unsaid).toEqual([]);
   });
 
-  it('holds every original as the planning record\'s own file, byte for byte (git\'s own sum of each)', () => {
+  it('holds every original as its record\'s own file, byte for byte: the planning\'s 32 and the floors\' take of the pickups (git\'s own sum of each)', () => {
     const pairs = [...new Map(recipe.items.map((i) => [i.original, i.from])).entries()];
     expect(pairs).toHaveLength(33);
     // two calls of git for the 33: the sums of the copies as files, the sums of the record's own in the commit

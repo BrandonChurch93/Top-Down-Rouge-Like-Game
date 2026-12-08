@@ -2511,6 +2511,54 @@
    "sha256": "c785fd8a3fe47d0ff6ca30efff1ecad172c2d8888b5e6959a0e0f8a7eb27e941",
    "bytes": 20803
   },
+  "chest/chest_lock_in_computer.json": {
+   "sha256": "105c26a73a74a3a1827ffdd627817525a7e0b6c0fb94390e4a1ff50b47487732",
+   "bytes": 21190
+  },
+  "chest/chest_lock_in_computer_t125.json": {
+   "sha256": "8ad620ef41a9725613db3b99158814a4932c9ddb9d650d23de4913659ef6a100",
+   "bytes": 21191
+  },
+  "chest/chest_lock_in_computer_t150.json": {
+   "sha256": "f458d83922d5dabd521b52774f3dfdf0ba8e7c1088780fc2843a877ea4dd0dda",
+   "bytes": 21190
+  },
+  "chest/chest_lock_in_ipad.json": {
+   "sha256": "d3952d9886de8f86e2a14a4a3d22990d31e095fc2312fc7492aa114b77ff5252",
+   "bytes": 20546
+  },
+  "chest/chest_lock_in_ipad_t125.json": {
+   "sha256": "a0d0510f986553ed9fab086d7ea5c66808500ae1613a001c3949a118e53284b1",
+   "bytes": 20547
+  },
+  "chest/chest_lock_in_ipad_t150.json": {
+   "sha256": "035fe37223b08358d52a6230886768e83fb929d1b504b8dd1bdbd13d82b2b00a",
+   "bytes": 20546
+  },
+  "chest/chest_lock_in_upright_phone.json": {
+   "sha256": "eae9c65255c50fd960e718fb8e53d6d794dd82a6a37516fbd41a33fc62f3ba1c",
+   "bytes": 13477
+  },
+  "chest/chest_lock_in_upright_phone_t125.json": {
+   "sha256": "cce470373fd130ecabbd12d2eccd80269055a70aa83d434d6997cdb374ac7a94",
+   "bytes": 13478
+  },
+  "chest/chest_lock_in_upright_phone_t150.json": {
+   "sha256": "b4a9345873acab543915613e80c53bd38f9d42501d0695244dfe5ce4b38239b0",
+   "bytes": 13477
+  },
+  "chest/chest_lock_in_sideways_phone.json": {
+   "sha256": "324ab8dbd97b60620def2082e7b64744182a73649202de897dbdcf3f382f9ad5",
+   "bytes": 20483
+  },
+  "chest/chest_lock_in_sideways_phone_t125.json": {
+   "sha256": "7b078c68972ead9ca8c9d5ccbaf62f5924a42a734729590a43f5d9db396d0d6f",
+   "bytes": 20484
+  },
+  "chest/chest_lock_in_sideways_phone_t150.json": {
+   "sha256": "aee1c4945d606b230d3b12ec3c943e4cf47325f51ba97c870bab6dc713214f88",
+   "bytes": 20483
+  },
   "chest/chest_peak_one_computer.json": {
    "sha256": "9fb3cd82d476ba62d073050fb07aeeddefaf02f9da279cc5dffe7f54e88de00d",
    "bytes": 23819
