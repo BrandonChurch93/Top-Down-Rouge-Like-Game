@@ -767,11 +767,13 @@ export interface EnemiesModule {
    *      body reads one tick early). It holds while no later hand moves `stunUntil`: a second hold makes
    *      the blow later than said, a hold cut short sooner. Why it matters: a reader that takes a frozen
    *      body's blow as live earlier than it can be refuses a way out that is open, one that takes it as
-   *      live later than it will be passes a way that is shut;
+   *      live later than it will be passes a way that is shut. A STUN IS THE SAME HOLD (the enemies'
+   *      word of 8:03 PM MT): with the enemies a stun and a Freeze are one clock, `Enemy.stunUntil`, so
+   *      a body stunned in its tell is read as a frozen one, the held ticks still to come counted in;
    *  (c) "A normal flinch does not cancel or aim a strike", "Root stops a regular or elite's travel, not
-   *      its tell": a flinch, a hit or a root changes no entry. A body stunned or pushed in its tell
-   *      answers what the strike would lay from where it stands now, with the timers as they are now
-   *      (the enemies: no push moves these bodies through such a tell).
+   *      its tell": a flinch, a hit or a root changes no entry. A body pushed in its tell answers what
+   *      the strike would lay from where it stands now, with the timers as they are now (the enemies:
+   *      no push moves these bodies through such a tell).
    * Reads only: it writes nothing of the state, lays nothing, draws from no stream, and answers the same
    * asked twice on one tick. The boss asks it in its own step, after `enemies.move` of that tick, and
    * leaves out an entry whose `ownerId` is the fight's own body.
