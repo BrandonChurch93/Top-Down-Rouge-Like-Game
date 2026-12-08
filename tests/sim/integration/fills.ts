@@ -34,6 +34,12 @@ export function newFillFacts(): FillFacts {
   return { written: {}, events: {} };
 }
 
+/**
+ * The name, in `written`, of the ticks on which a barrier with no end stood (its `until` the greatest whole
+ * number: the thing the guard S2 watches). Read by the rides of no-end-ride.ts.
+ */
+export const NO_END_FACT = 'a barrier with no end';
+
 const NEW_EVENTS: readonly string[] = CONTRACT_3_EVENTS;
 
 function whole(n: number): boolean {
