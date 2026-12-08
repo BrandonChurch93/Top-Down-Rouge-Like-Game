@@ -2,6 +2,15 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 5:51 AM MT: O2008 rev 2: the round on trial merged once, the expects of the strip's foot moved (branch `agent/screens-3-status`)
+
+By the lead's word of 5:48 AM MT Dec 8. Over rev 1 (4b42a5920):
+- 962b281be: the head of the round on trial ff4d16342d550742bcc851db4d60902becab0d8a merged once (no file of mine moved by it; it moves src/ui/paint.ts by one mesh and tests/ui/paint-warm.test.ts).
+- the expects lent: SIX lines of expect hold the ten reds of rev 1, each now the figure the growth gives (`rowFootPx(<the foot as it was>, chipPx(lay)) / lay.heightPx`), a comment naming O2008 on each: tests/ui/bar-kinds.test.ts l.127 (was l.126); tests/ui/hud-top.test.ts l.49, l.50, l.74, l.128, l.132 (were l.48, l.49, l.73, l.127, l.131). Two of the six (l.49 and l.131 as they were) had not shown red only because the expect before them in the same test failed first; they read the same number. ONE more line in each file, said: the import of `chipPx, rowFootPx` from src/ui/status-row, so that no number is typed. No other line of the two files.
+- MEASURED before the whole run: tsc 0; the two files with my two and tests/ui/paint-warm.test.ts: 5 files, 94 passed, 0 failed.
+
+THROWN AWAY: a whole run of the words-middle branch (8fc9c6cf7, begun 5:40:28 AM) was killed at 5:49:38 AM when this order came; nothing of it is reported.
+
 ## Dec 8, 2026, 5:11 AM MT: O2008, THE ROW OF STATUS MARKS UNDER A BOSS'S BAR (branch `agent/screens-3-status`, over the round on trial `trial/t59` 271d88f1a)
 
 THE RULINGS: the lead's of Dec 8, 3:31 AM MT ((1) one place for every kind, flush at the left end of the bar under the foot of the block of the kind, the room of five one unseen element; (2) the strip grows by the row for every kind while the bar of a boss shows, a mark or none; (4) the lay of column C of MARKS 151: gaps even, tops level, the contract's order, grown from the left end, no kept places, no strip, whole pixels; Chill's pips by code, blue, as many as its stacks) and of 3:44 AM MT (the size is the plan's number in every window; ONE number in ONE place for each window).
