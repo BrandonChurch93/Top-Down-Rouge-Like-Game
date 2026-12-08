@@ -2,6 +2,13 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 6:27 PM MT: 4361f1be TAKEN for the round after T57; my list is empty of a row I can build, said to the lead with three offers
+
+- THE LEAD (6:26 PM, STATED): 4361f1bedf57e2d84ddbc612b647fc9c9a879a32 is TAKEN for the round after (checked by him: main under it, 1 ahead, the trailer, MANIFEST and stored rides not moved, three paths, every changed line of the two boss files a comment line). The row of work/OWED.md stands as written; the section's count stays the mapper's. NEXT: the next open row of my own list inside my folders that changes no rule, red first, one line with the row and a forecast; if the list is empty, say so and he gives a row.
+- READ, my table of work/OWED.md on main d84a114e, ten rows, none buildable by me now: O53, O54 (the weapons' builder says PAID); O196 (the save and the screens); O336 (Phase 4); O946 (my part stands on main, src/sim/boss/marksman-la2.ts l.31, READ; the rest is Brandon's play); O1383 (the lead's word); O1580 (not owed); O1758 and O1785 (the second helper's sha first); O1865 (the lead's look).
+- READ, src/sim/cards, src/sim/chests, src/app/chest-show, src/app/hand-moment by rg for stand-in, WAITS, TODO, not built: no open one.
+- MAILED 6:27 PM to the lead: the list is empty; three things I could do at once, each a test or a measure, no rule and no number of mine: (a) O1865's sixth state, the war chest's show on the built page by a ride; (b) a read of the apps' builder's Treasure show a015b1f7 against my player's words, red first where a word is read wrong, only if he names the head; (c) O1758's test written ahead, kept red and unmerged. My pick (b). Nothing begun before his word.
+
 ## Dec 7, 2026, 6:26 PM MT: HAND-IN 4361f1bedf57e2d84ddbc612b647fc9c9a879a32 for the round after T57: two stale WAITS comments mended, one row of work/OWED.md
 
 - THE LEAD (2:13 PM, STATED): round T57 is main d84a114ef638213131950148c2f37b699f84ab89; a piece not handed in yet is ONE sha over it; no ride stored by a builder. MEASURED (git merge-base on the fetched main): my 06eda607 is in it, and the boss roles' builder's a001a4c3 (O297) is in it.
