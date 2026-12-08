@@ -4,6 +4,57 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE SCENE LISTS A FIGHT'S NEUTRAL GROUNDS, O1835 (the lead's order of Dec 8, 10:53 AM MT, point 4; written Dec 8, 11:26 AM MT by my clock)
+
+THE HAND-IN: 221b211eace55c62f104df79194896195c8b85ad on scene-dead (pushed as agent/scene-dead), ONE sha over
+0d794b8e. Under it e84bc2ea (RED). The commit over it holds this file alone.
+- e84bc2ea, RED: tests/scenes/level/fight-grounds.test.ts, new, 2 clauses, both red by their own assertion.
+- 221b211e: src/scenes/level/model.ts, the reader (fightGrounds) and its one call; the test rides on until a
+  crossed seam is gone and asks that the named painter is handed the item once.
+
+WHAT IT HOLDS: for each ground of the fight (the contract's groundsOf(fight), read only, nothing written), in the
+fight's order, ONE warning whose look is the ground's kind ('seam' the first): id the ground's; shape the word of
+its geometry (circle x, y, size; capsule x, y and x2, y2 its two ends in the rules' order, size its radius,
+nought a line; ring size the outer radius, size2 the inner; sector as the ring with angle its way and arc its
+half angle); since, until, state and stateSince the ground's own in ticks of the rules; value its side (1 or -1,
+0 where none is told); of flags Reduce motion's bit alone; no form, no t. Gone in the list of the step its owner
+takes it out.
+LISTED ONLY WHERE A PAINTER IS NAMED FOR THE LOOK BY A LINE OF ITS OWN (as the facing mark is asked). The marks'
+catch-all for a warning answers an unknown look with a plain circle, and that would be a stand-in look. So on
+this tree nothing is listed: no painter has a line for 'seam'.
+
+MEASURED (11:11 to 11:25 AM MT):
+- RED first on e84bc2ea: 2 of 2 red by their own assertion ("LA2.2 Breaker, seed 20261202, tick 864, alpha 0:
+  one item a ground: expected +0 to be 1"). On 221b211e: 2 pass.
+- The real ride (every real module, the bed's rider, kept alive, the clock put one tick before the Breaker's
+  fight of land 2), a painter named for the look by the test's hand: 180 ticks with the seam, 540 items listed
+  at three alphas, each field equal to the ground's own, its first state and 'crossed' both seen; 1,592 ticks
+  without a ground and none listed. With the marks' painters as they stand and no line for the look: 0 listed.
+- By the test's hand: a circle, a ring and a sector at once in the fight's order; Reduce motion on and off; a
+  look no painter answers left out; each gone at once when taken out.
+- BITES, two edits put back: without the own-line guard "no painter of the look, no item: expected 180 to be
+  +0"; without the side in value "its side: expected +0 to be -1".
+- tsc 0. My list with the weapons' status_row test beside it: 263 files passed; 1,941 passed, 5 expected fail,
+  3 skipped; 694 s.
+- src/data/MANIFEST.json does not move over main c367cc51. No ride stored; no file under replays moves.
+
+PICKS, each with its undo:
+- The grounds are listed with the Fox's trail, the first things over the floor and under every danger mark.
+  Undo: move the one line of the call in list().
+- No item where no painter has a line of its own for the look. Undo: drop the one guard in fightGrounds; the
+  marks' catch-all then paints a plain circle.
+- value carries the side. Undo: one line.
+
+NOT MEASURED / NOT DONE:
+- The order clause has no bite against one move: with the call laid after the wall marks the test stayed green.
+  The place in the list is STATED by the code, not held by the test.
+- No stored ride and no judged view moves: STATED by the code (nothing is listed on this tree); MEASURED so far
+  as my list holds them, all green.
+- No cut at a map's wall or at the ring's fence; the seam is locked on clear floor by its card.
+- The painting is the marks painter's, by the lead's order. His door: a line of his own for the look, as the
+  facing blade has (register('warning', 'seam', ...) or a row in MARK_ROWS). From that step the seam is listed.
+
+
 ## NO STATUS ROW UNDER THE REVIVE PROMPT (the lead's ruling and order of Dec 8, 10:53 AM MT; written Dec 8, 11:10 AM MT by my clock)
 
 THE HAND-IN: 4d4e6ea10e575efa7d3cd1a0ee37d57f5968036b on scene-dead (pushed as agent/scene-dead), ONE sha over
