@@ -681,9 +681,9 @@ export function packState(asked: Asked, aspect: number): PackState {
       // Where the window looks, the knight's place, then every walker's.
       return { state, tick: tick + walk, at: [walked.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...walked.bodies] };
     }
-    if (asked.close === true) {
+    if (asked.close === true || asked.close === 'same') {
       // Foes that stand close (dev/status-lay.ts, STATUS_CLOSE): where the window looks, the knight's place, then every body's.
-      const near = layStatusClose(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.only);
+      const near = layStatusClose(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.only, asked.close === 'same');
       state.view.x = near.middle.x;
       state.view.y = near.middle.y;
       return { state, tick, at: [near.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...near.bodies] };

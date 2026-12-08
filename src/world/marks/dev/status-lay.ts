@@ -176,15 +176,17 @@ export const STATUS_CLOSE = {
  * Lays the groups of STATUS_CLOSE above the knight, who stays where the fixture put him, with their words
  * (`words` false: none; `only`: the words of the body of that place in the list alone, for a still of one
  * row with nothing of another's over it), and gives where the window looks and every body's place, in the
- * list's order. `stacks` true: the bodies' stacks are handed too (statusStacksOf), for Chill's pips.
+ * list's order. `stacks` true: the bodies' stacks are handed too (statusStacksOf), for Chill's pips. `same`
+ * true (MARKS 162): the groups of STATUS_CLOSE.same in their place.
  */
-export function layStatusClose(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false, only?: number): { middle: Vec; bodies: Vec[] } {
+export function layStatusClose(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false, only?: number, same = false): { middle: Vec; bodies: Vec[] } {
   handed.clear();
   const p = STATUS_CLOSE.pitch;
-  const rows = Math.max(...STATUS_CLOSE.groups.map((g) => g.row)) + 1;
+  const groups: readonly { col: number; row: number; way: 'beside' | 'behind'; bodies: readonly { shown: readonly ShownStatus[]; stacks?: StatusStacks }[] }[] = same ? STATUS_CLOSE.same : STATUS_CLOSE.groups;
+  const rows = Math.max(...groups.map((g) => g.row)) + 1;
   const factor = settingNumber('enemy_sep_factor');
   const bodies: Vec[] = [];
-  for (const g of STATUS_CLOSE.groups) {
+  for (const g of groups) {
     // The group's first body in its cell, the cells above the knight; each next as near its last as the rules keep the two.
     let at: Vec = { x: state.rider.pos.x + g.col * p.x, y: state.rider.pos.y + (g.row - rows - 1) * p.y };
     let last: Enemy | null = null;
@@ -199,7 +201,7 @@ export function layStatusClose(state: State, words: boolean, place: (x: number, 
       const body = place(at.x, at.y, 'hound');
       if (words && (only === undefined || only === bodies.length)) {
         body.shown = [...b.shown];
-        if (stacks && 'stacks' in b) handed.set(body.id, b.stacks);
+        if (stacks && b.stacks !== undefined) handed.set(body.id, b.stacks);
       }
       bodies.push(at);
       last = body;
