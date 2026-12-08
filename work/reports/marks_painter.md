@@ -4,6 +4,429 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 122: MARKS 117, 119, 120, 121 WITH THE LANDED MAIN OF T57 MERGED UNDER THEM, ONE SHA, MEASURED ANEW (Dec 7, 2026; written 5:11 PM MT, clock read)
+
+The lead's words: 3:58 PM MT on MARKS 117 ("when you hand it for a round it comes as ONE sha with the landed
+main merged under it"); 5:04 PM MT on MARKS 120, after his look at both sheets ("No no from me: Q1 KEEP and
+Q2 KEEP stand as your picks ... it stays dev alone until you bring main under it and say so"). His look, in
+his words: both sheets whole, reduced to about six tenths, not at true size.
+
+WHAT IT IS. Branch agent/world-marks-ring-law (a branch of its own: the handed shas of
+agent/world-marks-slivers stand as they were). The merge 69633c46aed98bd264283ce2037b6d4a7116b640: MARKS
+118 e161af19e297d84c5cb86f74e59f775afea13a65 (the landed main d84a114ef638213131950148c2f37b699f84ab89 with
+MARKS 115 over it, taken for the round of the tougher foes) merged under MARKS 121 7b12a99371093261e4f848bd547d290088e0549a.
+No fetch was made (the sha stood in this clone); main on the remote was d84a114e at 5:05 PM (git ls-remote).
+One conflict, closed by hand: this report (both sides kept). Against MARKS 118 the tree differs in 16
+files, all of the marks' own (src/world/marks, tests/world/marks, assets-src/marks/proof, this report);
+against MARKS 121 in no file of src/world/marks or tests/world/marks.
+
+WHAT RIDES IN IT OVER MARKS 118: MARKS 117 (the lap across on a straight piece; KEEP ruled 3:58 PM), MARKS
+119 (law 3, the test), MARKS 120 (the cure of law 3 on a ring; Q1 and Q2 KEEP, 5:04 PM), MARKS 121 (law 3
+on a lane's rounds, a test alone). Their prices and named faults are in their sections below, unchanged.
+
+MEASURED on 69633c46aed98bd264283ce2037b6d4a7116b640, each run alone, niced, nothing beside it:
+- the quick list (the command of MARKS 115's section): 198 files, 3,442 passed / 0 failed / 0 skipped
+  (184 s). MARKS 118: 196 files, 3,394 passed: 2 files and 48 clauses more, all of the marks' own.
+- tsc exit 0; build exit 0. Free space 9.7 GB.
+- the trailer check over d84a114e..HEAD: 40 commits, none without the trailer, the merge included.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT Dec 6); any ride; any film.
+
+THE SHEETS OF THE MERGED TREE (added 5:19 PM MT, clock read; rev 2 of this hand-in: two pictures and this
+section alone over 3bac853906f80fc682f5d096bdac51ea1fabec7c, no code). The row I named in the mail of
+5:11 PM. The stills of MARKS 120's sheets are NOT one scene with the merged tree's (the script refused:
+main's scene draws the lay's picture with the listing not laid otherwise in 69 pixels on the computer and
+106 on the upright phone, by 1 of 255 each: my scratch read of step 0). So both sides were made anew, the
+same walk of 12 steps (dev/edge-still.mjs --walk 12, EDGE_LAY, HELD): BEFORE on MARKS 118's tree e161af19
+(checked out detached, the branch taken back after, git status clean), AFTER on 3bac8539.
+- assets-src/marks/proof/Dusk Knight - marks 122 the single pixels where the lines of a cut ring are laid,
+  marks 118 beside marks 122, computer, HELD - 1632x1726.png; the same, upright phone, HELD - 1936x1871.png.
+- The script PROVED before it wrote: one scene; the steps shown differ as built (computer 92, 43, 228 px;
+  upright phone 138, 73, 323 px); the counts differ.
+- MEASURED by it: stray pixels computer 431 over 12 steps -> 0; upright phone 807 -> 0. The price: 506 and
+  653 pixels, 60 / 62 of them holes of before closed, 84 / 75 moved by more than a quarter of the scale:
+  the figures of MARKS 120's sheets, to the pixel.
+- LOOKED AT at true size in crops of at most 1000 px: the phone's rows of steps 0 and 6 whole (the two not
+  looked at for MARKS 120) and the computer's head. NOT LOOKED AT: the phone's head and its row of step 11,
+  the computer's three rows (about two thirds of the two sheets). Red and blue on the maps read by pixel on
+  every row of both: red before 1,065 to 2,070 px a row, none after; blue 55, 9, 190 and 67, 7, 254.
+- A fresh eye (kit/FAULTS.md): before and after read as one picture at true size; nothing new named.
+  Software drawer: the GPU is UNKNOWN.
+
+THE ONE LINE FOR kit/REQUESTS.md (the lead's pen; the cheaper way of MARKS 120's Q1, not built, not
+needed by this sha): "marks_painter asks of the scene builder: the scene's shape `fade` takes the strength
+of its weak end too, so a fading run that does not end in nothing is ONE part, not a flat box under a
+fading one (MARKS 120: about half the parts of a cut ring's fade back)."
+
+NOT DONE: the rows of MARKS 120's and 121's lists; all older rows. LOGGED, no order to me: the kit builder's pass-on of 5:12 PM MT (row O1755, the five status marks over a foe): mine or the effects painter's is the lead's word.
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,461 at the writing. PICKS: 0 new.
+
+## MARKS 121: LAW 3 HELD ON A LANE'S ROUND ENDS AND ROUND CORNERS; A TEST ALONE; DEV ALONE (Dec 7, 2026; written 5:05 PM MT, clock read)
+
+The row I named in the mail of MARKS 120 ("the clause of law 3 for a lane's round ends, red first if it
+counts any, dev alone"). Branch agent/world-marks-slivers, over MARKS 120 e8b31e4c5921b4bba7a40cfc130849c8267a31a7
+(main NOT merged). RIDES NOWHERE. No file of the game moves.
+
+THE REVS, each with the trailer:
+- 4f5d393a9d tests/world/marks/edge-fade-ring-pixels.test.ts: a lane with round ends and a lane with square
+  ends (its corners are rounds), the body about the lane's far end; 12 clauses more.
+- this commit: this section.
+
+IT COUNTED NONE on the cure's tree: the clauses were GREEN at once, so this rev is NOT red first. That
+they can be red: MEASURED by one run of the file with the cure undone by hand (edge-fade.ts, roundOf giving
+null; restored after, git diff empty): 36 of 37 red, the lane's twelve among them; stray pixels over the
+four places of the body: round ends 83 to 85 on the computer, 131 to 132 on the upright phone; square ends
+60 to 66 and 85 to 91.
+
+MEASURED on 4f5d393a9df5a14e71590261bfdbbb34397c2616, each run alone, niced, nothing beside it: the quick
+list 194 files, 3,424 passed / 0 failed / 0 skipped (186 s; 12 more than MARKS 120's 3,412); tsc exit 0
+(on the same files before the commit); build exit 0. Free space 9.7 GB.
+NOT RUN: the whole npm test; any ride; any film; no still and no sheet was made for this rev.
+
+NOT DONE: a still of a body on a lane's round end before and after (the count above is the reader's, by
+outlines; no drawn picture); a card's round corners in the game itself; all rows of MARKS 120's list.
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,455 at the writing. PICKS: 0.
+
+## MARKS 120: THE CURE OF LAW 3: A CUT RING'S LINES LAID ON THE RING'S OWN CORNERS; GREEN; DEV ALONE (Dec 7, 2026; written 4:56 PM MT, clock read)
+
+The lead's word of 4:09 PM MT on MARKS 119 (Q1 YES): "build the cure dev alone on your branch, red to green,
+sectors on the rings own corners and the straight runs on its own sides, the sheet before and after to me
+first, nothing rides a round before I have looked." Branch agent/world-marks-slivers, over MARKS 119
+508305505e0d72c463f8fbec3fe30cf9b4f39429 (main NOT merged). RIDES NOWHERE.
+
+THE REVS, each with the trailer:
+- 2ab7778a0a rev 1: RING_MADE (numbers.ts) and the cure (edge-fade.ts); law 3 green, 24 older clauses red.
+- e1d9393a33 rev 2: the cure's ends (square, and on the line's own breadth), law 9's sharing; the older laws
+  said anew in four test files; all of tests/world/marks green.
+- d2c4c8276f the sheet script (two folders of a walk; --title; one count more) and the two proofs.
+- this commit: this section. No code moves in it.
+
+WHAT WAS BUILT (src/world/marks/edge-fade.ts; the scene's making read in src/scenes/level/shapes.ts l.202 to
+224, not edited; its three figures said again by name as RING_MADE in numbers.ts with the file and line):
+- A WHOLE STRETCH of a cut ring's line is sectors that begin and end on corners of the ring's own outline,
+  each a span the scene makes into the very steps of the ring there (so its outline IS the ground's), and
+  at each end a straight run on the ring's own side in the step the cut falls in.
+- A FADE on a ring is a run a step of the ring's corners, each on the ring's own side, drawn in across by
+  the lap as a straight piece's (MARKS 117). A run ends OUT (to its corner's way), IN (at a box) or SQUARE
+  (two fades that meet in the midst of one step lie side by side).
+- An end out or in meets the corner's way on the breadth of the LINE LAID, not of the whole band: the
+  sliver two runs share at a corner is no broader than its line.
+- To undo: roundOf gives null, and the ladder of before is laid, part for part (checked by a scratch count
+  of the day against the old tables: the same).
+
+MEASURED on d2c4c8276f65eb42ba5860a258eeddad3ec9b128, each run alone, niced, nothing beside it:
+- the quick list (tests/world/marks and the lent and named files, tests/engine-math.test.ts and
+  tests/no-clock.test.ts in it): 194 files, 3,412 passed / 0 failed / 0 skipped (188 s).
+  On MARKS 119: 3,388 / 24 / 0: the 24 reds of law 3 are green, no clause was taken out.
+- tsc exit 0; build exit 0. Free space 9.7 GB.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT Dec 6); any ride; any film.
+
+THE STILLS (dev/edge-still.mjs --walk 12, EDGE_LAY, HELD; software drawer: the GPU is UNKNOWN), read by
+dev/edge-stray-sheet.py from the drawn pictures; it PROVED one scene, that the steps shown differ, that the
+counts differ, before it wrote:
+- stray pixels (the cut listing paints a pixel the whole listing does not change): computer 431 over 12
+  steps (33 to 41 a step) -> 0; upright phone 807 (65 to 71) -> 0.
+- THE PRICE IN PIXELS (after differs from before and was no stray pixel): computer 506 over 12 steps (9 to
+  190 a step), upright phone 653 (7 to 254). All lie where the whole lines' listing shows. In 60 / 62 of
+  them the picture after is the picture with the lines uncut (holes of before, closed). 84 / 75 moved by
+  more than a quarter of the scale: 7 and 6 to 8 single pixels a step on the border of dark and pale (my
+  scratch read of step 5: five of nine on the computer were holes of before in the dark line, now dark as
+  the whole line; three stand as the picture with the listing not laid where a fade is drawn in by the
+  lap: the quarter pixel of MARKS 117, now on a ring too; one moved by 2 of 255). The many of steps 0 and 9 to 11 are the
+  fades under the Greatsword's bright cut: there the pictures differ by 33 to 40 of 255 at most, 2 to 3
+  in the mean (my scratch read of step 11 on the computer, STATED).
+
+THE PRICE IN PARTS (held by tests/world/marks/edge-fade-cost.test.ts and edge-fade-worst.test.ts, both
+figures named in their heads). A fade on a ring is a run a step now, and a run that does not end in nothing
+is two parts (the flat box under its fading one):
+- the greatest of the eight shapes, before -> after: one body 34 -> 44; six 78 -> 204; six with their
+  health marks 94 -> 220; twelve 104 -> 240; beside the outline, six 148 -> 322, twelve 280 -> 612.
+- the worst rim (the Quake Stomp's tell): along the outline under a cap 40-46 -> 114-130 (MORE than the
+  square cut's 58-62 now); over the band 160-200 -> 352-368; the dearest crowd 182 (37 bodies) -> 341
+  (40); the crowd ruled on (24) 166 -> 314.
+- the laying's time by the scratch count (STATED; the test holds only "no more than 2 ms over the square
+  one"): dearest crowd square 1.37 ms, faded 1.50; over the band 8.33 and 2.74.
+- the slivers laid twice (edge-fade-pixels.test.ts, ceilings unchanged; the figures a scratch print's,
+  STATED): computer / upright phone at most 22 / 42 pixels a lay, 4 / 7 at one meeting; before: 36 / 48
+  and 11 / 15. With the ends on the band's whole breadth it was 39 / 69 and was not kept.
+
+THE OLDER LAWS SAID ANEW (each in its file's head; no clause taken out):
+- edge-fade.test.ts law 6: at each end and line a fading part A STEP of the ring's corners, none twice on
+  a step, the steps side by side (was: one part an end). Law 9: the flat steps of a fade shared among its
+  runs. The closed ring's lap: across by the cosine of half a step; a run's ends by the lap's tangent of
+  half a step. The dark box and the pale one of an end: turned alike, side on side, AS LONG BUT FOR the
+  two lines' breadth by the tangent of half a step at an end (each meets the corner's way on its own
+  breadth). THIS BENDS the word of 5:44 AM ("one shared straight side") on a ring by that much along, as
+  the ruling of 3:58 PM bent it across on a straight piece: QUESTION 2.
+- edge-fade-pixels.test.ts: the quarter pixel across the line between the dark fade and the pale one is no
+  gap between two runs.
+- edge-fade-cost.test.ts, edge-fade-worst.test.ts: ceilings and tables, above.
+
+THE SHEETS (assets-src/marks/proof/, made HELD, true size, three steps of twelve each; a row: before, its
+map, after, its map):
+- Dusk Knight - marks 120 the single pixels where the lines of a cut ring are laid, before and after law
+  3, computer, HELD - 1632x1726.png
+- the same, upright phone, HELD - 1936x1871.png
+LOOKED AT at true size in crops of at most 1000 px: the computer's sheet, the three rows whole and its
+head as first made (one note changed after: read on the phone's head); the phone's sheet, its head and
+the row of step 11. NOT LOOKED AT: the phone's rows of steps 0 and 6 (about half of that sheet). Red on a
+map read by pixel: before 1,158 / 1,065 / 1,178 px of red (squares and pixels) a row on the computer, after
+none; blue 55 / 9 / 190. Two places of step 11 on the computer close up at eight times, before beside after.
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): at true size nothing in the after picture that is not in
+the before one: the two read as one picture. Close up: the fade under the bright cut is one flat dim
+patch (one thing reads as another; ruled, stays); before, a darker dot stood in it (the sliver laid
+twice), after none at that place. Not shown and UNKNOWN: a real GPU; the game itself; motion.
+
+QUESTIONS, each with my pick:
+- Q1. THE PRICE IN PARTS (about two to three times on a ring's faded cut). PICK: KEEP as built: the time
+  of the laying did not move by the count, and the stray pixels are gone. Two cheaper ways, neither built:
+  (a) one line for kit/REQUESTS.md: "the scene's shape `fade` takes the strength of its weak end too, so a
+  run that does not end in nothing is one part" (about half the parts of a fade back); (b) flat steps a
+  run in place of fading ones (bands in the fade: flicker or pop where a body moves).
+- Q2. The dark and the pale box of a ring's fade are as long but for the lines' breadth by the tangent of
+  half a step at an end (some hundredths of a device pixel). PICK: KEEP: it is what makes the sliver at a
+  corner no broader than its line.
+
+NOT DONE: law 3 on a lane's round ends and a card's round corners in a test (the code lays every sector so;
+no clause holds it: UNKNOWN); the same stills on a pale floor, with elites, on the closing lay; the phone
+sheet's two rows looked at; the price in pixels held by a test (the sheet's script counts it, no test);
+the laying's time on a real GPU and a phone; all older rows of this report.
+
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,446 at the writing.
+PICKS: 2 (the questions above), both in src/world/marks/edge-fade.ts and its tests; the order's line is the
+lead's mail of 4:09 PM MT Dec 7 (kit/03 l.114: this part is code).
+
+## MARKS 119: THE SINGLE PIXELS WHERE THE LINES OF A CUT RING ARE LAID, COUNTED, RED, A SHEET BEFORE ANY CURE; DEV ALONE (Dec 7, 2026; written 4:05 PM MT, clock read)
+
+The row I named with MARKS 117 ("the same count where a body crosses an ARC, a sheet before any cure, red
+first if it counts any; dev alone on this branch"); the lead's word of 3:34 PM MT: "yes, your pick". Branch
+agent/world-marks-slivers, over MARKS 117 70cc85bc4d4f853c8173dd1a22a810e7e8c247c3 (main NOT merged). NO
+CURE IS BUILT. NO FILE OF THE GAME IS TOUCHED: a test, a dev script, two proofs, this section.
+The lead's ruling of 3:58 PM MT on MARKS 117 is logged here: KEEP (the dark and the pale of a cut straight
+piece need not share a side to less than a quarter of a device pixel); 70cc85bc stays dev alone, and comes
+for a round as ONE sha with the landed main merged under it.
+
+THE REVS, each with the trailer:
+- ce51a768fa RED: tests/world/marks/edge-fade-ring-pixels.test.ts, new: law 3.
+- 192c24b092 RED: the same law at a drawer's rounding of corners too (a 16th and a 256th of a device pixel).
+- 6c65b13244 dev/edge-stray-sheet.py with a mode of one folder (--one); the two proofs.
+- this commit: this section. No code moves in it.
+
+THE FAULT. Where the edges' listing lays a ring's two lines less the boxes, single pixels on the three rims
+of the two lines (the pale line's inner rim, the border of pale and dark, the dark line's outer rim) stand
+another colour than the ground's own line paints them, ALL ROUND THE RING, far from every body too. They
+stand from step to step (they do not crawl); a few come and go where a body moves.
+
+THE CAUSE (read in src/scenes/level/shapes.ts l.199 to 227, makeDynamicShape; read, not edited). The scene
+makes a ring and a sector as OUTLINES OF STRAIGHT STEPS: a ring in 8 bands of 12 steps from the way 0 (96
+corners, a step of a 48th of a half turn); a sector in steps of its OWN span from its own first way. The
+ground's line is the ring's outline. Of a cut line the painter (edge-fade.ts l.455 to 518) lays the whole
+stretch as ONE sector between two ways of a ladder of its own, and as straight boxes about their own
+middles; a fade is a straight box about its own middle. None has its corners where the ring's outline has
+them: its sides cross the ring's by a part of a device pixel (at most the bow of a step, about a tenth of a
+device pixel at this disk on the computer: my sum, STATED), and a device pixel whose middle lies between
+the two is painted in a colour the ground's line does not paint it in.
+MARKS 96 met the same once: a sector of a span that is whole steps of the ring, begun on a corner of the
+ring, IS the ring's outline (shapes.ts l.211 to 215 says so; hole.ts lays such).
+
+LAW 3, RED (tests/world/marks/edge-fade-ring-pixels.test.ts): WHAT IS LAID OF A CUT RING'S LINE PAINTS NO
+DEVICE PIXEL IN A COLOUR THE WHOLE LINE DOES NOT PAINT IT IN. No picture and no rasteriser: the parts are
+read as the outlines THE SCENE MAKES of them (the scene's own made shape is asked; a box and a fade are four
+corners), and each device pixel's middle is asked which line lies on top, as the whole lines lie and as the
+lines less one body's box lie. Four marks, two windows, four places of a body on the outer rim, three
+roundings of the corners. MEASURED (the file alone, niced, this tree): 25 tests, 1 passed (the guard), 24
+failed. Stray pixels over the 4 places, as made / a 16th / a 256th of a device pixel:
+- the computer: a disk 376 / 404 / 370; a ring 438 / 488 / 439; a cone 131 / 146 / 130; a ring with its
+  gap 706 / 755 / 690.
+- the upright phone: a disk 460 / 491 / 461; a ring 676 / 673 / 674; a cone 190 / 202 / 190; a ring with
+  its gap 988 / 997 / 982.
+- a disk on the computer, one body: 87 to 101 a place as made, 65 to 75 of them farther from the body than
+  the body is high. A cone's are near the body (1 to 7 far): its far arc is short.
+The count is one at every rounding: THE FAULT IS THE OUTLINES', NOT A DRAWER'S ROUNDING. So a real GPU is
+likely to show as many, at other pixels: STATED from the reader; a real GPU stays UNKNOWN until a still.
+
+THE STILLS (dev/edge-still.mjs --windows wide,phoneUpright --walk 12 --steps 4; dev/edge-lay.ts, EDGE_LAY:
+a hound's disk, the knight and the hound on its outline, one cut of the Greatsword held, three plain hounds
+walking in over the outline; 12 steps; built, off, whole; a software drawer, SwiftShader). MEASURED by the
+sheet's script from the drawn pictures (a stray pixel: as built it differs from the picture with the listing
+not laid, and the picture of the whole lines does not):
+- computer: 431 over 12 steps (33 to 41 a step; 37 35 35 37 34 36 34 33 34 37 41 38); 29 the same pixel at
+  all 12 steps; new against the step before 24 over 11 steps (most 5); 280 differ by more than a quarter
+  of the scale.
+- upright phone: 807 (65 to 71 a step); 55 the same at all 12 steps; new 22 (most 4); 545 strong.
+A PART OF THE COUNT: on a line under the weapon's look the pictures cannot tell a stray pixel from a fade's.
+
+MY PROBE OF THE READER AGAINST THE STILLS (STATED: a scratch test not kept, the stills are no file of the
+repo; the stills' own lay read into the reader: the disk at the still's place, the knight's box and the five
+boxes of the still's facts; the reader's stray pixels laid over the stills', pixel by pixel, 12 steps):
+- corners rounded to a 16th of a device pixel: the reader names ALL 431 of the computer's stray pixels and
+  795 of the phone's 807; and 100 and 126 more on the lines under the weapon's look, EVERY one of which
+  differs in the stills from the picture of the whole lines (the part the stills' count cannot ask); and 91
+  and 142 more that the stills do not show (the reader counts a fade of any strength; a faint one moves no
+  level: my reading, not checked).
+- as made, or rounded to a 256th: it names 275 / 274 of the 431 and 566 / 554 of the 807, and as many
+  others beside (538 / 537 and 928 / 905 in all).
+So: the cause is the one read; and THIS drawer rounds corners to a 16th of a device pixel. That fits what
+is written of it: SwiftShader's subpixel bits are 4 in its legacy precision and 8 else
+(https://swiftshader.googlesource.com/SwiftShader/+/e3d910c94d3334bf47319e0bc2f8d48f16063e42/src/Vulkan/VkPhysicalDevice.cpp ;
+https://github.com/deoxynet/stealth-chromium/blob/4dcc7a7c89e2cd9237bb4a58366124c7b9ec5655/series/0046-swiftshader-subpixel-snap.patch).
+
+WHAT THIS SAYS OF MARKS 117 (the single pixels along a cut STRAIGHT side; STATED, a scratch probe of 8
+places of a body on a long lane's sides, a small sample): BEFORE the cure of MARKS 117 (edge-fade.ts of
+1db8eb28 laid in for the one run and taken out again) the reader counts 0 stray pixels as made, 3 with
+corners rounded to a 16th, 0 to a 256th on the computer (0 / 0 / 0 on the phone); AFTER it 0 at every
+rounding. So the straight sides' stray pixels are the DRAWER'S ROUNDING of two sides that are one line as
+made; a drawer that rounds finer is likely to show fewer of them (about a 16th as many if it rounds to a
+256th: my sum, STATED). The cure's price stays whatever the drawer. The lead ruled KEEP at 3:58 PM MT on
+his look; this line is for his log, not a new question. A real GPU: UNKNOWN.
+
+SEEN BESIDE (not counted, no order asked): the picture of the WHOLE lines differs from the picture with
+the listing not laid in single pixels off the weapon's look too (pale blue single pixels on the sheets'
+maps): the listing's whole lines do not lie on the ground's own to the pixel either. And the round corners
+of a lane are arcs: a body near one strays as a ring does (13 to 22 over 8 places on a short lane, STATED).
+
+THE SHEETS (assets-src/marks/proof/, made by dev/edge-stray-sheet.py --one, HELD, true size, the place close
+up at 800 percent; ONE state, so no proof that two states differ is owed; the script stops if the count is
+nothing or if the place close up is one picture as built and with the listing not laid: 11 and 19 px):
+- Dusk Knight - marks 119 the single pixels where the lines of a cut ring are laid, before any cure, computer, HELD - 1780x1988.png
+- Dusk Knight - marks 119 the single pixels where the lines of a cut ring are laid, before any cure, upright phone, HELD - 1780x2213.png
+LOOKED AT at 100 percent in cuts: the computer's head, its three rows, its place close up; the phone's head
+(left part), its first row, the left part of its place close up. NOT LOOKED AT: the phone's rows of the
+steps 6 and 11 and the right part of its place close up. The red squares are one red in the file (read).
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): at true size I find no stray pixel by eye in a still, with the
+map beside it; at 800 percent the dark line's rim steps a pixel off the ground's (a visible seam or edge,
+faint). In motion, the moment a first body touches a ring's line about 90 pixels round the whole ring
+change at once on the computer (the reader's 87 to 101; flicker or pop, faint): NOT WATCHED, no film made.
+
+A CURE, NOT BUILT (my pick, for the lead's look first): lay a ring's whole stretch as sectors ON THE RING'S
+OWN CORNERS (each a whole number of the ring's steps, begun on a corner, a quarter turn at most, so that
+the scene makes the ring's own outline of it), and every straight run (the rest of a step beside a cut,
+and the fades) ON THE RING'S OWN SIDE of that step, drawn in by the lap across as MARKS 117 draws a
+straight piece. To watch: the parts' ceilings (edge-fade-cost.test.ts, edge-fade-worst.test.ts), the count
+of made shapes, and the step of the ring being the scene's number (SWEEP.sliceRad names the same in my
+folder; a test must hold the two as one).
+
+MEASURED on this tree (6c65b13244e428c2976c5c4dfc56db164b21d8dd, each alone and niced, nothing beside it):
+- LIST (the files of my folder and the lent ones, with tests/engine-math.test.ts and tests/no-clock.test.ts):
+  194 files, 3,388 passed / 24 failed / 0 skipped (173 s). The 24 reds are law 3, all in
+  tests/world/marks/edge-fade-ring-pixels.test.ts (every clause but the guard), RED BY PLAN.
+- tsc --noEmit: exit 0. npm run build: exit 0 (dist 996 files).
+- NOT RUN: the whole npm test (the lead's rule of Dec 6, 3:36 AM MT); a ride; a film; a real GPU.
+Free space 11 GB. Takes 0 made, 0 kept.
+
+
+## MARKS 117: THE SINGLE PIXELS ALONG A CUT SIDE CURED BY THE LAP ACROSS; THE SLIVER ON A BEND COUNTED; DEV ALONE (Dec 7, 2026; written 3:32 PM MT, clock read)
+
+The row I named with MARKS 115 ("the slivers of 1 to 3 px on tight bends and the single pixels along a cut
+side, counted in a test of my folder, red first"); the lead's word of 2:13 PM MT: YES, on its own branch over
+1db8eb28; his word of 3:05 PM MT: "MARKS 117 stays dev alone on agent/world-marks-slivers and rides nowhere
+without my word; mail it when it has a sheet at true size of before and after on both windows, with your
+count." Branch agent/world-marks-slivers over MARKS 115 1db8eb28a8287f99031b5fc81ad386cefd597ecd. Main
+d84a114e (T57) is NOT merged here (MARKS 118 e161af19, TAKEN, is the head that holds it; this branch stands
+beside it, not over it). The sections MARKS 116 and MARKS 118 of this report live on their own branches.
+
+THE REVS, each with the trailer (the hand-in is the last, this commit):
+- 15d02b03ab RED: tests/world/marks/edge-fade-pixels.test.ts: law 1 (a whole stretch of a cut straight piece
+  lies inside the line by the lap across) on a lane with square ends, a cone and a lane with round ends, at
+  the computer's and the upright phone's device pixels; the sliver on a bend counted.
+- 27a444383a the first cure. WRONG, and said: each stretch was drawn inside its WHOLE piece, so the dark
+  stretch still lay under the pale one, and the pale one drawn in bared it. STATED (my stills of the walk
+  over the sides, the computer, step 0): 28 pixels pale in the picture with the lines not listed stood dark
+  as built; the strip script's short pieces of the edge went from 201 to 530 over the 48 steps.
+- 05feea05a2 RED again: law 1 asks the BARE part of a line (what no later line covers).
+- ecedf82b8e the second cure (short pieces 201 to 146; stray pixels 539 to 321, the rest at the fades).
+- b2bfae63ed RED: law 2, the fades of a cut straight piece too.
+- 5b88e98404c0e198538ac13ed69111c961f09bef the cure of law 2.
+- this commit: dev/edge-stray-sheet.py, three proofs and this section. No painter or test moves in it.
+
+THE CAUSE (STATED; no test can hold a rasteriser): the edges' listing lays the two lines over the ground's
+own lines. A piece no box reaches is laid as it came, number for number: the same pixels as the ground's line
+under it. Of a piece a box cuts, the stretches left whole were laid as SHORTER boxes as broad as the piece:
+another part on the same sides, whose long sides the rasteriser rounds its own way, so single pixels whose
+middle lies on a side were painted by the listing and not by the ground's line, far up the side and far from
+the body, at places that change with the body's step.
+
+THE LAWS AS BUILT (src/world/marks/edge-fade.ts alone: the helper `inside`; numbers.ts, STRIP.lap, the lap
+the whole stretches already reach along the line; nothing typed anew):
+- (1) a whole stretch of a cut straight piece, and the boxes beyond its ends, lie inside the BARE part of the
+  line as it came by the lap on either side across, and by no more.
+- (2) a fade of a cut straight piece, and every flat step of one, lies inside the bare part by the lap too.
+- only where a device pixel is said (a sink with no pixelL lays as before); arcs, rings and the shapes of a
+  join (`tri`) are untouched.
+PICK (no line of the plan or the kit names a hairline of the listing; kit/FAULTS.md, "flicker or pop" and
+"visible seam or edge"): the lap across. To undo: lay the stretches and fades `over` as broad as before in
+edge-fade.ts (fadedLine, `inside`).
+
+MEASURED ON THIS TREE (5b88e984's painter and tests; each run alone and niced, nothing beside it; free space
+11 GB at 3:31 PM MT):
+- the LIST: 193 files, 3,386 passed, 0 failed, 0 skipped (168 s). It holds tests/world/marks whole, with the
+  new file's 9 tests. tsc exit 0. The build exit 0 (dist 996 files, 153 MB by du).
+- NOT RUN: the whole npm test (the lead's rule of Dec 6, 3:36 AM MT); no ride played or stored; no still on
+  a real GPU (UNKNOWN); the LIST over main d84a114e (this branch does not hold it).
+- A time red met once on the way, on the first cure's tree, in the folder's run: edge-fade-worst.test.ts,
+  "37 bodies ... OVER_SQUARE_MS": faded 5.95 ms against the square one's 2.46, the limit 4.46; run again
+  alone green (11 passed; the time not printed). It did not come back in the LIST above.
+
+THE COUNT (MEASURED by dev/edge-stray-sheet.py on dev stills, a software GPU; a figure of my own probe, so
+STATED until a test holds it; the test holds the laws place by place, not these pictures). The lay: HELD,
+HAND-SET (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch, the knight in the notch, one cut of the
+Greatsword held at one step of its own time, one plain hound walking the way `side`, 48 steps. A STRAY pixel:
+the listing less the boxes paints it and the listing of the whole lines changes nothing there.
+- the script stops unless the two folders are ONE SCENE: the picture with the listing not laid and the
+  picture with the lines uncut are the same in both at all 48 steps, pixel for pixel; and unless the steps
+  shown differ as built (computer 73, 85, 72, 73 px at the steps -8, 0, 10, 24; upright phone 93, 113, 90,
+  95) and the counts differ.
+- computer (106.7 px to one L): 539 stray pixels before (8 to 16 a step; 99 new against the step before; 462
+  off by more than a quarter of the scale), 0 after at every step.
+- upright phone (128.6 px to one L): 590 before (9 to 16 a step; 168 new; 476 strong), 0 after.
+- the strip script's own counts over the same 48 steps, before to after (computer / upright phone): pieces
+  of the edge of 40 px or fewer 201 to 3 / 297 to 3; pixels that jump by more than a tenth of the scale
+  from a step to the next 168 to 38 / 292 to 50; edge pixels changing step to step 916 to 820 / 1,359 to
+  1,195.
+
+THE PRICE (MEASURED by the same script; STATED likewise): pixels in which the picture after differs from the
+picture before and that were no stray pixel: computer 3,240 over the 48 steps (58 to 91 a step), upright
+phone 4,077 (70 to 104). ALL of them lie where a weapon's look lies over the line; in 2,712 / 3,189 of them
+the picture after is the picture with the listing not laid (the weapon's look shows where the line stood);
+301 / 507 moved by more than a quarter of the scale. So over a weapon's look each line is narrower by a
+quarter of a device pixel a side, and between the dark and the pale a quarter of a device pixel shows the
+look.
+
+WHAT A FRESH EYE WOULD FAULT (the three sheets looked at whole: the two at true size in crops of 1,000 px,
+shown to me at 100 percent; the 400 percent sheet shown at about 365):
+- before, at true size: the stray pixels are not seen in the picture without the map; they are single
+  pixels on the lines' sides ("visible seam or edge", slight;
+  in motion "flicker or pop": NOT WATCHED as a film).
+- after: lighter single pixels on the lines' rims and between dark and pale under the weapon's look ("visible
+  seam or edge", slight; the price above). At 400 percent before and after are not told apart by eye.
+- the squares of the maps are all one red in the file (counted); a reduced view shows some of them dark.
+- stays as ruled and is in both halves: the pale line over the hound while the dark stops at his box; the
+  line dim beside a body.
+
+THE SLIVER WHERE TWO STRAIGHT RUNS OF A FADE MEET ON A BEND, COUNTED (MEASURED by edge-fade-pixels.test.ts):
+pixels laid twice a lay at most 36 on the computer and 48 on the upright phone, at one meeting 11 and 15;
+such a pixel stands over the stronger run alone by less than a quarter of the scale; no pixel deep in the
+line is left bare between two runs. The test's own ceilings: 60 a lay, 16 a meeting. The report's old "about
+1 to 3 px" was too small. NO CURE (a box cannot be cut askew; a mitre is the sliver again); the lead's ruling
+of 2:55 PM MT: it stays.
+
+STATED, a probe of the walk ACROSS (stills since thrown away): the steps -3 to -2 and 20 to 21 that the strip
+named move 161 and 155 px whose strength goes 0.045 to 0.001 and 0.005 to 0.042 (nothing an eye meets); the
+step 7 to 8 moves 181 px from 0.000 to 0.132: the box's frame jump, Q1, ruled LEAVE IT.
+
+QUESTION TO THE LEAD, with my pick: where a device pixel is said, the dark and the pale of a cut straight
+piece no longer share a side by a quarter of a device pixel (his word of 5:44 AM MT: "the dark box as broad
+as the dark line alone, the pale box beside it, one shared straight side"). PICK: keep the cure (strays 539
+and 590 to 0), the price being the lighter single pixels under a weapon's look.
+
+PROOFS (assets-src/marks/proof/, made by dev/edge-stray-sheet.py, HELD said on each):
+- Dusk Knight - marks 117 the single pixels along a cut side, before and after, computer, HELD - 1436x1484.png
+- Dusk Knight - marks 117 the single pixels along a cut side, before and after, upright phone, HELD - 1552x1556.png
+- Dusk Knight - marks 117 the single pixels along a cut side, before and after, computer, step 0 at 400 percent, HELD - 5564x1266.png
+
+NOT DONE: arcs', rings' and the join's shapes against the ground's line (not drawn in; what the scene's made
+shape rounds off a ring is UNKNOWN here); a ladder for bars; the same count on a lane, a cone, with elites,
+on a pale floor; a film; a real GPU; and the older rows below. Takes: 0 made, 0 kept.
+
 ## MARKS 118: MARKS 115 WITH THE LANDED MAIN OF T57 MERGED UNDER IT, ONE SHA, MEASURED ANEW (Dec 7, 2026; written 3:01 PM MT, clock read)
 
 The lead's order of Dec 7, 2:55 PM MT: "MARKS 115 1db8eb28... is taken for the round of the tougher foes ...
