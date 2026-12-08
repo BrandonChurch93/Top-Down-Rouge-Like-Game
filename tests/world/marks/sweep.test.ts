@@ -35,7 +35,10 @@
 //   Its strike, and every mark that is no cone without a hole, are laid as without the word.
 //
 // THE EDGE'S INNER END (MARKS 175, Dec 8, 2026; the painter's pick mailed 2:08 PM MT, the lead's word of 3:12 PM
-// MT: "GO ON as you wrote, a failing test first ... my ruling on the pick itself comes with that look"). THE
+// MT: "GO ON as you wrote, a failing test first ... my ruling on the pick itself comes with that look"; RULED
+// by the lead at 4:11 PM MT on his look at the held sheet: "(a) YES: the edge is the whole chord of the painted
+// fan and its inner end lies under the rims pale line at the round corner about the apex. (b) YES: on a cone
+// wider than a quarter turn the line carried back ends at the other sides painted line."). THE
 // FAULT: on a cone with no hole the edge ended SQUARE IN THE OPEN: at the apex while it turned, and while it
 // slid beside a side on the back line of the fan's middle, each a free end of a pale line in its dark surround
 // inside the fan, short of the rim (Castellan Vane's V1 and V5). THE LAW NOW: the edge is the WHOLE CHORD of the
@@ -609,6 +612,38 @@ describe("a swept cone's edge: its inner end is carried back to under the rim's 
         expect(seen).toBeGreaterThan(0);
       }
     });
+
+    // THE SAME FAULT SOUGHT ON THE CONE WITH THE HOLE (MARKS 176, Dec 8, 2026; the painter's own row after the
+    // lead's ruling of 4:11 PM MT on MARKS 175). The clause above holds the inner end by the painter's own
+    // reckoning (the hole less `under`); this one MEASURES both ends by the distance outside the card
+    // (raster.ts, outside: inside the pocket, how far from the hole's edge), while the edge turns AND while
+    // it slides beside a side. No end may stand in the open: each lies under the middle of a pale line of the
+    // painted outline, the inner end the hole's, the far end the rim's.
+    for (const [word] of WAYS) {
+      it(`${name}, "${word}": at every tick of a tell of 75 both ends of the pale line lie under the middle of a pale line of the outline, turning and sliding: no end of it stands in the open (MARKS 176)`, () => {
+        const card = cardOf(c);
+        // A guard against a green for nothing: the measure sees the pocket. The apex stands in the open, far
+        // from any line; the hole's edge on the cone's middle lies on the card.
+        expect(outside(card, c.x, c.y)).toBeGreaterThan(under * 2);
+        expect(outside(card, c.x + Math.cos(c.dir) * c.hole, c.y + Math.sin(c.dir) * c.hole)).toBeLessThanOrEqual(EPS);
+        let turning = 0;
+        let sliding = 0;
+        for (let i = 0; i <= TELL; i += 1) {
+          const edge = edgeAt(c, i, word);
+          if (edge === null) continue;
+          const st = standAt(c, i / TELL);
+          if (st.lam > 0 || st.mu > 0) sliding += 1; else turning += 1;
+          const [near, far] = endsOf(c, edge.pale);
+          expect(Math.abs(outside(card, near.x, near.y) - under), `tick ${i}: the inner end lies ${outside(card, near.x, near.y).toFixed(4)} L outside the card, the pale line ${under.toFixed(4)} L`).toBeLessThanOrEqual(1e-6);
+          expect(Math.abs(outside(card, far.x, far.y) - under), `tick ${i}: the far end lies ${outside(card, far.x, far.y).toFixed(4)} L outside the card`).toBeLessThanOrEqual(1e-6);
+          // The inner end lies at the hole, the far end at the rim: not both at one line.
+          expect(Math.hypot(near.x - c.x, near.y - c.y), `tick ${i}`).toBeLessThan(c.hole + under + EPS);
+          expect(Math.hypot(far.x - c.x, far.y - c.y), `tick ${i}`).toBeGreaterThan(c.r - EPS);
+        }
+        expect(turning).toBeGreaterThan(0);
+        expect(sliding).toBeGreaterThan(0);
+      });
+    }
   }
 });
 

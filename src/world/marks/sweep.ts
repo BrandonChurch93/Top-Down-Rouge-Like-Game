@@ -28,16 +28,20 @@
 // apex out to under the rim's pale line.
 // THE EDGE'S INNER END (MARKS 175, Dec 8, 2026). THE FAULT: on a cone with no hole the line ended SQUARE IN THE
 // OPEN, a free end of a pale line in its dark surround inside the fan, short of the rim: at the apex while it
-// turned, and while it slid on the back line of the fan's middle. PICK (mine, mailed 2:08 PM MT; the lead's
-// word of 3:12 PM MT: "GO ON as you wrote ... my ruling on the pick itself comes with that look"; no line of
-// the plan says where the bright edge ends, and GAME-PLAN-settings.md l.137 has every pale line "inside the
-// two edge lines"): the edge is the WHOLE CHORD of the painted fan along its line. Its inner end is carried
+// turned, and while it slid on the back line of the fan's middle. RULED (the lead, Dec 8, 2026, 4:11 PM MT, on
+// his look at the held sheet of before beside after: "(a) YES: the edge is the whole chord of the painted fan
+// and its inner end lies under the rims pale line at the round corner about the apex. (b) YES: on a cone
+// wider than a quarter turn the line carried back ends at the other sides painted line."; it was the
+// painter's pick, mailed 2:08 PM MT: no line of the plan says where the bright edge ends, and
+// GAME-PLAN-settings.md l.137 has every pale line "inside the two edge lines"): the edge is the WHOLE CHORD of
+// the painted fan along its line. Its inner end is carried
 // back along the line to under the rim's pale line, as its far end lies: at the round corner about the apex;
 // and on a fan wider than a quarter turn, where the line carried back leaves the fan beside a side (the first
 // and the last part of the turn, and the slide beside it), at that side's painted line (`carried`, below).
 // The line's place, its direction, its far end and the fill are not touched: the part carried back lies over
 // the round apex and the strips as they stand, filled or not. A cone with a hole is not touched: its inner
-// end lay under the hole's own pale line. To undo: `carried` and its two calls in sweepFront.
+// end lay under the hole's own pale line (MEASURED by the test at every tick, turning and sliding: MARKS 176).
+// To undo: `carried` and its two calls in sweepFront.
 //
 // WHAT IT LAYS, in that order, after the cone's wash and before its two edges:
 //   THE FILL (where asked): the core's colour at the core's whole strength, once on every place the edge
