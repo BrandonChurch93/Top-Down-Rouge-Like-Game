@@ -11,6 +11,8 @@ marks_painter asks of the scene builder: one item of the kind `status` for a liv
 
 A SECOND LINE, of MARKS 133 (the lead's look of Dec 7, 9:35 PM MT picked the way CORNER and says: he writes this line at his next paper; nothing is built in the rules before the marks ride): marks_painter asks of the rules' builder (src/sim/contract/): a word of how many stacks of Chill a living body carries (a whole number beside Enemy.shown, as the contract's keeper names it; today `shown` names the status and no count: src/sim/contract/types.ts l.692, l.875), so that who lists the row can hand it to `layStatusRow(sink, shown, x, foot, size, alpha, pictured, stacks, way)` as `{ chill: n }` (game-plan/GAME-PLAN-systems.md l.175: "a snowflake with stack pips for Chill"). Until then no pip is drawn outside the dev lay.
 
+A THIRD LINE, of MARKS 137 (the lead's word of Dec 7, 10:06 PM MT: "the row of the game stays a line for the builder of the UI after my look"; NOT to be copied before that look): marks_painter asks of the UI's builder (src/ui/, the boss bar): under the bar at the top, the row of the status marks of the body whose health that bar shows (Enemy.shown of the fight's body; the scene's rule barAtTopShows says which body), each a chip of `hud_status_chip_pt` points (game-plan/BALANCE-feel.md l.162), the row centred under the bar's middle, its top a gap under the bar's lower edge (`STATUS_MARK.gap` of a chip on the dev page: my pick, the plan says "under a boss's bar" and no more: game-plan/GAME-PLAN-systems.md l.182), in the row's one order (`statusRowOrder`). The world's side is built and held by tests/world/marks/status-bar-row.test.ts: `statusRowStands(barAtTop, healthMark)` says 'under-bar' for that body, so the scene lays no row over it; `statusChipSizeL(sink)` and `statusRowFootUnder(bottom, size)` give the size and the foot to `layStatusRow`, if the row is drawn by the world's painter; if the UI draws it itself, it needs the five frames `status-mark/<look>` of the pack (NOT ORDERED YET, the lead's word of 8:26 PM MT). Which of the two draws it is the lead's to rule.
+
 ## NEW WORDING OF THE TWO ROWS OF ASSETS.md (the pen is the lead's; his word of Dec 7, 7:07 PM MT)
 
 Of each row the FIRST cell alone changes; every other cell stays as it stands on main d84a114e (l.125, l.126).
@@ -18,6 +20,109 @@ Of each row the FIRST cell alone changes; every other cell stays as it stands on
 l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool's file, untouched; sha256 `3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db`): the status marks' reference ST1, the bare shapes. The drop, the flame, the flake and the spore are CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/bleed.png`, `burn.png`, `chill.png` and `rot.png` (scaled down, never up; no new generated picture): WORKING pictures before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
+
+
+## MARKS 137: THE ROW OF STATUS MARKS UNDER A BOSS'S BAR, ON THE DEV PAGE, UNDER A STAND-IN OF THE BAR; ONE SHEET; ONE RED OF ANOTHER SEAT'S GUARD, A TRUE FIND, ITS ROW ASKED (Dec 7, 2026; written 10:20 PM MT, clock read 10:20:53 PM)
+
+THE ORDER: the lead's ruling of 9:35 PM MT: "THEN: the row under a bosss bar on the dev page, red first, a sheet
+first", and of 10:06 PM MT: "YES to your pick, the stand-in of the bar on your page with the five marks under it
+at hud_status_chip_pt, the sheet saying stand-in; the row of the game stays a line for the builder of the UI
+after my look."
+
+THE TREE: red `cc34ab5bbfd8f1d956b5f8d80199f7150f9bd260` (tests/world/marks/status-bar-row.test.ts: 0 passed /
+6 failed / 0 skipped on stubs, tsc exit 0); green `b36c20ed17f46d066343f3187eea4ba436433200` (the file 6 / 0 / 0).
+On the green tree, each alone and niced, nothing beside it:
+- THE LIST, 206 files: 3,517 passed / 1 FAILED / 0 skipped, 185.48 s. THE RED, by file and clause:
+  tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the players' way, or sets a
+  state by hand, is listed: a new one is red until it is": `src/world/marks/dev/status-lay.ts: boss`.
+  IT IS A TRUE FIND, not a fault of the guard: the lay now writes `state.boss` by hand (l.88), so that the
+  scene's own rule says the bar at the top shows the lay's elite hound. The guard's list is SIGNS A's
+  (cards_chests_builder), not mine: I mailed it the row at 10:18 PM MT. Its answer of 10:19 PM MT: YES to the row;
+  its test holds a row's sets against what the walk reads (l.159, l.168), so the row and the file must stand in
+  ONE sha, mine; it lends the pen for that one row IF THE LEAD SAYS YES. NOT LAID: I wait for that word and
+  touch no line of the list before it. Until then this tip is red in that one clause and is no hand-in for a round.
+- tsc exit 0; build exit 0.
+- THE TIME GUARD of MARKS 135 (edge-fade-worst, 24 bodies) was green in this run: no third red.
+- The whole `npm test` NOT RUN. The stored rides NOT PLAYED. Free space 7,063 MB before the list and after the build.
+
+WHAT IS BUILT (the world's side, `src/world/marks/status.ts`; nothing of the game calls it yet):
+- `statusRowStands(barAtTop, healthMark)`: 'under-bar' for a body whose health the bar at the top shows,
+  'over-mark' for one that wears a health mark, else 'over-body'. One place each.
+- `statusChipSizeL(sink)`: `hud_status_chip_pt` of src/data by the sink's point in L; none with no point handed.
+- `statusRowFootUnder(bottom, size)`: the row's foot for a row whose top stands `STATUS_MARK.gap` of a chip under
+  a lower edge.
+THE DEV PAGE (dev alone):
+- `dev/status-bar.ts`: the STAND-IN. It reads the UI's own layouts `src/ui/layouts/boss_bar/bar_giant_<family>.json`
+  (read, never written) and the window rule's families: the plate, the bar and its fill share as three plain
+  boxes at the layout's pixels; `barRowPlace`, `layBarRow`.
+- `dev/status-lay.ts`: `STATUS_BAR`: the lay's elite hound named the fight's body BY HAND (a fight written into
+  `state.boss`, ring none, stage 'fight'; no boss stands, no fight of the rules runs); `up`: the window looks so
+  far higher that no body of the grid stands under the bar, unless `barFoes` is asked.
+- `dev/pack-state.ts` (`Asked.bar`, `Asked.barFoes`), `dev/status-hand.ts` (the body under the bar bears no row
+  over itself; the bar and its row laid last, over the knight), `dev/pack.ts` (the facts carry the stand-in's
+  boxes and the chip's size), `dev/status-still.mjs` (`--bar`, `--bar-rows`, `--bar-foes`),
+  `dev/status-bar-sheet.py`, `dev/status-bar-faults.txt`.
+THE TEST, 6 clauses: where a row stands; the chip's size in points in every judged window, the same pixels at
+every view, none with no point; the top a gap under the lower edge and no part of a row of five on the bar; dev:
+the stand-in is the UI's layout at the window's point, none in a window of no reference shape; dev: the row under
+the bar's middle at every view; dev: the three boxes then the row, with nothing shown the bar alone.
+
+THE SHEET, HELD, a STAND-IN and it says so, under `assets-src/marks/proof/`:
+`Dusk Knight - the row of status marks under a boss's bar, a stand-in of the bar, four windows, the widest view of the field, HELD - 1090x4373.png`
+(2,866,965 bytes; from 84 stills of the widest view and 28 of the closest, both runs ended whole, exit 0; LA1.1,
+the painted grass; software drawing, the GPU UNKNOWN. Made again from the committed script after the build: the
+same bytes, sha256 66e4961a...420f43.)
+MEASURED by the script before it wrote, read back from the drawn pictures, in each of the four windows:
+every still HELD; the fill's red box read back where the UI's layout puts it (computer x 647, y 170, 400 by 38 px;
+iPad 624, 268, 512 by 48; upright phone 534, 527, 382 by 48; sideways phone 834, 236, 568 by 48), the track and
+the plate darken their boxes; each still with a row differs from its still with the bar alone only in the row's
+band under the bar, none on the bar, and a longer row changes more pixels; a chip read back from the drawn row of
+five in A: 15.9 / 32.0 / 48.0 / 48.1 px, the plan's points by the window's point; the row's middle is the bar's;
+A differs from B in every row; at the closest view the row of five stands in the same pixels of the screen; with
+the lay's bodies under the bar the still differs from the still with no fight only in the bar, the plate, the
+row's band and about the body named the fight's.
+SAID from the facts, proved of nothing (STATED): a chip beside a mark over a foe at the widest view: computer 16
+beside 32.0 px; iPad 32 beside 39.4; phones 48 beside 42.0. A row of five takes 14 / 22 / 43 / 29 in 100 of the
+bar's breadth (computer, iPad, upright phone, sideways phone).
+
+WHAT A FRESH EYE WOULD FAULT (the sheet carries these words):
+- LOOKED AT by the painter at true size, in crops of 1,000 px and less: every section of this sheet, all four windows, the rows of one, three and five in A and in B, the enlarged rows of the computer and the iPad, the cuts with bodies under the bar and the scaled tops. NOT LOOKED AT: the stills of the closest view (the script read them; no eye did), the view of the setting, the pale and the dark ground, any still outside these cuts.
+- COMPUTER, a chip of 16 px, A and B: blurry where it should be sharp: half the size of a mark over a foe (32 px). The five are still told apart, by outline and colour together; Rot is a green dot; its crack is not seen at true size, in A or in B. Chill's pips are one or two pixels each: the count of stacks is NOT told at this size; the flake reads as a flake with a rough foot.
+- COMPUTER AND IPAD, bodies under the bar: one thing reads as another: the bar's row hangs straight over a foe that stands under the bar and reads as that foe's own row (on the iPad the row of five stands a mark's height over the hound's own Burn: six marks of one hound). On the phones the same, further apart. In the game a foe walks under the bar whenever the fight moves up the screen.
+- EVERY WINDOW: one thing reads as another: the chips stand bare on the ground, as a foe's marks do; nothing but nearness ties them to the bar. The HUD's other parts stand on dark plates. A dark strip under the row, or the row on the plate's own dark, is not built: the plan says "under a boss's bar" and no more.
+- EVERY WINDOW: empty or unfinished area: the bar is a stand-in of plain boxes, no name, no art, no notches; its true look is the UI's and is not judged here. A foe's own marks that stand under the bar are covered by it, as the HUD covers the field.
+- PHONES AND IPAD, chips of 48 and 32 px: the five read as over a foe; on the phones a chip is larger than a mark over a foe (42 px), on the iPad smaller (39.4 px): the same mark at two sizes in one picture. Chill's two pips are told at 48 px; at 32 px in B the flake's round lower arm end between them reads as a third, as on the sheet of MARKS 136.
+- UPRIGHT PHONE: the bar stands right of the slots and the row under its middle, so right of the screen's middle; a row of five takes 43 in 100 of the bar's breadth.
+- A BESIDE B: at 32 and 48 px B is the richer and reads as over a foe. At 16 px B's pictures are made small by the drawer and lose their inner lines; A's hard outlines hold a little better there. Neither tells Chill's stacks at 16 px.
+- NOT SHOWN: the bar with its name and art (the UI's); a bar of two bodies (a twin fight); a lord's bar with phases; larger text (the layouts of 125 and 150 in 100); the pale and the dark ground; a mark's coming and going; a faint body; the closest view (read by the script alone).
+
+PICKS:
+1. The row centred under the bar's middle, its top `STATUS_MARK.gap` of a chip under the bar's lower edge:
+   game-plan/GAME-PLAN-systems.md l.182 says "under a boss's bar" and no more.
+2. The size: `hud_status_chip_pt` by the window's point, the same pixels at every view of the field:
+   game-plan/BALANCE-feel.md l.162 (the lead's YES of 10:06 PM MT).
+3. A body whose health the bar shows bears no row over itself: l.182's "above the foe and under a boss's bar"
+   read as one place each, after BUILD-37 point 5 (such a body wears no health mark either).
+4. The stand-in is the UI's `bar_giant_<family>.json` boxes as plain boxes (the lead's YES of 10:06 PM MT).
+5. Chill's pips on the chips: CORNER, the plain pip (the working way and look; nothing ruled among the three yet).
+6. A fight of several bodies: the first alone on the page (no twin fight is laid).
+
+QUESTIONS, each with my pick:
+Q1. On the computer a chip is 16 px, half a foe's mark, and Chill's stacks are not told. The number is the
+    plan's. My pick: it goes to Brandon as a finding with this sheet; I build no other size.
+Q2. The bar's row hangs over a foe under the bar and reads as that foe's; the chips stand bare on the ground.
+    My pick: YES to ONE offer of a dark strip under the row, one sheet, dev alone, after the lead's look.
+Q3. The one row of SIGNS A's list, lent by its owner if the lead says yes. My pick: YES, laid by me in a rev of
+    its own over this tip, the guard's file run on it and its count named.
+Q4. The line for the UI's builder stands in this report's head (A THIRD LINE). My pick: copied after the look.
+
+NOT DONE: the row of the game under the bar (the UI's); the row of the guard's list (waits on the lead's word);
+a dark strip under the row; a twin fight's bar, a lord's phases, the layouts of larger text; the bar's row on the
+pale and the dark ground; a pick among the three pips (the lead's look after status 116); FOOT, UNDER, the pips
+not picked and way C stay in the code until Brandon's pick; the "third pip" of look B at two stacks NOT mended
+(the lead's word); the pack and the scene item (NOT ORDERED); a real GPU; a phone's own screen; a mark's coming
+and going; a faint body. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+TAKES: 0 made, 0 kept (this part is code). Start 2:32 AM MT Dec 3.
 
 
 ## MARKS 136: TWO OFFERS FOR A PIP ON PALE GROUND (WIDE, BLUE) BESIDE THE WORKING PIP, ONE SHEET ON THREE GROUNDS; DEV ALONE (Dec 7, 2026; written 9:53 PM MT, clock read 9:53:57)
