@@ -1,0 +1,66 @@
+KIT 119, THE RED BEFORE THE CURE. Run alone, 6:33 to 6:43 AM MT Dec 8, 2026 (the machine's clock), on 99ce78122f7d7fa4cc6bb7ffc9d01c03799f9f2c:
+the round on trial ff4d16342d550742bcc851db4d60902becab0d8a (trial/t59) merged once under KIT 118 1974625e71634a0cc633a7b465d4c457b860a941.
+Command: npx vitest run tests/world/kit/ui_kit.lay.test.ts . The output word for word, the colour codes taken out:
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lay.test.ts (42 tests | 1 failed) 565433ms
+   ❯ the page's own faults of lay, measured on the painted still (KIT 53) (41)
+     ✓ names a figure of today for every row of the table, and no other 4ms
+     ✓ (h) is measured in its 8 cells: the level plate: "Level 21" between the seal and the plate's edge over the capitals' rows 1987ms
+     ✓ (h) the figure as far from the seal as from the plate's edge on the capitals' rows, to 2 px, at two figures and at one: holds in every cell. CURED; before the rule: read to the root of the point, L and R stood 6 px apart (wide), 7 (iPad), 3 (upright phone) and 3.5 (sideways phone) at one figure, and 4, 7, 4 and 2.5 at two, the word right; on the capitals' rows 1, 2, 0 and 0.5, and 1, 2, 1 and 0.5 1ms
+     ✓ (b) is measured in its 3 cells: a head word on the middle of what it crowns (the upright phone) 1414ms
+     ✓ (b) the head's middle within 2 px of the middle of the seal, or of the line it stands over: holds in every cell. TODAY: on the upright phone the head stands 113.5 px (the land's name), 84 (UPGRADES) and 82.5 (LOADOUT) left of what it crowns 20ms
+     ✓ (c) is measured in its 8 cells: GOLD on its head plate with a stud at each end 2668ms
+     ✓ (c) the word as far from the one stud as from the other, to 2 px: holds in every cell. CURED; before the rule: L and R stand apart, Victory: 168 px (wide), 44 (iPad), 511 (upright phone), 145 (sideways phone); Defeat: 9, 4, 475, 5; the word left 2ms
+     ✓ (e) is measured in its 4 cells: BUY, its coin and its price as one group on the gold button 1424ms
+     ✓ (e) the group as far from the face's one end as from the other, to 2 px: holds in every cell. CURED; before the rule: L and R stand 23 px apart (wide), 38 (upright phone), 75 (sideways phone), the group left; on the iPad 1 2ms
+     ✓ (d) is measured in its 8 cells: a tab's word and END THE RUN beside their studs 2504ms
+     ✓ (d) the nearer end of the ink no nearer a stud than the face's height times the register's `face_air`: holds in every cell. TODAY: the tab "Danger Marks" stands 6 px from its studs of 12.8 asked (wide), 10 of 21.8 (iPad), 10 of 26.3 (upright phone), 20 of 26.3 (sideways phone); END THE RUN 11 of 20, 15 of 31.5, 20 of 30.8, and holds on the upright phone 6ms
+     ✓ (a) is measured in its 2 cells: the boss's name of two lines on its plate 541ms
+     ✓ (a) no ink over the face's top or foot, and the capitals' top as far from the one as the baseline from the other, to 2 px: holds in every cell. CURED; before the rule: on the upright phone 7 px of the capitals stand over the face's top (Dread Hollow Sentinel and the giant alike), T -7 B 4 1ms
+     ✓ (f) is measured in its 2 cells: the achievements' figure in its bar's well 551ms
+     ✓ (f) no ink over the well's rim, and the figures' top as far from it as their foot, to 2 px: holds in every cell. TODAY: 4 px of the figures stand over the well's rim (wide, T -4 B 6) and 5 (iPad, T -5 B 8) 5ms
+     ✓ (t) is measured in its 6 cells: the six plates of the sixth reader's ten whose word stands high (his rows 5 to 10) 1797ms
+     ✓ (t) the capitals' top as far from the face's top as the baseline from its foot, to 2 px: holds in every cell. TODAY: T and B stand apart: "+550" 18 px (iPad), UPGRADES 9, RIDE 29, the boss's name 11, "Level clear" 11, the grey tab "Display" 8 (wide); every word high 6ms
+     ✓ (s) is measured in its 8 cells: the gold and the kills beside their icons on the top strip (the sixth reader's rows 1 and 2) 1777ms
+     ✓ (s) the figure as far from its icon as from the pill's inner edge, to 2 px: holds in every cell. TODAY: L and R stand apart, the gold: 39 px (wide), 50 (iPad), 55 (upright phone), 48.5 (sideways phone); the kills: 7, 10, 18, 11; the figure left, hard by its icon 5ms
+     ✓ (p) is measured in its 4 cells: the LEVEL UP plate on the window's middle, with the "1 of 3" pill and without it 1098ms
+     ✓ (p) the title's middle within 2 px of the window's middle, with the pill beside it and without: holds in every cell. TODAY: with the pill the title stands 79.5 px (wide) and 107 (iPad) left of the window's middle; without it 1 and 2 5ms
+     ✓ (q) is measured in its 4 cells: the Level up heading on the window's middle on the two phones, with the "1 of 3" pill and without it 1393ms
+     ✓ (q) the heading's middle within 2 px of the window's middle on both phones, with the pill and without: holds in every cell. TODAY: on the upright phone the heading stands 132 px left of the window's middle with the pill and 1.5 without; on the phone held sideways, in the right rail, 863.5 px right of it with the pill and 864 without 5ms
+     ✓ (n) is measured in its 4 cells: the armoury's entry name of one line on the middle of its box (the first reader's row 44) 1688ms
+     ✓ (n) the capitals' middle within 2 px of the middle of the name's box, up and down: holds in every cell. TODAY: the capitals stand under the middle of the name's box: 27 px (wide), 39.5 (iPad), 78.3 (upright phone), 34 (sideways phone) 6ms
+     ✓ (l) is measured in its 3 cells: the foot of a list that is cut through a painted thing (the first reader's P24; the phone held sideways) 923ms
+     ✓ (l) no more than 2 px of the cut thing stand on the list's last row, and it stands one soft end's length above (the register's `list_fade`): holds in every cell. TODAY: on the phone held sideways 29 px of the binding button's rims stand on the Remap list's last row, in each of the three moments: a hard cut, no soft end 8ms
+     ✓ (r) is measured in its 8 cells: the gate clock's word "Escaping" within its strip's lit flat face (the lead's row of 6:41 AM) 2018ms
+     ✓ (r) 2 rows of the lit flat face clear over the capital and as many under the tail, at Text 100 and 150: holds in every cell. CURED; before the rule: the letters of "Escaping" stand 2 rows over the lit flat face's top (wide), 1 (iPad), 5 (upright phone) and 5 (sideways phone); under the tail 0, 1, 3 and 0 rows are clear; the same at the largest Text size 1ms
+     ✓ (u) is measured in its 20 cells: the boss's name plate high enough for its name (the lead's rows of 8:38 AM; the readers' tables) 9896ms
+     ✓ (u) 2 rows of the lit flat face clear over the capital and as many under a tail's room, in the five moments and the four windows: holds in every cell. TODAY: the face is too low for the name in every cell: by 11 rows on the computer (13 for Dread Hollow Sentinel), 14 on the iPad (16), 15 on the upright phone on one line, 15 on the sideways phone (16), and by 45 on the upright phone where the name takes two lines (the giant and Dread Hollow Sentinel); 5 to 8 rows of the capital stand over the face's top on one line, 22 on two 6ms
+     ✓ (v) is measured in its 16 cells: the pale pill on a Level Up card high enough for its word (the lead's row of 8:40 AM; the sixth reader's C21) 9048ms
+     ✓ (v) 2 rows of the lit flat face clear over the capital and as many under a tail's room, at Text 100 and 150: holds in every cell. TODAY: on the computer the face is 2 rows too low at Text 100 (1 row clear over the capital, 1 under the tail) and 3 at Text 150 (1 for the word with no tail); on the iPad it holds at Text 100; in the ten other cells the face is high enough and the word stands off its line, 0 or 1 rows clear under a tail's room 5ms
+     ✓ (w) is measured in its 48 cells: the chest's name plate high enough for its name (the lead's row of 8:40 AM; the sixth reader's C30 and P30) 23125ms
+     ✓ (w) 2 rows of the lit flat face clear over the capital and as many under a tail's room; a name with no tail by its middle, the two alike within 2; at Text 100 and 150: holds in every cell. TODAY: the one-item chest: the face is 7 rows too low (wide), 7 (iPad), 3 (upright phone), 2 (sideways phone) at Text 100 and 9, 9, 7, 7 at Text 150; the middle card of three: 7 (wide) and 4 (iPad) at Text 100, 9, 7 and 3 (upright phone) at Text 150, and it holds on the sideways phone at Text 150; the first card of three on the phones: high enough at Text 100 with the name off its line, 3 too low at Text 150 (upright) and 32 on the sideways phone, where the name takes two lines; KIT 73, the Treasure summary and the chest that overflows (MEASURED Dec 6, 2026, 12:07 PM MT, over agent/world-kit 1adf5a5a, which holds main 7e5612b0), two names each: 6 or 7 rows too low on the computer and 3 to 5 on the iPad at Text 100, 9 or 10 and 8 to 10 at Text 150, 3 or 4 on the upright phone at Text 150; on the upright phone at Text 100 the plate holds its word; on the sideways phone at Text 100 the face is high enough and the name stands off its line (at Text 150 the layout lays lines with no ribbon) KIT 97: the figures before this sentence are the rule's as it stood until then (a tail's room asked of every name); by the rule turned to the lead's ruling of 9:11 AM MT (a name with no tail by its middle, a tail by its own ink, tests/world/kit/ui_kit.lay_middle.test.ts) 41 of the 48 cells do not hold on the kit's line over main d76bc4f5, 43 before (MEASURED Dec 6, 2026, 6:39 PM MT, by lay_measure.mjs --from on stills of the four chest moments) 7ms
+     ✓ (x) is measured in its 16 cells: the pill under a boss's bar high enough for its word (the lead's row of 10:42 AM; the seventh reader's row 3) 14392ms
+     ✓ (x) 2 rows of the lit flat face clear over the capital and as many under a tail's room, in the three moments and the four windows: holds in every cell. TODAY: the face is 3 rows too low on the computer and 4 on the sideways phone, for each of the four words (1 and 2 rows of the capital over the face's top, 2 clear under a tail's room); on the iPad and on the upright phone, where the pill is the plain dark one, it holds (3 or 4 rows clear over, 2 under) 7ms
+     ✓ (g) is measured in its 1 cells: the TREASURE plate's seal and the experience bar (the phone held sideways) 244ms
+     ✓ (g) the seal's wax clear of a painted experience bar: holds in every cell. TODAY: on the phone held sideways 28 px of the seal stand on the painted experience bar 2ms
+     ✓ (k) is measured in its 2 cells: LEVEL SELECT on its seated plate where the rule pushes the word: the Main Menu on the phone held sideways, the gold plate and the greyed one (the lead's order of Dec 8, 12:12 AM) 844ms
+     × (k) the ink's middle of the word, and of the line under it, within 2 px of the middle of the room from the rule's gap to the rivet in the word's rows, or to the end of the face's flat where no rivet stands there, and no ink on a rivet: holds in every cell. TODAY: on the phone held sideways the ink of LEVEL SELECT stands 25.4 px right of its room's middle on the gold plate (the room x404.2..1044, to the rivet in the word's rows; ink x447..1051) and 12.4 on the greyed one (the room to the end of the face's flat, x1070), the line under it 25.9 and 12.4; the ink's middle is that of the room to the plate's BOX's end, x1095, to 0.1 px; on the gold plate 8 px of the ink's box stand on the upper right rivet (it begins at x1044); the greyed plate paints no rivet, 2 px of ground to its cut corner. KIT 117 mended the measure (the room to the rivet, the flat's end, the rule read at Text 150): on the third screens helper's stills of 50624b49 both cells hold at Text 100 and 125, the word 0.6 px from the room's middle at the most 1ms
+   ✓ the faults of lay leave nothing on the disk when they are measured (1)
+     ✓ the folder the stills were drawn into is gone 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lay.test.ts > the page's own faults of lay, measured on the painted still (KIT 53) > (k) the ink's middle of the word, and of the line under it, within 2 px of the middle of the room from the rule's gap to the rivet in the word's rows, or to the end of the face's flat where no rivet stands there, and no ink on a rivet: holds in every cell. TODAY: on the phone held sideways the ink of LEVEL SELECT stands 25.4 px right of its room's middle on the gold plate (the room x404.2..1044, to the rivet in the word's rows; ink x447..1051) and 12.4 on the greyed one (the room to the end of the face's flat, x1070), the line under it 25.9 and 12.4; the ink's middle is that of the room to the plate's BOX's end, x1095, to 0.1 px; on the gold plate 8 px of the ink's box stand on the upper right rivet (it begins at x1044); the greyed plate paints no rivet, 2 px of ground to its cut corner. KIT 117 mended the measure (the room to the rivet, the flat's end, the rule read at Text 150): on the third screens helper's stills of 50624b49 both cells hold at Text 100 and 125, the word 0.6 px from the room's middle at the most
+Error: Expect test to fail
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed | 14 expected fail (42)
+   Start at  13:33:51
+   Duration  566.17s (tests 100%)
+
+exit 1

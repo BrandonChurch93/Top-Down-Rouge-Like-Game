@@ -1,0 +1,121 @@
+KIT 118, written 5:36 AM MT by the clock, Dec 8, 2026, on 8085e75c1 (KIT 117's report), before the cure: no piece, no index, no row of binds.json, no row of LAID_BY_CODE.
+npx vitest run tests/world/kit/ui_kit.land_badges.test.ts   (alone; the test as it will stand)
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.land_badges.test.ts (6 tests | 6 failed) 16ms
+   ❯ the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon (6)
+     × builds with no fault; each is a row of its own by the name the lead ruled, a piece, not approved, traced to the flame badge whose coin it stands on, laid by the Land view by code, let go at a land's load 6ms
+     × cuts each to the size of the flame badge px for px, with no well and no bleed 1ms
+     × ships each as the piece of assets-src/ui-kit/badges by the sha256 of that folder's index, of the weapon the lead named for its land 3ms
+     × stands each on the flame badge's own coin: no px past the field is another's, a dark shape stands on the field and none of it past the field 1ms
+     × holds eight badges that are eight pictures: no two of the six and the two that stand are alike 1ms
+     × is in the pack as committed, each as it is built, a lossless WebP of the piece like the two that stand 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.land_badges.test.ts > the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon > builds with no fault; each is a row of its own by the name the lead ruled, a piece, not approved, traced to the flame badge whose coin it stands on, laid by the Land view by code, let go at a land's load
+AssertionError: the register's row icon.land_badge.snare: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.land_badges.test.ts:93:49
+     91|       const name = nameOf(badge);
+     92|       const row = parts[name]!;
+     93|       expect(row, `the register's row ${name}`).toBeDefined();
+       |                                                 ^
+     94|       expect(row.kind, name).toBe('piece');
+     95|       expect(row.status, name).toBe(STATUS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.land_badges.test.ts > the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon > cuts each to the size of the flame badge px for px, with no well and no bleed
+AssertionError: the register's row icon.land_badge.snare: expected undefined to be defined
+ ❯ picture tests/world/kit/ui_kit.land_badges.test.ts:81:45
+     79| const picture = (name: string): Img => {
+     80|   const row = parts[name];
+     81|   expect(row, `the register's row ${name}`).toBeDefined();
+       |                                             ^
+     82|   const bytes = made.files.get(row!.file);
+     83|   expect(bytes, `the kit's file ${row!.file}`).toBeDefined();
+ ❯ tests/world/kit/ui_kit.land_badges.test.ts:118:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.land_badges.test.ts > the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon > ships each as the piece of assets-src/ui-kit/badges by the sha256 of that folder's index, of the weapon the lead named for its land
+AssertionError: assets-src/ui-kit/badges/index.json: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ index tests/world/kit/ui_kit.land_badges.test.ts:76:48
+     74| const parts = made.register.parts;
+     75| const index = (): Index => {
+     76|   expect(existsSync(join(ROOT, INDEX)), INDEX).toBe(true);
+       |                                                ^
+     77|   return read(INDEX) as Index;
+     78| };
+ ❯ tests/world/kit/ui_kit.land_badges.test.ts:128:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.land_badges.test.ts > the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon > stands each on the flame badge's own coin: no px past the field is another's, a dark shape stands on the field and none of it past the field
+AssertionError: assets-src/ui-kit/badges/index.json: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ index tests/world/kit/ui_kit.land_badges.test.ts:76:48
+     74| const parts = made.register.parts;
+     75| const index = (): Index => {
+     76|   expect(existsSync(join(ROOT, INDEX)), INDEX).toBe(true);
+       |                                                ^
+     77|   return read(INDEX) as Index;
+     78| };
+ ❯ tests/world/kit/ui_kit.land_badges.test.ts:148:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.land_badges.test.ts > the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon > holds eight badges that are eight pictures: no two of the six and the two that stand are alike
+AssertionError: icon.land_badge.snare: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.land_badges.test.ts:179:25
+    177|     for (const name of all) {
+    178|       const row = parts[name]!;
+    179|       expect(row, name).toBeDefined();
+       |                         ^
+    180|       const sum = sha256(made.files.get(row.file)!);
+    181|       expect(seen.get(sum), `${name} is the picture of ${seen.get(sum)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.land_badges.test.ts > the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon > is in the pack as committed, each as it is built, a lossless WebP of the piece like the two that stand
+AssertionError: assets-src/ui-kit/badges/index.json: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ index tests/world/kit/ui_kit.land_badges.test.ts:76:48
+     74| const parts = made.register.parts;
+     75| const index = (): Index => {
+     76|   expect(existsSync(join(ROOT, INDEX)), INDEX).toBe(true);
+       |                                                ^
+     77|   return read(INDEX) as Index;
+     78| };
+ ❯ tests/world/kit/ui_kit.land_badges.test.ts:190:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  12:36:38
+   Duration  3.76s (import 97%, transform 2%)
+
+exit 1
