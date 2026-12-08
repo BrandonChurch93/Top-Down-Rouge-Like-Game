@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, moveRound, noteDeparture, pausedAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
-import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -2642,6 +2642,52 @@ export const enemies: EnemiesModule = {
       // `+ 0`: a pull along an axis would leave a minus zero in the state (plainZeros says why none is kept).
       shared.push = { x: ux * d + 0, y: uy * d + 0, tick };
     }
+  },
+
+  /**
+   * The blows to come (the contract's EnemiesModule.toldBlows; the lead's order of Dec 7, 2026, 7:19 PM MT
+   * and its correction of 7:20 PM, on the boss builder's J 89): an entry for each hurting shape that the
+   * strike of a body in its tell will lay and that the tell did not lay. A card that lays no mark lays its
+   * hazard on the strike's first tick (strikeHazard, from think), so through the whole tell nothing of it
+   * stands in state.hazards; "On its first frame, a tell locks its origin, facing vector and endpoint"
+   * (ENEMIES-behaviours.md l.37), so the blow can be said from that frame: the card's shape at the body's
+   * place along the locked bearing, live on the tick the tell ends, for the card's strike.
+   * Who has one: a body of the module's own cards in the tell of a card that lays no mark for it (the Hook,
+   * the Cut-in, the Shield Shove of a regular); a body of a hand that says its own (Hand.told: the Back
+   * Kick, the Shell Snap, the Single Bolt and the Acid Glob). A lane is its card's whole lane, as
+   * strikeHazard lays it and as cardLaid gives it to Keep a way out; a shot the whole ground of its flight.
+   * Who has none: a body that moves, strikes or recovers; a body that is gone (l.28, "Death cancels the
+   * tell"); a part; a card that laid its mark in its tell.
+   * A body held in its tell (a Freeze, a stun: Enemy.stunUntil) keeps its entry with the thaw counted in
+   * (l.28, "it resumes from exactly there on thaw"): the tell's end stands one tick for each tick the body
+   * is held (standStill), and the held ticks still to come after this tick's move are added, so the entry
+   * says the tick the strike will be laid. It is counted from after the enemies' move of the tick, where
+   * the boss asks it; asked before that move, a held body is read one tick early. It holds while no later
+   * hand moves stunUntil: a second hold makes the blow later than said, a hold cut short sooner.
+   * A hit and a root change nothing of an entry (l.28: "A normal flinch does not cancel or aim a strike";
+   * "Root stops a regular's or elite's travel, not its tell"), and no push moves a body through the tell
+   * of one of these cards (planted, above; Hand.planted). The shape is said from where the body stands on
+   * the tick it is asked, as the strike lays it from where the body stands then.
+   * It reads only: nothing of the state is written and no stream is drawn from.
+   */
+  toldBlows(state: State, ctx: Ctx): ToldBlow[] {
+    const tick = state.clock.tick;
+    const out: ToldBlow[] = [];
+    for (const e of state.enemies) {
+      if (e.owner !== 'enemies' || e.gone || isPart(e)) continue;
+      const ai = aiOf(e);
+      if (ai.st !== 'tell') continue;
+      const liveAt = ai.until + Math.max(e.stunUntil - tick - 1, 0);
+      const hand = handOf(e);
+      if (hand) {
+        for (const told of hand.told?.(state, ctx, e) ?? []) out.push({ ownerId: e.id, shape: told.shape, liveAt, endAt: liveAt + told.ticks });
+        continue;
+      }
+      const card = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!;
+      if (card.mark) continue;
+      out.push({ ownerId: e.id, shape: cardShape(card, e.pos.x, e.pos.y, ai.dx, ai.dy), liveAt, endAt: liveAt + ctx.ticks(card.strikeS) });
+    }
+    return out;
   },
 
   // R89's door (src/sim/contract/modules.ts, EnemiesModule: "the four calls by which a boss's body asks its
