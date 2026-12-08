@@ -8349,7 +8349,7 @@
       "hold": "run"
     },
     "well.art.chosen": {
-      "file": "kit/well.art.chosen.png",
+      "file": "kit/well.art.chosen.webp",
       "size": [
         564,
         540
@@ -8379,7 +8379,7 @@
         "outfitter",
         "stable"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "well.art.chosen.lock": {
       "file": "kit/well.art.chosen.lock.png",
@@ -8471,7 +8471,7 @@
       "hold": "run"
     },
     "well.art.field.chosen": {
-      "file": "kit/well.art.chosen.png",
+      "file": "kit/well.art.chosen.webp",
       "size": [
         564,
         540
@@ -8503,7 +8503,7 @@
         "outfitter",
         "store"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "well.art.field.locked": {
       "file": "kit/well.art.locked.webp",
