@@ -253,6 +253,14 @@ export interface Asked {
   over?: boolean;
   elite?: boolean;
   /**
+   * Of the lay `edge` alone (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch in place of the disk, the
+   * meeting of its two grown sides at `place`, and one plain hound who walks across it; `walk` is the step,
+   * and here it may be under nothing (the steps before the hound reaches the place). `closingWay`: which way
+   * he walks (CLOSING_WAYS; left out, down the notch).
+   */
+  closing?: boolean;
+  closingWay?: 'down' | 'up' | 'across' | 'side';
+  /**
    * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
    * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
    * last and one tick of the strike (or of the tell) further run, so that no two are one shape. 1 where left out.
@@ -602,9 +610,9 @@ export function packState(asked: Asked, aspect: number): PackState {
     const mid = asked.place ?? { x: 0, y: 0 };
     state.view.x = mid.x;
     state.view.y = mid.y;
-    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true, elite: asked.elite === true } : {}) });
+    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.closing === true ? { closing: true, ...(asked.closingWay !== undefined ? { closingWay: asked.closingWay } : {}) } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true, elite: asked.elite === true } : {}) });
     // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
-    return { state, tick: tick + Math.max(0, Math.round(asked.walk ?? 0)), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
+    return { state, tick: tick + (asked.closing === true ? Math.round(asked.walk ?? 0) : Math.max(0, Math.round(asked.walk ?? 0))), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
   } else if (asked.lay === 'snag') {
     const card = snagCard();
     const mid = asked.place ?? { x: 0, y: 0 };

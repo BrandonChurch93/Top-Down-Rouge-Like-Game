@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "d7cd28f723c4e236509d3c771a567553bc9bc71f6be7b3e8abe5c01e37d62bb7"
+    "assets-src/ui-kit/kit.json": "bde546a4f384e34fa0211f3a8d6a8db158267c289383e0f51ffb2551c9f6927f"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -809,7 +809,7 @@
       "file": "kit/icon.chevrons.danger.png",
       "bytes": 11729,
       "sha256": "7a485ce4a2f54037638030e04fc24d7a031953d8dc6bd28848b2432d8a59c0e2",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/icon.chevrons.png",
@@ -899,7 +899,7 @@
       "file": "kit/icon.guide_arrow.elite.png",
       "bytes": 10207,
       "sha256": "4057ab00d6d5c54e2433a1dfcea2b126f8769f898deb05572e4be9289f56d6db",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/icon.guide_arrow.png",
@@ -1145,7 +1145,7 @@
       "file": "kit/light.ray.not_approved.png",
       "bytes": 153042,
       "sha256": "adcced88f3f2664d6c2a675d5a082025079c457bcef4f5b15a934bbae07b894b",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/marker.chest.png",
@@ -1359,15 +1359,15 @@
     },
     {
       "file": "kit/plate.boss_name.png",
-      "bytes": 208067,
-      "sha256": "9f24945acabbd387e3ade11cb6ec214fcd858b5c58afb365e16a5f6b8d742500",
+      "bytes": 121654,
+      "sha256": "ba9b18a675079cd3b97111ab134ef6cfbc453b5c745bc4e1ad6346be12a689c1",
       "hold": "run"
     },
     {
       "file": "kit/plate.boss_name.tall.png",
       "bytes": 268115,
       "sha256": "40bc7239e94411fbbbd132644ba536fbeccbf8154be098db8b759d1c671dacca",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/plate.lesson.png",
@@ -1491,8 +1491,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 299345,
-      "sha256": "f0d5c9a182a5ea97e7c3315c6b6d27186d8bd38bfc9ba999e5ced5a5d59bf9c5"
+      "bytes": 301321,
+      "sha256": "c2ad779f6db9d79b71ae0569f6cb2e0bf084e36835e78dcfcbb6d0c2ed251dfb"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1570,7 +1570,7 @@
       "file": "kit/section.strip.iron.webp",
       "bytes": 425648,
       "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
-      "hold": "run"
+      "hold": "menus"
     },
     {
       "file": "kit/slot.hud.final.png",
@@ -3586,7 +3586,7 @@
       "sheet": 191,
       "x": 0,
       "y": 0,
-      "w": 1674,
+      "w": 1021,
       "h": 147,
       "from": [
         "assets-src/ui-kit/original/redraw/plate.boss_name.png"

@@ -494,6 +494,17 @@ export function blastStrays(record: Departure): boolean {
 }
 
 /**
+ * Contract 3 (S1), the sign of an id (the lead's ruling of Dec 7, 2026, 1:43 PM MT; types.ts, Barrier): true
+ * for the id of a barrier, which is under zero; a solid of the level has an id of zero or more. The field
+ * and the contract's stub field give ids of this one sign (tests/sim/integration/barrier-id-sign.test.ts
+ * holds the two together). A module that keeps a barrier's id and may hold none keeps NO NUMBER for none
+ * (undefined or null): every whole number under zero can be a barrier's id, -1 the first of them.
+ */
+export function isBarrierId(id: number): boolean {
+  return id < 0;
+}
+
+/**
  * T49, Barrier.from: true when a barrier says a tick of its raise that is past the tick asked of, or past
  * its own end. False for a barrier with no tick of its raise. The bed asks it of every barrier of every ride.
  */

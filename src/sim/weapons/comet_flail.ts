@@ -4,11 +4,13 @@
 // that pushes and lays Burn. Aim: around the knight, then the densest group.
 // THE QUIVER (the lead's ruling of Dec 6, 2026, 11:54 AM MT, from l.1239, "Comet Flail as Flail for the
 // comet and Fireball for the blast", l.266 and l.346): the comet takes nothing from it; the fireball of a
-// circle takes it by the Fireball's rule before evolving.
+// circle takes it by the Fireball's rule before evolving. THE LEAD'S RULING of Dec 7, 2026, 1:43 PM MT (read
+// by the lead: l.1137, l.1239, l.1224, l.346 and game-plan/BALANCE-build.md l.24): "Its extra balls take the
+// Fireballs rule: the cap by the plans letter, the spot rule as the same working pick with its own blast
+// radius; the comet itself is not touched".
 import { addBurn, addRot, beat, densestSpot, num, nums, ownList, ownNumber, row, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
-import type { Vec } from '../contract/index';
-import { blastsAt, burst } from './fireball';
+import { asQuiver, blastsAt, burst, quiverSpots } from './fireball';
 import type { Blast } from './fireball';
 import { radial, sized } from './shapes';
 import { flailStep, swing } from './spiked_flail';
@@ -36,18 +38,14 @@ function tick(f: Fire): void {
       beat(f, 'fire', f.state.rider.pos);
       const landsAt = f.now + f.ctx.ticks(num('w_fireball_windup_s')) + f.ctx.ticks(num('w_fireball_lob_s') / f.d.flightSpeedMult);
       blasts.push(...blastsAt(f, spot, landsAt, 1, 0, 0, 0));
-      // The lead's ruling (above; WPN l.346, "before evolving, each Quiver extra throws one more ball at the
-      // next densest spot at `quiver_extra_hit_share`"): one more ball for each extra, at the next densest
-      // spot within the same reach, as the Fireball's own tick does it. That the before-evolving form holds
-      // is the lead's reading: the fusion hurls one ball and has no child blasts.
+      // The lead's rulings (above; WPN l.346, "before evolving, each Quiver extra throws one more ball at the
+      // next densest spot at `quiver_extra_hit_share`"): one more ball for each extra, as the Fireball's own
+      // tick does it: at the densest spot the plan's gap of this blast's radius from every ball of the circle
+      // before it (quiverSpots), and of them all a foe takes no more hits than quiver_extra_same_target_cap
+      // (asQuiver). That the before-evolving form holds is the lead's reading: the fusion hurls one ball and
+      // has no child blasts.
       const share = f.d.more['quiverHitShare'] ?? 1;
-      const used: Vec[] = [spot];
-      for (let i = 0; i < f.d.extraCount; i++) {
-        const next = densestSpot(f, radius, used);
-        if (!next) break;
-        used.push(next);
-        blasts.push(...blastsAt(f, next, landsAt, share, 0, 0, 0));
-      }
+      for (const next of quiverSpots(f, spot, radius)) blasts.push(...asQuiver(blastsAt(f, next, landsAt, share, 0, 0, 0)));
     }
   }
   f.own['turned'] = turned;

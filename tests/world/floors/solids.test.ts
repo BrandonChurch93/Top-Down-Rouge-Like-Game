@@ -16,7 +16,7 @@ import { SOLID_CLASSES, blankItem } from '../../../src/scenes/level/kinds';
 import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { PACK } from '../../../src/world/floors/layout';
-import { SHADOW_STEPS, SOLID_SHADOW } from '../../../src/world/floors/look';
+import { PILLAR_SHADOW, SHADOW_STEPS, SOLID_SHADOW } from '../../../src/world/floors/look';
 import { SOLIDS, SOLIDS_PACK, leftOf, registerSolids, turnBetween, unregisterSolids, wayFor } from '../../../src/world/floors/solids';
 import solids from '../../../src/world/floors/solids.json';
 import things from '../../../src/world/floors/things.json';
@@ -170,6 +170,75 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
     } finally { unregisterSolids(); drop(json as never); }
   });
 
+  // THE PILLAR'S OWN SHADOW (the lead's ruling of Dec 7, 2026, 10:39 AM MT, after his look at the sheet of the
+  // widths: "width 1.9 for the pillar alone, a value of its own in src/world/floors/look.ts ... The fallen
+  // block and the pikes keep 1.15"; and its condition: "the mark must not be dimmed by it"). A standing solid is
+  // listed among the bodies (src/scenes/level/kinds.ts, STANDING_SOLIDS), over every danger mark, and so is all
+  // its painter lays: a shadow laid in the pillar's own call darkens a mark that lies across it (MEASURED on
+  // four drawings of one state, assets-src/floor-la1/proof_pillar_cut.py). So the pillar's painter lays the
+  // pillar ALONE, and the ground's painter lays the pillars' shadows with the ground, under every mark and
+  // every body (pillar-shadow.test.ts holds that half). Every other solid keeps its shadow in its own call.
+  it('lays a Courtyard\'s pillar as its picture alone, with no shadow in its own call (the ground lays it: pillar-shadow.test.ts); the other solids keep theirs, narrower than the pillar\'s', { timeout: SUMS_MS }, () => {
+    expect(PILLAR_SHADOW.wide).toBeGreaterThan(SOLID_SHADOW.wide);
+    hold(json as never); registerSolids();
+    try {
+      const widest = (c: string, id: number): number => Math.max(...paintOne(solid(c, id)).slice(0, SHADOW_STEPS).map((s) => s.sx));
+      for (let id = 0; id < 12; id++) {
+        const got = paintOne(solid('pillar', id));
+        expect(got).toHaveLength(1);
+        expect(SOLIDS.find((s) => s.frame === got[0]!.what)?.class).toBe('pillar');
+        expect([got[0]!.x, got[0]!.y, got[0]!.alpha]).toEqual([3, -2, 1]);
+        for (const c of ['small', 'medium']) expect(widest(c, id), c).toBeCloseTo(BODY_L[c]! / 2 * SOLID_SHADOW.wide, 9);
+      }
+    } finally { unregisterSolids(); drop(json as never); }
+  });
+
+  // THE PILLARS' REPEAT (the lead's ruling of Dec 7, 2026, 10:39 AM MT, after his look at the sheet: "YES, cut the
+  // offer in as it is"): the plan pins eight pillars (game-plan/BALANCE-feel.md l.305) and the painter gives them
+  // the class's pictures by the pillar's number; each picture was cut with the same yellow flower and the same
+  // violet spray. solids.py tones one bloom of two of them to the leaves of its own picture and says in
+  // solids.json which bloom of which picture is kept, where it lies, and how it read a bloom's colour.
+  it('the pictures of the pillar do not all carry the same blooms: each keeps another set, and a toned bloom holds no px of its colour', { timeout: READ_MS }, () => {
+    type Bloom = { frame: string; bloom: 'yellow' | 'violet'; box: number[]; px: number; kept: boolean };
+    const said = solids as unknown as { blooms?: Bloom[]; blooms_read?: { yellow: { over: number; red: number; green: number }; violet: { over: number; blue: number }; solid: number } };
+    expect(said.blooms, 'solids.json names the blooms').toBeDefined();
+    const blooms = said.blooms!;
+    const how = said.blooms_read!;
+    const pillars = SOLIDS.filter((s) => s.class === 'pillar');
+    expect(pillars.length).toBeGreaterThan(1);
+    const FULL = 255;
+    const count = (b: Bloom): number => {
+      const f = part.frames.find((x) => x.name === b.frame.split('/')[1])!;
+      const img = decodePng(readFileSync(join(SRC, f.file))) as { width: number; height: number; data: Uint8Array };
+      let n = 0;
+      for (let y = b.box[1]!; y < b.box[3]!; y++) {
+        for (let x = b.box[0]!; x < b.box[2]!; x++) {
+          const i = (y * img.width + x) * 4;
+          const [r, g, bl, a] = [img.data[i]! / FULL, img.data[i + 1]! / FULL, img.data[i + 2]! / FULL, img.data[i + 3]! / FULL];
+          if (a <= how.solid) continue;
+          if (b.bloom === 'yellow' ? Math.min(r, g) - bl > how.yellow.over && r > how.yellow.red && g > how.yellow.green : (r + bl) / 2 - g > how.violet.over && bl > r * how.violet.blue) n++;
+        }
+      }
+      return n;
+    };
+    const keeps = new Map<string, string>();
+    for (const p of pillars) {
+      const mine = blooms.filter((b) => b.frame === p.frame);
+      // each picture is said of both blooms, once each
+      expect(mine.map((b) => b.bloom).sort(), p.frame).toEqual(['violet', 'yellow']);
+      for (const b of mine) {
+        expect(b.px, `${p.frame} ${b.bloom}`).toBeGreaterThan(0);
+        // read from the picture itself: a kept bloom shows its colour, a toned one none of it
+        if (b.kept) expect(count(b), `${p.frame} keeps its ${b.bloom} bloom`).toBeGreaterThan(0);
+        else expect(count(b), `${p.frame}: its ${b.bloom} bloom is toned`).toBe(0);
+      }
+      keeps.set(p.frame, mine.filter((b) => b.kept).map((b) => b.bloom).sort().join(' and '));
+    }
+    // no two pictures keep the same blooms, and none stands bare of both
+    expect(new Set(keeps.values()).size, JSON.stringify([...keeps])).toBe(pillars.length);
+    for (const [frame, k] of keeps) expect(k, frame).not.toBe('');
+  });
+
   it('lays a wall the way its spine runs, whatever the way: the painted way and the turn left give the spine\'s own angle', { timeout: SUMS_MS }, () => {
     hold(json as never); registerSolids();
     try {
@@ -202,18 +271,20 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
       // the painted classes: an owed class has no painter of this part to leave by
       expect(PAINTED.length).toBeGreaterThan(0);
       for (const c of PAINTED) {
-        const whole = paintOne(solid(c, 4), 500)[SHADOW_STEPS]!;
+        // the solid is the LAST its painter lays; before it the shadow of its own call (a pillar has none there: the ground lays it)
+        const under = c === 'pillar' ? 0 : SHADOW_STEPS;
+        const whole = paintOne(solid(c, 4), 500)[under]!;
         // `t` without `clearedAt` is no leaving: a solid that stands is whole whatever its `t`
         expect(leftOf(solid(c, 4, { t: 0.7 }))).toBe(1);
         // at the lock's tick (t 0) it is whole
-        expect(paintOne(solid(c, 4, { clearedAt: 500, t: 0 }), 500)[SHADOW_STEPS]).toEqual(whole);
+        expect(paintOne(solid(c, 4, { clearedAt: 500, t: 0 }), 500)[under]).toEqual(whole);
         let before = 1;
         const steps = 30;
         for (let k = 1; k < steps; k++) {
           const got = paintOne(solid(c, 4, { clearedAt: 500, t: k / steps }), 500 + k);
-          const pic = got[SHADOW_STEPS]!;
+          const pic = got[under]!;
           // the same picture, in the same place, as wide, lower and fainter each step; nothing else is laid
-          expect(got).toHaveLength(SHADOW_STEPS + 1);
+          expect(got).toHaveLength(under + 1);
           expect([pic.what, pic.x, pic.y, pic.sx, pic.rot, pic.ax, pic.ay]).toEqual([whole.what, whole.x, whole.y, whole.sx, whole.rot, whole.ax, whole.ay]);
           expect(pic.alpha).toBeLessThan(before);
           expect(pic.sy / whole.sy).toBeCloseTo(pic.alpha, 12);

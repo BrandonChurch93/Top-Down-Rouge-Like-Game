@@ -1,5 +1,6 @@
 {
- "tree": "e8a492c11d7e3f88df0dbc76be4b1c70729f9d1c, no uncommitted file of src/ or assets-src/",
+ "tree": "f15ee9c2f9a487e811d0ded470a52c14f1b7fb1f, no uncommitted file of src/ or assets-src/",
+ "bed": "the join of the scene's read of Enemy.tougher (4b844283), the enemies (a9d95747) and the pipeline (01ab572d) over main d84a114e, made on the bodies' own tree by the lead's order of Dec 7, 2026, 3:28 PM MT and pushed as no round",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
@@ -9,95 +10,424 @@
  "seed": 20261202,
  "stepHz": 60,
  "tier2FromLevel": 6,
- "window": "phoneUpright",
- "width": 1179,
- "height": 2556,
- "capRow": "phone",
- "within": 600,
+ "word": "Enemy.tougher",
+ "ride": "meet",
+ "within": 700,
  "after": 12,
- "levels": {
-  "first": {
-   "level": "LA1.5",
-   "said": {
-    "enemy_la1_brigand_crossbowman": {
-     "first": "body-la1-brigand-crossbowman",
-     "further": "body-la1-brigand-crossbowman-tougher",
-     "draws": 14,
-     "pictures": {
-      "none": 14
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "capRow": "computer",
+   "first": {
+    "level": "LA1.5",
+    "wordHeld": null,
+    "rideStoodAtTick": 42000,
+    "said": {
+     "enemy_la1_brigand_crossbowman": {
+      "plain": {
+       "draws": 45,
+       "pictures": {
+        "none": 45
+       },
+       "parts": {
+        "body-common": 45,
+        "body-la1-brigand-crossbowman": 45
+       }
+      },
+      "tougher": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "disagree": 0,
+      "noBody": 0
      },
-     "parts": {
-      "body-common": 14,
-      "body-la1-brigand-crossbowman": 14
+     "enemy_la1_warhorn_herald": {
+      "plain": {
+       "draws": 19,
+       "pictures": {
+        "none": 19
+       },
+       "parts": {
+        "body-common": 19,
+        "body-la1-warhorn-herald": 19
+       }
+      },
+      "tougher": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "disagree": 0,
+      "noBody": 0
      }
     }
    },
-   "stills": [
-    {
-     "look": "enemy_la1_brigand_crossbowman",
-     "form": "regular",
-     "id": 185,
-     "tick": 11284,
-     "sha256": "96b59ff45973fa1d6c3eb18c5e328256a6857e7fecb67c11e0b26ba3bebde8d8",
-     "side": 185,
-     "radiusPx": 23.146006134968516,
-     "pxPerL": 96.44169222903548,
-     "file": "first-enemy_la1_brigand_crossbowman.png"
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "level": "LA1.6",
+     "said": {
+      "plain": {
+       "draws": 15,
+       "pictures": {
+        "none": 15
+       },
+       "parts": {
+        "body-common": 15,
+        "body-la1-brigand-crossbowman": 15
+       }
+      },
+      "tougher": {
+       "draws": 30,
+       "pictures": {
+        "2": 30
+       },
+       "parts": {
+        "body-common": 30,
+        "body-la1-brigand-crossbowman-tougher": 30
+       }
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "firstWord": {
+      "tick": 10965,
+      "waveS": 182.75,
+      "id": 377
+     },
+     "wordFirstHeld": {
+      "tick": 7200,
+      "waveS": 120,
+      "plainHeld": 30
+     },
+     "beside": {
+      "plain": 90,
+      "tougher": 1
+     },
+     "heldThen": {
+      "plain": 90,
+      "tougher": 4
+     },
+     "stills": {
+      "plain": {
+       "level": "LA1.6",
+       "word": "plain",
+       "look": "enemy_la1_brigand_crossbowman",
+       "form": "regular",
+       "id": 1554,
+       "tick": 38199,
+       "waveS": 507.45,
+       "sha256": "1584b2c4a4913993824f89b8964142978fb0065cf29ac42fcbfd38afed77789c",
+       "side": 154,
+       "radiusPx": 19.2,
+       "pxPerL": 80,
+       "file": "LA1.6-plain-enemy_la1_brigand_crossbowman.png"
+      },
+      "tougher": {
+       "level": "LA1.6",
+       "word": "tougher",
+       "look": "enemy_la1_brigand_crossbowman",
+       "form": "regular",
+       "id": 377,
+       "tick": 10965,
+       "waveS": 182.75,
+       "sha256": "c2811c240c631cc0399770d2ad8ca8875a9c9d695708951f8c702ba2aa515452",
+       "side": 154,
+       "radiusPx": 19.2,
+       "pxPerL": 80,
+       "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman.png"
+      }
+     }
+    },
+    "enemy_la1_warhorn_herald": {
+     "level": "LA1.6",
+     "said": {
+      "plain": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "tougher": {
+       "draws": 416,
+       "pictures": {
+        "2": 416
+       },
+       "parts": {
+        "body-common": 416,
+        "body-la1-warhorn-herald-tougher": 416
+       }
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "firstWord": {
+      "tick": 36611,
+      "waveS": 480.98333333333335,
+      "id": 1452
+     },
+     "wordFirstHeld": {
+      "tick": 7200,
+      "waveS": 120,
+      "plainHeld": 30
+     },
+     "beside": {
+      "plain": 107,
+      "tougher": 32
+     },
+     "heldThen": {
+      "plain": 108,
+      "tougher": 32
+     },
+     "stills": {
+      "plain": {
+       "level": "LA1.5",
+       "word": "plain",
+       "look": "enemy_la1_warhorn_herald",
+       "form": "regular",
+       "id": 1469,
+       "tick": 34711,
+       "waveS": 481.8333333333333,
+       "sha256": "b000eb93fcc77e26d280daadf76575ba69e45c20a643b0ea29f097fed43171d4",
+       "side": 154,
+       "radiusPx": 19.2,
+       "pxPerL": 80,
+       "file": "LA1.5-plain-enemy_la1_warhorn_herald.png"
+      },
+      "tougher": {
+       "level": "LA1.6",
+       "word": "tougher",
+       "look": "enemy_la1_warhorn_herald",
+       "form": "regular",
+       "id": 1452,
+       "tick": 36611,
+       "waveS": 480.98333333333335,
+       "sha256": "afc860bcc97b7304c734ef4bb38fc5bb7176a19e157a100af56e5c5ba4428c88",
+       "side": 154,
+       "radiusPx": 19.2,
+       "pxPerL": 80,
+       "file": "LA1.6-tougher-enemy_la1_warhorn_herald.png"
+      }
+     },
+     "plainElsewhere": "no living regular of him without the word stood well inside the view in LA1.6 in 700 s of the rules' clock (the ride stood at tick 42000; the level then held 0 such): his plain still is of LA1.5"
     }
+   },
+   "notMet": {},
+   "levelsRidden": [
+    "LA1.5",
+    "LA1.6"
    ]
   },
-  "tougher": {
-   "level": "LA1.6",
-   "said": {
-    "enemy_la1_brigand_crossbowman": {
-     "first": "body-la1-brigand-crossbowman",
-     "further": "body-la1-brigand-crossbowman-tougher",
-     "draws": 154,
-     "pictures": {
-      "2": 154
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "capRow": "phone",
+   "first": {
+    "level": "LA1.5",
+    "wordHeld": null,
+    "rideStoodAtTick": 42000,
+    "said": {
+     "enemy_la1_brigand_crossbowman": {
+      "plain": {
+       "draws": 15,
+       "pictures": {
+        "none": 15
+       },
+       "parts": {
+        "body-common": 15,
+        "body-la1-brigand-crossbowman": 15
+       }
+      },
+      "tougher": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "disagree": 0,
+      "noBody": 0
      },
-     "parts": {
-      "body-common": 154,
-      "body-la1-brigand-crossbowman-tougher": 154
+     "enemy_la1_warhorn_herald": {
+      "plain": {
+       "draws": 30,
+       "pictures": {
+        "none": 30
+       },
+       "parts": {
+        "body-common": 30,
+        "body-la1-warhorn-herald": 30
+       }
+      },
+      "tougher": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "disagree": 0,
+      "noBody": 0
      }
     }
    },
-   "stills": [
-    {
-     "look": "enemy_la1_brigand_crossbowman",
-     "form": "regular",
-     "id": 217,
-     "tick": 15014,
-     "sha256": "4dd74018559224b562d17e5dbb7652c2ddf65b911581d96c10d72550cb48ebcc",
-     "side": 185,
-     "radiusPx": 23.146006134968516,
-     "pxPerL": 96.44169222903548,
-     "file": "tougher-enemy_la1_brigand_crossbowman.png"
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "level": "LA1.6",
+     "said": {
+      "plain": {
+       "draws": 15,
+       "pictures": {
+        "none": 15
+       },
+       "parts": {
+        "body-common": 15,
+        "body-la1-brigand-crossbowman": 15
+       }
+      },
+      "tougher": {
+       "draws": 15,
+       "pictures": {
+        "2": 15
+       },
+       "parts": {
+        "body-common": 15,
+        "body-la1-brigand-crossbowman-tougher": 15
+       }
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "firstWord": {
+      "tick": 10860,
+      "waveS": 181,
+      "id": 385
+     },
+     "wordFirstHeld": {
+      "tick": 7200,
+      "waveS": 120,
+      "plainHeld": 29
+     },
+     "beside": {
+      "plain": 64,
+      "tougher": 1
+     },
+     "heldThen": {
+      "plain": 77,
+      "tougher": 1
+     },
+     "stills": {
+      "plain": {
+       "level": "LA1.6",
+       "word": "plain",
+       "look": "enemy_la1_brigand_crossbowman",
+       "form": "regular",
+       "id": 1514,
+       "tick": 38486,
+       "waveS": 511.2,
+       "sha256": "8abbf4a2f3101ac4908046f21a398ab71a6093a8d838467bf86cb9067f98e9ab",
+       "side": 185,
+       "radiusPx": 23.146006134968516,
+       "pxPerL": 96.44169222903548,
+       "file": "LA1.6-plain-enemy_la1_brigand_crossbowman.png"
+      },
+      "tougher": {
+       "level": "LA1.6",
+       "word": "tougher",
+       "look": "enemy_la1_brigand_crossbowman",
+       "form": "regular",
+       "id": 385,
+       "tick": 10860,
+       "waveS": 181,
+       "sha256": "d78173c23a394307c1247d2c46a0247fcf3fc939815264e47b604deb615d8370",
+       "side": 186,
+       "radiusPx": 23.189151026478832,
+       "pxPerL": 96.62146261032846,
+       "file": "LA1.6-tougher-enemy_la1_brigand_crossbowman.png"
+      }
+     }
+    },
+    "enemy_la1_warhorn_herald": {
+     "level": "LA1.6",
+     "said": {
+      "plain": {
+       "draws": 0,
+       "pictures": {},
+       "parts": {}
+      },
+      "tougher": {
+       "draws": 181,
+       "pictures": {
+        "2": 181
+       },
+       "parts": {
+        "body-common": 181,
+        "body-la1-warhorn-herald-tougher": 181
+       }
+      },
+      "disagree": 0,
+      "noBody": 0
+     },
+     "firstWord": {
+      "tick": 36717,
+      "waveS": 481.71666666666664,
+      "id": 1474
+     },
+     "wordFirstHeld": {
+      "tick": 7200,
+      "waveS": 120,
+      "plainHeld": 29
+     },
+     "beside": {
+      "plain": 113,
+      "tougher": 19
+     },
+     "heldThen": {
+      "plain": 116,
+      "tougher": 19
+     },
+     "stills": {
+      "plain": {
+       "level": "LA1.5",
+       "word": "plain",
+       "look": "enemy_la1_warhorn_herald",
+       "form": "regular",
+       "id": 1464,
+       "tick": 35571,
+       "waveS": 483.3666666666667,
+       "sha256": "715d7826c5b94ea2d87879440af5d96b388ddcbef6868bd95994f5160f7c1d59",
+       "side": 185,
+       "radiusPx": 23.146006134968516,
+       "pxPerL": 96.44169222903548,
+       "file": "LA1.5-plain-enemy_la1_warhorn_herald.png"
+      },
+      "tougher": {
+       "level": "LA1.6",
+       "word": "tougher",
+       "look": "enemy_la1_warhorn_herald",
+       "form": "regular",
+       "id": 1474,
+       "tick": 36717,
+       "waveS": 481.71666666666664,
+       "sha256": "f991b0f751b8c04525ed11570dab18df3e710e2f6aaddef47bf601f860098d3a",
+       "side": 185,
+       "radiusPx": 23.146006134968516,
+       "pxPerL": 96.44169222903548,
+       "file": "LA1.6-tougher-enemy_la1_warhorn_herald.png"
+      }
+     },
+     "plainElsewhere": "no living regular of him without the word stood well inside the view in LA1.6 in 700 s of the rules' clock (the ride stood at tick 42000; the level then held 0 such): his plain still is of LA1.5"
     }
+   },
+   "notMet": {},
+   "levelsRidden": [
+    "LA1.5",
+    "LA1.6"
    ]
   }
  },
+ "disagreements": 0,
  "stillsDiffer": {
-  "enemy_la1_brigand_crossbowman": 32422
+  "wide enemy_la1_brigand_crossbowman": 17600,
+  "wide enemy_la1_warhorn_herald": 22406,
+  "phoneUpright enemy_la1_brigand_crossbowman": 27249,
+  "phoneUpright enemy_la1_warhorn_herald": 33385
  },
- "notMet": {
-  "enemy_la1_warhorn_herald": [
-   {
-    "level": "LA1.5",
-    "withinS": 600,
-    "rideStoodAtTick": 36000,
-    "runEnded": null,
-    "heldThen": 0
-   },
-   {
-    "level": "LA1.6",
-    "withinS": 600,
-    "rideStoodAtTick": 36000,
-    "runEnded": null,
-    "heldThen": 0
-   }
-  ]
- },
- "sheet": "Dusk Knight - The tougher form in the real level, a regular Crossbowman in the level before the tougher tier and in the first level of it, at 100 percent and enlarged, upright phone, main 6315bbcc - 2060x1028.jpg",
- "ride": "round"
+ "sheet": "Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the computer and the upright phone, main d84a114e with the join - 1954x3123.jpg"
 }

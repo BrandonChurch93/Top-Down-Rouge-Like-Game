@@ -47,8 +47,12 @@ const SMASH = 'smash';
 const QUARTER = Math.PI / 2;
 
 export type Drum = {
-  /** The field's id of the barrier while the drum lies; -1 once it rolls. */
-  solid: number;
+  /**
+   * The field's id of the barrier while the drum lies; absent once it rolls (a barrier's id of the real
+   * field is under zero, src/sim/field/barriers.ts, nextId; so no number says none: the lead's ruling of
+   * Dec 7, 2026, 1:43 PM MT).
+   */
+  solid?: number;
   /** Its middle. */
   x: number;
   y: number;
@@ -183,8 +187,8 @@ export function looseDrum(): BreakerSignature {
     // barrier off and the drum rolls in this signature's state. The knight, who rides faster than it rolls,
     // rides through a rolling drum, which neither stops nor hurts him and does not break on him. To undo:
     // keep the barrier and move it with the drum.
-    ctx.modules.field.lower?.(state, ctx, drum.solid);
-    drum.solid = -1;
+    ctx.modules.field.lower?.(state, ctx, barrier.id);
+    delete drum.solid;
     drum.way = way;
     drum.shown = true;
     // "drum_roll_rumble: release or travel of Loose Drum" (the cue B358, a loop): the tick the push starts
@@ -255,9 +259,10 @@ export function looseDrum(): BreakerSignature {
         // A knight or a body that stands where it comes to lie passes it until once clear (the contract's S1).
         const solid = ctx.modules.field.raise?.(state, ctx, {
           shape: drumShape(ctx, { x, y, rollsX }), until, owner: 'boss', ownerId: boss.id, passUntilClear: true, what: 'drum',
-        }) ?? -1;
-        // A field that lays no barrier holds no drum: nothing to lie, nothing to push.
-        if (solid < 0) return;
+        });
+        // A field that lays no barrier holds no drum: nothing to lie, nothing to push. The id is whatever
+        // number the field gave, of either sign.
+        if (solid === undefined) return;
         own.drums.push({ solid, x, y, rollsX, until, shown: false, way: 0 });
       },
       tick(state, ctx, fight, boss) {
@@ -278,7 +283,9 @@ export function looseDrum(): BreakerSignature {
         return stagger(ctx, fight);
       },
       low(fight) {
-        return looseDrumOwn(fight).drums.filter((d) => d.solid >= 0).map((d) => d.solid);
+        const lying: number[] = [];
+        for (const d of looseDrumOwn(fight).drums) if (d.solid !== undefined) lying.push(d.solid);
+        return lying;
       },
       // PICK (LR34 "every tell and strike of its own is spent" names no lasting harmless thing): a Rise again
       // leaves the drums as they are, lying or rolling: they are neither a tell nor a strike, and they hurt
@@ -291,7 +298,7 @@ export function looseDrum(): BreakerSignature {
       // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the drums too.
       over(state, ctx, fight) {
         const own = looseDrumOwn(fight);
-        for (const drum of own.drums) if (drum.solid >= 0 && state.clock.tick < drum.until) ctx.modules.field.lower?.(state, ctx, drum.solid);
+        for (const drum of own.drums) if (drum.solid !== undefined && state.clock.tick < drum.until) ctx.modules.field.lower?.(state, ctx, drum.solid);
         own.drums = [];
         own.armed = false;
         own.hit = false;

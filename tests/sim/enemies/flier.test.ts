@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
 import { diveCap, flier, landing, ringOf, ringRadius } from '../../../src/sim/enemies/flier';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { classOf, num } from '../../../src/sim/enemies/reads';
+import { classOf, markTougher, num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
@@ -176,14 +176,14 @@ describe('Dive, Flier', () => {
     expect([diving(false, clear), diving(true, clear), diving(true, clear - num(DIVE, 'leadCap_L'))]).toEqual([num(DIVE, 'cap'), num(DIVE, 'capLater'), num(DIVE, 'cap')]);
   });
 
-  it('lays a wider ring on a tougher level, loses its ring when it is killed, and starts none while the host refuses', () => {
+  it('a tougher body lays a wider ring, loses its ring when it is killed, and starts none while the host refuses', () => {
     const { bed, e } = bedWith('regular');
-    const { state, ctx, data } = bed;
+    const { state, ctx } = bed;
     bed.allow.start = false;
     bed.step();
     expect(keysOf(e).st).toBe('move');
     bed.allow.start = true;
-    state.meta.level = { ...state.meta.level, level: data.number('tier2_from_level') };
+    markTougher(e);
     expect(ringRadius(state, ctx, e, 0)).toBe(num(DIVE, 'tougher_ringRadius_L'));
     bed.step();
     expect(ringOf(state, e)!.shape).toEqual({ kind: 'circle', x: state.rider.pos.x, y: 0, r: num(DIVE, 'tougher_ringRadius_L') });
