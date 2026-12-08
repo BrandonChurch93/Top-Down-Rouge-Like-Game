@@ -4,6 +4,23 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## KIT 113 UNDER THE LOCK ROW (Dec 7, 2026, 11:01 PM MT, clock read)
+
+The lead's word of Dec 7, 10:47 PM ("merge db650dbd by its full sha over your head (no rebase, no force), run
+tests/ui/binders/chest-parchment.test.ts and tests/world/kit alone, no whole list, and hand in the one sha").
+
+THE MERGE: 6ccdb729568b73c9e27aec0e1c4f4d53fcd01ec3 over c543ed7f5549a71f9a99dd7aa0e4cf8e18d5c034; KIT 113
+db650dbdc4078a73e8d0ac3d890b999e9a371334 fetched by its full sha (6.4 GB free before it), a child of KIT 112, no
+conflict, five paths, all the kit's (floors.json, make.py, a proof sheet, proof_floor_in_screens.py, his report).
+
+MEASURED on the tree of 6ccdb729 (Dec 7, 10:48 PM to 11:01 PM), the two named and no more:
+`npx vitest run tests/ui/binders/chest-parchment.test.ts tests/world/kit`: 45 files: 45 passed, 0 failed; 338
+tests: 322 passed, 0 failed, 16 expected fail; 779 s. chest-parchment 3 passed.
+NOT RUN on this tree: my list, tsc, the build (the lead's word: no whole list; no file of src moves in the five
+paths). The three reds of the list stand as in the section under this one, by its measure there.
+
+MANIFEST not moved by me. PICKS: none.
+
 ## KIT 112 UNDER THE LOCK ROW (Dec 7, 2026, 10:45 PM MT, clock read)
 
 The lead's word of Dec 7, 10:06 PM ("lay KIT 112 (07a3155bc6a9ecb6399baf12708e173564d04b33) under your row now, by
