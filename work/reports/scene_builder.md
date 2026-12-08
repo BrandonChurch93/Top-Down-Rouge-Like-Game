@@ -4,6 +4,56 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## NO STATUS ROW UNDER THE REVIVE PROMPT (the lead's ruling and order of Dec 8, 10:53 AM MT; written Dec 8, 11:10 AM MT by my clock)
+
+THE HAND-IN: 4d4e6ea10e575efa7d3cd1a0ee37d57f5968036b on scene-dead (pushed as agent/scene-dead), ONE sha over
+c2ad9ebf. Under it 454b5baa (RED). The commit over it holds this file alone.
+- 454b5baa, RED: tests/scenes/level/no-status-row-under-revive.test.ts, new, 4 clauses, 2 red by their own
+  assertion and its 2 controls green; tests/scenes/level/status-row.test.ts, the one clause that held my pick of
+  9:42 AM turned to the ruling, red.
+- 4d4e6ea1: src/scenes/level/model.ts, one line and its comment: the word that hides the health marks under the
+  Revive prompt (barsHidden) ends the rows' loop too.
+
+WHAT IT HOLDS: while the rules' overlay is of the kind revive no row of status marks is listed, for a plain foe
+or for a body with a health mark, from the prompt's first picture on (no tick between). At the step it closes
+every row is listed again as it stood the step before the prompt: the same foot over its body, the row of a body
+with a health mark over its mark. Under a Level up hand and under a chest the rows stay. Nothing else of the
+list moves. MY PICK OF 9:42 AM FALLS (the row over the body's own top under the prompt); my other picks of that
+hand-in stand.
+
+MEASURED (10:55 to 11:10 AM MT):
+- RED first on 454b5baa: 3 red by their own assertion ("no row on the prompt's first picture: expected [ 1, 3 ]
+  to deeply equal []"), 14 green beside them in the two files. On 4d4e6ea1 the two files and
+  no-bar-under-revive.test.ts: 22 pass.
+- The three steps, in every window of the plan (PHASE_1_WINDOWS): a row the step before; none on the prompt's
+  first picture and at each of three steps under it; at the step it closes each row's foot over its body, its
+  place and its value equal to the step before, number for number.
+- tsc 0. My list with the weapons' status_row test beside it: 262 files passed; 1,939 passed, 5 expected fail,
+  3 skipped; 702 s.
+- src/data/MANIFEST.json does not move over main c367cc51. No ride stored.
+
+NO STORED RIDE AND NO JUDGED VIEW MOVES (STATED by the code: no painter of the game answers a row's look on this
+tree, so no row is listed in any of them; MEASURED so far as my list holds them, all green).
+
+NOT MEASURED: the three steps on a real ride with the marks' painter's pictures (his, on a throwaway union, by
+the lead's word). The test lays the prompt by its own hand on the demo state, as no-bar-under-revive.test.ts does.
+
+THE CLAUSE FOR src/contracts/world.ts, at `value`, the contract builder's to lay (sent to him and to the lead):
+the sentence's end "it is listed after every health mark and only where a painter answers the look." becomes
+"it is listed after every health mark and only where a painter answers the look, and none is listed while the
+Revive prompt is up (the rules' overlay of the kind `revive`; the lead's ruling of Dec 8, 2026, 10:53 AM MT)."
+
+THE LEAD'S QUESTION (5), where the health marks and the rows stand against the gems and the pickups: in my list
+every gem, coin, pickup and chest lies BEFORE every body, so under every body, every body's status mark, every
+health mark and every row. MEASURED on the demo state's list with a row on every body (141 items): gems at the
+places 17 to 19, coins 20 to 22, pickups 23 to 26, chests 27 to 30, bodies from 31, health marks 91 to 94, rows
+95 to 128, the rider 129. STATED by the code: the view lays the list in its order and sorts nothing. By which
+word: the contract's order of the kinds (src/contracts/world.ts, WorldKind: "in the order of their layers from
+the ground up", gem, coin, pickup, chest before enemy); no ruling moved them. What IS listed over every enemy and
+its marks, under the knight: the ring of a take, a gem's and a pickup's (the lead's ruling of Dec 4, 2:15 AM MT).
+So a whole gem over a status mark is not by my list's order. His sheet of tick 5799 is not looked at by me:
+whether he saw a take's ring, or a gem in a painter's layer, is UNKNOWN.
+
 ## O1734'S SIXTH SCREEN, THE DOOR FOR THE LOST-CONTROLLER PROMPT: setFieldHalted (the lead's order of Dec 8, 10:09 AM MT; written Dec 8, 10:43 AM MT by my clock)
 
 THE HAND-IN: 00a7628488c9480acd3fb8a60f9ce1898a1d3dd9 on scene-dead (pushed as agent/scene-dead), ONE sha over
