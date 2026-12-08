@@ -24,19 +24,27 @@
 // (l.145; warlord.ts, startReave and plainInstead). A boss that does not read the reader plays the twin's
 // fight to the end of the ride: no tick turns, and the clause is red.
 //
+// THE COMMONER CASE (the lead's order of Dec 7, 2026, 11:56 PM MT: "one clause more in the same test
+// for the commoner case, a Muster Line whose first aisle the reader refuses and another aisle is taken"):
+// the first stronger Warlord of the data, ridden the same way on another seed, beside its twin. On the tick
+// the two first differ both tell the Muster Line; the first aisle asked for is the same in both; the twin
+// takes it, the real fight is refused it and takes a later one (warlord.ts, startMuster: the aisles tried
+// in turn, ENEMIES-bosses.md l.522). The askings are watched at the frame's own hand (FRAME.wayOut, which
+// every role asks through): the watch hands each asking on and answers nothing itself.
+//
 // WHAT IS COMPARED, step by step: the knight, every body, every hazard and the role's own bag. Not the
 // frame's bag: it keeps the place the last check found (bossOwn(fight).way), which a blow to come may move
 // with no lock turned (the report of J 92 with the real reader: the kept place alone).
 //
-// THE SEED was found by a search (work/reports/boss_builder.md): the bed's Warlords, lands 1 and 3, plain
-// and stronger, ridden and stood still, over thirty seeds after the bed's own. It is a ride that was met,
+// THE SEEDS were found by a search (work/reports/boss_builder.md): the bed's Warlords, lands 1 and 3, plain
+// and stronger, ridden and stood still, over thirty seeds after the bed's own. Each is a ride that was met,
 // not one that was laid: a change of the enemies, the rider or the role that moves this ride may leave it
 // without such a lock, and the clause then says so in its first line; the mend is a new search, never a
 // softer clause. The tick of the lock is found by the test, never typed. Every number of the game is read
 // by name.
 import { describe, expect, it, vi } from 'vitest';
 import { kitCard } from '../../../src/data/index';
-import { bossOwn } from '../../../src/sim/boss/index';
+import { FRAME, bossOwn } from '../../../src/sim/boss/index';
 import { WARLORD_KEY, warlordOwn } from '../../../src/sim/boss/warlord';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, Modules, State, ToldBlow } from '../../../src/sim/contract/index';
@@ -53,9 +61,16 @@ import { fightOf } from './role-helpers';
 const REAL_RIDE_MS = 240_000;
 vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
-/** The seed of the ride: so many on from the bed's first. A seed of the test, no number of the game. */
-const SEEDS_ON = 20;
-const SEED = BED_SEEDS[[].length]! + SEEDS_ON;
+/** The seeds of the two rides: so many on from the bed's first. Seeds of the test, no number of the game. */
+const REAVE_SEEDS_ON = 20;
+const MUSTER_SEEDS_ON = 15;
+
+/** An asking of the way out, as the watch saw it: whose fight, the shapes handed, the answer. */
+interface Asking {
+  state: State;
+  laid: string;
+  open: boolean;
+}
 
 /** The fight of this file's Warlord under way in the state, or null. */
 function fightIn(state: State, who: number): BossFight | null {
@@ -88,15 +103,16 @@ interface Turned {
 }
 
 /** Rides the real fight and its twin side by side, as the bed rides a Warlord, to the first step they differ at; null where none does. */
-function ride(): { turned: Turned | null; fought: number; level: string } {
-  const where = fightOf('Warlord', false);
+function ride(strong: boolean, seedsOn: number, askings: Asking[] = []): { turned: Turned | null; fought: number; level: string } {
+  const seed = BED_SEEDS[[].length]! + seedsOn;
+  const where = fightOf('Warlord', strong);
   const row = data.level(where.level);
   const who = where.fight;
   const sims = [buildModules(), withoutReader()].map((modules) => {
-    const sim = createSim({ ...start, level: where.level, firstRun: false }, SEED, 'computer', modules);
+    const sim = createSim({ ...start, level: where.level, firstRun: false }, seed, 'computer', modules);
     sim.state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < who);
     sim.state.clock.wave = ticksOf(row.fights[who]!.atS) - 1;
-    return { sim, rider: new EveryTickRider(SEED) };
+    return { sim, rider: new EveryTickRider(seed) };
   });
   const [real, twin] = [sims[[].length]!, sims[sims.length - 1]!];
   // The guard of the ride: half as long as the level's waves last, a length of the data (the bed's own).
@@ -105,6 +121,8 @@ function ride(): { turned: Turned | null; fought: number; level: string } {
   // The steps of the gate (a reward's pause is a step and no tick), as the bed has it.
   for (let steps = [].length; real.sim.state.run.end === null && fought < cap && steps < 4 * cap; steps++) {
     let over = false;
+    // The askings kept are those of the last step alone.
+    askings.length = [].length;
     for (const one of sims) {
       const state = one.sim.state;
       state.rider.hp = state.rider.maxHp;
@@ -122,7 +140,7 @@ function ride(): { turned: Turned | null; fought: number; level: string } {
 
 describe("the real reader turns a lock (the lead's order of Dec 7, 2026, 11:19 PM MT; ENEMIES-bosses.md l.144, l.145, l.485)", () => {
   it("a Warlord's guard in the warning of its blow as the Scimitar Reave would lock: the real fight plays the plain attack, its twin with no reader tells the Reave, and the two are the same up to that tick", () => {
-    const { turned, fought } = ride();
+    const { turned, fought } = ride(false, REAVE_SEEDS_ON);
     expect(turned, `the real fight and its twin never differed in ${fought} ticks of the fight: the reader turned no lock`).not.toBeNull();
     const { tick, real, twin, same } = turned!;
     const who = real.state.boss!.fight;
@@ -147,21 +165,81 @@ describe("the real reader turns a lock (the lead's order of Dec 7, 2026, 11:19 P
     expect(warlordOwn(fight).phase, "the real fight's phase").toBe('tell');
     expect(told(real.state), "the real fight's cones").toBe([].length);
 
-    // THE GUARD IN ITS WARNING AT THE LOCK, by the reader itself (the contract's call, asked of the real
-    // enemies on the real state): a blow of a living guard of this Warlord's, yet to hurt, and that guard
-    // in the tell of its card. The twin's enemies have no such call.
-    const guards = warlordOwn(fight).guards.map((g) => g.id);
-    const blows: readonly ToldBlow[] = real.modules.enemies.toldBlows!(real.state, real.ctx);
-    const ofGuards = blows.filter((b) => guards.includes(b.ownerId) && b.liveAt > tick);
-    expect(ofGuards.length, 'blows to come of its guards at the lock').toBeGreaterThan([].length);
-    for (const b of ofGuards) {
-      const guard = real.state.enemies.find((e) => e.id === b.ownerId)!;
-      expect(guard.gone, 'the guard lives').toBe(false);
-      expect(guard.act?.state, 'the guard is in its warning').toBe('tell');
-      expect(b.endAt, 'the blow hurts for a time').toBeGreaterThan(b.liveAt);
-      // No shape of it stands on the field yet: the reader alone says it.
-      expect(real.state.hazards.filter((h) => h.ownerId === b.ownerId && h.phase !== 'spent').length, "the guard's shapes on the field").toBe([].length);
+    warned(real, twin, fight, tick);
+  });
+
+  it("a Warlord's guard in the warning of its blow as the Muster Line locks: the first aisle asked for is the same in both, the twin with no reader takes it, the real fight is refused it and takes another, and the two are the same up to that tick", () => {
+    const askings: Asking[] = [];
+    const hand = FRAME.wayOut;
+    const watch = vi.spyOn(FRAME, 'wayOut').mockImplementation((state, ctx, fight, rider, tellS, marks, raised) => {
+      const open = hand(state, ctx, fight, rider, tellS, marks, raised);
+      askings.push({ state, laid: JSON.stringify(marks), open });
+      return open;
+    });
+    let got: ReturnType<typeof ride>;
+    try {
+      got = ride(true, MUSTER_SEEDS_ON, askings);
+    } finally {
+      watch.mockRestore();
     }
-    expect(twin.modules.enemies.toldBlows, "the twin's reader").toBeUndefined();
+    const { turned, fought } = got;
+    expect(turned, `the real fight and its twin never differed in ${fought} ticks of the fight: the reader turned no lock`).not.toBeNull();
+    const { tick, real, twin, same } = turned!;
+    const who = real.state.boss!.fight;
+    const fight = fightIn(real.state, who)!;
+    const fightTwin = fightIn(twin.state, who)!;
+    expect(fight, 'the fight is under way').not.toBeNull();
+    expect(fightTwin, "the twin's fight is under way").not.toBeNull();
+    expect(same, 'steps the two fights were the same before it').toBeGreaterThan([].length);
+    expect(twin.state.clock.tick).toBe(tick);
+
+    // BOTH tell the Muster Line on this tick, a way out found for each, the row's sides on the field in their tell.
+    const muster = kitCard('W4').name;
+    const sides = (state: State): string => JSON.stringify(state.hazards.filter((h) => h.owner === 'boss' && h.attack === muster && h.phase === 'tell').map((h) => h.shape));
+    for (const [what, f, sim] of [['the real fight', fight, real], ['the twin', fightTwin, twin]] as const) {
+      expect(warlordOwn(f).attack, `${what}: its attack`).toBe('muster');
+      expect(warlordOwn(f).phase, `${what}: its phase`).toBe('tell');
+      expect(bossOwn(f).way, `${what}: the way out found`).not.toBeNull();
+      expect(sim.state.hazards.filter((h) => h.owner === 'boss' && h.attack === muster && h.phase === 'tell').length, `${what}: the sides of its row`).toBeGreaterThan([].length);
+    }
+
+    // THE ASKINGS OF THAT TICK (the watch): the first aisle asked for is the same in both. The twin takes it
+    // at once; the real fight is refused it, asks on, and takes a later one.
+    const ofReal = askings.filter((a) => a.state === real.state);
+    const ofTwin = askings.filter((a) => a.state === twin.state);
+    expect(ofTwin.map((a) => a.open), "the twin's askings").toEqual([true]);
+    expect(ofReal.length, "the real fight's askings").toBeGreaterThan(ofTwin.length);
+    expect(ofReal[[].length]!.laid, 'the first aisle asked for').toBe(ofTwin[[].length]!.laid);
+    expect(ofReal[[].length]!.open, 'the real fight is refused the first aisle').toBe(false);
+    expect(ofReal.filter((a) => a.open).length, 'the aisles the real fight was given').toBe(ofTwin.length);
+    expect(ofReal[ofReal.length - 1]!.open, 'the last aisle it asked for is the one it took').toBe(true);
+    expect(ofReal[ofReal.length - 1]!.laid, 'the aisle taken is another').not.toBe(ofTwin[[].length]!.laid);
+
+    // THE AISLE LAID IS ANOTHER: the gap of the role's bag, and the sides on the field.
+    expect(warlordOwn(fight).gap, "the real fight's aisle against the twin's").not.toBe(warlordOwn(fightTwin).gap);
+    expect(sides(real.state), "the real fight's sides against the twin's").not.toBe(sides(twin.state));
+
+    warned(real, twin, fight, tick);
   });
 });
+
+/**
+ * THE GUARD IN ITS WARNING AT THE LOCK, by the reader itself (the contract's call, asked of the real enemies
+ * on the real state): a blow of a living guard of this Warlord's, yet to hurt, and that guard in the tell of
+ * its card. The twin's enemies have no such call.
+ */
+function warned(real: Sim, twin: Sim, fight: BossFight, tick: number): void {
+  const guards = warlordOwn(fight).guards.map((g) => g.id);
+  const blows: readonly ToldBlow[] = real.modules.enemies.toldBlows!(real.state, real.ctx);
+  const ofGuards = blows.filter((b) => guards.includes(b.ownerId) && b.liveAt > tick);
+  expect(ofGuards.length, 'blows to come of its guards at the lock').toBeGreaterThan([].length);
+  for (const b of ofGuards) {
+    const guard = real.state.enemies.find((e) => e.id === b.ownerId)!;
+    expect(guard.gone, 'the guard lives').toBe(false);
+    expect(guard.act?.state, 'the guard is in its warning').toBe('tell');
+    expect(b.endAt, 'the blow hurts for a time').toBeGreaterThan(b.liveAt);
+    // No shape of it stands on the field yet: the reader alone says it.
+    expect(real.state.hazards.filter((h) => h.ownerId === b.ownerId && h.phase !== 'spent').length, "the guard's shapes on the field").toBe([].length);
+  }
+  expect(twin.modules.enemies.toldBlows, "the twin's reader").toBeUndefined();
+}
