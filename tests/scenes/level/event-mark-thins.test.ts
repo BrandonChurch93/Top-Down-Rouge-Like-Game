@@ -26,8 +26,8 @@ import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { DIM_MODES, DIM_TURN } from '../../../src/scenes/level/dim';
-import { hazardsOf, inMark, markOutsetL, markOver } from '../../../src/scenes/level/in-mark';
-import { WARNING_NEUTRAL, riderRadius } from '../../../src/scenes/level/kinds';
+import { EVENT_WARNINGS_THINNING, hazardsOf, inMark, isEventMark, isThinningMark, markOutsetL, markOver } from '../../../src/scenes/level/in-mark';
+import { WARNING_DANGER_LOOKS, WARNING_NEUTRAL, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
@@ -314,6 +314,42 @@ describe('O2126: an event\'s warning thins the listed looks as a danger mark doe
   }, TEST_MS);
 });
 
+describe('O2126: the scene\'s named list of the events whose warning thins', () => {
+  it('holds the director\'s three events, each once, and no word that is not his', () => {
+    expect([...EVENT_WARNINGS_THINNING].sort()).toEqual([...EVENT_KINDS].sort());
+  });
+
+  it.each(NAMES)('%s: its row says the event in the director\'s own word, and is known by it and by its look of the danger family', (name) => {
+    const state = bare();
+    const at = state.rider.pos;
+    const { h } = KINDS[name]!(state, at.x, at.y);
+    const row = rowOf(new SceneModel().list(state, 0), h);
+    expect(row.event).toBe(h.own['event']);
+    expect(EVENT_WARNINGS_THINNING).toContain(row.event);
+    expect(WARNING_DANGER_LOOKS).toContain(row.look);
+    expect(isEventMark(row)).toBe(true);
+    expect(isThinningMark(row)).toBe(true);
+    // Known by the word, by no size and no place: the same row with no event, or with one that is not of the list, is none.
+    expect(isEventMark({ ...row, event: undefined })).toBe(false);
+    expect(isEventMark({ ...row, event: `not ${row.event}` })).toBe(false);
+    // And by the look: a warning that is not of the danger family is none, whatever event it says.
+    expect(isEventMark({ ...row, look: WARNING_NEUTRAL })).toBe(false);
+  });
+
+  it('says no event on a danger mark, which thins as it did', () => {
+    const state = bare();
+    const at = state.rider.pos;
+    const h = lane(state, at.x, at.y, { raw: 1 });
+    const rows = new SceneModel().list(state, 0).filter((it) => it.id === h.id && it.kind === 'hazard');
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(row.event).toBeUndefined();
+      expect(isEventMark(row)).toBe(false);
+      expect(isThinningMark(row)).toBe(row.line !== true);
+    }
+  });
+});
+
 describe('O2126: a warning that hurts nobody thins nothing', () => {
   it.each(NAMES)('%s with an effect, the same in every other word: the contract\'s "it is no danger mark"', (name) => {
     paint(LISTED, listed());
@@ -326,6 +362,8 @@ describe('O2126: a warning that hurts nobody thins nothing', () => {
     const list = new SceneModel().list(dev.state, 0);
     const row = list.find((it) => it.id === laid!.h.id && it.kind === 'warning')!;
     expect(row.look).toBe(WARNING_NEUTRAL);
+    expect(row.event).toBeUndefined();
+    expect(isThinningMark(row)).toBe(false);
     expect(turnsOf(boxOf(scene))).toEqual([]);
     expect(inMark(list, laid!.at[0], laid!.at[1])).toBe(false);
   }, TEST_MS);

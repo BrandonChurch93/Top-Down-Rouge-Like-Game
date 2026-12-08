@@ -350,6 +350,16 @@ export interface DrawItem {
    */
   noCap: true | undefined;
   /**
+   * kind warning: THE EVENT IT WARNS OF. On the warning of an event of the level (model.ts, hazard: a mark
+   * that deals nothing and has no effect), the director's own word of the event, `own.event` of the hazard
+   * as it stands (src/sim/director/index.ts, EVENT_KINDS, markEvent): 'stampede' on the lane, 'ring' on the
+   * Ring and on each of its arcs, 'ambush' on a Landing ring. By it the dim and `sink.inMark` know the
+   * warning that thins the listed looks as a danger mark does (in-mark.ts, isEventMark; row O2126, the
+   * lead's rulings of Dec 8, 2026, 2:32 and 2:55 PM MT). The scene's own word: no painter reads it.
+   * Undefined where the hazard says no event, and on every other item.
+   */
+  event: string | undefined;
+  /**
    * kind hazard: THE EDGES OVER THE WEAPONS' SHAPES (the lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT,
    * on game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never over the rider"; the fault:
    * the Greatsword's arc drawn over a lord's mark greyed its two lines). True on the item a danger mark is
@@ -553,7 +563,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
