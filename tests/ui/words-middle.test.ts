@@ -18,7 +18,7 @@ const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8'))
 const config = JSON.parse(readFileSync(at('config', 'showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const table = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks.json'), 'utf8')) as { looks: Record<string, { screen: string; moment: string; live?: boolean; kinds: string[]; under?: string[] }[]> };
 
-interface Row { text: string; part: string; judged: boolean; off: boolean; down: number; block: boolean; stacked: boolean; shade: boolean }
+interface Row { text: string; part: string; judged: boolean; off: boolean; down: number; block: boolean; stacked: boolean; shade: boolean; judgedAcross: boolean; offAcross: boolean; across: number; place: string }
 /** A plate of the kit whose table holds a level face from its top to its foot (no deeper shade over or under), and a picture of the kit. */
 const PLATE = Object.keys(register).find((part) => register[part]!.kind === 'plate' && edges[part] !== undefined && (edges[part]!.flat ?? [edges[part]!.face?.[1], edges[part]!.face?.[3]])[0] === (edges[part]!.flat ?? [edges[part]!.face?.[1], edges[part]!.face?.[3]])[1])!;
 const PICTURE = Object.keys(register).find((part) => part.startsWith('icon.'))!;
@@ -222,6 +222,137 @@ describe('the verdict of a word under a shade', () => {
     // A thing after the shade over the third word alone.
     const over = { x: 380, y: MIDDLE - BODY, width: 60, height: BODY * 2 };
     expect(rowsOf([piece(PLATE, BOX), first, second, third, SHADE, piece(PICTURE, over)]).rows.filter((r) => r.judged)).toEqual([]);
+  }, LIMIT_MS);
+});
+
+describe('the verdict of a word on its container, across', () => {
+  const CENTRE = BOX.x + BOX.width / 2;
+  const TOP = MIDDLE - BODY / 2;
+  const LINE = MIDDLE + BODY / 2;
+  /** The word's own picture: as high as `ICON`, as wide as the kit draws it at that height, `GAP` from the letters. */
+  const ICON = 20;
+  const GAP = 10;
+  const shape = (register[PICTURE] as { size: number[] }).size;
+  const ICON_WIDE = (ICON * shape[0]!) / shape[1]!;
+  const LETTERS = 100;
+  /** A made word whose letters run from `from`, `LETTERS` wide, with what the page reads about it: where the ground ends at its left and its right. */
+  const lettersAt = (text: string, from: number, top = TOP, line = LINE, ground: [number, number] = [BOX.x, BOX.x + BOX.width - 1]) => {
+    const made = word(text, top, line, 0, from - 20, LETTERS + 40);
+    return { item: made.item, ink: { ...made.ink, face: [ground[0], BOX.y, ground[1], BOX.y + BOX.height - 1] } };
+  };
+  /** The same word with its own picture at its left: the picture's paint from `from`, the letters after the gap. */
+  const withPicture = (text: string, from: number, paint?: [number, number]) => {
+    const made = lettersAt(text, from + ICON_WIDE + GAP, TOP, LINE, [from + ICON_WIDE - 1, BOX.x + BOX.width - 1]);
+    return { item: { ...made.item, icon: { piece: { part: PICTURE }, h: ICON, gap: GAP, side: 'left', alpha: 1 } }, ink: { ...made.ink, ...(paint !== undefined ? { icon: paint } : {}) } };
+  };
+  const GROUP = ICON_WIDE + GAP + LETTERS;
+  /** A picture that is not the word's: at the plate's left end, and at its right end. */
+  const SEAL = { x: BOX.x + 10, y: BOX.y + 10, width: 40, height: 40 };
+  const CAP = { x: BOX.x + BOX.width - 50, y: BOX.y + 10, width: 40, height: 40 };
+  const across = (things: Parameters<typeof look>[0]) => rowsOf(things).rows.filter((r) => !r.block).map((r) => [r.judgedAcross, r.offAcross, r.across]);
+
+  it('a word alone whose letters stand about the middle of its plate is judged across and is not off', () => {
+    expect(across([piece(PLATE, BOX), lettersAt('ABC', CENTRE - LETTERS / 2)])).toEqual([[true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('a word alone whose letters stand more than the rule allows right of the middle is off across, by as much', () => {
+    const by = OFF + 1;
+    expect(across([piece(PLATE, BOX), lettersAt('ABC', CENTRE - LETTERS / 2 + by)])).toEqual([[true, true, by]]);
+    expect(across([piece(PLATE, BOX), lettersAt('ABC', CENTRE - LETTERS / 2 - by)])).toEqual([[true, true, -by]]);
+  }, LIMIT_MS);
+
+  it('a word alone as far off across as the rule allows, and no further, is not off', () => {
+    expect(across([piece(PLATE, BOX), lettersAt('ABC', CENTRE - LETTERS / 2 + OFF)])).toEqual([[true, false, OFF]]);
+  }, LIMIT_MS);
+
+  it('a word that is off across and right up and down is not off up and down, and the other way about', () => {
+    const by = OFF + 1;
+    const right = rowsOf([piece(PLATE, BOX), lettersAt('ABC', CENTRE - LETTERS / 2 + by)]).rows;
+    expect(right.map((r) => [r.off, r.offAcross])).toEqual([[false, true]]);
+    const low = rowsOf([piece(PLATE, BOX), lettersAt('ABC', CENTRE - LETTERS / 2, TOP + by, LINE + by)]).rows;
+    expect(low.map((r) => [r.off, r.offAcross])).toEqual([[true, false]]);
+  }, LIMIT_MS);
+
+  it('a word and its own picture are one: with the two about the middle the word is not off, though its letters alone stand far from it', () => {
+    const rows = rowsOf([piece(PLATE, BOX), withPicture('ABC', CENTRE - GROUP / 2)]).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross, r.across, r.place])).toEqual([[true, false, 0, 'pair']]);
+  }, LIMIT_MS);
+
+  it('a word and its own picture that stand as one more than the rule allows from the middle are off across', () => {
+    const by = OFF + 1;
+    const rows = rowsOf([piece(PLATE, BOX), withPicture('ABC', CENTRE - GROUP / 2 + by)]).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross, r.across, r.place])).toEqual([[true, true, by, 'pair']]);
+  }, LIMIT_MS);
+
+  it('the picture of a word is read by its paint where the page tells it, not by its box', () => {
+    const from = CENTRE - GROUP / 2;
+    const narrow = OFF * 3;
+    const rows = rowsOf([piece(PLATE, BOX), withPicture('ABC', from, [from + narrow, from + ICON_WIDE - narrow])]).rows;
+    expect(rows.map((r) => [r.offAcross, r.across, r.place])).toEqual([[true, narrow / 2, 'pair']]);
+  }, LIMIT_MS);
+
+  it('a word beside a picture that is not its own is right in the middle of the room the picture leaves', () => {
+    const ground: [number, number] = [SEAL.x + SEAL.width - 1, BOX.x + BOX.width - 1];
+    const room = (SEAL.x + SEAL.width + BOX.x + BOX.width) / 2;
+    const rows = rowsOf([piece(PLATE, BOX), piece(PICTURE, SEAL), lettersAt('ABC', room - LETTERS / 2, TOP, LINE, ground)]).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross, r.place])).toEqual([[true, false, 'room']]);
+    expect(Math.abs(rows[0]!.across)).toBeLessThanOrEqual(OFF);
+  }, LIMIT_MS);
+
+  it('a word beside a picture that is not its own is right on the middle of the plate too', () => {
+    const ground: [number, number] = [SEAL.x + SEAL.width - 1, BOX.x + BOX.width - 1];
+    const rows = rowsOf([piece(PLATE, BOX), piece(PICTURE, SEAL), lettersAt('ABC', CENTRE - LETTERS / 2, TOP, LINE, ground)]).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross, r.across, r.place])).toEqual([[true, false, 0, 'face']]);
+  }, LIMIT_MS);
+
+  it('a word beside a picture that stands neither in the room the picture leaves nor on the middle of the plate is off across, by the nearer of the two', () => {
+    const ground: [number, number] = [SEAL.x + SEAL.width - 1, BOX.x + BOX.width - 1];
+    const by = OFF * 3;
+    const rows = rowsOf([piece(PLATE, BOX), piece(PICTURE, SEAL), lettersAt('ABC', CENTRE - LETTERS / 2 - by, TOP, LINE, ground)]).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross, r.across, r.place])).toEqual([[true, true, -by, 'face']]);
+  }, LIMIT_MS);
+
+  it('a word with its own picture, beside a picture that is not its own, is right where the two stand as one in the middle of the room the other leaves', () => {
+    const room = (BOX.x + CAP.x) / 2;
+    const rows = rowsOf([piece(PLATE, BOX), piece(PICTURE, CAP), withPicture('ABC', room - GROUP / 2)]).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross, r.place])).toEqual([[true, false, 'pairRoom']]);
+  }, LIMIT_MS);
+
+  it('a line with no picture under a line that stands beside its picture is right where the two share their middle, and off where they do not', () => {
+    const from = CENTRE - GROUP / 2;
+    const first = withPicture('ABC', from);
+    const gap = 4;
+    const upper = { item: { ...first.item, rect: { ...first.item.rect, y: MIDDLE - gap / 2 - BODY - 2 } }, ink: { ...first.ink, ink: [first.ink.ink[0]!, MIDDLE - gap / 2 - BODY, first.ink.ink[2]!, MIDDLE - gap / 2], cap: MIDDLE - gap / 2 - BODY, base: MIDDLE - gap / 2 } };
+    const under = (by: number) => lettersAt('DEF', from + ICON_WIDE + GAP + by, MIDDLE + gap / 2, MIDDLE + gap / 2 + BODY);
+    const shared = rowsOf([piece(PLATE, BOX), upper, under(0)]).rows.filter((r) => !r.block);
+    expect(shared.map((r) => [r.judgedAcross, r.offAcross, r.across, r.place])).toEqual([[true, false, 0, 'pair'], [true, false, 0, 'under']]);
+    const by = OFF + 1;
+    const apart = rowsOf([piece(PLATE, BOX), upper, under(by)]).rows.filter((r) => !r.block);
+    expect(apart.map((r) => [r.offAcross, r.across, r.place])).toEqual([[false, 0, 'pair'], [true, by, 'under']]);
+  }, LIMIT_MS);
+
+  it('a word that is not set in the middle across is not judged across', () => {
+    const made = lettersAt('ABC', BOX.x + 20);
+    const rows = rowsOf([piece(PLATE, BOX), { item: { ...made.item, align: 'left' }, ink: made.ink }]).rows;
+    expect(rows.map((r) => [r.judged, r.judgedAcross, r.offAcross])).toEqual([[true, false, false]]);
+  }, LIMIT_MS);
+
+  it('two words on one row of a plate are not judged across, each for itself', () => {
+    const rows = rowsOf([piece(PLATE, BOX), lettersAt('ABC', BOX.x + 30), lettersAt('DEF', BOX.x + 30 + LETTERS + 60)]).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross])).toEqual([[false, false]]);
+  }, LIMIT_MS);
+
+  it('a word beside a word of its row that is set aside is not judged across: it is not the whole of what stands there', () => {
+    const lost = lettersAt('DEF', BOX.x + 30 + LETTERS + 60);
+    const rows = rowsOf([piece(PLATE, BOX), lettersAt('ABC', BOX.x + 30), { item: lost.item, ink: { none: true } } as unknown as typeof lost]).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross])).toEqual([[false, false]]);
+  }, LIMIT_MS);
+
+  it('the rows of a plate taken together are not judged across', () => {
+    const gap = 4;
+    const rows = rowsOf([piece(PLATE, BOX), lettersAt('ABC', CENTRE - LETTERS / 2, MIDDLE - gap / 2 - BODY, MIDDLE - gap / 2), lettersAt('DEF', CENTRE - LETTERS / 2, MIDDLE + gap / 2, MIDDLE + gap / 2 + BODY)]).rows;
+    expect(rows.filter((r) => r.block).map((r) => [r.judged, r.judgedAcross, r.offAcross])).toEqual([[true, false, false]]);
+    expect(rows.filter((r) => !r.block).map((r) => [r.judgedAcross, r.offAcross, r.across])).toEqual([[true, false, 0], [true, false, 0]]);
   }, LIMIT_MS);
 });
 
