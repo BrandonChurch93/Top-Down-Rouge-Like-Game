@@ -21,6 +21,17 @@
 //   6. with the files let through the menu is laid, and on its pictures the picture is not held: one taken,
 //      one let go, no bytes;
 //   7. the page threw nothing.
+// A PRESS WHILE THE RESULTS SCREEN RISES (O1928, the prober's side finding; the lead's order of Dec 8, 2026, 2:30
+// AM MT: "a press while Defeat rises freezes the half-risen panel for the way back. YOURS, RED FIRST"). The
+// ruling's own word is "Defeat stands WHOLE ... from the press until the menu is laid", and a press is taken
+// from the screen's first picture (kit/addenda/043, rule 7). A second visit of each end and window: the menu's
+// layout alone is held back, from the start; MAIN MENU is pressed in the task of the first painted picture on
+// which the results screen stands laid and its rise is not whole. The proof holds when:
+//   8. the press fell on a rising screen: the page said a rise, and the panel's frame stood fainter than at
+//      rest (so the proof is of a panel that was not whole when pressed);
+//   9. on every painted picture of the wait after it the panel's frame stands as at rest, its place and its
+//      strength (read at rest in the first visit, proof 1), and the picture of the field is held;
+//  10. the page threw nothing.
 // It NOTES, and holds nothing by, the longest gap between two pictures of the wait beside the longest of the
 // results screen at rest (software drawing here: no figure of a device).
 // Last line: `way-back: PASS` or `way-back: FAIL`; exit code 0 only on PASS.
@@ -43,6 +54,10 @@ const LEAVE = 'run.result.main_menu';
 // pictures (asked again where the kit did not keep their bytes) and the menu's own layout (a chunk of the
 // build, never asked before a fresh save's first way back to the menu).
 const HELD_BACK = ['**/assets/ui/kit/**', '**/layouts-*-main_menu-*.js'];
+/** What the second visit holds back from its start: the menu's layout alone (the results screen's own pictures come as on any page). */
+const MENU_FORM = HELD_BACK[1];
+/** The panel's own frame, by the kit's name of it (the composed files' `panel.frame`). */
+const PANEL = 'panel.frame';
 /** The bytes of a dot of a picture (red, green, blue and its light). */
 const BYTES_A_DOT = 4;
 
@@ -134,6 +149,8 @@ try {
     say(riding && stands && atRest !== undefined && atRest.held === false && atRest.taken === 0 && atRest.bytes === 0,
       `${tag}: the ride ended and ${end} stands laid, at rest, over its field; no picture of the field is held and none was taken: ${JSON.stringify({ riding, stands, atRest: atRest ?? rest })}`);
     const before = await still('rest');
+    /** The panel's frame at rest: its place and its strength (proof 9 reads the wait beside it). */
+    const restPanel = stands ? await run((part) => window.game.drawn(part), PANEL) : [];
 
     shut = true;
     await run((leave) => { window.game.pressControl(leave); }, LEAVE);
@@ -191,6 +208,61 @@ try {
     await still('menu');
     say(faults.length === 0, `${tag}: the page threw nothing${faults.length ? `: ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
+
+    // THE SECOND VISIT: THE PRESS WHILE THE SCREEN RISES (O1928).
+    const early = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    await early.addInitScript(WATCH_SCRIPT);
+    const second = await early.newPage();
+    const thrown = [];
+    second.on('pageerror', (e) => thrown.push(String(e.message).slice(0, 200)));
+    const kept = [];
+    await second.route(MENU_FORM, (route) => { kept.push(route); });
+    const on = (fn, given) => second.evaluate(fn, given).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    await second.goto(`${site.url}?mode=live&window=${name}`);
+    await on(async (ride) => { await window.showcase.ready; window.game.pressControl(ride); }, RIDE);
+    const rode = await second.waitForFunction(() => window.game.state() !== null && window.game.state().clock.tick > 0 && !window.game.world().entering && window.game.state().run.pause === null, null, { timeout: PATIENCE_MS }).then(() => true, () => false);
+    await on((how) => {
+      const s = window.game.state();
+      if (how === 'defeat') { s.rider.reviveLeft = 0; s.rider.hp = 0; } else { s.run.phase = 'settling'; s.run.settleUntil = s.clock.tick; }
+    }, end);
+    // Read and pressed in the page, picture by picture: the press falls in the task of the picture that shows the rise.
+    const rose = rode ? await on(async ([id, leave, part, count, patience]) => {
+      const g = window.game;
+      const picture = () => new Promise((next) => requestAnimationFrame(next));
+      const from = await picture();
+      let press = null;
+      while (press === null) {
+        const at = await picture();
+        if (at - from > patience) return { fault: 'the results screen never stood rising' };
+        const rise = g.core.ui().resultsRise ?? null;
+        const laid = g.laid();
+        if (g.screen().id !== id || laid === null || !laid.startsWith(`${id}/`) || rise === null) continue;
+        if (!g.controls().some((c) => c.id === leave && c.enabled)) continue;
+        press = { rise, panel: g.drawn(part), pressed: g.pressControl(leave) };
+      }
+      const seen = [];
+      for (let i = 0; i < count; i++) {
+        await picture();
+        const way = g.wayBack();
+        seen.push({ screen: g.screen().id, laid: g.laid(), held: way.held, panel: g.drawn(part) });
+      }
+      return { press, seen };
+    }, [end, LEAVE, PANEL, WAITED, PATIENCE_MS]) : { fault: 'no ride' };
+    const pressAt = rose.press ?? null;
+    const lower = (a, b) => a.length === b.length && a.length > 0 && a.every((p, i) => p.alpha < b[i].alpha);
+    say(pressAt !== null && pressAt.pressed === true && lower(pressAt.panel, restPanel),
+      `${tag}, pressed while it rises: the press fell on a rising screen, its panel fainter than at rest: ${JSON.stringify(pressAt === null ? rose : { rise: pressAt.rise, panel: pressAt.panel, atRest: restPanel })}`);
+    const wait = (rose.seen ?? []).filter((f) => f.laid !== null && f.laid.startsWith(`${end}/`) && f.screen !== end);
+    const whole = wait.filter((f) => JSON.stringify(f.panel) === JSON.stringify(restPanel));
+    say(wait.length === WAITED && kept.length > 0 && whole.length === wait.length && wait.every((f) => f.held === true),
+      `${tag}, pressed while it rises: on ${whole.length} of the ${wait.length} painted pictures of the wait (${WAITED} read; the menu's layout held back) the panel's frame stands as at rest ${JSON.stringify(restPanel)}${whole.length === wait.length ? '' : `; the first that does not: ${JSON.stringify(wait.find((f) => JSON.stringify(f.panel) !== JSON.stringify(restPanel))?.panel ?? null)}`}; the picture of the field held on ${wait.filter((f) => f.held === true).length}`);
+    if (stills !== null) {
+      const url = await second.evaluate(async () => { await new Promise((next) => requestAnimationFrame(next)); return document.querySelector('canvas').toDataURL('image/png'); }).catch(() => '');
+      if (url.startsWith('data:')) { mkdirSync(stills, { recursive: true }); writeFileSync(join(stills, `${end}-${name}-pressed-rising.png`), Buffer.from(url.slice(url.indexOf(',') + 1), 'base64')); }
+    }
+    say(thrown.length === 0, `${tag}, pressed while it rises: the page threw nothing${thrown.length ? `: ${thrown.join(' | ').slice(0, 300)}` : ''}`);
+    for (const route of kept) void route.abort().catch(() => undefined);
+    await early.close();
   }
 } finally {
   await browser.close();

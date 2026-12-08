@@ -115,6 +115,12 @@ export interface AppGame extends Game {
    */
   laid(): string | null;
   /**
+   * The pieces of one part of the kit as they stand composed now, each with its place down the canvas and its
+   * strength (the panel's own frame of a results screen that rises: kit/addenda/043). A door for the checks
+   * (tests/app/way-back-check.mjs): it reads what is laid, lays nothing and changes nothing.
+   */
+  drawn(part: string): { y: number; alpha: number }[];
+  /**
    * The key caps drawn on the controls of the screen laid, each by its control's id and the cap's part of the
    * kit (src/ui/tail-plates.json `caps`: a key of the keyboard, a button of the controller). A door for the
    * checks (tests/app/banish-panel-check.mjs): it changes nothing.
@@ -1863,6 +1869,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
+    drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
     capsShown() {
       refresh();
       if (composed === null) return [];
