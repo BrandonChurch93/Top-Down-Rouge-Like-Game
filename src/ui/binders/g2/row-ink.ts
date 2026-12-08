@@ -14,6 +14,14 @@
 //    (the seal's left end to the title's last ink) has its middle on the plate's.
 //  - THE PRICE (`priced`): the amount's box moves so that its ink has its middle in the middle of the room the
 //    pill's pictures leave it, from the rule after the coin to the pill's inner rim (src/ui/part-edges.json).
+// UP AND DOWN, THE STACK (`layStack`; the lead's row of Dec 8, 2026, 2:32 PM MT, on the judge's measure at Text
+// 150: the prices of Upgrades on the row plate "stand 4 px high" on the upright phone; his ruling (C) of Dec 7,
+// 1:05 PM MT: the room a picture leaves is the word's container). A row with no room for its name, its pips and
+// its price on one line carries the pips OVER the price, and the carried files lay the two as one group whose
+// boxes have their middle on the row's BOX. The price's box moves so that its middle stands in the middle of the
+// room the pips leave it: from the pips' foot to the foot of the row's PAINTED FACE, the foot rim of the row's
+// picture told by ./frame-face.json (made from the picture by tests/ui/binders/frame-face.py) at the scale the
+// frame is laid at (src/ui/kit-register.ts `lay`). The composer sets the word's capitals in the middle of its box.
 // PICK (the lead's order names the two places; LEAD-RULINGS.md LR515, one look in the four windows): each is
 // moved the least that sets it in a place the rule gives: the head with its seal as one on the plate's middle,
 // the price in the middle of its room; and every head laid so by a binder of these screens takes the cure, not
@@ -23,11 +31,13 @@
 import styles from '../../../data/ui/styles.json';
 import { each } from '../../bind';
 import type { Binder } from '../../bind';
+import { COMMITTED, lay } from '../../kit-register';
 import type { LayoutElement, LayoutFile } from '../../layouts';
 import { saidBy, wordWidth } from '../../own-words';
 import edges from '../../part-edges.json';
 import { wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
+import faces from './frame-face.json';
 
 type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
@@ -41,11 +51,19 @@ const [HEAD_PLATE, HEAD_SEAL, HEAD_TITLE] = ['header plate', 'header seal', 'scr
 /** The price's pill, the rule after its coin and its amount, as the buy prompt's files name them. */
 const [PRICE_PILL, PRICE_RULE, PRICE_AMOUNT] = ['price plate', 'price line', 'price amount'] as const;
 
+/** A row's pips, as the kit names them (public/assets/ui/kit/register.json). */
+const PIPS = 'pips';
+/** The file's own unit: a box is told in it, and a frame laid in a box of it tells its scale in it. */
+const UNIT = 1;
+
 const STYLES = (styles as unknown as { styles: Record<string, { weight?: number; tracking_em?: number } | undefined> }).styles;
+const FACES = (faces as unknown as { parts: Record<string, { face: [number, number] } | undefined> }).parts;
 const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: number[]; flat_ends?: [number, number] } | undefined> }).parts;
 
 const inSight = (elements: readonly LayoutElement[], name: string): LayoutElement | undefined => elements.find((el) => el.name === name && el.hidden !== true && el.box !== undefined);
 const middle = (box: readonly number[]): number => box[X]! + box[W]! / HALF;
+const lapsAcross = (a: readonly number[], b: readonly number[]): boolean => a[X]! < b[X]! + b[W]! - HAIR && b[X]! < a[X]! + a[W]! - HAIR;
+const footOf = (box: readonly number[]): number => box[Y]! + box[H]!;
 const lapsDown = (a: readonly number[], b: readonly number[]): boolean => a[Y]! < b[Y]! + b[H]! - HAIR && b[Y]! < a[Y]! + a[H]! - HAIR;
 
 /**
@@ -109,6 +127,40 @@ export function layPrice(elements: LayoutElement[], file: Room): LayoutElement[]
     if (Math.abs(by) < HAIR) continue;
     amount.box = amount.box!.map((n, i) => (i === X ? n + by : n));
     moved.push(amount);
+  }
+  return moved;
+}
+
+/**
+ * THE STACK: in each row drawn on a frame the table tells the face of (./frame-face.json), every word that
+ * stands under the row's pips (its box begins at their foot or lower and laps them across) moves, up or down,
+ * so that the middle of its box stands in the middle of the room the pips leave it: from the pips' foot to the
+ * foot of the frame's painted face, as the frame is laid in the row's box. The boxes of a row's own are told
+ * from the row's corner. Left as laid: a row with no pips over a word, a frame not laid by its picture, a room
+ * of no height. Returns the words that moved.
+ */
+export function layStack(elements: LayoutElement[]): LayoutElement[] {
+  const moved: LayoutElement[] = [];
+  for (const row of each(elements)) {
+    const face = row.part === undefined ? undefined : FACES[row.part];
+    if (face === undefined || row.hidden === true || row.box === undefined) continue;
+    const piece = { part: row.part!, pt: UNIT, ...(row.state === undefined ? {} : { state: row.state }), ...(row.slice_pt === undefined ? {} : { slice_pt: row.slice_pt }) };
+    const laid = lay(COMMITTED, piece, { x: 0, y: 0, width: row.box[W]!, height: row.box[H]! });
+    if (laid.kind !== 'slices') continue;
+    const [, rim] = face.face;
+    const foot = row.box[H]! - rim * laid.scale;
+    const own = (row.children ?? []).filter((el) => el.hidden !== true && el.box !== undefined);
+    const pips = own.filter((el) => (el.children ?? []).length > 0 && el.children!.every((pip) => pip.part === PIPS));
+    for (const cell of own) {
+      if (cell.text === undefined && cell.text_key === undefined) continue;
+      const over = pips.filter((el) => footOf(el.box!) <= cell.box![Y]! + HAIR && lapsAcross(el.box!, cell.box!));
+      if (over.length === 0) continue;
+      const from = Math.max(...over.map((el) => footOf(el.box!)));
+      const by = (from + foot) / HALF - (cell.box![Y]! + cell.box![H]! / HALF);
+      if (foot <= from || Math.abs(by) < HAIR) continue;
+      cell.box = cell.box!.map((n, i) => (i === Y ? n + by : n));
+      moved.push(cell);
+    }
   }
   return moved;
 }
