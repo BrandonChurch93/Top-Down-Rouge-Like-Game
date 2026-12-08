@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 import { enemyCards, proseNumbers } from '../../../src/data/index';
 import type { EnemyCard } from '../../../src/data/index';
 import { ZOOM_NONE, fieldZoomChoices, makeFixture, stubModules, wayForward } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, SimData, SimEvent, State, Vec } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, LevelId, SimData, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { eliteSlots, taughtBodies } from '../../../src/sim/director/index';
 import { attacking, enemies } from '../../../src/sim/enemies/index';
 
@@ -49,13 +49,16 @@ export function closerViews(data: SimData): number[] {
   return fieldZoomChoices(data).filter((zoom) => zoom < VIEW_OF_ONE).sort((a, b) => a - b);
 }
 
-/** `view`: the zoom the bed's field starts at (VIEW_OF_ONE, or a row of closerViews); the data's setting when not given. */
-export function makeBed(seed?: number, view?: number): Bed {
+/**
+ * `view`: the zoom the bed's field starts at (VIEW_OF_ONE, or a row of closerViews); the data's setting when not given.
+ * `level`: the level the bed's ride starts on; the first Ride's when not given.
+ */
+export function makeBed(seed?: number, view?: number, level?: LevelId): Bed {
   const calls: Calls = { drops: [], chests: [], bossHits: [] };
   const stubs = stubModules();
   const f = makeFixture({
     ...(seed === undefined ? {} : { seed }),
-    ...(view === undefined ? {} : { start: { fieldZoomStart: view } }),
+    ...(view === undefined && level === undefined ? {} : { start: { ...(view === undefined ? {} : { fieldZoomStart: view }), ...(level === undefined ? {} : { level }) } }),
     modules: {
       enemies,
       field: { ...stubs.field, drop: (_s, _c, from, credit) => void calls.drops.push({ id: from.id, credit }) },

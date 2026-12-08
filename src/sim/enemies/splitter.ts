@@ -160,6 +160,14 @@ export const splitter: Hand = {
     return e.role === ROLE && tierOf(e) !== null;
   },
 
+  // The Shell Snap of a body it lays no mark for (l.318): the fixed box, as the strike lays it below.
+  told(state: State, ctx: Ctx, e: Enemy) {
+    const k = keysOf(e);
+    if (k.st !== 'tell' || hazardBy(state, k.hz)) return [];
+    const heading = headingOf(e);
+    return [{ shape: boxOf(e, heading), ticks: ctx.ticks(num(heading, 'strike_s')) }];
+  },
+
   /** The births: a circle whose tell is over bears its child; a second group whose wait is over lays its circle. */
   tick(state: State, ctx: Ctx, host: Host): void {
     const tick = state.clock.tick;
