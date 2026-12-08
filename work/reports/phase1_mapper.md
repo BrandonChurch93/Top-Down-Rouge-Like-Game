@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 184 prepared with eleven mails; the sweep's three runs are laid: 31 rows closed, 3 narrowed (10:57 AM MT, Dec 8, 2026)
+
+- MEASURED: the prepared list for rev 184 (not pushed, not handed in) lays the eleven mails held: six of the lead's (9:20, 9:29, 10:03, 10:09, 10:28 and 10:53 AM MT) and five of the scene's builder's (9:16, 9:42, 10:05, 10:44 and 10:46 AM MT). By its own count: 1,085 rows open of 2,104; four new rows, 34 closed, 14 under another wait. The figures move until the cut.
+- THE SWEEP, THIRD RUN. MEASURED: fifteen test files other owners' rows name, run alone on main c367cc5158ffb162fb0c11c1d3a884822a9460e4, niced, nothing beside them, 10:48 to 10:49 AM MT: 15 files passed, 452 tests passed, 0 failed.
+- LAID FROM THE SECOND AND THIRD RUNS: nineteen rows close in the prepared list, each by a test of main that names what the row says and that I ran green: O895, O773, O1376, O961, O1456, O1630, O1488, O1867, O1869, O1756, O1899 (second run); O1698, O1946, O1475, O1474, O1496, O1506, O1509, O1370 (third run). With the twelve of the first run: 31 rows closed by the sweep. None of them bore a first-ten mark. The lead may reopen any.
+- NARROWED, STAY OPEN: O1082 (open for its two stills alone; whether they were made is UNKNOWN to its owner, to the lead and to me); O893 (MY PICK: owner set to the scene's builder, for the count on the landed rides); O592 (what is left: the apps' builder fills the row, then the scene reads it; MEASURED by `git grep` on main: no file of `src/app`, `src/ui`, `src/scenes` or `src/world` names it).
+- NOT MEASURED, STAND AS THEY LAY: O1121, O1362, O1438, O1461, O1747. Their four test files are red of my tree alone, which lacks the pictures they read; this is no measure of main.
+- THE MAILS OF 10:44 AND 10:46 AM MT (the scene's builder): O1734 goes to the lead's landing (the door on the view is handed in; the apps' one call stays owed); O443's full sha noted; O1835 told as his next.
+- THE MAIL OF 10:53 AM MT (the lead): three heads taken in the place of their elders (MARKS 165 7d8dbe26, the scene's c2ad9ebf, the contract's 1cba77c5; none is in my clone, each a failed check, not a no); O2099 built and taken, to the lead's landing; RULED: no status row over any body while the Revive prompt is up, so the pick row O2055 carried falls; MY PICK: one new row, O2104, under the scene's builder, the contract's builder and the marks' painter named after him in its wait, not marked for the first ten minutes (nothing on main draws the row); the finding against the working rule laid on O2080 and O2060, no new row, by the lead's word; the term on the apps' half laid on O1734; O1835 after the cure.
+- NOT DONE: rev 184 (owed at the cut of T60, by the lead's mail of 9:20 AM MT); its text of what the rev holds; the dry making of the whole chain with these figures.
+- FREE DISK: 1399 MB at 10:57 AM MT (MEASURED by df).
+
 ## Rev 184 prepared with eight mails; the sweep has closed twelve rows in the prepared list and read the rest (10:45 AM MT, Dec 8, 2026)
 
 - MEASURED: the prepared list for rev 184 (not pushed, not handed in) now lays the eight mails held, five of the lead's (9:20, 9:29, 10:03, 10:09 and 10:28 AM MT) and three of the scene's builder's (9:16, 9:42 and 10:05 AM MT). By its own count: 1,103 rows open of 2,103; three new rows, fifteen closed, twelve under another wait. The figures move until the cut.
