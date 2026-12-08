@@ -27,7 +27,8 @@ import { drawnTopOver } from '../../../scenes/level/measure';
 import type { Enemy, State } from '../../../sim/contract/index';
 import { ANY, lookFor, register } from '../../index';
 import { healthTopL } from '../field';
-import { STATUS_MARK, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay, type StatusStacks } from '../status';
+import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay, type StatusStacks } from '../status';
+import { statusItemSizeL } from '../status-item';
 import { barRowPlaces, layBarRow } from './status-bar';
 import { layFoeRow } from './status-foe-row';
 import { chaseRows, type ChaseRow } from './status-chase';
@@ -73,10 +74,8 @@ const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: numb
  * chip's points) it is the lesser, and the offer changes nothing.
  */
 function sizeOverFoe(sink: Pick<WorldSink, 'pointL'>, form: string, plain: string | undefined = foeSize): number {
-  const mark = statusMarkSizeL(sink);
-  if (plain !== 'chip' || form !== 'regular') return mark;
-  const chip = statusChipSizeL(sink);
-  return chip > 0 ? Math.min(mark, chip) : mark;
+  // The game's own rule since MARKS 165 (status-item.ts, statusItemSizeL), so that the page and the game cannot part.
+  return plain === 'chip' ? statusItemSizeL(sink, form) : statusMarkSizeL(sink);
 }
 /**
  * WHERE BETWEEN ITS LAST PLACE AND ITS PLACE THE PICTURE DRAWS A BODY (MARKS 164): the share the page draws

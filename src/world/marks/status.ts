@@ -1,7 +1,8 @@
 // THE FIVE STATUS MARKS OVER A FOE, BY CODE (Q6; row O1755 of work/OWED.md, the lead's ruling of Dec 6, 2026,
-// 4:37 AM MT: "the 5 status marks through him to the marks' painter"). NOT WIRED: no row of the scene lists
-// a mark of these five yet, and nothing here is registered (index.ts). A dev page hands the word by hand
-// (dev/status-hand.ts) until the lead has looked at the sheet.
+// 4:37 AM MT: "the 5 status marks through him to the marks' painter"). WIRED since MARKS 165 (the lead's order
+// of Dec 8, 2026, 8:57 AM MT): the scene's item of a body's row is answered by status-item.ts, which lays
+// layStatusRow of this file; its rows of the register are index.ts, STATUS_ROWS. The dev pages hand the
+// words by hand (dev/status-hand.ts).
 //
 // What the plan and the kit ask (STATED):
 //   references/kit/KIT-PARTS.md l.282: "Bleed (a falling drop), Burn (a flame), Chill (a snowflake), Shock

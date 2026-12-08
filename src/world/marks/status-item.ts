@@ -1,8 +1,113 @@
-// THE PAINTER OF THE ROW OF STATUS MARKS OVER A FOE: the names alone (MARKS 165, red first).
+// THE PAINTER OF THE ROW OF STATUS MARKS OVER A FOE (Q6; MARKS 165; the lead's order of Dec 8, 2026, 8:57 AM
+// MT: "BUILD and register the painter that answers ONE new item of the kind status (the scene builder lists
+// it ...: for a living body that carries any of bleed, burn, chill, rot, shock; its look the words with the
+// stacks of Chill; its place the rows foot ...) and calls layStatusRow"). The plan: game-plan/GAME-PLAN-
+// systems.md l.182, "Icons sit in a short row above the foe and under a boss's bar".
+//
+// THE ITEM, as the scene lists it (the scene builder's mail of Dec 8, 2026, 9:21 AM MT; his
+// src/scenes/level/status-row.ts, model.ts):
+//   kind `status`, `id` the body's;
+//   `look` the body's words of the five in the row's order, ONE space between ("burn shock"): 31 looks;
+//   `value` the stacks of Chill that stand, none where the body shows no Chill;
+//   `x` the body's place across; `y` THE TOP the row's foot stands over, a place of the field: the top of
+//     its health mark where the picture lists one, else the ONE top of its body as it walks and stands;
+//   `size` the body's radius; `form` the body's form; of `flags` its `untargetable` alone.
+// He lists it only where the register answers the look (lookFor('status', look, form)), after every health
+// mark and before the rider; none for the body whose health the bar at the top shows, none for a body gone
+// or under ground. So each of the 31 looks is a row of the register here (index.ts, STATUS_ROWS), for every
+// form. The looks slowed, stunned, gold, frozen and rallied of the same kind are other painters' and no word
+// of the five.
+//
+// NO ONE ROW FOR A HUDDLE (the same order; MARKS 164 measured that such a row hops): each item is laid alone,
+// from the item alone. No clock, no random number, no memory.
 import type { WorldPainter, WorldSink } from '../../contracts/world';
+import { FLAG, frameInfo } from '../index';
+import { UNTARGETABLE_STRENGTH } from './field';
+import { STATUS_MARK_LOOKS, isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver, type StatusMarkLook } from './status';
 
-export const STATUS_ITEM = { between: '', whole: [] as readonly string[], faint: 0 } as const;
-export const STATUS_ITEM_LOOKS: readonly string[] = [];
-export function statusItemWords(_look: string): string[] { return ['']; }
-export function statusItemSizeL(_sink: Pick<WorldSink, 'pointL'>, _form: string): number { return 0; }
-export const statusItem: WorldPainter = () => {};
+/**
+ * `between`: what stands between two words of a look (the scene's STATUS_ROW_BETWEEN; the lead's ruling of
+ * Dec 8, 2026, 9:20 AM MT, as the scene's file quotes it: "The look as the words in the row's order with one
+ * space between, 31 looks: YES").
+ * `whole`: the forms whose row keeps the mark's own size, the plan's (the lead's working rule of Dec 8,
+ * 2026, 8:06 AM MT: "Elites and giants keep the plans size"). PICK (the rule names elites and giants; a boss
+ * whose health no bar at the top shows is not named): the forms that bear a health mark of their own, the
+ * scene's FORMS_WITH_HEALTH, held equal by tests/world/marks/status-item.test.ts; EVERY OTHER FORM, and a
+ * form this file does not know, is a plain foe. To undo: a word in or out of this list.
+ * `faint`: the strength of the row over a body that cannot be aimed at. PICK (no line of the plan says it):
+ * as its health mark, which stands right under the row (field.ts, UNTARGETABLE_STRENGTH): the two fade as one.
+ */
+export const STATUS_ITEM = {
+  between: ' ',
+  whole: ['elite', 'namedElite', 'giant', 'boss'],
+  faint: UNTARGETABLE_STRENGTH,
+} as const satisfies { between: string; whole: readonly string[]; faint: number };
+
+/**
+ * Every look of a row: each set of the five but the empty one, its words in the row's order
+ * (STATUS_MARK_LOOKS, the contract's SHOWN_STATUSES) with `between` between two. Made once.
+ */
+export const STATUS_ITEM_LOOKS: readonly string[] = /* @__PURE__ */ (() => {
+  const looks: string[] = [];
+  // Bound: two to the count of the five.
+  for (let set = 1; set < 1 << STATUS_MARK_LOOKS.length; set++) looks.push(STATUS_MARK_LOOKS.filter((_, i) => (set & (1 << i)) !== 0).join(STATUS_ITEM.between));
+  return looks;
+})();
+
+/** The words of a look that are of the five, each once, in the look's order; none for a look of none and for no look. */
+export function statusItemWords(look: string): StatusMarkLook[] {
+  if (typeof look !== 'string' || look === '') return [];
+  const words: StatusMarkLook[] = [];
+  for (const word of look.split(STATUS_ITEM.between)) if (isStatusMark(word) && !words.includes(word)) words.push(word);
+  return words;
+}
+
+/**
+ * THE SIZE OF A MARK OF THE ROW over a body of `form`, in L at this picture (the lead's working rule of Dec
+ * 8, 2026, 8:06 AM MT, said again in his order of 8:57 AM: "over a PLAIN foe the lesser of the marks own
+ * size and the chips size, both by name (computer 16 against 32); elites and giants the plans 0.40 L; no
+ * lesser floor on the phones"):
+ *  - a form of `whole`: the mark's own size (statusMarkSizeL: the plan's `status_icon_L`, never under its
+ *    floor on the screen `status_icon_min_pt`);
+ *  - every other form: the lesser of that and the chip's size (statusChipSizeL: `hud_status_chip_pt`). The
+ *    chip is no less than the floor (tests/world/marks/status-item.test.ts holds it in every judged window
+ *    at every view), so the lesser never falls under the floor: on the phones at their widest view the
+ *    floor is the size of both.
+ * A list drawn for no screen (no point handed) knows no chip: the mark's own size.
+ * A WORKING RULE: it stands until Brandon's word on the size over a plain foe. To undo: this function gives
+ * statusMarkSizeL for every form.
+ */
+export function statusItemSizeL(sink: Pick<WorldSink, 'pointL'>, form: string): number {
+  const mark = statusMarkSizeL(sink);
+  if ((STATUS_ITEM.whole as readonly string[]).includes(form)) return mark;
+  const chip = statusChipSizeL(sink);
+  return chip > 0 && chip < mark ? chip : mark;
+}
+
+/** Whether the register holds the picture of every word: a row is of ONE make, its rooms those of that make. */
+function pictured(words: readonly StatusMarkLook[]): boolean {
+  for (const word of words) {
+    const f = frameInfo(statusFrame(word));
+    if (!f || !(f.w > 0) || !(f.h > 0)) return false;
+  }
+  return true;
+}
+
+/**
+ * The row `status` of the 31 looks: the short row of a body's marks (status.ts, layStatusRow: the five's
+ * order, the working way EVEN across, Chill's pips the working way and look), its middle over the item's
+ * place across, its foot the row's gap over the TOP the scene hands as `y` (statusRowFootOver, no further
+ * top: the scene has measured it), each mark the size of its form (statusItemSizeL), Chill's stacks the
+ * item's `value`, faint over a body that cannot be aimed at.
+ * FROM THE PICTURES (the frames `status-mark/<look>`, ordered of the sheets' builder) where the register
+ * holds the frame of every word of the row and the sink lays pictures; else BY CODE, the working marks: a
+ * stand-in, as the lead names it. A status is never left unsaid for a pack that did not come.
+ * A look of no word of the five lays nothing. Registered guarded (index.ts): a throw never stops the picture.
+ */
+export const statusItem: WorldPainter = (it, sink) => {
+  const words = statusItemWords(it.look);
+  if (words.length === 0) return;
+  const size = statusItemSizeL(sink, it.form);
+  const alpha = (it.flags & FLAG.untargetable) !== 0 ? STATUS_ITEM.faint : 1;
+  layStatusRow(sink, words, it.x, statusRowFootOver(it.y, 0, size), size, alpha, typeof sink.picture === 'function' && pictured(words), { chill: it.value });
+};

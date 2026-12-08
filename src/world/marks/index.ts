@@ -1,6 +1,7 @@
 // The marks on the ground (Q6; work/SAMPLE-MAP.md 3.2, P7): the painters of the scene's rows `hazard`,
 // `warning`, `arena` and `ring` (its looks `going` and `coming`), registered through the seam of src/world/index.ts so that the scene's
-// stand-ins of those rows are no longer laid. All of it is code: nothing of this part ships as a file.
+// stand-ins of those rows are no longer laid; and of the row `status` the 31 looks of a body's row of status
+// marks (status-item.ts, STATUS_ROWS below). All of it is code: nothing of this part ships as a file.
 //
 //   import { installField, installMarks } from './marks/index';
 //   installMarks();          // in `install()` of src/world/index.ts; safe to call twice
@@ -87,13 +88,25 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
   [FACING_KIND, FACING.look, guarded(FACING_KIND, facing, false)],
 ];
 
-/** The rows of the status marks over a foe (status-item.ts): the names alone (MARKS 165, red first). */
-export const STATUS_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] = STATUS_ITEM_LOOKS.map((look) => ['status', look, statusItem] as const);
+/**
+ * The rows of the status marks over a foe (status-item.ts; MARKS 165, the lead's order of Dec 8, 2026, 8:57
+ * AM MT): the kind `status`, each of the 31 looks of a body's row (its words of bleed, burn, chill, rot,
+ * shock with one space between), ONE guarded painter, each for every form. The scene lists the item only
+ * where the register answers its look, so every look is a row; the kind's other looks (slowed, stunned,
+ * gold, frozen, rallied) are other painters'. It is no danger: where it throws nothing stands in its place.
+ * Rows of their own and not of MARK_ROWS: the scene's table of stand-ins names no such look (it has no
+ * stand-in for the row), and the tests of the dangers' rows ask that table.
+ */
+export const STATUS_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] = /* @__PURE__ */ (() => {
+  const painter = guarded('status', statusItem, false);
+  return STATUS_ITEM_LOOKS.map((look) => ['status', look, painter] as const);
+})();
 
-/** Registers the painters of the marks; gives how many rows it registered. */
+/** Registers the painters of the marks, the dangers' rows and then the status rows; gives how many rows it registered. */
 export function installMarks(register: Register = world): number {
   for (const [kind, look, painter] of MARK_ROWS) register(kind, look, ANY, painter);
-  return MARK_ROWS.length;
+  for (const [kind, look, painter] of STATUS_ROWS) register(kind, look, ANY, painter);
+  return MARK_ROWS.length + STATUS_ROWS.length;
 }
 
 /**
