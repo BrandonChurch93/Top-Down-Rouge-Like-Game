@@ -799,9 +799,11 @@
    },
    {
     "screen": "codex_armoury",
-    "moment": "early",
+    "moment": "later_reveal_recipe",
+    "live": true,
     "kinds": [
-     "chip.unselected"
+     "chip.unselected",
+     "header.bar"
     ]
    },
    {
