@@ -40,6 +40,8 @@ const START: RunStart = { ...start, keptAlive: true, fieldZoomStart: ZOOM_NONE }
 function atNearest(state: State): Steer | null {
   let near: { d: number; dx: number; dy: number } | null = null;
   for (const enemy of state.enemies) {
+    // A part that is no target is no body to him (tests/sim/integration/fight-rider-part.test.ts).
+    if (enemy.form === 'part' && !enemy.targetable) continue;
     const dx = enemy.pos.x - state.rider.pos.x;
     const dy = enemy.pos.y - state.rider.pos.y;
     const d = hypot(dx, dy);

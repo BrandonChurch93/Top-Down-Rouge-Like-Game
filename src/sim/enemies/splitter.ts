@@ -51,15 +51,32 @@ export function childCount(ctx: Ctx, body: DataId): number {
   return splitterChildren(lines.some((raw) => new RegExp(`\\b${named} [^.;]*children`).test(raw)));
 }
 
-/** The health class of a child (l.343, "Children are Fodder"; l.347, "Tougher children are Light instead of Fodder"). */
-export function childClass(state: State, ctx: Ctx): string {
-  const said = tougher(state, ctx) ? /Tougher children are (\w+)/.exec(cardOf(SPLIT).fields['Changes']?.raw ?? '') : /Children are (\w+)/.exec(cardOf(SPLIT).fields['Strike']?.raw ?? '');
+/**
+ * The health class of a child (l.343, "Children are Fodder"; l.347, "Tougher children are Light instead of
+ * Fodder"): `tough`, the brood of a tougher Splitter.
+ * PICK (the pick 11 of the tier's table, work/reports/enemies_builder.md; l.347 says "Tougher children" and
+ * not whose): a child takes the tier of the body it broke from, by that body's own word (./reads.ts, tougher)
+ * and no number of the level: the brood of a tougher regular is Light and each child carries the word, the
+ * brood of a plain one is Fodder and plain. An elite holds no tier (its card, l.351, names none), so its
+ * broods are Fodder on every level. To undo: `tough` false in `died`.
+ */
+export function childClassOf(tough: boolean): string {
+  const said = tough ? /Tougher children are (\w+)/.exec(cardOf(SPLIT).fields['Changes']?.raw ?? '') : /Children are (\w+)/.exec(cardOf(SPLIT).fields['Strike']?.raw ?? '');
   if (!said) throw new Error(`The card "${SPLIT}" names no health class of its children`);
   return said[1]!;
 }
 
-function childRadius(state: State, ctx: Ctx): number {
-  return ctx.data.number(`enemy_${childClass(state, ctx).toLowerCase()}_body_radius_L` as SettingName);
+/**
+ * The health class of a plain brood's child. The name and the two arguments are kept as they stood while the
+ * class went by the level's number: the elites' tests ask it so (tests/sim/enemies/elites/rallies.test.ts, on
+ * the first level, where the answer does not move); neither argument is read.
+ */
+export function childClass(_state: State, _ctx: Ctx): string {
+  return childClassOf(false);
+}
+
+function childRadius(ctx: Ctx, tough: boolean): number {
+  return ctx.data.number(`enemy_${childClassOf(tough).toLowerCase()}_body_radius_L` as SettingName);
 }
 
 /** The broods under way: those whose birth circles or second group wait, and those with a child alive. */
@@ -71,13 +88,14 @@ function broods(state: State): Set<number> {
 }
 
 /** A birth circle: a neutral mark that never hurts (l.341, "No red danger cue or harm"), with the child it bears. */
-function layBirth(state: State, ctx: Ctx, p: Vec, r: number, brood: number, body: DataId, tell_s: number): Hazard {
+function layBirth(state: State, ctx: Ctx, p: Vec, r: number, brood: number, body: DataId, tell_s: number, tough: boolean): Hazard {
   const end = state.clock.tick + ctx.ticks(tell_s);
   return addHazard(state, {
     ownerId: brood, owner: 'enemies', attack: SPLIT.split(',')[0]!.trim(), class: classOf(SNAP), phase: 'tell',
     shape: { kind: 'circle', x: p.x, y: p.y, r }, liveAt: end, endAt: end, once: true, raw: 0,
     effect: 'none',
-    own: { hand: BIRTH, stays: true, effect: 'none', brood, body, born: false },
+    // The brood's tier rides the circle to the birth (the parent is gone by then); a plain brood's holds no word.
+    own: { hand: BIRTH, stays: true, effect: 'none', brood, body, born: false, ...(tough ? { tough: true } : {}) },
   });
 }
 
@@ -142,6 +160,14 @@ export const splitter: Hand = {
     return e.role === ROLE && tierOf(e) !== null;
   },
 
+  // The Shell Snap of a body it lays no mark for (l.318): the fixed box, as the strike lays it below.
+  told(state: State, ctx: Ctx, e: Enemy) {
+    const k = keysOf(e);
+    if (k.st !== 'tell' || hazardBy(state, k.hz)) return [];
+    const heading = headingOf(e);
+    return [{ shape: boxOf(e, heading), ticks: ctx.ticks(num(heading, 'strike_s')) }];
+  },
+
   /** The births: a circle whose tell is over bears its child; a second group whose wait is over lays its circle. */
   tick(state: State, ctx: Ctx, host: Host): void {
     const tick = state.clock.tick;
@@ -149,11 +175,12 @@ export const splitter: Hand = {
       if (h.shape.kind !== 'circle' || tick < h.endAt || h.own['born'] === true) continue;
       const brood = h.own['brood'] as number;
       const body = h.own['body'] as DataId;
+      const tough = h.own['tough'] === true;
       if (h.own['hand'] === BIRTH) {
         h.own['born'] = true;
         h.phase = 'spent';
         // "If capped, reduce the new brood instead of creating an invisible wait" (l.340): no child, no wait.
-        const child = host.spawnChild(body, { x: h.shape.x, y: h.shape.y }, null, { hpClass: childClass(state, ctx), of: brood });
+        const child = host.spawnChild(body, { x: h.shape.x, y: h.shape.y }, null, { hpClass: childClassOf(tough), of: brood, ...(tough ? { tough: true } : {}) });
         if (!child) continue;
         const play = playOf(child);
         play.child = true;
@@ -166,11 +193,11 @@ export const splitter: Hand = {
         // between the first group's, in the first group's order.
         h.own['born'] = true;
         h.phase = 'spent';
-        const r = childRadius(state, ctx);
+        const r = childRadius(ctx, tough);
         const count = h.own['count'] as number;
         const first = (h.own['first'] as number) + Math.PI / count;
         const places = broodPlaces(state, ctx, { x: h.shape.x, y: h.shape.y }, first, count, r).slice(0, num(BROOD, 'secondChildren'));
-        const laid = places.map((p) => layBirth(state, ctx, p, r, brood, body, num(BROOD, 'secondTell_s')));
+        const laid = places.map((p) => layBirth(state, ctx, p, r, brood, body, num(BROOD, 'secondTell_s'), tough));
         // The second cue says its moment (l.352, "Two separate split or chitter cues, the second quieter
         // from beneath the crust"; row O1380, the lead's order of Dec 5, 2026, 1:31 AM MT: "a signal of the
         // rules for the SECOND cue of Backlog Brood"): one beat on the tick its circles are laid; none where
@@ -234,7 +261,7 @@ export const splitter: Hand = {
       if (!over(state, e)) return 'busy';
       // PICK (ENEMIES-behaviours.md l.317 gives the regular's `cooldown_s` no start; l.329 gives the elite's
       // "after recovery"): both run from the recovery's end.
-      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'elite' ? num(heading, 'cooldown_s') : tierNum(state, ctx, heading, 'cooldown_s'));
+      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'elite' ? num(heading, 'cooldown_s') : tierNum(e, heading, 'cooldown_s'));
       k.st = 'move';
       k.hz = -1;
       return 'free';
@@ -288,12 +315,14 @@ export const splitter: Hand = {
     // PICK (ENEMIES-behaviours.md l.340, "Up to two active broods ... If capped, reduce the new brood"): at
     // the cap of broods the new brood is reduced to none; under it, the host's own cap takes child by child.
     if (broods(state).size >= num(SPLIT, 'broodCap')) return;
-    const r = childRadius(state, ctx);
+    // The brood's tier is its parent's (childClassOf): a regular's own word; an elite holds none.
+    const tough = tierOf(e) !== 'elite' && tougher(e);
+    const r = childRadius(ctx, tough);
     const count = childCount(ctx, e.body);
     const away = bearing(state.rider.pos, e.pos, { x: keysOf(e).fx, y: keysOf(e).fy });
     const first = atan2(away.y, away.x);
     const places = broodPlaces(state, ctx, e.pos, first, count, r);
-    for (const p of places) layBirth(state, ctx, p, r, e.id, e.body, num(SPLIT, 'tell_s'));
+    for (const p of places) layBirth(state, ctx, p, r, e.id, e.body, num(SPLIT, 'tell_s'), tough);
     // Contract 3, V2: the body splits, on the tick its brood's circles are laid.
     if (places.length > 0) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'split' });
     if (tierOf(e) !== 'elite') return;

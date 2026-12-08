@@ -65,8 +65,12 @@ export type StandingStoneOwn = {
   /** Where the stone lands, and once it stands, where it stands. */
   x: number;
   y: number;
-  /** The field's id of the stone while it stands; -1 with none. */
-  solid: number;
+  /**
+   * The field's id of the stone while it stands; absent with none (a barrier's id of the real field is
+   * under zero, src/sim/field/barriers.ts, nextId; so no number says none: the lead's ruling of Dec 7, 2026,
+   * 1:43 PM MT).
+   */
+  solid?: number;
   /**
    * The strip behind the stone while it is shown, from the first tick of the Quake's tell to the end of its
    * strike; null at every other time and where the Quake has none. It lies along `dir` (radians,
@@ -88,7 +92,7 @@ export function standingStoneOwn(fight: BossFight): StandingStoneOwn {
 
 /** Standing Stone, for the frame of the Breaker. */
 export function standingStone(): BreakerSignature {
-  const none = (): StandingStoneOwn => ({ armed: false, x: 0, y: 0, solid: -1, lee: null, mark: -1, passed: false, tantrum: false });
+  const none = (): StandingStoneOwn => ({ armed: false, x: 0, y: 0, lee: null, mark: -1, passed: false, tantrum: false });
 
   /** No strip is shown, and no tantrum is owed. */
   const unsheltered = (own: StandingStoneOwn): void => {
@@ -101,8 +105,8 @@ export function standingStone(): BreakerSignature {
   /** The Boggart takes its stone up: off the field. */
   const hauled = (state: State, ctx: Ctx, fight: BossFight): void => {
     const own = standingStoneOwn(fight);
-    if (own.solid >= 0) ctx.modules.field.lower?.(state, ctx, own.solid);
-    own.solid = -1;
+    if (own.solid !== undefined) ctx.modules.field.lower?.(state, ctx, own.solid);
+    delete own.solid;
     own.armed = false;
     unsheltered(own);
   };
@@ -119,7 +123,7 @@ export function standingStone(): BreakerSignature {
   /** The stone is driven in where its attack locked it, and stands. */
   const plant = (state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void => {
     const own = standingStoneOwn(fight);
-    if (!own.armed || own.solid >= 0) return;
+    if (!own.armed || own.solid !== undefined) return;
     own.armed = false;
     // PICK (LA7-gloaming-glade.md l.53 "solid, 1.5 L across" names one measure of the stone on the floor;
     // LR263's slab is 1.50 L long and 0.40 L thick, and the data holds `boggart.stone_across_L` alone): the
@@ -146,15 +150,18 @@ export function standingStone(): BreakerSignature {
     // stands to the end of the loop's opening. The field is asked to keep it for the longest time a tick
     // can name, and this signature takes it off. A knight or a body that stands where it is driven in
     // passes it until once clear (the contract's S1), the Boggart too. To undo: `looped` below.
-    own.solid = ctx.modules.field.raise?.(state, ctx, {
+    const laid = ctx.modules.field.raise?.(state, ctx, {
       shape: solidCircle(own.x, own.y, r), until: Number.MAX_SAFE_INTEGER, owner: 'boss', ownerId: boss.id, passUntilClear: true, what: 'stone',
-    }) ?? -1;
+    });
+    // A field that lays none holds no stone: the id is whatever number the field gave, of either sign.
+    if (laid === undefined) delete own.solid;
+    else own.solid = laid;
     // The signature's tell (the cue B284, game-plan/sound/cues.tsv: "stone_spiral_glint, warning (tell) of
     // Standing Stone"), a beat of no hazard: the stone hurts nobody.
     // PICK (l.53 "after the Smash, the spiral stone stands upright in the moss ... with its double spiral
     // glinting" names what is seen and no tick of a tell): it is said on the tick the stone is driven in and
     // stands, at the stone's place, with no tick of a strike. To undo: say it as the strip is shown (`shelter`).
-    if (own.solid >= 0) sayBeat(ctx, boss, NAME, 'none', 'tell', { x: own.x, y: own.y });
+    if (own.solid !== undefined) sayBeat(ctx, boss, NAME, 'none', 'tell', { x: own.x, y: own.y });
   };
 
   return {
@@ -200,7 +207,7 @@ export function standingStone(): BreakerSignature {
         const own = standingStoneOwn(fight);
         unsheltered(own);
         const ring = fight.ring;
-        if (own.solid < 0 || !ring) return null;
+        if (own.solid === undefined || !ring) return null;
         const half = ctx.data.number('boggart.stone_across_L') / 2;
         const dx = own.x - boss.pos.x;
         const dy = own.y - boss.pos.y;
@@ -327,7 +334,7 @@ export function standingStone(): BreakerSignature {
       // "A lane clipped by its own planted stone stops there with no stun" (l.50).
       soft(fight) {
         const own = standingStoneOwn(fight);
-        return own.solid >= 0 ? [own.solid] : [];
+        return own.solid !== undefined ? [own.solid] : [];
       },
       // The opening is over: the stone is hauled out, and the next loop begins with it in hand.
       looped(state, ctx, fight) {

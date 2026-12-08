@@ -38,6 +38,22 @@
       "original": "assets-src/floor-la1/original/floor_decals_t1.png",
       "original_sha256": "d376616225f5aef991056e3d1e95d4ae621b67bbd8c35651ad89a56d8b5c0b84"
     },
+    "flowers_violet_b": {
+      "px": [
+        69,
+        54
+      ],
+      "box": [
+        1,
+        1,
+        68,
+        53
+      ],
+      "wL": 0.679965,
+      "hL": 0.527734,
+      "original": "assets-src/floor-la1/original/floor_tufts_t2.png",
+      "original_sha256": "38eb21fb8a4f4f57e52d213d67f93685db7cd8cfa107d8e73a6b995232683a29"
+    },
     "flowers_yellow": {
       "px": [
         59,
@@ -1078,6 +1094,22 @@
       "original": "assets-src/floor-la1/original/floor_decals_t2.png",
       "original_sha256": "b15d277dbb7f6871a9187eac028f1cbafe13069103906c37d6722d3472e3d070"
     },
+    "stones_e": {
+      "px": [
+        95,
+        70
+      ],
+      "box": [
+        1,
+        1,
+        94,
+        69
+      ],
+      "wL": 0.943832,
+      "hL": 0.690114,
+      "original": "assets-src/floor-la1/original/floor_tufts_t2.png",
+      "original_sha256": "38eb21fb8a4f4f57e52d213d67f93685db7cd8cfa107d8e73a6b995232683a29"
+    },
     "wear_a": {
       "px": [
         985,
@@ -1162,6 +1194,7 @@
   "files": {
     "base.png": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
     "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
+    "flowers_violet_b.png": "f622f3d567282f338d8779ab23310c835664ea1a86ae82725c2580163832c0bd",
     "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
     "paving_a.png": "0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d",
     "paving_a_p1.png": "ad87ac32ef9df5fecb93af2c81e95a08a7c7a63559909bec7d49040dcfa2cbc4",
@@ -1218,8 +1251,8 @@
     "solid_medium_rubble.png": "a8e14a63744e6e5878919fdc0f6ffe747ca6a6c061fe7c7d058813866028610a",
     "solid_medium_tower.png": "10d7e233c52cf9ebd81e7c11ce2bfa82c31e385bdeb47e69db7a12a44a39f99a",
     "solid_pillar_a.png": "28af6d19218a4057d2cdffd147faa13260e63619a19d1c81940991b9f2c67151",
-    "solid_pillar_b.png": "104a9fc9b583920c7290427e23eeb4b81ee87e2130200883a9f4dd36708ad47a",
-    "solid_pillar_c.png": "09ceb9b15b1ad376c34f0b9eca800e15db2efebfe8f43e50f9a7cdd3ffc8d90a",
+    "solid_pillar_b.png": "2858353b40bfe6692dcbeb8335d4915f68fcb14940022d37529a8769fa63604e",
+    "solid_pillar_c.png": "b805c5e865f7bbc1b68ed36720ca4ea0146961c07f949c3ac6ebe27a6d049ab4",
     "solid_small_pillar.png": "afee2ee382ed38f7614a55a585e563a6073f127b928a6bcdcdaee6b3ea1bbc1f",
     "solid_small_stone.png": "93fe6d9993476d171640cefd49d4acdf864319d79d06dabb1880480719c726c5",
     "solid_small_stump.png": "e6093b79c391cfa82c8bfc5a2235b7eb347cd2ea48b323c6c096564e6d823bd4",
@@ -1227,6 +1260,7 @@
     "stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
     "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
     "stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f",
+    "stones_e.png": "8903c84b6b11a6c07612d1792c00533648e8c99cf28228064432fe17b5148818",
     "wear_a.png": "26538ee5a2e55b9797dedcac0756a96c6d3a796dc4afc4ece213959021230d2d",
     "wear_b.png": "09e5bc37fe714975a810be8e42032878a130c983e07fbda1ac98be11d2b213ea",
     "wear_c.png": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127",
@@ -1237,6 +1271,7 @@
     "original/floor_base_t9.png": "5df3984a747d6e390023ae071da40cfcc741a0a9beb0e80f28029b1a6f231c2b",
     "original/floor_decals_t1.png": "d376616225f5aef991056e3d1e95d4ae621b67bbd8c35651ad89a56d8b5c0b84",
     "original/floor_decals_t2.png": "b15d277dbb7f6871a9187eac028f1cbafe13069103906c37d6722d3472e3d070",
+    "original/floor_tufts_t2.png": "38eb21fb8a4f4f57e52d213d67f93685db7cd8cfa107d8e73a6b995232683a29",
     "original/floor_decals_t6.png": "55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563",
     "original/floor_earth_t7.png": "713ca6ff30834a5b8a2dd41539d1e4521b322ee893ca0e626ea89a3e1d22b87c",
     "original/solid_small_sheet_t1.png": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9",

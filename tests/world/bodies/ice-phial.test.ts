@@ -8,7 +8,7 @@
 // red here until it is measured again. THE TIMES ARE OF A SOFTWARE DRAWING on the builders' machine: what a phone's
 // own chip makes of the same draws is UNKNOWN here.
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -25,10 +25,13 @@ type Case = {
 const M = JSON.parse(readFileSync(resolve('assets-src/body-ice/proof/phial-measures.json'), 'utf8')) as {
   tree: string; into: number; drawing: string; picturesTimed: number; sources: Record<string, string>; cases: Record<string, Case>;
   notHad: Record<string, string>;
+  ownRides: Record<string, { sha256: string; bytes: number }>;
   heaviest: {
-    now: { case: string; heldInView: number; inView: number; ride: string; freeze: string };
+    now: { madeAnew: boolean; ofThisTree: boolean; case: string; window: string; heldInView: number; inView: number; ride: string; freeze: string };
     everMeasured: { madeAnew: boolean; ofThisTree: boolean; heldInView: number; inView: number; window: string; ride: string; freeze: string; recordTree: string; from: string; statedByTheLead: string };
     weakerThanEverMeasured: boolean;
+    countedBy: string;
+    mostHeldInAll: { case: string; window: string; heldInAll: number; heldInView: number; inView: number; ride: string };
   };
 };
 /** The order's own word: "more than a tenth of the frame". PICK (bodies builder): read as the time of one picture of the level against the same picture with the colour alone. No number of the game. */
@@ -36,15 +39,18 @@ const TENTH = 1.1;
 /** The draw calls an added picture costs: it ends a batch before it and after it. */
 const A_BODY = 2;
 /** The real Freezes (the rules' own, by a Stillwater Phial of a stored ride) and the page's stand-in for a fuller screen than any stored ride gives. */
-const REAL = ['wide', 'phoneUpright'] as const;
+const REAL = ['wide', 'phoneUpright', 'phoneSideways'] as const;
 /**
- * THE CASE THE STORED RIDES DO NOT GIVE (Dec 7, 2026, the joined head 86ef8dca of round T56; the lead's ruling of 4:54 AM
- * MT): the rides were recorded anew and neither ride of the sideways phone bears a Stillwater Phial (MEASURED with the
- * rules alone, src/world/bodies/dev/phial-scan.mjs). It was the HEAVIEST case of this measure. OWED: the day a
- * sideways-phone ride with a Phial is stored the record made anew holds the case, this name leaves `notHad`, and the
- * test below is red until the case is put back among the real ones.
+ * THE CASE THE STORED RIDES DID NOT GIVE, AND ITS OWN RIDE (Dec 7, 2026). On the joined head 86ef8dca of round T56 the
+ * rides were recorded anew and neither judged ride of the sideways phone bore a Stillwater Phial, so the case stood in
+ * `notHad` (the lead's ruling of 4:54 AM MT). RULED 5:54 AM MT: "the ride is YOUR MEASURES OWN, no judged view moves";
+ * the capture builder made it by his --ride (LA1.1, rider none, the sideways phone, seed 20261203) and the bodies
+ * builder commits it in OWN_RIDES. The case is back among the real ones and nothing is named in `notHad`: a case named
+ * there again is red here until this list names it.
  */
-const NOT_HAD = ['phoneSideways'] as const;
+const NOT_HAD: readonly string[] = [];
+/** The folder of the rides that are this measure's own (no judged view, no ride of the gate): the record holds each by its sum. */
+const OWN_RIDES = 'src/world/bodies/dev/rides';
 const STAND_IN = 'cap';
 const ALL = [...REAL, STAND_IN];
 
@@ -57,7 +63,7 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     expect(M.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
   });
 
-  it('the Freezes: the rules\' own on the computer and the upright phone, every held body in view of a baked part or nearly; the fuller screen is the page\'s stand-in and is said so', () => {
+  it('the Freezes: the rules\' own on the computer and on the phone held upright and sideways, every held body in view of a baked part or nearly; the fuller screen is the page\'s stand-in and is said so', () => {
     expect(Object.keys(M.cases).sort()).toEqual([...ALL].sort());
     for (const name of REAL) {
       const c = M.cases[name]!;
@@ -75,6 +81,17 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     for (const name of REAL) expect(cap.held.bakedInView).toBeGreaterThan(M.cases[name]!.held.bakedInView);
   });
 
+  it('THE SIDEWAYS PHONE\'S FREEZE IS OF THE MEASURE\'S OWN RIDE, a file of the bodies\' own folder that the record holds by its sum: a ride made anew is red here until it is measured again', () => {
+    const own = readdirSync(resolve(OWN_RIDES)).filter((f) => f.endsWith('.json')).map((f) => `${OWN_RIDES}/${f}`).sort();
+    expect(own.length).toBeGreaterThan(0);
+    expect(Object.keys(M.ownRides).sort()).toEqual(own);
+    for (const path of own) {
+      const bytes = readFileSync(resolve(path));
+      expect(`${path} ${bytes.length} ${createHash('sha256').update(bytes).digest('hex')}`).toBe(`${path} ${M.ownRides[path]!.bytes} ${M.ownRides[path]!.sha256}`);
+    }
+    expect(own).toContain(M.cases.phoneSideways!.ride);
+  });
+
   it('THE CASE NOT HAD is said by name with its rides and its reason, and is no case of the record', () => {
     expect(Object.keys(M.notHad).sort()).toEqual([...NOT_HAD].sort());
     for (const name of NOT_HAD) {
@@ -83,18 +100,36 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     }
   });
 
-  it('THE MEASURE IS WEAKER THAN IT WAS AND SAYS SO: its heaviest real case is named, and beside it the heaviest ever measured, said as not made anew and not of this tree', () => {
+  it('THE HEAVIEST CASE IS SAID TWICE AND NEVER MIXED: the heaviest real case of this tree, made anew and of this tree; and beside it the heaviest ever measured, said as not made anew and not of this tree; and whether the measure is weaker than it was', () => {
     const h = M.heaviest;
     const most = [...REAL].reduce((best, name) => (M.cases[name]!.held.inView > M.cases[best]!.held.inView ? name : best));
     expect(h.now.case).toBe(most);
+    expect(h.now.window).toBe(M.cases[most]!.window);
+    expect(h.now.ride).toBe(M.cases[most]!.ride);
     expect(h.now.heldInView).toBe(M.cases[most]!.held.inView);
+    // the lead's ruling of Dec 7, 2026, 11:53 AM MT: "heaviest.now says madeAnew true and ofThisTree true; everMeasured
+    // stays and says both false; weakerThanEverMeasured true until a ride gives 94 or more"
+    expect(h.now.madeAnew).toBe(true);
+    expect(h.now.ofThisTree).toBe(true);
     expect(h.everMeasured.madeAnew).toBe(false);
     expect(h.everMeasured.ofThisTree).toBe(false);
     expect(h.everMeasured.window).toBe('phoneSideways');
     expect(h.everMeasured.recordTree.slice(0, 40)).not.toBe(M.tree.slice(0, 40));
-    // no reader may take this record's heaviest case for the worst of the game
-    expect(h.everMeasured.heldInView).toBeGreaterThan(h.now.heldInView);
-    expect(h.weakerThanEverMeasured).toBe(true);
+    // no reader may take this record's heaviest case for the worst of the game while it holds fewer
+    expect(h.weakerThanEverMeasured).toBe(h.now.heldInView < h.everMeasured.heldInView);
+  });
+
+  // The lead's ruling of Dec 7, 2026, 12:39 PM MT: "heaviest.now by held in view ..., as the 94 is counted; say in the
+  // record that the sideways case holds more in all ... and fewer in view". So the record says by which count its
+  // heaviest case is the heaviest, and names beside it the real case that holds the most bodies in all, with both counts.
+  it('THE COUNT IS NAMED: the heaviest case is the heaviest by the bodies held IN VIEW; the real case that holds the most IN ALL is named beside it with both its counts, so that neither is taken for the other', () => {
+    const h = M.heaviest;
+    expect(h.countedBy).toBe('held in view');
+    const most = [...REAL].reduce((best, name) => (M.cases[name]!.held.all > M.cases[best]!.held.all ? name : best));
+    const c = M.cases[most]!;
+    expect(h.mostHeldInAll).toEqual({ case: most, window: c.window, heldInAll: c.held.all, heldInView: c.held.inView, inView: c.inView, ride: c.ride });
+    expect(h.mostHeldInAll.heldInAll).toBeGreaterThanOrEqual(M.cases[h.now.case]!.held.all);
+    expect(h.mostHeldInAll.heldInView).toBeLessThanOrEqual(h.now.heldInView);
   });
 
   it('THE DRAW CALLS: the fifth way on every held body adds one picture a held baked body and two draw calls a picture; the trial costs the same', () => {

@@ -27,7 +27,7 @@ import type { FrameBook } from '../steel';
 /** A step as an item would say it. `way`: +1 as his bearing grew on the step's tick, -1 as it fell (the rules' own sign of a turn). */
 export type OgreStep = { tick: number; x: number; y: number; r: number; bearing: number; way: number };
 /** The sheet's three offers. A: the kept dust piece at the stepping boot. B: a pale cloud under that piece, and clods thrown from under the boot. C: the pale cloud alone, by paint. */
-export type OgreDustWay = 'A' | 'B' | 'C' | 'R' | 'S' | 'T';
+export type OgreDustWay = 'A' | 'B' | 'C' | 'R' | 'S' | 'T' | 'W';
 // R IS B AS THE LEAD RULED IT on the sheet (his mail of Dec 7, 2026, 5:57 AM MT): "(a) B, changed in three ways before its film: the cloud SOFT at its rim from
 // its first tick (no hard disc), no wider than his two boots, strongest on the step and thinned to nothing by its end, so that what is left behind him is a
 // thinning puff and not a patch; the clods two or three, fallen back within the first third of the life, and OUT if the film reads them as pebbles." A, B and C
@@ -38,6 +38,10 @@ export type OgreDustWay = 'A' | 'B' | 'C' | 'R' | 'S' | 'T';
 // third of the life, the piece in after it; shown in the sheet that goes with the scenes row". S is at the film's strength. T is the "ONE stronger strength of your
 // pick (strength alone; the breadth stays within his two boots, the rim soft)": the same shapes at the same breadth, the pale shape laid more than once and the
 // piece stronger; nothing else differs. R stands as the film showed it.
+
+// W IS T WARMED, the lead's one cure with the ruled strength (his mail of Dec 7, 2026, 7:25 AM MT): "in its first third the pale shape reads as a whitish bar, mist
+// and not earth; lay it in the floors own earth colour, lighter than the floor by no more than T adds now and not toward white; no stronger than T anywhere."
+// W is T in every share and shape; the pale shape's COLOUR alone differs (OGRE_DUST.warm). The piece over it is T's own.
 
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
@@ -77,6 +81,13 @@ export const OGRE_DUST = {
   ruledPieceFrom: 1 / 3, ruledPieceBy: 1 / 2,
   /** T, the stronger strength: the pale shape laid so many times, each this strong on the step; the piece this strong on the step (PICK, three shares of a strength, none a number of the game: the plan asks a puff the player sees and names no strength, game-plan/boss-cards/LA1-borderland-keep.md l.37; shown beside S on assets-src/fx-ogre/proof's strength sheet). */
   strongTimes: 2, strongPale: 1, strongPiece: 0.8,
+  /**
+   * W, the pale shape's colour warmed: LAND 1'S OWN EARTH as the floors' builder measured it on the drawn floor (its dense earth, 173, 135, 64:
+   * src/world/floors/look.ts l.118), made lighter evenly in its three colours (so not toward white) until its red is the pale colour's red. PICK: the
+   * lightest such colour of which no part is over T's pale colour, so that laid by T's own shares it is nowhere stronger than T. A colour of the look, not a
+   * number of the game; the Ogre stands in land 1 alone (game-plan/boss-cards/LA1-borderland-keep.md l.37).
+   */
+  warm: 0xe8b556,
   clods: 5, clodFrom: 0.3, clodTo: 1.5, clodSpread: 0.12, clodSize: 0.075, clodLeast: 0.6, clodHop: 0.35, clodGone: 0.85, clodColour: 0x4e3d2a, clodAlpha: 0.95,
 } as const;
 
@@ -104,17 +115,18 @@ export function ogreDust(book: FrameBook, way: OgreDustWay, step: OgreStep, t0: 
   const thick = 1 - clamp01(t / D.thickTo);
   const fade = t <= D.fadeFrom ? 1 : 1 - (t - D.fadeFrom) / (1 - D.fadeFrom);
   const bx = boot.x - boot.wx * r * D.back * out, by = boot.y - boot.wy * r * D.back * out * D.flat - r * D.rise * out;
-  if (way === 'R' || way === 'S' || way === 'T') {
+  if (way === 'R' || way === 'S' || way === 'T' || way === 'W') {
     // strongest on the step, thinned evenly to nothing by its end; never wider than his two boots; the rim soft from the first tick (the piece's own alpha)
     const left = 1 - t, wide = r * D.ruledWide * mix(D.ruledBorn, 1, out);
     for (const [name, share] of [[THICK, thick], [THIN, 1 - thick]] as const) {
       const f = book(name);
       if (!f || !(share > 0)) continue;
       const w = Math.min(wide, f.wL), h = (w * f.hL) / f.wL, sx = mirror ? -w : w;
-      const times = way === 'T' ? D.strongTimes : 1, pale = way === 'T' ? D.strongPale : D.ruledPale;
+      const strong = way === 'T' || way === 'W';
+      const times = strong ? D.strongTimes : 1, pale = strong ? D.strongPale : D.ruledPale;
       const pieceIn = way === 'R' ? 1 : clamp01((t - D.ruledPieceFrom) / (D.ruledPieceBy - D.ruledPieceFrom));
-      if (sink.shapeOf) for (let i = 0; i < times; i++) sink.shapeOf(name, bx, by, sx, h, 0, D.pale, pale * share * left, 0.5, 0.5);
-      if (pieceIn > 0) sink.picture(name, bx, by, sx, h, 0, WHITE, (way === 'T' ? D.strongPiece : D.ruledPiece) * share * left * pieceIn, 0.5, 0.5);
+      if (sink.shapeOf) for (let i = 0; i < times; i++) sink.shapeOf(name, bx, by, sx, h, 0, way === 'W' ? D.warm : D.pale, pale * share * left, 0.5, 0.5);
+      if (pieceIn > 0) sink.picture(name, bx, by, sx, h, 0, WHITE, (strong ? D.strongPiece : D.ruledPiece) * share * left * pieceIn, 0.5, 0.5);
     }
     if (way === 'R' && t < D.ruledClodGone) {
       const spent = t / D.ruledClodGone, o = thrown(spent), back = Math.atan2(-boot.wy, -boot.wx);

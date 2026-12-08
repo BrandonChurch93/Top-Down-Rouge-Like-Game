@@ -1,0 +1,9 @@
+{
+  "what": "The rides of the stills 'a foe standing on the pillar's shadow' and 'the knight on the pillar's shadow' (courtyard-still.mjs --on-shadow foe, --on-shadow knight; courtyard-ride.ts, rideToFoeOnShadow, rideOntoShadow), for the lead's ruling of Dec 7, 2026, 11:18 AM MT, condition 2. THE FOE: after the still's own ride toward the pillar the knight rides the crowd's closer ring (courtyard-crowd-closer.json: the crowd's own round then runs over the pillar) until a foe's feet stand on the shadow's oval inside the view, his own do not and the whole oval is in the view, or 'capS' of the rules' clock. THE KNIGHT: from the start to a place 'offL' beside the pillar on its own line across the screen ('side' -1 its left, 1 its right; reached within 'nearL'), then straight at the pillar until his own feet stand on the oval. 'inner': the share of the oval's half sides the feet must stand within, so that they are clear of its soft rim; the pillar's own body of the rules keeps every body off the oval's middle, so the feet can stand on its two ends alone. Every value is the rider's way or the still's own measure; none is a number of the game.",
+  "capS": 80,
+  "side": 1,
+  "offL": 3,
+  "nearL": 0.1,
+  "seconds": 20,
+  "inner": 0.93
+}

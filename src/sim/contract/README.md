@@ -145,6 +145,8 @@ The hash (`hashState`) covers the whole state but `log`; an object by its keys i
 
 `stubs.ts` holds a stub of every module: it does nothing but keep the state valid (a spawned body is in the list, a queue asked to open is taken off, a boss warning is over at once and the last marks Clear, so a run of stubs reaches Victory). No stub draws a random number.
 
+**A stub beside its real module.** A test of one module rides the others as stubs, so where a stub answers otherwise than the real module a fault is green on the stub and wrong in the game. `tests/sim/integration/stub-beside-real.test.ts` sets the two side by side, call by call: each field of an answer is the same on both or named there with its reason. `enemies.spawn` so far: the stub gives the body's number, name, form, owner and place as asked, its clocks and flags, copies `SpawnRequest.parent` to `Enemy.parent` and tells `enemySpawned`, as the real one; it reads no body of the data, so it says no role, no class and no size, gives the ask's multiplier as the health, bears a name the data does not hold, moves no body to a free place and draws no stream. A test that needs a body's size or health lays the real enemies.
+
 A test of your module:
 
 ```ts
@@ -877,6 +879,18 @@ The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows:
 - Held by `tests/sim/contract/enemies-promised.test.ts` (3 tests; red first by tsc: 5 lines with no such word). The clauses of the count itself (the tell, the birth, the drop) are the enemies' to hold, on their own casts; the director's two caps are the director's.
 - Who does what: the enemies fill it; the director moves its stand-in to it, red first, once the word is on a main.
 
+### A blow that is told and not yet laid: `EnemiesModule.toldBlows` (Dec 7, 2026, 7:36 PM MT; the lead's order of 7:19 PM MT on his ruling of 7:14 PM MT; the signature as the boss builder read it by mail at 7:19 PM MT)
+
+The boss's way-out check counts a guard's blow to come from the first frame of its tell (`ENEMIES-behaviours.md` l.37 and l.39, `ENEMIES-bosses.md` l.144 and l.485). A regular's card that lays no mark in its tell (a Hook, a Cut-in, a Shield Shove) lays its hazard only when the tell ends, so a check that reads `state.hazards` alone does not see it. The word says it before it is laid, so the boss reads no bag of a body's `ai`.
+
+- `toldBlows?(state: State, ctx: Ctx): readonly ToldBlow[]` on `EnemiesModule` and `ToldBlow { ownerId, shape, liveAt, endAt }` (`modules.ts`): for each body of the enemies' (not gone, no part) that stands in the tell of a card whose strike will lay a hurting hazard not yet in `state.hazards`, the very hazard that strike will lay: its maker (`Hazard.ownerId`), its shape, its `liveAt` and its `endAt`.
+- Not in it: a body that moves, strikes or recovers; a body whose card lays its mark in the tell (that hazard stands in the list in the phase `tell`, and an entry would count it twice); a tell that lays nothing that hurts. No such body: an empty list.
+- What befalls a body in its tell (`ENEMIES-behaviours.md` l.28): one that dies has no entry from that step; one that is frozen keeps its entry, with `liveAt` and `endAt` as the strike will then be laid, the thaw counted in by `Enemy.stunUntil` from after the enemies' move of the tick it is asked on (the enemies' word of 7:38 PM MT; it holds while no later hand moves `stunUntil`); a flinch, a hit or a root changes no entry.
+- The cards in it, as the enemies name them: the Hook, the Cut-in, the Shield Shove; the Plunderer's Back Kick and the Splitter's Shell Snap of a body they lay no mark for; the Skirmisher's Single Bolt and the Toad's Acid Glob. Two shapes are wider than the hazard's after the move of its first live tick: a lane (the Cut-in) is the card's whole lane as laid; a shot is one entry a ray, the whole ground the ray's shot crosses, so one `ownerId` may stand more than once.
+- Reads only; draws no stream; asked twice on one tick it answers the same. Optional; absent is an empty list. The stub holds none.
+- Held by `tests/sim/contract/enemies-told-blows.test.ts` (4 tests; red first by tsc: 7 lines with no such word). The clauses of the list itself (who is in it, the three of l.28, each against the hazard that is laid in the end) are the enemies' to hold on their own cards; the reading of it in the way-out check is the boss's.
+- Who does what: the enemies fill it; the boss reads it guarded (`blowsOf`), leaving out an entry whose `ownerId` is the fight's own body.
+
 ### A told facing side: the input `face`, `Rider.faceTold` (Dec 4, 2026, 11:49 AM MT; R101, the lead's order of 9:56 AM MT; the screens' builder's yes of 11:39 AM MT to the shape and the names)
 
 `game-plan/GAME-PLAN-systems.md` l.93 (D4): "Option, off by default: on a computer or controller, the mouse or right stick sets the facing for forward weapons only. Everything else still aims itself. When the right stick is let go, facing follows the riding direction again." The settings are `mouse_control_mode` = `face` and `right_stick_facing` (`GAME-PLAN-settings.md` l.49, l.51, l.279). Both ride ONE input.
@@ -1376,6 +1390,7 @@ The contract said "No rule reads the list". One rule now does: the Fae Glamour c
 - The sentence of `world.ts` is held by `tests/sim/contract/world-stone-ways.test.ts` ((C), 4 tests of its 12). Red first: 3 of 12 (e8c50ab6).
 - PICK (the lead's yes of 6:01 PM MT; the sentence of `src/contracts/world.ts` at `shape`; `BALANCE-weapons.md` l.703): `arc` 0 reads both as not told and as nought, since on the tick of a turn there is no trace to lay. To undo: a second word of the item, which is a key and the lead's.
 - The name stands as `sinceTurn` (the lead, 6:01 PM MT): `Hazard.flown` already means another length.
+- WHO OWES THE WORD (the lead's ruling of Dec 7, 2026, 10:37 AM MT, on the weapons helper's finding of 10:33 AM MT; a sentence, no rule and no hash moved): a shape in flight laid as a circle at its place owes it on every tick it is listed; a shape in flight laid as a capsule (the piece it flew on this tick: an arrow, a hatchet) says none, since its two ends tell its way on the tick. The guard `sinceTurnStrays` stands as it was: it lets a flown circle that says none, and a flown capsule that says the word. That every weapon's flown circle says it is held on the weapons' side, by the weapons' own test of the keep of the word.
 
 
 ### A helper its boss sends, and one it stands still: `Enemy.goTo`, `harmlessUntil`, `pausedUntil` (Dec 6, 2026, 9:02 PM MT; OWED O297, ASKS N5 and N6, the boss roles builder's ask; the lead's yes of 9:00 PM MT)
@@ -1457,3 +1472,16 @@ The plan: `ENEMIES-behaviours.md` l.717 to l.719 (the tougher forms from level 6
 - IT IS A PART OF THE STATE: the hash moves with it. THIS CUT MOVES NOTHING: nobody writes either word yet, the contract's stub spawn copies nothing, and `tougher(state, ctx)` stands as it was. The rev that FILLS it (the enemies builder's, with the director's schedule) moves the state of the levels from 6 on, and the stored rides of those levels are made anew with that rev.
 
 How it is held: `tests/sim/contract/tougher-word.test.ts` (6 tests; red first `3d453d7d`: 1 failed of 6, and 11 lines of tsc with no such word): each word stands in its own interface as an optional `true`, once, and no flag of two values; absent on an asking and on a body, both read as plain; the stub copies nothing and the state is as with a plain asking; written, the hash moves and comes back; through a save whole; `false` is no value of either (tsc).
+
+### The sign of a barrier's id: `isBarrierId`, and the stub field's ids (Dec 7, 2026, 1:53 PM MT; the lead's ruling of 1:43 PM MT on my finding of 1:40 PM MT)
+
+The plan: `ENEMIES-bosses.md` l.161 ("When a boss dies, everything it made is cleared at once"). The fault it answers: the real field's barrier ids fall from -1 (`src/sim/field/barriers.ts`, `nextId`, its own pick since Dec 3: a solid of a cell or a pillar has an id of zero or more, so no id under zero is a solid's); this folder's stub field gave ids that ROSE from 1; and the contract promised no sign. Five signatures of the boss kept -1 for "no barrier" and read `solid >= 0` as "there is one" (`breaker-la3.ts`, `breaker-la7.ts`, `breaker-la8.ts`, `marksman-la2.ts`, `marksman-la4.ts`). Their tests ride the stub and were green; on the real field each read said "none" of a barrier that stood. Seen on the real loop by the bed's probes: in LA7.2 the Boggart's stone was never hauled and a second was planted beside it; in LA3.8 the Colossus's disk was not lowered at his death.
+
+- THE SENTENCE (`types.ts`, over `Barrier`): a barrier's id is UNDER ZERO, the first of a level -1 and each later one lower by one; a solid of the level has an id of zero or more.
+- NONE IS NO NUMBER: a module that keeps a barrier's id and may hold none keeps `undefined` or `null` for none (as `skylord.ts`, `runner.ts`, the lords' frame and the enemies' ridges do), and never reads `id >= 0` as "there is one". -1 is an id: a `lower` of a stand-in -1 would take off the first barrier of the level, whoever raised it.
+- THE READER: `isBarrierId(id)` (`state.ts`), true for an id under zero. For a reader that holds an id of `solidsOf(state)` and asks which kind it is; a holder's own "have I one" is its own `undefined`.
+- THE STUB (`stubs.ts`, `stubField.raise`): the same ids as the real field for the same raises. What the stub does NOT do stands as it was: it moves nothing under the barrier and notes nobody as passing.
+- WHAT MOVES: nothing of the real rules by this cut: the real field stood so already, and no ride on the real modules reads the stub. A test that rides the stub and leans on the sign turns red with it: that is the fault shown, and its cure is in the five files (the boss roles builder's half of the same round). `src/data/MANIFEST.json` does not move.
+- NOT IN THIS CUT, said to the lead: the ORDER of `state.field.barriers`. The real field keeps the list in rising id order, so the barrier laid last stands FIRST; the stub adds at the END, so on the stub the list is in the order laid. Six tests of the boss's folder read the list in the order of the raise.
+
+How it is held: `tests/sim/integration/barrier-id-sign.test.ts` (2 tests; red first `b3bb49ac`: 1 failed of 2, the stub's ids 1 to 10 against the field's -1 to -10): the same raises give the same ids on the stub field and on the real one, each a barrier's by `isBarrierId`, none twice; and no solid of the real field's own list has a barrier's id.
