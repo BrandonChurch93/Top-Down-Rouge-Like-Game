@@ -1,5 +1,49 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T58 ROWS: THE FIRST CUT OF ROUND T58 MADE GREEN IN tests/tools (Dec 7, 2026; written 5:33 PM MT)
+
+The lead's order of 5:27 PM MT: ONE sha over the cut trial/t58-cut1, 4b557790d5103bb5955f4bfdff0d945d3be4b9aa
+(13 pieces over main d84a114e; fetched by its full sha with blob:none, nothing merged), that cures the two red
+files of tests/tools on it (his run of 5:20 PM: 2 files failed, 33 passed; 3 tests failed, 689 passed). Two
+commits over the cut: 9eafdb14 (the row and the list) and this entry. src/data/MANIFEST.json does NOT move;
+no stored ride moves; none recorded. The sha, and the figures on its own tree, stand in the mail.
+
+- (1) tests/tools/git-reads, the walk: src/world/bodies/dev/tougher-level.mjs has a row in GIT_READERS
+  (tools/lib/git-hold.mjs) now, a `not`. READ in the file: the two lines the walk named (l.119, l.140) are
+  `say('show', 0)`, a word to the bodies' own page (draw the picture of this tick), and no call of git. The
+  walk took them because the file also holds the quoted word `git`: it asks git `rev-parse HEAD` (l.72)
+  and `status --porcelain` (l.73), no object by name and no blob. When: by hand, a run a window (the head of
+  the file); no file under tests/ and no script of package.json starts it; tests/world/bodies/
+  tougher-level.test.ts reads the record it left and starts nothing (READ: no child process in that test).
+  The owner (the bodies builder, by the lead's inference and the file's own head) confirmed nothing; no word
+  of his was needed for the row.
+- (2) tests/tools/skips: the list made anew by `node tools/skips.mjs --rows` and the refill of the rounds
+  before (old rows kept by file, kind and name; a note in the head). 137 rows became 135: 1 new, a todo of
+  tests/sim/boss/warlord.test.ts l.1009 ("no guard may cut off the rider's way out"), owner boss_roles_builder
+  READ from the commits of the place, lifts UNKNOWN; 3 gone, the todos of bombardier-ring-wall,
+  warlord-sent-ride and warlord on the guards' turn, by the commits c4286167, 470eb31b and b1f6d54b of the
+  boss roles' piece (READ by their titles).
+- MEASURED on 9eafdb14, clean tree, no run beside (ps read before; this report read beside it), 5:30 to 5:32
+  PM MT: `npx tsc --noEmit -p .` exit 0, 48 s; `npx vitest run tests/tools` exit 0, 35 files passed, 692
+  tests passed, 0 failed, 80 s; `node tools/skips.mjs --check` exit 0, PASS, 135 rows. Before the cure, on
+  the cut itself: skips --check said "RED: 1 new without a row, 3 listed and gone, 0 rows at fault".
+- NOT RUN: npm test whole, the build, pre-push, the step after a push (none asked; no path of src moved by
+  me). Free disk 2,807 MB at 5:32 PM MT, under my 3,072 MB line for a long run.
+- NOT DONE, said: the walk's word rule takes any quoted `show` in a file that calls git; a narrower rule is
+  a change of the gate's tool and not of this rev.
+
+FOR THE BOOK, since the entry of T57 REV 3 (no figure new here):
+- The rows commit a3764925 (one commit over the last cut of T57, d7f73127: 5 places new, 3 gone, 138 rows;
+  tests/tools 35 files, 692 passed, 54 s; tsc 0; MEASURED 12:03 to 12:05 PM MT) landed with round T57 on
+  main d84a114e (the lead, 2:13 PM MT).
+- The brand read on main c1274b26 (mailed 12:46 PM MT; taken 12:48 PM): no place of the game or its pages
+  shows the word or the mark of Perplexity; no picture found that is a drawn logo; the one open place is the
+  opening of the film's With Prompt cut, which the film's addendum settles (the lead's to write).
+- The row of tests/ui/bar-in-strip.test.ts (it.fails): the owner CONFIRMED by screens_helper_3 (his mail of
+  3:22 PM MT); the lead ruled at 3:58 PM MT that the row stays and comes off in that helper's hand-in that
+  turns the clause green (my yes to his deleting that one line stands). Its "lifts" still says UNKNOWN here:
+  not touched in this rev, by the order's "the list made anew by its own script" and nothing else.
+
 ## T57 REV 3 (FOR THE ROUND AFTER T56): REV 2 WITH THE LANDED MAIN OF T56 MERGED UNDER IT (Dec 7, 2026; written 7:28 AM MT)
 
 ONE sha over main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (round T56, landed 7:16 AM MT), held by a merge

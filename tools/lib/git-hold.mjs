@@ -380,6 +380,7 @@ export function codeOf(root, folders = WALKED.folders) {
 }
 
 const BY_HAND = 'a builder\'s own script, run by hand: no file under tests/ and no script of package.json starts it';
+const BY_HAND_TOO = `It is ${BY_HAND} (tests/world/bodies/tougher-level.test.ts reads the record it left, and starts nothing)`;
 const OWN_REPO = 'a test of the holder: it calls git in a repo of its own making under the machine\'s temp folder, and reads texts of its own';
 
 /**
@@ -409,6 +410,10 @@ export const GIT_READERS = [
   { file: 'src/world/bodies/big/dev/prepare.py', not: BY_HAND },
   { file: 'src/world/bodies/big/dev/proof.mjs', not: BY_HAND },
   { file: 'src/world/bodies/dev/flash-in-pack.mjs', not: BY_HAND },
+  // The tougher form's probe of the real level (the bodies builder's, by hand; a run a window): the walk takes
+  // its word `show` for git's because the file also calls git. READ in the file on the first cut of round T58,
+  // 4b557790 (the lead's order of Dec 7, 2026, 5:27 PM MT), and confirmed by no owner yet.
+  { file: 'src/world/bodies/dev/tougher-level.mjs', not: 'its lines with the word `show` are a word to the bodies\' own page (`say(\'show\', ...)`: draw the picture of this tick), and no call of git; git it asks only which commit the tree stands on and whether the tree is clean (`rev-parse HEAD`, `status --porcelain`): no object by name, no blob. ' + BY_HAND_TOO },
   { file: 'src/world/marks/dev/aura-floors.py', not: BY_HAND },
   { file: 'src/world/marks/dev/proof.mjs', not: BY_HAND },
   { file: 'src/world/sheets/dev/closer.py', not: BY_HAND },
