@@ -22,6 +22,149 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 145: HOW OFTEN A BOSS'S ROW CHANGES, COUNTED IN THE RULES ALONE ON THE STORED AND THE JUDGED RIDES: OFTEN; AND THE LINE ON THE SLIDE; NO SHEET, NOTHING BUILT INTO THE GAME (Dec 8, 2026; written 12:20 AM MT, clock read 12:20:46 AM)
+
+THE ORDER: the lead, Dec 7, 11:40 PM MT: "HOW OFTEN A BOSSS ROW CHANGES, counted in the rules alone on the
+stored and judged rides that hold a boss fight: for each fight how many times a status mark of the boss
+begins or ends, and the shortest time between two changes, with the rides named"; 11:51 PM MT: "(1) MARKS
+145, the count, YES as your pick ... (4) ONE LINE MORE in the report of MARKS 145, no sheet, nothing built:
+your way (c) of MARKS 142, the row as now with the move drawn as a short slide: what it would cost to build,
+how many steps of the games clock you would give it, and what it does under Reduce Motion." MARKS 144
+(2cd6433d) is under it: a look in no round, NOT TAKEN.
+
+THE ANSWER IN ONE LINE (STATED, see below why not MEASURED): a boss's row changes OFTEN. In 30 fights of 15
+rides, 1,799 s with a boss's body: 387 marks begin and 323 end, at 690 moments: one moment every 2.6 s on
+the mean; the middle time between two moments is 0.60 s; 444 of the 660 times between two moments are under
+1 s and 81 under 0.1 s; the shortest is ONE TICK (0.02 s), in 8 of the 30 fights. A mark stands in the row
+on 92.6 in 100 of the ticks. 490 of the 690 moments MOVE a mark that stays in the row as it is laid now
+(the half step of MARKS 142): none in the 8 fights whose row never held more than one mark (Bleed alone,
+the rider with no upgrades at his first boss), and in the 22 fights whose row held two or more: 490 moves
+in 812 s, one every 1.7 s.
+
+WHAT WAS BUILT, red first, four commits over 2cd6433d:
+- `f15371f6` RED (0 passed / 5 failed / 0), `ad2cff2b` GREEN (5 / 0 / 0): `src/world/marks/dev/row-changes.ts`,
+  `rowWatch`: handed what a body shows tick by tick it counts the marks of the row (the five, by
+  `statusRowOf`) that begin and that end, the moments (a tick with one change or more), the fewest ticks
+  between two moments with the two ticks, the MOVES (a moment at which a mark that stays stands at another
+  place of the row laid about its middle), the most marks at once, and apart the marks a body that is no
+  longer there took with it. `tests/world/marks/status-row-changes.test.ts`, 5 clauses, on rows written by
+  hand. It types no number of the game.
+- `ea3cd46d`: `src/world/marks/dev/boss-row-count.mjs`: plays every ride of `replays/` and `judged/` headless
+  on the rules of this tree, READ ONLY, from its whole stored start with its stored inputs (a replay the
+  rules have left is refused); no picture, NO RIDE STORED and none changed. After each step in which the
+  world moved, the body of the fight that stands (`BossFight.enemyId`) is looked up and what it shows
+  (`Enemy.shown`) is handed to the counter. Beside it a second way: the rules' own events `statusLaid` on
+  that body, of the five.
+- `2274ff4c`: A RED OF MY OWN LIST, MENDED. The list on `ea3cd46d` was 212 files, 3,550 passed / 1 failed /
+  0 skipped: `tests/world/marks/limits.test.ts`, "status-row-changes.test.ts names its limit": my new test
+  file set a limit of its own number and did not import the folder's. The fault was the file's, not the
+  guard's, and no time-limit red: it now imports `READ_LIMIT_MS` from `./limits`; no clause changed.
+
+MEASURED on the tree of `2274ff4c`, each alone and niced, nothing beside it on the machine:
+the list, 212 files, 3,551 passed / 0 failed / 0 skipped, 199.99 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 5,723 MB before the list. NOT RUN: the whole `npm test`.
+
+HOW THE COUNT WAS MADE, AND WHY ITS FIGURES ARE STATED:
+- RUN, alone and niced: `node src/world/marks/dev/boss-row-count.mjs --out out/work/marks/run/m145-rides.json`,
+  all 17 rides, exit 0, about 18 minutes, on the tree of `ad2cff2b` with the tool as it then stood. The lines
+  of the marks that begin again were added to the tool after that run; one ride
+  (`judged/la1-1-none-seed-20261203-wide.json`) was then played again with the tool as committed, exit 0, and
+  every figure of its two fights was the same as in the run of all. The column "began again" of the table
+  below, for the other rides, was read from the run's own file by a hand's script of the same rule; for that
+  one ride the tool's own lines say the same (12 and 3; 16 and 3).
+- HELD BY TWO WAYS: in each of the 30 fights the rules' own events `statusLaid` on the boss's body, of the
+  five, are as many as the marks the counter says begin (387 of 387). And 387 less 323 is 64: 63 marks went
+  with the body at the fight's end and 1 was still shown at a ride's last step (a ride that ends in the
+  knight's death in the fight).
+- STATED, not MEASURED: the counter is held by a test; NO TEST HOLDS A RIDE'S FIGURE (a ride is 70 s of a
+  machine and its figures move with every new record of the rides). The stored rides were PLAYED here by
+  this tool, read only; none was stored.
+- NOT COUNTED: a fight's helpers and parts (the body the bar is of alone); the stacks of a mark (the pips);
+  the warning before the body stands; whether the body was in the window; what the row OVER a foe does.
+- WHOSE RIDES: bots' rides, not a player's: 11 of the 15 by the rider with no upgrades, 4 by the rider with
+  all. Which weapons a ride holds decides the marks: a ride with one status weapon shows one mark that goes
+  and comes; the rides with several show the row at its busiest.
+
+THE COUNT, a fight a line (the step rate is the data's, 60 a second; "moves": moments at which a mark that
+stays is laid elsewhere in the row as now; "began again": a mark that had ended and began again):
+
+| ride | fight, boss | s with its body | begin / end | moments | moves | most at once (marks seen) | shortest s between two moments (ticks) | middle s | began again / within 0.25 s |
+|---|---|---|---|---|---|---|---|---|---|
+| `replays/la1-1-all-seed-0.json` | 1, Giant Boar Raider | 14.3 | 5 / 3 | 8 | 5 | 2 (bleed, chill) | 0.05 (3) | 0.58 | 3 / 0 |
+| `replays/la1-1-all-seed-0.json` | 2, Siege-Breaker Ogre | 18.4 | 9 / 5 | 14 | 13 | 4 (bleed, burn, chill, rot) | 0.07 (4) | 0.58 | 5 / 1 |
+| `replays/la1-1-death-revive.json` | none: the ride ends before a boss stands | | | | | | | | |
+| `replays/la1-1-death.json` | none: the ride ends before a boss stands | | | | | | | | |
+| `replays/la1-1-none-seed-0.json` | 1, Giant Boar Raider | 52.3 | 9 / 7 | 16 | 15 | 2 (bleed, chill) | 0.37 (22) | 1.30 | 7 / 0 |
+| `replays/la1-1-none-seed-0.json` | 2, Siege-Breaker Ogre | 30.8 | 11 / 8 | 19 | 18 | 3 (bleed, chill, rot) | 0.20 (12) | 0.71 | 8 / 0 |
+| `replays/la1-5-all-seed-0.json` | 1, Powder-Badger | 27.6 | 9 / 7 | 16 | 9 | 2 (bleed, chill) | 0.05 (3) | 0.63 | 7 / 1 |
+| `replays/la1-5-all-seed-0.json` | 2, Battlement Gargoyle | 24.4 | 11 / 8 | 19 | 18 | 3 (bleed, chill, rot) | 0.15 (9) | 0.58 | 8 / 0 |
+| `replays/la1-5-all-seed-0.json` | 3, Siege-Breaker Ogre (stronger form) | 18.2 | 3 / 1 | 4 | 3 | 3 (bleed, chill, rot) | 0.75 (45) | 1.08 | 0 / 0 |
+| `replays/la7-5-all-seed-0.json` | 1, Lantern Courtier | 67.5 | 9 / 7 | 16 | 15 | 2 (bleed, chill) | 0.17 (10) | 1.48 | 7 / 1 |
+| `replays/la7-5-all-seed-0.json` | 2, Hob Horse-Thief | 37.0 | 9 / 7 | 16 | 13 | 2 (bleed, chill) | 0.08 (5) | 0.62 | 7 / 0 |
+| `replays/la7-5-all-seed-0.json` | 3, Spore Duchess | 45.5 | 13 / 10 | 23 | 20 | 3 (bleed, chill, rot) | 0.02 (1) | 0.57 | 10 / 2 |
+| `judged/la1-1-none-seed-20261202-ipad.json` | 1, Giant Boar Raider | 138.5 | 8 / 7 | 15 | 0 | 1 (bleed) | 0.28 (17) | 1.65 | 7 / 0 |
+| `judged/la1-1-none-seed-20261202-ipad.json` | 2, Siege-Breaker Ogre | 43.5 | 4 / 2 | 6 | 5 | 2 (bleed, chill) | 0.48 (29) | 1.55 | 2 / 0 |
+| `judged/la1-1-none-seed-20261202-phone-sideways.json` | 1, Giant Boar Raider | 138.1 | 13 / 12 | 25 | 0 | 1 (bleed) | 0.03 (2) | 3.30 | 12 / 1 |
+| `judged/la1-1-none-seed-20261202-phone-sideways.json` | 2, Siege-Breaker Ogre | 59.9 | 2 / 0 | 2 | 1 | 2 (bleed, rot) | 6.13 (368) | 6.13 | 0 / 0 |
+| `judged/la1-1-none-seed-20261202-phone-upright.json` | 1, Giant Boar Raider | 133.3 | 9 / 8 | 17 | 0 | 1 (bleed) | 0.22 (13) | 4.43 | 8 / 1 |
+| `judged/la1-1-none-seed-20261202-phone-upright.json` | 2, Siege-Breaker Ogre | 50.5 | 9 / 7 | 16 | 13 | 2 (bleed, chill) | 0.02 (1) | 0.93 | 7 / 0 |
+| `judged/la1-1-none-seed-20261202-wide.json` | 1, Giant Boar Raider | 133.8 | 7 / 6 | 13 | 0 | 1 (bleed) | 0.03 (2) | 5.50 | 6 / 2 |
+| `judged/la1-1-none-seed-20261202-wide.json` | 2, Siege-Breaker Ogre | 46.9 | 5 / 3 | 8 | 5 | 2 (bleed, chill) | 0.42 (25) | 0.85 | 3 / 0 |
+| `judged/la1-1-none-seed-20261203-phone-upright.json` | 1, Giant Boar Raider | 17.2 | 21 / 18 | 37 | 34 | 3 (bleed, rot, shock) | 0.02 (1) | 0.44 | 18 / 5 |
+| `judged/la1-1-none-seed-20261203-phone-upright.json` | 2, Siege-Breaker Ogre | 15.3 | 20 / 16 | 34 | 32 | 4 (bleed, burn, rot, shock) | 0.02 (1) | 0.40 | 16 / 3 |
+| `judged/la1-1-none-seed-20261203-wide.json` | 1, Giant Boar Raider | 18.5 | 15 / 13 | 26 | 24 | 3 (bleed, rot, shock) | 0.03 (2) | 0.58 | 12 / 3 |
+| `judged/la1-1-none-seed-20261203-wide.json` | 2, Siege-Breaker Ogre | 17.1 | 20 / 16 | 34 | 32 | 4 (bleed, burn, rot, shock) | 0.02 (1) | 0.42 | 16 / 3 |
+| `judged/la1-10-all-seed-20261203-ipad.json` | 1, Skull-Banner Warchief (stronger form) | 18.1 | 22 / 19 | 39 | 37 | 4 (bleed, burn, rot, shock) | 0.02 (1) | 0.38 | 18 / 2 |
+| `judged/la1-10-all-seed-20261203-ipad.json` | 2, Siege-Breaker Ogre (stronger form) | 13.9 | 19 / 16 | 34 | 33 | 4 (bleed, burn, rot, shock) | 0.02 (1) | 0.20 | 15 / 4 |
+| `judged/la1-10-all-seed-20261203-ipad.json` | 3, Castellan Vane | 56.2 | 71 / 69 | 131 | 130 | 5 (bleed, burn, chill, rot, shock) | 0.02 (1) | 0.26 | 66 / 1 |
+| `judged/la1-5-none-seed-20261202-ipad.json` | 1, Powder-Badger | 126.0 | 11 / 10 | 21 | 0 | 1 (bleed) | 0.27 (16) | 3.00 | 10 / 0 |
+| `judged/la1-5-none-seed-20261202-phone-sideways.json` | 1, Powder-Badger | 74.5 | 9 / 8 | 17 | 0 | 1 (bleed) | 0.03 (2) | 3.00 | 8 / 1 |
+| `judged/la1-5-none-seed-20261202-phone-upright.json` | 1, Powder-Badger | 123.8 | 12 / 11 | 23 | 0 | 1 (bleed) | 0.05 (3) | 3.39 | 11 / 1 |
+| `judged/la1-5-none-seed-20261202-wide.json` | 1, Powder-Badger | 119.0 | 12 / 11 | 23 | 0 | 1 (bleed) | 0.30 (18) | 2.70 | 11 / 0 |
+| `judged/la1-5-none-seed-20261202-wide.json` | 2, Battlement Gargoyle | 119.3 | 10 / 8 | 18 | 15 | 2 (bleed, rot) | 0.03 (2) | 1.10 | 8 / 3 |
+
+THE MOST: `judged/la1-10-all-seed-20261203-ipad.json`, fight 3, Castellan Vane (the land's lord, the rider
+with all upgrades): 140 changes at 131 moments in 56.2 s, 2.3 moments a second, 130 of them moves, all five
+marks seen. THE LEAST: `judged/la1-1-none-seed-20261202-phone-sideways.json`, fight 2: 2 marks begin in 59.9 s.
+A SECOND FIND, not asked: MARKS BLINK. 316 times a mark that had ended began again; 35 of them within a
+quarter second, in 17 of the 30 fights, and 10 after one to three ticks: a status runs out a moment before
+the next blow lays it again. That is the rules' and is drawn truly; in the row as now each such blink is
+two half steps of every mark beside it; with kept places it is one mark that blinks where it stands.
+
+WHAT IT MEANS FOR THE THREE WAYS (my leaning of MARKS 143 hung on this: "kept if a boss's row changes
+often, as now if seldom"):
+- AS NOW (the row about its middle): with two or more marks the row steps sideways every 1.7 s on the mean
+  and at the worst more than twice a second. By the kinds of kit/FAULTS.md: motion that stutters, and
+  flicker or pop; NOT SEEN in motion by me (no film made), reckoned from the count and the stills of MARKS 142.
+- KEPT PLACES (MARKS 143): no mark ever moves; the cost stays what the sheets show (a hole, a row askew of
+  the bar's middle; with the strip a slab). MY PICK, the lead's to rule and Brandon's to refuse: KEPT PLACES
+  under a boss's bar, bare (the lead recommends no strip), because the count says the row is never still.
+- THE SLIDE, the lead's point (4), way (c) of MARKS 142, NOTHING BUILT:
+  WHAT IT WOULD COST: the marks' painter keeps nothing from one picture to the next, so the slide needs a
+  word from whoever lists the row: the tick the row last changed and the row before it (as the scene gives
+  `since` and `sinceBefore` for the mount's flip). Over a foe that is a line for kit/REQUESTS.md to the
+  scene's builder; under a boss's bar it is the UI's, where the row is not built yet (the THIRD LINE at the
+  head of this report). My side: about an hour, red first (each staying mark laid between its old place and
+  its new by the share of the time gone), and a sheet of steps; the scene's and the UI's side is theirs to
+  say (UNKNOWN).
+  HOW MANY STEPS: 6 steps of the game's clock, read by name from `facing_flip_s` (game-plan/BALANCE-feel.md
+  l.520, 0.10 s, "Visual horizontal squash-flip time (0 under Reduce motion)"): the plan's one short time of
+  a thing that changes sides; a time of its own would be a new number of the plan, Brandon's. PICK.
+  UNDER REDUCE MOTION: no slide; the marks step at once, as now (the plan's own rule for that time: 0 under
+  Reduce motion; GAME-PLAN-settings.md l.37 and its list from l.91). So a player with Reduce Motion keeps
+  the fault whole.
+  WHAT THE COUNT SAYS OF IT: 81 of the 660 times between two moments are under 0.1 s, so about one slide in
+  eight would be cut by the next change before it ends and must start again from where the mark is drawn (a
+  second word from the lister, or a jump); and with a move every 1.7 s the row would still wander, softer.
+  The slide softens the fault and does not cure it; kept places cure it with and without Reduce Motion.
+  I do not pick the slide.
+
+NOT DONE: no sheet (none ordered); no film; nothing built into the game; the rides of a player (none
+stored); lands 2 to 6 and 8 (no stored ride); a twin fight; a cure of the blink (the rules', and none
+proposed). The GPU: nothing drawn. The whole `npm test` NOT RUN.
+
+TAKES: 0 made, 0 kept. No picture generated.
+
 ## MARKS 144: KEPT PLACES WITH THE OFFERED STRIP OF THE FIVE PLACES, IN TWO TONES, BESIDE KEPT BARE AND THE ROW AS NOW; ONE SHEET, NO CODE CHANGED; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:46 PM MT, clock read 11:46:25 PM)
 
 THE ORDER: my own row, named to the lead at 11:37 PM MT; the lead, 11:40 PM MT: "MARKS 144 YES as you name it.
