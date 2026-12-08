@@ -29,11 +29,21 @@
 //    go: it holds no hand. A test that needs a death's drop lays the real enemies and the real field.
 //  - NAMED: the stub takes a part ('part') off the field as any body; the real enemies leave a part of their
 //    own to its holder's hand (their pick, src/sim/enemies/index.ts, kill).
+//
+// FIELD.RAISE AND THE FIELD'S STEP 15: WHO PASSES A BARRIER (THE READ, F2; the real ones: src/sim/field/
+// barriers.ts, raiseBarrier, barriersStep; the contract's sentence: types.ts, Barrier, "a body or the knight
+// that overlaps it at the raise passes it until he is once clear of it").
+//  - THE SAME: a barrier laid to be passed until clear holds the list of who passes, always (empty where
+//    nobody lies in it): the bodies that lie in it in the list's order, then the knight; a body that is gone
+//    is not noted; who touches its edge and no more does not lie in it; a barrier not laid so holds no list;
+//    in step 15 a body that is gone or once clear of it, and the knight once clear of it, pass it no longer.
+//  - NAMED (THE READ, F1 and F3): the order of the list of barriers and what lies under a new one (the gems,
+//    the coins, the props, which the real field moves) are not held here.
 // No number of the game is typed: the lengths are the knight's own body and the share is a setting of the
 // plan. This file is not about the view: its beds are laid at a view of 1 by name (ZOOM_NONE).
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { RULE_STREAMS, ZOOM_NONE, buildModules, makeFixture, stubModules } from '../../../src/sim/index';
+import { RIDER_PASSING, RULE_STREAMS, ZOOM_NONE, buildModules, makeFixture, solidCircle, stubModules } from '../../../src/sim/index';
 import type { Departure, Enemy, EnemyForm, Fixture, Modules, RemoveHow, SimEvent } from '../../../src/sim/index';
 import { readLimit } from './limits';
 
@@ -50,6 +60,8 @@ const OFF = 6;
 const BODY = settingNumber('rider_body_radius_L');
 /** A share of the plan for the ask's multiplier, so that the multiplier and a health are told apart. */
 const SHARE = settingNumber('revive_health');
+/** A length of time of the plan, for a barrier's `until`: any setting in seconds serves. */
+const A_WHILE_S = settingNumber('victory_settle_s');
 /** The name the tests of every module ask of the stub, which the data does not hold. */
 const NO_BODY = 'none';
 
@@ -267,5 +279,90 @@ describe('enemies.remove: the stub beside the real module', () => {
     const [stub, real] = BEDS.map((b) => left(b.modules(), 'helper', removed('faded')));
     expect(real!.e.gone).toBe(true);
     expect(stub!.e.gone).toBe(real!.e.gone);
+  });
+});
+
+/** Where a barrier is asked: a round one over the knight and a body beside him, one that touches the knight's edge and no more, one clear of all. */
+type Where = 'over' | 'edge' | 'clear';
+/** What is done between the raise and the reading. */
+type Then = 'nothing' | 'step' | 'knightLeavesThenStep' | 'bodyGoesThenStep';
+
+type Passed = { has: boolean; passing: readonly number[]; body: number };
+
+/**
+ * The same on a fresh bed: a helper to the knight's right, gone before the raise where `gone` says so; a
+ * round barrier asked `where`, with `pass` as its passUntilClear (absent where undefined); then `then`.
+ */
+function passed(modules: Modules, where: Where, pass: boolean | undefined, then: Then = 'nothing', gone = false): Passed {
+  const f = bed(modules);
+  const at = f.state.rider.pos;
+  const e = f.modules.enemies.spawn(f.state, f.ctx, { body: aBody(f), form: 'helper', pos: { x: at.x + OFF * BODY, y: at.y }, hpMult: SHARE, hp: null, slot: NO_SLOT });
+  e.gone = gone;
+  const far = OFF * OFF * BODY;
+  const shape = where === 'over' ? solidCircle(at.x, at.y, (OFF + OFF) * BODY)
+    : where === 'edge' ? solidCircle(at.x - (BODY + BODY), at.y, BODY)
+    : solidCircle(at.x - far, at.y, BODY);
+  const until = f.state.clock.tick + f.ctx.ticks(A_WHILE_S);
+  const id = f.modules.field.raise!(f.state, f.ctx, { shape, until, owner: 'boss', ...(pass === undefined ? {} : { passUntilClear: pass }) });
+  if (then === 'knightLeavesThenStep') f.state.rider.pos = { x: at.x, y: at.y + far };
+  if (then === 'bodyGoesThenStep') e.gone = true;
+  if (then !== 'nothing') f.modules.field.cleanUp(f.state, f.ctx);
+  const barrier = (f.state.field.barriers ?? []).find((b) => b.id === id)!;
+  return { has: 'passing' in barrier, passing: barrier.passing ?? [], body: e.id };
+}
+
+describe('field.raise and step 15, who passes a barrier: the stub beside the real field', () => {
+  it('a barrier laid to be passed over a body and the knight notes the body, then the knight, on both', () => {
+    const [stub, real] = BEDS.map((b) => passed(b.modules(), 'over', true));
+    expect(real!.passing).toEqual([real!.body, RIDER_PASSING]);
+    expect(stub!.passing).toEqual(real!.passing);
+  });
+
+  it('a barrier laid to be passed where nobody lies holds an empty list, on both', () => {
+    const [stub, real] = BEDS.map((b) => passed(b.modules(), 'clear', true));
+    expect({ has: real!.has, passing: real!.passing }).toEqual({ has: true, passing: [] });
+    expect({ has: stub!.has, passing: stub!.passing }).toEqual({ has: real!.has, passing: real!.passing });
+  });
+
+  it('a barrier asked with no word of passing holds no list, on both', () => {
+    const [stub, real] = BEDS.map((b) => passed(b.modules(), 'over', undefined));
+    expect(real!.has).toBe(false);
+    expect(stub!.has).toBe(real!.has);
+  });
+
+  it('a barrier asked not to be passed holds no list, on both', () => {
+    const [stub, real] = BEDS.map((b) => passed(b.modules(), 'over', false));
+    expect(real!.has).toBe(false);
+    expect(stub!.has).toBe(real!.has);
+  });
+
+  it('a knight who touches its edge and no more does not pass it, on both', () => {
+    const [stub, real] = BEDS.map((b) => passed(b.modules(), 'edge', true));
+    expect({ has: real!.has, passing: real!.passing }).toEqual({ has: true, passing: [] });
+    expect({ has: stub!.has, passing: stub!.passing }).toEqual({ has: real!.has, passing: real!.passing });
+  });
+
+  it('a body that is gone at the raise is not noted, on both', () => {
+    const [stub, real] = BEDS.map((b) => passed(b.modules(), 'over', true, 'nothing', true));
+    expect(real!.passing).toEqual([RIDER_PASSING]);
+    expect(stub!.passing).toEqual(real!.passing);
+  });
+
+  it('step 15: who still lies in it passes it still, on both', () => {
+    const [stub, real] = BEDS.map((b) => passed(b.modules(), 'over', true, 'step'));
+    expect(real!.passing).toEqual([real!.body, RIDER_PASSING]);
+    expect(stub!.passing).toEqual(real!.passing);
+  });
+
+  it('step 15: the knight once clear of it passes it no longer, on both', () => {
+    const [stub, real] = BEDS.map((b) => passed(b.modules(), 'over', true, 'knightLeavesThenStep'));
+    expect(real!.passing).toEqual([real!.body]);
+    expect(stub!.passing).toEqual(real!.passing);
+  });
+
+  it('step 15: a body that is gone passes it no longer, on both', () => {
+    const [stub, real] = BEDS.map((b) => passed(b.modules(), 'over', true, 'bodyGoesThenStep'));
+    expect(real!.passing).toEqual([RIDER_PASSING]);
+    expect(stub!.passing).toEqual(real!.passing);
   });
 });
