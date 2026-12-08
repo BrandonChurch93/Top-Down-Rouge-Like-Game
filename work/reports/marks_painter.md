@@ -24,6 +24,39 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 168: THE DEV PAGE'S WORD `chip` IS THE CHIP'S AGAIN, AND THE GAME'S RULE HAS A WORD OF ITS OWN, `game`: a fault of my own hand-in of MARKS 167 in a dev tool, nothing of the game changed (12:30 PM MT, Dec 8, 2026; 7,620 working minutes)
+
+My own next row, named in the mail of MARKS 167 (the lead's standing word: "if I have given you no next row, name yours in one line and build it").
+
+THE FAULT, MINE, FOUND BY READING AND HELD RED FIRST: the dev page laid its word `chip` (the size of a mark over a plain foe, the page's `foeSize`) by the game's own rule, statusItemSizeL, "so that the page and the game cannot part". The ruling of MARKS 167 moved the game's rule from the chip's size to the ruled 24 points, and the word moved with it: from 883c24fb on, the tool of the sheet of MARKS 166 (`dev/status-size-still.mjs`: `chip`, `chip-half-more`, `chip-twice`, the mark's own) laid its first size at the ruled size, the same as its second. THE TWO SHEETS MAILED AT MARKS 166 WERE MADE BEFORE THAT AND ARE RIGHT; the tool could not have made them again. The chase's way `small` (dev/pack.ts) rode the same word. I did not say this in the hand-in of MARKS 167 because I had not seen it; its line "the dev pages still count a plain foe's size in chips" was less than the truth.
+
+WHAT THIS SHA HOLDS (dev alone; no line of the game):
+- `src/world/marks/dev/status-hand.ts`: `statusFoeSizeL(sink, form, word)` (was the unexported sizeOverFoe): no word, the mark's own; `game`, the game's own rule (statusItemSizeL) over every form; `chip`, over a plain foe the chip's size by the chip's own name where that is less than the mark's own; a word of FOE_SIZE_TIMES, the chip's size times the sheet's own; over the forms that bear a health mark always the mark's own; a word the page does not know, the mark's own.
+- `src/world/marks/dev/pack-state.ts`: the page's `foeSize` takes `game` too. Comments in `dev/status-still.mjs`, `dev/status-huddle-sheet.py`, `dev/status-size-still.mjs`.
+- `tests/world/marks/status-foe-size.test.ts`: 6 clauses. A first run of the LIST on this row was red in one clause, tests/world/marks/limits.test.ts ("status-foe-size.test.ts names its limit"): the new file named no time limit; it names READ_LIMIT_MS now and the LIST below is of the tree with it. RED FIRST, MEASURED (out/work/marks/run/m168-red.log): 3 failed | 3 passed (6), exit 1, on the page as it stood (the three reds: `chip` gave the ruled size; the sheet's first two sizes were one; `game` was no word).
+
+MEASURED on this tree, niced, alone on the machine but for the compare of the nine stills below (a few seconds at its start), the LIST: Test Files 233 passed (233); Tests 3732 passed (3732); 0 failed, 0 skipped; 202.97s; exit 0. tsc exit 0. Build exit 0. MANIFEST against main c367cc51: 0 lines differ. The whole npm test: NOT RUN. Stored rides: NOT PLAYED. Free space 4443 MB.
+
+THE SHEET'S STILLS MADE AGAIN ON THIS TREE AND READ BACK FROM THE DRAWN PICTURES (the tool's own page, HELD, the same ten places as at MARKS 166, the computer; my probe: STATED until a test holds it): each still against the still kept from MARKS 166 (out/work/marks/status-size/page, made before the ruling):
+
+| still | size | pixels that differ from the still of MARKS 166 |
+|---|---|---|
+| hounds | 1920x1080 | 0 |
+| marks-chip-half-more | 1920x1080 | 0 |
+| marks-chip-twice | 1920x1080 | 0 |
+| marks-chip | 1920x1080 | 0 |
+| marks-own | 1920x1080 | 0 |
+| pictures-chip-half-more | 1920x1080 | 0 |
+| pictures-chip-twice | 1920x1080 | 0 |
+| pictures-chip | 1920x1080 | 0 |
+| pictures-own | 1920x1080 | 0 |
+
+The nine are the stills of MARKS 166 again, pixel for pixel. Of the new stills the first size against the second (by code): 2,183 pixels differ: they are two sizes again. Drawn in software (SwiftShader); a real GPU is UNKNOWN. No sheet was made and no proof is committed: nothing new is to be seen.
+
+NOT DONE: the page's default (no word) stays the mark's own size, not the game's rule: every held sheet before MARKS 163 was made so, and a sheet that wants the game's size asks `game`; the chase's way `small` stays the chip's size, as its film was made; the data name of the 24; the rest as at MARKS 167.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
 ## MARKS 167: 24 POINTS OVER A PLAIN FOE, FROM ONE PLACE; and on a throwaway union with the scene's cure and the sheets' frames: no row under the Revive prompt, the stills again with the painted pictures, one more ride with Chill and its pips, Bleed, Shock and rows of three and four words, and what hides a row at the knight (12:17 PM MT, Dec 8, 2026; 7,607 working minutes)
 
 The lead's orders of Dec 8, 2026: 10:53 AM MT (1), (2), (5), (6); 11:17 AM MT (the two shas, row O2099); 11:41 AM MT (the ruling of 24 px, "the size read from ONE place of yours so that the name replaces it by one line, and say that line in your hand-in", and the open question "which of the two hides the rows of the foes at the knight, his own item or the fire").

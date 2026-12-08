@@ -48,7 +48,7 @@ const WALK = Math.max(0, Math.round(Number(a.walk ?? 0)));
 // --close same (MARKS 162): its groups of neighbours that carry the same words (STATUS_CLOSE.same); the stills named ...-close-same-<shot>.
 // --close huddle (MARKS 163): its huddles of three and of twelve with the same words (STATUS_CLOSE.huddle); the stills named ...-close-huddle-<shot>,
 // and beside the stills of --close two offers: <shot>-huddle, the rows that would lie on each other laid as one row (dev/status-huddle.ts), and
-// <shot>-small[-only-<NN>], the marks over plain foes at the chip's size where that is the lesser (dev/status-hand.ts, sizeOverFoe).
+// <shot>-small[-only-<NN>], the marks over plain foes at the chip's size where that is the lesser (dev/status-hand.ts, statusFoeSizeL).
 const CLOSE_SAME = a.close === 'same';
 const CLOSE_HUDDLE = a.close === 'huddle';
 const CLOSE = CLOSE_SAME || CLOSE_HUDDLE || a.close === true || a.close === 'true';

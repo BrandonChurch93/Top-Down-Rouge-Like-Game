@@ -3,7 +3,7 @@
 
 Three ways side by side, each group at true size and enlarged: AS DRAWN NOW (the game's own row over each
 body), THE OFFER (b) (the rows that would lie on each other laid as one row, each word once; dev/
-status-huddle.ts), and THE ROW AT THE CHIP'S SIZE over plain foes (dev/status-hand.ts, sizeOverFoe). From the
+status-huddle.ts), and THE ROW AT THE CHIP'S SIZE over plain foes (dev/status-hand.ts, statusFoeSizeL). From the
 HELD stills of `status-still.mjs --close huddle` and their FACTS.json alone.
 
 It PROVES before it writes, from the drawn pictures, and writes no sheet where a proof fails: every still is

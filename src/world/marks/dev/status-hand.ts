@@ -60,30 +60,41 @@ let barWhole: boolean | string = false;
 let foeWay: string | undefined;
 /** Whether the rows of a huddle are laid as one row (dev/status-huddle.ts; MARKS 163, an offer); not asked: each body its own row. */
 let huddle = false;
-/** The size of a mark over a plain foe (MARKS 163, an offer): `chip`, the chip's size where that is the lesser; none: the mark's size. */
+/** The size of a mark over a plain foe, the page's word (statusFoeSizeL below): `game`, `chip`, a word of FOE_SIZE_TIMES; none: the mark's own size. */
 let foeSize: string | undefined;
 /** A row with these stacks, written by hand (status-lay.ts), where pips are asked. */
 const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number, stacks: StatusStacks): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size)
   : foeWay !== undefined ? layFoeRow(sink, shown, x, foot, size, foeWay, way === 'picture', stacks, pips, pipLook)
   : pips === null ? layStatusRow(sink, shown, x, foot, size, 1, way === 'picture') : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture', stacks, pips, pipLook));
 /**
- * The size of a mark over a body of this form, in L at this picture. The offer `chip` (MARKS 163; the lead's
- * order of Dec 8, 2026, 6:57 AM MT: "the row at 16 pixels for plain foes"), over a plain foe alone: the
- * chip's size (status.ts, statusChipSizeL: `hud_status_chip_pt`, by name) where that is less than the mark's
- * own. Where the mark already stands at the plan's floor on the screen (`status_icon_min_pt`, under the
- * chip's points) it is the lesser, and the offer changes nothing.
- */
-/**
  * THE SIZES OF THE SHEET OF THE SIZE OVER A PLAIN FOE (MARKS 166; the lead's order of Dec 8, 2026, 10:53 AM MT:
  * "a plain foes mark at 16, 24 and 32 px"): the sheet's own, no number of the game: the chip's size (by name)
  * times this, fixed on the screen as the chip is. Over a plain foe alone (status-item.ts, STATUS_ITEM.whole).
  */
 export const FOE_SIZE_TIMES: Readonly<Record<string, number>> = { 'chip-half-more': 1.5, 'chip-twice': 2 };
-function sizeOverFoe(sink: Pick<WorldSink, 'pointL'>, form: string, plain: string | undefined = foeSize): number {
-  const times = plain === undefined ? undefined : FOE_SIZE_TIMES[plain];
-  if (times !== undefined) return (STATUS_ITEM.whole as readonly string[]).includes(form) ? statusMarkSizeL(sink) : statusChipSizeL(sink) * times;
-  // The game's own rule since MARKS 165 (status-item.ts, statusItemSizeL), so that the page and the game cannot part.
-  return plain === 'chip' ? statusItemSizeL(sink, form) : statusMarkSizeL(sink);
+/**
+ * THE SIZE OF A MARK OVER A BODY OF THIS FORM ON THIS PAGE, in L at this picture, by the page's word `plain`
+ * (the page's `foeSize`; tests/world/marks/status-foe-size.test.ts holds it):
+ *  - no word, or one the page does not know: the mark's own size (statusMarkSizeL: the plan's, with its floor),
+ *    as every sheet before MARKS 163 was made;
+ *  - `game`: THE GAME'S OWN RULE (status-item.ts, statusItemSizeL: since MARKS 167 the ruled size over a plain
+ *    foe, statusPlainSizePt), so that the page and the game cannot part;
+ *  - `chip` (MARKS 163; the lead's order of Dec 8, 2026, 6:57 AM MT: "the row at 16 pixels for plain foes"),
+ *    over a plain foe alone: the chip's size of the HUD (status.ts, statusChipSizeL: `hud_status_chip_pt`, by
+ *    name) where that is less than the mark's own. It WAS the game's rule from MARKS 165 to MARKS 166 and was
+ *    laid by statusItemSizeL; the ruling of MARKS 167 moved the game's rule and with it this word, so that
+ *    the sheet of MARKS 166 could not be made again as mailed (its first two sizes were one). MARKS 168: the
+ *    word is the chip's again, by the chip's own name;
+ *  - a word of FOE_SIZE_TIMES, over a plain foe alone: the chip's size times the sheet's own.
+ */
+export function statusFoeSizeL(sink: Pick<WorldSink, 'pointL'>, form: string, plain: string | undefined = foeSize): number {
+  if (plain === 'game') return statusItemSizeL(sink, form);
+  const mark = statusMarkSizeL(sink);
+  if (plain === undefined || (STATUS_ITEM.whole as readonly string[]).includes(form)) return mark;
+  const chip = statusChipSizeL(sink);
+  if (plain === 'chip') return chip > 0 && chip < mark ? chip : mark;
+  const times = FOE_SIZE_TIMES[plain];
+  return times === undefined ? mark : chip * times;
 }
 /**
  * WHERE BETWEEN ITS LAST PLACE AND ITS PLACE THE PICTURE DRAWS A BODY (MARKS 164): the share the page draws
@@ -159,7 +170,7 @@ const plains = new Map<WorldPainter, WorldPainter>();
 function rowsAlone(of: State, sink: Pick<WorldSink, 'pointL'>, size: number, it: WorldItem | null, painter: WorldPainter | null, plain: string | undefined = foeSize): HuddleRow[] {
   const rows: HuddleRow[] = [];
   for (const e of of.enemies as readonly Enemy[]) {
-    if (!e.shown || statusRowOf(e.shown).length === 0 || rowStands(of, e.id, e.form) !== 'over-body' || sizeOverFoe(sink, e.form, plain) !== size) continue;
+    if (!e.shown || statusRowOf(e.shown).length === 0 || rowStands(of, e.id, e.form) !== 'over-body' || statusFoeSizeL(sink, e.form, plain) !== size) continue;
     if (it !== null && painter !== null && e.id === it.id) {
       rows.push({ id: e.id, shown: e.shown, x: it.x, foot: statusRowFootOver(it.y, restTop(painter, it.look, it.form, it.size), size), stacks: statusStacksOf(e.id) });
       continue;
@@ -183,7 +194,7 @@ function rowsAlone(of: State, sink: Pick<WorldSink, 'pointL'>, size: number, it:
  */
 export function statusRowsLaid(of: State, sink: Pick<WorldSink, 'pointL'>, joined: boolean, plain?: string): ChaseRow[] {
   const sizes = new Set<number>();
-  for (const e of of.enemies as readonly Enemy[]) if (e.shown && statusRowOf(e.shown).length > 0 && rowStands(of, e.id, e.form) === 'over-body') sizes.add(sizeOverFoe(sink, e.form, plain));
+  for (const e of of.enemies as readonly Enemy[]) if (e.shown && statusRowOf(e.shown).length > 0 && rowStands(of, e.id, e.form) === 'over-body') sizes.add(statusFoeSizeL(sink, e.form, plain));
   return [...sizes].flatMap((size) => chaseRows(rowsAlone(of, sink, size, null, null, plain), size, joined, way === 'picture', pipLook));
 }
 
@@ -202,7 +213,7 @@ function aboutBody(painter: WorldPainter): WorldPainter {
         for (const r of handedRows) if (r.bearer === body.id) count(layRow(sink, r.shown, r.x, r.foot, r.size, {}));
         return;
       }
-      const size = sizeOverFoe(sink, body.form);
+      const size = statusFoeSizeL(sink, body.form);
       if (huddle) {
         // THE OFFER: the rows that would lie on each other as one row, drawn after the huddle's bearer.
         const pictured = way === 'picture' && sink.picture !== undefined;

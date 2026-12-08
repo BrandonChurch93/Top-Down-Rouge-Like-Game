@@ -280,8 +280,8 @@ export interface Asked {
   close?: boolean | 'same' | 'huddle';
   /** Of the lay `status` (dev/status-huddle.ts; MARKS 163, an offer): true, the rows that would lie on each other laid as one row, each word once. */
   huddle?: boolean;
-  /** Of the lay `status` (dev/status-hand.ts, sizeOverFoe; MARKS 163, an offer): `chip`, the marks over plain foes at the chip's size where that is the lesser. */
-  foeSize?: 'chip' | 'chip-half-more' | 'chip-twice';
+  /** Of the lay `status` (dev/status-hand.ts, statusFoeSizeL): the size of the marks over plain foes: `game`, the game's own rule; `chip` (MARKS 163), the chip's size where that is the lesser; the two multiples of the chip of the sheet of MARKS 166. Not asked: the mark's own. */
+  foeSize?: 'game' | 'chip' | 'chip-half-more' | 'chip-twice';
   /** Of the lay `status` alone (dev/status-lay.ts, layStatusSpots; MARKS 166): in place of the twelve bodies a plain hound at each of these places, in L from where the window looks at the twelve, each with one of the five words in turn; an empty list, the bare ground. `foeSize` then also `chip-half-more` and `chip-twice` (dev/status-hand.ts, FOE_SIZE_TIMES). */
   spots?: readonly { readonly x: number; readonly y: number }[];
   /**

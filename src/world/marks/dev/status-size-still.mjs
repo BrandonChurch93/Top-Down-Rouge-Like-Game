@@ -10,7 +10,8 @@
 //   <make>-<size>                 each hound with its word, written by hand, and its row laid by hand: <make> `marks`
 //                                 (by code) or `pictures` (each mark from its picture, cut from the painted
 //                                 references: pack.ts, statusCut); <size> the size of a mark over a plain foe:
-//                                 `chip` (the game's working rule: the lesser of the chip's and the mark's own),
+//                                 `chip` (the lesser of the chip's and the mark's own: the game's working rule
+//                                 until the ruling of MARKS 167; the page's own word since MARKS 168),
 //                                 `chip-half-more`, `chip-twice` (the chip's size times the sheet's own,
 //                                 dev/status-hand.ts, FOE_SIZE_TIMES) and `own` (the mark's own, the plan's)
 // Chill carries one stack and its pip in the working way and look. HAND-SET, every one: no weapon struck and no
