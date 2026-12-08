@@ -31,6 +31,7 @@ import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
 import { GROUND_LAYER, setInMarkDim } from '../../../scenes/level/view';
 import { CAP_SHOWN } from '../../../scenes/level/ground-step';
+import * as groundStep from '../../../scenes/level/ground-step';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -357,6 +358,11 @@ const glaiveWays = new Map<number, number>();
 const pennantLines = new Set<string>();
 /** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
 let groundAs: number | null = null;
+/**
+ * The label of the flat picture that shows the scene's SECOND texture, of the Censer's smoke outside a mark (src/scenes/level/ground-step.ts,
+ * SMOKE_SHOWN; view.ts, SMOKE_LAYER: kit/addenda/022 and 049), read by its name where the scene has one; null on a tree whose scene has none.
+ */
+const SMOKE_SHOWN_LABEL: string | null = ((): string | null => { const l = (groundStep as Record<string, unknown>)['SMOKE_SHOWN']; return typeof l === 'string' ? l : null; })();
 
 /** The game's own shaft, read once before the page sets another for a sheet (`quarrelsHere`, `shaft`). */
 const GAME_SHAFT_WIDE: number = GAME_QUARREL.shaftWide;
@@ -1738,6 +1744,20 @@ const effectsDev = {
       if (c.label === GROUND_LAYER && c.visible) for (const f of (c.filters ?? []) as unknown as { alpha?: number }[]) if (typeof f.alpha === 'number') out.push(f.alpha);
       // the tick's own picture: the layer is drawn into the scene's one texture and shown by one flat picture (src/scenes/level/ground-cap.ts, `shown`, CAP_SHOWN)
       if (c.label === CAP_SHOWN && c.visible) out.push(c.alpha);
+      for (const child of c.children) walk(child as Container);
+    };
+    walk(top);
+    return out;
+  },
+  /**
+   * The strength the smoke's own picture of the picture last shown is shown at (the scene's second texture: ground-step.ts, SMOKE_SHOWN), read
+   * back from the drawn tree; empty where no listed smoke stands or the scene has no such layer.
+   */
+  smokeShown(): number[] {
+    const out: number[] = [];
+    if (SMOKE_SHOWN_LABEL === null) return out;
+    const walk = (c: Container): void => {
+      if (c.label === SMOKE_SHOWN_LABEL && c.visible) out.push(c.alpha);
       for (const child of c.children) walk(child as Container);
     };
     walk(top);
@@ -3336,16 +3356,17 @@ const effectsDev = {
    * painted by the offer in the place of the game's own painter, on the very item the SCENE lists (its box, its `t`). The way he faces is read from the state
    * (the item of a box says none: a build would ask it of the scene). `openShare`: the share of the listing's life at which his wing is spread, read from the
    * knight painter's rig (`wing.beat`: the first part's share of the first two, the listing ending where the third begins). Answers what it holds and reads.
+   * `atReach`: the same offer grown out to the blow's own reach in the shape of a spread wing (dev/wings.ts, WING_AT_REACH: a film's third pane).
    */
-  wingsRooted(): { openShare: number; wingFrame: string; horseFrame: string; root: { x: number; y: number } | null; reachL: number | null; facing: number } {
+  wingsRooted(atReach = false): { openShare: number; wingFrame: string; horseFrame: string; root: { x: number; y: number } | null; reachL: number | null; facing: number; atReach: boolean } {
     const beat = (riderRigOfWing as unknown as { wing: { beat: [string, number][] } }).wing.beat;
     const openShare = (beat[0]?.[1] ?? 0) / Math.max(1e-9, (beat[0]?.[1] ?? 0) + (beat[1]?.[1] ?? 0));
     const rooted = wingRooted(frameInfo, effects);
     register('shape', MUTATION_HOLY, ANY, (item, sink) => {
-      const said = rooted(item, sink, need().state.rider.facing, item.t, openShare, 1);
+      const said = rooted(item, sink, need().state.rider.facing, item.t, openShare, 1, atReach);
       if (said) wingRootedSaid = { x: said.rootX, y: said.rootY, reach: said.reach };
     });
-    return { openShare, wingFrame: WING_ROOTED_FRAMES.wingFrame, horseFrame: WING_ROOTED_FRAMES.horseFrame, root: null, reachL: null, facing: need().state.rider.facing };
+    return { openShare, wingFrame: WING_ROOTED_FRAMES.wingFrame, horseFrame: WING_ROOTED_FRAMES.horseFrame, root: null, reachL: null, facing: need().state.rider.facing, atReach };
   },
   /** What the offer of `wingsRooted` last laid: its root in px of the drawn window and in L from his place, and the longest feather in L and px; or null. */
   wingsRootedSeen(): { px: number; py: number; dxL: number; dyL: number; reachL: number; reachPx: number; facing: number } | null {
@@ -3667,6 +3688,9 @@ const effectsDev = {
       // since the scene's own texture (ground-cap.ts, Dec 5): the flat picture that shows it carries the strength; the page lays its own there for a sheet alone,
       // and only where it was asked (`groundShownAs`): with none asked the scene's own strength is left as the scene laid it
       if (c.label === CAP_SHOWN && groundAs !== null) c.alpha = shownAt;
+      // where the scene shows the Censer's smoke by a second texture (the ground looks' texture is drawn INTO it: view.ts, SMOKE_LAYER), NO ground look at all
+      // (`groundShownAs(0)`) is that picture at nothing too; any other strength asked leaves the smoke's picture as the scene laid it
+      if (SMOKE_SHOWN_LABEL !== null && c.label === SMOKE_SHOWN_LABEL && groundAs === 0) c.alpha = 0;
       for (const child of c.children) lay(child as Container);
     };
     lay(top);

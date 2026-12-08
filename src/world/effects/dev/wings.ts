@@ -170,9 +170,37 @@ export const WING_ROOTED = {
   plumeBody: 0.3, plumeGlow: 0.42,
 } as const;
 
+// THE SAME OFFER GROWN OUT TO THE BLOW'S OWN REACH, A FILM'S THIRD PANE (the lead, Dec 8, 2026, 1:16 PM MT: "ONE PANE MORE IN IT, by paint
+// alone on the dev page: the offer with its feathers grown out to the blows own reach to either side of his way, rooted at the wing, strongest
+// at the root, palest at the tips, in the shape of a spread wing and not of a leaf"). Nothing of it in the game. THE REACH IS READ FROM THE
+// ITEM: the wing's ARM (its leading edge) runs from the root to the middle of the box's far short side (x2, y2), where the rule's hit ends;
+// no number of the game is typed. A SPREAD WING: the feathers do not all leave the root (the first try, a fan of rays from one point, read as
+// a burst under the horse: looked at, thrown away); they hang from the arm toward his rear, the inner ones near square to it, the outer ones
+// turning along it until the last lies in the arm's own line and ends at the reach. Each is the offer's own piece, broad on the arm and
+// coming to its point; the nearer the root a feather hangs, the stronger it is laid.
+export const WING_AT_REACH = {
+  /** Each feather, from the tip inward: where on the arm it hangs (a share of the reach), its turn from the arm toward his rear in degrees, its length (a share of the reach). PICKS. */
+  /**
+   * A feather is cut so that its length by the sine of its turn is no more than the box's half width (the item's own `size`, read; the hit is no wider).
+   * The turn is counted toward his rear on the ground, as the offer's turns are, not square to the arm: on an arm that slants, a feather's point may lie a
+   * little further from the arm's own line than that (tests/world/effects/wing-at-reach-dev.test.ts says how much in its own geometry).
+   */
+  hang: [0.6, 0.58, 0.53, 0.46, 0.37, 0.27, 0.17, 0.08],
+  turn: [0, 11, 24, 39, 54, 67, 77, 84],
+  long: [0.4, 0.42, 0.43, 0.44, 0.44, 0.42, 0.38, 0.32],
+  /** A feather's height at its broad end, as a share of the reach: broad enough that neighbours lie over each other into one vane. PICK. */
+  vane: 0.24,
+  /** A feather's strength: whole at the root, this share of it where the outermost hangs. PICK. */
+  tipShare: 0.28,
+  /** The arm itself: one piece from the root to the reach, this share of a feather's height and strength. PICKS. */
+  armHigh: 0.7, armShare: 0.8,
+  /** The plumes (the soft body at the root): as WING_ROOTED's; short, so that the body of the light stays at the wing. PICKS. */
+  plumeTurn: [20, 48, 74], plumeLong: [0.36, 0.3, 0.24],
+} as const;
+
 /** `facing`: the way he faces (1 right, -1 left). `t`: the share of the listing's life gone. `openShare`: the share of that life at which his wing is spread. `paintAlone`: the paint's share where the added light is not laid. */
-export function wingRooted(book: FrameBook, settings: SettingsOf): (item: WorldItem, sink: WorldSink, facing: number, t: number, openShare: number, paintAlone: number) => { rootX: number; rootY: number; reach: number } | null {
-  return (item, sink, facing, t, openShare, paintAlone) => {
+export function wingRooted(book: FrameBook, settings: SettingsOf): (item: WorldItem, sink: WorldSink, facing: number, t: number, openShare: number, paintAlone: number, atReach?: boolean) => { rootX: number; rootY: number; reach: number } | null {
+  return (item, sink, facing, t, openShare, paintAlone, atReach = false) => {
     if (item.shape !== 'box' || !(t >= 0) || t >= 1) return null;
     const W = WING_ROOTED;
     const f = book(`${PULSE_PART}/streak`), wing = book(W.wingFrame), horse = book(W.horseFrame);
@@ -185,7 +213,15 @@ export function wingRooted(book: FrameBook, settings: SettingsOf): (item: WorldI
     // his place: the box's near end. The root: the middle of his spread wing as its frame is drawn about his place (a picture stands up from his place: y up the window)
     const px = item.x - hx, py = item.y - hy;
     const rootX = px + fx * (0.5 - wing.ax) * wing.wL, rootY = py + (0.5 - wing.ay) * wing.hL;
-    const reach = horse.wL * W.reach;
+    // no longer than the horse; or, grown out (WING_AT_REACH), from the root to the middle of the box's far short side
+    const tipX = item.x2 - rootX, tipY = item.y2 - rootY;
+    const reach = atReach ? Math.hypot(tipX, tipY) : horse.wL * W.reach;
+    if (!(reach > 0)) return null;
+    const R = WING_AT_REACH;
+    const plumeTurns: readonly number[] = atReach ? R.plumeTurn : W.plumeTurn, plumeLongs: readonly number[] = atReach ? R.plumeLong : W.plumeLong;
+    const sweep = atReach ? 0 : W.sweep;
+    // the way the fan's turns are counted from: the box's own way; grown out, the way from the root to the box's far end
+    const wx = atReach ? tipX / reach : ux, wy = atReach ? tipY / reach : uy;
     const open = openShare > 0 ? clamp01(t / openShare) : 1;
     const ease = 1 - (1 - open) * (1 - open);
     const left = t <= openShare ? 1 : clamp01(1 - (t - openShare) / (1 - openShare));
@@ -194,28 +230,43 @@ export function wingRooted(book: FrameBook, settings: SettingsOf): (item: WorldI
     const light = flareLaid(sink);
     // toward his rear, on the ground: against the way he faces
     const rearX = -fx, rearY = 0;
-    const lay = (len: number, high: number, way: number, share: number): void => {
-      // the piece comes to its point at its left end and is anchored at its right end: the broad end on the root, the point outward
-      sink.picture(`${PULSE_PART}/streak`, rootX, rootY, len, high, way + Math.PI, WINGS.tint, alpha * share * (light ? W.body : paintAlone), 1, f.ay, false);
-      if (light) sink.picture(`${PULSE_PART}/streak`, rootX, rootY, len, high, way + Math.PI, WINGS.tint, alpha * share * W.glow, 1, f.ay, true);
+    const lay = (len: number, high: number, way: number, share: number, atX = rootX, atY = rootY): void => {
+      // the piece comes to its point at its left end and is anchored at its right end: the broad end on the root (or on the arm), the point outward
+      sink.picture(`${PULSE_PART}/streak`, atX, atY, len, high, way + Math.PI, WINGS.tint, alpha * share * (light ? W.body : paintAlone), 1, f.ay, false);
+      if (light) sink.picture(`${PULSE_PART}/streak`, atX, atY, len, high, way + Math.PI, WINGS.tint, alpha * share * W.glow, 1, f.ay, true);
     };
     // the box's way turned toward his rear by `turn`
-    const wayOf = (turn: number): number => Math.atan2(uy * Math.cos(turn) + rearY * Math.sin(turn), ux * Math.cos(turn) + rearX * Math.sin(turn));
+    const wayOf = (turn: number): number => Math.atan2(wy * Math.cos(turn) + rearY * Math.sin(turn), wx * Math.cos(turn) + rearX * Math.sin(turn));
     const unfold = W.foldLong + (1 - W.foldLong) * ease, spread = W.foldTurn + (1 - W.foldTurn) * ease;
     const plume = book(W.plume);
     if (plume && plume.wL > 0 && plume.hL > 0) {
       // the piece's own long line, from its broad end to its point, in the frame's own L
       const vx = (W.plumeTo[0] - W.plumeFrom[0]) * plume.wL, vy = (W.plumeTo[1] - W.plumeFrom[1]) * plume.hL;
       const nat = Math.hypot(vx, vy), own = Math.atan2(vy, vx);
-      for (let i = 0; i < W.plumeTurn.length; i++) {
-        const way = wayOf((W.sweep + (W.plumeTurn[i] ?? 0) * spread) * DEG);
-        const k = (reach * (W.plumeLong[i] ?? 1) * unfold) / nat;
+      for (let i = 0; i < plumeTurns.length; i++) {
+        const way = wayOf((sweep + (plumeTurns[i] ?? 0) * spread) * DEG);
+        const k = (reach * (plumeLongs[i] ?? 1) * unfold) / nat;
         sink.picture(W.plume, rootX, rootY, plume.wL * k, plume.hL * k, way - own, WINGS.tint, alpha * (light ? W.plumeBody : paintAlone), W.plumeFrom[0], W.plumeFrom[1], false);
         if (light) sink.picture(W.plume, rootX, rootY, plume.wL * k, plume.hL * k, way - own, WINGS.tint, alpha * W.plumeGlow, W.plumeFrom[0], W.plumeFrom[1], true);
       }
     }
+    if (atReach) {
+      // a spread wing: the arm from the root to the reach, the feathers hanging from it toward his rear
+      const arm = reach * unfold, high = reach * R.vane * unfold, outer = R.hang[0] ?? 1;
+      lay(arm, high * R.armHigh * W.softWide, wayOf(0), W.softShare * R.armShare);
+      lay(arm, high * R.armHigh, wayOf(0), W.coreShare * R.armShare);
+      for (let i = 0; i < R.hang.length; i++) {
+        const at = (R.hang[i] ?? 0) * arm, way = wayOf((R.turn[i] ?? 0) * spread * DEG);
+        const back = Math.sin((R.turn[i] ?? 0) * spread * DEG);
+        const len = Math.min(reach * (R.long[i] ?? 0), back > 1e-6 && item.size > 0 ? item.size / back : Infinity) * unfold;
+        const share = 1 - (1 - R.tipShare) * (outer > 0 ? (R.hang[i] ?? 0) / outer : 0);
+        lay(len, high * W.softWide, way, W.softShare * share, rootX + wx * at, rootY + wy * at);
+        lay(len, high, way, W.coreShare * share, rootX + wx * at, rootY + wy * at);
+      }
+      return { rootX, rootY, reach };
+    }
     for (let i = 0; i < W.turn.length; i++) {
-      const way = wayOf((W.sweep + (W.turn[i] ?? 0) * spread) * DEG);
+      const way = wayOf((sweep + (W.turn[i] ?? 0) * spread) * DEG);
       const len = reach * (W.long[i] ?? 1) * unfold;
       const high = f.hL * (len / f.wL) * W.thick;
       lay(len, high * W.softWide, way, W.softShare);

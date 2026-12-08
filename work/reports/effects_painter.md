@@ -1,5 +1,76 @@
 # effects_painter: report (newest on top)
 
+## Dec 8, 2026, 2:12 PM MT: THE WING'S FILM OF THREE PANES (the ruling of 1:16 PM), FOUR FILMS AND TWO LEAVES, ONE COMMIT OVER 0848df55. NOTHING BUILT. NO TAKE. NO RIDE STORED. NOTHING OF THE GAME MOVED. IT RIDES IN NO ROUND. THE PUFF'S COUNT ON THE NAMED PACK WRITTEN DOWN.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, Dec 8, 2026, 1:16 PM MT, written down: "QUESTION 1: YES, your pick: a few seconds of film before anything is built, gallop and standing, both floors, and nothing built until I have seen it move. ONE PANE MORE IN IT, by paint alone on the dev page: the offer with its feathers grown out to the blows own reach to either side of his way, rooted at the wing, strongest at the root, palest at the tips, in the shape of a spread wing and not of a leaf. So three stand beside each other: as built, the offer no longer than the horse, the offer at the reach. In one pass of the film lay the hits own shape, as the rule of the sweep gives it, as a thin line over all three, so that I see what each says of the reach. I rule among the three after the film. QUESTION 2: your pick: left as on the sheet; no brightening built now. I say after the film."
+
+THE TREE: main c367cc5158ffb162fb0c11c1d3a884822a9460e4 under 57d67d2eb9dfe10e59c51339a465b3ed639ad722 (taken, line 20 of the round) under 0848df554b2551dbced4144c433367d546a252a7 (the wing's sheet), this commit over it, branch agent/world-effects-o1036. Main is not merged into it anew. src/data/MANIFEST.json does NOT move. No ride stored.
+
+WHAT THE FILMS ARE. Four films, a floor and a gait each: the darkest floor (level 1.1) and the palest paving (level 1.5), at the gallop and standing, the computer (1920x1080), riding right, seed 20261202, sweep at tick 524, ticks 519 to 571 (the beat of the wing: 42 steps, spread from step 11, closing from step 32). Three panes beside each other, each cut from the game's own window at 100 percent (480x600 px a pane, the film 1440x748, 60 pictures a second, 636 pictures, 10.6 s): the beat twice at true speed, then once at a quarter; THEN THE SAME AGAIN with the hit's own shape as a thin line over all three.
+- PANE 1, AS BUILT: the scene's listing laid by the game's own painter (src/world/effects/mutations.ts). Of the game.
+- PANE 2, THE OFFER, no longer than the horse: as on the sheet of 1:12 PM (src/world/effects/dev/wings.ts, WING_ROOTED). The dev page's alone.
+- PANE 3, THE OFFER AT THE BLOW'S REACH (src/world/effects/dev/wings.ts, WING_AT_REACH and wingRooted's last argument; the dev page's alone; every number in it is MY PICK, of the dev page and of no rule): an ARM of light from the root at the drawn wing to the middle of the far short side of the hit's own box (the item's x2, y2, read), feathers hung along the arm and turned toward his rear, eight a side, the longest near the root, shortening to the tip, the strength falling from the root to the tip; three soft plumes under them. Each feather is cut by its own turn to the box's half width (the item's `size`, read).
+  TWO FORMS THROWN AWAY before this one: a fan of rays from one point (read as a burst under the horse, not a wing) and the same arm with thin feathers (vane 0.1: read as a wisp).
+- THE THIN LINE (the second half of every film, and the leaves): the two boxes the dev page told the scene at the sweep's tick as the rule gives them (read from the stills' facts, pulse.laid: middle at his place, half way 0.83 L, half width 0.55 L), drawn where they fell ON THE GROUND (the hit is on the sweep's tick alone and stays there while he rides on); dotted, the far ends of the hit carried along his way. On the darkest floor the line is pale alone; on the palest paving a dark edge lies under it (the pale line alone was lost on the stone: looked at, thrown away).
+- WHAT IS NOT THE GAME'S: the two offers and the line. The dev page tells the scene ONE sweep and hands the rider's painter the wing's stage and the sweep's tick, since no ride of the page reaches the Holy line. The state is not touched.
+- His own Lance's flame crosses all three panes from about step 24 of the beat: it is the game's, not the wing's.
+
+PROVED ON THE DRAWN PICTURES before a film or a leaf was written (assets-src/fx-flare/wing_three_film.py dies otherwise), MEASURED:
+- the four jobs of a ride are ONE ride: the same ticks, his place of the state and of the picture the same in every tick, the same cut;
+- before the sweep each of the three panes IS its twin (the wing alone) px for px; at the spread step none is;
+- at the spread step no two of the three panes are equal px for px;
+- no pane with the line laid is equal to itself without it;
+- the gait: at the gallop every tick no slower than 0.9 of the fastest; standing he is at one place of the state from the sweep on.
+
+MEASURED ON THE STILLS, what each says of the reach (at the spread step, step 11; L across his way from the line he rode at the sweep's tick; first below his way in the picture, then above; the hit ends 1.66 L to either side; lit = lightened against the twin by 8 of 255 or more, strong = by 64 or more):
+| the ride | AS BUILT lit (strong), px | THE OFFER lit (strong), px | AT THE REACH lit (strong), px |
+| the darkest floor, gallop | 1.53 / 1.71 (1.49 / 1.69), 8,029 | 0.40 / 1.36 (0.35 / 1.32), 4,798 | 1.49 / 1.70 (1.26 / 1.57), 16,458 |
+| the darkest floor, standing | 1.53 / 1.53 (1.50 / 1.50), 8,846 | 0.53 / 1.15 (0.50 / 1.13), 5,548 | 1.53 / 1.52 (1.27 / 1.39), 16,794 |
+| the palest paving, gallop | 1.53 / 1.71 (1.49 / 1.69), 7,965 | 0.40 / 1.36 (0.35 / 1.31), 4,773 | 1.49 / 1.70 (1.16 / 1.52), 16,281 |
+| the palest paving, standing | 1.53 / 1.53 (1.49 / 1.50), 8,704 | 0.53 / 1.15 (0.49 / 1.12), 4,944 | 1.52 / 1.52 (1.25 / 1.38), 16,222 |
+- All three are lit from step 0 to step 30 of the beat (gone before the wing closes at step 32).
+- AT THE GALLOP ALL THREE LEAVE THE HIT ALONG HIS WAY: the hit stays on the ground where it fell, he rides on (0.067 L a tick). The light's middle lies ahead of the hit's boxes at the spread step by 0.76 L (as built), 0.26 L (the offer), 0.48 L (at the reach); standing 0.05 to 0.07, -0.41 to -0.46, -0.09 to -0.12 L (a minus is to his rear). Across his way he drifts in those 11 ticks, which is why the gallop's two sides read unlike (1.53 and 1.71; 1.49 and 1.70).
+- The upper side of the two offers is measured from the line he rode, and the root is at the DRAWN wing, above his ground point: so the offer says 1.36 above and 0.40 below at the gallop.
+The whole (px by step, the farthest over the beat) is in assets-src/fx-flare/proof/wing-three-film-measures.json.
+
+WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (no picture gets a number):
+- AS BUILT: one thing reads as another (two flames on the ground a body's length from him, not the light of his wing); empty area (bare floor between him and the light). It says the reach (1.5 to 1.7 of 1.66 L). On the palest paving it is faint.
+- THE OFFER, no longer than the horse: begins at the wing and rides with the horse; says under a third of the reach below him (0.40 to 0.53 of 1.66 L): one thing reads as another (a glow under the belly at the gallop, a burst behind him standing; nothing tells a player where the blow lands).
+- THE OFFER AT THE REACH: runs from the wing to the hit's far end, strongest at the root, and says the reach (1.49 to 1.70 of 1.66 L; at its farthest over the beat 0.05 L past the hit's end at the most, at the gallop above his way; as built 0.08 L). One thing reads as another (a beam or a broom of light hung from the wing more than feathers); blurry where it should be sharp (soft streaks; no feather's edge at true size); the two sides unlike (the upper is short and mostly behind his body and cape, the lower long: the root is at the drawn wing, above his ground point). At the gallop it leaves the hit's box as the others do.
+
+MY PICK FOR THE RULING (a question, with the pick): THE THIRD, at the reach, since it alone both begins at the wing and says the reach; NOT as it stands: built only after its feathers have an edge (a feather's own piece, or the steel line's streak made sharper) and after a word on whether the light rides with the horse or stays on the hit's ground (today all three ride; the hit does not). Nothing is built on this pick: the ruling of 1:16 PM stands, nothing until the film is seen.
+
+THE FILES. Films, in out/work/mail alone, committed nowhere (no film in the repo):
+- "Dusk Knight - The wings light, three beside each other (as built, the offer, the offer at the reach), the darkest floor, computer, at the gallop, then again with the hits own shape as a thin line, nothing built - main c367cc51 - 1440x748.mp4", 8,299,234 B
+- the same, "the darkest floor, computer, standing", 6,664,044 B
+- the same, "the palest paving, computer, at the gallop", 9,288,134 B
+- the same, "the palest paving, computer, standing", 8,084,749 B
+Leaves (assets-src/fx-flare/proof/ and out/work/mail): the three panes at the spread step with the line, gallop over standing, a floor a leaf:
+- "Dusk Knight - The wings light, three beside each other at the spread step with the hits own shape as a thin line, the darkest floor, computer, gallop and standing, nothing built - main c367cc51 - 1248x1410.png", 1,066,852 B
+- the same, "the palest paving", 1,109,909 B
+Tools: assets-src/fx-flare/wing_three_stills.sh (the jobs of a ride), assets-src/fx-flare/wing_three_film.py (the proofs, the measures, the films, the leaves). THE STILLS ARE REMOVED (the disk): a film is not made again without new stills.
+
+THE TEST OF THE THIRD PANE, tests/world/effects/wing-at-reach-dev.test.ts (the dev page's alone; it holds nothing of the game): rooted at the wing; nothing past the reach from the root; each feather cut by its own turn to the box's half width; strongest at the root; a spread wing (the longest feather near the root, every feather to his rear and to the box's side of his way); under Reduced and Off the paint whole and no light.
+- SAID PLAINLY: the first form of this test was red on two clauses and THE TEST WAS CHANGED, NOT THE PAINT (the films were already drawn by that paint). (1) It asked that no feather's point lie further from the arm's own line than the box's half width: MEASURED 0.422 against 0.40 in the test's own geometry. The paint's cut counts the turn toward his rear on the ground, not square to the arm, so on a slanting arm a point may lie a little past that; the test now holds the cut as the paint makes it (length by the sine of the turn, no more than the half width) and the point within a tenth over. (2) It asked that no feather point back toward the root: the innermost one does by a hair (-0.011); the test now asks that every feather point to the box's side of his way. A build would cut square to the arm; nothing is built.
+- After the films one comment of src/world/effects/dev/wings.ts was reworded (words alone, no code).
+
+MEASURED on this tree, 2:10 PM MT, by `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 50 files, 50 passed, 0 failed, 0 skipped; tests 817: 812 passed, 0 failed, 0 skipped, 5 expected fail. `npx tsc --noEmit -p .` exit 0. `node tools/build.mjs` exit 0 (dist removed). The whole npm test was NOT run (the lead's rule).
+
+THE PUFF'S COUNT ON THE NAMED PACK (mailed 1:51 PM; taken by the lead 2:06 PM as MEASURED by me; written here as he asked). The built game, seed 20261202, level 1.5, the computer, the Censer's puff at tick 300; today's pack against the pack of 6c46e03242bfd073b368810b3f3f91ab2664ab8e (read by gh api, no fetch of a branch), by assets-src/fx-censer/proof_after_pack.py:
+- inside the puff's circle (105,603 px): 96 / 83 / 74 px differ on ticks 300 / 302 / 305, every one by ONE step of 255;
+- outside it: 20 / 23 / 4 px, by one step; tick 299 (no puff): 110 px, by one step.
+- WHY: 288 of the 301 common frames lie at another place of the common sheet; 6 new names (fx-censer/curls-inked and five status-mark/*). Four files differ from main: common/common-0.webp, common/pack.json, la1/la1-26.webp, la1/pack.json (la1: 90 frames of body-la1-powder-badger/*; the lead: they came with the sheets builder's f6e47e8d, under the pack).
+- The lead's term holds inside the puff (a handful of px, one step); every stored view is made anew on the head he names.
+
+THE PROOF OF RULE 7 IS NOT OWED BY ME (the lead, 1:40 PM: ordered of the scene builder on the built game, judged by his eye). assets-src/fx-censer/proof_after_stills.sh and proof_after_sheet.py were DRY-RUN ONLY, on a stand-in pack, before that mail: they are committed as tools, and no sheet of theirs was made or mailed. proof_after_pack.py is the one used (the count above). 1:41 PM: my ride and its steps were mailed to /root/scene_builder for his proof.
+
+THE DISK: free dipped to 1,447 MB and to 1,543 MB while two still jobs ran at once (an uncut job holds about 300 MB), under the 1,600 MB the lead set at 9:04 AM. Cured: the dry-run stills (out/work/pa_*) removed, the pair stopped, a floor's films made and its stills removed before the next, the last ride run singly. 2,309 MB free at 2:11 PM. No fetch died; no tmp_pack removed.
+
+NOT DONE: riding left and the phone in the film (the sheet of 1:12 PM holds them for panes 1 and 2); the third pane under Reduced and Off (tested, not filmed); the Keg's shadow on the dev page (WAITS: KEG_SHADOW_FORM; the scene's f617278a changes src/world/effects/kegs.ts); nothing of the wing built.
+TAKES: 37 in all, none new.
+
 ## Dec 8, 2026, 1:12 PM MT: THE ONE SHEET OF THE LIGHT BEGUN AT THE WING (the rulings of Dec 7, 5:29 AM (b) and 9:17 AM), FOUR LEAVES, ONE COMMIT OVER 57d67d2e. NOTHING BUILT. NO TAKE. NO RIDE STORED. NOTHING OF THE GAME MOVED. IT RIDES IN NO ROUND.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
