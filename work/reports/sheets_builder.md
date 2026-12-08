@@ -12,7 +12,7 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
-## THE PACK OF LAND 1 FOR THE ROUND OF THE TOUGHER FOES: agent/world-sheets-both c9caa83d9d43792a5671af6b0945a98b3fa076c7 (handed by mail 5:06 PM MT Dec 7, clock read; 6731 working minutes at 5:04 PM; free 10,648 MB)
+## THE PACK OF LAND 1 FOR THE ROUND OF THE TOUGHER FOES: agent/world-sheets-both c9caa83d9d43792a5671af6b0945a98b3fa076c7 (handed by mail 5:05 PM MT Dec 7, clock read; 6732 working minutes; free 10,648 MB)
 
 THE ORDER: the lead, 3:00 PM MT Dec 7: ONE pack of land 1 over the landed main d84a114ef638213131950148c2f37b699f84ab89 with the hoof dust's line 5d7d1b52 and the floors builder's pillars cut 8915e724 merged under it, and the list of both pictures of a regular (ruled 9:40 AM MT) in the same sha. The lead at 3:47 and 4:18 PM MT: the three cures of other owners laid under it in ONE new sha in place of c04f4633.
 
