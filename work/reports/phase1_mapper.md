@@ -1,5 +1,11 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## After rev 185: the owners' mails sent (1:59 PM MT, Dec 8, 2026)
+
+- DONE: seven owners mailed once, low, each at most ten lines, each its rows of rev 185 (30023b66ac3269fa5e0b8aad4fffd0154b41f3ec) that wait on nothing, with the rows moved beside them: the second screens' helper (O2074, O2115; O2041 moved), the marks' painter (O2124; O2112, O2118, O2119, O2123 on the landing), the effects' painter (O2121; O1036 moved), the scene's builder (O2107, O1693, O2110), the capture's builder (O2120; O2036 moved), the bodies' builder (O1995), the contract's builder (none waits on nothing; O1940 and O2122 on the landing).
+- NOT MAILED, since none of their rows moved in this rev waits on nothing: the apps' builder (O2114 and O2116 wait on the lead's order), the data's builder (O2117 on the landing), the sheets' builder (O2105 on the landing).
+- NOT DONE: a further rev (none is owed until a mail or the cut at 3:00 PM MT brings one); the work of the landing.
+
 ## OWED rev 185 handed in: 30023b66ac3269fa5e0b8aad4fffd0154b41f3ec, things 39 to 70 laid (1:58 PM MT, Dec 8, 2026)
 
 - THE HAND-IN: OWED rev 185 is 30023b66ac3269fa5e0b8aad4fffd0154b41f3ec on `agent/phase2-map`, pushed at 1:57 PM MT and mailed to the lead in the one line he asked for, with the things I could not place.
