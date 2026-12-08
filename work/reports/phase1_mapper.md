@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 174 made once and held back for the lead's mail of 4:21 AM MT (4:24 AM MT, Dec 8, 2026): NOT HANDED IN
+
+- THE LIST WAS MADE at 4:21 AM MT with the mails to 4:06 AM MT in it and is NOT committed: the lead's mail of 4:21 AM MT came as it ended and rules against one mark it laid (row O2018), so it is made anew with that mail in it. The block under this one, of 4:03 AM MT, stands but for what this one says.
+- THE STORE AS PATCHED NOW (MEASURED by the patch's asserts on main 17fae168, no fetch, every git call with no lazy fetch): 1,062 open of 2,024 ids; 3 new (O2022 the elites' builder's two readers of a holed shape; O2023 four shas that fell out of T58 and T59, the lead's; O2024 the Powder-Badger's keg in his keys of death, the giants' painter's); 12 closed (O224, O606, O642, O649, O1155, O1192, O1421, O1527, O1528, O1560, O1863, O1868), each on a named test of main read at its lines; 8 under another wait (O481, O695, O1164, O1380, O1441, O1788, O1850, O2017); two rows pass to another owner (O1882, O1514).
+- THE MARK OF THE FIRST TEN MINUTES: laid on O2017 by the lead's line of 4:21 AM MT with the giants' painter's of 4:06 AM MT; not on O2018, by the same mail.
+- MEASURED by `git ls-remote` at 4:10 AM MT: main 17fae168; `trial/t59` 271d88f1 on origin, not fetched.
+- NOT RUN: anything but the list's own makers. Free disk 1,403 MB at 4:00 AM MT.
+
 ## OWED rev 174 in the making (4:02 AM MT, Dec 8, 2026): NOT HANDED IN
 
 - WHAT IT WILL HOLD (the store is patched, MEASURED by the patch's asserts on main 17fae168, no fetch; nothing is committed): the enemies' builder's mail of 3:43 AM MT and his reading of his rows in his report on main (`work/reports/enemies_builder.md`, the section of l.428), each row read by me against a named test of main at its lines: ten rows close (O1868, O1527, O1560, O1528, O1192, O1155, O1421, O649, O642, O1863); four go under another wait (O1850, O1380, O481, O1164); two pass to another owner (O1882 to the land rules' builder, O1514 to the lords' builder); one new row, O2022, under the elites' builder; eleven rows keep their wait with his word laid on them.
