@@ -9,6 +9,8 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
 marks_painter asks of the scene builder: one item of the kind `status` for a living body with the five of Enemy.shown (bleed, burn, chill, rot, shock), its look the words, its place the row's foot handed as the ONE top of the body as it walks and stands (the scene's own restTopOf, as for the health mark) or the top of its health mark where it has one; and the door: the frames `status-mark/<look>` entered with the pack the sheets builder picks, so that the sink's `picture` finds them (the marks' module asks the sink for nothing new).
 
 
+A SECOND LINE, of MARKS 133, NOT TO BE COPIED before the lead's look at Chill's pips picks a way: marks_painter asks of the rules' builder (src/sim/contract/): a word of how many stacks of Chill a living body carries (a whole number beside Enemy.shown, as the contract's keeper names it; today `shown` names the status and no count: src/sim/contract/types.ts l.692, l.875), so that who lists the row can hand it to `layStatusRow(sink, shown, x, foot, size, alpha, pictured, stacks, way)` as `{ chill: n }` (game-plan/GAME-PLAN-systems.md l.175: "a snowflake with stack pips for Chill"). Until then no pip is drawn outside the dev lay.
+
 ## NEW WORDING OF THE TWO ROWS OF ASSETS.md (the pen is the lead's; his word of Dec 7, 7:07 PM MT)
 
 Of each row the FIRST cell alone changes; every other cell stays as it stands on main d84a114e (l.125, l.126).
@@ -16,6 +18,107 @@ Of each row the FIRST cell alone changes; every other cell stays as it stands on
 l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool's file, untouched; sha256 `3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db`): the status marks' reference ST1, the bare shapes. The drop, the flame, the flake and the spore are CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/bleed.png`, `burn.png`, `chill.png` and `rot.png` (scaled down, never up; no new generated picture): WORKING pictures before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
+
+
+## MARKS 133: CHILL'S STACK PIPS, BY CODE, THREE WAYS FOR THE LEAD'S PICK, RED FIRST, ON THE DEV LAY ALONE; THREE SHEETS (Dec 7, 2026; written 9:12 PM MT, clock read)
+
+THE TREE: MEASURED on `97dfae38eb96e552e917b4bd73fc49576f5e0c49` (agent/world-marks-status, over main
+d84a114e), alone on my machine, niced: the list of 203 files, 3,496 passed / 0 failed / 0 skipped
+(184.38 s, 9:06 to 9:09 PM MT; one file and 18 clauses more than MARKS 132, and one clause more in
+`limits.test.ts`); `tsc --noEmit` exit 0; `npm run build` exit 0. AFTER the list ran, three things changed
+that no test reads: one word of the sheet script's heading, and `dev/status-pips-faults.txt` (written, then
+two lines mended); after the first of them `tests/no-clock.test.ts`, `tests/world/marks/limits.test.ts` and
+`tests/world/marks/status-pips.test.ts` ran again, 3 files, 112 passed / 0 failed / 0 skipped; the last
+mend (one line of the faults file) is in this commit and was run through the sheet script alone.
+The whole `npm test` NOT RUN. Free space 7,947 MB at the writing (before the list: 7,950 MB). No code of the game
+reads a stack: nothing rides a round. Red first: `96294a3cf247e517fccb93204dbc79cedfbb8aef`, 10 of 18
+red, run alone, by clause (the names stood with nothing behind them).
+
+WHY THIS ROW: the lead gave no next row; mine, named in my mail of 8:54 PM MT: the plan's row of Chill
+(game-plan/GAME-PLAN-systems.md l.175, column Icon): "To be drawn: a snowflake with stack pips for Chill; an
+ice block over the body for Freeze". The flake stood without pips since MARKS 116 (NOT DONE in every mail).
+
+WHAT IS BUILT (`src/world/marks/status.ts`; A and B both stay):
+- `statusPipMost(look)`: Chill's, the stacks at which a foe Freezes less one (`status_chill_stacks_to_freeze`
+  read by name: at that many the foe is Frozen and Chill's mark is not what shows it); no other mark carries
+  a pip. PICK (plan l.175: "at 3 stacks the enemy Freezes").
+- `statusPipCount(look, stacks)`: the whole stacks, none for no number, never more than the most.
+- `statusPipParts(look, count, way)`: one round a stack in Chill's own middle tone with the marks' outline
+  (`rim`) about it, all within the mark's own painted box (`statusMarkBox`): a row keeps its gaps and nothing
+  reaches under the row's foot. PICKS of the look, shares of the mark's size, in `STATUS_PIP`: `r` 0.07 a
+  pip's radius, `room` 0.03 between two pips and between pips and a smaller flake, `way` the way laid where
+  none is asked (`corner`). No number of the game.
+- THREE WAYS (`STATUS_PIP_WAYS`), all in the code until the lead picks: `foot` (a row of pips on the middle
+  of the mark's foot, the flake whole), `corner` (the pips in the lower corners, from the left; the first
+  never moves when a second comes; the flake whole), `under` (the flake made smaller over the pips, its head
+  where it was: `statusPipFit`).
+- `layStatusPips`, and `layStatusRow(..., pictured, stacks, way)`: the pips are laid BY CODE after the mark of
+  Chill, over the mark by code (A) and over its picture (B) alike. No stacks handed: the row part for part
+  as it was (a test holds it; MEASURED besides: the six stills with no pips of the widest view, computer and
+  upright phone, bare, A and B, have the bytes of MARKS 132's by sha256).
+- DEV: `dev/status-lay.ts` writes stacks BY HAND for four bodies (one alone with 1; the elite's row of
+  three over its health mark with 2; the row of five with 1; one of the clump with 2); `dev/status-hand.ts`,
+  `dev/pack-state.ts` (`Asked.pips`), `dev/pack.ts` hand them only where asked; `dev/status-still.mjs --pips`;
+  `dev/status-pips-sheet.py` and `dev/status-pips-faults.txt`.
+
+THE TEST (`tests/world/marks/status-pips.test.ts`, 18 clauses, a time limit of its own): the count's rules;
+no other mark carries one; per way: as many rounds as stacks, each with the outline about it, all within the
+mark's box, clear of each other; `under` keeps the head of the box and clears the pips; a row with no stack
+is the row as it was; `foot` and `corner` add the pips after Chill's parts and change nothing else; from the
+pictures one picture a mark and the same pips after Chill's picture; nothing laid and no throw for a word, a
+size or a strength that is none.
+
+THE SHEETS (three, HELD, `assets-src/marks/proof/`, made by `dev/status-pips-sheet.py` from stills the
+game's own drawer drew; the script pastes no mark):
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, computer, the widest view of the field, HELD - 1560x3868.png` (a mark's box 32.0 px)
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, computer, the view of the setting, HELD - 2020x4496.png` (42.7 px)
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, upright phone, the widest view of the field, HELD - 1980x4396.png` (42.0 px)
+MEASURED by the script before it wrote each, read back from the drawn pictures: every still HELD; a mark's
+box read back from the drawn row of five (31.9, 42.7, 42.0 px) is the facts'; each still with pips differs
+from its still with none, and EVERY pixel that differs lies in the column of a mark of Chill of a body that
+carries stacks, over that body (px that differ, A foot / corner / under, then B: computer widest 181 / 271 /
+1,950 and 325 / 319 / 2,700; computer setting 337 / 496 / 3,457 and 575 / 572 / 4,810; phone 314 / 471 /
+3,331 and 562 / 553 / 4,666); over each such body every way differs from the two others and A from B; in
+`corner` the pixels that differ stand in as many runs of columns as the body carries stacks. NOT PROVED by
+the script: the count in `foot` and `under` (the test holds the parts laid).
+
+LOOKED AT by me, in crops of 1,000 px and less: before the sheets, the stills of the computer's widest view
+in my own crops, each pixel 3 by 3: the one stack, the clump's two, the elite's two and the row of five, A
+and B, all ways; of the computer's widest sheet four of its eight crops (the head; the one stack, A, all
+ways; the elite's two, A; the row of five in `corner` and `under`, A and B); of the phone's sheet the one
+stack in `corner` and `under`, A and B, and the sheet's foot (the clump's two in `foot`, B); of the
+setting's sheet the clump's two in `corner` and `under`, A and B, and the faults' lines. NOT LOOKED AT: the
+rest of the three sheets as remade after the faults' lines were mended (the cuts are of the same stills);
+the iPad, the sideways phone, the closest view, pale and dark ground: no still made.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no picture gets a number; the same lines stand on the sheets):
+- FOOT: one thing reads as another: one pip fuses with the flake's lower arm, a knob on its foot, hard to
+  tell from none at 32 px; two read as a dark bar under the flake by code and as a pair of eyes under the
+  flake from the pictures.
+- CORNER: one thing reads as another, less: one pip in the left corner alone looks lopsided, a stray dot;
+  two read as two feet. Visible seam or edge: a pip's dark rim runs into the rim of the flake's slanted arm.
+- UNDER: one thing reads as another: the flake over one dot reads as an exclamation mark at true size; the
+  flake is about three tenths smaller (STATED from the shares; no test holds the figure), the smallest thing
+  in its row and under the floor the data names for a mark; from the pictures softer still. The one way in
+  which nothing overlaps.
+- ALL: flat or plastic material (plain rounds over B's glossy pictures); a pip's pale middle is 3 to 4 px
+  where the mark is 32 px; no approved picture of a pip; no pip comes or goes in a film.
+
+PICKS (3): the most pips is the stacks to freeze less one (plan l.175); a pip stays inside the mark's own
+box (the lead's order of Dec 7, 7:03 PM MT, item 1: a row keeps its gaps, no mark on its neighbour); my
+pick of the three ways is CORNER (plan l.175 asks pips and names no place). QUESTION to the lead: which
+way; I build on `corner` (it is the way laid where none is asked) unless he says another.
+
+TWO STAMPS OF MINE THAT WERE NOT FROM A CLOCK READ, said here as the rule asks: my low mail of 8:44 PM MT
+said "8:46 PM" (in MARKS 132 already); my second low mail said "8:55 PM MT, clock read before this stamp"
+and I had NOT read the clock before it: the clock read after it said 8:54:53 PM MT.
+
+NOT RUN: the whole npm test; the game; a ride; a real GPU; a phone's own screen. Stored rides: NOT PLAYED.
+NOT DONE: the contract's word for a body's stacks (my line stands at this report's head, not to be copied
+before the look); a stack gained or lost in a film; the pips on the iPad, the sideways phone, the closest
+view, pale and dark ground; a pick among the three ways (two leave the code after it); and all that MARKS
+132 carries.
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes: 6,702 at 9:12 PM MT.
 
 
 ## MARKS 132: THE MARKS' DEV PAGE HANDS ITS WINDOW'S POINT BY THE GAME'S OWN RULE; THE TWO PHONE SHEETS OF THE WIDEST VIEW AND THE GREY SHEET REMADE; A CLAIM OF MINE MEASURED FALSE; DEV ALONE (Dec 7, 2026; written 8:53 PM MT, clock read)
