@@ -8,6 +8,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { OFF, judge } from './words-middle.mjs';
+import { HAIR_PX, seatIn, type SeatOf } from '../../src/ui/seat';
 
 /** The time limit of each test here, in milliseconds: they read the kit's register, the table of the plates' edges and the carried layouts' folders. */
 const LIMIT_MS = 60_000;
@@ -371,6 +372,73 @@ describe('the verdict of a word on its container, across', () => {
     const rows = rowsOf([piece(PLATE, BOX), lettersAt('ABC', CENTRE - LETTERS / 2, MIDDLE - gap / 2 - BODY, MIDDLE - gap / 2), lettersAt('DEF', CENTRE - LETTERS / 2, MIDDLE + gap / 2, MIDDLE + gap / 2 + BODY)]).rows;
     expect(rows.filter((r) => r.block).map((r) => [r.judged, r.judgedAcross, r.offAcross])).toEqual([[true, false, false]]);
     expect(rows.filter((r) => !r.block).map((r) => [r.judgedAcross, r.offAcross, r.across])).toEqual([[true, false, 0], [true, false, 0]]);
+  }, LIMIT_MS);
+});
+
+// A WORD THE KIT SEATS (src/ui/seat.ts: a socket and a rule at its plate's left end; the lead's order of Dec 8, 2026, 12:16 AM MT: "the ink's middle of a
+// pushed word ... on the middle of the room between rule plus gap and the end of the plate's face"; his ruling of 1:54 AM MT, (b): "THE RIVET ENDS THE ROOM
+// AT EVERY TEXT SIZE on a plate whose face bears a picture in the rows of the word").
+describe('the verdict of a word the kit seats, across', () => {
+  const [SEAT_PART, SEAT_ROW] = Object.entries(register as Record<string, { seat?: { on: string[]; icons: string[] } }>).find(([, row]) => row.seat !== undefined)!;
+  const SEAT = SEAT_ROW.seat!;
+  /** A plate of the seat's whose table tells where its flat face ends, and one of the seat's icons. */
+  const ON = SEAT.on.find((part) => edges[part]?.flat_ends !== undefined)!;
+  const ITS_ICON = SEAT.icons[0]!;
+  const SBOX = { x: 100, y: 300, width: 600, height: 100 };
+  const laid = seatIn(SBOX, { part: SEAT_PART, row: SEAT_ROW, seat: SEAT } as unknown as SeatOf, HAIR_PX);
+  const END = SBOX.x + SBOX.width - (edges[ON]!.flat_ends![1]! * SBOX.height) / edges[ON]!.size[1]!;
+  const RULE = Math.ceil(laid.rule.x + laid.rule.width);
+  /** Letters so wide that the word's own room (the plate's whole width) would lay them over the rule's gap: the painter pushes the word. */
+  const LETTERS = SBOX.width - 2 * (laid.from - SBOX.x) + 40;
+  const TOP = SBOX.y + SBOX.height / 2 - BODY / 2;
+  /** A seated word whose letters run from `from`, `letters` wide, in a room as wide as its plate, with what the page reads about it: the ground from the rule to the face's end, its icon's paint in the socket, and a thing painted on the face in its rows from `stud` on. */
+  const seatedAt = (from: number, stud?: number, icon = ITS_ICON, part = ON, letters = LETTERS) => {
+    const made = word('ABC', TOP, TOP + BODY, 0, from - 20, letters + 40);
+    const item = { ...made.item, rect: { ...made.item.rect, x: SBOX.x, width: SBOX.width }, icon: { piece: { part: icon }, h: 20, gap: 10, side: 'left', alpha: 1 } };
+    const ink = { ...made.ink, face: [RULE, SBOX.y, Math.floor(END), SBOX.y + SBOX.height - 1], icon: [laid.seat.x, laid.seat.x + laid.seat.width], ...(stud !== undefined ? { stud } : {}) };
+    return [piece(part, SBOX), { item, ink }];
+  };
+  const verdict = (things: Parameters<typeof look>[0]) => rowsOf(things).rows.map((r) => [r.judgedAcross, r.offAcross, r.across, r.place]);
+
+  it('a seated word in the middle of the room between the rule\'s gap and the end of its plate\'s face is right, in that place', () => {
+    expect(verdict(seatedAt((laid.from + END) / 2 - LETTERS / 2))).toEqual([[true, false, 0, 'seat']]);
+  }, LIMIT_MS);
+
+  it('a seated word more than the rule allows right of that middle is off across, by as much', () => {
+    const by = OFF + 1;
+    expect(verdict(seatedAt((laid.from + END) / 2 - LETTERS / 2 + by))).toEqual([[true, true, by, 'seat']]);
+  }, LIMIT_MS);
+
+  it('a seated word in the middle between the rule itself and the end of the face (the gap not counted) is off across', () => {
+    const rows = rowsOf(seatedAt((RULE + END) / 2 - LETTERS / 2)).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross])).toEqual([[true, true]]);
+  }, LIMIT_MS);
+
+  it('where the page reads a thing painted on the face in the word\'s rows, the room ends there: the word in the middle of that room is right', () => {
+    const stud = END - 40;
+    expect(verdict(seatedAt((laid.from + stud) / 2 - LETTERS / 2, stud))).toEqual([[true, false, 0, 'seat']]);
+  }, LIMIT_MS);
+
+  it('a seated word beside such a thing that stands in the middle of the room to the face\'s end is off across, by half of what the thing takes', () => {
+    const stud = END - 40;
+    expect(verdict(seatedAt((laid.from + END) / 2 - LETTERS / 2, stud))).toEqual([[true, true, (END - stud) / 2, 'seat']]);
+  }, LIMIT_MS);
+
+  it('a seated word its own room lays clear of the rule\'s gap is not pushed: it has no such place and is judged as any word beside its picture', () => {
+    const short = 100;
+    const rows = rowsOf(seatedAt(SBOX.x + SBOX.width / 2 - short / 2, undefined, ITS_ICON, ON, short)).rows as (Row & { places: Record<string, number> })[];
+    expect(rows.map((r) => [r.judgedAcross, 'seat' in r.places, 'face' in r.places])).toEqual([[true, false, true]]);
+  }, LIMIT_MS);
+
+  it('a word with an icon that is none of the seat\'s has no such place', () => {
+    const rows = rowsOf(seatedAt((laid.from + END) / 2 - LETTERS / 2, undefined, PICTURE)).rows as (Row & { places: Record<string, number> })[];
+    expect(rows.map((r) => 'seat' in r.places)).toEqual([false]);
+  }, LIMIT_MS);
+
+  it('a word with one of the seat\'s icons on a plate that is none of the seat\'s has no such place', () => {
+    const rows = rowsOf(seatedAt((laid.from + END) / 2 - LETTERS / 2, undefined, ITS_ICON, PLATE)).rows as (Row & { places: Record<string, number> })[];
+    expect(SEAT.on).not.toContain(PLATE);
+    expect(rows.map((r) => 'seat' in r.places)).toEqual([false]);
   }, LIMIT_MS);
 });
 
