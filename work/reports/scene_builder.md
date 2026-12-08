@@ -4,6 +4,69 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O2044, THE MUSTER LINE'S BAND IS CUT AT THE ROUND WALL: RED, THEN CURED IN THE EFFECTS' PAINTER'S FILE, LENT (the lead's orders of Dec 8, 6:12 AM, 6:32 AM and 6:33 AM MT; written Dec 8, 6:51 AM MT by my clock)
+
+THE HAND-IN: a3512728b7a0d39d63131f2a35ca16183a9ddf3f on scene-dead (pushed as agent/scene-dead), ONE commit over the
+red d6e494ae21bd2ed216f5f7c7a3ba2f199737a2dd, which is one commit over 09130a63 (the O1848 head). The commit over
+it holds this file alone.
+- d6e494ae, RED: tests/scenes/level/muster-wall-cut.test.ts, new. 8 clauses, 2 red by their own assertion.
+- a3512728, THE CURE: src/world/effects/muster.ts, the effects painter's file, LENT by the lead at 6:33 AM MT for
+  the lines that read the cut. THE LINES: l.43 to l.50 (the words over it), l.56 to l.59 (three imports of the
+  marks' own cut), l.84 to l.85 (an empty list), l.121 to l.125 (the cut read and the sink made), l.135 (the
+  layer laid through it). No other line of the file moves. Nothing of the scene's code moves.
+
+WHERE THE FAULT WAS: not in the list. The scene has said the locked ring's fence on the band since the band was
+first listed (model.ts, musterBands: paintCut.ring, the rules' ring). The marks' painter ends the plain capsule
+there. The effects' picture, which the game shows, read no cut.
+
+WHAT THE TEST HOLDS, on a hand-laid row whose far tip stands on the wall on the row's middle line (as the boss
+roles builder lays it next), near the start wall and near the end wall:
+- the made row does reach beyond the wall;
+- each band, the plain capsule and the effects' picture alike, says the locked ring's fence;
+- laid by the tree's own painter of each, no place beyond the wall is painted, and places inside it are.
+
+MEASURED (Dec 8, 6:29 AM to 6:50 AM MT):
+- On d6e494ae: 6 clauses pass, 2 fail: the effects' picture painted beyond the wall on 15 of 5,507 places asked
+  near the start wall (farthest 0.07 L) and 670 of 5,440 near the end wall (farthest 0.58 L).
+- On a3512728: all 8 pass. tests/world/effects/muster.test.ts 19 passed, WHOLE, no clause turned.
+  tests/scenes/level/muster-band.test.ts 11 passed.
+- `npx tsc --noEmit -p .` 0. My list: 256 files passed; 1,872 passed, 5 expected fail, 3 skipped; 693 s.
+- THE COST: a band the cut meets is laid in more parts: 30 boxes become 87 parts near the start wall and 396
+  triangles near the end wall, a side (the hand-laid row). A band the cut does not meet is laid as before.
+- Nothing of src/data/MANIFEST.json, replays, judged, public or config. Both commits bear the trailer.
+
+WHAT THE CUT MOVES OF A PICTURE TODAY: MUCH, not nothing. MEASURED by hand, not kept:
+- The ride of muster-march.test.ts (LA1.9, the bed's first seed, 72,000 steps), each band laid by the painter as
+  it was before the cure: a corner of the picture stands more than 0.05 L beyond the wall on 16,391 of 37,588
+  bands, on 9,380 of 20,925 marching ticks (45 in 100); more than 0.2 L on 6,560 ticks; more than 0.4 L on 3,174
+  ticks; farthest 0.85 L. 15,209 of the 16,391 are in the march's second half.
+- WHY: the picture's front is grown by the marks' outset (mark_paint_outset_L); past the ring's middle the grown
+  front at the wall's end lies beyond the wall. The capsule itself touches the wall from inside, as built today.
+- ONE STILL, before and after (the dev page, the row laid by hand at 0.93 of the march, the window wide, Land
+  1's packs): before, the pale band lies over the wall's ledge and the stakes behind it; after, it ends at the
+  wall's inner face. 6,880 pixels differ near the end wall; near the start wall (0.12 of the march) none. No
+  line shows inside the cut band at 300 percent. The sheet: out/work/scene/muster-wall/sheets/ (git ignores it).
+- So every stored PICTURE of a Muster Line in the second half of its march moves, in every land. No stored ride
+  of the RULES moves: no rule and no data is touched (STATED from the diff; no judged ride played).
+
+PICKS, each with its undo:
+- THE MARKS' OWN CUT, whole (wallsOf, cutSink): the walls' boxes of the word would cut too, if the scene ever
+  said them on a band; today it says the ring alone. Undo: read paintCut.ring alone.
+- HOW FAR A ROUND CUT MAY LIE OFF ITS CIRCLE: the marks' own (STRIP.rimOff of the pale edge). Undo: l.122.
+
+NOT MEASURED: the build, the whole `npm test`, the bots, any ride of the judged set, a still of the game itself
+(the still is the dev page's hand-laid row), the frame's cost of the added parts.
+
+WAITS: the clause of muster-march.test.ts at l.223 (the mark's back falls back, by the boss roles builder's word
+of 6:29 AM MT on his cc8d523c) is NOT turned in this sha: it is green on this tree. MY WAY, when his sha is in:
+the fill's back may fall back by less than one step's march, the step read from the ride. Then also the count
+of guards clear of every band held at 0, and the stale words "touches the wall from inside" in muster-band.ts
+and two test heads. The same words at src/world/effects/muster.ts l.38 and src/world/effects/dev/muster.ts
+l.21 are the effects painter's: not lent, not touched.
+
+Free disk 1,535 MB at 6:50 AM MT.
+
+
 ## O1848, THE SCENE'S READERS OF A HOLED QUAKE: FIRST WORD GREEN AS THE TREE STANDS, ONE TEST AND NO CURE (the lead's yes of Dec 8, 6:05 AM MT; written Dec 8, 6:27 AM MT by my clock)
 
 THE HAND-IN: 34d1f04726b1ec147790f63b1b0496697bb1c970 on scene-dead (pushed as agent/scene-dead), ONE commit over
