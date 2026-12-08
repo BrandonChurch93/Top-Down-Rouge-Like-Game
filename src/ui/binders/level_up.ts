@@ -19,7 +19,7 @@ import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { handDetail, handStrip } from './hand-detail';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
-import { HAND_DEPTHS } from '../hand-moment';
+import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -35,7 +35,7 @@ function cardParts(card: LayoutElement): Record<string, LayoutElement | undefine
     if (/ name$/.test(el.name)) out['name'] = el;
     else if (/ kind$/.test(el.name)) out['kind'] = el;
     else if (/ art$/.test(el.name) && el.picture !== undefined) out['art'] = el;
-    else if (/ rank words$/.test(el.name)) out['rankWords'] = el;
+    else if (RANK_WORDS.test(el.name)) out['rankWords'] = el;
     else if (/ rank$/.test(el.name)) { out['rank'] = el; pips = kids(el); }
     else if (/^badge /.test(el.name)) badges.push(el);
     else if (/ (stat \d+|description)$/.test(el.name)) body.push(el);
