@@ -29,7 +29,8 @@ import { isGround, isShot } from '../../../scenes/level/footprint';
 import { hazardsOf, inMark, markOver } from '../../../scenes/level/in-mark';
 import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
-import { GROUND_LAYER } from '../../../scenes/level/view';
+import { GROUND_LAYER, setInMarkDim } from '../../../scenes/level/view';
+import { CAP_SHOWN } from '../../../scenes/level/ground-step';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -1731,6 +1732,8 @@ const effectsDev = {
     const out: number[] = [];
     const walk = (c: Container): void => {
       if (c.label === GROUND_LAYER && c.visible) for (const f of (c.filters ?? []) as unknown as { alpha?: number }[]) if (typeof f.alpha === 'number') out.push(f.alpha);
+      // the tick's own picture: the layer is drawn into the scene's one texture and shown by one flat picture (src/scenes/level/ground-cap.ts, `shown`, CAP_SHOWN)
+      if (c.label === CAP_SHOWN && c.visible) out.push(c.alpha);
       for (const child of c.children) walk(child as Container);
     };
     walk(top);
@@ -3393,6 +3396,11 @@ const effectsDev = {
     });
   },
   marksShown(on: boolean): boolean { markedMoreOn = on; return markedMore.length > 0 && on; },
+  /**
+   * A sheet's red control of the hold inside a danger mark (src/scenes/level/view.ts, setInMarkDim; dim.ts; kit/REQUESTS.md R88):
+   * false draws every listed look once, whole, as before the hold; true is the game's. The page's own picture only: nothing of the game calls it.
+   */
+  dimShown(on: boolean): boolean { setInMarkDim(on); return on; },
   /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
   shotsHide(on: boolean): void { shotsHidden = on; },
   /** A sheet's word (`quarrelsHere`, `shaft`): the game's painter's shaft for the pictures of this page from here on; 0 sets the game's own back. Nothing of it in the game. */
@@ -3643,6 +3651,9 @@ const effectsDev = {
     const shownAt = groundAs === null ? groundShownAt() : Math.floor(groundAs * CHANNEL_WHOLE) / CHANNEL_WHOLE;
     const lay = (c: Container): void => {
       if (c.label === GROUND_LAYER) for (const f of (c.filters ?? []) as unknown as { alpha?: number }[]) if (typeof f.alpha === 'number') f.alpha = shownAt;
+      // since the scene's own texture (ground-cap.ts, Dec 5): the flat picture that shows it carries the strength; the page lays its own there for a sheet alone,
+      // and only where it was asked (`groundShownAs`): with none asked the scene's own strength is left as the scene laid it
+      if (c.label === CAP_SHOWN && groundAs !== null) c.alpha = shownAt;
       for (const child of c.children) lay(child as Container);
     };
     lay(top);
