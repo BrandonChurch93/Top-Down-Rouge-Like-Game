@@ -17,6 +17,7 @@ import type { Step } from '../road';
 import type { Kept } from './g2/account';
 import { LANDS_KEPT, clearsOf, levelName, openLevel } from './g2/account';
 import { OPENS } from './g2/deeds';
+import findBadges from './g2/find-badges.json';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 
@@ -103,6 +104,23 @@ export function firstClearReward(level: LevelData): number {
 const isFoundBadge = (el: LayoutElement): boolean => el.name === 'found weapon badge';
 const inFound = (el: LayoutElement): boolean => isFoundBadge(el) || el.name === 'found weapon line';
 
+/**
+ * THE FIND BADGE OF A LEVEL (game-plan/GAME-PLAN-exact-rules.md E1: "The map marks the appropriate dark
+ * silhouette with a find hint"; the lead's order of Dec 8, 2026, 4:39 AM MT: "bindLane by the schedule ... a
+ * small table ... beside the schedule, not sentences in the binder ... no land draws another lands badge"):
+ * the badge of the weapon the rules' reveal schedule lends on the level (src/sim/cards/pool.ts), by the table
+ * of the badges (./g2/find-badges.json), or undefined on a level that lends none. A name the kit holds no
+ * picture of yet is drawn by the painter's own stand-in of an icon the kit has not cut (src/ui/paint.ts).
+ */
+const FIND_BADGES: Readonly<Record<string, string>> = findBadges.badges;
+const FIND_ICONS = new Set(Object.values(FIND_BADGES));
+function findBadge(level: string): string | undefined {
+  const lent = REVEAL_SCHEDULE.find((r) => r.level === level);
+  return lent === undefined ? undefined : FIND_BADGES[lent.weapon];
+}
+/** A seal's find badge: a badge of a seal that bears an icon of the table (a lord's badge bears none). */
+const isFindBadge = (el: LayoutElement): boolean => / badge$/.test(el.name) && el.icon !== undefined && FIND_ICONS.has(el.icon);
+
 type Loose = LayoutElement & Record<string, unknown>;
 const sealNo = (el: LayoutElement): number | null => { const m = el.name.match(/^seal (\d+)$/); return m ? Number(m[1]) : null; };
 const centre = (el: LayoutElement): [number, number] => [el.box![0]! + el.box![2]! / 2, el.box![1]! + el.box![3]! / 2];
@@ -125,9 +143,10 @@ function about(el: LayoutElement, to: LayoutElement): LayoutElement['box'] {
  * The lane's seals for a save whose next level to win is `frontier`, with `selected` shown in the panel:
  * each seal takes the look of a sample seal of its state (cleared before the frontier, current on it, locked
  * past it), keeping its own place, number and badge; the ring goes to the selected seal and the knight to
- * the frontier; the way is travelled up to the frontier; a locked seal lies under a fog patch.
+ * the frontier; the way is travelled up to the frontier; a locked seal lies under a fog patch. A seal bears
+ * the find badge `badgeAt` gives its level, and none where it gives none.
  */
-function bindLane(elements: LayoutElement[], selected: number, frontier: number): void {
+function bindLane(elements: LayoutElement[], selected: number, frontier: number, badgeAt: (level: number) => string | undefined): void {
   const seals = new Map<number, LayoutElement>();
   for (const el of elements) { const n = sealNo(el); if (n !== null) seals.set(n, el); }
   const sample = new Map<string, { n: number; el: LayoutElement }>();
@@ -138,6 +157,32 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number)
   const stateOf = (n: number): string | undefined => seals.get(n)?.state;
   const names = { cleared: stateOf(now[0] - 1), current: now[1].state, locked: stateOf(now[0] + 1) };
   const before = new Map([...seals].map(([n, el]) => [n, structuredClone(el)]));
+
+  // THE FIND BADGES, BY THE LAND'S OWN LEVELS (the files lay them on the seals of their sample land's): the
+  // seal of a level that lends a weapon bears its badge, laid as the file lays one (its size, as far from its
+  // seal's middle, the last of the seal's pieces), and the seal of a level that lends none bears none. A badge
+  // that is no find badge (a lord's) is not touched. Laid before a seal takes another look, which keeps a
+  // seal's badges where they stand.
+  const model = [...before.values()].flatMap((seal) => kids(seal).filter(isFindBadge).map((badge) => ({ seal, badge })))[0];
+  if (model !== undefined) {
+    for (const [n, seal] of seals) {
+      const icon = badgeAt(n);
+      const rest = kids(seal).filter((k) => !isFindBadge(k));
+      const own = kids(seal).find(isFindBadge);
+      if (icon === undefined) {
+        if (own === undefined) continue;
+        if (rest.length > 0) seal.children = rest; else delete seal.children;
+        continue;
+      }
+      const badge = own ?? structuredClone(model.badge);
+      if (own === undefined && badge.box && seal.box && model.seal.box) {
+        badge.box = [badge.box[0]! + (seal.box[2]! - model.seal.box[2]!) / 2, badge.box[1]! + (seal.box[3]! - model.seal.box[3]!) / 2, ...badge.box.slice(2)];
+      }
+      badge.name = `seal ${n} badge`;
+      badge.icon = icon;
+      seal.children = [...rest, badge];
+    }
+  }
 
   for (const [n, seal] of seals) {
     const want = n < frontier ? names.cleared : n === frontier ? names.current : names.locked;
@@ -228,15 +273,15 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
   // The found weapon's row (game-plan/GAME-PLAN-text.md l.430: "A found weapon is told by this row with the
   // seal's badge ... on every level that holds one"; the lead's order of Dec 8, 2026, 3:07 AM MT): it stands
   // on a level the rules' reveal schedule lends a weapon on (src/sim/cards/pool.ts, exact-rules E1) and on no
-  // other; its badge is the badge the lane lays on that level's seal, where it lays one.
-  // PICK (l.430 "with the seal's badge"; the files compose one badge, their sample level's): the seal's icon
-  // is laid on the row's badge; a seal that bears none leaves the file's. To undo: drop the line of `icon`.
+  // other; its badge is the badge the lane lays on that level's seal (l.430 "with the seal's badge"; the lead's
+  // word of Dec 8, 2026, 4:39 AM MT: "YES, and it is the plans own word"): the find badge of the level, which
+  // `bindLane` lays on the seal. The files compose one badge on the row, their sample level's.
   const holds = REVEAL_SCHEDULE.some((r) => r.level === level.id);
-  const seal = [...each(elements)].find((el) => el.name === `seal ${level.level} badge`);
+  const badge = findBadge(level.id);
   for (const el of each(elements)) {
     if (!inFound(el)) continue;
     if (!holds) el.hidden = true;
-    else if (isFoundBadge(el) && el.icon !== undefined && seal?.icon !== undefined) el.icon = seal.icon;
+    else if (isFoundBadge(el) && el.icon !== undefined && badge !== undefined) el.icon = badge;
   }
 
   // The bosses, in the level's order, each with the wave clock of its warning; a row the level does not fill is left out.
@@ -250,7 +295,7 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
   }
   setVars(elements, 'menu.land.length', { clock: clockText(level.lengthS * stepHz()) });
   setVars(elements, 'menu.land.first_clear_value', { amount: count(firstClearReward(level)) });
-  bindLane(elements, level.level, frontier);
+  bindLane(elements, level.level, frontier, (n) => (land?.code === undefined ? undefined : findBadge(levelName(land.code, n))));
 }
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
