@@ -14,10 +14,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { rowWatch } from '../../../src/world/marks/dev/row-changes';
 import { STATUS_MARK_LOOKS } from '../../../src/world/marks/status';
+import { READ_LIMIT_MS } from './limits';
 
-/** The time one clause may take, in milliseconds: a named number of this file's own. */
-const LIMIT_MS = 5000;
-vi.setConfig({ testTimeout: LIMIT_MS });
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 const [BLEED, BURN, CHILL, ROT, SHOCK] = STATUS_MARK_LOOKS;
 
