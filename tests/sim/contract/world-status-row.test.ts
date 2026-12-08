@@ -8,12 +8,18 @@
 // the kind and the bit it names are the contract's own (held by tsc). No field is new and no type moves.
 // What the scene lays (src/scenes/level/status-row.ts) is held by the scene's own tests on its own head:
 // nothing of it is asked here.
+// ONE CLAUSE MORE (the lead's ruling and order of Dec 8, 2026, 10:53 AM MT; the scene builder's wording of
+// 11:11 AM MT with his hand-in 4d4e6ea1): none is listed while the Revive prompt is up. The sentence's end
+// gains the clause; nothing else of it moves. Held here: the clause where it stands, and that the kind it
+// names is a kind of the rules' overlay (Overlay of src/sim/contract/types.ts; held by tsc). That the
+// scene lists none is the scene's own to hold (tests/scenes/level/no-status-row-under-revive.test.ts).
 // No number of the game is typed.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldFlags, WorldItem, WorldKind } from '../../../src/contracts/world';
 import { SHOWN_STATUSES } from '../../../src/sim/contract/types';
+import type { Overlay } from '../../../src/sim/contract/types';
 import { readLimit } from '../integration/limits';
 
 readLimit();
@@ -78,7 +84,17 @@ describe('WorldItem.value, a status item whose look is a row of status marks', (
   });
 
   it('the contract says the item is listed after every health mark and only where a painter answers the look', () => {
-    expect(ofTheRow()).toContain('it is listed after every health mark and only where a painter answers the look.');
+    expect(ofTheRow()).toContain('it is listed after every health mark and only where a painter answers the look,');
+  });
+
+  it('the contract says none is listed while the Revive prompt is up, the rules\' overlay of the kind revive', () => {
+    expect(ofTheRow()).toContain("and none is listed while the Revive prompt is up (the rules' overlay of the kind revive; the lead's ruling of Dec 8, 2026, 10:53 AM MT).");
+  });
+
+  it('the kind of overlay the clause names is a kind of the rules\' own overlay (held by tsc)', () => {
+    const kind: Overlay['kind'] = 'revive';
+    const kindOf = (value: Overlay['kind']): string => value;
+    expect(kindOf(kind)).toBe('revive');
   });
 
   it('the kind and the bit the sentence names are the contract\'s own and fit an item (held by tsc)', () => {
