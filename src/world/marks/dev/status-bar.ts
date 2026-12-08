@@ -133,11 +133,23 @@ export function barStripBox(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx
 }
 
 /**
+ * THE TONES OF THE OFFERED STRIP (MARKS 141; the lead's word of Dec 7, 2026, 11:04 PM MT: "the strip in TWO
+ * tones, the tracks dark as now and ONE tone of your choice that is not the tracks"). A STUB, red first: the
+ * second tone is not yet another.
+ */
+export const BAR_STRIPS = ['track', 'ring'] as const;
+export type BarStrip = (typeof BAR_STRIPS)[number];
+/** The paint of the strip in a tone: its colour and its strength. */
+export function barStripPaint(_tone?: string): { colour: number; alpha: number } {
+  return { colour: PAINT.strip, alpha: PAINT.stripAlpha };
+}
+
+/**
  * Lays the stand-in's bar and, under it, the row of `shown`; with `strip`, the dark strip (barStripBox) under
  * the row first, so that every mark lies over it and none is dimmed; with `share`, the fill at that share of
  * the bar's breadth (barOfWindow). Gives whether the bar was laid and the marks of the row.
  */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip = false, share?: number): { bar: boolean; marks: number } {
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number): { bar: boolean; marks: number } {
   const on = screenOf(sink, share);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
