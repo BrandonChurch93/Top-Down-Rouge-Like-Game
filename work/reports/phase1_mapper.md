@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## LAND1 cut 14 HANDED IN; OWED rev 171, the moved reports read anew, in the making (1:45 AM MT, Dec 8, 2026)
+
+- THE FOURTEENTH CUT of `work/LAND1.md`: `agent/phase2-map` feb685796a9cc54e21a42d5ecb011ac5f21d4f4b, pushed 1:38 AM MT, Dec 8 (clock read), one commit over rev 170 7831af8d, `work/LAND1.md` alone; handed to the lead by its full sha, by mail of 1:38 AM MT. MEASURED by the script that wrote it, a file at a time by `git show` on mains d84a114e and 17fae168: the eleven bodies of section 0a painted in the pack of the first land on both mains, the list `WAITING` empty on both. No ride and no still.
+- REV 171, NOT PUSHED YET: by the lead's yes of 11:22 PM MT, Dec 6, the newest section of each of the 14 reports that moved from main d84a114e to main 17fae168 is read, and the 80 lines added to `work/INTEGRATION.md`. The rows are being laid; none is counted here.
+- ONE WHOLE FETCH more, ended 1:43 AM MT, Dec 8 (clock read): main is 17fae168 still; six heads moved and one is new since the fetch of 1:05 AM MT (MEASURED by the two lists of heads).
+- A MAIL of the contract's builder (1:43 AM MT, STATED) on row O1940 is in hand and is laid in rev 171; 6c8a6958 on `agent/door-cover` is not under main 17fae168 (MEASURED by ancestry).
+- FREE DISK: 1483 MB (MEASURED at 1:45 AM MT). No new clone or tree.
+- NOT RUN since rev 170: anything. The whole npm test, tsc and the build: NOT RUN.
+
 ## OWED rev 170, the landing rev of T58 on main 17fae168 (1:36 AM MT, Dec 8, 2026): HANDED IN
 
 - THE SHA: `agent/phase2-map` 7831af8d4f34120b562c9eba84f95f97ff737133, pushed 1:34 AM MT, Dec 8 (clock read), one commit over the merge 24230965 (rev 169 584acd5d with main 17fae168); `work/OWED.md` alone. Handed to the lead by its full sha, by mail of 1:35 AM MT. It differs from main in `work/OWED.md` and `work/LAND1.md` alone (MEASURED by `git diff --name-only origin/main`): `src/data/MANIFEST.json` does not move over this main, and no stored ride does; none is stored, recorded or played by me.
