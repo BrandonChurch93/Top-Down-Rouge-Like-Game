@@ -21,6 +21,14 @@
 // the lead's order of Dec 8, 2026, 3:31 AM MT: "Then yours: ONE sha over it, the word read from the item, red
 // first". Those tests kill the demo scene's giant and its boss through the scene's own model and hand the dead
 // item it lists to bigMomentOf: no item is made by hand there.
+// THE WORD IS KEPT FOR A DEATH IN THE STAND ALONE. FOUND by me in the rides after 4:34 AM MT and RULED by the lead
+// on Dec 8, 2026, 4:45 AM MT: "The scene keeps the bit for the death only where the living items state on its
+// last step alive was the word opening ... A death in an open recovery or a wall stun is the death of before ...
+// your test holds the three deaths you found (the Quarrelmaster in his open recovery, the Ogre twice in the wall
+// stun) as falls from the first picture with no openings key in the freeze." The fight of a boss is open in its
+// recoveries too and in the Ogre's wall stun and wrong foot (src/sim/boss/marksman.ts, src/sim/boss/index.ts):
+// there the body stands, and a body named would fall from its low key. The words are the fight's own
+// (src/sim/contract/types.ts, B11 `pose`), which the scene lays on the living item as its state.
 // Every number is read by name from the body's clips; a tick typed here is a tick of the test's own asking.
 import { afterEach, describe, expect, it } from 'vitest';
 import keysJson from '../../../../src/world/bodies/big/keys.json';
@@ -193,17 +201,24 @@ describe('the word as the scene lays it on the dead item of its giant and of its
   /** The limit of a test here, in milliseconds: it builds the demo scene and reads no pack (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number of its own). */
   const SCENE_MS = 60_000;
   const FORMS = ['giant', 'boss'] as const;
+  /** The fight's word of a stand open (B11), the one word the scene keeps the bit for. */
+  const STAND = 'opening';
+  /** The words met in the rides with the fight open and the body NOT in its stand: the Quarrelmaster's open recovery, the Ogre's wall stun and wrong foot. */
+  const OPEN_AND_STANDING = ['recovery', 'wallStun', 'wrongFoot'] as const;
   afterEach(() => unregister('enemy', ANY, ANY));
 
-  /** The dead item the scene lists of its own `form`'s body, the fight open on it or not at its last living tick, and over at the tick of its death. */
-  function killedByTheScene(form: (typeof FORMS)[number], open: boolean): WorldItem {
+  /** The dead item the scene lists of its own `form`'s body, the fight open on it or not at its last living tick and saying `word` there (absent: no word), and over at the tick of its death. */
+  function killedByTheScene(form: (typeof FORMS)[number], open: boolean, word?: string): WorldItem {
     // the dead are listed for a painter alone: one stands in
     register('enemy', ANY, ANY, () => {});
     const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state, model = new SceneModel();
     const one = state.enemies.find((e) => e.form === form && !e.gone && e.hp > 0)!;
     expect(one, `the demo scene holds a ${form}`).toBeDefined();
     state.boss!.enemyId = one.id;
+    if (word !== undefined) state.boss!.pose = word;
     for (const now of [false, open]) { state.clock.tick++; state.boss!.open = now; model.tick(state, []); }
+    const alive = copy(model.list(state, 0)).find((d) => d.kind === 'enemy' && d.id === one.id);
+    expect(alive?.state, 'the living item says the word of its fight').toBe(word);
     state.clock.tick++;
     const killed: SimEvent = { type: 'enemyKilled', tick: state.clock.tick, id: one.id, body: one.body, form: one.form, weapon: state.meta.start.loadout.starter, credit: true, pos: { ...one.pos } };
     state.enemies = state.enemies.filter((e) => e.id !== one.id);
@@ -221,13 +236,23 @@ describe('the word as the scene lays it on the dead item of its giant and of its
     return seen;
   }
 
-  it.each(FORMS)('a %s killed in its opening: the item says the bit and no state; read by bigMomentOf, every big body holds its opening key through the hitstop, and each body named falls from the key it names', (form) => {
-    const m = bigMomentOf(killedByTheScene(form, true), FLAG.open, FLAG.stunned);
+  it.each(FORMS)('a %s killed in the stand of its opening (the fight open, its word opening): the item says the bit and no state; read by bigMomentOf, every big body holds its opening key through the hitstop, and each body named falls from the key it names', (form) => {
+    const m = bigMomentOf(killedByTheScene(form, true, STAND), FLAG.open, FLAG.stunned);
     expect(m.open).toBe(true);
     expect(m.state).toBeUndefined();
     for (const b of BODIES) {
       for (let now = m.deadAt!; now < m.deadAt! + b.clips.times.deathHitstop; now++) expect(b.key(m, now).startsWith('open-'), `${b.part}, tick ${now}: ${b.key(m, now)}`).toBe(true);
       expect(fallFrom(b, m), b.part).toEqual(fallOutOfAnOpening(b));
+    }
+  }, SCENE_MS);
+
+  it.each(FORMS.flatMap((form) => OPEN_AND_STANDING.map((word) => [form, word] as const)))('a %s killed with its fight open and its word %s, where it stands: the item says no bit; no big body shows a key of its opening in the freeze, and each falls through its keys from the first, the bodies named too', (form, word) => {
+    const m = bigMomentOf(killedByTheScene(form, true, word), FLAG.open, FLAG.stunned);
+    expect(m.open).toBe(false);
+    expect(m.state).toBeUndefined();
+    for (const b of BODIES) {
+      for (let now = m.deadAt!; now < m.deadAt! + b.clips.times.deathHitstop; now++) expect(b.key(m, now).startsWith('open-'), `${b.part}, tick ${now}: ${b.key(m, now)}`).toBe(false);
+      expect(fallFrom(b, m), b.part).toEqual(keysOfDeath(b));
     }
   }, SCENE_MS);
 
