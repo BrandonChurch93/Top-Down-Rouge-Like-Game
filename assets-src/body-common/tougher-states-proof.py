@@ -27,6 +27,7 @@ Writes assets-src/body-common/proof/tougher-states.json (tests/world/bodies/toug
 (the lead's ruling of Dec 7, 2026, 6:34 PM MT: "YES, the iPad and the sideways phone").
 
   python3 assets-src/body-common/tougher-states-proof.py [--bed "<what the tree is, beyond its main>"] [--fault "<line>"]
+       [--over "<what stands over the main in the tree the stills are of, not yet on main>"]
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -53,11 +54,12 @@ SHEETS = [
 ]
 # the states the sheet shows, in its order: each by the first look, in the bodies' order, with a still of both words in that window
 SHEET = ['flash', 'held', 'dying']
+OVER = None
 FLASHINGS = ['on', 'reduced', 'off']
 TAGS = ['flash', 'hit', 'held', 'heldFlash', 'dying', 'dyingHeld', 'spent', 'leaving', 'other']
 # the states the order names, as an item says them: under Flashing off the scene sets no flag of a hit, so a hit is its hit clip there
 ORDERED = [('on', 'flash'), ('reduced', 'flash'), ('off', 'hit'), ('on', 'held'), ('on', 'dying')]
-TAG_WORDS = {'flash': 'under a hit (the flag)', 'hit': 'in its hit clip, no flag', 'held': 'held in the ice', 'heldFlash': 'held and hit', 'dying': 'dying', 'dyingHeld': 'dying inside a Freeze', 'spent': 'dead, its own death spent', 'leaving': 'going off', 'other': 'none of these'}
+TAG_WORDS = {'flash': 'under a hit (the flag)', 'hit': 'in its hit clip, no flag', 'held': 'held in the ice', 'heldFlash': 'held and hit', 'dying': 'dying', 'dyingHeld': 'dying inside a Freeze', 'spent': 'dead with its own death spent, where it lays nothing:', 'leaving': 'going off', 'other': 'none of these'}
 LARGE = 3          # the enlarged cell: each pixel of the still this many times, no smoothing
 MIDDLE = 3 / 4     # and it holds the middle of the still, three of its four radii to each side (the sheet's 3 MB)
 PAD, GAP = 10, 16
@@ -235,6 +237,7 @@ def sheet_of(said, got, keys, bed):
     words = [
         f"THE REAL LEVEL (the lead's order of Dec 7, 2026, 4:09 PM MT): land 1 as the game draws it, two levels started by the rules themselves in the bodies' page with the game's own lines, seed {said['seed']}, the page's rider (he goes at a fight's giant or boss), the knight kept alive, the starter `{said['starter']}` (it chills, so the rules freeze bodies of the crowd); each level ridden {said['within']} s of the rules' clock. The setting tier2_from_level is {said['tier2FromLevel']}: the level before it holds the plain bodies, the level it names the tougher ones (a body is tougher by its own word, Enemy.tougher).",
         *([f"THE TREE IS A PROOF BED: {bed}."] if bed else []),
+        *([f"OVER THE MAIN ITS NAME SAYS THE TREE OF THE STILLS HOLDS, not on main at the making: {OVER}."] if OVER else []),
         "THE QUESTION: does a tougher body keep its tougher look under a hit, in the ice and dying, or fall to the first picture for a step? THE ANSWER, MEASURED: IT KEEPS IT. From the first tick a level held a regular with a further picture the scene was asked its list on every tick under the player's Flashing on, reduced and off, and every draw of such a body was noted by the word of its body and the state its item says: no draw of a body with the word carried another picture than the further or laid a frame or a made shape of the first part, and none without the word carried a picture or laid a frame of the further part. A body the rules hold no more (a dying one) is noted by the word it carried on the last tick it lived.",
         *[w for key in keys for w in got[key][5]],
         f"THE STILLS are of a second ride of the same seed to the tick the first ride kept: of each state the tick a body in it stood well inside the view with the fewest other living bodies within {said['nearL']} L of it and, of equals, farthest from the knight (a hit on its first ticks, the hold after {said['heldInto']} ticks, a death between three and six tenths of its clip); the second ride asks the scene whether that body is in that state there and stops if not. The plain and the tougher of a pair are not the same pose, tick or place. A hit's three stills are ONE tick drawn under the three Flashings. The script stops where two stills set side by side are the same picture (differ.py).",
@@ -257,12 +260,12 @@ def write(said, got, sheets, bed, faults):
         if said['tree'] != S.tree().removeprefix('TREE: '):
             words = [*words[:-1], f"THE STILLS are of the tree {said['tree']}; the sheet is laid from them by the tree named below.", words[-1]]
         out = S.legend(body, f"A TOUGHER BODY UNDER A HIT (FLASHING ON, REDUCED, OFF), HELD IN THE ICE AND DYING, beside the plain body in the same state, on {by}", words)
-        file = f"{STEM}, {by}, {S.main_of()}{' with the join' if bed else ''} - {out.width}x{out.height}.jpg"
+        file = f"{STEM}, {by}, {S.main_of()}{' with the join' if bed else ''}{' with ' + OVER if OVER else ''} - {out.width}x{out.height}.jpg"
         size = S.write(out, os.path.join(PROOF, file))
         files.append(file)
         print(f'WROTE {file} ({size} bytes)')
     record = {
-        'tree': said['tree'], **({'bed': bed} if bed else {}), 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'],
+        'tree': said['tree'], **({'bed': bed} if bed else {}), **({'over': OVER} if OVER else {}), 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'],
         'seed': said['seed'], 'stepHz': said['stepHz'], 'tier2FromLevel': said['tier2FromLevel'], 'word': said['word'], 'ride': said['ride'], 'starter': said['starter'], 'keptAlive': said['keptAlive'], 'within': said['within'],
         'flashings': said['flashings'], 'heldInto': said['heldInto'], 'nearL': said['nearL'], 'boxRadii': said['boxRadii'],
         'windows': {key: g[1] for key, g in got.items()},
@@ -281,4 +284,7 @@ if __name__ == '__main__':
     faults = {flag: sys.argv[sys.argv.index(flag) + 1] for _keys, _by, flag in SHEETS if flag in sys.argv}
     # --bed "<words>": what the measured tree is beyond the main its name says (a join made for the proof)
     bed = sys.argv[sys.argv.index('--bed') + 1] if '--bed' in sys.argv else None
+    # --over "<words>": what the tree of the stills holds over that main and main does not yet (a hand-in under trial);
+    # the sheets' names and legends say it
+    OVER = sys.argv[sys.argv.index('--over') + 1] if '--over' in sys.argv else None
     write(*main(bed), bed, faults)
