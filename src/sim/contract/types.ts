@@ -550,7 +550,11 @@ export interface Build {
  *  - `sinceTurn`: on a shape that says `flight` alone, how far it has flown since its way last turned, in
  *    L: the length of the straight way from the place it last turned (the place it was released, where
  *    it has never turned) to its place on this tick. Nought on a tick it stands on its turn or its
- *    release. (The lead's yes of Dec 6, 2026, 5:41 PM MT; the effects painter's ask through the scene
+ *    release. Who owes it (the lead's ruling of Dec 7, 2026, 10:37 AM MT, on the weapons helper's
+ *    finding): a shape in flight laid as a CIRCLE at its place owes the word on every tick it is
+ *    listed; a shape in flight laid as a CAPSULE (the piece it flew on this tick: an arrow, a hatchet)
+ *    says none: its two ends tell its way on the tick. (The lead's yes of Dec 6, 2026, 5:41 PM MT; the
+ *    effects painter's ask through the scene
  *    builder, 5:46 PM MT.) Why: a Rune Stone turns at a foe and at its box's edge (BALANCE-weapons.md
  *    l.703, "then bounce off foes and off the edges of a fixed 10.0 x 10.0 L box"), and the trace the
  *    scene draws behind a shape in flight must not lie along the new way past the corner. Written on
@@ -1806,6 +1810,13 @@ export interface Solid {
  * field.raise alone and kept in state.field.barriers; solidsOf(state) and field.solidsNear give the level's
  * solids and the live barriers alike, so no reader reads twice. Its class is 'barrier'. Its `id` is the
  * field's: no solid of the level and no other barrier of the run has it.
+ * THE SIGN OF THE ID (the lead's ruling of Dec 7, 2026, 1:43 PM MT): a barrier's id is UNDER ZERO, the first
+ * of a level -1 and each later one lower by one; a solid of the level has an id of zero or more
+ * (isBarrierId, state.ts). So no number says "no barrier": a module that keeps an id and may hold none
+ * keeps undefined or null for none, and never reads `id >= 0` as "there is one". The contract's stub field
+ * gives the same ids as the real field (tests/sim/integration/barrier-id-sign.test.ts). THE FAULT this
+ * closes: the stub's ids rose from 1, five signatures of the boss held -1 for none and read the sign,
+ * and on the real field each read "none" of a barrier that stood (the stone of land 7 never hauled).
  *  - `until`: the field takes it off in step 15 of the first tick at or past this one; field.lower ends it early.
  *  - `owner`, `ownerId`: the module that laid it, and the body it belongs to when it has one.
  *  - `passUntilClear`: a body or the knight that overlaps it at the raise passes it until he is once clear
