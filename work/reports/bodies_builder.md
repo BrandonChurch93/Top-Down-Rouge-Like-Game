@@ -8,6 +8,66 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 8, 2026, 2:34 PM MT, THE TOUGHER BODIES IN THE REAL LEVEL: FOUR WINDOWS, LATER LEVELS, ANOTHER SEED (the mapper's row O1995; the lead's YES of Dec 8, 1:04 PM MT with my four picks). Branch agent/world-bodies-tougher-more, over 26729f09 (ff4d1634 under it; main c367cc51 is NOT under it).
+
+WHAT IT IS. The row said my proof of the tougher bodies in the real level was of two windows, one level and one seed. Now:
+- PICK 1: the body-by-body record (a body without the word and one with it, each drawn by its own word) is run anew in all four windows on one tree, with a second sheet for the iPad and the sideways phone.
+- PICK 2: levels after the setting's, by the counter of every draw: LA1.8 and LA1.10 on the computer, LA1.10 on the sideways phone. Counts in a record a test holds. No sheet.
+- PICK 3: another seed, 20261203, on the computer, LA1.5 and LA1.6. Counts in the same record. No sheet.
+- PICK 4, NOT DONE: no still is chosen by hand for a clear ground. Each still is the first tick the rule names.
+
+THE COMMITS, each ending with the trailer:
+- a356f0ae: RED FIRST. tests/world/bodies/tougher-level.test.ts asks four windows and two sheets; tests/world/bodies/tougher-more.test.ts asks the record of later levels and another seed. MEASURED on it, the two files alone: 14 failed, 1 passed.
+- d4982bf6: the levers. src/world/bodies/dev/tougher-states.mjs: `--levels <n,n>` rides the named levels of land 1, `--counts` notes every draw and cuts no still. assets-src/body-common/tougher-more-proof.py (new). assets-src/body-common/tougher-level-proof.py: four windows, two sheets, `--fault2`, `--over`.
+- 36e6c9ed: the sheet's legend names the row and the order.
+- 8fccb8f8: the body-by-body record of four windows and the two sheets. The sheet of Dec 7 (main d84a114e with the join) is removed: the new ones stand in its place.
+- d8fb9838: the record of later levels and another seed.
+- the last commit: this entry.
+
+THE RUNS, each alone, niced, on d4982bf6 in the full tree, every exit 0, the times by the clock:
+- `node src/world/bodies/dev/tougher-level.mjs --window <window> --within 700`: the computer 1:11:03 to 1:18:51 PM; the upright phone 1:18:51 to 1:26:39 PM; the iPad 1:26:39 to 1:34:39 PM; the sideways phone 1:34:39 to 1:42:40 PM.
+- `node src/world/bodies/dev/tougher-states.mjs --window wide --levels 8,10 --counts`: 1:42:40 to 1:59:30 PM.
+- `... --window phoneSideways --levels 10 --counts`: 1:59:30 to 2:09:44 PM.
+- `... --window wide --seed 20261203 --levels 5,6 --counts`: 2:09:44 to 2:31:14 PM.
+- then the two proof scripts in the builder's checkout. Free disk 1,924 MB before the runs, 1,872 MB after.
+
+PICK 1, THE RECORD, MEASURED (assets-src/body-common/proof/tougher-level.json, every window on the tree d4982bf6, no uncommitted file, seed 20261202; held by tests/world/bodies/tougher-level.test.ts):
+- draws whose picture is not the word's: 0 in every window. Draws whose item names no body: 0.
+- the tougher Brigand Crossbowman and the tougher Warhorn Herald were MET in LA1.6 in all four windows. None is named not met.
+- LA1.5 in every window: no body carried the word; every frame laid was of the first part.
+- LA1.6 in every window: the level's first body with the word at tick 7200. The tougher Brigand Crossbowman first well inside the view at tick 10965 (the computer), 10860 (the upright phone), 10916 (the iPad), 10986 (the sideways phone); the tougher Warhorn Herald at 36611, 36717, 36518, 35816.
+- regulars of every look in the view on the tougher Brigand Crossbowman's tick, without the word and with it: 90 and 1 (the computer), 64 and 1 (the upright phone), 91 and 1 (the iPad), 84 and 2 (the sideways phone). The level is not tougher from its first step.
+- in all four windows the plain Warhorn Herald's still is of LA1.5: LA1.6 held no plain Warhorn Herald well inside the view in 700 s. The legend says so in capitals.
+- 8 pairs of stills set side by side differ, each proved by the script (differ.py).
+
+PICKS 2 AND 3, THE RECORD, MEASURED (assets-src/body-common/proof/tougher-more.json, three runs on d4982bf6; held by tests/world/bodies/tougher-more.test.ts). The Brigand Crossbowman and the Warhorn Herald, every tick from the first that held one, under Flashing on, reduced and off:
+- draws noted 8,130,252. Went wrong 0. Unknown 0. Of spent bodies 24,753, each laid nothing. In every other state draws that laid nothing: 0.
+- LA1.8, the computer, seed 20261202: with the word 614,016 (Brigand Crossbowman) and 1,243,125 (Warhorn Herald). Without the word 0.
+- LA1.10, the computer: with the word 840,435 and 679,077. Without the word 0.
+- LA1.10, the sideways phone: with the word 675,669 and 1,280,424. Without the word 0.
+- seed 20261203, the computer, LA1.5: without the word 582,297 and 952,158. With the word 0.
+- seed 20261203, the computer, LA1.6: Brigand Crossbowman 108,138 without the word and 284,505 with it; Warhorn Herald 870,408 with the word, 0 without.
+- under a hit, in the ice and dying a tougher body laid its tougher part alone wherever such a state was met. The answer of Dec 7 stands in LA1.8, in LA1.10 and under the other seed.
+- IN LA1.8 AND LA1.10 NO BODY OF THESE TWO LOOKS CAME WITHOUT THE WORD. STATED, my reading of src/sim/director/tier.ts (the steps `cap` and `route`), not measured: by the rule a role learned before the level comes tougher there. Not mine to judge.
+- the rides of the seed 20261203 ended before the 700 s: LA1.5 at tick 40965, LA1.6 at tick 41989 (the page says `ended`). The others stood at tick 42000. NOT LOOKED INTO why they ended.
+- NOT MET in these runs: the Brigand Crossbowman in the ice in LA1.6 under the seed 20261203 (held, hit while held, dying while held: 0 draws, plain and tougher); a body leaving, in every run (0 draws). Every other state of every body drawn was met.
+
+THE SHEETS (assets-src/body-common/proof/, JPEG quality 92, each with its legend and the status line):
+- `Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the computer and the upright phone, main ff4d1634 with the pack of a805d062 - 1954x3146.jpg`, 1,923,420 bytes.
+- `Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the iPad and the sideways phone, main ff4d1634 with the pack of a805d062 - 1988x3339.jpg`, 2,175,197 bytes.
+
+WHAT A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md, the painter's word after looking at both sheets whole at full size, no measure):
+- ONE THING READS AS ANOTHER, the first sheet: the upright phone's plain Warhorn Herald stands inside a pack of Boar Raiders, and a red bar and a pale blade of the game cross his cell: he is hard to find. The computer's plain Warhorn Herald is half hidden by a plain Brigand Crossbowman before him. A tougher Warhorn Herald's banner enters the computer's plain Brigand Crossbowman's cell from below. A pale ring of the game crosses the corners of two fields.
+- ONE THING READS AS ANOTHER, the second sheet: the iPad's plain Brigand Crossbowman stands in a pack of Boar Raiders under dropped shards, gems and coins: his outline is broken. The iPad's tougher Brigand Crossbowman has dropped coins at his heel and shards at his bow. At the lower edge of the sideways phone's plain Warhorn Herald's cell lies a foe drawn whole white (a hit with Flashing on): it reads as a hole in the picture.
+- on the bodies themselves nothing blurry, stretched, seamed or flat was seen.
+- NOT LOOKED AT: motion (a still shows none); the sheets at the size of a phone in the hand; the stills of LA1.8, LA1.10 and the other seed (none was cut).
+
+STILL NOT DONE of the row: a still chosen by hand for a clear ground (pick 4). Levels LA1.7 and LA1.9. The upright phone and the iPad in a level after LA1.6. Another seed in more than one window.
+
+MANIFEST: src/data/MANIFEST.json does not move. No stored ride moved, none stored. No take. No file outside my folders but this report.
+NOT RUN: the whole npm test. THE MEASURE of this hand-in (tsc, my folders, the quick list, the build) is in its mail.
+Working minutes 7490 since the start of Dec 3, 12:53 AM MT.
+
 ## Dec 8, 2026, 12:11 PM MT, THE LEVER THAT NAMES THE SPENT APART (the mapper's row O2081; the lead's YES of Dec 7, 10:36 PM MT and word of Dec 8, 10:05 AM MT). Branch agent/world-bodies-spent-lever, over 1ab1a72a (ff4d1634 under it; main c367cc51 is NOT under it).
 
 WHAT IT IS. The page that counts every draw of a tougher and a plain body (src/world/bodies/dev/dev.ts, statesOf) called a dead body past the end of its own death "nothing", the same word as a body that should have been drawn and was not. It now calls it `spent`: the item carries `deadAt` and the tick stands at or past `deadAt` and the ticks of the death clip of its own row of the plan's table. Told by the clock and the plan, not by what the painter laid. No file of the game is changed; the lever is the dev page's alone.
