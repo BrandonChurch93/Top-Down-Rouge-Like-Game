@@ -12,6 +12,71 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE EIGHT REGULARS OF LAND 1 AT THE CLOSER CUT: agent/world-sheets-closer-eight 9a31575dfd5a64d941cd8bb6432d87f3b47646f5 (ONE commit over the Roast Haunch pack 4ee5ee4a; the lead's ruling of 9:35 PM MT Dec 7, (a); this section written 11:05 PM MT, clock read; 7092 working minutes; free 10,195 MB)
+
+The local commit d56c596b of before is not this sha and was never pushed: the cut was made anew on 4ee5ee4a by `npm run art`.
+
+**What it holds, a line a thing**
+
+- `pipeline/art/held.json`: the eight rows of `closer_waits` leave (the Ogre-Knight, the Brigand Crossbowman, the Siege Sapper, the Battering Rammer, the Warhorn Herald, the Rookery Gargoyle, the Carrion Crow Swarm, the Camp Looter); the list is empty.
+- `public/assets/la1/`: eight sheets (la1-3, -7, -11, -12, -24, -27, -29, -32) and `pack.json`, by `npm run art`. MEASURED: of the 394 files of public/assets these nine moved and no other. No part.json is touched and no picture is made anew: the same originals are cut at 131.379261 px a L where they were cut at 98.534446.
+- `pipeline/art/LEVELS.tsv` by `node pipeline/art/dev/levels.mjs --write`; `pipeline/PICTURE-MEMORY.tsv` by `node src/app/doorways/picture-memory.mjs` (PASS).
+- `pipeline/art/PACK.md`: "THE EIGHT REGULARS OF LAND 1 AT THE CLOSER CUT".
+- `src/world/sheets/dev/closer-eight-still.mjs` (the stills of one tree, by the bodies' dev page as the game's painter lays a body free at tick 0) and `closer-eight-sheet.py` (lays them side by side; refuses one tree twice, equal pixels, an unmoved cut).
+- `pipeline/art/proof/Dusk Knight - the 8 bodies of land 1 today beside the closer cut, the four windows at true size - 4598x1677.png` and its record `closer-eight-sheet.json`.
+- NOT cut closer: the two tougher pictures that are painted (their part.json says no word; their painter's file), the giants, the bosses, the lord.
+
+**Picture memory, MEASURED by the tools on this tree (MB of 10^6 B; the ledger 300, the landing line 297.0)**
+
+| level | the level's sheets before, B | after, B | the peak before, MB | after, MB |
+|---|---|---|---|---|
+| LA1.1 | 69,389,456 | 69,389,456 | 224.8 | 224.8 |
+| LA1.2 | 79,076,496 | 80,653,456 | 234.5 | 236.1 |
+| LA1.3 | 99,357,840 | 102,878,352 | 254.8 | 258.3 |
+| LA1.4 | 93,340,816 | 97,758,352 | 248.8 | 253.2 |
+| LA1.5 | 99,154,064 | 103,738,512 | 254.6 | 259.2 |
+| LA1.6 | 100,927,632 | 105,839,760 | 256.4 | 261.3 |
+| LA1.7 | 103,852,176 | 108,764,304 | 259.3 | 264.2 |
+| LA1.8 | 99,092,624 | 104,004,752 | 254.5 | 259.4 |
+| LA1.9 | 104,695,952 | 109,608,080 | 260.1 | 265.0 |
+| LA1.10 | 131,066,000 | 135,978,128 | 286.5 | 291.4 |
+
+- A level's peak is the ledger's sum beside a land, 155,433,440 B, and the level's sheets (LEVELS.tsv). The ledger's peak 286,499,440 B before, 291,411,568 B after: 4,912,128 B more, 291.4 MB of 300, 5.6 MB under the 297.0 line.
+- The eight groups 6,458,368 B before, 11,370,496 B after: the Ogre-Knight 1,495,040 to 2,703,360; the Crossbowman 540,672 to 909,312; the Sapper 309,248 to 548,864; the Rammer 2,260,992 to 3,964,928; the Herald 765,952 to 1,368,064; the Rookery Gargoyle 425,984 to 720,896; the Crow Swarm 209,920 to 376,832; the Looter 450,560 to 778,240.
+- Land 1's pack 194,996,368 to 199,908,496 B of picture memory; its files 39,271,700 to 40,454,530 B (1,182,830 B more on the line, loaded with the level that shows the body).
+- Played, in the browser: beside the land wide 105.9 MB, iPad 111.9 MB, upright phone 116.9 MB, sideways phone 114.0 MB (as on 4ee5ee4a); the ride of LA1.10 at its peak wide 236.0, iPad 241.4, upright phone 238.4, sideways phone 238.2 MB; THE iPAD'S PLAYED PEAK, through the lord's Victory by Retry, 246.3 MB of 290 (241.4 on 4ee5ee4a).
+
+**The sheet, MEASURED**
+
+- 8 rows (a body), 4 windows, each TODAY beside THE CLOSER CUT at true size, tick 0, seed 20261202, the body free on the bodies' dev page. TODAY: the clean tree 4ee5ee4a. THE CLOSER CUT: 4ee5ee4a with 12 files moved, the working tree of this commit; MEASURED after the commit: every file of public/assets in 9a31575d has the sha256 it had when the stills were made.
+- 32 pairs, each of other pixels: the fewest moved 4,970, the most 28,898.
+- Drawn px a L at tick 0: wide 106.67, iPad 131.38, both phones 128.59. So on the iPad the closer cut is drawn one to one; in the other windows it is scaled down a little where today's cut is scaled up in all four.
+- The Rookery Gargoyle and the Carrion Crow Swarm have no idle key of their own: their one key stands.
+
+**The whole measure, on this tree before the commit (9:56:50 to 11:03:17 PM MT), browser Chromium 156.0.8078.48, software (SwiftShader), every build to /dev/shm**
+
+- tsc 0; `pack --check` 0 (74 parts, 6 packs, 47 sheets, 3,238 frames, 60,279,226 B; items 56 pictures); build 0.
+- boot-mark-check: 58 PASS three times.
+- First load, as on 4ee5ee4a to the byte: wide 60 files, 10,483,667 B; iPad 10,427,846 B; upright phone 10,313,549 B; sideways phone 10,387,139 B. Land 1's files are no part of it.
+- bitmaps-check 21 PASS; lost-context 30 PASS.
+- The list (the folders of my measure plus ALL of tests/tools and tests/ui; 2,114 s): 648 files: 641 passed, 6 failed, 1 skipped; tests 8,920 passed, 19 failed, 14 expected fail, 60 skipped, 1 todo.
+- The played check: 113 PASS, 2 FAIL.
+- One skip fewer than on 4ee5ee4a: tests/ui/binders/chest-lesson.test.ts rode its "record equals its source" this time because the source's file is on hand in my clone; no file of the tree made it so.
+
+**The reds, each with its owner**
+
+- tests/world/bodies/outline-judge.test.ts (2). THE FIRST IS MADE BY THIS DIFF: "measured every body at the cut the game's pack holds it at": the judge's record says `body-la1-ogre-knight.regular 1.05 L at 98.534446 px a L`, the pack now 131.379261; the test stops at the first of the eight. The record (`assets-src/body-common/proof/outline-judge.json`) and the judge are the bodies builder's; by rule 7 of kit/addenda/027 the eight are judged before they are packed, and by the precedent of Dec 7, 2:33 AM MT his record is made anew once on the tree that lands. The second ("baked after the judge's run", the Quarrelmaster) stood red on 4ee5ee4a.
+- tests/tools/git-reads.test.ts (1): two files of the bodies' folder with no row in GIT_READERS; the tools builder's cures are not in this tree. Red on 4ee5ee4a.
+- tests/tools/skips.test.ts (2): `tests/sim/boss/warlord.test.ts` l.1009 `it.todo`. The tools builder's list. Red on 4ee5ee4a.
+- tests/ui/ride-list.test.ts (6), tests/ui/words-made.test.ts (6), tests/ui/hand-pictures-played.test.ts (2): the iPad's stored rides are of data set 136ea754...6ab7, the tree's is facc23d8...f39b. The rides' keeper's. Red on 4ee5ee4a.
+- The played check's 2 FAIL: the same iPad stored ride refused for the data set, by Next and by Retry. As on 4ee5ee4a.
+
+**NOT RUN**
+
+- The whole `npm test`.
+- THE OUTLINE JUDGE AT THE CLOSER CUT: no number of the eight bodies' outline at 131.38 px a L exists. UNKNOWN whether one falls under the gate 2.0; UNKNOWN whether the 15 named places of his test keep their figures.
+- Nothing after the commit but the sha256 of public/assets: the commit's tree is the tree measured.
+
 ## A FORECAST, NOTHING PACKED: LAND 1 LEVEL BY LEVEL WITH FOUR THINGS LAID ON, ALONE AND TOGETHER (the lead's order of 9:13 PM MT Dec 7; on 4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89; written 9:22 PM MT, clock read; 6989 working minutes; free 10,374 MB)
 
 No sha, no file of the tree moved (git status clean on 4ee5ee4a before and after), nothing written under public/assets.
