@@ -1,9 +1,11 @@
 // O722 (the lead's order of Dec 3, 2026, 8:33 PM MT; the contract's rev e58ffb5d, src/contracts/world.ts,
 // WorldItem.picture): the model's row of a body says which picture of its Bestiary entry the body is drawn
-// as. Absent = the first. A regular: the further picture on a level of its land from the setting
-// `tier2_from_level` on. A lord: the fight's phase. Every other body: absent. The page draws the first
-// picture until a painter has a further one, so nothing of the stand-ins is asked here. Every expected
-// number is read from the data, from the state or from the scene's own names; none is typed.
+// as. Absent = the first. A body that carries the word Enemy.tougher: the further picture (restated Dec 7,
+// 2026, by the lead's order of 9:40 AM MT; before it the level's number said it of every regular, and a plain
+// body of a tougher level wore the tougher picture; the word itself is held in ./tougher-word.test.ts). A
+// lord: the fight's phase. Every other body: absent. The page draws the first picture until a painter has a
+// further one, so nothing of the stand-ins is asked here. Every expected number is read from the data, from
+// the state or from the scene's own names; none is typed.
 import { afterEach, describe, expect, it } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
 import { enemyById, parseLevelId } from '../../../src/sim/contract/index';
@@ -47,7 +49,7 @@ describe('the picture of a body inside its Bestiary entry (O722)', () => {
     expect(FROM).toBeGreaterThan(FIRST_PICTURE);
   });
 
-  it('a regular: absent before the level of the tougher tier, the further picture from it on; living and dead', () => {
+  it('a regular that carries no word: absent on every level, under the tougher tier and in it; living and dead', () => {
     // The dead are listed for a painter alone (model.ts, the bodies that died): one stands in here.
     paint('enemy', () => {});
     const run = (level: number): { living: (number | undefined)[]; dead: number | undefined } => {
@@ -57,6 +59,8 @@ describe('the picture of a body inside its Bestiary entry (O722)', () => {
       model.tick(state, dev.events);
       const regulars = new Set(state.enemies.filter((e) => e.form === 'regular' && !e.gone).map((e) => e.id));
       expect(regulars.size).toBeGreaterThan(0);
+      // The demo state asks for no tougher body: none carries the word.
+      expect(state.enemies.some((e) => e.tougher !== undefined)).toBe(false);
       const living = bodiesOf(copy(model.list(state, 0))).filter((it) => regulars.has(it.id));
       expect(living.length).toBeGreaterThan(0);
       const one = state.enemies.find((e) => living.some((it) => it.id === e.id))!;
@@ -68,19 +72,16 @@ describe('the picture of a body inside its Bestiary entry (O722)', () => {
       expect(dead).toBeDefined();
       return { living: living.map((it) => it.picture), dead: dead.picture };
     };
-    const before = run(FROM - 1);
-    expect(before.living.every((p) => p === undefined)).toBe(true);
-    expect(before.dead).toBeUndefined();
     const last = lastLevel();
     expect(last).toBeGreaterThan(FROM);
-    for (const level of [FROM, last]) {
+    for (const level of [FROM - 1, FROM, last]) {
       const at = run(level);
-      expect(at.living.every((p) => p === FURTHER_PICTURE)).toBe(true);
-      expect(at.dead).toBe(FURTHER_PICTURE);
+      expect([level, at.living.every((p) => p === undefined)]).toEqual([level, true]);
+      expect([level, at.dead]).toEqual([level, undefined]);
     }
   });
 
-  it('every body that is no regular and no lord: absent on every level (the tier is the regulars\' alone)', () => {
+  it('every body that is no regular and no lord, with no word: absent on every level', () => {
     const others: EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss', 'helper', 'event', 'child'];
     for (const level of [FROM - 1, FROM, lastLevel()]) {
       const dev = onLevel(level);

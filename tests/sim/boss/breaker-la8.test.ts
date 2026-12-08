@@ -353,7 +353,7 @@ describe('Loose Drum: the push and the roll (l.57, l.59)', () => {
     b.pos = { x: ring.x, y: ring.y - ring.r / 2 };
     pushWest(f);
     expect(barriers(f)).toHaveLength(0);
-    expect(dr.solid).toBe(-1);
+    expect(dr.solid).toBeUndefined();
     expect(dr.shown).toBe(true);
     expect(dr.x).toBeCloseTo(x0, NEAR);
     const n = 20;
@@ -1008,7 +1008,7 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     // The second drum is the test's own, rolling west at the Titan from a few ticks east of it.
     const b = bossBody(f);
     const ticksAway = [f, b, d(f)].length;
-    d(f).drums.push({ solid: -1, x: b.pos.x + b.radius + half(f) + stride(f) * (ticksAway + 0.5), y: b.pos.y, rollsX: true, until: f.state.clock.tick + staggerTicks(f), shown: true, way: -1 });
+    d(f).drums.push({ x: b.pos.x + b.radius + half(f) + stride(f) * (ticksAway + 0.5), y: b.pos.y, rollsX: true, until: f.state.clock.tick + staggerTicks(f), shown: true, way: -1 });
     until(f, () => d(f).drums.length === 0, 'the second drum breaks');
     const second = f.state.clock.tick;
     expect(d(f).brokeOn).toBe('titan');
@@ -1044,7 +1044,7 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     expect(d(f).drums).toHaveLength(0);
     // The drum is the test's own (a Smash's own drum lies only from its end), rolling west at the Titan.
     const b = bossBody(f);
-    d(f).drums.push({ solid: -1, x: b.pos.x + b.radius + half(f) + stride(f) / 2, y: b.pos.y, rollsX: true, until: mark.endAt, shown: true, way: -1 });
+    d(f).drums.push({ x: b.pos.x + b.radius + half(f) + stride(f) / 2, y: b.pos.y, rollsX: true, until: mark.endAt, shown: true, way: -1 });
     tick(f);
     expect(d(f).brokeOn).toBe('titan');
     expect(d(f).hit).toBe(true);
@@ -1055,7 +1055,7 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     expect(f.state.clock.tick).toBe(mark.endAt);
     expect(mark.phase).toBe('spent');
     // The Smash's own drum lies, as after any Smash.
-    expect(drum(f).solid).toBeGreaterThanOrEqual(0);
+    expect(drum(f).solid).toBeDefined();
     expect(drum(f).way).toBe(0);
     // The stagger, on the tick after the strike's last, over the Smash's open recovery.
     staggered(f);

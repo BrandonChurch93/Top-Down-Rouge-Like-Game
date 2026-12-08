@@ -6,8 +6,8 @@ import type { SettingName } from '../../../src/data/index';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import { keysOf, shapeTouches } from '../../../src/sim/enemies/hand';
-import { classOf, marked, num } from '../../../src/sim/enemies/reads';
-import { broodPlaces, childClass, childCount, snapCap, splitter } from '../../../src/sim/enemies/splitter';
+import { classOf, markTougher, marked, num } from '../../../src/sim/enemies/reads';
+import { broodPlaces, childClassOf, childCount, snapCap, splitter } from '../../../src/sim/enemies/splitter';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
@@ -82,10 +82,10 @@ describe('Shell Snap, Splitter', () => {
     expect(bed.touches.length).toBe(1);
   });
 
-  it('cools down sooner on a tougher level', () => {
+  it('a tougher body cools down sooner', () => {
     const { bed, e } = bedWith('regular', num(SNAP, 'range_L') / 2);
-    const { state, ctx, data } = bed;
-    state.meta.level = { ...state.meta.level, level: data.number('tier2_from_level') };
+    const { state, ctx } = bed;
+    markTougher(e);
     bed.step(1 + ctx.ticks(num(SNAP, 'tell_s')) + ctx.ticks(num(SNAP, 'strike_s')) + ctx.ticks(num(SNAP, 'recovery_s')));
     expect(keysOf(e).st).toBe('move');
     expect(keysOf(e).cds[0]).toBe(state.clock.tick + ctx.ticks(num(SNAP, 'tougher_cooldown_s')));
@@ -145,13 +145,12 @@ describe('Split, Splitter on death', () => {
   it('reads its measures by name, and its children from the data and the roster', () => {
     for (const name of ['childOffset_L', 'tell_s', 'rise_s', 'childGrace_s', 'broodCap']) expect(num(SPLIT, name), name).toBeGreaterThan(0);
     expect(num(SPLIT, 'rise_s')).toBeLessThan(num(SPLIT, 'childGrace_s'));
-    const { ctx, data, state } = makeHandBed([splitter]);
+    const { ctx, data } = makeHandBed([splitter]);
     expect(childCount(ctx, bodyId(data, PLAIN.land, PLAIN.name))).toBe(splitterChildren(false));
     expect(childCount(ctx, bodyId(data, THREE.land, THREE.name))).toBe(splitterChildren(true));
     expect(splitterChildren(true)).not.toBe(splitterChildren(false));
-    expect(childClass(state, ctx)).toBe('Fodder');
-    state.meta.level = { ...state.meta.level, level: data.number('tier2_from_level') };
-    expect(childClass(state, ctx)).toBe('Light');
+    expect(childClassOf(false)).toBe('Fodder');
+    expect(childClassOf(true)).toBe('Light');
   });
 
   for (const body of [PLAIN, THREE]) {
@@ -159,7 +158,7 @@ describe('Split, Splitter on death', () => {
       const { bed, e } = bedWith('regular', num(SNAP, 'range_L') + num(SPLIT, 'childOffset_L') + num(SPLIT, 'childOffset_L'), body);
       const { state, ctx, data } = bed;
       const n = childCount(ctx, e.body);
-      const r = data.number(`enemy_${childClass(state, ctx).toLowerCase()}_body_radius_L` as SettingName);
+      const r = data.number(`enemy_${childClassOf(false).toLowerCase()}_body_radius_L` as SettingName);
       bed.kill(e);
       const at = state.clock.tick;
       const circles = births(bed);
@@ -190,7 +189,7 @@ describe('Split, Splitter on death', () => {
       const born = children(bed);
       expect(born.length).toBe(n);
       for (const c of born) {
-        expect(c.hpClass).toBe(childClass(state, ctx));
+        expect(c.hpClass).toBe(childClassOf(false));
         expect(c.body).toBe(e.body);
         expect(c.ai['parent']).toBe(e.id);
       }

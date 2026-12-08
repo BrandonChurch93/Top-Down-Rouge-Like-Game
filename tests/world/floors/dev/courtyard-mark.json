@@ -1,0 +1,7 @@
+{
+  "what": "The ride of the still 'a danger mark across the pillar's shadow' (courtyard-still.mjs --mark; courtyard-ride.ts, rideToMark), after the still's own ride toward the pillar (--toward 0 --share 0.6 --seconds 20). WHY two rings: in the first land's Walled Courtyard the bodies that lay a hazard with a tell come late, and a knight who rides close by the pillar from the start is dead before the first of them (seen on a probe of Dec 7, 2026: STATED, no test holds it). So he rides the crowd's wide ring (courtyard-crowd-closer.json) until an enemy's hazard in its tell is in the field, and only then this close ring by the pillar, until such a mark, 'tell' of its tell run or more as the ride saw it, lies both on the pillar's shadow and beside it. Every value is the rider's way or the still's own measure; none is a number of the game.",
+  "pillar": 0,
+  "ring": { "offL": { "x": 0.6, "y": 0 }, "radiusL": 1.6, "leadTurn": 0.08 },
+  "capS": 110,
+  "tell": 0.5
+}

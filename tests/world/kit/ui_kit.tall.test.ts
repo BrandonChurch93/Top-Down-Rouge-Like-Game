@@ -255,14 +255,15 @@ describe('the two-line name plate of a boss, the kept plate made taller of its o
     return decodePng(readFileSync(join(ROOT, from)), from) as Img;
   };
 
-  it('builds with no fault; the row is a plate of the kept plate\'s take, its caps and its width as the take has them, taller, a working picture the screen of the boss\'s bar waits for', () => {
+  it('builds with no fault; the row is a plate of the kept plate\'s take, its caps and its width as the take has them, taller, a working picture the screen of the boss\'s bar waits for, let go until a painter lays it', () => {
     expect(made.faults).toEqual([]);
     const row = parts[NAME_ROW]!;
     const of = parts[NAME_OF] as Row & { trimmed?: Trimmed };
     expect(row, NAME_ROW).toBeDefined();
     expect(row.kind).toBe('plate');
     expect(row.status).toBe(STATUS);
-    expect(row.hold).toBe('run');
+    // KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT, way A): no code of the game draws it yet, so it is let go at a land's load (pipeline/art/ui_kit.mjs NOT_DRAWN_YET; tests/world/kit/ui_kit.let_go.test.ts) until a painter lays it (src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box).
+    expect(row.hold).toBe('menus');
     expect(typeof row.bound).toBe('string');
     expect(row.from).toBe(of.from);
     const take = kept();

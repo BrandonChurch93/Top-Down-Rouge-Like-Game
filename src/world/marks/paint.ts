@@ -1375,21 +1375,24 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
   const accent = !spent && strikesNow(it, sink);
   // THE FADING BOX (the lead's ruling of Dec 7, 2026, 5:20 AM MT; edge-fade.ts): the lines laid once, each
-  // cut end one `fade` along the line. Where a line holds a shape that is no piece of a line (the kite of a
-  // closing wedge) or its strokes are not one another's shape for shape, the steps of before (below) lay
-  // the whole mark: `fadedLine` says so before it lays a thing. No step: the cut square, as before the fade.
+  // cut end one `fade` along the line. The kite of a closing wedge is a JOIN of the line (the lead's word of
+  // Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"; edge-fade.ts, the file's head): for
+  // it the dark edge is handed bare of the pale line too. Where a line holds another shape that is no piece
+  // of a line, or its strokes are not one another's shape for shape, the steps of before (below) lay the
+  // whole mark: `fadedLine` says so before it lays a thing. No step: the cut square, as before the fade.
   if (steps >= 1 && length > 0 && boxes.length > 0) {
     const own = (cutters: Cutter[]): WorldSink => (cutters.length > 0 ? cutSink(sink, allOf(cutters), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink);
     const ask = { boxes, length, pad: tol, lap, steps };
     const dark = accent && flashes(sink.flashing) ? n.palette.bright : n.edge;
+    const band = recorded((lay) => stroke(lay, card, n.outsetL, w.dark + w.pale));
+    const joined = band.some((l) => !l.piece);
     const lines = [
-      { colour: dark, laid: recorded((lay) => stroke(lay, card, n.outsetL, darkWide(w))) },
+      { colour: dark, laid: recorded((lay) => stroke(lay, card, n.outsetL, darkWide(w))), bare: joined ? recorded((lay) => stroke(lay, card, n.outsetL, w.dark)) : undefined },
       { colour: n.palette.bright, laid: recorded((lay) => stroke(lay, card, n.outsetL - w.dark, w.pale)) },
     ];
-    const band = recorded((lay) => stroke(lay, card, n.outsetL, w.dark + w.pale));
     const side = hole ? recorded((lay) => sideLines(lay, hole, card, n.outsetL, w.pale)) : null;
     // Asked of both before either is laid: a mark is laid one way whole.
-    if (band.every((l) => l.piece) && (!side || side.every((l) => l.piece)) && fadedLine(own(share.length > 0 ? [...all, ...share] : all), band, lines, ask)) {
+    if ((!side || side.every((l) => l.piece)) && fadedLine(own(share.length > 0 ? [...all, ...share] : all), band, lines, ask)) {
       if (side) fadedLine(own(walls), side, [{ colour: STRIP.line, laid: side }], ask);
       return;
     }

@@ -34,6 +34,8 @@ interface Place {
   tick: number;
   x: number; y: number; radius: number;
   body: string; form: Enemy['form']; facing: -1 | 1; gold: boolean; since: number;
+  /** Whether it carries the word of a body that came in its tougher form (Enemy.tougher, read bare). */
+  tougher: boolean;
   /** The speed the rules moved it at, in L a second. */
   speed: number;
   /** The way out of the legal ground at the bound it is nearest, and how far inside that line its middle is. */
@@ -46,6 +48,8 @@ export interface GateLeaver {
   x: number; y: number; px: number; py: number;
   dx: number; dy: number;
   radius: number; body: string; form: Enemy['form']; facing: -1 | 1; gold: boolean; since: number;
+  /** Whether he lived in his tougher form (Enemy.tougher), as he stood at the tick before the beat: he leaves in the picture he lived with. */
+  tougher: boolean;
   speed: number;
   /** The whole way, from where he stood to a radius past the line, and how much of it is gone at the tick before and at this one. */
   far: number; gone: number; goneBefore: number;
@@ -68,7 +72,7 @@ export class GateLeavers {
     this.places.delete(id);
     this.leaving.push({
       id, x: p.x, y: p.y, px: p.x, py: p.y, dx: p.dx, dy: p.dy,
-      radius: p.radius, body: p.body, form: p.form, gold: p.gold, since: p.since,
+      radius: p.radius, body: p.body, form: p.form, tougher: p.tougher, gold: p.gold, since: p.since,
       facing: p.dx < 0 ? -1 : p.dx > 0 ? 1 : p.facing,
       speed: p.speed > 0 ? p.speed : runLs,
       far: p.inside + p.radius, gone: 0, goneBefore: 0,
@@ -115,6 +119,7 @@ export class GateLeavers {
       p.radius = e.radius;
       p.body = e.body;
       p.form = e.form;
+      p.tougher = e.tougher === true;
       p.gold = e.carriesGold;
       p.since = e.onScreenTick;
       p.speed = speed;
@@ -139,7 +144,7 @@ export class GateLeavers {
     if (inside > reach) return false;
     let p = this.places.get(e.id);
     if (!p) {
-      p = { tick: -1, x: 0, y: 0, radius: 0, body: e.body, form: e.form, facing: 1, gold: false, since: -1, speed: 0, dx: 0, dy: 0, inside: 0 };
+      p = { tick: -1, x: 0, y: 0, radius: 0, body: e.body, form: e.form, tougher: false, facing: 1, gold: false, since: -1, speed: 0, dx: 0, dy: 0, inside: 0 };
       this.places.set(e.id, p);
     }
     p.dx = dx;

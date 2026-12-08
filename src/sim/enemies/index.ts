@@ -30,7 +30,7 @@ import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSn
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
-import { classOrNone, marked } from './reads';
+import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
 import { onPost, outward, postOf } from './post';
@@ -934,10 +934,18 @@ function shareOf(state: State, ctx: Ctx, e: Enemy): number {
   return ai.rallyPush !== undefined && rallied(state, ai) ? Math.min(own, ai.rallyPush) : own;
 }
 
-/** The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125). */
-function leadPoint(state: State): Vec {
+/**
+ * The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125), as the body `e` reckons
+ * it: a tougher Pack Flanker by the tougher tier's lead time (l.137, "Tougher tier Light to Medium, lead time
+ * 0.52 s with the same cap"; the lead's ruling of Dec 7, 2026, 9:37 AM MT; ./reads.ts, tougher: the
+ * director's word of the body).
+ * PICK (l.137 stands in the Cut-in's Changes and says "lead time"; the plan holds one lead time of the role,
+ * l.125, which its pursuit and its Cut-in's lock, l.129, both read): the tougher lead time is read by both, as
+ * the plain one is. To undo: the plain time at the call of `goal`.
+ */
+function leadPoint(state: State, e: Enemy): Vec {
   const v = state.rider.vel;
-  const t = planNumber('flanker_lead_time_s');
+  const t = planNumber(tougher(e) ? 'flanker_tougher_lead_time_s' : 'flanker_lead_time_s');
   let lx = v.x * t;
   let ly = v.y * t;
   const len = hypot(lx, ly);
@@ -1094,14 +1102,17 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
 }
 
 /**
- * The half angle of a body's guard on the level being ridden: the tougher tier's from the level tier2_from_level
- * of a land on (BALANCE.md l.230, "level 6 of each land"; ENEMIES-rosters.md l.23).
- * PICK (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"): the rules hold no
- * tier of a body; of the tougher tier they take this one line, the wider arc, by the level's number alone.
+ * The half angle of a body's guard: the tougher tier's wider arc for a tougher body (ENEMIES-behaviours.md
+ * l.175; ./reads.ts, tougher: the director's word of the body, by its clock of the tier, l.717 to l.719), the
+ * regular's for a plain one. No number of the level is read: on a level of the tier a body sent plain keeps
+ * the regular's arc.
+ * PICK (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"; the lead's ruling
+ * of Dec 7, 2026, 9:22 AM MT, reading (a)): a tougher body takes what its cards change and nothing of
+ * health, damage or experience; `tier2_hp`, `tier2_dmg` and `tier2_xp` are read by no rule. To undo: a
+ * multiplier at the spawn, by the same word of the body.
  */
-function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
-  if (def.guardHalfTough === def.guardHalf) return def.guardHalf;
-  return state.meta.level.level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
+function guardHalfOf(e: Enemy, def: BodyDef): number {
+  return tougher(e) ? def.guardHalfTough : def.guardHalf;
 }
 
 /**
@@ -1131,7 +1142,7 @@ function goal(state: State, e: Enemy, def: BodyDef): Vec {
   // PICK (ENEMIES-behaviours.md l.125, "within 1.70 L seek the attack or continue at Run toward that side"):
   // inside flank_near_L the body heads for its side of the rider himself; outside it, for its side of the
   // lead point, to cut the riding line off.
-  const to = dist(e.pos, rider.pos) <= planNumber('flank_near_L') ? rider.pos : leadPoint(state);
+  const to = dist(e.pos, rider.pos) <= planNumber('flank_near_L') ? rider.pos : leadPoint(state, e);
   return { x: to.x - hy * off, y: to.y + hx * off };
 }
 
@@ -1264,7 +1275,7 @@ function aim(state: State, e: Enemy, card: CardDef, second: boolean, solids: rea
     const across = (e.pos.y - rider.y) * line.x - (e.pos.x - rider.x) * line.y;
     if (!(across * ai.side > 0)) return null;
   }
-  const to = second ? rider : leadPoint(state);
+  const to = second ? rider : leadPoint(state, e);
   const len = dist(e.pos, to);
   const dir = len > 0 ? { x: (to.x - e.pos.x) / len, y: (to.y - e.pos.y) / len } : { x: ai.fx, y: ai.fy };
   // "If the intercept would cross a blocked surface, wait and use the next sampled location" (l.129); the
@@ -1627,7 +1638,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       if (card.pair && ai.cut === 0) cardEnded(state, ctx, e, card, short);
       ai.st = 'move';
       ai.cut = 0;
-      ai.cds[ai.card] = tick + ctx.ticks(card.cooldownS);
+      // A tougher body waits the tougher tier's cooldown where its card names one (l.88, the Hook: "Tougher
+      // tier ... with a 1.85 s recovery-to-next-tell cooldown"; ./reads.ts, tierNum: the body's own word).
+      ai.cds[ai.card] = tick + ctx.ticks(tougher(e) && has(card.heading, 'tougher_cooldown_s') ? num(card.heading, 'tougher_cooldown_s') : card.cooldownS);
       active.set(card.name, (active.get(card.name) ?? 1) - 1);
     }
   }
@@ -1962,6 +1975,8 @@ export function hostOf(state: State, ctx: Ctx): Host {
         child.contactClass = 'Graze';
         child.carriesGold = false;
         ai.small = 1;
+        // The tier of the brood (./splitter.ts, childClassOf): the child of a tougher body carries the word.
+        if (small.tough) markTougher(child);
       } else if (hpClass !== undefined && classHp !== null && hpClass !== child.hpClass) {
         // A child of a class the caller names (ENEMIES-elites.md l.77, "Kennel Call raises Fodder Gargoyle
         // Hounds at Run speed with Pack Flanker pursuit and Cut-in").
@@ -2426,6 +2441,9 @@ export const enemies: EnemiesModule = {
       spawnTick: state.clock.tick, onScreenTick: -1, targetable: true, contact: false, contactClass: def.contactClass,
       slowMult: 1, stunUntil: 0, carriesGold: carries, gone: false, status: {}, ai: ai as unknown as Enemy['ai'],
     });
+    // The word of the body (the contract's SpawnRequest.tougher, copied to Enemy.tougher here and nowhere
+    // after): who asks says it, the director by its clock of the tier (ENEMIES-behaviours.md l.717 to l.719).
+    if (request.tougher === true) markTougher(e);
     // A hand's body: its hand keeps each card's cooldown by the card's place in its own list, from one on.
     if (handOf(e)) ai.cds = [0];
     // Contract 3 (E1, SpawnRequest.heading; ENEMIES-behaviours.md l.117): the way the body rides in from its
@@ -2505,7 +2523,7 @@ export const enemies: EnemiesModule = {
     // Captain's does.
     // A named elite's cards are the second hand's, and so is the pose of his guard on this tick (GuardPose,
     // in its bag): down in the recovery of a card that opens him, up through his Rally's.
-    const half = guardHalfOf(state, ctx, def);
+    const half = guardHalfOf(e, def);
     const pose = handOf(e) ? (e.ai['elite'] as unknown as EliteBag | undefined)?.guard ?? 'up' : ai.st === 'recover' ? 'down' : 'up';
     const up = half > 0 && pose === 'up';
     const guarded = up && hitGuarded(state, hit, e.pos, ai.fx, ai.fy, half);

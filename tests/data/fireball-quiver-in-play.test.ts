@@ -7,12 +7,20 @@
 // counts what one cast lands on still foes, at every rank of the Quiver (`relic_quiver`: the extras a rank
 // gives; `quiver_extra_hit_share`: the share of that rank).
 //
+// THE CAP OF THE QUIVER'S HITS ON ONE FOE (the lead's ruling of Dec 7, 2026, 11:58 AM MT, on game-plan/
+// BALANCE-build.md l.24, "On a single target, `quiver_extra_same_target_cap` = 1 Quiver hit per weapon cycle, in
+// spawn order; unused extras can still hit other enemies": "THE CAP HOLDS FOR THE FIREBALL, before and after
+// evolving. Of the Quivers extras of one cast a foe takes at most ONE hit at the share"): where these beds held
+// one hit at the share for EACH extra on one foe, they hold the cap (the lead's order, (3): "holds the build
+// and not the plan at l.94 to l.104 and l.133 to l.157").
+//
 // THREE BEDS, each laid from lengths the data gives:
-//   one lone foe (before evolving): it takes one ball whole and one more for each extra, each at the share;
-//   two foes mirrored about the knight (before evolving): together they take as many, and the foe the whole
-//     ball did not take is not left out: the next densest spot is its own, as near as the first's;
+//   one lone foe (before evolving): it takes one ball whole and, of the extras, the cap at the share;
+//   two foes mirrored about the knight (before evolving): each takes of the extras no more than the cap, and
+//     the foe the whole ball did not take is not left out: the next densest spot is its own, as near as the
+//     first's;
 //   a cross of five foes that one spot of the grid alone holds whole (after evolving): the foe at its middle
-//     takes every blast of the row (`w_fireball_blasts_evolved`) whole and one more for each extra at the share.
+//     takes every blast of the row (`w_fireball_blasts_evolved`) whole and, of the extras, the cap at the share.
 // NOT measured: WHERE on a diagonal a child stands (the plan names no order; the weapons' PICK, fireball.ts
 // l.76); a critical hit (laid out of the bed). THE QUIVER IS THE GAME'S OWN: the bed carries the relic
 // `relic_quiver` at a rank and the game makes the build's figures from it (src/sim/weapons/stats.ts); the
@@ -34,6 +42,8 @@ const PER_CENT = 100;
 const S = settings as unknown as Record<string, { value: unknown } | undefined>;
 const reach = settingNumber('aim_reach_densest_L');
 const grid = settingNumber('aim_densest_grid_L');
+/** The Quiver's hits one foe takes of one cast (BALANCE-build.md l.24). */
+const cap = settingNumber('quiver_extra_same_target_cap');
 /** A place on the search's grid, half the reach from the knight. */
 const HALF = grid * Math.round(reach / 2 / grid);
 
@@ -91,7 +101,7 @@ describe('the Fireball and the Quiver: one more blast for each extra, at the Qui
   }, RUNS_THE_LOOP_MS);
 
   for (const r of before) {
-    it(`${r.label}, before evolving: a lone foe takes one ball whole and one more for each extra at the share; without the Quiver one ball and no more`, () => {
+    it(`${r.label}, before evolving: a lone foe takes one ball whole and, of the extras, the Quiver's cap at the share; without the Quiver one ball and no more`, () => {
       const bare = bed(r, 0);
       const alone = still(bare, HALF, 0);
       oneCast(bare, r);
@@ -100,7 +110,7 @@ describe('the Fireball and the Quiver: one more blast for each extra, at the Qui
         const fx = bed(r, q.rank);
         const foe = still(fx, HALF, 0);
         oneCast(fx, r);
-        expect(took(fx, foe.id, r, q.share), `${q.label}: ${q.extras} extras at ${q.share}`).toEqual({ whole: 1, atShare: q.extras, other: 0 });
+        expect(took(fx, foe.id, r, q.share), `${q.label}: ${q.extras} extras at ${q.share}`).toEqual({ whole: 1, atShare: Math.min(q.extras, cap), other: 0 });
       }
     }, RUNS_THE_LOOP_MS);
 
@@ -115,7 +125,9 @@ describe('the Fireball and the Quiver: one more blast for each extra, at the Qui
         const ta = took(fx, a.id, r, q.share), tb = took(fx, b.id, r, q.share);
         const told = `${q.label}: ${JSON.stringify([ta, tb])}`;
         expect(ta.whole + tb.whole, told).toBe(1);
-        expect(ta.atShare + tb.atShare, told).toBe(q.extras);
+        // of the extras each foe takes no more than the cap, and the two together as many as the cap leaves
+        expect(Math.max(ta.atShare, tb.atShare), told).toBeLessThanOrEqual(cap);
+        expect(ta.atShare + tb.atShare, told).toBe(Math.min(q.extras, cap + cap));
         expect(ta.other + tb.other, told).toBe(0);
         const spared = ta.whole === 0 ? ta : tb;
         expect(spared.atShare, told).toBeGreaterThan(0);
@@ -131,7 +143,7 @@ describe('the Fireball and the Quiver: one more blast for each extra, at the Qui
   }
 
   for (const r of after) {
-    it(`${r.label}, after evolving: the foe at the middle of the blasts takes each blast of the row whole and one more for each extra at the share`, () => {
+    it(`${r.label}, after evolving: the foe at the middle of the blasts takes each blast of the row whole and, of the extras, the Quiver's cap at the share`, () => {
       const blasts = rowSetting('w_fireball_blasts', r);
       const offset = settingNumber('w_fireball_child_offset_L');
       const radius = radiusOf(r);
@@ -153,7 +165,7 @@ describe('the Fireball and the Quiver: one more blast for each extra, at the Qui
         const fx = bed(r, q.rank);
         const middle = lay(fx);
         oneCast(fx, r);
-        expect(took(fx, middle.id, r, q.share), `${q.label}: ${q.extras} extras at ${q.share}`).toEqual({ whole: blasts, atShare: q.extras, other: 0 });
+        expect(took(fx, middle.id, r, q.share), `${q.label}: ${q.extras} extras at ${q.share}`).toEqual({ whole: blasts, atShare: Math.min(q.extras, cap), other: 0 });
       }
     }, RUNS_THE_LOOP_MS);
   }
