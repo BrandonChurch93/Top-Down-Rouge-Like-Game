@@ -55,7 +55,13 @@ function roomsOf(pane: Pane): number[] {
 const widest = (rooms: number[]): number => Math.max(NONE, ...rooms);
 const names = (pane: Pane): Boxed[] => seenIn(pane).filter((k) => BOSS.test(k.name));
 const nOf = (el: LayoutElement): number => Number((BOSS.exec(el.name) ?? CLOCK.exec(el.name))![ONE]);
-const clockOf = (pane: Pane, n: number, hidden = false): Boxed | undefined => (kids(pane) as Boxed[]).find((k) => CLOCK.test(k.name) && nOf(k) === n && (hidden || k.hidden !== true));
+const clockOf = (pane: Pane, n: number): Boxed | undefined => (kids(pane) as Boxed[]).find((k) => CLOCK.test(k.name) && nOf(k) === n && k.hidden !== true);
+/** A clock composed under its name (the widest Text sizes of some windows), not beside it. */
+const isUnder = (name: Boxed, clock: Boxed): boolean => clock.box[TOP]! >= footOf(name);
+/** Where a row ends: the lower of its name's foot and its clock's. */
+const rowFoot = (pane: Pane, name: Boxed): number => Math.max(footOf(name), ...[clockOf(pane, nOf(name))].flatMap((c) => (c === undefined ? [] : [footOf(c)])));
+/** From where a clock is composed: its name's foot where it stands under the name, else the name's top. */
+const clockFrom = (name: Boxed, clock: Boxed, under: boolean): number => clock.box[TOP]! - (under ? footOf(name) : name.box[TOP]!);
 
 interface Laid { of: Carried; what: string; land: string; level: number; pane: Pane; was: Pane }
 const LAID: Laid[] = [];
@@ -139,10 +145,11 @@ describe('the level panel\'s rows composed to the level\'s own words', () => {
       rows.forEach((el, at) => {
         const n = nOf(el);
         const next = rows[at + ONE];
-        if (next !== undefined && footOf(el) > next.box[TOP]!) misses.push(`${what}: ${el.name} ends at ${footOf(el)}, under the top of ${next.name} at ${next.box[TOP]}`);
+        if (next !== undefined && rowFoot(pane, el) > next.box[TOP]!) misses.push(`${what}: ${el.name} ends at ${rowFoot(pane, el)}, under the top of ${next.name} at ${next.box[TOP]}`);
         const [clock, nameWas, clockWas] = [clockOf(pane, n), names(was).find((k) => nOf(k) === n)!, clockOf(was, n)!];
         if (clock === undefined) { misses.push(`${what}: ${el.name} has no clock`); return; }
-        if (clock.box[TOP]! - el.box[TOP]! !== clockWas.box[TOP]! - nameWas.box[TOP]!) misses.push(`${what}: the clock of ${el.name} stands ${clock.box[TOP]! - el.box[TOP]!} from its name, composed ${clockWas.box[TOP]! - nameWas.box[TOP]!}`);
+        const under = isUnder(nameWas, clockWas);
+        if (clockFrom(el, clock, under) !== clockFrom(nameWas, clockWas, under)) misses.push(`${what}: the clock of ${el.name} stands ${clockFrom(el, clock, under)} from its name, composed ${clockFrom(nameWas, clockWas, under)}`);
         if (clock.box[LEFT] !== clockWas.box[LEFT] || clock.box[WIDE] !== clockWas.box[WIDE] || clock.box[TALL] !== clockWas.box[TALL]) misses.push(`${what}: the clock of ${el.name} is not the box the file composed`);
       });
       // A clock is shown with its name and with no other.
@@ -150,14 +157,14 @@ describe('the level panel\'s rows composed to the level\'s own words', () => {
       // What the file composed under its last boss row: the same boxes, one under the other as composed.
       const lastWas = names(was)[names(was).length - ONE]!;
       const under = (p: Pane, from: number): Boxed[] => (kids(p) as Boxed[]).filter((k) => k.box !== undefined && !BOSS.test(k.name) && !CLOCK.test(k.name) && k.box[TOP]! >= from);
-      const [now, then] = [under(pane, NONE).slice(-under(was, footOf(lastWas)).length), under(was, footOf(lastWas))];
+      const [now, then] = [under(pane, NONE).slice(-under(was, rowFoot(was, lastWas)).length), under(was, rowFoot(was, lastWas))];
       then.forEach((k, at) => {
         const by = now[NONE]!.box[TOP]! - then[NONE]!.box[TOP]!;
         if (now[at]!.name !== k.name || now[at]!.box[TOP] !== k.box[TOP]! + by || now[at]!.box[TALL] !== k.box[TALL]) misses.push(`${what}: ${k.name} under the bosses is not where its fellows moved`);
       });
       // The first of them stands under the last shown row by the room the file composed there.
       const last = rows[rows.length - ONE];
-      if (last !== undefined && then.length > NONE && now[NONE]!.box[TOP]! - footOf(last) !== then[NONE]!.box[TOP]! - footOf(lastWas)) misses.push(`${what}: ${now[NONE]!.name} stands ${now[NONE]!.box[TOP]! - footOf(last)} under the last boss, composed ${then[NONE]!.box[TOP]! - footOf(lastWas)}`);
+      if (last !== undefined && then.length > NONE && now[NONE]!.box[TOP]! - rowFoot(pane, last) !== then[NONE]!.box[TOP]! - rowFoot(was, lastWas)) misses.push(`${what}: ${now[NONE]!.name} stands ${now[NONE]!.box[TOP]! - rowFoot(pane, last)} under the last boss, composed ${then[NONE]!.box[TOP]! - rowFoot(was, lastWas)}`);
     }
     expect(misses.length, `${misses.length} faults of the rows' places; the first: ${misses[NONE]}`).toBe(NONE);
   });
@@ -186,7 +193,8 @@ describe('the level panel\'s rows composed to the level\'s own words', () => {
         seen += ONE;
         const judged = judge(el, of.file, said(el));
         const clock = clockOf(pane, nOf(el));
-        const clear = clock !== undefined && el.box[LEFT]! + el.box[WIDE]! <= clock.box[LEFT]!;
+        // Clear of its clock: the name's box ends before the clock begins, beside it or over it.
+        const clear = clock !== undefined && (el.box[LEFT]! + el.box[WIDE]! <= clock.box[LEFT]! || footOf(el) <= clock.box[TOP]!);
         if (!judged.fits || !clear) misses.push(`${what}: ${el.name} (${said(el)}) over ${judged.overX} wide, ${judged.overY} high${clear ? '' : ', not clear of its clock'}`);
         else if (el === top) judgedLongest.add(what);
         if (el === top && wide(el) > longest.wide) longest = { wide: wide(el), said: said(el), what };

@@ -67,8 +67,9 @@ const TOP = ONE;
 const TALL = ONE + ONE + ONE;
 const footOf = (el: LayoutElement): number => el.box![TOP]! + el.box![TALL]!;
 
-/** The pane of the event with all it holds, or the whole file where the file shows no event (the cleared moment). */
-const shownEvent = (elements: LayoutElement[]): unknown => (named(elements, 'featured event') === null ? null : paneOf(elements));
+/** A box of the pane that is no boss row and begins over the first of them, as the file composed it. */
+const isBossRow = (el: LayoutElement): boolean => /^boss \d+/.test(el.name);
+const overBosses = (pane: Pane, el: LayoutElement): boolean => el.box !== undefined && !isBossRow(el) && el.box[TOP]! < Math.min(...kids(pane).filter((k) => isBossRow(k) && k.box !== undefined).map((k) => k.box![TOP]!));
 
 describe('the land rule\'s name on the level panel', () => {
   // The table of widths is a chunk of its own (src/ui/own-words.ts): nothing is measured until it has come.
@@ -112,7 +113,7 @@ describe('the land rule\'s name on the level panel', () => {
     expect(fails.length, `${fails.length} of ${seen} panels do not name the land's rule; the first: ${fails[NONE]}`).toBe(NONE);
   });
 
-  it('as the page lays it, the event with every rule\'s name holds in its box in every window at every Text size: it takes the lines of its own words, what stands under it moves down by what it grew, and the pane ends that much lower', () => {
+  it('as the page lays it, the event with every rule\'s name holds in its box in every window at every Text size: it takes the lines of its own words, and what stands between it and the bosses moves down by what it grew', () => {
     const misses: string[] = [];
     let grown = NONE;
     let seen = NONE;
@@ -134,17 +135,18 @@ describe('the land rule\'s name on the level panel', () => {
           const by = el.box![TALL]! - was.box![TALL]!;
           expect(by, `${what}: it only grows`).toBeGreaterThanOrEqual(NONE);
           if (by > NONE) grown += ONE;
-          // Its own place is kept; every box of the pane that stood under it stands that much lower, the others where they were.
+          // Its own place is kept; every box of the pane between it and the bosses stands that much lower, what
+          // stands over it where it was. The boss rows and all under them are composed to the level's own names:
+          // their places and the pane's end are held by tests/ui/binders/land_view-rows.test.ts.
           expect(el.box!.slice(NONE, TALL), what).toEqual(was.box!.slice(NONE, TALL));
           const [pane, paneWas] = [paneOf(made), paneOf(plain)];
           kids(pane).forEach((k, at) => {
             const before = kids(paneWas)[at]!;
-            if (k === el || k.box === undefined) return;
+            if (k === el || k.box === undefined || !overBosses(paneWas, before)) return;
             const under = before.box![TOP]! >= footOf(was);
             expect(k.box[TOP], `${what}: ${k.name}`).toBeCloseTo(before.box![TOP]! + (under ? by : NONE));
             expect(k.box[TALL], `${what}: ${k.name}`).toBeCloseTo(before.box![TALL]!);
           });
-          expect(pane.content_h! - paneWas.content_h!, `${what}: the pane's end`).toBeCloseTo(by);
           expect(pane.box, `${what}: the pane's own box`).toEqual(paneWas.box);
         }
       }
@@ -156,17 +158,24 @@ describe('the land rule\'s name on the level panel', () => {
     expect(grown).toBeLessThan(seen);
   });
 
-  it('as the page lays it, a level that shows another event, or none, stands as it stood without the rule of own words: nothing of it moves', () => {
+  it('as the page lays it, a level that shows another event stands down to its bosses as it stood without the rule of own words: its event and all over the bosses keep their boxes', () => {
+    // A level that shows no event shows no block of it, and the boss rows are composed to the level's own names:
+    // both are held by tests/ui/binders/land_view-rows.test.ts.
+    let seen = NONE;
     for (const of of FILES) {
+      if (named(of.file.elements, 'featured event') === null) continue;
       for (const land of levels) {
         const code = land.code!;
         for (const lv of levelsOf(code)) {
-          if (featuredKey(lv) === EVENT) continue;
-          const all = (els: LayoutElement[]): unknown => JSON.parse(JSON.stringify(shownEvent(els)));
-          expect(all(paged(of, code, lv.level)), `${of.name}, ${code} level ${lv.level}`).toEqual(all(shown(of.file.elements, code, lv.level)));
+          if (featuredKey(lv) === EVENT || featuredKey(lv) === null) continue;
+          seen += ONE;
+          const [pane, paneWas] = [paneOf(paged(of, code, lv.level)), paneOf(shown(of.file.elements, code, lv.level))];
+          const over = (p: Pane): unknown => JSON.parse(JSON.stringify(kids(p).filter((_k, at) => overBosses(paneWas, kids(paneWas)[at]!))));
+          expect(over(pane), `${of.name}, ${code} level ${lv.level}`).toEqual(over(paneWas));
         }
       }
     }
+    expect(seen).toBeGreaterThan(NONE);
   });
 
   it('a level that shows another event, or none, is left as it was: no blank is laid on it', () => {
