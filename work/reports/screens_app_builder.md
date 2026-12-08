@@ -1,3 +1,39 @@
+## O2098, THE REPORT OF (3b): WHAT THE PAGE ITSELF HOLDS IN THE GRAPHICS MEMORY THROUGH A WHOLE RIDE ON THE IPAD, BY KIND AND HOLDER, AND ONE OFFER. NO BUILD. (Dec 8, 2026, 10:52 AM MT, clock read)
+
+A report alone over ef02ba825a (the sha TAKEN for T60 is not moved: this rev changes this file and nothing else; no merge). src/data/MANIFEST.json: NOT MOVED.
+
+RED FIRST: 9,600,000 B IS NOT HELD BY ANY CURE I CAN OFFER CLEAN. The lowest line of the offer below is about 15,300,000 B at the five marks measured (from 19,255,328 B), and with the lead's arithmetic that leaves the peak at about 302.7 MB, STILL OVER the 300 MB line. Why: 5,500,000 B of the page's own is the Level Up hand laid ahead of its opening (the cure of the hand's long first picture, the 25 ceiling), and it stands the whole ride.
+
+YOUR READING OF WHAT THE PEAK COUNTS IS RIGHT (READ): pipeline/PICTURE-MEMORY.page.json `windows.ipad.ride` is 11,128,852 B and pipeline/PICTURE-MEMORY.tsv l.417 counts it in the peak of 298.5 MB ("the page's own textures and LA1 by its heaviest level LA1.10"); that figure is taken in a ride just begun. Two things beside it: (1) the ride I measured is the judged ride of LA1.1, the peak's land is LA1.10; the page's own in a whole ride of LA1.10 is UNKNOWN. (2) I read five marks of the ride, not every step: the highest between two marks is UNKNOWN.
+
+HOW MEASURED: a probe of mine in no commit (/tmp/words/words.mjs), 10:26 to 10:48 AM MT, niced; the judged ride judged/la1-1-none-seed-20261202-ipad.json played back by its own inputs on the iPad window (2048x1536), a picture every 20 steps, on a build of ef02ba825a with ONE line added for the reading (a door on `globalThis` in src/ui/paint.ts that lists the words on the painter's stage, those kept off it and the idle ones of the library's pool; in no commit). Every texture is followed from its making to its letting go; "the ledger's count" is `madeByThePage` of tests/doorways/page-made.mjs, the ledger's own method. Beside the probe I ran three short files of vitest: the probe measures bytes, not time. 0 page faults.
+
+| what, by kind and holder | minute 5 (step 18,000, the giant's warning stands) | the level-clear bar (step 47,300) |
+|---|---|---|
+| THE LEDGER'S COUNT of the page's own | 18,436,112 B, 97 textures | 19,255,328 B, 91 textures |
+| words on the stage (the HUD, the bar, the warning) | 15 textures, 2,539,520 B | 15 textures, 1,638,400 B |
+| words of the hand laid ahead, kept off the stage | 38 textures, 5,537,792 B | 37 textures, 5,472,256 B |
+| words idle in the library's pool | 27 textures, 4,112,384 B | 23 textures, 6,848,512 B |
+| working targets of filters and masks, idle in the pool between two pictures | 7 textures, 1,658,880 B | 9 textures, 1,994,752 B |
+| other textures of no picture file, in use (glows, a kept picture, the smallest) | 10 textures, 2,162,704 B | 7 textures, 1,114,144 B |
+| counted by the ledger's tally and in no texture of my list | 2,424,832 B | 2,187,264 B |
+
+Each column sums to its first row (MEASURED). The other marks, the ledger's count: step 180: 8,654,856 B (57 textures); minute 1: 15,175,688 B (88); minute 10: 15,159,328 B (85).
+
+WHAT HOLDS EACH AND WHAT LETS IT GO (READ in src/ui/paint.ts unless said):
+- WORDS ON THE STAGE: the painter's own words of the screen that stands; a word that is destroyed gives its texture to the library's pool. A word is three textures where it is drawn in three layers ("05:00" three times, "GIANT BOAR RAIDER" three times at 1024x128: 1,572,864 B at minute 5).
+- THE HAND LAID AHEAD (`ScreenPainter.ahead`, `aheadIdle`): 38 textures, the same from step 180 to the end of the ride (the four tools' lines, the cards' names and lines, LEVEL UP). They lie in no pool; they are let go on the caller's word alone (the ride's end, a turn of the holding). No ceiling in bytes; tests/app/hand-worst-check.mjs holds the textures made at a hand's opening at 25.
+- WORDS IDLE IN THE POOL: the library's `TexturePool`, which never lets go by itself. My ceiling `IDLE_WORDS_BYTES` = 8,000,000 B (a PICK of mine, the painter's own number): at each screen laid, once the idle words weigh more than it, ALL of them are let go (`spillWords`); all idle textures go at a turn of the kit's holding (`spillAll`). At the bar the heaviest idle ones are the Treasure show's title in three layers at 1024x256 (3,145,728 B) and three at 1024x128 (1,572,864 B): six textures, 4,718,592 B, left by words shown once.
+- THE FILTERS' WORKING TARGETS: taken from the same pool and given back each picture (two of 2048x64, two of 512x128 and smaller; every one was bound since the mark before, but one of 128x128). They are in use every picture: letting them go would make them anew every picture. Whose filters (the painter's colour and blur under a part, l.1854, l.1863, l.2570; the scene's own): NOT TRACED one by one.
+- IN USE, NO PICTURE FILE: the glows and washes of the painter, 256x256 each (`GLOW_SIDE`): 2 at most marks, 6 while the giant's warning stands, 2 again after (let go with their part); one target of 384x384 made in the first minute and filled again 356 times by the bar (whose: UNKNOWN; the scene keeps a picture of its own, src/scenes/level/view.ts l.820, READ only); the smallest ones.
+- IN NO TEXTURE OF MY LIST: READ, the tally counts render buffers beside textures. At minute 1 the sum fits to the byte two buffers of 256x256x4 and one of 384x384x4 with one of 384x384x1; at the other marks I have no such fit: which buffers, UNKNOWN.
+
+THE ONE OFFER: lower `IDLE_WORDS_BYTES` from 8,000,000 to 1,000,000 B (one number of the painter's own, in src/ui/paint.ts; tests/ui/paint-words.test.ts reads it and types none).
+- THE LINE IT HOLDS, by arithmetic on the marks measured (a FORECAST, not measured): minute 5: 15,323,728 B; the bar: 13,406,816 B; minute 10: 12,309,088 B; minute 1: 11,260,488 B. The highest of the five: about 15,300,000 B, where 19,255,328 B stands today. With no idle word at all the floor at minute 5 is 14,323,728 B.
+- ITS COST: a word whose size has no idle texture is given a texture made anew in the picture it first shows. The HUD's counts change inside their own size and keep theirs; the titles shown once (the Treasure show's, a giant's name) are made anew each time they come, the Treasure show's three of 1024x256 at a chest's opening. In ms: UNKNOWN until measured (tests/app/hand-worst-check.mjs, the chest's show check, tests/app/ride-memory-check.mjs). The hand laid ahead is not touched: the hand's first picture stays as it is.
+- TO BUILD IT: red first on tests/ui/paint-words.test.ts and the played check of the ride's memory, the one number, the chain: about 2 hours with the quick list (56 minutes of it), after the Level Up rest.
+WHAT WOULD REACH 9,600,000 B AND IS NOT OFFERED: letting the hand laid ahead go between two hands (5,500,000 B) brings back the long first picture of the hand that it cured; the three layers of a word and the library's rounding of a word's texture up to a power of two (a line of 300 px lies on 512x128) are the library's and the kit's forms, not mine to redraw.
+
 ## O2049: THE LAND VIEW IS HANDED WHICH FOUND WEAPONS THE ACCOUNT HAS REVEALED (`LandView.revealed`, read by `revealedIn`). ONE sha over 169cf2bb, red first. (Dec 8, 2026, 10:24 AM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED. No layout, no kit file, no number of the game. Main c367cc51 is not merged in (ff4d1634 lies under this branch since 420e1ca6; c367cc51 is ff4d1634 and work/PICKS.md).
