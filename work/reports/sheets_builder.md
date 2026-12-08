@@ -39,7 +39,7 @@ THE RUNS, each with its clock (browser Chromium 156.0.8078.48, software, for the
 
 | Run | Clock, MT | Result |
 |---|---|---|
-| pack --check on the merged tree | 6:02 PM | exit 1, 22 faults |
+| pack --check on the merged tree | to 6:03:00 PM | exit 1, 22 faults |
 | Red first: tests/world/sheets, tests/packs, tests/world/floors, tests/world/effects | 6:03:08 to 6:04:56 PM | 90 files, 2 failed; tests 2 failed, 1,395 passed, 5 expected fail: held.test.ts and passed.test.ts |
 | npm run art, levels --write, the ledger, assets-rows, pack --check, the card | 6:04:56 to 6:09:27 PM and on | all exit 0 |
 | The same four folders after | to 6:11:28 PM | 90 files, 90 passed; tests 1,397 passed, 5 expected fail |
