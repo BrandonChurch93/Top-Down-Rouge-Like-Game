@@ -29,11 +29,12 @@ import { buildModules, createSim, groundsOf } from '../../../src/sim/index';
 import { FLAG } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { layItem } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { MARK_ROWS, installMarks } from '../../../src/world/marks/index';
 import { fightOf } from '../../sim/boss/role-helpers';
 import { BED_SEEDS, EveryTickRider, data, start } from '../../sim/integration/bed';
-import { copy } from './run';
+import { copy, recorder } from './run';
 
 /** This file's own time limit for one ride of the real loop, in milliseconds. No number of the game. */
 const RIDE_MS = 240_000;
@@ -133,8 +134,8 @@ describe('a fight\'s neutral grounds are handed to their painter as warnings who
         if (said.length === 0) {
           bare += 1;
           expect(groundsIn(copy(model.list(state, 0)), [SEAM_KIND]).length, `${what}: no ground in the rules, none in the picture`).toBe(0);
-          // The ride has done its work once a seam was shown and is gone again.
-          if (told > 0) gone = true;
+          // The ride has done its work once a seam that was crossed is gone again.
+          if (states.size > 1) gone = true;
           continue;
         }
         told += 1;
@@ -148,6 +149,10 @@ describe('a fight\'s neutral grounds are handed to their painter as warnings who
             expect(got[k]!.look, `${what}: the ground's kind is the look`).toBe(g.kind);
             expectGround(got[k]!, g, `${what}, alpha ${alpha}`);
             expectUnder(list, got[k]!, `${what}, alpha ${alpha}`);
+            // The painter named for the look is the one the item is laid by: no stand-in, no painter of every warning.
+            const before = handed;
+            expect(layItem(got[k]!, recorder().sink), `${what}, alpha ${alpha}: a painter answers`).toBe(true);
+            expect(handed - before, `${what}, alpha ${alpha}: the painter of the look is handed the item, once`).toBe(1);
           });
         }
         // With the marks' painters named and none named for the look itself, nothing of the ground is listed.
