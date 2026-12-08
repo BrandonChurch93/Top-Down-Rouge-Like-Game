@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Item } from '../../src/ui/compose';
 import ink from '../../src/ui/face-ink.json';
-import { baseUnder, capsOf, capsOnPlates, TAIL_LIFT_MOST_PX } from '../../src/ui/strip-words';
+import { baseUnder, capsOf, capsOnPlates, lineBase, TAIL_CLEAR_PX, TAIL_LIFT_MOST_PX } from '../../src/ui/strip-words';
 import type { PlateWords } from '../../src/ui/strip-words';
 
 /** A test of made things alone: no pack and no picture is read, and no loop is ridden. */
@@ -117,6 +117,45 @@ describe('a word that shares its thing with a picture stands in the middle of th
     const over: Rect = { x: 350, y: 100, width: 100, height: 40 };
     const name = word('ABC', { x: 200, y: 150, width: 400, height: 80 });
     capsOnPlates([plate, thing('made.picture', over), name], kit(new Map([[plate, face]])));
+    expect(middle(name.rect)).toBe((over.y + over.height + face.foot) / 2);
+  }, LIMIT_MS);
+
+  // Found by the measure of the words under a shade (Dec 7, 2026, 8:33 PM MT), on a title between its crest and the diamond of its rule (iPad, EVOLUTION READY): given
+  // its mark, the word's capitals stand lower in its box than the line the file laid, and a picture that stood clear under that line was no longer told as under the word:
+  // the room ran on to the foot of the face and the word was set down onto the picture. The rule of the round: nothing rides that makes a thing worse than main.
+  it('a picture that stood clear under the line as the file lays it is under the word still, where the capitals in the word\'s box reach onto it: the room ends at the picture', () => {
+    const plate = thing('made.plate', { ...PLATE, height: 160 });
+    const face = { top: 110, foot: 215 };
+    const over: Rect = { x: 350, y: 100, width: 100, height: 40 };
+    const name = word('ABC', { x: 200, y: 150, width: 400, height: SIZE }, { lineHeight: 1 });
+    // The line as main lays it, and the capitals' foot in the middle of the box: the picture begins on the first, over the second by more than a tail's clear rows.
+    const line = lineBase(name, 1)!;
+    expect(middle(name.rect) + CAPS / 2 - line).toBeGreaterThan(TAIL_CLEAR_PX);
+    const under: Rect = { x: 380, y: line, width: 40, height: 20 };
+    capsOnPlates([plate, thing('made.picture', over), name, thing('made.picture', under)], kit(new Map([[plate, face]])));
+    expect(middle(name.rect)).toBe((over.y + over.height + under.y) / 2);
+  }, LIMIT_MS);
+
+  it('a picture that the line as the file lays it stood on already is no end of the room: the word is laid between the picture over it and the foot of the face', () => {
+    const plate = thing('made.plate', { ...PLATE, height: 160 });
+    const face = { top: 110, foot: 215 };
+    const over: Rect = { x: 350, y: 100, width: 100, height: 40 };
+    const name = word('ABC', { x: 200, y: 150, width: 400, height: SIZE }, { lineHeight: 1 });
+    const under: Rect = { x: 380, y: lineBase(name, 1)! - TAIL_CLEAR_PX - 1, width: 40, height: 20 };
+    capsOnPlates([plate, thing('made.picture', over), name, thing('made.picture', under)], kit(new Map([[plate, face]])));
+    expect(middle(name.rect)).toBe((over.y + over.height + face.foot) / 2);
+  }, LIMIT_MS);
+
+  // Found by a walk of every carried file on the clause above (Dec 7, 2026, 8:55 PM MT; 59,578 words in 3,435 files): the button of a prompt laid over a row of the
+  // remap list (capture_pad_not_approved, upright phone, Text 150) begins three rows over the foot of the row's label, and by the file's line the label would rise
+  // 6 px while the prompt is shown and fall back after: a word must not move in place.
+  it('a plate of the kit laid over the foot of the capitals (the button of a prompt over a row) is told by the capitals alone, as before: it is no end of the room', () => {
+    const plate = thing('made.plate', { ...PLATE, height: 160 });
+    const face = { top: 110, foot: 215 };
+    const over: Rect = { x: 350, y: 100, width: 100, height: 40 };
+    const name = word('ABC', { x: 200, y: 150, width: 400, height: SIZE }, { lineHeight: 1 });
+    const button = thing('made.button', { x: 380, y: lineBase(name, 1)!, width: 40, height: 20 });
+    capsOnPlates([plate, thing('made.picture', over), name, button], kit(new Map<Item, { top: number; foot: number } | null>([[plate, face], [button, null]])));
     expect(middle(name.rect)).toBe((over.y + over.height + face.foot) / 2);
   }, LIMIT_MS);
 

@@ -1,5 +1,5 @@
 {
- "note": "THE LOOKS OF THE CHECK OF THE WORDS ON THE MIDDLE OF THEIR CONTAINERS (tests/ui/words-middle-page-check.mjs): by window (the names of config/showcase.json `windows`), a screen's moment as the page lists it (window.game.moments), `live` where it is opened as the road shows it (window.game.openLive), and `kinds`: the kinds of container (the kit's part with its state, or `filled shape`) the look is there for. Chosen from the measure of Dec 7, 2026 on the cut trial/t57-cut2 d7f73127 (every moment, both ways, four windows, Text 100 %): of the 413 words that stood more than 2 px off by the body of their capitals, at least one moment of every kind of container in each window where one was off: 81 pairs of window and kind, 35 kinds, the fewest looks that hold them all. The check judges every word of each look, not the kind alone. THE WORDS UNDER A SHADE (the lead's order of Dec 7, 2026, 7:43 PM MT): `under` names the kinds of container a look is there for under a shade (a screen dimmed under a prompt: the pause's pages, the end of a run asked, a purchase, a banish, a save taken in, a controller lost): chosen from the same measure, the fewest looks of a window that hold every kind of container that stands under a shade there, and the pause and the title as a player first meets them; each names every kind the check judges under a shade in it.",
+ "note": "THE LOOKS OF THE CHECK OF THE WORDS ON THE MIDDLE OF THEIR CONTAINERS (tests/ui/words-middle-page-check.mjs): by window (the names of config/showcase.json `windows`), a screen's moment as the page lists it (window.game.moments), `live` where it is opened as the road shows it (window.game.openLive), and `kinds`: the kinds of container (the kit's part with its state, or `filled shape`) the look is there for. Chosen from the measure of Dec 7, 2026 on the cut trial/t57-cut2 d7f73127 (every moment, both ways, four windows, Text 100 %): of the 413 words that stood more than 2 px off by the body of their capitals, at least one moment of every kind of container in each window where one was off: 81 pairs of window and kind, 35 kinds, the fewest looks that hold them all. The check judges every word of each look, not the kind alone. THE WORDS UNDER A SHADE (the lead's order of Dec 7, 2026, 7:43 PM MT): `under` names the kinds of container a look is there for under a shade (a screen dimmed under a prompt: the pause's pages, the end of a run asked, a purchase, a banish, a save taken in, a controller lost): chosen from the same measure, the fewest looks of a window that hold every kind of container that stands under a shade there, and the pause and the title as a player first meets them; each names every kind the check judges under a shade in it. THE TITLE OVER ITS RULE (Dec 7, 2026, 8:33 PM MT): the two moments of the evolution's choice on the iPad, where a title given its mark was set down onto the diamond of its rule (a fault of the cure, found by the wider measure of the words under a shade).",
  "looks": {
   "wide": [
    {
@@ -489,6 +489,20 @@
      "button.gold",
      "button.iron",
      "plate.wallet"
+    ]
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_evolution",
+    "kinds": [
+     "header.plate"
+    ]
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_two_changes",
+    "kinds": [
+     "header.plate"
     ]
    }
   ],
