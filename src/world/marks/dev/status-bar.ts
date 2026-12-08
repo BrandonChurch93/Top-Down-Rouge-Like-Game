@@ -38,8 +38,14 @@ export interface PxBox { readonly x: number; readonly y: number; readonly w: num
 /** The stand-in bar of a window: the family whose layout it is, its point, and the boxes read from that layout. */
 export interface BarStandIn { readonly family: Family; readonly pxPerPt: number; readonly plate: PxBox; readonly bar: PxBox; readonly fill: PxBox }
 
+/**
+ * THE STAND-IN'S LOW HEALTH (MARKS 141): a share of the bar's breadth the fill takes where a sheet asks to see
+ * the row under a bar that has lost health over it. The stand-in's own, no number of the game. A STUB, red first.
+ */
+export const BAR_LOW = 1;
+
 /** The stand-in's bar in a window of these pixels: none (null) where the window is no reference shape. */
-export function barOfWindow(width: number, height: number): BarStandIn | null {
+export function barOfWindow(width: number, height: number, _share?: number): BarStandIn | null {
   for (const family of FAMILIES) {
     const ref = referenceSize(family);
     if (!(ref.pxPerPt > 0) || ref.width * ref.pxPerPt !== width || ref.height * ref.pxPerPt !== height) continue;
@@ -124,7 +130,7 @@ export function barStripBox(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx
  * the row first, so that every mark lies over it and none is dimmed. Gives whether the bar was laid and the
  * marks of the row.
  */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip = false): { bar: boolean; marks: number } {
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip = false, _share?: number): { bar: boolean; marks: number } {
   const on = screenOf(sink);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
