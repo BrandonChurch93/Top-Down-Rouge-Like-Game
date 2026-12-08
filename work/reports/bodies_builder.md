@@ -8,6 +8,54 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 8, 2026, 12:11 PM MT, THE LEVER THAT NAMES THE SPENT APART (the mapper's row O2081; the lead's YES of Dec 7, 10:36 PM MT and word of Dec 8, 10:05 AM MT). Branch agent/world-bodies-spent-lever, over 1ab1a72a (ff4d1634 under it; main c367cc51 is NOT under it).
+
+WHAT IT IS. The page that counts every draw of a tougher and a plain body (src/world/bodies/dev/dev.ts, statesOf) called a dead body past the end of its own death "nothing", the same word as a body that should have been drawn and was not. It now calls it `spent`: the item carries `deadAt` and the tick stands at or past `deadAt` and the ticks of the death clip of its own row of the plan's table. Told by the clock and the plan, not by what the painter laid. No file of the game is changed; the lever is the dev page's alone.
+
+THE COMMITS, each ending with the trailer:
+- dd72a877: RED FIRST. tests/world/bodies/tougher-states.test.ts asks the state `spent` of every look, word and Flashing: a spent body lays nothing; in every other state no draw lays nothing. MEASURED on it alone, on the record of Dec 7: 1 file, 4 failed, 12 passed.
+- 8aa65968: the lever (dev.ts), and assets-src/body-common/tougher-states-proof.py stops where a spent body laid a frame or a body of any other state laid nothing.
+- f7c0f400: the proof script's `--over` (the sheets' names and legends say what their tree holds over its main), and the legend's words for the spent.
+- e47079d2: the record of four windows and the two sheets. The two sheets of Dec 7 (main d84a114e with the join) are removed: the new ones stand in their place.
+- the last commit: this entry.
+
+THE RUNS, each alone, niced, on 8aa65968 in the full tree (`node src/world/bodies/dev/tougher-states.mjs --window <window>`), every exit 0, the times by the clock:
+- the computer 10:08:47 to 10:31:24 AM
+- the upright phone 10:31:24 to 10:54:16 AM
+- the iPad 10:54:16 to 11:18:18 AM
+- the sideways phone 11:18:18 to 11:42:19 AM
+- then `python3 assets-src/body-common/tougher-states-proof.py --over "the pack of a805d062" --fault ... --fault2 ...` in the builder's checkout on f7c0f400. Free disk 1,985 MB before, 1,970 MB after.
+
+THE RECORD, MEASURED (assets-src/body-common/proof/tougher-states.json, every window on the tree 8aa65968, no uncommitted file; held by tests/world/bodies/tougher-states.test.ts, 16 passed on e47079d2):
+- draws noted, the Brigand Crossbowman and the Warhorn Herald, plain and tougher, the three Flashings: the computer 2,463,750; the upright phone 2,928,603; the iPad 3,054,474; the sideways phone 3,059,115. In all 11,505,942.
+- of spent bodies: the computer 10,152; the upright phone 10,638; the iPad 9,078; the sideways phone 9,696. In all 39,564. EACH LAID NOTHING: no key, no edge, no shape.
+- in every other state: draws that laid nothing 0. A body that should be drawn is drawn.
+- went wrong 0, unknown 0, in every look, level, window and Flashing. The answer of Dec 7 stands: a tougher body keeps its tougher look under a hit, in the ice and dying.
+- 36 pairs of stills set side by side differ, each proved by the script (differ.py).
+- NOT MET, as on Dec 7: the tougher Brigand Crossbowman held in the ice on the upright phone and on the sideways phone (no tick of LA1.6 handed him held); the iPad met him. The sheets show the hold by the Warhorn Herald there.
+
+AGAINST THE RECORD OF DEC 7 (tree ccb8317b, made before regular.ts laid nothing of the spent), MEASURED by my probe of the two records, held by no test:
+- the computer, the upright phone, the iPad: every count of every state is the same but dying and dying inside a Freeze, and in every cell the spent are exactly what left those two. The same rides.
+- the sideways phone, LA1.6 (the tougher): the same.
+- THE SIDEWAYS PHONE, LA1.5 (the plain bodies) IS ANOTHER RIDE THAN ON DEC 7: 31,571 steps watched for 31,529; the plain Brigand Crossbowman held in the ice 3,657 draws for 4,789, the plain Warhorn Herald 12,371 for 10,471. NOT KNOWN why. It is not the run: the sideways phone run a second time on the same code (11:45:30 AM to 12:10:33 PM, alone) gave the same counts in every cell and 40 stills of 40 byte for byte the same. So something between ccb8317b and this tree moved that one level in that one window. Not hunted.
+- my line of 10:32 AM to the lead said 2,595,111 draws and 11,313 spent for the computer: that was my probe of the run's own file, which counts more than the record keeps. The record's figures are the ones above.
+
+THE SHEETS (assets-src/body-common/proof/, JPEG quality 92, each with its legend and the status line):
+- `Dusk Knight - A tougher body under a hit with Flashing on, reduced and off, in the ice and dying, beside the plain one, at 100 percent and enlarged, the computer and the upright phone, main ff4d1634 with the pack of a805d062 - 1736x3797.jpg`, 2,142,577 bytes.
+- `Dusk Knight - A tougher body under a hit with Flashing on, reduced and off, in the ice and dying, beside the plain one, at 100 percent and enlarged, the iPad and the sideways phone, main ff4d1634 with the pack of a805d062 - 1961x4243.jpg`, 2,482,218 bytes.
+- Their main is named by git (the newest commit of main under the tree): ff4d1634. My forecast said c367cc51; that was wrong.
+
+WHAT A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md, the painter's word after looking at both sheets whole, no measure; the stills are the ticks the script kept, none chosen by hand):
+- ONE THING READS AS ANOTHER: under Flashing on the white shape of a hit is the same white for the plain and the tougher body. Reduced and off tell them apart.
+- ONE THING READS AS ANOTHER: on the iPad the tougher Brigand Crossbowman's hit is cut at 112.8 px a L and the plain one's at 98.5: he looks larger beside it than he is. Said on Dec 7, still not looked into.
+- PARTS PASS THROUGH EACH OTHER: the computer's tougher hit stands under two other bodies at the top of its cut; the upright phone's plain hit lies under a red bar, a pink band and the knight; the sideways phone's plain Warhorn Herald in the ice stands under a damage figure of the game, and its dying tougher Brigand Crossbowman lies among two other bodies, blood and sparks: which body dies is hard to tell.
+
+NOT LOOKED INTO: the legend says "ticks asked, from tick 10800 to 42000" and gives more than the 31,200 ticks between them (31,424 to 31,607 by level and window): the page counts its steps. STATED, my reading of dev.ts (rideThroughStates), not measured: a step where the rules' clock stands is counted too.
+
+MANIFEST: src/data/MANIFEST.json does not move. No stored ride moved, none stored. No take. No file outside my folders but this report.
+NOT RUN: the whole npm test. THE MEASURE of this hand-in (tsc, my folders, the quick list, the build) is in its mail and in the entry after this one.
+Working minutes 7347 since the start of Dec 3, 12:53 AM MT.
+
 ## Dec 8, 2026, 9:37 AM MT, THE JUDGE AFTER THE PACK (the lead's order of 9:08 AM MT, the keeper's row O2062). Branch agent/world-bodies-judge-after-pack: 82036e4a (the record) over a805d062, and this entry.
 
 - THE ORDER: "merge a805d062 under your branch (never rebase), and the giants painters (B) 6c728c37 too if the judge reads his files; run the judge again; hand in ONE sha with the judges file and your report."
