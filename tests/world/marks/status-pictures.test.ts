@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { visibleArea } from '../../../src/core/window';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PICTURE, layStatusMark, layStatusPicture, layStatusRow, statusFrame, statusMarkBox, statusMarkParts, statusMarkSizeL, statusPictureBox } from '../../../src/world/marks/status';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { inPart, recorder, type Part } from './raster';
@@ -59,7 +59,13 @@ function keeper(): { sink: WorldSink; parts: Part[]; pictures: Laid[] } {
   return { sink: both, parts, pictures };
 }
 
-/** The largest a mark's box is drawn in device pixels in any judged window: its size at the field's closest view. */
+/**
+ * The largest a mark's box is drawn in device pixels in any judged window: its size at the field's closest
+ * view. The closest is the least a ride may START at: the setting `field_zoom_start` or a row of the list
+ * `field_zoom_start_choices`, which a ride may carry in its place (RunStart.fieldZoomStart; kit/addenda/032),
+ * whichever is the less. MARKS 130: the cut read the setting alone and was too small for a ride that began
+ * at the least row.
+ */
 function largestBoxPx(): number {
   const cfg = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as { windows: Record<string, { width?: number; height?: number } | string> };
   const rule = { areaL2: settingNumber('view_area_L2'), minAspect: settingNumber('view_min_aspect'), maxAspect: settingNumber('view_max_aspect') };
@@ -69,7 +75,7 @@ function largestBoxPx(): number {
     if (typeof w !== 'object' || !w.width || !w.height) continue;
     expect(PX_A_POINT[name], `the window ${name} has its pixels a point named here`).toBeGreaterThan(0);
     seen++;
-    for (const zoom of [settingNumber('field_zoom_start'), 1]) {
+    for (const zoom of [settingNumber('field_zoom_start'), ...settingNumbers('field_zoom_start_choices'), 1]) {
       const pxPerL = visibleArea(w.width, w.height, rule).pxPerL / zoom;
       most = Math.max(most, statusMarkSizeL({ pointL: PX_A_POINT[name]! / pxPerL }) * pxPerL);
     }
