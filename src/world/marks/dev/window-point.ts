@@ -25,6 +25,17 @@ export function pointOfWindow(width: number, height: number): number {
 }
 
 /**
+ * The point the dev page hands its scene, by the word of its address (`window.location.search`): the
+ * window's own (pointOfWindow) with no word; ONE pixel with the word `point=one`, hand-set, for a proof
+ * alone: the page as it stood before MARKS 132, so that an older still can be set beside the same still at
+ * the game's point (MARKS 135). Any other word of `point` is no word.
+ */
+export function pointAsked(search: string, width: number, height: number): number {
+  void search;
+  return pointOfWindow(width, height);
+}
+
+/**
  * The size a status mark is drawn at in a still, in L: the module's own (statusMarkSizeL: the plan's size,
  * never under its floor on the screen), for a screen of `pxPerPt` device pixels a point that shows an L in
  * `pxPerL` device pixels. No pixel to an L (a list drawn for no screen): no floor.

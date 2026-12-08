@@ -15,7 +15,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { proseNumber, settingNumber, settingNumbers } from '../../../src/data/index';
 import { referenceWindow } from '../../../src/ui/window-rule';
-import { pointOfWindow, statusSizeOnScreenL } from '../../../src/world/marks/dev/window-point';
+import { pointAsked, pointOfWindow, statusSizeOnScreenL } from '../../../src/world/marks/dev/window-point';
 import { READ_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -60,8 +60,32 @@ describe('the marks\' dev page: the point of its window', () => {
   it('is handed to the scene by the dev page (dev/pack.ts), where no point was handed', { timeout: LIMIT_MS }, () => {
     const page = readFileSync(join(ROOT, 'src/world/marks/dev/pack.ts'), 'utf8');
     expect(page).toMatch(/scene\.resize\(width, height, POINT\)/);
-    expect(page).toMatch(/const POINT = pointOfWindow\(width, height\)/);
+    // MARKS 135: by the word of the page's address (pointAsked): the window's own unless a proof asks one pixel.
+    expect(page).toMatch(/const POINT = pointAsked\(window\.location\.search, width, height\)/);
     expect(page).not.toMatch(/scene\.resize\(width, height\)/);
+  });
+
+  // MARKS 135: a proof may ask the page as it stood before MARKS 132 (one pixel a point in every window), to
+  // set an older still beside the same still at the game's point. Hand-set by the address, never the start.
+  it('is the window\'s own with no word in the page\'s address, and with any word but `point=one`', { timeout: LIMIT_MS }, () => {
+    for (const w of windows()) {
+      const game = pointOfWindow(w.width, w.height);
+      for (const search of ['', '?', '?point=', '?point=two', '?point=1', '?lay=status', '?one']) {
+        expect(pointAsked(search, w.width, w.height), `${w.name} with the word "${search}"`).toBe(game);
+      }
+    }
+  });
+
+  it('is one pixel in every judged window with the word `point=one`, alone or among others', { timeout: LIMIT_MS }, () => {
+    let fewer = 0;
+    for (const w of windows()) {
+      for (const search of ['?point=one', '?lay=status&point=one', 'point=one']) {
+        expect(pointAsked(search, w.width, w.height), `${w.name} with the word "${search}"`).toBe(1);
+      }
+      if (pointOfWindow(w.width, w.height) > 1) fewer++;
+    }
+    // The word is no empty one: there is a judged window whose own point is more than the pixel asked.
+    expect(fewer, 'windows the word changes').toBeGreaterThan(0);
   });
 });
 
