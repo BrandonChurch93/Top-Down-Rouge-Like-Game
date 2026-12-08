@@ -287,6 +287,18 @@ describe('the pictures before a plate\'s words and the words are one group in th
     expect(off.filter((o) => Math.abs(o.by) > MARK_PX).map((o) => `${o.file}: ${o.by.toFixed(1)} px`)).toEqual([]);
   }, GROUPS_MS);
 
+  it('THE PICTURES OVER THE WORDS ARE LAID, NOT MET: where the file lays such a word off the middle of the room its pictures leave, the composer sets the middle of its ink on it, as it sets a group\'s on the middle of the face', () => {
+    const under = plates.filter((p) => !p.group && p.lines.length > 1 && p.laid.align !== 'left' && p.laid.pieces.every((piece) => piece[1] + piece[3] <= p.laid.word[1] + HAIR));
+    const off = under.map((p) => {
+      const face = faceOf(p.plate)!;
+      const top = Math.max(face.top, ...p.pieces.filter((_, i) => p.seen[i]).map((piece) => piece.rect.y + piece.rect.height));
+      const rows = inkRows(p);
+      return { file: p.file, by: (rows.top + rows.base) / HALF - (top + face.foot) / HALF };
+    });
+    expect(off.length).toBeGreaterThan(0);
+    expect(off.filter((o) => Math.abs(o.by) > HAIR).map((o) => `${o.file}: ${o.by.toFixed(2)} px`)).toEqual([]);
+  }, GROUPS_MS);
+
   it('RED CONTROL: a plate of the table whose word is not set left after its pictures (the pictures over the words) is left as the file lays it', () => {
     const others = plates.filter((p) => !p.group);
     const moved = others.flatMap((p) => {
