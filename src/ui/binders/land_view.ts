@@ -257,6 +257,16 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
     if (ring) { const from = was(Number(ring[1])); const to = seals.get(selected); if (from && to) { moveBy(el, from, to); el.name = `selected ring (seal ${selected})`; } }
     if (el.name.startsWith('knight ')) { const to = seals.get(frontier); if (to) moveBy(el, was(now[0])!, to); }
   }
+  // THE RING PASSES UNDER ITS SEAL AND THE SEAL'S FIND BADGE (O2074, the lead's ruling of Dec 8, 2026, 1:04 PM
+  // MT: "the find badge is drawn over the ring of the picked seal, in every window, at every text size, on
+  // every land"): every file lays the ring directly before the seal its sample picks, so the ring takes that
+  // place before the seal the player picks, and what the seal bears is drawn after it.
+  const ringed = elements.find((el) => /^selected ring \(seal \d+\)$/.test(el.name));
+  const picked = seals.get(selected);
+  if (ringed !== undefined && picked !== undefined && elements.includes(picked)) {
+    elements.splice(elements.indexOf(ringed), 1);
+    elements.splice(elements.indexOf(picked), 0, ringed);
+  }
 
   // The way: its dashes are travelled up to the frontier and ahead past it, in the samples' own states.
   const ways = [...each(elements)].filter((el) => /^way \d+ to \d+/.test(el.name));
