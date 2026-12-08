@@ -187,6 +187,23 @@ describe('a word that shares its thing with a picture stands in the middle of th
     expect(middle(name.rect)).toBe((over.y + over.height + face.foot) / 2);
   }, LIMIT_MS);
 
+  // MEASURED on the built page of a1e435a4, Dec 8, 2026, 2:29 PM MT (upright phone, Text 150, Settings, Controls): the label "Touch stick placement" on two lines over its
+  // stepper stood 29.8 px LOW, its last line on the stepper, 41 px under where the file lays it: the row is a frame whose face the table does not tell, and the room was
+  // told from the rims the stepper AND the arrow inside it keep at the foot. A row that holds a plate of the kit under its label is a panel of rows (the check sets it
+  // aside so: "on a container that holds a plate beside the word"), no word and its picture.
+  it('a block over a plate of the kit, on a thing whose face the table does not tell, is a row of a panel: it stands where it stands with no plate under it', () => {
+    const ROW: Rect = { x: 100, y: 100, width: 600, height: 456 };
+    const BOX: Rect = { x: 120, y: 210, width: 560, height: 96 };
+    const STEPPER: Rect = { x: 300, y: 380, width: 380, height: 100 };
+    const ARROW: Rect = { x: 320, y: 400, width: 60, height: 60 };
+    const alone = word('ABC DEF', { ...BOX }, { lines: 2, told: ['ABC', 'DEF'], caps: undefined, align: 'left' });
+    capsOnPlates([thing('made.frame', ROW), alone], kit(new Map()));
+    const label = word('ABC DEF', { ...BOX }, { lines: 2, told: ['ABC', 'DEF'], caps: undefined, align: 'left' });
+    const stepper = thing('made.plate', STEPPER);
+    capsOnPlates([thing('made.frame', ROW), label, stepper, thing('made.picture', ARROW), word('ON', { ...STEPPER })], kit(new Map<Item, { top: number; foot: number } | null>([[stepper, whole(STEPPER)]])));
+    expect(label.rect.y).toBe(alone.rect.y);
+  }, LIMIT_MS);
+
   it('a word alone on a plate whose box the file lays a few rows off the middle of the face is set on that middle', () => {
     const plate = thing('made.plate', PLATE);
     const name = word('ABC', { x: 200, y: PLATE.y + 16, width: 400, height: 60 });
