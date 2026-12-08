@@ -15,6 +15,14 @@
 //   5. The gold: nothing counted before the locks, the share the app's count gives through them, the chest's
 //      whole gold on the peak; with no word of the app a file shows its moment at its end.
 //   6. A chest with a change ready shows no item before the choice (addendum 030, rule 6).
+//   7. No riser lies on another (the lead's ruling of Dec 6, 2026, 10:49 PM MT, F11: "the three items of the burst
+//      do not lie over one another, spread them along the layouts own places so each picture is told apart at
+//      the bursts end"), in every family, for a chest of every count.
+//   8. The depths of the show's paint (src/ui/chest-show-look.ts `CHEST_SHOW_DEPTHS`), laid only while the app
+//      counts a show: the chest, the mark over it, each item by its place, the counter and its coin, the mark
+//      over the counter and under Skip; the composer tells each with its box.
+//   9. The half-open lid (the same ruling, F10: "take the half-open lid when the kit builder has one, else as it
+//      is"): it stands in the open chest's own box, on the lid's first share alone, and only where the kit has cut it.
 // No number of the game is typed: every count, rank and item is read from src/data.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -22,15 +30,18 @@ import { rankCards, relics, settingNumber, settings } from '../../../src/data/in
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { ChestOverlay, ChestPlace, DataId, Modules, Sim, State } from '../../../src/sim/index';
 import { count, each, find, kids } from '../../../src/ui/bind';
-import { KEY_GOLD, KEY_RANK, bind, chestOf, credited, itemName, rewardRows, rewardsOf, showMoment, spareGold } from '../../../src/ui/binders/chest';
+import { HALF_OPEN_CHEST, KEY_GOLD, KEY_RANK, KEY_SKIP, bind, chestOf, credited, itemName, layHalfLid, rewardRows, rewardsOf, showMoment, spareGold } from '../../../src/ui/binders/chest';
 import type { ShowAt, ShowPart } from '../../../src/ui/binders/chest';
 import { relicTags } from '../../../src/ui/card-lines';
+import { CHEST_SHOW_DEPTHS, LOOK, chestShowPlaces } from '../../../src/ui/chest-show-look';
+import type { ChestShowShares } from '../../../src/ui/chest-show-look';
+import { standInPart } from '../../../src/ui/compose';
 import { freshRunUi } from '../../../src/ui/flow';
 import { ITEM_IDS, itemOf } from '../../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
-import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried } from './g2-kit';
+import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried, composedOf } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const FIRST = 1;
@@ -115,15 +126,21 @@ function windowOf(elements: LayoutElement[]): LayoutElement {
 const worded = (elements: LayoutElement[]): LayoutElement[] => shown(elements).filter((el) => find([el], (d) => d.text_key?.startsWith(OF_CHEST) === true && d.name_id === undefined) !== null && rewardRows([el]).length === 0);
 const goldOf = (elements: LayoutElement[]): string[] => [...each(elements)].filter((el) => el.text_key === KEY_GOLD).map((el) => String(el.vars?.amount));
 
+/** Where the app's count stands, with the shares the look reads beside it (src/ui/chest-show-look.ts). */
+type Counted = ShowAt & Partial<ChestShowShares>;
+/** A made-up length of a moment in steps: the test's own, not the game's. */
+const STEPS = 40;
+/** The count as the app gives it on a step of a part: the first of `STEPS` unless said. */
+const countedAt = (part: ShowPart, n: number, step = 0): Counted => ({ locked: part === 'lock' || part === 'peak' ? n : 0, gold: null, part, step, steps: STEPS, place: part === 'lock' ? n - FIRST : null, count: n, sinceFlash: null, rays: false, steady: part === 'calm' });
 /** A file's elements as the binder leaves them, with its cards: the rows are found as the file lays them, before the binder writes their words. */
-function boundRows(state: State, file: LayoutFile, at?: ShowAt): { elements: LayoutElement[]; rows: LayoutElement[] } {
+function boundRows(state: State, file: LayoutFile, at?: Counted): { elements: LayoutElement[]; rows: LayoutElement[] } {
   const elements = structuredClone(file.elements);
   const rows = rewardRows(elements);
   const ui = at === undefined ? freshRunUi() : { ...freshRunUi(), chestShow: at };
   bind(elements, { screen: SCREEN, state, ui, file });
   return { elements, rows };
 }
-const bound = (state: State, file: LayoutFile, at?: ShowAt): LayoutElement[] => boundRows(state, file, at).elements;
+const bound = (state: State, file: LayoutFile, at?: Counted): LayoutElement[] => boundRows(state, file, at).elements;
 const filesOf = (moment: string): Carried[] => carried(SCREEN).filter((c) => c.moment === moment);
 /**
  * THE LOCK'S MOMENT IS OUT OF THE CARRY (the lead's question of Dec 6, 2026, 4:16 AM MT): its tiles name a
@@ -287,6 +304,103 @@ describe('the chest\'s show', () => {
       }
     }
     expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
+  }, G2_READS_FILES_MS);
+
+  it('no riser lies on another, for a chest of every count in every family', () => {
+    const told: string[] = [];
+    for (const n of counts()) {
+      const { state, overlay } = chestOfCount(sim, n);
+      for (const { name, file } of filesOf(showMoment('rise', overlay))) {
+        const elements = bound(state, file);
+        const got = stands(elements);
+        got.forEach((s, i) => { for (const other of got.slice(i + FIRST)) if (cross(s.el, other.el)) told.push(`${name}, ${n}: ${s.el.name} [${box(s.el).join(', ')}] lies on ${other.el.name} [${box(other.el).join(', ')}]`); });
+        // Each keeps the file's own shape: no riser is made wider than tall or taller than wide by the spreading.
+        const made = file.elements.find((el) => el.pin === undefined && itemAt(el) !== null)!;
+        for (const s of got) if (Math.abs(box(s.el)[W]! * box(made)[H]! - box(s.el)[H]! * box(made)[W]!) > NEAR * box(made)[W]! * box(made)[H]!) told.push(`${name}, ${n}: ${s.el.name} lost its shape`);
+      }
+    }
+    expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
+  }, G2_READS_FILES_MS);
+
+  it('the depths of the show\'s paint: laid while the app counts a show and not otherwise; the composer tells the chest, each item by its place, the counter\'s coin, and the three marks in their order', () => {
+    const told: string[] = [];
+    const D = CHEST_SHOW_DEPTHS;
+    const CUT = { cut: (): boolean => true };
+    for (const n of counts()) {
+      const { state, overlay } = chestOfCount(sim, n);
+      for (const part of PARTS) {
+        for (const { name, file } of filesOf(showMoment(part, overlay))) {
+          const at = `${name}, ${part} of ${n}`;
+          // With no word of the app the file is a still: no depth is named.
+          // The kit's pieces are told as cut, as the app tells them of its register: the chest's stand-in is its piece.
+          if (composedOf(file, bound(state, file), CUT).depths !== undefined) told.push(`${at}: a still names depths`);
+          const elements = bound(state, file, countedAt(part, n));
+          const depths = composedOf(file, elements, CUT).depths ?? [];
+          const named = (word: string): typeof depths => depths.filter((d) => d.name === word);
+          for (const word of [D.under, D.mid, D.over, D.coin]) if (named(word).length !== FIRST) told.push(`${at}: ${word} is named ${named(word).length} times`);
+          const holdsChest = shown(elements).some((el) => el.pin === undefined && standInPart(el.picture, () => true) !== undefined);
+          if (named(D.chest).length !== (holdsChest ? FIRST : 0)) told.push(`${at}: the chest is named ${named(D.chest).length} times`);
+          const places = chestShowPlaces(depths, { width: FIRST, height: FIRST });
+          const want = part === 'rise' || part === 'lock' || part === 'peak' ? n : 0;
+          if (JSON.stringify(places.items.map((item) => item.place)) !== JSON.stringify(Array.from({ length: want }, (_, i) => i))) told.push(`${at}: the places named are ${JSON.stringify(places.items.map((item) => item.place))}`);
+          if (holdsChest && !(places.chest !== null && places.chest.width > 0 && places.chest.height > 0)) told.push(`${at}: the chest has no box`);
+          if (!(places.coin !== null && places.coin.width > 0 && places.coin.height > 0)) told.push(`${at}: the coin has no box`);
+          for (const item of places.items) if (!(item.rect.width > 0 && item.rect.height > 0)) told.push(`${at}: place ${item.place} has no box`);
+          // A piece that is moved is one depth with all it holds: something is drawn in it. A mark draws nothing.
+          for (const d of depths) {
+            const mark = d.name === D.under || d.name === D.over;
+            if (mark ? d.to !== d.from : d.to <= d.from) told.push(`${at}: ${d.name} holds ${d.to - d.from} drawn things`);
+          }
+          // The order of the picture: the chest, the light over it, the items, the counter, the light over the counter.
+          const order = [...named(D.chest), ...named(D.under), ...depths.filter((d) => places.items.some((item) => D.place(item.place) === d.name)), ...named(D.mid), ...named(D.over)].map((d) => d.at);
+          if (order.some((v, i) => i > 0 && v < order[i - FIRST]!)) told.push(`${at}: the depths stand out of order: ${JSON.stringify(order)}`);
+          const [chest] = named(D.chest);
+          const [under] = named(D.under);
+          if (chest !== undefined && under !== undefined && under.at !== chest.to) told.push(`${at}: the light is not straight over the chest`);
+          // Skip, and all that is laid after it, stands over the last mark.
+          const skip = elements.findIndex((el) => find([el], (d) => d.text_key === KEY_SKIP) !== null);
+          const over = elements.findIndex((el) => el.depth === D.over);
+          if (skip >= 0 && !(over >= 0 && over < skip)) told.push(`${at}: the last mark does not stand under Skip`);
+        }
+      }
+    }
+    expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
+  }, G2_READS_FILES_MS * (FIRST + FIRST));
+
+  it('the half-open lid stands in the open chest\'s own box on the lid\'s first share alone, and only where the kit has cut it', () => {
+    const { state, overlay } = chestOfCount(sim, counts()[0]!);
+    const cutAll = (): boolean => true;
+    const cutNone = (): boolean => false;
+    const early = countedAt('lid', overlay.count, 0);
+    const late = countedAt('lid', overlay.count, Math.ceil(STEPS * LOOK.lid.half) + FIRST);
+    for (const { name, file } of filesOf(showMoment('lid', overlay))) {
+      // As bound today the kit holds no such piece, or holds it: either way the chest's box is one through the lid.
+      const first = bound(state, file, early).find((el) => el.depth === CHEST_SHOW_DEPTHS.chest)!;
+      const after = bound(state, file, late).find((el) => el.depth === CHEST_SHOW_DEPTHS.chest)!;
+      expect(first.box, name).toEqual(after.box);
+      expect(after.part, name).toBeUndefined();
+      // The swap itself: the kit's piece named by its own name (a name of the kit may hold an underscore, which no
+      // stand-in's file name can say: src/ui/compose.ts `standInPart`), on the first share alone, where the piece
+      // is cut; the box, the picture the chest is known by and all else stand.
+      const made = structuredClone(after);
+      layHalfLid(made, early, cutAll);
+      expect(made.part, name).toBe(HALF_OPEN_CHEST);
+      expect(composedOf(file, [made], { cut: cutAll }).items.map((item) => (item.kind === 'text' ? null : item.piece?.part)), name).toEqual([HALF_OPEN_CHEST]);
+      const { part: _named, ...rest } = made;
+      expect(rest, name).toEqual(after);
+      for (const [at, cut] of [[late, cutAll], [early, cutNone], [countedAt('rise', overlay.count), cutAll], [countedAt('calm', overlay.count), cutAll], [{ locked: 0, gold: null }, cutAll]] as const) {
+        const kept = structuredClone(after);
+        layHalfLid(kept, at, cut);
+        expect(kept, name).toEqual(after);
+      }
+    }
+    // The closed chest of the landing is never swapped.
+    for (const { name, file } of filesOf(showMoment('lands', overlay))) {
+      const chest = bound(state, file, countedAt('lands', overlay.count)).find((el) => el.depth === CHEST_SHOW_DEPTHS.chest)!;
+      const kept = structuredClone(chest);
+      layHalfLid(kept, early, cutAll);
+      expect(kept, name).toEqual(chest);
+    }
   }, G2_READS_FILES_MS);
 
   it('a chest with a change ready shows no item before the choice', () => {

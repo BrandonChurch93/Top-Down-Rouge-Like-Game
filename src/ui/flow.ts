@@ -14,6 +14,7 @@ import { momentOf as landRule } from './binders/land_rules';
 import { momentOf as postRevive } from './binders/post_revive';
 import { momentOf as revivePrompt } from './binders/revive_prompt';
 import { lessonNow } from './binders/teach_captions';
+import type { ChestShowShares } from './chest-show-look';
 import type { LessonNow } from './binders/teach_captions';
 import { fightOf } from './binders/boss_warning';
 import { barKindOf, barMomentsOf } from './hud-top';
@@ -51,8 +52,11 @@ export interface RunUi {
    * begun to lock and the share of the gold counted (src/ui/binders/chest.ts, `ShowAt`). The app's alone, in no
    * save. Absent or null: no show stands, and a chest shows its stage as the rules have it. The part is the
    * flow's to lay a file by; a binder asked with the share alone (its own tests) is given none.
+   * WHERE THE COUNT STANDS INSIDE THE MOMENT (the lead's order of Dec 6, 2026, 10:49 PM MT: "ui.chestShow gains
+   * the step inside the moment ..., read by the drawer"): the keys of src/ui/chest-show-look.ts `ChestShowShares`
+   * beside them (step, steps, place, count, sinceFlash, rays, steady), each the show's player's own word.
    */
-  chestShow?: (ShowAt & { part?: ShowPart }) | null;
+  chestShow?: (ShowAt & { part?: ShowPart } & Partial<Omit<ChestShowShares, 'part'>>) | null;
   /**
    * The found weapon this ride was the first to reveal (game-plan/GAME-PLAN-exact-rules.md l.71, E3: "The first
    * revealing run's results list `Weapon revealed: {weapon}`"), by its id. The app's alone: it is written where

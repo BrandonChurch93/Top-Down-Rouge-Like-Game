@@ -61,7 +61,10 @@ function modulesOf(source: 'elite' | 'war', ready: boolean): () => Modules {
 
 /** What the app gives of the show on a step: the part, the places that began to lock, the gold's share. */
 interface Given { part: string; locked: number; gold: number | null }
-const given = (core: Core): Given | null => (core.ui() as { chestShow?: Given | null }).chestShow ?? null;
+const given = (core: Core): Given | null => {
+  const word = (core.ui() as { chestShow?: Given | null }).chestShow ?? null;
+  return word === null ? null : { part: word.part, locked: word.locked, gold: word.gold };
+};
 
 /** A ride of the core with every step's events kept. */
 interface Ride { core: Core; events: SimEvent[][]; step(): SimEvent[] }
