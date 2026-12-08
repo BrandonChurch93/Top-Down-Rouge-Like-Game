@@ -2097,6 +2097,17 @@
     "source": "table",
     "tableLine": 922
   },
+  "censer_smoke_alpha_max_outside_mark": {
+    "file": "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 20
+    }
+  },
   "chainbearer.haul_tell_s": {
     "also": [
       {
