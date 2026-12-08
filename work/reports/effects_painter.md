@@ -1,5 +1,54 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 8:57 PM MT: A SHEET FIRST: the Ogre's three quick puffs told apart, two offers beside the game as it is (the lead's order of 8:17 PM, QUESTION 2; nothing built, no take, in no round)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Branch agent/world-effects-crank-steep: THE SCRATCH JOIN still, never a hand-in (the second pack 8dfcc4aa over the round's sha 1e9f8e59 over main d84a114e). The stills were drawn on the tree of 1f874946 (the offers' dev tools).
+- MEASURED on the tree of this commit: tsc 0; my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, the three crank tests of tests/world/bodies/big) 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; build 0. The whole npm test NOT run.
+- NO TAKE. Takes 37 in all, none new. The game's painter (src/world/effects/ogre.ts) is NOT edited: the offers stand on my dev page alone.
+
+THE TWO OFFERS (dev page alone: src/world/effects/dev/dev.ts shuffleOfferShot, shuffleOfferSaid; still.mjs --dustticks, --dustoffers)
+- OFFER (i), the lead's: each puff thrown from the FIRST step's ground by its own step's bearing. The first ground is the scene's own word for the first step's item (kept by the page when the scene listed it; held by the script: ONE FIRST GROUND). A run is the steps heard within the rules' window (ogre.wrongfoot_window_s, read by name) turning one way.
+- OFFER (ii), MY PICK, BY SIZE on top of (i): no puff broader than the gap of two neighbours a step apart, 2 x SHUFFLE_DUST.to x sin(ogre.turn_step_deg / 2) = 0.621 of his radius (29.8 px on the computer, 35.9 px on the upright phone); the game's breadth is 1.25 of his radius. No new picture: the same two kept pieces drawn smaller.
+- The page's painter of the offers is a COPY of the game's that takes the breadth; held px for px against the game on every pictured tick at the game's breadth (THE COPY IS THE GAME).
+
+MY RECKONING BEFORE DRAWING (the lead's (ii); the painter's rule laid on the two kept pieces' own shapes, a px a puff's at 0.25 cover; RECKONED, not measured)
+- Offer (i) at the built size, 24 bearings both ways (48): ONE joined shape at every moment in 48 of 48; over half of the newest on the older at some moment in 12 of 48. So a second offer was added.
+- Offer (ii): three shapes two ticks after the third step in 36 of 48; over half of the newest on the older at some moment in 8 of 48 (where the turn folds the throws back on the near side).
+- For the two real rides, of 100 px of the newest on the older at the 4 moments of the six with two or more listed: computer the game 77, 53, 59, 52; (i) 25, 30, 29, 26; (ii) 0, 0, 0, 0; joined shapes the game 1, 1, 1, 1; (i) 1, 1, 1, 1; (ii) 2, 3, 2, 2. Upright phone the game 76, 47, 43, 40; (i) 22, 64, 73, 67; (ii) 0, 20, 50, 41; joined shapes the game 1, 1, 1, 1; (i) 1, 1, 1, 1; (ii) 2, 2, 1, 1.
+
+THE SAME REAL WRONG FOOT as the count of 8:15 PM (held: the rules' trip and the three steps on the count's ticks, turning one way): level 1.3, the real Siege-Breaker Ogre of the rules, seed 20261202; computer trip 13249, steps 13232, 13241, 13249, his bearings -42.0, -11.7, 17.5 degrees, he walked 0.36 and 0.19 L between the steps; upright phone trip 13226, steps 13209, 13218, 13226, bearings 42.6, 71.8, 100.6, walked 0.36 and 0.23 L. 12 ticks pictured a window (the six moments of the count among them), each a cut of 5 L about him, the window's own px (held on the first tick against the whole window).
+
+MEASURED on the stills (assets-src/fx-ogre/trip_offers.py; proof/trip-offers-measures.json)
+- THEY DIFFER: on every pictured tick offer (ii) is not the game and not offer (i) px for px; offer (i) is not the game where a later step's puff is listed, and IS the game px for px where the first step's puff alone is listed.
+- THE SIZE: broadest puff, the body left out: computer the game 60 px, (i) 60, (ii) 31 (the gap 29.8 px and 2 of leave); upright phone the game 72, (i) 73, (ii) 37 (the gap 35.9 px and 2).
+- THE PLACE, computer: PROVEN. The rim of each later puff under (i) fits the rim of its like in the game, moved by the way from its own ground to the first step's as the page says the two points in the picture, within 0.84 px (0 wanted) on 14 of 14 readings (289 whole-px moves tried a reading; on 1 the knight stands over the puff); where nothing stands over the puff the middles of the found px lie within 0.98 px of the same way.
+- THE PLACE, upright phone: NOT PROVEN ON 3 OF 14 READINGS, and I say so in the sheet's head: within 0.79 px on 11 of 14; tick 13236 step 2 fits 4.02 px off (601 px of it seen in the game, 1,965 under (i)), tick 13236 step 3 8.34 px off (276 against 2,261), tick 13242 step 3 2.66 px off (913 against 674). On 12 of the 14 the knight or his wing's light stands over the puff in one of the two pictures (the fight's body is left out of both, the knight is not: my page has no picture without him). The sheet is drawn under DK_SAY_BROKEN=1; without it the script stops there. Middles, where nothing stands over: within 1.2 px.
+- HOW THE PLACE CAME TO BE READ BY THE RIMS, said plainly: my first measure (the middles of the found px) broke on the phone (up to 20.7 px) and on one computer tick (2.81 px), because the knight covers part of the game's puffs. A leave by px seen was tried and DROPPED (a reading with 28 of 100 px seen fitted, one with 31 did not: no honest line). The rims' fit is kept for every reading, the middles only where nothing stands over the puff; the three that do not fit are named, not left out.
+- NOT CUT OFF: no found px of a puff on the rim of a cut. ON THE SHEET: every found px of a puff, under every way, lies inside its true-size cell and its enlarged cell.
+
+SAID, not held (the lead's (iii) and (iv))
+- Newest on the older, of 100 px (the puffs alone against the twin, he in the picture), the moments with two or more listed among the 12 ticks: computer the game 34 to 86, (i) 24 to 38, (ii) 0 to 1; upright phone the game 51 to 85, (i) 26 to 84, (ii) 0 to 62 (62 on tick 13232, 60 on 13233: on this ride the turn folds the later throws back on each other, and offer (ii) too has over half of the newest on the older there).
+- (iv) FROM THE BOOT THAT STEPPED (the middle of a puff's px, the body left out, in his radii; l.41 says dust under the boot): the game 0.11 to 0.65 on the computer and 0.16 to 0.97 on the phone (the high ones where the knight covers part of the puff); under (i) and (ii) the first step's puff as the game's, the later ones 0.64 to 1.34 (computer) and 0.69 to 1.39 (phone): he walked on, the dust stays at the first ground. UNDER NEITHER OFFER DOES THE LATER DUST LIE UNDER THE BOOT.
+- (iv) BEHIND HIS BODY (px found with the body left out and not found with him in, of 100): computer at most 4 under every way; upright phone at most 23 in the game, 31 under (i), 19 under (ii). No puff falls wholly behind him.
+
+MY LOOK (each sheet whole, then by quarters at the file's own px) and what a fresh eye would fault, by the kinds of kit/FAULTS.md
+- The game as it is: ONE pale cloud at his boots at every moment, as the lead saw.
+- Offer (i): ONE cloud at every moment in both windows, longer than the game's (a smear to his off side). One thing reads as another: the count still reads as one cloud.
+- Offer (ii): on the computer three small pale bits at ONE moment of the six (tick 13251), two at 13245, 13255 and 13259, one at the first and last; on the upright phone never three (one or two bits, the knight and his wing's light over the place). One thing reads as another: the bits read as pale flecks or pebbles on the floor, not as dust of a step; empty or unfinished: about 30 px of soft grey with the even grey edge, beside the pale swirls of the floor.
+- THE END OF THE HUNT, by my pick, and the sheets' heads say it: but for that one moment of (ii) on the computer neither offer shows three shapes at true size; and both take the dust away from the boot that steps (l.41). The row of 6:47 AM (d) stays OPEN by my pen until the lead's word closes it as a fault that stays.
+- A finding of the same ride for the lead: in a real Wrong Foot the knight rides close round him, so on the upright phone the knight and his wing's sweep stand over the puffs of the second and third step from the trip on (12 of 14 readings covered).
+
+SHEETS (assets-src/fx-ogre/proof/ and out/work/mail)
+- "Dusk Knight - The Ogres three quick puffs told apart, two offers beside the game as it is, the same real Wrong Foot, computer at true size and enlarged, a sheet first - tree 1f874946 over main d84a114e - 1882x1984.png" (2,026,195 B): cells 2.6 by 2.4 L at 100 percent, 1.7 L enlarged 2 times.
+- "... upright phone at true size and enlarged, a sheet first - tree 1f874946 over main d84a114e - 1750x1939.png" (2,572,668 B): at the computer's cut the sheet was 3,790,894 B, over the cap; cells 2.2 by 2.0 L, 1.3 L enlarged (DK_CELL_OF=phoneUpright:2.2x2.0x1.3; said in the sheet; every puff's px still inside, held).
+
+PICKS (assets-src/fx-ogre/trip_offers.py, each marked there): FOUND 8 and SLACK 2 (the count's); PLACE_LEAVE 2.0 px; COVER 0.9; FIT 8 px each way; CUT 2.6 by 2.4 L, NEAR 1.7 L, ENLARGE 2, LOW 8 px; the phone's cut by DK_CELL_OF; RECKON_AT 0.25. Offer (ii)'s breadth is no typed number: it is reckoned from SHUFFLE_DUST.to and ogre.turn_step_deg (game-plan/boss-cards/LA1-borderland-keep.md l.37).
+
+NOT DONE: nothing built for the game; no film (stills alone, so nothing said of motion); iPad and sideways phone not pictured; the knight not left out of a picture (my page cannot), so the phone's place stays unproven on three readings.
+IF AN OFFER WERE TAKEN (my pick: none): the scene would have to hand the run's first ground in the puff's item (a line for kit/REQUESTS.md through the lead); nothing asked now.
+
 ## Dec 7, 2026, 8:34 PM MT: A LOOK: the Quarrelmaster's crank glint ON THE STRONGER FORM'S PICTURE, a stand-in on my dev page alone (the lead's ruling of 8:06 PM (1) and order of work of 8:17 PM; no hand-in, in no round, nothing built for the game)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

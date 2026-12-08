@@ -1,0 +1,4141 @@
+{
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "head": "1f874946566abfc14c05f016fa26fb8f33fb5e78",
+ "tree": "a scratch join of the second pack 8dfcc4aa and the round's sha 1e9f8e59 over main d84a114e",
+ "my_looks_word_in_the_head": "MY LOOK at true size, and by my pick THE END OF THE HUNT: offer (i) shows ONE cloud at every moment in both windows, longer than the game's. Offer (ii) shows three small pale bits at ONE moment of the six on the computer (tick 13251), one or two at the others, and never three on the upright phone, where the knight and his wing's light stand over the dust. The bits read as pale flecks on the floor, not as dust of a step, and the later ones lie 0.64 to 1.39 radii from the boot that stepped (the game's 0.11 to 0.97). So but for that one moment neither offer shows three shapes at true size.",
+ "picks": {
+  "FOUND": 8,
+  "SLACK": 2,
+  "PLACE_LEAVE": 2.0,
+  "CUT_L": [
+   2.6,
+   2.4
+  ],
+  "NEAR_L": 1.7,
+  "CELL_OF": {
+   "phoneUpright": [
+    2.2,
+    2.0,
+    1.3
+   ]
+  },
+  "COVER": 0.9,
+  "FIT": 8,
+  "ENLARGE": 2,
+  "LOW": 8,
+  "AFTER": [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    16
+   ]
+  ],
+  "RECKON_AT": 0.25
+ },
+ "lifeTicks_read_from_src_data": 24,
+ "turn_step_deg_read_from_src_data": 30.0,
+ "windows": {
+  "wide": {
+   "said": "the computer",
+   "size": [
+    1920,
+    1080
+   ],
+   "the_box_cut_from_the_window": [
+    866,
+    375,
+    400,
+    400
+   ],
+   "the_cut_is_the_windows_own_px": true,
+   "level": "1.3",
+   "seed": 20261202,
+   "px_per_L": 80,
+   "the_rules_trip_on_tick": 13249,
+   "the_three_steps_on_ticks": [
+    13232,
+    13241,
+    13249
+   ],
+   "the_same_wrong_foot_as_the_count": true,
+   "his_radius_px": 48,
+   "he_walked_between_the_steps_L": [
+    0.36,
+    0.19
+   ],
+   "his_bearing_on_each_step_deg": [
+    -42.0,
+    -11.7,
+    17.5
+   ],
+   "offer_ii_breadth_share_of_his_radius": 0.621,
+   "offer_ii_breadth_px_at_the_most": 29.8,
+   "broadest_px_measured": {
+    "i": 60,
+    "ii": 31,
+    "game": 60
+   },
+   "offer_i_off_the_place_said_px_at_the_most": 0.84,
+   "the_place": {
+    "readings_a_later_puff_on_a_pictured_tick": 14,
+    "the_rims_fit_within_the_leave": 14,
+    "not_proven_the_rims_fit_over_the_leave_with_something_over_the_puff": [],
+    "the_hold_stands": true,
+    "something_stands_over_the_puff_in_one_of_the_two": [
+     {
+      "tick": 13265,
+      "step": 3,
+      "age": 16,
+      "px_found_in_the_game": 1396,
+      "px_found_under_offer_i": 1679
+     }
+    ],
+    "middles_off_the_way_said_px_at_the_most_where_nothing_stands_over": 0.98
+   },
+   "rows": [
+    {
+     "tick": 13232,
+     "puffs_listed_of_steps": [
+      1
+     ],
+     "ages": [
+      0
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      200,
+      200
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 0,
+         "px_with_the_body_left_out": 1383,
+         "px_with_him_in": 1337,
+         "broad_px": 50,
+         "middle_px": [
+          219.4,
+          216.3
+         ],
+         "from_the_boot_that_stepped_px": 6.2,
+         "from_the_boot_that_stepped_radii": 0.13,
+         "share_behind_his_body": 0.033
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 0,
+         "px_with_the_body_left_out": 1383,
+         "px_with_him_in": 1337,
+         "broad_px": 50,
+         "middle_px": [
+          219.4,
+          216.3
+         ],
+         "from_the_boot_that_stepped_px": 6.2,
+         "from_the_boot_that_stepped_radii": 0.13,
+         "share_behind_his_body": 0.033
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 0,
+         "px_with_the_body_left_out": 385,
+         "px_with_him_in": 373,
+         "broad_px": 26,
+         "middle_px": [
+          219.4,
+          216.7
+         ],
+         "from_the_boot_that_stepped_px": 6.5,
+         "from_the_boot_that_stepped_radii": 0.14,
+         "share_behind_his_body": 0.031
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      }
+     }
+    },
+    {
+     "tick": 13236,
+     "puffs_listed_of_steps": [
+      1
+     ],
+     "ages": [
+      4
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      211,
+      193
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 4,
+         "px_with_the_body_left_out": 1827,
+         "px_with_him_in": 1814,
+         "broad_px": 57,
+         "middle_px": [
+          234.8,
+          229.3
+         ],
+         "from_the_boot_that_stepped_px": 26.4,
+         "from_the_boot_that_stepped_radii": 0.55,
+         "share_behind_his_body": 0.007
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 4,
+         "px_with_the_body_left_out": 1827,
+         "px_with_him_in": 1814,
+         "broad_px": 57,
+         "middle_px": [
+          234.8,
+          229.3
+         ],
+         "from_the_boot_that_stepped_px": 26.4,
+         "from_the_boot_that_stepped_radii": 0.55,
+         "share_behind_his_body": 0.007
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 4,
+         "px_with_the_body_left_out": 489,
+         "px_with_him_in": 489,
+         "broad_px": 30,
+         "middle_px": [
+          234.6,
+          229.9
+         ],
+         "from_the_boot_that_stepped_px": 26.6,
+         "from_the_boot_that_stepped_radii": 0.55,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      }
+     }
+    },
+    {
+     "tick": 13239,
+     "puffs_listed_of_steps": [
+      1
+     ],
+     "ages": [
+      7
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      219,
+      189
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 7,
+         "px_with_the_body_left_out": 1869,
+         "px_with_him_in": 1867,
+         "broad_px": 58,
+         "middle_px": [
+          238.4,
+          232.3
+         ],
+         "from_the_boot_that_stepped_px": 31.0,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.001
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 7,
+         "px_with_the_body_left_out": 1869,
+         "px_with_him_in": 1867,
+         "broad_px": 58,
+         "middle_px": [
+          238.4,
+          232.3
+         ],
+         "from_the_boot_that_stepped_px": 31.0,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.001
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 7,
+         "px_with_the_body_left_out": 506,
+         "px_with_him_in": 506,
+         "broad_px": 30,
+         "middle_px": [
+          238.4,
+          232.8
+         ],
+         "from_the_boot_that_stepped_px": 31.4,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      }
+     }
+    },
+    {
+     "tick": 13241,
+     "puffs_listed_of_steps": [
+      1,
+      2
+     ],
+     "ages": [
+      9,
+      0
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      226,
+      187
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 9,
+         "px_with_the_body_left_out": 1825,
+         "px_with_him_in": 1825,
+         "broad_px": 58,
+         "middle_px": [
+          238.4,
+          232.2
+         ],
+         "from_the_boot_that_stepped_px": 31.0,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 0,
+         "px_with_the_body_left_out": 1390,
+         "px_with_him_in": 1332,
+         "broad_px": 50,
+         "middle_px": [
+          231.6,
+          209.4
+         ],
+         "from_the_boot_that_stepped_px": 5.2,
+         "from_the_boot_that_stepped_radii": 0.11,
+         "share_behind_his_body": 0.042
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.342,
+       "middles_apart_step_to_step_radii": [
+        0.5
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 9,
+         "px_with_the_body_left_out": 1825,
+         "px_with_him_in": 1825,
+         "broad_px": 58,
+         "middle_px": [
+          238.4,
+          232.2
+         ],
+         "from_the_boot_that_stepped_px": 31.0,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 0,
+         "px_with_the_body_left_out": 1391,
+         "px_with_him_in": 1381,
+         "broad_px": 49,
+         "middle_px": [
+          205.0,
+          222.0
+         ],
+         "from_the_boot_that_stepped_px": 30.7,
+         "from_the_boot_that_stepped_radii": 0.64,
+         "share_behind_his_body": 0.007,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -25.7,
+          12.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1579,
+          1596
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.4,
+          "rim_px_of_the_game": 131,
+          "rim_px_on_each_other_at_the_best": 91,
+          "at_the_next_best": 52,
+          "at_the_way_said": 91,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.97
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.241,
+       "middles_apart_step_to_step_radii": [
+        0.73
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 9,
+         "px_with_the_body_left_out": 493,
+         "px_with_him_in": 493,
+         "broad_px": 30,
+         "middle_px": [
+          238.6,
+          232.8
+         ],
+         "from_the_boot_that_stepped_px": 31.5,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 0,
+         "px_with_the_body_left_out": 377,
+         "px_with_him_in": 377,
+         "broad_px": 26,
+         "middle_px": [
+          205.2,
+          222.6
+         ],
+         "from_the_boot_that_stepped_px": 30.8,
+         "from_the_boot_that_stepped_radii": 0.64,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.0,
+       "middles_apart_step_to_step_radii": [
+        0.73
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13245,
+     "puffs_listed_of_steps": [
+      1,
+      2
+     ],
+     "ages": [
+      13,
+      4
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      235,
+      187
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 13,
+         "px_with_the_body_left_out": 1705,
+         "px_with_him_in": 1705,
+         "broad_px": 59,
+         "middle_px": [
+          238.7,
+          232.0
+         ],
+         "from_the_boot_that_stepped_px": 31.1,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 4,
+         "px_with_the_body_left_out": 1811,
+         "px_with_him_in": 1800,
+         "broad_px": 57,
+         "middle_px": [
+          236.3,
+          226.6
+         ],
+         "from_the_boot_that_stepped_px": 23.1,
+         "from_the_boot_that_stepped_radii": 0.48,
+         "share_behind_his_body": 0.006
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.789,
+       "middles_apart_step_to_step_radii": [
+        0.12
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 13,
+         "px_with_the_body_left_out": 1705,
+         "px_with_him_in": 1705,
+         "broad_px": 59,
+         "middle_px": [
+          238.7,
+          232.0
+         ],
+         "from_the_boot_that_stepped_px": 31.1,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 4,
+         "px_with_the_body_left_out": 1838,
+         "px_with_him_in": 1838,
+         "broad_px": 57,
+         "middle_px": [
+          209.8,
+          239.4
+         ],
+         "from_the_boot_that_stepped_px": 40.5,
+         "from_the_boot_that_stepped_radii": 0.84,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -25.7,
+          12.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2027,
+          2058
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.4,
+          "rim_px_of_the_game": 151,
+          "rim_px_on_each_other_at_the_best": 106,
+          "at_the_next_best": 57,
+          "at_the_way_said": 106,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.98
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.327,
+       "middles_apart_step_to_step_radii": [
+        0.62
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 13,
+         "px_with_the_body_left_out": 468,
+         "px_with_him_in": 468,
+         "broad_px": 30,
+         "middle_px": [
+          238.6,
+          232.8
+         ],
+         "from_the_boot_that_stepped_px": 31.5,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 4,
+         "px_with_the_body_left_out": 491,
+         "px_with_him_in": 491,
+         "broad_px": 29,
+         "middle_px": [
+          209.9,
+          240.1
+         ],
+         "from_the_boot_that_stepped_px": 41.0,
+         "from_the_boot_that_stepped_radii": 0.85,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.0,
+       "middles_apart_step_to_step_radii": [
+        0.62
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13248,
+     "puffs_listed_of_steps": [
+      1,
+      2
+     ],
+     "ages": [
+      16,
+      7
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      241,
+      188
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 16,
+         "px_with_the_body_left_out": 1675,
+         "px_with_him_in": 1674,
+         "broad_px": 59,
+         "middle_px": [
+          238.6,
+          231.7
+         ],
+         "from_the_boot_that_stepped_px": 30.9,
+         "from_the_boot_that_stepped_radii": 0.64,
+         "share_behind_his_body": 0.001
+        },
+        {
+         "step": 2,
+         "age": 7,
+         "px_with_the_body_left_out": 1896,
+         "px_with_him_in": 1893,
+         "broad_px": 59,
+         "middle_px": [
+          237.0,
+          230.4
+         ],
+         "from_the_boot_that_stepped_px": 27.0,
+         "from_the_boot_that_stepped_radii": 0.56,
+         "share_behind_his_body": 0.002
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.858,
+       "middles_apart_step_to_step_radii": [
+        0.04
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 16,
+         "px_with_the_body_left_out": 1675,
+         "px_with_him_in": 1674,
+         "broad_px": 59,
+         "middle_px": [
+          238.6,
+          231.7
+         ],
+         "from_the_boot_that_stepped_px": 30.9,
+         "from_the_boot_that_stepped_radii": 0.64,
+         "share_behind_his_body": 0.001
+        },
+        {
+         "step": 2,
+         "age": 7,
+         "px_with_the_body_left_out": 1901,
+         "px_with_him_in": 1901,
+         "broad_px": 59,
+         "middle_px": [
+          211.0,
+          243.1
+         ],
+         "from_the_boot_that_stepped_px": 43.1,
+         "from_the_boot_that_stepped_radii": 0.9,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -25.7,
+          12.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2128,
+          2123
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.4,
+          "rim_px_of_the_game": 160,
+          "rim_px_on_each_other_at_the_best": 103,
+          "at_the_next_best": 75,
+          "at_the_way_said": 103,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.54
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.295,
+       "middles_apart_step_to_step_radii": [
+        0.62
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 16,
+         "px_with_the_body_left_out": 442,
+         "px_with_him_in": 442,
+         "broad_px": 30,
+         "middle_px": [
+          238.8,
+          232.7
+         ],
+         "from_the_boot_that_stepped_px": 31.6,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 7,
+         "px_with_the_body_left_out": 512,
+         "px_with_him_in": 512,
+         "broad_px": 31,
+         "middle_px": [
+          211.1,
+          243.9
+         ],
+         "from_the_boot_that_stepped_px": 43.9,
+         "from_the_boot_that_stepped_radii": 0.91,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.0,
+       "middles_apart_step_to_step_radii": [
+        0.62
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13249,
+     "puffs_listed_of_steps": [
+      1,
+      2,
+      3
+     ],
+     "ages": [
+      17,
+      8,
+      0
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      241,
+      188
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 17,
+         "px_with_the_body_left_out": 1645,
+         "px_with_him_in": 1644,
+         "broad_px": 59,
+         "middle_px": [
+          238.6,
+          231.7
+         ],
+         "from_the_boot_that_stepped_px": 30.8,
+         "from_the_boot_that_stepped_radii": 0.64,
+         "share_behind_his_body": 0.001
+        },
+        {
+         "step": 2,
+         "age": 8,
+         "px_with_the_body_left_out": 1873,
+         "px_with_him_in": 1871,
+         "broad_px": 59,
+         "middle_px": [
+          237.1,
+          230.5
+         ],
+         "from_the_boot_that_stepped_px": 27.1,
+         "from_the_boot_that_stepped_radii": 0.56,
+         "share_behind_his_body": 0.001
+        },
+        {
+         "step": 3,
+         "age": 0,
+         "px_with_the_body_left_out": 1383,
+         "px_with_him_in": 1337,
+         "broad_px": 51,
+         "middle_px": [
+          231.1,
+          209.7
+         ],
+         "from_the_boot_that_stepped_px": 6.0,
+         "from_the_boot_that_stepped_radii": 0.13,
+         "share_behind_his_body": 0.033
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.412,
+       "middles_apart_step_to_step_radii": [
+        0.04,
+        0.45
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 17,
+         "px_with_the_body_left_out": 1645,
+         "px_with_him_in": 1644,
+         "broad_px": 59,
+         "middle_px": [
+          238.6,
+          231.7
+         ],
+         "from_the_boot_that_stepped_px": 30.8,
+         "from_the_boot_that_stepped_radii": 0.64,
+         "share_behind_his_body": 0.001
+        },
+        {
+         "step": 2,
+         "age": 8,
+         "px_with_the_body_left_out": 1863,
+         "px_with_him_in": 1863,
+         "broad_px": 59,
+         "middle_px": [
+          211.0,
+          243.0
+         ],
+         "from_the_boot_that_stepped_px": 43.0,
+         "from_the_boot_that_stepped_radii": 0.9,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -25.7,
+          12.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2093,
+          2107
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.4,
+          "rim_px_of_the_game": 159,
+          "rim_px_on_each_other_at_the_best": 107,
+          "at_the_next_best": 74,
+          "at_the_way_said": 107,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.48
+        },
+        {
+         "step": 3,
+         "age": 0,
+         "px_with_the_body_left_out": 1432,
+         "px_with_him_in": 1427,
+         "broad_px": 50,
+         "middle_px": [
+          190.4,
+          221.2
+         ],
+         "from_the_boot_that_stepped_px": 46.8,
+         "from_the_boot_that_stepped_radii": 0.98,
+         "share_behind_his_body": 0.003,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -40.6,
+          11.7
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1583,
+          1614
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.47,
+          "rim_px_of_the_game": 132,
+          "rim_px_on_each_other_at_the_best": 89,
+          "at_the_next_best": 60,
+          "at_the_way_said": 89,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.26
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.261,
+       "middles_apart_step_to_step_radii": [
+        0.62,
+        0.62
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 17,
+         "px_with_the_body_left_out": 438,
+         "px_with_him_in": 438,
+         "broad_px": 29,
+         "middle_px": [
+          238.6,
+          232.7
+         ],
+         "from_the_boot_that_stepped_px": 31.5,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 8,
+         "px_with_the_body_left_out": 509,
+         "px_with_him_in": 509,
+         "broad_px": 31,
+         "middle_px": [
+          211.0,
+          243.9
+         ],
+         "from_the_boot_that_stepped_px": 43.8,
+         "from_the_boot_that_stepped_radii": 0.91,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 0,
+         "px_with_the_body_left_out": 401,
+         "px_with_him_in": 401,
+         "broad_px": 26,
+         "middle_px": [
+          190.3,
+          221.7
+         ],
+         "from_the_boot_that_stepped_px": 47.0,
+         "from_the_boot_that_stepped_radii": 0.98,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.0,
+       "middles_apart_step_to_step_radii": [
+        0.62,
+        0.63
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13251,
+     "puffs_listed_of_steps": [
+      1,
+      2,
+      3
+     ],
+     "ages": [
+      19,
+      10,
+      2
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      241,
+      188
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 19,
+         "px_with_the_body_left_out": 1525,
+         "px_with_him_in": 1525,
+         "broad_px": 58,
+         "middle_px": [
+          238.3,
+          232.3
+         ],
+         "from_the_boot_that_stepped_px": 31.0,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 10,
+         "px_with_the_body_left_out": 1787,
+         "px_with_him_in": 1785,
+         "broad_px": 60,
+         "middle_px": [
+          237.1,
+          230.8
+         ],
+         "from_the_boot_that_stepped_px": 27.3,
+         "from_the_boot_that_stepped_radii": 0.57,
+         "share_behind_his_body": 0.001
+        },
+        {
+         "step": 3,
+         "age": 2,
+         "px_with_the_body_left_out": 1644,
+         "px_with_him_in": 1620,
+         "broad_px": 55,
+         "middle_px": [
+          227.0,
+          219.8
+         ],
+         "from_the_boot_that_stepped_px": 16.9,
+         "from_the_boot_that_stepped_radii": 0.35,
+         "share_behind_his_body": 0.015
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.609,
+       "middles_apart_step_to_step_radii": [
+        0.04,
+        0.31
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 19,
+         "px_with_the_body_left_out": 1525,
+         "px_with_him_in": 1525,
+         "broad_px": 58,
+         "middle_px": [
+          238.3,
+          232.3
+         ],
+         "from_the_boot_that_stepped_px": 31.0,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 10,
+         "px_with_the_body_left_out": 1829,
+         "px_with_him_in": 1829,
+         "broad_px": 60,
+         "middle_px": [
+          211.1,
+          242.7
+         ],
+         "from_the_boot_that_stepped_px": 42.7,
+         "from_the_boot_that_stepped_radii": 0.89,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -25.7,
+          12.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1989,
+          2034
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.4,
+          "rim_px_of_the_game": 159,
+          "rim_px_on_each_other_at_the_best": 94,
+          "at_the_next_best": 68,
+          "at_the_way_said": 94,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.47
+        },
+        {
+         "step": 3,
+         "age": 2,
+         "px_with_the_body_left_out": 1694,
+         "px_with_him_in": 1694,
+         "broad_px": 54,
+         "middle_px": [
+          186.4,
+          231.3
+         ],
+         "from_the_boot_that_stepped_px": 54.7,
+         "from_the_boot_that_stepped_radii": 1.14,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -40.6,
+          11.7
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1859,
+          1873
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.47,
+          "rim_px_of_the_game": 146,
+          "rim_px_on_each_other_at_the_best": 94,
+          "at_the_next_best": 82,
+          "at_the_way_said": 94,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.25
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.383,
+       "middles_apart_step_to_step_radii": [
+        0.61,
+        0.57
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 19,
+         "px_with_the_body_left_out": 412,
+         "px_with_him_in": 412,
+         "broad_px": 29,
+         "middle_px": [
+          238.7,
+          232.7
+         ],
+         "from_the_boot_that_stepped_px": 31.6,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 2,
+         "age": 10,
+         "px_with_the_body_left_out": 500,
+         "px_with_him_in": 500,
+         "broad_px": 31,
+         "middle_px": [
+          211.2,
+          243.6
+         ],
+         "from_the_boot_that_stepped_px": 43.5,
+         "from_the_boot_that_stepped_radii": 0.91,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 2,
+         "px_with_the_body_left_out": 462,
+         "px_with_him_in": 462,
+         "broad_px": 28,
+         "middle_px": [
+          186.4,
+          232.0
+         ],
+         "from_the_boot_that_stepped_px": 55.0,
+         "from_the_boot_that_stepped_radii": 1.15,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.0,
+       "middles_apart_step_to_step_radii": [
+        0.62,
+        0.57
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13255,
+     "puffs_listed_of_steps": [
+      1,
+      2,
+      3
+     ],
+     "ages": [
+      23,
+      14,
+      6
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      241,
+      188
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 23,
+         "px_with_the_body_left_out": 0,
+         "px_with_him_in": 0
+        },
+        {
+         "step": 2,
+         "age": 14,
+         "px_with_the_body_left_out": 1708,
+         "px_with_him_in": 1708,
+         "broad_px": 59,
+         "middle_px": [
+          237.3,
+          231.0
+         ],
+         "from_the_boot_that_stepped_px": 27.6,
+         "from_the_boot_that_stepped_radii": 0.57,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 6,
+         "px_with_the_body_left_out": 1883,
+         "px_with_him_in": 1881,
+         "broad_px": 59,
+         "middle_px": [
+          223.1,
+          230.0
+         ],
+         "from_the_boot_that_stepped_px": 27.8,
+         "from_the_boot_that_stepped_radii": 0.58,
+         "share_behind_his_body": 0.001
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.642,
+       "middles_apart_step_to_step_radii": [
+        0.3
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 23,
+         "px_with_the_body_left_out": 0,
+         "px_with_him_in": 0
+        },
+        {
+         "step": 2,
+         "age": 14,
+         "px_with_the_body_left_out": 1717,
+         "px_with_him_in": 1717,
+         "broad_px": 59,
+         "middle_px": [
+          211.2,
+          243.0
+         ],
+         "from_the_boot_that_stepped_px": 43.0,
+         "from_the_boot_that_stepped_radii": 0.9,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -25.7,
+          12.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1951,
+          1962
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.4,
+          "rim_px_of_the_game": 160,
+          "rim_px_on_each_other_at_the_best": 115,
+          "at_the_next_best": 78,
+          "at_the_way_said": 115,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.48
+        },
+        {
+         "step": 3,
+         "age": 6,
+         "px_with_the_body_left_out": 1941,
+         "px_with_him_in": 1941,
+         "broad_px": 58,
+         "middle_px": [
+          182.5,
+          241.4
+         ],
+         "from_the_boot_that_stepped_px": 63.5,
+         "from_the_boot_that_stepped_radii": 1.32,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -40.6,
+          11.7
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2133,
+          2157
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.84,
+          "rim_px_of_the_game": 156,
+          "rim_px_on_each_other_at_the_best": 83,
+          "at_the_next_best": 81,
+          "at_the_way_said": 81,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.35
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.369,
+       "middles_apart_step_to_step_radii": [
+        0.6
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 23,
+         "px_with_the_body_left_out": 0,
+         "px_with_him_in": 0
+        },
+        {
+         "step": 2,
+         "age": 14,
+         "px_with_the_body_left_out": 477,
+         "px_with_him_in": 477,
+         "broad_px": 31,
+         "middle_px": [
+          211.1,
+          243.8
+         ],
+         "from_the_boot_that_stepped_px": 43.7,
+         "from_the_boot_that_stepped_radii": 0.91,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 6,
+         "px_with_the_body_left_out": 526,
+         "px_with_him_in": 526,
+         "broad_px": 30,
+         "middle_px": [
+          182.7,
+          242.1
+         ],
+         "from_the_boot_that_stepped_px": 63.7,
+         "from_the_boot_that_stepped_radii": 1.33,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.011,
+       "middles_apart_step_to_step_radii": [
+        0.59
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13256,
+     "puffs_listed_of_steps": [
+      2,
+      3
+     ],
+     "ages": [
+      15,
+      7
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      241,
+      188
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 15,
+         "px_with_the_body_left_out": 1672,
+         "px_with_him_in": 1672,
+         "broad_px": 59,
+         "middle_px": [
+          237.5,
+          230.9
+         ],
+         "from_the_boot_that_stepped_px": 27.6,
+         "from_the_boot_that_stepped_radii": 0.57,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 7,
+         "px_with_the_body_left_out": 1882,
+         "px_with_him_in": 1881,
+         "broad_px": 59,
+         "middle_px": [
+          223.0,
+          230.5
+         ],
+         "from_the_boot_that_stepped_px": 28.3,
+         "from_the_boot_that_stepped_radii": 0.59,
+         "share_behind_his_body": 0.001
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.625,
+       "middles_apart_step_to_step_radii": [
+        0.3
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 15,
+         "px_with_the_body_left_out": 1697,
+         "px_with_him_in": 1697,
+         "broad_px": 59,
+         "middle_px": [
+          211.3,
+          243.1
+         ],
+         "from_the_boot_that_stepped_px": 43.0,
+         "from_the_boot_that_stepped_radii": 0.9,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -25.7,
+          12.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1933,
+          1946
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.4,
+          "rim_px_of_the_game": 159,
+          "rim_px_on_each_other_at_the_best": 108,
+          "at_the_next_best": 76,
+          "at_the_way_said": 108,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.51
+        },
+        {
+         "step": 3,
+         "age": 7,
+         "px_with_the_body_left_out": 1945,
+         "px_with_him_in": 1945,
+         "broad_px": 59,
+         "middle_px": [
+          182.3,
+          241.8
+         ],
+         "from_the_boot_that_stepped_px": 63.8,
+         "from_the_boot_that_stepped_radii": 1.33,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -40.6,
+          11.7
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2135,
+          2146
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.47,
+          "rim_px_of_the_game": 157,
+          "rim_px_on_each_other_at_the_best": 102,
+          "at_the_next_best": 71,
+          "at_the_way_said": 102,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.46
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.366,
+       "middles_apart_step_to_step_radii": [
+        0.6
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 15,
+         "px_with_the_body_left_out": 467,
+         "px_with_him_in": 467,
+         "broad_px": 30,
+         "middle_px": [
+          211.2,
+          244.0
+         ],
+         "from_the_boot_that_stepped_px": 43.8,
+         "from_the_boot_that_stepped_radii": 0.91,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 7,
+         "px_with_the_body_left_out": 531,
+         "px_with_him_in": 531,
+         "broad_px": 30,
+         "middle_px": [
+          182.6,
+          242.4
+         ],
+         "from_the_boot_that_stepped_px": 64.0,
+         "from_the_boot_that_stepped_radii": 1.33,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.006,
+       "middles_apart_step_to_step_radii": [
+        0.6
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13259,
+     "puffs_listed_of_steps": [
+      2,
+      3
+     ],
+     "ages": [
+      18,
+      10
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      241,
+      188
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 18,
+         "px_with_the_body_left_out": 1581,
+         "px_with_him_in": 1581,
+         "broad_px": 59,
+         "middle_px": [
+          237.6,
+          230.8
+         ],
+         "from_the_boot_that_stepped_px": 27.5,
+         "from_the_boot_that_stepped_radii": 0.57,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 10,
+         "px_with_the_body_left_out": 1804,
+         "px_with_him_in": 1801,
+         "broad_px": 59,
+         "middle_px": [
+          223.6,
+          230.1
+         ],
+         "from_the_boot_that_stepped_px": 27.7,
+         "from_the_boot_that_stepped_radii": 0.58,
+         "share_behind_his_body": 0.002
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.634,
+       "middles_apart_step_to_step_radii": [
+        0.29
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 18,
+         "px_with_the_body_left_out": 1593,
+         "px_with_him_in": 1593,
+         "broad_px": 58,
+         "middle_px": [
+          211.5,
+          243.4
+         ],
+         "from_the_boot_that_stepped_px": 43.2,
+         "from_the_boot_that_stepped_radii": 0.9,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -25.7,
+          12.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1838,
+          1865
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.4,
+          "rim_px_of_the_game": 158,
+          "rim_px_on_each_other_at_the_best": 97,
+          "at_the_next_best": 79,
+          "at_the_way_said": 97,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.54
+        },
+        {
+         "step": 3,
+         "age": 10,
+         "px_with_the_body_left_out": 1835,
+         "px_with_him_in": 1835,
+         "broad_px": 59,
+         "middle_px": [
+          182.1,
+          241.8
+         ],
+         "from_the_boot_that_stepped_px": 64.0,
+         "from_the_boot_that_stepped_radii": 1.33,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -40.6,
+          11.7
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2031,
+          2048
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.47,
+          "rim_px_of_the_game": 157,
+          "rim_px_on_each_other_at_the_best": 109,
+          "at_the_next_best": 74,
+          "at_the_way_said": 109,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.89
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.354,
+       "middles_apart_step_to_step_radii": [
+        0.61
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 18,
+         "px_with_the_body_left_out": 426,
+         "px_with_him_in": 426,
+         "broad_px": 29,
+         "middle_px": [
+          211.0,
+          243.9
+         ],
+         "from_the_boot_that_stepped_px": 43.9,
+         "from_the_boot_that_stepped_radii": 0.91,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 10,
+         "px_with_the_body_left_out": 503,
+         "px_with_him_in": 503,
+         "broad_px": 31,
+         "middle_px": [
+          182.5,
+          242.4
+         ],
+         "from_the_boot_that_stepped_px": 64.1,
+         "from_the_boot_that_stepped_radii": 1.33,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.008,
+       "middles_apart_step_to_step_radii": [
+        0.59
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13265,
+     "puffs_listed_of_steps": [
+      3
+     ],
+     "ages": [
+      16
+     ],
+     "his_radius_px": 48,
+     "his_ground_point_px": [
+      241,
+      188
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 3,
+         "age": 16,
+         "px_with_the_body_left_out": 1396,
+         "px_with_him_in": 1396,
+         "broad_px": 58,
+         "middle_px": [
+          220.1,
+          230.5
+         ],
+         "from_the_boot_that_stepped_px": 29.5,
+         "from_the_boot_that_stepped_radii": 0.62,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 3,
+         "age": 16,
+         "px_with_the_body_left_out": 1679,
+         "px_with_him_in": 1679,
+         "broad_px": 59,
+         "middle_px": [
+          182.2,
+          241.5
+         ],
+         "from_the_boot_that_stepped_px": 63.7,
+         "from_the_boot_that_stepped_radii": 1.33,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -40.6,
+          11.7
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1613,
+          1944
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.47,
+          "rim_px_of_the_game": 201,
+          "rim_px_on_each_other_at_the_best": 76,
+          "at_the_next_best": 46,
+          "at_the_way_said": 76,
+          "moves_tried": 289
+         }
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 3,
+         "age": 16,
+         "px_with_the_body_left_out": 447,
+         "px_with_him_in": 447,
+         "broad_px": 30,
+         "middle_px": [
+          182.4,
+          242.6
+         ],
+         "from_the_boot_that_stepped_px": 64.3,
+         "from_the_boot_that_stepped_radii": 1.34,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      }
+     }
+    }
+   ]
+  },
+  "phoneUpright": {
+   "said": "the upright phone",
+   "size": [
+    1179,
+    2556
+   ],
+   "the_box_cut_from_the_window": [
+    271,
+    1255,
+    482,
+    482
+   ],
+   "the_cut_is_the_windows_own_px": true,
+   "level": "1.3",
+   "seed": 20261202,
+   "px_per_L": 96.44169222903548,
+   "the_rules_trip_on_tick": 13226,
+   "the_three_steps_on_ticks": [
+    13209,
+    13218,
+    13226
+   ],
+   "the_same_wrong_foot_as_the_count": true,
+   "his_radius_px": 57.86501533742128,
+   "he_walked_between_the_steps_L": [
+    0.36,
+    0.23
+   ],
+   "his_bearing_on_each_step_deg": [
+    42.6,
+    71.8,
+    100.6
+   ],
+   "offer_ii_breadth_share_of_his_radius": 0.621,
+   "offer_ii_breadth_px_at_the_most": 35.9,
+   "broadest_px_measured": {
+    "i": 73,
+    "ii": 37,
+    "game": 72
+   },
+   "offer_i_off_the_place_said_px_at_the_most": 0.79,
+   "the_place": {
+    "readings_a_later_puff_on_a_pictured_tick": 14,
+    "the_rims_fit_within_the_leave": 11,
+    "not_proven_the_rims_fit_over_the_leave_with_something_over_the_puff": [
+     {
+      "tick": 13236,
+      "step": 2,
+      "age": 18,
+      "px_in_the_game": 601,
+      "px_under_offer_i": 1965,
+      "raw_offset_px": 4.02
+     },
+     {
+      "tick": 13236,
+      "step": 3,
+      "age": 10,
+      "px_in_the_game": 276,
+      "px_under_offer_i": 2261,
+      "raw_offset_px": 8.34
+     },
+     {
+      "tick": 13242,
+      "step": 3,
+      "age": 16,
+      "px_in_the_game": 913,
+      "px_under_offer_i": 674,
+      "raw_offset_px": 2.66
+     }
+    ],
+    "the_hold_stands": false,
+    "something_stands_over_the_puff_in_one_of_the_two": [
+     {
+      "tick": 13218,
+      "step": 2,
+      "age": 0,
+      "px_found_in_the_game": 1695,
+      "px_found_under_offer_i": 2054
+     },
+     {
+      "tick": 13222,
+      "step": 2,
+      "age": 4,
+      "px_found_in_the_game": 2316,
+      "px_found_under_offer_i": 2704
+     },
+     {
+      "tick": 13226,
+      "step": 3,
+      "age": 0,
+      "px_found_in_the_game": 914,
+      "px_found_under_offer_i": 2068
+     },
+     {
+      "tick": 13228,
+      "step": 2,
+      "age": 10,
+      "px_found_in_the_game": 2259,
+      "px_found_under_offer_i": 2655
+     },
+     {
+      "tick": 13228,
+      "step": 3,
+      "age": 2,
+      "px_found_in_the_game": 1128,
+      "px_found_under_offer_i": 2414
+     },
+     {
+      "tick": 13232,
+      "step": 2,
+      "age": 14,
+      "px_found_in_the_game": 1140,
+      "px_found_under_offer_i": 2293
+     },
+     {
+      "tick": 13232,
+      "step": 3,
+      "age": 6,
+      "px_found_in_the_game": 717,
+      "px_found_under_offer_i": 2627
+     },
+     {
+      "tick": 13233,
+      "step": 2,
+      "age": 15,
+      "px_found_in_the_game": 866,
+      "px_found_under_offer_i": 2122
+     },
+     {
+      "tick": 13233,
+      "step": 3,
+      "age": 7,
+      "px_found_in_the_game": 531,
+      "px_found_under_offer_i": 2458
+     },
+     {
+      "tick": 13236,
+      "step": 2,
+      "age": 18,
+      "px_found_in_the_game": 296,
+      "px_found_under_offer_i": 1513
+     },
+     {
+      "tick": 13236,
+      "step": 3,
+      "age": 10,
+      "px_found_in_the_game": 175,
+      "px_found_under_offer_i": 1868
+     },
+     {
+      "tick": 13242,
+      "step": 3,
+      "age": 16,
+      "px_found_in_the_game": 679,
+      "px_found_under_offer_i": 400
+     }
+    ],
+    "middles_off_the_way_said_px_at_the_most_where_nothing_stands_over": 1.2
+   },
+   "rows": [
+    {
+     "tick": 13209,
+     "puffs_listed_of_steps": [
+      1
+     ],
+     "ages": [
+      0
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      241,
+      241
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 0,
+         "px_with_the_body_left_out": 2057,
+         "px_with_him_in": 1917,
+         "broad_px": 61,
+         "middle_px": [
+          215.7,
+          260.5
+         ],
+         "from_the_boot_that_stepped_px": 9.1,
+         "from_the_boot_that_stepped_radii": 0.16,
+         "share_behind_his_body": 0.068
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 0,
+         "px_with_the_body_left_out": 2057,
+         "px_with_him_in": 1917,
+         "broad_px": 61,
+         "middle_px": [
+          215.7,
+          260.5
+         ],
+         "from_the_boot_that_stepped_px": 9.1,
+         "from_the_boot_that_stepped_radii": 0.16,
+         "share_behind_his_body": 0.068
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 0,
+         "px_with_the_body_left_out": 563,
+         "px_with_him_in": 547,
+         "broad_px": 31,
+         "middle_px": [
+          216.2,
+          261.2
+         ],
+         "from_the_boot_that_stepped_px": 9.0,
+         "from_the_boot_that_stepped_radii": 0.16,
+         "share_behind_his_body": 0.028
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      }
+     }
+    },
+    {
+     "tick": 13213,
+     "puffs_listed_of_steps": [
+      1
+     ],
+     "ages": [
+      4
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      268,
+      253
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 4,
+         "px_with_the_body_left_out": 2657,
+         "px_with_him_in": 2608,
+         "broad_px": 69,
+         "middle_px": [
+          215.0,
+          276.2
+         ],
+         "from_the_boot_that_stepped_px": 32.7,
+         "from_the_boot_that_stepped_radii": 0.56,
+         "share_behind_his_body": 0.018
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 4,
+         "px_with_the_body_left_out": 2657,
+         "px_with_him_in": 2608,
+         "broad_px": 69,
+         "middle_px": [
+          215.0,
+          276.2
+         ],
+         "from_the_boot_that_stepped_px": 32.7,
+         "from_the_boot_that_stepped_radii": 0.56,
+         "share_behind_his_body": 0.018
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 4,
+         "px_with_the_body_left_out": 720,
+         "px_with_him_in": 713,
+         "broad_px": 35,
+         "middle_px": [
+          215.1,
+          276.8
+         ],
+         "from_the_boot_that_stepped_px": 33.0,
+         "from_the_boot_that_stepped_radii": 0.57,
+         "share_behind_his_body": 0.01
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      }
+     }
+    },
+    {
+     "tick": 13216,
+     "puffs_listed_of_steps": [
+      1
+     ],
+     "ages": [
+      7
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      289,
+      263
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 7,
+         "px_with_the_body_left_out": 2713,
+         "px_with_him_in": 2646,
+         "broad_px": 71,
+         "middle_px": [
+          225.8,
+          280.0
+         ],
+         "from_the_boot_that_stepped_px": 38.5,
+         "from_the_boot_that_stepped_radii": 0.67,
+         "share_behind_his_body": 0.025
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 7,
+         "px_with_the_body_left_out": 2713,
+         "px_with_him_in": 2646,
+         "broad_px": 71,
+         "middle_px": [
+          225.8,
+          280.0
+         ],
+         "from_the_boot_that_stepped_px": 38.5,
+         "from_the_boot_that_stepped_radii": 0.67,
+         "share_behind_his_body": 0.025
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 7,
+         "px_with_the_body_left_out": 726,
+         "px_with_him_in": 710,
+         "broad_px": 36,
+         "middle_px": [
+          226.2,
+          280.5
+         ],
+         "from_the_boot_that_stepped_px": 38.6,
+         "from_the_boot_that_stepped_radii": 0.67,
+         "share_behind_his_body": 0.022
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      }
+     }
+    },
+    {
+     "tick": 13218,
+     "puffs_listed_of_steps": [
+      1,
+      2
+     ],
+     "ages": [
+      9,
+      0
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      303,
+      270
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 9,
+         "px_with_the_body_left_out": 2540,
+         "px_with_him_in": 2454,
+         "broad_px": 72,
+         "middle_px": [
+          236.5,
+          279.9
+         ],
+         "from_the_boot_that_stepped_px": 39.0,
+         "from_the_boot_that_stepped_radii": 0.67,
+         "share_behind_his_body": 0.034
+        },
+        {
+         "step": 2,
+         "age": 0,
+         "px_with_the_body_left_out": 1695,
+         "px_with_him_in": 1304,
+         "broad_px": 60,
+         "middle_px": [
+          267.6,
+          279.0
+         ],
+         "from_the_boot_that_stepped_px": 10.9,
+         "from_the_boot_that_stepped_radii": 0.19,
+         "share_behind_his_body": 0.231
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.533,
+       "middles_apart_step_to_step_radii": [
+        0.54
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 9,
+         "px_with_the_body_left_out": 2540,
+         "px_with_him_in": 2454,
+         "broad_px": 72,
+         "middle_px": [
+          236.5,
+          279.9
+         ],
+         "from_the_boot_that_stepped_px": 39.0,
+         "from_the_boot_that_stepped_radii": 0.67,
+         "share_behind_his_body": 0.034
+        },
+        {
+         "step": 2,
+         "age": 0,
+         "px_with_the_body_left_out": 2054,
+         "px_with_him_in": 1414,
+         "broad_px": 61,
+         "middle_px": [
+          249.7,
+          248.4
+         ],
+         "from_the_boot_that_stepped_px": 40.2,
+         "from_the_boot_that_stepped_radii": 0.69,
+         "share_behind_his_body": 0.312,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -18.0,
+          -29.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2106,
+          2284
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.28,
+          "rim_px_of_the_game": 309,
+          "rim_px_on_each_other_at_the_best": 82,
+          "at_the_next_best": 74,
+          "at_the_way_said": 82,
+          "moves_tried": 289
+         }
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.255,
+       "middles_apart_step_to_step_radii": [
+        0.59
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 9,
+         "px_with_the_body_left_out": 692,
+         "px_with_him_in": 677,
+         "broad_px": 36,
+         "middle_px": [
+          237.1,
+          280.6
+         ],
+         "from_the_boot_that_stepped_px": 39.0,
+         "from_the_boot_that_stepped_radii": 0.67,
+         "share_behind_his_body": 0.022
+        },
+        {
+         "step": 2,
+         "age": 0,
+         "px_with_the_body_left_out": 557,
+         "px_with_him_in": 451,
+         "broad_px": 31,
+         "middle_px": [
+          250.0,
+          248.7
+         ],
+         "from_the_boot_that_stepped_px": 39.7,
+         "from_the_boot_that_stepped_radii": 0.69,
+         "share_behind_his_body": 0.19
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.0,
+       "middles_apart_step_to_step_radii": [
+        0.59
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13222,
+     "puffs_listed_of_steps": [
+      1,
+      2
+     ],
+     "ages": [
+      13,
+      4
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      330,
+      285
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 13,
+         "px_with_the_body_left_out": 2181,
+         "px_with_him_in": 2006,
+         "broad_px": 71,
+         "middle_px": [
+          261.1,
+          277.8
+         ],
+         "from_the_boot_that_stepped_px": 38.0,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.081
+        },
+        {
+         "step": 2,
+         "age": 4,
+         "px_with_the_body_left_out": 2316,
+         "px_with_him_in": 2108,
+         "broad_px": 69,
+         "middle_px": [
+          265.9,
+          283.1
+         ],
+         "from_the_boot_that_stepped_px": 37.9,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.09
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.79,
+       "middles_apart_step_to_step_radii": [
+        0.12
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 13,
+         "px_with_the_body_left_out": 2181,
+         "px_with_him_in": 2006,
+         "broad_px": 71,
+         "middle_px": [
+          261.1,
+          277.8
+         ],
+         "from_the_boot_that_stepped_px": 38.0,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.081
+        },
+        {
+         "step": 2,
+         "age": 4,
+         "px_with_the_body_left_out": 2704,
+         "px_with_him_in": 2692,
+         "broad_px": 69,
+         "middle_px": [
+          249.2,
+          254.2
+         ],
+         "from_the_boot_that_stepped_px": 58.5,
+         "from_the_boot_that_stepped_radii": 1.01,
+         "share_behind_his_body": 0.004,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -18.0,
+          -29.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2746,
+          3005
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.28,
+          "rim_px_of_the_game": 346,
+          "rim_px_on_each_other_at_the_best": 102,
+          "at_the_next_best": 87,
+          "at_the_way_said": 102,
+          "moves_tried": 289
+         }
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.314,
+       "middles_apart_step_to_step_radii": [
+        0.46
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 13,
+         "px_with_the_body_left_out": 552,
+         "px_with_him_in": 543,
+         "broad_px": 36,
+         "middle_px": [
+          262.2,
+          278.6
+         ],
+         "from_the_boot_that_stepped_px": 37.6,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.016
+        },
+        {
+         "step": 2,
+         "age": 4,
+         "px_with_the_body_left_out": 710,
+         "px_with_him_in": 710,
+         "broad_px": 35,
+         "middle_px": [
+          249.3,
+          255.5
+         ],
+         "from_the_boot_that_stepped_px": 57.8,
+         "from_the_boot_that_stepped_radii": 1.0,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.0,
+       "middles_apart_step_to_step_radii": [
+        0.46
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13225,
+     "puffs_listed_of_steps": [
+      1,
+      2
+     ],
+     "ages": [
+      16,
+      7
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      350,
+      292
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 16,
+         "px_with_the_body_left_out": 2366,
+         "px_with_him_in": 2322,
+         "broad_px": 69,
+         "middle_px": [
+          284.4,
+          279.1
+         ],
+         "from_the_boot_that_stepped_px": 36.4,
+         "from_the_boot_that_stepped_radii": 0.63,
+         "share_behind_his_body": 0.019
+        },
+        {
+         "step": 2,
+         "age": 7,
+         "px_with_the_body_left_out": 2435,
+         "px_with_him_in": 2412,
+         "broad_px": 70,
+         "middle_px": [
+          282.9,
+          283.3
+         ],
+         "from_the_boot_that_stepped_px": 41.1,
+         "from_the_boot_that_stepped_radii": 0.71,
+         "share_behind_his_body": 0.01
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.853,
+       "middles_apart_step_to_step_radii": [
+        0.08
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 16,
+         "px_with_the_body_left_out": 2366,
+         "px_with_him_in": 2322,
+         "broad_px": 69,
+         "middle_px": [
+          284.4,
+          279.1
+         ],
+         "from_the_boot_that_stepped_px": 36.4,
+         "from_the_boot_that_stepped_radii": 0.63,
+         "share_behind_his_body": 0.019
+        },
+        {
+         "step": 2,
+         "age": 7,
+         "px_with_the_body_left_out": 2686,
+         "px_with_him_in": 2684,
+         "broad_px": 69,
+         "middle_px": [
+          264.7,
+          255.2
+         ],
+         "from_the_boot_that_stepped_px": 62.6,
+         "from_the_boot_that_stepped_radii": 1.08,
+         "share_behind_his_body": 0.001,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -18.0,
+          -29.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2818,
+          3095
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.73,
+          "rim_px_of_the_game": 260,
+          "rim_px_on_each_other_at_the_best": 86,
+          "at_the_next_best": 85,
+          "at_the_way_said": 85,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 1.2
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.285,
+       "middles_apart_step_to_step_radii": [
+        0.54
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 16,
+         "px_with_the_body_left_out": 607,
+         "px_with_him_in": 589,
+         "broad_px": 34,
+         "middle_px": [
+          283.5,
+          280.4
+         ],
+         "from_the_boot_that_stepped_px": 37.9,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.03
+        },
+        {
+         "step": 2,
+         "age": 7,
+         "px_with_the_body_left_out": 719,
+         "px_with_him_in": 719,
+         "broad_px": 36,
+         "middle_px": [
+          264.2,
+          256.8
+         ],
+         "from_the_boot_that_stepped_px": 62.5,
+         "from_the_boot_that_stepped_radii": 1.08,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.0,
+       "middles_apart_step_to_step_radii": [
+        0.53
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13226,
+     "puffs_listed_of_steps": [
+      1,
+      2,
+      3
+     ],
+     "ages": [
+      17,
+      8,
+      0
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      357,
+      292
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 17,
+         "px_with_the_body_left_out": 2359,
+         "px_with_him_in": 2319,
+         "broad_px": 68,
+         "middle_px": [
+          290.8,
+          279.1
+         ],
+         "from_the_boot_that_stepped_px": 36.8,
+         "from_the_boot_that_stepped_radii": 0.64,
+         "share_behind_his_body": 0.017
+        },
+        {
+         "step": 2,
+         "age": 8,
+         "px_with_the_body_left_out": 2495,
+         "px_with_him_in": 2477,
+         "broad_px": 69,
+         "middle_px": [
+          289.4,
+          283.9
+         ],
+         "from_the_boot_that_stepped_px": 41.7,
+         "from_the_boot_that_stepped_radii": 0.72,
+         "share_behind_his_body": 0.007
+        },
+        {
+         "step": 3,
+         "age": 0,
+         "px_with_the_body_left_out": 914,
+         "px_with_him_in": 871,
+         "broad_px": 49,
+         "middle_px": [
+          310.6,
+          295.5
+         ],
+         "from_the_boot_that_stepped_px": 22.3,
+         "from_the_boot_that_stepped_radii": 0.39,
+         "share_behind_his_body": 0.047
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.724,
+       "middles_apart_step_to_step_radii": [
+        0.09,
+        0.42
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 17,
+         "px_with_the_body_left_out": 2359,
+         "px_with_him_in": 2319,
+         "broad_px": 68,
+         "middle_px": [
+          290.8,
+          279.1
+         ],
+         "from_the_boot_that_stepped_px": 36.8,
+         "from_the_boot_that_stepped_radii": 0.64,
+         "share_behind_his_body": 0.017
+        },
+        {
+         "step": 2,
+         "age": 8,
+         "px_with_the_body_left_out": 2721,
+         "px_with_him_in": 2716,
+         "broad_px": 71,
+         "middle_px": [
+          271.2,
+          255.4
+         ],
+         "from_the_boot_that_stepped_px": 62.9,
+         "from_the_boot_that_stepped_radii": 1.09,
+         "share_behind_his_body": 0.002,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -18.0,
+          -29.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2810,
+          3065
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.28,
+          "rim_px_of_the_game": 225,
+          "rim_px_on_each_other_at_the_best": 81,
+          "at_the_next_best": 74,
+          "at_the_way_said": 81,
+          "moves_tried": 289
+         },
+         "middles_off_the_way_said_px": 0.81
+        },
+        {
+         "step": 3,
+         "age": 0,
+         "px_with_the_body_left_out": 2068,
+         "px_with_him_in": 2067,
+         "broad_px": 61,
+         "middle_px": [
+          301.1,
+          248.4
+         ],
+         "from_the_boot_that_stepped_px": 50.1,
+         "from_the_boot_that_stepped_radii": 0.87,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -20.0,
+          -51.2
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1202,
+          2310
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.79,
+          "rim_px_of_the_game": 281,
+          "rim_px_on_each_other_at_the_best": 43,
+          "at_the_next_best": 38,
+          "at_the_way_said": 38,
+          "moves_tried": 289
+         }
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.514,
+       "middles_apart_step_to_step_radii": [
+        0.53,
+        0.53
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 17,
+         "px_with_the_body_left_out": 603,
+         "px_with_him_in": 590,
+         "broad_px": 34,
+         "middle_px": [
+          290.3,
+          280.4
+         ],
+         "from_the_boot_that_stepped_px": 38.1,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.022
+        },
+        {
+         "step": 2,
+         "age": 8,
+         "px_with_the_body_left_out": 720,
+         "px_with_him_in": 720,
+         "broad_px": 36,
+         "middle_px": [
+          271.1,
+          256.8
+         ],
+         "from_the_boot_that_stepped_px": 62.6,
+         "from_the_boot_that_stepped_radii": 1.08,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 0,
+         "px_with_the_body_left_out": 569,
+         "px_with_him_in": 569,
+         "broad_px": 31,
+         "middle_px": [
+          301.0,
+          245.0
+         ],
+         "from_the_boot_that_stepped_px": 52.9,
+         "from_the_boot_that_stepped_radii": 0.91,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.0,
+       "middles_apart_step_to_step_radii": [
+        0.53,
+        0.56
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13228,
+     "puffs_listed_of_steps": [
+      1,
+      2,
+      3
+     ],
+     "ages": [
+      19,
+      10,
+      2
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      371,
+      292
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 19,
+         "px_with_the_body_left_out": 2029,
+         "px_with_him_in": 2016,
+         "broad_px": 59,
+         "middle_px": [
+          302.1,
+          278.8
+         ],
+         "from_the_boot_that_stepped_px": 38.9,
+         "from_the_boot_that_stepped_radii": 0.67,
+         "share_behind_his_body": 0.006
+        },
+        {
+         "step": 2,
+         "age": 10,
+         "px_with_the_body_left_out": 2259,
+         "px_with_him_in": 2256,
+         "broad_px": 62,
+         "middle_px": [
+          300.4,
+          283.9
+         ],
+         "from_the_boot_that_stepped_px": 44.8,
+         "from_the_boot_that_stepped_radii": 0.77,
+         "share_behind_his_body": 0.001
+        },
+        {
+         "step": 3,
+         "age": 2,
+         "px_with_the_body_left_out": 1128,
+         "px_with_him_in": 1113,
+         "broad_px": 47,
+         "middle_px": [
+          309.2,
+          297.7
+         ],
+         "from_the_boot_that_stepped_px": 37.8,
+         "from_the_boot_that_stepped_radii": 0.65,
+         "share_behind_his_body": 0.013
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.779,
+       "middles_apart_step_to_step_radii": [
+        0.09,
+        0.28
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 19,
+         "px_with_the_body_left_out": 2029,
+         "px_with_him_in": 2016,
+         "broad_px": 59,
+         "middle_px": [
+          302.1,
+          278.8
+         ],
+         "from_the_boot_that_stepped_px": 38.9,
+         "from_the_boot_that_stepped_radii": 0.67,
+         "share_behind_his_body": 0.006
+        },
+        {
+         "step": 2,
+         "age": 10,
+         "px_with_the_body_left_out": 2655,
+         "px_with_him_in": 2652,
+         "broad_px": 73,
+         "middle_px": [
+          285.4,
+          255.6
+         ],
+         "from_the_boot_that_stepped_px": 62.8,
+         "from_the_boot_that_stepped_radii": 1.08,
+         "share_behind_his_body": 0.001,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -18.0,
+          -29.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          2520,
+          2957
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.73,
+          "rim_px_of_the_game": 210,
+          "rim_px_on_each_other_at_the_best": 64,
+          "at_the_next_best": 59,
+          "at_the_way_said": 59,
+          "moves_tried": 289
+         }
+        },
+        {
+         "step": 3,
+         "age": 2,
+         "px_with_the_body_left_out": 2414,
+         "px_with_him_in": 2411,
+         "broad_px": 66,
+         "middle_px": [
+          299.3,
+          250.3
+         ],
+         "from_the_boot_that_stepped_px": 59.9,
+         "from_the_boot_that_stepped_radii": 1.04,
+         "share_behind_his_body": 0.001,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -20.0,
+          -51.2
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1490,
+          2702
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.21,
+          "rim_px_of_the_game": 318,
+          "rim_px_on_each_other_at_the_best": 43,
+          "at_the_next_best": 41,
+          "at_the_way_said": 43,
+          "moves_tried": 289
+         }
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.779,
+       "middles_apart_step_to_step_radii": [
+        0.49,
+        0.26
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 19,
+         "px_with_the_body_left_out": 569,
+         "px_with_him_in": 551,
+         "broad_px": 34,
+         "middle_px": [
+          304.4,
+          280.7
+         ],
+         "from_the_boot_that_stepped_px": 38.2,
+         "from_the_boot_that_stepped_radii": 0.66,
+         "share_behind_his_body": 0.032
+        },
+        {
+         "step": 2,
+         "age": 10,
+         "px_with_the_body_left_out": 717,
+         "px_with_him_in": 717,
+         "broad_px": 37,
+         "middle_px": [
+          285.1,
+          256.8
+         ],
+         "from_the_boot_that_stepped_px": 62.7,
+         "from_the_boot_that_stepped_radii": 1.08,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 2,
+         "px_with_the_body_left_out": 669,
+         "px_with_him_in": 669,
+         "broad_px": 34,
+         "middle_px": [
+          299.4,
+          247.4
+         ],
+         "from_the_boot_that_stepped_px": 61.8,
+         "from_the_boot_that_stepped_radii": 1.07,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.332,
+       "middles_apart_step_to_step_radii": [
+        0.53,
+        0.3
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13232,
+     "puffs_listed_of_steps": [
+      1,
+      2,
+      3
+     ],
+     "ages": [
+      23,
+      14,
+      6
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      399,
+      292
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 23,
+         "px_with_the_body_left_out": 0,
+         "px_with_him_in": 0
+        },
+        {
+         "step": 2,
+         "age": 14,
+         "px_with_the_body_left_out": 1140,
+         "px_with_him_in": 1135,
+         "broad_px": 67,
+         "middle_px": [
+          318.6,
+          281.8
+         ],
+         "from_the_boot_that_stepped_px": 53.7,
+         "from_the_boot_that_stepped_radii": 0.93,
+         "share_behind_his_body": 0.004
+        },
+        {
+         "step": 3,
+         "age": 6,
+         "px_with_the_body_left_out": 717,
+         "px_with_him_in": 704,
+         "broad_px": 71,
+         "middle_px": [
+          318.0,
+          298.2
+         ],
+         "from_the_boot_that_stepped_px": 56.2,
+         "from_the_boot_that_stepped_radii": 0.97,
+         "share_behind_his_body": 0.02
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.618,
+       "middles_apart_step_to_step_radii": [
+        0.28
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 23,
+         "px_with_the_body_left_out": 0,
+         "px_with_him_in": 0
+        },
+        {
+         "step": 2,
+         "age": 14,
+         "px_with_the_body_left_out": 2293,
+         "px_with_him_in": 2290,
+         "broad_px": 69,
+         "middle_px": [
+          310.5,
+          254.5
+         ],
+         "from_the_boot_that_stepped_px": 65.4,
+         "from_the_boot_that_stepped_radii": 1.13,
+         "share_behind_his_body": 0.001,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -18.0,
+          -29.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1454,
+          2612
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.73,
+          "rim_px_of_the_game": 277,
+          "rim_px_on_each_other_at_the_best": 36,
+          "at_the_next_best": 35,
+          "at_the_way_said": 32,
+          "moves_tried": 289
+         }
+        },
+        {
+         "step": 3,
+         "age": 6,
+         "px_with_the_body_left_out": 2627,
+         "px_with_him_in": 2626,
+         "broad_px": 68,
+         "middle_px": [
+          309.4,
+          251.8
+         ],
+         "from_the_boot_that_stepped_px": 73.5,
+         "from_the_boot_that_stepped_radii": 1.27,
+         "share_behind_his_body": 0.001,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -20.0,
+          -51.2
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          998,
+          2917
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.21,
+          "rim_px_of_the_game": 299,
+          "rim_px_on_each_other_at_the_best": 42,
+          "at_the_next_best": 38,
+          "at_the_way_said": 42,
+          "moves_tried": 289
+         }
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.84,
+       "middles_apart_step_to_step_radii": [
+        0.05
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 1,
+         "age": 23,
+         "px_with_the_body_left_out": 0,
+         "px_with_him_in": 0
+        },
+        {
+         "step": 2,
+         "age": 14,
+         "px_with_the_body_left_out": 677,
+         "px_with_him_in": 677,
+         "broad_px": 36,
+         "middle_px": [
+          312.9,
+          256.7
+         ],
+         "from_the_boot_that_stepped_px": 62.4,
+         "from_the_boot_that_stepped_radii": 1.08,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 6,
+         "px_with_the_body_left_out": 750,
+         "px_with_him_in": 750,
+         "broad_px": 36,
+         "middle_px": [
+          311.0,
+          249.6
+         ],
+         "from_the_boot_that_stepped_px": 73.3,
+         "from_the_boot_that_stepped_radii": 1.27,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.616,
+       "middles_apart_step_to_step_radii": [
+        0.13
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13233,
+     "puffs_listed_of_steps": [
+      2,
+      3
+     ],
+     "ages": [
+      15,
+      7
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      405,
+      292
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 15,
+         "px_with_the_body_left_out": 866,
+         "px_with_him_in": 861,
+         "broad_px": 64,
+         "middle_px": [
+          323.0,
+          281.4
+         ],
+         "from_the_boot_that_stepped_px": 55.7,
+         "from_the_boot_that_stepped_radii": 0.96,
+         "share_behind_his_body": 0.006
+        },
+        {
+         "step": 3,
+         "age": 7,
+         "px_with_the_body_left_out": 531,
+         "px_with_him_in": 527,
+         "broad_px": 71,
+         "middle_px": [
+          327.8,
+          299.7
+         ],
+         "from_the_boot_that_stepped_px": 53.2,
+         "from_the_boot_that_stepped_radii": 0.92,
+         "share_behind_his_body": 0.008
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.51,
+       "middles_apart_step_to_step_radii": [
+        0.33
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 15,
+         "px_with_the_body_left_out": 2122,
+         "px_with_him_in": 2121,
+         "broad_px": 68,
+         "middle_px": [
+          315.6,
+          253.8
+         ],
+         "from_the_boot_that_stepped_px": 66.9,
+         "from_the_boot_that_stepped_radii": 1.16,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -18.0,
+          -29.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          1167,
+          2490
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.28,
+          "rim_px_of_the_game": 315,
+          "rim_px_on_each_other_at_the_best": 47,
+          "at_the_next_best": 43,
+          "at_the_way_said": 47,
+          "moves_tried": 289
+         }
+        },
+        {
+         "step": 3,
+         "age": 7,
+         "px_with_the_body_left_out": 2458,
+         "px_with_him_in": 2458,
+         "broad_px": 68,
+         "middle_px": [
+          313.9,
+          251.1
+         ],
+         "from_the_boot_that_stepped_px": 75.6,
+         "from_the_boot_that_stepped_radii": 1.31,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -20.0,
+          -51.2
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          781,
+          2781
+         ],
+         "the_rims_fit": {
+          "offset_px": 0.79,
+          "rim_px_of_the_game": 290,
+          "rim_px_on_each_other_at_the_best": 37,
+          "at_the_next_best": 31,
+          "at_the_way_said": 30,
+          "moves_tried": 289
+         }
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.825,
+       "middles_apart_step_to_step_radii": [
+        0.06
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 15,
+         "px_with_the_body_left_out": 637,
+         "px_with_him_in": 637,
+         "broad_px": 34,
+         "middle_px": [
+          318.7,
+          256.6
+         ],
+         "from_the_boot_that_stepped_px": 63.1,
+         "from_the_boot_that_stepped_radii": 1.09,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 7,
+         "px_with_the_body_left_out": 758,
+         "px_with_him_in": 758,
+         "broad_px": 36,
+         "middle_px": [
+          316.8,
+          249.6
+         ],
+         "from_the_boot_that_stepped_px": 73.8,
+         "from_the_boot_that_stepped_radii": 1.28,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.599,
+       "middles_apart_step_to_step_radii": [
+        0.13
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13236,
+     "puffs_listed_of_steps": [
+      2,
+      3
+     ],
+     "ages": [
+      18,
+      10
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      423,
+      292
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 18,
+         "px_with_the_body_left_out": 296,
+         "px_with_him_in": 291,
+         "broad_px": 59,
+         "middle_px": [
+          356.4,
+          281.9
+         ],
+         "from_the_boot_that_stepped_px": 40.4,
+         "from_the_boot_that_stepped_radii": 0.7,
+         "share_behind_his_body": 0.017
+        },
+        {
+         "step": 3,
+         "age": 10,
+         "px_with_the_body_left_out": 175,
+         "px_with_him_in": 172,
+         "broad_px": 32,
+         "middle_px": [
+          369.0,
+          301.6
+         ],
+         "from_the_boot_that_stepped_px": 31.6,
+         "from_the_boot_that_stepped_radii": 0.55,
+         "share_behind_his_body": 0.017
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.599,
+       "middles_apart_step_to_step_radii": [
+        0.4
+       ]
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 18,
+         "px_with_the_body_left_out": 1513,
+         "px_with_him_in": 1513,
+         "broad_px": 67,
+         "middle_px": [
+          331.4,
+          252.8
+         ],
+         "from_the_boot_that_stepped_px": 69.2,
+         "from_the_boot_that_stepped_radii": 1.2,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -18.0,
+          -29.3
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          601,
+          1965
+         ],
+         "the_rims_fit": {
+          "offset_px": 4.02,
+          "rim_px_of_the_game": 282,
+          "rim_px_on_each_other_at_the_best": 49,
+          "at_the_next_best": 47,
+          "at_the_way_said": 38,
+          "moves_tried": 289
+         },
+         "the_place_not_proven": "601 px differ at all in the game, 1965 under offer (i); the rims fit 4.02 px off"
+        },
+        {
+         "step": 3,
+         "age": 10,
+         "px_with_the_body_left_out": 1868,
+         "px_with_him_in": 1868,
+         "broad_px": 67,
+         "middle_px": [
+          329.7,
+          249.5
+         ],
+         "from_the_boot_that_stepped_px": 78.1,
+         "from_the_boot_that_stepped_radii": 1.35,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -20.0,
+          -51.2
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          276,
+          2261
+         ],
+         "the_rims_fit": {
+          "offset_px": 8.34,
+          "rim_px_of_the_game": 135,
+          "rim_px_on_each_other_at_the_best": 29,
+          "at_the_next_best": 28,
+          "at_the_way_said": 15,
+          "moves_tried": 289
+         },
+         "the_place_not_proven": "276 px differ at all in the game, 2261 under offer (i); the rims fit 8.34 px off"
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.782,
+       "middles_apart_step_to_step_radii": [
+        0.06
+       ]
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 2,
+         "age": 18,
+         "px_with_the_body_left_out": 302,
+         "px_with_him_in": 302,
+         "broad_px": 33,
+         "middle_px": [
+          332.3,
+          257.4
+         ],
+         "from_the_boot_that_stepped_px": 66.9,
+         "from_the_boot_that_stepped_radii": 1.16,
+         "share_behind_his_body": 0.0
+        },
+        {
+         "step": 3,
+         "age": 10,
+         "px_with_the_body_left_out": 459,
+         "px_with_him_in": 459,
+         "broad_px": 33,
+         "middle_px": [
+          330.3,
+          247.4
+         ],
+         "from_the_boot_that_stepped_px": 78.7,
+         "from_the_boot_that_stepped_radii": 1.36,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": 0.381,
+       "middles_apart_step_to_step_radii": [
+        0.18
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13242,
+     "puffs_listed_of_steps": [
+      3
+     ],
+     "ages": [
+      16
+     ],
+     "his_radius_px": 57.86501533742128,
+     "his_ground_point_px": [
+      451,
+      292
+     ],
+     "ways": {
+      "game": {
+       "puffs": [
+        {
+         "step": 3,
+         "age": 16,
+         "px_with_the_body_left_out": 679,
+         "px_with_him_in": 667,
+         "broad_px": 43,
+         "middle_px": [
+          399.0,
+          308.2
+         ],
+         "from_the_boot_that_stepped_px": 32.8,
+         "from_the_boot_that_stepped_radii": 0.57,
+         "share_behind_his_body": 0.021
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "i": {
+       "puffs": [
+        {
+         "step": 3,
+         "age": 16,
+         "px_with_the_body_left_out": 400,
+         "px_with_him_in": 400,
+         "broad_px": 64,
+         "middle_px": [
+          367.9,
+          239.5
+         ],
+         "from_the_boot_that_stepped_px": 75.0,
+         "from_the_boot_that_stepped_radii": 1.3,
+         "share_behind_his_body": 0.0,
+         "the_way_from_its_own_ground_to_the_first_px": [
+          -20.0,
+          -51.2
+         ],
+         "px_that_differ_at_all_game_and_offer": [
+          913,
+          674
+         ],
+         "the_rims_fit": {
+          "offset_px": 2.66,
+          "rim_px_of_the_game": 224,
+          "rim_px_on_each_other_at_the_best": 40,
+          "at_the_next_best": 39,
+          "at_the_way_said": 33,
+          "moves_tried": 289
+         },
+         "the_place_not_proven": "913 px differ at all in the game, 674 under offer (i); the rims fit 2.66 px off"
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      },
+      "ii": {
+       "puffs": [
+        {
+         "step": 3,
+         "age": 16,
+         "px_with_the_body_left_out": 44,
+         "px_with_him_in": 44,
+         "broad_px": 27,
+         "middle_px": [
+          358.9,
+          242.5
+         ],
+         "from_the_boot_that_stepped_px": 80.3,
+         "from_the_boot_that_stepped_radii": 1.39,
+         "share_behind_his_body": 0.0
+        }
+       ],
+       "share_of_the_newest_puff_on_the_older_ones": null,
+       "middles_apart_step_to_step_radii": []
+      }
+     }
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "name": "Dusk Knight - The Ogres three quick puffs told apart, two offers beside the game as it is, the same real Wrong Foot, computer at true size and enlarged, a sheet first - tree 1f874946 over main d84a114e - 1882x1984.png",
+   "bytes": 2026195,
+   "ticks_shown": [
+    13236,
+    13245,
+    13251,
+    13255,
+    13259,
+    13265
+   ]
+  },
+  {
+   "name": "Dusk Knight - The Ogres three quick puffs told apart, two offers beside the game as it is, the same real Wrong Foot, upright phone at true size and enlarged, a sheet first - tree 1f874946 over main d84a114e - 1750x1939.png",
+   "bytes": 2572668,
+   "ticks_shown": [
+    13213,
+    13222,
+    13228,
+    13232,
+    13236,
+    13242
+   ]
+  }
+ ],
+ "the_reckoning": {
+  "said": "RECKONED by the painter's rule (ogre.ts) laid on the two kept pieces' own shapes from the pack; not measured on a still",
+  "a_px_is_a_puffs_at_cover": 0.25,
+  "offers": {
+   "game": {
+    "breadth_share_of_his_radius": 1.25,
+    "the_rides_own_steps_wide": [
+     {
+      "after": [
+       1,
+       4
+      ],
+      "puffs": [
+       1
+      ]
+     },
+     {
+      "after": [
+       2,
+       4
+      ],
+      "puffs": [
+       1,
+       2
+      ],
+      "newest_on_the_older": 0.77,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.07
+      ]
+     },
+     {
+      "after": [
+       3,
+       2
+      ],
+      "puffs": [
+       1,
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.53,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.02,
+       0.19
+      ]
+     },
+     {
+      "after": [
+       3,
+       6
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.59,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.17
+      ]
+     },
+     {
+      "after": [
+       3,
+       10
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.52,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.18
+      ]
+     },
+     {
+      "after": [
+       3,
+       16
+      ],
+      "puffs": [
+       3
+      ]
+     }
+    ],
+    "the_rides_own_steps_phoneUpright": [
+     {
+      "after": [
+       1,
+       4
+      ],
+      "puffs": [
+       1
+      ]
+     },
+     {
+      "after": [
+       2,
+       4
+      ],
+      "puffs": [
+       1,
+       2
+      ],
+      "newest_on_the_older": 0.76,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.07
+      ]
+     },
+     {
+      "after": [
+       3,
+       2
+      ],
+      "puffs": [
+       1,
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.47,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.06,
+       0.23
+      ]
+     },
+     {
+      "after": [
+       3,
+       6
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.43,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.17
+      ]
+     },
+     {
+      "after": [
+       3,
+       10
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.4,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.18
+      ]
+     },
+     {
+      "after": [
+       3,
+       16
+      ],
+      "puffs": [
+       3
+      ]
+     }
+    ]
+   },
+   "i": {
+    "breadth_share_of_his_radius": 1.25,
+    "the_rides_own_steps_wide": [
+     {
+      "after": [
+       1,
+       4
+      ],
+      "puffs": [
+       1
+      ]
+     },
+     {
+      "after": [
+       2,
+       4
+      ],
+      "puffs": [
+       1,
+       2
+      ],
+      "newest_on_the_older": 0.25,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.36
+      ]
+     },
+     {
+      "after": [
+       3,
+       2
+      ],
+      "puffs": [
+       1,
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.3,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.36,
+       0.34
+      ]
+     },
+     {
+      "after": [
+       3,
+       6
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.29,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.36
+      ]
+     },
+     {
+      "after": [
+       3,
+       10
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.26,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.36
+      ]
+     },
+     {
+      "after": [
+       3,
+       16
+      ],
+      "puffs": [
+       3
+      ]
+     }
+    ],
+    "the_rides_own_steps_phoneUpright": [
+     {
+      "after": [
+       1,
+       4
+      ],
+      "puffs": [
+       1
+      ]
+     },
+     {
+      "after": [
+       2,
+       4
+      ],
+      "puffs": [
+       1,
+       2
+      ],
+      "newest_on_the_older": 0.22,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.29
+      ]
+     },
+     {
+      "after": [
+       3,
+       2
+      ],
+      "puffs": [
+       1,
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.64,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.31,
+       0.17
+      ]
+     },
+     {
+      "after": [
+       3,
+       6
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.73,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.06
+      ]
+     },
+     {
+      "after": [
+       3,
+       10
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.67,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.06
+      ]
+     },
+     {
+      "after": [
+       3,
+       16
+      ],
+      "puffs": [
+       3
+      ]
+     }
+    ],
+    "of_48_bearings_both_ways": {
+     "over_half_of_the_newest_on_the_older_at_some_moment": 12,
+     "one_joined_shape_at_every_moment": 48,
+     "three_shapes_two_ticks_after_the_third_step": 0
+    }
+   },
+   "ii": {
+    "breadth_share_of_his_radius": 0.621,
+    "the_rides_own_steps_wide": [
+     {
+      "after": [
+       1,
+       4
+      ],
+      "puffs": [
+       1
+      ]
+     },
+     {
+      "after": [
+       2,
+       4
+      ],
+      "puffs": [
+       1,
+       2
+      ],
+      "newest_on_the_older": 0.0,
+      "joined_shapes": 2,
+      "thrown_apart_L": [
+       0.36
+      ]
+     },
+     {
+      "after": [
+       3,
+       2
+      ],
+      "puffs": [
+       1,
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.0,
+      "joined_shapes": 3,
+      "thrown_apart_L": [
+       0.36,
+       0.34
+      ]
+     },
+     {
+      "after": [
+       3,
+       6
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.0,
+      "joined_shapes": 2,
+      "thrown_apart_L": [
+       0.36
+      ]
+     },
+     {
+      "after": [
+       3,
+       10
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.0,
+      "joined_shapes": 2,
+      "thrown_apart_L": [
+       0.36
+      ]
+     },
+     {
+      "after": [
+       3,
+       16
+      ],
+      "puffs": [
+       3
+      ]
+     }
+    ],
+    "the_rides_own_steps_phoneUpright": [
+     {
+      "after": [
+       1,
+       4
+      ],
+      "puffs": [
+       1
+      ]
+     },
+     {
+      "after": [
+       2,
+       4
+      ],
+      "puffs": [
+       1,
+       2
+      ],
+      "newest_on_the_older": 0.0,
+      "joined_shapes": 2,
+      "thrown_apart_L": [
+       0.29
+      ]
+     },
+     {
+      "after": [
+       3,
+       2
+      ],
+      "puffs": [
+       1,
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.2,
+      "joined_shapes": 2,
+      "thrown_apart_L": [
+       0.31,
+       0.18
+      ]
+     },
+     {
+      "after": [
+       3,
+       6
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.5,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.08
+      ]
+     },
+     {
+      "after": [
+       3,
+       10
+      ],
+      "puffs": [
+       2,
+       3
+      ],
+      "newest_on_the_older": 0.41,
+      "joined_shapes": 1,
+      "thrown_apart_L": [
+       0.08
+      ]
+     },
+     {
+      "after": [
+       3,
+       16
+      ],
+      "puffs": [
+       3
+      ]
+     }
+    ],
+    "of_48_bearings_both_ways": {
+     "over_half_of_the_newest_on_the_older_at_some_moment": 8,
+     "one_joined_shape_at_every_moment": 0,
+     "three_shapes_two_ticks_after_the_third_step": 36
+    }
+   }
+  }
+ }
+}
