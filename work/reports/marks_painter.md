@@ -22,6 +22,113 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 146: WHAT THE COUNT LOOKS LIKE: A REAL STRETCH OF THE OGRE'S FIGHT AND THE DENSEST TWO SECONDS OF CASTELLAN VANE'S, A LINE A MOMENT, THE ROW AS NOW BESIDE KEPT PLACES BARE; ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 12:39 AM MT, clock read 12:39:42 AM)
+
+THE ORDER: my own row, named in the mail of MARKS 145; the lead, Dec 8, 12:23 AM MT: "MARKS 146: YES as you
+wrote it (one sheet, held, dev alone, in no round: a real stretch of one counted fight, the Ogre of
+judged/la1-1-none-seed-20261203-wide.json, the row as now above kept places bare, 24 and 16 px, the grass).
+ADD, if it costs under half an hour, else say the cost first: the densest two seconds of the fight with the
+most changes (Castellan Vane, judged/la1-10-all-seed-20261203-ipad.json fight 3), as now above kept places,
+since the worst case decides; a blink in it marked. AND ONE LINE in the report: with kept places, which mark
+stands in which of the five places and by what rule, and where the rows middle lies against the bars middle
+when all five stand." The ADD is IN the sheet (it cost under half an hour). MARKS 145 (11ab8e37) is under it.
+
+THE LEAD'S ONE LINE, KEPT PLACES: the five places from left to right are Bleed, Burn, Chill, Rot, Shock: the
+order of a row as it is laid now (src/world/marks/status.ts, STATUS_MARK_LOOKS, which statusRowOf lays every
+row by): a mark's place is its number in that list, whatever else stands (dev/status-bar.ts, barRowPlaces:
+the five places are laid about the bar's middle, a step of the row apart, and a mark that shows stands at the
+place of its number). So Chill's place lies under the bar's middle, and with all five standing the row's
+middle is the bar's middle: the row of five is ONE picture in both ways, pixel for pixel (MEASURED by the
+sheet's script, at 24 and 16 px). READ BACK from the drawn stills of the computer: the middle of Chill's
+drawn pixels lies +0.0 px from the bar's middle at both sizes; the middles of the five at 24 px lie at
+-52.5, -26.5, +0.0, +26.0, +53.0 px and at 16 px at -35.5, -17.5, +0.0, +17.5, +35.5 px; the pixels drawn
+of the whole row, Bleed's leftmost to Shock's rightmost, have their middle at +2.0 px (24 px) and +1.0 px
+(16 px), because the marks are not equally broad. Four of the contract's nine words (frozen, smite, slow,
+root) have no mark in a row and so no place. The order is the code's, not a pick of this rev.
+
+WHAT IS IN IT (6 commits over 11ab8e37; dev alone, nothing of the game reads any of it):
+- 16cf4753 RED (0 passed / 3 failed) and afe58b20 GREEN (3 / 0): tests/world/marks/status-bar-shown.test.ts;
+  dev/status-lay.ts, layStatus takes the words the fight's body shows by hand (`shown`), laid through the
+  contract's SHOWN_STATUSES (its order, each once, no word that is none of its own; an empty list is a row
+  of none); dev/pack-state.ts, the page's word Asked.barShown.
+- e4070900 RED (3 / 1) and 917522af GREEN (4 / 0): words handed bring none of the lay's own stacks (the
+  count holds none, so a Chill of a counted row bears no pip); every other body keeps its stacks.
+- 69db37f4, the tool and the sheet: dev/status-still.mjs --bar-shown (rows joined by a plus; stills
+  <side>-shown-<row>-bar-<n>[-chip-<offer>][-kept]; a word no body of the lay shows stops the tool; the facts
+  name the words); dev/status-bar-stretch-sheet.py (the rows from the count's file; --rows says which it
+  needs); dev/status-bar-stretch-faults.txt.
+- the proof and this report.
+
+THE SHEET (HELD; assets-src/marks/proof/, 1,248,572 bytes, sha256 d0dfe66ba7bfd746):
+"Dusk Knight - a real stretch of a counted fight and the densest 2 seconds of the fight with the most
+changes, the row as now beside kept places bare, the computer, look B, the grass, 24 and 16 px, a stand-in
+of the bar, HELD - 1498x3493.png". A line a moment in the ride's order, with the time since the body's first
+tick, the tick, and what began and ended; four cuts a line (as now 24 px, kept 24 px, as now 16 px, kept 16
+px), made 2 times larger, and all the lines again at true size. Ticks of the sheet's own over each mark's
+middle: red over a mark that stayed and moved since the line above. A blink in red words with a red bar.
+- THE STRETCH: Siege-Breaker Ogre, fight 2 of judged/la1-1-none-seed-20261203-wide.json, its first 12
+  moments (ticks 37471 to 37990, 8.65 s): the row before (none), Shock; Burn (Shock ends and Burn begins on
+  one tick); Burn, Shock; Bleed, Burn; Bleed, Burn, Rot; then Shock on, off, on, off, on, off and on again. 10 of the 12
+  moments move a mark that stays as now; kept, none. One blink: Shock off 1 tick (0.02 s), back at 37990.
+- THE WORST CASE: Castellan Vane, fight 3 of judged/la1-10-all-seed-20261203-ipad.json (140 changes, the
+  most of any fight counted; the script finds it, it is not typed): the 2 s from tick 57492 (20.22 s), the
+  span of that length with the most moments (9; three spans tie at 9, taken the one with the most changes,
+  11, then the earliest). 9 of the 9 moments move a mark that stays as now; kept, none. One blink within the
+  count's span: Shock off 3 ticks (0.05 s), back at 57503. That ride is an iPad's; the stills are the
+  computer's window (the rows are the ride's, the place is the stand-in's).
+
+MEASURED by the sheet's script from the drawn stills before it wrote (out/work/marks/run/m146-sheet.log,
+exit 0; the stills: m146-stills.log, 57 stills, exit 0, made alone and niced on this tree's drawing code):
+49 stills of the computer on the grass, every one HELD, no strip, the layout's bar, the way and the words
+of each in the facts; each of the 12 rows in either way as many marks apart as the count's row holds, under
+the bar; KEPT: each of the five has one place, found from the stills alone, and in every still each place
+is pixel for pixel that place of the row of five or the bar with no row, and no pixel else differs from the
+bar with no row; AS NOW: every mark within 1.5 px of the rule's place about the bar's middle; THE TWO WAYS
+DIFFER: one picture in 1 of the 12 rows (the row of five) and two in the 11 others, at each size; the
+moments the rule says move a staying mark over each whole fight are the count's (32 of 34; 130 of 131).
+Half a step: 13.2 px at 24 px, 8.8 px at 16 px.
+NOT PROVED by the script: which mark is which in a row as now (the code's order, held by tests of the row,
+not read back from pixels here).
+
+BY EYE (kinds of kit/FAULTS.md; the whole sheet looked at in 8 cuts of 1000 px at true size on its first
+making; after the last making the head, the first lines of the worst case and the foot with the faults; the
+lines between were not looked at again, their code did not change):
+- AS NOW (flicker or pop; motion that stutters): down the lines a mark that stays stands at another place at
+  most moments; from the Ogre's fourth mark on Bleed, Burn and Rot step half a step left and right with every
+  coming and going of Shock. No mark can be found by where it stood on the line above.
+- KEPT cures that: down a column every mark stands in one place and Shock alone comes and goes.
+- KEPT BARE COSTS (empty or unfinished area), NEW TO ME ON THIS SHEET: no Chill ever stands in the Ogre's
+  fight, so its row is Bleed, Burn, a hole, Rot, Shock for the rest of the fight and reads as two pairs or as
+  a mark gone missing; a lone mark stands off the bar's middle (Shock alone at the right end) and reads as
+  left over. At 16 px the hole is smaller and I fault it less.
+- IN EITHER WAY (flicker or pop): the blink stays. Kept places take the sideways step off the other marks,
+  not the blink off Shock; that is the rules' doing as the count read them, not the row's.
+
+MY PICKS (the lead's to rule, Brandon's to refuse):
+- (a) CHANGED: I no longer pick kept places bare before a third way is seen. The step as now is still the
+  worse fault of the two, and still a fault to cure.
+- (d) A THIRD WAY, named, not built: the row grown from a kept LEFT end, the left end of the five places (so
+  a row of five stands as now): no hole; a coming or going moves only the marks to its right, by a whole
+  step; Shock, the last of the row, moves none. STATED (a probe typed at the prompt over the count's file,
+  not committed, no test holds it): 139 of the 690 moments would move a mark that stays, against 490 as now
+  and 0 kept; in the Ogre's fight 1 of 34, in Castellan Vane's 36 of 131. From a kept right end: 440.
+- (b) not the slide, as before.
+
+MEASURED on this tree (alone, niced; free space 5,429 MB before the list and the build):
+- the list (the command of MARKS 145): 213 files, 3,556 passed / 0 failed / 0 skipped, 190.52 s
+  (out/work/marks/run/m146-list.log, exit 0); the 5 more than MARKS 145: the 4 clauses of the new file and
+  the limits guard's clause for it.
+- npx tsc --noEmit -p .: exit 0. npm run build: exit 0 (m146-build.log).
+- NOT RUN: the whole npm test (the lead's rule); no ride played by this rev; no film.
+
+NOT DONE: motion (stills alone); the pale ground, the tablet, the phones; a foe under the bar; Chill's pips
+in a counted row (the count holds no stacks); the strip with these rows; way (d) drawn; the game's own bar
+and row (the UI's); a real GPU (UNKNOWN). Nothing of kept places or of a strip is built into the game.
+TAKES: 0 made, 0 kept. START 2:32 AM MT Dec 3.
+NEXT ROW, mine unless the lead says no: MARKS 147, way (d) red first on the dev page (dev/status-bar.ts,
+a third way of BAR_ROW_WAYS), the counter of the moving moments of each way held by a test, and this sheet's
+lines in three ways.
+
 ## MARKS 145: HOW OFTEN A BOSS'S ROW CHANGES, COUNTED IN THE RULES ALONE ON THE STORED AND THE JUDGED RIDES: OFTEN; AND THE LINE ON THE SLIDE; NO SHEET, NOTHING BUILT INTO THE GAME (Dec 8, 2026; written 12:20 AM MT, clock read 12:20:46 AM)
 
 THE ORDER: the lead, Dec 7, 11:40 PM MT: "HOW OFTEN A BOSSS ROW CHANGES, counted in the rules alone on the
