@@ -7,7 +7,7 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
-## THE TWO TABLES ON THE TREE OF e078f4bf, AS FILES BY PATH; written Dec 7, 2026, 11:18 PM MT (sandbox clock by `TZ=America/Boise date`)
+## THE TWO TABLES ON THE TREE OF e078f4bf, AS FILES BY PATH; written Dec 7, 2026, 11:17 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 - Mailed to the lead 11:17 PM as two attachments (byte-equal copies from a folder git ignores; the sums from the files in their place); nothing committed by me. Made on the tree of e078f4bfeece8c9a37ee075619a8d3bcbf482858 with nothing else changed in it, nothing beside them on my machine.
 - bots/out/levels.md: sha256 52e95c64277154d654ac2ca96e096f2a2ce89bfa5f75ba559023274647baf547, 48,026 bytes. MEASURED by `node bots/levels.mjs --jobs 3`, 7:36:35 to 10:46:53 PM, exit 0: "320 rides in 11415.0 s of wall time, 3 side by side." and "levels: PASS 80 of 80 levels reached their own end in every ride; 0 of 320 rides threw; 0 sound cues fired that the list does not name". 1140 cues fired in 320 rides, of 1275 the rules of today can fire, of 1356 in the sound list. The run took 3 h 10 min against 8806 s on the tree of f7bb568b: my forecast of 10:40 PM for both slipped, said to the lead at 10:38 PM.
