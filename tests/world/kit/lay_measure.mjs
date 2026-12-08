@@ -32,6 +32,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import { seatGrows } from '../../../pipeline/art/ui_kit.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 /** The windows of the stills tool and the family of layouts each is drawn from. */
@@ -556,6 +557,64 @@ const CHEST_NAMES = [
   ...['Knight\'s Lance name', 'Greatsword name'].flatMap((name) => fourAtBoth('chest/chest_summary_no_redraw', { name })).filter(ribboned),
   ...['Gilded Spurs name', 'Greatsword name'].flatMap((name) => fourAtBoth('chest/chest_overflow', { name })).filter(ribboned),
 ];
+/**
+ * (k): A SEATED WORD STANDS ON THE MIDDLE OF ITS ROOM AFTER THE RULE (the lead's order of Dec 8, 2026, 12:12 AM MT, on
+ * the third screens helper's finding of 12:10 AM MT: "sideways phone, Main Menu, Text 100: the word LEVEL SELECT on
+ * button.gold stands hard right in the room after the seat's rule, its last T on the upper right rivet"; and his
+ * ruling of 12:16 AM MT: "the ink's middle on the middle of the room from the rule's gap to the face's painted end
+ * within 2 px (2 px taken for a painted still), no ink on a rivet"). The cure is the painter's (src/ui/seat.ts, the
+ * third screens helper's); this is the measure of the painted still.
+ *
+ * THE ROOM. Its start is the kit's own sum on the plate's box of the carried layout (the register's row that
+ * carries a `seat`; pipeline/art/ui_kit.mjs, `seatGrows`): the rule's middle `rule_in` of the plate's grown height
+ * from the plate's left end, half its `rule_thick` more, and the `gap`. That the rule IS PAINTED THERE is read on
+ * the wordless still: the walk left from the ink must end on the rule's edge (`rule_edge_thick` about the same
+ * middle, to WITHIN_PX), or the cell is not measured. Its end is THE FACE'S PAINTED END on the wordless still, the
+ * median reach right of the ink over the ink's own rows (`faceOf`, the readers' gap), never the plate's box.
+ * Lengths are of the still's px as a ruler lays them: a px k lies from k to k + 1, so an ink x0..x1 is x1 + 1 - x0 wide.
+ *
+ * THE FIGURE: the further of the word's ink and of the line's under it from the room's middle, across. NO INK ON A
+ * RIVET: the nearest painted thing right of the room's middle over the rows of the face's own height (a rivet at
+ * the face's corner) is walked from the room's middle, where no ink is, so that an ink that stands on it is seen:
+ * the ground between the ink's right end and it must be more than nothing (the greyed plate paints no rivet: its
+ * nearest painted thing is the bevel of its cut corner, and the same is asked of it). A word that the rule does not push (its
+ * own middle in its box clears the room's start) is asked nothing by this row, and the cell is then not measured.
+ */
+const seatWords = () => {
+  const row = Object.values(register()).find((part) => part.seat !== undefined);
+  if (!row) throw new Error('the register holds no row with a `seat`');
+  return row.seat;
+};
+const seated = (dir, cell, text) => {
+  const r = read(dir, cell, text);
+  const plate = named(r.els, cell.plate).px, box = named(r.els, cell.name).px;
+  const seat = seatWords();
+  const wide = plate[2] - plate[0], high = plate[3] - plate[1];
+  const along = high * seatGrows(seat, wide, high);
+  const ruleAt = plate[0] + seat.rule_in * along;
+  const edgeHalf = (Math.max(seat.rule_edge_thick ?? 0, seat.rule_thick) * along) / 2;
+  const from = ruleAt + (seat.rule_thick * along) / 2 + seat.gap * along;
+  const { ink, face } = r.word(cell.name);
+  const where = `${cell.moment} ${cell.window}`;
+  const found = ink[0] - face.gaps[0] - 1;
+  if (found < ruleAt - edgeHalf - WITHIN_PX || found > ruleAt + edgeHalf + WITHIN_PX) throw new Error(`${where}: the painted thing left of the ink is found at x${found}, and the kit's row lays the rule's edge x${round1(ruleAt - edgeHalf)}..${round1(ruleAt + edgeHalf)}: the room's start is not read`);
+  const inkWide = ink[2] + 1 - ink[0];
+  if ((box[0] + box[2] - inkWide) / 2 >= from) throw new Error(`${where}: the word, ${inkWide} px wide, clears the rule on its own box's middle (it would start at x${round1((box[0] + box[2] - inkWide) / 2)}, the room at x${round1(from)}): the rule pushes nothing and this row asks nothing of it`);
+  const end = ink[2] + face.gaps[2] + 1;
+  const middle = (from + end) / 2;
+  const off = (x) => (x[0] + x[2] + 1) / 2 - middle;
+  const under = r.word(cell.under).ink;
+  // The rivet: walked from the room's middle on the wordless still, over the rows of the face's own height.
+  const at0 = Math.round(middle);
+  const thing = at0 + faceOf(r.bare, Object.assign([at0, ink[1], at0, ink[3]], { cap: ink.cap, base: ink.base })).leastGaps[1] + 1;
+  const ground = thing - 1 - ink[2];
+  const side = (d) => `${round1(Math.abs(d))} px ${d > 0 ? 'right' : 'left'} of it`;
+  return {
+    off: Math.max(Math.abs(off(ink)), Math.abs(off(under)), ground > 0 ? 0 : WITHIN_PX + 1 - ground),
+    says: `the plate's box x${round1(plate[0])}..${round1(plate[2])}; the rule ends at x${round1(from - seat.gap * along)} by the kit's row (its painted edge is found at x${found}) and the gap is ${round1(seat.gap * along)} px: the room x${round1(from)}..${end}, to the face's painted end, middle ${round1(middle)} (to the box's end the middle would be ${round1((from + plate[2]) / 2)}); the word's ink x${ink[0]}..${ink[2]}, middle ${round1((ink[0] + ink[2] + 1) / 2)}: ${side(off(ink))}; the line under it x${under[0]}..${under[2]}, middle ${round1((under[0] + under[2] + 1) / 2)}: ${side(off(under))}; the nearest painted thing right of the room's middle over the face's height (a rivet, or the plate's cut corner where it has none) begins at x${thing}: ${ground > 0 ? `${ground} px of ground between the ink and it, no ink on it` : ground < 0 ? `${-ground} px of the ink's box stand on it` : 'the ink ends hard on it, no ground between'}`,
+  };
+};
+const SEATED = ['main_menu/early_locked', 'main_menu/second_tab'].map((moment) => ({ moment, window: 'phoneSideways', plate: 'LEVEL SELECT', name: 'LEVEL SELECT word', under: 'LEVEL SELECT helper' }));
 export const ROWS = [
   { row: 'h', what: 'the level plate: "Level 21" between the seal and the plate\'s edge over the capitals\' rows', rule: `the figure as far from the seal as from the plate's edge on the capitals' rows, to ${WITHIN_PX} px, at two figures and at one`,
     cells: [...four('hud/hud_wave'), ...four('hud/hud_wave', { variant: LEVEL_ONE.variant })], measure: acrossCapitals(() => 'level') },
@@ -606,6 +665,8 @@ export const ROWS = [
     cells: BOSS_PILLS, measure: plateHolds((cell) => cell.name, () => [...BOSS_PILLS, ...CHEST_NAMES]) },
   { row: 'g', what: 'the TREASURE plate\'s seal and the experience bar (the phone held sideways)', rule: 'the seal\'s wax clear of a painted experience bar',
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
+  { row: 'k', what: 'LEVEL SELECT on its seated plate where the rule pushes the word: the Main Menu on the phone held sideways, the gold plate and the greyed one (the lead\'s order of Dec 8, 12:12 AM)', rule: `the ink's middle of the word, and of the line under it, within ${WITHIN_PX} px of the middle of the room from the rule's gap to the face's painted end, and no ink on a rivet`,
+    cells: SEATED, measure: seated },
 ];
 
 /** The moments the rows are measured in, for the stills tool. */
