@@ -201,8 +201,10 @@ export function barRowInOrder(shown: readonly string[], order?: string): StatusM
  * pictures are asked and the register holds its frame (as layStatusPicture lays it), else the box of the
  * mark by code.
  */
-export function barMarkBox(look: StatusMarkLook, pictured = false): StatusBox {
+export function barMarkBox(look: StatusMarkLook, pictured = false, count = 0, pip: StatusPipLook = STATUS_PIP.look): StatusBox {
   const f = pictured ? frameInfo(statusFrame(look)) : undefined;
+  // RED (MARKS 150): the pips are not yet counted into the box.
+  void count; void pip;
   return f && f.w > 0 && f.h > 0 ? statusPictureBox(look, f.w, f.h) : statusMarkBox(look);
 }
 /**

@@ -19,7 +19,7 @@ import { visibleArea } from '../../../src/core/window';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { referenceWindow } from '../../../src/ui/window-rule';
 import { BAR_CHIPS, BAR_ROW_WAYS, barMarkBox, barOfWindow, barRowPlace, barRowPlaces, layBarRow } from '../../../src/world/marks/dev/status-bar';
-import { STATUS_MARK, STATUS_MARK_LOOKS, statusFrame, statusMarkBox, statusPictureBox, type StatusMarkLook } from '../../../src/world/marks/status';
+import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, STATUS_PIP_LOOKS, statusFrame, statusMarkBox, statusPictureBox, statusPipMost, statusPipParts, type StatusMarkLook } from '../../../src/world/marks/status';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import type { Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
@@ -168,5 +168,77 @@ describe('dev: the offer of a row at the bar\'s own left end, flush', () => {
       layBarRow(left.sink, VIEW, shown, STACKS, false, undefined, chip, true, undefined, 'left');
       expect(left.parts.length - bare.parts.length, `${w.name}, ${chip}, ${shown.join(' ')}: left`).toBe(shown.length === 0 ? 0 : 1);
     }
+  });
+
+  // MARKS 150, A FAULT OF `flush` AS HANDED IN MARKS 149, found by reading the boxes: a mark that carries pips
+  // (Chill's stacks) is drawn broader than its picture, the pips standing in the corners of the mark's box by
+  // code; so with Chill the first of the row and a stack handed, its first pip stood LEFT of the bar's edge.
+  it('a mark that carries pips is drawn in the box about its picture and its pips: Chill with a stack reaches left of its picture; with no stack, and a mark that carries none, the box is as before', { timeout: LIMIT_MS }, () => {
+    holdCut();
+    for (const pictured of [false, true]) for (const look of STATUS_MARK_LOOKS) {
+      const bare = barMarkBox(look, pictured);
+      expect(barMarkBox(look, pictured, 0), `${look}, ${pictured}: no stack`).toEqual(bare);
+      const most = statusPipMost(look);
+      for (const pip of STATUS_PIP_LOOKS) for (let n = 1; n <= most + 1; n += 1) {
+        const parts = statusPipParts(look, n, STATUS_PIP.way, pip);
+        const box = barMarkBox(look, pictured, n, pip);
+        const said = `${look}, ${pictured}, ${pip}, ${n}`;
+        if (most === 0) { expect(parts.length, said).toBe(0); expect(box, said).toEqual(bare); continue; }
+        expect(parts.length, said).toBeGreaterThan(0);
+        // A pip is a round: its radius each way.
+        const r = (p: { sx: number; sy: number }): number => Math.max(Math.abs(p.sx), Math.abs(p.sy));
+        expect(box.x0, `${said}: left`).toBeCloseTo(Math.min(bare.x0, ...parts.map((p) => p.x - r(p))), 12);
+        expect(box.x1, `${said}: right`).toBeCloseTo(Math.max(bare.x1, ...parts.map((p) => p.x + r(p))), 12);
+        expect(box.y0, `${said}: top`).toBeCloseTo(Math.min(bare.y0, ...parts.map((p) => p.y - r(p))), 12);
+        expect(box.y1, `${said}: foot`).toBeCloseTo(Math.max(bare.y1, ...parts.map((p) => p.y + r(p))), 12);
+      }
+    }
+    // The fault: from its picture, Chill with a stack reaches left of the picture's own edge.
+    expect(statusPipMost('chill')).toBeGreaterThan(0);
+    expect(barMarkBox('chill', true, 1).x0).toBeLessThan(barMarkBox('chill', true).x0);
+  });
+
+  it('with Chill\'s stacks handed, `flush` from the pictures lays nothing left of the bar\'s left edge, and the leftmost thing laid of the row begins at it, whatever the row, in the row\'s order and in the offered one', { timeout: LIMIT_MS }, () => {
+    holdCut();
+    let chillFirst = 0;
+    let pipped = 0;
+    for (const w of windows()) for (const zoom of settingNumbers('field_zoom_start_choices')) for (const chip of BAR_CHIPS) for (const stacks of [{ chill: 1 }, STACKS]) for (const order of [undefined, 'calm']) for (const shown of rows()) {
+      if (shown.length === 0) continue;
+      const s = screen(w, zoom);
+      const pictures: { x: number; sx: number }[] = [];
+      const sink: Parameters<typeof layBarRow>[0] = { ...s.sink, picture(_name, x, _y, sx) { pictures.push({ x, sx }); } };
+      const laid = layBarRow(sink, VIEW, shown, stacks, true, undefined, chip, false, undefined, 'flush', order);
+      const said = `${w.name}, ${zoom}, ${chip}, ${stacks.chill}, ${order}, ${shown.join(' ')}`;
+      expect(laid, said).toEqual({ bar: true, marks: shown.length });
+      // Every mark its picture, laid about its middle; what else is laid of the row is a pip's round.
+      expect(pictures.length, said).toBe(shown.length);
+      const pips = s.parts.slice(BAR_PARTS);
+      for (const p of pips) expect(p.shape, said).toBe('disc');
+      expect(pips.length > 0, said).toBe(shown.includes('chill'));
+      const left = Math.min(...pictures.map((p) => p.x - Math.abs(p.sx) / 2), ...pips.map((p) => p.x - Math.max(Math.abs(p.sx), Math.abs(p.sy))));
+      expect(left, `${said}: the leftmost thing laid`).toBeCloseTo(barEnds(w, s.pixelL).left, 9);
+      if (pips.length > 0) pipped += 1;
+      // The first of the row as it is drawn: Chill where no mark of the order stands before it.
+      if (Math.min(...pips.map((p) => p.x - Math.max(Math.abs(p.sx), Math.abs(p.sy)))) < Math.min(...pictures.map((p) => p.x - Math.abs(p.sx) / 2))) chillFirst += 1;
+    }
+    // The clause bites: rows bore pips, and in some a pip was the leftmost thing of the row.
+    expect(pipped).toBeGreaterThan(0);
+    expect(chillFirst).toBeGreaterThan(0);
+  });
+
+  it('pictures asked of a sink that lays none: the marks are laid by code, and `flush` sets the row by the box of the first mark by code', { timeout: LIMIT_MS }, () => {
+    holdCut();
+    let narrower = 0;
+    for (const w of windows()) for (const chip of BAR_CHIPS) for (const shown of rows()) {
+      if (shown.length === 0) continue;
+      const asked = screen(w);
+      layBarRow(asked.sink, VIEW, shown, STACKS, true, undefined, chip, false, undefined, 'flush');
+      const code = screen(w);
+      layBarRow(code.sink, VIEW, shown, STACKS, false, undefined, chip, false, undefined, 'flush');
+      expect(asked.parts, `${w.name}, ${chip}, ${shown.join(' ')}`).toEqual(code.parts);
+      if (barMarkBox(shown[0] as StatusMarkLook, true).x0 > statusMarkBox(shown[0] as StatusMarkLook).x0) narrower += 1;
+    }
+    // The clause bites: for some first marks the picture is narrower than the mark by code.
+    expect(narrower).toBeGreaterThan(0);
   });
 });
