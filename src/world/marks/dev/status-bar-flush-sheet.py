@@ -48,7 +48,7 @@ _spec.loader.exec_module(S)
 
 COLS = ("A", "B", "C")
 WAY = {"A": "edge", "B": "flush", "C": "flush"}
-WINDOWS = {"wide": "the computer", "ipad": "the iPad", "phoneUpright": "the upright phone"}
+WINDOWS = {"wide": "the computer", "ipad": "the iPad", "phoneUpright": "the upright phone", "phoneSideways": "the sideways phone"}
 CHIPS = {"plan": "the plan's chip", "between": "the middle chip", "foe": "the foe's chip"}
 # The rows of two marks and more that are shown: those the rides stand in after most moments.
 MULTI = 5
