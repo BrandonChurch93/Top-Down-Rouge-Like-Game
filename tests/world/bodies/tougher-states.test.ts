@@ -150,9 +150,14 @@ const M = (existsSync(resolve(RECORD)) ? JSON.parse(readFileSync(resolve(RECORD)
   /** Every window, both levels, every regular with a further picture, the three Flashings: draws that went wrong. */
   wrong: number;
   /** `<window> <state> <a> | <b>`: how many pixels of still a differ from still b's. */
-  stillsDiffer: Record<string, number>; sheet: string;
+  stillsDiffer: Record<string, number>;
+  /** The sheets, one for two windows: the computer with the upright phone, the iPad with the sideways phone. */
+  sheets: string[];
 };
-const WINDOWS = ['phoneUpright', 'wide'];
+/** The four windows of config/showcase.json, in the order of their names (the lead's ruling of Dec 7, 2026, 6:34 PM MT: the iPad and the sideways phone after the two of the order). */
+const WINDOWS = ['ipad', 'phoneSideways', 'phoneUpright', 'wide'];
+/** What each sheet's name says its two windows by. */
+const SHEETS = ['the computer and the upright phone', 'the iPad and the sideways phone'];
 const WORDS = ['on', 'reduced', 'off'];
 const FROM = settingNumber('tier2_from_level');
 /** A proof sheet is a JPEG of at most 3 MB a file (the lead's standing ruling on proof sheets). Not a number of the game. */
@@ -172,7 +177,7 @@ describe('A TOUGHER BODY THROUGH ITS STATES, THE REAL LEVEL: every draw noted, t
     expect(M!.seed).toBe(JSON.parse(readFileSync(resolve('config/showcase.json'), 'utf8')).seed);
   });
 
-  it('the record is of the computer and the upright phone, each at the size config/showcase.json gives it, the plain bodies of the last level before the setting\'s and the tougher of the level it names', () => {
+  it('the record is of the four windows, each at the size config/showcase.json gives it, the plain bodies of the last level before the setting\'s and the tougher of the level it names', () => {
     const config = JSON.parse(readFileSync(resolve('config/showcase.json'), 'utf8')) as { windows: Record<string, { width: number; height: number }> };
     expect(Object.keys(M!.windows).sort()).toEqual(WINDOWS);
     for (const { name, w } of each()) {
@@ -275,10 +280,14 @@ describe('A TOUGHER BODY THROUGH ITS STATES, THE REAL LEVEL: every draw noted, t
     }
   });
 
-  it('the sheet it names lies beside it, a JPEG under the proof sheets\' size, and says the main it is of', () => {
-    const sheet = resolve('assets-src/body-common/proof', M!.sheet);
-    expect(M!.sheet).toMatch(/^Dusk Knight - .* main [0-9a-f]{8}.* - \d+x\d+\.jpg$/);
-    expect(existsSync(sheet), M!.sheet).toBe(true);
-    expect(statSync(sheet).size).toBeLessThanOrEqual(PROOF_SHEET_BYTES);
+  it('the two sheets it names lie beside it, one for two windows, each a JPEG under the proof sheets\' size that says its windows and the main it is of', () => {
+    expect(M!.sheets ?? [], 'the record names its sheets').toHaveLength(SHEETS.length);
+    SHEETS.forEach((by, i) => {
+      const name = M!.sheets[i]!, sheet = resolve('assets-src/body-common/proof', name);
+      expect(name).toMatch(/^Dusk Knight - .* main [0-9a-f]{8}.* - \d+x\d+\.jpg$/);
+      expect(name).toContain(`, ${by}, main `);
+      expect(existsSync(sheet), name).toBe(true);
+      expect(statSync(sheet).size, name).toBeLessThanOrEqual(PROOF_SHEET_BYTES);
+    });
   });
 });
