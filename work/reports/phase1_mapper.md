@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 185 handed in: 30023b66ac3269fa5e0b8aad4fffd0154b41f3ec, things 39 to 70 laid (1:58 PM MT, Dec 8, 2026)
+
+- THE HAND-IN: OWED rev 185 is 30023b66ac3269fa5e0b8aad4fffd0154b41f3ec on `agent/phase2-map`, pushed at 1:57 PM MT and mailed to the lead in the one line he asked for, with the things I could not place.
+- MAILS LAID, ten, each saved word for word: the lead's of 1:04 PM, 1:13 PM, 1:21 PM, 1:29 PM, 1:30 PM, 1:40 PM and 1:46 PM MT (things 39 to 70), the effects' painter's of 12:59 PM MT, the scene's builder's of 1:08 PM MT, the contract's builder's of 1:44 PM MT.
+- MEASURED on that sha by git: its one parent is rev 184 (bec2703984b0abaf41488967f9e98e6ac9edb883); main c367cc5158ffb162fb0c11c1d3a884822a9460e4 is under it; against main it differs in `work/LAND1.md` and `work/OWED.md` and no other path; against rev 184 in `work/OWED.md` alone; `src/data/MANIFEST.json` is not moved and no stored ride is moved; the trailer check finds no commit without its trailer.
+- MEASURED by the list's own script: 1,103 open rows of 2,124 ids; 11 new rows (O2114 to O2124), 8 rows under another wait (O1036, O1940, O2036, O2041, O2074, O2105, O2107, O2112), none closed. By what a row waits on: nothing 384, the lead 362, another owner 183, not owed 72, Brandon 71, UNKNOWN 29, the data 2.
+- MEASURED, my own list on that sha, nothing beside it on my machine: `npm run parts -- --check` exit 0 (built 248, stand-in 2,061, fallback 1); `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build (the rev moves one file of words).
+- Main is c367cc5158ffb162fb0c11c1d3a884822a9460e4 still and no branch of a trial after T59 is on origin (MEASURED by `git ls-remote` at 1:48 PM MT).
+- NOT PLACED, two things: which rows are the stills of a real main and the row under a boss's bar, two of the three things the lead's mail of 1:30 PM MT names still not ordered of the marks' painter (UNKNOWN, on no row; the third, Chill's pip, is on O2015); and what was asked of the four strips under `pipeline/art/proof` (UNKNOWN, laid on O2078 with that said).
+- MY PICKS in the list, each said in its row: O2114 marked for the first ten minutes by my reading; O2120 not marked until its cause is in; the played check that fails on the pack's sha laid on the standing row O1893 and no new row; O1940 kept open and set on the landing of the contract's builder's sha, since the lead rules nothing on its state.
+- A FAULT OF MY TEXT IN REV 184 MENDED: the hour at which main was read again was written with its date twice, in two lines. A FAULT OF THE DRAFT, caught before any push: one line said the rev lays three mails; the writer was stopped at 1:41 PM MT and run anew on the whole store.
+- NOT IN MY CLONE, each a failed check and not a no: every sha the ten mails newly name. What each holds is read by me on no tree and is STATED in the list by the mail that names it.
+- FREE DISK: fell to 1,295 MB at 1:57 PM MT (MEASURED by df), said to the lead in one line; 1553 MB now, after I removed old scratch files of my own under /tmp, nothing inside .git.
+- NOT DONE: the owners' mails of their rows that wait on nothing (sent next); the work of the landing of the round after T59 (the cut line is 3:00 PM MT by the lead's mail of 1:21 PM MT).
+
 ## Rev 185 being written out: seven mails laid in the draft (1:36 PM MT, Dec 8, 2026)
 
 - MAILS HELD AND LAID in the draft, each saved word for word: the lead's of 1:04 PM, 1:13 PM, 1:21 PM, 1:29 PM and 1:30 PM MT (things 39 to 64), the effects' painter's of 12:59 PM MT, the scene's builder's of 1:08 PM MT.
