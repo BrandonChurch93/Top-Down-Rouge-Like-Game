@@ -1426,7 +1426,7 @@ function wordsNow(): { tick: number; waveS: number; inView: { plain: number; tou
  * painter the register holds for each such look as the form `regular` (as partsOf: nothing of the game is changed).
  * `rideThroughStates` rides on a tick at a time and, from the first tick the level holds a body of such a look, asks
  * the scene its list on EVERY tick THREE times, under the player's Flashing on, reduced and off (the scene's own word:
- * flashingIs; no picture is kept: one is rendered once a second of the rules and thrown away, see the ride). Each draw of such a body is noted by the word of its body (Enemy.tougher of the
+ * flashingIs; no picture is kept: one is rendered every STATES_RENDER_S seconds of the rules and thrown away, see the ride). Each draw of such a body is noted by the word of its body (Enemy.tougher of the
  * state's body with the item's id; of a body the state holds no more, a dying one, the word it carried on the last
  * tick it lived, kept by this page) and by the state its item says:
  *   `flash`      the item carries the flag of a hit (FLAG.flash), the ice not holding it;
@@ -1457,6 +1457,8 @@ const statesWords = new Map<number, boolean>();
 const statesRadius = new Map<number, number>();
 const statesHeld = new Map<number, number>();
 const statesIds = new Map<string, Set<number>>();
+/** The seconds of the rules between two pictures a ride through the states renders and throws away. The page's own. */
+const STATES_RENDER_S = 10;
 /** How many of its draws that went wrong a look names one by one. The page's own. */
 const WRONG_NAMED = 12;
 function statesOf(): { look: string; form: string; first: string; further: string }[] {
@@ -1559,8 +1561,9 @@ function rideThroughStates(untilS: number, sought: StateSought[], nearL: number)
       // Pixi keeps the list of what a draw changed until the next picture is rendered (RenderGroup.onChildUpdate), and
       // the game renders one after every draw. A ride that only draws lets that list grow with every tick: the upright
       // phone's ride of the tougher level died of it (Dec 7, 2026, 5:21 PM MT: "RangeError: Invalid array length" under
-      // LevelView.draw). So once a second of the rules a picture is rendered and thrown away; the notes are the draws'.
-      if (watched % hz === 0) { stage.renderer.render(top); finish(stage); }
+      // LevelView.draw). So every STATES_RENDER_S seconds of the rules a picture is rendered and thrown away (once a
+      // second of the rules cost the upright phone's ride more than the ride itself); the notes are the draws'.
+      if (watched % (STATES_RENDER_S * hz) === 0) { stage.renderer.render(top); finish(stage); }
       // the last draw was made under Flashing on: its items are the ones a still is sought among
       for (const s of sought) {
         for (const seen of statesSeen) {
