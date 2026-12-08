@@ -1,5 +1,110 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 7, 2026, 9:09 PM MT (clock read). THE BLOWS TO COME: the body of EnemiesModule.toldBlows, ONE commit over the cut with the contract's word merged under it: 1c1e8845f34b525ddda462346ad7505e03f27db7
+
+The lead's order of 7:19 PM MT, its correction of 7:20 PM and his rulings of 7:25 PM (on the boss builder's
+J 89: of 157 locks on the bed's 16 rides, 75 stand beside a guard in its tell, and in all 75 the guard has
+laid no hazard, since a card that lays no mark lays its shape on the strike's first tick).
+
+THE LINE, never rebased:
+
+- the cut 4b557790d5103bb5955f4bfdff0d945d3be4b9aa (trial t58);
+- cedc485b96: the contract builder's d1bf5200d02ab418360eda6763724625cb4a85a7 merged (the sha the lead set
+  at 8:06 PM; it holds c8ff551a, named at 7:43 PM, and one commit of text over it). CLEAN, no conflict;
+  trailer. It brings 8 files that are not mine: src/contracts/world.ts, src/sim/contract/README.md,
+  modules.ts, stubs.ts, tests/sim/contract/contract3.test.ts, enemies-told-blows.test.ts,
+  tests/sim/integration/stub-beside-real.test.ts, work/INTEGRATION.md. None by my hand;
+- 1c1e8845f3: MY ONE COMMIT, six files, all mine: src/sim/enemies/frame.ts, index.ts, plunderer.ts,
+  skirmisher.ts, splitter.ts; tests/sim/enemies/told-blows.test.ts (new);
+- this report over it (this file alone).
+
+WHAT IT HOLDS:
+
+- `toldBlows(state, ctx)` in src/sim/enemies/index.ts: for each body of the enemies' (owner 'enemies', not
+  gone, no part) whose stage is the tell of a card that lays no mark: `ownerId` the body's id, `shape` the
+  card's shape at the body's place along the locked bearing (the very call the strike lays it with),
+  `liveAt` the tell's end, `endAt` that plus the card's strike. It reads only.
+- `Hand.told?(state, ctx, e)` in frame.ts (optional): a hand says the blows of its own cards; filled by the
+  Plunderer (Back Kick), the Splitter (Shell Snap) and the Skirmisher's hand (the Single Bolt, and the
+  Toad's Acid Glob by the same hand).
+- THE LIST of the cards that lay no mark, seven, as the data says them (a card whose Tell opens "No ground
+  mark"; the test reads that list from the data and holds it equal to these): the Hook, the Cut-in, the
+  Shield Shove (a regular, a helper, an event's body); the Plunderer's Back Kick; the Splitter's Shell
+  Snap; the Skirmisher's Single Bolt; the Toad's Acid Glob. The elites' hands say no entry: every hurting
+  hazard of src/sim/enemies/elites/play.ts is laid in the phase 'tell' (STATED, by a search alone; that
+  folder is not mine).
+- (a) DEATH: a body that is gone has no entry from that step. HELD against the end: no hazard is laid.
+- (b) A HOLD (a Freeze, a stun: one clock, Enemy.stunUntil): the entry stays, THE THAW COUNTED IN:
+  `liveAt = the tell's end as it stands + the held ticks still to come`, counted from after the enemies'
+  move of the tick, where the boss asks. Asked before that move a held body reads one tick early. Not kept
+  in two cases, as the contract's text says: a second hold makes the blow later than said, a hold cut
+  short sooner (src/sim/boss/lords/frame.ts l.1507). HELD against the hazard laid after the thaw.
+- (c) A HIT and A ROOT change no entry. HELD against the hazard laid in the end. No push moves these
+  bodies through such a tell (planted).
+- THE TWO SHAPES THAT ARE WIDER THAN THE FIRST LIVE TICK (the lead's rulings of 7:25 PM): a LANE (the
+  Cut-in) is the card's whole lane as strikeHazard lays it (the travel trims it to the box behind the body
+  on the same tick); a SHOT is the whole ground one ray's shot crosses from its release to the end of its
+  travel, one entry a ray, so one ownerId may stand more than once. The shot is the lead's WORKING PICK,
+  marked PICK in skirmisher.ts with ENEMIES-behaviours.md l.39.
+
+HELD BY tests/sim/enemies/told-blows.test.ts, 47 tests, RED FIRST (before the body: 46 failed, 1 passed):
+for each of the seven cards the entry against the hazard as laid (shape, liveAt, endAt, ownerId), the
+shape's clause, (a), (b), (c) hit, (c) root; an elite's marked card (Raking Pair) has no entry; an empty
+field an empty list; ONE test at each closer view for the Hook, the Cut-in and the Shield Shove; each ask
+is made twice on a tick and the state's hash is the same before and after; a ride of the real loop (half
+a level) with and without a reader asking every step gives the same checkpoints, with entries read.
+FOUR MUTATIONS, each red, each put back (STATED: probes of my own on the scratch copy, at about 7:35 PM
+MT): no gone check, 7 failed; no thaw count, 7 failed; the shot as its first step's piece, 10 failed; a
+write in the call, the hash check and the ride fail.
+
+MEASURED, alone on 1c1e8845f34b525ddda462346ad7505e03f27db7 (one script, one after the other, niced,
+nothing beside it on my machine, 8:01:31 PM to 8:52:55 PM MT; the tree clean but for the node_modules link):
+
+- tsc --noEmit: exit 0.
+- my list (tests/sim/enemies + tests/sim/director) at the view 0.75: 228 files passed, 6278 passed, 0
+  failed, 1 skipped, 1 todo (716 s). At the view 1.00: 228 files passed, 6276 passed, 0 failed, 1 skipped,
+  1 todo (736 s). The skip and the todo are the old ones (glamour-pair, mark-none); none is new.
+- tests/sim/boss WHOLE at 0.75: 300 files, 295 passed, 5 skipped; 4978 passed, 0 failed, 46 skipped, 10
+  todo (667 s). The skips are that folder's own.
+- npm run build: exit 0, built in 36.88 s.
+- the neighbours I keep (127 files; tests/sim/contract whole among them): 124 files passed, 3 FAILED, 38
+  tests failed, 1056 passed, 1 skipped (876 s). READ TO THE CAUSE: all three are the stored rides, refused
+  on the cut by its data set, word for word "refused (ReplayDataSetError): This replay was made on the
+  data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; the data set here is
+  facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. It is refused and not played."
+  (tests/capture/players-ride.test.ts 26, tests/ui/ride-list.test.ts 6, tests/ui/words-made.test.ts 6).
+  THE CONTROL: the same three files on the cut 4b557790 alone, with nothing of mine (8:53:14 PM to
+  9:07:47 PM MT): 38 failed, 27 passed, and the 38 rows are the same 38 by name (diff empty). The red is
+  the cut's, owed to the ONE recording; not of this commit.
+
+MAIN'S 17 STORED RIDES (6 of replays/, 11 of judged/): on the cut they cannot be played (the refusal
+above), so the measure is on main d84a114ef638213131950148c2f37b699f84ab89 with my five src files laid
+over it and a scratch copy of the contract's line, uncommitted (7:40 PM to 7:55:41 PM MT): tsc 0 there;
+tools/replay.mjs, "17 of 17 replays equal at every checkpoint and at the end", exit 0. TWO THINGS SAID
+PLAINLY: (1) by a slip two plays of the same 17 ran side by side (the first was not stopped as I thought);
+both wrote the same record; the proof is the equality of hashes, no time is claimed of it. (2) The
+index.ts of the commit differs from the one measured there by the PLACE of the method in the object
+alone (moved above a comment that belongs to the next call; 6 lines moved, no line of code changed).
+ALSO MEASURED by a search on 1c1e8845: nothing of src/ outside src/sim/contract calls `toldBlows`, and
+`Hand.told` is called by toldBlows alone; so no ride can move by this sha alone.
+
+DOES NOT MOVE: src/data/MANIFEST.json (not in the diff of my commit; the merge brings none either). No
+ride's hash by this sha. No ride stored, no MANIFEST moved, no sender added (tests/sound/owed.json stands).
+
+PICKS: 212 lines in 25 files of mine (211 before; the one new line is the shot's, skirmisher.ts).
+
+NOT RUN, by name: the whole `npm test`; tests/sim/weapons, tests/sim/rider, tests/sim/integration (but
+the two files of my neighbours' list), tests/scenes, tests/ui, tests/sound, tests/bots, tests/world (but
+the files of that list); tests/sim/boss at the view 1.00; the bed's 16 rides with the boss's reader (the
+boss builder's); a stun apart from a freeze (one clock; the test writes Enemy.stunUntil).
+
+ONE WORD SENT to the contract builder at 8:01 PM MT (my mail said 8:03: a stamp written without a clock
+read, my slip): in (c) "a body stunned ... with the timers as they are now" belongs in (b), since a stun
+is the same hold as a Freeze with the enemies.
+
+FREE DISK: 3,346 MB at 9:08 PM MT. Two fetches by full sha under 4 GB free (c8ff551a, then d1bf5200),
+each a few objects; the lead took 3,397 MB at 7:25 PM with the floor of 1,500 MB.
+
 ## Dec 7, 2026, 2:54 PM MT (clock read). THE TOUGHER TIER OVER THE LANDED MAIN d84a114e, THE TURN TO THE CONTRACT'S WORD DONE: 6251c637812d49084473ed25467557f991990da1
 
 The lead's landing mail of 2:13 PM MT (round T57 on main, d84a114ef638213131950148c2f37b699f84ab89): "merge
