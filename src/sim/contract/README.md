@@ -879,6 +879,17 @@ The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows:
 - Held by `tests/sim/contract/enemies-promised.test.ts` (3 tests; red first by tsc: 5 lines with no such word). The clauses of the count itself (the tell, the birth, the drop) are the enemies' to hold, on their own casts; the director's two caps are the director's.
 - Who does what: the enemies fill it; the director moves its stand-in to it, red first, once the word is on a main.
 
+### A blow that is told and not yet laid: `EnemiesModule.toldBlows` (Dec 7, 2026, 7:36 PM MT; the lead's order of 7:19 PM MT on his ruling of 7:14 PM MT; the signature as the boss builder read it by mail at 7:19 PM MT)
+
+The boss's way-out check counts a guard's blow to come from the first frame of its tell (`ENEMIES-behaviours.md` l.37 and l.39, `ENEMIES-bosses.md` l.144 and l.485). A regular's card that lays no mark in its tell (a Hook, a Cut-in, a Shield Shove) lays its hazard only when the tell ends, so a check that reads `state.hazards` alone does not see it. The word says it before it is laid, so the boss reads no bag of a body's `ai`.
+
+- `toldBlows?(state: State, ctx: Ctx): readonly ToldBlow[]` on `EnemiesModule` and `ToldBlow { ownerId, shape, liveAt, endAt }` (`modules.ts`): for each body of the enemies' (not gone, no part) that stands in the tell of a card whose strike will lay a hurting hazard not yet in `state.hazards`, the very hazard that strike will lay: its maker (`Hazard.ownerId`), its shape, its `liveAt` and its `endAt`.
+- Not in it: a body that moves, strikes or recovers; a body whose card lays its mark in the tell (that hazard stands in the list in the phase `tell`, and an entry would count it twice); a tell that lays nothing that hurts. No such body: an empty list.
+- What befalls a body in its tell (`ENEMIES-behaviours.md` l.28): one that dies has no entry from that step; one that is frozen keeps its entry, with `liveAt` and `endAt` as the strike will then be laid where the enemies can say them on that step, else the timers as they stand (which of the two is the enemies' to say, and is written into the sentence when they have said it); a flinch, a hit or a root changes no entry.
+- Reads only; draws no stream; asked twice on one tick it answers the same. Optional; absent is an empty list. The stub holds none.
+- Held by `tests/sim/contract/enemies-told-blows.test.ts` (4 tests; red first by tsc: 7 lines with no such word). The clauses of the list itself (who is in it, the three of l.28, each against the hazard that is laid in the end) are the enemies' to hold on their own cards; the reading of it in the way-out check is the boss's.
+- Who does what: the enemies fill it; the boss reads it guarded (`blowsOf`), leaving out an entry whose `ownerId` is the fight's own body.
+
 ### A told facing side: the input `face`, `Rider.faceTold` (Dec 4, 2026, 11:49 AM MT; R101, the lead's order of 9:56 AM MT; the screens' builder's yes of 11:39 AM MT to the shape and the names)
 
 `game-plan/GAME-PLAN-systems.md` l.93 (D4): "Option, off by default: on a computer or controller, the mouse or right stick sets the facing for forward weapons only. Everything else still aims itself. When the right stick is let go, facing follows the riding direction again." The settings are `mouse_control_mode` = `face` and `right_stick_facing` (`GAME-PLAN-settings.md` l.49, l.51, l.279). Both ride ONE input.

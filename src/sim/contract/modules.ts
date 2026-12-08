@@ -139,6 +139,24 @@ export interface EnemyHitResult {
   killed: boolean;
 }
 
+/**
+ * A blow that is told and not yet laid: one answer of `EnemiesModule.toldBlows`, the very hazard the strike
+ * will lay when its tell ends, said before it stands in `state.hazards`.
+ */
+export interface ToldBlow {
+  /** The id of the body whose card it is: the very number `Hazard.ownerId` of its strike's hazard will hold. */
+  ownerId: number;
+  /**
+   * The very shape that hazard will be laid with (`Hazard.shape` on its first live tick), by the origin and
+   * the bearing the tell locked.
+   */
+  shape: HazardShape;
+  /** The very `Hazard.liveAt` that hazard will be laid with: the tick the tell ends. */
+  liveAt: Tick;
+  /** The very `Hazard.endAt` that hazard will be laid with: it hurts from `liveAt` up to and not on `endAt`. */
+  endAt: Tick;
+}
+
 /** What the director or the boss asks of the enemies module. */
 export interface SpawnRequest {
   /** The catalogue's id of the body (`enemy_la1_boar_raider`), never its shown name (revision 1). */
@@ -714,6 +732,40 @@ export interface EnemiesModule {
    * director reads this word and no bag of a body's `ai`.
    */
   promisedBirths?(state: State): number;
+  /**
+   * The blows that are told and not yet laid (the lead's order of Dec 7, 2026, 7:19 PM MT, on his ruling of
+   * 7:14 PM MT that the boss's way-out check counts a guard's blow to come from the first frame of its tell;
+   * ENEMIES-behaviours.md l.37, "On its first frame lock the origin, facing vector and endpoint"; l.39,
+   * "checking swept travel against solids and hazard start/end times, through the latest scheduled hit";
+   * ENEMIES-bosses.md l.144, "Every tell leaves a way out the player can see"; l.485, "none may cut off the
+   * rider's way out"), for the boss: one `ToldBlow` for each body of the enemies' (owner 'enemies', not gone, no part)
+   * that on this tick stands in the tell of a card whose strike will lay a hurting hazard that is NOT in
+   * `state.hazards` yet (a card that lays no mark in its tell: a regular's Hook, Cut-in, Shield Shove).
+   * Each answer is the very hazard the strike will lay: its maker, its shape, its `liveAt` and its `endAt`.
+   * WHO IS NOT IN IT, with no entry and never an empty place in the list: a body that moves, strikes or
+   * recovers; a body in the tell of a card that lays its mark (its hazard stands in `state.hazards` in the
+   * phase 'tell' and is read there: an entry would count it twice); a tell that lays nothing that hurts (a
+   * rally, a summon's cue). With no such body the answer is an empty list.
+   * WHAT BEFALLS A BODY IN ITS TELL (ENEMIES-behaviours.md l.28; the lead's word of 7:20 PM MT):
+   *  (a) "death cancels the tell and removes the mark": a body that dies in its tell has no entry from that
+   *      step;
+   *  (b) "Freeze on a regular or elite pauses the body and its clocks, including warning fill and attack
+   *      poses": a body frozen in its tell KEEPS its entry, the shape by the locked origin and bearing,
+   *      `liveAt` and `endAt` as the strike will then be laid where the module can say them on that step
+   *      (the thaw's time counted in), else the timers as they stand. Which of the two the enemies give is
+   *      theirs to say, and is written here when they have said it: a reader that takes a frozen body's
+   *      blow as live earlier than it can be refuses a way out that is open, one that takes it as live
+   *      later than it will be passes a way that is shut;
+   *  (c) "A normal flinch does not cancel or aim a strike", "Root stops a regular or elite's travel, not
+   *      its tell": a flinch, a hit or a root changes no entry. A body stunned or pushed in its tell
+   *      answers what the strike would lay from where it stands now, with the timers as they are now.
+   * Reads only: it writes nothing of the state, lays nothing, draws from no stream, and answers the same
+   * asked twice on one tick. The boss asks it in its own step, after `enemies.move` of that tick, and
+   * leaves out an entry whose `ownerId` is the fight's own body.
+   * Optional as every call added after the first contract; absent is an empty list: a module with no such
+   * card holds no word, and the stub holds none. The boss reads this word and no bag of a body's `ai`.
+   */
+  toldBlows?(state: State, ctx: Ctx): readonly ToldBlow[];
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */
