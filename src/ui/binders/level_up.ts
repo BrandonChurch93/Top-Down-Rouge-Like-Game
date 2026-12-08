@@ -769,6 +769,39 @@ function layPaint(elements: LayoutElement[]): void {
 /** The word of a filled pip's state in the hand's files (src/ui/bind.ts `setPips`). */
 const FILLED = 'filled';
 
+/** The devices whose caps a button of the prompt holds, as the build's files name them: `<button> cap keys`, `<button> cap pad` (pipeline/compose/moments/banish_confirm.py). */
+const CAP_DEVICES = ['keys', 'pad'] as const;
+const capName = (button: LayoutElement, by: (typeof CAP_DEVICES)[number]): string => `${button.name} cap ${by}`;
+/** The button Back acts as, by its words' key (game-plan/SCREENS-run.md l.1051: "Back (`Escape`, controller `B`, Android Back ...) activates `Cancel`"). */
+const BACK_BUTTON = 'run.card.cancel';
+/**
+ * THE CAPS OF THE PROMPT'S TWO BUTTONS (the lead's order of Dec 7, 2026, 9:45 PM MT: "the Banish panels caps
+ * binder over the landed pieces, as ruled before (Esc on CANCEL and Enter on BANISH with keys; with a
+ * controller the buttons the game binds for Back and for confirm)"; his ruling of Dec 6, 10:23 PM MT: "CANCEL
+ * the cap of Back always, BANISH the cap of the confirm key only in focus"; "by the finger no cap is drawn").
+ * The pieces are the second screens helper's, laid in the build's files of the prompt (his rev 85adbeb7): each
+ * button holds a cap of the keyboard and a cap of the controller, of which this shows one or none and works out
+ * nothing else: by the fact the app says (`RunFacts.promptCaps`), the cap of the device that leads on Back's
+ * button, and on any other button only while the ring stands on it. A button on which no cap stands gives up
+ * the room its file kept for one (`pad`), and its word stands in the middle of the whole plate, as the
+ * composer lays a button whose sample shows none; beside a cap shown, the word's room ends at the cap by the
+ * composing's own rule (src/ui/strip-words.ts `capRooms`), with the file's room or without. A file that holds
+ * no caps (the two phones) is left as it is.
+ * PICK (game-plan/GAME-PLAN-settings.md l.309: "controller `A` Confirm and `B` Back stay fixed in menus"; l.303,
+ * the keys that can be remapped, name neither Back nor the confirm): the letters on the caps are the file's
+ * own (Esc, Enter, B, A), and none is set here. The app tells no make of controller apart (the Remap view
+ * shows one set of caps): a controller's caps are the file's A and B whatever is attached.
+ */
+function bindCaps(panel: LayoutElement[], caps: RunUiFacts['promptCaps']): void {
+  for (const button of each(panel)) {
+    const held = (button.children ?? []).filter((kid) => CAP_DEVICES.some((by) => kid.name === capName(button, by)));
+    if (held.length === 0) continue;
+    const led = caps === null || caps === undefined || (button.text_key !== BACK_BUTTON && button.text_key !== caps.on) ? null : capName(button, caps.by);
+    for (const cap of held) { if (cap.name === led) delete cap.hidden; else cap.hidden = true; }
+    if (!held.some((cap) => cap.name === led)) delete button.pad;
+  }
+}
+
 /** The layer a file of the Banish prompt lays between its hand and its panel, by its word in a layout file (src/data/ui/styles.json `dim_layer_panel`). */
 const PANEL_DIM = 'panel';
 /**
@@ -793,6 +826,7 @@ function bindBanish(elements: LayoutElement[], ctx: BindContext & { state: NonNu
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   // The panel's own picture is the item's (src/ui/item-art.ts `showItem`; the rules ask for no fallback, exact-rules C4).
   if (c.item !== null) for (const el of each(elements.slice(hand.length))) showItem(el, c.item);
+  bindCaps(elements.slice(hand.length), (ctx.ui as RunUiFacts).promptCaps);
 }
 /**
  * The hand bound as `bind` binds it, and what the fitting of each card shown came to, in the cards' order. `tell`

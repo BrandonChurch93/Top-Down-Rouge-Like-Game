@@ -22,6 +22,7 @@ import { each } from '../../src/ui/bind';
 import { bind } from '../../src/ui/binders/level_up';
 import { BUILT } from '../../src/ui/binders/remap_keys';
 import type { RunUi } from '../../src/ui/flow';
+import type { Item } from '../../src/ui/compose';
 import type { LayoutElement } from '../../src/ui/layouts';
 import type { RunFacts } from '../../src/ui/run-moments';
 import tailPlates from '../../src/ui/tail-plates.json';
@@ -48,6 +49,8 @@ const KEY_CAPS = (tailPlates as unknown as { caps: string[] }).caps;
 const capName = (button: LayoutElement, by: Device): string => `${button.name} cap ${by}`;
 const capsOf = (button: LayoutElement): LayoutElement[] => (button.children ?? []).filter((kid) => DEVICES.some((by) => kid.name === capName(button, by)));
 const shown = (el: LayoutElement): boolean => el.hidden !== true;
+/** The kit's part a composed thing is drawn by; null for a word and for a thing of no part. */
+const partOf = (it: Item): string | null => (it.kind === 'text' || it.piece === undefined ? null : it.piece.part);
 const button = (elements: LayoutElement[], key: string): LayoutElement => {
   const found = [...each(elements)].filter((el) => el.text_key === key).pop();
   if (found === undefined) throw new Error(`no button of ${key}`);
@@ -131,10 +134,10 @@ describe('the caps of the Banish prompt, by the device and the ring', () => {
         const el = button(elements, key);
         const word = items.filter((it): it is Word => it.kind === 'text' && it.alpha > NONE && it.text.toUpperCase() === words(key).toUpperCase()).pop();
         expect([of.name, caps, key, word !== undefined]).toEqual([of.name, caps, key, true]);
-        const plate = items.filter((it) => it.kind !== 'text' && it.piece !== undefined && it.piece.part === el.part && holds(it.rect, word!.rect)).pop();
+        const plate = items.filter((it) => partOf(it) === el.part && holds(it.rect, word!.rect)).pop();
         expect([of.name, caps, key, plate !== undefined]).toEqual([of.name, caps, key, true]);
-        const drawn = items.filter((it) => it.kind !== 'text' && it.alpha > NONE && it.piece !== undefined && KEY_CAPS.some((cap) => it.piece!.part.startsWith(cap)) && holds(plate!.rect, it.rect));
-        expect([of.name, caps, key, drawn.map((it) => it.piece!.part)]).toEqual([of.name, caps, key, capsOf(el).filter(shown).map((cap) => cap.part)]);
+        const drawn = items.filter((it) => partOf(it) !== null && it.alpha > NONE && KEY_CAPS.some((cap) => partOf(it)!.startsWith(cap)) && holds(plate!.rect, it.rect));
+        expect([of.name, caps, key, drawn.map(partOf)]).toEqual([of.name, caps, key, capsOf(el).filter(shown).map((cap) => cap.part)]);
         const block = blockOf(word!, el, linesOf(word!, el, of.file)).rect;
         expect([of.name, caps, key, within(block, plate!.rect)]).toEqual([of.name, caps, key, true]);
         for (const cap of drawn) {
