@@ -5,7 +5,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
-## KIT 115: KIT 114 AND THE SECOND SCREENS HELPER'S 50290fbc IN ONE SHA, MAIN 17fae168 UNDER IT (written 2:35 AM MT by the clock, Dec 8, 2026); measured on 97b09b797df73493b499247cf40a3254f747faae; the head adds this report alone
+## KIT 115: KIT 114 AND THE SECOND SCREENS HELPER'S 50290fbc IN ONE SHA, MAIN 17fae168 UNDER IT (written 2:34 AM MT by the clock, Dec 8, 2026); measured on 97b09b797df73493b499247cf40a3254f747faae; the head adds this report alone
 
 FIRST LINES. (1) `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in and was run on the measured sha: no test of `npm test` holds the base table. (2) WHICH MAIN: 17fae1689f179d3a9914e6574024154ef6e00274 (round T58), which came in under the second screens helper's 50290fbc3f22b1b70541ec2dcf77db7af04b2a14. (3) NOTHING IS GENERATED, no take, no model called; no picture and no file of the pack changes. (4) THE ORDER (the lead, 1:57 AM MT): "ONE sha, KIT 115: KIT 114 ef576859 with the second helpers 50290fbc merged in (git merge --no-ff, never rebased ...), main 17fae168 under it ... That sha takes the place of KIT 114 and of 50290fbc in my layout of the round after".
 
