@@ -544,6 +544,45 @@ describe('Flashing (rule 11)', () => {
   });
 });
 
+describe('Flashing turned on in mid show (rule 11; the lead\'s rulings of Dec 7, 2026, 6:36 PM and 7:14 PM MT)', () => {
+  for (const count of COUNTS) {
+    it(`a plain chest of ${count}, turned on at each of its steps: the lights that rise from that step on and none before it; no moment, cue, gold, ray or end moves`, () => {
+      const whole = plain(count);
+      expect(whole.flashes.length).toBeGreaterThan(0);
+      for (let at = 0; at <= whole.steps; at++) {
+        const s = plain(count, { flashingAt: at });
+        expect(s.flashes, `turned on at step ${at}`).toEqual(whole.flashes.filter((f) => f >= at));
+        expect({ ...s, flashes: whole.flashes }, `turned on at step ${at}`).toEqual(whole);
+      }
+    });
+
+    it(`a plain chest of ${count}, turned on in mid show and then skipped, or calmed: the list is cut as the whole one is`, () => {
+      const whole = plain(count);
+      const lit = whole.flashes[0]!;
+      const cut = whole.flashes[whole.flashes.length - 1]! + 1;
+      for (const then of [{ skipAt: cut }, { reduceMotion: true, reduceMotionAt: cut }] as const) {
+        expect(plain(count, { ...then, flashingAt: lit + 1 }).flashes).toEqual(plain(count, then).flashes.filter((f) => f > lit));
+        expect(plain(count, then).flashes).toContain(lit);
+      }
+    });
+  }
+
+  it('with no step named, or null, the list is whole: Flashing stood so as the part began', () => {
+    expect(plain(MOST, { flashingAt: null })).toEqual(plain(MOST));
+    expect(PLAIN).not.toHaveProperty('flashingAt');
+  });
+
+  it('with Flashing not on the step is nothing: no flash and no rays', () => {
+    const off = plain(MOST, { flashing: false });
+    expect(off.flashes).toEqual([]);
+    for (let at = 0; at <= off.steps; at++) expect(plain(MOST, { flashing: false, flashingAt: at })).toEqual(off);
+  });
+
+  it('a step that is none stops by name', () => {
+    for (const bad of [-1, 1 / 2, Number.NaN]) expect(() => plain(MOST, { flashingAt: bad }), String(bad)).toThrow(/Flashing was turned on at/);
+  });
+});
+
 describe('the count\'s loop and what ends it (rules 3, 4, 8 and 10; the data\'s ends of the row)', () => {
   const sameCue = (a: Cue, b: Cue): boolean => a.trigger === b.trigger && a.key === b.key;
   /** The ends of the loop by the plan's name of its row: the data's lines that end it, as senders' words. */
