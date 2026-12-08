@@ -88,8 +88,13 @@ Shock; the row of five) but for the top of the first band of the third. NOT LOOK
 WHAT A FRESH EYE WOULD FAULT (the painter's eye on that sheet; kinds of kit/FAULTS.md):
 - visible seam or edge: at 16 px a gap of 4 px between Burn and Chill beside gaps of 3, in all three rows of
   the sheet; at 24 px with whole a gap of 4 beside gaps of 5. Not caught at true size by my eye.
-- blurry where it should be sharp: as now at 16 px Shock is soft where it stands half a pixel off (five times
-  larger its arms are grey and a pixel thicker); on whole pixels of either word it is as alone.
+- blurry where it should be sharp: as now at 16 px a mark between two pixels is a shade softer than alone
+  (five times larger, in the row of five, Shock's arms a shade greyer); on whole pixels of either word it is as
+  alone. The worst case proved, Shock half a pixel off in the row Bleed, Rot, Shock, is not drawn on the sheet.
+  CORRECTED 4:20 AM (clock read; a fault of mine in the sha handed, 94be2462): I had written "grey and a pixel
+  thicker" of what the sheet does not show. The sheet was made again with its faults under it (918x3342, still
+  uncommitted and unmailed); LOOKED AT WHOLE at true size before the wording of this one line was changed, the
+  last making NOT looked at again (the pictures are the same stills; the words of one line differ).
 - flicker or pop, NOT SHOWN: the price of steps is in motion alone; no motion is made.
 
 PICKS (mine; dev alone):
