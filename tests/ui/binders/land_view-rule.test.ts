@@ -85,6 +85,15 @@ function closedOver(pane: Pane): number {
   const rule = kids(pane).filter((k) => k.name === 'block rule' && k.box![TOP]! >= foot).sort((x, y) => x.box![TOP]! - y.box![TOP]!)[NONE]!;
   return Math.min(...kids(pane).filter((k) => k.box !== undefined && k.hidden !== true && k !== rule && k.box[TOP]! >= footOf(rule)).map((k) => k.box![TOP]!)) - top;
 }
+/**
+ * How far one box of such a pane stands higher: what stood over the row keeps its place (the line of a level
+ * won stands over it in the build's file of a cleared level that holds a weapon), what stood under it moves up.
+ */
+function closedFor(pane: Pane, el: LayoutElement): number {
+  const row = kids(pane).filter((k) => isFound(k) && k.box !== undefined);
+  if (row.length === NONE || el.box === undefined) return NONE;
+  return el.box[TOP]! < Math.min(...row.map((k) => k.box![TOP]!)) ? NONE : closedOver(pane);
+}
 
 describe('the land rule\'s name on the level panel', () => {
   // The table of widths is a chunk of its own (src/ui/own-words.ts): nothing is measured until it has come.
@@ -162,7 +171,7 @@ describe('the land rule\'s name on the level panel', () => {
             const before = kids(paneWas)[at]!;
             if (k === el || k.box === undefined || k.hidden === true || !overBosses(paneWas, before)) return;
             const under = before.box![TOP]! >= footOf(was);
-            expect(k.box[TOP], `${what}: ${k.name}`).toBeCloseTo(before.box![TOP]! - up + (under ? by : NONE));
+            expect(k.box[TOP], `${what}: ${k.name}`).toBeCloseTo(before.box![TOP]! - closedFor(paneWas, before) + (under ? by : NONE));
             expect(k.box[TALL], `${what}: ${k.name}`).toBeCloseTo(before.box![TALL]!);
           });
           expect(pane.box, `${what}: the pane's own box`).toEqual(paneWas.box);
@@ -193,8 +202,8 @@ describe('the land rule\'s name on the level panel', () => {
           const [pane, paneWas] = [paneOf(paged(of, code, lv.level)), paneOf(shown(of.file.elements, code, lv.level))];
           // What the page shows over the bosses, each box higher by the room a found weapon's row closed.
           const kept = kids(paneWas).map((k, at) => overBosses(paneWas, k) && kids(pane)[at]!.hidden !== true);
-          const over = (p: Pane, up: number): unknown => JSON.parse(JSON.stringify(kids(p).filter((_k, at) => kept[at]).map((k) => ({ ...k, box: k.box!.map((n, i) => (i === TOP ? n - up : n)) }))));
-          expect(over(pane, NONE), `${of.name}, ${code} level ${lv.level}`).toEqual(over(paneWas, closedOver(paneWas)));
+          const over = (p: Pane, up: (k: LayoutElement) => number): unknown => JSON.parse(JSON.stringify(kids(p).filter((_k, at) => kept[at]).map((k) => ({ ...k, box: k.box!.map((n, i) => (i === TOP ? n - up(k) : n)) }))));
+          expect(over(pane, () => NONE), `${of.name}, ${code} level ${lv.level}`).toEqual(over(paneWas, (k) => closedFor(paneWas, k)));
         }
       }
     }

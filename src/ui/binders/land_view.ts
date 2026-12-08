@@ -327,13 +327,21 @@ export function frontierOf(view: Pick<LandView, 'land' | 'cleared'>): number {
   return all.find((n) => !view.cleared.includes(n)) ?? all.length + 1;
 }
 export const isOpenLevel = (view: LandView, level: number): boolean => levelsOf(view.land).includes(level) && (view.open === true || level <= frontierOf(view));
+/** The composed moments of the Land view: the three of the planning, and the build's two of a level that holds a weapon. */
+export type LandMoment = 'level_cleared' | 'level_open' | 'level_locked' | 'level_cleared_found_not_approved' | 'level_open_found_not_approved';
 /**
  * The composed moment of a view: a level won shows `menu.land.cleared`; the level to win next does not; a
  * level past it shows the lock line in START's place (game-plan/SCREENS-menus.md l.581, LR243).
  */
-export function momentOf(view: LandView): 'level_cleared' | 'level_open' | 'level_locked' {
-  if (view.cleared.includes(view.level)) return 'level_cleared';
-  return isOpenLevel(view, view.level) ? 'level_open' : 'level_locked';
+export function momentOf(view: LandView): LandMoment {
+  // A level that holds a weapon to find is shown on the files that hold its row (game-plan/GAME-PLAN-text.md
+  // l.430: "on every level that holds one"): the locked moment's files hold it; of an open and of a cleared
+  // level the build composed its own (pipeline/compose/moments/land_view.py, not approved; the lead's ruling
+  // of Dec 8, 2026, 5:56 AM MT). Which level holds one is the rules' reveal schedule (exact-rules E1).
+  const holds = REVEAL_SCHEDULE.some((r) => r.level === levelName(view.land, view.level));
+  if (view.cleared.includes(view.level)) return holds ? 'level_cleared_found_not_approved' : 'level_cleared';
+  if (!isOpenLevel(view, view.level)) return 'level_locked';
+  return holds ? 'level_open_found_not_approved' : 'level_open';
 }
 
 /** The control of a seal: the id its name gives it (src/ui/compose.ts, controlId). */

@@ -265,6 +265,23 @@ describe('the found weapon row of the land panel', () => {
     console.log(`land_view-found: ${FREED.length} open and cleared panels of a level that holds a weapon read, on the moments ${[...new Set(FREED.map((l) => l.of.moment))].join(' and ')}`);
   });
 
+  it('the files of the open and of the cleared level that holds a weapon are the locked moment\'s files but for the panel\'s rows and START: one lane, one fog, one header, whichever seal is picked', () => {
+    // The binder lays the save's lane over a file's own (bindLane); a file composed for another level to win
+    // would show another fog and another way when the player picks another seal.
+    const free = HELD.filter((of) => !LOCKED.includes(of));
+    expect(free.length).toBeGreaterThan(NONE);
+    for (const of of free) {
+      const twin = LOCKED.find((l) => l.family === of.family && l.size === of.size)!;
+      expect(twin, of.name).toBeDefined();
+      const theirs = new Map(twin.file.elements.map((el) => [el.name, el]));
+      const shared = of.file.elements.filter((el) => el.name !== ROWS && theirs.has(el.name));
+      for (const el of shared) expect(JSON.stringify(el), `${of.name}: ${el.name}`).toBe(JSON.stringify(theirs.get(el.name)));
+      // All of the file but its rows and START is shared, every seal among it.
+      expect(of.file.elements.filter((el) => el.name !== ROWS && !theirs.has(el.name)).map((el) => el.text_key), of.name).toEqual([START]);
+      expect(shared.filter((el) => el.state !== undefined).length, of.name).toBe(twin.file.elements.filter((el) => el.state !== undefined).length);
+    }
+  });
+
   it('(b) the open and the cleared panel show their seal\'s badge too, where the lane lays one on the level\'s seal', () => {
     const misses: string[] = [];
     let seen = NONE;

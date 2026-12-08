@@ -65,6 +65,8 @@ const clockFrom = (name: Boxed, clock: Boxed, under: boolean): number => clock.b
 
 interface Laid { of: Carried; what: string; land: string; level: number; pane: Pane; was: Pane }
 const LAID: Laid[] = [];
+/** The files whose composer left room past their last row, each with how much. */
+const PAST: string[] = [];
 
 describe('the level panel\'s rows composed to the level\'s own words', () => {
   // The table of widths is a chunk of its own (src/ui/own-words.ts): nothing is measured until it has come.
@@ -86,7 +88,12 @@ describe('the level panel\'s rows composed to the level\'s own words', () => {
     expect(LAID.length).toBe(FILES.length * levels.reduce((sum, land) => sum + land.levels.length, NONE));
     for (const of of FILES) {
       const pane = paneOf(of.file.elements);
-      expect(pane.content_h, of.name).toBe(Math.max(pane.box[TALL]!, endOf(pane)));
+      // A file's pane ends where its rows end or at its own foot; the composer may leave a few points past the
+      // last row where the list scrolls (the cut of the window at the list's end), less than the lowest row.
+      const past = pane.content_h! - Math.max(pane.box[TALL]!, endOf(pane));
+      expect(past, of.name).toBeGreaterThanOrEqual(NONE);
+      expect(past, of.name).toBeLessThan(Math.min(...kids(pane).flatMap((k) => (k.box === undefined || k.text_key === undefined ? [] : [k.box[TALL]!]))));
+      if (past > NONE && !PAST.some((p) => p.startsWith(of.name))) PAST.push(`${of.name} ${past}`);
       expect(names(pane).length, of.name).toBeGreaterThan(ONE);
       for (const el of names(pane)) {
         const need = needOf(el, of.file)!;
