@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 174 in the making (4:02 AM MT, Dec 8, 2026): NOT HANDED IN
+
+- WHAT IT WILL HOLD (the store is patched, MEASURED by the patch's asserts on main 17fae168, no fetch; nothing is committed): the enemies' builder's mail of 3:43 AM MT and his reading of his rows in his report on main (`work/reports/enemies_builder.md`, the section of l.428), each row read by me against a named test of main at its lines: ten rows close (O1868, O1527, O1560, O1528, O1192, O1155, O1421, O649, O642, O1863); four go under another wait (O1850, O1380, O481, O1164); two pass to another owner (O1882 to the land rules' builder, O1514 to the lords' builder); one new row, O2022, under the elites' builder; eleven rows keep their wait with his word laid on them.
+- STILL TO LAY before the commit: the lead's rulings of 4:01 AM MT on my two questions of rev 173 (both picks stand, no new row), the third screens' helper's mail of 4:03 AM MT on O1788, and the first rows of the narrower cut owed by row O2010.
+- THE LEAD'S WORD OF 4:01 AM MT (STATED by his mail): rev 173 a1319607 is taken for the round after the one on trial.
+- NOT RUN: anything. No test of mine is running; free disk 1,403 MB at 4:00 AM MT (MEASURED by `df -m`).
+
 ## OWED rev 173, the reading by hand, the second measure, the lead's rulings of 3:07 AM and 3:33 AM MT and three owners' mails (3:48 AM MT, Dec 8, 2026): HANDED IN
 
 - THE SHA: `agent/phase2-map` a13196071ef395c3b78e65373fe575671bdf5dd3, pushed 3:47 AM MT, Dec 8 (clock read; MEASURED by `git ls-remote` after the push), handed in by mail to the lead after the push, the clock reading 3:48 AM MT before the mail. One commit over rev 172 fbb322fc; `work/OWED.md` alone (MEASURED by `git diff --name-only HEAD^ HEAD`); main 17fae168 under it, no merge, no fetch of a branch since 2:21 AM MT; `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored. The block under this one, of 3:19 AM MT, is superseded: its counts were of the store before the lead's mail of 3:33 AM MT.
