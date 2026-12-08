@@ -1891,9 +1891,14 @@ export class ScreenPainter {
    * register, the word stands on no such plate, or a seat the layout itself lays in that plate.
    * `to`: where the room after the rule ends, the inner rim of the plate's face at its right (src/ui/strip-words.ts
    * `faceEnds`); null where the table tells no face of the plate.
-   * `clearTo`: how far right the face is clear of what is painted on it (a rivet, a stud) in EVERY row from `top`
+   * `clearTo`: how far right the face is clear of what is painted ON it (a rivet, a stud) in EVERY row from `top`
    * to `foot` (src/ui/strip-words.ts `paintedClear`, read a row at a time: a rivet stands in a few of a word's
-   * rows, and the middle one of them does not tell it); null where the table tells no rows of the face.
+   * rows, and the middle one of them does not tell it), no end where nothing is painted on it in those rows;
+   * null where the table tells no rows of the face. A thing painted on the face is told from the plate's own
+   * shape (a cut corner, where the face narrows to its top and its foot and nothing is painted): a row where the
+   * face ends further in than in a row above it AND in a row below it, by more than the seat's own rule is thick
+   * (the grain of the table's reading is finer than that). The shape is read past the ends the plate is drawn in
+   * slices by, where `faceAt` tells the whole face's end, which is no row's.
    */
   private seatUnder(item: Item & { kind: 'text' }, items: readonly Item[], at: number): SeatUnder | null {
     const of = seatOf(this.kit.register);
@@ -1911,12 +1916,29 @@ export class ScreenPainter {
     const drawn = lay(this.kit.register, plate.piece, on);
     const face = paintedClear(drawn, on, { kind: 'plate', left: 0, right: 0 });
     const faceAt = face !== null && face.kind === 'plate' ? face.faceAt : undefined;
+    const laid = seatIn(on, of, HAIR_PX);
+    const whole = 'cut' in drawn ? paintedClear({ ...drawn, cut: { left: Number.POSITIVE_INFINITY, right: Number.POSITIVE_INFINITY } }, on, { kind: 'plate', left: 0, right: 0 }) : null;
+    const shapeAt = whole !== null && whole.kind === 'plate' && whole.faceAt !== undefined ? whole.faceAt : faceAt;
+    const first = Math.floor(on.y);
+    let painted: boolean[] | null = null;
+    const paintedOn = (): boolean[] => {
+      if (painted !== null) return painted;
+      const shape: number[] = [];
+      for (let row = first; row < on.y + on.height; row += 1) shape.push(on.x + on.width - shapeAt!(row - on.y, row + 1 - on.y).right);
+      const above: number[] = [];
+      const below: number[] = new Array<number>(shape.length);
+      shape.forEach((end, i) => above.push(i === 0 ? end : Math.max(above[i - 1]!, end)));
+      for (let i = shape.length - 1; i >= 0; i -= 1) below[i] = i === shape.length - 1 ? shape[i]! : Math.max(below[i + 1]!, shape[i]!);
+      painted = shape.map((end, i) => Math.min(above[i]!, below[i]!) - end > laid.rule.width);
+      return painted;
+    };
     const clearTo = faceAt === undefined ? null : (top: number, foot: number): number => {
       let end = Number.POSITIVE_INFINITY;
-      for (let row = Math.floor(top); row < foot; row += 1) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
+      const rows = paintedOn();
+      for (let row = Math.floor(top); row < foot; row += 1) if (rows[row - first] === true) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
       return end;
     };
-    return { of, plate, laid: seatIn(on, of, HAIR_PX), to: faceEnds(drawn, on)?.right ?? null, clearTo };
+    return { of, plate, laid, to: faceEnds(drawn, on)?.right ?? null, clearTo };
   }
 
   /**
@@ -1984,14 +2006,14 @@ export class ScreenPainter {
     const size = item.sizePx * text.scale.y;
     const ink = item.lines === 1 ? wordInk(item.text, size, item.weight) : null;
     const lean = ink === null ? 0 : (ink.left - ink.right) / 2;
-    // NO INK ON A RIVET (the same order): where the line's ink, set in that room's middle, would end on what is
-    // painted on the face in its rows, the room ends where the face is clear in them: the rivet is a picture on
-    // the word's plate, and the word stands in the middle of the room it leaves (the lead's ruling (C) of Dec 7,
-    // 2026). Its rows: those of the body of its capitals (`rowsAfter`).
+    // THE RIVET ENDS THE ROOM AT EVERY TEXT SIZE (the lead's ruling of Dec 8, 2026, 1:54 AM MT, (b): "on a plate
+    // whose face bears a picture in the rows of the word (ruling (C) at 100, 125 and 150 alike, one rule and no
+    // case by size)"): where a thing is painted on the face in the line's rows, the room ends where the face is
+    // clear of it in them, and the line stands in the middle of the room it leaves. Its rows: those of the body
+    // of its capitals (`rowsAfter`). A line that room does not hold at its size stays in the room to the face's end.
     const rows = this.rowsAfter(item, text);
     const clear = on.clearTo?.(rows.top, rows.foot) ?? to;
-    const inked = width - (ink === null ? 0 : ink.left + ink.right);
-    if (clear < to && (from + to + inked) / 2 > clear && width <= clear - from) return { to: clear, lean };
+    if (clear < to && width <= clear - from) return { to: clear, lean };
     return { to, lean };
   }
 
