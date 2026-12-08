@@ -49,16 +49,28 @@ const carriedFor = (file: Pick<LayoutFile, 'shape' | 'text_scale'>): Carried | u
 export const holdsFirstChestLesson = (file: Pick<LayoutFile, 'shape' | 'text_scale'>): boolean => carriedFor(file) !== undefined;
 
 /**
+ * Where the lesson's plate stands on a file of the show: as far from Skip as the planning composed it. Null
+ * where none is carried for the file or it holds no Skip with a box. The chest's foot line reads it too
+ * (src/ui/binders/chest.ts, `footOn`): the chest ends clear of the plate's place, the lesson standing or not.
+ */
+export function firstChestLessonBox(file: Pick<LayoutFile, 'shape' | 'text_scale'>, skip: LayoutElement | undefined): number[] | null {
+  const carried = carriedFor(file);
+  if (carried === undefined || skip === undefined || skip.box === undefined) return null;
+  const at = carried.plate.box!;
+  return [skip.box[X]! + at[X]! - carried.skip[X]!, skip.box[Y]! + at[Y]! - carried.skip[Y]!, at[W]!, at[H]!];
+}
+
+/**
  * Lay the lesson's plate over Skip on a file of the show: as far from Skip as the planning composed it, on
  * the page's top, pinned as Skip is. Returns the plate, or null where none is carried for the file or Skip
  * does not stand on its page.
  */
 export function layFirstChestLesson(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, skip: LayoutElement | undefined): LayoutElement | null {
   const carried = carriedFor(file);
-  if (carried === undefined || skip === undefined || skip.box === undefined || !elements.includes(skip)) return null;
+  const box = firstChestLessonBox(file, skip);
+  if (carried === undefined || box === null || skip === undefined || !elements.includes(skip)) return null;
   const plate = structuredClone(carried.plate);
-  const at = plate.box!;
-  plate.box = [skip.box[X]! + at[X]! - carried.skip[X]!, skip.box[Y]! + at[Y]! - carried.skip[Y]!, at[W]!, at[H]!];
+  plate.box = box;
   if (skip.pin !== undefined) plate.pin = skip.pin;
   elements.push(plate);
   return plate;

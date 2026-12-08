@@ -58,7 +58,8 @@ const OUTSIDE_UNDER = 3;
  * icon's own, enlarged: its middle moves by a rounding). */
 const NEAR = 2;
 
-const made = build(ROOT) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 const parts = made.register.parts;
 const picture = (name: string): Img => decodePng(Buffer.from(made.files.get(parts[name]!.file)!), parts[name]!.file) as Img;
 const at = (img: Img, x: number, y: number): [number, number, number, number] => {

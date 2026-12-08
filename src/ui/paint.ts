@@ -1204,9 +1204,35 @@ function inBox(rect: Rect, ground: Radial | Wash): string {
 /** The name a fading ground's picture goes by among what a painter has laid. */
 export const GLOW = 'glow';
 
-/** What a painter has laid, in its order, with the things a fading row's holder keeps in the holder's place. */
+/**
+ * A MOVE OF WHAT THE PAINTER LAID (`ScreenPainter.move`; the lead's order of Dec 6, 2026, 10:49 PM MT, the
+ * treasure show's seam): everything laid of the depth `depth` (a binder's name, `Composed.depths`) is scaled by
+ * `sx`, `sy` about the point `about` of the picture, then moved by `dx`, `dy`, and drawn at `alpha` of its own
+ * light. The shape of src/ui/chest-show-look.ts `ChestShowMove`; the painter reads no drawer.
+ */
+export interface Move { depth: string; about: { x: number; y: number }; sx: number; sy: number; dx: number; dy: number; alpha: number }
+
+/**
+ * The holder of what the painter laid of one depth that moves: it stands on the painter's root in the place of
+ * the depth's items, in their order, and is the one thing a move touches. With no move it stands as laid.
+ */
+export class Moved extends Container {
+  constructor(readonly depth: string) {
+    super();
+    this.label = `moved:${depth}`;
+  }
+  /** As the move says: scaled about its point, then moved, at the move's share of its own light. None: as laid. */
+  take(move: Move | undefined): void {
+    this.pivot.set(move?.about.x ?? 0, move?.about.y ?? 0);
+    this.position.set((move?.about.x ?? 0) + (move?.dx ?? 0), (move?.about.y ?? 0) + (move?.dy ?? 0));
+    this.scale.set(move?.sx ?? 1, move?.sy ?? 1);
+    this.alpha = move?.alpha ?? 1;
+  }
+}
+
+/** What a painter has laid, in its order, with the things a fading row's holder and a moved depth's holder keep in the holder's place. */
 export function laidOf(root: Container): Container[] {
-  return root.children.flatMap((child) => (child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
+  return root.children.flatMap((child) => (child instanceof Moved ? laidOf(child) : child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
 }
 
 /**
@@ -1383,6 +1409,14 @@ export class ScreenPainter {
    * in no picture whose screen does not name its depth.
    */
   private guests = new Map<string, { layer: Container; by: string | null }>();
+  /**
+   * THE MOVES OF THE PICTURE (`move`): the move that stands for each depth, the depths that were ever moved
+   * (what is laid of one stands in a holder of its own from then on, `Moved`), and the holders of the screen
+   * that is laid.
+   */
+  private moves = new Map<string, Move>();
+  private movable = new Set<string>();
+  private holders: Moved[] = [];
 
   constructor(private readonly kit: Kit = committedKit()) {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
@@ -1417,6 +1451,23 @@ export class ScreenPainter {
   }
 
   /**
+   * Move what the painter laid, by the depths' names: the list is the whole of what moves now, and a depth it
+   * does not name stands as laid. Told before `show`: a depth named for the first time is laid in a holder of
+   * its own at that showing (the screen is laid anew once); after that a move costs no laying, it sets its
+   * holder alone. A depth the screen does not name moves nothing. The painter reads no drawer and no clock:
+   * the same list gives the same picture.
+   */
+  move(moves: readonly Move[]): void {
+    this.moves = new Map(moves.map((one) => [one.depth, one]));
+    for (const one of moves) {
+      if (this.movable.has(one.depth)) continue;
+      this.movable.add(one.depth);
+      this.key = '';
+    }
+    for (const holder of this.holders) holder.take(this.moves.get(holder.depth));
+  }
+
+  /**
    * Draw the composed screen, and a ring round the control in focus (keys and controller). `over` are the
    * focused control's own parts that stand over its edge (the tags of a card): they are drawn again on the ring.
    * PICK (game-plan/GAME-PLAN-settings.md l.317, "a high-contrast warm-gold outer border", names no place for
@@ -1445,6 +1496,8 @@ export class ScreenPainter {
       // A guest is its owner's: taken out, not let go; the copy of the word it was cut to goes back to the pool.
       if (guests.has(child)) return;
       if (child instanceof Guested) { put(child.release()); child.destroy(); return; }
+      // A moved depth's holder is let go; what it held is let go as it would be on the root.
+      if (child instanceof Moved) { for (const inner of child.removeChildren()) free(inner); child.destroy(); return; }
       // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
       if (child instanceof Cut) { child.mask = null; for (const inner of child.removeChildren()) put(inner); }
       // So do the words of a row that fades, and the row's cut words: its holder and the holder's mask are let go.
@@ -1452,6 +1505,7 @@ export class ScreenPainter {
       put(child);
     };
     for (const child of this.root.removeChildren()) free(child);
+    this.holders = [];
     this.used.clear();
     this.glowsUsed.clear();
     this.arts.clear();
@@ -1495,27 +1549,51 @@ export class ScreenPainter {
       while (next < due.length && due[next]!.at <= i) {
         const { layer, by } = due[next]!;
         next += 1;
-        // The guest stands in no window's row, and the shapes after it begin a drawing of their own.
-        turn(undefined);
-        g = null;
-        if (by === null) { this.root.addChild(layer); continue; }
-        const word = depths.find((d) => d.name === by);
-        const at = word === undefined ? -1 : items.findIndex((item, j) => j >= word.from && j < word.to && item.kind === 'text' && words.has(j));
-        const item = items[at];
-        if (item === undefined || item.kind !== 'text') continue;
-        this.root.addChild(new Guested(layer, this.shapeOf(item, words.get(at)!)));
+        // The guest stands in no window's row and in no moved depth's holder, straight on the root; the shapes
+        // after it begin a drawing of their own, and a moved depth it stands inside goes on over it in a holder anew.
+        const inside = open;
+        hold(null);
+        if (by === null) this.root.addChild(layer);
+        else {
+          const word = depths.find((d) => d.name === by);
+          const at = word === undefined ? -1 : items.findIndex((item, j) => j >= word.from && j < word.to && item.kind === 'text' && words.has(j));
+          const item = items[at];
+          if (item !== undefined && item.kind === 'text') this.root.addChild(new Guested(layer, this.shapeOf(item, words.get(at)!)));
+        }
+        if (inside !== null) hold(inside);
       }
     };
     let g: Graphics | null = null;
+    /** Where the items are laid: the root, or the holder of the moved depth that stands open (`hold`). */
+    let base: Container = this.root;
     let into: Container = this.root;
     let row: Faded | null = null;
     const turn = (fade: Fade | undefined): void => {
       if ((row?.fade ?? undefined) === fade) return;
       if (row !== null) row.close();
       row = fade === undefined ? null : new Faded(fade);
-      if (row !== null) this.root.addChild(row);
-      into = row ?? this.root;
+      if (row !== null) base.addChild(row);
+      into = row ?? base;
       g = null;
+    };
+    /** The depths of this screen that move (`move`), each with items of its own, in their order. */
+    const moving = depths.filter((d) => this.movable.has(d.name) && d.to > d.from).sort((a, b) => a.from - b.from);
+    // (Told its type by its first value: it is set in `hold` alone, which the checker does not follow.)
+    let open = null as Depth | null;
+    /** Begin the holder of a moved depth, or go back to the root: no window's row and no shared drawing crosses its edge. */
+    const hold = (depth: Depth | null): void => {
+      turn(undefined);
+      g = null;
+      open = depth;
+      base = this.root;
+      if (depth !== null) {
+        const holder = new Moved(depth.name);
+        holder.take(this.moves.get(depth.name));
+        this.holders.push(holder);
+        this.root.addChild(holder);
+        base = holder;
+      }
+      into = base;
     };
     const add = (item: Item, made: readonly Container[], rim: Rimmed | null = null): void => {
       g = null;
@@ -1533,7 +1611,11 @@ export class ScreenPainter {
     this.stacks.clear();
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
+      // A moved depth ends before the item after its last; one begins at its first, over a guest seated at it.
+      if (open !== null && i >= open.to) hold(null);
       seat(i);
+      const begins = open === null ? moving.find((d) => i >= d.from && i < d.to) : undefined;
+      if (begins !== undefined) hold(begins);
       turn(item.fade);
       (row as Faded | null)?.keep(item);
       if (item.kind === 'text') {
@@ -1570,6 +1652,7 @@ export class ScreenPainter {
       if (g === null) { g = new Graphics(); into.addChild(g); }
       shape(g, item);
     }
+    if (open !== null) hold(null);
     seat(items.length);
     turn(undefined);
     // A line made for a seated plate and drawn by no word of it goes back to the pool: none is left behind.

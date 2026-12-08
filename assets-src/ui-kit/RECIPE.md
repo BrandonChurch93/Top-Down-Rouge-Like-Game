@@ -2,6 +2,66 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 112: THE FLOOR STAYS UNDER ITS FRAME, card.frame.default (written 8:58 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel of a shipped picture changed; NOT APPROVED, the lead's look owed
+
+The sheets builder, Dec 7, 2026, 7:45 PM MT (SEEN at the film's wide window): tan squares outside the four corner notches of a card of the Level up hand. The lead, 8:07 PM MT: "The tan squares at the films window after the child, as you say."
+
+THE CAUSE, MEASURED: the screens' painter lays a frame's floor as a rectangle, `floor_inset_pt` in from the frame's edge (src/ui/kit-register.ts `floorOf`). The record's 3.3 pt on card.frame.default is 9 px on its picture; its cut corners are clear to 13 px in, so 112 px of the parchment stand outside the outline (28 a corner), in EVERY window, not the film's alone.
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 112 the parchment of a card stands outside the cut corners of its frame, four tan squares a card, no test of the kit sees it, before the cure.txt` (tests/world/kit/ui_kit.floors.test.ts, 3 failed of 3).
+
+WHAT IS MADE, by code alone, in this order:
+1. `python3 assets-src/ui-kit/floors/make.py` writes `assets-src/ui-kit/floors/floors.json`: for each of the 10 frames of kit.json with a floor, the px of the floor outside the outline at the record's inset and the least inset that hides it. card.frame.default is CURED (112 px; 13 px, 4.77 pt; its band reaches 17 px, so the floor still lies under the band). card.frame.evolved and field.text are LEFT with their reasons in the index. Seven show nothing.
+2. `node pipeline/art/ui_kit.mjs` writes the pack: ONE number of the register moves, card.frame.default `floor_inset_pt` 3.3 to 4.77. kit.json keeps the record's row. The soft dark edge keeps its width (`inner_shadow_pt` 9.9) and goes in with the floor: THE LOOK INSIDE THE BAND CHANGES A LITTLE on every card, which is why the lead's look is owed.
+
+TO UNDO: the one line of `CURED` in floors/make.py, then the two steps above.
+
+## KIT 111: THE LOCK'S CUT `well.art.chosen.lock` IS HELD FOR A RIDE BEFORE THE BINDER'S PIECE JOINS (written 8:14 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel of a picture changed
+
+The lead, Dec 7, 2026, 8:07 PM MT: "QUESTION 1: YES, the child first, the lock held for a ride. G2 hands in over the child alone".
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 111 the lock's cut is let go at a land's load while a binder that builds its name from pieces would draw it on a ride, no watch of the kit sees it, before the cure.txt` (the two tests as they will stand: 2 failed, 12 passed). The second screens helper's binder (aeb08e57, built ahead) gives a locked tile the cut's name where the register holds the row, and builds that name from pieces; the kit's check and `tests/world/kit/ui_kit.let_go.test.ts` see a name only where it is written whole. Over KIT 110 alone his piece would draw on a ride a picture let go at the land's load, with no red of the kit (REASONED, not run).
+
+WHAT IS MADE, by code alone, in this order:
+
+1. `pipeline/art/ui_kit.mjs`: the row `well.art.chosen.lock` comes off `NOT_DRAWN_YET`; it is held as its waiter (LAID_BY_CODE, the chest) holds it, `run`. The rule written there: a row a painter draws by the register's word alone is never set on that list.
+2. `node pipeline/art/ui_kit.mjs --take`, `node pipeline/art/ui_kit.trim.mjs`, `python3 assets-src/ui-kit/trim/make.py`: nothing moves (the cut is the same 400 x 383, sha256 `dffa4bf6440855035df46f599c0db143c9af2fe0580d85d76835cbf361824105`).
+3. `node pipeline/art/ui_kit.lossless.mjs`: `lossless/kit/well.art.chosen.lock.webp` goes (a picture of a ride ships as it is cut): 99 files, 11,880,291 B as PNG, 8,425,304 B as WebP.
+4. `node pipeline/art/ui_kit.mjs`: the pack, a commit of its own: `kit/well.art.chosen.lock.png` (139,728 B) in the place of `kit/well.art.chosen.lock.webp` (99,668 B).
+5. `node pipeline/art/ui_kit.base_table.mjs`, `python3 assets-src/ui-kit/owed/make.py`, and `python3 tests/ui/fit/part-edges.py --check`.
+
+## KIT 110: THE CHOSEN TILE OF THE CHEST'S LOCKS, THE SAFE STATE: `well.art.chosen` RIDES AGAIN, ITS CUT `well.art.chosen.lock` STANDS BESIDE IT AND IS NOT DRAWN YET (written 6:44 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool
+
+The lead's order of Dec 7, 2026, 6:21 PM MT: "THE LOCK (O1923) was ruled Dec 6: the row well.art.chosen.lock lands WITH the carry of chest_lock_in"; his ruling of 6:25 PM MT: "ONE sha over 9b4a108d with a015b1f7 merged in, the SAFE state: well.art.chosen held for a ride and a PNG again, the row well.art.chosen.lock beside it and not drawn yet, red first"; his ruling of 6:29 PM MT: "The rule of Dec 5, 1:53 AM stands: the row is cut 400 x 383, the widest it is drawn in any window the game is shown or recorded in".
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 110 the kit's check is red where the carry of chest_lock_in is joined with no rev of the kit, the large picture of a chosen tile is named on a ride's screen, before the cure.txt`. The twelve carried layouts `src/ui/layouts/chest/chest_lock_in_*` (the apps' builder's a015b1f7) name `well.art.chosen` on three tiles each, on a screen of a ride; the kit had let that picture go at a land's load (KIT 107) and shipped it as a lossless WebP (KIT 108).
+
+WHAT IS MADE, by code alone, in this order:
+
+1. `python3 assets-src/ui-kit/lock/make.py`: the piece `assets-src/ui-kit/lock/well.art.chosen.lock.png`, the kit's own picture `assets-src/ui-kit/original/redraw/well.art.chosen.png` BYTE FOR BYTE under a name of its own (564 x 540, 231,712 B, sha256 `507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358`, the same as the picture's). Nothing is painted or reduced there. A name of its own because two rows of one original ship as one file, and the menus' row must not move.
+2. `assets-src/ui-kit/binds.json`: the row `well.art.chosen.lock` (piece, take, the large picture's well `[10, 13, 10, 13]`, `not approved`, its why); `pipeline/art/ui_kit.mjs`: `LAID_BY_CODE` (screens: chest; the chest's binder), `NOT_DRAWN_YET` (the binder's piece is the second screens helper's, over this rev), and a bind's `well`. `node pipeline/art/ui_kit.mjs --take`.
+3. THE CUT: `pipeline/art/ui_kit.trim.mjs` `CUT_TO`, `{ drawn_as: 'well.art.chosen', on: 'chest/chest_lock_in_' }`: the widest the layouts of that moment draw the large picture in any window the game is shown or recorded in, by the game's own composer (`pipeline/art/ui_kit.base_draws.mjs`). MEASURED Dec 7, 2026: the computer 200 x 191.5 px, the iPad 262 x 251, the sideways phone 240 x 229.5, the upright phone 270 x 258 (the widest of the four judged windows), the stores' upright capture 1290 x 2796 295 x 282, the stores' iPad capture 2752 x 2064 352 x 337, the film's wide window 3840 x 2160 400 x 383 (the widest: scale 0.7092 of the picture). `node pipeline/art/ui_kit.trim.mjs` writes the plan (`trim/asked.json`), `python3 assets-src/ui-kit/trim/make.py` the picture: `assets-src/ui-kit/trim/well.art.chosen.lock.png`, 400 x 383, 139,728 B, sha256 `dffa4bf6440855035df46f599c0db143c9af2fe0580d85d76835cbf361824105`, Lanczos on colour times alpha as every trimmed picture of the kit (Pillow); its well `[7, 9, 7, 9]`. Loaded: 612,800 B against the large picture's 1,218,240.
+4. `node pipeline/art/ui_kit.lossless.mjs`: the large picture is of a run again and leaves the index (it ships as its PNG, as cut); the cut, let go at a land's load while it is not drawn, joins it: `assets-src/ui-kit/lossless/kit/well.art.chosen.lock.webp`, 99,668 B, px for px its PNG. 100 files, 12,020,019 B as PNG, 8,524,972 B as WebP.
+5. `node pipeline/art/ui_kit.mjs`: the pack, a commit of its own.
+
+FOUND ON THE WAY AND CURED (my own file, `pipeline/art/ui_kit.trim.mjs`): the first plan written since KIT 107 dropped the row of the kept chest ribbon `kit/section.strip.iron.webp`, and `trim/make.py` its file, which the tall ribbon is made of: the table `KEPT_UNDRAWN` (KIT 105) was asked after the hold, and since KIT 107 that ribbon is of the menus. It is asked first now; the plan holds the ribbon's row word for word and no trimmed file but the new one changed (MEASURED: `git status` after the make). `--check` had not seen it: it holds no row the plan lacks. One label of the plan moved by the remake and no size: the widest draw of one picture names `boss_bar/bar_giant_upright_phone` where it named `boss_bar/bar_dread_upright_phone`.
+
+NOT DONE HERE, by the lead's order: the cut is drawn by no code (the binder's piece is ordered of the second screens helper over this rev); the rev that sends the cut to a ride and the large picture back to the menus comes after it, with the lead's look at the sheet.
+
+The status: a working picture, NOT APPROVED; what Brandon has not seen is not approved. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## KIT 108: THE PICTURES THE KIT LETS GO SHIP AS LOSSLESS WEBP (written 4:02 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel changed
+
+The lead's ruling of Dec 7, 2026, 1:33 PM MT on the kit builder's read: "B: YES, AFTER A, as a second sha over A that can wait a round by itself."
+
+Made by code alone: `node pipeline/art/ui_kit.lossless.mjs` reads every PNG the kit cuts whose hold is `menus` or `over` (let go when a land is loaded; its file as fetched is what stays through the ride), but the one `LEFT_AS_PNG` of `pipeline/art/ui_kit.mjs` names (the app's icon of 512 px, which the page's manifest names by path and type), and writes each as a WebP: Pillow 13.0.0 on libwebp 1.6.0, `lossless=True, exact=True, method=6, quality=100`. Each file is read back and held to its PNG px for px by Pillow and, apart from it, by this repo's own PNG reader (`pipeline/art/lib/png.mjs`), the two as one sha256 of the RGBA bytes.
+
+MEASURED by the script at the making: 100 files; 12,112,003 B as PNG, 8,591,314 B as WebP, 3,520,689 B fewer (hold `menus`: 66 files, 9,486,405 to 6,749,008 B; hold `over`: 34 files, 2,625,598 to 1,842,306 B). No picture of a window's own among them, so the figure is the same in the four windows.
+
+The files: `assets-src/ui-kit/lossless/kit/<name>.webp`, the index `assets-src/ui-kit/lossless/index.json` (each with the sha256 and bytes of the PNG it was made of, and its own). The kit ships each byte for byte in place of the PNG and names it on its rows (`pipeline/art/ui_kit.mjs` `build`, LOSSLESS); a PNG cut otherwise since is a fault of the build, never an old file shipped. A picture of a run stays as it is. A picture the kit holds as a WebP already (16 of the let-go ones) is not touched.
+
+The status of each picture is its own row's, unchanged: a working picture is a working picture still.
+
 ## KIT 106: AN OFFER, NOT CUT IN: THE NAME PLATE OF THE BOSS'S BAR WITH POINTED ENDS, ITS STUDS AT THEIR OWN SIZE AND ONE RIM (written 1:03 PM MT by the clock, Dec 7, 2026, AFTER the cut: the picture is of 12:47 PM MT by its file's time); nothing generated, no take, no model, no call of a picture tool
 
 The lead's order of Dec 7, 2026, 12:39 PM MT: "NEXT, ONE SHEET AND NOTHING BUILT: one offer of the boss name plate at the same outer height and with a lit face no smaller than KIT 105, that carries the pointed ends and the diamond studs of the approved picture and ONE rim in place of the double rim, laid beside KIT 105 and the approved picture in the four windows at true size, with the bytes it would cost; a new cut of the kept painting if that can give it, else at most ONE generated take, and say which. Your own list of faults first." And of 12:48 PM MT, after my word that the approved plate's studs are round domes: "YES, ROUND GOLD DOMES as the plate of the approved UI2-1 has them, the kept paintings own studs at their own size, your pick. My word diamond was wrong ... Pointed ends and the one thin rim as you read them. The ONE sheet about 3:00 PM, a new cut by code, no generated take: taken."

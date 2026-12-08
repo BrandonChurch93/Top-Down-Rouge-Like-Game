@@ -5,10 +5,11 @@
 import { buildData, firstRideStart } from '../../sim/contract/index';
 import type { LevelData } from '../../sim/contract/index';
 import { stepHz } from '../../sim/contract/ticks';
-import { levels, planTable, rosters, settingNumber, strings } from '../../data/index';
+import { landRuleNameKey, levels, planTable, rosters, settingNumber, strings, views } from '../../data/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars } from '../bind';
-import type { Binder } from '../bind';
+import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import { growOwnWords } from '../own-words';
 import { words } from '../words';
 import { fightName } from './boss_warning';
 import type { Step } from '../road';
@@ -57,9 +58,9 @@ function landHasPlunderer(landNumber: number): boolean {
  * event is the one whose words (a `menu.land.event_*` key of the data) the row names first. A row's
  * bracket may set a land apart ("in LA1 the Crow Sweep", "in LA1 the panel shows no featured event").
  * PICKs: (1) a row that names no event of the data's words (level 1, "The land's first new role") shows
- * `menu.land.event_new_foes`; (2) a land-rule lesson (`menu.land.event_rule`) needs the rule's name, which
- * no view of the data gives: it shows none; (3) kit/addenda/004 rule 5: the Gold runner only in a land
- * whose roster holds a Plunderer, `menu.land.event_new_foes` in the others.
+ * `menu.land.event_new_foes`; (2) [undone: the data gives the rule's name since T56, see `featuredVars`; an
+ * event whose words keep a blank no view fills still shows none]; (3) kit/addenda/004 rule 5: the Gold runner
+ * only in a land whose roster holds a Plunderer, `menu.land.event_new_foes` in the others.
  */
 export function featuredKey(level: LevelData): string | null {
   const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.some((h) => h.startsWith('Featured event')));
@@ -77,8 +78,17 @@ export function featuredKey(level: LevelData): string | null {
     key = eventIn(clause) ?? key;
   }
   if (key === 'menu.land.event_gold_runner' && !landHasPlunderer(level.land)) key = 'menu.land.event_new_foes';
-  if (words(key).includes('{')) return null;
+  if (words(key, featuredVars(level)).includes('{')) return null;
   return key;
+}
+
+/**
+ * What fills the blanks of a featured event's words on a level: the name of the land's rule for the blank the
+ * data names (views.landRuleNames.blank; the mapper's row O1867), nothing for a land that has no rule.
+ */
+export function featuredVars(level: LevelData): Record<string, string> {
+  const name = landRuleNameKey(level.landCode);
+  return name === null ? {} : { [views.landRuleNames.blank]: words(name) };
 }
 
 /** The first-clear reward of a level: the setting, a lord's on the lord's level, times the land's gold factor (BALANCE.md l.412), whole gold as the settlement pays it. */
@@ -96,6 +106,14 @@ function moveBy(el: LayoutElement, from: LayoutElement, to: LayoutElement): void
   const [fx, fy] = centre(from);
   const [tx, ty] = centre(to);
   el.box = [el.box[0]! + tx - fx, el.box[1]! + ty - fy, ...el.box.slice(2)];
+}
+
+/** The box of `to`'s size about the middle of `el`'s own box: `el`'s own box where either has none. */
+function about(el: LayoutElement, to: LayoutElement): LayoutElement['box'] {
+  if (!el.box || !to.box) return el.box;
+  const [x, y] = centre(el);
+  const [w, h] = [to.box[2]!, to.box[3]!];
+  return [x - w / 2, y - h / 2, ...to.box.slice(2)];
 }
 
 /**
@@ -122,7 +140,12 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number)
     const model = sample.get(want);
     if (model === undefined) continue;
     const badges = kids(seal).filter((k) => / badge$/.test(k.name));
-    const { box, name } = seal;
+    const { name } = seal;
+    // The look's own size about the seal's own middle (the lead's ruling of Dec 7, 2026, 10:47 PM MT): what
+    // stands on the sample is laid for the sample's size, and a file may lay one look larger than another.
+    const box = about(seal, model.el);
+    // A badge is the seal's own and keeps its place in the window: it is laid from the seal's corner, which moved.
+    if (seal.box && box) for (const b of badges) if (b.box) b.box = [b.box[0]! + seal.box[0]! - box[0]!, b.box[1]! + seal.box[1]! - box[1]!, ...b.box.slice(2)];
     const loose = seal as Loose;
     for (const k of Object.keys(loose)) delete loose[k];
     Object.assign(loose, structuredClone(model.el), { box, name });
@@ -185,7 +208,15 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
 
   const featured = featuredKey(level);
   for (const el of each(elements)) {
-    if (el.name === 'featured event') { if (featured === null) el.hidden = true; else { el.text_key = featured; delete el.vars; } }
+    if (el.name === 'featured event') {
+      if (featured === null) el.hidden = true;
+      else {
+        el.text_key = featured;
+        // Only the blanks the event's own words hold: an event with none carries no vars.
+        const held = Object.entries(featuredVars(level)).filter(([blank]) => words(featured).includes(`{${blank}}`));
+        if (held.length > 0) el.vars = Object.fromEntries(held); else delete el.vars;
+      }
+    }
     else if (featured === null && /^featured head/.test(el.name)) el.hidden = true;
   }
 
@@ -250,7 +281,29 @@ export function show(elements: LayoutElement[], view: LandView): void {
   lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view));
 }
 
+/** The pane of the level panel's rows (a `clip: "y"` box of the file: it scrolls by its `content_h`). */
+const ROWS = 'level panel rows';
+const isEvent = (el: LayoutElement): boolean => el.name === 'featured event';
+const footOf = (pane: LayoutElement): number => Math.max(0, ...kids(pane).flatMap((k) => (k.box === undefined ? [] : [k.box[1]! + k.box[3]!])));
+/**
+ * The featured event takes the lines of its own words (the file marks it `own_words`; src/ui/own-words.ts: what
+ * stands under it moves down, the pane scrolls by its rows' new end). The files are composed for an event of
+ * few words; the land rule's event with its rule's name is longer (the mapper's row O1867). It only grows:
+ * an event that holds in the room the file gave it is left as composed. Nothing is measured until the table
+ * of widths has come; the page lays the screen again when it has (`widthsOwed`).
+ */
+function growEvent(elements: LayoutElement[], file: BindContext['file']): void {
+  const pane = named(elements, ROWS) as (LayoutElement & { content_h?: number }) | null;
+  const foot = pane === null ? 0 : footOf(pane);
+  growOwnWords(elements, file, isEvent);
+  if (pane !== null && typeof pane.content_h === 'number') pane.content_h += footOf(pane) - foot;
+}
+
 const laid: Binder = (elements, ctx) => {
+  shownBy(elements, ctx);
+  growEvent(elements, ctx.file);
+};
+const shownBy: Binder = (elements, ctx) => {
   const view = viewIn<LandView>(ctx);
   if (view !== undefined) { show(elements, view); return; }
   // No view of the road: the level of the first ride, with no wallet kept (the layouts' mark of no value).

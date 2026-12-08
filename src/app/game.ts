@@ -69,6 +69,9 @@ import { stickDrawn, stickRest } from './stick-look';
 import { handShowFrame } from './hand-show';
 import { levelUpShow, levelUpShown } from './level-up-show';
 import type { LevelUpPart, LevelUpShowLayers } from './level-up-show';
+import { crossFade } from '../ui/cross-fade';
+import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, chestShowShown, coinPictures } from './chest-show-paint';
+import type { ChestShowLayers } from './chest-show-paint';
 import { HAND_DEPTHS } from '../ui/hand-moment';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
@@ -140,6 +143,13 @@ export interface AppGame extends Game {
    * depths the composed screen names.
    */
   handShow(): { lights: Record<LevelUpPart, boolean>; seats: Record<keyof LevelUpShowLayers, number>; straight: Record<keyof LevelUpShowLayers, boolean>; laid: number; depths: Depth[] };
+  /**
+   * THE CHEST'S SHOW AS IT STANDS, for a check on the built page: whether a look is drawn on this picture, how
+   * many triangles each of its three lights holds and how many coins fly, how many of the painter's depths it
+   * moves, where each of its three Containers is seated on the painter's root (-1: in no picture), and the
+   * share of its own light the three are drawn at.
+   */
+  chestShow(): { shown: boolean; lights: { back: number; front: number; top: number }; coins: number; moves: number; seats: Record<keyof ChestShowLayers, number>; light: number };
   /**
    * THE ONE PICTURE OF THE FIELD ON THE WAY BACK FROM A RUN, for a check on the built page (src/app/way-back.ts):
    * whether it is held on this picture, how many were taken and let go since the page began, and the bytes of
@@ -329,6 +339,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   painter.guest(HAND_DEPTHS.behindWords, handPaint.behindWords);
   painter.guest(HAND_DEPTHS.behindPip, handPaint.behindPip);
   painter.guest(HAND_DEPTHS.overWords, handPaint.overWords, HAND_DEPTHS.words);
+  // THE CHEST'S SHOW, DRAWN (kit/addenda/030; the lead's ruling of Dec 6, 2026, 10:49 PM MT: "YES, wire it"; the
+  // seam of src/app/chest-show-paint.ts): the app's three Containers of the look's lights and coins, seated at
+  // the depths the chest's binder names (under the heading and the items; over the items; the coins over the
+  // counter), straight on the painter's root. What moves of the painter's own is told it by `painter.move`.
+  const chestPaint: ChestShowLayers = chestShowLayers();
+  for (const name of Object.keys(chestPaint) as (keyof ChestShowLayers)[]) painter.guest(CHEST_SHOW_SEATS[name], chestPaint[name]);
+  /** The screen of the chest: the one screen the show is drawn on (src/ui/flow.ts). */
+  const CHEST_SCREEN = 'chest';
+  /** The calm frame of the show (src/app/chest-show/index.ts, its moment `calm`), and a light that is whole. */
+  const CALM_PART = 'calm', WHOLE_LIGHT = 1;
   /** The composing's key of the plate of a loop that threw. */
   const RIDE_STOPPED_KEY = 'ride stopped';
   /** The screen of the hand: the one screen the moment's paint is drawn on (src/ui/flow.ts). */
@@ -343,7 +363,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let composed: Composed | null = null;
   /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
   let stale = false;
-  const controlsNow = (): Composed['controls'] => (stale || composed === null ? [] : composed.controls);
+  /**
+   * THE CALM FRAME'S FADE (game-plan/GAME-PLAN-settings.md l.98; kit/addenda/030, rule 10; `Core.fading`): the
+   * calm open-chest frame as it was composed for this window, kept while its fade is drawn. The screen composed
+   * during the fade is the decision it fades into; the picture shown is the two as one (src/ui/cross-fade.ts).
+   */
+  let calmFrame: { key: string; composed: Composed } | null = null;
+  /** The show's depths of the calm frame, kept among its fading items: a guest seated there stays seated. */
+  const CALM_KEEPS = Object.values(CHEST_SHOW_SEATS);
+  // While the frame fades nothing of the decision can be pressed: the rules do not hold it yet (their `reveal`).
+  const controlsNow = (): Composed['controls'] => (stale || composed === null || core.fading() !== null ? [] : composed.controls);
   let composedKey = '';
   /** What the plate was last painted for (the window, the Text size, the kit's pictures, the device, what is still awaited). */
   let plateFor = '';
@@ -817,9 +846,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // 6:16 PM MT: "the form's own floor, nothing of the screen before drawn under it, no dim layer"): it is laid
     // from the kit's recovery panel alone (src/ui/land-refused.ts), and no layout is carried under its own name.
     const plated = core.refused() !== null;
-    const screen = core.screen();
+    const real = core.screen();
     const lay = core.layout();
     const pct = textPct();
+    // THE CALM FRAME'S FADE: once the frame is laid for this window, the screen composed is the decision it
+    // fades into, from the state and the app's word the core gives for it (`Core.fading`); the frame is kept,
+    // and `showScreen` draws the two as one picture. A frame not laid yet (its file or its pictures on their
+    // way, a window that changed) is laid first: the fade is drawn from the picture after.
+    const fade = plated ? null : core.fading();
+    const calmKey = JSON.stringify([real, lay, pct]);
+    const framed = !plated && real.id === CHEST_SCREEN && core.ui().chestShow?.part === CALM_PART;
+    if (!framed) calmFrame = null;
+    const fades = fade !== null && calmFrame !== null && calmFrame.key === calmKey;
+    const screen = fades ? fade.screen : real;
     const moment = screen.moment ?? screen.id;
     const source = plated ? PLATE_FORM : { id: screen.id, moment };
     if (!hasLayout(source.id, source.moment, lay.family, pct)) throw new Error(`The screen "${source.id}/${source.moment}" has no layout for ${lay.family} at ${pct}%.`);
@@ -828,7 +867,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The picture of the screen before stays until the new one is laid; its controls do not: nothing of it can be pressed.
     if (file === null) { stale = true; return; }
     stale = false;
-    const state = core.fixed() ? null : core.state();
+    const state = fades ? fade.state : core.fixed() ? null : core.state();
     // A composed file another takes from: asked for when it is first needed, used when it has come.
     const borrow = (id: string, from: string, atPct: number): LayoutFile | null => forms.get(id, from, lay.family, atPct);
     // The chest's summary takes Redraw and the overflow's note from the files that hold them (src/ui/chest-extras.ts);
@@ -847,7 +886,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Whether the widths' table was owed before this screen's binder was called: an asking that stands already
     // is the composer's (below), or another screen's, and is not this binder's.
     const owedBefore = widthsOwed() !== null;
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view(), core.flashing());
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, fades ? fade.ui : core.ui(), !core.fixed(), sibling, core.view(), core.flashing());
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
@@ -933,6 +972,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!kitHolds(next, key)) { stale = true; return; }
     composedKey = key;
     composed = next;
+    // The calm frame as laid for this window: kept for its fade.
+    if (framed && !fades) calmFrame = { key: calmKey, composed: next };
     laidAs = scrollOf;
     laidNow = { laid, family: lay.family };
     // The mark of a press on this screen (src/ui/press-taken.ts `MARKED`: the Title's RIDE) is asked for ahead
@@ -1085,9 +1126,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
     const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
+    // The chest's show of this picture (src/app/chest-show-paint.ts): the look's lights and coins into the three
+    // guests, and its moves to the painter before the screen is shown; none off the chest: the three stand empty.
+    // The calm frame's fade: the frame and the decision composed after it, as one picture; the frame's own
+    // lights go with it. (A decision whose file has not come leaves the frame standing: the two are then one.)
+    const fade = stale ? null : core.fading();
+    const picture = fade !== null && calmFrame !== null && composed !== null ? crossFade(calmFrame.composed, composed, fade.share, CALM_KEEPS) : composed;
+    const shares = stale || picture === null || core.screen().id !== CHEST_SCREEN ? null : chestShowShares(core.ui().chestShow);
+    painter.move(chestShowPaint(chestPaint, shares === null ? null : { shares, depths: picture!.depths ?? [], window: { width: core.layout().widthPx, height: core.layout().heightPx }, ...(fade === null ? {} : { light: WHOLE_LIGHT - fade.share }) }, coinPictures(kit)));
     // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
     { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
-    painter.show(composed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    painter.show(picture, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
     levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({
@@ -1840,6 +1889,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const each = <T>(of: (layer: Container) => T): Record<keyof LevelUpShowLayers, T> => Object.fromEntries(names.map((name) => [name, of(handPaint[name])])) as Record<keyof LevelUpShowLayers, T>;
       return { lights, seats: each(seat), straight: each((layer) => layer.parent === painter.root), laid: painter.root.children.length, depths: (composed?.depths ?? []).map((d) => ({ ...d, rect: { ...d.rect } })) };
     },
+    chestShow() {
+      const look = chestShowShown(chestPaint);
+      const names = Object.keys(chestPaint) as (keyof ChestShowLayers)[];
+      const corners = 3; // a triangle's
+      const count = (list: { indices: number[] } | undefined): number => (list === undefined ? 0 : list.indices.length / corners);
+      return {
+        shown: look !== null,
+        lights: { back: count(look?.back), front: count(look?.front), top: count(look?.top) },
+        coins: look?.coins.length ?? 0,
+        moves: look?.moves.length ?? 0,
+        seats: Object.fromEntries(names.map((name) => [name, chestPaint[name].parent === painter.root ? painter.root.getChildIndex(chestPaint[name]) : -1])) as Record<keyof ChestShowLayers, number>,
+        light: chestPaint.under.alpha,
+      };
+    },
     destroy() {
       dead = true;
       cancelAnimationFrame(raf);
@@ -1862,6 +1925,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       painter.destroy();
       // The paint's four Containers are the app's: let go after the painter has taken them out of its picture.
       for (const layer of Object.values(handPaint)) layer.destroy({ children: true });
+      for (const layer of Object.values(chestPaint)) layer.destroy({ children: true });
       stage?.renderer.destroy();
     },
   };
