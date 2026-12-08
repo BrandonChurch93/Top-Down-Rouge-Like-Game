@@ -41,6 +41,9 @@ the count, and it ends 1 where one is broken:
                 differ in more px than TWIN_MOST times the middle tick's count (the slip of the film's proof of 3:23 PM: a twin without the boss's
                 capped pulse stood whole white on the three ticks after a hit, fifty times the middle tick's px)
 It writes proof/crank-wired-look-measures.json.
+
+FLASHING REDUCED TOO (the lead's order of Dec 7, 2026, 7:02 PM MT: "with Flashing on, reduced and off"): where the stills were made with --crankreduced the
+facts name `gamered`, `builtred`, `barered`, and every hold asked under on and off is asked under reduced as well; where they were not, nothing changes.
 """
 import json
 import os
@@ -106,14 +109,18 @@ def main():
         box, P, ppl = facts['box'], facts['pictures'], facts['pxPerL']
         if [p['tick'] for p in P] != list(range(facts['from'], facts['from'] + len(P))):
             die(f'{window}: the pictures are not one tick after another')
-        pic = {k: [load(D / f'{k}-{p["frame"]:04d}.png') for p in P] for k in KINDS}
+        words = (('on', 'game', 'built', 'bare'), ('off', 'gameoff', 'builtoff', 'bareoff')) + ((('reduced', 'gamered', 'builtred', 'barered'),) if 'gamered' in facts['whats'] else ())
+        kinds = KINDS + (('gamered', 'builtred', 'barered') if len(words) == 3 else ())
+        if any(k not in facts['whats'] for k in kinds):
+            die(f'{window}: the stills hold {facts["whats"]}, wanted {kinds}')
+        pic = {k: [load(D / f'{k}-{p["frame"]:04d}.png') for p in P] for k in kinds}
         whole = load(D / facts['wholeOfFirst'])
         broken = {'the cut': [], 'once': [], 'no spin': [], 'the hook off': [], 'the place': [], 'the twin': []}
         if whole.shape[1] != facts['width'] or whole.shape[0] != facts['height'] or not np.array_equal(whole[box[1]:box[1] + box[3], box[0]:box[0] + box[2]], pic['game'][0]):
             broken['the cut'].append('the first cut is not the whole picture\'s px in its box')
         reach = float(np.hypot(piece['wL'], piece['hL']) / 2 * ppl) + 2
         lean = float(np.hypot(lean_L[0], lean_L[1]) * ppl)
-        rows, spun, off_most, twice_most = [], 0, {'on': 0.0, 'off': 0.0}, {'on': 0, 'off': 0}
+        rows, spun, off_most, twice_most = [], 0, {w[0]: 0.0 for w in words}, {w[0]: 0 for w in words}
         twins, covered, read = [], [], 0
         for i, p in enumerate(P):
             spin = p.get('spinSaid')
@@ -125,7 +132,7 @@ def main():
             twins.append(row['twin_px_off_the_hook_off'])
             if spin and not tw:
                 broken['the twin'].append(f'tick {p["tick"]}: his item says a spin and the twin IS the body with the hook off')
-            for word, g, bu, b in (('on', 'game', 'built', 'bare'), ('off', 'gameoff', 'builtoff', 'bareoff')):
+            for word, g, bu, b in words:
                 at = f'tick {p["tick"]}, Flashing {word}'
                 twice = change(pic[bu][i], pic[g][i])
                 if twice:
@@ -179,6 +186,8 @@ def main():
                                       'holds_broken': count, 'the_first_of_each_broken_hold': {k: v[0] for k, v in broken.items() if v},
                                       'the_most_a_px_of_the_way_built_differs_from_the_game_of_765': twice_most, 'drawn_from_the_knuckle_said_px_at_the_most': {k: round(v, 3) for k, v in off_most.items()}, 'pictures_of_spin': read, 'pictures_covered_and_not_read': covered, 'twin_px_off_the_hook_off': {'middle_tick': mid, 'most': int(max(twins)), 'least': int(min(twins)), 'ticks_health_fell': [r['tick'] for r in rows if r['health_fell']]}, 'tick_by_tick': rows}
         print(f'{window} ({folder}): {spun} ticks of spin, {len(P) - spun} of none; holds broken: {count}; the way built from the game: {twice_most["on"]} of 765 at the most under on, {twice_most["off"]} under off (0 wanted); the glint as drawn from the knuckle said: {off_most["on"]:.3f} px at the most under on, {off_most["off"]:.3f} under off (0 wanted from the anchor; the piece\'s own lean {lean:.3f} px; {len(covered)} of {read} pictures covered and not read); the twin off the hook-off body: middle {mid:.0f} px, most {max(twins)}')
+        if 'reduced' in off_most:
+            print(f'  under reduced: the way built from the game {twice_most["reduced"]} of 765 at the most; the glint as drawn from the knuckle said {off_most["reduced"]:.3f} px at the most')
         for k, v in broken.items():
             if v:
                 print(f'  BROKEN, {k} ({len(v)}): {v[0]}')

@@ -758,6 +758,8 @@ function crankWrap(item: WorldItem, sink: WorldSink): void {
     id: item.id, x: item.x, y: item.y, size: item.size, facing: item.facing, angle: item.angle, state: at.state ?? null, clip: pose.clip, key: pose.key, bodyKey: laid.body, frame, turn: laid.bow ? laid.bow.turn : null,
     rad: laid.bow ? laid.bow.rad : null, strong: laid.bow ? laid.bow.strong === true : null, scale, knuckle: k ? { x: k[0], y: k[1] } : null, spinSaid: saidSpin ?? null, rules: c, wholeTicks: whole,
     spentTicks: saidSpin !== undefined && saidSpin > 0 ? Math.max(0, whole - saidSpin) : null, way: crankWay ?? 'hook off',
+    // the picture the scene's item asks (the stronger form's where it is STRONGER_PICTURE) and whether the book holds that form's weapon: read, nothing laid by it
+    picture: at.picture ?? null, strongerAsked: at.picture === STRONGER_PICTURE, strongerHeld: !!l.stronger && (!!frameInfo(`${body.part}/${bowAt(l, laid.bow ? laid.bow.rad : 0, laid.bow ? laid.bow.turn : 0, laid.bow ? laid.bow.of : 0, true).frame}`)),
   };
 }
 /** The ticks since the pop went off (`own.at`: the tick of the death for a Sapper the rider felled, the chain's delay later for a link; MEASURED on a ride: the page's clock after the step of a death reads the death's own tick). */

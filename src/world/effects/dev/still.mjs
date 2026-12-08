@@ -1460,13 +1460,14 @@ try {
         const before = await w.page.evaluate(() => window.effectsDev.crankLog());
         let hpWas = before.all.length ? before.all[before.all.length - 1].hp : null;
         const said = [];
-        const WHATS = ['game', 'built', 'bare', 'twin', 'gameoff', 'builtoff', 'bareoff'];
+        // --crankreduced: the same three under the player's `flashing` reduced too, as `gamered`, `builtred`, `barered` (the lead's order of Dec 7, 2026, 7:02 PM MT: "with Flashing on, reduced and off")
+        const WHATS = ['game', 'built', 'bare', 'twin', 'gameoff', 'builtoff', 'bareoff', ...(a.crankreduced ? ['gamered', 'builtred', 'barered'] : [])];
         for (let i = 0; i < count && got.end === 'reached'; i++) {
           got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
           const shot = await w.page.evaluate(([b, prove, whats]) => {
             const d = window.effectsDev, out = { seen: {} };
             for (const o of whats) {
-              d.sceneMotion(false, o.endsWith('off') ? 'off' : null);
+              d.sceneMotion(false, o.endsWith('off') ? 'off' : o.endsWith('red') ? 'reduced' : null);
               if (o.startsWith('game')) d.crankOff(); else d.crankGlintAs(o.startsWith('built') ? 'built' : null, o === 'twin');
               if (b) out[o] = d.pngCut(1, b[0], b[1], b[2], b[3]); else d.show(1);
               if (o === 'built' || o === 'bare') out.seen[o] = d.crankSeen();
@@ -1486,7 +1487,7 @@ try {
           said.push({ frame: i, tick: got.tick, step: got.step, rules: last ? { left: last.left, spins: last.spins, phase: last.phase, attack: last.attack } : null,
             hp: last ? last.hp : null, hpFell: last && hpWas !== null ? Math.round((hpWas - last.hp) * 1000) / 1000 : null,
             spinSaid: sb.said ? sb.said.spinSaid : null, spent: sb.said ? sb.said.spentTicks : null, frameShown: sb.said ? sb.said.frame : null, turn: sb.said ? sb.said.turn : null,
-            strong: sb.said ? sb.said.strong : null, angle: sb.said ? sb.said.angle : null, facing: sb.said ? sb.said.facing : null, scale: sb.said ? sb.said.scale : null,
+            strong: sb.said ? sb.said.strong : null, picture: sb.said ? sb.said.picture : null, strongerAsked: sb.said ? sb.said.strongerAsked : null, strongerHeld: sb.said ? sb.said.strongerHeld : null, angle: sb.said ? sb.said.angle : null, facing: sb.said ? sb.said.facing : null, scale: sb.said ? sb.said.scale : null,
             knucklePx: sb.knucklePx, feetPx: sb.feetPx, knight: { px: shot.knight.px, py: shot.knight.py } });
           if (last) hpWas = last.hp;
         }
