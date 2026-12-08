@@ -12,6 +12,72 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## STAGED LOADING ON LA1.10: THE THREE READS AND THE MOMENT OF ASKING, NOTHING BUILT (the lead's ruling of 9:35 PM MT Dec 7, (b); on 9a31575dfd5a64d941cd8bb6432d87f3b47646f5; written 11:22 PM MT, clock read; 7109 working minutes; free 10,195 MB)
+
+No file of the tree moved. The measure rode a scratch build in /dev/shm (taken away after) and a probe under out/work/stage/ (ignored by git).
+
+**(i) Two fights cannot stand at once on LA1.10: by the plan and by the code. The enemies builder was not asked: the code says it.**
+
+- The plan: game-plan/ENEMIES-bosses.md l.117 ("The level clock stops for the whole fight, from the warning to the boss's death ... no elite arrives during a boss"); game-plan/GAME-PLAN-exact-rules.md l.81, F2 ("At a boss warning stop the wave clock").
+- The code: src/sim/loop/sim.ts l.347 to 357: the wave clock runs only while `clock.held === 'none'` and no warning is due, and a fight falls due by the wave clock alone. src/sim/boss/index.ts: the warning holds the clock (l.3988 to 4001), the fight holds it (l.651), a middle boss's death lets it go and empties the one slot `state.boss` (l.3688 to 3691). `state.boss` is ONE slot, not a list. src/sim/director/index.ts l.1717 to 1718: the queue stands during warning and fight.
+- LA1.10 by src/data/levels.json (its `fights`, read by name `at_s`): three fights, the Skull-Banner Warchief in his stronger form, the Siege-Breaker Ogre in his, then the lord, each due at its own time of the wave clock. So the lord's warning cannot begin before the Ogre is dead, and the wave clock runs the whole span between the Ogre's death and the lord's warning.
+- One thing the code adds: `state.departed` holds a dead body one tick and the scene draws its death after. A middle boss's group may leave only when the scene no longer asks for its lines.
+
+**(ii) Who keeps the fetched files, and where the asking would sit**
+
+- src/app/doorways and src/packs (the prober's pen) are the store's doorways and the packs a player buys. They fetch and keep NO picture file. Nothing there would change.
+- The picture door is mine: src/world/index.ts (`enter`, `bring`, `depart`, `arrive`, `ahead`) and src/world/sheets/load.ts (`add(group)`, `drop(group)`, `fetchAhead`, `fetchOnce`).
+- TODAY THE PAGE KEEPS NOTHING. load.ts l.416: "Ask the net for one file and keep nothing: no picture is decoded, the browser's own store holds the bytes". A late `add` goes through the canvas library's loader (a fetch and a decode in a worker). So "nothing over the network in mid ride" holds only while the browser's own store still has the file. MEASURED at the probe's server: with the play copy's words to the store (pictures `max-age=14400`) 0 files were asked in the wait, 16 of 16 runs; with `no-store` 3 files, 4,640,642 B (la1-13, la1-14, la1-15), 2 of 2 runs.
+- TO MAKE IT SURE (my proposal, in my folder): the loader keeps the bytes of the lord's three files itself from the level's start, 4,640,642 B of plain memory and no picture memory, and decodes from them. Then no browser's store and no four hours decide it.
+- WHERE THE ASKING SITS: the door decides, from the state alone (`state.fightsDone`, `state.boss`, `state.run.overlay`), so a ride continued after the page was closed lands in the right stage with no memory of events. It needs ONE call a picture from the page, with the state: today the page tells the door only at a step (src/app/game.ts l.527, `world.stepped()`), and under a screen that stands no step is taken. That call and the sending of a sheet to the card a picture later (src/app/world.ts l.304 to 322) are the app's files, not mine.
+
+**(iii) THE MEASURE: A MEASURE OF THIS MACHINE (headless Chromium 156.0.8078.48, software card SwiftShader), every figure STATED by my own probe, no test holds one**
+
+The built page: the game's own build of 9a31575d with two scratch doors added as Vite reads the files (the door's own `depart`, `add`, `arrive`, `carded`, and the renderer's own call that sends a sheet). The page opened as the game; LA1.10 begun by `game.startRun` with the start of a judged ride of the window, seed 20261202, no input; 11 or 12 bodies on the field. The lord's group (33,120,256 B on the card; sheets 2048x1936, 2048x1980, 512x508) dropped 6 s into the ride, asked again 6 s later. Times by performance.now() in the page; a picture is a requestAnimationFrame of the page. 9 runs a window: 7 with the player's switch `pause_on_focus_loss` turned off so that every gap is seen, 2 with it on as a player has it.
+
+| | computer 1920x1080 | upright phone 1179x2556 |
+|---|---|---|
+| THE GAME ALONE: two pictures apart, median of a run | 241 to 279 ms | 338 to 393 ms |
+| the game alone: the longest of a run | 312 to 556 ms | 422 to 741 ms |
+| THE DROP of the group: the picture it fell in | 672 to 899 ms | 1,038 to 1,241 ms |
+| THE ASK to the group decoded (a worker's work) | 116 to 182 ms | 134 to 249 ms |
+| ALL THREE SHEETS IN ONE STEP: the ask to the next picture, 3 runs | 754, 902, 1,010 ms | 1,080, 1,160, 1,321 ms |
+| the longest single picture in it | 825, 872, 974 ms | 1,165, 1,170, 1,249 ms |
+| ONE SHEET A PICTURE: the ask to the next picture, 4 runs | 1,430 to 1,720 ms | 1,899 to 2,459 ms |
+| the longest single picture in it | 725 to 800 ms | 797 to 1,004 ms |
+| a large sheet's own sending once the card is idle | 30 to 32 ms | 34 to 36 ms |
+
+- THE LONGEST SINGLE STEP DRAWN LATE: about 0.56 to 0.71 s over this machine's usual picture on the computer's window, 0.79 to 0.88 s on the upright phone's, once, where all goes in one step. One sheet a picture does not cure it here: the first sheet waits for the pictures the card still owes.
+- WHAT THIS MACHINE CAN AND CANNOT SAY. Its card is software: the game alone draws 3 to 4 pictures a second on LA1.10 here, and its usual picture is already over the plan's frame cut `sim_max_frame_dt_s`. The waits above are mostly the card catching up, not the sheets: a sheet's own sending is about 30 ms. What a real card does is UNKNOWN; it is measured only on a device.
+- THE PLAN'S STALL RULE BITES: game-plan/BALANCE-feel.md l.412, "Any single frame stall longer than `0.50 s` ... triggers `pause_on_focus_loss = on`". With the switch on, in 4 of 4 runs THE DROP ALONE raised the game's own Pause (the frame 0.550, 0.533, 0.717, 0.683 s by the game's own figure). So here a drop or an ask on a running field would put the Pause screen before the player.
+- The decode costs no late picture: no gap in the decode was longer than the game's own.
+- The probe waits for the card after each sending (a read of one pixel), so each sheet's cost is its own. Two first runs without that wait gave the same size: 857 and 1,510 ms to the next picture, 920 and 900 ms the longest.
+
+**THE MOMENT OF ASKING, my proposal: no card work on a field that runs**
+
+1. The level's start as today for the files: every file of the level's list is fetched, the lord's three among them, and kept by the loader. Decoded and sent to the card: all but the lord's group.
+2. From the step at which the last middle fight is over (`state.fightsDone` holds both, `state.boss` is null: the Ogre's death), the door waits for the first picture at which (a) the scene asked for no line of the two middle bosses' groups for a whole picture, so the death is drawn out, and (b) the run stands under a screen that takes no step: a hand, a chest, a prompt, the Pause. The Ogre's own chest lies where he fell, so that screen is the likely one. At that picture the Warchief's, the standard's and the Ogre's groups leave the card, the lord's group is decoded from the kept bytes, and its sheets go to the card while the screen stands.
+3. WHY THERE: under such a screen no step of the rules is taken, so no step can be drawn late; and the app already raises no Pause for a stall there (src/app/core.ts `standsUnder`; the lead's row of Dec 5, 9:05 PM MT).
+4. THE LAST RESORT, a PICK to be ruled: where no such screen stood before the lord's warning begins, the same work at the warning's first step. The clock is held, the queue stands, the fight has not begun (`boss_warning_s`, `lord_entry_warning_s` by name): steps of the warning may be drawn late, none of the fight. On a slow device the stall rule may then show the Pause once, at the warning.
+5. A sheet that is decoded and not yet sent when the screen closes waits for the next such screen, or the warning.
+
+**What it would give, STATED by sums of the ledger's rows (a dry sum opens no landing)**
+
+- Stage 1 of LA1.10 (to the Ogre's death): 291.4 less the lord's 33.1 = 258.3 MB.
+- Stage 2 (after): 291.4 less the two middle fights' 22.5 = 268.9 MB (268,940,912 B).
+- The land's peak would then be 268.9 MB at LA1.10, with LA1.9 next at 265.0: 28.1 MB under the 297.0 line.
+
+**What would be built, on your yes, and by whom**
+
+- Mine: src/world/index.ts (the stage from the state, the watch of asked lines), src/world/sheets/load.ts (the kept bytes, decode from them), the level's list (which groups wait), tests/world/sheets.
+- The app's owner: one call a picture to the door with the state, and the sending of the door's newly stood sheets (src/app/game.ts, src/app/world.ts).
+- The prober: the ledger's tool reads the level's whole list today; until it reads the stage the ledger still says 291.4.
+- A played check that rides LA1.10 through the Ogre's death needs a stored ride; I record none.
+
+**NOT RUN**: any device with a real card; the iPad's and the sideways phone's windows; a drop or an ask under a standing screen (read from the code, not measured); the two middle groups' drop (the lord's group was the one dropped and asked: the heavier case).
+
+The probe and its scratch config lie in no tree (out/work/stage/ of my clone). On your word I commit them under src/world/sheets/dev/.
+
 ## THE EIGHT REGULARS OF LAND 1 AT THE CLOSER CUT: agent/world-sheets-closer-eight 9a31575dfd5a64d941cd8bb6432d87f3b47646f5 (ONE commit over the Roast Haunch pack 4ee5ee4a; the lead's ruling of 9:35 PM MT Dec 7, (a); this section written 11:05 PM MT, clock read; 7092 working minutes; free 10,195 MB)
 
 The local commit d56c596b of before is not this sha and was never pushed: the cut was made anew on 4ee5ee4a by `npm run art`.
