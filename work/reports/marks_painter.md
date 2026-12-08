@@ -18,6 +18,124 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 131: THE WALK AT THE WIDEST VIEW READ BACK FOR SHIMMER; THE ROW OF FIVE IN GREY; THE SOURCE OF THE HEALTH MARK'S LAW NAMED; A FIGURE OF MY TABLE MENDED; DEV ALONE (Dec 7, 2026; written 8:40 PM MT, clock read)
+
+THE TREE: MEASURED on `2a19bb9648a2696ea6e82f5aa0c22b0a491c34b2` (agent/world-marks-status, over main
+d84a114e), alone on my machine, niced: the list of 201 files, 3,471 passed / 0 failed / 0 skipped
+(194.80 s, 8:34 to 8:37 PM MT); `tsc --noEmit` exit 0; `npm run build` exit 0. The whole `npm test` NOT RUN.
+Free space 6,696 MB. No code of the game changed: four dev tools, two lists of faults, and a comment mended
+in `status.ts` and in its test. Nothing rides a round; nothing is wired into the game. Takes 0 made, 0 kept.
+
+### 1. The citation the lead did not find: its source, and a wording of mine mended
+
+The lead's ruling of Dec 6, 12:57 AM MT, point 3, stands in `work/lead/ledger-dec5-e.txt` l.105 (the block
+stamped [2:13 AM], the ruling to the elites' builder forwarded word for word: "(3) The elite's bar a body's
+height over his head: a row of the scene builder for T51 (the bar sits a few pixels over the top of his drawn
+body at every view)") and in `kit/PROGRESS.md` l.1292 (Decision 295, the same point 3). The scene's builder
+quotes it at `src/scenes/level/model.ts` l.4070 and l.5595 to 5597 (healthLift).
+MY SLIP: I set the words "does not bob with his stride" in quote marks as the lead's. They are the scene
+builder's, in his comment at model.ts l.5595. Mended in `src/world/marks/status.ts` (statusRowFootOver), in
+`tests/world/marks/status-row-rest.test.ts` and in the section MARKS 128 AND 129 below. The ruling for the
+row (KEEP, FINAL, Dec 7, 8:26 PM MT) stands on the lead's look and is now named there too.
+
+### 2. A figure of my table of MARKS 130 mended: the phones at the widest view
+
+My table said "42.0 px" for a mark's box on the two phones at the widest view. The STILLS drew 38.6 px (the
+sheets' own heads say 38.6, from the stills' facts). Both are true of something, and I had mixed them:
+`statusMarkSizeL` never lets a mark fall under `status_icon_min_pt` points (BALANCE-feel.md l.161); on a real
+phone a point is three pixels and that floor holds the mark at 42.0 px at the widest view (what the cut's
+script reckons, `PX_A_POINT`); the dev stills are taken in a window of the phone's pixels at ONE pixel a
+point (`status-still.mjs`: deviceScaleFactor 1), where the floor does not bind. So the two phone sheets of
+the widest view, and the phone's row of the grey sheet, show the marks about a tenth SMALLER than a phone
+would: the harder case, not the kinder. The closest view and the setting's view are not touched (the floor
+does not bind there on any window). The table's two rows are mended below. NOT DONE: the phones' stills at
+three pixels a point (a row of my own, named NEXT).
+
+### 3. Does B shimmer as its foe walks, at the widest view? (the row I promised for 9:15 PM)
+
+`dev/status-still.mjs --walk 110 --walk-bare --view widest`: 110 steps of the walk on grass on the computer
+at the widest view, each step three times (no marks, A, B): 330 stills. `dev/status-shimmer.py` cuts each
+mark following its foe by whole pixels and reads its own pixels (those in which the step differs from the
+same step with no marks).
+PROVED by the script before it wrote (MEASURED): each of the 64 cuts shown differs from the step with no
+marks; A differs from B in each; no two neighbour steps are one picture, in A and in B.
+READ BACK over the 110 steps (STATED: a probe's figures, no test holds them). The foe moves 3.20 px a step.
+Mean change of the brightness of a mark's own pixel from one step to the next, of 255 (the worst step), and
+how many pixels are the mark's, least to most:
+
+| mark | A | B |
+|---|---|---|
+| burn (hound) | 13.3 (33.7), 443 to 446 px | 13.2 (31.3), 557 to 573 px |
+| chill (elite) | 17.8 (43.2), 603 to 608 px | 20.7 (49.3), 645 to 658 px |
+| rot (hound) | 9.9 (25.2), 527 to 531 px | 14.7 (35.4), 593 to 602 px |
+| shock (elite) | 17.8 (43.5), 266 to 269 px | 18.4 (42.3), 316 to 323 px |
+
+WHAT THE FIGURES SAY AND DO NOT: B's pixels change about as much as A's from step to step (more at the
+spore, whose lit knobs are small). The count of a mark's pixels wanders by 3 to 5 in A and by 7 to 16 in B:
+no arm or point comes or goes by the count. The ground under a soft edge changes as the foe walks and is
+counted in both. Whether an eye sees either in motion is for the film.
+LOOKED AT by me, enlarged, all eight steps of all four marks: B keeps its shape in every step (the flake's
+six arms, the spore's crack, the star's four points); no line breaks. A's hard edge changes its stair from
+step to step. I FOUND NO SHIMMER OF B ON THE STILLS. I cannot watch a film run: the film at the widest view
+is mailed, not committed, NOT WATCHED by me.
+THE FILM (not committed): `Dusk Knight - a foe walking with a status mark on, the widest view, true speed
+and a quarter - 1920x1080.mp4`, 10,432,718 bytes, 970 pictures, 16.2 s. PROVED by `dev/status-film.py`
+(MEASURED): no two neighbour steps one picture; A and B differ in every step (least 574 px); nothing
+differs away from the rows; the rows follow their foes within 0.4 / 0.6 px to the side and 0.0 px up and down.
+THE SHEET: `assets-src/marks/proof/Dusk Knight - does a status mark from its picture shimmer as its foe
+walks, steps enlarged, grass, computer, the widest view, HELD - 1430x1802.png` (312,485 bytes).
+
+### 4. The row of all five in GREY: told apart by shape alone? (the lead's order of 8:26 PM MT)
+
+`dev/status-grey-sheet.py`: the body that shows all five, cut from the stills, the colour taken out (each
+pixel its brightness), A beside B, at true size and each pixel 4 by 4; and under it the OUTLINES ALONE (every
+pixel a mark changed, in one ink). Three rows: the computer at the widest view (a mark's box 32.0 px), the
+upright phone at the widest view (38.6 px drawn; see 2), the upright phone at the setting's view (51.4 px).
+HELD. PROVED before it wrote (MEASURED): in each cut A and B each differ from the still with no marks, and A
+from B, in colour and in grey (in grey 2,513, 3,648 and 6,476 px).
+MY OWN LINE, by eye, at true size and enlarged (not a measure):
+- In grey every mark of A and of B is told from its neighbour in all three rows. None needs its colour.
+- THE DROP BESIDE THE FLAME. A: told by the outline alone (one point over a round foot beside a crown of
+  three points). B: told, by LESS than A: both are a round foot under one tip; the flame is about half as
+  broad again, its tip hooks to the left over a notch, and in grey its inner tongues show; the drop is a
+  plain upright bead. B's closest pair by outline; at 32 px I still tell them at once.
+- THE FLAME BESIDE THE FLAKE. A and B: by the outline alone.
+- THE FLAKE BESIDE THE SPORE. A: by the outline alone its WEAKEST pair at 32 px (two knobbed lumps of one
+  breadth, told only by the flake's four straight arms); in grey told at once. B: told; by the outline a
+  lump of six lobes beside a plain disc; in grey a white flake beside a dark cracked ball.
+- THE SPORE BESIDE THE STAR. A and B: by the outline alone.
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): one thing reads as another (with the red gone B's drop is a
+glossy bead, water or a pearl; A's a drop with a dot; neither says blood without its colour; B's spore is a
+cracked ball whose outline is a plain disc, told by the crack inside and not by its edge); blurry where it
+should be sharp (B softer than A at 32 px; B's star a thin tilted glint, the faintest of the five in grey);
+flat or plastic material (B glossy, A flat).
+THE SHEET: `assets-src/marks/proof/Dusk Knight - the row of all five status marks in grey, by code beside
+from pictures, told apart by shape, HELD - 2282x2169.png` (360,876 bytes).
+
+### LOOKED AT, AND NOT
+
+LOOKED AT at true size in crops: the grey sheet whole (its head, its three rows, its list); the shimmer
+sheet's head, all eight steps of the four marks, and its list.
+NOT LOOKED AT: the film running (I cannot); the 330 stills of the walk one by one (the script read them).
+NOT RUN: the whole `npm test`; anything on a real GPU (drawn in SwiftShader: the GPU is UNKNOWN); a phone's
+own screen.
+
+### PICKS
+
+- The grey is each pixel's brightness by the common weights of red, green and blue (the sheet's own; no
+  number of the game). The order names none (lead's mail, Dec 7, 8:26 PM MT; GAME-PLAN-systems.md l.182).
+- The outlines alone are added beside the grey, since "by shape" is best read with the inner drawing gone
+  too (GAME-PLAN-systems.md l.182).
+- A third row, the upright phone at the setting's view, beside the two ordered: the view a ride starts at.
+
+### NOT DONE
+
+The phones' stills at three pixels a point; the grey row on the iPad, the sideways phone, the closest view,
+the pale and the dark ground; an eye that sees some colours and not others; the walk's read-back in the
+other three windows, up, down or aslant, with a turn; the drop on a walker (no walker carries Bleed); and all
+that MARKS 130 lists. The five frames into a pack and the scene's item: NOT ORDERED YET (lead, 8:26 PM MT).
+Stored rides: NOT PLAYED.
+
 ## MARKS 130: A SLIP OF MINE MENDED: THE STATUS MARKS ARE CUT FOR THE CLOSEST VIEW A RIDE MAY START AT; THE SHEETS AND THE FILM REMADE FROM THE NEW CUT; THE CLOSEST AND THE WIDEST VIEW ON SHEETS OF THEIR OWN; DEV ALONE (Dec 7, 2026; written 8:18 PM MT, clock read)
 
 Branch `agent/world-marks-status`. Red 2ea0d0811458118f72e46ad17c40ee8287dc7305 (one clause), green
@@ -70,8 +188,8 @@ PROVED by `dev/status-pictures-sheet.py` on the stills before it wrote each (as 
 | sideways phone, the closest view | 57.6 px | 28,693 (547) | 32,313 (407) | 0 | 33,643 (553) | 22 / 22 | 11.0 / 13.1 px |
 | computer, the widest view | 32.0 px | 9,678 (270) | 10,866 (311) | 0 | 11,321 (329) | 22 / 22 | 6.0 / 7.1 px |
 | iPad, the widest view | 39.4 px | 14,680 (404) | 16,558 (472) | 0 | 17,247 (498) | 22 / 22 | 8.0 / 9.0 px |
-| upright phone, the widest view | 42.0 px | 14,055 (390) | 15,853 (451) | 0 | 16,499 (474) | 22 / 22 | 7.2 / 9.0 px |
-| sideways phone, the widest view | 42.0 px | 14,014 (390) | 15,856 (438) | 0 | 16,502 (482) | 22 / 22 | 7.1 / 9.0 px |
+| upright phone, the widest view | 38.6 px drawn (42.0 px on a real phone, three pixels a point; mended at MARKS 131, point 2) | 14,055 (390) | 15,853 (451) | 0 | 16,499 (474) | 22 / 22 | 7.2 / 9.0 px |
+| sideways phone, the widest view | 38.6 px drawn (42.0 px on a real phone, three pixels a point; mended at MARKS 131, point 2) | 14,014 (390) | 15,856 (438) | 0 | 16,502 (482) | 22 / 22 | 7.1 / 9.0 px |
 | a pale ground, computer, the setting's view | 42.7 px | 17,211 (480) | 19,492 (555) | 0 | 20,235 (579) | 22 / 22 | 8.1 / 10.0 px |
 | a dark ground, computer, the setting's view | 42.7 px | 17,211 (480) | 19,296 (544) | 0 | 20,014 (571) | 22 / 22 | 8.1 / 10.0 px |
 
@@ -214,7 +332,9 @@ wrong for a walk; the earlier sheets of the five were stills, so it did not show
 
 THE CURE: `statusRowFootOver(y, top, size)`: the foot over ONE top of the body, the highest it is drawn as it
 walks and as it stands, handed by who knows it. That is the lead's law of the health mark (Dec 6, 12:57 AM,
-point 3: the mark "does not bob with his stride"; quoted at src/scenes/level/model.ts, healthLift) taken for
+point 3: "the bar sits a few pixels over the top of his drawn body at every view", work/lead/ledger-dec5-e.txt
+l.105 and kit/PROGRESS.md Decision 295; that the mark does not bob with a stride is the scene's own wording
+at src/scenes/level/model.ts, healthLift; mended at MARKS 131, point 1) taken for
 the row. PICK: GAME-PLAN-systems.md l.182 says no more than "a short row above the enemy". The dev hand
 measures that top with the scene's own `drawnTopOver` (read, not edited). `statusRowFoot` stays for a still.
 HELD by tests/world/marks/status-row-rest.test.ts (four clauses, red at e199319f, green at 5b9c8254).
