@@ -22,6 +22,69 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 155: WAY C ON THE SIDEWAYS PHONE, PROVED FROM THE DRAWN PICTURES (THE SAME ROOMS AND TOPS AS THE UPRIGHT PHONE); THE 16 PX SHEET OF MARKS 154 COMMITTED; NO NEW SHEET MAILED; IN NO ROUND, DEV ALONE (written 4:29 AM MT, Dec 8, 2026, clock read)
+
+Named by me in the mail of MARKS 154 and corrected at once (way C stood proved on the iPad and the upright
+phone since MARKS 151; the sideways phone was the window not done); said YES by the lead (4:21 and 4:25 AM).
+
+MEASURED on the tree of 6dfe8839 (the last commit before this report; the commit after it adds this report
+alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 222 files, 3,613 passed / 0 failed / 0 skipped, 199.34 s (out/work/marks/run/m155-list.log, exit 0).
+  The counts of MARKS 154: no test is new, for no code of the game or of the dev page's lay changed.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m155-build.log).
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- src/data/MANIFEST.json does not move (no difference from main 17fae168). No stored ride moves.
+- Free space: 4,968 MB after the build.
+- NO RED FIRST, and why: nothing was built that a test could hold red. The lay is tested in every judged window
+  of config/showcase.json already (the sideways phone among them); what was not done was to read it back from
+  a drawn picture of that window.
+
+WHAT IT HOLDS:
+- dev/status-bar-flush-sheet.py: WINDOWS names the sideways phone (one entry), so the sheets of the row under a
+  boss's bar and their proofs can be asked of it. No other line of code.
+- dev/status-bar-level-faults.txt: one line of the sideways phone.
+- assets-src/marks/proof/: the HELD sheet of MARKS 154 at the plan's 16 px on the computer, 918x3342, 516,461
+  bytes, the very file mailed to the lead at 4:22 AM by his word of 4:21 AM ("commit it with MARKS 155").
+- f46258c5 (after the hand-in 94be2462, no code): one by-eye line of the faults of MARKS 154 and of this
+  report corrected. The lead's word of 4:25 AM: it rides here.
+
+THE SIDEWAYS PHONE, MEASURED by the proofs of the sheet of MARKS 151 (dev/status-bar-level-sheet.py), read back
+from the drawn pictures (m155-sheet.log, exit 0; the stills m155-stills.log, 81 made, exit 0; 40 of them read,
+every one HELD, of one bar, no strip, no order asked; 2556x1179, the plan's chip, 48 px, 3 px a point):
+- each of the 13 rows in each of the three ways is as many marks apart as its words, every pixel of it under
+  the bar and within its breadth (the bar 888 px broad, its left edge at x 834 px);
+- each mark is told by its own pixels (the least clear 2.9 times nearer its own than the next), in the order
+  Bleed, Burn, Chill, Rot, Shock;
+- the first drawn pixel of every row stands in the pixel that holds the bar's left edge, in all three ways;
+- the bare room between two drawn neighbours: A (flush) 9 to 21 px, B and C 9 to 11 px;
+- the tops, bare pixel rows under the bar: A and B 4 to 9, C 4 to 4; the feet: A and B 48 to 52, C 43 to 52.
+THE SAME FIGURES as the upright phone's of MARKS 151 (STATED from my report of it, not measured anew).
+
+THE SHEET of the sideways phone: made, HELD, 1644x2630, uncommitted and unmailed (a sheet by the lead's word).
+My pick: not to send it; it shows nothing the upright phone's sheet of MARKS 151 did not. LOOKED AT by me at
+true size: the head's left half, the rows of one mark in A and B (Bleed to Rot), the last six rows in all three
+ways, the faults' left part. NOT LOOKED AT: the head's right half; the rows Shock, Bleed and Rot, Bleed and
+Chill; column C of the rows of one mark. A FAULT OF ITS WORDS, not mended: the sheet's script and the first
+line of its faults still call A "the working way" (written before the ruling of 3:31 AM that made C the working
+way); to be mended before that sheet is ever sent.
+
+WHAT A FRESH EYE WOULD FAULT (the painter's eye; kinds of kit/FAULTS.md): as on the upright phone, in C the foot
+of the drop stands highest (visible seam or edge, the fault that stays by the ruling of 3:31 AM); in the row of
+five Shock stands over the yellow flowers of this ground and its lower tip is harder to read there (one thing
+reads as another); no pale ground is made.
+
+A FAULT OF MINE, SAID PLAINLY: my low mail of the correction bore the stamp "4:22 AM (clock read)"; the clock
+read 4:21:04 just after it was sent. The stamp was typed, not read.
+
+PICKS (mine): no sheet of the sideways phone sent; nothing of `whole` built further (the lead, 4:25 AM: "if
+whole is ever taken it is by steps").
+
+NOT DONE: nothing wired; the game's row under the bar (ordered of screens_helper_3; I build nothing in src/ui);
+a pale ground; motion; the row over a foe; the pips not mended (ruled); the words of the sheet of MARKS 151
+that call A the working way; the real GPU UNKNOWN (drawn in software); the whole npm test NOT RUN.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes: 7,139.
+
 ## MARKS 154: WHOLE PIXELS BY STEPS, RED FIRST ON THE DEV PAGE: THE TIGHT GAP OF MARKS 153 MENDED AT THE PLAN'S 16 PX, NOTHING CHANGED AT 24 PX; THE GAPS DRAWN STILL NOT EVEN TO THE PIXEL; NO SHEET MAILED; A LOOK IN NO ROUND, DEV ALONE (written 4:17 AM MT, Dec 8, 2026, clock read)
 
 My own next row, named in the mail of MARKS 153 (3:58 AM): "whole with the gaps even to the pixel, red first,
