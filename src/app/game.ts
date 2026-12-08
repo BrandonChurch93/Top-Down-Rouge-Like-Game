@@ -14,7 +14,7 @@ import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar } from '../ui/compose';
-import { LIVE_SCREENS } from '../ui/flow';
+import { LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
@@ -821,7 +821,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const lay = core.layout();
     const pct = textPct();
     const moment = screen.moment ?? screen.id;
-    const source = plated ? PLATE_FORM : { id: screen.id, moment };
+    // A live ride's moment is laid from the build's own file where the flow says so (src/ui/flow.ts `formMoment`:
+    // the Banish prompt's, which holds the caps of its two buttons); a screen opened with its fixed state from the planning's.
+    const source = plated ? PLATE_FORM : { id: screen.id, moment: core.fixed() ? moment : formMoment(screen.id, moment, lay.family, pct) };
     if (!hasLayout(source.id, source.moment, lay.family, pct)) throw new Error(`The screen "${source.id}/${source.moment}" has no layout for ${lay.family} at ${pct}%.`);
     // Asked for where it is not held, once, and again only by its clock where it did not come (src/app/forms.ts).
     const file = forms.get(source.id, source.moment, lay.family, pct);
