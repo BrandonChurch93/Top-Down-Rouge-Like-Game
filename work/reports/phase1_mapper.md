@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 171: its rows are laid, the file is being written (2:08 AM MT, Dec 8, 2026)
+
+- NOT PUSHED YET: rev 171 of `work/OWED.md`, one commit to come over the fourteenth cut feb68579 on `agent/phase2-map`, by the lead's yes of 1:46 AM MT, Dec 8 (STATED).
+- THE STORE OF THE REV (MEASURED by the script that laid it, 2:08 AM MT): 1,064 open of 2,004 ids; 23 new (O1982 to O2004), 3 closed (O1953, O1459, O1463), 3 under another wait (O1980, O1940, O1426).
+- WHAT IS LAID: the newest section of each of the 14 reports that T58's landing moved on main 17fae168, and the block added to `work/INTEGRATION.md`; the lead's rulings of 1:46 AM MT; four mails of owners of 1:43 AM to 1:57 AM MT (the contract's builder's two, the capture's builder's, the second screens' helper's), each kept as a file.
+- A FAULT OF MINE, said in the rev: O1953 stood open in rev 170 though its cure landed with T58; O1459 stood open in rev 169 and rev 170 though its tests stand on main d84a114e (MEASURED by `git ls-tree`). Both close in rev 171 on named tests of main, not run by me.
+- No fetch since the one that ended 1:43 AM MT; main is 17fae168 by `git ls-remote origin main` at 2:06 AM MT (MEASURED).
+- FREE DISK: 1471 MB (MEASURED by `df` at 2:08 AM MT). No new clone or tree.
+- NOT RUN: the whole npm test, tsc and the build. My own list is run on the rev's own commit before its hand-in.
+
 ## LAND1 cut 14 HANDED IN; OWED rev 171, the moved reports read anew, in the making (1:45 AM MT, Dec 8, 2026)
 
 - THE FOURTEENTH CUT of `work/LAND1.md`: `agent/phase2-map` feb685796a9cc54e21a42d5ecb011ac5f21d4f4b, pushed 1:38 AM MT, Dec 8 (clock read), one commit over rev 170 7831af8d, `work/LAND1.md` alone; handed to the lead by its full sha, by mail of 1:38 AM MT. MEASURED by the script that wrote it, a file at a time by `git show` on mains d84a114e and 17fae168: the eleven bodies of section 0a painted in the pack of the first land on both mains, the list `WAITING` empty on both. No ride and no still.
