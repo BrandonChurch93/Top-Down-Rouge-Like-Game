@@ -58,6 +58,133 @@ the 48 addenda.
 Free disk: 1,260 MB (1,407 before the fetch).
 
 
+## THE KEG'S SHADOW UNDER THE BODIES (the lead's ruling of Dec 7, 4:20 PM MT; written Dec 7, 4:57 PM MT by my clock)
+
+THE HAND-IN: 6014d002a6d703d73b8b0e371cde44fa50e1fd4a on scene-hoof, ONE row over the scene head b41cfdef (between
+them the report commits dbffb3f7 and c532635e, this file alone). Red first: its parent 9922056999bba1680f1883fc72d365f42e9a5651.
+The commit over it holds this file alone. It rides the round after the tougher foes; this round's scene head stays b41cfdef.
+- model.ts, list: each told ring of the Keg Lob is listed twice where the keg's painter answers. Once with the form
+  `shadow`, right over the last of the danger marks and under every body; once with no form where it was, over
+  every body. The two say the same id, place, size and share of the tell.
+- src/world/effects/kegs.ts (the effects' painter's file, with his yes of 4:24 PM MT; he reads it after): kegLob
+  takes a last word for the part (both, keg, shadow; both where none is named, so his direct calls stand); the
+  painter lays the soft disc alone on the form `shadow`, and the keg, its fuse and its light with no disc on any
+  other form. One line of the register, KEGS untouched, `alone` as it was.
+- src/scenes/level/kegs.ts: KEG_SHADOW_FORM (the painter's word) and isKegShadow.
+- WHAT CHANGES FOR A PLAYER: a keg's shadow no longer darkens the knight, his horse or a foe that stands on the
+  ring; it lies on the ground under them. The keg, the ring and every number of the game are as they were.
+
+MEASURED (4:22 to 4:56 PM MT):
+- Red first, on 99220569: tests/scenes/level/keg-shadow.test.ts and tests/world/effects/kegs.test.ts, 35 tests,
+  5 failed and 30 passed; tsc 0.
+- On 6014d002: `npx tsc --noEmit` 0. My list (tests/scenes/level, tests/world/effects, no-clock, world-looks,
+  groups, hold-still-reader): 252 files passed; 1,845 passed, 5 expected fail, 3 skipped; 655 s. `npm run build`
+  0: 996 files, 158,168,879 bytes. `git diff d84a114e HEAD --stat -- src/data/MANIFEST.json replays public judged`:
+  empty. MANIFEST not moved, no ride moved, no ride stored by me, public/assets not written.
+- THE SHEET (out/work/scene/keg-shadow-sheet.png, git ignores it; sha256 d1eab0f9...; sent with the hand-in):
+  HAND-SET, LA1.3, seed 1, SCRATCH PACK of this tree's parts, the knight held still under the third ring of a Keg
+  Lob; the upright phone (1179 x 2556) and the computer (1920 x 1080); cuts at true size of steps 37, 73, 106,
+  107, 108 (the tell's first, middle and last three steps) and 109 (the step after it lands), the same steps
+  before (on 99220569) and after. The painter was handed one item a ring before, two after (shadow first).
+  Dots of the cut that differ after from before: phone 79, 250, 772, 602, 214, 0; computer 122, 338, 380, 257,
+  115, 0. Looked at: before, the dark disc lies on horse and knight; after, under them on the ring's fill; the
+  keg, its smoke and the burst are the same.
+
+RESTATED TESTS, NAMED:
+- tests/world/effects/kegs.test.ts, one clause: the keg's item of the scene lays no shadow; its shadow is read
+  from the item of the form `shadow`. The painter's own tests of kegLob called directly stand unchanged.
+- tests/scenes/level/kegs-lob-set.test.ts: its count of kegs in the air leaves the shadows out.
+- tests/scenes/level/keg-shadow.test.ts, restated between the red and the cure: a told mark is listed again over
+  the bodies as its line, so "over every mark" is now "after the first mark, and no mark between the shadow and
+  the first body".
+
+PICKS, each with its undo:
+- THE SHADOW'S PLACE: right over the last of the marks (the gust's and the Muster Line's row too), under the
+  knight's weapons' shapes on the ground. To undo: move the one call of kegLobs in model.ts.
+- The shadow is listed wherever the keg's painter answers (one register line; the painter keys on the form). To
+  undo: the form's test in kegPainter.
+- The keg set on the ground and the rolling keg are NOT split (the effects' painter's point d): they are laid
+  among the bodies by their foot, so their disc lies under whatever stands in front. To undo: the same form there.
+
+JUDGED STILLS AND STORED RIDES THAT CHANGE WITH IT:
+- STORED RIDES: 0 of 17 (6 of replays/, 11 of judged/). STATED: a ride holds inputs, the rules' checkpoints and
+  the data's hash; the cure moves no rule and no data. MEASURED for the 5 rides of LA1.5 and LA1.10: played again
+  on this tree, every checkpoint the same.
+- JUDGED STILLS: 0 of the 25 that are set. MEASURED on the rides as they stand (out/work/scene/judged-lob.mjs, my
+  own): none of the 6 stills of LA1.5 and the 1 of LA1.10 has a told ring of the Keg Lob at its step. STATED for
+  the 18 of LA1.1: no Bombardier fights there (src/data/levels.json).
+- ONE CLIP changes: land-1 clip (upright phone, LA1.5, 20 s): 120 of its 1,201 steps have a told ring of the Keg
+  Lob in the view. The other 6 clips that are set are of LA1.1.
+- UNKNOWN: where the views fall once the round of the tougher foes records the rides anew.
+
+NOT MEASURED: the other windows (iPad, sideways phone); the real pack (the sheet is on a scratch pack); a foe on
+the ring (the test holds a body there, the sheet the knight alone); the effects' painter's page of
+src/world/effects/dev/, which shows no shadow under the game's painters until he adds the second item there (his,
+after this sha). Free disk: 1,440 MB.
+
+
+## THE DARK BLOT ON THE PHONE SHEET OF THE HOOF DUST IS THE KEG'S SHADOW (the lead's ask of Dec 7, 4:05 PM MT; written Dec 7, 4:19 PM MT by my clock)
+
+No commit of the tree: a check of my own in out/work/scene/blot-step.mjs (git ignores it), on the tree of b41cfdef.
+MEASURED (4:06 to 4:18 PM MT; the sheet's own ride: phoneUpright, seed 1, scratch pack, 30 steps ridden, then stood):
+- The same pictures: the cuts of steps 0, 40 and 56 as they stand have the sha256 of the sheet's stills
+  (out/work/scene/hoof-a/FACTS.json): bad4c365..., 81638c02..., ac217215....
+- Each picture drawn twice, as it stands and with a painter that lays nothing named for (burst, keg_lob) for
+  that one picture, then put back (0 pixels differ after). The pixels of the cut that differ (at 100 percent):
+  step 0: 151, one oval; step 40: 433, two ovals; step 56: 753, two ovals. Nothing else of the cut differs.
+  The blot of the sheet (right of the horse, steps 40 and 56) is one of the ovals: 329 pixels, then 538; at
+  its darkest 75, then 123 steps of 255 darker than the picture without it. With the painter's line held
+  aside the blot is gone (looked at).
+- STATED (src/world/effects/kegs.ts l.58 to l.63 and l.203, read): the effects' painter lays the keg's shadow
+  on the ring's middle from the throw on, growing and darkening with the share of the tell spent. The item is
+  mine (model.ts, the keg in the air over each told ring of the Keg Lob).
+A FAULT OF THE LOOK NAMED, NOT CURED: the keg's item is laid over every body (my pick: it is in the air), and its
+shadow is laid by that same item, so the shadow lies OVER a body that stands on or in front of the ring's middle.
+MEASURED on the same pictures: step 0, the oval lies on the knight's saddle (up to 52 of 255 darker); steps 40
+and 56, the second oval lies across the horse's fore hooves (up to 41, then 58). The ring is laid where the
+rider is at the throw (game-plan/ENEMIES-bosses.md l.375), so a knight who stands still has it on his horse.
+A cure would be the foot's habit: the shadow as an item of its own under the bodies, the keg over them; it needs
+the effects' painter's line and the lead's word.
+NOT MEASURED: the last ticks of a tell, where the shadow is darkest; the other windows; where the kegs
+themselves are (none is inside these cuts).
+
+
+## THE FOOT LINE OF THE STANDING STONES (the lead's order of Dec 7, 3:47 PM MT; written Dec 7, 4:03 PM MT by my clock)
+
+THE HAND-IN: b41cfdef438841244a67a2e4e423479e5f878e2d on scene-hoof, ONE row over the scene head 7f70de04 (between
+them the report commit 82f8ddfe, this file alone). Red first: its parent 209aa375. The commit over it holds this
+file alone.
+- model.ts, list: each solid of the classes small, medium, long that the picture reaches is listed once more with
+  the form foot, after the ground and before the danger marks, where a painter of its own answers for (solid,
+  class, foot). It says what the stone's own item says (place, radius, class, a long one's half spine).
+- stood-cut.ts: a foot is no standing thing. table.ts: a foot is laid by the painter named for the foot alone,
+  never by the stone's painter of every form and by no stand-in.
+- wall-foot.ts: the three words (STONE_FOOT_FORM, the one word of a foot; STONE_FOOT_CLASSES; isStoneFoot).
+- WHAT CHANGES FOR A PLAYER: nothing today. STATED (src/world/floors/solids.ts l.160 to l.167, read): no painter
+  is registered for the foot of a small, medium or long solid, so the list holds no such item. No judged still
+  and no stored ride changes.
+PICKS, each with its undo:
+- Among the feet: after the feet of the map's walls, before the feet of the raised barriers, in the order of the
+  field's list (the order names the two ends only). Undo: move the block in list.
+- A cleared stone: its foot is listed as long as the stone's own item is, and through the show it says the same
+  `clearedAt` and the same `t` (my reading of "its cleared share handed as on the standing item"). Undo: skip a
+  cleared stone in the block.
+- The pillar has no foot (the order names three classes). Undo: add it to STONE_FOOT_CLASSES.
+MEASURED (my clone, Dec 7, 3:49 PM to 4:03 PM MT):
+- RED on the parent's tree: `npx vitest run tests/scenes/level/stone-foot.test.ts`: 7 tests, 5 failed, 2 passed
+  (the two that pass: the words; no painter, no foot). The red commit holds the three words beside the test, so
+  that tsc is clean on it; it lists no item.
+- On b41cfdef's tree (run before the commit): the same file 7 of 7. `npx tsc --noEmit` exit 0. `npx vitest run
+  tests/scenes/level tests/world/effects tests/no-clock.test.ts tests/app/world-looks.test.ts
+  tests/world/sheets/groups.test.ts tests/sim/boss/hold-still-reader.test.ts` exit 0: 251 files of 251; 1,840
+  passed, 0 failed, 5 expected fail, 3 skipped (1,848); 630.04 s. `npm run build` exit 0: dist/ 996 files,
+  158,168,715 B; 0 paths not relative; 0 outside addresses that could be loaded.
+- MANIFEST NOT moved; replays/ and public/ not moved (`git diff d84a114e b41cfdef --stat -- src/data/MANIFEST.json
+  replays public`: nothing). No ride stored by me.
+NOT MEASURED: a whole `npm test`; the bots; the step script on this sha; a still with a painter of a foot (none
+exists; the tests register their own).
+
+
 ## THE HOOF DUST READS holdStillKept (the lead's order of Dec 7, 3:19 PM MT; written Dec 7, 3:40 PM MT by my clock)
 
 THE HAND-IN: 7f70de04d79e0eb5da6ae539b17130b1ad5c5d16 on scene-hoof, ONE row over the read of Enemy.tougher
