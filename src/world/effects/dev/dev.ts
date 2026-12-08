@@ -41,7 +41,7 @@ import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathClipShare, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
 import { QUARREL as GAME_QUARREL } from '../shots';
-import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
+import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects, censerTurnTicks, CENSER_MOST_SETTING } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
 import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
@@ -50,6 +50,8 @@ import { installRider } from '../../rider/index';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
 import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
+import { censerDrift as censerDriftPainter } from './drift';
+import type { DriftCurl, DriftOffer } from './drift';
 import riderRigOfWing from '../../rider/rig.json';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
 import { PENNANT as PENNANT_WORDS, RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant } from '../status';
@@ -105,7 +107,7 @@ import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
 import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
 import { pyreRing } from '../pyre';
-import { BELL_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
+import { BELL_PART_SETTING, CENSER_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
 import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
 import { planWord } from '../../../sim/weapons/plan_words';
@@ -840,6 +842,9 @@ let sparkWords: Omit<SparkWords, 'foes'> | null = null;
  */
 type WingWords = { dx: number; dy: number; hx: number; hy: number; w: number; facing: number };
 const wingTwins = new Map<number, WingWords>();
+/** The Censer's look (weapons.ts) and the game's own painter of it, kept while an offer of `censerDrift` stands in its place. */
+const CENSER_LOOK = 'censer';
+let censerGame: WorldPainter | null = null;
 let wingWay: { paint: number; light: number; shape: 'game' | 'offer'; paintAlone: number } = { paint: 1, light: 1, shape: 'game', paintAlone: 1 };
 const wingOfferPainter = wingOffer(frameInfo, effects, settingNumber('rider_body_radius_L'));
 /** What the sheet's offer of the light begun at the wing last laid (dev/wings.ts, wingRooted; `wingsRooted` below): its root on the ground in L and its longest feather. */
@@ -3317,6 +3322,24 @@ const effectsDev = {
   },
   /** The box last read by `riderBoxWatch`, on the ground in L, or null. */
   riderBoxSeen(): { x0: number; y0: number; x1: number; y1: number } | null { return riderBoxLast; },
+  /**
+   * THE CENSER'S CURLS LAID ONE BY ONE, THE OFFERS OF A SHEET (dev/drift.ts), nothing of it in the game: from here on the Censer's circle the SCENE lists is
+   * painted by the offer in the place of the game's own painter (0: the eight pieces as the game lays its one frame, the proof of the pieces); `null`: the
+   * game's own painter again. `curls`: what assets-src/fx-censer/drift_pack.py measured on the pack's frame (the copy of the pack holds the eight frames).
+   * It reads what the game's painter is handed, by name. Answers what it laid by and whether every frame is in the pack.
+   */
+  censerDrift(offer: DriftOffer | null, curls: readonly DriftCurl[] = []): { offer: DriftOffer | null; frames: number; turnTicks: number; tickTicks: number; most: number } {
+    censerGame ??= lookFor('shape', CENSER_LOOK, '');
+    const turnTicks = censerTurnTicks(), tickTicks = ticksOf(Math.max(...settingNumbers('w_censer_tick_s'))), most = settingNumber(CENSER_MOST_SETTING);
+    if (offer === null) {
+      if (censerGame) register('shape', CENSER_LOOK, ANY, censerGame);
+      return { offer, frames: 0, turnTicks, tickTicks, most };
+    }
+    const drift = censerDriftPainter(frameInfo, effects, settingNumber(CENSER_PART_SETTING), turnTicks, tickTicks, most, curls, offer);
+    // as the game's line (weapons.ts): the circle alone, and only while the rules list it
+    register('shape', CENSER_LOOK, ANY, (item, sink) => { if (item.shape === 'circle' && item.endAt === undefined) drift(item, sink); });
+    return { offer, frames: curls.filter((c) => frameInfo(c.frame) !== null).length, turnTicks, tickTicks, most };
+  },
   /** For a sheet's measure alone: the knight's picture painted by nothing from here on, so that a still with him and a still without tell which pixels are his. */
   riderHidden(): void { register('rider', ANY, ANY, () => { /* nothing */ }); },
   /**
