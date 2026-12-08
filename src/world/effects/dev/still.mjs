@@ -1423,40 +1423,18 @@ try {
       await w.context.close();
     }
   }
-  // THE QUARRELMASTER'S CRANK GLINT, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's order of Dec 7, 2026, 5:57 AM MT; dev.ts, watchCrank, crankWrap; dev/crank.ts).
+  // THE QUARRELMASTER'S CRANK, A LOOK'S STILLS (dev.ts, watchCrank, crankWrap). The glint is the GAME'S (src/world/effects/crank.ts, laid by his body's
+  // hook in the game's own line since the giants' painter's bd602b0d); the page lays none of its own: the sheet's and the film's draft (dev/crank.ts, the
+  // offers A, B, C, G) is gone with the ways that laid it (the lead's ruling of Dec 7, 2026, 6:10 PM MT), and the old sheets' and films' scripts run on the
+  // tree the report names, not on this one. The pictures: `game` (the page's wrap off: the game itself, by no hand of the page), `built` (the wrap on, the
+  // game's own line under it: the page says the pose, the weapon's picture and the knuckle by the game's own word), `bare` (the body with the hook off: the
+  // game as it was before the wiring, a stand-in of the page), `twin` (the hook off and the handle half a turn on), and each under the player's `flashing`
+  // off as `gameoff`, `builtoff`, `bareoff`.
   // --crank scan:<to> rides to that tick and writes every tick the rules' crank spun or had ticks left (crank-scan-<window>.json).
-  // SINCE THE WIRING (the giants' painter's bd602b0d) the game's own line lays the glint: `bare` in all that follows is the body with the hook off (dev.ts,
-  // crankBare: the game as it was before the wiring), a stand-in of the page; the game itself is `built` (and `game` under --crankbuilt).
-  // --crank 14000[,..] makes five stills of each tick of one ride: `bare` (this main: no glint), the sheet's offers `A`, `B`, `C`, and `twin` (the measure's
-  // twin: the handle half a turn on, no glint); with --crankcalm also `bareoff` and `off` (this main, and the offer C, under the player's `flashing` off). The knuckle's place on the weapon
-  // is read here from the bodies' painter's own files (the keys' canvas px of layers.json and layers/index.json, the px of a L from the made pivot of
-  // src/world/bodies/big/layers.json), so no number of it is typed.
+  // --crank 14000[,..] makes whole stills of each tick of one ride: `game`, `built`, `bare`, `twin`; with --crankcalm also `gameoff`, `bareoff`.
   if (typeof a.crank === 'string') {
     const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
-    const by = 'the dev page on a real fight: the rules\' own window of the crank (read, never written); the glint is the draft painter of dev/crank.ts laid after the body\'s own painter of the game (dev.ts, crankWrap); nothing of it in the game';
-    const PART = 'body-la1-brigand-quarrelmaster', src = at(`assets-src/${PART}`);
-    const lay = JSON.parse(readFileSync(`${src}/layers.json`, 'utf8')), idx = JSON.parse(readFileSync(`${src}/layers/index.json`, 'utf8'));
-    const made = JSON.parse(readFileSync(at('src/world/bodies/big/layers.json'), 'utf8')).parts[PART];
-    const pxL = (idx.bow.pivot[1] - idx.canvas.footY) / made.pivotL[1];
-    const from = (pt, pivot) => [(pt[0] - pivot[0]) / pxL, (pt[1] - pivot[1]) / pxL];
-    const points = { plain: from(lay.crank.knuckle, idx.bow.pivot), stronger: lay.dreadCrank && idx.dreadBow && idx.dreadBow.pivot ? from(lay.dreadCrank.knuckle, idx.dreadBow.pivot) : undefined };
-    // THE GRIP IN EACH PICTURE OF THE TURN (the film's form G): as turn-crank.py moves it, across the shaft's line by (across - 1) times its middle's distance
-    // from that line; its lesser breadth off its own outline. Read from the same files, by the made part's frame names (the turn's own list).
-    const gripsOf = (c, pivot, turn) => {
-      const u = [c.shaftTo[0] - c.knuckle[0], c.shaftTo[1] - c.knuckle[1]], n = Math.hypot(u[0], u[1]), nx = -u[1] / n, ny = u[0] / n;
-      const d = (c.gripMiddle[0] - c.knuckle[0]) * nx + (c.gripMiddle[1] - c.knuckle[1]) * ny, out = {};
-      c.turn.forEach((nth, i) => { const acr = c.across[nth - 1]; out[turn[i]] = from([c.gripMiddle[0] + (acr - 1) * d * nx, c.gripMiddle[1] + (acr - 1) * d * ny], pivot); });
-      return out;
-    };
-    const breadthOf = (c) => { const xs = c.grip.map((q) => q[0]), ys = c.grip.map((q) => q[1]); return Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / pxL; };
-    // The form G was ruled out (the lead, Dec 7, 2026, 3:58 PM MT: "G reads as a pale bead") and the giants' painter's a127eb80 cut the handle again by other
-    // words (the grip's middle is no longer said: `joint` and the outlines are). Where the source says no grip's middle the page is handed no grips and lays
-    // no G: the film of G is the tree 17a2ff1f's and is not made again on this one.
-    if (lay.crank.gripMiddle) {
-      points.grips = { ...gripsOf(lay.crank, idx.bow.pivot, made.crankTurn), ...(points.stronger && made.stronger && lay.dreadCrank.gripMiddle ? gripsOf(lay.dreadCrank, idx.dreadBow.pivot, made.stronger.crankTurn) : {}) };
-      points.gripBreadthL = breadthOf(lay.crank);
-      if (points.stronger) points.strongerGripBreadthL = breadthOf(lay.dreadCrank);
-    }
+    const by = 'the dev page on a real fight: the rules\' own window of the crank (read, never written); the glint is the game\'s own, laid by his body\'s hook in the game\'s own line; the page lays none (dev.ts, crankWrap)';
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -1464,15 +1442,15 @@ try {
         const to = Number(a.crank.slice(5));
         const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [to]);
         const log = await w.page.evaluate(() => window.effectsDev.crankLog());
-        writeFileSync(`${OUT}/crank-scan-${name}.json`, JSON.stringify({ window: name, seed, level: typeof a.level === 'string' ? a.level : null, end: got.end, points, canvasPxPerL: pxL, ...log }));
+        writeFileSync(`${OUT}/crank-scan-${name}.json`, JSON.stringify({ window: name, seed, level: typeof a.level === 'string' ? a.level : null, end: got.end, ...log }));
         console.log(`effects still: ${name}: ${log.ticks.length} ticks of the crank heard to tick ${log.tick} (${got.end}); a fight's body stood from tick ${log.stoodAt} (${log.card})`);
         await w.context.close();
         continue;
       }
-      // --crank film:<from>:<count> --crankbox x,y,w,h: THE FILM OF C (the lead's ruling of Dec 7, 2026, 6:53 AM MT, (f)): one ride of the page; from the tick
-      // named, each tick the pictures `bare` (this main: no glint), `C`, `G` (the second form) and `twin` (the handle half a turn on, no glint), and under the
-      // player's `flashing` off `bareoff`, `Coff`, `Goff`; each CUT to the box named at its own size (dev.ts, pngCut) as <out>/crankfilm-<window>/<what>-NNNN.png.
-      // With no box: the facts alone, from which the box is picked. On the first tick the cut is proved against the whole picture's px (whole-C-0000.png).
+      // --crank film:<from>:<count> --crankbox x,y,w,h: one ride of the page; from the tick named, each tick the pictures `game`, `built`, `bare`, `twin`
+      // and under the player's `flashing` off `gameoff`, `builtoff`, `bareoff`; each CUT to the box named at its own size (dev.ts, pngCut) as
+      // <out>/crankfilm-<window>/<what>-NNNN.png. With no box: the facts alone, from which the box is picked. On the first tick the cut is proved against
+      // the whole picture's px (whole-game-0000.png).
       if (a.crank.startsWith('film:')) {
         const [from, count] = a.crank.slice(5).split(':').map(Number);
         const box = typeof a.crankbox === 'string' ? a.crankbox.split(',').map(Number) : null;
@@ -1482,45 +1460,39 @@ try {
         const before = await w.page.evaluate(() => window.effectsDev.crankLog());
         let hpWas = before.all.length ? before.all[before.all.length - 1].hp : null;
         const said = [];
-        // --crankbuilt: THE BUILT GLINT BESIDE THE FILM'S DRAFT: in place of `G` and `twin`, the pictures `built` (the page's way `built`: the game's own line of
-        // his body, which lays the glint by the body's hook since the giants' painter's bd602b0d), `game` (the page's wrap taken off: the game itself, by no hand
-        // of the page) and `builtoff`, `gameoff` under the player's `flashing` off. `bare` is then the body with the hook off: the game as it was before the
-        // wiring, a stand-in of the page. A proof script holds `built` against `game` and against `C` on the px.
-        const WHATS = a.crankbuilt ? ['C', 'built', 'bare', 'game', 'Coff', 'builtoff', 'bareoff', 'gameoff'] : ['C', 'G', 'twin', 'bare', 'Coff', 'Goff', 'bareoff'];
+        const WHATS = ['game', 'built', 'bare', 'twin', 'gameoff', 'builtoff', 'bareoff'];
         for (let i = 0; i < count && got.end === 'reached'; i++) {
           got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
-          const shot = await w.page.evaluate(([b, pts, prove, whats]) => {
+          const shot = await w.page.evaluate(([b, prove, whats]) => {
             const d = window.effectsDev, out = { seen: {} };
             for (const o of whats) {
-              const off = o.endsWith('off'), way = o === 'bare' || o === 'bareoff' || o === 'twin' ? null : o.startsWith('built') ? 'built' : o.slice(0, 1);
-              d.sceneMotion(false, off ? 'off' : null);
-              if (o.startsWith('game')) d.crankOff(); else d.crankGlintAs(way, pts, o === 'twin');
+              d.sceneMotion(false, o.endsWith('off') ? 'off' : null);
+              if (o.startsWith('game')) d.crankOff(); else d.crankGlintAs(o.startsWith('built') ? 'built' : null, o === 'twin');
               if (b) out[o] = d.pngCut(1, b[0], b[1], b[2], b[3]); else d.show(1);
-              if (o === 'C' || o === 'G' || o === 'bare' || o === 'built') out.seen[o] = d.crankSeen();
-              if (b && prove && o === 'C') out.wholeC = d.png(1);
+              if (o === 'built' || o === 'bare') out.seen[o] = d.crankSeen();
+              if (b && prove && o === 'game') out.wholeGame = d.png(1);
             }
-            d.sceneMotion(false, null); d.crankGlintAs(null, pts, false);
+            d.sceneMotion(false, null); d.crankGlintAs('built', false);
             out.knight = d.riderNow();
             const log = d.crankLog(); out.last = log.all.length ? log.all[log.all.length - 1] : null;
             return out;
-          }, [box, points, i === 0, WHATS]);
+          }, [box, i === 0, WHATS]);
           const n = String(i).padStart(4, '0');
           if (box) {
             for (const o of WHATS) writeFileSync(at(`${dir}/${o}-${n}.png`), pngBytes(shot[o]));
-            if (shot.wholeC) writeFileSync(at(`${dir}/whole-C-${n}.png`), pngBytes(shot.wholeC));
+            if (shot.wholeGame) writeFileSync(at(`${dir}/whole-game-${n}.png`), pngBytes(shot.wholeGame));
           }
-          const last = shot.last, sc = shot.seen.C, sg = shot.seen.G ?? { said: null };
+          const last = shot.last, sb = shot.seen.built;
           said.push({ frame: i, tick: got.tick, step: got.step, rules: last ? { left: last.left, spins: last.spins, phase: last.phase, attack: last.attack } : null,
             hp: last ? last.hp : null, hpFell: last && hpWas !== null ? Math.round((hpWas - last.hp) * 1000) / 1000 : null,
-            spinSaid: sc.said ? sc.said.spinSaid : null, spent: sc.said ? sc.said.spentTicks : null, laidC: sc.said ? sc.said.laid : null, laidG: sg.said ? sg.said.laid : null,
-            frameShown: sc.said ? sc.said.frame : null, turn: sc.said ? sc.said.turn : null, scale: sc.said ? sc.said.scale : null, glint: sg.said ? sg.said.glint : null,
-            knucklePx: sc.knucklePx, feetPx: sc.feetPx, gripPx: sg.said && sg.said.grip ? { px: Math.round((shot.knight.px + (sg.said.grip.x - shot.knight.x) * shot.knight.pxPerL) * 100) / 100, py: Math.round((shot.knight.py + (sg.said.grip.y - shot.knight.y) * shot.knight.pxPerL) * 100) / 100 } : null,
-            knight: { px: shot.knight.px, py: shot.knight.py } });
+            spinSaid: sb.said ? sb.said.spinSaid : null, spent: sb.said ? sb.said.spentTicks : null, frameShown: sb.said ? sb.said.frame : null, turn: sb.said ? sb.said.turn : null,
+            strong: sb.said ? sb.said.strong : null, angle: sb.said ? sb.said.angle : null, facing: sb.said ? sb.said.facing : null, scale: sb.said ? sb.said.scale : null,
+            knucklePx: sb.knucklePx, feetPx: sb.feetPx, knight: { px: shot.knight.px, py: shot.knight.py } });
           if (last) hpWas = last.hp;
         }
         await w.page.evaluate(() => { window.effectsDev.sceneMotion(false, null); window.effectsDev.crankOff(); });
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
-        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, starter: typeof a.starter === 'string' ? a.starter : null, from, box, whats: WHATS, wholeOfFirst: box ? 'whole-C-0000.png' : null, pxPerL: got.pxPerL, perSecond: got.hz ?? null, wholeTicks: before.wholeTicks, points, canvasPxPerL: pxL, by, pictures: said }));
+        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, starter: typeof a.starter === 'string' ? a.starter : null, from, box, whats: WHATS, wholeOfFirst: box ? 'whole-game-0000.png' : null, pxPerL: got.pxPerL, perSecond: got.hz ?? null, wholeTicks: before.wholeTicks, by, pictures: said }));
         console.log(`effects still: ${dir}: ${said.length} ticks from ${from}${box ? ', ' + WHATS.length + ' pictures a tick, cut to ' + box.join(',') : ', facts alone'}`);
         await w.context.close();
         continue;
@@ -1530,15 +1502,15 @@ try {
       for (const t of ticks) {
         const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${t} was not reached (${got.end})`); break; }
-        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, points, canvasPxPerL: pxL, mode: by };
-        for (const what of ['bare', 'A', 'B', 'C', 'twin', ...(a.crankcalm ? ['bareoff', 'off'] : [])]) {
-          const shot = await w.page.evaluate(([o, pts]) => {
+        const base = { window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, mode: by };
+        for (const what of ['game', 'built', 'bare', 'twin', ...(a.crankcalm ? ['gameoff', 'bareoff'] : [])]) {
+          const shot = await w.page.evaluate(([o]) => {
             const d = window.effectsDev;
-            d.sceneMotion(false, o === 'off' || o === 'bareoff' ? 'off' : null);
-            d.crankGlintAs(o === 'bare' || o === 'bareoff' || o === 'twin' ? null : o === 'off' ? 'C' : o, pts, o === 'twin');
+            d.sceneMotion(false, o.endsWith('off') ? 'off' : null);
+            if (o.startsWith('game')) d.crankOff(); else d.crankGlintAs(o.startsWith('built') ? 'built' : null, o === 'twin');
             const counts = d.show(1);
-            return { url: d.png(1), unpainted: counts.unpainted, seen: d.crankSeen(), knight: d.riderNow() };
-          }, [what, points]);
+            return { url: d.png(1), unpainted: counts.unpainted, seen: o.startsWith('game') ? null : d.crankSeen(), knight: d.riderNow() };
+          }, [what]);
           const file = save(`crank-${name}-t${t}-${what}.png`, shot.url);
           facts.push({ ...base, file, what, unpainted: shot.unpainted, seen: shot.seen, knight: shot.knight });
           console.log(`effects still: ${file}`);
