@@ -4,6 +4,149 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE HEAD'S ROW AND THE BUY PROMPT'S PRICE BY THEIR INK, O2069 (Dec 8, 2026, 8:41 AM MT, clock read)
+
+The lead's order of Dec 8, 6:57 AM (the two offs of screens_helper_3's WORDS-MIDDLE rev 3, 8fc9c6cf) and his
+ruling of 7:50 AM: "the seal and the title move together, the gap kept, so the rows ink has its middle on the
+plates"; the same row in store, stable, upgrades and under the two prompts "IN BINDERS THAT ARE YOURS"; "the
+amount alone moves to the middle of the room after the coins rule". NOT APPROVED: Brandon has seen none of it.
+
+THE COMMITS over 5856cb6100483840f8a2664d4ade6bd80d0cb5d1 (taken for T60):
+- 19fa755a369dd3231804a6d53918c44210d8d1b4: the merge of main c367cc5158ffb162fb0c11c1d3a884822a9460e4 (round
+  T59), once, no clash.
+- dc94fe3ee5bf4fae7a45c2efc8477234d57888ec RED: `tests/ui/binders/g2-row-ink.test.ts`; MEASURED alone 3 tests,
+  2 failed, 1 passed: (1) the head, 603 of 603 files over 1 px (the computer -2.36, the iPad -3.68, the sideways
+  phone -3.67 px on the World Map, by reckoning from the widths table); (2) the price, 78 of 132 files of
+  buy_confirm, -1.14 to -1.26 px.
+- 98e8732fa0f1839174ee4f36aefa16545253b846 GREEN: the cure and the test's clause that the move is made once.
+- this report.
+
+THE CAUSE (MEASURED by a probe, then held by the test): the composer centres the row of seal and title on the
+plate BY THEIR BOXES. The title's box is wider than its ink at the right (the advance of the last letter and the
+letter spacing after it), so the ink of the row, from the seal's left to the title's last ink, stands left of
+the plate's middle. The price: the amount's box is centred in the room after the rule by its box, and the figures'
+ink is not centred in their box.
+
+WHAT IS BUILT:
+- `src/ui/binders/g2/row-ink.ts` (new). `layHead`: where `header plate`, `header seal` and `screen title` are
+  siblings and their boxes are one row centred on the plate, the seal and the title take one shift, unrounded,
+  so the row's ink has its middle on the plate's; the gap is kept; a second call moves nothing. Not such a row,
+  so left as laid: the upright phone (a title alone) and land_view. `layPrice`: in each `price plate` the box of
+  `price amount` moves so its ink has its middle between the right of `price line` and the pill's inner rim
+  (src/ui/part-edges.json, `flat_ends`, at the height the pill is laid); the coin and the rule do not move
+  (LR502 (1)).
+- The six binders of mine that hold such a row call it after their own lay: world_map, store, stable, upgrades,
+  refund_confirm (`headed`), buy_confirm (`priced(headed(...))`). No binder that is not mine was edited. NAMED TO
+  THE LEAD, not mine and not touched: the heads of codex_* (screens_helper_3 named CODEX apart in his report).
+- `tests/ui/binders/g2-row-ink.test.ts`: 4 tests (the pieces are found; the head; once; the price), the mark one
+  px. `tests/ui/binders/g2-view.test.ts`: its model of what a binder shows takes the two moves (MY OWN test's
+  model moved: said here).
+
+A FINDING THE LEAD MUST KNOW (MEASURED): A SCREEN OPENED FROM OUTSIDE AT A FIXED MOMENT RUNS NO BINDER.
+`src/ui/bound.ts` l.24 returns the file as it stands when `live` is false (Game.openScreen: a still's or a
+check's door; the road opens by the binder). screens_helper_3's list (tests/ui/words-middle-looks.json at
+8fc9c6cf) reads `world_map/focus_land`, `world_map/fog_lifting` and `buy_confirm/found_weapon_over_loadout` at
+the FIXED moment. So his three figures are of the composed files, which no binder of mine can move; what a
+player meets on the road had the same off on the head (the binder kept the file's places) and it is that which
+this sha cures. On the road the price reads the weapon's own (200 on the stills), not the file's sample 400.
+Whoever wants the fixed looks to move too must move the composer or the fixed door (compose.ts, bound.ts: not
+mine). MY PICK: his list reads these looks as the road shows them (`live: true`, his file), since no player
+meets a fixed look.
+
+THE JUDGE'S FIGURES, BEFORE AND AFTER. His judge is not on main; I did not build on his branch. I read three of
+his files at 8fc9c6cf by gh api into /tmp (tests/ui/words-middle.mjs, its in-page measure, his looks) and ran
+them as scratch on THIS tree through the dev server, his one door of src/app/game.ts (`__composed`) given by a
+vite plugin, BEFORE being this tree with the two calls of row-ink taken out by a plugin. So: figures of his judge,
+run by me, STATED until his own page check runs on a joined tree. Px across, minus is left; OFF is his mark.
+
+| window | look | door | part | words | before | after |
+|---|---|---|---|---|---|---|
+| ipad | world_map/focus_land | road | header.bar | WORLD MAP | -3.5 (row) OFF | 0.4 (row) |
+| ipad | world_map/fog_lifting | road | header.bar | WORLD MAP | -3.5 (row) OFF | 0.4 (row) |
+| ipad | store/item_short_gold | road | header.bar | STORE | 0 (row) | 0 (row) |
+| ipad | buy_confirm/found_weapon_over_loadout | road | pill.dark.riveted | 200 | -1.2 (room) | -0.2 (room) |
+| ipad | buy_confirm/focus_trap | road | header.bar | STORE | 0 (row) | 0 (row) |
+| ipad | buy_confirm/focus_trap | road | pill.dark.riveted | 200 | 0 (room) | 0 (room) |
+| ipad | world_map/focus_land | fixed | header.bar | WORLD MAP | -3.5 (row) OFF | -3.5 (row) OFF |
+| ipad | world_map/fog_lifting | fixed | header.bar | WORLD MAP | -3.5 (row) OFF | -3.5 (row) OFF |
+| ipad | store/item_short_gold | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| ipad | buy_confirm/found_weapon_over_loadout | fixed | pill.dark.riveted | 400 | -2.2 (room) OFF | -2.2 (room) OFF |
+| ipad | buy_confirm/focus_trap | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| ipad | buy_confirm/focus_trap | fixed | pill.dark.riveted | 400 | 0 (room) | 0 (room) |
+| phoneSideways | world_map/focus_land | road | header.bar | WORLD MAP | -3.7 (row) OFF | -0.3 (row) |
+| phoneSideways | world_map/fog_lifting | road | header.bar | WORLD MAP | -3.7 (row) OFF | -0.3 (row) |
+| phoneSideways | store/item_short_gold | road | header.bar | STORE | 0 (row) | 0 (row) |
+| phoneSideways | buy_confirm/found_weapon_over_loadout | road | pill.dark.riveted | 200 | 0 (room) | 0 (room) |
+| phoneSideways | buy_confirm/focus_trap | road | pill.dark.riveted | 200 | -0.6 (room) | -0.6 (room) |
+| phoneSideways | world_map/focus_land | fixed | header.bar | WORLD MAP | -3.7 (row) OFF | -3.7 (row) OFF |
+| phoneSideways | world_map/fog_lifting | fixed | header.bar | WORLD MAP | -3.7 (row) OFF | -3.7 (row) OFF |
+| phoneSideways | store/item_short_gold | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| phoneSideways | buy_confirm/found_weapon_over_loadout | fixed | pill.dark.riveted | 400 | 0 (room) | 0 (room) |
+| phoneSideways | buy_confirm/focus_trap | fixed | pill.dark.riveted | 400 | -1.1 (room) | -1.1 (room) |
+| wide | world_map/focus_land | road | header.bar | WORLD MAP | -2 (row) | 0.1 (row) |
+| wide | world_map/fog_lifting | road | header.bar | WORLD MAP | -2 (row) | 0.1 (row) |
+| wide | store/item_short_gold | road | header.bar | STORE | 0 (row) | 0 (row) |
+| wide | buy_confirm/found_weapon_over_loadout | road | pill.dark | 200 | -1.1 (room) | -0.1 (room) |
+| wide | buy_confirm/focus_trap | road | header.bar | STORE | 0 (row) | 0 (row) |
+| wide | buy_confirm/focus_trap | road | pill.dark | 200 | -1.1 (room) | -0.1 (room) |
+| wide | world_map/focus_land | fixed | header.bar | WORLD MAP | -2 (row) | -2 (row) |
+| wide | world_map/fog_lifting | fixed | header.bar | WORLD MAP | -2 (row) | -2 (row) |
+| wide | store/item_short_gold | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| wide | buy_confirm/found_weapon_over_loadout | fixed | pill.dark | 400 | -1.6 (room) | -1.6 (room) |
+| wide | buy_confirm/focus_trap | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| wide | buy_confirm/focus_trap | fixed | pill.dark | 400 | -1.6 (room) | -1.6 (room) |
+| phoneUpright | world_map/focus_land | road | header.bar | WORLD MAP | 0 (face) | 0 (face) |
+| phoneUpright | world_map/fog_lifting | road | header.bar | WORLD MAP | 0 (face) | 0 (face) |
+| phoneUpright | store/item_short_gold | road | header.bar | STORE | 0 (face) | 0 (face) |
+| phoneUpright | buy_confirm/found_weapon_over_loadout | road | pill.dark.riveted | 200 | -1.2 (room) | -0.2 (room) |
+| phoneUpright | buy_confirm/focus_trap | road | header.bar | STORE | 0 (face) | 0 (face) |
+| phoneUpright | buy_confirm/focus_trap | road | pill.dark.riveted | 200 | -1.2 (room) | -0.2 (room) |
+| phoneUpright | world_map/focus_land | fixed | header.bar | WORLD MAP | 0 (face) | 0 (face) |
+| phoneUpright | world_map/fog_lifting | fixed | header.bar | WORLD MAP | 0 (face) | 0 (face) |
+| phoneUpright | store/item_short_gold | fixed | header.bar | STORE | 0 (face) | 0 (face) |
+| phoneUpright | buy_confirm/found_weapon_over_loadout | fixed | pill.dark.riveted | 400 | -1.7 (room) | -1.7 (room) |
+| phoneUpright | buy_confirm/focus_trap | fixed | header.bar | STORE | 0 (face) | 0 (face) |
+| phoneUpright | buy_confirm/focus_trap | fixed | pill.dark.riveted | 400 | -1.7 (room) | -1.7 (room) |
+
+READ: on the road the World Map's head goes from -3.5 to +0.4 (iPad), -3.7 to -0.3 (sideways phone), -2.0 to
++0.1 (wide); the upright phone has no such row and does not move. The price on the road goes from -1.2 to -0.2
+(iPad), -1.1 to -0.1 (wide), -1.2 to -0.2 (upright phone); on the sideways phone it stood at 0 and at -0.6 and
+does not move (under one px by my reckoning: left as laid). The fixed looks read as before, as the finding says.
+STORE's head reads 0 before and after by his judge (he takes the least of several places); by my pixel measure
+it moved from -3.0 to 0.0 on the iPad.
+
+MY PIXEL MEASURE ON MY STILLS (MEASURED by a scratch script, masks of my own, within half a px; no test holds
+it): the head's row off the plate's middle, before to after: wide -2.0 to 0.0; iPad World Map -3.0 to +1.0 by
+the seal's paint (+0.4 by its box, which is what the judge and the rule read), iPad Store -3.0 to 0.0; sideways
+phone -3.5 to 0.0; upright phone the same still. The price: wide -1.22 to -0.22; iPad -1.20 to -0.20; sideways
+phone -0.37 to -0.37; upright phone -1.24 to -0.24.
+
+THE SHEETS (scratch, not committed; the script stops where a pair does not differ in the crop, but for the one
+said): head-ipad.png (41,959 px of the plate differ), head-phoneSideways.png (35,729), price-ipad.png (2,283),
+price-phoneSideways.png (0: THE SAME STILL, nothing moves there, and the sheet says so). Each: before and after
+at true size and enlarged 4 times, a line at the middle judged against. The stills are of the road's look.
+
+MEASURED on 98e8732f plus this report:
+- THE LIST (the same paths as at 5856cb61, `npx vitest run tests/ui ... tests/capture/walk-braces.test.ts`), on
+  98e8732f: 371 files: 367 passed, 3 failed, 1 skipped; 4,486 tests: 4,457 passed, 3 failed, 21 expected to
+  fail, 5 skipped. THE THREE REDS BY NAME, none of a file of mine:
+  (1) `tests/tools/parts-screens.test.ts` "the committed table is what is read here" and (2)
+  `tests/world/kit/ui_kit.owed.test.ts` "is whole by its own script": the two made files the lead makes at the
+  cut (his word of 7:28 AM: "counted to the cut and not to you").
+  (3) NEW ON THIS JOIN, `tests/world/kit/ui_kit.lay.test.ts` row (k) (LEVEL SELECT on its seated plate, the Main
+  Menu on the sideways phone): "Expect test to fail". The row HOLDS now: the kit's mended measure (KIT 117, in
+  KIT 118 under my head) meets the third screens helper's cure of the seat (in main since T59) for the first
+  time on a tree that has both. The kit's test names (k) in no `CURED`: its `it.fails` turns red when the rule
+  holds. Not of this sha (the Main Menu calls nothing of row-ink); the cure is one letter in the kit's own file.
+- `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0;
+  `node src/ui/carry-layouts.mjs --check` exit 0; `node tools/skips.mjs --check` exit 0. The tree clean after.
+- No carry and no asked_by moved. src/data/MANIFEST.json did not move. No ride stored, none moved.
+
+PICKS: none new of the game's. The mark of my test is one px (a whole px of the screen; his judge's mark is his).
+
+NOT DONE: the fixed looks (the finding above); the heads of codex_* (not mine); his own page check, not run (not
+on main).
+
 ## THE FOUND ROW ON AN OPEN AND ON A CLEARED LEVEL, O2011, with KIT 118 merged (Dec 8, 2026, 7:21 AM MT, clock read)
 
 The lead's ruling of Dec 8, 5:56 AM ("you compose the two moments level_open_found_not_approved and
