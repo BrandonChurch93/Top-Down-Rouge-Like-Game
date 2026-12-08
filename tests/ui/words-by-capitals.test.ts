@@ -77,6 +77,34 @@ describe('a word that the pass capitals on plates does not mark is marked and la
     expect(block.rect.y).not.toBe(box.y);
     expect(Math.abs((top + foot) / 2 - middle(box))).toBeLessThan(1e-6);
   }, LIMIT_MS);
+
+  it('a block of three lines set at the top of a box as high as its three lines, the one word on its thing, stands by its ink about the middle of its box; in a higher box, or beside another word, it is left as laid', () => {
+    const line = SIZE * 1.2;
+    const frame = thing('made.frame', { x: 100, y: 100, width: 600, height: 300 });
+    const told = ['ABC', 'DEF', 'GHI'];
+    // The box as high as the three lines, and half a unit over (the carry lays on half units): top, foot and middle are one place.
+    for (const [valign, spare] of [['top', 0], ['top', 0.5], ['bottom', 0], ['bottom', 0.5]] as const) {
+      const box: Rect = { x: 200, y: 150, width: 400, height: told.length * line + spare };
+      const block = word(told.join(' '), box, { valign, lines: told.length, told, caps: undefined });
+      capsOnPlates([frame, block], kit(new Map()));
+      // As the painter lays it: the lines from the top of the word's box, or up from its foot; the first baseline `baseUnder` under the block's top.
+      const base = block.rect.y + (valign === 'top' ? 0 : spare) + baseUnder(line, { rise: Math.round(LINE.rise * SIZE), fall: Math.round(LINE.fall * SIZE), unit: 1 });
+      const [top, foot] = [base - (Math.round(CAPS) + 1), base + (told.length - 1) * line];
+      expect(block.rect.y, `${valign}, ${spare} over`).not.toBe(box.y);
+      expect(Math.abs((top + foot) / 2 - middle(box)), `${valign}, ${spare} over`).toBeLessThan(1e-6);
+    }
+    // A box that holds more than its lines sets a place: the block at its top is left there.
+    const high: Rect = { x: 200, y: 150, width: 400, height: (told.length + 1) * line };
+    const headed = word(told.join(' '), high, { valign: 'top', lines: told.length, told, caps: undefined });
+    capsOnPlates([frame, headed], kit(new Map()));
+    expect(headed.rect.y).toBe(high.y);
+    // Beside another word on the thing it is one of a column's lines, laid by the file: left there.
+    const tight: Rect = { x: 200, y: 110, width: 400, height: told.length * line };
+    const first = word(told.join(' '), tight, { valign: 'top', lines: told.length, told, caps: undefined });
+    const second = word('JKL', { x: 200, y: 330, width: 400, height: line }, { valign: 'top', caps: undefined });
+    capsOnPlates([frame, first, second], kit(new Map()));
+    expect(first.rect.y).toBe(tight.y);
+  }, LIMIT_MS);
 });
 
 describe('the lift for a tail is capped (the ruling (B))', () => {
