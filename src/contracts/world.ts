@@ -1269,7 +1269,9 @@ export interface WorldPainter {
    * draw at this share of their opacity ...; the mark itself is never dimmed"). The effects' painter sets
    * it on the listed looks; the scene reads it off the answer of `lookFor`. Absent: the look is not listed
    * and is drawn as it is. A stand-in (no painter) is never listed. It is never false: a look that is not
-   * listed says nothing.
+   * listed says nothing. On the painter of the Censer's look the word also says that outside a mark the
+   * scene shows its smoke up to censer_smoke_alpha_max_outside_mark (kit/addenda/049); every other listed
+   * ground look, and a Censer's painter that does not say it, up to weapon_ground_alpha_max.
    */
   readonly dimInMark?: true;
   /**
