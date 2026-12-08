@@ -153,14 +153,14 @@ often, as now if seldom"):
   UNDER REDUCE MOTION: no slide; the marks step at once, as now (the plan's own rule for that time: 0 under
   Reduce motion; GAME-PLAN-settings.md l.37 and its list from l.91). So a player with Reduce Motion keeps
   the fault whole.
-  WHAT THE COUNT SAYS OF IT: 81 of the 660 times between two moments are under 0.1 s, so about one slide in
-  eight would be cut by the next change before it ends and must start again from where the mark is drawn (a
-  second word from the lister, or a jump); and with a move every 1.7 s the row would still wander, softer.
+  WHAT THE COUNT SAYS OF IT: 81 of the 660 times between two moments are under 0.1 s, so about one time in
+  eight the next change would come before a slide ends, which must then start again from where the mark is
+  drawn (a second word from the lister, or a jump); and with a move every 1.7 s the row would still wander, softer.
   The slide softens the fault and does not cure it; kept places cure it with and without Reduce Motion.
   I do not pick the slide.
 
 NOT DONE: no sheet (none ordered); no film; nothing built into the game; the rides of a player (none
-stored); lands 2 to 6 and 8 (no stored ride); a twin fight; a cure of the blink (the rules', and none
+stored); a land other than the first and the seventh (the stored rides are of LA1 and LA7.5 alone); a twin fight; a cure of the blink (the rules', and none
 proposed). The GPU: nothing drawn. The whole `npm test` NOT RUN.
 
 TAKES: 0 made, 0 kept. No picture generated.
