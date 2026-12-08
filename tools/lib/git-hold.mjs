@@ -407,6 +407,11 @@ export const GIT_READERS = [
   // the row `layouts`, in teach_captions/: one line that calls, for a file the tree does not hold.
   { file: 'src/ui/carry-first-chest-lesson.mjs', calls: 1, held: ['layouts'] },
   { file: 'src/ui/carry-screen.mjs', calls: 2, held: ['layouts'] },
+  // The giants painter's sheet of the Quarrelmaster's handle, before beside after (his head 752ce989; the
+  // lead's order of Dec 7, 2026, 6:33 PM MT): one true `git show`, of the turn's pictures of the source at the
+  // commit its caller names as BEFORE, with GIT_NO_LAZY_FETCH set, so that it stops where the clone lacks one
+  // and fetches nothing. READ in the file; the painter asked for the same row (his line of 6:33 PM MT).
+  { file: 'src/world/bodies/big/dev/crank-level-sheet.py', not: BY_HAND },
   { file: 'src/world/bodies/big/dev/prepare.py', not: BY_HAND },
   { file: 'src/world/bodies/big/dev/proof.mjs', not: BY_HAND },
   { file: 'src/world/bodies/dev/flash-in-pack.mjs', not: BY_HAND },

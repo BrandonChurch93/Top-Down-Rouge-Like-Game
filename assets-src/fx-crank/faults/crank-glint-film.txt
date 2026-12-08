@@ -1,0 +1,59 @@
+THE QUARRELMASTER'S CRANK GLINT, THE FILM OF OFFER C AND ONE OTHER FORM BEFORE ANY BUILD: WHAT A FRESH EYE WOULD FAULT (no picture gets a number until the
+comparison sets exist; the kinds are kit/FAULTS.md's). The ruling is the lead's of Dec 7, 2026, 6:53 AM MT, (f): "one film of C before any build ... a real
+fight with the knights hits landing on him inside the window ...; computer and upright phone at true size; Flashing on, then off. (3) beside C ONE other form
+of your pick that no hit of the game wears ... Nothing wired for the crank before my word on the film."
+Nothing is built or wired: both forms are drafts of the dev page (src/world/effects/dev/crank.ts) laid after his body's own painter of the game. No take.
+
+HOW THIS WAS JUDGED (STATED). By the pictures of the film one after another and by the strip of cuts at 100 percent; I cannot watch a film run, so every
+word on how it MOVES is read off the still pictures in their order and is marked so. The measures are the script's (proof/crank-glint-film-measures.json);
+it stops before a film is written if one fails.
+
+WHAT THE FILM SHOWS (MEASURED)
+ Level 1.4's first fight (a real fight of the rules, seed 20261202), the page's rider with the Longbow as his first weapon, main d84a114e: the window of
+ ticks 16272 to 16331, one WHOLE window of 60 ticks (36 of the Fan Volley's recovery, 24 of rest), the handle turning through all of it (the four pictures
+ of the bow layer, all shown). His health falls inside it on the window's ticks 3 (20), 38 (14) and 55 (20) on the computer and 3 (20), 24 (18) and 55 (30)
+ on the upright phone (the two windows are two rides of the page; smaller falls of 0.12 to 0.14, a lasting harm's, on ticks 53, and 39 and 54).
+ With the first ride's weapon (the page's own) NO hit landed inside any of 14 windows to tick 21000: that is why the film's ride carries the Longbow.
+ His item says the rules' count (`spin`) on all 60 ticks and nothing on the 16 others: the draft reads the window off the item, as a painter of the game would.
+ C: the steady glint with the twinkles over it, at the knuckle; its light at the most 42 x 32 px (computer) and 50 x 39 px (phone); the piece's file 123 x 98.
+ G, MY PICK OF THE OTHER FORM, the grip's gleam: no star; a round bead of pale brass, paint alone, on the handle's GRIP in the picture of the turn the body
+ shows; 13 x 13 px (computer), 16 x 16 px (phone); the same under Flashing on, reduced and off (nothing of it flashes). A hit of the game wears stars and
+ bursts (the sparks, the guard's star); none wears a round bead and none rides a handle.
+
+THE FAULTS, by kind
+ 1. ONE THING READS AS ANOTHER (C). The hit's own burst (orange, rayed) lands on his hip and legs within some 30 to 60 px of the knuckle; on the window's
+    ticks 3 to 10 the first twinkle and a hit's burst stand on him together: two stars on one body. C's is paler and four-pointed, the hit's orange and
+    many-rayed; told apart at rest, how they read at true speed is the question of the film.
+ 2. ONE THING READS AS ANOTHER (G). A pale round dot of 13 px at his hand, beside the blue chips that lie all about him: it can read as a stud of his
+    coat or a far chip, not as a sign of a window.
+ 3. EMPTY OR UNFINISHED, SMALL (G). 13 px on the computer: the grip's own size. It carries no pulse, so nothing calls the eye to it; I lose it on the
+    pictures where the bow lies across his body (the window's ticks 16 and 49 of the strip).
+ 4. FLICKER OR POP (G, read off the pictures in order, not seen run). The bead rides the handle's four pictures, a new one every 2 ticks, 7 to 13 px from
+    the knuckle on the computer (9 to 16 on the phone): a dot that hops some 6 px thirty times a second. Whether that reads as a turning handle or as a
+    flicker is UNKNOWN to me.
+ 5. FLICKER OR POP (the game's own, said because the film shows it): on a hit his whole body goes pale for 8 ticks under Flashing on (the scene's flash of
+    a struck body); a twinkle of C inside that flash is nearly lost (the strip's tick 39 on the computer).
+ 6. WEAK UNDER FLASHING OFF (C). The steady glint as paint: its greatest change 30 to 506 of 765 against 559 to 734 under ON; on the strip's ticks 16, 49
+    and 57 I can hardly find it. G is the same under both (its change equal px for px on 54 to 56 of 60 ticks; on the others the game's own picture
+    under it differs).
+ 7. BLURRY WHERE IT SHOULD BE SHARP (the film, not the game). Under the cap of 3,000,000 B the film's px at the forms stand 13 to 15 of 255 off the
+    stills' (worst 19): soft. The strip holds the same pictures unsoftened.
+ 8. PICTURE AND SOUND OUT OF STEP. The plan gives the window "a fast ratchet clatter"; the film is silent (the sound is not mine).
+ 9. NOT SHOWN. A window an opening ends at its tick 36 (the rider within reach, l.66); the stronger form ("on the stronger form the glint lies on the
+    wheel at its side": not pictured here); the steep aim-down layer, which holds no handle (no tick of this window shows it); the iPad and the sideways
+    phone; Flashing reduced (by the draft it is as off); the other lands' floors.
+ STATED, of the film: the computer's panes stand still on the screen; the upright phone's RIDE WITH HIM, because there the page's camera follows the knight
+ and he crosses some 400 px of the screen in the window: his way across the phone's screen is not shown. The yellow counts over him are the game's own.
+
+MEASURED, in short (both windows, all 60 ticks of the window and the 16 about it)
+ THE CUT: the first cut is the whole window's picture in its box. ONE RIDE: C and G are the game as it is outside their own box, and whole on every tick the
+ crank does not spin. THEY DIFFER: C from the game on every tick of the window (109 to 540 px), G from the game (124 to 194 px), C from G.
+ THE PLACE: C's middle 1.01 px at the most from the knuckle's px the page said, G's 0.59 px from the grip's (0 wanted); G's middle 1.48 px at the most from
+ the nearest px of the handle AS DRAWN (the twin: the handle half a turn on). THE SIZE: never larger than the piece's file.
+
+QUESTIONS, each with my pick (nothing built on any)
+ (a) C OR G. My pick: C. G at the grip's true size is too small and too still to be the sign of a window; C is found at once. Fault 1 stays named.
+ (b) If C: whether its twinkle should wait out a hit's flash is NOT asked; my pick: no, as drawn, by the data's cap alone.
+ (c) A second film of a window an opening ends: my pick NO before the word on this one.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

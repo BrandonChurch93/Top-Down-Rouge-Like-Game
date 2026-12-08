@@ -57,7 +57,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { REDRAWN, ROOT, SRC, TRIM, build, sizeOf } from './ui_kit.mjs';
-import { drawsOf } from './ui_kit.base_draws.mjs';
+import { HOW, drawsOf } from './ui_kit.base_draws.mjs';
 
 export const ASKED = 'trim/asked.json';
 /** The hold of the base (pipeline/PICTURE-MEMORY.tsv: "The base stays loaded (a pack's hold "run", or none)"). */
@@ -102,6 +102,14 @@ export const CUT_TO = {
   'coin.edge.not_approved': { as: 'chest.front.open', across: 1 / 8 },
   'coin.face.not_approved': { as: 'chest.front.open', across: 1 / 8 },
   'light.ray.not_approved': { long: 1024 },
+  // KIT 110. `drawn_as` with `on`: A SECOND CUT OF A PICTURE OF THE KIT FOR THE LAYOUTS OF ONE MOMENT. The carried layouts whose
+  // name begins with `on` lay the part `drawn_as`, the menus' large picture, far smaller than the menus do; a binder gives those
+  // elements this row's name instead (ui_kit.mjs `LAID_BY_CODE`). The piece is that picture's own px, and it is cut to the
+  // widest those layouts draw the part `drawn_as` in ANY window the game is shown or recorded in (the lead's rule of Dec 5, 2026,
+  // 1:53 AM MT; his ruling of Dec 7, 2026, 6:29 PM MT on this row: "the row is cut 400 x 383, the widest it is drawn in any
+  // window the game is shown or recorded in"). The size is the composer's measure, not typed.
+  // tests/world/kit/ui_kit.lock.test.ts holds the cut.
+  'well.art.chosen.lock': { drawn_as: 'well.art.chosen', on: 'chest/chest_lock_in_' },
 };
 /**
  * A TRIMMED PICTURE THAT NO LAYOUT DRAWS ANY MORE AND ANOTHER PICTURE OF THE KIT IS MADE OF (`KEPT_UNDRAWN`, KIT 105).
@@ -250,7 +258,8 @@ export function planOf(W, H, rows, scale, { larger = false, short } = {}) {
 
 /** The plan of the whole kit, measured on the kit with no trim. */
 export async function planOfKit(root = ROOT) {
-  const made = build(root, { trim: {}, redrawn: {} });
+  // (`lossless: false`, here and at every build of this script: the kit as it is cut, by the names its tables are keyed by, before a picture let go ships as its lossless WebP, pipeline/art/ui_kit.mjs LOSSLESS.)
+  const made = build(root, { trim: {}, redrawn: {}, lossless: false });
   if (made.faults.length > 0) throw new Error(`the kit has faults: ${made.faults[0]}`);
   const parts = made.register.parts;
   const { windows, draws } = await drawsOf(root, made);
@@ -322,6 +331,16 @@ export async function planOfKit(root = ROOT) {
         if (!beside || !d) throw new Error(`${name}: a piece cut to a share of ${to.as} as it ships, and the page draws none of that name`);
         scale = (sizeOf(made.files.get(beside.file), beside.file)[0] * d.all.scale * to.across) / W;
         widest = { window: d.all.window, layout: d.all.layout, how: d.all.how };
+      } else if (to.drawn_as !== undefined) {
+        // The widest the layouts of one moment draw another part of the same px: the largest of every place of every window.
+        const other = parts[to.drawn_as];
+        const d = other ? draws.get(other.file) : undefined;
+        const [w0, h0] = other ? sizeOf(made.files.get(other.file), other.file) : [0, 0];
+        if (!other || w0 !== W || h0 !== H) throw new Error(`${name}: a piece cut to the widest draw of ${to.drawn_as}, and the kit holds no picture of that name of this piece's own size (${W} x ${H})`);
+        const at = Object.values(d?.places ?? {}).filter((p) => p.layout.startsWith(to.on) && p.how === HOW[0]).sort((a, b) => b.scale - a.scale || (a.window < b.window ? -1 : 1) || (a.layout < b.layout ? -1 : 1))[0];
+        if (at === undefined) throw new Error(`${name}: a piece cut to the widest draw of ${to.drawn_as} on the layouts ${to.on}*, and the page draws none there`);
+        scale = at.scale;
+        widest = { window: at.window, layout: at.layout, how: at.how };
       } else {
         scale = to.long / Math.max(W, H);
         widest = { how: 'laid by code and stretched: no layout draws it' };
@@ -331,14 +350,18 @@ export async function planOfKit(root = ROOT) {
       rows[file] = { of: from, of_sha256: sha256(bytes), from: [W, H], scale, to, widest, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
       continue;
     }
-    if ((f.hold !== BASE && !BESIDE_THE_BASE.includes(file)) || recutFiles.has(file) || maskOf.has(file) || Object.hasOwn(redrawn, file)) continue;
     const d = draws.get(file);
-    if (!d) {
-      // KEPT_UNDRAWN: the row as it stands, while it is a row of the same file.
-      const stands = Object.hasOwn(KEPT_UNDRAWN, file) ? standing.rows?.[file] : undefined;
+    // KEPT_UNDRAWN: the row as it stands, while it is a row of the same file. (KIT 110: asked BEFORE the hold is. Since KIT 107 a
+    // picture no layout draws is let go at a land's load, so the kept ribbon is no picture of the base any more and the line under
+    // this one passed it by: the plan written anew dropped its row and trim/make.py its file, the very thing this table is for.
+    // MEASURED Dec 7, 2026, on the first plan written since KIT 107; `--check` did not see it, it holds no row the plan lacks.)
+    if (!d && Object.hasOwn(KEPT_UNDRAWN, file)) {
+      const stands = standing.rows?.[file];
       if (stands !== undefined && stands.of === made.sources.get(file) && stands.of_sha256 === sha256(made.files.get(file))) rows[file] = stands;
       continue;
     }
+    if ((f.hold !== BASE && !BESIDE_THE_BASE.includes(file)) || recutFiles.has(file) || maskOf.has(file) || Object.hasOwn(redrawn, file)) continue;
+    if (!d) continue;
     const scale = d.all.scale;
     const short = Object.hasOwn(SHORT, file) ? SHORT[file] : undefined;
     if (!(scale < 1 - HAIR) && short === undefined) continue;
@@ -364,7 +387,7 @@ async function main(argv) {
   // --where <file> ...: every layout that draws each of these files, by window (the scale and the element's
   // box in px of the window), as JSON on the standard output: read by the trim's proof sheet.
   if (argv.includes('--where')) {
-    const made = build(ROOT);
+    const made = build(ROOT, { lossless: false });
     const { windows, draws } = await drawsOf(ROOT, made);
     // (a part's name or a file it ships as)
     const names = argv.slice(argv.indexOf('--where') + 1);
@@ -393,7 +416,7 @@ async function main(argv) {
   const plain = (rows, keys) => JSON.stringify(Object.fromEntries(Object.entries(rows ?? {}).map(([f, r]) => [f, Object.fromEntries(keys.map((k) => [k, k === 'rows' ? Object.fromEntries(Object.entries(r.rows ?? {}).map(([n, v]) => { const { well: _well, ...numbers } = v; return [n, numbers]; })) : r[k]]))])));
   const PLAN = ['take', 'take_sha256', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'rows'];
   if (plain(asked.redrawn, PLAN) !== plain(again.rows, PLAN)) faults.push(`${SRC}/${REDRAWN} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/redrawn/make.py)`);
-  const made = build(ROOT);
+  const made = build(ROOT, { lossless: false });
   for (const f of made.faults) faults.push(f);
   const parts = made.register.parts;
   const { draws } = await drawsOf(ROOT, made);
@@ -429,7 +452,7 @@ async function main(argv) {
       for (const [file, d] of ds) for (const [key, p] of Object.entries(d.places ?? {})) out.set(`${file} ${key}`, p.rect.map((v) => v.toFixed(BOX_PLACES)).join(', '));
       return out;
     };
-    const [with_, without] = [boxes(draws), boxes((await drawsOf(ROOT, build(ROOT, { redrawn: {} }))).draws)];
+    const [with_, without] = [boxes(draws), boxes((await drawsOf(ROOT, build(ROOT, { redrawn: {}, lossless: false }))).draws)];
     placesHeld = with_.size;
     const other = [...new Set([...with_.keys(), ...without.keys()])].filter((k) => with_.get(k) !== without.get(k));
     if (other.length > 0) faults.push(`${other.length} places of the page are laid in another box with the pictures painted again than with the record's (the first: ${other[0]}: [${without.get(other[0]) ?? 'no place'}] with the record's, [${with_.get(other[0]) ?? 'no place'}] with them)`);
@@ -440,6 +463,13 @@ async function main(argv) {
   const moved = Object.keys({ ...now.rows, ...asked.rows }).filter((f) => JSON.stringify(now.rows[f]?.size) !== JSON.stringify(asked.rows[f]?.size));
   // A picture painted again is held to its plan: the plan is of the record's cut and the judged windows, and does not stand on its own result.
   for (const f of Object.keys({ ...now.redrawn, ...asked.redrawn })) if (JSON.stringify(now.redrawn[f]?.size) !== JSON.stringify(asked.redrawn?.[f]?.size)) faults.push(`${f}: the measure asks it painted again at ${now.redrawn[f]?.size?.join(' x ') ?? 'no size'}, and ${SRC}/${ASKED} holds ${asked.redrawn?.[f]?.size?.join(' x ') ?? 'no row of it'} (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/redrawn/make.py)`);
+  // KIT 110. A second cut for the layouts of one moment (CUT_TO `drawn_as`) has no draw of its own to be held by: it is held to
+  // the plan, never under what those layouts ask of it now in any window.
+  for (const [name, to] of Object.entries(CUT_TO)) {
+    if (to.drawn_as === undefined || !parts[name]) continue;
+    const [want, has] = [now.rows[parts[name].file]?.size, asked.rows[parts[name].file]?.size];
+    if (!want || !has || has[0] < want[0] || has[1] < want[1]) faults.push(`${name}: the layouts ${to.on}* draw ${to.drawn_as} ${want?.join(' x ') ?? 'at no size'} px at their widest, and ${SRC}/${ASKED} cuts it ${has?.join(' x ') ?? 'at no size'}: under its widest draw (run pipeline/art/ui_kit.trim.mjs, then ${SRC}/trim/make.py)`);
+  }
   if (moved.length > 0) console.log(`trim: NOTE: the measure would now ask another size of ${moved.length} pictures (${moved.slice(0, 6).join(', ')}${moved.length > 6 ? ', ...' : ''}); none is a fault while no picture is under its widest draw`);
   for (const n of notes) console.log(`trim: NOTE: ${n}`);
   for (const f of faults) console.error(`trim: FAULT: ${f}`);

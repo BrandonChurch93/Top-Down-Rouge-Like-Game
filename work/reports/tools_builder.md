@@ -1,5 +1,29 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## T58 ROWS REV 2: THE GIANTS PAINTER'S HEAD MERGED UNDER, AND A ROW FOR HIS SHEET (Dec 7, 2026; written 6:35 PM MT)
+
+The lead's order of 6:33 PM MT: over rev 1 (93d6b213) the giants painter's head
+752ce989099d5164c24d8b61aed28548e367abc4 merged under (2e8e7e86, a plain merge, no conflict, the trailer in
+its message; fetched by its full sha with blob:none; 27 commits of his over the base 0e8c114d that my tree
+already held), then one commit of mine, b8dd301a, and this entry. src/data/MANIFEST.json is not moved by me
+and no ride is touched by me; what the painter's head moves is his to say. The sha, and the figures on its own
+tree, stand in the mail.
+
+- THE ROW: src/world/bodies/big/dev/crank-level-sheet.py stands in GIT_READERS (tools/lib/git-hold.mjs) as
+  `not: BY_HAND`, beside prepare.py and proof.mjs of the same folder. READ in the file: one true call,
+  l.114, `git show <before sha>:assets-src/<part>/<picture>` for each picture of the Quarrelmaster's turn
+  (the level layer, both forms), with GIT_NO_LAZY_FETCH=1 in its environment: it stops with "STOPPED, no
+  sheet written" where the clone lacks one and fetches nothing. l.12, the other line the walk named, is the
+  same call said in the head of the file. When: by hand, with nine words on its line (the folders of the
+  strips and the stills, three shas, the out folder), to make the before-and-after sheets. MEASURED by a
+  search for its name on the merged tree: no file under tests/, pipeline/, tools/, bots/ and no line of
+  package.json names it (assets-src/body-la1-brigand-quarrelmaster/RECIPE.md and two reports do). The painter
+  asked for this same row (his line of 6:33 PM MT, relayed by the lead at 6:34 PM).
+- Should the file rather not read git at all? No, by my read: it reads a commit's pictures that the tree no
+  longer holds, by hand, and fetches nothing; that is what a `not: BY_HAND` row is for.
+- Before the row, on the merge 2e8e7e86: tests/tools/git-reads.test.ts 1 failed, 38 passed (the walk, by
+  name: "l.12 show, l.114 show ... has no row"). After it: 39 passed.
+
 ## T58 ROWS: THE FIRST CUT OF ROUND T58 MADE GREEN IN tests/tools (Dec 7, 2026; written 5:33 PM MT)
 
 The lead's order of 5:27 PM MT: ONE sha over the cut trial/t58-cut1, 4b557790d5103bb5955f4bfdff0d945d3be4b9aa

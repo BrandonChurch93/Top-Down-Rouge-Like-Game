@@ -1,0 +1,178 @@
+// THE FIVE STATUS MARKS BY HAND, for the marks' dev page of a pack (dev/pack.ts, the lay `status`): the
+// sheet of Bleed, Burn, Chill, Rot and Shock over a foe (work/OWED.md O1755; the lead's ruling of Dec 6,
+// 2026, 4:37 AM MT: the five status marks to the marks' painter; his order of Dec 5, 2026, 3:56 AM MT:
+// "red first on a dev lay that hands the word by hand, a sheet each ... TO ME FIRST").
+//
+// NOTHING OF THE GAME IS CHANGED AND NOTHING IS WIRED: the scene lists no item for these five (src/scenes/
+// level/kinds.ts, STATUS_MARKS: slowed, stunned, gold; frozen; rallied). This page's painter stands about
+// the painter of each body of the state it is handed and, once that body has laid, lays the short row of
+// the marks the body's own word names (the rules' `Enemy.shown`, src/sim/contract/types.ts, E14: the lay
+// writes it by hand, as the weapons do in play) through the same sink: over that body and under every body
+// listed after it. Where the game will list them is the lead's to rule; this is the page's own order.
+//
+// The row's foot stands over the ONE top of the body, the highest it is drawn as it walks and as it stands
+// (restTop below, as the scene measures it for the health mark; status.ts, statusRowFootOver): the same in
+// every step, so that the row does not hop with the stride. (Until MARKS 129 it stood on the box of the
+// pictures laid in that step, WorldSink.laidBox: statusRowFoot.)
+// A BODY THAT WEARS A HEALTH MARK (the scene's rule, read here: kinds.ts, FORMS_WITH_HEALTH and
+// barAtTopShows; model.ts lists the health marks "over every body and under the rider") gets its row when
+// its health mark is laid, the row's foot over the mark's top (field.ts, healthTopL): the row and the mark
+// never lie on each other, and the row lies over every body as the mark does. In the game it is the scene
+// that knows where a body's health mark stands: the page's stand-in for what the scene would say.
+// A throw here never stops the picture: the body, or its health mark, is laid first and the row is caught.
+import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { settingNumber } from '../../../data/index';
+import { FORMS_WITH_HEALTH, barAtTopShows, blankItem, bodyLook } from '../../../scenes/level/kinds';
+import { drawnTopOver } from '../../../scenes/level/measure';
+import type { State } from '../../../sim/contract/index';
+import { ANY, lookFor, register } from '../../index';
+import { healthTopL } from '../field';
+import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay } from '../status';
+import { layBarRow } from './status-bar';
+import { statusStacksOf } from './status-lay';
+import { layShadedRow } from './status-shaded';
+
+let state: State | null = null;
+/** The way the rows are laid: as built by code (status.ts, the look A), the offer with a shade and a light (dev/status-shaded.ts, dropped by the lead on Dec 7, 2026, 7:03 PM MT), or from the pictures (the look B), asked by name. */
+export type StatusWay = 'built' | 'shaded' | 'picture';
+let way: StatusWay = 'built';
+/** `picture`: the row from the pictures (status.ts, layStatusRow with its word), where the page entered the cut (pack.ts, statusCut). */
+/** The way Chill's stack pips are laid (status.ts, STATUS_PIP_WAYS), asked by name; `null`: none is laid, the rows as they were. */
+let pips: StatusPipWay | null = null;
+/** The look of those pips (status.ts, STATUS_PIP_LOOKS: the working one, or an offer for the pale ground, MARKS 136), asked by name. */
+let pipLook: StatusPipLook = STATUS_PIP.look;
+/** The offer of a chip's size under the stand-in's bar (dev/status-bar.ts, BAR_CHIPS); none: the plan's. */
+let barChip: string | undefined;
+/** The row of the body `id`: with its stacks, written by hand (status-lay.ts), where pips are asked. */
+const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number, id: number): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size)
+  : pips === null ? layStatusRow(sink, shown, x, foot, size, 1, way === 'picture') : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture', statusStacksOf(id), pips, pipLook));
+let rows = 0;
+let marks = 0;
+const about = new Map<WorldPainter, WorldPainter>();
+const put = new Set<WorldPainter>();
+let health: WorldPainter | null = null;
+
+/**
+ * THE ONE TOP OF A BODY, in L over its place: the highest its painter draws it as it walks and as it stands,
+ * over one second of the rules' clock, as the scene measures it for the health mark (src/scenes/level/
+ * model.ts, restTopOf and REST_SPEEDS: the speed not known, which the bodies' painters draw as a walk, and
+ * 0; measure.ts, drawnTopOver). The page's stand-in for what the scene would say: the row's foot stands over
+ * this top in every step and does not hop with the stride (status.ts, statusRowFootOver).
+ */
+const REST_SPEEDS: readonly (number | undefined)[] = [undefined, 0];
+const rests = new Map<string, { painter: WorldPainter; top: number }>();
+const restBody = blankItem();
+function restTop(painter: WorldPainter, look: string, form: string, r: number): number {
+  const key = `${look}|${form}|${r}`;
+  const kept = rests.get(key);
+  if (kept && kept.painter === painter) return kept.top;
+  restBody.kind = 'enemy';
+  restBody.look = look;
+  restBody.form = form as typeof restBody.form;
+  restBody.size = r;
+  let top = 0;
+  const ticks = settingNumber('sim_step_hz');
+  for (const speed of REST_SPEEDS) {
+    restBody.speed = speed;
+    for (let now = 0; now < ticks; now++) top = Math.max(top, drawnTopOver(painter, restBody, now, 0));
+  }
+  rests.set(key, { painter, top });
+  return top;
+}
+
+/** Whether the scene lists a health mark for this body (its own rule, read: kinds.ts). */
+function wearsMark(of: State, id: number, form: string): boolean {
+  return (FORMS_WITH_HEALTH as readonly string[]).includes(form) && !barAtTopShows(of, id);
+}
+/** Where this body's row stands (status.ts, statusRowStands), by the scene's two rules, read. */
+const rowStands = (of: State, id: number, form: string): ReturnType<typeof statusRowStands> => statusRowStands(barAtTopShows(of, id), wearsMark(of, id, form));
+
+function count(laid: number): void {
+  if (laid > 0) { rows++; marks += laid; }
+}
+
+/** The painter put about a body's own: the body as built, then its row. */
+function aboutBody(painter: WorldPainter): WorldPainter {
+  const stands = about.get(painter);
+  if (stands) return stands;
+  const withRow = (it: WorldItem, sink: WorldSink): void => {
+    painter(it, sink);
+    if (state === null) return;
+    try {
+      const body = state.enemies.find((e) => e.id === it.id);
+      if (!body || !body.shown || statusRowOf(body.shown).length === 0 || rowStands(state, body.id, body.form) !== 'over-body') return;
+      const size = statusMarkSizeL(sink);
+      count(layRow(sink, body.shown, it.x, statusRowFootOver(it.y, restTop(painter, it.look, it.form, it.size), size), size, body.id));
+    } catch { /* a row that cannot be laid is left out: the picture stands */ }
+  };
+  // The seam's own word of a painter (src/contracts/world.ts, WorldPainter.dimInMark) is kept.
+  const over: WorldPainter = painter.dimInMark ? Object.assign(withRow, { dimInMark: true as const }) : withRow;
+  about.set(painter, over);
+  put.add(over);
+  return over;
+}
+
+/** The painter put about the health marks': the mark as built, then its body's row over its top. */
+const overHealth: WorldPainter = (it, sink) => {
+  if (health === null) return;
+  health(it, sink);
+  if (state === null) return;
+  try {
+    const body = state.enemies.find((e) => e.id === it.id);
+    if (!body || !body.shown || statusRowOf(body.shown).length === 0) return;
+    const size = statusMarkSizeL(sink);
+    count(layRow(sink, body.shown, it.x, it.y - healthTopL(it.size) - size * STATUS_MARK.gap, size, body.id));
+  } catch { /* a row that cannot be laid is left out: the picture stands */ }
+};
+
+/**
+ * The painter put about the knight's (MARKS 137): the knight as built, then, where a fight stands whose body
+ * the bar at the top shows, the STAND-IN of that bar and the body's row under it (dev/status-bar.ts), laid
+ * last so that it lies over the field as the HUD does. The knight is listed over every body and every health
+ * mark (model.ts); what the scene lists over him (a shot, a number) would lie over the stand-in: the lay
+ * `status` holds none. A fight of more bodies than one (BossFight.enemyIds): the first alone, the page's own.
+ */
+let knight: WorldPainter | null = null;
+const overKnight: WorldPainter = (it, sink) => {
+  if (knight === null) return;
+  knight(it, sink);
+  if (state === null || state.boss === null) return;
+  try {
+    const of = state;
+    const body = of.enemies.find((e) => barAtTopShows(of, e.id));
+    if (!body) return;
+    const laid = layBarRow(sink, of.view, body.shown ?? [], pips === null ? {} : statusStacksOf(body.id), way === 'picture', pipLook, barChip);
+    if (laid.bar) bars++;
+    count(laid.marks);
+  } catch { /* a bar that cannot be laid is left out: the picture stands */ }
+};
+let bars = 0;
+
+/** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
+export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string): void {
+  state = of;
+  way = as;
+  pips = withPips;
+  pipLook = ofLook;
+  barChip = ofChip;
+  if (of === null) return;
+  for (const e of of.enemies) {
+    const look = bodyLook(e.body).id;
+    const body = lookFor('enemy', look, e.form);
+    if (body !== null && !put.has(body)) register('enemy', look, e.form, aboutBody(body));
+  }
+  const bar = lookFor('health', ANY, ANY);
+  if (bar !== null && bar !== overHealth) {
+    health = bar;
+    register('health', ANY, ANY, overHealth);
+  }
+  // Asked of a state with a fight alone: a page that lays no bar wraps no knight (dev/rim-over.ts wraps him too).
+  const rider = of.boss === null ? null : lookFor('rider', ANY, ANY);
+  if (rider !== null && rider !== overKnight) {
+    knight = rider;
+    register('rider', ANY, ANY, overKnight);
+  }
+}
+
+/** How many rows, and how many marks in them, the page laid since it began. */
+export const statusHanded = (): { rows: number; marks: number; bars: number } => ({ rows, marks, bars });

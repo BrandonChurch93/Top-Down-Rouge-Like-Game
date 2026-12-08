@@ -1131,6 +1131,18 @@ export const FADE = {
 // paint.ts, edgesLess, that calls `fadedLine`.
 export const EDGE_FADE = { inLines: 3, steps: 3, mostBoxes: 4096 } as const;
 
+// HOW THE SCENE MAKES A ROUND (src/scenes/level/shapes.ts, makeDynamicShape; read there, the scene's own and
+// no number of the game): a ring's outline is straight steps of `stepRad` from the way 0 of the shape (8
+// bands of 12 steps); a sector's is so many steps of its OWN span as `stepRad` goes into it, rounded up, no
+// fewer than `leastSteps`, laid in bands of `bandRad` at most, each of as many steps (rounded up). The edges'
+// listing lays a cut ring's part on those corners (edge-fade.ts, A CUT RING'S PART): the ground's line is
+// that outline, and a part with other corners paints single pixels beside it. HELD AS ONE WITH THE SCENE'S
+// by tests/world/marks/edge-fade-ring-pixels.test.ts, which reads the scene's made shapes themselves: if
+// the scene makes a round another way, that test goes red and these numbers follow it. (`stepRad` is the
+// number of SWEEP.sliceRad, which fills a card's angle in slices: another use, the same fineness.)
+// To undo: `roundOf` in edge-fade.ts gives null, and a cut ring's part is laid on the ladder of before.
+export const RING_MADE = { stepRad: Math.PI / 48, bandRad: Math.PI / 2, leastSteps: 2 } as const;
+
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
 // table of src/data carries a tan; research/round6/tools/mark_paint.py l.69, the palette `neutral` of the
 // fixtures the bracket was drawn with: graphite `#30343C`, off-white `#DEDFDD` and, as its third and fourth,
