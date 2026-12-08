@@ -68,6 +68,8 @@ if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-fo
 // is asked and by code where not, the stills `<side>-bar-5-chip-<offer>` and, with --bar-foes, `…-bar-5-foes-chip-<offer>`.
 const BAR_CHIPS = typeof a['bar-chips'] === 'string' ? a['bar-chips'].split(',').filter((c) => ['plan', 'between', 'foe'].includes(c)) : [];
 if ((a.bar === true || a.bar === 'true') && WALK === 0) for (const c of BAR_CHIPS) for (const tail of ['', ...(a['bar-foes'] === true || a['bar-foes'] === 'true' ? ['-foes'] : [])]) SHOTS.push(`${PICTURES ? 'pictures' : 'marks'}-bar-5${tail}-chip-${c}`);
+// --bar-pip: the pips' look in every still of the bar (status.ts, STATUS_PIP_LOOKS), the bodies' rows and the bar's; left out, the look the code lays where none is asked.
+const BAR_PIP = typeof a['bar-pip'] === 'string' && ['plain', 'wide', 'blue'].includes(a['bar-pip']) ? a['bar-pip'] : null;
 // With --bar-foes the stills of the same view with no fight and the same pips (`marks-pips-corner`, `pictures-pips-corner`) are made too, where --pips did not: a sheet's script proves the others against them.
 if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-foes'] === 'true') && WALK === 0) for (const shot of ['marks-pips-corner', ...(PICTURES ? ['pictures-pips-corner'] : [])]) if (!SHOTS.includes(shot)) SHOTS.push(shot);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
@@ -114,7 +116,7 @@ try {
       for (const step of STEPS) for (const shot of SHOTS) {
         const before = await page.evaluate(() => window.packDev.statusHanded());
         const pips = /-pips-([a-z]+)/.exec(shot)?.[1] ?? null;
-        const pipLook = /-look-([a-z]+)$/.exec(shot)?.[1] ?? null;
+        const pipLook = /-look-([a-z]+)$/.exec(shot)?.[1] ?? (/-bar-\d/.test(shot) ? BAR_PIP : null);
         const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?$/.exec(shot)?.[1] ?? null;
         const barFoes = /-bar-\d-foes(-chip-[a-z]+)?$/.test(shot);
         const barChip = /-chip-([a-z]+)$/.exec(shot)?.[1] ?? null;
