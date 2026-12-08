@@ -4,6 +4,112 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## LINE FOR kit/REQUESTS.md (the lead copies it when the look is picked; his word of Dec 7, 6:16 PM MT)
+
+marks_painter asks of the scene builder: one item of the kind status a living body for the five of Enemy.shown (bleed, burn, chill, rot, shock), its look the words, its place the row's foot clear of the body as drawn and of its health mark, listed where the lead rules.
+
+
+## MARKS 126: THE FIVE STATUS MARKS THREE WAYS, LIKE FOR LIKE, FOR A PICK OF THE LOOK: FOUR SHEETS; DEV ALONE, NOTHING BUILT INTO THE GAME, NO TAKE (Dec 7, 2026; written 6:35 PM MT, clock read)
+
+The lead's order of 6:16 PM MT, in the place of the still on a lane's round end: "a sheet laid by a script,
+nothing built, no take: the stills of the twelve bodies without marks (computer and upright phone on grass;
+the pale and the dark ground on the computer), and over each body the same row at the same size, three ways
+side by side ... True size, and one row enlarged. Your own list of faults under it."
+
+- THE THREE WAYS, the same twelve bodies on the same tick, HELD:
+  A, by code as built (src/world/marks/status.ts, untouched since MARKS 124): the still `marks`.
+  B, cut from the effects painter's two references of Dec 3 (generated, made for a pick, never picked; read
+  from his folder by path, not in my checkout): the drop, the flame, the flake and the spore of ST1 by their
+  own cut-out edge; the four-pointed star of ST2 cut from its fourth badge (the bright body within eight
+  tenths of the badge's radius, and a ring of 9 of the badge's pixels about it for its dark outline). PASTED
+  BY THE SCRIPT on the still `bare`, each reduced (Lanczos, colours weighted by their cover) with its own
+  shading so that its longer side is the mark's box. B IS NOT DRAWN BY THE GAME'S DRAWER.
+  C, an offer of my own by code, DEV ALONE (dev/status-shaded.ts, new; it cost under an hour): no shape of
+  its own, a function of A's parts: the outline and the touches as built; each part of the mark's own tone
+  laid whole in a SHADE (the tone darkened), then drawn in and moved to the upper left in the tone as built
+  (a crescent of shade is left at the lower right), then, on the mark's greatest parts alone, drawn in more
+  in a LIT tone (the tone mixed with the mark's own light). Drawn by the game's drawer on the dev page (the
+  page lays the rows that way where it is asked by name: dev/status-hand.ts, `statusWay: shaded`).
+- THE STILLS: dev/status-still.mjs --shaded (a third still), --floors LA1.1 on both windows and LA5.1,
+  LA2.1 on the computer: 12 stills, HELD, the page's faults none. LA5.1 and LA2.1 are NOT the game's painted
+  floors (the dev page enters land 1's painted pack alone): drawn as the scene codes them, they stand for a
+  pale and a dark ground, no more; the sheets say so.
+- THE SHEETS, by dev/status-ways-sheet.py (new), in assets-src/marks/proof/:
+  Dusk Knight - the five status marks three ways, grass, computer, HELD - 1351x2518.png (851,301 bytes)
+  Dusk Knight - the five status marks three ways, grass, upright phone, HELD - 1600x2669.png (1,051,225 bytes)
+  Dusk Knight - the five status marks three ways, pale ground, computer, HELD - 1351x2560.png (470,717 bytes)
+  Dusk Knight - the five status marks three ways, dark ground, computer, HELD - 1351x2560.png (452,114 bytes)
+  Each: every body with its row at true size, A, B, C side by side (the clump of three is one cell); the row
+  of all five with each pixel 4 by 4, A over B over C; my list of faults under it
+  (dev/status-ways-faults.txt, laid by the script).
+- MEASURED by the script before it wrote each sheet (pixel by pixel; it writes none otherwise):
+  computer, grass: A differs from the still without marks in 17,185 px and C in 17,185 px, each in every
+  body's row and 0 outside; B differs from it in 24,506 px; A and B in 26,851 px, A and C in 5,250 px, B and
+  C in 26,851 px, and in every row (the least 814, 121, 814).
+  upright phone, grass: 24,949 and 24,949; B 34,537; A and B 37,964, A and C 7,562, B and C 37,964 (the
+  least of a row 1,109, 187, 1,109).
+  pale ground: 17,185 and 17,185; B 24,642; 26,934, 5,250, 26,932. Dark ground: 17,185 and 17,185; B 24,038;
+  26,368, 5,250, 26,368.
+  The cuts as pasted, broad by high: computer bleed 28x43, burn 34x43, chill 38x43, rot 41x43, shock 41x43
+  (box 42.7 px; reduced from 323, 344, 358, 295 and 268 px: one in 6.3 to one in 8.4); phone 34x51, 41x51,
+  46x51, 50x51, 49x51 (box 51.4 px; one in 5.2 to one in 7.0).
+- WHAT THE CUT LOSES (said on the sheets): strokes under about six of the reference's pixels are under one
+  pixel (the spore's small knobs, the flake's side twigs, the fine lights); the star loses its badge and its
+  outline is the badge's ground cut by a ring; the soft edge is smoothed by the script and not by the game's
+  drawer (how a pack's picture of that size lands in the game was NOT TRIED); B fills the box by its longer
+  side where A's Rot and Shock are drawn smaller than their box, so B's row is fuller than A's.
+- STATED (a probe of mine, no test holds it): the parts a mark, A to C: bleed 5 to 8, burn 10 to 15, chill
+  19 to 31, rot 19 to 27, shock 6 to 9.
+- WHAT A FRESH EYE WOULD FAULT (the list on the sheets, by the kinds of kit/FAULTS.md):
+  A: flat material (one tone and a dot: stickers beside painted bodies); stairs on every slanted side; the
+  drop reads as water and on the pale ground as an empty outline, Rot as a leaf on grass, the star as a
+  glint.
+  B: soft where it should be sharp (knobs and inner lights are specks); its outline thin, and lost on the
+  dark ground; marks of a row all but touch and in the clump the flame lies on the spore; the star is the
+  broadest thing of the row and reads as a compass star, the spore as a green ball. It is a generated
+  picture cut by a script: nothing of it is fit to ride as it stands.
+  C: three flat tones in bands with A's stairs; the gain shows on the drop, the flame and the star, hardly
+  on the spore; the flake's arms split lengthwise read greyer and busier than A's; the lit patch is a hard
+  round; the spore's shade breaks into crumbs.
+  ALL: none approved, none wired, none seen in motion, on a real GPU or on a phone's screen.
+- LOOKED AT at true size (100 percent, crops of 1000 px): the computer's sheet on grass whole; the phone's:
+  its head, the cells of its right and lower half, the enlarged A and B and the top of C; the pale and the
+  dark ground: the lower cells and the enlarged rows. NOT LOOKED AT at true size: the phone's upper left
+  cells and the lower part of its enlarged C; the upper cells of the pale and the dark sheet.
+- QUESTIONS, each with my pick:
+  Q1, which way to Brandon as the recommendation: my pick A NOW, C NOT (C's gain is small at 43 px and it
+  hurts the flake; it costs half as many parts again), and B's LOOK as the aim if a painted set is wanted:
+  that is a take or a hand-painted pack of five, and not mine by "YOU GENERATE NO PICTURE" and "No generated
+  picture in a pack": the lead's to rule whose.
+  Q2, if B's look is picked, the size: my pick the box as it stands (0.40 L), each mark fitted so that the
+  row keeps its gap (the star and the spore a little under the box).
+- MEASURED on this tree (dev files alone moved over 30fd8189; no file of the game, no test): the quick list
+  (tests/world/marks and the twelve others named in my earlier sections, with tests/engine-math.test.ts and
+  tests/no-clock.test.ts) 199 files, 3,456 passed, 0 failed, 0 skipped, 183 s, alone on my machine and niced;
+  tsc 0; build 0. NOT RUN: the whole npm test. Free space 7.0 GB at the run.
+- NOT DONE: a like-for-like on a painted floor of another land; the three ways in motion; B drawn by the
+  game's drawer from a pack; C's cure of the flake; Chill's stack pips; the row under a boss's bar; a faint
+  body; a real GPU; a phone's own screen.
+
+### The lane's round end: SET DOWN at 6:16 PM MT on the lead's order (NOT DONE, no sheet)
+
+- Built and committed (2b6bfb27, dev alone): dev/edge-lay.ts, LANE_END_LAY and the word `lane` of layEdge;
+  dev/pack-state.ts `laneEnd`; dev/edge-still.mjs --lane-end round|square: on the edge lay a lane in place
+  of the disk, as broad as the Pack Flanker's Cut-in (by name), four breadths from middle to middle, its
+  right end where the disk's outline was; `round` says the footprint of a Bolt line (round at both ends),
+  `square` none (square ends, four round corners). MEASURED: tsc 0.
+- FOUND while laying it (read in the code, STATED): a lane with no footprint's word is square-ended; the
+  round end the row names stands on a Bolt line's footprint alone; and every mark is painted grown by the
+  plan's outset (`mark_paint_outset_L`), so the Cut-in's lane is drawn far broader than its card's breadth.
+- Stills made and NOT committed (out/work/marks/ways/lane-after-round, lane-after-square, lane-before-round,
+  lane-before-square: 12 steps, both windows, HELD): AFTER this tree; BEFORE this tree with
+  src/world/marks/edge-fade.ts as of e161af19 (MARKS 118, the cut's painter: the one file of the game in
+  which the two differ), put back after (git status clean of it, MEASURED). No sheet was made and no still
+  was compared: nothing is claimed of them.
+- NEXT for it, when the lead gives the row back: the sheet by dev/edge-stray-sheet.py (its lay's words must
+  say the lane), both windows, both ends.
+
+
 ## MARKS 125: THE FIVE STATUS MARKS ON A PALE AND ON A DARK GROUND, COMPUTER, HELD: TWO SHEETS; DEV ALONE (Dec 7, 2026; written 6:04 PM MT, clock read)
 
 The row I named in the mail of MARKS 124 ("the stills on a pale floor" for these five). Over 69c2f212 this
