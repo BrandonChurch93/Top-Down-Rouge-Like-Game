@@ -37,14 +37,50 @@
 //    nobody lies in it): the bodies that lie in it in the list's order, then the knight; a body that is gone
 //    is not noted; who touches its edge and no more does not lie in it; a barrier not laid so holds no list;
 //    in step 15 a body that is gone or once clear of it, and the knight once clear of it, pass it no longer.
-//  - NAMED (THE READ, F1 and F3): the order of the list of barriers and what lies under a new one (the gems,
-//    the coins, the props, which the real field moves) are not held here.
+//
+// FIELD.RAISE, FIELD.LOWER AND THE FIELD'S STEP 15: THE BARRIER AS LAID AND THE WORD OF ITS END (THE READ, F1,
+// F3 and the stub's half of F4; the real ones: src/sim/field/barriers.ts, raiseBarrier, lowerBarrierTold,
+// barriersStepTold; the contract's sentence: modules.ts, FieldModule.lower, "in the tick the field takes a
+// barrier off it sends ONE event barrierEnded for it").
+//  - THE SAME: every key of the barrier as laid, with every word the ask may say and with none of them; a
+//    lowering takes it off, answers true and tells its end once, by the owner's word or as lowered where he
+//    says none; a lowering that finds none answers false and tells nothing; step 15 leaves a barrier that
+//    stands and tells nothing, and takes it off in the first tick at its `until`, told once as spent.
+//  - NAMED (F1): THE ORDER OF THE LIST. The stub lays the newest barrier LAST, the real field FIRST; so of
+//    two that end in one step the stub tells the older first and the real field the newer. No file of
+//    src/sim/boss reads the order (each keeps the id); six tests of the boss read the order laid. The stub
+//    stands as those tests read it until their owners find by id (my working pick, the journal, F1).
+//  - NAMED (F3): WHAT LIES UNDER IT. The real field moves a gem under a new barrier to a free place; the
+//    stub moves nothing. A test that reads a thing's place after a raise lays the real field.
+//
+// CHESTS.DROP AND CHESTS.PAYUNOPENED (THE READ, CH1; the real ones: src/sim/chests/index.ts, drop, payUnopened).
+//  - THE SAME: the chest's keys, its number, what dropped it, that it is not opened and not touched, where it
+//    lies on open ground, and the word of its drop (`chestDropped`).
+//  - NAMED: the stub stores no gold in it and keeps no draw; the real one rolls its count and its gold at
+//    the drop and keeps the roll as a draw of the plan (state.draws.chestDrop, by the chest's number). So at the settling the stub pays nothing for a chest never opened and leaves it unopened; the
+//    real one pays what it stored and marks it opened. A test that counts a chest's gold lays the real chests.
+//  - NOT HELD HERE: chests.open and its overlay (the stub draws no chest); a chest asked onto a solid.
+//
+// CARDS (THE READ, C1; the real ones: src/sim/cards/index.ts).
+//  - THE SAME: atClear leaves no hand owed; openHand takes the oldest hand owed off the queue.
+//  - NAMED: the stub says a need of nought for the next level and gains nothing; the real one says the plan's
+//    need, and experience of that much raises the level, queues a hand and tells `xpGained` and `levelEarned`.
+//    The stub's openHand deals no hand and opens no overlay. A boss's death that pays a level is asked on the
+//    stub and played on the real cards alone.
+//
+// THE DOORS (THE READ, F5, E4, W1, R1): every door the real module holds and the stub does not is NAMED below
+// with what a caller that reads it guarded sees on the stub; a door of a real module nobody named is red
+// here, and so is a door of a stub that its real module does not hold.
+// NOT YET SET SIDE BY SIDE (each a row to come, none promised here): the rider's and the weapons' doors that
+// both hold; the director's four and the boss's five; enemies.damage, push, move and cleanUp; the field's
+// quarter, beginClear, settle, collect, drop, place, addGold, endRun, hitProp and clearSolids; cards.
+// overlayInput, legalRanks and grant; chests.open and overlayInput.
 // No number of the game is typed: the lengths are the knight's own body and the share is a setting of the
 // plan. This file is not about the view: its beds are laid at a view of 1 by name (ZOOM_NONE).
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { RIDER_PASSING, RULE_STREAMS, ZOOM_NONE, buildModules, makeFixture, solidCircle, stubModules } from '../../../src/sim/index';
-import type { Departure, Enemy, EnemyForm, Fixture, Modules, RemoveHow, SimEvent } from '../../../src/sim/index';
+import { BARRIER_ENDS, BARRIER_WHATS, RIDER_PASSING, RULE_STREAMS, ZOOM_NONE, buildModules, makeFixture, solidCircle, solidGap, stubModules } from '../../../src/sim/index';
+import type { Barrier, BarrierAsk, BarrierLowerHow, ChestSource, Departure, Enemy, EnemyForm, Fixture, GroundChest, Modules, RemoveHow, SimEvent, Vec } from '../../../src/sim/index';
 import { readLimit } from './limits';
 
 readLimit();
@@ -365,4 +401,322 @@ describe('field.raise and step 15, who passes a barrier: the stub beside the rea
     expect(real!.passing).toEqual([RIDER_PASSING]);
     expect(stub!.passing).toEqual(real!.passing);
   });
+});
+
+/** The words of a barrier's end, by name (types.ts, BARRIER_ENDS): the field's own, an owner's silence, an owner's word. */
+const [SPENT, LOWERED, SHATTERED] = BARRIER_ENDS;
+/** A body's number for an ask's `ownerId`: no body of the bed, a number of the test. */
+const AN_OWNER = OFF;
+
+type Ended = Extract<SimEvent, { type: 'barrierEnded' }>;
+type Laid = { f: Fixture; ids: number[]; asked: BarrierAsk[] };
+
+/** The words of barriers' ends told since `from`, without the stamp of their tick's place in the list. */
+function ends(f: Fixture, from: number): { id: number; how: string; pos: Vec; what?: string }[] {
+  return f.ctx.events.slice(from).filter((event): event is Ended => event.type === 'barrierEnded')
+    .map((event) => ({ id: event.id, how: event.how, pos: event.pos, ...(event.what === undefined ? {} : { what: event.what }) }));
+}
+
+/**
+ * The same on a fresh bed: `count` round barriers clear of the knight, each further off than the one before
+ * and each with the same `until`; with every word an ask may say where `full`, else with none.
+ */
+function laid(modules: Modules, count: number, full: boolean): Laid {
+  const f = bed(modules);
+  const at = f.state.rider.pos;
+  const until = f.state.clock.tick + f.ctx.ticks(A_WHILE_S);
+  const ids: number[] = [];
+  const asked: BarrierAsk[] = [];
+  for (let k = ONE; k <= count; k += ONE) {
+    const ask: BarrierAsk = { shape: solidCircle(at.x - k * OFF * BODY, at.y, BODY), until, owner: 'boss' };
+    if (full) Object.assign(ask, { ownerId: AN_OWNER, passUntilClear: false, stopsShots: true, what: BARRIER_WHATS[NONE] });
+    asked.push(ask);
+    ids.push(f.modules.field.raise!(f.state, f.ctx, ask));
+  }
+  return { f, ids, asked };
+}
+
+function barrierOf(l: Laid, id: number): Barrier | undefined {
+  return (l.f.state.field.barriers ?? []).find((b) => b.id === id);
+}
+
+/** A lowering of the first barrier laid, or of a number nobody laid, and what it answered, told and left. */
+function lowered(modules: Modules, how: BarrierLowerHow | undefined, known = true): { answer: boolean; told: ReturnType<typeof ends>; left: number; asked: BarrierAsk } {
+  const l = laid(modules, ONE, true);
+  const from = l.f.ctx.events.length;
+  const id = known ? l.ids[NONE]! : l.ids[NONE]! - ONE;
+  const answer = how === undefined ? l.f.modules.field.lower!(l.f.state, l.f.ctx, id) : l.f.modules.field.lower!(l.f.state, l.f.ctx, id, how);
+  return { answer, told: ends(l.f, from), left: (l.f.state.field.barriers ?? []).length, asked: l.asked[NONE]! };
+}
+
+/** Step 15 at the barriers' `until`, or one tick before it, and what it told and left. */
+function stepped(modules: Modules, count: number, atUntil: boolean): { told: ReturnType<typeof ends>; left: number; ids: number[] } {
+  const l = laid(modules, count, true);
+  const from = l.f.ctx.events.length;
+  l.f.state.clock.tick = l.asked[NONE]!.until - (atUntil ? NONE : ONE);
+  l.f.modules.field.cleanUp(l.f.state, l.f.ctx);
+  return { told: ends(l.f, from), left: (l.f.state.field.barriers ?? []).length, ids: l.ids };
+}
+
+describe('field.raise, field.lower and step 15, the barrier and the word of its end: the stub beside the real field', () => {
+  it('a barrier asked with every word an ask may say holds the same keys with the same values, on both', () => {
+    const [stub, real] = BEDS.map((b) => { const l = laid(b.modules(), ONE, true); return { barrier: barrierOf(l, l.ids[NONE]!)!, ask: l.asked[NONE]!, tick: l.f.state.clock.tick }; });
+    expect(real!.barrier).toMatchObject({ ...real!.ask, from: real!.tick });
+    expect(Object.keys(stub!.barrier).sort()).toEqual(Object.keys(real!.barrier).sort());
+    expect(stub!.barrier).toEqual(real!.barrier);
+  });
+
+  it('a barrier asked with none of them holds the same keys with the same values, on both', () => {
+    const [stub, real] = BEDS.map((b) => { const l = laid(b.modules(), ONE, false); return barrierOf(l, l.ids[NONE]!)!; });
+    for (const key of ['ownerId', 'passUntilClear', 'passing', 'stopsShots', 'what']) expect(key in real!, key).toBe(false);
+    expect(Object.keys(stub!).sort()).toEqual(Object.keys(real!).sort());
+    expect(stub!).toEqual(real!);
+  });
+
+  it('a lowering with no word takes it off, answers true and tells its end once as lowered, with what the real field tells', () => {
+    const [stub, real] = BEDS.map((b) => lowered(b.modules(), undefined));
+    expect(real!.answer).toBe(true);
+    expect(real!.left).toBe(NONE);
+    expect(real!.told.length).toBe(ONE);
+    expect(real!.told[NONE]).toMatchObject({ how: LOWERED, what: real!.asked.what });
+    expect({ answer: stub!.answer, left: stub!.left, told: stub!.told }).toEqual({ answer: real!.answer, left: real!.left, told: real!.told });
+  });
+
+  it('a lowering with the owner\'s word tells its end by that word, on both', () => {
+    const [stub, real] = BEDS.map((b) => lowered(b.modules(), SHATTERED));
+    expect(real!.told.map((t) => t.how)).toEqual([SHATTERED]);
+    expect({ answer: stub!.answer, left: stub!.left, told: stub!.told }).toEqual({ answer: real!.answer, left: real!.left, told: real!.told });
+  });
+
+  it('a lowering that finds none answers false, tells nothing and takes nothing off, on both', () => {
+    const [stub, real] = BEDS.map((b) => lowered(b.modules(), undefined, false));
+    expect({ answer: real!.answer, left: real!.left, told: real!.told }).toEqual({ answer: false, left: ONE, told: [] });
+    expect({ answer: stub!.answer, left: stub!.left, told: stub!.told }).toEqual({ answer: real!.answer, left: real!.left, told: real!.told });
+  });
+
+  it('step 15 one tick before its `until`: the barrier stands and nothing is told, on both', () => {
+    const [stub, real] = BEDS.map((b) => stepped(b.modules(), ONE, false));
+    expect({ left: real!.left, told: real!.told }).toEqual({ left: ONE, told: [] });
+    expect({ left: stub!.left, told: stub!.told }).toEqual({ left: real!.left, told: real!.told });
+  });
+
+  it('step 15 in the tick of its `until`: the barrier is taken off and its end told once as spent, with what the real field tells', () => {
+    const [stub, real] = BEDS.map((b) => stepped(b.modules(), ONE, true));
+    expect(real!.left).toBe(NONE);
+    expect(real!.told.map((t) => ({ id: t.id, how: t.how }))).toEqual([{ id: real!.ids[NONE]!, how: SPENT }]);
+    expect({ left: stub!.left, told: stub!.told }).toEqual({ left: real!.left, told: real!.told });
+  });
+
+  it('named (F1), the order of the list: the stub lays the newest barrier last, the real field first', () => {
+    const [stub, real] = BEDS.map((b) => { const l = laid(b.modules(), ONE + ONE, true); return { ids: l.ids, list: (l.f.state.field.barriers ?? []).map((x) => x.id) }; });
+    expect(stub!.ids).toEqual(real!.ids);
+    expect(real!.list).toEqual([...real!.ids].reverse());
+    expect(stub!.list).toEqual(stub!.ids);
+  });
+
+  it('named (F1): of two that end in one step both tell both once as spent; the stub tells the older first, the real field the newer', () => {
+    const [stub, real] = BEDS.map((b) => stepped(b.modules(), ONE + ONE, true));
+    expect(real!.left).toBe(NONE);
+    expect(stub!.left).toBe(real!.left);
+    expect(real!.told.map((t) => t.how)).toEqual([SPENT, SPENT]);
+    expect(real!.told.map((t) => t.id)).toEqual([...real!.ids].reverse());
+    expect(stub!.told.map((t) => t.id)).toEqual(stub!.ids);
+    expect([...stub!.told].reverse()).toEqual(real!.told);
+  });
+
+  it('named (F3), what lies under it: the real field moves a gem under a new barrier to a free place; the stub leaves it', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      const at = f.state.rider.pos;
+      const place = { x: at.x - OFF * BODY, y: at.y };
+      f.state.field.gems.push({ id: ONE, pos: { ...place }, xp: settingNumber('xp_elite'), tier: NONE });
+      const shape = solidCircle(place.x, place.y, BODY);
+      f.modules.field.raise!(f.state, f.ctx, { shape, until: f.state.clock.tick + f.ctx.ticks(A_WHILE_S), owner: 'boss' });
+      const gem = f.state.field.gems[NONE]!;
+      return { moved: gem.pos.x !== place.x || gem.pos.y !== place.y, gap: solidGap(shape, gem.pos.x, gem.pos.y) };
+    });
+    expect(real!.moved).toBe(true);
+    expect(real!.gap).toBeGreaterThanOrEqual(NONE);
+    expect(stub!.moved).toBe(false);
+    expect(stub!.gap).toBeLessThan(NONE);
+  });
+});
+
+/** What may drop a chest, as the contract names them (types.ts, ChestSource). */
+const SOURCES: readonly ChestSource[] = ['elite', 'boss', 'war'];
+
+type Dropped = { chest: GroundChest; asked: Vec; told: SimEvent[]; kept: number[]; paid: number; openedAfter: boolean };
+
+/** The same on a fresh bed: a chest of `source` dropped to the knight's right, and then the settling's call. */
+function dropped(modules: Modules, source: ChestSource): Dropped {
+  const f = bed(modules);
+  const at = f.state.rider.pos;
+  const asked = { x: at.x + OFF * BODY, y: at.y };
+  const from = f.ctx.events.length;
+  const chest = f.modules.chests.drop(f.state, f.ctx, { ...asked }, source);
+  const kept = f.state.draws.chestDrop.map((draw) => draw.object);
+  const told = f.ctx.events.slice(from).filter((event) => event.type === 'chestDropped');
+  const copy = structuredClone(chest);
+  const paid = f.modules.chests.payUnopened(f.state, f.ctx);
+  return { chest: copy, asked, told, kept, paid, openedAfter: f.state.field.chests.find((c) => c.id === chest.id)!.opened };
+}
+
+describe('chests.drop and chests.payUnopened: the stub beside the real chests', () => {
+  for (const source of SOURCES) {
+    it(`a chest of ${source}: the same keys, number, source and flags, where it was asked, on both`, () => {
+      const [stub, real] = BEDS.map((b) => dropped(b.modules(), source));
+      expect(real!.chest).toMatchObject({ source, pos: real!.asked, opened: false, touched: false });
+      expect(Object.keys(stub!.chest).sort()).toEqual(Object.keys(real!.chest).sort());
+      const { baseGold: _stubGold, ...stubRest } = stub!.chest;
+      const { baseGold: _realGold, ...realRest } = real!.chest;
+      expect(stubRest).toEqual(realRest);
+    });
+
+    it(`a chest of ${source}: the word of its drop is told once, with what the real chests tell`, () => {
+      const [stub, real] = BEDS.map((b) => dropped(b.modules(), source));
+      expect(real!.told.length).toBe(ONE);
+      expect(real!.told[NONE]).toMatchObject({ id: real!.chest.id, source, pos: real!.chest.pos });
+      expect(stub!.told).toEqual(real!.told);
+    });
+
+    it(`named, a chest of ${source}: the stub stores no gold and keeps no draw; the real one stores some and keeps its roll by the chest's number`, () => {
+      const [stub, real] = BEDS.map((b) => dropped(b.modules(), source));
+      expect(real!.chest.baseGold).toBeGreaterThan(NONE);
+      expect(real!.kept).toEqual([real!.chest.id]);
+      expect(stub!.chest.baseGold).toBe(NONE);
+      expect(stub!.kept).toEqual([]);
+    });
+
+    it(`named, a chest of ${source} never opened: the stub pays nothing and leaves it unopened; the real one pays what it stored and marks it opened`, () => {
+      const [stub, real] = BEDS.map((b) => dropped(b.modules(), source));
+      expect(real!.paid).toBe(real!.chest.baseGold);
+      expect(real!.openedAfter).toBe(true);
+      expect(stub!.paid).toBe(NONE);
+      expect(stub!.openedAfter).toBe(false);
+    });
+  }
+});
+
+type Gained = { need: number; level: number; current: number; owed: { level: number; cost: number }[]; told: string[] };
+
+/** The same on a fresh bed: the need for the next level as it stands, then `amount` of experience from the field. */
+function gained(modules: Modules, amount: number): Gained {
+  const f = bed(modules);
+  const need = f.modules.cards.xpForNextLevel(f.state, f.ctx);
+  const before = f.state.xp.level;
+  const from = f.ctx.events.length;
+  f.modules.cards.gainXp(f.state, f.ctx, amount, 'gem');
+  return {
+    need, level: f.state.xp.level - before, current: f.state.xp.current, owed: f.state.xp.handQueue.map((h) => ({ level: h.level - before, cost: h.cost })),
+    told: f.ctx.events.slice(from).map((event) => event.type).filter((type) => type === 'xpGained' || type === 'levelEarned'),
+  };
+}
+
+/** The same on a fresh bed: two hands owed, laid by hand, and then the call; what is owed after it, the overlay and the word. */
+function hands(modules: Modules, call: 'atClear' | 'openHand'): { owed: number; overlay: string | null; told: number } {
+  const f = bed(modules);
+  f.state.xp.handQueue.push({ level: ONE, cost: ONE }, { level: ONE + ONE, cost: ONE });
+  const from = f.ctx.events.length;
+  if (call === 'atClear') f.modules.cards.atClear!(f.state, f.ctx);
+  else f.modules.cards.openHand(f.state, f.ctx);
+  return { owed: f.state.xp.handQueue.length, overlay: f.state.run.overlay?.kind ?? null, told: f.ctx.events.slice(from).filter((event) => event.type === 'handOpened').length };
+}
+
+describe('cards: the stub beside the real cards', () => {
+  it('named, the need for the next level: the stub says nought, the real one the plan\'s need', () => {
+    const [stub, real] = BEDS.map((b) => gained(b.modules(), NONE));
+    expect(real!.need).toBeGreaterThan(NONE);
+    expect(stub!.need).toBe(NONE);
+  });
+
+  it('named, experience of the real need: the real cards raise the level by one, queue its hand and tell both words; the stub gains nothing and tells nothing', () => {
+    const need = gained(buildModules(), NONE).need;
+    const [stub, real] = BEDS.map((b) => gained(b.modules(), need));
+    expect({ level: real!.level, current: real!.current, owed: real!.owed, told: real!.told }).toEqual({ level: ONE, current: NONE, owed: [{ level: ONE, cost: need }], told: ['xpGained', 'levelEarned'] });
+    expect({ level: stub!.level, current: stub!.current, owed: stub!.owed, told: stub!.told }).toEqual({ level: NONE, current: NONE, owed: [], told: [] });
+  });
+
+  it('atClear leaves no hand owed, opens nothing and tells nothing, on both', () => {
+    const [stub, real] = BEDS.map((b) => hands(b.modules(), 'atClear'));
+    expect(real!).toEqual({ owed: NONE, overlay: null, told: NONE });
+    expect(stub!).toEqual(real!);
+  });
+
+  it('openHand takes the oldest hand owed off the queue, on both; named: the real cards deal it and open the overlay, the stub deals none', () => {
+    const [stub, real] = BEDS.map((b) => hands(b.modules(), 'openHand'));
+    expect(real!).toEqual({ owed: ONE, overlay: 'hand', told: ONE });
+    expect(stub!).toEqual({ owed: real!.owed, overlay: null, told: NONE });
+  });
+});
+
+/**
+ * The doors a real module holds and the stub does not, each with what its caller sees on the stub. A door
+ * read guarded (`modules.x.door?.(...)`) is silent where it is absent: the caller rides its "none" side
+ * alone, and a fault on the other side is green on the stub.
+ */
+const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> = {
+  rider: {
+    settleCamera: 'the loop calls it in the settling: on the stub the camera stands',
+    shoveWay: 'the boss\'s way-out check: on the stub no way is told (tests/sim/boss/helpers.ts lays the real one over it)',
+    wayOut: 'a hand that asks the knight\'s way out goes on as before the door was there',
+    tellWayOut: 'no count of the ways out is kept',
+    carryFree: 'the asker takes every place as free (THE READ, R1)',
+    carry: 'no carry is made: a test of a carry lays the real rider (THE READ, R1)',
+  },
+  field: {
+    solidsWindow: 'the loop calls it for the view: the stub lays no solid',
+    solidsNear: 'a reader finds no solid near (THE READ, F5)',
+    gatesNear: 'a reader finds no gate near (THE READ, F5)',
+    freePlace: 'the asker keeps the place it asked: a thing is laid in a solid unseen (THE READ, F5)',
+    freePlaceAlong: 'the asker keeps the place it asked (THE READ, F5)',
+    walls: 'the field\'s own, no door of the contract: its tests read it',
+    bounds: 'the field\'s own, no door of the contract: its tests read it',
+    gates: 'the field\'s own, no door of the contract: its tests read it',
+  },
+  weapons: {
+    endDots: 'the lords\' gate ends no Bleed and no Burn on the stub (THE READ, W1)',
+    shapeHits: 'a reader of a weapon\'s shape takes its own reading of which shape is a box',
+  },
+  enemies: {
+    promisedBirths: 'the director counts no promised birth',
+    pushShare: 'the weapons\' frame takes its own share of a push',
+    landRuleAim: 'no land rule has a say: the boss rides "no rule stands" alone (THE READ, E4)',
+    landRuleStart: 'no land rule has a say (THE READ, E4)',
+    landRuleCarry: 'no land rule has a say (THE READ, E4)',
+    landRuleEnded: 'no land rule has a say (THE READ, E4)',
+  },
+  director: {},
+  boss: {},
+  cards: {},
+  chests: {},
+};
+
+/** The names of the doors of a module: its keys that are functions. */
+function doors(module: object): string[] {
+  return Object.entries(module).filter(([, door]) => typeof door === 'function').map(([name]) => name).sort();
+}
+
+describe('the doors: the stub beside the real modules', () => {
+  const stubs = stubModules();
+  const reals = buildModules();
+  const names = Object.keys(ABSENT) as (keyof Modules)[];
+
+  it('the list names every module of the registry, and no other', () => {
+    expect([...names].sort()).toEqual(Object.keys(reals).sort());
+    expect(Object.keys(stubs).sort()).toEqual(Object.keys(reals).sort());
+  });
+
+  for (const name of names) {
+    it(`${name}: every door of the real module that the stub does not hold is named here with its reason, and none is named that the stub holds`, () => {
+      const held = doors(stubs[name]);
+      const absent = doors(reals[name]).filter((door) => !held.includes(door));
+      expect(Object.keys(ABSENT[name]).sort()).toEqual(absent);
+      for (const reason of Object.values(ABSENT[name])) expect(reason.length).toBeGreaterThan(NONE);
+    });
+
+    it(`${name}: every door of the stub is a door of the real module`, () => {
+      const real = doors(reals[name]);
+      expect(doors(stubs[name]).filter((door) => !real.includes(door))).toEqual([]);
+    });
+  }
 });
