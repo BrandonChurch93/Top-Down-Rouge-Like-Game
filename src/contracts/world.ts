@@ -202,6 +202,13 @@ export interface WorldItem {
    * over the body (R12), `size` the body's radius, `value` the share of its health left (0 to 1), `id`,
    * `look` and `form` the body's, and of `flags` the body's `untargetable` alone. None is listed for a dead
    * body nor for an elite going off.
+   * On a status whose `look` is a row of status marks (the body's words of bleed, burn, chill, rot, shock
+   * in that order with one space between; src/scenes/level/status-row.ts, the lead's order of Dec 8, 2026,
+   * 8:57 AM MT): `x` is the body's, `y` the top the row's foot stands over (the top of its health mark as
+   * the picture lists it, else the one top of the body as it walks and stands), `size` the body's radius,
+   * `value` the stacks of Chill that stand (0 where the look holds no chill), `form` the body's form and of
+   * `flags` its `untargetable` alone; it is listed after every health mark and only where a painter answers
+   * the look.
    */
   readonly value: number;
   /** Bits of `WorldFlags`. */
