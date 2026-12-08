@@ -64,6 +64,15 @@ function over(sink: Sink, way: string, pictured: boolean, chip?: string): BarMov
   }
   return sum;
 }
+/** THE FIGURES OF THE MOVES, as this test reckoned them on the record of main 17fae168 (MARKS 152): the record's own measures in shares of the chip, no number of the game. `far` in all, `most` the farthest one mark at one moment. */
+const MOVES = {
+  moved: 139,
+  marks: 147,
+  code: { flush: { far: 152.04, most: 2.04 }, even: { far: 140.32, most: 1.75 } },
+  pictures: { flush: { far: 153.42, most: 2.05 }, even: { far: 142.89, most: 1.76 } },
+} as const;
+/** The places after the point to which a figure of MOVES is held. */
+const HELD_TO = 2;
 /** One change at a tick of its own. */
 const at = (tick: number, look: StatusMarkLook, kind: 'begins' | 'ends'): RowChange => ({ tick, look, kind });
 /** Every two of the five, the first before the second in the row. */
@@ -141,6 +150,18 @@ describe('dev: the moves of a row under the bar, counted (MARKS 152)', () => {
         expect(m.far, `${way}, ${pictured}, ${w.name}, ${chip}`).toBeCloseTo(told[way].far, 6);
         expect(m.most, `${way}, ${pictured}, ${w.name}, ${chip}`).toBeCloseTo(told[way].most, 9);
       }
+    }
+  });
+
+  it('the figures of the moves on the rides of main, held: the moments with a move, the marks moved, how far in all and the farthest, by code and from the pictures', { timeout: LIMIT_MS }, () => {
+    holdCut();
+    const sink = screen(windows()[0]!);
+    for (const [pictured, want] of [[false, MOVES.code], [true, MOVES.pictures]] as const) for (const way of WAYS) {
+      const m = over(sink, way, pictured);
+      const figures = want[way === 'level' ? 'even' : way];
+      expect({ moved: m.moved, marks: m.marks }, `${way}, ${pictured}`).toEqual({ moved: MOVES.moved, marks: MOVES.marks });
+      expect(m.far, `${way}, ${pictured}`).toBeCloseTo(figures.far, HELD_TO);
+      expect(m.most, `${way}, ${pictured}`).toBeCloseTo(figures.most, HELD_TO);
     }
   });
 });
