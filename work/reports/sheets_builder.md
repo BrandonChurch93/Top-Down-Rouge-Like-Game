@@ -12,6 +12,57 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE SECOND PACK OF LAND 1, THE QUARRELMASTER'S TURNED CRANK: agent/world-sheets-crank 8dfcc4aa7e5ea494206edc4d6c5d91445dd22b93 (handed by mail 6:54 PM MT Dec 7, clock read; 6841 working minutes; free 10560 MB)
+
+THE ORDER: the lead, 5:59 PM MT Dec 7: ONE sha over the cut of the round on trial, trial/t58-cut1 4b557790d5103bb5955f4bfdff0d945d3be4b9aa (it holds the first pack c9caa83d and main d84a114e), with the giants painter's 752ce989099d5164c24d8b61aed28548e367abc4 laid under the pack. Ruled 6:33 PM MT: handed in as it is, with the reds of other owners named, no new sha under it.
+
+WHAT THE SHA HOLDS (29 commits over the cut, none without the trailer): 340136b9, the merge of 752ce989 (no clash; tree 42e5c7c0); 8dfcc4aa, THE PACK (`npm run art`, LEVELS.tsv and PICTURE-MEMORY.tsv made anew). Four paths of mine differ from the merge: pipeline/PICTURE-MEMORY.tsv, pipeline/art/LEVELS.tsv, public/assets/la1/la1-10.webp, public/assets/la1/pack.json.
+
+BEFORE I PACKED, the five heads the lead named (the Ogre's dust 5c34df2c, the stones' shadow dd6a110d, the keg's shadow 6014d002, MARKS 122 3bac8539, the effects painter's page cure 68ed45ff), each merged dry into the cut (`git merge-tree`, no tree touched) and its names read against the cut: no frame, no layer, no part.json and nothing under public/assets in any of them but what 752ce989 holds itself. 68ed45ff carries the giants' Quarrelmaster sources under it (the same bytes as 752ce989; it differs from the merge in RECIPE.md, scripts, proofs and dev files alone).
+
+THE PACK, MEASURED:
+
+| | The cut 4b557790 | 8dfcc4aa |
+|---|---|---|
+| pack --check | exit 1, 22 faults on the merged tree (the 14 that name assets-src/fx-hoof are gone with the first pack under his head, as the lead inferred) | exit 0: 74 parts, 6 packs, 47 sheets, 3,238 frames, 59,096,396 bytes, whole |
+| Frames of land 1 | 2,119 | 2,125 (the Quarrelmaster 46 to 52) |
+| Sheets of land 1 | 34 | 34 |
+| Bytes once loaded | 194,603,152 | 194,996,368 (+393,216) |
+| la1-10.webp, the Quarrelmaster's own sheet | 2048x532, 831,488 B | 2048x580, 911,728 B |
+| LA1.2, LA1.4, LA1.6, LA1.8 (the levels that list him) | 78,683,280; 92,947,600; 100,534,416; 98,699,408 | 79,076,496; 93,340,816; 100,927,632; 99,092,624 (+393,216 each) |
+| LA1.10, the heaviest level | 131,066,000 B | 131,066,000 B |
+| The card's peak | 286.3 MB (the row of the TSV in the cut) | 286,304,150 B, the row not moved: 10,695,850 B under the landing line of 297.0 MB, 13,695,850 B under 300 MB |
+
+No other sheet and no other pack moved. The giants painter's dry figures (2,117 frames on main's pack, 2048x580, +393,216 B) hold to the byte.
+
+THE RUNS, each with its clock (browser Chromium 156.0.8078.48, software, for the boot, bitmaps, lost-context and played checks; the build to /dev/shm/after):
+
+| Run | Clock, MT | Result |
+|---|---|---|
+| pack --check on the merged tree | 6:02 PM | exit 1, 22 faults |
+| Red first: tests/world/sheets, tests/packs, tests/world/floors, tests/world/effects | 6:03:08 to 6:04:56 PM | 90 files, 2 failed; tests 2 failed, 1,395 passed, 5 expected fail: held.test.ts and passed.test.ts |
+| npm run art, levels --write, the ledger, assets-rows, pack --check, the card | 6:04:56 to 6:09:27 PM and on | all exit 0 |
+| The same four folders after | to 6:11:28 PM | 90 files, 90 passed; tests 1,397 passed, 5 expected fail |
+| The whole measure on 8dfcc4aa: tsc, pack --check, the card, the build | from 6:12:03 PM | tsc 0; check 0; 286,304,150 B; build 0 |
+| boot-mark-check, three times | to 6:17 PM | 58 PASS each; the first load: wide 60 files 10,483,675 B, iPad 10,427,854 B, upright phone 10,313,557 B, sideways phone 10,387,147 B |
+| bitmaps-check | to 6:18:11 PM | 21 PASS lines, PASS |
+| lost-context-check stills | to 6:19:45 PM | 30 PASS lines, PASS |
+| My list (the same folders as for the first pack) | to 6:29:59 PM | 359 files, 357 passed, 2 failed; tests 5,437 passed, 2 failed, 8 expected fail, 53 skipped, 1 todo |
+| of it tests/world/sheets and tests/packs | | 29 files, all green; held.test.ts and passed.test.ts green |
+| picture-memory-check (the played check) | 6:29:59 to 6:53:02 PM | 113 PASS, 2 FAIL |
+
+THE TWO REDS OF THE LIST, neither of the pack, both named to the lead and their owners at 6:31 PM MT:
+1. tests/tools/git-reads.test.ts, 1 failed, two files with no row in GIT_READERS (tools/lib/git-hold.mjs): (a) src/world/bodies/dev/tougher-level.mjs (l.119, l.140: `await say('show', 0)`, no read of git), as the file lies in the cut; the lead: cured by the tools builder's 93d6b213, a not-row at l.416, on trial over the cut. (b) src/world/bodies/big/dev/crank-level-sheet.py (l.12, l.114, a true `git show`), the giants painter's, new in 752ce989; the lead ordered its row of the tools builder at 6:33 PM.
+2. tests/world/bodies/outline-judge.test.ts, 1 failed: "baked after the judge's run; run the judge again: enemy_la1_brigand_quarrelmaster.boss": assets-src/body-common/proof/outline-judge.json (made on f53f743e) is older than the Quarrelmaster's edge frames of 752ce989. The lead: the ONE judge run the bodies builder owes after this pack.
+
+THE TWO FAILS OF THE PLAYED CHECK, of the cut and not of the pack: "ipad: the change of level by Next" and "by Retry" (judged/la1-1-none-seed-20261202-ipad.json) "was not ridden: This replay was made on the data set 136ea754...; the data set here is facc23d8.... It is refused and not played." The cut moves src/data/MANIFEST.json against main (views.json); between the cut and 8dfcc4aa src/data, judged/ and PICTURE-MEMORY.page.json are the same bytes. The stored ride is its keeper's to make anew; I record none.
+
+THE PLAYED ROWS, MEASURED WITH THE PACK (beside the land, the highest count of the heavy ride's moments): wide 105,871,548 B (pause); iPad 111,892,672 B (end_run_confirm); upright phone 116,897,972 B (leave_prompt); sideways phone 113,981,612 B (end_run_confirm): each 4,003,576 B UNDER its row of pipeline/PICTURE-MEMORY.page.json (rows of main: 109,875,124; 115,896,248; 120,901,548; 117,985,188), so the check passes them and the rows are the prober's to make anew on the cut. The iPad's highest played, MEASURED: 241.4 MB of 290 (the lord's Victory by Retry and by Continue, LA1.10 held, 131.1 MB of the land's sheets); the heavy ride held in all 181.3 MB on the iPad. The ledger's own sum (the row 115.9 MB beside LA1.10's 131.1 MB) says 247.0 MB of 290. NOT MEASURED: the iPad's changes of level by Next and by Retry (the two refused rides).
+
+MANIFEST: `git diff --stat 4b557790 8dfcc4aa -- src/data judged pipeline/PICTURE-MEMORY.page.json` prints nothing: src/data/MANIFEST.json does not move by the pack, no ride moved.
+
+NOT RUN: `npm test` whole; `npm run kit`; the film checks; the list on the cut alone (the reds of the cut are INFERRED from the same bytes and the lead's own measure). No proof picture made: the look is the giants painter's, shown by him.
+
 ## THE PACK OF LAND 1 FOR THE ROUND OF THE TOUGHER FOES: agent/world-sheets-both c9caa83d9d43792a5671af6b0945a98b3fa076c7 (handed by mail 5:05 PM MT Dec 7, clock read; 6732 working minutes; free 10,648 MB)
 
 THE ORDER: the lead, 3:00 PM MT Dec 7: ONE pack of land 1 over the landed main d84a114ef638213131950148c2f37b699f84ab89 with the hoof dust's line 5d7d1b52 and the floors builder's pillars cut 8915e724 merged under it, and the list of both pictures of a regular (ruled 9:40 AM MT) in the same sha. The lead at 3:47 and 4:18 PM MT: the three cures of other owners laid under it in ONE new sha in place of c04f4633.
