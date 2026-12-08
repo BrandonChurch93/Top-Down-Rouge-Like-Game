@@ -4,7 +4,7 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
-## O443, A LOOK AND NO BUILD: THE HOUND'S WIND-UP, THE CAPTAIN'S RALLY AND HEAVY CLEAVE ON TODAY'S TREE (the lead's yes of Dec 8, 10:09 AM MT; written Dec 8, 10:27 AM MT by my clock)
+## O443, A LOOK AND NO BUILD: THE HOUND'S WIND-UP, THE CAPTAIN'S RALLY AND HEAVY CLEAVE ON TODAY'S TREE (the lead's yes of Dec 8, 10:09 AM MT; written Dec 8, 10:21 AM MT by my clock)
 
 ON e74a2ea8 (the tree of 408eda52; no file of the game moved). This commit holds this file alone.
 The stills lie under out/work/scene/o443/, which git ignores; each is named here with the head of its sha256.
