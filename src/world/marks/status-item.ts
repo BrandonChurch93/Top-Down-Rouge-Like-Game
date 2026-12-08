@@ -23,7 +23,7 @@
 import type { WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG, frameInfo } from '../index';
 import { UNTARGETABLE_STRENGTH } from './field';
-import { isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
+import { isStatusMark, layStatusRow, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
 import { STATUS_MARK_LOOKS, type StatusMarkLook } from './status-words';
 
 // THE ORDER OF LOADING: this file is read by index.ts, which the register reads, which status.ts and field.ts
@@ -65,25 +65,40 @@ export function statusItemWords(look: string): StatusMarkLook[] {
 }
 
 /**
+ * THE ONE PLACE OF THE SIZE OF A MARK OVER A PLAIN FOE, in points (the lead's ruling of Dec 8, 2026, 11:41 AM
+ * MT on the sheets of MARKS 166: "24 px over a plain foe on the computer is the working size from now, in the
+ * place of 16 ... The name in src/data is a paper of mine and a piece of the data builders, written after
+ * the status; build O2099 with the size read from ONE place of yours so that the name replaces it by one
+ * line"). A point of the computer is one of its pixels: the ruling's figure, in points. THE ONE LINE the name
+ * replaces is the `return` below: `return settingNumber('<the name>');`. A WORKING SIZE: it stands until
+ * Brandon's word. No other line of the marks holds this figure.
+ */
+export function statusPlainSizePt(): number {
+  return 24;
+}
+
+/**
  * THE SIZE OF A MARK OF THE ROW over a body of `form`, in L at this picture (the lead's working rule of Dec
  * 8, 2026, 8:06 AM MT, said again in his order of 8:57 AM: "over a PLAIN foe the lesser of the marks own
- * size and the chips size, both by name (computer 16 against 32); elites and giants the plans 0.40 L; no
- * lesser floor on the phones"):
+ * size and the chips size ...; elites and giants the plans 0.40 L; no lesser floor on the phones"; and his
+ * ruling of 11:41 AM: the size over a plain foe is no longer the chip's of the HUD but statusPlainSizePt):
  *  - a form of `whole`: the mark's own size (statusMarkSizeL: the plan's `status_icon_L`, never under its
  *    floor on the screen `status_icon_min_pt`);
- *  - every other form: the lesser of that and the chip's size (statusChipSizeL: `hud_status_chip_pt`). The
- *    chip is no less than the floor (tests/world/marks/status-item.test.ts holds it in every judged window
- *    at every view), so the lesser never falls under the floor: on the phones at their widest view the
- *    floor is the size of both.
- * A list drawn for no screen (no point handed) knows no chip: the mark's own size.
- * A WORKING RULE: it stands until Brandon's word on the size over a plain foe. To undo: this function gives
- * statusMarkSizeL for every form.
+ *  - every other form: the lesser of that and statusPlainSizePt() points. That size is no less than the
+ *    floor (tests/world/marks/status-item.test.ts holds it), so the lesser never falls under the floor: on
+ *    the phones at their widest view the floor is the size of both.
+ * MY PICK, asked of the lead in the hand-in of MARKS 167: the ruled size is laid in POINTS, as the floor and
+ * the chip are, so on the iPad (two pixels a point) a plain foe's mark is the lesser of the mark's own and
+ * twice the computer's pixels. To undo: the size in points times the point of the computer alone.
+ * A list drawn for no screen (no point handed) knows no point: the mark's own size.
+ * To undo the whole rule: this function gives statusMarkSizeL for every form.
  */
 export function statusItemSizeL(sink: Pick<WorldSink, 'pointL'>, form: string): number {
   const mark = statusMarkSizeL(sink);
   if ((STATUS_ITEM.whole as readonly string[]).includes(form)) return mark;
-  const chip = statusChipSizeL(sink);
-  return chip > 0 && chip < mark ? chip : mark;
+  const point = sink.pointL && sink.pointL > 0 ? sink.pointL : 0;
+  const plain = statusPlainSizePt() * point;
+  return plain > 0 && plain < mark ? plain : mark;
 }
 
 /** Whether the register holds the picture of every word: a row is of ONE make, its rooms those of that make. */

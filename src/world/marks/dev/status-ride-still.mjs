@@ -7,6 +7,7 @@
 //        --probe [--ticks <n>] [--every <n>] [--apart <radii>]   what the ride holds, a line every so many ticks, and the ticks at which a marked elite stands apart from the knight; no still
 //        --at <tick>[,<tick>...]                  the stills of those ticks
 //        --revive [--open <tick>]                 the ride to the Revive prompt; with --open, its three stills
+//        [--twins]                                with --at or --revive --open: each still again with no row, with the row by code, and once more as it ships (MARKS 167; the hook build alone)
 //        --at <tick>[,...] --sizes <n|own>[,...] --clip <x,y,w,h>[;...] [--each] [--bodies]
 //                                                 THE SHEET OF THE SIZES (MARKS 166): see below; a build with the throwaway hook alone
 // The built game's own page (dist/, tools/browser.mjs: serveDist and launch; `npm run build` first), in its
@@ -42,6 +43,16 @@
 // status-item.ts (globalThis.__marksProbe, __marksBodies) on a throwaway union with the scene's piece. On the
 // game's own build the tool stops: it holds no such hook.
 //
+// THE TWINS OF A STILL (--twins; MARKS 167, the lead's order of Dec 8, 2026, 10:53 AM MT: "no row drawn under
+// the prompt (0 pixels differ from the still without rows)", and 11:17 AM: "the register read in the place of
+// the stand-in"): the SAME step drawn four times, the whole stage each time:
+//   (no word)   the game as it ships: the row as the painter lays it
+//   -norow      no row at all (the hook's `off`)
+//   -code       every row by code, the stand-in, though the register holds the frames (the hook's `code`)
+//   -again      as it ships once more: the proof that a step drawn twice is one picture
+// The hook is that of dev/status-size-probe.patch.txt with one word more (`code`: pictured() answers no);
+// never committed. On the game's own build the tool stops.
+//
 // For each still: <out>/<name>-<window>-t<tick>.png, the whole stage at its own pixels, and beside the
 // stills <out>/<name>-<window>.json: the tick, the overlay, the weapons held, and every foe that shows one of
 // the five statuses of a row: its id, body, form, the statuses shown, its place and its radius on the stage in
@@ -73,6 +84,7 @@ const at = arg('at', null) === null ? [] : String(arg('at')).split(',').map(Numb
 const sizes = arg('sizes', null) === null ? null : String(arg('sizes')).split(',').map((w) => (w === 'own' ? 'own' : Number(w)));
 const clips = arg('clip', null) === null ? [] : String(arg('clip')).split(';').map((c) => c.split(',').map(Number));
 const each = has('each');
+const twins = has('twins');
 const bodies = has('bodies');
 if (sizes !== null && (at.length === 0 || clips.length !== at.length || clips.some((c) => c.length !== 4 || c.some((n) => !Number.isFinite(n))))) throw new Error('--sizes needs --at and a --clip x,y,w,h for each tick');
 /** The tool's own bounds, no number of the game: how many ticks a probe rides, and how often it says a line. */
@@ -107,7 +119,7 @@ try {
   const faults = [];
   page.on('pageerror', (e) => faults.push(String(e.message)));
   await page.goto(`${site.url}?mode=capture&window=${windowName}&scene=game`);
-  const rode = await page.evaluate(async ({ level, starter, seed, revive, probe, open, at, ticks, every, way, WORDS, RISE, flee, hunt, stand, FAR, NEAR_RADII, PLAIN, APART, sizes, clips, each, bodies }) => {
+  const rode = await page.evaluate(async ({ level, starter, seed, revive, probe, open, at, ticks, every, way, WORDS, RISE, flee, hunt, stand, FAR, NEAR_RADII, PLAIN, APART, sizes, clips, each, bodies, twins }) => {
     await window.showcase.ready;
     const g = window.game;
     g.core.seedNextRun(seed);
@@ -162,9 +174,17 @@ try {
         foes: st.enemies.filter((e) => !e.gone).length, forms, marked,
       };
     };
-    const snap = async (label) => {
+    const snapOne = async (label, twin, word) => {
+      if (word === null) delete window.__marksProbe; else window.__marksProbe = word;
       await g.draw({ alpha: 1 });
-      return { label, ...facts(), url: stage.toDataURL('image/png') };
+      delete window.__marksProbe;
+      return { label, twin, ...facts(), url: stage.toDataURL('image/png') };
+    };
+    // One still, or with --twins the four of the same step (the hook build alone).
+    const snap = async (label) => {
+      if (!twins) return [await snapOne(label, null, null)];
+      if (typeof window.__marksBodies !== 'function') throw new Error('this build holds no hook: --twins needs the throwaway union with the hook of dev/status-size-probe.patch.txt');
+      return [await snapOne(label, null, null), await snapOne(label, 'norow', { off: true }), await snapOne(label, 'code', { code: true }), await snapOne(label, 'again', null)];
     };
     // The stick held away from the foes: from each by how near it is; let go from the tick of `stand`.
     let held = [0, 0];
@@ -210,10 +230,10 @@ try {
       // The step before, the first step under the prompt, and the step it closes.
       while (g.state().clock.tick < open - 1) { await step(); if (g.state().run.end !== null) throw new Error('the run ended before the tick asked'); }
       if (g.state().run.overlay !== null) throw new Error(`an overlay stands at the step before the tick asked: ${g.state().run.overlay.kind}`);
-      stills.push(await snap('before'));
+      stills.push(...await snap('before'));
       await step();
       if (g.state().run.overlay === null || g.state().run.overlay.kind !== 'revive') throw new Error('the prompt did not open at the tick asked');
-      stills.push(await snap('open'));
+      stills.push(...await snap('open'));
       // The prompt takes no press at once (the rules' own delay of an overlay's input): pressed anew, a step
       // of the page between, until it is taken.
       let taken = false;
@@ -221,13 +241,13 @@ try {
       if (!taken) throw new Error('Rise again could not be pressed');
       for (let n = 0; n < ticks && g.state().run.overlay !== null; n++) g.advance(1);
       if (g.state().run.overlay !== null) throw new Error('the prompt did not close');
-      stills.push(await snap('closed'));
+      stills.push(...await snap('closed'));
       return { lines, stills, openedAt: open };
     }
     for (let k = 0; k < at.length; k++) {
       const t = at[k];
       while (g.state().clock.tick < t) { await step(); if (g.state().run.end !== null) throw new Error('the run ended before the tick asked'); }
-      if (sizes === null) { stills.push(await snap(`t${t}`)); continue; }
+      if (sizes === null) { stills.push(...await snap(`t${t}`)); continue; }
       // The sheet of the sizes: the same step drawn with one word after another, the clip of each drawing.
       if (typeof window.__marksBodies !== 'function') throw new Error('this build holds no hook of the sizes: build the throwaway union with dev/status-size-probe.patch.txt');
       const [cx, cy, cw, ch] = clips[k];
@@ -259,7 +279,7 @@ try {
       stills.push({ label: `t${t}`, ...f, clip: [cx, cy, cw, ch], bodiesOff, shots });
     }
     return { lines, stills, openedAt: null };
-  }, { level, starter, seed, revive, probe, open, at, ticks, every, way: WAYS[steer].map((n) => n * FAR), WORDS: [...STATUS_MARK_LOOKS], RISE, flee: steer === 'flee' || steer === 'hunt', hunt: steer === 'hunt', stand, FAR, NEAR_RADII, PLAIN, APART, sizes, clips, each, bodies });
+  }, { level, starter, seed, revive, probe, open, at, ticks, every, way: WAYS[steer].map((n) => n * FAR), WORDS: [...STATUS_MARK_LOOKS], RISE, flee: steer === 'flee' || steer === 'hunt', hunt: steer === 'hunt', stand, FAR, NEAR_RADII, PLAIN, APART, sizes, clips, each, bodies, twins });
   const say = (f) => `tick ${f.tick}, overlay ${f.overlay ?? 'none'}, health ${f.riderHealth.join(' of ')}, weapons ${f.weapons.join(' ')}, foes ${f.foes} (${Object.entries(f.forms).map(([k, n]) => `${k} ${n}`).join(', ')}), marked ${f.marked.length}, inside ${f.marked.filter((m) => m.inside).length}: ${f.marked.filter((m) => m.inside).sort((a, b) => Number(a.form === PLAIN) - Number(b.form === PLAIN)).slice(0, 12).map((m) => `${m.form}#${m.id}[${m.shown.join(' ')}]`).join(' ')}`;
   for (const f of rode.lines) console.log(`status ride: ${say(f)}`);
   if (rode.aparts !== undefined) {
@@ -286,7 +306,7 @@ try {
       return { ...rest, shots: files };
     }
     const { url, ...rest } = s;
-    const file = `${out}/${name}-${windowName}-${s.label === 'before' || s.label === 'open' || s.label === 'closed' ? `${s.label}-` : ''}t${s.tick}.png`;
+    const file = `${out}/${name}-${windowName}-${s.label === 'before' || s.label === 'open' || s.label === 'closed' ? `${s.label}-` : ''}t${s.tick}${s.twin ? `-${s.twin}` : ''}.png`;
     writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
     console.log(`status ride still: ${file} ${s.width}x${s.height}, ${say(s)}`);
     return { file, ...rest };

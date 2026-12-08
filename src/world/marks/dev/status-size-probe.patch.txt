@@ -1,30 +1,35 @@
 diff --git a/src/world/marks/status-item.ts b/src/world/marks/status-item.ts
-index 57a78c649f..b0070a9ec6 100644
 --- a/src/world/marks/status-item.ts
 +++ b/src/world/marks/status-item.ts
-@@ -21,7 +21,7 @@
+@@ -21,9 +21,9 @@
  // NO ONE ROW FOR A HUDDLE (the same order; MARKS 164 measured that such a row hops): each item is laid alone,
  // from the item alone. No clock, no random number, no memory.
  import type { WorldPainter, WorldSink } from '../../contracts/world';
 -import { FLAG, frameInfo } from '../index';
 +import { FLAG, frameInfo, lookFor, register } from '../index';
  import { UNTARGETABLE_STRENGTH } from './field';
- import { isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
+-import { isStatusMark, layStatusRow, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
++import { isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
  import { STATUS_MARK_LOOKS, type StatusMarkLook } from './status-words';
-@@ -83,9 +83,34 @@ export function statusItemSizeL(sink: Pick<WorldSink, 'pointL'>, form: string):
+ 
+ // THE ORDER OF LOADING: this file is read by index.ts, which the register reads, which status.ts and field.ts
+@@ -96,13 +96,40 @@
+ export function statusItemSizeL(sink: Pick<WorldSink, 'pointL'>, form: string): number {
    const mark = statusMarkSizeL(sink);
    if ((STATUS_ITEM.whole as readonly string[]).includes(form)) return mark;
-   const chip = statusChipSizeL(sink);
 +  const times = probe().times;
 +  if (times === 'own') return mark;
-+  if (typeof times === 'number') return chip * times;
-   return chip > 0 && chip < mark ? chip : mark;
++  if (typeof times === 'number') return statusChipSizeL(sink) * times;
+   const point = sink.pointL && sink.pointL > 0 ? sink.pointL : 0;
+   const plain = statusPlainSizePt() * point;
+   return plain > 0 && plain < mark ? plain : mark;
  }
  
-+// THROWAWAY HOOK OF THE SHEET OF THE SIZES (MARKS 166; dev/status-ride-still.mjs, --sizes): NEVER COMMITTED.
-+// `times`: over a plain foe the chip's size times this, or `own`, the mark's own; `only`: the row of this
-+// body alone; `off`: no row. __marksBodies: the painters of these bodies (look, form) set to nothing, or back.
-+type Probe = { times?: number | 'own'; only?: number; off?: boolean };
++// THROWAWAY HOOK OF THE SHEETS (MARKS 166, 167; dev/status-ride-still.mjs, --sizes and --twins): NEVER COMMITTED.
++// `times`: over a plain foe the HUD chip's size times this, or `own`, the mark's own; `only`: the row of this
++// body alone; `off`: no row; `code`: every row by code, the stand-in, though the register holds the frames.
++// __marksBodies: the painters of these bodies (look, form) set to nothing, or back.
++type Probe = { times?: number | 'own'; only?: number; off?: boolean; code?: boolean };
 +const probe = (): Probe => (globalThis as unknown as { __marksProbe?: Probe }).__marksProbe ?? {};
 +const keptBodies = new Map<string, WorldPainter>();
 +(globalThis as unknown as { __marksBodies: (pairs: readonly (readonly [string, string])[], on: boolean) => number }).__marksBodies = (pairs, on) => {
@@ -45,8 +50,11 @@ index 57a78c649f..b0070a9ec6 100644
 +
  /** Whether the register holds the picture of every word: a row is of ONE make, its rooms those of that make. */
  function pictured(words: readonly StatusMarkLook[]): boolean {
++  if (probe().code === true) return false;
    for (const word of words) {
-@@ -110,6 +135,8 @@ function pictured(words: readonly StatusMarkLook[]): boolean {
+     const f = frameInfo(statusFrame(word));
+     if (!f || !(f.w > 0) || !(f.h > 0)) return false;
+@@ -125,6 +152,8 @@
  export const statusItem: WorldPainter = (it, sink) => {
    const words = statusItemWords(it.look);
    if (words.length === 0) return;

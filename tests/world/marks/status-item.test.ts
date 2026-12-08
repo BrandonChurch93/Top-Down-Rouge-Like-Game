@@ -13,7 +13,14 @@
 // `form` the body's form; of `flags` its untargetable alone. He lists it only where lookFor('status', look,
 // form) answers, so each of the 31 looks is registered.
 //
-// No number of the game is typed here: the sizes are read by name, the windows from config/showcase.json.
+// THE SIZE OVER A PLAIN FOE SINCE MARKS 167 (the lead's ruling of Dec 8, 2026, 11:41 AM MT on the sheets of
+// MARKS 166: "24 px over a plain foe on the computer is the working size from now, in the place of 16 ...
+// The name in src/data is a paper of mine and a piece of the data builders ...; build O2099 with the size
+// read from ONE place of yours so that the name replaces it by one line"): the lesser of the mark's own size
+// and statusPlainSizePt() points. That ONE place holds the ruling's figure until the name stands; here the
+// figure is typed once, as the ruling's, to hold the place to it.
+//
+// No other number of the game is typed here: the sizes are read by name, the windows from config/showcase.json.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -26,7 +33,7 @@ import { ANY, FLAG, lookFor, unregister } from '../../../src/world/index';
 import { UNTARGETABLE_STRENGTH } from '../../../src/world/marks/field';
 import { MARK_ROWS, STATUS_ROWS, installMarks, painterFaults } from '../../../src/world/marks/index';
 import { STATUS_MARK_LOOKS, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusPipMost, statusRowFootOver } from '../../../src/world/marks/status';
-import { STATUS_ITEM, STATUS_ITEM_LOOKS, statusItem, statusItemSizeL, statusItemWords } from '../../../src/world/marks/status-item';
+import { STATUS_ITEM, STATUS_ITEM_LOOKS, statusItem, statusItemSizeL, statusItemWords, statusPlainSizePt } from '../../../src/world/marks/status-item';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
@@ -48,6 +55,8 @@ const AT = { x: 7, y: -3 };
 const RADIUS = 0.5;
 /** How near two lengths in L are one length. */
 const NEAR = 1e-9;
+/** The lead's ruling of Dec 8, 2026, 11:41 AM MT: the size of a mark over a plain foe on the computer, in its pixels (a point of the computer is one). */
+const RULED_PLAIN_PT = 24;
 
 let held: PackJson | null = null;
 afterEach(() => { if (held) drop(held); held = null; });
@@ -153,45 +162,53 @@ describe('MARKS 165: the painter is registered', () => {
   });
 });
 
-describe('MARKS 165: the size, by the lead\'s working rule of Dec 8, 2026, 8:06 AM MT', () => {
+describe('MARKS 167: the size, by the lead\'s working rule of Dec 8, 2026, 8:06 AM MT and his ruling of 11:41 AM (24 px over a plain foe on the computer, in the place of the chip\'s 16)', () => {
   it('the forms that keep the plan\'s size are the forms that bear a health mark (elites, giants, a boss); every other is a plain foe', () => {
     expect([...STATUS_ITEM.whole].sort()).toEqual([...FORMS_WITH_HEALTH].sort());
   });
 
-  it('over an elite, a giant: the mark\'s own size, the plan\'s with its floor; over a PLAIN foe the lesser of that and the chip\'s; never under the floor', () => {
+  it('the ONE place of the size over a plain foe gives the ruling\'s figure: more than the chip\'s of the HUD, no less than the floor', () => {
+    expect(statusPlainSizePt()).toBe(RULED_PLAIN_PT);
+    expect(statusPlainSizePt()).toBeGreaterThan(settingNumber('hud_status_chip_pt'));
+    expect(statusPlainSizePt()).toBeGreaterThanOrEqual(settingNumber('status_icon_min_pt'));
+  });
+
+  it('over an elite, a giant: the mark\'s own size, the plan\'s with its floor; over a PLAIN foe the lesser of that and the ruled size in points; never under the floor', () => {
     const all = views();
     expect(all.length).toBeGreaterThan(Object.keys(PX_A_POINT).length);
     for (const v of all) {
       const sink = { pointL: v.pointL };
       const mark = statusMarkSizeL(sink);
-      const chip = statusChipSizeL(sink);
+      const plain = statusPlainSizePt() * v.pointL;
       const floor = settingNumber('status_icon_min_pt') * v.pointL;
       for (const form of FORMS) {
         const size = statusItemSizeL(sink, form);
         const said = `${v.name} at ${v.zoom}, ${form}`;
         if ((STATUS_ITEM.whole as readonly string[]).includes(form)) { expect(size, said).toBe(mark); continue; }
-        expect(size, said).toBe(Math.min(mark, chip));
-        // NO LESSER FLOOR (the rule's (b)): the chip is no less than the floor, so the lesser never falls under it.
+        expect(size, said).toBe(Math.min(mark, plain));
+        // NO LESSER FLOOR (the rule's (b)): the ruled size is no less than the floor, so the lesser never falls under it.
         expect(size, said).toBeGreaterThanOrEqual(floor - NEAR);
       }
     }
   });
 
-  it('the computer at its widest view: a plain foe\'s mark is the chip\'s size and half an elite\'s; the phones at their widest: the floor, for a plain foe and an elite alike', () => {
+  it('the computer at its widest view: a plain foe\'s mark is 24 of its pixels, more than a chip of the HUD and less than an elite\'s; the iPad: the lesser of an elite\'s and the ruled points; the phones: the floor, for a plain foe and an elite alike', () => {
     for (const v of views().filter((w) => w.zoom === 1)) {
       const sink = { pointL: v.pointL };
       const plain = statusItemSizeL(sink, 'regular') * v.pxPerL;
       const elite = statusItemSizeL(sink, 'elite') * v.pxPerL;
       if (v.name === 'wide') {
-        expect(plain, v.name).toBeCloseTo(settingNumber('hud_status_chip_pt') * PX_A_POINT[v.name]!, 9);
+        expect(plain, v.name).toBeCloseTo(RULED_PLAIN_PT, 9);
+        expect(plain, v.name).toBeGreaterThan(statusChipSizeL(sink) * v.pxPerL);
         expect(elite, v.name).toBeCloseTo(proseNumber('status_icon_L') * v.pxPerL, 9);
         expect(plain, v.name).toBeLessThan(elite);
       } else if (v.name.startsWith('phone')) {
         expect(plain, v.name).toBeCloseTo(settingNumber('status_icon_min_pt') * PX_A_POINT[v.name]!, 9);
         expect(elite, v.name).toBeCloseTo(plain, 9);
       } else {
-        expect(plain, v.name).toBeCloseTo(settingNumber('hud_status_chip_pt') * PX_A_POINT[v.name]!, 9);
-        expect(plain, v.name).toBeLessThan(elite);
+        expect(plain, v.name).toBeCloseTo(Math.min(elite, statusPlainSizePt() * PX_A_POINT[v.name]!), 9);
+        expect(plain, v.name).toBeGreaterThan(statusChipSizeL(sink) * v.pxPerL);
+        expect(plain, v.name).toBeLessThanOrEqual(elite);
       }
     }
   });
