@@ -189,6 +189,8 @@ export function barStripPaint(tone?: string): { colour: number; alpha: number } 
  */
 export const BAR_ROW_WAYS = ['close', 'kept', 'left', 'edge', 'flush', 'even', 'level'] as const;
 export type BarRowWay = (typeof BAR_ROW_WAYS)[number];
+/** STUB (MARKS 154 RED): the words of `whole`, none yet. */
+export const BAR_ROW_WHOLES: readonly string[] = [];
 /**
  * AN ORDER OF THE ROW DRAWER'S OWN, BY NAME (MARKS 149, an offer on this page alone; the lead's order of Dec
  * 8, 2026, 1:54 AM MT: "a sort in the drawer on the dev page alone"; "it is a thing of the view"): `contract`,
@@ -259,10 +261,11 @@ export function barRowLift(look: StatusMarkLook, pictured = false): number {
  * `stacks`, `pip` (MARKS 150): the stacks handed and the pips' look, for what is drawn of the first mark of `flush`.
  * `whole` (MARKS 153, an offer): each mark a whole number of pixels from where it stands as a row of one.
  */
-export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string, stacks: StatusStacks = {}, pip?: StatusPipLook, whole = false): { look: StatusMarkLook; x: number }[] {
+export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string, stacks: StatusStacks = {}, pip?: StatusPipLook, whole: boolean | string = false): { look: StatusMarkLook; x: number }[] {
   const laid = barRowPlain(sink, view, shown, chip, way, pictured, order, stacks, pip);
   const pixelL = sink.pixelL ?? 0;
-  if (!whole || !(pixelL > 0)) return laid;
+  // STUB (MARKS 154 RED): the words of BAR_ROW_WHOLES are not read yet: a yes alone is `whole`.
+  if (whole !== true || !(pixelL > 0)) return laid;
   // `whole` (MARKS 153): each mark the nearest whole number of pixels from where it stands as a row of one,
   // so that what is drawn of it is what is drawn of it alone, set aside. A row of one is not moved.
   return laid.map((m) => {
@@ -312,7 +315,7 @@ function barRowPlain(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'he
  * or `contract`: the row as it is.
  * Gives whether the bar was laid and the marks of the row.
  */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, way?: string, order?: string, whole = false): { bar: boolean; marks: number } {
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, way?: string, order?: string, whole: boolean | string = false): { bar: boolean; marks: number } {
   const on = screenOf(sink, share);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
