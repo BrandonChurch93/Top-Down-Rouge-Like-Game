@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 184 prepared with eighteen mails: five more laid, one row more closed on a run of mine (11:39 AM MT, Dec 8, 2026)
+
+- MEASURED: the prepared list (not pushed, not handed in) lays eighteen mails, nine of the lead's and nine of the scene's builder's. By its own count: 1,089 rows open of 2,109 ids; 35 closed; nine new (O2101 to O2109); 18 under another wait. The whole making with thirteen mails was proved dry at 11:32 AM MT; with eighteen it is running dry as I write and is NOT YET PROVED.
+- LAID SINCE THE NOTE BELOW: the scene's builder's mails of 11:27, 11:28 and 11:30 AM MT and the lead's of 11:31 and 11:32 AM MT.
+- CLOSED, ROW O1152 (a burst and its kept shape parting over a gate): its owner read it as held by `tests/scenes/level/show-runs-out.test.ts`, and the lead left it to my rule. MEASURED by me: the file stands on main c367cc51; run alone on the tree of main, niced, nothing beside it, at 11:34 AM MT: 1 file, 7 tests passed, 0 failed. No test of main names the row by its id, which is why my sweep had not read it.
+- THE FOUR OTHER ROWS HIS MAILS NAME (O1898, O1378, O1878, O1896) were closed by my sweep before the mails came; his read and mine agree.
+- A NEW ROW, O2109: the data set moves in the round after with the data's builder's sha; the stored rides are recorded anew on the head the lead names. MEASURED by `git ls-tree` on main c367cc51: 21 files of rides under `replays/` and `judged/` and 1 under `src/world/bodies/dev/rides/`, as the lead's line counts them. That they are refused on the new set is the data's builder's measure, STATED by the lead, run by me on no tree. MY PICK: one row under the capture's builder, waiting first on the data's builder's sha (O2106).
+- ROW O2104 (no status row under the Revive prompt): the contract's clause is taken too, STATED by the lead; the row waits on the marks' painter's three steps.
+- ROW O1835 (a fight's neutral grounds): the scene's part is taken; the lead lays it in three parts. MY PICK: one row still, under the scene's builder, waiting on the contract's builder for the sentence, then on the lead's order of the painting; a test of the item's place is owed on it when a ground is first painted.
+- ROW O533 (the Standing Stone's strip): MY PICK: it waits on the lead, whose order to the boss' roles builder is not yet made.
+- NOT IN MY CLONE, each a failed check and not a no: eaee0666, 5fd05df5, 221b211e.
+- MEASURED at 11:39 AM MT by `git ls-remote`: main is c367cc5158ffb162fb0c11c1d3a884822a9460e4 still and no branch `trial/t6*` stands on origin.
+- NOT DONE: the hand-in of rev 184 (at the cut); my own list on its sha; the owners' mails after it.
+- FREE DISK: 1397 MB at 11:39 AM MT (MEASURED by df).
+
 ## Rev 184 prepared with thirteen mails: the scene's mail of 11:11 AM MT and the lead's of 11:17 AM MT laid (11:25 AM MT, Dec 8, 2026)
 
 - MEASURED: the prepared list (not pushed, not handed in) lays thirteen mails, seven of the lead's and six of the scene's builder's. By its own count: 1,089 rows open of 2,108 ids; 34 closed; eight new (O2101 to O2108); 16 under another wait. Its script is green through the making of the facts; the whole making with these figures is running dry as I write and is NOT YET PROVED. The making with twelve mails was proved dry at 11:14 AM MT.
