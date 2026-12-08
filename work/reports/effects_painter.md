@@ -200,6 +200,37 @@ WHAT MY BRANCHES HOLD THAT THIS JOIN LACKS: agent/world-effects is a6f2edbf itse
 THE DISK: 2,015 MB free before the fetch of bc2d23c7, 1,861 MB after it (said to the lead at 2:42 PM before the fetch).
 NOT DONE: the dev page not opened on the joined tree; no still made on it (the six frames of fx-hoof are in no pack yet).
 
+## Dec 7, 2026, 1:48 PM MT: THE OGRE'S TRIP BUILT: the kick with the dark edge, thrown to 1.2 of his radius to his near side, laid by its anchor; red first; ONE sha with one film (branch agent/world-effects-trip-build, over the join 36397b64 taken for T57; rides a later round, not T57)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ORDER (the lead, 12:39 PM MT): "RULED: (a) YES, the throw cut to about 1.2 radii, to his near side; (b) YES, the grey edge kept. BUILD IT, its test red first (the highest point of the puff no higher above his ground point than your measure of the offer; laid by its anchor; under the sweep of the knight and under a bolt on the ground, as ruled), ONE sha with one film of the built three steps on the computer and the upright phone at true size, the game as it is beside it. It rides a later round, not T57. Named faults that stay: an even grey edge softer than the outline of the bodies; like the pale swirls of the floor on a still."
+
+WHAT IT HOLDS
+- `src/world/effects/ogre.ts`: the painter of the ring `shuffleDust` lays the ruled kick in place of the look T. Thrown from the stepping boot out to 1.2 of his radius by a third of the life; across the screen the boot's own way, DOWN the screen whichever boot stepped; each piece by its frame's own anchor as the pack holds it; under the pale shape the same shape in the bodies' dark edge colour (eight copies round a turn, pushed out by the bodies' whole dark edge, read through `src/world/bodies/plan.ts`, edgeAndShadow: game-plan/BALANCE-feel.md l.214); whole for half the life, then thinned evenly to nothing; the piece in after the first third. THE CAP: no point of it higher above his ground point than 0.33 of his radius; where the throw alone would lay it higher (a boot that steps nearly straight across the screen) it is laid lower by so much. Reduce motion and every word of Flashing: the same lay (paint, nothing by adding). No number of the game typed.
+- `tests/world/effects/shuffle-dust.test.ts` (19 tests): restated for the kick; the measure of the offer is READ from `assets-src/fx-ogre/proof/trip-film-measures.json` (brought here from the scratch of the trip), never typed.
+- `tests/world/effects/shuffle-order.test.ts` (3 tests, new): the scene's own list of its demo state on every tick of a puff's life: the puff before every shape of the knight's weapons (his sweep), every shot and every hazard (a bolt is one or the other: src/scenes/level/kinds.ts l.423), every swing, every mark, every body and the knight, after the floor; the rule shown to bite on lists made by hand.
+- `assets-src/fx-ogre/trip_built_film.py`, `proof/trip-built-film-measures.json`, the strip under `proof/`, `faults/trip-built-film.txt`.
+- The reports of the trip's scratch (10:08 AM, 12:08 PM) joined in here by hand, every entry kept. The hoof-dust's entries are on agent/world-effects (a6f2edbf) and meet this at the round's merge.
+
+RED FIRST (MEASURED, commit 8d6ef31f, the tree of the look T): shuffle-dust.test.ts 8 failed, 11 passed (the throw; the near side; the top; the anchor; the edge; the breadth; the strength; the piece); shuffle-order.test.ts 3 passed: the scene's list ALREADY holds the puff under the sweep and under every shot, so that clause was never red and nothing of the scene is asked.
+THE BUILD (MEASURED on the handed tree): tsc exit 0; vitest (tests/engine-math.test.ts, tests/no-clock.test.ts, tests/world/effects/, tests/scenes/level/shuffle-dust.test.ts, tests/sim/contract/world-shuffle-dust.test.ts, tests/scenes/level/seam.test.ts; --testTimeout 240000) 46 files, 772 passed, 0 failed, 0 skipped, 5 expected fail; node tools/build.mjs exit 0. src/data/MANIFEST.json NOT moved. No stored ride moves (the painter draws; the scene's item is as it was). No megabyte added to the packs (no new frame).
+EIGHT CHANGES OF THE PAINTER BY HAND, each MEASURED red and put back: the throw left at 1.7 (1 red); the boot's way up the screen kept (2); laid by the frame's middle (2); no cap (1); the cap at a half of his radius (1); no edge (2); the edge laid by adding (2); the cap forgetting the edge (1).
+THE CAP IN THE TEST (MEASURED): over 24 bearings, each way of his turn, every tick of the life, a small body and his: the highest laid point 0.3300 of his radius above his ground point; the cap held 488 of 2,304 lays lower than the throw alone.
+
+THE FILM (mailed, not committed): `Dusk Knight - The Ogres three quick steps of Wrong Foot BUILT, the kick with the dark edge thrown to 1.2 radii to the near side, beside the game as it is, computer and upright phone at true size - main c1274b26 - 1738x598.mp4` (2,792,124 B, 7.30 s: the three steps twice at true speed, once at a quarter). THE STRIP (committed): `proof/…BUILT picture by picture… - 2448x728.png` (2,061,504 B).
+- The stills: on a SCRATCH (branch agent/world-effects-trip-built-film, fc62aa06: the build 123e9c19 joined with the scratch of the trip, for the scene builder's dev page and ride of his 38f73fcc; `src/world/effects/dev/trip-built-film.mjs` there). LA1.1, the real Ogre, the stored ride judged/la1-1-none-seed-20261202 of each window and then round him; 58 ticks a window, each a ride; three cuts a tick: BUILT (the game's own painter, nothing named), the twin (the puffs held aside), T (the painter's file of 36397b64, named on the page for that one picture).
+- PROVED by the script on the drawn pictures (MEASURED, both windows): the cut is the window's own px; one ride, tick after tick; the same ride as the film of the offer (the steps on ticks 44641, 44653, 44664 on the computer and 44809, 44821, 44832 on the phone; his ground point where it stood there on all 58 ticks); with no puff listed T and BUILT ARE the twin, and outside 4 radii of his on every tick; on the 41 ticks a puff younger than three quarters of its life is listed BUILT is not the twin, BUILT is not T, and the middle of what it changes lies DOWN the screen from his ground point; the highest px it changes no higher than the offer's measure on every tick; at 6 and 10 ticks after each step its middle no farther from his ground point than the offer's on that tick. The painter of T is the game's file of 36397b64 letter for letter but for 3 import lines (read from git).
+- MEASURED: highest px above his ground point, of his radius: BUILT 0.26 (computer), 0.11 (phone); the offer 0.33, 0.04; the game as it is 0.60, 0.74. The middle of the change from his ground point at the most: BUILT 1.50, 1.39; the offer 1.96, 1.77. Down the screen: BUILT 0.28 to 0.93 (computer), 0.51 to 1.16 (phone). Strongest mean change of 765: BUILT 128.2, 134.2; the game as it is 100.0, 74.4. The film's px at the puff stand 6.4 to 7.6 of 255 from the stills' (worst 8.9).
+- SAID, NOT HELD: T's change against the twin is the film of the offer's to the px on 46 of 46 ticks on the computer and 39 of 46 on the phone (at the most 11 px apart): STATED cause, the tree under this film holds the wing's light by the listing's t (ab036377), which the tree of that film did not.
+- ON THE PHONE THE BUILT PUFF IS HIGHER THAN THE OFFER WAS THERE (0.11 against 0.04): the throw is shorter, so it lies nearer him. The test holds the worse of the two windows' measures (0.33). At his boots, not at his hip.
+- Looked at by me 1:46 to 1:48 PM, the strip in two halves at true size; NOT in motion. What a fresh eye would fault: `assets-src/fx-ogre/faults/trip-built-film.txt` (the lead's two named faults seen again; the cloud's top under the ring at his feet on the phone's first ticks; two clouds at once read as one larger cloud on a still; the film softer than the game).
+
+PICKS (working, none approved; src/world/effects/ogre.ts): l.58 the throw `to` 1.2 exactly ("about 1.2 radii", 12:39 PM (a)), arrived by a third of the life; l.60 the cap `top` 0.33, the worse of the two windows' measures of the offer (assets-src/fx-ogre/proof/trip-film-measures.json, N_highest_px_above_his_ground_point_radii_worst), held on the frame's top with the edge, and the puff laid LOWER where it binds; l.64 the breadth 1.25 of his radius, born 0.8 of it; l.66 whole for half the life; l.68 the edge eight copies, each 0.5 strong, pushed out by one whole dark edge of the bodies; l.70 the pale shape four times; l.115 the near side: the boot's way with its part up the screen turned over. In the test: "about" held as 0.05 of his radius either side of 1.2 (tests/world/effects/shuffle-dust.test.ts, THROW_RULED, ABOUT).
+
+NOT DONE: not seen in motion by me; the three puffs not counted in a real Wrong Foot (the row of work/OWED.md stays open, by my pen, after the landing); no stand-in of three at once (ruled out 10:39 AM (c)); the dev page's old stand-in `withOgreDust` not removed.
+QUESTION: the cap. My pick: the worse of the two windows (0.33), since a cap at the phone's 0.04 would lay most steps lower than the throw of 1.2 and bring back the gap between boot and cloud.
+
 ## Dec 7, 2026, 12:42 PM MT: THE HOOF-DUST rev 2 (the stride said once for the scene) AND THE FILM OF THE BUILT KICK (the lead's orders of 11:53 AM and 12:39 PM)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
@@ -282,6 +313,28 @@ NOT DONE
 
 Takes: none new, 37 in all. Free disk: 1,754 MB at 12:27 PM.
 
+## Dec 7, 2026, 12:08 PM MT: THE OGRE'S TRIP, THE FILM of offer B with the anchor cure thrown to the near side (N) beside the game as it is; a scratch, NOTHING BUILT (branch agent/world-effects-trip)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHAT IT HOLDS (ruled by the lead 10:39 AM: offer B with the anchor cure, thrown to the near side, ONE film of the three steps by the game's page before any build)
+- `src/world/effects/ogre.ts`: two scratch offers beside T and the earlier A, B: `N` = offer B, each piece laid by its frame's own anchor (the pack's `ax, ay`), thrown to the near side (PICK: the boot's way with its part up the screen turned over, so the puff always falls down the screen from him; ruled 10:39 AM (b)); `M` = N laid by the frame's middle, kept only to MEASURE the anchor cure alone. Neither is wired: the game draws T.
+- `src/world/effects/dev/trip-film.mjs`: drives the scene builder's dev page (`dustRide` of 38f73fcc) and takes four cuts a tick (the game as it is, its twin with no dust, N, M). His page gives no single step, so every tick is one whole ride: 58 rides a window, about 52 s each, two windows side by side, 11:16 AM to 12:06 PM.
+- `assets-src/fx-ogre/trip_film.py`: proves, then makes the film (1738x598, 7.30 s, 2,794,943 B, true speed twice and a quarter once; mailed, not committed) and the strip (`proof/…2448x728.png`, 2,063,854 B); `proof/trip-film-measures.json`; `faults/trip-film.txt`.
+
+MEASURED (by the script, on the stills, both windows, 58 ticks each, 41 with a puff listed)
+- The steps fall on ticks 44641, 44653, 44664 (computer) and 44809, 44821, 44832 (upright phone): 12 and 11 ticks apart; each step's item is listed 24 ticks; one or two puffs at once, never three.
+- N and T each differ from their twin on every tick a puff is listed, and from tick to tick.
+- THE ANCHOR CURE ALONE (N against M): the puff's middle moves UP the screen 0.9 to 2.7 px (computer), 1.4 to 4.1 px (phone); across under 1 px. It does not end the hip height.
+- THE NEAR SIDE: N's highest px at the most 0.33 radii above his ground point (computer), 0.04 (phone); T's 0.60 and 0.76. N's middle 0.29 to 1.06 radii (computer), 0.59 to 1.55 (phone) down the screen from his ground point.
+- The film against the stills at the puff: 6.1 to 7.3 of 255 on the mean, worst 8.5.
+- The Ogre's radius 38.95 px (computer), 57.87 px (phone). The rider is taken over at tick 44391 (computer), 44357 (phone).
+
+LOOKED AT (12:07 to 12:08 PM, strip at true size in two halves, one picture of the film; NOT in motion): see `assets-src/fx-ogre/faults/trip-film.txt`. In short: N is found on both windows and clear of him; it lies a body's breadth from the boot and can read as a cloud of its own (my pick for the build: the throw cut to about 1.2 radii); with the edge it takes the outline of the floor's own swirl marks; T a faint smear.
+
+ASKED OF THE SCENE (one line for kit/REQUESTS.md, my pick): the dev page gives a single step of the dust's ride, so a film is one ride and not one a tick.
+
+NOT DONE: nothing built (waits on the lead's word on the film); not seen in motion by me.
 ## Dec 7, 2026, 11:05 AM MT: THE FILM OF THE HOOF-DUST KICK H, BESIDE THE GAME AS IT IS (the lead's ruling of 10:43 AM; a draft on the dev page, nothing built)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
@@ -335,6 +388,45 @@ MEASURED ON THE JOINED TREE (no still job beside)
 - src/data/MANIFEST.json: NOT MOVED by the join (no file of src/data differs from 0b50ad4f). No ride stored.
 
 NOT IN IT: nothing of the hoof-dust kick (agent/world-effects e10b37e7, a scratch) and nothing of the trip's scratch (99bd7716).
+## Dec 7, 2026, 10:08 AM MT: THE SHEET OF THE OGRE'S TRIP IN THE GAME (the three quick steps of Wrong Foot): T as it is beside its twin, and two offers; a scratch, nothing built
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A SCRATCH: the branch agent/world-effects-trip stands on the scene builder's 38f73fcc2151358a1a6ed4383d2bc1db8622b89f (fetched by its full sha at 2,190 MB free, said to the lead 9:50 AM, his YES 9:50 AM). It rides in no round; a push, not a hand-in. src/data/MANIFEST.json: not moved. No ride stored.
+
+THE ORDER (lead, 9:44 AM): "ONE sheet of the trip in the game (the same ride and steps, computer and upright phone, true size and the place enlarged, beside the twin) with at most two offers of yours by which the three steps are told apart and found at a glance among the knights own effects, with your own faults of each; no flash, and nothing that reads as a danger mark."
+
+WHAT WAS MADE
+- THE SHEET: `assets-src/fx-ogre/proof/Dusk Knight - The Ogres three quick steps of Wrong Foot IN THE GAME, no dust, T as it is and two offers, computer and upright phone at true size and the place enlarged, a scratch - main c1274b26 - 1724x1930.png`, 2,881,797 B. For each window, 6 ticks after each of the three steps: no dust (the twin) | the game as it is (T) | offer A | offer B; each cell the window cut at 100 percent and the dust's place at 200 percent (nearest px).
+- THE MEASURES: `assets-src/fx-ogre/proof/trip-measures.json`. THE FAULTS: `assets-src/fx-ogre/faults/trip.txt`.
+- THE TOOLS: `src/world/effects/dev/trip-stills.mjs` (drives the scene builder's own dev page and his own ride, dustRide, call for call as his script does: the stored ride of judged/ of the Ogre's level, then round the Ogre; first to his still's tick, which names the three steps; then the same ride again to 6 ticks after each step, where four whole-window pictures are written); `assets-src/fx-ogre/trip_sheet.py` (proves, then makes the sheet).
+- THE OFFERS, a scratch in `src/world/effects/ogre.ts` (SHUFFLE_OFFER; read only where the dev page names an offer; the game names none and lays T):
+  - A, THE KICK: T's own pale soft puff thrown OUT from the stepping boot past his rim and the ring at his feet (T leaves it back under him), smaller, whole for the first half of its life, then thinned evenly to nothing.
+  - B: A with the same shape under it in the bodies' dark edge colour, pushed out round a turn by the bodies' whole dark edge (game-plan/BALANCE-feel.md l.214, read through src/world/bodies/plan.ts), the pale laid more times over it.
+  - Every value a PICK of this sheet (shares of his radius, of the life, of a strength). No take: the two kept dust pieces of the pack. Nothing laid by adding light.
+
+THE RIDES (MEASURED by the stills' script): computer: his still's tick 44664, the steps of ticks 44641, 44653, 44664, the rider taken over at 44391, 64.92 px a L, his radius 38.95 px. Upright phone: tick 44832, steps 44809, 44821, 44832, taken over at 44357, 96.44 px a L, his radius 57.87 px. All steps turn one way. The stills at ticks 44647, 44659, 44670 and 44815, 44827, 44838; the scene lists 1, 2, 2 puffs on them.
+
+MEASURED BY THE SHEET'S SCRIPT ON THE DRAWN STILLS, before the sheet was made
+- THEY DIFFER: T, A and B each differ from the twin on every still; A from T (computer 2,586 / 4,094 / 3,705 px; phone 2,068 / 6,131 / 6,663 px); B from A (computer 1,393 / 1,425 / 1,586; phone 212 / 1,637 / 2,918); B is darker than A by 8 of 765 or more on 550 / 982 / 943 px (computer) and 111 / 1,152 / 2,144 px (phone).
+- ONE RIDE: outside 4 of his radii each still IS its twin (the farthest px that differs: 2.27 radii).
+- THE PLACE (the middle of the change against the twin, from his ground point): T 0.35 / 0.6 / 0.38 radii (computer), 0.25 / 0.77 / 0.46 (phone): under him. A 1.66 / 1.63 / 1.54 (computer), 1.34 / 1.46 / 1.52 (phone): outside his rim. B as A within 0.02.
+- APART (how far that middle moves from one step to the next, px): computer T 19.1, 12.1; A 27.7, 17.5; B 27.9, 17.7. Phone T 39.4, 19.4; A 89.0, 18.3; B 90.4, 18.2 (the phone's first step is nearly covered by his body, so its first figure is of little worth). A's puff is 48 to 53 px broad on the computer, 46 to 72 on the phone: it moves less than its breadth.
+- STRENGTH (mean change of light of the px that differ, of 255): computer T 12.7 / 22.9 / 20.3; A 31.7 / 55.4 / 42.2; B 27.9 / 44.4 / 34.5. Phone T 18.9 / 16.4 / 15.3; A 7.5 (covered) / 39.2 / 41.5; B 7.9 / 31.2 / 33.2.
+
+A FACT FOUND (READ in the scene's item and my painter, SEEN on the stills): THREE PUFFS ARE NEVER SEEN AT ONCE. A step's item lives its cue's 24 ticks; the three steps fell 12 and 11 ticks apart on both rides, so on the third step's tick the first step's item is at its life's end and lays nothing. "Three" can only be told as three beats in time. The scene builder's still "3 puffs at once" held three items, two of them painted.
+
+WHAT A FRESH EYE WOULD FAULT (whole in the faults file; no number): T: two steps are one pale smear under him and under the ring at his feet, not found without the twin. A: found on clear grass and free of him, but it hops less than its breadth (one puff that hops, not a row); where the stepping boot is on his far side (the phone, all three steps) it lies up the screen beside his belly and shoulder and reads as smoke, or is covered by him; on the computer's third step it lies under one of the knight's tan curls and reads as that curl filled in; a flat cream blob with no edge. B: a shaded rim and some form, the nearer to the game's hand, but the edge is a soft grey shade, not a firm line (paint under a soft rim), and it can be taken for a stone or grey smoke. Neither reads as a danger mark; neither flashes. BOTH LEAVE TWO THINGS RULED 5:57 AM: the puff is thrown (travels a third of its life) and is whole for half its life before it thins.
+
+MY PICK, held for the lead: B if one is built, with the cure of the low lie (the frame's own anchor, ruled 9:50 AM); but ONE film of the three steps at true speed before any build, since the telling is in the beat. The far-side step is cured by neither: a third way (throw the puff always down the screen, to his near side, whichever boot stepped) is said for the lead's word, not shown.
+
+A FAULT OF MINE, CURED BEFORE THE PUSH: the first form of trip-stills.mjs read the machine's clock to print how long a ride took; tests/no-clock.test.ts faulted it (1 failed); the print is out and the test passes.
+
+MEASURED ON THIS SCRATCH TREE (no still job beside): `npx tsc --noEmit -p .` exit 0. `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/effects/ --testTimeout 240000`: 41 files, 734 passed, 0 failed, 0 skipped, 5 expected fail. Build: NOT RUN (a scratch for a sheet). The whole npm test: NOT RUN.
+
+NOT DONE: no film; the other way of the turn; Reduce motion; any floor but his arena's grass; the hoof-dust entry of 9:48 AM lives in this report on the branch agent/world-effects (joined by hand at the next merge, both kept).
+
+Written 10:08 AM MT Dec 7 (clock read). Takes: 36 made in all (STATED), none new. Working minutes since the start (Dec 3, 2:32 AM MT): 6216.
 
 ## Dec 7, 2026, 10:37 AM MT: THE ONE TAKE OF THE HOOF-DUST PIECE (the kick) and ITS SHEET, beside the game as it is; a scratch on the dev page
 
