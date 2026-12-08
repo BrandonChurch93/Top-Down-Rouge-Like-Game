@@ -1,5 +1,83 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 8, 2026, 12:25 AM MT (clock read). D WORDS (row R6): the enemies and the director ask the shared words of the contract: 66f49834bdc805d2cf9c54218870843f0fc1c0e8
+
+ONE commit over 7a979019 (D TOLD rev 2, taken by the lead at 11:04 PM), on the same branch
+agent/enemies-told. It is a sha of its own: the lead may take 7a979019 without it. Never rebased. Main read
+at d84a114e, unchanged. It closes the builders' side of OWED O433, O43, O44 and O1884 (the mapper's line of
+11:23 PM: "what stays is your reads turned into calls").
+
+WHAT IT HOLDS (five files, all mine):
+
+- src/sim/enemies/index.ts: the local promisedBodies is gone, the contract's is asked (the same body, line
+  for line); the lesson's beat of the tick's book is lessonOf (its role, '' with none; `told` read of a
+  running beat alone, and it is asked of a beat with a role alone, takePlace); the Cut-in's lesson cap is
+  `lessonOf(state) !== null`; a ring's gap is ringGapAt and a stampede's crossing crossingAt, on the tick
+  the body is born.
+- src/sim/enemies/hand.ts: inLesson is `lessonOf(state) !== null`.
+- src/sim/director/index.ts: an elite withdrawn is kept as `{ ...carryOf(e), rx, ry }` and handed back by
+  `carryBack(e, kept)`; the row Kept names rx and ry alone.
+- tests/sim/enemies/director-words-asked.test.ts (3 tests): no file of the enemies' folder names
+  `director.own` (the whole folder is read, the files of other builders in it too: none of them names the
+  bag today; the rule is the contract's, of a module); the test's own reader is held on a line of each kind.
+- tests/sim/director/carry-words.test.ts (5 tests): no file of the director's names a word of CARRY_WORDS
+  in a body's bag; its index asks carryOf and carryBack; the test's own reader is held.
+
+NOT TURNED, and why: the enemies' own writes of `left` and `note` in a body's bag (index.ts remove and the
+walk's take-up, rules.ts rulesTakeUp). The contract says of the two words "the enemies write each": the
+bag is the enemies' own and they are its writer. The director's word of a file's body in a body's bag
+(FILE_KEY, file.ts) is no carried word and stays.
+
+NO VALUE MOVES, how it is known:
+
+- By reading: each reading is the line it took the place of. Two forms differ where no rule can meet them:
+  a gap or a crossing with a tick but no number beside it (the director writes numbers alone), and the
+  order and the undefined `left` of the kept row's keys (the hash sorts keys and leaves an undefined out,
+  src/sim/contract/hash.ts l.10 and l.91).
+- MEASURED: main's 17 stored rides on main d84a114e with the three src files of this commit laid over it
+  (the patch of the commit; its one hunk on the import line laid by hand, since main's line lacks the type
+  ToldBlow): tsc 0; 17 of 17 PASS, every checkpoint and the end equal, each end hash equal to the record of
+  7:56 PM (12:07:28 to 12:23:25 AM MT, alone, niced). The tree was put back; nothing of it is committed.
+- MEASURED: the contract's own ride of the readings (tests/sim/integration/director-words-ride.test.ts,
+  2 tests) passes on this sha.
+
+RED FIRST (MEASURED): with the three src files as they stood in 7a979019 the two new files hold 4 red of
+8 (the enemies' bag clause; `left`; `note`; the director's two calls).
+
+MEASURED, alone on 66f49834 (Dec 7, 11:06:08 PM to Dec 8, 12:06:13 AM MT, niced, one at a time, nothing
+beside it but my waiting; tree clean at each start but the untracked node_modules link and the
+settings.json edit of the 1.00 block, put back by the script):
+
+- tsc --noEmit: exit 0.
+- own list (tests/sim/enemies + tests/sim/director) at 0.75: 230 files passed; 6336 passed, 0 failed,
+  1 skipped, 1 todo (744.81 s). Two files and eight tests more than on badbdbf1.
+- own list at 1.00: 230 files passed; 6334 passed, 0 failed, 1 skipped, 1 todo (771.90 s).
+- tests/sim/boss whole at 0.75: 300 files (295 passed, 5 skipped); 4978 passed, 0 failed, 46 skipped,
+  10 todo (576.18 s). At 1.00: the same counts (564.58 s).
+- build: exit 0 (built in 15.56 s).
+- neighbours (the 127 files of before and director-words-ride.test.ts, 128): 3 files failed, 38 tests
+  failed, 1058 passed, 1 skipped (884.45 s). THE KNOWN RED of the cut, the same 38 rows by name (the sorted
+  list of FAIL lines equal byte for byte to that of badbdbf1 and of 1c1e8845): players-ride 26, ride-list 6,
+  words-made 6, each "refused (ReplayDataSetError): This replay was made on the data set
+  136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; the data set here is
+  facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. It is refused and not played."
+
+NOT RUN: the whole `npm test`; the bed's 16 rides with the boss's reader (R4). MANIFEST: not moved. No
+ride stored; no ride's hash moves (measured on main's 17, above). No new skip, todo or expected fail.
+PICKS: 212 lines in 25 files, none new. Files outside my folders: none. Lands with: over 7a979019; alone
+of its kind (the contract's words are on main).
+
+O1946 (the mapper's line of 11:23 PM; the data builder's ask: the order among events that wait on the
+gap). READ, src/sim/director/index.ts runEvents: of the events due on a tick the first told is by kind, in
+the order of EVENT_KINDS (stampede, ring, ambush), and the gold runner is sent only on a tick none of the
+three was told. So a ring that came due after a gold runner's time goes before it where both wait on the
+gap. BALANCE.md l.321 to l.332 give each event its times and the gap, and no order among those that wait.
+It is an order I built and did not mark. MY PICK: it stands as built, and the PICK mark is written in my
+next sha (first due first is the other reading; it would move every stored ride in which two events wait
+on one gap). To the lead as a question.
+
+OPEN: R4, R5 (wait on the boss builder), R7 (the tier waits), the PICK mark of O1946. Free disk 3,340 MB.
+
 ## Dec 7, 2026, 10:59 PM MT (clock read). D TOLD rev 2: the elites and the real loop read by tests (rows R1, R2, R3 of my mail of 9:15 PM): badbdbf1a2f9d0c41f33c6cfa01f359c95822d20
 
 ONE commit over 72622092 (the D TOLD the lead took at 9:13 PM), tests alone: tests/sim/enemies/driver.ts
