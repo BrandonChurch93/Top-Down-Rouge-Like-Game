@@ -6,16 +6,22 @@
 // (views.landRuleNames, reader landRuleNameKey): the blank is filled with the name of the land's rule.
 // WHAT IS READ: the plan's table, the view, the text, and every carried file of the Land view. No level, land,
 // name or word is typed here.
-import { describe, expect, it, vi } from 'vitest';
+// THE ROOM: the plan gives the event one line of its widest room (GAME-PLAN-text.md, the row of the key); the
+// file marks the event `own_words` (the lead's ruling of Dec 2, 2026, 2:57 AM MT, for P2C-194: such a text
+// "takes the lines of its own words"). Where the window gives less room the event takes its lines by that rule
+// (src/ui/own-words.ts): what stands under it moves down and the pane scrolls by its rows' new end.
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { landRuleNameKey, levels, planTable, strings, views } from '../../../src/data/index';
 import { buildData } from '../../../src/sim/contract/index';
-import { featuredKey, screens, show } from '../../../src/ui/binders/land_view';
+import { bind, featuredKey, screens, show } from '../../../src/ui/binders/land_view';
 import type { LandView } from '../../../src/ui/binders/land_view';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { named } from '../../../src/ui/bind';
+import { kids, named } from '../../../src/ui/bind';
+import { needOf, widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { G2_READS_FILES_MS, carried, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, said } from './g2-kit';
+import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -41,6 +47,7 @@ type Level = ReturnType<typeof DATA.level>;
 const levelsOf = (code: string): Level[] => levels.find((l) => l.code === code)!.levels.map((row) => DATA.level(`${code}.${row.level}` as Parameters<typeof DATA.level>[0]));
 /** The levels of a land whose row begins with the rule's event. */
 const lessonsOf = (code: string): Level[] => levelsOf(code).filter((lv) => mainOf(lv.level).toLowerCase().startsWith(HEAD));
+const isLesson = (code: string, lv: Level): boolean => lessonsOf(code).some((l) => l.level === lv.level);
 
 const viewOf = (code: string, level: number): LandView => ({ gold: NONE, land: code, level, cleared: levelsOf(code).map((l) => l.level).filter((n) => n < level) });
 function shown(elements: LayoutElement[], code: string, level: number): LayoutElement[] {
@@ -48,8 +55,25 @@ function shown(elements: LayoutElement[], code: string, level: number): LayoutEl
   show(made, viewOf(code, level));
   return made;
 }
+/** The same as the page lays it: the binder with the file, so that the event takes the lines of its own words. */
+const paged = (of: Carried, code: string, level: number): LayoutElement[] => boundOf(bind, SCREEN, of, viewOf(code, level));
+type Pane = LayoutElement & { box: number[]; content_h?: number };
+/** The pane the event stands in: the box that holds it. */
+const paneOf = (elements: LayoutElement[]): Pane => {
+  const find = (els: LayoutElement[]): LayoutElement | null => { for (const el of els) { if (kids(el).some((k) => k.name === 'featured event')) return el; const in_ = find(kids(el)); if (in_ !== null) return in_; } return null; };
+  return find(elements) as Pane;
+};
+const TOP = ONE;
+const TALL = ONE + ONE + ONE;
+const footOf = (el: LayoutElement): number => el.box![TOP]! + el.box![TALL]!;
+
+/** The pane of the event with all it holds, or the whole file where the file shows no event (the cleared moment). */
+const shownEvent = (elements: LayoutElement[]): unknown => (named(elements, 'featured event') === null ? null : paneOf(elements));
 
 describe('the land rule\'s name on the level panel', () => {
+  // The table of widths is a chunk of its own (src/ui/own-words.ts): nothing is measured until it has come.
+  beforeAll(async () => { await widths(); });
+
   it('reads one event of the text that holds the blank of the rule\'s name, lands that have a name and a land that has none, and rows of the plan that begin with the event', () => {
     expect(HOLDERS.length).toBe(ONE);
     expect(VIEW.order.length).toBeGreaterThan(NONE);
@@ -64,7 +88,7 @@ describe('the land rule\'s name on the level panel', () => {
     expect(fails, `${fails.length} levels of a land with a rule do not show the rule's event`).toEqual([]);
     for (const code of VIEW.without) for (const lv of levelsOf(code)) expect(featuredKey(lv), `${code} level ${lv.level}`).not.toBe(EVENT);
     // The other levels of a land with a rule do not show it.
-    for (const code of VIEW.order) for (const lv of levelsOf(code)) if (!lessonsOf(code).includes(lv)) expect(featuredKey(lv), `${code} level ${lv.level}`).not.toBe(EVENT);
+    for (const code of VIEW.order) for (const lv of levelsOf(code)) if (!isLesson(code, lv)) expect(featuredKey(lv), `${code} level ${lv.level}`).not.toBe(EVENT);
   });
 
   it('the panel says the event with the name of the land\'s own rule and leaves no blank open, in every file that shows a featured event', () => {
@@ -88,19 +112,61 @@ describe('the land rule\'s name on the level panel', () => {
     expect(fails.length, `${fails.length} of ${seen} panels do not name the land's rule; the first: ${fails[NONE]}`).toBe(NONE);
   });
 
-  it('the event with the longest name holds in its box, in every window, at every Text size', () => {
+  it('as the page lays it, the event with every rule\'s name holds in its box in every window at every Text size: it takes the lines of its own words, what stands under it moves down by what it grew, and the pane ends that much lower', () => {
     const misses: string[] = [];
+    let grown = NONE;
+    let seen = NONE;
     for (const of of FILES) {
       if (named(of.file.elements, 'featured event') === null) continue;
       for (const code of VIEW.order) {
-        const lv = lessonsOf(code)[NONE]!;
-        const el = named(shown(of.file.elements, code, lv.level), 'featured event');
-        if (el === null || el.hidden === true) { misses.push(`${of.name}, ${code}: no event shown`); continue; }
-        const judged = judge(el, of.file, said(el));
-        if (!judged.fits) misses.push(`${of.name}, ${code}: ${said(el)} (over ${judged.overX} wide, ${judged.overY} high)`);
+        for (const lv of lessonsOf(code)) {
+          const what = `${of.name}, ${code} level ${lv.level}`;
+          const plain = shown(of.file.elements, code, lv.level);
+          const made = paged(of, code, lv.level);
+          const el = named(made, 'featured event');
+          seen += ONE;
+          if (el === null || el.hidden === true) { misses.push(`${what}: no event shown`); continue; }
+          const judged = judge(el, of.file, said(el));
+          if (!judged.fits) { misses.push(`${what}: ${said(el)} (over ${judged.overX} wide, ${judged.overY} high)`); continue; }
+          const need = needOf(el, of.file)!;
+          expect(el.lines ?? ONE, `${what}: its lines`).toBe(need.lines);
+          const was = named(plain, 'featured event')!;
+          const by = el.box![TALL]! - was.box![TALL]!;
+          expect(by, `${what}: it only grows`).toBeGreaterThanOrEqual(NONE);
+          if (by > NONE) grown += ONE;
+          // Its own place is kept; every box of the pane that stood under it stands that much lower, the others where they were.
+          expect(el.box!.slice(NONE, TALL), what).toEqual(was.box!.slice(NONE, TALL));
+          const [pane, paneWas] = [paneOf(made), paneOf(plain)];
+          kids(pane).forEach((k, at) => {
+            const before = kids(paneWas)[at]!;
+            if (k === el || k.box === undefined) return;
+            const under = before.box![TOP]! >= footOf(was);
+            expect(k.box[TOP], `${what}: ${k.name}`).toBeCloseTo(before.box![TOP]! + (under ? by : NONE));
+            expect(k.box[TALL], `${what}: ${k.name}`).toBeCloseTo(before.box![TALL]!);
+          });
+          expect(pane.content_h! - paneWas.content_h!, `${what}: the pane's end`).toBeCloseTo(by);
+          expect(pane.box, `${what}: the pane's own box`).toEqual(paneWas.box);
+        }
       }
     }
-    expect(misses, `${misses.length} events do not hold in their box`).toEqual([]);
+    expect(seen).toBeGreaterThan(NONE);
+    expect(misses, `${misses.length} of ${seen} events do not hold in their box`).toEqual([]);
+    // The rule is met: some window gives the event less room than its words take on one line.
+    expect(grown).toBeGreaterThan(NONE);
+    expect(grown).toBeLessThan(seen);
+  });
+
+  it('as the page lays it, a level that shows another event, or none, stands as it stood without the rule of own words: nothing of it moves', () => {
+    for (const of of FILES) {
+      for (const land of levels) {
+        const code = land.code!;
+        for (const lv of levelsOf(code)) {
+          if (featuredKey(lv) === EVENT) continue;
+          const all = (els: LayoutElement[]): unknown => JSON.parse(JSON.stringify(shownEvent(els)));
+          expect(all(paged(of, code, lv.level)), `${of.name}, ${code} level ${lv.level}`).toEqual(all(shown(of.file.elements, code, lv.level)));
+        }
+      }
+    }
   });
 
   it('a level that shows another event, or none, is left as it was: no blank is laid on it', () => {
