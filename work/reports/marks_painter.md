@@ -22,6 +22,102 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 153: THE PLACES OF A ROW UNDER A BOSS'S BAR ON WHOLE PIXELS, RED FIRST ON THE DEV PAGE; ONE HELD SHEET; THE SAME PROOFS AT THE PLAN'S 16 PX; A LOOK IN NO ROUND, DEV ALONE (written 3:57 AM MT, Dec 8, 2026, clock read)
+
+My next row, named in the mail of MARKS 152 and said YES by the lead (3:31 AM, point 5: "the places on whole
+pixels: YES, with the line on the row over a foe"). Found in MARKS 152: a mark is not drawn as broad in every
+row, since its place across is no whole pixel.
+
+MEASURED on the tree of 6092d397 (the last commit of code; the commit after it adds this report and the
+proof alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 221 files, 3,608 passed / 0 failed / 0 skipped, 199.62 s (out/work/marks/run/m153-list.log, exit 0).
+  Four more than MARKS 152: the 3 clauses of the new file and its one clause of tests/world/marks/limits.test.ts.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m153-build.log).
+- RED 85b2dc1f: 4 files, 126 passed / 3 failed (the 3 clauses of the new file, each red under the stub); tsc 0.
+  GREEN 38e56363: the quick list, 26 files, 313 passed / 0 failed / 0 skipped, 13.78 s; tsc 0.
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- Free space 5745 MB at the writing. src/data/MANIFEST.json does not move. No stored ride moves.
+  ONE head over main 17fae168: main was not fetched nor merged again. MARKS 152 (eb5f891a) lies under it.
+
+WHAT IT HOLDS
+- src/world/marks/dev/status-bar.ts: barRowPlaces(..., pip, whole = false) and layBarRow(..., way, order,
+  whole = false). With `whole` each mark stands the nearest whole number of pixels from where it stands as a
+  row of one: the first is not moved, none more than half a pixel. Without it the row is laid as before.
+  Dev alone; nothing of it is in the game.
+- tests/world/marks/status-bar-whole.test.ts, 3 clauses, a time limit of its own (LIMIT_MS): (1) with `whole`
+  every mark of every row a whole number of pixels from its place alone, in every judged window, at every
+  zoom, chip and way, by code and from the pictures, with and without stacks; without it not every mark;
+  (2) no mark moved more than half a pixel, the first not at all, the order kept; (3) WHAT IS LAID: each
+  picture as broad and as high as alone, at its height, a whole number of pixels aside, Chill's pips with it.
+- The dev page: pack-state.ts (Asked.barWhole), pack.ts, status-hand.ts, status-still.mjs (--bar-whole: beside
+  each still with a way one more, `<shot>-whole`; the facts say barWhole). HELD BY NO TEST: no test reaches
+  the dev page; the sheet's proof reads the drawn pictures against it.
+- src/world/marks/dev/status-bar-whole-sheet.py and status-bar-whole-faults.txt: the sheet and its faults.
+
+THE SHEET (one, HELD, the computer at the middle chip of 24 px, way C; assets-src/marks/proof/ and the mail):
+`Dusk Knight - the places of a row under a boss's bar on whole pixels, as now and whole, with the gaps even and the tops level, the computer, the middle chip, look B, the grass, a stand-in of the bar, HELD - 1092x2524.png` (453,434 B).
+Four rows (Bleed, Rot; Bleed, Burn, Rot, Shock; Chill with two pips, Rot, Shock; all five with the pips), each
+at true size as now and whole, and five times larger, the row as now over the row whole; the five marks alone.
+PROVED by the script before it wrote (MEASURED, out/work/marks/run/m153-sheet.log), in ALL THREE WAYS
+(flush, even, level), 67 stills, every one HELD, one bar, no strip, no order asked, 6 rows and the five alone:
+- WITH WHOLE every mark of every row is drawn as broad and as high as alone, in the very rows of pixels, a
+  whole number of columns off, to the pixel; told by its own pixels (the next mark 27.6 times as far); no
+  fewer than 22 in 100 of its pixels are the very pixels of the mark alone (the rest stand over another
+  piece of ground, which shows through them: that share proves no more than it says).
+- AS NOW at most 16 in 100 are, of a mark whose place is not whole; marks not as broad or as high as alone:
+  flush 11, even 8, level 8 (of 60). The farthest a mark stands from itself alone, by the sheet's own
+  measure (0 the very picture, 1 nothing alike): as now 0.095, with whole 0.016.
+- Whole moves a mark at most 0.489 px. The stills DIFFER where the places differ; a row of one is ONE
+  picture; the first mark is the same pixels in both.
+- THE GAPS DRAWN, way C at 24 px: as now 5 px, but one of 4 in the row of five; with whole a gap of 4 beside
+  gaps of 5 in five of the six rows.
+
+THE SAME PROOFS AT THE PLAN'S 16 PX ON THE COMPUTER (the size of the built row, the lead's word of 3:44 AM;
+MEASURED, out/work/marks/run/m153-sheet-plan.log; 67 stills HELD; no sheet of it mailed: a sheet only by
+the lead's word; the script makes it):
+- As now 2 of 60 marks stand so far from themselves alone that their pixels do not tell them from another
+  mark: Shock in the row Bleed, Rot, Shock, in even and in level, half a pixel off (28.50 px from its place
+  alone). The farthest from itself alone: as now 0.177, with whole 0.016. None at 24 px.
+- THE GAPS DRAWN, way C: as now 3 and 4 px (3, 4, 3, 3 in the row of five); with whole 2 to 4 (3, 4, 3, 2 in
+  the row of five; 3, 2 in Chill, Rot, Shock). THE MEND HAS A FAULT OF ITS OWN THERE: a gap of 2 beside 4.
+- Each mark alone, px broad: Bleed 9, Burn 13, Chill 15 (with two pips), Rot 14, Shock 13 (at 24 px:
+  13, 20, 22, 21, 20). Whole moves a mark at most 0.499 px.
+- THE PIPS at 16 px, by my eye on the script's sheet five times larger (not measured): two blue smudges some
+  3 px broad whose outline does not close; at 24 px squares of 4 to 5 px with their outline whole.
+
+THE LINE ON THE ROW OVER A FOE (READ, src/world/marks/status.ts l.471 to 489, layStatusRow): the row is laid
+about the body's middle by a pitch in L and nothing is set on a whole pixel; a body walks by parts of a
+pixel, so a mark over it is drawn anew between pixels at every step. No file outside src/world/marks calls
+layStatusRow (rg): nothing is wired. NOT MEASURED: no still and no film of a walking row was made this rev.
+PICK: no whole pixels over a foe: a row that steps by whole pixels over a body that glides would stutter
+against it (kit/FAULTS.md, motion that stutters or floats). Under the bar the row stands still, so there.
+
+LOOKED AT by me at true size in crops of 1000 px or less: the sheet of 24 px whole (head, the five alone, the
+four rows, the faults). Of the script's sheet of 16 px: the lower three rows only. NOT looked at: the iPad
+and the phones (no still made), the stills of flush and even (proved, not looked at).
+
+WHAT A FRESH EYE WOULD FAULT (the sheet's foot says it in full): as now a mark is not one picture from row
+to row (blurry where it should be sharp), slight at 24 px; with whole the gaps are not even to the pixel
+(visible seam or edge); whole makes a mark one picture, not its sharpest; no motion is shown.
+
+PICKS (each the lead's to refuse)
+- `whole` is an offer, not the working way: at 16 px its gap of 2 beside 4 is worse than what it mends.
+  (game-plan/GAME-PLAN-systems.md l.182, the row under a boss's bar; the lead's ruling of 3:31 AM, point 1,
+  "the gaps even and the tops level".)
+- The rows of the sheet: rows of the rides without Chill and the lay's own with Chill at two stacks (the
+  lead's ruling of 3:31 AM, point 2: Chill never stands without a stack).
+- No whole pixels over a foe (above).
+
+A FAULT OF MINE, said plainly: the first mail of the sizes to kit_builder and screens_helper_3 (3:33 AM)
+named the chip by name and 24 px as my pick on the computer; the lead's word of 3:44 AM sets 16 px for the
+built row. Mended by a second line to both at 3:52 AM (16 and 24 on the computer, 32 the iPad, 48 the
+phones, the last two STATED).
+
+NOT DONE: whole with the gaps even to the pixel (my next row); the iPad and the phones; motion; a sheet of
+16 px mailed; which place across draws a mark sharpest; the row over a foe measured; all carried rows of
+MARKS 152. The GPU stays UNKNOWN (SwiftShader). Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working
+minutes 7,107.
+
 ## MARKS 152: THE MOVES OF A ROW UNDER A BOSS'S BAR, COUNTED ON THE RIDES OF MAIN, RED FIRST; ONE HELD SHEET; A LOOK IN NO ROUND, DEV ALONE (written 3:25 AM MT, Dec 8, 2026, clock read)
 
 My own next row, named to the lead in the mail of MARKS 151 under his standing rule ("if I have given you no
