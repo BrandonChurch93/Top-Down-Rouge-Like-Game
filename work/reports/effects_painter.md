@@ -1,5 +1,58 @@
 # effects_painter: report (newest on top)
 
+## Dec 8, 2026, 10:52 AM MT: THE CENSER'S CURLS WITH A SOFTER LINE, ONE SHEET BEFORE ANY BUILD OR TAKE (the keeper's row O1036; nothing built, no take). THIS SHA IS ONE COMMIT OVER a083ec27
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, Dec 8, 2026, 10:35 AM MT, written down: "YOUR SHEET OF 10:31 AM IS LOOKED AT ... a083ec27a70273b669043ebad08433277be2b0c1 stands in the place of 04e57bb6 on my list for the round after once its form check is clean". What the lead saw: "on the darkest floor each curl is a pale cream shape with a dark line round it, lying on the grass, at the cap as built already and a little more at 0.45; on the palest paving a drawn scroll at both. The mark is whole in every still and the knight reads first."
+- (1) "YES, your pick: build at 0.45 when the setting stands in the data." Decision 270 (kit/PROGRESS.md l.1242) lowers it from 0.55 to 0.45; addendum 022 l.11 on main still reads 0.55; "the data takes 0.45. THE SETTING IS OWED BY ME ... The build, the film and the two tests wait on that and not on you."
+- (2) "YES, your pick, and do not wait for the film to fail: the fault stands at the cap in the game as built today, so the cure is owed at any strength. WHILE THE SETTING WAITS ON ME, ONE SHEET, nothing built, no take: the curls own picture with a softer line, by the cuts script alone, two or three strengths of the line beside todays, on the darkest floor and the palest paving, computer and upright phone, at the cap and at 0.45, cuts at true size, with your own list of faults and your pick. Not a weaker strength. A take only with my line after that sheet. It rides on O1036 ...: no new row."
+- (3) the scenes row: "do not edit his file. Name to me ... the one thing you need of the scenes builder in his words". ANSWERED 10:37 AM: the look `censer` (base and Thurible; not `mutation_holy`) shown at floor(censer_smoke_alpha_max_outside_mark x CHANNEL_WHOLE)/CHANNEL_WHOLE in place of groundShownAt(), by a cap of its own beside the one ground texture or a second strength in it; R88's hold unchanged; every other ground look, and all together inside a mark, at or under groundShownAt().
+- (4) dev.ts: ANSWERED 10:37 AM: src/world/effects/dev/dev.ts and src/world/effects/dev/still.mjs, both inside my folders; FILES OUTSIDE MY FOLDERS: none but this report.
+- (5) "The gems: taken as STATED (pickup_reach_L 1.5 against the circles 1.4). No row."
+My forecast, mailed 10:37 AM: this sheet by 12:45 PM.
+
+WHAT WAS MADE (four sheets of the one order, a floor and a window each, because eight cuts of both windows on one sheet pass a proof's 3,000,000 B; all in assets-src/fx-censer/proof/ and out/work/mail):
+- the darkest floor (level 1.1), the computer, 1354x1456, 737,304 B; the darkest floor, the upright phone, 1618x1306, 729,658 B; the palest paving (level 1.5), the computer, 1354x1456, 777,940 B; the palest paving, the upright phone, 1618x1325, 762,371 B.
+- on each: four columns (TODAY'S LINE, the game's own still | THE LINE AT 66 PERCENT | AT 33 PERCENT | NO LINE, the edge thinned) by two rows (the cap as built, 0.35 | 0.45 by the dev page's hand). Every cut at 100 percent. The computer's cuts hold the Censer's whole circle; the upright phone's hold the circle's upper part with the knight.
+- THE TREE: main c367cc51 under the effects' head a083ec27 (no file of src/ is changed by this commit); seed 20261202; the page's own rider with the Censer alone (`--starter censer --meet 200`), tick 165, between two beats and before he meets the bodies; the closer view (`--zoom 0.75`).
+
+HOW THE SOFTER LINES WERE MADE (paint alone, the cut's own piece, nothing generated):
+- assets-src/fx-censer/soft_line_cut.py: from pieces/curls.png (the piece cut.py makes from the kept take original/t3_curls.png; sha256 24385e40...). For a line strength s: the ink is paled toward the curl's own body colour (the body smoothed over the piece) by the share (1 - s) the line loses, weighted by how dark the px is; the outer edge's alpha is thinned over up to 16 px x (1 - s) of the piece. No pixel is moved, none is painted in: MEASURED pxPaintedIn 0 and pxWhoseAlphaRose 0 for all three. MEASURED on the piece: the darkest light left 80.6 (66), 151.6 (33), 206.9 (no line) against the ink's 10.3 and the body's 236.5; alpha kept 0.946, 0.864, 0.785 of today's.
+- assets-src/fx-censer/soft_line_frame.mjs: lays a piece into the pack's frame by the packer's own crop, resize and clearHidden (pipeline/art/lib/image.mjs, png.mjs), the box read from today's piece.
+- assets-src/fx-censer/soft_line_packs.py: a copy of the game's pack for each softer line under out/work/ (hard links; only common/common-0.webp and common/pack.json written new; never committed). PROVED there: (a) pieces/curls.png is the pack's source by sha; (b) today's piece laid by this hand IS the pack's frame fx-censer/curls px for px (so the softer pieces go through the game's own road); (c) each copy's sheet outside the frame equals the game's px for px; (d) the game's own pack is not written. 20,454 / 20,444 / 20,591 px of the frame differ from today's.
+- assets-src/fx-censer/soft_line_stills.sh: sixteen rides one at a time (2 floors x 2 windows x 4 packs) of src/world/effects/dev/still.mjs with `--groundas 0,0.35,0.45 --packed <pack>`; keeps the cuts only.
+- assets-src/fx-censer/soft_line_sheet.py: the sheets, the proofs below (it breaks on any), proof/soft-line-measures.json. The words: soft_line_words.json.
+
+MEASURED (every one by the sheet's script on the stills; it breaks where one fails):
+1. the floor with no ground look is equal px for px across the four packs' rides of a case (the softer piece changes nothing but the smoke);
+2. the dev page's hand at the cap equals the ride's own still px for px (the first column is the game);
+3. strengths read back 0.349 and 0.447 of a channel; AND ON THE DRAWN PICTURE the stronger still's smoke is 1.281 of the cap's (median px by px where the cap's is plain), 1.281 wanted, in all sixteen pairs;
+4. every cut set beside another differs: a softer line from today's on 12,454 to 21,438 px of a cut; the cap from 0.45 on 19,765 to 33,263 px;
+5. THE LINE ON THE STILL: px the smoke darkens the bare floor by 8 steps or more, and the deepest step of 255, at the cap (at 0.45):
+   - darkest floor, computer: today 8,415 px, 66 (8,603, 84) | 66: 5,687, 40 (6,186, 51) | 33: 111, 14 (215, 18) | none: 2, 8 (2, 10)
+   - darkest floor, upright phone: today 12,849, 65 (13,121, 84) | 66: 8,754, 39 (9,520, 50) | 33: 144, 13 (299, 17) | none: 0, 7 (2, 10)
+   - palest paving, computer: today 8,809, 73 (8,988, 93) | 66: 6,653, 47 (7,019, 61) | 33: 526, 23 (900, 29) | none: 2, 8 (2, 10)
+   - palest paving, upright phone: today 13,309, 69 (13,570, 89) | 66: 10,109, 44 (10,640, 57) | 33: 825, 20 (1,400, 25) | none: 0, 5 (0, 7)
+   Both fall with every softer line in every case. THE PALE BODY DOES NOT MOVE: the smoke's strongest lightening of the floor is 70 to 77 steps at the cap and 90 to 99 at 0.45 for every line (the line's strength does not touch the body).
+6. no paint is added on the still: a px a softer line changes where today's changes none: 15 to 67 a cut, each by ONE step of 255 (a rounding), none more;
+7. 0 px of the smoke beyond the Censer's circle in any cut.
+The wide rides' rider was struck at tick 117 and his hurt time ended at 147: at tick 165 he is not hurt in any cut. Two bodies stand in the computer's cuts and in the darkest floor's phone cut; no gem in a cut; no mark stands (the mark under today's curl was measured in the sheet of 10:31 AM; under a softer curl it is UNKNOWN).
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no picture gets a number):
+- TODAY'S LINE, both floors, both strengths: one thing reads as another (a cream paper scroll with a dark drawn line round it, laid on the floor, not smoke); visible edge all round each curl; on the paving the body is near the floor's own colour, so the line alone carries the curl.
+- 66 PERCENT: still a drawn line round a flat shape, olive-brown on grass and paler brown on paving; the lines inside the turns still read as drawing. The same fault, weaker.
+- 33 PERCENT: the line is a thin warm shade at the rim and in the turns; the curl keeps its shape and turn and no longer reads as a cut-out. Flat material (one pale cream, little in the body), and as pale against the grass as today's. On the palest paving at the cap it is faint and at arm's length begins to sink into the floor (empty area); at 0.45 it holds.
+- NO LINE: blurry where it should be sharp (pale smudges with no shape); one thing reads as another (dust, or bleached grass or paving); it is the fog the manager's word forbids (BUILD-37 4: "inked shapes and no fog"); at the cap it is nearly lost on the paving.
+- UNKNOWN from stills: whether a softer line swims or flickers as the ring turns; the mark under a softer curl.
+
+MY PICK: THE LINE AT 33 PERCENT, with the 0.45 already ruled. It keeps a shape with an edge (the manager's inked shape, faintly) and takes the drawn scroll away; 66 keeps the fault; no line is fog. EVERY softer line departs from the manager's word "inked shapes and no fog" and the sheet says so on its face: that is the lead's to rule. NO TAKE is needed for the pick: it is the kept take's own piece by soft_line_cut.py (PICKS in it: LINES 1.0 / 0.66 / 0.33 / 0.0, BODY_BLUR 14, FEATHER 16, marked there as my picks, no line of the plan or the kit sets them). Built, it would be: pieces/curls.png made by the cut's script with the line at 0.33, the row of fx-censer in ASSETS.md, the pack laid by Q1; the tests of the curls (tests/world/effects/censer-curls.test.ts among them) would be measured anew. NOTHING OF IT IS BUILT.
+WHAT THE SOFTER LINE DOES NOT CURE (STATED from the measure 5): the pale cream body lying on the grass. The lead ruled "Not a weaker strength"; a body with more in it would be a take, and none is asked without the lead's line.
+
+MEASURED ON THIS TREE (10:51 AM, no still job beside it): `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 46 files, 783 passed, 0 failed, 0 skipped (5 expected fail); `npx tsc --noEmit -p .` exit 0; `node tools/build.mjs` exit 0 (dist removed). This commit holds no file of src/ or tests/. src/data/MANIFEST.json NOT moved. No ride stored, none moved. No take (37 in all, none new). Nothing under out/ or public/ committed.
+
+NOT DONE: the build at 0.45, the film (upright phone and wide) and the two tests of O1036 (they wait on the setting `censer_smoke_alpha_max_outside_mark`, owed by the lead, and on the scene's row); the softer line itself (waits on the lead's look at this sheet); the four `musterHere` lines after the new rowOf (with the next hand-in over the joined main); the keg's shadow as a second item on the dev page; the paler wing's sheet (when the paler cut is in).
+
 ## Dec 8, 2026, 10:30 AM MT: THE CENSER'S SMOKE OUTSIDE A MARK, A SHEET BEFORE THE BUILD (the keeper's row O1036; nothing built). THIS SHA IS ONE COMMIT OVER 04e57bb6 (taken)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
