@@ -4,6 +4,69 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O1774, THE MUSTER LINE'S ROW ON A MARCHING TICK: GREEN FOR LAND 1 AS THE TREE STANDS, ONE TEST AND NO CURE (the lead's order of Dec 8, 5:37 AM MT; written Dec 8, 6:02 AM MT by my clock)
+
+THE HAND-IN: c1474555838b75a3e0bff62173cee34c47617419 on scene-dead (pushed as agent/scene-dead), ONE commit over
+086ce911167eb0442f513a4c17e2a29e55358d93: one test file, tests/scenes/level/muster-march.test.ts, nothing of src.
+The commit over it holds this file alone. There is no red: the order's first test is green on 086ce911 as it is.
+
+WHAT THE TEST DOES: it rides the real rules on LA1.9 (Land 1's stronger Warlord, the bed's first seed, the bed's
+rider on every tick, health filled each step), steps the scene's model on every step and reads its list on every
+tick a Muster Line stands. It names a painter of its own for each guard's look, as a pack that stands does.
+WHAT IT HOLDS, each on every such tick:
+- the guards are the figures of Hazard.figures, one item each, at the place, in the look, a regular's size, pale,
+  facing the march, and no item more;
+- none beyond the round wall: each guard's whole body lies inside the fight's ring;
+- on a marching tick each side that hurts has ONE band, the capsule that hurts on that tick; none in the tell;
+- the gap is bare: no part of a guard's body lies between the two sides' edges at the aisle;
+- the guards march with the band: none behind its middle line; on it where the band has its whole depth;
+- the mark clears behind the row (plan l.524): one fill a side; it begins no farther back than the row's whole
+  depth behind the band's middle line and no farther on than the band's back; its back never falls back;
+- the tree's painted bodies (src/world/bodies/index.ts, plainLines) hold the regular look of each guard seen.
+
+MEASURED (Dec 8, 5:49 AM to 6:01 AM MT):
+- On 086ce911 with the test laid over it, and on c1474555: the test passes, 35 s alone. The ride: 72,000 steps
+  (the test's own end, twice the level's length; the fight does not end); 186 sides of Muster Lines; 6,708 ticks
+  of a tell, 20,925 of a march; 133,369 guards listed, six at once in a tell and in a march; 37,588 bands and as
+  many marks; 4,262 live sides with no floor; a mark's back stepped on 35,605 times.
+- That it can fail: with no painter named it fails by its own assertion at the first tick of a tell (0 guards
+  for 3 figures). Run by hand, not kept.
+- `npx tsc --noEmit -p .` 0 on c1474555. My list (tests/scenes/level, tests/world/effects, no-clock, world-looks,
+  groups, hold-still-reader): 254 files passed; 1,863 passed, 5 expected fail, 3 skipped; 662 s.
+- `git diff 086ce911 c1474555 --stat`: 1 file, 260 lines added. Nothing of src, src/data/MANIFEST.json, replays,
+  judged, public or config. The commit bears the trailer. No ride stored, no stored ride moves: no rule, no data
+  and no line of src is touched (STATED from the diff; no ride played).
+- THE OTHER SEVEN LANDS (a ride of each land's stronger Warlord to its first Muster Lines, run by hand, not
+  kept): each musters six guards of three bodies; of those bodies of Lands 2 to 8 NONE has a painted line of the
+  form regular in plainLines. Land 1's three have one each, in the pack la1.
+
+MEASURED AND NOT HELD, NOT THE SCENE'S (the test writes it to its log): of 103,591 guards on marching ticks
+7,341 touch no band, on 2,322 of the 20,923 marching ticks with a guard (11 in 100):
+- 7,009 on 2,041 ticks while the band is short of its depth: about 22 ticks at the start of each march. The
+  rules lay the guards where they formed until the row has its depth (src/sim/boss/warlord.ts, figuresOf, a PICK
+  written there), and the band grows from the wall behind them (rowOf);
+- 332 on 281 ticks beside a band of the whole depth, near either wall: the band is a STAND-IN capsule whose far
+  round end touches the wall from inside (rowOf, written there), shorter than the row's line; the end guard of a
+  side stands past it. The farthest guard is 1.56 L clear of what hurts.
+WHAT A PLAYER SEES OF IT (STATED, from the numbers; no picture made): for about a fifth of a second at the start
+of each march the guards stand in their row and the strip that hurts is behind them, growing up to them; near
+the wall the outermost guard of a side can stand beside the band's round end, and touching him does not hurt.
+The scene lays both as the rules say them. Which moves is the rules' maker's and the lead's; I cure nothing.
+
+WHAT IS LEFT OF THE ROW, in one line: the guards' looks of Lands 2 to 8, which wait on pictures no pack holds; I
+stop there and build no stand-in look. The mark that clears behind the row stands already and is held above.
+
+PICKS, each with its undo:
+- the test names its own painters for the guards' looks, so the ride reads no pack. To undo: namePainter.
+- "where it hurts" is held as the band exact and the guards on the band's line, not as each guard touching a
+  band, which the rules do not give today. To undo: an assertion on `clear` at the test's end.
+- the land is the first alone (LAND). To undo: a land more, the day its pack holds the guards.
+
+NOT MEASURED: the build, the whole of npm test, the bots, any ride of replays/ or judged. No picture was made.
+OWNED: my forecast mail of this row was headed 5:39 AM, typed and not read; the clock read 5:37 AM.
+Free disk 1,542 MB.
+
+
 ## THE SCENE'S ONE SHA FOR THE ROUND AFTER: THE KEG'S SHADOW JOINED, THE DEAD ITEM'S BIT MADE NARROWER (the lead's orders of Dec 8, 4:21 AM and 4:45 AM MT; written Dec 8, 5:19 AM MT by my clock)
 
 THE HAND-IN: badd7e301b752612846517a67fab5668f74498f4 on scene-dead (pushed as agent/scene-dead). The commit over
