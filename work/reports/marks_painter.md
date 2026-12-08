@@ -22,6 +22,69 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 142: THE BARE ROW UNDER A BOSS'S BAR AS A MARK ENDS (FIVE, FOUR, THREE): EVERY MARK THAT STAYS JUMPS HALF A STEP SIDEWAYS; ONE SHEET, NO CODE CHANGED; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:26 PM MT, clock read 11:26 PM)
+
+THE ORDER: my own row, named to the lead at 11:17 PM MT; the lead, 11:19 PM MT: "MARKS 142 YES as you name it
+(the bare row as a mark ends and comes, 24 and 16, whether the marks that stay jump sideways), one sheet, in
+no round." MARKS 141 (ccc1257c) is under it: a look in no round, NOT TAKEN, the lead's look owed.
+
+WHAT WAS BUILT: one commit over ccc1257c, `0bade8c2`: `dev/status-bar-ends-sheet.py` and
+`dev/status-bar-ends-faults.txt`. NO CODE of the mark, of the page or of the game changed, so there was no red
+first: the sheet shows the row as `layStatusRow` (src/world/marks/status.ts) lays it now, its middle under the
+bar's middle, the marks that are on side by side, no place kept for one that is off. The stills' script
+already took the rows asked (`--bar-rows 0,3,4,5`: the dev lay shows the first so many of its own order, so
+five to four loses Burn, the row's second place, and four to three loses Bleed, its first).
+
+MEASURED on the tree of `0bade8c2`, each alone and niced, nothing beside it on the machine:
+the list, 210 files, 3,540 passed / 0 failed / 0 skipped, 194.03 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,297 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (34, exit 0) were made on the tree of ccc1257c; no code changed after it.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - the bare row under a boss's bar as a mark ends, five then four then three, the computer, look B, the grass and the pale ground, at 24 and 16 px, a stand-in of the bar, HELD - 1090x1699.png` (450,197 bytes).
+MEASURED by the script from the drawn stills before it wrote, on each of the two grounds and at each of the two
+sizes: every still HELD, with no strip and the layout's bar; the rows of five, four and three are three
+pictures, each as many marks apart as asked, under the bar, the bar itself pixel for pixel the same; the mark
+that ended is told by the marks' mean colours (the shorter row laid against the longer with each place left
+out in turn; one fits best: place 2, then place 1); EVERY MARK THAT STAYS MOVES, toward the place that fell
+empty, by half the step of the row within 1.5 px.
+STATED (the sheet's own arithmetic, held by no test): at 24 px the middles move +13.0 (Bleed, to the right) and
+-13.5, -13.0, -13.5 (Chill, Rot, Shock, to the left) from five to four, and -13.0, -13.0, -13.0 from four to
+three (half a step is 13.2 px); at 16 px +9.0, -8.5, -9.0, -9.0 and -9.0, -8.5, -9.0 (half a step 8.8 px); the
+same on both grounds.
+A RED OF MY FIRST PROOF, mended before any sheet was written: it told each mark of the shorter row by its
+nearest mean colour alone and took the grey drop for the flake on the pale ground at 16 px; the proof now lays
+the whole shorter row against the longer with each place left out in turn.
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- FLICKER OR POP, the find: when a mark ends every mark that stays jumps sideways by about half a chip, and
+  none lands where a mark stood before: each rests BETWEEN two former places. Over two endings the flake, the
+  spore and the star have moved a whole place. A mark that comes pushes them back. Where Burn and Bleed run
+  out and are laid again by each hit, the row under the bar would shiver from side to side (stills do not show
+  the shiver; the jump is on the sheet).
+- One thing reads as another: in the row of four the drop rests halfway between where the drop and the fire
+  stood; at 16 px, where no shape is read, a mark is told by place and colour alone, and the place moves.
+- A GUESS, not looked at in motion: over a foe the same half step may be lost in his own motion; under the bar
+  the row stands still on the screen and nothing hides the jump.
+- No fault of a still by itself: each row is even, centred and clear at 24 px on both grounds.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px. NOT LOOKED AT: the 34 stills one by
+one outside the sheet's cuts; anything in motion.
+
+WAYS TO CURE IT, none built, the lead's and Brandon's to pick:
+(a) under the bar a place kept for each of the five, a mark that is off leaving its place empty: no mark ever
+    moves and the player learns the places; the row is always five places broad and shows holes;
+(b) the row grows from one end: the marks before the one that ended stay, those after it move a whole step;
+(c) as now, the move drawn as a short slide.
+MY PICK: (a) under the bar; the row over a foe left as it is. The plan says only "a short row above the foe and
+under a boss's bar" (game-plan/GAME-PLAN-systems.md l.182): it names no order of places and no keeping of one.
+WHOSE IT IS: the row under the bar is the screen's builder's to place (the THIRD LINE at this report's head);
+the rule of the row (`layStatusRow`) is this part's. An offer of (a) on the dev page would be mine, red first.
+
+NOT DONE: any cure; motion; a mark that comes (the same stills read upward); the row over a foe as a mark ends;
+the dark ground, the tablet and the phones; the game's row under the bar; the pack and the scene item (not
+ordered); the third pip (not mended); a real GPU (UNKNOWN); the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,836 at 11:26 PM MT.
+
 ## MARKS 141: THE ROW AND THE OFFERED STRIP UNDER A BAR AT LOW HEALTH, A ROW OF ONE, OF THREE AND OF FIVE, THE STRIP IN TWO TONES, ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:16 PM MT, clock read 11:16:43 PM)
 
 THE ORDER: the lead, 11:04 PM MT: "MARKS 141: YES, as ONE sheet on the test page, in no round, red first, with
