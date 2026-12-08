@@ -22,6 +22,63 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 144: KEPT PLACES WITH THE OFFERED STRIP OF THE FIVE PLACES, IN TWO TONES, BESIDE KEPT BARE AND THE ROW AS NOW; ONE SHEET, NO CODE CHANGED; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:46 PM MT, clock read 11:46:25 PM)
+
+THE ORDER: my own row, named to the lead at 11:37 PM MT; the lead, 11:40 PM MT: "MARKS 144 YES as you name it.
+ONE THING MORE, in MARKS 144 or the sha after it, your pick which: HOW OFTEN A BOSSS ROW CHANGES, counted in
+the rules alone on the stored and judged rides that hold a boss fight". MY PICK: the sha after it (MARKS 145),
+so this sheet is not held back by the count. MARKS 143 (56ea3d16) is under it: a look in no round, NOT TAKEN.
+
+WHAT WAS BUILT, one commit over 56ea3d16: `f3689935`: `dev/status-bar-kept-strip-sheet.py`
+and `dev/status-bar-kept-strip-faults.txt`. NO CODE of the mark, of the page or of the game changed: the strip
+with kept places was built and is held by the test of MARKS 143 (`tests/world/marks/status-bar-kept.test.ts`).
+So there is no red: nothing new to hold.
+
+MEASURED on the tree of the script's commit, each alone and niced, nothing beside it on the machine:
+the list, 211 files, 3,545 passed / 0 failed / 0 skipped, 201.22 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 5,726 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (154, exit 0) were made on the tree of 56ea3d16; no code of the page changed after it.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - kept places with the offered strip of the five places in two tones, beside kept bare and the row as now, a row of one, two and three, the computer, look B, a stand-in of the bar, HELD - 1090x2644.png` (635,904 bytes).
+MEASURED by the script from the drawn stills before it wrote, on the grass and on the pale ground, at 24 px
+and at 16 px, for a row of one, of two and of three: every still HELD; each bare row as many marks apart as
+asked, under the bar; as now against kept, the row of one ONE picture pixel for pixel (Chill's place is the
+middle of the five) and the rows of two and of three TWO; each strip changes only one box, THE SAME BOX for
+every row, the rule's for a row of five within 1.5 px, and no pixel of the bar; every pixel of the row lies on
+the strip and more than half of a row's pixels keep their tone within 2 levels of 255 (no mark is dimmed; the
+least share 70 in 100); the two tones differ, only in the strip's box, the second the lighter; kept, in each
+of its three looks, a mark that ends changes no pixel outside its own columns.
+READ BACK, the sheet's own (STATED): the strip x 893 to 1027, y 208 to 236 at 24 px (134 by 28 px) and x 915
+to 1005, y 208 to 227 at 16 px (90 by 19 px), for every row; its ground's lightness 28 in the track's dark and
+57 in the ring line's brown on the grass, 34 and 63 on the pale ground.
+
+BY EYE (not measured; looked at at true size in cuts of at most 1,000 px: the whole sheet in four cuts and the
+right edge of the true-size lines of 24 px; NOT LOOKED AT at true size: the right edge of the lines of 16 px
+and of the lines made larger, beyond x 1,000):
+- THE QUESTION: YES, the strip of the five places is the frame that kept places lacked. On it the row of two
+  no longer reads as broken (the gap reads as an empty place of a tray), and the row of three, which bare stood
+  askew of the bar's middle, reads as a tray with room left. The strip stands under the bar's middle and never
+  changes its breadth: nothing but the mark that comes or ends changes.
+- THE COST. Empty or unfinished area: for a row of one the strip is a broad dark slab with one mark in its
+  middle and four places of nothing; it hides more of the field than any row did. One thing reads as another:
+  the places are not drawn, so a fresh eye sees a tray broader than what lies on it, not five places. Flicker
+  or pop (NOT SHOWN, no motion): the strip comes whole with the first mark and goes whole with the last.
+- THE TONES, as at MARKS 141: in the track's dark the marks' dark outlines are lost; in the brown they hold,
+  and the brown is a muddy third tone on the pale ground. At 16 px the lone flake is a speck on a slab.
+- AS NOW, BARE, stays the least on the screen and what the plan names; its one fault is the half step.
+
+MY PICK, the lead's and Brandon's to refuse: if places are kept, WITH the strip of the five places, in the
+brown; kept places bare are the worst of the three by eye. Whether places are kept at all hangs on how often a
+boss's row changes (MARKS 145, the count).
+
+NOT DONE, NOT SHOWN: motion; rows with Bleed or Burn; a row of four and of five with the strip and kept places
+(they are the row as now); places drawn in the strip; a strip that stays with no mark; low health; a foe under
+the bar; the dark ground, the tablet, the phones; a real GPU (UNKNOWN; software drawing). Nothing is wired
+into the game; the plan keeps 16 px and names no strip and no order of places.
+
+TAKES: 0 made, 0 kept. No picture generated.
+
 ## MARKS 143: AN OFFER OF KEPT PLACES FOR THE ROW UNDER A BOSS'S BAR, BESIDE THE ROW AS NOW, AS A MARK ENDS; ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:37 PM MT, clock read 11:37:10 PM)
 
 THE ORDER: my own row, named to the lead at 11:26 PM MT; the lead, 11:33 PM MT: "MARKS 143 YES as you name it:
