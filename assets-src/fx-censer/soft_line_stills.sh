@@ -25,7 +25,9 @@ d phoneUpright 1.1"
 echo "$CASES" | while read -r F W LEVEL; do
   [ -n "${1:-}" ] && [ "$1" != "$F" ] && continue
   [ -n "${2:-}" ] && [ "$2" != "$W" ] && continue
-  for LINE in 100 066 033 000; do
+  # `built` (asked by name only): the packer's own frame of the built piece in a copy of the pack (soft_line_built_proof.py)
+  LINES="100 066 033 000"; [ "${3:-}" = "built" ] && LINES="built"
+  for LINE in $LINES; do
     [ -n "${3:-}" ] && [ "$3" != "$LINE" ] && continue
     PACK=public/assets; [ "$LINE" != "100" ] && PACK=out/work/soft_line/pack-line$LINE
     FREE=$(df -m . | awk 'NR==2 {print $4}')

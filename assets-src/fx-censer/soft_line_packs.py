@@ -8,7 +8,8 @@ nowhere. The built game then draws a copy through the still tool's own door (--p
 A copy holds hard links to every folder of the pack but `common`, which is written new (its sheet with the one frame laid in, its pack.json
 with the sheet's bytes and sha256 said anew). The frame is brought to the pack's own size by the packer's own hands (soft_line_frame.mjs).
 PROVED before a copy is written, and the script stops where one fails:
-  (1) pieces/curls.png is the piece the pack was made from (its sha256 against the pack's `sources`);
+  (1) the cut's inked piece (pieces/curls-inked.png; it was pieces/curls.png when the sheet was made) is the piece the pack was made from
+      (its sha256 against the pack's `sources`);
   (2) TODAY's piece laid by this hand IS the pack's own frame, pixel for pixel, all four channels;
   (3) each copy's sheet, read back from its file, is the game's sheet outside the frame's rectangle, pixel for pixel, and inside it the frame laid.
 """
@@ -21,7 +22,8 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 PACK = os.path.join(ROOT, 'public', 'assets')
 WORK = os.path.join(ROOT, 'out', 'work', 'soft_line')
 FRAME = 'fx-censer/curls'
-PIECE = 'assets-src/fx-censer/pieces/curls.png'
+PIECE = 'assets-src/fx-censer/pieces/curls-inked.png'   # the cut's own inked piece (it was pieces/curls.png when the sheet was made)
+SOURCE = 'assets-src/fx-censer/pieces/curls.png'        # the name the pack knows its source by
 
 
 def die(msg):
@@ -33,8 +35,8 @@ def main():
     said = json.load(open(os.path.join(WORK, 'soft-line.json')))
     pack = json.load(open(os.path.join(PACK, 'common', 'pack.json')))
     piece = os.path.join(ROOT, PIECE)
-    if hashlib.sha256(open(piece, 'rb').read()).hexdigest() != pack['sources'][PIECE]:
-        die('pieces/curls.png is not the piece the pack was made from')
+    if hashlib.sha256(open(piece, 'rb').read()).hexdigest() != pack['sources'][SOURCE]:
+        die('the inked piece is not the piece the pack was made from (A RECORD OF DEC 8: once the pack is laid from the piece with the softer line this stops here, as it should)')
     f = pack['frames'][FRAME]
     sheet_row = pack['sheets'][f['sheet']]
     sheet_path = os.path.join(PACK, 'common', sheet_row['file'])
