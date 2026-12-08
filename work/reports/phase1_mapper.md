@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 175 in the making (4:52 AM MT, Dec 8, 2026): NOT HANDED IN, an interim note of the 30 minutes
+
+- STATE: rev 174 e3b0b0ed is RECEIVED by the lead (his mail of 4:39 AM MT, STATED), its seven picks ruled yes. Rev 175 is one commit over it, with no fetch of a branch; its rows are written in my store and the file is not generated yet, so no count below is of a pushed tree.
+- LAID FOR IT, from three mails kept as files: the lead's of 4:39 AM MT (five new rows: the level up hand made ahead that costs picture memory, MARKED for the first ten minutes, under the screens' app builder; the sheets' builder's dev probe that reddens two tests of the head on trial; the two quick tests not played before a trial, the lead's own; six land badges under the kit's builder; the lane's find badges under the second screens' helper), the second screens' helper's of 4:40 AM MT, the enemies' builder's of 4:45 AM MT (one new row under the lords' builder: a ridge rising on a body or a shot played by no test).
+- COUNTS OF THE STORE (MEASURED by the script that patched it at 4:49 AM MT; not of a pushed tree): 1,062 open of 2,030 ids; nothing 406, the lead 301, another owner 186, not owed 72, Brandon 68, UNKNOWN 27, the data 2. Closed 6 (O32, O381, O685, O1116, O1164, O1319), new 6 (O2025 to O2030), under another wait 6 (O559, O575, O651, O827, O2012, O2020).
+- A FAULT OF MINE: O1164 was laid open under the riders' builder in rev 174 without a look on main; a test of main holds it (tests/bots/held.test.ts l.144, l.185, l.200; MEASURED by reading the lines). It closes in rev 175, and the riders' builder has one low line of it.
+- NOT DONE: the file of rev 175, its own list, its hand-in. NOT RUN: the whole npm test, tsc, the build (a rev of the list alone). Free disk 1,381 MB at 4:51 AM MT.
+
 ## OWED rev 174 e3b0b0ed8a62c52dde9301964efd0addcc4b65a9 (4:34 AM MT, Dec 8, 2026): HANDED IN by mail to the lead at 4:34 AM MT
 
 - THE SHA: `agent/phase2-map` e3b0b0ed8a62c52dde9301964efd0addcc4b65a9, one commit over rev 173 a1319607, main 17fae168 under it (MEASURED by ancestry, exit 0). It changes `work/OWED.md` alone; `src/data/MANIFEST.json` does not move against main (MEASURED by `git diff --quiet`, exit 0); no file of `replays/` or `judged/` differs from main (MEASURED, 0 names); no ride stored.
