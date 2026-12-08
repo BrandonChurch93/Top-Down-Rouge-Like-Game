@@ -459,6 +459,33 @@ describe('the chest\'s show', () => {
     expect(tiles).toBeGreaterThan(0);
   }, G2_READS_FILES_MS * (FIRST + FIRST));
 
+  it.skipIf(LOCK_WAITS)('the page of the lock never lays the menus\' large picture of the well where the kit holds the lock\'s cut: in every file, for every count of the chest and every count of locks, the composed tiles name the cut alone', () => {
+    // THE HELD PROOF for the kit (the lead's word of Dec 8, 2026, 1:56 AM MT: "your probe of (3) as a test, YES,
+    // the kit builders held proof"): the carried files of the lock name the large picture on their tiles, and no
+    // piece the composer lays from them, as the binder leaves them, is that picture where the register holds the
+    // cut's row. Where it holds none the tiles wear the well their file names, as before.
+    const held = COMMITTED.parts[LOCK_WELL] !== undefined;
+    const cut = (part: string): boolean => COMMITTED.parts[part] !== undefined;
+    let [large, small, laid] = [FIRST - FIRST, FIRST - FIRST, FIRST - FIRST];
+    for (const n of counts()) {
+      const { state, overlay } = chestOfCount(sim, n);
+      for (const { name, file } of filesOf(showMoment('lock', overlay))) {
+        const [well] = [...new Set(stands(structuredClone(file.elements)).filter((s) => s.tile).map((s) => s.el.part))] as [string];
+        expect(LOCK_WELL.startsWith(`${well}.`), name).toBe(true);
+        for (let locked = FIRST - FIRST; locked <= n; locked += FIRST) {
+          const parts = composedOf(file, bound(state, file, { ...countedAt('lock', n), locked }), { cut }).items.map((item) => (item.kind === 'text' ? null : item.piece?.part));
+          laid += parts.length;
+          large += parts.filter((part) => part === well).length;
+          small += parts.filter((part) => part === LOCK_WELL).length;
+        }
+      }
+    }
+    expect(laid).toBeGreaterThan(FIRST - FIRST);
+    if (held) { expect(large, 'the large picture laid on the lock\'s page').toBe(FIRST - FIRST); expect(small).toBeGreaterThan(FIRST - FIRST); }
+    else { expect(small).toBe(FIRST - FIRST); expect(large).toBeGreaterThan(FIRST - FIRST); }
+    console.log(`chest-show: the lock's page, ${counts().join(', ')} places and every count of locks: ${laid} pieces laid, the large well ${large} times, the lock's cut ${small} times`);
+  }, G2_READS_FILES_MS * (FIRST + FIRST));
+
   it('the lock\'s cut is named whole where the binder writes it, so a watch that reads the code for whole names sees it', () => {
     // The kit's watches see a name only where it is written whole (pipeline/art/ui_kit.mjs: "NOT SEEN BY ANY OF
     // THIS: a name a painter builds from pieces at a ride's own moment"; the lead's word of Dec 7, 2026, 9:13 PM
