@@ -196,13 +196,9 @@ export interface BigMoment {
 export const STRONGER_PICTURE = 2;
 
 export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): BigMoment {
-  // THE CAST OF `spin` (the request of Dec 7, 2026: the giants' painter's line of the Quarrelmaster's crank, the
-  // lead's ruling of 6:56 AM MT, "your door reads it off the item by a cast until the contract holds it"; the
-  // lead's row for kit/REQUESTS.md: the item of a body whose fight keeps the Crank Wind says the ticks its crank
-  // still spins). The contract builder's word of 7:00 AM MT: the name is `spin`, `readonly spin?: number |
-  // undefined` on WorldItem, in his sha 6974e573, which this tree does not hold. THE CAST GOES when the tree
-  // holds the contract's word (work/OWED.md, the giants' painter's row): `item.spin` is then read as it stands.
-  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown; spin?: unknown };
+  // `spin` is the contract's own word (src/contracts/world.ts: the ticks a body's crank still spins, the rules' own
+  // count on every tick the crank spins, absent otherwise) and is read off the item as it stands, by no cast.
+  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
   return {
     id: item.id,
     state: typeof more.state === 'string' ? more.state : undefined,
@@ -217,7 +213,7 @@ export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): Bi
     // a caller that names no bit of a hold asks none (the Captain of ../battlement.ts): its body plays as before
     held: (item.flags & heldFlag) !== 0,
     // a whole count above none; anything else is no word
-    spin: typeof more.spin === 'number' && Number.isInteger(more.spin) && more.spin > 0 ? more.spin : undefined,
+    spin: typeof item.spin === 'number' && Number.isInteger(item.spin) && item.spin > 0 ? item.spin : undefined,
   };
 }
 

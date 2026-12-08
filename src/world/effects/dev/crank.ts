@@ -26,8 +26,13 @@ import type { FrameBook } from '../steel';
  * A: twinkles alone: the star swells and dies, as often as the data's cap of flashes a second lets it, nothing between.
  * B: one steady small glint: lit on the window's first tick, held, dying over the window's last share; it never flashes.
  * C: both: the steady small glint, and the twinkles over it.
+ * G (the film's second form, the lead's ruling of Dec 7, 2026, 6:53 AM MT, (f)(3): "beside C ONE other form of your pick that no hit of the game wears"):
+ *    THE GRIP'S GLEAM: no star at all. A small round bead of pale brass, by paint alone, rides the handle's GRIP as the body's painter turns it (the grip's
+ *    place in the picture the body shows on this tick, handed in by the page), steady through the rules' whole window, dying over its last share. It never
+ *    swells and never flashes: what moves is the handle. A hit of the game wears stars (../steel.ts: the sparks, the guard's star, this part's glint); none
+ *    wears a round bead, and none rides a handle. With the player's `flashing` reduced or off it is as with it on: paint, no light laid, nothing that flashes.
  */
-export type CrankGlintWay = 'A' | 'B' | 'C';
+export type CrankGlintWay = 'A' | 'B' | 'C' | 'G';
 
 /** What the page hands the draft on a tick the rules' crank spins. */
 export interface CrankSpin {
@@ -42,6 +47,8 @@ export interface CrankSpin {
   /** The ticks of a second, and the most flashes a second the data names (`chest_flashes_most_per_s`, the one cap of flashes it holds). */
   readonly perSecond: number;
   readonly mostPerS: number;
+  /** The form G alone: where the middle of the handle's grip lies in the picture the body shows on this tick, L, and the grip's lesser breadth as painted, L (both from the body's own source files). */
+  readonly grip?: { readonly x: number; readonly y: number; readonly breadthL: number } | undefined;
 }
 
 const PIECE = 'fx-steel/glint';
@@ -63,6 +70,12 @@ export const CRANK_GLINT = {
   steady: 0.6, steadyAlpha: 0.85, steadyFade: 0.25,
   /** With the player's `flashing` reduced or off: paint and no light, no twinkle, the steady glint alone, this strong at the most. */
   calmAlpha: 0.8,
+  /**
+   * G, the grip's gleam: the bead's core is this share of the grip's lesser breadth across (so the bead never leaves the grip it rides), this pale and this
+   * strong; about it a halo of the star's own tint, this many times the core across and this strong; between them a middle round, the mean of the two across.
+   * It dies over the steady glint's own last share of the window (`steadyFade`).
+   */
+  bead: 0.6, beadCore: 0xfff6dc, beadCoreAlpha: 0.95, beadHalo: 2.2, beadHaloAlpha: 0.3, beadMidAlpha: 0.55,
 } as const;
 
 /** The ticks from one twinkle to the next: the shortest the data's cap of flashes a second allows. */
@@ -80,6 +93,17 @@ export function crankGlint(book: FrameBook, way: CrankGlintWay, spin: CrankSpin,
     sink.picture(PIECE, spin.x, spin.y, f.wL * share * most, f.hL * share * most, rot, G.tint, Math.min(alpha, 1), f.ax, f.ay, light);
   };
   const t = spin.spent / spin.whole;
+  if (way === 'G') {
+    // the grip's gleam: three rounds of paint on the grip, steady; no picture, no light, no flash (the same under every word of `flashing`)
+    const g = spin.grip;
+    if (!g || !(g.breadthL > 0)) return;
+    const left = t <= 1 - G.steadyFade ? 1 : clamp01((1 - t) / G.steadyFade);
+    const core = (g.breadthL * G.bead * spin.scale) / 2, halo = core * G.beadHalo, mid = (core + halo) / 2;
+    sink.add('disc', g.x, g.y, halo, halo, 0, G.tint, G.beadHaloAlpha * left);
+    sink.add('disc', g.x, g.y, mid, mid, 0, G.tint, G.beadMidAlpha * left);
+    sink.add('disc', g.x, g.y, core, core, 0, G.beadCore, G.beadCoreAlpha * left);
+    return;
+  }
   if (way !== 'A' || calm) {
     const left = t <= 1 - G.steadyFade ? 1 : clamp01((1 - t) / G.steadyFade);
     lay(G.steady, 0, (calm ? Math.min(G.steadyAlpha, G.calmAlpha) : G.steadyAlpha) * left, !calm);
@@ -93,7 +117,8 @@ export function crankGlint(book: FrameBook, way: CrankGlintWay, spin: CrankSpin,
 }
 
 /** What the draft lays, for a sheet's facts: the kept piece's breadth in L, the twinkle's and the steady glint's breadth in L, and the gap of the twinkles in ticks. */
-export function crankGlintFacts(book: FrameBook, spin: CrankSpin): { pieceL: number | null; twinkleL: number | null; steadyL: number | null; everyTicks: number; lifeTicks: number } {
+export function crankGlintFacts(book: FrameBook, spin: CrankSpin): { pieceL: number | null; twinkleL: number | null; steadyL: number | null; everyTicks: number; lifeTicks: number; beadCoreL: number | null; beadHaloL: number | null } {
   const f = book(PIECE), most = Math.min(spin.scale, 1), every = twinkleEvery(spin);
-  return { pieceL: f ? f.wL : null, twinkleL: f ? f.wL * CRANK_GLINT.twinkle * most : null, steadyL: f ? f.wL * CRANK_GLINT.steady * most : null, everyTicks: every, lifeTicks: Math.max(1, Math.floor(every * CRANK_GLINT.twinkleLife)) };
+  const core = spin.grip ? spin.grip.breadthL * CRANK_GLINT.bead * spin.scale : null;
+  return { pieceL: f ? f.wL : null, twinkleL: f ? f.wL * CRANK_GLINT.twinkle * most : null, steadyL: f ? f.wL * CRANK_GLINT.steady * most : null, everyTicks: every, lifeTicks: Math.max(1, Math.floor(every * CRANK_GLINT.twinkleLife)), beadCoreL: core, beadHaloL: core === null ? null : core * CRANK_GLINT.beadHalo };
 }

@@ -2166,8 +2166,10 @@ function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number;
  * THE PAGE FOR A SHEET, NOT BUILT, nothing of the game: `flashing` the player's word handed to the painters (absent: none, which is
  * on), `rgb` the colour the hit's own shape is laid in where a painter lays it plain (its white shape under on, and the capped shape
  * under reduced, which is on's colour: ../plan.ts, reducedHitTint); absent, as the painters lay it. `hitLays` counts those shapes.
+ * A body's `speed` (L a second) goes onto its item as the scene says it (src/contracts/world.ts l.211: 0 where it stands); absent, the
+ * item says none, as before, and a painter then lays its move (clip.ts l.216, `Absent: it walks`).
  */
-async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean; flash?: boolean }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built', hit: { flashing?: string; rgb?: number } | null = null): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number; hitLays: number }> {
+async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean; flash?: boolean; speed?: number }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built', hit: { flashing?: string; rgb?: number } | null = null): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number; hitLays: number }> {
   const bit = veteranBit();
   if (bit === 0 && bodies.some((b) => b.veteran === true)) throw new Error('the world\'s flags carry no veteran bit: no item can say a veteran');
   const ringLight = veteranRing().lightRgb, ringAs = ringLightAs(ring);
@@ -2193,7 +2195,7 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   } as unknown as WorldSink);
   const itemOf = (n: number, ox: number, oy: number): WorldItem => {
     const b = bodies[n]!;
-    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: (b.veteran === true ? bit : 0) | (b.flash === true ? FLAG.flash : 0), picture: painters[n]!.picture } as WorldItem;
+    return { kind: 'enemy', id: b.id ?? n, x: ox + b.x, y: oy + b.y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: b.facing ?? 1, look: painters[n]!.look, form: b.form, t: 0, value: 1, flags: (b.veteran === true ? bit : 0) | (b.flash === true ? FLAG.flash : 0), ...(b.speed === undefined ? {} : { speed: b.speed }), picture: painters[n]!.picture } as WorldItem;
   };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   const reach = (x: number, y: number, r: number): void => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };

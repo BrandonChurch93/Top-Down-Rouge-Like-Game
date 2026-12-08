@@ -1,0 +1,483 @@
+{
+  "sheet": "Dusk Knight - the 8 bodies of land 1 today beside the closer cut, the four windows at true size - 4598x1677.png",
+  "width": 4598,
+  "height": 1677,
+  "before": {
+    "head": "4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89",
+    "dirty": [],
+    "parts": {
+      "body-la1-ogre-knight": {
+        "pxPerL": 98.534446,
+        "closer": null,
+        "waits": true,
+        "memoryBytes": 1495040
+      },
+      "body-la1-brigand-crossbowman": {
+        "pxPerL": 98.534446,
+        "closer": null,
+        "waits": true,
+        "memoryBytes": 540672
+      },
+      "body-la1-siege-sapper": {
+        "pxPerL": 98.534446,
+        "closer": null,
+        "waits": true,
+        "memoryBytes": 309248
+      },
+      "body-la1-battering-rammer": {
+        "pxPerL": 98.534446,
+        "closer": null,
+        "waits": true,
+        "memoryBytes": 2260992
+      },
+      "body-la1-warhorn-herald": {
+        "pxPerL": 98.534446,
+        "closer": null,
+        "waits": true,
+        "memoryBytes": 765952
+      },
+      "body-la1-rookery-gargoyle": {
+        "pxPerL": 98.534446,
+        "closer": null,
+        "waits": true,
+        "memoryBytes": 425984
+      },
+      "body-la1-carrion-crow-swarm": {
+        "pxPerL": 98.534446,
+        "closer": null,
+        "waits": true,
+        "memoryBytes": 209920
+      },
+      "body-la1-camp-looter": {
+        "pxPerL": 98.534446,
+        "closer": null,
+        "waits": true,
+        "memoryBytes": 450560
+      }
+    }
+  },
+  "after": {
+    "head": "4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89",
+    "dirty": [
+      "pipeline/PICTURE-MEMORY.tsv",
+      "pipeline/art/LEVELS.tsv",
+      "pipeline/art/held.json",
+      "public/assets/la1/la1-11.webp",
+      "public/assets/la1/la1-12.webp",
+      "public/assets/la1/la1-24.webp",
+      "public/assets/la1/la1-27.webp",
+      "public/assets/la1/la1-29.webp",
+      "public/assets/la1/la1-3.webp",
+      "public/assets/la1/la1-32.webp",
+      "public/assets/la1/la1-7.webp",
+      "public/assets/la1/pack.json"
+    ],
+    "parts": {
+      "body-la1-ogre-knight": {
+        "pxPerL": 131.379261,
+        "closer": "field_zoom_start",
+        "waits": false,
+        "memoryBytes": 2703360
+      },
+      "body-la1-brigand-crossbowman": {
+        "pxPerL": 131.379261,
+        "closer": "field_zoom_start",
+        "waits": false,
+        "memoryBytes": 909312
+      },
+      "body-la1-siege-sapper": {
+        "pxPerL": 131.379261,
+        "closer": "field_zoom_start",
+        "waits": false,
+        "memoryBytes": 548864
+      },
+      "body-la1-battering-rammer": {
+        "pxPerL": 131.379261,
+        "closer": "field_zoom_start",
+        "waits": false,
+        "memoryBytes": 3964928
+      },
+      "body-la1-warhorn-herald": {
+        "pxPerL": 131.379261,
+        "closer": "field_zoom_start",
+        "waits": false,
+        "memoryBytes": 1368064
+      },
+      "body-la1-rookery-gargoyle": {
+        "pxPerL": 131.379261,
+        "closer": "field_zoom_start",
+        "waits": false,
+        "memoryBytes": 720896
+      },
+      "body-la1-carrion-crow-swarm": {
+        "pxPerL": 131.379261,
+        "closer": "field_zoom_start",
+        "waits": false,
+        "memoryBytes": 376832
+      },
+      "body-la1-camp-looter": {
+        "pxPerL": 131.379261,
+        "closer": "field_zoom_start",
+        "waits": false,
+        "memoryBytes": 778240
+      }
+    }
+  },
+  "seed": 20261202,
+  "browser": "156.0.8078.48",
+  "drawing": "software (SwiftShader)",
+  "pairs": [
+    {
+      "window": "wide",
+      "part": "body-la1-ogre-knight",
+      "width": 373,
+      "height": 170,
+      "pxPerL": 106.66666666666667,
+      "pixelsMoved": 19115,
+      "mostMoved": 95,
+      "before": "8bba2558f3e076e7282579c5cd82e3bb2532608af40aed0626ea80b72878161f",
+      "after": "b1d27fbcd2a08c88a21ca44ec35c9d9719dff42197f567f50716822449057d72"
+    },
+    {
+      "window": "wide",
+      "part": "body-la1-brigand-crossbowman",
+      "width": 246,
+      "height": 112,
+      "pxPerL": 106.66666666666667,
+      "pixelsMoved": 7284,
+      "mostMoved": 74,
+      "before": "f55ef19e8b7612a7dd3c63b077cd5c08c880dadcbe7b6da1c839c4d4a0c209f1",
+      "after": "c305b2eb980467391efc1ecd8cdf2be643e2df87a445f1f393d241da06a9eeac"
+    },
+    {
+      "window": "wide",
+      "part": "body-la1-siege-sapper",
+      "width": 254,
+      "height": 116,
+      "pxPerL": 106.66666666666667,
+      "pixelsMoved": 7546,
+      "mostMoved": 76,
+      "before": "c11c0da8725b327d7341d9c872fae000757aabfdadaab19ea1a304c8854d8cea",
+      "after": "22719855df8accda9345de5514e004cdf595ae060f481e3fa6188b0eaa395e27"
+    },
+    {
+      "window": "wide",
+      "part": "body-la1-battering-rammer",
+      "width": 359,
+      "height": 163,
+      "pxPerL": 106.66666666666667,
+      "pixelsMoved": 14676,
+      "mostMoved": 78,
+      "before": "fae34ebd2edf282edb068e1dcedd47e72c0562d6702e8b91f96bd74970f9636d",
+      "after": "52eaa37d12a0b6544973972734154a539b84e0e67dffb45d3068b651e71bde07"
+    },
+    {
+      "window": "wide",
+      "part": "body-la1-warhorn-herald",
+      "width": 370,
+      "height": 168,
+      "pxPerL": 106.66666666666667,
+      "pixelsMoved": 9281,
+      "mostMoved": 66,
+      "before": "8455620ebffef778789492e2fa474bd422e249593b5ea4215d7a6df4940a5d22",
+      "after": "d006fa527db50c2e785e459f204c0b23d0a6f2ad5cc8feb16764e3f1dabf4ac7"
+    },
+    {
+      "window": "wide",
+      "part": "body-la1-rookery-gargoyle",
+      "width": 447,
+      "height": 203,
+      "pxPerL": 106.66666666666667,
+      "pixelsMoved": 6814,
+      "mostMoved": 46,
+      "before": "d15edd7b26d12fb18943d880e5cbc905382d5a302ccbf57a0a16cc8402df7998",
+      "after": "e251bbec7a74707298b7eab096dd28d3da34a8976f47faac6b3eafd072febb78"
+    },
+    {
+      "window": "wide",
+      "part": "body-la1-carrion-crow-swarm",
+      "width": 255,
+      "height": 116,
+      "pxPerL": 106.66666666666667,
+      "pixelsMoved": 4970,
+      "mostMoved": 51,
+      "before": "4299fc6d4e9a4e71567236ef5ef73ed2ffdf0c45261e876d1c24f5bd372f0635",
+      "after": "8df3024f718782643f32c097205f99654daf55f1dc7db30d283ffa89c2c6545b"
+    },
+    {
+      "window": "wide",
+      "part": "body-la1-camp-looter",
+      "width": 269,
+      "height": 122,
+      "pxPerL": 106.66666666666667,
+      "pixelsMoved": 6935,
+      "mostMoved": 66,
+      "before": "e0ddf9898216be6254f6108097f70d70550247e5fda172047b25f10e793de98b",
+      "after": "ff3697d3df0b299a71f2d29169d15e89923e1c9b1470d2868ce0cd191d21192d"
+    },
+    {
+      "window": "ipad",
+      "part": "body-la1-ogre-knight",
+      "width": 460,
+      "height": 209,
+      "pxPerL": 131.37926125559483,
+      "pixelsMoved": 28898,
+      "mostMoved": 66,
+      "before": "1a9531ca8858a71196d774d28aa7f5223928b02f5dcdf617e8b113dddc5a0c9f",
+      "after": "b7b5cc2fc766026567c7a45763d1a623f2a0b70348d058ee2bd5627c8ac915ae"
+    },
+    {
+      "window": "ipad",
+      "part": "body-la1-brigand-crossbowman",
+      "width": 303,
+      "height": 138,
+      "pxPerL": 131.37926125559483,
+      "pixelsMoved": 11077,
+      "mostMoved": 75,
+      "before": "a938f4ced4fba13b708312524cfaa37be90f653735d1e7699321387f15dc8ef8",
+      "after": "6c29d4c0eb72fa5ce6ec10805038c8487ef10926ae19be2a17af9db83b9269da"
+    },
+    {
+      "window": "ipad",
+      "part": "body-la1-siege-sapper",
+      "width": 312,
+      "height": 142,
+      "pxPerL": 131.37926125559483,
+      "pixelsMoved": 11409,
+      "mostMoved": 64,
+      "before": "97d5ef8ce37fb5e240d8ee1f1338ae8d09bf6abf403c885948dd91ffbb10762e",
+      "after": "1b191fb3d81d7225d2cda5759b34adcc442f015342217c246a9d4769319a0366"
+    },
+    {
+      "window": "ipad",
+      "part": "body-la1-battering-rammer",
+      "width": 442,
+      "height": 201,
+      "pxPerL": 131.37926125559483,
+      "pixelsMoved": 22038,
+      "mostMoved": 62,
+      "before": "eab2685098636c7ed231df15e5ffe2329fd0fc2297f753e220c392c09b5f2d3b",
+      "after": "547ce9ba8a75c868e77ac23dd94c607c94d860934f6ffa3b109cd4dfe9e25c03"
+    },
+    {
+      "window": "ipad",
+      "part": "body-la1-warhorn-herald",
+      "width": 455,
+      "height": 207,
+      "pxPerL": 131.37926125559483,
+      "pixelsMoved": 14090,
+      "mostMoved": 74,
+      "before": "9f67bd84cf1e14c6827b0109c416f7e3b444b2ffff66c2e434cc8b2cdbbe0663",
+      "after": "f21bf7a3bb948015e0c3a94e77e7ff647442650e9008098486547aa5d9446d88"
+    },
+    {
+      "window": "ipad",
+      "part": "body-la1-rookery-gargoyle",
+      "width": 550,
+      "height": 250,
+      "pxPerL": 131.37926125559483,
+      "pixelsMoved": 10346,
+      "mostMoved": 46,
+      "before": "d82b761438d1e68895e43eda9a7bd546752ba9aa8b53ddedb428c0aa4b98f302",
+      "after": "5d82ab7e7afda7c4019dd1242b9c80adfdb6de8ff73ee78e4789ae4e85aec2d1"
+    },
+    {
+      "window": "ipad",
+      "part": "body-la1-carrion-crow-swarm",
+      "width": 314,
+      "height": 143,
+      "pxPerL": 131.37926125559483,
+      "pixelsMoved": 7559,
+      "mostMoved": 41,
+      "before": "df04ced665fdbfcd81463a5f3c26a18ed6785a2f2dade1b6a8edec97e10950c2",
+      "after": "14ddcf5c12a90ddbc6f25efdab6fcf70ca3ef2ddbed2e5c50b1c34858ec9486e"
+    },
+    {
+      "window": "ipad",
+      "part": "body-la1-camp-looter",
+      "width": 331,
+      "height": 151,
+      "pxPerL": 131.37926125559483,
+      "pixelsMoved": 10500,
+      "mostMoved": 62,
+      "before": "ef5beac7246c27f7574db05169397a5a2410d8f93523e36b44465af2ad441737",
+      "after": "8aabb4eeefd1c13ab1e64481a26169c32d692d8bf916df7b7d7b5a6c68782560"
+    },
+    {
+      "window": "phoneUpright",
+      "part": "body-la1-ogre-knight",
+      "width": 450,
+      "height": 205,
+      "pxPerL": 128.5889229720473,
+      "pixelsMoved": 27748,
+      "mostMoved": 70,
+      "before": "5df5acb866008290bd79e1cf7a4bb531fd2f471b3d4981d2fd690727b4cdeeaf",
+      "after": "e0a0fdbf3d455294b483fc8fd1c1bba48840685418233ad63717454cbeb5fa95"
+    },
+    {
+      "window": "phoneUpright",
+      "part": "body-la1-brigand-crossbowman",
+      "width": 297,
+      "height": 135,
+      "pxPerL": 128.5889229720473,
+      "pixelsMoved": 10613,
+      "mostMoved": 87,
+      "before": "de7a8012e15097a5de08a08dda79e032294cbffc106b8d439f87210847a3223d",
+      "after": "16f9ad4a09cdfc7443fbd6209080fea45aaf7ed2dd50de255a7b237437599e03"
+    },
+    {
+      "window": "phoneUpright",
+      "part": "body-la1-siege-sapper",
+      "width": 306,
+      "height": 139,
+      "pxPerL": 128.5889229720473,
+      "pixelsMoved": 10940,
+      "mostMoved": 82,
+      "before": "90bda1e5f553278202363776a45956e0bf7b4ffeb3d66a657aa3bf0884745768",
+      "after": "83105ea0f525a67d863d249f0293450671d417f045662fc7981022047181b1da"
+    },
+    {
+      "window": "phoneUpright",
+      "part": "body-la1-battering-rammer",
+      "width": 433,
+      "height": 197,
+      "pxPerL": 128.5889229720473,
+      "pixelsMoved": 21314,
+      "mostMoved": 67,
+      "before": "fd58862ae0226adaef453730772506986ec275e69ae8c7e0c5967696883544ff",
+      "after": "417d5eb7c94163f4bc46717efbe0ca15d96c680a970d5494c4b91b56405b0160"
+    },
+    {
+      "window": "phoneUpright",
+      "part": "body-la1-warhorn-herald",
+      "width": 446,
+      "height": 203,
+      "pxPerL": 128.5889229720473,
+      "pixelsMoved": 13463,
+      "mostMoved": 62,
+      "before": "88905f6934e6b914afc4d74adeff3b962593d9a8ddc90d7ad693ce7a64ed1f8a",
+      "after": "1448b48cd1dc18087249204fd4ccbba28bf3b6314789f6a19ccdae23ea5e2844"
+    },
+    {
+      "window": "phoneUpright",
+      "part": "body-la1-rookery-gargoyle",
+      "width": 539,
+      "height": 245,
+      "pxPerL": 128.5889229720473,
+      "pixelsMoved": 9908,
+      "mostMoved": 62,
+      "before": "5ab064c622249618b3733de353fe8323dc8765db58c2d94c36c6b6cb8e47a93c",
+      "after": "64504b9260ffe36357a2ec2e79d2172eaa4ea073b9d25fdb912cf5859989a844"
+    },
+    {
+      "window": "phoneUpright",
+      "part": "body-la1-carrion-crow-swarm",
+      "width": 308,
+      "height": 140,
+      "pxPerL": 128.5889229720473,
+      "pixelsMoved": 7272,
+      "mostMoved": 43,
+      "before": "21251c5ea7ab795aade9a85339c3aabaee2c64ddec0ac3540f54b1c71f1e5523",
+      "after": "150d5820e18717d9e90320ddb1c5aafd7d811c5876059f946a07e3c39c3a4337"
+    },
+    {
+      "window": "phoneUpright",
+      "part": "body-la1-camp-looter",
+      "width": 324,
+      "height": 147,
+      "pxPerL": 128.5889229720473,
+      "pixelsMoved": 10095,
+      "mostMoved": 79,
+      "before": "5874f6dfe93432889f0e7430b813257aaa34e371ff27485393d2b510fc7dc7f7",
+      "after": "a088064e58e6d496be008fabfb7afa35f8f39a55189f0497c5595a9b36c6f1f3"
+    },
+    {
+      "window": "phoneSideways",
+      "part": "body-la1-ogre-knight",
+      "width": 450,
+      "height": 205,
+      "pxPerL": 128.58892297204727,
+      "pixelsMoved": 27748,
+      "mostMoved": 70,
+      "before": "5df5acb866008290bd79e1cf7a4bb531fd2f471b3d4981d2fd690727b4cdeeaf",
+      "after": "e0a0fdbf3d455294b483fc8fd1c1bba48840685418233ad63717454cbeb5fa95"
+    },
+    {
+      "window": "phoneSideways",
+      "part": "body-la1-brigand-crossbowman",
+      "width": 297,
+      "height": 135,
+      "pxPerL": 128.58892297204727,
+      "pixelsMoved": 10613,
+      "mostMoved": 87,
+      "before": "de7a8012e15097a5de08a08dda79e032294cbffc106b8d439f87210847a3223d",
+      "after": "16f9ad4a09cdfc7443fbd6209080fea45aaf7ed2dd50de255a7b237437599e03"
+    },
+    {
+      "window": "phoneSideways",
+      "part": "body-la1-siege-sapper",
+      "width": 306,
+      "height": 139,
+      "pxPerL": 128.58892297204727,
+      "pixelsMoved": 10940,
+      "mostMoved": 82,
+      "before": "90bda1e5f553278202363776a45956e0bf7b4ffeb3d66a657aa3bf0884745768",
+      "after": "83105ea0f525a67d863d249f0293450671d417f045662fc7981022047181b1da"
+    },
+    {
+      "window": "phoneSideways",
+      "part": "body-la1-battering-rammer",
+      "width": 433,
+      "height": 197,
+      "pxPerL": 128.58892297204727,
+      "pixelsMoved": 21314,
+      "mostMoved": 67,
+      "before": "fd58862ae0226adaef453730772506986ec275e69ae8c7e0c5967696883544ff",
+      "after": "417d5eb7c94163f4bc46717efbe0ca15d96c680a970d5494c4b91b56405b0160"
+    },
+    {
+      "window": "phoneSideways",
+      "part": "body-la1-warhorn-herald",
+      "width": 446,
+      "height": 203,
+      "pxPerL": 128.58892297204727,
+      "pixelsMoved": 13463,
+      "mostMoved": 62,
+      "before": "88905f6934e6b914afc4d74adeff3b962593d9a8ddc90d7ad693ce7a64ed1f8a",
+      "after": "1448b48cd1dc18087249204fd4ccbba28bf3b6314789f6a19ccdae23ea5e2844"
+    },
+    {
+      "window": "phoneSideways",
+      "part": "body-la1-rookery-gargoyle",
+      "width": 539,
+      "height": 245,
+      "pxPerL": 128.58892297204727,
+      "pixelsMoved": 9908,
+      "mostMoved": 62,
+      "before": "5ab064c622249618b3733de353fe8323dc8765db58c2d94c36c6b6cb8e47a93c",
+      "after": "64504b9260ffe36357a2ec2e79d2172eaa4ea073b9d25fdb912cf5859989a844"
+    },
+    {
+      "window": "phoneSideways",
+      "part": "body-la1-carrion-crow-swarm",
+      "width": 308,
+      "height": 140,
+      "pxPerL": 128.58892297204727,
+      "pixelsMoved": 7272,
+      "mostMoved": 43,
+      "before": "21251c5ea7ab795aade9a85339c3aabaee2c64ddec0ac3540f54b1c71f1e5523",
+      "after": "150d5820e18717d9e90320ddb1c5aafd7d811c5876059f946a07e3c39c3a4337"
+    },
+    {
+      "window": "phoneSideways",
+      "part": "body-la1-camp-looter",
+      "width": 324,
+      "height": 147,
+      "pxPerL": 128.58892297204727,
+      "pixelsMoved": 10095,
+      "mostMoved": 79,
+      "before": "5874f6dfe93432889f0e7430b813257aaa34e371ff27485393d2b510fc7dc7f7",
+      "after": "a088064e58e6d496be008fabfb7afa35f8f39a55189f0497c5595a9b36c6f1f3"
+    }
+  ]
+}
