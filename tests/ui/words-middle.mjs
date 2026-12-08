@@ -287,3 +287,14 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
 }
 
 export const OFF = OFF_PX;
+
+// A WORD THE SCREEN SHOWN BETWEEN HOLDS TOO. The page's painter keeps a word made for one screen for the next that shows the same word (src/ui/paint.ts
+// `wordLabel`: by its text, size, weight, colour and so on, wherever it stands). The measure in the page draws a look with its words and again without; a
+// word kept from the screen shown between the two is not drawn anew, so it stands in both pictures and its ink is not read. A STAND-IN: says nothing yet.
+/** What two words are one by, to this check: wider than the painter's own label, so that no kept word is missed. */
+export const wordKey = () => '';
+/** The words of a look (their places in `items`) that the screen `other` holds too. */
+export function sharedWords(items, other) { return items === other ? [] : []; }
+/** Of the screens that may be shown between, the one that holds the fewest words of the look, the first of equals: its place and the look's words it holds. */
+export function pickBetween(items, candidates) { return { at: 0, shared: sharedWords(items, candidates[0]) }; }
+

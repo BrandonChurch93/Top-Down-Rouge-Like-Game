@@ -7,7 +7,7 @@
 // Every number below is the test's own (a made look's boxes and rows), none of the game's; the words are no words of the game.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { OFF, judge } from './words-middle.mjs';
+import { OFF, judge, pickBetween, sharedWords } from './words-middle.mjs';
 import { HAIR_PX, seatIn, type SeatOf } from '../../src/ui/seat';
 
 /** The time limit of each test here, in milliseconds: they read the kit's register, the table of the plates' edges and the carried layouts' folders. */
@@ -439,6 +439,64 @@ describe('the verdict of a word the kit seats, across', () => {
     const rows = rowsOf(seatedAt((laid.from + END) / 2 - LETTERS / 2, undefined, ITS_ICON, PLATE)).rows as (Row & { places: Record<string, number> })[];
     expect(SEAT.on).not.toContain(PLATE);
     expect(rows.map((r) => 'seat' in r.places)).toEqual([false]);
+  }, LIMIT_MS);
+});
+
+describe('a word the screen shown between holds too', () => {
+  /** A word with no ink read: it stood alike in the picture with the words and in the picture without. */
+  const unreadWord = (text: string, x = 200) => { const made = word(text, MIDDLE - BODY / 2, MIDDLE + BODY / 2, 0, x); return { item: made.item, ink: { none: true } as unknown as typeof made.ink }; };
+  const readWord = (text: string, x = 200) => word(text, MIDDLE - BODY / 2, MIDDLE + BODY / 2, 0, x);
+  const elsewhere = (text: string, more: Record<string, unknown> = {}) => ({ ...readWord(text, 0).item, ...more });
+  const judged = (things: Parameters<typeof look>[0], between?: unknown[]) => judge({ ...look(things), between }, register, edges) as { rows: Row[]; aside: Record<string, number>; unread?: { text: string }[] };
+  const NOT_READ = 'not read: the screen shown between holds the same word';
+  const NO_INK = 'no ink found';
+
+  it('names the words of a look that the other screen holds with the same text, size and weight, wherever they stand there, and no other', () => {
+    const things = [piece(PLATE, BOX), readWord('ABC'), readWord('DEF'), readWord('GHI')];
+    const other = [elsewhere('ABC'), elsewhere('DEF', { sizePx: SIZE + 1 }), elsewhere('GHI', { weight: 400 }), piece(PLATE, BOX)];
+    expect(sharedWords(look(things).items, other)).toEqual([1]);
+  }, LIMIT_MS);
+
+  it('names no word where the other screen holds none of the look, and none for a thing that is no word', () => {
+    const things = [piece(PLATE, BOX), readWord('ABC')];
+    expect(sharedWords(look(things).items, [elsewhere('XYZ'), piece(PLATE, BOX)])).toEqual([]);
+    expect(sharedWords(look(things).items, [])).toEqual([]);
+  }, LIMIT_MS);
+
+  it('picks, of the screens that may be shown between, the one that holds the fewest words of the look, the first of equals', () => {
+    const items = look([piece(PLATE, BOX), readWord('ABC'), readWord('DEF')]).items;
+    const both = [elsewhere('ABC'), elsewhere('DEF')];
+    const one = [elsewhere('DEF')];
+    const none = [elsewhere('XYZ')];
+    expect(pickBetween(items, [both, one])).toEqual({ at: 1, shared: [2] });
+    expect(pickBetween(items, [both, one, none, [elsewhere('UVW')]])).toEqual({ at: 2, shared: [] });
+    expect(pickBetween(items, [one, [elsewhere('ABC')]])).toEqual({ at: 0, shared: [2] });
+  }, LIMIT_MS);
+
+  it('a word with no ink that the screen between holds too is set aside as not read, and told', () => {
+    const got = judged([piece(PLATE, BOX), unreadWord('ABC')], [elsewhere('ABC')]);
+    expect(got.aside).toEqual({ [NOT_READ]: 1 });
+    expect(got.unread?.map((u) => u.text)).toEqual(['ABC']);
+    expect(got.rows.filter((r) => r.judged)).toEqual([]);
+  }, LIMIT_MS);
+
+  it('a word with no ink that the screen between does not hold is set aside as before, and not told as not read', () => {
+    const got = judged([piece(PLATE, BOX), unreadWord('ABC')], [elsewhere('XYZ')]);
+    expect(got.aside).toEqual({ [NO_INK]: 1 });
+    expect(got.unread).toEqual([]);
+    expect(judged([piece(PLATE, BOX), unreadWord('ABC')]).unread).toEqual([]);
+  }, LIMIT_MS);
+
+  it('a word whose ink was read is judged as any other though the screen between holds it too', () => {
+    const got = judged([piece(PLATE, BOX), readWord('ABC')], [elsewhere('ABC')]);
+    expect(got.rows.map((r) => [r.judged, r.off])).toEqual([[true, false]]);
+    expect(got.unread).toEqual([]);
+  }, LIMIT_MS);
+
+  it('a word with no ink under a shade that the screen between holds too is not read, not too dim to read', () => {
+    const got = judged([piece(PLATE, BOX), unreadWord('ABC'), SHADE], [elsewhere('ABC')]);
+    expect(got.aside).toEqual({ [NOT_READ]: 1 });
+    expect(got.unread?.map((u) => u.text)).toEqual(['ABC']);
   }, LIMIT_MS);
 });
 
