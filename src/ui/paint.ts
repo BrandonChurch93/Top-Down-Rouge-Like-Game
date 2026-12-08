@@ -1404,6 +1404,14 @@ export class ScreenPainter {
     if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); } else spillWords(IDLE_WORDS_BYTES);
   }
 
+  /** A word that lies idle under a label, taken out of where it lay; none where none lies. */
+  protected idle(label: string): Text | undefined {
+    return this.pool.get(label)?.pop();
+  }
+
+  /** WHAT IS MADE AHEAD OF A SCREEN (O1894): not built in this rev, the red of tests/ui/paint-ahead.test.ts. */
+  ahead(_composed: Composed | null, _draw: () => void = () => undefined): void { /* the red's stand-in: nothing is made ahead */ }
+
   /**
    * Seat a guest at a depth: from the next screen laid, `layer` stands in the picture where the composed
    * screen names the depth `depth` (before everything laid at it), straight on the painter's root, under no
@@ -2093,7 +2101,7 @@ export class ScreenPainter {
     const bands = litBands(runs, { lines: laid.lines, wide, left, lineHeight: laid.lineHeight, spacing: style.letterSpacing, pad: room, width: laid.width + room * 2, height: laid.height + room * 2 })
       .map((band) => ({ x: text.x + (band.x - room) * fit, y: text.y + (band.y - room) * fit, width: band.width * fit, height: band.height * fit }));
     const label = JSON.stringify([text.label, 'lit', lit.color.color]);
-    let copy = this.pool.get(label)?.pop();
+    let copy = this.idle(label);
     if (!copy) {
       const inLit = style.clone();
       inLit.fill = lit.color.color;
@@ -2111,7 +2119,7 @@ export class ScreenPainter {
     const { wrap, spacing, drawn } = layingOf(item);
     const face = this.kit.face();
     const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, spacing]);
-    let text = this.pool.get(label)?.pop();
+    let text = this.idle(label);
     if (!text) {
       const soft = softOf(shadow, item.sizePx);
       text = new Text({
@@ -2159,7 +2167,7 @@ export class ScreenPainter {
     // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
     const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
     const label = wordLabel(item, face);
-    let text = this.pool.get(label)?.pop();
+    let text = this.idle(label);
     if (!text) {
       const style = new TextStyle({
         fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
