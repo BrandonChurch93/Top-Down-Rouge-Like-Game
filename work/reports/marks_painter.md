@@ -29,16 +29,35 @@ MEASURED on 69633c46aed98bd264283ce2037b6d4a7116b640, each run alone, niced, not
   (184 s). MARKS 118: 196 files, 3,394 passed: 2 files and 48 clauses more, all of the marks' own.
 - tsc exit 0; build exit 0. Free space 9.7 GB.
 - the trailer check over d84a114e..HEAD: 40 commits, none without the trailer, the merge included.
-- NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT Dec 6); any ride; any film; no still was
-  made on the merged tree (the sheets of MARKS 120 are of e1d9393a, before the merge: the game's files of
-  the marks are the same, the scene's are main's: a still of the merged tree is NOT DONE).
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT Dec 6); any ride; any film.
+
+THE SHEETS OF THE MERGED TREE (added 5:19 PM MT, clock read; rev 2 of this hand-in: two pictures and this
+section alone over 3bac853906f80fc682f5d096bdac51ea1fabec7c, no code). The row I named in the mail of
+5:11 PM. The stills of MARKS 120's sheets are NOT one scene with the merged tree's (the script refused:
+main's scene draws the lay's picture with the listing not laid otherwise in 69 pixels on the computer and
+106 on the upright phone, by 1 of 255 each: my scratch read of step 0). So both sides were made anew, the
+same walk of 12 steps (dev/edge-still.mjs --walk 12, EDGE_LAY, HELD): BEFORE on MARKS 118's tree e161af19
+(checked out detached, the branch taken back after, git status clean), AFTER on 3bac8539.
+- assets-src/marks/proof/Dusk Knight - marks 122 the single pixels where the lines of a cut ring are laid,
+  marks 118 beside marks 122, computer, HELD - 1632x1726.png; the same, upright phone, HELD - 1936x1871.png.
+- The script PROVED before it wrote: one scene; the steps shown differ as built (computer 92, 43, 228 px;
+  upright phone 138, 73, 323 px); the counts differ.
+- MEASURED by it: stray pixels computer 431 over 12 steps -> 0; upright phone 807 -> 0. The price: 506 and
+  653 pixels, 60 / 62 of them holes of before closed, 84 / 75 moved by more than a quarter of the scale:
+  the figures of MARKS 120's sheets, to the pixel.
+- LOOKED AT at true size in crops of at most 1000 px: the phone's rows of steps 0 and 6 whole (the two not
+  looked at for MARKS 120) and the computer's head. NOT LOOKED AT: the phone's head and its row of step 11,
+  the computer's three rows (about two thirds of the two sheets). Red and blue on the maps read by pixel on
+  every row of both: red before 1,065 to 2,070 px a row, none after; blue 55, 9, 190 and 67, 7, 254.
+- A fresh eye (kit/FAULTS.md): before and after read as one picture at true size; nothing new named.
+  Software drawer: the GPU is UNKNOWN.
 
 THE ONE LINE FOR kit/REQUESTS.md (the lead's pen; the cheaper way of MARKS 120's Q1, not built, not
 needed by this sha): "marks_painter asks of the scene builder: the scene's shape `fade` takes the strength
 of its weak end too, so a fading run that does not end in nothing is ONE part, not a flat box under a
 fading one (MARKS 120: about half the parts of a cut ring's fade back)."
 
-NOT DONE: a still of the merged tree; the rows of MARKS 120's and 121's lists; all older rows.
+NOT DONE: the rows of MARKS 120's and 121's lists; all older rows. LOGGED, no order to me: the kit builder's pass-on of 5:12 PM MT (row O1755, the five status marks over a foe): mine or the effects painter's is the lead's word.
 TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,461 at the writing. PICKS: 0 new.
 
 ## MARKS 121: LAW 3 HELD ON A LANE'S ROUND ENDS AND ROUND CORNERS; A TEST ALONE; DEV ALONE (Dec 7, 2026; written 5:05 PM MT, clock read)
