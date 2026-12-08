@@ -4,6 +4,78 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LOCK ROW OVER KIT 111, THE LOCK'S NAME WRITTEN WHOLE (Dec 7, 2026, 9:55 PM MT, clock read)
+
+The lead's word of Dec 7, 9:13 PM ("lay the lock row over KIT 111 47a91497697640e229a99741638134bf044febec with
+870eabb6 merged (no rebase, no force), red first, a sheet first"; "YES your pick: the name of the lock written whole
+in chest.ts, in the sha of the lock row"). Branch `agent/screens-2-chest-show`.
+
+THE SHAS, over 870eabb636a9b73b3a360d25338a0326bab26935 (the parchment row, taken for the round after):
+- bf914dd1f66a5e713da9443a90eea9e08b432107: the merge of KIT 111 47a91497697640e229a99741638134bf044febec, fetched
+  by its full sha, no conflict, 383 paths from the kit's side, none of them under my folders.
+- 69042cf9eaf667df3a5ca9210f4038f30e2df5f0, RED: `tests/ui/binders/chest-show.test.ts`, one new case, "the lock's
+  cut is named whole where the binder writes it, so a watch that reads the code for whole names sees it". MEASURED
+  (run again after the list, with the binder of that sha): 1 failed, 12 passed of 13; "well.art.chosen.lock stands whole
+  between quotes in src/ui/binders/chest.ts: expected false to be true". The name is read from the kit's register,
+  not typed in the test.
+- a854296066a2d95365a1fb8f9dc3b35a4e6c7f0f, GREEN: `src/ui/binders/chest.ts`, one line: the lock's cut is a
+  constant with the name whole (`LOCK_WELL`), in the place of the name built from the chosen well's. Nothing else
+  of the binder moves: `layLockWell` lays the same cut on the same tile.
+
+WHY IT MATTERS: the kit's `tests/world/kit/ui_kit.let_go.test.ts` reads src for whole names to know which pieces
+the code lays; a name put together at run time is one it cannot see, and the lock's piece would read as asked by
+nobody.
+
+WHAT THE KIT NOW HOLDS FOR IT (READ in the committed `public/assets/ui/kit/register.json` of the merge):
+`well.art.chosen.lock`, kit/well.art.chosen.lock.png, 400 x 383, well [7, 9, 7, 9], held for a ride, not approved.
+
+MEASURED on the tree of a854296066 (Dec 7, 9:20 PM to 9:54 PM):
+- The list (tests/ui, tests/tools/git-reads, tests/tools/parts-screens, tests/world/kit, 17 files and one folder of tests/app,
+  tests/doorways/mount-won-hold, tests/sim/cards, tests/sim/chests): 354 files: 351 passed, 2 failed, 1 skipped;
+  4260 tests: 4229 passed, 3 failed, 23 expected fail, 5 skipped; 1867 s.
+- THE THREE REDS, BY NAME, none in a file of mine:
+  1. tests/tools/parts-screens.test.ts "the committed table is what is read here" (1): parts/SCREENS.md is not
+     made again by me, the lead's ruling of 12:10 AM Dec 7. The chest's row would read 156 carried files where the
+     committed table says 144.
+  2. tests/ui/boss-name-wide.test.ts "the table of the clear room is the carry's: by window the least room a
+     carried plate of one line keeps between its sample's end and its inner rim, and every such plate is the
+     rule's width to half a unit" (1): "expected { computer: 11.7, ipad: 8.5, ... } to deeply equal { computer:
+     22.6, ipad: 16, ... }".
+  3. tests/ui/boss-name-wide.test.ts "a wider name stands on two lines on a plate as wide as the bar and one line
+     higher, on every window" (1): "expected 1 to be 4".
+  2 and 3 COME WITH KIT 111, not with my row: they were green on the parchment row's tree (0ce64163), and the kit
+  builder's report on this tree (work/reports/kit_builder.md, "KNOWN RED, NOT MINE TO CURE") names the same two
+  with the same words: KIT 111 moves the boss's name plate (`src/ui/part-edges.json`, plate.boss_name 1674 wide to
+  1021 wide) and the third screens helper's table `src/ui/name-plates.json` is made for the old ends. His report
+  says KIT 111 "must land together with" the helper's rows. Neither file is mine.
+- GREEN NOW, red on the parchment row's tree: tests/world/kit/ui_kit.lay.test.ts (40 passed) and
+  tests/world/kit/ui_kit.test.ts (29 passed), over the kit's own committed pack. Every file of tests/world/kit
+  passed (43 files).
+- `npx tsc --noEmit -p .` 0; `node tools/plan-values.mjs --check` 0; `npm run build` 0 (dist 997 files,
+  154917250 bytes); `node src/ui/carry-layouts.mjs --check` 0 (1080 layouts, 0 copies differ).
+- No whole `npm test` (the lead's rule of the disk). Free disk 6.5 GB.
+
+THE SHEET (a scratch script, not committed; `/tmp/one/sheets/lock-before-after.jpg`, 3786 x 1744, mailed): eight
+stills at true size, the four windows, before over after, three items at Text 100 at the step where the last
+lock is near its end. BEFORE is this same tree with the one line that lays the lock's cut taken out by the dev
+server, so the tile wears the menus' large well; AFTER is the tree as committed. The script proves by sha256 of
+the pixels that no two of the eight are alike. STATED (my probe, no test holds these): pixels that differ / the
+most a pixel differs by (of 255) / pixels that differ by more than 16: computer 65059 / 42 / 3569; iPad 90751 /
+43 / 3164; upright phone 94743 / 43 / 2648; sideways phone 77228 / 45 / 4495. The differences lie in the tiles'
+rims alone; to the eye the tiles look alike at this size, which is what a cut made for the size should give.
+The page threw nothing on any of the eight runs.
+
+KIT 112 (07a3155bc6a9ecb6399baf12708e173564d04b33, card.frame.default floor_inset_pt 3.3 to 4.77), the lead's
+ask of 9:35 PM, answered by one line: my parchment row does not read that number. READ on this tree: `chest.ts`
+names no `floor_inset_pt`; no file of src/ui/layouts/chest names `card.frame.default`; a Treasure card's frame is
+`card.frame.dark` and its parchment is the file's own element. Not merged here; no still made.
+
+MANIFEST not moved by me. No picture, no layout, no carry and no asked_by moved by me. `src/ui/item-ink.json`
+not touched. PICKS: none new (the name whole is the lead's YES).
+
+NOT DONE: the cures of ROW 3 (Victory) and ROW 1 (a) to (d) wait on the lead's look; the six parts of 8:30 PM
+are not looked at yet; the lid behind the middle card on the computer at Text 100 stands, nothing built for it.
+
 ## THE SUMMARY'S PARCHMENT AS TALL AS ITS WORDS (Dec 7, 2026, 9:01 PM MT, clock read)
 
 The lead's row of Dec 7, 8:06 PM ("the summarys parchment is yours, as a row red first ... The cure is your
