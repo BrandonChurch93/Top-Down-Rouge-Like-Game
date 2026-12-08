@@ -9,7 +9,6 @@ import { buildData, firstRideStart, levelId, ticksOf, viewOf, VIEW_UNITS_PER_L }
 import type { LevelId } from '../../src/sim/contract/index';
 import { barKindAhead, barKindOf, bossBarFile, hudRowShare, hudTopShare, hudTopShareOf, stripBottomPx } from '../../src/ui/hud-top';
 import type { LayoutFile } from '../../src/ui/layouts';
-import { chipPx, rowFootPx } from '../../src/ui/status-row'; // O2008: the growth of the strip, read by name
 import { layoutWindow, pinnedRect, textScales } from '../../src/ui/window-rule';
 import type { Pin, WindowLayout } from '../../src/ui/window-rule';
 import { makeCore, quietField, SEED, WINDOW_NAMES, windowOf } from '../app/helpers';
@@ -46,8 +45,8 @@ describe('the top HUD strip', () => {
       const row = stripBottomPx(file, lay, ['row']) / lay.heightPx;
       const boss = stripBottomPx(file, lay, ['row', 'boss']) / lay.heightPx;
       const all = stripBottomPx(file, lay, ['row', 'boss', 'slots']) / lay.heightPx;
-      expect(hudTopShare(lay, BASE)).toBe(rowFootPx(stripBottomPx(file, lay, ['row', 'boss']), chipPx(lay)) / lay.heightPx); // O2008 (the lead, Dec 8, 2026, 3:31 AM and 5:48 AM MT): the strip grows by the row of status marks under the foot of the block.
-      expect(hudTopShareOf(windowOf(name), BASE)).toBe(rowFootPx(stripBottomPx(file, lay, ['row', 'boss']), chipPx(lay)) / lay.heightPx); // O2008 (the lead, Dec 8, 2026, 3:31 AM and 5:48 AM MT): the strip grows by the row of status marks under the foot of the block.
+      expect(hudTopShare(lay, BASE)).toBe(boss);
+      expect(hudTopShareOf(windowOf(name), BASE)).toBe(boss);
       expect(hudRowShare(lay, BASE)).toBe(row);
       expect(row).toBeGreaterThan(0);
       expect(boss).toBeGreaterThan(row);
@@ -71,7 +70,7 @@ describe('the top HUD strip', () => {
       expect(want.hudTop).toBeGreaterThan(0);
       // The value sent is the boss's block as composed: the row with the boss's bar and its name plate.
       const laid = layoutWindow(win);
-      expect(want.hudTop).toBe((rowFootPx(stripBottomPx(bossBarFile(laid, BASE), laid, ['row', 'boss']), chipPx(laid)) / laid.heightPx) * want.h); // O2008 (the lead, Dec 8, 2026, 3:31 AM and 5:48 AM MT): the strip grows by the row of status marks under the foot of the block.
+      expect(want.hudTop).toBe((stripBottomPx(bossBarFile(laid, BASE), laid, ['row', 'boss']) / laid.heightPx) * want.h);
       expect(want.hudTop).toBeGreaterThan((hudRowShare(laid, BASE)) * want.h);
       // The strip stands in the base as sent; the HUD's parts over the field stand beside it (tests/ui/hud-over.test.ts),
       // and the foot of their tray (tests/ui/hud-tray.test.ts).
@@ -125,11 +124,11 @@ describe('the top HUD strip, one number per window per kind of bar', () => {
         expect(notches).toBeGreaterThan(0);
         // The number: the lowest of the block, the notches and the caption's box.
         const lowest = Math.max(block, notches, caption);
-        expect(hudTopShare(lay, pct, 'captioned')).toBe(rowFootPx(lowest, chipPx(lay)) / lay.heightPx); // O2008 (the lead, Dec 8, 2026, 3:31 AM and 5:48 AM MT): the strip grows by the row of status marks under the foot of the block.
+        expect(hudTopShare(lay, pct, 'captioned')).toBe(lowest / lay.heightPx);
         expect(hudTopShare(lay, pct, 'captioned')).toBeGreaterThan(hudTopShare(lay, pct, 'bar'));
         expect(hudTopShare(lay, pct, 'captioned')).toBeLessThan(PCT / PCT);
         // The plain bar's number and the row alone are what they were: read on the plain bar's layout.
-        expect(hudTopShare(lay, pct)).toBe(rowFootPx(stripBottomPx(plain, lay, ['row', 'boss']), chipPx(lay)) / lay.heightPx); // O2008 (the lead, Dec 8, 2026, 3:31 AM and 5:48 AM MT): the strip grows by the row of status marks under the foot of the block.
+        expect(hudTopShare(lay, pct)).toBe(stripBottomPx(plain, lay, ['row', 'boss']) / lay.heightPx);
         expect(hudTopShare(lay, pct, 'bar')).toBe(hudTopShare(lay, pct));
         // The row alone is the same under either bar: the caption and the notches are of the block, not of the row.
         expect(stripBottomPx(captioned, lay, ['row'])).toBe(stripBottomPx(plain, lay, ['row']));

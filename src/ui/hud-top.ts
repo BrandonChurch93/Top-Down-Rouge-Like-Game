@@ -11,7 +11,6 @@ import { hudOverGround, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contrac
 import type { HudRect, InputBody, SimData, State, ViewSize } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { heldLayout, layoutPath, layoutPathsOf, layoutsOf, loadLayoutPath } from './layouts';
-import { chipPx, rowFootPx } from './status-row';
 import { layoutWindow, pinnedRect } from './window-rule';
 import type { Family, Pin, WindowLayout } from './window-rule';
 
@@ -361,8 +360,7 @@ export function stripBottomPx(file: LayoutFile, lay: WindowLayout, parts: readon
  * With no kind named it is the plain bar's, as every reader had it before the kinds.
  */
 export function hudTopShare(lay: WindowLayout, textPct: number, kind: BarKind = 'bar'): number {
-  // O2008 (the lead's ruling of Dec 8, 2026, 3:31 AM MT, (2)): the strip ends at the foot of the row of status marks under the block, a mark or none.
-  return rowFootPx(stripBottomPx(bossBarFile(lay, textPct, kind), lay, ['row', 'boss']), chipPx(lay)) / lay.heightPx;
+  return stripBottomPx(bossBarFile(lay, textPct, kind), lay, ['row', 'boss']) / lay.heightPx;
 }
 
 /**
