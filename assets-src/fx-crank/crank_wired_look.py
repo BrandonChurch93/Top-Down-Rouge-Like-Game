@@ -44,6 +44,13 @@ It writes proof/crank-wired-look-measures.json.
 
 FLASHING REDUCED TOO (the lead's order of Dec 7, 2026, 7:02 PM MT: "with Flashing on, reduced and off"): where the stills were made with --crankreduced the
 facts name `gamered`, `builtred`, `barered`, and every hold asked under on and off is asked under reduced as well; where they were not, nothing changes.
+
+A STAND-IN OF THE STRONGER FORM (DK_STAND=1; the lead's ruling of Dec 7, 2026, 8:06 PM MT: "a stand-in on your dev page alone ... in no round"): the stills
+were made with --strongerpart and --crankstronger (still.mjs): under the page's wrap his item is handed on with the stronger form's picture asked, and the
+copied pack of the run lists the stronger form's frames; `game` stays the game itself, which draws the plain picture. Then every hold above is asked of the
+way `built` in the place of the game itself (the stand-in's own line against the stand-in with the hook off and its twin), ONCE is not asked, and one hold more:
+  THE STAND-IN  on every tick, under each word, the way `built` is NOT the game itself (the stronger form is in the DRAWN picture, read from the picture and
+                not from the item the wrap handed on); the least and the most px that differ are said
 """
 import json
 import os
@@ -60,6 +67,8 @@ MAIN, HEAD = os.environ.get('DK_MAIN', ''), os.environ.get('DK_HEAD', '')
 SAID = {'wide': 'computer', 'phoneUpright': 'upright phone', 'ipad': 'iPad', 'phoneSideways': 'sideways phone'}
 FOLDERS = [tuple(x.split(':')) for x in os.environ.get('DK_FOLDERS', 'wide:ra_w,ipad:rf_i,phoneUpright:ra_p,phoneSideways:rf_s').split(',')]
 OUT = os.environ.get('DK_OUT', 'crank-wired-look-measures.json')
+STAND = os.environ.get('DK_STAND', '') == '1'
+GAME = {'on': 'game', 'off': 'gameoff', 'reduced': 'gamered'}
 PIECE = 'fx-steel/glint'
 KINDS = ('game', 'built', 'bare', 'twin', 'gameoff', 'builtoff', 'bareoff')
 PLACE_LEAVE = 0.5   # PICK of this script: px the drawn middle may stand from the knuckle said beyond the piece's own lean (the px grid, the paint under it)
@@ -110,12 +119,19 @@ def main():
         if [p['tick'] for p in P] != list(range(facts['from'], facts['from'] + len(P))):
             die(f'{window}: the pictures are not one tick after another')
         words = (('on', 'game', 'built', 'bare'), ('off', 'gameoff', 'builtoff', 'bareoff')) + ((('reduced', 'gamered', 'builtred', 'barered'),) if 'gamered' in facts['whats'] else ())
+        if STAND != bool(facts.get('standIn')):
+            die(f'{window}: DK_STAND is {"set" if STAND else "not set"} and the stills are {"a stand-in" if facts.get("standIn") else "no stand-in"}')
+        if STAND:
+            words = tuple((w, bu, bu, b) for w, _, bu, b in words)
         kinds = KINDS + (('gamered', 'builtred', 'barered') if len(words) == 3 else ())
         if any(k not in facts['whats'] for k in kinds):
             die(f'{window}: the stills hold {facts["whats"]}, wanted {kinds}')
         pic = {k: [load(D / f'{k}-{p["frame"]:04d}.png') for p in P] for k in kinds}
         whole = load(D / facts['wholeOfFirst'])
         broken = {'the cut': [], 'once': [], 'no spin': [], 'the hook off': [], 'the place': [], 'the twin': []}
+        stand_px = []
+        if STAND:
+            broken['the stand-in'] = []
         if whole.shape[1] != facts['width'] or whole.shape[0] != facts['height'] or not np.array_equal(whole[box[1]:box[1] + box[3], box[0]:box[0] + box[2]], pic['game'][0]):
             broken['the cut'].append('the first cut is not the whole picture\'s px in its box')
         reach = float(np.hypot(piece['wL'], piece['hL']) / 2 * ppl) + 2
@@ -134,6 +150,11 @@ def main():
                 broken['the twin'].append(f'tick {p["tick"]}: his item says a spin and the twin IS the body with the hook off')
             for word, g, bu, b in words:
                 at = f'tick {p["tick"]}, Flashing {word}'
+                if STAND:
+                    st = change(pic[bu][i], pic[GAME[word]][i])
+                    stand_px.append(st['px'] if st else 0)
+                    if not st:
+                        broken['the stand-in'].append(f'{at}: the way built IS the game itself: the stronger form is not in the drawn picture')
                 twice = change(pic[bu][i], pic[g][i])
                 if twice:
                     broken['once'].append(f'{at}: the page\'s way built is not the game itself: {twice["px"]} px differ, by {twice["most"]} of 765 at the most')
@@ -183,6 +204,7 @@ def main():
         broken_all += sum(count.values())
         measures['windows'][window] = {'said': SAID.get(window, window), 'folder': folder, 'size': [facts['width'], facts['height']], 'box': box, 'px_per_L': ppl, 'level': facts['level'], 'first_weapon': facts['starter'], 'seed': facts['seed'],
                                       'pictures_ticks': [P[0]['tick'], P[-1]['tick']], 'ticks_his_item_says_a_spin': spun, 'ticks_it_says_none': len(P) - spun, 'the_pieces_reach_px': round(reach, 1), 'the_pieces_own_lean_px_at_its_whole_size': round(lean, 3),
+                                      'stand_in': facts.get('standIn'), 'the_stand_in_is_not_the_game_px_least_and_most': [min(stand_px), max(stand_px)] if stand_px else None, 'ticks_the_wrap_says_the_stronger_forms_weapon': sum(1 for q in P if q.get('strong')) if STAND else None,
                                       'holds_broken': count, 'the_first_of_each_broken_hold': {k: v[0] for k, v in broken.items() if v},
                                       'the_most_a_px_of_the_way_built_differs_from_the_game_of_765': twice_most, 'drawn_from_the_knuckle_said_px_at_the_most': {k: round(v, 3) for k, v in off_most.items()}, 'pictures_of_spin': read, 'pictures_covered_and_not_read': covered, 'twin_px_off_the_hook_off': {'middle_tick': mid, 'most': int(max(twins)), 'least': int(min(twins)), 'ticks_health_fell': [r['tick'] for r in rows if r['health_fell']]}, 'tick_by_tick': rows}
         print(f'{window} ({folder}): {spun} ticks of spin, {len(P) - spun} of none; holds broken: {count}; the way built from the game: {twice_most["on"]} of 765 at the most under on, {twice_most["off"]} under off (0 wanted); the glint as drawn from the knuckle said: {off_most["on"]:.3f} px at the most under on, {off_most["off"]:.3f} under off (0 wanted from the anchor; the piece\'s own lean {lean:.3f} px; {len(covered)} of {read} pictures covered and not read); the twin off the hook-off body: middle {mid:.0f} px, most {max(twins)}')
