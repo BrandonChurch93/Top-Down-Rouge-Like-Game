@@ -40,6 +40,7 @@ import { STATUS_ITEM, STATUS_ITEM_LOOKS, statusItem, statusItemSizeL, statusItem
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
+import { judgedWindows } from './windows';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
@@ -47,10 +48,10 @@ const ROOT = join(__dirname, '../../..');
 /** The cut of the five pictures, in the packs' own form (dev alone: no pack of the game holds them). */
 const LIST = 'assets-src/marks/status/pack.json';
 /**
- * The device pixels to one point of each judged window: the test's own (STATED, game-plan/SCREENS-run.md's
- * windows as the dev stills hold them: the computer 1, the iPad 2, the phones 3), as status-pictures.test.ts.
+ * The device pixels to one point of each judged window: the game's own (./windows.ts: the device scale its
+ * window rule gives the window, which the app hands the scene; MARKS 170, before it a table typed here).
  */
-const PX_A_POINT: Record<string, number> = { wide: 1, ipad: 2, phoneUpright: 3, phoneSideways: 3 };
+const PX_A_POINT: Record<string, number> = Object.fromEntries(judgedWindows().map((w) => [w.name, w.pxAPoint]));
 /** Every form a body can have (src/sim/contract/types.ts, EnemyForm), typed so that a new one is red here. */
 const FORMS = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event', 'child', 'part'] as const satisfies readonly import('../../../src/sim/contract/types').EnemyForm[];
 /** A place and a radius no law depends on. */

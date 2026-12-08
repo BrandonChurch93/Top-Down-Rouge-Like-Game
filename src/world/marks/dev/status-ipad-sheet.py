@@ -43,10 +43,9 @@ DETAIL = (170, 110)   # the part of a cut that is shown enlarged: one row
 EDGE = 6              # how far under the top of the enlarged part the row's top stands at the greater size
 SIZES = ["1", "1.5"]  # the hook's words: the chip's size of the HUD times this
 FULL = 0.9            # a mark shows whole where it shows this share of the most any of its look shows
-# The iPad's device pixels to one point: no number of the game; STATED, as tests/world/marks/status-item.test.ts
-# holds it for the judged windows. The sheet says a size in pixels by it and holds it against the DRAWN rows:
-# no row drawn alone may be higher than the size said, and the highest must reach it at one of the two moments.
-PX_A_POINT = 2
+# The iPad's device pixels to one point are the game's own (px_a_point below; MARKS 170, before it a figure typed
+# here). The sheet says a size in pixels by it and holds it against the DRAWN rows: no row drawn alone may be
+# higher than the size said, and the highest must reach it at one of the two moments.
 
 
 def stop(why):
@@ -65,6 +64,20 @@ def chip_pt():
         if isinstance(got, (int, float)):
             return float(got)
     stop("the name hud_status_chip_pt is not in src/data/settings.json")
+
+
+def px_a_point(width, height):
+    """The device pixels to one point of a window of these pixels, by the game's own window rule
+    (src/ui/window-rule.ts, referenceWindow): the `px_per_pt` of the shape of src/data/ui/rules.json whose
+    reference window (`pt`) has the window's pixels at that scale. The app hands the scene that scale."""
+    path = os.path.join(HERE, "..", "..", "..", "data", "ui", "rules.json")
+    for name, shape in json.load(open(path, encoding="utf8"))["shapes"].items():
+        if not isinstance(shape, dict) or "pt" not in shape or "px_per_pt" not in shape:
+            continue
+        scale = shape["px_per_pt"]
+        if shape["pt"][0] * scale == width and shape["pt"][1] * scale == height:
+            return scale
+    stop(f"a window of {width}x{height} px is none of the reference shapes of src/data/ui/rules.json")
 
 
 def measure(still, shots, word, plain, every_id, looks):
@@ -188,7 +201,8 @@ def main():
     ticks = [tick_part(still) for still in facts["stills"]]
     os.makedirs(args.out, exist_ok=True)
     first = ticks[0]["still"]
-    asked = {word: chip * PX_A_POINT * float(word) for word in SIZES}
+    point = px_a_point(first["width"], first["height"])
+    asked = {word: chip * point * float(word) for word in SIZES}
     for word in SIZES:
         n = SIZES.index(word)
         highest = [t["rows"][n]["tallest"] for t in ticks]
@@ -226,7 +240,7 @@ def main():
                      "sizes": [{k: v for k, v in r.items() if k != "masks"} for r in t["rows"]]})
     lesser, greater = S.px(asked[SIZES[0]]), S.px(asked[SIZES[1]])
     lines = [
-        f"THE IPAD ALONE ({first['width']}x{first['height']} px; {PX_A_POINT} px a point: STATED, and held against the drawn rows: the highest row drawn alone is as high as the size said, to a pixel). A ride of the rules: level {facts['level']}, the starter {facts['starter']}, seed {facts['seed']}, "
+        f"THE IPAD ALONE ({first['width']}x{first['height']} px; {point} px a point by the game's own window rule, and held against the drawn rows: the highest row drawn alone is as high as the size said, to a pixel). A ride of the rules: level {facts['level']}, the starter {facts['starter']}, seed {facts['seed']}, "
         f"the stick never touched, the knight KEPT ALIVE by the rules' own test switch; two moments of it. LIVE, NOT HELD: the game's own steps, each drawn again and again with another size.",
         f"A THROWAWAY UNION, NEVER PUSHED AND DELETED: the marks' code of MARKS 169 (src/world/marks/status-item.ts, blob {args.code[:10]}) with the scene's cure {args.scene[:10]} and the sheets' frames {args.frames[:10]}, "
         f"and a throwaway hook in the marks' painter that is in no sha. The handed sha holds neither the scene's code, nor the frames, nor the hook. Drawn in {facts['drawing']}; A REAL GPU IS UNKNOWN.",
@@ -244,7 +258,7 @@ def main():
     if os.path.getsize(path) >= 3_000_000:
         stop(f"{path} is {os.path.getsize(path)} bytes: over the 3 MB of a proof")
     if args.facts:
-        json.dump({"sheet": os.path.basename(path), "bytes": os.path.getsize(path), "chipPt": chip, "pxAPoint": PX_A_POINT, "asked": asked, "ticks": told}, open(args.facts, "w"), indent=1)
+        json.dump({"sheet": os.path.basename(path), "bytes": os.path.getsize(path), "chipPt": chip, "pxAPoint": point, "asked": asked, "ticks": told}, open(args.facts, "w"), indent=1)
 
 
 if __name__ == "__main__":

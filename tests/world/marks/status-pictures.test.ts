@@ -21,6 +21,7 @@ import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PICTURE, layStatusMark, layStatu
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { inPart, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
+import { judgedWindows } from './windows';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
@@ -35,11 +36,10 @@ const SOURCES = {
   st2: { file: 'assets-src/fx-status/original/st2_marks_badge.png', looks: ['shock'] },
 } as const;
 /**
- * The device pixels to one point of each judged window: the test's own (STATED, game-plan/SCREENS-run.md's
- * windows as the dev stills hold them: the computer 1, the iPad 2, the phones 3). config/showcase.json
- * names the windows' pixels alone.
+ * The device pixels to one point of each judged window: the game's own (./windows.ts: the device scale its
+ * window rule gives the window, which the app hands the scene; MARKS 170, before it a table typed here).
  */
-const PX_A_POINT: Record<string, number> = { wide: 1, ipad: 2, phoneUpright: 3, phoneSideways: 3 };
+const PX_A_POINT: Record<string, number> = Object.fromEntries(judgedWindows().map((w) => [w.name, w.pxAPoint]));
 /** A size and a place no law depends on, and the places across a mark's box the hull is read on. */
 const SIZE = 2;
 const AT = { x: 7, y: -3 };
