@@ -29,6 +29,7 @@ import { ANY, lookFor, register } from '../../index';
 import { healthTopL } from '../field';
 import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay } from '../status';
 import { barRowPlaces, layBarRow } from './status-bar';
+import { layFoeRow } from './status-foe-row';
 import { statusStacksOf } from './status-lay';
 import { layShadedRow } from './status-shaded';
 
@@ -52,8 +53,11 @@ let barWay: string | undefined;
 let barOrder: string | undefined;
 /** Whether each mark of the bar's row stands a whole number of pixels from its place alone, and by which word (dev/status-bar.ts, `whole`; MARKS 153 and 154). */
 let barWhole: boolean | string = false;
+/** The way of the rows over the foes (dev/status-foe-row.ts, FOE_ROW_WAYS; MARKS 159, two offers); none: the game's own row. */
+let foeWay: string | undefined;
 /** The row of the body `id`: with its stacks, written by hand (status-lay.ts), where pips are asked. */
 const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number, id: number): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size)
+  : foeWay !== undefined ? layFoeRow(sink, shown, x, foot, size, foeWay, way === 'picture', statusStacksOf(id), pips, pipLook)
   : pips === null ? layStatusRow(sink, shown, x, foot, size, 1, way === 'picture') : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture', statusStacksOf(id), pips, pipLook));
 let rows = 0;
 let marks = 0;
@@ -162,7 +166,7 @@ let bars = 0;
 let places: { look: string; px: number }[] = [];
 
 /** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
-export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string, withStrip: boolean | string = false, atShare?: number, rowWay?: string, rowOrder?: string, rowWhole: boolean | string = false): void {
+export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string, withStrip: boolean | string = false, atShare?: number, rowWay?: string, rowOrder?: string, rowWhole: boolean | string = false, rowOverFoe?: string): void {
   state = of;
   way = as;
   pips = withPips;
@@ -173,6 +177,7 @@ export function statusOver(of: State | null, as: StatusWay = 'built', withPips: 
   barWay = rowWay;
   barOrder = rowOrder;
   barWhole = rowWhole;
+  foeWay = rowOverFoe;
   if (of === null) return;
   for (const e of of.enemies) {
     const look = bodyLook(e.body).id;

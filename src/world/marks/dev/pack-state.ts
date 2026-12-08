@@ -273,6 +273,8 @@ export interface Asked {
   barOrder?: 'contract' | 'calm';
   /** With `bar` and a way of the row: each mark a whole number of pixels from where it stands as a row of one (dev/status-bar.ts, barRowPlaces, `whole`: a yes, or a word of BAR_ROW_WHOLES; MARKS 153 and 154, offers). */
   barWhole?: boolean | string;
+  /** Of the lay `status`: the way of the rows over the foes (dev/status-foe-row.ts, FOE_ROW_WAYS; MARKS 159, two offers): `even`, one length between the rooms and the row's middle over the body; `foot`, that with the feet level; left out or `step`, the game's own row. */
+  foeWay?: 'step' | 'even' | 'foot';
   /**
    * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
    * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);
