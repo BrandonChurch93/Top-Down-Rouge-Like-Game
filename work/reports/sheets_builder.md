@@ -12,6 +12,31 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE CURE OF TWO REDS ON THE HEAD ON TRIAL: THE STAGES' PROBE AND ITS DEV BUILD LEAVE src/ (agent/world-sheets-cure, ONE commit over 271d88f1ac4af04052634cacaabe3998104f5d39; the lead's order of 4:35 AM MT Dec 8; written 4:52 AM MT, clock read)
+
+**The fault was mine.** c08f1d57 (staged loading) laid a probe that times its own work, and the dev build beside it, under `src/world/sheets/dev/`. `tests/no-clock.test.ts` searches every file of `src/` for a clock of the machine; `tests/sim/cards/outside-rides.test.ts` walks every `dev` folder for a ride outside the player's way. Neither test was in the list I measured before the hand-in of 753d03b3 (my list names its folders; NOT the whole `npm test`, as that hand-in said). Both were red on the head on trial for that one reason.
+
+### What the commit holds, a line a thing
+
+- `src/world/sheets/dev/staged-probe.mjs` and `src/world/sheets/dev/staged.vite.config.mjs` MOVED to `tests/world/sheets/dev/` (the lead's YES of 4:45 AM MT to my pick of the place: my folder, the same depth, so each file's root stands as written). Nothing of their work changed: the paths in their heads, and two lines in each head that say why they stand under tests/.
+- The paths set right where they are named: `src/world/index.ts` (2 comments, no code), `pipeline/art/PACK.md` (3), this report (2, in the section below).
+- `tests/sim/cards/outside-rides.list.ts`: ONE ROW, by the lead's word, in the form of its neighbours and in their order: the probe at its new path, sets `fights`, `wave` (as the test printed them), owner Q1, the reason in one line. Nothing else in that file. THE WALK REACHES THE NEW PLACE: the list's own head names `{ under: 'tests', named: ['dev', 'measure'] }` beside the dev folders of src/, so the row is asked there as it was in src/.
+- NOT MINE TO WRITE: `work/OWED.md` l.2189 (row O2009) names the probe at its old path; one low line to the keeper.
+
+### MEASURED on this tree, 4:46 to 4:50 AM MT
+
+| what | result |
+|---|---|
+| the clock's lines in the two files, counted by the test's own six patterns, a comment aside | 15 in the probe, 2 in the dev build: the lead's 17 |
+| `tsc --noEmit` | 0 |
+| `vitest run tests/no-clock.test.ts tests/sim/cards/outside-rides.test.ts tests/world/sheets tests/doorways/rights.test.ts tests/tools tests/data/assets-rows.test.ts` | 60 files: 60 passed; 1,000 tests: 1,000 passed; 78.06 s |
+| the dev build from its new place (`--config tests/world/sheets/dev/staged.vite.config.mjs`, to /dev/shm/staged) | 0 |
+| the probe begun once from its new place (`window=wide case=prompt runs=1`; Chromium 156.0.8078.48, software, SwiftShader) | 0: the turn under the prompt, the lord's three sheets sent, no file asked of the net |
+
+NOT RUN: the whole `npm test`; `npm run build`, the boot check, the played check and the picture memory (no file of the page's build, no asset and no figure moves: the two files were never in the page's build, and `src/world/index.ts` changes in two comments). `src/data/MANIFEST.json` does not move; no stored ride moves; public/assets/ and packs.json untouched. THE FIRST LOAD'S BYTES: this commit moves none of them (STATED: no file of the page's build changes but two comments, which the build drops); NOT MEASURED on this head; at 753d03b3 the wide window's was 60 files, 10,489,790 B.
+
+**LAID ASIDE, not in this commit:** (2) and (3) of the lead's ruling of 2:35 AM MT (the sending at rest; the last resort one sheet a picture) were built red first and measured whole once; the strip then showed the long picture holding the hand's last entrance frame, so the sending was moved to the picture after the first at rest, red first again, and that measure was stopped at 4:43 AM MT for this cure. It follows as ONE sha over this one (the lead's YES of 4:45 AM MT), measured anew.
+
 ## STAGED LOADING ON LA1.10, BUILT: agent/world-sheets-staged df33507014e0fd3ecf97da36e3362e14f1cef953 (the build is ONE commit, c08f1d5703a0c95726149bffea295ac1fa460825, over the closer cut 9a31575dfd5a64d941cd8bb6432d87f3b47646f5; main 17fae1689f179d3a9914e6574024154ef6e00274 is merged under it in ONE new sha, df335070, MEASURED ANEW on that tree; this file rides one commit over df335070 that changes this file alone; the lead's rulings of 11:33 PM, 11:40 PM, 11:43 PM MT Dec 7 and 12:30 AM MT Dec 8; this report written 2:31 AM MT Dec 8, clock read, the mail follows the push; 7298 working minutes; free 10,209 MB on the disk, 3,148 MB in /dev/shm)
 
 **MY SHA ALONE CHANGES NOTHING A PLAYER MEETS.** The page hands no third thing to `enter` and calls no `tend` until the screens app builder's two lines land (the lead's order follows this sha). Until then every level, LA1.10 too, is loaded whole, as at 9a31575d: the driven drive and every stored ride are the same byte for byte (row (f), held by tests).
@@ -25,7 +50,7 @@
 - `src/world/index.ts`: the stages of the pack that stands (`Staging`), read from the state alone in `tend(level, state)`; `enter(level, shown, ride)` with the ride's state as the third thing; the net in `sight`; the way back in `enter` and at a ride's first `tend`; `holdLeaving` (a dev page's and a test's).
 - `tests/world/sheets/staged.test.ts`: 27 tests on the pack as committed (pixi, fetch and createImageBitmap doubled), rows (a) to (f), the last resort, the way back.
 - `pipeline/art/dev/levels.mjs --write` now also keeps `pipeline/art/STAGES.tsv` (a row a stage); `LEVELS.tsv` unchanged (the level whole, as the driven drive loads it). `pipeline/art/PACK.md`: the section "The stages".
-- `src/world/sheets/dev/staged.vite.config.mjs` (a dev build with the page's two lines put in as Vite reads the files, outside the build of the page) and `src/world/sheets/dev/staged-probe.mjs` (the measures below).
+- `tests/world/sheets/dev/staged.vite.config.mjs` (a dev build with the page's two lines put in as Vite reads the files, outside the build of the page) and `tests/world/sheets/dev/staged-probe.mjs` (the measures below).
 - No file of public/assets/ moved (the ledger's peak as at 9a31575d: 291,411,568 B), nothing under src/data, no stored ride made.
 - THE JOIN (1:15 AM MT Dec 8): one clash, `pipeline/PICTURE-MEMORY.tsv` (main's played figure of the iPad, 111.9 MB beside its land, in pipeline/PICTURE-MEMORY.page.json, against this line's sheets of the closer cut); mended by writing the ledger anew with `node src/app/doorways/picture-memory.mjs` on the joined tree: peak 291.4 MB of 300, the iPad's played peak 247.9 MB of 290 (LA1.10 whole). `src/data/MANIFEST.json` DOES NOT MOVE (`git diff 17fae168 df335070 -- src/data` is empty). NO STORED RIDE MOVES (none under judged/, replays/ or a dev/rides/ differs from main's). A first measure on the build alone (c08f1d57's tree) was begun at 1:00 AM and ended by me at 1:12 AM for the join; nothing of it is counted.
 
@@ -138,7 +163,7 @@ The tree: df33507014e0fd3ecf97da36e3362e14f1cef953 (c08f1d57 with main 17fae168 
 | tests/doorways/lost-context-check.mjs stills | PASS (30 PASS lines, 0 FAIL) |
 | my list: `vitest run tests/page tests/doorways tests/world/sheets tests/world/bodies tests/world/rider tests/world/effects tests/world/floors tests/data/assets-rows.test.ts tests/scenes/level/no-wait.test.ts tests/scenes/level/level-looks.test.ts tests/scenes/level/picture.test.ts tests/app tests/tools tests/ui tests/packs` | 649 files: 646 passed, 2 failed, 1 skipped; tests 9,041: 8,963 passed, 3 failed, 60 skipped, 14 expected fail, 1 todo; 1,707.83 s. tests/world/sheets/staged.test.ts 27 passed; tests/doorways/rights.test.ts 5 passed (the join) |
 | tests/doorways/picture-memory-check.mjs (the played check, four windows) | PASS (120 PASS lines, 0 FAIL): iPad peak 174.8 MB; through the lord's Victory by Retry and by Continue 246.3 MB of the tripwire of 290 |
-| the dev build (src/world/sheets/dev/staged.vite.config.mjs, to /dev/shm/staged) | 0 |
+| the dev build (tests/world/sheets/dev/staged.vite.config.mjs, to /dev/shm/staged) | 0 |
 
 THE TWO RED FILES, both another owner's, both red on the closer cut 9a31575d as handed, none of this build:
 1. tests/tools/git-reads.test.ts (1 test): `src/world/bodies/big/dev/crank-level-sheet.py` (l.12, l.114, a `git show`) has no row in GIT_READERS (tools/lib/git-hold.mjs). The file is the giants painter's (ae60bb00e, under the closer cut, not in main); the row is the tools builder's (T1).
