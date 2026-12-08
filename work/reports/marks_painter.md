@@ -24,6 +24,35 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 172: THE FRAMES' SHEET TOOL SAYS THE SIZE OVER A PLAIN FOE BY THE RULE THAT STANDS, ITS TWO SIZES READ FROM THE DATA; IT SAID "24 POINTS", THE RULE REFUSED (1:35 PM MT, Dec 8, 2026; 7,685 working minutes)
+
+MY OWN ROW, named in the hand-in of MARKS 171; the lead's word of Dec 8, 2026, 1:30 PM MT: "MARKS 172 (the sheet tools words say the rule of 169 with the size read from the data, a failing test first, ONE sha over 8edbf7f4, no sheet): YES". ONE sha over 8edbf7f4f00d1434213e34588c2063f58321042a (MARKS 171); main not merged.
+
+THE FAULT, mine, of MARKS 167: `src/world/marks/dev/status-frames-sheet.py` wrote in two of its five sheets "THE SIZE: over a plain foe ... 24 points", typed. The lead refused that rule on Dec 8 at 12:35 PM MT (the size is the lesser of the mark's own and the greater of the chip's points and the plain size in PIXELS OF THE SCREEN). The next sheet of the frames (the pack cut again, the lead's row O2100) would have said the refused rule over stills of the standing one. In no build: a tool's words alone. The five sheets of MARKS 167 that were mailed are not made again: they were of that rule and say it truly.
+
+THE CURE, a line a thing:
+- `src/world/marks/dev/status-frames-sheet.py`: setting(name) reads a number of src/data/settings.json by its name; size_words() says the rule that stands with the chip's size (`hud_status_chip_pt`) and the plain size (`status_icon_plain_min_px`) read so; the two lines of the sheets use it. As it says now, read from the tool: "over a plain foe the lesser of the mark's own and the greater of the chip's size (16 points of the screen) and 24 pixels of the screen". Its `main()` runs only when the file is run (so that the words can be read without a sheet).
+- `tests/world/marks/status-item.test.ts`: a block "MARKS 172" of 3 clauses: the search finds the plain size said in points and passes over it said in pixels (the figure made from the data, typed nowhere); no tool of src/world/marks/dev (.py, .mjs, .ts) says the plain size in points in any line; the frames' tool asks its own reader for both names and reads settings.json.
+
+RED FIRST (out/work/marks/run/m172-red.log, the test against the tool of MARKS 171): Tests 2 failed | 27 passed (29); exit 1: two lines of the tool said the size in points, and the tool read neither name.
+A FAULT OF THE TEST'S OWN ON THE WAY (out/work/marks/run/m172-after1.log): Tests 1 failed | 28 passed (29); exit 1: the third clause looked for the name in one kind of quote mark and the tool is written with the other. The clause now takes either mark and asks for the tool's reader by its call; against the tool of MARKS 171 that call stands 0 times (counted in the file of 8edbf7f4), so the clause is red there as before.
+AFTER (out/work/marks/run/m172-after.log): Tests 29 passed (29); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (as in MARKS 171, the same files; out/work/marks/run/m172-list.log): Test Files 235 passed (235); Tests 3751 passed (3751); Duration 205.48s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m172-build.log; dist thrown away). src/data differs from 038d371f in 0 files. src/world/marks/status-item.ts untouched (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- THE TOOL STILL RUNS: on the stills of MARKS 167 kept in out/, into a throwaway folder: exit 0, 5 sheets written, each of its proofs from the drawn pictures passed; the sheets thrown away. LOOKED AT by me: the left 1,000 px of the head of one of them (the four windows), where the line of the size reads as above; nothing else of them was looked at. They are no proof and are in no sha: the stills are of the rule of MARKS 167 and the words would be of the rule of 169.
+
+NO SHEET MADE FOR A LOOK, no picture, no proof. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+STILL TYPED IN THAT TOOL'S WORDS, not cured here: "the plan's 0.40 L with its floor" (the mark's own size, said in a sheet's line of MARKS 167; the game reads it by name). Named so that the next sheet of that tool reads it from the data: my next small row if the lead says nothing else.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 4251 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
 ## MARKS 171: THE PLAIN SIZE OF A STATUS MARK IS READ FROM THE DATA BY ITS NAME status_icon_plain_min_px; THE FIGURE IS TYPED IN NO LINE OF CODE OF THE PAINTER NOR OF ITS TESTS (1:28 PM MT, Dec 8, 2026; 7,678 working minutes)
 
 The lead's order of Dec 8, 2026, 1:21 PM MT: "THE DATA SHA STANDS: 038d371f0ba8599bd76abb93d2eb246c026c2a1f ... MARKS 171 BEGINS NOW, by your pick (a) to (d): take 038d371f under your line by a merge, no rebase; the red test first; then the one line that reads the name; ONE sha over 60bcdb76 and that merge." His word of 1:13 PM on my question: "your pick (a) to (d) stands; my words were too wide and yours are right, the other 24s are not this size."

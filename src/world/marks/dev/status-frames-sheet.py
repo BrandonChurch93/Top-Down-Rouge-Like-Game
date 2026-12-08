@@ -59,6 +59,23 @@ def stop(why):
     sys.exit(1)
 
 
+def setting(name):
+    """A setting of the data by its name (src/data/settings.json): a number."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "data", "settings.json")
+    got = json.load(open(path, encoding="utf8")).get(name)
+    if not isinstance(got, dict) or not isinstance(got.get("value"), (int, float)):
+        stop(f"the name {name} is no number of src/data/settings.json")
+    return got["value"]
+
+
+def size_words():
+    """The size of a mark over a plain foe as the rule that stands says it (the lead's ruling of Dec 8, 2026,
+    12:35 PM MT; MARKS 169), its two sizes read from the data by their names and typed nowhere here (MARKS 172:
+    the sheets of MARKS 167 said the plain size in points, the rule that ruling refused)."""
+    return (f"over a plain foe the lesser of the mark's own and the greater of the chip's size ({setting('hud_status_chip_pt'):g} points of the screen) "
+            f"and {setting('status_icon_plain_min_px'):g} pixels of the screen")
+
+
 def font(size, bold=False):
     return ImageFont.truetype(BOLD if bold else FONT, size)
 
@@ -394,7 +411,7 @@ def main():
         "THE STILLS OF MARKS 165 AGAIN, THE ROWS NOW OF THE PAINTED PICTURES (the lead's order of Dec 8, 2026, 11:17 AM MT: \"the register read in the place of the stand-in ... the stills again with the pictures\"). "
         "The marks' painter asks the register for the frame of each word (status-mark/<word>) and lays the picture where it holds all of a row's; the sheets' builder put the five into the pack every land loads.",
         f"{live} {ride_words(first)[0].upper()}{ride_words(first)[1:]}, the stick untouched: every status of this ride is the flail's Rot.",
-        "THE SIZE: over a plain foe the lead's working size of 11:41 AM, 24 points (the computer 24 px, in the place of 16), or the mark's own where that is less; over an elite the mark's own, the plan's 0.40 L with its floor.",
+        f"THE SIZE: {size_words()}; over an elite the mark's own, the plan's 0.40 L with its floor.",
         union + " " + soft,
         "PROVED by this script before the sheet was written, from the DRAWN pictures: each of the eight steps drawn twice as it ships is one picture (0 px differ); in each, rows are drawn (the picture differs from the picture without rows) "
         "and the rows as they ship differ from the rows by code, the stand-in: the register's pictures are what is drawn.",
@@ -447,7 +464,7 @@ def main():
         "ONE MORE RIDE, CHOSEN SO THAT CHILL WITH ITS PIPS, BLEED, SHOCK AND ROWS OF THREE AND FOUR WORDS SHOW (the lead's order of Dec 8, 2026, 10:53 AM MT, (5): \"the starter and the level yours to pick and to name\").",
         f"{live} {ride_words(first)[0].upper()}{ride_words(first)[1:]}, the stick untouched. THE STARTER is the Greatsword (its Bleed); AT THE LEVEL UP HANDS the tool pressed the card of the Thunder Bell (Shock), the Frost Horn (Chill) "
         "and the Fireball (Burn) where a hand held one, else the first card (the Blight Curse, Rot, came so): choices a player has, the tool's `--want`. The ticks are those the tool's probe told for each window.",
-        "THE SIZE: over a plain foe 24 points, or the mark's own where that is less; over an elite the mark's own. Chill's pips: the working way C and look, blue.",
+        f"THE SIZE: {size_words()}; over an elite the mark's own. Chill's pips: the working way C and look, blue.",
         union + " " + soft,
         "PROVED by this script before the sheet was written, from the DRAWN pictures: each step drawn twice as it ships is one picture (0 px differ); rows are drawn; AS IT SHIPS DIFFERS FROM BY CODE in each of the stills set side by side here.",
     ]
@@ -488,4 +505,5 @@ def main():
     json.dump(read, open(os.path.join(q.data, "read-back.json"), "w"), indent=1)
 
 
-main()
+if __name__ == "__main__":
+    main()

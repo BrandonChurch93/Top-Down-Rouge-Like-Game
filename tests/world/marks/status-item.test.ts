@@ -446,3 +446,32 @@ describe('MARKS 171: the plain size is the data\'s by its name; the figure is ty
     expect(holders).toEqual(['status-item.ts']);
   });
 });
+
+describe('MARKS 172: a sheet tool of the marks says the size over a plain foe by the rule that stands, the plain size in pixels of the screen and read from the data', () => {
+  const DEV = 'src/world/marks/dev';
+  /** The plain size said as so many POINTS: the rule of MARKS 167, refused by the lead on Dec 8, 2026, 12:35 PM MT. Made from the data. */
+  const inPoints = (): RegExp => new RegExp(`(?<![\\w.])${String(settingNumber(PLAIN_NAME))}\\s*(points?|pt)\\b`, 'i');
+
+  it('the search finds the plain size said in points and passes over the same figure said in pixels', () => {
+    const n = String(settingNumber(PLAIN_NAME));
+    expect(inPoints().test(`over a plain foe ${n} points, or the mark's own`)).toBe(true);
+    expect(inPoints().test(`a mark of ${n} pt`)).toBe(true);
+    expect(inPoints().test(`${n} pixels of the screen; 1${n} points; ${n}0 pt`)).toBe(false);
+  });
+
+  it('no tool of the marks\' dev folder says the plain size in points', () => {
+    const dir = join(ROOT, DEV);
+    const tools = readdirSync(dir).filter((f) => /\.(py|mjs|ts)$/.test(f)).sort();
+    expect(tools.length).toBeGreaterThan(1);
+    const says: string[] = [];
+    for (const f of tools) readFileSync(join(dir, f), 'utf8').split('\n').forEach((line, i) => { if (inPoints().test(line)) says.push(`${f} l.${i + 1}`); });
+    expect(says).toEqual([]);
+  });
+
+  it('the tool of the frames\' sheets reads the plain size and the chip\'s size from the data by their names', () => {
+    const text = readFileSync(join(ROOT, DEV, 'status-frames-sheet.py'), 'utf8');
+    // In either quote mark of the tool's language: the tool's own reader of a setting, asked for the name.
+    for (const name of [PLAIN_NAME, 'hud_status_chip_pt']) expect(new RegExp(`setting\\((['"])${name}\\1\\)`).test(text), name).toBe(true);
+    expect(text.includes('"settings.json"')).toBe(true);
+  });
+});
