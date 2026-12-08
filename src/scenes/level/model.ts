@@ -3668,6 +3668,11 @@ export class SceneModel {
       // A body that died aloft says so (bodies.ts, DEAD_ALOFT: the lead's row of Dec 5, 2026, 6:00 PM MT):
       // its painter lets it fall from its flight, and one with no word died on the ground.
       if (d.air) it.state = DEAD_ALOFT;
+      // A big body that died in its opening says so (bodies.ts, DeadBody.open: the lead's order of Dec 8, 2026,
+      // 3:31 AM MT): the bit its living item said at its last living tick, so that its painter does not stand
+      // it up to die. The word of `state` is not laid: on a dead item it says 'aloft' alone (above).
+      // To undo: this one line.
+      if (d.open) it.flags |= FLAG.open;
       // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
       it.stand = d.stand;
       it.picture = this.pictureOf(d.tougher, d.id, fight);
