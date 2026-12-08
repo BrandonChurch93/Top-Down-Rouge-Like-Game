@@ -5,7 +5,7 @@
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
-import { fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
+import { closeRoom, fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
 import type { Hold, Picked } from '../own-words';
 import { fusions, levels, relics, views, weapons } from '../../data/index';
 import { factsOf } from '../../sim/weapons/recipes';
@@ -317,6 +317,7 @@ function retarget(elements: LayoutElement[], sample: string, chosen: string): vo
 const RECIPE_FUSE = 'menu.codex.recipe_fuse';
 const UNMET_KEY = 'menu.codex.unmet';
 const HINT_FUSE = 'menu.codex.hint_fuse';
+const HINT_EVOLVE = 'menu.codex.hint_evolve';
 /**
  * The styles of a recipe's two lines, by whether the recipe shows what it makes: the made form's name and its
  * recipe, or `menu.codex.unmet` and the hint. They are the kit's names as the lists composed the two states
@@ -327,6 +328,13 @@ const HINT_FUSE = 'menu.codex.hint_fuse';
  * cream in whichever box they stand.
  */
 export const LINE_STYLES = { lit: ['item_name', 'small_bold'], dark: ['heading', 'small'] } as const;
+const LINK = /^tile (evolve|fuse) (\w+) link (\d)$/;
+const FORM = 3;
+/** Whether a link of a recipe's box stands dark: what the account has not met, and with a found weapon still dark its form too (the relic stays lit: `evolve_group`, "A found weapon that is still dark keeps its relic and its form dark too", the relic's own detail showing the relic). A form not yet made stays lit in its weapon's recipe ("In a base weapon's recipe the form is lit and named"). */
+function linkDark(view: ArmouryView, kind: Recipe['kind'], id: string, at: number): boolean {
+  if (kind === 'evolve') return !isMet(view, id) && linksOf({ kind, id })[at - 1] !== relicOf(id);
+  return at === FORM ? !view.made.includes(id) : !isMet(view, linksOf({ kind, id })[at - 1]!);
+}
 /** The detail of the chosen entry: its recipes' names, the notice of a weapon revealed and not bought, the next weapon to find. */
 function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string | null): void {
   const detail = named(elements, 'detail');
@@ -336,12 +344,23 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
     if (chosen !== null && view.revealed.includes(chosen) && !view.bought.includes(chosen)) delete notice.hidden;
     else notice.hidden = true;
   }
+  // A tile the file composed dark and one it composed lit, as they stand before any is changed: what a link wears by.
+  const tiles = [...each([detail])].filter((el) => el.name.startsWith(TILE) && kids(el).some((k) => k.picture !== undefined));
+  const worn = { dark: structuredClone(tiles.find(isDark) ?? null), lit: structuredClone(tiles.find((el) => LINK.test(el.name) && !isDark(el)) ?? null) };
+  const styled = (el: LayoutElement, line: string, state: keyof typeof LINE_STYLES): void => { const style = LINE_STYLES[state][Number(line) - 1]; if (style !== undefined) el.style = style; };
+  const closed: LayoutElement[] = [];
   for (const el of each([detail])) {
     const evolve = /^evolve (\w+) line (\d)$/.exec(el.name);
     if (evolve !== null) {
-      const weapon = evolve[1]!;
-      if (el.name_id !== undefined) el.name_id = evolvedOf(weapon);
-      if (el.vars !== undefined) el.vars = { ...el.vars, weapon: nameOf(weapon), relic: nameOf(relicOf(weapon)) };
+      const [weapon, line] = [evolve[1]!, evolve[2]!];
+      if (isMet(view, weapon)) {
+        if (el.name_id !== undefined) el.name_id = evolvedOf(weapon);
+        if (el.vars !== undefined) el.vars = { ...el.vars, weapon: nameOf(weapon), relic: nameOf(relicOf(weapon)) };
+        styled(el, line, 'lit');
+      } else if (line === '1') { delete el.name_id; el.text_key = UNMET_KEY; styled(el, line, 'dark'); }
+      else if (line === '2') { el.text_key = HINT_EVOLVE; delete el.vars; styled(el, line, 'dark'); }
+      // The note of the rank and the chest is the recipe's; the hint says both in its own words.
+      else if (el.hidden !== true) { el.hidden = true; closed.push(el); }
     }
     const fuse = /^fuse (\w+) line (\d)$/.exec(el.name);
     if (fuse !== null) {
@@ -360,13 +379,16 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
         if (line === '1') { delete el.name_id; el.text_key = UNMET_KEY; }
         else { el.text_key = HINT_FUSE; delete el.vars; }
       }
+      styled(el, line, made ? 'lit' : 'dark');
     }
-    const link = /^tile fuse (\w+) link (\d)$/.exec(el.name);
-    if (link !== null && isDark(el) && view.made.includes(link[1]!)) {
-      const sample = kids(detail).find((k) => /^tile fuse \w+ link \d$/.test(k.name) && !isDark(k));
-      if (sample !== undefined) wear(el, el.name.slice(TILE.length), sample);
+    const link = LINK.exec(el.name);
+    if (link !== null && el.hidden !== true) {
+      const dark = linkDark(view, link[1] as Recipe['kind'], link[2]!, Number(link[3]));
+      const sample = dark ? worn.dark : worn.lit;
+      if (dark !== isDark(el) && sample !== null) wear(el, el.name.slice(TILE.length), sample);
     }
   }
+  for (const el of closed) closeRoom(elements, el);
   const row = named([detail], 'row next to find');
   if (row === null) return;
   const next = nextToFind(view);
