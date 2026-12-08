@@ -1,3 +1,36 @@
+## O1734, THE SIXTH SCREEN, MY HALF: the page tells the scene that the lost-controller prompt over live play halts the field, before each drawing. ONE sha, red first. (Dec 8, 2026, 1:36 PM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED by me. This sha holds the scene builder's 00a7628488 by a merge (the lead's YES of 12:35 PM MT; 00d2512ed0, trailer in), and with it main c367cc51. No layout, no kit file, no number of the game.
+
+RED 95a86e62b5 (the test, the flow's word, a teller that tells nothing; tsc 0): 5 of 5 tests of tests/app/field-halted.test.ts fail by what they hold, MEASURED (`npx vitest run tests/app/field-halted.test.ts`): a number of the field listed the step before IS still listed at the picture the prompt opens (the fault as a player meets it today); `fieldHalted()` is never true under the prompt. The test as it stands in this sha (one helper changed after the red commit: a hand that opens on the way to the next number is chosen) was run again on the red files: 5 of 5 failing. GREEN, this sha: 5 of 5.
+
+THE ONE CALL (src/app/game.ts `paint`, beside `tellSinceEnd`): `tellFieldHalted(scene as TakesFieldHalted, core.state(), core.ui());` and src/app/world.ts `tellFieldHalted`, which hands the scene's optional door `setFieldHalted` the flow's own word, src/ui/flow.ts `lostOverLive` (the run not ended, the prompt up, no screen of the rules and no Pause under it). `runScreen` names its moment `ctrl_lost_live` by the same word now, so the flow and the scene cannot part.
+
+WHAT THE TEST HOLDS (the real loop, the scene's own SceneModel fed each step and reset at each run as the page's scene is, the picture told and listed as `paint` does):
+1. A number listed the step before is not listed at the picture the prompt opens (no step of the rules is taken) nor at any picture under it; the prompt down, the word is false at that picture and a new number is listed again.
+2. The word is false with no run, in live play, under Pause, under the prompt over Pause (the rules' own screen halts the field there) and after the end; true at each picture the prompt stands over live play.
+3. YOUR TERM OF 10:53 AM, a run begun anew over a prompt that stood: the scene is reset and still holds true (the scene builder's door stands through reset()); the page's first picture of the new run tells false, every step after reads false, and the new ride's numbers are listed.
+4. A run begun with the prompt down reads false before its first step and at it; a prompt up from a run's first picture reads true at every picture until it goes down, then false.
+5. The teller on the real LevelView; a scene without the door is told nothing; the page's line stands in `paint` before the scene is drawn (read from the file, as tests/app/frame-cap.test.ts reads the loop).
+
+PICK (marked in src/app/world.ts): THE WORD IS TOLD AT EVERY PICTURE, not at the two changes the scene builder's mail names. Why: his door stands through reset(), and a false told only where the prompt goes down is forgotten by every road on which a run ends or begins under the prompt; told each picture, it cannot be. The same word told again changes nothing in the scene (his test). Undone by a call at the two changes.
+
+READ, AND SAID BECAUSE YOUR TERM NAMES IT: the page's core lays a new run's facts fresh (src/app/core.ts `runUi`, `freshRunUi`: `controllerLost: false`), so NO RUN CAN BEGIN WITH THE PROMPT STILL UP; "a run begun while the prompt is still up" is held as its two nearest cases, 3 and 4 above.
+
+MEASURED on this tree (the green files over 95a86e62b5; the chain ALONE on my machine, nothing beside it, 12:39 PM to 1:35 PM MT; only files written under /tmp and reads of under a second meanwhile):
+- `npx tsc --noEmit`: 0.
+- the quick list (`npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`): 678 files passed, 1 skipped; 6,649 tests passed, 6 expected fail, 43 skipped, 5 todo; 3,288 s. No red file.
+- `nice -n 15 npm run build`: 0 (dist made anew: I removed it before the fetch for the disk). `npm run hostcheck -- --no-build`: PASS. dist identity (`cd dist && find . -type f | sort | xargs sha256sum | sha256sum`): 8759f60c06ecaea30e1177a247b98da4fe6de1b6bf9b2e9df8294316ef1eae90.
+- `npx vitest run tests/doorways` (the page's `paint` is touched, the boot and the kit's fetch are not; run all the same): 22 files, 157 passed, 3 expected fail.
+- `node tests/app/ride-memory-check.mjs`: PASS. `node tests/app/hand-page-check.mjs`: PASS.
+- inside the quick list, green: tests/app/field-halted (5 of 5), tests/ui/flow, tests/app/since-end, tests/app/controller-lost-freeze, tests/scenes/level/numbers-halted (the scene builder's), tests/no-clock, tests/app/frame-cap.
+- DISK: 1,273 MB free before the fetch (dist removed), 1,271 MB after the merge, 1,116 MB now with dist built anew (`df -m`): over the floor of 900 MB for runs that fetch nothing, UNDER 1,200 MB for a next fetch; I name the figure before one.
+
+NOT RUN: the whole `npm test`; the whole page check (tests/app/page-check.mjs); the replay; tests/capture, tests/page, tests/sound, tests/packs, tests/data, tests/bots but its one file of the quick list; the other played checks.
+UNKNOWN: THE GLASS. The page's scene cannot be asked from `window.game`, so no played check reads `fieldHalted()` in the built page; what holds the wiring is the teller on the real LevelView and the line read in `paint` (case 5). A played reading wants a word of the scene in `window.game.world()`: asked for if you want it, not built.
+
+STILL OWED: the stalls in the checks (3a) with the Pause read once after a hand stood (your 12:35 PM (4)); the Treasure show's own pause note; O2086, O2088 to O2091.
+
 ## O2079, THE LEVEL UP REST, AND THE PAGE'S TWO LINES FOR THE STAGES: the page hands the ride's state to the world's door, tends it once a picture, and says its word of rest only where the cards AND the four buttons stand whole. ONE sha, red first. (Dec 8, 2026, 12:27 PM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED. No layout, no kit file, no number of the game. This sha holds the sheets builder's eb97721281 by a merge (the lead's YES of 9:29 AM MT; his four proofs are kept out of my checkout by a line of my sparse file). Main c367cc51 is not merged in.

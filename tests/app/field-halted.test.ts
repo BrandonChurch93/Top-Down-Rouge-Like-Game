@@ -37,6 +37,7 @@ type Door = TakesFieldHalted & { fieldHalted(): boolean };
 /** The test's own count of pictures looked at under a word: no number of the game. */
 const PICTURES = 6;
 const RESUME = 'run.ctrl.lost_resume';
+const FIRST_CARD = 'card:0';
 const LOST = { id: 'controller_lost', moment: 'ctrl_lost_live' };
 const numbersOf = (list: readonly DrawItem[]): DrawItem[] => list.filter((it) => it.kind === 'number');
 
@@ -55,10 +56,14 @@ function bed(): { core: Core; model: SceneModel; scene: Door; picture(): DrawIte
   };
   return { core, model, scene, picture, halted: () => { picture(); return scene.fieldHalted(); } };
 }
-/** Rides on until the field lists a number of its own; the steps taken. */
+/** Rides on until the field lists a number of its own, the first card of a hand that opens chosen; the steps taken. */
 function toNumber(b: ReturnType<typeof bed>): number {
   let n = 0;
-  while (b.picture().length === 0 && n < handLimit()) { b.core.step(); n += 1; }
+  while (b.picture().length === 0 && n < handLimit()) {
+    if (b.core.state()!.run.overlay !== null) b.core.act(FIRST_CARD);
+    b.core.step();
+    n += 1;
+  }
   expect(b.picture().length, `a number of the field within ${handLimit()} steps`).toBeGreaterThan(0);
   expect(b.core.state()!.run.overlay, 'live play').toBeNull();
   expect(b.core.state()!.run.pause).toBeNull();

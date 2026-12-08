@@ -10,6 +10,7 @@ import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
 import { levelLooks } from '../scenes/level/level-looks';
 import type { State } from '../sim/contract/index';
+import { lostOverLive } from '../ui/flow';
 import type { RunUi } from '../ui/flow';
 import * as world from '../world/index';
 
@@ -180,9 +181,21 @@ export function tellSinceEnd(scene: TakesSinceEnd, steps: number | null): void {
  * stands through reset(), so a run begun anew needs your false"). Absent on a scene that has none.
  */
 export interface TakesFieldHalted { setFieldHalted?(on: boolean): void }
-/** RED FIRST (O1734, the sixth screen): the teller tells nothing yet. */
-export function tellFieldHalted(_scene: TakesFieldHalted, _state: State | null, _ui: Pick<RunUi, 'controllerLost'>): void {
-  /* red first */
+/**
+ * Whether the field is halted by a screen of the app's own, told to the scene before each drawing (src/app/game.ts
+ * `paint`; the lead's order of Dec 8, 2026, 10:09 AM MT, row O1734's sixth screen: the field's numbers are cut
+ * at the step the lost-controller prompt opens over live play; his term of 10:53 AM MT: true at every step the
+ * prompt stands over live play and false at every other, across a run begun anew). The word is the flow's own
+ * (src/ui/flow.ts `lostOverLive`); with no run it is false.
+ * PICK (the scene builder's mail names the two steps, up and down; no line says how the page keeps them): the
+ * word is TOLD AT EVERY PICTURE, as the steps since the end are (`tellSinceEnd`), not at the two changes. Why:
+ * the scene keeps the word through reset(), so a false told only where the prompt goes down is forgotten by
+ * every way a run ends or begins under it, and it would cut every number of the next ride; the same word told
+ * again changes nothing in the scene (his test, tests/scenes/level/numbers-halted.test.ts). Undone by a call
+ * at the two changes alone.
+ */
+export function tellFieldHalted(scene: TakesFieldHalted, state: State | null, ui: Pick<RunUi, 'controllerLost'>): void {
+  scene.setFieldHalted?.(state !== null && lostOverLive(state, ui));
 }
 /**
  * The part of a scene that takes the player's Guide arrows (the level's view, `setGuideArrows`; the scene agent's
