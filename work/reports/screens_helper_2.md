@@ -4,6 +4,67 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE SEAL ROW OF THE LAND VIEW (Dec 8, 2026, 12:33 AM MT, clock read)
+
+The lead's order of Dec 7, 10:47 PM (4), sharpened 11:04 PM: "a seal that changes its look takes the size of the
+sample about its own middle, and the ring is moved by middles"; "the test fails first on every one of the 12 and
+holds all 36 after"; commits of their own over 46d27f1b2b5e169066684e9c69a5e750f7f16783, paths land_view.ts and its
+test alone; not for the round on trial.
+
+THE FOUR COMMITS, red first twice (the second pair after the lead's word that every file is named):
+- 053fcd8f8acf7526639ef0108c07a4b8f2f6e22b RED: new `tests/ui/binders/land_view-seals.test.ts`.
+- 547c7950ff24aaf602ce67972edd03515298b172 GREEN: the cure in `src/ui/binders/land_view.ts`.
+- 7d557137835bbe5da3ab46f23b1fd7bca148df2b RED ON EVERY FILE: the test looks at every file to its end and names
+  each that fails; the cure is taken out in this commit so that it is seen to fail.
+- bce8d7a26bb0deebca19b1ff46f4922e52186232 GREEN ON EVERY FILE: the cure laid again (land_view.ts as in 547c7950).
+
+READ in the carried files (`src/ui/layouts/land_view/`, 36 files): in 12 the current seal is larger than the
+others (the upright phone at every Text size, the sideways phone at Text 150, in all three moments); in the other
+24 every seal has one size.
+
+THE CURE (land_view.ts): `about(el, to)` gives the size of `to` about the middle of `el`; in `bindLane` a seal
+given another look takes that box and the pieces of that look; its badges are shifted by the corner's move.
+PICK (the binder's own comment "keeping its own place, number and badge"; the order names the seal and the ring
+alone): a badge keeps its place in the window. A wrong pick costs one line.
+FOLLOWS FROM THE RULE, to be looked at: the size goes with the look, so the larger seal is now the seal of the
+level to win (seal 1 on a fresh save), as each of the 12 files draws its current seal, and no longer the seal
+that happened to be current in the file (seal 4).
+
+FINDING: the ring and the knight were moved by middles before the cure (`moveBy`); the two cases that hold it
+were green on 7d557137. The third helper's STATED reading of the ring ("moved by corners") is not borne out by
+the test. The seal's size and the place of its number were the fault.
+
+ONE LINE OF AN OLDER TEST AMENDED: `tests/ui/binders/land_view.test.ts` held that a seal keeps its whole box,
+which was the fault held as the rule; it now holds the middle.
+
+MEASURED:
+- On 7d557137, `tests/ui/binders/land_view-seals.test.ts`: 2 failed, 4 passed: "12 of 36 files lay a seal at a
+  size that is not its look's" and "12 of 36 files lay a piece of a seal off its place from the seal's middle".
+- On bce8d7a2, the same file: 6 passed; with land_view.test.ts and land_view-road.test.ts: 3 files, 22 passed.
+- On bce8d7a2, my list with tests/app/road-walk.test.ts and tests/app/road.test.ts added (Dec 7, 11:48 PM to
+  Dec 8, 12:30 AM, 2535 s): 358 files: 355 passed, 2 failed, 1 skipped; 4306 tests: 4275 passed, 3 failed, 23
+  expected fail, 5 skipped. The three reds, none of this row, as before:
+  tests/tools/parts-screens.test.ts "the committed table is what is read here" (1);
+  tests/ui/boss-name-wide.test.ts "the table of the clear room is the carry's ..." and "a wider name stands on
+  two lines on a plate as wide as the bar and one line higher, on every window" (2).
+- On bce8d7a2: tsc --noEmit exit 0; plan-values --check exit 0; npm run build exit 0; carry-layouts --check exit
+  0 (0 copies differ); tests/app/land-gate.test.ts and tests/app/review-door.test.ts: 2 files, 61 passed.
+- A first run of the list (11:09 PM to 11:47 PM) was killed by me: the machine was slowed while I waited on it,
+  and one ride test failed by its time limit. It is no measure of the tree and is not counted.
+
+THE SHEET (not committed; mailed): seal-before-after.jpg, 3870x1545, 945,965 bytes, made by a script that
+proves no two of its four stills alike. Rows: the upright phone at Text 100 and the sideways phone at Text 150,
+fresh save, before | after at true size, with the seal three times larger and its middle line.
+STATED (the probe's own figures, the page's seal boxes; no test holds the pixels): upright Text 100 before, seal
+4 is 165 and the others 156; after, seal 1 is 165 and seal 4 is 156; 39372 px differ. Sideways Text 150: the
+same widths; 39431 px differ. Wide, iPad and the sideways phone at Text 100: the same pixels before and after
+(sha256 equal). "Before" is the tree of bce8d7a2 with the one line of the cure turned back by the dev server.
+
+NOT DONE: O1867 of the mapper (the land rule's name; PICK (2) of `featuredKey` stands, the panel shows no
+land-rule event): not ordered, a row of its own. No film. The whole `npm test` NOT RUN (disk rule).
+
+MANIFEST not moved by me.
+
 ## KIT 113 UNDER THE LOCK ROW (Dec 7, 2026, 11:01 PM MT, clock read)
 
 The lead's word of Dec 7, 10:47 PM ("merge db650dbd by its full sha over your head (no rebase, no force), run
