@@ -70,7 +70,8 @@ export const statusStacksOf = (id: number): StatusStacks => handed.get(id) ?? {}
  * bar at the top shows its health, and it shows the first `bar` words of STATUS_BAR.order (0: none).
  * `shown` (MARKS 146, with `bar`): the words that body shows, handed by hand in the place of those (a row of
  * a counted fight), laid as the contract asks of Enemy.shown: in the order of SHOWN_STATUSES, each at most
- * once; a word that is none of the contract's is left out; an empty list is a row of none.
+ * once; a word that is none of the contract's is left out; an empty list is a row of none. No stack is
+ * handed with them (a count holds none), so a Chill handed bears no pip.
  */
 export function layStatus(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false, bar?: number, shown?: readonly string[]): { middle: Vec; bodies: Vec[] } {
   handed.clear();
@@ -91,7 +92,9 @@ export function layStatus(state: State, words: boolean, place: (x: number, y: nu
       const fight: BossFight = { fight: 0, last: false, card: STATUS_BAR.card, enemyId: body.id, stage: 'fight', warningUntil: 0, ring: null, open: false, openUntil: 0, own: {} };
       state.boss = fight;
       if (words) body.shown = shown ? SHOWN_STATUSES.filter((word) => shown.includes(word)) : STATUS_BAR.order.slice(0, Math.max(0, Math.round(bar)));
-      if (words && stacks) handed.set(body.id, STATUS_BAR.stacks);
+      // Words handed are a row of a count, which holds no stacks: none of the lay's own is handed with them.
+      if (words && stacks && !shown) handed.set(body.id, STATUS_BAR.stacks);
+      else handed.delete(body.id);
     }
     bodies.push(at);
   }
