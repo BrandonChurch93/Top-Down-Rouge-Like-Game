@@ -4,6 +4,10 @@
 // which touches no line of src/contracts). The sentence stands at `state`, in the paragraph of a dead body:
 // the dead item says the bit `open` of `flags` where its fight was open on it at the last tick the scene saw
 // it alive, and no word of `state` for it.
+// SET RIGHT (the scene builder's mail of Dec 8, 2026, 5:20 AM MT, "by the lead's order of 4:45 AM MT", with
+// his sha badd7e30, which keeps the bit in the stand open alone): the sentence said more than the code. It
+// now asks, beside the fight open on the body, that the living item's `state` was the word `opening`, and
+// says that a death in an open recovery or a wall stun says none.
 // Held here: the contract's sentence, where the scene builder named it, and that the bit it names is a bit
 // of the contract's own list (WorldFlags; held by tsc). No field is new and no type moves. What the scene
 // lays on the dead item (src/scenes/level/bodies.ts, DeadBody.open; model.ts, layDead) is held by the
@@ -37,10 +41,14 @@ function ofDeadBody(): string {
 }
 
 describe('WorldItem.state, a dead body: the dead item of a fight\'s own body says the bit `open`', () => {
-  it('the contract says so in the paragraph of a dead body: the bit open of flags, where its fight was open on it at the last tick the scene saw it alive', () => {
+  it('the contract says so in the paragraph of a dead body: the bit open of flags, where at the last tick the scene saw it alive its fight was open on it and its living item said the word opening', () => {
     const words = ofDeadBody();
-    expect(words).toContain("A dead body's item says the bit open of flags where its fight was open on it at the last tick the scene saw it alive");
-    expect(words).toContain("(the fight's own body: a giant, a boss, a lord)");
+    expect(words).toContain("A dead body's item says the bit open of flags where, at the last tick the scene saw it alive, its fight was open on it and its living item's state was the word opening");
+    expect(words).toContain("(the fight's own body: a giant, a boss, a lord;");
+  });
+
+  it('the contract says a death in an open recovery or a wall stun says none', () => {
+    expect(ofDeadBody()).toContain('a death in an open recovery or a wall stun says none)');
   });
 
   it('the contract says the bit comes with no word of `state`', () => {
