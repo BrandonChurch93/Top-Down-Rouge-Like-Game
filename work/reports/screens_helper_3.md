@@ -2,6 +2,27 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 11:27 AM MT: THE LONG LINE OF fusion_m4 LAID IN THE ROOM ITS PICTURES LEAVE (branch `agent/screens-3-card`, over WORDS Q2 rev 1 05f4fe9f5; the lead's yes of 11:17 AM: "one sha of two clauses, failing test first, on two terms: no tolerance of a clause is widened to pass, and the check's change is shown failing first on a case it judged wrongly before")
+
+CORRECTIONS (the lead's, 11:17 AM)
+- Under my branch stands main ff4d16342d550742bcc851db4d60902becab0d8a (MEASURED 11:27 AM: merge-base --is-ancestor answers 0), NOT main c367cc51, as my mail of 11:16 AM said.
+- THE WHOLE RUN OF 05f4fe9f5 (the entry below was committed before it): MEASURED alone, niced, 10:48:32 to 11:15:38 AM: tsc 0, build 0, own 7 files 126 passed; tests/ui + tests/app 380 files: 379 passed, 0 failed, 1 skipped; 4,829 tests passed. 2,490 MB free. TAKEN by the lead 11:17 AM.
+
+WHAT THIS REV HOLDS OVER 05f4fe9f5: ONE CLAUSE OF THE GAME; THE CHECK IS NOT TOUCHED (the second clause I asked for was not needed and is not built)
+- 46be7ae40 RED (tests/ui/plate-groups.test.ts, THE PICTURES OVER THE WORDS ARE LAID, NOT MET: 1 failed, 11 passed), then a1ce51410, the cure in src/ui/strip-words.ts `plateGroups` (lent), 12 passed: a word not set left, on more lines than one, set in the middle of its box, every picture ending over its box, is moved up or down so that the middle of its ink (its first line's capitals' top to its last line's baseline) stands on the middle of the room from the foot of the lowest picture the window draws to the far edge of the face. Across nothing moves.
+- THE FIRST CURE MOVED NOTHING ON THE PAGE, and the history says so: laid by the lit flat face the box came 0.84 px down and the ink stayed on rows 1684 to 1879 (MEASURED on the built page): the painter stands a baseline on a whole unit (src/ui/paint.ts: 3 px on a phone) and 0.84 px is under half of one. 5301af8f6, second RED (the same clause, held to the PAINTED face: 1.35 px off by the sums; 1 failed, 11 passed); 88b8f9bb4, second cure (12 passed): the room's far edge is the foot of the painted face (src/ui/part-edges.json `face`; else the lit flat face).
+- PICK (the words rule: "the middle of the painted face of its container"; ruling (C): the room the picture leaves is the container): the room of a word under its pictures ends at the PAINTED face's foot, as the check reads such a word (by the paint alone). A group beside its pictures keeps the lit flat face (the lead's order of Dec 6, 4:12 PM), untouched. No tolerance is moved: the clause of 05f4fe9f5 (within the mark of the room on the lit flat face) stands as written and reads 1.35 px.
+- MEASURED on the built page (fusion_m4, upright phone, Text 150): the three lines' ink on rows 1687 to 1882, 0.5 px over the middle of the room by the paint (was 3.5 px over); clause (3) passes for the look. LOOKED AT at true size: the lines stand under the mount's two pictures with 25 px over and 26 px under; the last line's ends ("and", the full stop) stand about 13 px clear of the plate's cut corners (by eye on the still, not measured; 3 px less than before).
+- SCOPE: one file of the 3,447 carried holds a word under its pictures on a group's plate (fusion/fusion_m4_upright_phone_t150.json, by the clause's own list). Nothing moves at Text 100, so no ride moves.
+- Before the whole run, the 18 files that read the moved rules (the list of the entry below), 11:26:25 to 11:27:10 AM: 17 files passed, 1 skipped; 224 tests passed, 3 skipped.
+
+THE SHEET THE LEAD ASKED FOR (not committed; mailed): /tmp/b/sheet/names-before-after-main-ff4d1634.png, made by /tmp/b/sheet/names-sheet.py, which PROVES first that each pair of stills differs inside its crops (10,278, 26,260 and 11,666 pixels) and stops if one does not. Before: the built page with src/ui/strip-words.ts of 8b6e98391; after: the built page of this branch. True size, Text 150: Evolution on the iPad ("Knight's Lance" on two lines beside "Gilded Spurs" on one), Evolution on the upright phone (BOTH names on two lines there: no one-line twin in that window), Fusion on the upright phone ("Spiked Flail" on two lines, "Fireball" on one). The whole stills differ nowhere but in the names (the boxes of the difference: 545..800 by 1163..1317; 184..962 by 1405..2144; 213..446 by 1404..1578).
+- Which line meets the twin's: the LAST line of the two-line name stands on the line of the twin's one line, each in its own card; by the rule's sums (STATED, no test holds it): a one-line name stands with the middle of its capitals on the middle of its one-line box, a two-line name with the middle of its ink on the middle of its two-line box, and the two boxes share their foot.
+- By the lead's word nothing more is built on that move, and the cure is not bounded, until he has looked.
+
+NOT DONE
+- The whole table at Text 125 and 150 with the cured check (about 65 minutes a size, the four windows at once; it cannot run beside the whole run): begun after the hand-in, on the handed sha.
+
 ## Dec 8, 2026, 10:43 AM MT: THE FOUND BANNER ON THREE LINES, AND THE LONG LINE OF fusion_m4, AT TEXT 125 AND 150 (branch `agent/screens-3-card`, over clause (6) rev 1 8b6e98391; the lead's order of 10:28 AM)
 
 THE WHOLE RUN OF 8b6e98391 (the hand-in of 10:16 AM; the entry below was headed 9:27 AM and the clock read 9:26: corrected here)
