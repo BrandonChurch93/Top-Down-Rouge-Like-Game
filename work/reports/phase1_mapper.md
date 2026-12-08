@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 186 holds two mails, things 71 to 82; still in the making (2:41 PM MT, Dec 8, 2026)
+
+- STATED (the lead's mail to me of 2:32 PM MT, Dec 8, saved word for word): line 7 of his list of the round does not move again this round; his things 76 to 82 are for the rev after rev 185; his answer on the two things rev 185 could not place and his ruling on the marks' painter's pick are still owed by him.
+- MY PICK: both mails (2:06 PM and 2:32 PM MT) are laid in ONE rev, rev 186, since the second overtakes parts of the first (the cause of the ride that halts itself is found). A first writing with things 71 to 75 alone was made and is discarded; nothing of it was committed or pushed.
+- MEASURED by the list's own script, on the draft, not on a pushed sha: 1,109 open rows of 2,130 ids; 6 new rows (O2125 to O2130), 4 rows under another wait (O2074, O2107, O2115, O2120), none closed. The writer of the text is running now; the rev is not pushed yet.
+- MEASURED: main is c367cc5158ffb162fb0c11c1d3a884822a9460e4 still and `agent/phase2-map` is rev 185 (by `git ls-remote` at 2:40 PM MT); free disk 1361 MB (by `df -m /`).
+- NOT RUN: the whole npm test, tsc, the build, by the lead's rule.
+
 ## Rev 186 in the making; a fault of my own tool, mended (2:21 PM MT, Dec 8, 2026)
 
 - STATED (the lead's mail to me of 2:06 PM MT, Dec 8, saved word for word): rev 185, 30023b66ac3269fa5e0b8aad4fffd0154b41f3ec, is taken and stands on line 7 of his list in the place of rev 184; his things 71 to 75 are for rev 186; his answer on the two things rev 185 could not place comes in a later mail.
