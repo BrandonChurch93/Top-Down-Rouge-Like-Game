@@ -408,6 +408,14 @@ export const LAID_BY_CODE = {
   // that brought the row (KIT 111, see NOT_DRAWN_YET). KIT 116: that piece is in (50290fbc), so a ride holds this cut ALONE
   // and the large picture is of the screens outside a ride again (see LAID_AS). tests/world/kit/ui_kit.lock.test.ts holds the row.
   'well.art.chosen.lock': { screens: ['chest'], what: 'part', by: 'src/ui/binders/chest.ts, where the show draws chest_lock_in: a tile whose part is well.art.chosen is given this name where the register holds the row; the lead\'s order of Dec 7, 2026, 6:21 PM MT and his ruling of 6:25 PM MT' },
+  // KIT 117: the five status marks for the row under a boss's bar, NOT APPROVED (the lead's order of Dec 8, 2026, 3:31 AM MT:
+  // "THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3)
+  // ... THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe"). Each is the marks painter's
+  // file byte for byte (assets-src/ui-kit/status/make.py). No carried layout names one: the third screens helper's row lays
+  // them by code (his mail of 3:46 AM MT: "reads each picture's shape from the register row's `size` and lays every part by
+  // its name in a box of that shape on whole pixels, all five at ONE scale"). Drawn in a ride: held for a run, and no row of
+  // NOT_DRAWN_YET. tests/world/kit/ui_kit.status.test.ts holds the rows.
+  ...Object.fromEntries(['bleed', 'burn', 'chill', 'rot', 'shock'].map((look) => [`icon.status.${look}`, { screens: ['boss_bar'], by: 'src/ui/status-row.ts, the row of a boss\'s statuses under its bar (the third screens helper\'s, O2008); the lead\'s order of Dec 8, 2026, 3:31 AM MT' }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names

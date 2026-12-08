@@ -3893,6 +3893,76 @@
       ],
       "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63"
     },
+    "icon.status.bleed": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF BLEED FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/bleed.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (32 x 48 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st1_marks_bare.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/bleed.png",
+      "take": "original/picked/st1_marks_bare.png",
+      "take_from": "assets-src/fx-status/original/st1_marks_bare.png",
+      "take_sha256": "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db",
+      "size": [
+        32,
+        48
+      ],
+      "sha256": "e02e41f16fd02a252d682a34c38de2c381f88b8c549b4640f2620ab1bc615ab1"
+    },
+    "icon.status.burn": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF BURN FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/burn.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (48 x 59 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st1_marks_bare.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/burn.png",
+      "take": "original/picked/st1_marks_bare.png",
+      "take_from": "assets-src/fx-status/original/st1_marks_bare.png",
+      "take_sha256": "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db",
+      "size": [
+        48,
+        59
+      ],
+      "sha256": "fe7dfaa16afb9878d16600aa9782ba9c4ffd083b18b9c8ddf46616414f4bfcb8"
+    },
+    "icon.status.chill": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF CHILL FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/chill.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (53 x 58 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. THE FLAKE ALONE: the pips of its stacks are laid by code and are no px of this picture. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st1_marks_bare.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/chill.png",
+      "take": "original/picked/st1_marks_bare.png",
+      "take_from": "assets-src/fx-status/original/st1_marks_bare.png",
+      "take_sha256": "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db",
+      "size": [
+        53,
+        58
+      ],
+      "sha256": "597587afda8cc89e6901c394098f6c47a320f68017bb99cc1c23657b0119aa76"
+    },
+    "icon.status.rot": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF ROT FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/rot.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (50 x 52 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st1_marks_bare.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/rot.png",
+      "take": "original/picked/st1_marks_bare.png",
+      "take_from": "assets-src/fx-status/original/st1_marks_bare.png",
+      "take_sha256": "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db",
+      "size": [
+        50,
+        52
+      ],
+      "sha256": "775b935325e67bd5d1b55b35e47ee4ec7537369cd0c5e80a495ea2b3fe4111e8"
+    },
+    "icon.status.shock": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF SHOCK FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/shock.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (48 x 51 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st2_marks_badge.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/shock.png",
+      "take": "original/picked/st2_marks_badge.png",
+      "take_from": "assets-src/fx-status/original/st2_marks_badge.png",
+      "take_sha256": "68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6",
+      "size": [
+        48,
+        51
+      ],
+      "sha256": "dd0cd74aba07c7deb410e60c737750c40073f327c5fc535d3e8b5bac599de84f"
+    },
     "icon.arrow": {
       "kind": "glyph",
       "by_code": true,

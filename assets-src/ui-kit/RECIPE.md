@@ -2,6 +2,28 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 117: THE FIVE STATUS MARKS AS PARTS OF THE KIT, FOR THE ROW UNDER A BOSS'S BAR (written 4:08 AM MT by the clock, Dec 8, 2026); nothing generated, no take made, no model called, no call of a picture tool by the kit, no pixel painted, cut or reduced by the kit; WORKING PICTURES, NOT APPROVED
+
+The lead, Dec 8, 2026, 3:31 AM MT: "KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level; at the sizes the four windows need; red first; the cost in bytes and in picture memory said". At 3:44 AM MT: "the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)".
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 117 the kit holds no row of the five status marks, the row under a boss's bar has no picture to lay, before the cure.txt` (tests/world/kit/ui_kit.status.test.ts as it will stand: 5 failed of 5).
+
+WHERE THE PIXELS COME FROM (STATED by the marks painter's mail of 3:33 AM MT; the sha256 MEASURED on the files read): his five files `assets-src/marks/status/<look>.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, on no main yet, read from that sha one file at a time. His script cut them from the two references `assets-src/fx-status/original/st1_marks_bare.png` (Bleed, Burn, Chill, Rot) and `st2_marks_badge.png` (Shock), the effects painter's rows of ASSETS.md, GENERATED with `model: "gpt_image_2_6_flare"` named in the call. The kit calls no model here.
+
+WHAT IS MADE, by code alone, in this order:
+
+1. `assets-src/ui-kit/status/<look>.png`, five byte copies, and `assets-src/ui-kit/status/make.py`: `--check` holds each file's sha256 as the marks painter wrote it, a drawn px on each of its four edges, and, from the day his folder is in this tree, that the two files are one byte for byte.
+2. `assets-src/ui-kit/binds.json`: five rows `icon.status.<look>`, piece `status/<look>.png`, kind piece, no bleed; the `take` is the reference the mark was cut from, a byte copy under `original/picked/` (`take_from`), so the pack traces each shipped file to a marked original. `pipeline/art/ui_kit.mjs`: the five rows of `LAID_BY_CODE`, screen `boss_bar` (no carried layout asks them: the third screens helper's row lays them by name).
+3. `node pipeline/art/ui_kit.mjs --take`, then `node pipeline/art/ui_kit.mjs`: kit.json (247 parts on 245 pictures) and THE PACK, a commit of its own: `public/assets/ui/kit/icon.status.<look>.png`, byte for byte the pieces, held for a ride. `node pipeline/art/ui_kit.trim.mjs --check` and `python3 assets-src/ui-kit/trim/make.py --check`: no cut moves (a picture no layout draws gets no row of the plan).
+4. `node pipeline/art/ui_kit.base_table.mjs`, a commit of its own; `python3 assets-src/ui-kit/owed/make.py --check`, `python3 tests/ui/fit/part-edges.py --check`, `node pipeline/assets-rows.mjs --check`.
+5. `python3 assets-src/ui-kit/proof_status.py 24 "<the heads>"`: the sheet under proof/. It proves, before it writes, that the ways it sets side by side differ.
+
+THE PICK, ONE CUT DRAWN SMALLER (the lead's working word of 4:01 AM MT; he rules on the sheet): one cut serves the chips of 16, 24, 32 and 48 px with no new file. MEASURED by the sheet's script: one cut is 23,402 B as files and 49,960 B loaded; a second cut at 16 px would be 3,150 B and 3,708 B more, one at 24 px 5,727 B and 8,432 B more. NOT MADE. By my eye on the sheet (STATED; the script's own sampling, not the game's painter): at 16 px the one cut reads SHARPER, its outline whole and hard, the arms of the flake a little uneven; a second cut reads softer and more even. At 24 px the two are near alike.
+
+THE THREE FAULTS THE MARKS PAINTER NAMED AT 16 PX, and what this cut shares: (a) uneven gaps are of the lay, on any cut; (b) a mark half a px off a whole px reads as another shape on this cut as on his (way 4 of the sheet), and not where the row lays on whole px, as the third screens helper wrote he does; (c) the pips of Chill are code, no px of the kit.
+
+TO UNDO: the five rows of binds.json and of `LAID_BY_CODE`, the folder `status/`, the two copies under `original/picked/`, the three rows of ASSETS.md; then steps 3 and 4.
+
 ## KIT 116: A RIDE HOLDS THE LOCK'S CUT ALONE, THE LARGE PICTURE OF A CHOSEN TILE IS OF THE SCREENS OUTSIDE A RIDE AGAIN (written 2:49 AM MT by the clock, Dec 8, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel of a picture changed
 
 The lead, Dec 8, 2026, 1:59 AM MT, after his look at KIT 110's sheet: "(a) YES, column 2 reads as column 1. (b) YOUR PICK: the cut by the rule, 400 x 383, is kept; the cut of 270 x 258 is dropped and stays bound in no row. THE SECOND CHILD: YES, after KIT 115 and over it, ONE sha, red first: the large picture goes back to the screens outside a ride and a ride holds the cut alone".
