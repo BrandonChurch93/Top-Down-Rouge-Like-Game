@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 184 prepared with nineteen mails; A SLIP OF MINE with my clone, told here whole (11:58 AM MT, Dec 8, 2026)
+
+- A SLIP OF MINE, MEASURED: between 11:46 AM and 11:47 AM MT (two reads of the clock) I typed `git cat-file -e` on five shas the lead had just named without `GIT_NO_LAZY_FETCH=1`. My clone is a partial one, so git fetched what it lacked: four packs, about 51 MB with their indexes, holding 38 commits and 257 trees my clone did not hold (counted from the new packs' indexes against the older ones, the types by `git cat-file --batch-check` under the guard). Free disk fell from 1,397 MB to 1,335 MB (df before and after).
+- WHAT IT DID NOT DO, MEASURED: no branch moved, nothing was merged or checked out, nothing inside .git was deleted, no run stood beside it. No file of any fetched commit is read by me.
+- WHAT CAME IN: the four heads of the lead's mail of 11:41 AM MT (e71b5045, e085a7a8, 8b001369, 4dffe63f) and the lines under them, among them de73a091, c535f090, a083ec27, 3c7d503b, 04e57bb6, 59693244, 8f943a7d, 07e75ada, 2e47c081, 6c3bd6db, 7d8dbe26, cab98333.
+- WHAT IT CHANGES IN THE LIST: four open rows said a sha was not in my clone that now is; each has one line set right in rev 184 and says the slip (O1967, O1998, O2043, O2069). The rows of the four heads say what I measured of them under the guard and no more: main c367cc51 is under each; e71b5045 is one commit over main and by `git diff --name-only --no-renames` moves 13 files, `src/data/MANIFEST.json` among them and no stored ride.
+- THE DISK AFTER IT: 1,280 MB at 11:57 AM MT (df), under the line of 1,300; one line mailed to the lead at 11:57 AM MT, as ordered. I removed two scratch lists of my own under /tmp (not inside .git): 1,325 MB at 11:57 AM MT; 1324 MB at 11:58 AM MT. No new tree, no clone.
+- THE LEAD'S MAIL OF 11:41 AM MT, as laid: four takes (the data's builder's sha with addendum 049, row O2106, and with it row O2109 waits on the lead for the head; the second screens' helper's, row O2075 back to its landing; the marks' painter's sheet of sizes, with the lead's ruling on the working size laid on row O2080; the effects' painter's curls, row O1036, with one clause more on the Blight puff). The sheets' builder's offer is ORDERED and laid on the row of his report (O2108), no second row, MY PICK. The scene's builder's next after the Censer is ordered on row O1693.
+- MY PICKS of this piece: the pack waits on nothing now that the piece is built (O2105); the scene's showing is its owner's own now that the data's sha is taken (O2107); the name in the data for the working size is laid on row O2080 and is no row of its own.
+- MEASURED: the prepared list (not pushed, not handed in), by its own count: 1,089 rows open of 2,109 ids; 35 closed; nine new (O2101 to O2109); 17 under another wait. The whole making with eighteen mails was proved dry at 11:46 AM MT; with nineteen it is NOT YET PROVED.
+- HELD, NOT YET LAID: the lead's mail of 11:57 AM MT (the contract's builder's e2194ae9 in the place of eaee0666; the finding on the cap handed to the smoke's painter; the term from rule 3 of addendum 049; whether I hold a row for the stills on the two together).
+- NOT IN MY CLONE STILL, each a failed check and not a no: fa05f44b, eaee0666, e2194ae9, 5fd05df5, 221b211e.
+- NOT DONE: the hand-in of rev 184 (at the cut); my own list on its sha; the owners' mails after it.
+
 ## Rev 184 prepared with eighteen mails: five more laid, one row more closed on a run of mine (11:39 AM MT, Dec 8, 2026)
 
 - MEASURED: the prepared list (not pushed, not handed in) lays eighteen mails, nine of the lead's and nine of the scene's builder's. By its own count: 1,089 rows open of 2,109 ids; 35 closed; nine new (O2101 to O2109); 18 under another wait. The whole making with thirteen mails was proved dry at 11:32 AM MT; with eighteen it is running dry as I write and is NOT YET PROVED.
