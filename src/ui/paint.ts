@@ -32,7 +32,7 @@
 // LIT (the record's `hl`, src/ui/lit.ts): a word in one colour whose item carries `hl` is drawn twice at one
 // place, in its own colour and in the `hl` colour, and each is shown where its letters are (`LitWord`): no
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
-import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
+import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, Mesh, MeshGeometry, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { artSize } from './art-size';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
@@ -1338,7 +1338,15 @@ const WARM_THING_PX = 4;
 /**
  * One of each thing the painter draws by a program of the card other than the library's batch: a part under a
  * colour matrix and a blur (`inState`, an icon's ink), a thing masked by a picture's alpha (`Shaped`, `Faded`,
- * a lit word), and a shape the library does not batch (a screen's many shapes in one `Graphics`).
+ * a lit word), a shape the library does not batch (a screen's many shapes in one `Graphics`), and a mesh the
+ * library does not batch.
+ * THE MESH (the lead's order of Dec 8, 2026, 5:02 AM MT, the trial of T59: "MADE INSIDE THE RIDE: step 16307,
+ * screen chest: a program of 2045 + 700 letters ...; words new with it: mesh, uTextureMatrix"; "the program
+ * is made before the ride, where the other 11 are made, for every Mesh the app draws"). The library lays a
+ * mesh of few corners into its batch and draws one of more by the mesh's own program (`Mesh.batched`), which
+ * the card made at the first chest: the lights of the Treasure show (src/app/chest-show-paint.ts) are such a
+ * mesh. The program is one for every mesh that brings no program of its own, whatever its picture and its
+ * corners, so one small mesh named `no-batch` makes it for all of them.
  */
 export function warmPicture(): Container {
   const picture = new Container();
@@ -1359,7 +1367,14 @@ export function warmPicture(): Container {
   const shape = new Graphics();
   shape.context.batchMode = 'no-batch';
   shape.rect(WARM_THING_PX, WARM_THING_PX, WARM_THING_PX, WARM_THING_PX).fill({ color: WHOLE });
-  picture.addChild(inState, masked, shape);
+  // One triangle beside the things: its three corners, each with its place in the picture, and their order.
+  const far = WARM_THING_PX + WARM_THING_PX;
+  const mesh = new Mesh({
+    geometry: new MeshGeometry({ positions: new Float32Array([WARM_THING_PX, WARM_THING_PX, far, WARM_THING_PX, WARM_THING_PX, far]), uvs: new Float32Array([0, 0, 1, 0, 0, 1]), indices: new Uint32Array([0, 1, 2]) }),
+    texture: Texture.WHITE,
+  });
+  mesh.geometry.batchMode = 'no-batch';
+  picture.addChild(inState, masked, shape, mesh);
   return picture;
 }
 
