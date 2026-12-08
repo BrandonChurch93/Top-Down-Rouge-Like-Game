@@ -336,6 +336,20 @@ export function layStatusPicture(sink: Pick<WorldSink, 'add' | 'picture'>, look:
 }
 
 /**
+ * CHILL'S STACK PIPS (game-plan/GAME-PLAN-systems.md l.175). AS IT STOOD, for the red rev of MARKS 133: none
+ * is built; the names stand and lay nothing.
+ */
+export const STATUS_PIP_WAYS = ['foot', 'corner', 'under'] as const;
+export type StatusPipWay = (typeof STATUS_PIP_WAYS)[number];
+export type StatusStacks = Partial<Record<string, number>>;
+export const STATUS_PIP = { way: 'corner' } as const satisfies { way: StatusPipWay };
+export function statusPipMost(_look: string): number { return 0; }
+export function statusPipCount(_look: string, _stacks: unknown): number { return 0; }
+export function statusPipFit(_look: string, _count: number, _way: StatusPipWay): { k: number; dy: number } { return { k: 1, dy: 0 }; }
+export function statusPipParts(_look: string, _count: number, _way: StatusPipWay): readonly StatusPart[] { return []; }
+export function layStatusPips(_sink: Pick<WorldSink, 'add'>, _look: string, _x: number, _y: number, _size: number, _stacks: unknown, _alpha = 1, _way: StatusPipWay = STATUS_PIP.way): number { return 0; }
+
+/**
  * The size of a mark in this picture, in L: the plan's size, and never under its floor on the screen
  * (game-plan/BALANCE-feel.md l.161), both read by name. A list drawn for no screen holds no floor.
  */
@@ -355,7 +369,7 @@ export function statusRowOf(shown: readonly string[]): StatusMarkLook[] {
  * marks laid. `pictured` (dev alone until the lead's look): each mark from its picture where the register
  * holds it and the sink lays pictures (layStatusPicture); absent or false, by code, as before the word.
  */
-export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSink, 'picture'>>, shown: readonly string[], x: number, foot: number, size: number, alpha = 1, pictured = false): number {
+export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSink, 'picture'>>, shown: readonly string[], x: number, foot: number, size: number, alpha = 1, pictured = false, _stacks: StatusStacks = {}, _way: StatusPipWay = STATUS_PIP.way): number {
   const row = statusRowOf(shown);
   if (row.length === 0 || !(size > 0)) return 0;
   const pitch = size * (1 + STATUS_MARK.gap);
