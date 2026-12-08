@@ -224,6 +224,59 @@ NOT DONE: a painter's line is named by kind, look and form, with no picture, so 
 
 NOT DONE: the app leaves a level before it enters the next (`WorldBoot.begin` of src/app/world.ts), so between two levels of one land the base and the shared groups are decoded again, as before the groups; `bring` keeps them where the app enters the next level without leaving.
 
+## The stages: LA1.10 never holds its middle fights and its lord together
+
+RULED by the lead, Dec 7, 2026 (9:35 PM MT, (b): "STAGED LOADING: YES ..., in your narrow form, on LA1.10 alone";
+11:33 PM, the form and the test rows (a) to (f); 11:40 PM, the contract and the last resort; 11:43 PM, the way
+back). The door's own words are in `src/world/index.ts` (THE STAGES OF A LEVEL) and `src/world/sheets/levels.ts`
+(`STAGED`, `stagesOf`); `tests/world/sheets/staged.test.ts` holds every line below.
+
+No two fights stand at once (game-plan/ENEMIES-bosses.md l.117; GAME-PLAN-exact-rules.md l.81), so the bodies of
+the two middle fights and the body of the lord are never drawn together. The level's groups are read from the
+made data by name (`src/data/levels.json`, the level's `fights`): `early`, the groups only the fights before the
+last need (the Warchief, his standard, the Ogre); `late`, the groups only the last fight needs (the lord). A group
+anything else of the level needs stands the whole level.
+
+| | what stands on the card | when |
+|---|---|---|
+| the first stage | the base and every group of the level but `late` | from the level's start |
+| the turn | `early` leaves; `late` is decoded from its kept bytes | once every fight before the last is in the state's `fightsDone`, at the first picture where the scene asked for no look of `early` for a whole picture AND a hand, a chest or a prompt stands (`run.overlay`; NOT the Pause, see below) |
+| the last stage | the base and every group of the level but `early` | `late`'s sheets are given back to be sent at the first picture such a screen stands in, and at the picture of the lord's warning's first step at the latest |
+
+- **The bytes.** The files of `early` and `late` are fetched with the level and kept packed (`LoadedPack.keep`:
+  a Blob a file, plain memory, no picture memory) for the level's whole stay; a kept group is decoded from its
+  bytes (`createImageBitmap`, an `ImageSource` as the engine's loader makes one). The turn and the way back ask
+  the net for nothing. A level that is not staged keeps no bytes.
+- **No card work on a running field.** The leaving and the sending are done under a standing screen. THE LAST
+  RESORT, where no such screen stood: one warning's length (`lord_entry_warning_s`, by name) before the lord's
+  hour (`at_s` of the last fight, by name) `early` leaves and the decode begins; at the picture of the warning's
+  first step the sheets are sent, before the scene draws it (ENEMIES-lords.md l.26: the lord stands at the gate
+  from the warning's first step).
+- **Not under the Pause.** The picture after a long one is a stalled frame (src/app/frame-clock.ts, `next`);
+  under a hand, a chest or a prompt the page tells the rules nothing of it (src/app/core.ts, `standsUnder`), under
+  a Pause that stands it does, and a Resume pressed during the long picture is taken back by it (STATED by
+  `src/world/sheets/dev/staged-probe.mjs case=pause`). So the turn waits for a hand, a chest or a prompt, and a
+  ride that meets none of them goes by the last resort. Opened only by the lead's word on that stall.
+- **No picture ever missing.** A look of a staged group asked for while its group is not there is asked for in
+  that asking (`sight`) and its sheets are given back as soon as they stand, whatever the field does.
+- **The stage is read from the state alone** (`fightsDone`, `boss`, `clock.wave`, `run.overlay`): a
+  ride taken up after the Ogre's death loads `late` at the start and not `early`. The same level again (Retry,
+  Restart) after the turn is brought back to the first stage from the kept bytes, by the door's `enter` (awaited
+  before the ride's first step) or, where the page did not enter again, at the new ride's first `tend`.
+- **The contract with the page** (`WorldDoor.enter(level, shown, ride)` and `WorldDoor.tend(level, state)`): the
+  played game hands the ride's state (null at the press) at every beginning of a ride and calls `tend` once a
+  picture before the scene is drawn, sending what it gives back and telling `carded`. The answer of `enter` is
+  waited for before the ride's first step and the page's clock begins anew at it (the picture its sheets are
+  sent in is a first picture of `src/app/frame-clock.ts`: no step, the card waited for). THE DRIVEN DRIVE HANDS
+  NOTHING: with no third thing the level is loaded whole, as before, and `tend` gives nothing.
+- **The sums.** `node pipeline/art/dev/levels.mjs --write` keeps `pipeline/art/STAGES.tsv`, a row a stage (what
+  the level holds of its land's pack in it, the groups away, the bytes kept packed); `LEVELS.tsv` still says the
+  level whole. A staged level weighs its heaviest stage.
+- **The dev build and the probe** (no part of the page's build): `src/world/sheets/dev/staged.vite.config.mjs`
+  puts the page's two lines in as Vite reads the files; `src/world/sheets/dev/staged-probe.mjs` measures the
+  turn under each screen (`case=hand`, `chest`, `prompt`; `strip=DIR` keeps the browser's pictures across the
+  long one), the way back (`case=retry`) and the last resort (`case=resort`) on that built page.
+
 ## The device's largest picture
 
 The plan cuts a sheet to 4096 px a side at most and names WebGL 2 as the base (game-plan/STORES.md l.175, l.174). STATED: WebGL 2 itself promises 2048 px and no more ([OpenGL ES 3.0](https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf), the least MAX_TEXTURE_SIZE); the survey of devices names none under 4096 today ([Web3D Survey](https://web3dsurvey.com/webgl2/parameters/MAX_TEXTURE_SIZE)). A texture over a device's side is not drawn, or is drawn black, and says nothing. So the loader asks the device (the lead's ruling of Dec 3, 2026, 5:52 AM MT, on WORLD 4's pick 1):
