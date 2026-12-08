@@ -312,3 +312,15 @@ Mind this above all, since the last try got it wrong: the glaive laid across the
 The prompt of `t1_opening.png` above, whole, and after it this last paragraph (whole in `original/prompts.json`):
 
 Mind this above all, since the last two tries got it wrong: the blade's tip of the glaive in figure 3 touched the picture's right edge. Draw all three figures a little smaller and set them closer together, so that an empty band at least as wide as the slab shield stays clear between the blade's tip in figure 3 and the picture's right edge, and the same between figure 1 and the picture's left edge.
+
+## The fall out of its opening, a look (Dec 8, 2026, 3:54 AM MT): NOTHING OF IT IN THE GAME, NO PICTURE MADE OR CHANGED, NO TAKE
+
+WHY: a big body killed in its opening holds the opening's key through the hitstop once the dead item keeps the scene's bit `open` (src/world/bodies/big/big.ts), and then falls from death-1. The lead's ruling of Dec 8, 2026, 3:41 AM MT: "the first key of the fall BODY BY BODY through ONE door in big.ts (the clips of a body may name the key its fall begins on out of an opening; absent: death-1, as today) ... each named only after its own sheet and my look." This is that sheet. NO KEY IS NAMED FOR THIS BODY in any code.
+
+THE SHEET: `proof/Dusk Knight - Work In Progress - The Giant Blackthorn Knight killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 2367x968.jpg` (458016 B; record `proof/KNEE-FALL.json`), by `src/world/bodies/big/dev/knee-fall-sheet.py`: LAID BY SCRIPT from `keys/` and `edge/` at the upright phone's pixels a L (read from the Quarrelmaster's record `AT-PLAY-pjam-pdeath.json`), NOT by the game's painter (no shadow, no squash, no recoil, no flash, no fading). Two rows: no key named, and death-2 named.
+
+MEASURED, the paint's height of each key as a share of open-2: death-1 1.32, death-2 1.03, death-3 0.88.
+
+MY EYE (STATED, the cells at true size): in his opening he kneels over the glaive behind the stone shield; death-1 stands whole, the highest key of the row; death-2 kneels as the opening kneels. From death-2 he stays on his knee.
+
+MY PICK: death-2. Not named before the lead's look.

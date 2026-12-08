@@ -326,3 +326,15 @@ Mind this above all, since the last try got it wrong: the last try's nose touche
 The prompt of `t1_look.png` above, whole, and after it this last paragraph (whole in `original/prompts.json`):
 
 Mind this above all, since the last try got it wrong: the last try's nose touched the right edge of the picture. The whole hound, from the tip of its nose to its tail and from the tips of both ears to the claws of all four paws, stands inside the picture with a clear empty margin on every side, and the widest margin is on the right, in front of the nose. Draw the hound a little smaller if that is what it takes.
+
+## The fall out of its opening, a look (Dec 8, 2026, 3:54 AM MT): NOTHING OF IT IN THE GAME, NO PICTURE MADE OR CHANGED, NO TAKE
+
+WHY: a big body killed in its opening holds the opening's key through the hitstop once the dead item keeps the scene's bit `open` (src/world/bodies/big/big.ts), and then falls from death-1. The lead's ruling of Dec 8, 2026, 3:41 AM MT: "the first key of the fall BODY BY BODY through ONE door in big.ts (the clips of a body may name the key its fall begins on out of an opening; absent: death-1, as today) ... each named only after its own sheet and my look." This is that sheet. NO KEY IS NAMED FOR THIS BODY in any code.
+
+THE SHEET: `proof/Dusk Knight - Work In Progress - The Giant Gloam Hound killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 3312x876.jpg` (428237 B; record `proof/KNEE-FALL.json`), by `src/world/bodies/big/dev/knee-fall-sheet.py`: LAID BY SCRIPT from `keys/` and `edge/` at the upright phone's pixels a L (read from the Quarrelmaster's record `AT-PLAY-pjam-pdeath.json`), NOT by the game's painter (no shadow, no squash, no recoil, no flash, no fading). Two rows: no key named, and death-2 named.
+
+MEASURED, the paint's height of each key as a share of open-2: death-1 1.94, death-2 1.47, death-3 0.7.
+
+MY EYE (STATED, the cells at true size): in its opening it lies flat, the head down; death-1 leaps upright, twice the opening's height; death-2 is on its back, the legs up; death-3 lies. From death-2 it rolls over where it lay and does not leap.
+
+MY PICK: death-2. Not named before the lead's look.

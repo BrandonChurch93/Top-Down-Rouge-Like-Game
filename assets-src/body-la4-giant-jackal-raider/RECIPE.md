@@ -329,3 +329,15 @@ In every figure: it holds two scimitars, one in each hand, each a heavy, broad c
 The prompt of `t1_look.png` above, whole, and after it this last paragraph (whole in `original/prompts.json`):
 
 Mind this above all, since the last try got it wrong: the last try stood hunched and low, with its tail and its blades stretched out to the sides, so that it was wider than it was tall, and its blades were thin and pale. This figure stands upright and is clearly TALLER than it is wide; its tail is up, close behind its back; its two blades are broad and dark.
+
+## The fall out of its opening, a look (Dec 8, 2026, 3:54 AM MT): NOTHING OF IT IN THE GAME, NO PICTURE MADE OR CHANGED, NO TAKE
+
+WHY: a big body killed in its opening holds the opening's key through the hitstop once the dead item keeps the scene's bit `open` (src/world/bodies/big/big.ts), and then falls from death-1. The lead's ruling of Dec 8, 2026, 3:41 AM MT: "the first key of the fall BODY BY BODY through ONE door in big.ts (the clips of a body may name the key its fall begins on out of an opening; absent: death-1, as today) ... each named only after its own sheet and my look." This is that sheet. NO KEY IS NAMED FOR THIS BODY in any code.
+
+THE SHEET: `proof/Dusk Knight - Work In Progress - The Giant Jackal Raider killed in its opening, the fall key by key from death-1 and from death-3, laid by script at the size of the upright phone, main 17fae168 - 5112x968.jpg` (683281 B; record `proof/KNEE-FALL.json`), by `src/world/bodies/big/dev/knee-fall-sheet.py`: LAID BY SCRIPT from `keys/` and `edge/` at the upright phone's pixels a L (read from the Quarrelmaster's record `AT-PLAY-pjam-pdeath.json`), NOT by the game's painter (no shadow, no squash, no recoil, no flash, no fading). Two rows: no key named, and death-3 named.
+
+MEASURED, the paint's height of each key as a share of open-2: death-1 1.44, death-2 1.1, death-3 0.83, death-4 1.03, death-5 0.6, death-6 0.44.
+
+MY EYE (STATED, the cells at true size): in his opening he sits on his haunches, the blades down; death-1 stands thrown back, a blade high; death-2 is a crouch on his feet, still a rise; death-3 is on hands and knees. From death-3 he does not rise; death-4, the tail up, is a little higher than death-3 and stays as it is.
+
+MY PICK: death-3. Not named before the lead's look.

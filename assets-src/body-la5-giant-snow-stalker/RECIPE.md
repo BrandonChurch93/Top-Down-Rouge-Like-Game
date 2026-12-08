@@ -337,3 +337,15 @@ Mind this above all, since the last try got it wrong: in the last try flinch one
 The prompt of `t1_cutinrecovery.png` above, whole, and after it this last paragraph (whole in `original/prompts.json`):
 
 Mind this above all, since the last try got it wrong: in the last try the coat grew paler from figure to figure, and the last two figures were turned toward the camera. Every figure here has exactly the dark slate coat of image 1, as dark as image 1, and every body is seen from the same side as image 1; only the head turns, and only a little.
+
+## The fall out of its opening, a look (Dec 8, 2026, 4:00 AM MT): NOTHING OF IT IN THE GAME, NO PICTURE MADE OR CHANGED, NO TAKE
+
+WHY: a big body killed in its opening holds the opening's key through the hitstop once the dead item keeps the scene's bit `open` (src/world/bodies/big/big.ts), and then falls from death-1. The lead's ruling of Dec 8, 2026, 3:41 AM MT: "the first key of the fall BODY BY BODY through ONE door in big.ts (the clips of a body may name the key its fall begins on out of an opening; absent: death-1, as today) ... each named only after its own sheet and my look." This is that sheet. NO KEY IS NAMED FOR THIS BODY in any code.
+
+THE SHEET: `proof/Dusk Knight - Work In Progress - The Giant Snow Stalker killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 3207x652.jpg` (386406 B; record `proof/KNEE-FALL.json`), by `src/world/bodies/big/dev/knee-fall-sheet.py`: LAID BY SCRIPT from `keys/` and `edge/` at the upright phone's pixels a L (read from the Quarrelmaster's record `AT-PLAY-pjam-pdeath.json`), NOT by the game's painter (no shadow, no squash, no recoil, no flash, no fading). Two rows: no key named, and death-2 named.
+
+MEASURED, the paint's height of each key as a share of open-2: death-1 1.09, death-2 0.79, death-3 0.6.
+
+MY EYE (STATED, the cells at true size): in its opening it lies flat, the head on the ground; death-1 is half up on its legs, the jaws open; death-2 lies, the head up; death-3 lies still. From death-2 it does not push up; THE DOUBT: the rise of death-1 is small (the lowest of these sheets) and may read as a last heave, not as a standing up.
+
+MY PICK: death-2, with that doubt. Not named before the lead's look.

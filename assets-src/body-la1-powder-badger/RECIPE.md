@@ -519,3 +519,15 @@ The stride of figures 2 and 4 is equally long: a long, frantic, scuttling stride
 The gear, in every figure: Where the barrel is off his back, his back shows only the empty carrying harness: two broad brown leather shoulder straps crossing his back and two loose buckled straps hanging from them; no barrel, no keg, no frame and no pack is on his back. The match cord is a short stub with one small orange flame at its tip and no smoke. The cap stays on his head; the neckerchief, the gauntlets, the belt with the rope coil and the hooked knife, the apron, the trousers and the boots do not change from figure to figure. Nothing carries a mark, a sign or a letter.
 
 One scale: his head, his cap, his paws, his boots are exactly the same size in every figure as in figure 1; he is never drawn larger or smaller from figure to figure.
+
+## The fall out of its opening, a look (Dec 8, 2026, 4:00 AM MT): NOTHING OF IT IN THE GAME, NO PICTURE MADE OR CHANGED, NO TAKE
+
+WHY: a big body killed in its opening holds the opening's key through the hitstop once the dead item keeps the scene's bit `open` (src/world/bodies/big/big.ts), and then falls from death-1. The lead's ruling of Dec 8, 2026, 3:41 AM MT: "the first key of the fall BODY BY BODY through ONE door in big.ts (the clips of a body may name the key its fall begins on out of an opening; absent: death-1, as today) ... each named only after its own sheet and my look." This is that sheet. NO KEY IS NAMED FOR THIS BODY in any code.
+
+THE SHEET: `proof/Dusk Knight - Work In Progress - The Powder-Badger killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 2562x1048.jpg` (603760 B; record `proof/KNEE-FALL.json`), by `src/world/bodies/big/dev/knee-fall-sheet.py`: LAID BY SCRIPT from `keys/` and `edge/` at the upright phone's pixels a L (read from the Quarrelmaster's record `AT-PLAY-pjam-pdeath.json`), NOT by the game's painter (no shadow, no squash, no recoil, no flash, no fading). Two rows: no key named, and death-2 named.
+
+MEASURED, the paint's height of each key as a share of open-1: death-1 1.09, death-2 0.99, death-3 0.82.
+
+MY EYE (STATED, the cells at true size): in his opening he sits on his keg, the lit match up; death-1 stands on his feet, the match dropped, the keg gone from under him; death-2 sits on the ground thrown back, no keg; death-3 is slumped over the keg. From death-2 he does not stand up; THE DOUBT: the keg under him is gone in death-1 and in death-2 either way and is back in death-3, a jump of the keys that no key named mends.
+
+MY PICK: death-2, with that doubt. Not named before the lead's look.
