@@ -9,7 +9,7 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
 marks_painter asks of the scene builder: one item of the kind `status` for a living body with the five of Enemy.shown (bleed, burn, chill, rot, shock), its look the words, its place the row's foot handed as the ONE top of the body as it walks and stands (the scene's own restTopOf, as for the health mark) or the top of its health mark where it has one; and the door: the frames `status-mark/<look>` entered with the pack the sheets builder picks, so that the sink's `picture` finds them (the marks' module asks the sink for nothing new).
 
 
-A SECOND LINE, of MARKS 133, NOT TO BE COPIED before the lead's look at Chill's pips picks a way: marks_painter asks of the rules' builder (src/sim/contract/): a word of how many stacks of Chill a living body carries (a whole number beside Enemy.shown, as the contract's keeper names it; today `shown` names the status and no count: src/sim/contract/types.ts l.692, l.875), so that who lists the row can hand it to `layStatusRow(sink, shown, x, foot, size, alpha, pictured, stacks, way)` as `{ chill: n }` (game-plan/GAME-PLAN-systems.md l.175: "a snowflake with stack pips for Chill"). Until then no pip is drawn outside the dev lay.
+A SECOND LINE, of MARKS 133 (the lead's look of Dec 7, 9:35 PM MT picked the way CORNER and says: he writes this line at his next paper; nothing is built in the rules before the marks ride): marks_painter asks of the rules' builder (src/sim/contract/): a word of how many stacks of Chill a living body carries (a whole number beside Enemy.shown, as the contract's keeper names it; today `shown` names the status and no count: src/sim/contract/types.ts l.692, l.875), so that who lists the row can hand it to `layStatusRow(sink, shown, x, foot, size, alpha, pictured, stacks, way)` as `{ chill: n }` (game-plan/GAME-PLAN-systems.md l.175: "a snowflake with stack pips for Chill"). Until then no pip is drawn outside the dev lay.
 
 ## NEW WORDING OF THE TWO ROWS OF ASSETS.md (the pen is the lead's; his word of Dec 7, 7:07 PM MT)
 
@@ -19,6 +19,80 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
+
+## MARKS 136: TWO OFFERS FOR A PIP ON PALE GROUND (WIDE, BLUE) BESIDE THE WORKING PIP, ONE SHEET ON THREE GROUNDS; DEV ALONE (Dec 7, 2026; written 9:54 PM MT, clock read)
+
+THE ORDER: the lead's ruling of 9:35 PM MT: "Q3 YES on CORNER alone: at most two offers for the pip on pale
+ground (a wider pale middle; a Frost-blue middle), ONE sheet on the three grounds at true size, to me first,
+dev alone."
+
+THE TREE: red `8040d1175355404e493c178ccf46580a1ac273b1` (tests/world/marks/status-pip-looks.test.ts and
+status-pips.test.ts: 21 passed / 4 failed / 0 skipped, red by clause, stubs that take the look and do not read
+it); green `c043c83ef48635de3e12f44a7de6947817bf1ab7`. On the green tree, each alone and niced, nothing beside
+it: the list, 205 files, 3,511 passed / 0 failed / 0 skipped, 181.86 s; tsc exit 0; build exit 0; after a
+comment's change in status.ts, tsc exit 0 and four files (the two, limits, no-clock) 121 passed / 0 / 0. The
+whole `npm test` NOT RUN. Free space 7,810 MB.
+THE TIME GUARD OF MARKS 135 (edge-fade-worst, 24 bodies) was green in this run of the list: no third red.
+
+WHAT IS BUILT:
+- `status.ts`: `STATUS_PIP_LOOKS = ['plain', 'wide', 'blue']`, `StatusPipLook`; `STATUS_PIP.look` 'plain',
+  `.wideR` 0.1 of the mark's size (plain's `r` is 0.07), `.blue` 0x0b8bda. The look is a last word of
+  `statusPipParts`, `statusPipFit`, `layStatusPips`, `layStatusRow`; none asked, or a word that is none: the
+  working pip, part for part (held by the test). Nothing of the game asks a look.
+- the test, 7 clauses: the looks' names and that plain is the pip as it was; wide: a wider middle of the same
+  tone, the marks' own outline about it, within the mark's box, two at least `room` apart, and in `under` the
+  flake clear of it; blue: plain's places and sizes, the middle in the blue, none of the mark's tones; a row
+  and a mark hand the look on; a wrong word never throws.
+- dev: `Asked.pipLook` (pack-state.ts), `statusOver(..., ofLook)` (status-hand.ts), `--pip-looks` in
+  status-still.mjs (shots `marks-pips-corner-look-<look>`, `pictures-...`), `dev/status-pip-looks-sheet.py`,
+  `dev/status-pip-looks-faults.txt`.
+PICKS (of a look, the lead's ruling the leave): `wideR` 0.1; the blue 0x0b8bda: the hue of the shade of the
+reference's flake (203 degrees, STATED: my probe of the drawn B flake on the iPad, its mid shade #88a1b5),
+stronger and darker. No name of the plan or of the data says a Frost blue (READ: `rg -i frost` over game-plan/
+and src/data finds no colour).
+
+THE SHEET, HELD, under `assets-src/marks/proof/`:
+`Dusk Knight - Chill's stack pips in the corner way, the working pip beside two offers for the pale ground, three grounds, computer, the widest view of the field, HELD - 2290x3096.png`
+(27 stills of the computer at the widest view, a mark's box 32.0 px, on LA1.1 the painted grass, LA5.1 pale
+and LA2.1 dark, the run ended whole, exit 0; the pale and the dark floor are NOT the game's painted ones and
+the sheet says so).
+MEASURED by the script before it wrote, read back from the drawn pictures, on each ground: every still HELD;
+a mark's box read back 31.9 px on all three (the facts: 32.0); each still with pips differs from its still
+with none and only in the columns of the marks of Chill of the bodies that carry stacks; the three looks
+differ pairwise over each such body in A and in B, and A from B; the tone the pips bring in the most pixels
+is in BLUE a blue and none of PLAIN's, and in WIDE PLAIN's own in more pixels (A, grass: #d5e4ea in 89 px,
+192 px wide; blue #0b8bda).
+SAID by the script, read back, proved of nothing: the ratio of the lights of a pip's middle and the ground
+beside the mark: grass (#90822f) plain and wide 2.97, blue 1.06; pale (#9caac1) 1.80 and 1.56; dark (#484a49)
+6.85 and 2.43. So BY LIGHT ALONE THE BLUE IS NO PLAINER THAN THE PLAIN PIP ON ANY OF THE THREE; what it
+brings is a hue of its own.
+STATED (my probe, no test): the six stills of the look `plain` are pixel-equal to the corner stills of MARKS
+133 and 134 (0 px differ in each).
+
+BY MY EYE (kit/FAULTS.md; the lines stand on the sheet):
+- PLAIN, pale: a knob on the flake's arm, hardly a count (as MARKS 134). NEW: in B with two stacks the round
+  pale end of the painted flake's lower arm stands between the two pips and reads as a THIRD, on every ground.
+- WIDE: plainer to see and no plainer to count: its outline runs into the flake's and its middle is the
+  flake's tone, so it reads as a lobe of the flake; two read as wheels under it.
+- BLUE: on pale ground and grass a thing apart from the flake, one and two told at a glance; on dark ground
+  dimmer than the plain pip was; a flat strong blue beside B's glossy flake; nearer a small block than a
+  round at 32 px.
+- SEEN in an 8x crop of a still: the outline of a pip carries a nub of one pixel at its left at this size
+  (the drawer's raster of a small disc); the flake's own outline carries the like.
+MY PICK: BLUE.
+LOOKED AT and NOT LOOKED AT: on the sheet's foot.
+
+QUESTIONS, each with my pick:
+- Q1 which pip: BLUE.
+- Q2 the ways FOOT and UNDER and the two pips not picked: when do they leave the code? My pick: with way C,
+  after Brandon's pick between the looks (the scripts of the landed sheets read their stills).
+NOT DONE: the iPad and the phones in the two offers; the view of the setting and the closest view; a stack
+gained or lost in a film; the game's painted snow and dark floors; a real GPU (UNKNOWN); everything carried
+from MARKS 134's list. Stored rides: NOT PLAYED. Whole `npm test`: NOT RUN.
+NEXT, as ordered: the row under a boss's bar on the dev page, red first, a sheet first (the bar itself is the
+UI's: MARKS 135's last note; on my page it is a stand-in and the sheet says so).
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,744 working minutes at 9:54 PM MT.
 
 ## MARKS 135: WHAT THE DEV PAGE'S OLD POINT DID TO THE OLDER SHEETS OF THE DANGER MARKS: NOTHING AT THE VIEW THEY WERE DRAWN AT (Dec 7, 2026; written 9:39 PM MT, clock read)
 
