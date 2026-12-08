@@ -14,7 +14,8 @@ import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar } from '../ui/compose';
-import { HAND_STANDARD, LIVE_SCREENS } from '../ui/flow';
+import { KEY_CAPS } from '../ui/cap-lines';
+import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
@@ -113,6 +114,12 @@ export interface AppGame extends Game {
    * pictures (`world().holding`).
    */
   laid(): string | null;
+  /**
+   * The key caps drawn on the controls of the screen laid, each by its control's id and the cap's part of the
+   * kit (src/ui/tail-plates.json `caps`: a key of the keyboard, a button of the controller). A door for the
+   * checks (tests/app/banish-panel-check.mjs): it changes nothing.
+   */
+  capsShown(): { on: string; part: string }[];
   /** The choices of the option Graphics quality, as the plan's settings table names them; and the option set (the scene is told at the next drawing). */
   graphicsQualities(): string[];
   setGraphicsQuality(word: string): void;
@@ -821,7 +828,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const lay = core.layout();
     const pct = textPct();
     const moment = screen.moment ?? screen.id;
-    const source = plated ? PLATE_FORM : { id: screen.id, moment };
+    // A live ride's moment is laid from the build's own file where the flow says so (src/ui/flow.ts `formMoment`:
+    // the Banish prompt's, which holds the caps of its two buttons); a screen opened with its fixed state from the planning's.
+    const source = plated ? PLATE_FORM : { id: screen.id, moment: core.fixed() ? moment : formMoment(screen.id, moment, lay.family, pct) };
     if (!hasLayout(source.id, source.moment, lay.family, pct)) throw new Error(`The screen "${source.id}/${source.moment}" has no layout for ${lay.family} at ${pct}%.`);
     // Asked for where it is not held, once, and again only by its clock where it did not come (src/app/forms.ts).
     const file = forms.get(source.id, source.moment, lay.family, pct);
@@ -847,6 +856,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Whether the widths' table was owed before this screen's binder was called: an asking that stands already
     // is the composer's (below), or another screen's, and is not this binder's.
     const owedBefore = widthsOwed() !== null;
+    // The caps of the Banish prompt's buttons are said by the device and the ring as they stand at this laying.
+    tellPromptCaps();
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view(), core.flashing());
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
@@ -1328,6 +1339,27 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     core.handFocus(on === undefined ? null : { id: on.id, name: on.name });
+  }
+
+  /**
+   * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS, said to the core at each laying of a screen (`Core.promptCaps`;
+   * the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap of Back always, BANISH the cap of the confirm
+   * key only in focus"; "by the finger no cap is drawn"). The keys and a controller, while they were the last
+   * device: their own caps, and the control the ring stands on (as the ring is drawn: `focus.peek`). A finger:
+   * none.
+   * PICK (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard (`Enter`/`Space` on focused
+   * button), or controller `A` confirms"; the ruling names the keys, the controller and the finger, and not the
+   * mouse): under a mouse the keyboard's cap of Back stands on CANCEL, since Esc acts there whatever leads, and
+   * no cap of the confirm, since a mouse has no ring for Enter to act on. Easiest to undo: null on that line.
+   * PICK (no line says what a page shows that has heard no device at all: a page driven by its doors, a still):
+   * a window of touch as under a finger, any other as under a mouse.
+   */
+  function tellPromptCaps(): void {
+    const open = core.state()?.run.overlay ?? null;
+    if (open === null || open.kind !== 'hand' || open.banishAsk === null) { core.promptCaps(null); return; }
+    if (lastDevice !== 'pointer') { core.promptCaps({ by: lastDevice, on: composed === null ? null : focus.peek(core.screen(), controlsNow()) }); return; }
+    const finger = fingerLast || (mouse.at === null && core.window().touch);
+    core.promptCaps(finger ? null : { by: 'keys', on: null });
   }
 
   function stepOnce(): void {
@@ -1831,6 +1863,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
+    capsShown() {
+      refresh();
+      if (composed === null) return [];
+      const list = controlsNow();
+      return composed.items.flatMap((item) => {
+        if (item.kind === 'text' || item.piece === undefined || item.alpha <= 0 || !KEY_CAPS.some((cap) => item.piece!.part.startsWith(cap))) return [];
+        const [x, y] = [item.rect.x + item.rect.width / 2, item.rect.y + item.rect.height / 2];
+        // The inner control wins where two lie over each other, as under a press (`controlAt`).
+        const on = [...list].reverse().find((c) => !c.unseen && x >= c.drawn.x && y >= c.drawn.y && x < c.drawn.x + c.drawn.width && y < c.drawn.y + c.drawn.height);
+        return on === undefined ? [] : [{ on: on.id, part: item.piece.part }];
+      });
+    },
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer(), drawn: stickShown }),

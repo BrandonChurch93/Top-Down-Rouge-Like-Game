@@ -16,6 +16,7 @@ import { momentOf as revivePrompt } from './binders/revive_prompt';
 import { lessonNow } from './binders/teach_captions';
 import type { LessonNow } from './binders/teach_captions';
 import { fightOf } from './binders/boss_warning';
+import { BUILT } from './binders/remap_keys';
 import { barKindOf, barMomentsOf } from './hud-top';
 import { hasLayout } from './layouts';
 import type { RunUiFacts } from './run-moments';
@@ -187,6 +188,27 @@ function showFile(part: ShowPart, overlay: ChestOverlay): string {
     if (carriedWhole(before)) return before;
   }
   return own;
+}
+
+/** The screens of a run whose moments a live ride lays from the build's own files, where a shape holds one (`formMoment`). */
+const BUILT_FORMS: readonly string[] = ['banish_confirm'];
+/**
+ * THE FILE A LIVE RIDE LAYS A MOMENT FROM. The flow names the planning's moment (`banish_new`,
+ * `banish_carried`); the caps of the Banish prompt's two buttons are laid in the build's own files of those
+ * moments, not approved (the second screens helper's rev 85adbeb7: `<moment>_not_approved`, the planning's
+ * files beside them untouched; the lead's order of Dec 7, 2026, 9:45 PM MT: "the Banish panels caps binder over
+ * the landed pieces"). This names the build's file where the shape holds one at the Text size, the moment's own
+ * everywhere else, and for every other screen.
+ * PICK (game-plan/SCREENS-run.md l.1051: "Inside the Banish confirmation box, Back (`Escape`, controller `B`,
+ * Android Back ...) activates `Cancel`", which names the keys and no file; no line of the plan says which of
+ * two files of one moment a ride lays): the moment the flow names stays the planning's, so all that reads it
+ * (the ring, the lists' places, the tests of the flow) is untouched, and the page alone lays the built file,
+ * in a live ride (src/app/game.ts `refresh`); a screen opened from outside with its fixed state keeps the
+ * planning's file. Easiest to undo: the screen's name out of the list above.
+ */
+export function formMoment(id: string, moment: string, family: Parameters<typeof hasLayout>[2], textPct: number): string {
+  const built = `${moment}${BUILT}`;
+  return BUILT_FORMS.includes(id) && hasLayout(id, built, family, textPct) ? built : moment;
 }
 
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */

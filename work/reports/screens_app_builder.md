@@ -1,3 +1,109 @@
+## THE BANISH PANEL'S CAPS BINDER OVER THE LANDED PIECES, AND THE TWO MEASURES OWED (THE RIDE'S SECOND PICTURE; THE WORST HAND); EACH RED FIRST, ONE SHA OVER MAIN d84a114e OF T57 (the lead's order of Dec 7, 9:45 PM MT) (Dec 7, 2026, 9:45 PM to 12:51 AM Dec 8 MT; clock read at 12:51 AM Dec 8)
+
+src/data/MANIFEST.json DOES NOT MOVE; NO STORED RIDE MOVES; no file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit moves (MEASURED: `git diff --stat d84a114ef6..HEAD -- src/data src/sim src/core bots replays judged src/ui/layouts assets-src | wc -l`: 0 (no line); `npm run replay` NOT RUN).
+
+RED ON THIS HEAD, SAID FIRST (two files, both known before this head and neither made by it; every other file of the chain below exits 0):
+- tests/app/hand-worst-check.mjs, exit 1 BY ITS FINDING: it is the row the lead owed me ("a row in your check with the worst hand the game can deal ... red or not is a finding, nothing built for it unasked"). On this head: the worst hand (knight_lance, blight_curse, rime_glaive) makes 48, 47, 47, 42 textures of 20 and writes 233, 218, 201, 201 texts of 100 in its first picture (wide, ipad, phoneUpright, phoneSideways), 2, 2, 4, 2 of them worked out in script of 0, because this head paints as main does; on O1894's cure it is 24, 23, 25, 23 textures of 20 and inside the other lines (OWED 2 below). It is a check by hand (a .mjs file), in no list of `npm test`.
+- tests/doorways/hand-paint-check.mjs (K1's), exit 1, 3 FAIL of 9, the same figures as on main d84a114e (in script 2, 2, 4, 2 of 0; textures 46, 45, 46, 41 of 20; texts 226, 211, 195, 194 of 100): the named red of main, O1894. Its cure is 9467f312bc under my hand-in f5bfcd63 (taken for the round after) and is NOT in this sha, which is made over main alone as a piece of its own.
+
+THE HEAD: this report's own commit (its full sha by mail) on origin agent/screens-t57-caps, this file alone over a53ac7c71f0abfe0c7dda6526ad94273273ebfd2 (tree 80265bb2438e79e110376d1eb0ef69b310140636), seven revs and this file over main d84a114ef638213131950148c2f37b699f84ab89 (no merge was needed: main has not moved under it; MEASURED at 12:51 AM: `git ls-remote origin refs/heads/main` says d84a114e; never rebased, never forced). THIS HEAD HOLDS NEITHER THE TREASURE SHOW (a015b1f7) NOR O1894'S CURE AND THE TRUE WINDOWS (f5bfcd63), both taken for the round after: where they land together the clashes I know of are this file's top (closed keeping all) and nothing else that I measured (NOT MEASURED: a trial merge; src/app/game.ts is moved by all three, in other places).
+
+### OWED 1: THE TIME OF THE RIDE'S SECOND PICTURE (the one O1894's cure moved the cost to)
+
+MEASURED on this machine (headless Chromium, the software card, no GPU), every probe run alone, the page's own clock round one drawing, the true windows, three runs each. "Cure" is a build of 9467f312bc (dist 58167ae8ba36a8d11f07dc4f9f16a4d8df896af65b5ccb03d3eb931b0c948b93); "main" a build of d84a114e (dist 68cc7730b410746b88b529b4f228ed831a736bfcc7cb906ba0c091b0a810f0a1). The probes are mine and in no commit (/tmp/t2 on my machine).
+
+| the picture, on the driven page (`?mode=capture`) | the computer, ms | the upright phone, ms |
+|---|---|---|
+| the ride's second picture, cure | 780.3, 824.9, 868.1 | 1,313.1, 1,248.6, 1,227.8 |
+| the same picture, main | 228.6, 302.7, 228.9 | 339.3, 344.8, 369.7 |
+| a plain picture of the ride (the third to the sixth), both trees | about 220 to 345 | about 315 to 390 |
+| the picture the first hand opens in, cure | 482.9, 481.9, 442.3 | 777.2, 889.3, 794.9 |
+| the same, main | 569.6, 542.4, 552.8 | 885.0, 845.9, 912.0 |
+| the picture after it, cure | 404.3, 406.1, 403.6 | 719.7, 705.7, 801.0 |
+| the picture after it, main | 416.6, 436.6, 412.1 | 779.2, 715.1, 730.6 |
+
+OVER WHAT THE PLAN ALLOWS A PICTURE, IN ONE LINE: yes on this machine: the cure's second picture is over the plan's 0.50 s of a stalled frame (game-plan/BALANCE-feel.md l.412: "Any single frame stall longer than `0.50 s` ... triggers `pause_on_focus_loss = on`") in both windows on the driven page, where main's is not; the other line, game-plan/STORES.md l.209 ("95 of every 100 pictures within 16.7 ms", a PROPOSAL, on the weakest phone), this machine cannot judge: every plain picture is 13 to 23 times that here.
+
+WHERE THE COST FALLS ON THE PAGE THAT RUNS BY ITS CLOCK (`?mode=live`; MEASURED, 6 runs of 6, both windows): with the cure the hand's words are made in a picture drawn BEFORE the ride's clock begins, 8 to 10 pictures before the first picture that makes a step (the computer: 126 textures and 271 texts in that one picture; the phone: 111 to 170 textures, 234 texts; main's same picture 36 to 37 textures and 68 texts, the phone 31 to 32 and 60). So on the live page no step waits on it; the "second picture" is where the driven page puts it, because that page draws no picture before its first step. A Pause the page lays on itself for a stalled picture happens on this machine ON BOTH TREES and is not the cure's: phone main 3 runs of 3 (at steps 1, 14, 19), phone cure 3 of 3 (56, 121, 145), computer main 2 of 3 (14, 199), computer cure 1 of 3 (146). UNKNOWN: the time on a real device with a card.
+
+PROPOSAL (nothing built for it): keep the painting ahead in the pictures drawn before the ride's clock begins, where the live page already has it, and never lay it in a picture that makes a step (the driven page and a run resumed at a hand would then take it at the hand, as main does); or spread it over several pictures, a few words a picture.
+
+A SIDE FINDING ON THE CURE'S TREE (MEASURED): where no picture of the ride was drawn before the hand (a driven page that draws nothing; UNKNOWN whether a run resumed at a hand is such a one), the painting ahead falls in the hand's SECOND picture: 143 texts, 39 textures; it stands under a hand, so no Pause can come of it. One card changed afterwards writes 10 texts and 2 textures.
+
+### OWED 2: THE WORST HAND THE GAME CAN DEAL, A ROW OF ITS OWN
+
+`node tests/app/hand-worst-check.mjs [--window=<name>] [--hand=a,b,c]` (new, a946e23d1a; it imports K1's tests/doorways/hand-paint.mjs and writes nothing in it; the true windows). What it does: the hand's size is read from src/data/settings.json (`hand_size`); every weapon's Base and every relic of the data (30) is laid NEW at rank 1 as the first card of a hand and scored by the letters the page writes for it; the cards of the most letters make the worst hand; the hand is drawn until a picture writes nothing, and the first picture's textures, texts and script are held to K1's own lines (20 textures, 100 texts, 0 script). Exit 1 where a line is crossed: A FINDING.
+
+| MEASURED, the worst hand's first picture | wide | ipad | phoneUpright | phoneSideways | K1's line |
+|---|---|---|---|---|---|
+| ON THE CURE 9467f312bc: textures made | 24 | 23 | 25 | 23 | 20: OVER |
+| texts written | 81 | 80 | 79 | 78 | 100 |
+| in script | 0 | 0 | 0 | 0 | 0 |
+| the dealt hand of the same ride: textures; texts | 20; 66 | 18; 64 | 20; 64 | 18; 63 | |
+| ON MAIN d84a114e: textures made | 48 | 47 | 47 | 42 | 20: OVER, as the dealt hand is (46, 45, 46, 41) |
+| texts written | 233 | 218 | 201 | 201 | 100: OVER, as the dealt hand is (226, 211, 195, 194) |
+| ON THIS HEAD (main's painting; the chain below): textures; texts; in script | 48; 233; 2 | 47; 218; 2 | 47; 201; 4 | 42; 201; 2 | OVER on all three, as main |
+
+The worst hand found: on main knight_lance (136 letters), blight_curse (128), rime_glaive (123); on the cure blight_curse (128), rime_glaive (123), storm_falcons (119), knight_lance 118 there (the letters written depend on what the page holds already). With main's worst hand named on the cure (`--hand=knight_lance,blight_curse,rime_glaive`): textures 23, 21, 22, 20; texts 75, 73, 72, 72.
+THE FINDING: with O1894's cure the worst hand is 3 to 5 textures over K1's line of 20 in every window, the dealt hand on it or under; its texts and its script are inside. Nothing is built for it.
+PICKS OF THE CHECK (marked in its header): (W1) "the most cards" is the hand's size of the data, every card an item; (W2) "the longest words" is read as the most letters the page writes for a card; (W3) new items at rank 1 alone: a carried item's rank-up line, an evolution's and a fusion's card were NOT TRIED.
+
+### THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS
+
+RED FIRST, A REV OF ITS OWN, IN ORDER:
+| the row | red | cure | what the cure is |
+|---|---|---|---|
+| a live ride lays the build's file, the one that holds the caps | d9433717eb: tests/ui/banish-caps-form.test.ts, 3 red of 4 (MEASURED: `formMoment is not a function`) | c1d4ffa4e5 | src/ui/flow.ts `formMoment`: the build's file of a moment (`<moment>_not_approved`) for the Banish prompt where the shape holds one at the Text size, the moment's own for every other screen; src/app/game.ts `refresh` lays a LIVE ride's screen from it; a screen opened with its fixed state keeps the planning's file; the moment the flow names stays the planning's (PICK 1) |
+| the caps by the device and the ring | 2018f7babd: tests/ui/banish-caps-bind.test.ts, 2 red of 6 (MEASURED: with no fact `CANCEL cap keys` stood; with the ring on BANISH no cap of the confirm) | 3d10c8224a | `RunFacts.promptCaps` (src/ui/run-moments.ts): the device whose caps are drawn and the control the ring stands on; src/app/core.ts `promptCaps` keeps it only while the prompt stands; src/app/game.ts `tellPromptCaps` says it at each laying of a screen; src/ui/binders/level_up.ts `bindCaps` shows of each pair the one cap the ruling asks, or none |
+| the same on the built page | | 0aab30a3d5 | tests/app/banish-panel-check.mjs, proof 8, by a new door of the page, `window.game.capsShown()` (it changes nothing) |
+| the core's keeping | | a53ac7c71f | tests/app/prompt-caps.test.ts (2 tests): a hold of what 3d10c8224a built, not red first |
+
+WHAT STANDS (the lead's ruling of Dec 6, 10:23 PM MT: "CANCEL the cap of Back always, BANISH the cap of the confirm key only in focus"; "by the finger no cap is drawn"; his order of 9:45 PM: "Esc on CANCEL and Enter on BANISH with keys; with a controller the buttons the game binds for Back and for confirm"):
+- the keys lead: Esc on CANCEL wherever the ring stands; Enter on BANISH only while the ring is on BANISH;
+- a controller leads: B on CANCEL, A on BANISH under the ring;
+- a finger pressed last: no cap; the word stands in the middle of the whole plate (the button gives up the room its file kept for a cap);
+- a mouse pressed last: Esc on CANCEL alone (PICK 2);
+- the two phones: their built files hold no caps (G2's pieces: "none by a finger"), nothing is drawn, and the built file is the planning's own there (MEASURED: `banish_new` at 100%, the built file and the planning's differ in no line on either phone).
+THE BINDER WORKS OUT NO RULE AND SETS NO NUMBER: it shows or hides G2's pieces by their names and takes away a button's `pad` where no cap stands. Beside a cap shown the word's room ends at the cap by the composing's own rule (src/ui/strip-words.ts `capRooms`, G3's): MEASURED on a scratch of mine, the word's middle is the same with the composer's `pad` laid and without it (the computer: 753.6 by the keys' cap, 767.5 by the controller's), so no `pad` is written and G2 is asked nothing. SEEN by me on stills of the built page (the computer by keys and by a controller, the iPad by keys; the stills are in no commit).
+
+PICKS (each marked `PICK` in its comment with the plan's file and line):
+1. src/ui/flow.ts `formMoment` (game-plan/SCREENS-run.md l.1051 names the keys and no file): the flow's moment stays `banish_new` / `banish_carried`, the page alone lays the built file, in a live ride. Easiest to undo: the screen's name out of one list.
+2. src/app/game.ts `tellPromptCaps` (SCREENS-run.md l.1050; the ruling names the keys, the controller and the finger, not the mouse): under a mouse the keyboard's cap of Back on CANCEL, no cap of the confirm (a mouse has no ring for Enter to act on).
+3. the same function: a page that has heard no device at all (driven by its doors, a still) is read as a finger's in a window of touch and as a mouse's in any other.
+4. src/ui/binders/level_up.ts `bindCaps` (game-plan/GAME-PLAN-settings.md l.309: "controller `A` Confirm and `B` Back stay fixed in menus"; l.303 names neither Back nor the confirm among the keys that can be remapped): the letters on the caps are the files' own (Esc, Enter, B, A); none is set by the binder. The app tells no make of controller apart, so a PlayStation's or a Nintendo's controller shows A and B too: NOT BUILT, and no line asks it here.
+WHAT CHANGES FOR ANOTHER OWNER, SAID ONCE: a picture of the LIVE Banish prompt on the computer or the iPad now shows the built file (the panel wider by the caps' room, the caps); a picture taken through a fixed open (`openScreen`) is the planning's as before. NOT MEASURED: whether a stored picture of the capture or the judged folders is of the live prompt (tests/capture is not in my list).
+
+### PROOFS, ALL MEASURED ON THIS HEAD'S TREE (a53ac7c71f0abfe0c7dda6526ad94273273ebfd2 (tree 80265bb2438e79e110376d1eb0ef69b310140636); the report's commit moves this file alone), ONE CHAIN, ALONE ON THE MACHINE (nothing beside it; I edited nothing in the clone while it ran), 10:47 PM Dec 7 to 12:49 AM Dec 8 MT
+| the proof | MEASURED |
+|---|---|
+| `npx tsc --noEmit` | exit 0 |
+| `npm run build` | exit 0; dist c246bf32218f11acbd3be29ff069e2a9343aeaea835584ec4320f15843f13334, 996 files; 0 outside addresses that could be loaded |
+| `npm run hostcheck -- --no-build` | PASS |
+| the quick list (`npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`) | exit 0: 642 files passed, 1 skipped (643); 6,301 tests passed, 7 expected fail, 45 skipped, 5 todo; 3,112.93 s. It holds my new files (tests/ui/banish-caps-form, banish-caps-bind, tests/app/prompt-caps) and G2's tests/ui/banish-caps.test.ts and G3's tests/ui/hand-switch.test.ts |
+| `node tests/app/banish-panel-check.mjs` on the true windows: wide by keys, wide by pad, ipad by keys, ipad by pad, phoneUpright by keys, phoneSideways by keys | exit 0 each, 22 PASS 0 FAIL each (the caps: proof 8, five lines a run; on the two phones "lays no caps: none is asked" and none stood) |
+| THE WHOLE PAGE CHECK, `node tests/app/page-check.mjs` | exit 0: 768 PASS, 0 FAIL ("all passed") |
+| tests/doorways, run because src/app/game.ts moves: `stand-in-check.mjs` | exit 0: 54 PASS |
+| `lost-context-check.mjs` | exit 0: 29 PASS |
+| `hand-paint-check.mjs` (K1's) | exit 1: 6 PASS, 3 FAIL: THE NAMED RED OF MAIN (O1894), as on d84a114e: in script 2, 2, 4, 2 of 0; textures 46, 45, 46, 41 of 20; texts 226, 211, 195, 194 of 100 |
+| `node src/ui/carry-layouts.mjs --check` | exit 0: 1,068 layouts, 21,754,133 bytes |
+| `way-back-check.mjs` | exit 0: 28 PASS |
+| `hand-page-check.mjs`, and with `--stall` | exit 0: 9 PASS; 10 PASS |
+| `title-chunk-check.mjs` (src/app/game.ts takes one more name of src/ui/cap-lines.ts) | exit 0: 6 PASS |
+| `hand-finger-check.mjs --window=wide`, `--window=ipad` | exit 0: 23 PASS each |
+| `hand-rest-slow-check.mjs --window=wide` | exit 0: 9 PASS |
+| `hand-show-check.mjs --window=wide`, `pointer-ride-check.mjs --window=wide` | exit 0: 12 PASS; 11 PASS |
+| `node tests/app/hand-worst-check.mjs` | exit 1 BY ITS FINDING: 4 PASS, 3 FAIL (the row of OWED 2 on this head) |
+| free space after the chain; memory | 1,532 MB free of the disk (my floor is 1,500 MB: no stills are kept); 7,160 MB of memory available |
+| the trailer check before the push (the lead's command of rule 3, over d84a114ef6..HEAD, the lines with an empty middle field counted) | 0 |
+| no word of the clock or of chance in src/ (tests/no-clock.test.ts) | in the quick list, passed |
+
+MOVED OVER MAIN (MEASURED: `git diff --name-only d84a114ef6 a53ac7c71f | wc -l`: 11, all mine): src/app/core.ts, src/app/game.ts, src/ui/binders/level_up.ts, src/ui/cap-lines.ts (one word exported), src/ui/flow.ts, src/ui/run-moments.ts; tests/app/banish-panel-check.mjs, tests/app/hand-worst-check.mjs, tests/app/prompt-caps.test.ts, tests/ui/banish-caps-bind.test.ts, tests/ui/banish-caps-form.test.ts. No line of G2's files, of his test or of a layout is touched.
+
+NOT RUN: the whole `npm test`; `npm run replay`; tests/capture, tests/page, tests/sound, tests/packs, tests/world (but the one file of the quick list), tests/data; hand-show, pointer-ride, rest-slow and the finger's check in the windows not named above; the Banish panel by a controller on the phones.
+UNKNOWN: the times of OWED 1 on a real device; whether Brandon wants a cap under a mouse (PICK 2); the caps of another make of controller.
+
+OWED BY ME, UNCHANGED: the sheet chest-ground.png `lands` pair retaken at the first step after the strike has settled; the second chest's ride in tests/app/chest-show-shares.test.ts; G2's finding on tests/world/kit/ui_kit.lay.test.ts row (g); Android Back; the HUD above the dim (LR487 point 35); hand-page, way-back, title-chunk and page-check on the true windows; the stale comment in src/app/inputs/intents.ts (on order); the touch stick's PICK; the stored rides' limit; K1's kit bitmaps; O1928 to O1931, O1836, O1829, O1857, O1844, O654, KIT 82/81, O1803, row 372, chevron 041, R021, the mapper's rows; table 28's C3, P1, T1; the stand-in type TakesMarks out once scenes c97c7aa1 is on main; the chest's lock-in not wired before T52; the ribbons; the cards' face not built (rule 27).
+
 ## O1894 CURED (THE HAND'S WORDS AND GROUNDS ARE MADE BEFORE THE HAND), AND HAND-SHOW AND POINTER-RIDE ON THE TRUE WINDOWS; THE COIN LINE OWED; EACH RED FIRST, ONE SHA OVER MAIN d84a114e OF T57 (the lead's rulings of Dec 7, 9:44 AM and 6:16 PM MT) (Dec 7, 2026, 6:10 PM to 9:40 PM MT; clock read at 9:40 PM)
 
 src/data/MANIFEST.json DOES NOT MOVE; NO STORED RIDE MOVES; no file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit moves (MEASURED: `git diff --stat d84a114ef6..HEAD -- src/data src/sim src/core bots replays judged src/ui/layouts assets-src | wc -l`: 0 (no line); `npm run replay` NOT RUN).
