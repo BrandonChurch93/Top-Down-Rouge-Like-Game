@@ -145,6 +145,8 @@ The hash (`hashState`) covers the whole state but `log`; an object by its keys i
 
 `stubs.ts` holds a stub of every module: it does nothing but keep the state valid (a spawned body is in the list, a queue asked to open is taken off, a boss warning is over at once and the last marks Clear, so a run of stubs reaches Victory). No stub draws a random number.
 
+**A stub beside its real module.** A test of one module rides the others as stubs, so where a stub answers otherwise than the real module a fault is green on the stub and wrong in the game. `tests/sim/integration/stub-beside-real.test.ts` sets the two side by side, call by call: each field of an answer is the same on both or named there with its reason. `enemies.spawn` so far: the stub gives the body's number, name, form, owner and place as asked, its clocks and flags, copies `SpawnRequest.parent` to `Enemy.parent` and tells `enemySpawned`, as the real one; it reads no body of the data, so it says no role, no class and no size, gives the ask's multiplier as the health, bears a name the data does not hold, moves no body to a free place and draws no stream. A test that needs a body's size or health lays the real enemies.
+
 A test of your module:
 
 ```ts
