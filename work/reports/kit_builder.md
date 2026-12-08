@@ -5,6 +5,51 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 109, ROW O1755, THE LIST FIRST: THE 32 ICONS THE KIT'S LIST NAMES AND NO ROW DRAWS, WHAT STANDS IN EACH ONE'S PLACE, AND A PICK AN ICON (written 5:38 PM MT by the clock, Dec 7, 2026); measured on 7530b5de296610fa8a4baed1f9fa8430d28b9608, a child of ecbf3efa (KIT 108's report, RECEIVED and not yet read), which holds main d84a114ef638213131950148c2f37b699f84ab89
+
+FIRST LINES. (1) `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in and was run on the measured sha: no test of `npm test` holds the base table. (2) NOTHING IS GENERATED, PAINTED OR CUT: no take, no model called, no picture in or out, the pack and the register byte for byte KIT 108's. (3) It rides on KIT 108's chain (9687b152, ecbf3efa), which is not taken yet: joined, it brings KIT 108 with it. Its four files touch nothing of KIT 108's and can be laid by path on any head that has parts/ICONS.json and the register.
+
+WHAT IT HOLDS (one commit over ecbf3efa; the head adds this report alone):
+- `assets-src/ui-kit/owed/make.py` (the make and `--check`): reads files of the tree alone and no picture. parts/ICONS.json (the mapper's list; the icons with `row` null), public/assets/ui/kit/register.json, every element of src/ui/layouts and of src/packs/layouts, the words in quotes of src/**/*.ts that begin `icon.`, the glyphs of src/data/ui/icons.json. It writes `assets-src/ui-kit/owed/ICONS-OWED.md`.
+- `assets-src/ui-kit/owed/picks.json`, by hand: an icon's names a layout would ask it by, what stands in its place (each line counted by the script and held above none), my pick and why.
+- `tests/world/kit/ui_kit.owed.test.ts`, 3 tests, each under a named limit of 60,000 ms: the picks are those of the list's icons with no row; the script's `--check` is whole; the table names each with its pick.
+- NO RED FIRST: nothing is cured here; the hold is new. That it bites was tried by a probe outside the tree (STATED: picks bent in memory in four ways, a name that is a row, a place that is not there, a worded button that has an icon, a pick left out; five lines of fault said, the row's name twice: as a row and as asked 162 times).
+
+WHAT WAS COUNTED, MEASURED by the script on 7530b5de:
+- The list: 78 icons, 32 with no row. The register as shipped: 241 parts, 7 by code, 0 lacking.
+- The carried layouts: 3,435 files, 380,101 elements, 177 names asked as a part or an icon, 0 of them with no row of the register. So, whatever name is looked for, NO CARRIED LAYOUT ASKS A PICTURE THE KIT DOES NOT DRAW, and none of the 32 is met by a player as a plate today.
+- The layouts of the packs: 384 files, 17,164 elements, 63 names asked. The code under src: 10 words in quotes that begin `icon.`.
+- Of the 32: asked by a carried layout 0, by a layout of the packs 0, named by the code 0. Each a fault of the script if it moves.
+
+THE PICKS, counted by the script (the table has every line; a pick is mine and stands until the lead says no):
+- DRAWN BY ANOTHER ROW, 10: coin stack (the Gold card lays the items' picture pickup_gold, a heap of coins, looked at); redraw (the chest's Redraw lays icon.reroll.light); turn right (icon.turn_left, mirrored by the layout's `flip`); cross (icon.close); star (the seal's stars and icon.stat.level); chest mark (the HUD lays the art cache's chest on marker.chest); Store (its door lays icon.coin); finger press (the touch lesson lays a ring and a pushed knob, the layout's shapes); WASD cluster (four key.square); left stick (cap.stick with its L).
+- NOT LAID, 16: Critical chance, Chest luck (the Pause's rows are words and a figure); info mark, found mark, chain link, arrow cluster (no place in any carried layout); stats, refund, retry, Outfitter (worded controls, no icon); the six Settings tabs Sound, Display, Danger Marks, Controls, Gameplay, Save (worded tabs; KIT-PARTS.md l.286: an icon on a tab "only where word and icon both fit").
+- ANOTHER PAINTER'S, 6: the five status marks and the Roast Haunch, as the lead ruled Dec 6, 4:37 AM MT. PASSED ON by mail at 5:12 PM MT, each a pass-on and no order: the status marks to the marks painter with a copy to the effects painter (whose src/world/effects/status.ts says they "wait for Brandon's pick of their reference (assets-src/fx-status/)" and whose report counts "fx-status 2 references": which of the two holds them is theirs and the lead's to say); the Roast Haunch to the sheets builder (the painter of the 54 item pictures by his commit WORLD 15).
+- ONE PLACE WHERE THE PLAN AND THE CARRY PART, named and not changed: KIT-PARTS.md says Retry carries its icon before the word in a run; the carried Defeat (36 elements) and Victory (36) lay the word alone. "As drawn" stays the rule; my pick: not laid.
+
+FOUND BESIDE THE LIST, TWO, neither cured here:
+- THE HEAL CARD SHOWS THE PICTURE THE PLAN WITHDREW. public/assets/items/pickup_heal.webp (283 x 375; looked at by me: a red heart vial; ASSETS.md l.785: cut from the planning's PA4, "WORKING PICK, NOT APPROVED", OWED O1456) is laid by 37 carried layouts of level_up as the Heal card's picture. references/kit/KIT-PARTS.md l.283: "The PA4 heart vial is withdrawn (G21; MEASURED by the lead: 4.69% of its pixels within dE76 20 of the danger colours)", and asks "warm brown meat on a bone, no red". STATED by reading; no still of a ride was made or seen by me. NOT a fault of the first ten minutes: the card is dealt only when two or fewer legal items are left in the pool (game-plan/SCREENS-run.md, State A, LR24). Not the kit's picture and not the kit's folder.
+- THE PACKS' DOOR ASKS TWO NAMES THE REGISTER HAS NO ROW OF: `icon.settings_tile.letter`, 81 elements of src/packs/layouts ("door PACKS" of main_menu), and `icon.packs`, the name the binder lays in its place (src/packs/pages.ts l.19, kit/addenda/006-the-packs-icon.md rule 1; src/packs/bind.ts l.446 to l.450). The record has the cut: references/kit/parts/redraw/icon.packs.png, 135 x 132, 33,688 B. Only where `packs` is on (config/showcase.json: `"packs": false`), so not on the shipped page. What the painter draws there with the flag on is NOT SEEN by me. The kit's `lacking` reads src/ui/layouts alone, so it does not see it.
+
+MEASURED, ALONE (nothing beside it on this machine), on 7530b5de, 5:11 to 5:37 PM MT, outputs /tmp/k109/my/:
+- tsc exit 0. The 22 checks whole (the 21 of KIT 108 and `owed/make.py --check`: "owed icons: whole"); lossless `--check` "100 WebP, each px for px its PNG, whole"; `ui_kit.mjs --check` "241 parts on 239 pictures, 7 by code, 0 lacking, 244 files, 28070882 bytes, whole"; base table `--check` "122 files, 56787812 bytes loaded, whole".
+- `npm run marks`, last line: "marks: PASS  1153 pictures read of this tree (1130 named by a row of ASSETS.md, 23 with no row) ...", exit 0.
+- `npx vitest run tests/world/kit`: 42 files, 312 passed, 16 expected fail, 0 failed (748 s). The quick list: 2 files, 16 passed.
+- The 69 files outside my folders that read the kit: 65 passed, 3 failed, 1 skipped; 741 passed, 4 failed. THE SAME FOUR AS ON A AND ON KIT 108, word for word: tests/doorways/picture-forecast.test.ts "the ledger holds the forecast of every land that has a pack, under its sums, and it moves no sum, no peak and no fault of the ledger"; tests/doorways/picture-memory.test.ts "M12.8: the ledger file is current, no sheet is wider than the plan's side, and the peak stands under the danger line" (both: the ledger is the keeper's, made anew at the join); tests/ui/boss-name-wide.test.ts "the table of the clear room is the carry's ..." and "a wider name stands on two lines on a plate as wide as the bar and one line higher, on every window" (KIT 105 without G3's name rows).
+- `npm run build` exit 0: dist 996 files, 154,562,661 B, the same as KIT 108.
+- src/data/MANIFEST.json does not move; no ride's hash moves; no ride stored.
+- NOT RUN: the whole `npm test`; `npm run replay`; the stand-in check and any played check on this sha (the page is KIT 108's byte for byte by the build's count, not compared file by file); the three more of KIT 108 (compose-dead, tools/marks, ride-first-kit).
+
+THE PROBER'S PROBE (c), RECEIVED 5:06 PM MT, his figures and STATED by him (a probe, no test holds them): at the first menu after a ride the 100 decode in 122.6 ms as PNG and 151.2 ms as WebP, 28.6 ms more; at the Title no difference to be told from the noise; one at a time 187.5 against 270.2 ms. He bore out my ledger figures on 9687b152 (peak 286.0 to 282.5 MB, 3,520,689 B less). On real phones: UNKNOWN.
+
+QUESTIONS, each with my pick:
+1. The packs' door: ONE ROW `icon.packs` in the kit, a byte copy of the record's cut (nothing generated), hold `menus`, as a child sha; and `icon.settings_tile.letter` is the composed files' own word, swapped by the binder, so it needs no row. My pick: YES, but only when the round that turns `packs` on is named; until then nothing is built. And the kit's `lacking` reads src/packs/layouts too from that sha on.
+2. The Heal card's picture: my pick: it stays as it is until the sheets builder's Roast Haunch is ordered by you; I change nothing.
+3. Retry's icon before its word in a run: my pick: NO, as drawn stays.
+
+FILES OUTSIDE MY FOLDERS: none but this report.
+
+
 ## KIT 108, ADDED AFTER THE HAND-IN (written 4:41 PM MT by the clock, Dec 7, 2026): THE STAND-IN CHECK PLAYED ON B'S BUILT PAGE, FOUR WINDOWS, PASS. A report alone over 9687b152; no file of the build changes
 
 - WHY: the hand-in said "that the page shows the 100 is NOT SEEN by me". The stand-in check (tests/doorways/stand-in-check.mjs, read and run, not written) plays the built page as a person opens it, counts the menus' own textures by the page's own count, and goes red where a menu after a ride holds fewer of them than when it stands. A WebP the page could not decode would be a stand-in there.
