@@ -42,7 +42,7 @@ import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
 import { statusHanded, statusOver } from './status-hand';
-import { STATUS_LAY, STATUS_WALK } from './status-lay';
+import { STATUS_CLOSE, STATUS_LAY, STATUS_WALK } from './status-lay';
 import { STATUS_MARK, statusMarkSizeL } from '../status';
 import { pointAsked, statusSizeOnScreenL } from './window-point';
 import { BAR_LOW, barChipSizeL, barOfWindow } from './status-bar';
@@ -260,6 +260,10 @@ const packDev = {
   statusWalk(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number; over: number } {
     return { bodies: STATUS_WALK.walkers.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap, over: STATUS_WALK.over };
   },
+  /** The foes that stand close of the lay `status` (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): its bodies as `statusLay` gives them, each with its group and the group's way. */
+  statusClose(): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number>; group: number; way: string }[]; sizeL: number; gap: number } {
+    return { bodies: STATUS_CLOSE.groups.flatMap((g, group) => g.bodies.map((b) => ({ shown: b.shown, kind: 'hound', stacks: 'stacks' in b ? { ...b.stacks } : {}, group, way: g.way }))), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
+  },
   statusLay(): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number> }[]; sizeL: number; gap: number } {
     return { bodies: STATUS_LAY.bodies.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound', stacks: 'stacks' in b ? { ...b.stacks } : {} })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
   },
@@ -353,6 +357,11 @@ const packDev = {
       for (let i = 0, b = view.coverBox(i); b; i += 1, b = view.coverBox(i)) cover.push({ x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 });
     }
     return { rider: r ? { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 } : null, laid, cover };
+  },
+  /** Where each enemy of the picture last drawn stands, in L of the world, in the list's order: with it a tool turns the boxes of `boxes` into pixels of the picture about a body's place (MARKS 161). */
+  places(): { id: number; x: number; y: number }[] {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    return shown.enemies.map((e) => ({ id: e.id, x: e.pos.x, y: e.pos.y }));
   },
   /** Nothing: what a call into the page costs by itself. */
   nothing(): number { return 0; },

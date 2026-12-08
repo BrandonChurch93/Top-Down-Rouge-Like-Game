@@ -41,6 +41,12 @@ const PICTURES = a.pictures === true || a.pictures === 'true';
 const VIEW = a.view === 'closest' || a.view === 'widest' ? a.view : null;
 if (a.view !== undefined && VIEW === null) { console.error('status still: --view is closest or widest'); process.exit(1); }
 const WALK = Math.max(0, Math.round(Number(a.walk ?? 0)));
+// --close: in place of the twelve bodies the foes that stand close (dev/status-lay.ts, STATUS_CLOSE; MARKS 161):
+// the still `bare`, the still of the working pips in their working look with every body's row (the game's own
+// row), and for each body the same with its row alone, named <floor>-<window>-[<view>-]close-<shot>[-only-<NN>].png.
+// From the pictures with --pictures and by code without. Not with --walk; no other list of stills is made.
+const CLOSE = a.close === true || a.close === 'true';
+if (CLOSE && WALK > 0) { console.error('status still: --close is not for --walk'); process.exit(1); }
 const WALK_FROM = Math.max(0, Math.round(Number(a['walk-from'] ?? 0)));
 const STEPS = WALK > 0 ? Array.from({ length: WALK }, (_, k) => WALK_FROM + k) : [null];
 // --walk-bare: the walk's stills also without marks (`bare`), for a read-back of the marks' own pixels.
@@ -165,14 +171,19 @@ try {
     await page.waitForFunction(() => Boolean(window.packDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the pack page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const world = await page.evaluate(() => ({ shared: window.packDev.shared, land: window.packDev.land, faults: window.packDev.faults() }));
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
-    const lay = await page.evaluate((walk) => walk ? window.packDev.statusWalk() : window.packDev.statusLay(), WALK > 0);
+    const lay = await page.evaluate(([walk, close]) => walk ? window.packDev.statusWalk() : close ? window.packDev.statusClose() : window.packDev.statusLay(), [WALK > 0, CLOSE]);
+    const all = `${PICTURES ? 'pictures' : 'marks'}-pips-corner-look-blue`;
+    const shots = CLOSE ? ['bare', all, ...lay.bodies.map((_, i) => `${all}-only-${String(i).padStart(2, '0')}`)] : SHOTS;
     // The pictures' hand-set door: the cut's list entered by the world's own loader, before a picture is asked of it.
     if (PICTURES && !(await page.evaluate(() => window.packDev.statusCut()))) throw new Error('the status marks\' cut (assets-src/marks/status/pack.json) did not stand: run node src/world/marks/dev/status-cut.mjs');
     // A row handed by --bar-shown holds words the lay's bodies show, no other: a word mistyped would be left out without a sound.
     const known = new Set(lay.bodies.flatMap((b) => b.shown));
     for (const row of BAR_SHOWN) for (const word of row.split('+')) if (!known.has(word)) throw new Error(`--bar-shown "${row}": no body of the lay shows "${word}" (${[...known].sort().join(', ')})`);
     for (const floor of floors) {
-      for (const step of STEPS) for (const shot of SHOTS) {
+      for (const step of STEPS) for (const full of shots) {
+        // --close: the last word of a still names the one body whose row it holds.
+        const only = /-only-(\d+)$/.exec(full)?.[1] ?? null;
+        const shot = full.replace(/-only-\d+$/, '');
         const before = await page.evaluate(() => window.packDev.statusHanded());
         const pips = /-pips-([a-z]+)/.exec(shot)?.[1] ?? null;
         const pipLook = /-look-([a-z]+)(-foe-[a-z]+)?$/.exec(shot)?.[1] ?? (/-bar-\d/.test(shot) ? BAR_PIP : null);
@@ -187,13 +198,15 @@ try {
         const barWhole = /-bar-\d.*-whole$/.test(shot) ? true : /-bar-\d.*-steps$/.test(shot) ? 'steps' : false;
         const barShown = /-shown-([a-z+]+)-bar-/.exec(shot)?.[1]?.split('+') ?? null;
         const foeWay = /-foe-([a-z]+)$/.exec(shot)?.[1] ?? null;
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(foeWay ? { foeWay } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: barStripTone === 'ring' ? 'ring' : true } : {}), ...(barLow ? { barLow: true } : {}), ...(barWay ? { barWay } : {}), ...(barOrder ? { barOrder } : {}), ...(barWhole ? { barWhole } : {}), ...(barShown ? { barShown } : {}) }) };
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(foeWay ? { foeWay } : {}), ...(CLOSE ? { close: true } : {}), ...(only === null ? {} : { only: Number(only) }), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: barStripTone === 'ring' ? 'ring' : true } : {}), ...(barLow ? { barLow: true } : {}), ...(barWay ? { barWay } : {}), ...(barOrder ? { barOrder } : {}), ...(barWhole ? { barWhole } : {}), ...(barShown ? { barShown } : {}) }) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
-        const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
+        const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${CLOSE ? 'close-' : ''}${full}.png`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
         const after = await page.evaluate(() => window.packDev.statusHanded());
+        // --close: the box the view says of each body's picture (packDev.boxes, in L), in pixels of the still about the body's place, in the lay's order.
+        const laidPx = !CLOSE ? null : await page.evaluate(() => { const at = window.packDev.places(); const said = window.packDev.boxes().laid; return at.map((p) => { const b = said.find((k) => k.id === p.id); return b ? { x0: b.x0 - p.x, y0: b.y0 - p.y, x1: b.x1 - p.x, y1: b.y1 - p.y } : null; }); });
         const handed = { rows: after.rows - before.rows, marks: after.marks - before.marks, bars: after.bars - before.bars };
         // A fight was asked: the stand-in of its bar was laid in every picture drawn.
         if (barRow !== null && handed.bars < 1) throw new Error(`${file}: the page laid no stand-in of the bar`);
@@ -201,8 +214,8 @@ try {
         // The page lays a row over every body with a word in each picture it draws (a load draws more than
         // one, and not every body stands in the first one's view), and none where no word stands.
         // A still of the bar on bare ground looks higher than the grid's middle: not every body stands in its view, so its rows are not counted.
-        if (barRow !== null && !barFoes ? false : shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length - (barRow === null ? 0 : 1)) throw new Error(`${file}: the page laid ${handed.rows} rows`);
-        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, barChip, barStrip, barStripTone, barLow, barWay, barOrder, barWhole, foeWay, barShown, barPlaces: barRow === null ? null : after.places, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
+        if (barRow !== null && !barFoes ? false : shot === 'bare' ? handed.rows !== 0 : only !== null ? handed.rows < 1 : handed.rows < lay.bodies.length - (barRow === null ? 0 : 1)) throw new Error(`${file}: the page laid ${handed.rows} rows`);
+        facts.push({ file, floor: floor.id, window: name, width, height, shot: full, close: CLOSE, only: only === null ? null : Number(only), pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, barChip, barStrip, barStripTone, barLow, barWay, barOrder, barWhole, foeWay, barShown, barPlaces: barRow === null ? null : after.places, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), laid: laidPx === null ? null : laidPx.map((b, i) => b === null ? null : { x0: loaded.packs[i + 2].x + b.x0 * loaded.pxPerL, y0: loaded.packs[i + 2].y + b.y0 * loaded.pxPerL, x1: loaded.packs[i + 2].x + b.x1 * loaded.pxPerL, y1: loaded.packs[i + 2].y + b.y1 * loaded.pxPerL }), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
         console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
