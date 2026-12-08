@@ -4,6 +4,62 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O1693: THE STILL AND THE GUARD OF A LORD'S MARK UNDER HIS BODY; AND THE PROOF OF RULE 7, WHICH HAS NO SHA (the lead's orders of Dec 8, 11:33 AM, 1:40 PM and 2:06 PM MT; written Dec 8, 2:44 PM MT by my clock)
+
+THE HAND-IN: 397bfc8d2cb8de81080abb5537cd7c6410053b07 on scene-dead (pushed as agent/scene-dead), ONE sha over
+db3f672f (which the lead took on trial at 1:13 PM MT in place of 5fd05df5; so it is over db3f672f, not over
+5fd05df5 as the order of 11:33 AM named). The commit over it holds this file alone. It holds ONE file, new:
+tests/scenes/level/lord-mark-under-body.test.ts. No file of src moves.
+
+(a) THE STILL (no sha; mailed 1:48 PM MT, taken by the lead at 2:06 PM MT as the first half of the row).
+MEASURED on the built page of f617278a, level 10 of land 1, seed 1, the bot's rides: no line of the sweep's mark
+crosses Castellan Vane's legs. Computer, step 59767: the mark's corner meets his boot. Upright phone, step 60323:
+the corner ends about 3 px short of his boot. The knight's painter's two ticks (60689, 60614; his dev page's rider
+on the tree of Dec 5) cannot be put on the built page: said, not shown. The sheet lies in out/ (not stored).
+
+(b) THE GUARD. A FIRST LISTING is an item of the kind hazard that does not say `line` (kinds.ts, DrawItem.line:
+"Undefined on the first listing"). The test rides a lord's level on the real loop to his killing hit, by the
+recipe of held.test.ts, and holds at every tick of his fight and two alphas: every first listing of a mark he
+made stands before his body in the list. And ONE CASE SET BY HAND (the ruling of 2:06 PM MT): at the first tell
+of a sector of his the state is copied and the same mark is laid once more by his id, turned straight up the
+screen; its first listing stands before his body, its later listing after it, and every listing names him its
+maker.
+MEASURED (2:28 to 2:44 PM MT), on 397bfc8d:
+- The test passes: LA1.10, 20,377 steps, the killing hit at tick 19748; 14,762 pictures with a mark of his;
+  16,502 first listings, 0 after his body; 16,502 later listings, all after his body. The sweep set straight up
+  (tick 197, from his mark 1): 2 first listings, 0 after his body; 2 later listings, both after it.
+- IT BITES, by one edit put in and taken out again: the line `it.line = true;` of lineOf (model.ts l.2924)
+  commented out. THE FIGURE: 16,502 first listings after his body, of 33,004, on 95 marks; the hand's case 2 of
+  4. The test fails by its own assertion ("first listings of a mark of the lord's after his body ... expected
+  16502 to be +0"). The edit is not in the sha: git status clean of src after it.
+- tsc --noEmit: exit 0. My list: 266 files passed, 1,959 passed, 5 expected fail, 3 skipped, exit 0 (703 s).
+  Before, on f617278a: 265 files, 1,958 passed. The one file and the one test more are this one.
+- src/data/MANIFEST.json does not move. No stored ride and no judged ride moves (git diff --name-only db3f672f
+  HEAD over the three: 0 lines). No ride stored.
+PICKS: (1) a first listing is told by `line` alone, not by `edges`; to undo: `it.line === undefined` in the
+test's `read`. (2) "his sweep" is the first mark of his that is a sector; to undo: the `find` of the hand's case.
+(3) straight up is -PI/2 as a sector's `dir` (the ground's y grows down the screen); the test's own.
+UNKNOWN: whether a painter that reads `edges` cuts his box right for a mark aimed up; that is the marks'
+painter's and the view's (mark-edges-view.test.ts), not asked here. No still of a sweep aimed up: no ride gave
+one.
+
+THE PROOF OF RULE 7 OF ADDENDA 022 AND 049 (the order of 1:40 PM MT; NO SHA, nothing pushed). On my own putting
+together, local and unpushed (proof-049, 8246b28697c: db3f672f with 57d67d2e and 6c46e032 merged in, both
+clean), built, the bot's rides with the Censer, seed 20261202: five stills and five films of four seconds (240
+pictures at the step rate read from the data), computer and upright phone, levels 5 and 1 of land 1 (the palest
+and the darkest floor STATED by the effects painter, not measured by me), each with a strip. Mailed 2:10, 2:25
+and 2:26 PM MT. The lead's eye, STATED by his mail of 2:32 PM MT: both tests YES; the three pieces of rule 6
+ride the round.
+FOUND IN IT, MEASURED on the ride of the still (computer, level 1, step 13041): the Stampede lane is listed as
+the kind `warning` through its warning, and in-mark.ts counts a `hazard` and a drawn missile alone, so nothing
+listed is thinned in it (254 places of the smoke inside the lane, a mark answered at 0). Ruled at 2:32 PM MT: an
+event's warning thins the listed looks as a danger mark does; a new row, mine, a piece of its own after this
+round. Not in this sha.
+MY FAULT IN IT: the first four rides stood on the Shield-Wall Rally, which is no danger mark (types.ts,
+Hazard.effect). Thrown away and sought anew; ten minutes. And one word taken back at 2:26 PM MT: "none is seen
+lying still" of the gems was my eye, not a measure.
+
+
 ## THE CENSER'S SMOKE OUTSIDE A MARK HAS A CAP OF ITS OWN (the lead's orders of Dec 8, 11:17 AM, 11:31 AM, 11:41 AM, 11:57 AM and 12:09 PM MT; addenda 022 and 049; written Dec 8, 1:07 PM MT by my clock)
 
 THE HAND-IN: f617278a9316b2bd44c1ef000e617f15e8232944 on scene-dead (pushed as agent/scene-dead), ONE sha. The
