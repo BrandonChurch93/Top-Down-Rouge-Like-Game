@@ -2,6 +2,48 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 9:52 PM MT: the played row of picture memory written on the joined head of T58 (0e0f8cce)
+
+WHAT IT IS. One commit over the lead's joined head of the round of the tougher foes, 0e0f8cce364c6e6c3107c290d07488e1b1f1f073,
+tree 3b6885d957b6a03d54884ab92dd88cc1f940a7bf, branch trial/t58-cut2 (fetched by its full sha, free disk 2,865 MB said
+before; read back). A new branch of mine, agent/packs-t58, begun on that head: my cure of the stand-in check's trap
+(5dd6f9dd, taken for the round after, on agent/packs-t53) is NOT under it. The commit holds three paths:
+pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv and this report. src/data/MANIFEST.json not moved. No
+stored ride moved and none was stored. Ordered by the lead 9:23 PM: ledger, ride, ledger.
+
+MEASURED, each alone and niced, nothing beside:
+- ledger --check exit 0 on the head as it came, then the ledger made, exit 0, tree clean after it: peak 286.3 MB of
+  the ledger's 300 MB, base 71.1 MB, LA1.10 131,066,000 B.
+- npm run build exit 0: 996 files, 158,163,907 B (the same after the write).
+- the played check with --write, 9:25:28 to 9:49:15 PM: exit 0, 110 clauses PASS, 0 FAIL (wide 23, ipad 37,
+  phoneUpright 23, phoneSideways 23, 4 of no window). The stored ride judged/la1-1-none-seed-20261202-ipad.json
+  (48,197 steps, recorded anew by the capture builder) ends LA1.1 on victory; the changes by Next (to LA1.2) and
+  by Retry are ridden on the iPad; the lord's level LA1.10 is ridden to its end (69,198 steps) and left by Retry
+  and by Continue.
+- ledger again exit 0, --check exit 0.
+- the quick list, 9:50:05 to 9:50:37 PM: 35 files, 239 passed, 0 failed, 3 expected fail. tsc exit 0.
+
+THE ROW, `played`, before and now: every window 4,003,576 B less, at the same moment as before.
+- wide 109,875,124 to 105,871,548 B (109.9 to 105.9 MB) at pause/pause_build.
+- ipad 115,896,248 to 111,892,672 B (115.9 to 111.9 MB) at end_run_confirm/end_run_confirm.
+- phoneUpright 120,901,548 to 116,897,972 B (120.9 to 116.9 MB) at leave_prompt/leave_prompt.
+- phoneSideways 117,985,188 to 113,981,612 B (118.0 to 114.0 MB) at end_run_confirm/end_run_confirm.
+The `shown` and `ride` lines of the four windows did not move. These are to the byte the figures of my played check
+on the kit builder's 4c81cd18 (3:17 to 3:41 PM, no --write): the cause is his boss plate's pictures, held by the
+menus and no longer by a ride. The row was not red without --write (the line judges "more" alone); it read 4.0 MB
+high, and is written as picked 3:15 PM and yes'd 3:19 PM.
+
+THE HIGHEST PLAYED MEMORY, by window, against its line:
+- wide 175.3 MB, phoneUpright 186.3 MB, phoneSideways 183.4 MB held in all in the heavy ride of LA1.1: each under
+  the danger line of the plan, about 300 MB (game-plan/STORES.md l.175).
+- ipad 181.3 MB (181,282,128 B) in the heavy ride of LA1.1; 182.2 MB through the change by Next, 179.7 MB by
+  Retry; and the PLAYED PEAK, 241.4 MB (241,401,276 B), at the lord's Victory on LA1.10: under the lead's line
+  for a played ride on the iPad, 290 MB. It was 245.1 MB on the last cut of T57 and 241.1 MB on 4c81cd18; LA1.10
+  is 131,066,000 B now (130,754,704 B then: 311,296 B more, the round's own).
+- the ledger's sum beside the heaviest level: 111,892,672 + 131,066,000 = 242,958,672 B, 243.0 MB of 290 (was
+  247.0). The LA1 forecast row reads 250.8 to 251.7 MB of 290 (was 254.8 to 255.7).
+NOT RUN: npm test whole, the stand-in check, the lost-context check, the draw-cost check. Free disk 2,681 MB.
+
 ## Dec 7, 2026, 12:30 PM MT: the played row of picture memory written on the last cut of T57 (d7f73127)
 
 WHAT IT IS. One commit over the lead's last cut of round T57, head d7f73127aa89c53648ba55b6aedf68e8c096bfc0, tree

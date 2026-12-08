@@ -13,14 +13,16 @@ import { openTs } from '../../../tools/load-ts.mjs';
 
 export const FILE = 'pipeline/art/LEVELS.tsv';
 
-/** The form whose bodies say the further picture on a level of the tougher tier (src/scenes/level/model.ts, pictureOf). */
+/** The form whose bodies can say the further picture on a level of the tougher tier (src/scenes/level/model.ts, pictureOf). */
 const TOUGHER_FORM = 'regular';
 
 /**
  * The bodies a level can show, as the scene says them to the door: a reader of a level's name. A PLAIN
  * READING of the director's `levelBodies` (src/sim/director/index.ts), a row a body and form in its order:
- * the look the scene's `bodyLook` gives the body, the director's form, and the further picture for a
- * `regular` on a level from the tougher tier on (src/scenes/level/kinds.ts, FURTHER_PICTURE, tougherFromLevel).
+ * the look the scene's `bodyLook` gives the body and the director's form; a `regular` on a level from the
+ * tougher tier on stands TWICE, in the first picture and then in the further (src/scenes/level/kinds.ts,
+ * FURTHER_PICTURE, tougherFromLevel; the lead's rulings of Dec 7, 2026, 9:40 AM and 3:07 PM MT: the tougher
+ * forms arrive one role at a time beside plain ones, so the scene's list says both).
  * It is the scene's builder's `levelLooks` (src/scenes/level/level-looks.ts on agent/scene-t49 f58369b8, his
  * mail of Dec 5, 2026, 1:34 PM MT) read by its parts, since his file is not on this tree's main; once it is,
  * this reader gives way to his one function. `sim`, `contract`, `kinds`: the three modules, loaded by the asker.
@@ -32,7 +34,10 @@ export function shownOf({ sim, contract, kinds }) {
   const tougherFrom = kinds.tougherFromLevel();
   return (level) => {
     const tougher = contract.parseLevelId(level).level >= tougherFrom;
-    return sim.levelBodies(data, data.level(level)).map((b) => ({ look: kinds.bodyLook(b.body).id, form: b.form, picture: b.form === TOUGHER_FORM && tougher ? kinds.FURTHER_PICTURE : undefined }));
+    return sim.levelBodies(data, data.level(level)).flatMap((b) => {
+      const first = { look: kinds.bodyLook(b.body).id, form: b.form, picture: undefined };
+      return b.form === TOUGHER_FORM && tougher ? [first, { ...first, picture: kinds.FURTHER_PICTURE }] : [first];
+    });
   };
 }
 

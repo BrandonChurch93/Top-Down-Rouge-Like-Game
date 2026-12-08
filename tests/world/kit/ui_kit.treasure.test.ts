@@ -29,7 +29,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { LAID_BY_CODE, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
+import { HOLDS, LAID_BY_CODE, NOT_DRAWN_YET, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 import * as trim from '../../../pipeline/art/ui_kit.trim.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms
@@ -106,7 +106,7 @@ const sides = (img: Img, y: number): [number, number] => {
 const cut = (name: string): Cut => ((trim as unknown as { CUT_TO?: Record<string, Cut> }).CUT_TO ?? {})[name] ?? {};
 
 describe('the treasure show\'s four working pieces: a coin face on and edge on, a ray of light, the chest half open', { timeout: READS_MS }, () => {
-  it('builds with no fault; each is a row of its own, a piece from its kept take, not approved in its name and in its row, laid by the chest\'s show and by no layout, held through a ride', () => {
+  it('builds with no fault; each is a row of its own, a piece from its kept take, not approved in its name and in its row, laid by the chest\'s show and by no layout, held through a ride where the show draws it', () => {
     expect(made.faults).toEqual([]);
     for (const name of ROWS) {
       const row = parts[name]!;
@@ -122,7 +122,10 @@ describe('the treasure show\'s four working pieces: a coin face on and edge on, 
       expect(laid.screens, name).toEqual([SCREEN]);
       expect(row.asked_by ?? [], name).toEqual([]);
       expect(row.awaited_by ?? [], name).toEqual([SCREEN]);
-      expect(row.hold, name).toBe(parts[OPEN]!.hold);
+      // KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT, way A; the apps' builder's mail of 1:38 PM MT: the show draws the two
+      // coins and the half open chest, "the show's lights are meshes filled in code, no kit picture"): the ray, which no code
+      // draws yet, is let go at a land's load (pipeline/art/ui_kit.mjs NOT_DRAWN_YET); the three the show draws are held as the open chest is.
+      expect(row.hold, name).toBe(Object.hasOwn(NOT_DRAWN_YET as Record<string, unknown>, name) ? HOLDS.at(-1) : parts[OPEN]!.hold);
     }
   });
 

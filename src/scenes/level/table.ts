@@ -16,7 +16,7 @@ import { figurePale } from './row-figures';
 import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
-import { isBarrierFoot, isWallFoot } from './wall-foot';
+import { isBarrierFoot, isStoneFoot, isWallFoot } from './wall-foot';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
@@ -1648,8 +1648,9 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   // The foot of a map's wall (wall-foot.ts, R116) is laid by the painter named for the foot and by nothing
   // else: a stand-in is laid once, by the wall's own item, and the wall's painter of every form (a pack whose
   // code names no foot) is not handed the wall a second time, under the marks.
-  // The foot of a raised barrier (wall-foot.ts, BARRIER_FOOT_FORM) by the same rule.
-  if ((isWallFoot(it) || isBarrierFoot(it)) && (!painter || painter === lookFor(it.kind, it.look, ''))) return false;
+  // The foot of a raised barrier (wall-foot.ts, BARRIER_FOOT_FORM) and the foot of a standing stone
+  // (STONE_FOOT_FORM) by the same rule.
+  if ((isWallFoot(it) || isBarrierFoot(it) || isStoneFoot(it)) && (!painter || painter === lookFor(it.kind, it.look, ''))) return false;
   if (!painter) {
     // A stand-in is its foot alone: it never gives way, and is not laid a second time after the knight.
     if (it.givePart === 'over') return false;

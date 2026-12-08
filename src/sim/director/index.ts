@@ -16,9 +16,12 @@ import type { RingAsk, RingPlan } from './ring';
 import { ruleActing } from './rule-met';
 import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, slideInside, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
 import type { SweepBook } from './sweep';
+import { shownNow, tierOfArrival } from './tier';
+import type { TierBook } from './tier';
 
 export * from './plan-of-level';
 export * from './file';
+export * from './tier';
 export { eliteSlotBodies, lessonBeatS, mapShapes, stampedeLaneWidthL, walledLevel } from './plan';
 
 /** The events that run (ruling O4): the stampede, the ring and the ambush; no gold runner before level 6. */
@@ -159,6 +162,12 @@ interface Own {
   fileBook?: FileBook;
   /** True once the land's rule was met on this run and `landRuleMet` said (./rule-met.ts); absent before. */
   ruleMet?: true;
+  /**
+   * The tougher tier's book of the level (./tier.ts, TierBook): the roles whose tougher form was shown and
+   * the tick the beat of the last first showing ends (`tier_first_beat_s`). Absent until the level's first
+   * tougher arrival of a role of the waves, so on every level under the tier's first.
+   */
+  tier?: TierBook;
 }
 
 const ownOf = (state: State): Own => state.director.own as unknown as Own;
@@ -944,7 +953,20 @@ function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec
   const mult = hpMult ?? hpGrowth(ctx.data, levelOf(state, ctx), waveS(state, ctx));
   // The way a body rides in from its edge (contract 3, E1, SpawnRequest.heading): a stampede's, a sweep's.
   const way = heading ? { heading: { x: heading.x, y: heading.y } } : {};
-  return ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot, ...way });
+  // The tougher tier by the clock (./tier.ts): what this arrival is on this tick, asked before the body is
+  // born. Every body the director asks for passes here, so every one is asked; a form that holds no tier
+  // (an elite that returns, for one) is answered plain there.
+  const own = ownOf(state);
+  const level = levelOf(state, ctx);
+  const tier = tierOfArrival(state, ctx, level, body, form, own.tier ?? null, state.clock.tick < own.lessonUntil);
+  // The word of the body (the contract's SpawnRequest.tougher: "Who asks writes it ...; the enemies read it at
+  // the spawn and copy it to Enemy.tougher"): asked here and never written on the body by this module; a
+  // plain asking leaves the word out (l.643, l.645: a body keeps the tier it came with).
+  const word = tier === 'plain' ? {} : { tougher: true as const };
+  const e = ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot, ...way, ...word });
+  // The first showing of a role's tougher form on this level: the role noted, the beat begun (the pick 8).
+  if (tier === 'first') own.tier = shownNow(state, ctx, level, body, own.tier ?? null);
+  return e;
 }
 
 /** Make room under the cap for a scripted body: the newest ordinary body off screen leaves in silence. */

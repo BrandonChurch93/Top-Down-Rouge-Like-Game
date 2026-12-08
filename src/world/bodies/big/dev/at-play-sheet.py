@@ -89,16 +89,21 @@ def cut(steps, look, part, view_dir, cuts_dir, name):
     frames = os.path.join(ROOT, clip['frames'])
     top = json.load(open(os.path.join(ROOT, 'src', 'world', 'bodies', 'big', 'tops.json')))['parts'][part]
     want = [clip['firstStep'] + n * every for n in range(ride_pictures)]
-    missing = [s for s in want if s not in by]
+    # a clip may run on past the last step the rules' record holds a row for (the dead body is laid no more): those
+    # pictures are passed over and counted; a step with no row BEFORE the last row is a fault
+    last_row = max(by)
+    past = [s for s in want if s > last_row]
+    missing = [s for s in want if s not in by and s <= last_row]
     if missing:
         sys.exit(f'no row of the rules for the steps {missing[:6]} of the clip')
-    most = max(clip['width'] / by[s]['view']['w'] for s in want)
+    most = max(clip['width'] / by[s]['view']['w'] for s in want if s in by)
     cw = 2 * math.ceil((top['sideL'] + SIDE_L) * most)
     up, down = math.ceil((top['topL'] + OVER_L) * most), math.ceil(UNDER_L * most)
     out = os.path.join(cuts_dir, name)
     os.makedirs(out, exist_ok=True)
     cells, outside = [], 0
     for j, s in enumerate(want):
+        if s > last_row: continue
         n = j + sum(h['added'] for h in clip['held'] if h['step'] < s)
         path = os.path.join(frames, f'frame-{n:05d}.png')
         im = Image.open(path).convert('RGB')
@@ -118,7 +123,7 @@ def cut(steps, look, part, view_dir, cuts_dir, name):
     json.dump({'name': name, 'look': look, 'part': part, 'steps': os.path.relpath(steps, ROOT), 'ride': ride['ride'], 'rideSteps': ride['steps'], 'level': ride.get('level'), 'seed': ride.get('seed'),
                'view': {k: view[k] for k in ('commit', 'dirty', 'capRow', 'flashing', 'interface', 'drawing', 'builtNow', 'stepHz')},
                'clip': {k: clip[k] for k in ('window', 'width', 'height', 'firstStep', 'lastStep', 'firstTick', 'lastTick', 'pictures', 'ridePictures', 'held', 'fps', 'sha256', 'replaySha256', 'flashingTold', 'stateEqual', 'checkpointsMet')},
-               'everySteps': every, 'cell': [cw, up + down], 'feetInTheCell': [cw // 2, up], 'mostPxAL': round(most, 4), 'cellsPartlyOutsideTheWindow': outside, 'cells': cells},
+               'everySteps': every, 'cell': [cw, up + down], 'feetInTheCell': [cw // 2, up], 'mostPxAL': round(most, 4), 'cellsPartlyOutsideTheWindow': outside, 'picturesPastTheLastRowOfTheRules': len(past), 'cells': cells},
               open(os.path.join(out, 'cuts.json'), 'w'), indent=1)
     for h in clip['held']:
         # proved: the copies the recorder added are the hand's last picture again
@@ -126,7 +131,7 @@ def cut(steps, look, part, view_dir, cuts_dir, name):
         last = sha(os.path.join(frames, f'frame-{at:05d}.png'))
         if any(sha(os.path.join(frames, f'frame-{at + k:05d}.png')) != last for k in range(1, h['added'] + 1)):
             sys.exit(f"{h['hand']}: the {h['added']} pictures after frame {at} are not that picture again")
-    print(f"cut {name}: {len(cells)} frames, steps {want[0]} to {want[-1]}, one every {every}; a cell {cw}x{up + down} px at {most:.2f} px a L; {outside} partly outside the window; "
+    print(f"cut {name}: {len(cells)} frames, steps {cells[0]['step']} to {cells[-1]['step']}, one every {every}; a cell {cw}x{up + down} px at {most:.2f} px a L; {outside} partly outside the window; {len(past)} pictures past the last row of the rules passed over; "
           f"{len(clip['held'])} Level Up hands stand in it ({', '.join(f'{h["hand"]} to step {h["step"]}, {h["stood"]} pictures' for h in clip['held']) or 'none'}); the build of {view['commit'][:8]}{' with uncommitted files' if view['dirty'] else ''}, Flashing {clip['flashingTold']}")
 
 

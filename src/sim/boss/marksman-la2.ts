@@ -69,8 +69,12 @@ export const STAKE_CENTRE_IN = 1;
 /** The vine is a line: the card names it thin and names no width (l.59). */
 const NO_WIDTH = 0;
 
-/** A stake's place, and the field's solid once it has risen (-1 before, and where the field lays none). */
-export type Stake = { x: number; y: number; solid: number };
+/**
+ * A stake's place, and the field's solid once it has risen (absent before, and where the field lays none: a
+ * barrier's id of the real field is under zero, src/sim/field/barriers.ts, nextId; so no number says none: the
+ * lead's ruling of Dec 7, 2026, 1:43 PM MT).
+ */
+export type Stake = { x: number; y: number; solid?: number };
 
 export type ThornOwn = {
   /** True from a fan's `lines` that offered the sprouts to that fan's lock, or to the next fan's `lines`. */
@@ -161,7 +165,7 @@ export function thornStakes(): Signature<MarksmanSeams> {
           const long = hypot(line.x1 - line.x0, line.y1 - line.y0);
           if (long < (STAKE_CENTRE_IN + 1) * radius) return null;
           const back = (STAKE_CENTRE_IN * radius) / long;
-          stakes.push({ x: line.x1 - (line.x1 - line.x0) * back, y: line.y1 - (line.y1 - line.y0) * back, solid: -1 });
+          stakes.push({ x: line.x1 - (line.x1 - line.x0) * back, y: line.y1 - (line.y1 - line.y0) * back });
         }
         for (let k = 1; k < stakes.length; k++) {
           if (hypot(stakes[k]!.x - stakes[k - 1]!.x, stakes[k]!.y - stakes[k - 1]!.y) < 2 * radius) return null;
@@ -237,9 +241,12 @@ export function thornStakes(): Signature<MarksmanSeams> {
         const radius = ctx.data.number('huntmistress.stake_diameter_L') / 2;
         own.until = tick + ctx.ticks(ctx.data.number('huntmistress.stake_life_s'));
         for (const stake of own.stakes) {
-          stake.solid = ctx.modules.field.raise?.(state, ctx, {
+          const laid = ctx.modules.field.raise?.(state, ctx, {
             shape: solidCircle(stake.x, stake.y, radius), until: own.until, owner: 'boss', ownerId: body.id, passUntilClear: true,
-          }) ?? -1;
+          });
+          // A field that lays none holds no stake: the id is whatever number the field gave, of either sign.
+          if (laid === undefined) delete stake.solid;
+          else stake.solid = laid;
         }
         own.tether = true;
         return null;
@@ -257,8 +264,8 @@ export function thornStakes(): Signature<MarksmanSeams> {
       ended(state, ctx, fight) {
         const own = thornOwn(fight);
         for (const stake of own.stakes) {
-          if (stake.solid >= 0) ctx.modules.field.lower?.(state, ctx, stake.solid);
-          stake.solid = -1;
+          if (stake.solid !== undefined) ctx.modules.field.lower?.(state, ctx, stake.solid);
+          delete stake.solid;
         }
         own.reserved = false;
         own.tether = false;

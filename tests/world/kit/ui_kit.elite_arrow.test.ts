@@ -88,7 +88,7 @@ function faceOf(img: Img): Uint8Array {
 }
 
 describe('the elite\'s edge marker\'s row, the kit\'s guide arrow in the rim\'s gold on the rim\'s dark', { timeout: READS_MS }, () => {
-  it('builds with no fault; the row is a piece of its own from the guide arrow\'s take, not inked, a working picture the screens of live play wait for, held through a ride', () => {
+  it('builds with no fault; the row is a piece of its own from the guide arrow\'s take, not inked, a working picture the screens of live play wait for, let go until a painter lays it', () => {
     expect(made.faults).toEqual([]);
     const row = parts[ROW]!;
     expect(row, ROW).toBeDefined();
@@ -101,7 +101,8 @@ describe('the elite\'s edge marker\'s row, the kit\'s guide arrow in the rim\'s 
     expect([...laid.screens].sort()).toEqual([...LIVE_SCREENS].sort());
     expect(row.asked_by ?? []).toEqual([]);
     expect([...(row.awaited_by ?? [])].sort()).toEqual([...LIVE_SCREENS].sort());
-    expect(row.hold).toBe('run');
+    // KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT, way A): no code of the game draws it yet, so it is let go at a land's load (pipeline/art/ui_kit.mjs NOT_DRAWN_YET; tests/world/kit/ui_kit.let_go.test.ts) until a painter lays it.
+    expect(row.hold).toBe('menus');
     expect(typeof row.bound).toBe('string');
     // Its take is the kept take the row `icon.guide_arrow` is made from: nothing generated for it.
     expect(row.from).toBe(parts[OF]!.from);

@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, WARLORD_ROLE, apartLine, apartOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
 import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -38,25 +38,23 @@ const level = sim.firstRideStart(data).level;
 const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown> }>; apartSaid?: string; level?: Record<string, string>; ruled?: Record<string, { said: string; moved: string }> }>;
 
 /** The units the command sets whole: every view of the config, the one clip among them. */
-const WHOLE = ['sample', 'game', 'arsenal', 'screens-menus', 'land-1'];
+const WHOLE = ['sample', 'game', 'arsenal', 'screens-run', 'screens-menus', 'land-1'];
 /**
  * The units it sets in part, each with the views it does not plan: those wait on another agent's part or on a
  * ruling, and the config says of each on what (`waitsOn`).
  */
 const WAITS: Record<string, string[]> = {
   rider: ['still4'],
-  // The Defeat inside a ring, one a window and once more on each phone with its list turned (IN_RING_WAITS below).
-  'screens-run': ['still5', 'still6', 'still7', 'still8', 'still9', 'still10'],
 };
 /**
- * The views of the Defeat inside a boss's ring that wait (the lead's word of Dec 7, 2026, 2:54 AM MT: "Seed
- * 20261202 stays in every window; the four views of Defeat in a ring (screens-run still5 to still8) WAIT this
- * round, waitsOn written back in the config ... made by your way A in the round after"; his rulings of 9:35 AM
- * and 10:40 AM MT: the round after T56 goes without way A too, its search found no ride for the iPad in fifteen
- * seeds on the joined head). While they wait the plan holds no view of the rule; the config still holds each
- * with its window and its turn, and the tests below read them there. When they ride (way A, APART from the one
- * seed, so that the one seed stays in every window): empty this list, and the test of the plan below holds the
- * six of IN_RING in the plan, each apart as the unit's own rider.
+ * The views of the Defeat inside a boss's ring that wait: NONE. They waited through the rounds T56 and T57 (the
+ * lead's word of Dec 7, 2026, 2:54 AM MT: "Seed 20261202 stays in every window; the four views of Defeat in a
+ * ring (screens-run still5 to still8) WAIT this round ... made by your way A in the round after"; his rulings of
+ * 9:35 AM and 10:40 AM MT: T57 goes without way A, whose search on the land's middle level found no ride for the
+ * iPad in fifteen seeds). By his word of 12:39 PM MT they ride the level of the land whose first boss is the
+ * Warlord, APART from the one seed (IN_RING below), so the one seed stays in every window. Were they to wait
+ * again: name the unit and the views here, and the test of the plan below reads them from the config, where each
+ * keeps its window and its turn.
  */
 const IN_RING_WAITS: { unit: string; views: string[] } = { unit: 'screens-run', views: WAITS['screens-run'] ?? [] };
 /** The views of the Defeat inside a ring as the plan holds them by way A: the unit, and the six views in the config's order. */
@@ -199,10 +197,51 @@ describe('the level a planned view rides', () => {
     expect(levelOfWord(MIDDLE_OF_LAND, level, land, lordOf)).toBe(levelOfWord(MIDDLE_OF_LAND, level, land));
   });
 
+  it('is, for the word of the Warlord, the lowest level of the first land whose first boss is the Warlord in his plain form', () => {
+    // Made-up lands: the reader of a level's first boss is this file's own.
+    type Row = { role?: string; strongerForm?: boolean } | null;
+    const rows: Record<string, Row> = {
+      a: { role: 'Someone', strongerForm: false }, b: null, c: { role: WARLORD_ROLE, strongerForm: false }, d: { role: WARLORD_ROLE, strongerForm: false },
+      e: { role: WARLORD_ROLE, strongerForm: true }, f: { role: WARLORD_ROLE },
+    };
+    const firstBossOf = (l: string) => rows[l] ?? null;
+    expect(levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'b', 'c', 'd'], undefined, firstBossOf)).toBe('c');
+    expect(levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'd', 'c'], undefined, firstBossOf)).toBe('d');
+    // The stronger form is passed over for the plain one after it ...
+    expect(levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'e', 'c'], undefined, firstBossOf)).toBe('c');
+    // ... and a land with the stronger form alone, or with no Warlord first, is refused: no fall to another level.
+    expect(() => levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'b', 'e'], undefined, firstBossOf)).toThrow(new RegExp(`No level of the first land \\(a, b, e\\) begins its fights with the ${WARLORD_ROLE} in his plain form`));
+    expect(() => levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'b'], undefined, firstBossOf)).toThrow(new RegExp(`No level of the first land \\(a, b\\) begins its fights with the ${WARLORD_ROLE} in his plain form`));
+    // A Warlord's row that does not say its form is refused by name, not read as either.
+    expect(() => levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'f', 'c'], undefined, firstBossOf)).toThrow(new RegExp(`The first fight of the level f is the ${WARLORD_ROLE}'s, and its row does not say whether he stands in his stronger form`));
+    expect(() => levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'b'])).toThrow(/asked with no reader of a level's first boss/);
+    // On the data, by the data's own rows of a level's fights: a level of the first land whose first fight is the
+    // Warlord's in his plain form, and none before it is.
+    // The reader is the tool's own (firstBossRowOf), the one its rides are asked with.
+    const rowOf = firstBossRowOf(data) as (l: string) => Row;
+    expect(rowOf(level)).toEqual(data.level(level as Parameters<typeof data.level>[0]).fights[0]!.row);
+    const plain = (l: string) => rowOf(l)?.role === WARLORD_ROLE && rowOf(l)?.strongerForm === false;
+    const his = levelOfWord(WARLORD_OF_LAND, level, land, undefined, rowOf) as string;
+    expect(land).toContain(his);
+    expect(plain(his)).toBe(true);
+    for (const before of land.slice(0, land.indexOf(his))) expect(plain(before), before).toBe(false);
+    // The land holds the stronger form first on a later level too, so the form is what makes the word single.
+    expect(land.slice(land.indexOf(his) + 1).some((l) => rowOf(l)?.role === WARLORD_ROLE && rowOf(l)?.strongerForm === true)).toBe(true);
+    // It is a level of more than one fight (the ring a view asks is the first fight's, with the level after it), and not the data's first.
+    expect(data.level(his as Parameters<typeof data.level>[0]).fights.length).toBeGreaterThan(1);
+    expect(his).not.toBe(level);
+    // THE PIN (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "One test of yours pins what the word finds on the data
+    // of today, level 8 of Land 1; the test may type the number, the tool does not"; game-plan/ENEMIES-bosses.md
+    // l.919): the level is typed here and nowhere in the tool.
+    expect(his).toBe('LA1.8');
+    // The words that ask no first boss go on with no reader of one.
+    expect(levelOfWord(MIDDLE_OF_LAND, level, land, undefined, rowOf)).toBe(levelOfWord(MIDDLE_OF_LAND, level, land));
+  });
+
   it('refuses a word it does not know and a land that does not hold the first level', () => {
     expect(() => levelOfWord('someLevel', level, land)).toThrow(/names a level by the word "someLevel"/);
     expect(() => levelOfWord('someLevel', level, land)).toThrow(new RegExp(`the words there are for a level beyond the first are ${LEVEL_WORDS.join(', ')}`));
-    expect(LEVEL_WORDS).toEqual([MIDDLE_OF_LAND, LORD_OF_LAND]);
+    expect(LEVEL_WORDS).toEqual([MIDDLE_OF_LAND, LORD_OF_LAND, WARLORD_OF_LAND]);
     expect(() => levelOfWord(MIDDLE_OF_LAND, 'elsewhere', land)).toThrow(/do not hold the data's first level elsewhere/);
   });
 
@@ -251,12 +290,12 @@ describe('the level a planned view rides', () => {
     // They wait together or ride together.
     if (waiting.length > 0) expect(planned).toEqual([]);
     else expect(planned.map((v) => `${v.unit}.${v.view}`)).toEqual(IN_RING.views.map((view) => `${IN_RING.unit}.${view}`));
-    // WAY A (the lead's word of Dec 7, 2026, 2:54 AM MT): each rides APART from the one seed, as the unit's own
-    // rider, so that a seed whose ride ends outside a ring is passed over for that view alone and the one seed
-    // stays in every window; and the unit names the word they are logged under.
+    // WAY A (the lead's words of Dec 7, 2026, 2:54 AM and 12:39 PM MT): each rides APART from the one seed, as the
+    // unit's own rider, so that a seed whose ride ends outside a ring is passed over for that view alone and the
+    // one seed stays in every window; and the unit names the word they are logged under.
     for (const { unit, view } of planned) {
       expect(apartOf(unit, view), `${unit}.${view}`).toEqual({ rider: plan[unit]!.rider });
-      expect(plan[unit]!.apartSaid, unit).toEqual(expect.stringMatching(/2:54 AM MT/));
+      expect(plan[unit]!.apartSaid, unit).toEqual(expect.stringMatching(/12:39 PM MT/));
     }
     // No view of the config still says that it waits on a ring.
     for (const view of planned) expect((cfg.units[view.unit]!.views[view.view] as { waitsOn?: unknown }).waitsOn, `${view.unit}.${view.view}`).toBeUndefined();
@@ -264,7 +303,9 @@ describe('the level a planned view rides', () => {
     const plain = inRing.filter((v) => v.scroll === undefined);
     expect(plain.map((v) => v.window).sort()).toEqual([...windowNames].sort());
     // Each rides the level the word names, so that all are rides of one level.
-    for (const { unit, view } of planned) expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
+    // (the lead's word of Dec 7, 2026, 12:39 PM MT: the level whose first boss is the Warlord, where the rider who
+    // has bought nothing dies inside the ring often enough for a search of a few seeds).
+    for (const { unit, view } of planned) expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(WARLORD_OF_LAND);
     // A still with its list turned (the lead's row for T53, Dec 6, 2026, 8:51 AM MT) stands beside the still of the
     // same window as it first stands, in the same unit; its word is one of the list's, and no window holds two.
     const turned = inRing.filter((v) => v.scroll !== undefined);
@@ -489,7 +530,7 @@ describe('the views that ride apart from the one seed', () => {
         const view = cfg.units[unit]!.views[name] as { seed: number; level: string; window: string; replay: string };
         const line = p.apart?.[name];
         // The level the view rides: the data's first, or the one the plan's word names (levelOfWord).
-        const ridden = levelOfWord(p.level?.[name], level, landOf(data, everyLevel, level), (l: string) => levelFactsOf(l as Parameters<typeof levelFactsOf>[0], data).lord) as string;
+        const ridden = levelOfWord(p.level?.[name], level, landOf(data, everyLevel, level), (l: string) => levelFactsOf(l as Parameters<typeof levelFactsOf>[0], data).lord, firstBossRowOf(data)) as string;
         expect(view.level, `${unit}.${name}`).toBe(ridden);
         if (line === undefined) {
           expect(view.seed, `${unit}.${name}`).toBe(cfg.seed);

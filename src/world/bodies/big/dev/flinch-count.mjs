@@ -16,6 +16,16 @@
 //                                               the state as it is (src/capture/game-interface.ts, gamePng, `alpha` 1).
 //                                               A sheet tool finds the game's own frames of a moment by these steps
 //                                               (dev/at-play-sheet.py)
+//   --ground                                    also, for each fight, what its body's own feet feel of the map (`ground` in
+//                                               the JSON, a line in the print): the map's shape (src/sim/field/maps.ts,
+//                                               mapShape) and whether the field wrote walls of the map (state.field.bounds);
+//                                               over the steps the fight has a ring and its body lives, of the solids the
+//                                               bosses' footing hands it (src/sim/boss/role.ts, footingOf: the standing
+//                                               solids of the field's list about the window, the map's own walls left
+//                                               out): those of which any part lies inside the ring's wall, by class; the
+//                                               least clear ground between its body's edge and one of them, and the step;
+//                                               the steps that gap is within the feelers' length, and those it is nothing
+//                                               or less; and the least clear ground to a wall of the map
 //   --share 0                                   the part of the next tick the pose is asked at (0 to 1; 0 unless --keys)
 //   --keys out/work/giants/keys-boar-after/KEYS-fight0-wide.json   with ONE ride: the record `still.mjs --keys` wrote of
 //                                               the same ride, step by step as the page drew it; every painted step
@@ -64,6 +74,7 @@ if (!(SHARE >= 0 && SHARE <= 1)) throw new Error('--share is 0 to 1');
 // past the tick), and the painter's default moment reads it (big.ts, bigMomentOf with FLAG.stunned).
 const FREE = a.free !== undefined && a.free !== false;
 const STEPS = typeof a.steps === 'string' ? a.steps : null;
+const GROUND = a.ground !== undefined && a.ground !== false;
 /** The steps a row is written after a dead body's last drawn tick (--steps): a measure of this tool. */
 const AFTER = 6;
 const r4 = (n) => Math.round(n * 10000) / 10000;
@@ -91,6 +102,10 @@ try {
   for (const [file, make] of MAKERS) { const b = (await rules.load(file))[make](); BODIES.set(b.id, b); }
   const riderR = data.number('rider_body_radius_L');
   const layered = await rules.load('src/world/bodies/big/layered.ts');
+  // --ground: the map's shape, the bosses' footing and the contract's gap to a solid, each its owner's own call
+  const maps = GROUND ? await rules.load('src/sim/field/maps.ts') : null;
+  const role = GROUND ? await rules.load('src/sim/boss/role.ts') : null;
+  const solidsOf = GROUND ? await rules.load('src/sim/contract/solids.ts') : null;
   // a body of two layers (./layered.ts): the key of its body's layer as its painter lays it (layeredPoseAt, then `lay`); the aim turns the bow alone, 0 here
   const poseOf = (body, m, now) => {
     if (typeof body.lay === 'function') { const pose = layered.layeredPoseAt(body, m, now); return { ...pose, frame: body.lay(pose, m, 0, now).body }; }
@@ -129,7 +144,12 @@ try {
           if (clipOf(frame) === 'flinch') dying.flinch += 1;
         }
       }
-      fights.push({ id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, theRulesClockAfterTheStep: dead.clock, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt, insideAFreeze: dead.frozen }, dying, words: cur.words, ...(cur.rows ? { rows: cur.rows } : {}) });
+      const ground = !cur.ground ? undefined : (() => {
+        const g = cur.ground, byClass = {};
+        for (const cls of g.inside.values()) byClass[cls] = (byClass[cls] ?? 0) + 1;
+        return { map: g.map, theFieldWroteWallsOfTheMap: g.theFieldWroteWallsOfTheMap, stepsAliveWithARing: g.steps, solidsOfTheFootingInsideTheRingsWall: g.inside.size, byClass, leastClearGroundToASolidL: g.least === null ? null : r4(g.least), atStep: g.leastStep, ofClass: g.leastClass, stepsASolidIsWithinTheFeelers: g.withinTheFeelers, stepsItsEdgeIsOnOrInASolid: g.touching, leastClearGroundToAWallOfTheMapL: g.leastToAWallOfTheMap === null ? null : r4(g.leastToAWallOfTheMap) };
+      })();
+      fights.push({ ...(ground ? { ground } : {}), id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, theRulesClockAfterTheStep: dead.clock, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt, insideAFreeze: dead.frozen }, dying, words: cur.words, ...(cur.rows ? { rows: cur.rows } : {}) });
       if (cur.rows && dead !== null && cur.body) tail = { rows: cur.rows, body: cur.body, at: dead.at, pos: cur.pos, m: { id: cur.id, open: false, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at, held: dead.frozen && !FREE }, until: dead.at + big.deathTicks(cur.body.clips) + AFTER };
       cur = null;
     };
@@ -179,6 +199,24 @@ try {
       // (what the scene remembers of it for its death: the rules showed it frozen on this tick, bodies.ts)
       cur.frozen = e.shown !== undefined && e.shown.includes(kinds.STATUS_FROZEN);
       cur.pos = { x: r4(e.pos.x), y: r4(e.pos.y) };
+      if (GROUND && fight.ring) {
+        const ring = fight.ring, foot = role.footingOf(st);
+        const g = (cur.ground ??= { map: maps.mapShape(st), theFieldWroteWallsOfTheMap: (st.field.bounds ?? null) !== null, steps: 0, inside: new Map(), least: null, leastStep: null, leastClass: null, withinTheFeelers: 0, touching: 0, leastToAWallOfTheMap: null });
+        g.steps += 1;
+        let near = null, nearClass = null;
+        for (const solid of foot.solids) {
+          if (solidsOf.solidGap(solid.shape, ring.x, ring.y, 0) < ring.r) g.inside.set(solid.id, solid.class);
+          const gap = solidsOf.solidGap(solid.shape, e.pos.x, e.pos.y, e.radius);
+          if (near === null || gap < near) { near = gap; nearClass = solid.class; }
+        }
+        if (near !== null) {
+          if (g.least === null || near < g.least) { g.least = near; g.leastStep = s; g.leastClass = nearClass; }
+          if (near <= foot.aheadL) g.withinTheFeelers += 1;
+          if (near <= 0) g.touching += 1;
+        }
+        const wall = maps.wallGap(maps.wallsOf(st, { data }), e.pos.x, e.pos.y, e.radius);
+        if (Number.isFinite(wall) && (g.leastToAWallOfTheMap === null || wall < g.leastToAWallOfTheMap)) g.leastToAWallOfTheMap = wall;
+      }
       if (cur.body === null) continue;
       const act = e.act ?? null;
       const word = fight.pose !== undefined && fight.pose !== '' ? fight.pose : act ? act.state : undefined;
@@ -242,6 +280,7 @@ try {
       }
       console.log(f.died === null ? '    the dying: it did not die in this ride' : `    the dying: died at tick ${f.died.tick}${f.died.insideAFreeze ? ' INSIDE A FREEZE (its hitstop is asked held, as the scene lays it)' : ''}, its last hit ${f.died.lastHitTicksBefore === null ? 'none' : `${f.died.lastHitTicksBefore} ticks before`}; the hitstop's ${f.dying.ticks} ticks name ${Object.entries(f.dying.keys).map(([k, n]) => `${k} ${n}`).join(', ')}: a flinch key in ${f.dying.flinch}`);
     }
+    for (const f of fights) if (f.ground) console.log(`  ${f.look}: the ground: ${f.ground.map}, ${f.ground.theFieldWroteWallsOfTheMap ? 'walls of the map written' : 'no wall of the map'}; ${f.ground.stepsAliveWithARing} steps alive with a ring; solids of its footing inside the ring's wall: ${f.ground.solidsOfTheFootingInsideTheRingsWall}${f.ground.solidsOfTheFootingInsideTheRingsWall ? ` (${Object.entries(f.ground.byClass).map(([k, n]) => `${k} ${n}`).join(', ')})` : ''}; a solid within the feelers in ${f.ground.stepsASolidIsWithinTheFeelers} steps, its edge on or in one in ${f.ground.stepsItsEdgeIsOnOrInASolid}; the least clear ground to one ${f.ground.leastClearGroundToASolidL === null ? 'none listed' : `${f.ground.leastClearGroundToASolidL} L (step ${f.ground.atStep}, ${f.ground.ofClass})`}; to a wall of the map ${f.ground.leastClearGroundToAWallOfTheMapL === null ? 'none' : `${f.ground.leastClearGroundToAWallOfTheMapL} L`}`);
     for (const f of fights) if (f.rows) console.log(`  ${f.look}: ${f.rows.length} rows of its steps written (${f.rows.filter((r) => r.dead === undefined).length} alive, ${f.rows.filter((r) => r.dead !== undefined).length} of its dead body), a blow sent in ${f.rows.filter((r) => r.hit).length} (a flash begins in ${f.rows.filter((r) => r.flash).length}), a tick of a status in ${f.rows.filter((r) => r.status).length}`);
     if (drawn) console.log(`  against the drawn record ${KEYS}: ${drawnBy.size} painted steps, ${compared} of them of a body alive in a fight and held against it, the key differs in ${differ}${differ ? ` (by the scene's word: ${Object.entries(differBy).map(([k, n]) => `${k} ${n}`).join(', ')})` : ''}${firstDiffer.length ? `: ${JSON.stringify(firstDiffer)}` : ''}`);
   }

@@ -250,8 +250,8 @@ export interface DrawItem {
   bounds: Bounds | undefined;
   /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as (src/contracts/world.ts,
-   * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A regular on a level of the tougher
-   * tier: the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
+   * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A body that carries the word of its
+   * tougher form (Enemy.tougher, read bare; model.ts, pictureOf): the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
    * read it not at all (the lead's order of Dec 3, 2026, 8:33 PM MT: "the page draws the first picture
    * until a painter has a further one (no stand-in tint of your own for it)").
    */
@@ -538,8 +538,10 @@ export function isLined(h: Hazard): boolean {
 export const FIRST_PICTURE = 1;
 export const FURTHER_PICTURE = FIRST_PICTURE + 1;
 /**
- * The level of a land from which its regulars are of the tougher tier (game-plan/BALANCE.md l.958, the
- * setting `tier2_from_level`; the rules read the same setting, src/sim/enemies/reads.ts).
+ * The level of a land from which its tougher forms come (game-plan/BALANCE.md l.958, the setting
+ * `tier2_from_level`; the rules read the same setting, src/sim/enemies/reads.ts). Since Dec 7, 2026 it says
+ * the picture of no body (a body's own word does, Enemy.tougher; model.ts, pictureOf): it says from which
+ * level the list of a level's bodies holds both pictures of a regular (level-looks.ts).
  */
 export function tougherFromLevel(): number {
   return settingNumber('tier2_from_level');

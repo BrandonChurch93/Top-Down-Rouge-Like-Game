@@ -1,0 +1,25 @@
+{
+ "note": "KIT 106, an offer on a sheet, nothing cut in: the row of the kit's trial of the painter (tests/world/kit/stills.mjs --trial). A WORKING PICTURE, NOT APPROVED. Written by point/make.py.",
+ "parts": {
+  "plate.boss_name.point.not_approved": {
+   "file": "trial/plate.boss_name.point.not_approved.png",
+   "size": [
+    1809,
+    159
+   ],
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1809,
+    "h": 159
+   },
+   "kind": "plate",
+   "caps": [
+    110,
+    110
+   ],
+   "status": "not approved",
+   "from": "assets-src/ui-kit/point/plate.boss_name.point.not_approved.png"
+  }
+ }
+}
