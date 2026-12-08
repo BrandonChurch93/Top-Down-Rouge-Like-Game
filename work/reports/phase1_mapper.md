@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 176 7490b51e8a838a239384a54d3232f9bd8850f391 (5:44 AM MT, Dec 8, 2026): HANDED IN by mail to the lead
+
+- THE SHA: `agent/phase2-map` 7490b51e8a838a239384a54d3232f9bd8850f391, pushed 5:43 AM MT, one commit over rev 175 d752ca37, main 17fae168 under it (MEASURED by ancestry, exit 0). It changes `work/OWED.md` alone; `src/data/MANIFEST.json` does not move against main (MEASURED by `git diff --quiet`, exit 0); no file of `replays/` or `judged/` differs from main (MEASURED, 0 names); no ride stored.
+- COUNTS (MEASURED by the script that wrote the file): 1,069 open rows of 2,037 ids; nothing 409, the lead 306, another owner 185, not owed 72, Brandon 68, UNKNOWN 27, the data 2, CONTRACT 3 0, CONTRACT 4 0. Closed 0, new 5, under another wait 3. The mark of the first ten minutes stands on 47 open rows.
+- IT HOLDS four mails, each kept as a file and quoted: the sheets' builder's of 5:13 AM MT and the lead's of 5:15 AM, 5:18 AM and 5:25 AM MT. STATED by the lead's mail of 5:15 AM MT: rev 175 is received and taken for the round after; its six picks stand.
+- NEW 5: O2033 (a program of the card made inside a ride at the first chest, a red of the round on trial, STATED; the screens' app builder's; marked for the first ten minutes by my reading, my pick); O2034 (the programs check run on the pushed head of each laid-out round; the lead's); O2035 (MARKS 158 in hand and in no round; the lead's look owed); O2036 (the cure of the lost-context red, lent by the lead to the capture's builder; the cause is his probe's, STATED; no mark, my pick); O2037 (whether a body of the giants' painter shows its down pose in a state other than the opening; his to answer; no mark, my pick).
+- UNDER ANOTHER WAIT 3: O2026 and O2031 under the lead (the landing of a sha handed in and taken, STATED); O2018 under nothing (the scene's sha it waited on is in, STATED; my pick).
+- NOTES on O1685, O575, O2017, O2023, O1991, O1952, O2010. The contract's builder's push is laid on O1991 and makes no row.
+- MEASURED on 7490b51e, alone on the machine: `npm run parts -- --check` exit 0 (built 248, stand-in 2,061, fallback 1); `tests/tools/parts*.test.ts` 7 files, 54 passed, 0 failed, 0 skipped. MEASURED by `git ls-remote` at 5:30 AM MT: main 17fae168, `trial/t59` ebdb46d6, `agent/door-cover` 97978974. NOT RUN: the whole npm test, tsc, the build (a rev of the list alone). Free disk 1,362 MB at 5:43 AM MT.
+- UNKNOWN, said on the rows: which red the lost-context red is and on which head (O1927 and O1952 do not move); which row the scene's sentence in `src/contracts/world.ts` answers; whether the scene's new head holds 8993eec9 and 6014d002.
+- NOT DONE: the third screens' helper's mail of 5:38 AM MT (O2008 handed in, STATED) came while the file was being written and goes into rev 177; the 223 other open rows whose named tests all stand on main are unread (O2010); no sha these mails name is in my clone, no fetch being made; whether the programs check is red on main is not measured.
+- A FIRST WRITING of this rev was stopped at 5:29 AM MT when the lead's mail of 5:25 AM MT came, and the rev was made anew with it; nothing of the first writing was committed.
+
 ## OWED rev 176 in the making (5:30 AM MT, Dec 8, 2026): not committed, not handed in
 
 - STATED by the lead's mail of 5:15 AM MT: rev 175 d752ca377c728aff706e80a4cbb54288958ed304 is received, its form check clean, and taken for the round after in the place of rev 174; the six picks yes as laid; O575 stays open under the lead.
