@@ -4,6 +4,115 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE TREASURE SHOW'S LOOK, WIRED (Dec 7, 2026, 6:54 PM MT, clock read)
+
+The lead's ruling of Dec 6, 10:49 PM ("YES, WIRE IT, as a working look that is Brandons to refuse") and his
+orders of 11:15 PM and 11:37 PM; the seam as agreed with the apps builder (10:51 PM). Branch
+`agent/screens-2-chest-show`. This head is the apps builder's hand-in a015b1f7230eae54a94e2627648bf70521445e1a
+(the wiring in src/app, compose.ts and paint.ts, his; main d84a114e under it; my e5906d62 under it, no file of
+mine changed by him) and this report over it. No file of src/ or tests/ of mine moved after e5906d62.
+
+WHAT IS MINE IN IT (each red first; the shas are on the branch):
+
+| sha | what |
+|---|---|
+| 70abb02e | `src/ui/chest-show-look.ts`: the look's pure drawer. Shares in (part, step, steps, place, count, sinceFlash, rays, steady), moves, lights and coins out as flat lists. It reads no setting; `steady` is handed in. |
+| 70ec3dbf | `src/ui/binders/chest.ts`: F11 (no riser on its neighbour), the named depths of the show's paint (`CHEST_SHOW_DEPTHS`), the half-open lid in the open chest's box (D40: ONE CHEST, ONE SIZE). |
+| 617efefe | `chest_lock_in` back in the carry, as one piece with the show's row (CARRY.json, MANIFEST.json, twelve files; F7: the locked tile wears its well). Turned pieces 3791 to 3827. |
+| e9d6dfc5 | O1869: the first chest's lesson stands the foot's gap under the chest (upright phone, Text 125). |
+| e71b9003 | The half-open lid is the kit's own row, named as a part (`chest.front.half.not_approved`, KIT 101), only where the register holds it; else the lid opens as before. |
+
+THE RULING'S FOUR POINTS:
+
+1. F11 CURED. Neighbouring places stand at least a place's width apart, on the file's own line, order, drops
+   and turns; the row keeps the middle of the file's row and shrinks as one to hold both side margins. Held by
+   tests/ui/binders/chest-show.test.ts in the four windows for chests of one, three and five. SEEN on the stills.
+2. F7. The locked tile wears `well.art.chosen` once the register's row names `chest` (it does after the kit's
+   script runs on this tree; see THE TWO REDS). SEEN on the stills: locked tiles framed, tiles not yet locked bare.
+3. THE STILLS. Made by a scratch script on the dev page of the game (mode=capture, the four windows, a ride of
+   seed 1 kept alive to its first chest, the chest's places laid by will and the show begun anew at that
+   count), with the kit's script run locally so the register is what the join makes, and both made files put
+   back after (neither committed). Twelve rows: four windows by chests of one, three and five; 104 stills, every
+   still unlike the others of its row by sha256 (72 unlike pictures in all: the chest alone, landing and
+   opening, is one picture for the three counts of a window). Each row: the fall, the half-open lid, the
+   coins leaping, the lid's end, the rise's middle and end, the first and the last lock, the peak's middle; the
+   peak of five is the wheel of rays. The page threw nothing on any row. Ten sheets go with the mail; none is
+   committed. Text 100 only.
+4. UNMOVED. No length and no sound trigger is touched by a file of mine: the drawer and the binder read the
+   shares and the layout and write no schedule. The apps builder's tests hold the schedule (his report).
+   The drawer reads no setting (held: tests/ui/chest-show-look.test.ts reads its imports).
+
+F10, THE LID: the kit holds the half-open piece now (816 x 674, the open piece's own box), so it is taken: it
+stands for the first share `LOOK.lid.half` of the lid's moment. SEEN on the stills at the lid's step 1.
+
+ONE FOOT AND ONE BODY WIDTH through shut, half open and open in the four windows: held by
+tests/ui/binders/chest-one-size.test.ts and chest-show.test.ts (the half-open piece laid in the open piece's box).
+
+PICKS (each said in the code at its place, with its line or ruling):
+
+- D41 (addendum 030, rule 11: "The flashes are these and no others"): the two flares the films showed as the
+  lid opens and as the light bursts are NOT drawn; the drawer flashes by `sinceFlash` alone.
+- D42 (the ruling's F11 names no measure): a place's width between neighbours, the file's row kept in its
+  middle, shrunk as one to hold Skip's side margin at both sides. It moves the risers in all four windows.
+- D43 (no line says where the look's top light lies against the buttons): the mark `over` stands under Skip and
+  under the lesson's plate.
+- D44 (KIT 101's name): the half-open lid is named as a part only where the register holds its row; a stand-in
+  file name cannot say an underscore.
+- D45 (O1869; no line names the air between the chest and the lesson's plate): the plate's place counts in the
+  chest's one foot line on every file that holds Skip, the lesson standing or not, with the family's own gap
+  (the Redraw and COLLECT pair's). On the upright phone at Text 125 the chest's foot moves 682 to 674 for
+  every chest.
+
+THE TWO REDS OF THIS SHA, cured at the lead's join (his ruling of Dec 7, 12:10 AM: nobody runs the two scripts
+before the join, neither made file is committed):
+
+- tests/world/kit/ui_kit.test.ts, "holds what lies in public/assets/ui/": 1 failed. register.json and pack.json
+  are not what the sources give now. The lines of the diff I read after the kit's script: `well.art.chosen`
+  gains `chest` in asked_by and its hold moves menus to run (the lock's tiles of the twelve carried files).
+- tests/tools/parts-screens.test.ts, "the committed table is what is read here": 1 failed. parts/SCREENS.md is
+  stale: chest 144 to 156 carried files (7235 to 7859 pieces listed), 3435 to 3447 files in all.
+
+A THIRD RED, NOT OF MY FILES, on this tree (so on a015b1f7): tests/world/kit/ui_kit.lay.test.ts, row (g)
+"the seal's wax clear of a painted experience bar", 1 failed with "Expect test to fail": the row is written as
+a fault that stands (chest/chest_summary_one, the sideways phone, 28 px of the seal on the bar) and its measure
+finds none now. The cause is NOT MEASURED by me. STATED by reading tests/world/kit/lay_measure.mjs `clear`: it
+calls the bar painted where its middle row differs from the ground beside it, and the one change of this tree
+that paints the chest's page otherwise is the chest's darker ground (src/ui/compose.ts CHEST_GROUND, the apps
+builder's). If so the bar is not moved, only dimmed, and the row is the kit builder's to rule (cured or
+blinded). Said to both by mail.
+
+MEASURED on this tree (Dec 7, 2026, 6:54 PM MT):
+
+- The list (tests/ui with its binders, tests/tools/git-reads and parts-screens, all of tests/world/kit, the
+  app's tests of the show, the ground and the calm fade, hand-moment/strike, reveal, results-rise, flow,
+  mount-road, results, defeat-art, tests/doorways/mount-won-hold, tests/sim/cards, tests/sim/chests): 342 files,
+  338 passed, 3 failed, 1 skipped; 4133 tests, 4103 passed, 3 failed, 22 expected fail, 5 skipped. The three
+  failed are the three named above and no other.
+- `npx tsc --noEmit -p .`: 0. `node tools/plan-values.mjs --check`: passes. `npm run build`: 0.
+  `node src/ui/carry-layouts.mjs --check`: 1080 layouts, 0 copies differ.
+- src/data/MANIFEST.json: not moved. No stored ride is touched by a file of mine; whether the show moves a
+  stored ride is the capture builder's one recording to say.
+- The whole `npm test` was not run (the lead's standing word on disk).
+
+SEEN ON THE STILLS AND LEFT AS IT IS (STATED, for the lead and Brandon to weigh; none is a change of this piece
+but the lock's row, which is the planning's composition carried again):
+
+- On the first steps of `lands` the chest stands high and falls to its strike; for those steps it crosses the
+  foot of the TREASURE plate on the computer and the sideways phone (the look as filmed).
+- The locked tiles' row lies over the chest's lid: the middle tile's foot stands on the lid in every window.
+- The peak of five covers the chest: on the iPad (three and two) its foot alone shows, on the upright phone
+  (two, two and one) nothing of it but its light; the fan of the computer and the sideways phone leaves its
+  front. These are the planning's peak files, not moved here.
+- On the upright phone a chest of five has small risers (the row is shrunk to the margins).
+- The bow (longbow) is dark on the dark field between the rays; told apart by its place, not by its light.
+- A reddish burst over the chest on some stills is the field's own effect under the dim layer, not the look.
+
+NOT DONE: the summary gets no glow (the look ends with the peak). The stored rides are not recorded by me.
+
+OWED BY ME STILL: O1833 (the looks at the chest's peaks and at Victory on the landed main): the chest's peaks
+of one, three and five are on these stills in the four windows at Text 100; Victory and Text 125 and 150 are
+not looked at again on this main.
+
 ## O1887 THE KEY CAPS OF THE BANISH PROMPT (Dec 6, 2026, 11:16 PM MT, clock read)
 
 The lead's order of 10:23 PM and his yes of 10:42 PM; the pieces as the apps builder's mail of 10:27 PM names them.
